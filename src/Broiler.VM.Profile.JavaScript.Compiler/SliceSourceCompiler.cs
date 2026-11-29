@@ -39,6 +39,24 @@ public sealed record SliceCompilation(
     // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=65EEB8
     // Broiler-Human:        PENDING
     public bool Succeeded => Artifact is not null;
+
+    /// <summary>
+    /// The binding table the slice static semantics answered: each binding's name, its kind as the
+    /// keyword that declared it (<c>var</c>, <c>let</c> or <c>const</c>) and its frame slot, in slot
+    /// order; empty when the static semantics did not validate the program.
+    /// </summary>
+    /// <remarks>
+    /// <b>Strings and integers, and no type of the slice path</b> (JSD-0088's decision D-tables), so
+    /// that a reader of the table names no type either window deletes. It is filled from the table
+    /// the lowering reads, and it changes no artifact byte, no diagnostic and no census line.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public System.Collections.Generic.IReadOnlyList<(string Name, string Kind, int Slot)> Bindings
+    {
+        get;
+        internal init;
+    } = [];
 }
 
 /// <summary>
@@ -230,7 +248,40 @@ public sealed class SliceSourceCompiler
             return new SliceCompilation(null, [.. semantics.Diagnostics], bindings.IsStrict);
         }
 
-        return new SliceSourceCompiler().Lower(program, bindings, options);
+        return new SliceSourceCompiler().Lower(program, bindings, options) with
+        {
+            Bindings = Table(bindings),
+        };
+    }
+
+    /// <summary>
+    /// The binding table as <see cref="SliceCompilation.Bindings"/> answers it: one entry per slot,
+    /// in slot order, each slot's binding as its name, its declaring keyword and its slot.
+    /// </summary>
+    /// <remarks>
+    /// Every slot the static semantics allocates is given to a declarator it resolves, so each slot
+    /// below the count has its binding, and a <c>var</c> declared twice is one binding in one slot.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static (string Name, string Kind, int Slot)[] Table(SliceBindingTable bindings)
+    {
+        var table = new (string Name, string Kind, int Slot)[bindings.SlotCount];
+
+        foreach (var binding in bindings.Resolutions.Values)
+        {
+            var kind = binding.Kind switch
+            {
+                SliceDeclarationKind.Var => "var",
+                SliceDeclarationKind.Let => "let",
+                SliceDeclarationKind.Const => "const",
+                _ => throw new System.Diagnostics.UnreachableException(),
+            };
+
+            table[binding.Slot] = (binding.Name, kind, binding.Slot);
+        }
+
+        return table;
     }
 
     /// <summary>Compiles <paramref name="source"/> as a script.</summary>
