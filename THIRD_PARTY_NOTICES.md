@@ -277,7 +277,11 @@ from revision 33, of the area `intl`, name clauses of ECMA-402 at `3d4c558` and 
 same way, and their expected values are ICU's answers or, where the order of Han characters is the implementation's
 choice, this profile's implicit-weight order over CLDR 48.2.0's `allkeys_CLDR.txt`; some take their two strings
 from consecutive lines of CLDR 48.2.0's CollationTest files and cite them, with none of ICU's code or CLDR's files, as
-that README states under "Terms". *(Added 2026-11-11, when the pin moved to revision 38.)* The archive is a
+that README states under "Terms". *(Added 2026-11-11, when the pin moved to revision 38.)* Its semantics area, from
+revision 42, names clauses of ECMA-262 ES2026 at `0248456c` the same way, and its expected values are the
+specification's outcomes, a refusal or a completion value, read from no engine; each source is the corpus's own, and
+where a vector cites a test262 test at `ccaac100` it names the test's path and copies none of its text, as that README
+states under "Terms". *(Added 2026-11-29, when the pin moved to revision 44.)* The archive is a
 `.tar.gz` under `src/tests/`, no project
 includes it, the conformance root reads it from a path on its command line and packs nothing, and
 rule **N13** names `tests/vectors` beside the other three directories, with a witness that names it

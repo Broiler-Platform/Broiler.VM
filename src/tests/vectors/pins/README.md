@@ -49,11 +49,14 @@ else; its third witness names the directory from the profile's own project file.
 The corpus is Broiler.JS's, under Apache-2.0, the licence and the copyright holder of this repository. It quotes no
 specification text and copies no Unicode data file: its provenance names ECMA-262 clauses by their identifiers and
 states which code points a set holds. No vector at this revision is derived from test262: eight vectors of the Date
-area and 206 of the syntax area name a test262 test in their provenance, by its path, as a test that confirms or
-asserts their expected value, and their scripts and values are the corpus's own. *(Revised 2026-10-15, at SJL-6.2,
-when the pin moved to revision 15. The sentence ended at "derived from test262.")* *(Revised 2026-11-01, at SJL-13,
-when the pin moved to revision 30. The sentence read "eight vectors of the Date area name a test262 test in their
-provenance, as a test that confirms their expected value", true of the Date area alone until revision 29.)* The
+area, 206 of the syntax area and 47 of the semantics area name a test262 test in their provenance, by its path, as a
+test that confirms or asserts their expected value, and their scripts and values are the corpus's own. *(Revised
+2026-10-15, at SJL-6.2, when the pin moved to revision 15. The sentence ended at "derived from test262.")* *(Revised
+2026-11-01, at SJL-13, when the pin moved to revision 30. The sentence read "eight vectors of the Date area name a
+test262 test in their provenance, as a test that confirms their expected value", true of the Date area alone until
+revision 29.)* *(Revised 2026-11-29, at SJL-15's pin commit, when the pin moved to revision 44. The sentence read
+"eight vectors of the Date area and 206 of the syntax area name a test262 test in their provenance", true until
+revision 41.)* The
 Temporal area, from revision 24, names clauses of the Temporal proposal's text and of the Intl era and month code
 proposal's the same way, by identifier, and quotes neither. Its expected values are the answers of the Temporal
 proposal's reference polyfill at `e8cc03fc`, which is under the ISC licence, except where the pinned text rules: the
@@ -97,5 +100,16 @@ the UCA's implicit-weight order over CLDR 48.2.0's `allkeys_CLDR.txt` (`ref:ucai
 (decision E3 of JSD-0084). No vector of the area cites test262.
 The corpus holds those answers and none of ICU's code or CLDR's files, as it holds the Intl area's. *(Added 2026-11-11,
 at SJL-9.6, when the pin moved to revision 38.)*
+The semantics area, from revision 42, names clauses of ECMA-262 ES2026 at `tc39/ecma262` `0248456c`, by identifier,
+and quotes none of them; each vector's source is written from the grammar and the evaluation semantics, not taken from
+a test (the corpus's revision log, row 42), and its expected value is the specification's, a refusal or a completion
+value, read from no engine and from no reference, which only checks it. 47 vectors, 46 refusals and one acceptance,
+also cite the test262 tests at `ccaac100` that assert their outcome, by path, and copy none of their text; one vector,
+`semantics/annex-b/ab1/0005`, departs from test262 and says so in its note, test262's
+`annexB/language/function-code/block-decl-func-skip-arguments.js` at `ccaac100` asserting an earlier edition's
+reading, and does not cite it. Its `impl-defined` vectors are those whose outcome holds with Annex B alone, each
+engine's expectation the extension's outcome. The corpus holds those outcomes and none of the specification's or
+test262's text, as it holds the other areas'. *(Added 2026-11-29, at SJL-15's pin commit, when the pin moved to
+revision 44.)*
 [`THIRD_PARTY_NOTICES.md`](../../../../THIRD_PARTY_NOTICES.md) lists it with the other material this
 repository ingests.
