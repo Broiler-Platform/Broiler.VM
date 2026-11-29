@@ -541,3 +541,51 @@ the commit that carries all five files. It is the session's decision, taken as r
 of 2026-10-18 and recorded by a dated note on decision D-tables, which the owner may overturn, and it is flagged for the
 owner. Broiler.JS's merges after Broiler-Platform/Broiler.JS#1152 and their records are not observed here; this note
 names of them only the publication's commit and tag. No other item changes.
+
+*(Noted 2026-11-29, at Broiler.JS's parts F and G at stage 8's commit, its stage 9's listing and its records of the
+publication, observed; the list and the notes above are left as written.)* The note above of 2026-11-28, later, reads
+"Of the third item, SJL-15.2's model, the note above's "The rest of the SJL-15.2 item is still to come" is left as
+written; it is read again when this repository's records observe Broiler.JS's merges after
+Broiler-Platform/Broiler.JS#1152." Three have merged since, in this order. Broiler-Platform/Broiler.JS#1153,
+`5ad84ae22a82743eb115e55aac40b6a05d15e263`, records only, retains parts F and G of Broiler.JS's bundle `sjl-15-001`'s
+rule and its bundle `sjl-13-001`'s part E at stage 8's commit, in that bundle's `library-runs-159fd811/`; its README
+reads that "No model commit has landed after `159fd811`", and gives the readings, "each taken as recommended under the
+owner's direction": "**part F read MET on the retained runs at `159fd811f74d0f43e7ed7327081267a96f8f1196`, at stage 8's
+commit, the library commit if no model commit lands before the base commit**", "**part G read MET on the retained runs
+at `159fd811f74d0f43e7ed7327081267a96f8f1196`, at stage 8's commit, the library commit if no model commit lands before
+the base commit**: its part C half as bundle `sjl-13-001`'s part C, its control K2 as that bundle's first revision
+restates it, and its part D half as that bundle's part D as first written, its hosted half the first attempt of Shared
+libraries' push run `46082299097` and its local half the linux-x64 publications, each half read MET on the same runs",
+and "**bundle `sjl-13-001`'s part E: taken at stage 8's commit as checks; no part of the rule decides by it.**" It reads
+"The readings rest on the session's readings quoted above, taken under the owner's direction, not on answers of the
+owner's, and the owner may rule otherwise." and "Whether the rule admits the early run is the owner's, and is not
+decided." Broiler-Platform/Broiler.JS#1154, `cc69a455740e57e4bdedcdf96603437cb41514b5`, records only, is stage 9's
+listing, in that bundle's `stage-9/`, of "every source change from tag `ecmascript-v0.1.0-preview.11` (`e4b6b49e`), the
+version Broiler.VM pins for `Algorithms`, `Frontend`, `Intl` and `Generation`", to stage 8's commit `159fd811`, and its
+README's note reads that "listing the changes in SJL-15's cut-over record, classifying them "by SJL-15's rule here as a
+correction by row", and whether the labelled inputs count, are Broiler.VM's, at its pin commit." The publication of the
+note above followed it. Broiler-Platform/Broiler.JS#1155, `b79b764b897ed4a86efafeba592e88befe274192`, records it:
+`Broiler.ECMAScript/Directory.Build.props`' suffix moves to `preview.13`, and Broiler.JS's plan's note reads "Next:
+Broiler.VM's tools commit and pin commit, which bundle `sjl-15-001`'s README in Broiler.VM, at `d384611f`, lists as
+"this family's tools commit and pin commit", the tools commit first, which is Broiler.VM's to record; then the pin
+commit (its decision D-pin)". That is Broiler.JS's reading of its own bundle and its own records, not a run of this
+bundle's rule, and judges nothing here.
+
+**The third item, read again.** It reads "SJL-15.2's model in Broiler.JS, each merge before Broiler.JS's SJL-14 cut-over
+a dark window of SJL-14 under its decision D52, and none during SJL-11.5's hold; and none before the Broiler.VM change
+that carries Broiler.JS's column and JSD-0088's dated note completing X2 and X6 has merged, by Broiler.JS's rule
+revision of 2026-11-17". The words read here are its first, "SJL-15.2's model in Broiler.JS"; its conditions on each
+merge are read by the notes above and are not read again here. Broiler.JS's records now show the tenth model commit,
+`159fd811`, as the last of the stages its decision D-js-stages lists, and no model commit after it; part B read MET at
+the ten model commits, "limited to them; the part's verdict waits for the last model commit before the base"; and parts
+F and G read MET at stage 8's commit, "the library commit if no model commit lands before the base commit", each "taken
+again at the actual library commit if another model commit lands or the rule does not admit the early run". They do not
+show the model fixed: they read "whether `159fd811` is the last model commit before the base is known only once the base
+commit exists, and the library commit is fixed only at SJL-15.5's merge", and their decision D-js-last-model-commit
+reads "**Until SJL-15.5's base, the session lands no change to `Broiler.ECMAScript.Frontend*` but an SJL-15.2 model
+commit**". So the item's words are not read as met and the item is not done; what is left of it by Broiler.JS's records
+is a later model commit, should one land, and parts F and G taken again at the actual library commit if one lands or the
+rule does not admit the early run; the note above of 2026-11-28's "The rest of the SJL-15.2 item is still to come" reads
+as of 2026-11-28, and is left as written. The fourth item is done, as the note above records. The fifth, this family's
+tools commit and pin commit, is what Broiler.JS's records now name next, the tools commit first; the pin commit's check
+under JSD-0083's decision D30 reads stage 9's listing, and nothing of it is classified here. No other item changes.
