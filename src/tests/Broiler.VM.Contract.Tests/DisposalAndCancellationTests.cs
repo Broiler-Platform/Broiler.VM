@@ -94,10 +94,14 @@ public sealed class DisposalAndCancellationTests
 
         var artifact = FixtureComposition.Verify(runtime, FixtureArtifactWriter.Constant(42));
 
-        var instantiation = Task.Run(() => runtime.Instantiate(artifact, CancellationToken.None));
+        // Both on threads of their own rather than the pool, for the reason OnOwnThread gives. The
+        // race is arranged by the gate, and a busy pool must not decide whether either side of it
+        // starts within the patience - disposal included, since it has to complete while the
+        // instantiation is still held.
+        var instantiation = FixtureComposition.OnOwnThread(() => runtime.Instantiate(artifact, CancellationToken.None));
         Assert.True(gate.WaitForEntry(Patience), "instantiation never entered the profile");
 
-        var disposal = Task.Run(() => runtime.Dispose());
+        var disposal = FixtureComposition.OnOwnThread(() => runtime.Dispose());
 
         // Disposal is not waiting for this one: the instance is not registered yet, so there is
         // nothing in the runtime's list to drain. It completes, and the instantiation then finds a

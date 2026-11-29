@@ -474,8 +474,10 @@ public sealed class FuelChargeExactnessTests
             using var first = FixtureComposition.Instantiate(runtime, artifact);
             using var second = FixtureComposition.Instantiate(runtime, artifact);
 
-            var a = Task.Run(() => FixtureComposition.Invoke(first));
-            var b = Task.Run(() => FixtureComposition.Invoke(second));
+            // Threads of their own rather than the pool, for the reason OnOwnThread gives: both
+            // steps must be held at once, and a busy pool can leave one queued past the patience.
+            var a = FixtureComposition.OnOwnThread(() => FixtureComposition.Invoke(first));
+            var b = FixtureComposition.OnOwnThread(() => FixtureComposition.Invoke(second));
 
             Assert.True(WaitForEntries(gate, 2), $"iteration {iteration}: both steps never entered");
 
