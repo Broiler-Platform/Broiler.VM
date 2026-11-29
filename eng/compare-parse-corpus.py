@@ -89,6 +89,15 @@
 # read "when either was a selected run, or when either lacks a compilation the manifest owes or holds
 # one it does not.")
 #
+# B4'S NOTE, ADDED AT SJL-15'S TOOLS COMMIT (bundle sjl-15-001's rule, "The commits"; JSD-0088 decision
+# D-tables). The mode writes, in a B4 row's note, a refused input's diagnostic messages, in the order
+# its diagnostics column lists their codes and places, and an accepted input's binding table, each
+# binding's name, kind and slot in slot order, each as one JSON array in ASCII. `identity` compares
+# that note byte for byte: two B4 compilations accepted on both sides with one hash and length differ
+# when their notes do, as `bindings`; two refused on both sides with one diagnostic list differ when
+# their notes do, as `messages`; each with the two notes beside it and the shape `B4`, as every B4
+# difference has. Every other comparison, and every other sub-population's, is unchanged.
+#
 # THE OUTCOMES. The rule's are accepted and refused. The mode also writes `not-compiled`, in the two
 # cases its reading 2 names (every report's header repeats the readings): B2's test262 `_FIXTURE`
 # rows, note `fixture`, and B4's json rows, note `no-json-goal`. A `crashed` row (an exception left
@@ -133,6 +142,7 @@ POPULATIONS = ("B1", "B2", "B3", "B4")
 # THE WHOLE RUNS (2026-11-01): bundle sjl-12-001's four sub-populations, and those four with B5.
 WHOLE = (POPULATIONS, POPULATIONS + ("B5",))
 REQUESTS = "B5"
+SLICE = "B4"
 COLUMNS = ("id", "population", "variant", "form", "outcome", "diagnostics", "sha256", "length", "note")
 SECOND = ("outcome-2", "diagnostics-2", "sha256-2", "length-2", "note-2")
 OUTCOMES = ("accepted", "refused", "not-compiled", "crashed")
@@ -419,19 +429,27 @@ def compare(key, base, after):
             return None
         found = ("specifiers", base.note, after.note, "specifiers")
     elif base.outcome == "accepted":
-        if (base.sha256, base.length) == (after.sha256, after.length):
+        if (base.sha256, base.length) != (after.sha256, after.length):
+            found = ("artifact", base.sha256 + " " + base.length, after.sha256 + " " + after.length, "bytes")
+        elif population == SLICE and base.note != after.note:
+            # B4: THE BINDING TABLE, its note, byte for byte (SJL-15's tools commit).
+            found = ("bindings", base.note, after.note, "-")
+        else:
             return None
-        found = ("artifact", base.sha256 + " " + base.length, after.sha256 + " " + after.length, "bytes")
     elif base.outcome == "refused":
-        if base.diagnostics == after.diagnostics:
+        if base.diagnostics != after.diagnostics:
+            found = ("diagnostics", base.diagnostics, after.diagnostics,
+                     diagnostic_shape(base.diagnostics, after.diagnostics))
+        elif population == SLICE and base.note != after.note:
+            # B4: THE DIAGNOSTICS' MESSAGES, its note, byte for byte (SJL-15's tools commit).
+            found = ("messages", base.note, after.note, "-")
+        else:
             return None
-        found = ("diagnostics", base.diagnostics, after.diagnostics,
-                 diagnostic_shape(base.diagnostics, after.diagnostics))
     else:
         if base.note == after.note:
             return None
         found = ("note", base.note, after.note, "-")
-    if population == "B4":
+    if population == SLICE:
         found = found[:3] + ("B4",)
     return found
 
@@ -504,7 +522,8 @@ def identity(args):
         f"# differences {len(differences)}, every one unclassified until the bundle lists it with a class",
         "# by sub-population " + (", ".join(f"{p} {by_population[p]}" for p in base.covered)),
         "# by what differs " + (", ".join(f"{w} {by_what[w]}" for w in
-                                           ("outcome", "artifact", "diagnostics", "note")
+                                           ("outcome", "artifact", "diagnostics", "note", "bindings",
+                                            "messages")
                                            + (("specifiers",) if REQUESTS in base.covered else ()))),
         f"# B4 differences {by_population['B4']} (no class admits one)",
         *censuses,

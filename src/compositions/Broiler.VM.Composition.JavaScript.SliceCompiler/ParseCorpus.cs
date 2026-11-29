@@ -70,6 +70,14 @@ namespace Broiler.VM.Composition.JavaScript.SliceCompiler;
 /// any sub-population beyond B1 to B4.")</i>
 /// </para>
 /// <para>
+/// <b>B4's note, added at SJL-15's tools commit</b> (bundle sjl-15-001's rule, "The commits"; JSD-0088
+/// decision D-tables). A refused B4 row's note holds its diagnostics' messages, in the order its
+/// diagnostics column lists their codes and places, and an accepted B4 row's note its binding table,
+/// each binding's name, kind and slot in slot order, as <see cref="SliceCompilation.Bindings"/>
+/// answers it; each is one JSON array in ASCII, its strings written as B5's specifiers are. The report
+/// gains nothing else: no column, no header line, and no other sub-population's row changes.
+/// </para>
+/// <para>
 /// <b>Three readings of the rule, fixed here before any run and repeated in every report's header.</b>
 /// (1) "Alone" in B1 is the input with nothing composed around it: a module is compiled with the
 /// graph the conformance root's resolution reaches from it (its <c>_FIXTURE</c> neighbours), as the
@@ -1232,8 +1240,31 @@ internal static class ParseCorpus
                 ? SliceParseOptions.Module
                 : SliceParseOptions.Script);
 
-        return Answer(row, item, writeBytes, suffix, compiled.Artifact, compiled.Diagnostics);
+        var answer = Answer(row, item, writeBytes, suffix, compiled.Artifact, compiled.Diagnostics);
+
+        // B4'S NOTE, ADDED AT SJL-15'S TOOLS COMMIT (bundle sjl-15-001's rule, "The commits", and
+        // JSD-0088's decision D-tables): a refused input's diagnostic messages, in the order of the
+        // codes and places its diagnostics column lists, and an accepted input's binding table, as
+        // SliceCompilation.Bindings answers it. The outcome, the diagnostics column and the
+        // artifact's hash and length are what they were.
+        return answer with
+        {
+            Note = compiled.Succeeded
+                ? BindingList(compiled.Bindings)
+                : SpecifierList([.. compiled.Diagnostics.Select(diagnostic => diagnostic.Message)]),
+        };
     }
+
+    /// <summary>
+    /// A B4 input's binding table as one JSON array in ASCII: per binding, in slot order, an array of
+    /// its name and its kind, each a string as <see cref="SpecifierList"/> writes one, and its slot.
+    /// </summary>
+    private static string BindingList(IReadOnlyList<(string Name, string Kind, int Slot)> bindings) =>
+        "[" + string.Join(
+            ',',
+            bindings.Select(binding =>
+                SpecifierList([binding.Name, binding.Kind])[..^1] + "," +
+                binding.Slot.ToString(CultureInfo.InvariantCulture) + "]")) + "]";
 
     /// <summary>
     /// B5: the module requests <see cref="JsCompiler.Requests"/> answers for the input's text under
