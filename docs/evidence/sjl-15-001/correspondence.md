@@ -773,6 +773,48 @@ JSD-0080 at `c1b33a71`, and a later change to either is not read by it. Nothing 
 no row's class changes, no decision is revised and no rule is revised, nothing in either repository's bundle
 `sjl-13-001` is revised from here, and this family's code reads none of the model before SJL-15.3.
 
+*(Noted 2026-11-29, at Broiler.JS's parts F and G at stage 8's commit and its stage 9's listing, observed; every cell
+above is left as written.)* The note of 2026-11-27 above, at stage 5c, quotes Broiler.JS's plan that "whether the member
+meets JSD-0080's input row is part F's question at stage 8, whose checklist (decision D-js-part-f-checklist) will map
+"the caller's lexical names" to the new member", the row being JSD-0080's request row "**Inherited evaluation
+context**", which that note quotes beside row DE3 and bundle `sjl-13-001`'s row R28; and the note of 2026-11-28 above
+records the seven E6 lines of Broiler.JS's check 3b for the owner as an observation and for SJL-15.3 to read before
+window 1's base.
+
+Parts F and G of Broiler.JS's bundle `sjl-15-001`'s rule, at stage 8's commit `159fd811`, merged as
+Broiler-Platform/Broiler.JS#1153, `5ad84ae22a82743eb115e55aac40b6a05d15e263`, records only, retained in that bundle's
+`library-runs-159fd811/`. Of part F's checklist that folder's README reads "JSD-0080's rows pass, "the caller's lexical
+names" found at stage 5c's members", the checklist reading JSD-0080 and this repository's SJL-15 milestone file at
+`c1b33a71`, pinned by SHA-256; and the bundle's README reads, of the readings it rests on, "JSD-0080's rows, the engine
+rows with a producer and bundle `sjl-13-001`'s part H's controls are printed and kept and decide nothing of part F", and
+""The caller's lexical names" is looked for at stage 5c's members, `InheritedContext.CallerScopes`, `CallerScope`,
+`SemanticModel.DirectEvalCalls`, an item of its own, and `SemanticModel.CallerScopesOf`." Its site listing gives "every
+`semantics` row of the stage table a site in the library's code but EA0006, named with its reason as a row only a run
+reaches, and EP0017 and EP0018, named with the reason `SemanticRows.cs` states", and "the stage table's EA0008 cell is
+printed with "stale for the library: a site exists"", the stage table being Broiler.JS's; and its library-level run
+finds that "every vector the adapter answers matches at the parse", the reading at the parse being the owner's answer of
+2026-11-25 that the note of 2026-11-27 above quotes. Of check 3b's E6 lines its README reads "These runs compare each
+input's digest across processes and read no outcome against bundle `sjl-13-001`'s classification, so the E6 lines that
+the note above of 2026-11-27 on check 3b's bound names as differing from it are read by no part here, and nothing in
+bundle `sjl-13-001` is revised.", "the note above" there being that README's own note of 2026-11-27, "Check 3b's bound,
+and the owner's answer of 2026-11-27", not a note of this file's. Its readings, "part F read MET on the retained runs at
+`159fd811f74d0f43e7ed7327081267a96f8f1196`, at stage 8's commit, the library commit if no model commit lands before the
+base commit" and part G the same, are Broiler.JS's readings of its own bundle, on readings of the session's "taken under
+the owner's direction, not on answers of the owner's".
+
+Stage 9's listing merged as Broiler-Platform/Broiler.JS#1154, `cc69a455740e57e4bdedcdf96603437cb41514b5`, records only.
+It reads "It lists; it classifies nothing. The classification JSD-0083's decision D30 asks for is Broiler.VM's, at its
+pin commit.", and "**What stays Broiler.VM's:** whether any of those inputs counts as a "source diff"; listing the
+changes in SJL-15's cut-over record; their classification "by SJL-15's rule here as a correction by row", at its pin
+commit; and whether the model commits' files are the "syntax half"."
+
+None of this is classified here. JSD-0080 is read by the checklist at `c1b33a71` and is not revised, and row DE3's cells
+are left as written; the seven E6 lines stay as the note of 2026-11-28 above records them, for the owner as an
+observation and for SJL-15.3 before window 1's base, Broiler.JS's records reading them by no part of these runs; and the
+listed changes are the pin commit's to classify, which this note does not do. No cell and no row's class changes, no
+decision is revised and no rule is revised, nothing in either repository's bundle `sjl-13-001` is revised from here, and
+this family's code reads none of the model before SJL-15.3.
+
 ---
 
 ## What the rows find against the plan and the records
