@@ -28,20 +28,31 @@ python3 eng/collect-js-packages.py --bundle JS-10-018 \
     --out src/Broiler.VM.Profile.JavaScript/docs/evidence/js-10-018 --rid linux-x64 --aot-pack-version 10.0.15
 ```
 
-**Where.** In a repository made for the run outside the session's worktree, whose object store is this
-repository's, read through an alternate as `git clone --shared` reads one, with its HEAD detached at `7d0443e`
-and its working tree written by `git` from that commit's index. For disk space, the retained compressed reports
-(`*.gz`) of bundles `sjl-12-001`, `sjl-13-001` and `sjl-13-002` were marked skip-worktree and not written; no
-build, test or collector step reads them, and `git status --porcelain` was empty before the run. The repository
-had no remote and no branch, so every `.nuspec`'s repository element names the commit alone, where JS-10-017's,
-packed in a clone of the pushed branch, named the URL, the branch and the commit.
+**Where: not in a clean clone.** JS-10-017 was collected in a clean checkout cloned from the branch it was
+pushed to; this bundle was not. A checkout of `7d0443e` writes about 1.2 GB, about 0.9 GB of it the retained
+compressed reports, and two attempts with `git clone` of this repository (the second with `--shared`) each also
+wrote a copy of its object store, about 0.7 GiB, leaving less than the 8 GiB free the session's runs require
+before a build; each was stopped before the collector ran, and deleted. The bundle was collected instead in a
+repository made for the run outside the session's worktree (`git init`, an `objects/info/alternates` file
+naming this repository's object store, as `git clone --shared` writes one, HEAD detached at `7d0443e`, the
+index read from that commit's tree, and the working tree written by `git checkout`), in which the 742 tracked
+files that are the retained compressed reports (`*.gz`) of bundles `sjl-12-001`, `sjl-13-001` and `sjl-13-002`
+were marked skip-worktree and not written. **Those 742 files were absent from the working tree the collector
+ran in.** No build, test or collector step reads them; but `git status` does not report a skip-worktree file,
+so neither the empty `git status --porcelain` before the run nor the `dirty:` list of `manifest.txt` shows
+them, and the tree packed from was `7d0443e`'s less those files. The repository had no remote and no branch,
+so every `.nuspec`'s repository element names the commit alone, where JS-10-017's, packed in a clone of the
+pushed branch, named the URL, the branch and the commit. **This departure from a clean clone of the move's
+commit is the session's, taken for disk space, and is put to the session or the owner**, to accept as it
+stands or to have the bundle collected again in a clean clone once the disk allows.
 
 **Why `manifest.txt` says the tree was dirty.** The collector places every admitted shared package on the
 consumer's local feed from the committed feed `eng/packages/`, which holds no package since 2026-10-30. As
 for JS-10-012 to JS-10-017, the seven admitted packages were copied there for the run, untracked: the four of
 the `0.1.0-preview.13` stream as downloaded from nuget.org for the admission, and the three Unicode packages
 from the machine's package cache, each archive checked against its `archiveHash` in the allow-list. They are
-the seven lines `manifest.txt` lists under `dirty:`. No tracked file differed from `7d0443e`.
+the seven lines `manifest.txt` lists under `dirty:`. Every tracked file the working tree held was as
+`7d0443e` holds it; the 742 skip-worktree files above were absent from it, and are not in that list.
 
 ## What it shows
 
