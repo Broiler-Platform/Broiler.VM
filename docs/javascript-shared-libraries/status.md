@@ -10656,12 +10656,13 @@ note):
   and SJL-4's measurement clauses, and review; SJL-15's: SJL-13's and SJL-14's, and so SJL-12's, SJL-3's and SJL-7's,
   SJL-14's measurement clause, and review *(SJL-15's added 2026-11-16, at SJL-15.1)*.
 
-**2026-11-29, later: this family's tools commit, bundle `sjl-15-001`'s, on its branch before it merges (SJL-15).** On the
-branch `vm-tools-2026-11-29`, not yet merged. It changes the slice compiler composition's `ParseCorpus.cs`,
-`eng/compare-parse-corpus.py`, `src/Broiler.VM.Profile.JavaScript.Compiler/SliceSourceCompiler.cs` for one member and the
-lines that fill it, `src/Broiler.VM.Profile.JavaScript/docs/api/public-api.txt` for that member's line, the assurance
-artefacts, and `docs/`; it adds no rule file and moves no pin. The entry above's branch `vm-records-2026-11-28b` merged
-as `59967f82` (Broiler-Platform/Broiler.VM#236, observed), which is this branch's first parent.
+**2026-11-29, later: this family's tools commit, bundle `sjl-15-001`'s, on its branch before it merges (SJL-15).** On
+the branch `vm-tools-2026-11-29`, not yet merged. It changes the slice compiler composition's `ParseCorpus.cs`,
+`eng/compare-parse-corpus.py`, `src/Broiler.VM.Profile.JavaScript.Compiler/SliceSourceCompiler.cs` for one member and
+the lines that fill it, `src/Broiler.VM.Profile.JavaScript/docs/api/public-api.txt` for that member's line, the
+assurance artefacts, and `docs/`; it adds no rule file and moves no pin. The entry above's branch
+`vm-records-2026-11-28b` merged as `59967f82` (Broiler-Platform/Broiler.VM#236, observed), which is this branch's first
+parent.
 
 **SJL-15: the tools commit.** Bundle `sjl-15-001`'s rule names it "the default-branch merge that adds to the slice
 compiler's `--parse-corpus` mode, for sub-population B4, each refused input's diagnostic messages beside their codes and
@@ -10684,8 +10685,8 @@ ancestor of every base commit, of which none exists. Each is read again on the m
 review lane may commit generated files back onto the branch, and the merge is named by a dated note then.
 
 **What this repository files**, each a dated note quoting what it reads:
-- bundle [`sjl-15-001`](../evidence/sjl-15-001/README.md)'s README: a note after its note of 2026-11-29, naming the tools
-  commit as this branch's merge, what the branch adds, and its conditions;
+- bundle [`sjl-15-001`](../evidence/sjl-15-001/README.md)'s README: a note after its note of 2026-11-29, naming the
+  tools commit as this branch's merge, what the branch adds, and its conditions;
 - this ledger: this entry, a dated note on the Next list's item on this family's tools commit and pin commit, and "Last
   updated".
 
