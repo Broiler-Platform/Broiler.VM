@@ -270,6 +270,15 @@ Revision 34 classifies both engines' first runs, on Broiler.JS's branch `sjl-17-
   the expected value, rendering and verdict of the revision 34 run below. Those revision 34 classified from CI's
   `windows-latest` host after that run's scratch pin are `divergence` there where they are `normative` in that run,
   through `divergence.broiler-js` fields this family's run does not read. No task moved it to revision 34.)*
+  *(Note of 2026-11-29, at SJL-15's pin commit; the bullet and the note above are left as written: that commit moves the
+  pin from revision 39 to revision 44, at Broiler.JS `cc69a455`, which carries revisions 40 and 41. Revision 40 restates
+  Broiler.JS's expectations that its SJL-17.5 cut-over moved (rows O3 and O16), and revision 41 retires every
+  `divergence.broiler-js` field of the collation area, which that cut-over answered (Broiler-Platform/Broiler.JS#1118,
+  `2f012739`), Broiler.JS's differences under rows O2, O3, O5a, O5b, O7 and O8 among them; 236 of the area's vectors
+  become `normative` again. Bundle [`sjl-15-001`](../sjl-15-001/pin-13/README.md)'s `pin-13/` retains this family's
+  runs on revisions 39 and 44: every collation vector matches at both, with the same expected value, rendering and
+  verdict, its class moving only through fields this family's run does not read. No field of this family's is in the
+  area, and none moves.)*
 
 **The runs.** Each was taken at `b43d0bb`, this repository's default branch (Broiler-Platform/Broiler.VM#180), from a
 scratch archive of the Broiler.JS commit the run names. The archive was written twice by `git archive`, byte for byte

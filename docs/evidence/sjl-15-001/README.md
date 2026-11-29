@@ -643,3 +643,96 @@ headers back onto the branch; that read, and the commit, are the dated note's th
 merges before the pin commit, by the session's decision of the programme ledger's entry of 2026-11-28, later, which the
 owner may overturn. This branch is no run of the rule, takes none, and retains no output of the checks it was built
 with. No other item changes.
+
+*(Noted 2026-11-29, later yet, at this family's pin commit, on the branch `vm-pin-2026-11-29` before it merges; the list
+and the notes above are left as written.)* The note above of 2026-11-29, later, reads "Its commit is named here by a
+dated note once it has merged" and "Each is read again on the merge itself, `git diff --name-only` between its first
+parent and it, once it exists". **The tools commit merged** as `0ef50e22280e871f62b63f87dafbbde6d6d947ab`
+(Broiler-Platform/Broiler.VM#237), whose first parent is `59967f82` and second parent
+`510a5eca950d5e86ac4e7e7421a55e9e2b739f17`, the branch `vm-tools-2026-11-29`'s head; the merge's tree is that head's,
+`6dd03c43`, so the review lane committed nothing back onto the branch after it. `git diff --name-only 0ef50e22^1
+0ef50e22` names `CODE-ASSURANCE.md`, `HUMAN_REVIEW.md`, `assurance.manifest.json`, `docs/evidence/sjl-15-001/README.md`,
+`docs/javascript-shared-libraries/status.md`, `eng/compare-parse-corpus.py`,
+`src/Broiler.VM.Profile.JavaScript.Compiler/SliceSourceCompiler.cs`,
+`src/Broiler.VM.Profile.JavaScript/docs/api/public-api.txt` and
+`src/compositions/Broiler.VM.Composition.JavaScript.SliceCompiler/ParseCorpus.cs`, and nothing else. Read on the merge:
+the first condition, "it descends from the rule commit;", holds, `8b4e7d62` (Broiler-Platform/Broiler.VM#235), the
+commit that carries all five files, being an ancestor of `0ef50e22` (`git merge-base --is-ancestor`); the second holds,
+every path being one it names, the changed lines of `SliceSourceCompiler.cs` and `public-api.txt` being the branch's,
+which the note above reads, and the one line `public-api.txt` gains the member's, `SliceCompilation.Bindings`; the
+third, "it is an ancestor of every base commit below.", is read at each base, of which none exists.
+
+**The pin commit is this branch's merge**, as the rule names it: "the default-branch merge that admits the version of
+the shared stream that carries the model, as the owner published it (JSD-0083's decision D30), and moves this family's
+vectors pin to the corpus revision that carries the `semantics` vectors (decision D61)". By its commits it admits the
+shared stream's `0.1.0-preview.13`, published to nuget.org on 2026-11-28 from Broiler.JS `cc69a455` by its Publish
+shared libraries workflow, run 46133866748, on the owner's answer of 2026-11-27, the four packages this family
+references moved together (`Directory.Packages.props`, the allow-list, rule I1's two witnesses, the feed's README and
+the notices, JSC-331); it moves the vectors pin from corpus revision 39 (Broiler.JS `e4b6b49e`) to corpus revision 44 at
+Broiler.JS `cc69a455`, whose `conformance/vectors` is revision 44's merge's tree; it files [`pin-13/`](pin-13/README.md)
+here; it collects the profile's package baseline again, bundle JS-10-018; and it carries these records. It descends from
+the rule commit `8b4e7d62` and from the tools commit `0ef50e22`, its first commit's parent being `0ef50e22`. Its file
+condition, "It changes no product source but `Directory.Packages.props`, the allow-list, the notices and the vectors
+pin", is read on the branch and again on the merge itself, by a dated note once it has merged.
+
+**JSD-0083's decision D30, at SJL-15's re-pin**, reads "**At SJL-15's re-pin the same check covers the frontend's syntax
+half**: its diff since the version step 2 adopted is empty, or each change is listed in SJL-15's cut-over record and
+classified by SJL-15's rule here as a correction by row." The read-only analysis of the session found: the source diff
+of `Algorithms`, `Intl` and `Generation` from `0.1.0-preview.11` to `0.1.0-preview.13` empty; the Frontend's, SJL-15.2's
+ten model commits' alone; no change of them with a correction row of this bundle's correspondence, which classifies
+facts and this family's answers and no library change; no SJL-15 cut-over record at this commit; no record that settles
+which of the changes are the syntax half's; and the build inputs outside the package folders, which Broiler.JS's stage 9
+labels for this repository to classify, unclassified. It stopped there, and the question went to the owner. The owner
+answered on 2026-11-29, the owner's own ruling and not one taken under the owner's direction of 2026-10-18. Asked:
+"Broiler.VM's pin commit (moving the four Broiler.ECMAScript packages from 0.1.0-preview.11 to the published
+0.1.0-preview.13) stops at JSD-0083's decision D30. D30 requires that the Frontend's syntax-half diff since preview.11
+be empty, or that each change be "listed in SJL-15's cut-over record and classified by SJL-15's rule here as a
+correction by row". All of the Frontend's 13 changed files (+5295/−135) come from SJL-15.2's ten model commits. Several
+of them touch syntax-half files, such as DeclarationsWalk.cs and DeclarationTables.cs. None has a correction row,
+because they are additions behind the off-by-default BuildSemanticModel switch, not corrections. SJL-15's cut-over
+record does not exist yet. Algorithms, Intl and Generation are unchanged. Broiler.JS's part B readings say that with the
+switch off nothing moves, but those are the session's readings taken after runs were seen. So how to read D30 here is
+yours. How should the pin commit proceed?" Chosen: "Off-switch reading (Recommended)": "Your ruling, recorded as yours.
+The pin commit itself files a listing of every Frontend change (per commit and file), to be named later by SJL-15's
+cut-over record. D30's syntax-half check then counts as satisfied for changes that move no parse answer with the model
+off, on Broiler.JS's part B and the pin commit's own before/after runs (any moved answer stops the move). The build
+inputs outside the package folders are read as no source diff. No rule or decision text changes." Not chosen:
+"Correction rows first", "Hold the pin" and "Pin the Frontend later".
+
+The table, as [`pin-13/listing.md`](pin-13/listing.md) gives it from `git`:
+
+| Package | Source diff from `e4b6b49e` to `cc69a455` | Its changes | Listed | Read |
+|---|---|---|---|---|
+| `Algorithms` | empty | none | the empty diff | the first clause's "empty" |
+| `Intl` | empty | none | the empty diff | the first clause's "empty" |
+| `Generation` | empty | none | the empty diff | the first clause's "empty" |
+| `Frontend` | 13 files, 5295 insertions, 135 deletions | SJL-15.2's ten model commits alone, `be6c4a5c` to `159fd811`, per commit and per file in the listing | in `pin-13/listing.md`, to be named later by SJL-15's cut-over record | no correction row; the syntax-half check satisfied on the owner's answer, the changes moving no parse answer with the model off |
+| build inputs outside the package folders | as stage 9 labels them | the listing's section 3 | in `pin-13/listing.md` | no source diff, on the owner's answer |
+
+So the pin commit files the listing, and **D30's check of the frontend's syntax half is read as the owner's answer reads
+it**: satisfied for the Frontend's changes, which move no parse answer with the model off, on Broiler.JS's part B at the
+ten model commits ("**part B read MET on the retained runs at the model commits taken so far** [...] **limited to them;
+the part's verdict waits for the last model commit before the base.**", its bundle `sjl-15-001`'s README at `cc69a455`)
+and on the pin commit's own before and after runs, in which nothing moved between the tools commit `0ef50e22` and this
+branch's `99213fc8` but the vectors report, which moves with the pin: the slice compiler's parse-corpus report over
+sub-populations B1 to B5, B4's binding tables and messages among it, and both census outputs, byte for byte; every
+`--checks` row; every test262 verdict of the wide manifest in both forms, some exhausted variants spending their
+allowance on the wall clock in one run and on fuel in another, as a re-run of one build also shows; the front end's
+mapping check, which passes at both; the Release build, with no warning at either; and the full test suite, which passes
+at both once the package baseline moves (bundle `sjl-15-001`'s `pin-13/README.md`). The build inputs outside the package
+folders are read as no source diff. The listing's section 3 also lists the files of `Broiler.ECMAScript/` outside the
+four package folders that stage 9 names "none of them package content" without labelling them, and reads them with the
+labelled inputs as no source diff; that this reading covers them is this note's, flagged for the owner. Nothing else is
+read as met, and no rule or decision text changes.
+
+**The list's items.** The fourth item, "the owner's publication of a stream version carrying the model (JSD-0083's
+decision D30)", is done, as the notes above of 2026-11-28, later, and 2026-11-29 record. The fifth, "this family's tools
+commit and pin commit", is done with this branch's merge: the tools commit merged as `0ef50e22`, and this branch's merge
+is the pin commit. Of the last item, "SJL-15.3's and SJL-15.4's windows, outside SJL-11.4's window, and then this
+bundle's runs at each base and after commit", window 1's base is next. By the rule ("The commits, named before they
+exist") it must descend from the rule commit `8b4e7d62`, the tools commit `0ef50e22`, this pin commit and bundle
+`sjl-13-002`'s after commit `467ad7c395234b335c816b8f49ae5b505740e32c`; its after commit must be the only first-parent
+commit that carries any part of window 1; neither may lie inside SJL-11.4's window as bundle `sjl-11-001`'s rule defines
+it; and part E's population there is "every vector of the semantics area at the corpus revision src/tests/vectors/pins
+pins at the window-1 base, which the pin commit moved to". If SJL-15.4 needs a later published version than SJL-15.3, a
+second pin commit of the same kind precedes its base. No other item changes.
