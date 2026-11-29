@@ -1,0 +1,13 @@
+9	1	Broiler.ECMAScript/Broiler.ECMAScript.Frontend/Broiler.ECMAScript.Frontend.csproj
+90	0	Broiler.ECMAScript/Broiler.ECMAScript.Frontend/CallerScope.cs
+305	27	Broiler.ECMAScript/Broiler.ECMAScript.Frontend/DeclarationTables.cs
+2434	82	Broiler.ECMAScript/Broiler.ECMAScript.Frontend/DeclarationsWalk.cs
+86	11	Broiler.ECMAScript/Broiler.ECMAScript.Frontend/InheritedContext.cs
+6	1	Broiler.ECMAScript/Broiler.ECMAScript.Frontend/ParseGoal.cs
+22	4	Broiler.ECMAScript/Broiler.ECMAScript.Frontend/ParseRequest.cs
+8	0	Broiler.ECMAScript/Broiler.ECMAScript.Frontend/ParseSwitches.cs
+148	0	Broiler.ECMAScript/Broiler.ECMAScript.Frontend/PublicAPI.txt
+5	2	Broiler.ECMAScript/Broiler.ECMAScript.Frontend/Rows.cs
+1838	0	Broiler.ECMAScript/Broiler.ECMAScript.Frontend/SemanticModel.cs
+316	0	Broiler.ECMAScript/Broiler.ECMAScript.Frontend/SemanticRows.cs
+28	7	Broiler.ECMAScript/Broiler.ECMAScript.Frontend/SyntaxParser.cs

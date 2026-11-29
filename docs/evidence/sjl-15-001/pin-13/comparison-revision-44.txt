@@ -1,0 +1,85 @@
+Comparison of this family's run on corpus revision 44, on the pin commit's pin, with its run on corpus revision 39, on the
+pin before it moved, and of the run's negative control with the run. Written by compare-revision-44.py here from the files
+below. These are the pin commit's checks, not a run of bundle sjl-15-001's rule, and decide nothing.
+
+base:     run-base-revision-39.tsv.gz here (decompressed 89920ef5952ffbb2b363247bb497e237b4639a3436a8d63df6965e52096fb9d8)
+after:    run-revision-44.tsv.gz here (decompressed 2eb4edcd2b0e29ae55a39b320fcac33d03c84355f690686d89b08b7a2836e18b)
+control:  run-negative-control-revision-44.tsv.gz here (decompressed d740b1ae4c65a345e559174f7ec8a4a6b3ce90c2ed72956944118a3d85a99d3c)
+vectors:  the extracted archives of e4b6b49e (revision 39) and cc69a455 (revision 44), read record by record
+
+######## the summary lines (# ...)
+base:
+  # engine: broiler-vm
+  # corpus: Broiler-Platform/broiler.js@e4b6b49ed290983e02525ca1a9318fd46517dc2c content sha256 3e061fc2dacd52d67fd81948eaccf5fae8a8a59c6da66af2c4007ea87ef204e6
+  # vectors: 111157
+  # match: 111096
+  # classified-divergence: 61
+  # difference: 0
+  # divergence no longer holds: 0
+after:
+  # engine: broiler-vm
+  # corpus: Broiler-Platform/broiler.js@cc69a455740e57e4bdedcdf96603437cb41514b5 content sha256 783926efcef34ed1883d39b72243f818969fdc596107547bc9d43d9a8ef507a5
+  # vectors: 111377
+  # match: 111312
+  # classified-divergence: 65
+  # difference: 0
+  # divergence no longer holds: 0
+
+######## the vectors
+rows: base 111157, after 111377; in both 111157; only after 220; only in the base 0
+rows only after, by file group, class, verdict and since (the semantics area of revisions 42 to 44):
+       1  semantics/annex-b  impl-defined  classified-divergence  since 42  (revision 42 adds the semantics area (decision D61))
+       6  semantics/annex-b  impl-defined  match  since 42  (revision 42 adds the semantics area (decision D61))
+       4  semantics/annex-b  normative  match  since 42  (revision 42 adds the semantics area (decision D61))
+       2  semantics/annex-b  normative  match  since 44  (revision 44 adds 3 DirectEval vectors, the eval-code inputs of probes V029, V030 and V046)
+       2  semantics/arguments  divergence  match  since 42  (revision 42 adds the semantics area (decision D61))
+       2  semantics/arguments  divergence  match  since 43  (revision 43 adds 31 DirectEval vectors the correspondence's probes asked for)
+      17  semantics/arguments  normative  match  since 42  (revision 42 adds the semantics area (decision D61))
+       1  semantics/expressions  divergence  match  since 42  (revision 42 adds the semantics area (decision D61))
+       1  semantics/expressions  divergence  match  since 43  (revision 43 adds 31 DirectEval vectors the correspondence's probes asked for)
+       9  semantics/expressions  normative  match  since 42  (revision 42 adds the semantics area (decision D61))
+       3  semantics/jumps  divergence  classified-divergence  since 42  (revision 42 adds the semantics area (decision D61))
+      25  semantics/jumps  normative  match  since 42  (revision 42 adds the semantics area (decision D61))
+      18  semantics/named-evaluation  normative  match  since 42  (revision 42 adds the semantics area (decision D61))
+       3  semantics/named-evaluation  normative  match  since 43  (revision 43 adds 31 DirectEval vectors the correspondence's probes asked for)
+      14  semantics/private-names  normative  match  since 42  (revision 42 adds the semantics area (decision D61))
+       2  semantics/scopes  divergence  match  since 42  (revision 42 adds the semantics area (decision D61))
+       1  semantics/scopes  divergence  match  since 44  (revision 44 adds 3 DirectEval vectors, the eval-code inputs of probes V029, V030 and V046)
+       1  semantics/scopes  impl-defined  match  since 42  (revision 42 adds the semantics area (decision D61))
+      20  semantics/scopes  normative  match  since 42  (revision 42 adds the semantics area (decision D61))
+      25  semantics/super  divergence  match  since 43  (revision 43 adds 31 DirectEval vectors the correspondence's probes asked for)
+      63  semantics/super  normative  match  since 42  (revision 42 adds the semantics area (decision D61))
+rows only after whose verdict is not a plain match, each with the field that classifies it:
+  semantics/annex-b/ab1/0005  class impl-defined  classified-divergence  since 42
+          revision 43 classifies it: row AB1, a block function named arguments, a correction of Broiler.VM across both engines that its SJL-15.3 answers (JSD-0088's decision D-ab1, class ED at window 1)
+  semantics/jumps/lb1/0001  class divergence  classified-divergence  since 42
+          revision 43 classifies it: row LB1, continue to the outer label of a loop's label set (JSD-0083's hand-off H20), a correction of Broiler.VM that its SJL-15.3 makes, class F of bundle sjl-15-001's rule
+  semantics/jumps/lb1/0002  class divergence  classified-divergence  since 42
+          revision 43 classifies it: row LB1, continue to the outer label of a loop's label set (JSD-0083's hand-off H20), a correction of Broiler.VM that its SJL-15.3 makes, class F of bundle sjl-15-001's rule
+  semantics/jumps/lb1/0003  class divergence  classified-divergence  since 42
+          revision 43 classifies it: row LB1, continue to the outer label of a loop's label set (JSD-0083's hand-off H20), a correction of Broiler.VM that its SJL-15.3 makes, class F of bundle sjl-15-001's rule
+rows only after not attributed: 0 []
+
+######## the records of the vectors in both runs, field by field (revision 39 against revision 44)
+     236  intl/collation  class
+     240  intl/collation  divergence.broiler-js
+      34  intl/collation  note
+      34  intl/collation  per-engine.broiler-js
+       1  intl/locales  per-engine.broiler-js
+  (a field this list does not name is unchanged in every vector of both revisions)
+broiler-vm fields among them: 0
+
+######## every verdict that moves, attributed
+verdicts that move among the vectors in both: 0
+
+######## the vectors in both runs whose verdict does not move, other columns
+     236  intl/collation  class divergence -> normative  (revision 41 retires its divergence.broiler-js field, Broiler.JS's alone, which its SJL-17.5 cut-over answered)
+expected or rendered column changed with the verdict unchanged: 0 []
+
+######## the negative control against the run
+rows that differ: 1
+  run:     semantics/named-evaluation/ne1/0001	normative	value: str:"f"	value: str:"f"	match
+  control: semantics/named-evaluation/ne1/0001	normative	value: str:"f0"	value: str:"f"	difference
+summary lines that differ:
+  run: # match: 111312  | control: # match: 111311
+  run: # difference: 0  | control: # difference: 1
