@@ -708,6 +708,7 @@ The table, as [`pin-13/listing.md`](pin-13/listing.md) gives it from `git`:
 | `Generation` | empty | none | the empty diff | the first clause's "empty" |
 | `Frontend` | 13 files, 5295 insertions, 135 deletions | SJL-15.2's ten model commits alone, `be6c4a5c` to `159fd811`, per commit and per file in the listing | in `pin-13/listing.md`, to be named later by SJL-15's cut-over record | no correction row; the syntax-half check satisfied on the owner's answer, the changes moving no parse answer with the model off |
 | build inputs outside the package folders | as stage 9 labels them | the listing's section 3 | in `pin-13/listing.md` | no source diff, on the owner's answer |
+| other paths outside the package folders | not labelled by stage 9, Broiler.JS's `docs/` among them | the listing's section 3 | in `pin-13/listing.md` | not read; left to the session or the owner |
 
 So the pin commit files the listing, and **D30's check of the frontend's syntax half is read as the owner's answer reads
 it**: satisfied for the Frontend's changes, which move no parse answer with the model off, on Broiler.JS's part B at the
@@ -718,12 +719,16 @@ branch's `99213fc8` but the vectors report, which moves with the pin: the slice 
 sub-populations B1 to B5, B4's binding tables and messages among it, and both census outputs, byte for byte; every
 `--checks` row; every test262 verdict of the wide manifest in both forms, some exhausted variants spending their
 allowance on the wall clock in one run and on fuel in another, as a re-run of one build also shows; the front end's
-mapping check, which passes at both; the Release build, with no warning at either; and the full test suite, which passes
-at both once the package baseline moves (bundle `sjl-15-001`'s `pin-13/README.md`). The build inputs outside the package
-folders are read as no source diff. The listing's section 3 also lists the files of `Broiler.ECMAScript/` outside the
-four package folders that stage 9 names "none of them package content" without labelling them, and reads them with the
-labelled inputs as no source diff; that this reading covers them is this note's, flagged for the owner. Nothing else is
-read as met, and no rule or decision text changes.
+mapping check, which passes at both; the Release build, with no warning at either; and the full test suite, in which at
+`99213fc8` every test passed but rule N37's, the package baseline then still bundle JS-10-017's, and at `a64b579a`, with
+bundle JS-10-018 committed, every test passed, each outcome the base's (bundle `sjl-15-001`'s `pin-13/README.md`). That
+N37's failure at `99213fc8` is the baseline's lag, and that the exhausted variants' change of allowance is no moved
+answer, are the pin commit's readings and not the owner's answer's, for the session or the owner to confirm before the
+merge. The build inputs outside the package folders are read as no source diff. The listing's section 3 also lists the
+other paths the range changes, which stage 9's listing does not label: the files of `Broiler.ECMAScript/` outside the
+four package folders that it names "none of them package content", `scripts/compliance/run_test262.py`, the engine's
+folder `Broiler.JS/` and Broiler.JS's `docs/`; it lists them and does not read them, and whether any of them counts as a
+source diff is left to the session or the owner. Nothing else is read as met, and no rule or decision text changes.
 
 **The list's items.** The fourth item, "the owner's publication of a stream version carrying the model (JSD-0083's
 decision D30)", is done, as the notes above of 2026-11-28, later, and 2026-11-29 record. The fifth, "this family's tools

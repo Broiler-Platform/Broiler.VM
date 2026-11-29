@@ -489,11 +489,14 @@ own before and after runs are beside it, in which nothing moved between the tool
 sub-populations B1 to B5, B4's binding tables and messages among it, and both census outputs, byte for byte; every
 `--checks` row; every test262 verdict of the wide manifest in both forms, some exhausted variants spending their
 allowance on the wall clock in one run and on fuel in another, as a re-run of one build also shows; the front end's
-mapping check, which passes at both; the Release build, with no warning at either; and the full test suite, which passes
-at both once the package baseline moves (bundle `sjl-15-001`'s `pin-13/README.md`). The tools commit merged as
-`0ef50e22` (Broiler-Platform/Broiler.VM#237) before it. Window 1's base, SJL-15.3's, is next, and is not taken here. If
-SJL-15.4 needs a later published version than SJL-15.3, a second pin commit of the same kind precedes its base. Nothing
-is revised.
+mapping check, which passes at both; the Release build, with no warning at either; and the full test suite, in which at
+`99213fc8` every test passed but rule N37's, the package baseline then still bundle JS-10-017's, and at `a64b579a`, with
+bundle JS-10-018 committed, every test passed, each outcome the base's (bundle `sjl-15-001`'s `pin-13/README.md`). That
+N37's failure at `99213fc8` is the baseline's lag, and that the exhausted variants' change of allowance is no moved
+answer, are the pin commit's readings and not the owner's answer's, for the session or the owner to confirm before the
+merge. The tools commit merged as `0ef50e22` (Broiler-Platform/Broiler.VM#237) before it. Window 1's base, SJL-15.3's,
+is next, and is not taken here. If SJL-15.4 needs a later published version than SJL-15.3, a second pin commit of the
+same kind precedes its base. Nothing is revised.
 
 ### SJL-15.3 — Broiler.VM's lowering consumes it
 

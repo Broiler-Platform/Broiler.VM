@@ -230,11 +230,14 @@ report, which moves with the pin: the slice compiler's parse-corpus report over 
 tables and messages among it, and both census outputs, byte for byte; every `--checks` row; every test262 verdict of the
 wide manifest in both forms, some exhausted variants spending their allowance on the wall clock in one run and on fuel
 in another, as a re-run of one build also shows; the front end's mapping check, which passes at both; the Release build,
-with no warning at either; and the full test suite, which passes at both once the package baseline moves (bundle
-`sjl-15-001`'s `pin-13/README.md`). It descends from the rule commit `8b4e7d62` (Broiler-Platform/Broiler.VM#235), the
-commit that carries all five rule files, and from the tools commit `0ef50e22` (Broiler-Platform/Broiler.VM#237); window
-1's base is not taken by it. If SJL-15.4 needs a later published version than SJL-15.3, a second pin commit of the same
-kind precedes its base, as the rule says. The decision text is not changed.
+with no warning at either; and the full test suite, in which at `99213fc8` every test passed but rule N37's, the package
+baseline then still bundle JS-10-017's, and at `a64b579a`, with bundle JS-10-018 committed, every test passed, each
+outcome the base's (bundle `sjl-15-001`'s `pin-13/README.md`). That N37's failure at `99213fc8` is the baseline's lag,
+and that the exhausted variants' change of allowance is no moved answer, are the pin commit's readings and not the
+owner's answer's, for the session or the owner to confirm before the merge. It descends from the rule commit `8b4e7d62`
+(Broiler-Platform/Broiler.VM#235), the commit that carries all five rule files, and from the tools commit `0ef50e22`
+(Broiler-Platform/Broiler.VM#237); window 1's base is not taken by it. If SJL-15.4 needs a later published version than
+SJL-15.3, a second pin commit of the same kind precedes its base, as the rule says. The decision text is not changed.
 
 **Decision D-slicetree - the slice path's tree.** **At SJL-15.4 the slice static semantics and the slice lowering read
 the shared tree**, and `SliceSyntax.cs`'s records go with `SliceParser`; the census reads its construct kinds
@@ -541,6 +544,12 @@ sentence on row AB1, its Next list and "Last updated".)*
 on decision D-tables and a line in its status list; bundle `sjl-15-001` gains its rule's revision of that day, with
 dated notes in its README under "Rule:" and after "What waits, in order"; the programme ledger records it in its entry
 of that day, later, with a note on its Next list's item on the tools commit and the pin commit, and "Last updated".)*
+*(Note of 2026-11-29, at the pin commit, on the branch `vm-pin-2026-11-29` before it merges: this record gains a note on
+decision D-pin; JSD-0083 gains a note on its decision D30; the SJL-15 milestone file gains a note after its note of
+2026-11-29; bundle `sjl-15-001`'s README gains a note after its note of 2026-11-29, later, and the bundle gains its
+folder `pin-13/`, the listing for decision D30 and the pin commit's before and after runs; bundle `sjl-17-001`'s README
+gains a note on its sentence on the vectors pin, with its manifest written again; the programme ledger records it in its
+entry of 2026-11-29, later yet, its SJL-15 row, its Next list and "Last updated".)*
 
 ## What this record does not decide
 
