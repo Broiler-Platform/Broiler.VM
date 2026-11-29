@@ -21,7 +21,7 @@ repository holds it the way it holds test262: as the archive of one named revisi
 
 ```bash
 dotnet run --project src/compositions/Broiler.VM.Composition.JavaScript.Conformance -c Release -- \
-  --vectors src/tests/vectors/pins/broiler-js-vectors-e4b6b49ed290983e02525ca1a9318fd46517dc2c.tar.gz \
+  --vectors src/tests/vectors/pins/broiler-js-vectors-cc69a455740e57e4bdedcdf96603437cb41514b5.tar.gz \
   --expect src/tests/vectors/pins/vectors.pin --report vectors-report.tsv
 ```
 
