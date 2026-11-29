@@ -589,3 +589,57 @@ rule does not admit the early run; the note above of 2026-11-28's "The rest of t
 as of 2026-11-28, and is left as written. The fourth item is done, as the note above records. The fifth, this family's
 tools commit and pin commit, is what Broiler.JS's records now name next, the tools commit first; the pin commit's check
 under JSD-0083's decision D30 reads stage 9's listing, and nothing of it is classified here. No other item changes.
+
+*(Noted 2026-11-29, later, at this family's tools commit, on the branch `vm-tools-2026-11-29` before it merges; the list
+and the notes above are left as written.)* The list's fifth item reads "this family's tools commit and pin commit", and
+the note above reads "The fifth, this family's tools commit and pin commit, is what Broiler.JS's records now name next,
+the tools commit first". **The tools commit, as the rule names it, is this branch's merge**: "the default-branch merge
+that adds to the slice compiler's `--parse-corpus` mode, for sub-population B4, each refused input's diagnostic messages
+beside their codes and places, and each accepted input's binding table (each binding's name, kind and slot, in slot
+order), and adds nothing else to any report" (the rule's "The commits, named before they exist"). Its commit is named
+here by a dated note once it has merged, as bundle `sjl-13-001`'s README names its tools commits in its table of
+commits with the git read of each condition; until then no commit of it is named, and this note names none.
+
+What the branch adds, by its commits:
+- the code: in the slice compiler composition's `ParseCorpus.cs`, a refused B4 row's note holds its diagnostics'
+  messages, in the order its diagnostics column lists their codes and places, and an accepted B4 row's note its binding
+  table, each binding's name, kind and slot in slot order, each as one JSON array in ASCII, its strings written as B5's
+  specifiers are; no column, no header line and no other sub-population's row changes. In
+  `src/Broiler.VM.Profile.JavaScript.Compiler/SliceSourceCompiler.cs`, `SliceCompilation` gains the one public read-only
+  member decision D-tables names, `Bindings`, of type `IReadOnlyList<(string Name, string Kind, int Slot)>`, the kind
+  the keyword that declared the binding, filled after the slice static semantics has validated the program from the
+  binding table it answers, by a private method that names that table; nothing else in that file changes but what the
+  generator writes there. `eng/compare-parse-corpus.py` compares the B4 note byte for byte, reporting two accepted
+  compilations whose notes differ as `bindings` and two refused ones as `messages`. The report code reads the slice path
+  only through `SliceSourceCompiler`'s public entry points and that member, and names no type JSD-0088's window-2
+  deletion list gives;
+- the generated files, written only by their generators over a scratch copy of the code commit and copied back byte
+  for byte: the member's line in `src/Broiler.VM.Profile.JavaScript/docs/api/public-api.txt` (`BROILER_API_WRITE=1`),
+  and the assurance artefacts (`BROILER_ASSURANCE_WRITE=1`): `CODE-ASSURANCE.md`, `HUMAN_REVIEW.md`,
+  `assurance.manifest.json`, and in `SliceSourceCompiler.cs` the counts of the file header's generated block and the
+  fingerprint in an annotation line;
+- these records.
+
+**Its three conditions**, as the rule names them and its revisions of 2026-11-16 and 2026-11-28 read the second:
+- "it descends from the rule commit;". The rule commit is, by the revision of 2026-11-28, "the commit that carries all
+  five files", the merge `8b4e7d621476a1bf6c6395769e5bd1a78d3023f5` (Broiler-Platform/Broiler.VM#235), and this
+  branch's first commit's parent is `59967f82f33b436586dfe1ff6d9b96cd04dc61bf` (Broiler-Platform/Broiler.VM#236), whose
+  first parent it is.
+- "`git diff --name-only` between its first parent and it names only paths under
+  `src/compositions/Broiler.VM.Composition.JavaScript.SliceCompiler/` and `docs/`, `eng/compare-parse-corpus.py`,
+  `src/Broiler.VM.Profile.JavaScript.Compiler/SliceSourceCompiler.cs`, for that member and the lines that fill it alone,
+  `src/Broiler.VM.Profile.JavaScript/docs/api/public-api.txt`, for the lines of that member alone (rule N10), and the
+  assurance artefacts of those files; never `eng/packages/`, `eng/test262-evidence.py` or any workflow (JSD-0083's
+  decision D37);", as the revision of 2026-11-28 reads it. On the branch, `git diff --name-only` from its first parent
+  names the slice compiler composition's `ParseCorpus.cs`, `eng/compare-parse-corpus.py`, `SliceSourceCompiler.cs`,
+  `public-api.txt`, the assurance artefacts at the repository's root, and this README and the programme ledger
+  under `docs/`; in `SliceSourceCompiler.cs` every changed line is the member, a line that fills it, or one the
+  generator writes, and in `public-api.txt` the one added line is the member's.
+- "it is an ancestor of every base commit below." No base exists; it is read at each base.
+
+Each is read again on the merge itself, `git diff --name-only` between its first parent and it, once it exists, since
+the review lane may commit generated `HUMAN_REVIEW.md`, `CODE-ASSURANCE.md`, `assurance.manifest.json` and source
+headers back onto the branch; that read, and the commit, are the dated note's that names the merge. The tools commit
+merges before the pin commit, by the session's decision of the programme ledger's entry of 2026-11-28, later, which the
+owner may overturn. This branch is no run of the rule, takes none, and retains no output of the checks it was built
+with. No other item changes.
