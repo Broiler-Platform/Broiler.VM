@@ -10155,8 +10155,10 @@ its folders `library-runs-159fd811/` and `stage-9/`, its `Broiler.ECMAScript/CHA
     members"; and of its check 3b's E6 lines its bundle's README reads "These runs compare each input's digest across
     processes and read no outcome against bundle `sjl-13-001`'s classification, so the E6 lines that the note above of
     2026-11-27 on check 3b's bound names as differing from it are read by no part here, and nothing in bundle
-    `sjl-13-001` is revised." Its plan's note and its status record's SJL-15 row's note record the same readings, the
-    row's note ending "Every clause is unmet, and none of it is accepted. The cell is left as written."
+    `sjl-13-001` is revised.", "the note above" there being that README's own note of 2026-11-27, "Check 3b's bound, and
+    the owner's answer of 2026-11-27", not an entry of this ledger's. Its plan's note and its status record's SJL-15
+    row's note record the same readings, the row's note ending "Every clause is unmet, and none of it is accepted. The
+    cell is left as written."
 - Broiler-Platform/Broiler.JS#1154, merged as `cc69a455740e57e4bdedcdf96603437cb41514b5` (SJL-15), its first parent
   `5ad84ae2`, and its second `ef87cf7b0110ae178b8a2d1ccce7491ee900ab08`: stage 9's listing, records only, in its bundle
   `sjl-15-001`'s `stage-9/`, "**A record, not a model commit, not a run of the rule and not a verdict.** It changes no
@@ -10222,8 +10224,9 @@ Broiler.JS.
   cut-over record and classified by SJL-15's rule here as a correction by row." Stage 9's listing gives that check its
   listing from `ecmascript-v0.1.0-preview.11`, the version this family's `Directory.Packages.props` pins, and leaves to
   this repository, at its pin commit, the listing in SJL-15's cut-over record, the classification, whether the labelled
-  inputs count as a "source diff" and whether the model commits' files are the "syntax half". None of it is classified
-  here, and this entry reads the check neither as met nor as unmeetable.
+  inputs count as a "source diff" and whether the model commits' files are the "syntax half". Its listing reads "No such
+  record exists before the pin commit (D-pin). The model commits touch syntax-half files and may not be corrections by
+  row." None of it is classified here, and this entry reads the check neither as met nor as unmeetable.
 - *Part F's checklist and this repository's records*: Broiler.JS's part F checklist reads SJL-15's milestone file, its
   list after "The facts are:", and JSD-0080 at this repository's `c1b33a71`, pinned by SHA-256. Bundle `sjl-15-001`'s
   correspondence and the milestone file quote it by dated notes; nothing here asks the pin to move, and it is
@@ -10263,8 +10266,9 @@ here.
   D-js-library-runs), read at stage 8's commit, the library commit if no model commit lands before the base commit":
   taken and read at `159fd811`, merged as `5ad84ae2` (Broiler-Platform/Broiler.JS#1153); and "then stage 9's listing":
   merged as `cc69a455` (Broiler-Platform/Broiler.JS#1154).
-- Of the next item, "the owner's publication of a stream version carrying SJL-15.2's model (JSD-0083's decision D30)":
-  done, as the entry above records, its records merged in Broiler.JS as `b79b764b` (Broiler-Platform/Broiler.JS#1155).
+- Of the item on the owner's publication, "the owner's publication of a stream version carrying SJL-15.2's model
+  (JSD-0083's decision D30)": done, as the entry above records, its records merged in Broiler.JS as `b79b764b`
+  (Broiler-Platform/Broiler.JS#1155).
 
 The SJL-15.2 item is read anew below with a dated note: its ten model commits, part B at each, parts F and G at stage
 8's commit and stage 9's listing have merged, and what remains of it, by Broiler.JS's records, is a later model commit,
@@ -10272,12 +10276,15 @@ should one land, and parts F and G taken again at the actual library commit if o
 early runs. The item on the owner's publication and this family's tools commit and pin commit is read anew with a dated
 note as the tools commit, then the pin commit, whose D30 check reads stage 9's listing. The items on SJL-15.3's and
 SJL-15.4's windows and on the owner's ruling on part B's reading at `be6c4a5c` each gain a dated note. The item on
-SJL-15.5 is left as written. This family's tools commit, then its pin commit (JSD-0088's decision D-pin), then
-SJL-15.3's window 1 and SJL-15.4's window, stay in that order.
+SJL-15.5 is moved, with a dated note, from its place after the SJL-15.2 item to below the item on SJL-15.3's and
+SJL-15.4's windows, its words left as written. This family's tools commit, then its pin commit (JSD-0088's decision
+D-pin), then SJL-15.3's window 1 and SJL-15.4's window, stay in that order, and SJL-15.5 is listed after them; no record
+of either repository's orders SJL-15.5 against them, and the move orders none of them.
 
 **Nothing is accepted, and nothing is declared met** by this repository. Review is deferred (update rule 7). SJL-15
 stays `In progress`, every clause unmet. No row moves state. Next (the Next list of the entry above carried, its first
-item done as above, two items read anew and two items gaining a dated note):
+item done as above, two items read anew, two items gaining a dated note, and the item on SJL-15.5 moved with a dated
+note):
 - this branch's review, then its merge *(read "this branch's review, then its merge", for `vm-tools-rule-2026-11-28`,
   until 2026-11-29; for `vm-records-2026-11-28a`, until 2026-11-28, later; for `vm-records-2026-11-27c`, until
   2026-11-28; for `vm-records-2026-11-27b`, until 2026-11-27, later yet; for `vm-records-2026-11-27a`, until 2026-11-27,
@@ -10427,31 +10434,6 @@ item done as above, two items read anew and two items gaining a dated note):
   SJL-14, none during SJL-11.5's hold" until Broiler.JS's records before W2 merged as `69a8a13b`)* *(2026-11-18; read
   "none before this branch merges", of that branch)* *(added 2026-11-16, at SJL-15.1; ", and none before this branch
   merges, by Broiler.JS's rule revision of 2026-11-17" added 2026-11-17, after Broiler.JS's SJL-15.1 merged)*;
-- SJL-15.5 in Broiler.JS, its compiler on the model, after SJL-15.2's model and after W2 (decision D41), which has
-  merged as `83a9bd82`; then Broiler.JS's evidence for SJL-15; in that order, as Broiler.JS's records give it, "then
-  SJL-15.2's model, then SJL-15.5, then the evidence", each observed here when it merges *(2026-11-28: Broiler.JS's
-  decision D-js-last-model-commit reads "**Until SJL-15.5's base, the session lands no change to
-  `Broiler.ECMAScript.Frontend*` but an SJL-15.2 model commit**" and "each later stage's preconditions check that no
-  other merge changed those paths", and its records read "Even now the verdict waits for the base: the library commit is
-  fixed only at SJL-15.5's merge."; the item is left as written)* *(2026-11-27, later yet: Broiler.JS's records name, of
-  its own naming and its `FreeNameScan`, where they differ from the library, among them that "in indirect-eval code its
-  answers to probes V039, V041 and V042 give no name where the specification names each" and that "Broiler.JS's
-  `FreeNameScan` is the only producer (the bundle's row FC1)", for SJL-15.3 and SJL-15.5, and read "the model's names
-  are the specification's answers that C1's row NE1 names, and SJL-15.5 applies the correction"; the item is left as
-  written)* *(2026-11-27, later: Broiler.JS's records name, of its own module checks, where they differ from the
-  library, among them that "Broiler.JS's `SyntaxValidation` module checks throw at the `export` statement's start and
-  skip names bound by destructuring (the catalogue's note on EE0170)", for SJL-15.3 and SJL-15.5, and read "EE0170's and
-  EE0171's class E rows and EE0171's class T row ([...]) are unchanged"; the item is left as written)* *(2026-11-27:
-  Broiler.JS's records name, of its own direct-eval check, where it differs from the library, among them that "it misses
-  the nested eval of probe V046 (C1's row EA0007; the bundle's `correspondence-broiler-js.md`, row DE3)", for SJL-15.3
-  and SJL-15.5, and read "EA0007's rows in the corrections, C1's ([...]) and E's and T's ([...]), are unchanged"; the
-  item is left as written)* *(2026-11-26, later yet: Broiler.JS's records name, of row AB1, where Broiler.JS's own
-  membership rule, by name, may differ from the pinned text, "each an inference not probed on Broiler.JS, for SJL-15.5",
-  and read "Row AB1 has no row in the corrections' C1"; the item is left as written)* *(2026-11-26, later: Broiler.JS's
-  records read that the model's FF4 and FF5 facts are, "As a proposal", "the specification's answers that the
-  corrections C1's rows FF4 and FF5 name (`corrections/corrections.tsv`); SJL-15.5 applies them", corrections of
-  Broiler.JS as bundle `sjl-15-001`'s correspondence reads those rows; the item is left as written)* *(added 2026-11-24,
-  later)*;
 - this family's tools commit, then its pin commit, the tools commit merging first by the session's decision of the entry
   of 2026-11-28, later, which the owner may overturn; the pin commit by JSD-0088's decision D-pin "a merge of its own
   before window 1's base", which admits the stream version the owner published with SJL-15.2's model, `0.1.0-preview.13`
@@ -10554,6 +10536,35 @@ item done as above, two items read anew and two items gaining a dated note):
   SJL-15.3 keep each code and place or list it by row, and nothing is classified for them before then)* *(2026-11-24:
   that cut-over, W2, merged in Broiler.JS as `83a9bd82`)* *(added 2026-11-16, at SJL-15.1; "part S's classes R and C
   listed ..." added 2026-11-16, after SJL-15.1 merged)*;
+- SJL-15.5 in Broiler.JS, its compiler on the model, after SJL-15.2's model and after W2 (decision D41), which has
+  merged as `83a9bd82`; then Broiler.JS's evidence for SJL-15; in that order, as Broiler.JS's records give it, "then
+  SJL-15.2's model, then SJL-15.5, then the evidence", each observed here when it merges *(2026-11-29: moved here from
+  its place after the SJL-15.2 item and before the item on the owner's publication, now the item on this family's tools
+  commit and pin commit, so that this family's tools commit, its pin commit and SJL-15.3's and SJL-15.4's windows are
+  listed before it, in their order; no record of either repository's orders SJL-15.5 against them, and the move orders
+  none of them; the SJL-15.2 item's note of 2026-11-24, later, "which is now the item after next", reads as of that day;
+  the item is left as written)* *(2026-11-28: Broiler.JS's decision D-js-last-model-commit reads "**Until SJL-15.5's
+  base, the session lands no change to `Broiler.ECMAScript.Frontend*` but an SJL-15.2 model commit**" and "each later
+  stage's preconditions check that no other merge changed those paths", and its records read "Even now the verdict waits
+  for the base: the library commit is fixed only at SJL-15.5's merge."; the item is left as written)* *(2026-11-27,
+  later yet: Broiler.JS's records name, of its own naming and its `FreeNameScan`, where they differ from the library,
+  among them that "in indirect-eval code its answers to probes V039, V041 and V042 give no name where the specification
+  names each" and that "Broiler.JS's `FreeNameScan` is the only producer (the bundle's row FC1)", for SJL-15.3 and
+  SJL-15.5, and read "the model's names are the specification's answers that C1's row NE1 names, and SJL-15.5 applies
+  the correction"; the item is left as written)* *(2026-11-27, later: Broiler.JS's records name, of its own module
+  checks, where they differ from the library, among them that "Broiler.JS's `SyntaxValidation` module checks throw at
+  the `export` statement's start and skip names bound by destructuring (the catalogue's note on EE0170)", for SJL-15.3
+  and SJL-15.5, and read "EE0170's and EE0171's class E rows and EE0171's class T row ([...]) are unchanged"; the item
+  is left as written)* *(2026-11-27: Broiler.JS's records name, of its own direct-eval check, where it differs from the
+  library, among them that "it misses the nested eval of probe V046 (C1's row EA0007; the bundle's
+  `correspondence-broiler-js.md`, row DE3)", for SJL-15.3 and SJL-15.5, and read "EA0007's rows in the corrections, C1's
+  ([...]) and E's and T's ([...]), are unchanged"; the item is left as written)* *(2026-11-26, later yet: Broiler.JS's
+  records name, of row AB1, where Broiler.JS's own membership rule, by name, may differ from the pinned text, "each an
+  inference not probed on Broiler.JS, for SJL-15.5", and read "Row AB1 has no row in the corrections' C1"; the item is
+  left as written)* *(2026-11-26, later: Broiler.JS's records read that the model's FF4 and FF5 facts are, "As a
+  proposal", "the specification's answers that the corrections C1's rows FF4 and FF5 name
+  (`corrections/corrections.tsv`); SJL-15.5 applies them", corrections of Broiler.JS as bundle `sjl-15-001`'s
+  correspondence reads those rows; the item is left as written)* *(added 2026-11-24, later)*;
 - the owner's rulings on bundle `sjl-17-001`'s readings and on the readings the entry of 2026-11-16, later yet, names,
   should the owner rule otherwise *(read "on the readings above" until 2026-11-16, at SJL-15.1)*;
 - the owner's acknowledgement of `LibraryRunTests`' revision, and the owner's rulings on Broiler.JS's bundle
