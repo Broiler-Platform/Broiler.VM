@@ -220,4 +220,33 @@ internal static class FixtureComposition
         var request = new VmInvocationRequest(new VmUtf8Text(System.Text.Encoding.UTF8.GetBytes(entryPoint)));
         return instance.Invoke(in request, CancellationToken.None, out handle);
     }
+
+    /// <summary>
+    /// Starts <paramref name="step"/> on a thread of its own rather than on the thread pool, and
+    /// returns its task.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// For a step a test means to hold at a <see cref="FixtureExecutionGate"/> while it arranges a
+    /// race. <c>Task.Run</c> only queues the step, and on a runner whose pool is busy - other test
+    /// classes in parallel, each holding pool threads on gates and blocking waits - a queued step
+    /// can wait for the pool to inject a worker for longer than the test's patience. The test then
+    /// fails on "never entered", which is a fact about the runner's load rather than about the
+    /// runtime. A thread of its own starts at once, and holding it at the gate takes nothing from the
+    /// pool the rest of the suite runs on.
+    /// </para>
+    /// <para>
+    /// Nothing else changes: the step still runs concurrently with the test thread, the gate still
+    /// holds it, and its result and any exception still come back through the task.
+    /// <see cref="TaskCreationOptions.LongRunning"/> on the default scheduler is what gives the step a
+    /// dedicated thread; <see cref="TaskCreationOptions.DenyChildAttach"/> is what <c>Task.Run</c>
+    /// adds, so the task behaves as the one it replaces.
+    /// </para>
+    /// </remarks>
+    internal static Task<T> OnOwnThread<T>(Func<T> step) =>
+        Task.Factory.StartNew(
+            step,
+            CancellationToken.None,
+            TaskCreationOptions.LongRunning | TaskCreationOptions.DenyChildAttach,
+            TaskScheduler.Default);
 }
