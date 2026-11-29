@@ -796,7 +796,8 @@ finds that "every vector the adapter answers matches at the parse", the reading 
 2026-11-25 that the note of 2026-11-27 above quotes. Of check 3b's E6 lines its README reads "These runs compare each
 input's digest across processes and read no outcome against bundle `sjl-13-001`'s classification, so the E6 lines that
 the note above of 2026-11-27 on check 3b's bound names as differing from it are read by no part here, and nothing in
-bundle `sjl-13-001` is revised." Its readings, "part F read MET on the retained runs at
+bundle `sjl-13-001` is revised.", "the note above" there being that README's own note of 2026-11-27, "Check 3b's bound,
+and the owner's answer of 2026-11-27", not a note of this file's. Its readings, "part F read MET on the retained runs at
 `159fd811f74d0f43e7ed7327081267a96f8f1196`, at stage 8's commit, the library commit if no model commit lands before the
 base commit" and part G the same, are Broiler.JS's readings of its own bundle, on readings of the session's "taken under
 the owner's direction, not on answers of the owner's".
