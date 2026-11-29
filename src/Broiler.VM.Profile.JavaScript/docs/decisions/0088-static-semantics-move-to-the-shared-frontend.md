@@ -208,6 +208,36 @@ own before window 1's base, admits the stream version the owner publishes with t
 moves this family's vectors pin to the corpus revision carrying the `semantics` vectors (decision D61), as this family
 moved to `0.1.0-preview.11` before SJL-13's step 2. *Not taken:* the version move inside the window's merge. The reason:
 the move would change what the base compiles against inside the comparison that judges the window.
+*(Note of 2026-11-29, at the pin commit, on the branch `vm-pin-2026-11-29` before it merges; the decision above is not
+edited.)* It reads "**The pin commit**, a merge of its own before window 1's base, admits the stream version the owner
+publishes with the model (JSD-0083's decision D30) and moves this family's vectors pin to the corpus revision carrying
+the `semantics` vectors (decision D61)". This branch's merge is that commit. It admits the shared stream's
+`0.1.0-preview.13`, published to nuget.org on 2026-11-28 from Broiler.JS `cc69a455` by its Publish shared libraries
+workflow, run 46133866748, on the owner's answer of 2026-11-27, "All publish-decisions can be done and run. So if a
+publish yes/no is the question, do the publish, wait for the nuget-package-availability and continue": the four packages
+of the stream this family references, `Algorithms`, `Frontend`, `Intl` and `Generation`, by the admission procedure of
+`9d0f80e` (JSC-331). It moves the vectors pin from corpus revision 39, at Broiler.JS `e4b6b49e`, to corpus revision 44,
+at `cc69a455`, whose `conformance/vectors` is the tree of revision 44's merge `8b1fa311`. JSD-0083's decision D30's
+check of the frontend's syntax half is read on the owner's answer of 2026-11-29, the owner's own ruling, quoted whole in
+JSD-0083's note on D30 of this date: "Off-switch reading (Recommended)": "Your ruling, recorded as yours. The pin commit
+itself files a listing of every Frontend change (per commit and file), to be named later by SJL-15's cut-over record.
+D30's syntax-half check then counts as satisfied for changes that move no parse answer with the model off, on
+Broiler.JS's part B and the pin commit's own before/after runs (any moved answer stops the move). The build inputs
+outside the package folders are read as no source diff. No rule or decision text changes." The pin commit files the
+listing in bundle [`sjl-15-001`](../../../../docs/evidence/sjl-15-001/pin-13/README.md)'s `pin-13/`, with its own before
+and after runs, in which nothing moved between the tools commit `0ef50e22` and this branch's `99213fc8` but the vectors
+report, which moves with the pin: the slice compiler's parse-corpus report over sub-populations B1 to B5, B4's binding
+tables and messages among it, and both census outputs, byte for byte; every `--checks` row; every test262 verdict of the
+wide manifest in both forms, some exhausted variants spending their allowance on the wall clock in one run and on fuel
+in another, as a re-run of one build also shows; the front end's mapping check, which passes at both; the Release build,
+with no warning at either; and the full test suite, in which at `99213fc8` every test passed but rule N37's, the package
+baseline then still bundle JS-10-017's, and at `a64b579a`, with bundle JS-10-018 committed, every test passed, each
+outcome the base's (bundle `sjl-15-001`'s `pin-13/README.md`). That N37's failure at `99213fc8` is the baseline's lag,
+and that the exhausted variants' change of allowance is no moved answer, are the pin commit's readings and not the
+owner's answer's, for the session or the owner to confirm before the merge. It descends from the rule commit `8b4e7d62`
+(Broiler-Platform/Broiler.VM#235), the commit that carries all five rule files, and from the tools commit `0ef50e22`
+(Broiler-Platform/Broiler.VM#237); window 1's base is not taken by it. If SJL-15.4 needs a later published version than
+SJL-15.3, a second pin commit of the same kind precedes its base, as the rule says. The decision text is not changed.
 
 **Decision D-slicetree - the slice path's tree.** **At SJL-15.4 the slice static semantics and the slice lowering read
 the shared tree**, and `SliceSyntax.cs`'s records go with `SliceParser`; the census reads its construct kinds
@@ -514,6 +544,12 @@ sentence on row AB1, its Next list and "Last updated".)*
 on decision D-tables and a line in its status list; bundle `sjl-15-001` gains its rule's revision of that day, with
 dated notes in its README under "Rule:" and after "What waits, in order"; the programme ledger records it in its entry
 of that day, later, with a note on its Next list's item on the tools commit and the pin commit, and "Last updated".)*
+*(Note of 2026-11-29, at the pin commit, on the branch `vm-pin-2026-11-29` before it merges: this record gains a note on
+decision D-pin; JSD-0083 gains a note on its decision D30; the SJL-15 milestone file gains a note after its note of
+2026-11-29; bundle `sjl-15-001`'s README gains a note after its note of 2026-11-29, later, and the bundle gains its
+folder `pin-13/`, the listing for decision D30 and the pin commit's before and after runs; bundle `sjl-17-001`'s README
+gains a note on its sentence on the vectors pin, with its manifest written again; the programme ledger records it in its
+entry of 2026-11-29, later yet, its SJL-15 row, its Next list and "Last updated".)*
 
 ## What this record does not decide
 

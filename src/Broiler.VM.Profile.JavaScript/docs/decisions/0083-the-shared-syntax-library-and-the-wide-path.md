@@ -1791,6 +1791,48 @@ waits for a published version. The publication itself is the owner's own choice,
 (c); JSD-0082's decision D29's shape. One version serves every package of the stream, so a re-pin carries every
 package's changes into the window that adopts it.
 
+*(Noted 2026-11-29, at SJL-15's re-pin, by this family's pin commit, on the branch `vm-pin-2026-11-29` before it merges;
+the decision above is not edited.)* The decision reads "**At SJL-15's re-pin the same check covers the frontend's syntax
+half**: its diff since the version step 2 adopted is empty, or each change is listed in SJL-15's cut-over record and
+classified by SJL-15's rule here as a correction by row." The version step 2 adopted is `0.1.0-preview.11` (Broiler.JS
+`e4b6b49e`), and the re-pin admits `0.1.0-preview.13`, published to nuget.org on 2026-11-28 from Broiler.JS `cc69a455`
+by its Publish shared libraries workflow, run 46133866748, on the owner's answer of 2026-11-27. Between them the source
+diff of `Algorithms`, `Intl` and `Generation` is empty, and the Frontend's is SJL-15.2's ten model commits' alone; none
+of its changes has a correction row of bundle `sjl-15-001`'s correspondence, no SJL-15 cut-over record exists, and no
+record settles which of the changes are the syntax half's. The owner answered on 2026-11-29, the owner's own ruling and
+not one taken under the owner's direction of 2026-10-18. Asked: "Broiler.VM's pin commit (moving the four
+Broiler.ECMAScript packages from 0.1.0-preview.11 to the published 0.1.0-preview.13) stops at JSD-0083's decision D30.
+D30 requires that the Frontend's syntax-half diff since preview.11 be empty, or that each change be "listed in SJL-15's
+cut-over record and classified by SJL-15's rule here as a correction by row". All of the Frontend's 13 changed files
+(+5295/−135) come from SJL-15.2's ten model commits. Several of them touch syntax-half files, such as
+DeclarationsWalk.cs and DeclarationTables.cs. None has a correction row, because they are additions behind the
+off-by-default BuildSemanticModel switch, not corrections. SJL-15's cut-over record does not exist yet. Algorithms, Intl
+and Generation are unchanged. Broiler.JS's part B readings say that with the switch off nothing moves, but those are the
+session's readings taken after runs were seen. So how to read D30 here is yours. How should the pin commit proceed?"
+Chosen: "Off-switch reading (Recommended)": "Your ruling, recorded as yours. The pin commit itself files a listing of
+every Frontend change (per commit and file), to be named later by SJL-15's cut-over record. D30's syntax-half check then
+counts as satisfied for changes that move no parse answer with the model off, on Broiler.JS's part B and the pin
+commit's own before/after runs (any moved answer stops the move). The build inputs outside the package folders are read
+as no source diff. No rule or decision text changes." Not chosen: "Correction rows first", "Hold the pin" and "Pin the
+Frontend later". So the pin commit files, in bundle
+[`sjl-15-001`](../../../../docs/evidence/sjl-15-001/pin-13/README.md)'s `pin-13/listing.md`, a listing of every Frontend
+change per model commit and per file, with the three unchanged packages' empty diffs and the build inputs outside the
+package folders as Broiler.JS's stage 9 labels them, to be named later by SJL-15's cut-over record; the build inputs
+outside the package folders are read as no source diff; and the check of the frontend's syntax half is read as satisfied
+for those changes, which move no parse answer with the model off, on Broiler.JS's part B at the ten model commits and on
+the pin commit's own before and after runs, in which nothing moved between the tools commit `0ef50e22` and this branch's
+`99213fc8` but the vectors report, which moves with the pin: the slice compiler's parse-corpus report over
+sub-populations B1 to B5, B4's binding tables and messages among it, and both census outputs, byte for byte; every
+`--checks` row; every test262 verdict of the wide manifest in both forms, some exhausted variants spending their
+allowance on the wall clock in one run and on fuel in another, as a re-run of one build also shows; the front end's
+mapping check, which passes at both; the Release build, with no warning at either; and the full test suite, in which at
+`99213fc8` every test passed but rule N37's, the package baseline then still bundle JS-10-017's, and at `a64b579a`, with
+bundle JS-10-018 committed, every test passed, each outcome the base's (bundle `sjl-15-001`'s `pin-13/README.md`). That
+N37's failure at `99213fc8` is the baseline's lag, and that the exhausted variants' change of allowance is no moved
+answer, are the pin commit's readings and not the owner's answer's, for the session or the owner to confirm before the
+merge. That is this decision's check as the owner's answer reads it at SJL-15's re-pin, and nothing else is read as met;
+the decision text above is not changed, and no rule is revised.
+
 ### Decisions that bind SJL-14, revised in answer to the findings
 
 Broiler.JS's SJL-14 section records D40 to D56 at SJL-14.1. The findings F21 to F28 and F8 and F9 bear on five of

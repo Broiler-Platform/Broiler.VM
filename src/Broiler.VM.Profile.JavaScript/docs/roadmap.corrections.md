@@ -174,10 +174,11 @@ rather than a decision record.
 | [JSC-327](#jsc-327) | the records of the four admitted stream packages' version and identity: `Directory.Packages.props`, the allow-list, rule I1's witnesses, the feed's README and the notices rows; the locales dataset's divergence line for `fr-CA`'s hour cycles | The stream's four packages move to `0.1.0-preview.11` as published on 2026-11-13, the algorithms and syntax packages' code unchanged, the Intl library carrying its changes of 2026-11-08 and 2026-11-09 and the generator two options whose defaults are this family's; Intl.Locale's hour cycles move under row L19 | the owner's publication of 2026-11-13; the admission procedure of `9d0f80e`; [JSD-0082](decisions/0082-locale-data-and-the-intl-algorithms-move-to-the-shared-libraries.md)'s note on row L19 |
 | [JSC-329](#jsc-329) | the ledger's JS-2 row, its section 3's blocker on the shared frontend, and delivery JS-2's "Next action" and "Dependencies" | JS-2's re-scoped gate is read met on the programme's SJL-13 bundles `sjl-13-001` and `sjl-13-002`, and its row closes on them, not accepted; the shared frontend exists, is admitted for the compiler and is what the wide path parses with | [JSD-0083](decisions/0083-the-shared-syntax-library-and-the-wide-path.md), decision D33 |
 | [JSC-330](#jsc-330) | the ledger's section 2, which gains a JSB-1 row; backends JSB-1's State, "Where this document stands" and section 7; delivery section 26.2's table | The ledger reads JSB-1, as JSC-319's first route asked: its gate is read met on bundle `sjl-13-001`'s two wide-lowering rows and their controls, and not accepted | [JSD-0083](decisions/0083-the-shared-syntax-library-and-the-wide-path.md), decision D34 |
+| [JSC-331](#jsc-331) | the records of the four admitted stream packages' version and identity: `Directory.Packages.props`, the allow-list, rule I1's witnesses, the feed's README and the notices rows | The stream's four packages move to `0.1.0-preview.13` as published on 2026-11-28, at SJL-15's pin commit, the algorithms, Intl and generator packages' code unchanged and the syntax package carrying SJL-15.2's semantic model, off by default | the publication of 2026-11-28 on the owner's answer of 2026-11-27; JSD-0088's decision D-pin; JSD-0083's decision D30, read on the owner's answer of 2026-11-29 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
-index holds JSC-320's row too.)* *(Added 2026-11-01, with JSC-321's row: the index holds JSC-321's row too.)* *(Added 2026-11-03, with JSC-322's row: the index holds JSC-322's row too.)* *(Added 2026-11-03, later, with JSC-323's row: the index holds JSC-323's row too.)* *(Added 2026-11-04, with JSC-324's row: the index holds JSC-324's row too.)* *(Added 2026-11-10, with JSC-326's row: the index holds JSC-326's row too. JSC-325, filed on 2026-11-04, was given no row, and has none.)* *(Added 2026-11-13, with JSC-327's row: the index holds JSC-327's row too.)* *(Added 2026-11-15, with JSC-329's and JSC-330's rows: the index holds both. JSC-328, filed on 2026-11-14, was given no row, and has none.)*
+index holds JSC-320's row too.)* *(Added 2026-11-01, with JSC-321's row: the index holds JSC-321's row too.)* *(Added 2026-11-03, with JSC-322's row: the index holds JSC-322's row too.)* *(Added 2026-11-03, later, with JSC-323's row: the index holds JSC-323's row too.)* *(Added 2026-11-04, with JSC-324's row: the index holds JSC-324's row too.)* *(Added 2026-11-10, with JSC-326's row: the index holds JSC-326's row too. JSC-325, filed on 2026-11-04, was given no row, and has none.)* *(Added 2026-11-13, with JSC-327's row: the index holds JSC-327's row too.)* *(Added 2026-11-15, with JSC-329's and JSC-330's rows: the index holds both. JSC-328, filed on 2026-11-14, was given no row, and has none.)* *(Added 2026-11-29, with JSC-331's row: the index holds JSC-331's row too.)*
 
 ### JSC-01
 
@@ -14310,3 +14311,47 @@ lowering SJL-13 leaves. JSC-319's finding against JSD-0080's decision D14 is ans
 taken by the owner on 2026-10-26 under the direction of 2026-10-18;
 [JSD-0080](decisions/0080-the-shared-frontend-contract-and-the-in-place-preparation.md)'s decision D14; the programme's
 work package SJL-13.5. 2026-11-15.
+
+### JSC-331
+
+**Where:** the records that carry the four admitted stream packages' version and identity: `Directory.Packages.props`,
+the allow-list's four entries, the two rule I1 witnesses that are otherwise entries of it, `eng/packages/README.md`'s
+rows for the packages, and `THIRD_PARTY_NOTICES.md`'s rows for them. No decision is edited.
+
+**What the plan said.** `Broiler.ECMAScript.Algorithms`, `.Frontend`, `.Intl` and `.Generation` were admitted at
+`0.1.0-preview.11`, published to nuget.org on 2026-11-13 from Broiler.JS `e4b6b49e` (tag
+`ecmascript-v0.1.0-preview.11`), the stream this family moved to before SJL-13's step 2 ([JSC-327](#jsc-327)). That
+version predates SJL-15.2's semantic model, which JSD-0088's decision D-pin has this family admit by a pin commit of its
+own, before window 1's base, from a stream version published with the model.
+
+**What replaced it.** All four are `0.1.0-preview.13`, published to nuget.org on 2026-11-28 from Broiler.JS `cc69a455`
+by its Publish shared libraries workflow, run 46133866748, on the owner's answer of 2026-11-27, and tagged
+`ecmascript-v0.1.0-preview.13`; this change is part of SJL-15's pin commit. Between `e4b6b49e` and `cc69a455` no file of
+the algorithms, Intl and generator packages' projects changes, so their code is `0.1.0-preview.11`'s. The syntax package
+carries SJL-15.2's semantic model, the ten model commits' changes, which a request builds only when it sets
+`ParseRequest.BuildSemanticModel`, off by default; JSD-0083's decision D30's check of those changes is read on the
+owner's answer of 2026-11-29, "Off-switch reading (Recommended)", and the pin commit lists them in bundle
+[`sjl-15-001`](../../../docs/evidence/sjl-15-001/README.md)'s `pin-13/`. Each package carries the same
+`THIRD_PARTY_NOTICES.md` at both commits, Broiler.JS's root notices file, so no package of the stream carries a new
+third-party component. The Frontend's and the Intl library's nuspecs depend on `Broiler.ECMAScript.Algorithms`
+`0.1.0-preview.13` and `Broiler.Unicode.Algorithms` `0.1.0-preview.6`, the versions the allow-list admits.
+
+Each package was downloaded from nuget.org twice, the copies byte-identical, and its archive hashes to the SHA-512
+nuget.org's catalog publishes for it; the allow-list's `archiveHash` holds that hash, and its `contentHash` the one a
+restore into an empty package cache recorded in `obj/project.assets.json` and beside the restored package. The version,
+the `pin` field's name and the hashes move together in each entry, each `admittedBy` gaining a first sentence that says
+so before the text it had; the use and the projects do not move. Rule I1's two witnesses that copy an entry move to the
+new version and hashes. No `.nupkg`, `.pin` or lock file is placed in the tree, and the Unicode packages stay at
+`0.1.0-preview.6`.
+
+Rule N37 holds the package baseline's candidate to declaring the version the allow-list pins or a later one, and bundle
+JS-10-017's declares `0.1.0-preview.11`, so the baseline moves in a later change of the same branch, bundle JS-10-018,
+collected at this change's tree.
+
+**Authority and date.** The publication of `0.1.0-preview.13` on 2026-11-28 by Broiler.JS's run 46133866748, on the
+owner's answer of 2026-11-27, "All publish-decisions can be done and run. So if a publish yes/no is the question, do the
+publish, wait for the nuget-package-availability and continue";
+[JSD-0088](decisions/0088-static-semantics-move-to-the-shared-frontend.md)'s decision D-pin;
+[JSD-0083](decisions/0083-the-shared-syntax-library-and-the-wide-path.md)'s decision D30, read on the owner's answer of
+2026-11-29; the admission procedure this repository's main has used since `9d0f80e`, as `eng/packages/README.md` states
+it since 2026-11-01. 2026-11-29.
