@@ -20,7 +20,8 @@ tree of revision 44's merge `8b1fa311`.
 build inputs outside the package folders as Broiler.JS's stage 9 labels them, with the raw `git` outputs beside it in
 [`raw/`](raw/). It is filed for JSD-0083's decision D30's check at SJL-15's re-pin, "to be named later by SJL-15's
 cut-over record", in the owner's words below; and the build inputs outside the package folders are read as no source
-diff, on the same answer.
+diff, on the same answer. The other paths the range changes, which stage 9's listing does not label (among them
+Broiler.JS's `docs/`, by far the largest part of the range), are listed there and not read.
 
 **The owner's answer of 2026-11-29**, the owner's own and not one taken under the owner's direction of 2026-10-18.
 Asked: "Broiler.VM's pin commit (moving the four Broiler.ECMAScript packages from 0.1.0-preview.11 to the published
@@ -80,7 +81,7 @@ checks, not runs of the rule.
 | Answer | Base, `0ef50e22` | Head, `99213fc8` | Compared |
 |---|---|---|---|
 | Release build of `Broiler.VM.slnx` | 0 warnings, 0 errors | 0 warnings, 0 errors | the same |
-| Full test suite | contract 473 of 473, architecture 393 of 393 | contract 473 of 473, architecture 392 of 393: N37 alone fails, the package baseline then still JS-10-017's | N37 passes once bundle JS-10-018 is committed, as at #205's move; the suite is taken again at this branch's head (section 4) |
+| Full test suite | contract 473 of 473, architecture 393 of 393 | contract 473 of 473, architecture 392 of 393: N37 alone fails, the package baseline then still JS-10-017's | N37 passes once bundle JS-10-018 is committed, as at #205's move: at `a64b579a`, contract 473 of 473 and architecture 393 of 393, every outcome the base's (below) |
 | `--parse-corpus`, B1 to B5, `--workers 1` | one report | one report | byte for byte the same, compressed and not; `eng/compare-parse-corpus.py identity`: 0 differences of outcome, artifact, diagnostics, note, bindings, messages or specifiers in any sub-population |
 | `--census`, parse-1's inputs and the test262 suite | two outputs | two outputs | each byte for byte the same |
 | `--checks --verbose` | 724 passed, 3 not run on this machine | 724 passed, 3 not run on this machine | every row the same, the log differing only in timings and stack addresses once they are masked |
@@ -98,6 +99,26 @@ two of the native ones variants the two whole runs agree on, and gives no verdic
 reaches first, not an answer that moved. The one other row that differs,
 `test/language/import/import-attributes/json-invalid.js` in the module form, passes at both, and its detail names the
 suite's directory, which differs by name between the two sides.
+
+**The suite at the head.** Taken again at `a64b579a`, this branch's head then, with bundle JS-10-018 committed, on
+2026-11-29 from 20:14Z: a clean `git archive` of it (tree `f075067021e553b36db08bae7081fce11f2bf261`, the same three
+bundles' `*.gz` left out), behind the same gate with at least 8 GiB free, a Release build of `Broiler.VM.slnx` with
+`--disable-build-servers` and then the full test suite on that build. The build: 0 warnings, 0 errors. The suite:
+contract 473 of 473 and architecture 393 of 393, the 17 results of rules I1, N10, N37 and I6 among them, every one
+passed; read test by test from the two runs' trx files, each of the 866 outcomes is the base's, and the one outcome
+that differed at `99213fc8`, N37's `N37_The_Package_Baseline_Is_What_The_Checkout_Packs_And_The_Bundle_Retained`, is
+the base's again. After the run `tar -d` found the tree as the archive wrote it. The output is retained outside this
+repository, as the other runs' are. The commits after `a64b579a` change records, the vectors pin's README and the
+notices only: no code, project, package, test, witness or vector.
+
+**Two readings this commit takes, for the session or the owner to confirm.** The owner's answer reads "any moved
+answer stops the move", and the stop covers any difference in the full test suite or in test262 between the base and
+head runs. (1) N37's failure at `99213fc8` is read as the package baseline's lag, the bundle the move collects being
+committed in the commit after it, as at #205's move, and not as a moved answer; at the head every outcome is the
+base's. (2) The exhausted variants' change of allowance is read as no moved answer, their verdict `Exhausted` at both
+sides, as #205 read it at the move to `0.1.0-preview.11`, and `json-invalid.js`'s detail as differing only by the
+suite directory's name. Both are this commit's readings, not the owner's answer's: if "any moved answer" is to be read
+word for word, they are put to the owner before the merge.
 
 **So no parse answer moved with the model off**, at the parse corpus, the census, `--checks`, test262 in either form,
 the mapping check or the tests, and the vectors report moved with the pin alone. That is what the owner's answer reads

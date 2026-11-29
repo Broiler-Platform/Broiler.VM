@@ -39,8 +39,8 @@ and no other ([`raw/log-first-parent-Frontend.txt`](raw/log-first-parent-Fronten
 --numstat <merge>^1 <merge>` over the folder ([`raw/numstat-Frontend-by-merge.txt`](raw/numstat-Frontend-by-merge.txt)).
 "Namespace" is the namespace the file declares at `cc69a455`. "Comment only" marks a file whose changed lines in that
 merge are all `//`, `///` or blank (checked line by line with `git diff -U0`; the analysis the owner's answer read did
-not mark `SemanticModel.cs` at stages 2 and 8, whose changed lines are all documentation comments). The stage names are Broiler.JS's (`docs/roadmap/SharedLibraries.md`, its stage
-list). `PublicAPI.txt`'s added lines per merge are in [`raw/publicapi-by-merge.txt`](raw/publicapi-by-merge.txt).
+not mark `SemanticModel.cs` at stages 2 and 8, whose changed lines are all documentation comments). The stage names
+are Broiler.JS's (`docs/roadmap/SharedLibraries.md`, its stage list). `PublicAPI.txt`'s added lines per merge are in [`raw/publicapi-by-merge.txt`](raw/publicapi-by-merge.txt).
 
 | Model commit (stage) | File | `+`/`−` | Namespace | Comment only |
 |---|---|---|---|---|
@@ -112,7 +112,10 @@ settling which changes are the half's; this listing therefore gives every change
 
 Stage 9's listing labels them: "**Labelled: whether any of these counts as a "source diff" under JSD-0083's decision D30
 is Broiler.VM's to classify, and is not decided here.**" By the owner's answer of 2026-11-29 they are read as no source
-diff. They are listed here as that listing gives them, with `git`'s counts from `e4b6b49e` to `cc69a455`.
+diff. They are listed here as that listing gives them, with `git`'s counts from `e4b6b49e` to `cc69a455`. The other
+paths the range changes, which stage 9's listing does not label, follow them; they are listed, and not read: the
+owner's answer reads the build inputs outside the package folders, and whether any of these others counts as a
+source diff under D30 is left to the session or the owner.
 
 - **The first group, build and workflow inputs** ([`raw/stat-build-inputs.txt`](raw/stat-build-inputs.txt), 7 files
   changed, 124 insertions(+), 21 deletions(-)): `.gitattributes` (two path rules); `.github/workflows/ci.yml` and
@@ -134,15 +137,22 @@ diff. They are listed here as that listing gives them, with `git`'s counts from 
 - **Changed and in neither group:** `scripts/compliance/run_test262.py`
   ([`raw/stat-run-test262.txt`](raw/stat-run-test262.txt), 7 insertions, 5 deletions), and the engine's folder
   `Broiler.JS/` ([`raw/shortstat-engine.txt`](raw/shortstat-engine.txt)), which the shared set does not include.
+  Listed, and not read.
 - **Beyond the four folders and these inputs**, `Broiler.ECMAScript/` outside the four package folders
   ([`raw/shortstat-ECMAScript-outside-packages.txt`](raw/shortstat-ECMAScript-outside-packages.txt), 27 files changed,
   11020 insertions(+), 89 deletions(-), `Broiler.ECMAScript/Directory.Build.props` of the first group among them;
   [`raw/name-only-ECMAScript-outside-packages.txt`](raw/name-only-ECMAScript-outside-packages.txt)): its test projects,
   the Native AOT probe, the runners, `docs/frontend/design.md`, `CHANGELOG.md`, `CODE-ASSURANCE.md`, `HUMAN_REVIEW.md`
-  and `hairs.manifest.json`, which stage 9's listing names "none of them package content" without labelling them. They
-  are listed here so that nothing outside the folders is left out, and are read with the labelled inputs as no source
-  diff, as inputs outside the package folders; that this reading covers them too is this listing's, flagged for the
-  owner.
+  and `hairs.manifest.json`, which stage 9's listing names "none of them package content" without labelling them.
+  Listed, and not read.
+- **Broiler.JS's records**, its `docs/` ([`raw/shortstat-docs.txt`](raw/shortstat-docs.txt), 4784 files changed,
+  6143514 insertions(+), 24 deletions(-)), by far the largest part of the range: the evidence bundles under
+  `docs/evidence/` (4779 files), three files of `docs/roadmap/`, `docs/public-api.md` and
+  `docs/architecture/dependencies.md`. None is in a package folder or among stage 9's two groups, and stage 9's listing
+  leaves `docs/` out (the tree outside it at `cc69a455` being stage 8's). Listed, and not read.
+
+Every path the range changes is in section 1 or 2 or in one of the bullets above
+([`raw/name-only-by-top-level.txt`](raw/name-only-by-top-level.txt) counts them by top-level folder).
 
 The vectors' tree, `conformance/vectors`, is one tree at the merge of corpus revision 44, `8b1fa311`, and at `cc69a455`,
 `56b1bca203fc4a6e3ecd27e46d772cfa01fc3c0b` ([`raw/vectors-tree.txt`](raw/vectors-tree.txt)).
