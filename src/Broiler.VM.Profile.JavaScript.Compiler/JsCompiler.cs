@@ -564,6 +564,10 @@ public sealed partial class JsCompiler
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=36E506
     // Broiler-Human:        PENDING
+    // (Noted 2026-11-30, after review, at SJL-15.3's window 1: since row NE1 (2fb4e4fb) only its presence is read, at the
+    // initialiser's return, which then lowers the value through CompileNamedValue and the model's NamedEvaluationName;
+    // the name it holds is no longer the one the function takes. Turning it into a flag was the alternative not taken,
+    // since its text above is left as written.)
     private string? fieldValueName;
 
     /// <summary>

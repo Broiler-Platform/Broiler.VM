@@ -286,10 +286,16 @@ internal sealed partial class JsEngine
     /// whose own spelling begins with <c>#</c>, so a slot whose name begins <c>##</c> is a class's private name and no
     /// other slot is.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=661E63
-    // Broiler-Falsified-If: a name a class around the site declares is left out, a name no class around it declares is answered, or the walk charges fuel
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=4DE5C4
+    // Broiler-Falsified-If: a name a class around the site declares is left out, a name no class around it declares is answered, a walk that cannot finish answers anything but null, or the walk charges fuel
     // Broiler-Human:        PENDING
-    private System.Collections.Generic.List<string> EvalVisiblePrivateNames(JsProgram caller, JsEvalSite site, JsEnvironment record)
+    // (Revised 2026-11-30, after review, at SJL-15.3's window 1: a walk that cannot finish, at a record, a map or a row
+    // the verified map does not give, at an evaluation's row with no view, or past its bound, answers null, so that no
+    // names are sent and the executor's own check of each private name the program uses stays the answer
+    // (EvalPrivateNameDeclared, which raises the defect on the same records); it stopped there and sent the names it had
+    // collected, which the library would have read as the whole set. The Falsified-If read "a name a class around the
+    // site declares is left out, a name no class around it declares is answered, or the walk charges fuel".)
+    private System.Collections.Generic.List<string>? EvalVisiblePrivateNames(JsProgram caller, JsEvalSite site, JsEnvironment record)
     {
         var visible = new System.Collections.Generic.List<string>();
         var map = caller.EvalMap;
@@ -300,7 +306,7 @@ internal sealed partial class JsEngine
         {
             if (current is null || map is null || (uint)row >= (uint)map.Shapes.Length)
             {
-                break;
+                return null;
             }
 
             var shape = map.Shapes[row];
@@ -320,14 +326,19 @@ internal sealed partial class JsEngine
 
             if (shape.Kind is JsFormat.EvalScopeKind.Program or JsFormat.EvalScopeKind.Module)
             {
-                break;
+                return visible;
             }
 
             if (shape.Kind == JsFormat.EvalScopeKind.Eval)
             {
-                if (current.EvalView is not { Program: { } outerProgram } outer)
+                if (current.EvalView is not { } outer)
                 {
-                    break;
+                    return null;
+                }
+
+                if (outer.Program is not { } outerProgram)
+                {
+                    return visible;
                 }
 
                 map = outerProgram.EvalMap;
@@ -340,7 +351,7 @@ internal sealed partial class JsEngine
             current = current.Parent;
         }
 
-        return visible;
+        return null;
     }
 
     /// <summary>Reads a resolved binding, or the realm's global scope when it resolved to neither kind.</summary>

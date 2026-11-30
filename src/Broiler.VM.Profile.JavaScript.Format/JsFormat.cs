@@ -1154,7 +1154,7 @@ public static class JsFormat
         return payload;
     }
 
-    /// <summary>Reads what <see cref="EvalRequest"/> wrote, or answers false.</summary>
+    /// <summary>Reads what <see cref="EvalRequest(EvalRequestFlags, string)"/> wrote, or answers false.</summary>
     /// <remarks>
     /// A flags byte naming a bit <see cref="EvalRequestFlagBits"/> does not define is not a request
     /// this build wrote, and it is answered false rather than read with the bit dropped: a provider
@@ -1428,6 +1428,10 @@ public static class JsFormat
     /// with one is either a request vocabulary a later build defines or a source every front end
     /// refuses, and a provider that compiled it as source would be answering a question it cannot
     /// have understood. The three marks this build defines are not reserved: they are read.
+    /// <i>(Revised 2026-11-30, at SJL-15.3's window 1: this build defines five marks, the module, eval and script marks
+    /// and, from that window, the eval request with visible private names (row PN1) and the function request (hand-off
+    /// H18), and none of the five is reserved. The sentence before this note, "The three marks this build defines are not
+    /// reserved: they are read.", is left as written.)</i>
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=A211B1
     // Broiler-Human:        PENDING

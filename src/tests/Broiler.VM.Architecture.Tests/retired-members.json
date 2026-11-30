@@ -176,6 +176,11 @@
     "covered by its row; JsFrontend.Parsed's positional parameter SawTopLevelAwait, deleted from a record that stays; and",
     "JsAdmissionWalk's private constructor's depth parameter and its field functionDepth, which served that answer alone.",
     "What moved is not here: JsBinder.DeclaratorNames and JsBinder.Where, which JsTreeFacts declares now with their text."
+ ,
+    "",
+    "(Added 2026-11-30, after review, at SJL-15.3's window 1.) JsTreeFacts.ParenthesisedTarget, the lowering's own rule",
+    "that a parenthesised name target infers no function name, is registered by member: its callers went with row NE1,",
+    "the model's NamedEvaluationName answering instead, and the helper was left with none until review found it."
   ],
   "retired": [
     {
@@ -3387,6 +3392,11 @@
       "member": "Broiler.VM.Profile.JavaScript.Compiler.JsAdmissionWalk.SawTopLevelAwait",
       "milestone": "SJL-15.3",
       "replacedBy": "Broiler.ECMAScript.Semantics.ModuleRecord.HasTopLevelAwait, read by the module compile (row MR2, hand-off H19)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.JsTreeFacts.ParenthesisedTarget",
+      "milestone": "SJL-15.3",
+      "replacedBy": "Broiler.ECMAScript.Semantics.SemanticModel.NamedEvaluationName, read by the lowering through JsModelView (row NE1)"
     }
   ]
 }

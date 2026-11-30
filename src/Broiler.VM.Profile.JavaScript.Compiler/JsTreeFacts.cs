@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   54
-// Annotated:        54/54
+// Relevant units:   53
+// Annotated:        53/53
 // Exempt:           3
-// Human-reviewed:   0/54
+// Human-reviewed:   0/53
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         15/14
+// Criteria:         14/13
 // Resource impact:  2/10 max
-// Unverified:       54
+// Unverified:       53
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -712,16 +712,10 @@ internal static class JsTreeFacts
     internal static Expression AssignedTarget(AssignmentExpression assignment) =>
         Unwrap(assignment.Target is TargetPattern leaf ? leaf.Target : (Expression)assignment.Target);
 
-    /// <summary>
-    /// Whether an assignment's target is a name written in parentheses, which assigns the name and infers
-    /// no function name from it.
-    /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=97FB53
-    // Broiler-Falsified-If: a parenthesised name target infers a function's name, or an unparenthesised one does not
-    // Broiler-Human:        PENDING
-    internal static bool ParenthesisedTarget(AssignmentExpression assignment) =>
-        (assignment.Target is TargetPattern leaf ? leaf.Target : assignment.Target) is ParenthesizedExpression &&
-        AssignedTarget(assignment) is Identifier;
+    // (Noted 2026-11-30, after review, at SJL-15.3's window 1: ParenthesisedTarget, whether an assignment's target is a
+    // name written in parentheses and so infers no function name, is deleted. Its callers, the lowering's own
+    // named-evaluation rule in CompileAssignment and CompileLogicalAssignment, went with row NE1 (2fb4e4fb), the model's
+    // NamedEvaluationName answering instead, and it is registered by member in rule I5's register.)
 
     /// <summary>A property key's computed expression, or <see langword="null"/> for a literal key.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=F7A7BC
