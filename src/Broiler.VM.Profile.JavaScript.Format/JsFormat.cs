@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   58
-// Annotated:        58/58
-// Exempt:           60
-// Human-reviewed:   0/58
+// Relevant units:   63
+// Annotated:        63/63
+// Exempt:           64
+// Human-reviewed:   0/63
 // IP risk:          None
 // Security risk:    High
-// Criteria:         4/4
+// Criteria:         8/8
 // Resource impact:  1/10 max
-// Unverified:       58
+// Unverified:       63
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -1301,6 +1301,124 @@ public static class JsFormat
     }
 
     /// <summary>
+    /// The first byte of a guest-initiated load that asks for the function the <c>Function</c> constructor, or one of
+    /// its generator and async siblings, makes from a parameter text and a body text (SJL-15.3, window 1; hand-off H18,
+    /// correspondence row of the dynamic function's goals; ECMA-262 CreateDynamicFunction).
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// <b>The constructor's two texts travel apart</b>: the kind byte (<see cref="FunctionRequestKind"/>), the parameter
+    /// text's length as four bytes, little-endian, the parameter text, then the body text, each in UTF-8 as the
+    /// platform's encoder writes it, which is what the assembled source was sent in before this mark existed. A
+    /// provider checks the parameters under the goal FormalParameters and the body under FunctionBody, with the kind's
+    /// yield and await parameters, as CreateDynamicFunction does, before it compiles the source
+    /// <see cref="FunctionSource"/> assembles from them; until this mark, the provider was sent the assembled source alone
+    /// and could check it only as a whole, which admitted a parameter text that closes the list or opens a comment the
+    /// body closes.
+    /// </para>
+    /// <para>
+    /// <b>U+0004 begins no program</b>, as the other marks' bytes begin none; the executor charges the work as it charged
+    /// the assembled source, one and that source's UTF-8 bytes.
+    /// </para>
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=707A26
+    // Broiler-Falsified-If: a payload this mark begins is read as anything but a dynamic function's kind, parameters and body, or a guest String that begins with this byte is sent as a program
+    // Broiler-Human:        PENDING
+    public const byte FunctionRequestMark = 0x04;
+
+    /// <summary>The kind of function a <see cref="FunctionRequestMark"/> request asks for: CreateDynamicFunction's kind.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=653015
+    // Broiler-Human:        PENDING
+    public enum FunctionRequestKind : byte
+    {
+        /// <summary>The <c>Function</c> constructor's: <c>function</c>.</summary>
+        Normal = 0,
+
+        /// <summary><c>%GeneratorFunction%</c>'s: <c>function*</c>.</summary>
+        Generator = 1,
+
+        /// <summary><c>%AsyncFunction%</c>'s: <c>async function</c>.</summary>
+        Async = 2,
+
+        /// <summary><c>%AsyncGeneratorFunction%</c>'s: <c>async function*</c>.</summary>
+        AsyncGenerator = 3,
+    }
+
+    /// <summary>
+    /// The source CreateDynamicFunction assembles from a parameter text and a body text, parenthesised so that its
+    /// evaluation answers the function: <c>(function anonymous(</c>, the parameters, a line feed and <c>) {</c>, a line
+    /// feed, the body, a line feed and <c>})</c>, with the kind's keyword.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=61A1B3
+    // Broiler-Falsified-If: the source differs from the one the Function constructor assembled before this method existed for the same kind, parameters and body
+    // Broiler-Human:        PENDING
+    public static string FunctionSource(FunctionRequestKind kind, string parameters, string body) =>
+        new System.Text.StringBuilder()
+            .Append('(')
+            .Append(kind switch
+            {
+                FunctionRequestKind.Generator => "function*",
+                FunctionRequestKind.Async => "async function",
+                FunctionRequestKind.AsyncGenerator => "async function*",
+                _ => "function",
+            })
+            .Append(" anonymous(")
+            .Append(parameters)
+            .Append("\n) {\n")
+            .Append(body)
+            .Append("\n})")
+            .ToString();
+
+    /// <summary>The request payload that asks a provider for the dynamic function of <paramref name="kind"/> made from these texts.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=FFCA41
+    // Broiler-Falsified-If: the payload does not read back, through TryReadFunctionRequest, as the kind and texts it was given
+    // Broiler-Human:        PENDING
+    public static byte[] FunctionRequest(FunctionRequestKind kind, string parameters, string body)
+    {
+        var head = System.Text.Encoding.UTF8.GetBytes(parameters);
+        var tail = System.Text.Encoding.UTF8.GetBytes(body);
+        var payload = new byte[6 + head.Length + tail.Length];
+        payload[0] = FunctionRequestMark;
+        payload[1] = (byte)kind;
+        payload[2] = (byte)head.Length;
+        payload[3] = (byte)(head.Length >> 8);
+        payload[4] = (byte)(head.Length >> 16);
+        payload[5] = (byte)(head.Length >> 24);
+        System.Array.Copy(head, 0, payload, 6, head.Length);
+        System.Array.Copy(tail, 0, payload, 6 + head.Length, tail.Length);
+        return payload;
+    }
+
+    /// <summary>Reads what <see cref="FunctionRequest"/> wrote, or answers false: an undefined kind or a length past the end is no request this build wrote.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=397211
+    // Broiler-Falsified-If: a malformed payload is answered true, or a well-formed one with another kind or other texts than were written
+    // Broiler-Human:        PENDING
+    public static bool TryReadFunctionRequest(
+        System.ReadOnlySpan<byte> payload, out FunctionRequestKind kind, out string parameters, out string body)
+    {
+        kind = FunctionRequestKind.Normal;
+        parameters = string.Empty;
+        body = string.Empty;
+
+        if (payload.Length < 6 || payload[0] != FunctionRequestMark || payload[1] > (byte)FunctionRequestKind.AsyncGenerator)
+        {
+            return false;
+        }
+
+        var length = (long)(payload[2] | (payload[3] << 8) | (payload[4] << 16)) | ((long)payload[5] << 24);
+
+        if (length > payload.Length - 6)
+        {
+            return false;
+        }
+
+        kind = (FunctionRequestKind)payload[1];
+        parameters = System.Text.Encoding.UTF8.GetString(payload.Slice(6, (int)length));
+        body = System.Text.Encoding.UTF8.GetString(payload[(6 + (int)length)..]);
+        return true;
+    }
+
+    /// <summary>
     /// Whether a payload begins with a control byte this format reserves for a request mark and
     /// does not define, which a source provider refuses as a malformed encoding.
     /// </summary>
@@ -1311,13 +1429,14 @@ public static class JsFormat
     /// refuses, and a provider that compiled it as source would be answering a question it cannot
     /// have understood. The three marks this build defines are not reserved: they are read.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=F58C6F
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=A211B1
     // Broiler-Human:        PENDING
     public static bool StartsWithReservedMark(System.ReadOnlySpan<byte> payload) =>
         payload.Length != 0 &&
         payload[0] != ModuleRequestMark &&
         payload[0] != EvalRequestMark &&
         payload[0] != ScriptRequestMark &&
+        payload[0] != FunctionRequestMark &&
         payload[0] != EvalWithPrivateNamesRequestMark &&
         (payload[0] <= 0x08 || payload[0] is >= 0x0E and <= 0x1F);
 

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   8
-// Annotated:        8/8
+// Relevant units:   10
+// Annotated:        10/10
 // Exempt:           0
-// Human-reviewed:   0/8
+// Human-reviewed:   0/10
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         7/7
+// Criteria:         9/9
 // Resource impact:  7/10 max
-// Unverified:       8
+// Unverified:       10
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -60,7 +60,7 @@ internal sealed partial class JsEngine
     /// defect to be discovered later.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=E1E172
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=978175
     // Broiler-Falsified-If: guest source becomes executable bytes without passing through the mediator
     // Broiler-Human:        PENDING
     internal JsValue Evaluate(JsValue[] arguments, bool direct, JsFormat.FunctionFlags callerFlags)
@@ -112,6 +112,37 @@ internal sealed partial class JsEngine
             return ThrowSyntaxError("the evaluated source is not a program this profile admits");
         }
 
+        return RunProgramRequest(bytes);
+    }
+
+    /// <summary>
+    /// The <c>Function</c> constructor's evaluation, and its generator and async siblings' (SJL-15.3, window 1; hand-off
+    /// H18): the parameter text and the body text sent apart by the function request mark, charged as the source they
+    /// assemble into was charged, one and its UTF-8 bytes, and the answer run as an indirect evaluation's.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=BFD310
+    // Broiler-Falsified-If: guest source becomes executable bytes without passing through the mediator, or the charge differs from one and the assembled source's UTF-8 bytes
+    // Broiler-Human:        PENDING
+    internal JsValue EvaluateFunction(JsFormat.FunctionRequestKind kind, string parameters, string body)
+    {
+        if (Loader is null)
+        {
+            throw Error(
+                "EvalError",
+                "this composition registered no artifact provider, so no source can become code");
+        }
+
+        Charge(1 + (ulong)Encoding.UTF8.GetByteCount(JsFormat.FunctionSource(kind, parameters, body)));
+
+        return RunProgramRequest(JsFormat.FunctionRequest(kind, parameters, body));
+    }
+
+    /// <summary>Sends one program request, already charged, and runs the program it answers as an indirect evaluation's.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=3E6BF6
+    // Broiler-Falsified-If: an answer runs that is not a program of this profile, checked by the core, with a main entry, or a provider's refusal is answered other than as a SyntaxError
+    // Broiler-Human:        PENDING
+    private JsValue RunProgramRequest(byte[] bytes)
+    {
         // The request carries the profile's identity, a nesting depth of one, and the source. The
         // core fills in and enforces everything else - the operation the work is charged to, the
         // remaining allowance, the real depth - which is why a profile may state a nesting depth

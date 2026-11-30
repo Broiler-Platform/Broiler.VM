@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   5
-// Annotated:        5/5
+// Relevant units:   6
+// Annotated:        6/6
 // Exempt:           6
-// Human-reviewed:   0/5
+// Human-reviewed:   0/6
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         4/4
+// Criteria:         5/5
 // Resource impact:  2/10 max
-// Unverified:       5
+// Unverified:       6
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -218,6 +218,52 @@ internal static class JsFrontend
             Model = semantic is null ? result.Model : null,
             SemanticRefusals = semantic is null ? [] : semantic,
         };
+    }
+
+    /// <summary>
+    /// The library's first refusal of a dynamic function's parameter text under the goal FormalParameters, or else of its
+    /// body text under FunctionBody, each with the kind's function kind (SJL-15.3, window 1; hand-off H18;
+    /// CreateDynamicFunction's two parses), mapped onto this family's registry; empty when both parse.
+    /// </summary>
+    /// <remarks>
+    /// <b>The places are the texts' own</b>, line and column within the parameter text or the body text, since that is
+    /// the text the library read; the assembled source's places are the compile's, which follows when both parse.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=A1A8A6
+    // Broiler-Falsified-If: a parameter text or body text the library refuses under its goal and kind is answered with no refusal, or one it admits with one
+    // Broiler-Human:        PENDING
+    internal static System.Collections.Generic.IReadOnlyList<SliceSourceDiagnostic> CheckDynamicFunction(
+        Format.JsFormat.FunctionRequestKind kind, string parameters, string body)
+    {
+        var functionKind = kind switch
+        {
+            Format.JsFormat.FunctionRequestKind.Generator => DynamicFunctionKind.Generator,
+            Format.JsFormat.FunctionRequestKind.Async => DynamicFunctionKind.Async,
+            Format.JsFormat.FunctionRequestKind.AsyncGenerator => DynamicFunctionKind.AsyncGenerator,
+            _ => DynamicFunctionKind.Normal,
+        };
+
+        foreach (var (goal, text) in new[] { (ParseGoal.FormalParameters, parameters), (ParseGoal.FunctionBody, body) })
+        {
+            var result = SyntaxParser.Parse(new ParseRequest(new SourceText(text), goal, JsCompilerUnicode.Tables, JsRegularExpressionValidator.Instance)
+            {
+                Switches = ParseSwitches.For(goal),
+                Limits = new ParseLimits
+                {
+                    NestingDepth = new Broiler.ECMAScript.DepthLimit(SliceParseOptions.DefaultMaximumNestingDepth),
+                    DiagnosticCap = SliceSourceDiagnostic.MaximumPerStage,
+                    Reporting = ErrorReporting.FirstError,
+                },
+                FunctionKind = functionKind,
+            });
+
+            if (result.Diagnostics.Count != 0)
+            {
+                return [JsFrontendDiagnostics.Map(result.Diagnostics[0], text)];
+            }
+        }
+
+        return [];
     }
 
     /// <summary>Whether every diagnostic of a refused parse is one of the model's own, a <c>semantics</c> row.</summary>

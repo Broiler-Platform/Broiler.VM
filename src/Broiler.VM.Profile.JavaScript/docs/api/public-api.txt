@@ -1849,6 +1849,14 @@
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionFlags.Strict : const Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionFlags = 1
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionFlags.UsesArguments : const Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionFlags = 4
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionFlags.value__ : System.UInt32
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionRequest(Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionRequestKind kind, System.String parameters, System.String body) : static System.Byte[]
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionRequestKind.Async : const Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionRequestKind = 2
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionRequestKind.AsyncGenerator : const Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionRequestKind = 3
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionRequestKind.Generator : const Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionRequestKind = 1
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionRequestKind.Normal : const Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionRequestKind = 0
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionRequestKind.value__ : System.Byte
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionRequestMark : const System.Byte = 4
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionSource(Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionRequestKind kind, System.String parameters, System.String body) : static System.String
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.HandlerKind.Catch : const Broiler.VM.Profile.JavaScript.Format.JsFormat.HandlerKind = 0
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.HandlerKind.Finally : const Broiler.VM.Profile.JavaScript.Format.JsFormat.HandlerKind = 1
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.HandlerKind.value__ : System.Byte
@@ -1886,6 +1894,7 @@
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.StartsWithReservedMark(System.ReadOnlySpan<System.Byte> payload) : static System.Boolean
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.TryReadEvalRequest(System.ReadOnlySpan<System.Byte> payload, out Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRequestFlags flags, out System.String source) : static System.Boolean
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.TryReadEvalRequest(System.ReadOnlySpan<System.Byte> payload, out Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRequestFlags flags, out System.String source, out System.Collections.Generic.IReadOnlyList<System.String> visiblePrivateNames) : static System.Boolean
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.TryReadFunctionRequest(System.ReadOnlySpan<System.Byte> payload, out Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionRequestKind kind, out System.String parameters, out System.String body) : static System.Boolean
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.TryReadModuleRequest(System.ReadOnlySpan<System.Byte> payload, out System.String referrer, out System.String specifier) : static System.Boolean
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.TryReadScriptRequest(System.ReadOnlySpan<System.Byte> payload, out Broiler.VM.Profile.JavaScript.Format.JsFormat.ScriptRequestFlags flags, out System.String sourceName, out System.String source) : static System.Boolean
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.TypedSpecifier(System.String specifier, System.String type) : static System.String
@@ -2745,6 +2754,7 @@ type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.J
 type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRequestFlags : enum
 type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalScopeKind : enum
 type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionFlags : enum
+type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionRequestKind : enum
 type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.HandlerKind : enum
 type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.ImportKind : enum
 type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.ScriptRequestFlags : enum

@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   27
 // Annotated:        27/27
-// Exempt:           50
+// Exempt:           51
 // Human-reviewed:   0/27
 // IP risk:          Low
 // Security risk:    High
@@ -54,6 +54,14 @@ public sealed record JsScriptUnit(
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=363B07
     // Broiler-Human:        PENDING
     internal System.Collections.Generic.IReadOnlyList<string>? VisiblePrivateNames { get; init; }
+
+    /// <summary>
+    /// The kind, parameter text and body text of the dynamic function this unit's source was assembled from, as the
+    /// function request carried them (SJL-15.3, window 1; hand-off H18); <see langword="null"/> for every other unit.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=5A7B45
+    // Broiler-Human:        PENDING
+    internal (JsFormat.FunctionRequestKind Kind, string Parameters, string Body)? DynamicFunction { get; init; }
 
     /// <summary>
     /// <b>The name a diagnostic about this text is attributed to, and nothing else.</b>
@@ -676,7 +684,7 @@ public sealed partial class JsCompiler
     /// a question this component does not answer.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=C2C4E3
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=E8A098
     // Broiler-Falsified-If: a payload that begins with a reserved mark, or with the eval or script mark and no well-formed request, is answered as source to compile
     // Broiler-Human:        PENDING
     public static bool TryReadProgramRequest(System.ReadOnlySpan<byte> payload, out JsScriptUnit script)
@@ -694,6 +702,19 @@ public sealed partial class JsCompiler
             script = new JsScriptUnit("eval", classEvaluated, SliceParseOptions.Eval(classFlags))
             {
                 VisiblePrivateNames = visible,
+            };
+
+            return true;
+        }
+
+        // A DYNAMIC FUNCTION (SJL-15.3, window 1; hand-off H18): its parameters and body are checked each under its own
+        // goal when the unit is compiled, and the source compiled is the one the format assembles from them, the text the
+        // constructor sent before the mark existed.
+        if (JsFormat.TryReadFunctionRequest(payload, out var kind, out var parameters, out var body))
+        {
+            script = new JsScriptUnit("main", JsFormat.FunctionSource(kind, parameters, body), SliceParseOptions.Script)
+            {
+                DynamicFunction = (kind, parameters, body),
             };
 
             return true;
@@ -720,6 +741,7 @@ public sealed partial class JsCompiler
         if (payload.Length != 0 &&
             (payload[0] == JsFormat.EvalRequestMark || payload[0] == JsFormat.ScriptRequestMark ||
                 payload[0] == JsFormat.EvalWithPrivateNamesRequestMark ||
+                payload[0] == JsFormat.FunctionRequestMark ||
                 JsFormat.StartsWithReservedMark(payload)))
         {
             return false;
@@ -878,7 +900,7 @@ public sealed partial class JsCompiler
         });
 
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=5AB1AC
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=F14CE9
     // Broiler-Human:        PENDING
     private JsCompilation Run(
         System.Collections.Generic.IReadOnlyList<JsScriptUnit> scripts,
@@ -901,6 +923,18 @@ public sealed partial class JsCompiler
             // ITS CALLER'S STRICTNESS AND FUNCTION CONTEXT, which is all the parser can be told: `with` in
             // strict code and `new.target` outside a function are syntax errors of the parse, and the
             // request flags are what say where the source is being evaluated (JSD-0026 section 5).")
+            // A DYNAMIC FUNCTION'S TWO TEXTS ARE CHECKED FIRST, EACH UNDER ITS OWN GOAL (CreateDynamicFunction; hand-off
+            // H18): the parameters as FormalParameters and the body as FunctionBody, with the kind's yield and await, so
+            // that a parameter text that closes the list or a comment the body closes is refused as the language refuses
+            // it. The source they assemble into is then compiled as every script is, which is CreateDynamicFunction's own
+            // last parse.
+            if (script.DynamicFunction is { } assembled &&
+                JsFrontend.CheckDynamicFunction(assembled.Kind, assembled.Parameters, assembled.Body) is { Count: > 0 } refused)
+            {
+                diagnostics.AddRange(refused);
+                return Refused(first, script.SourceName);
+            }
+
             var evaluated = script.Options.IsEval;
             var forceStrict = script.ForceStrict ||
                 (evaluated && (script.Options.EvalFlags & JsFormat.EvalRequestFlags.Strict) != 0);
