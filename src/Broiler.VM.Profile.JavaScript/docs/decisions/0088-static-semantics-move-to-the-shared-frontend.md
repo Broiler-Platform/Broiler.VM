@@ -565,6 +565,17 @@ left as written.)* The note above names the README's readings "PR-1 to PR-32"; t
 (no row for the place of an `export * as` diagnostic) and PR-27a (part G's reading of the revision's change 4), each
 with its alternative, and a dated note on the bundle's State paragraph, whose clause on the tools commit and the pin
 commit no longer holds.
+*(Note of 2026-11-30, latest, on the same branch as its third commit, before any code of the window and before any run
+of any part of bundle `sjl-15-001`'s rule for window 1; the notes above are left as written.)* Bundle `sjl-15-001` gains
+its rule's second revision of that day,
+[`decision-rule-area-revised-2026-11-30b.md`](../../../../docs/evidence/sjl-15-001/decision-rule-area-revised-2026-11-30b.md),
+which adds to the first and carries the owner's own answers 26 to 29 of 2026-11-30, quoted verbatim there: class F's
+rows EE0075 (the overridden function of sloppy eval code), EE0054's place and EE0170's place for an `export * as` name,
+and row EA0005's list shrinking to the library's one diagnostic. It keeps the rule commit at `8b4e7d62`, says that it
+was written after the branch's first commit and after a development comparison of a draft of the branch's first code
+commit was seen, and is no decision entry of this record, since each change is the owner's; the bundle's README gains a
+dated note naming it, narrowing readings PR-12 and PR-12a by dated notes beside them, and extending the predeclared
+list.
 
 ## What this record does not decide
 

@@ -836,6 +836,13 @@ may overturn any by a dated file before the run it governs). They are filed here
 | PR-32 | The hold's budget | Read before the pre-merge check | - |
 | PR-NE1 | The lowering's names where the language names a value (row NE1) | Under answer 22 the lowering reads the model's NamedEvaluation names; a name that moves is class F's row NE1 | Keeping this family's naming, which answer 22 did not choose |
 
+*(Noted 2026-11-30, latest, beside reading PR-12; the table above is left as written.)* Reading PR-12's last clause, "the place of `export * as` at the `as` token is a regression unless listed by a row, which the revision of 2026-11-30
+does not list", is narrowed by the owner's answer 28 of 2026-11-30: the rule's second revision of that day,
+[`decision-rule-area-revised-2026-11-30b.md`](decision-rule-area-revised-2026-11-30b.md), lists that place by class F's
+row EE0170 for the inputs it names, and lists the place of EE0054 for a parenthesised for-in or for-of head by row
+EE0054 under answer 27, whose chosen option keeps PR-12 "as it stands". PR-12's reading of place moves as no S7
+readings is unchanged. The note at the end of this README, of the same day, latest, gives the rows.
+
 **The predeclared list (PR-20)**, before any rehearsal; a rehearsal decides nothing, and a difference outside the classes
 as filed and outside this list stops it:
 - `--checks` rows the merge revises: `BinderChecks.cs`'s row "early error: continue to the outer label of a label set
@@ -886,3 +893,51 @@ class.)* Three things the note above leaves out:
   twin that moves by class P is read on its verdicts, as part G gives it. Not taken: reading the revision's "Part G and
   part J" line as adding a hash comparison for class P's twins in part G, which none of its five changes makes. The
   owner's words, quoted in the revision, are left as quoted. The owner may overturn it.
+
+*(Noted 2026-11-30, latest, on the branch `vm-w1-2026-11-29` as its third commit, before any code of the window and
+before any run of any part of the rule for window 1; the notes above are left as written. **It is written after the
+branch's first commit and after a development comparison of a draft of the branch's first code commit was seen**, a
+comparison taken in scratch only from 06:25 to 06:41Z that day, which is no run of the rule and decides nothing.)*
+**The rule is revised again before any run** by
+[`decision-rule-area-revised-2026-11-30b.md`](decision-rule-area-revised-2026-11-30b.md), on the owner's own answers 26
+to 29 of 2026-11-30, quoted there verbatim, which adds to the revision of 2026-11-30 and leaves it as written: class F's
+row EE0075 for a function declaration of sloppy eval code that a later one of the same name overrides, refused after
+for its `super` (clause 15.2.1); row EE0054's place for a parenthesised for-in or for-of head (clause 14.7.5.1); row
+EE0170's place for an `export * as` name, from the `as` token to the exported name (clause 16.2.1.1); and row EA0005's
+clause covering a list of EA0005 diagnostics at no place shrinking to the library's one at its place, for the 21 inputs
+it names. It says, in its words, that "the rule commit, as the rule names it, stays the commit that carries all five
+files, `8b4e7d62`", and "The commits" is otherwise unchanged; it touches no other rule file.
+
+- **Readings narrowed, each left as written.** Reading PR-12a (the note above, of the same day, later), "Taken: no row
+  admits it", is narrowed by answer 28: the place of an `export * as` diagnostic is now admitted by class F's row EE0170
+  for the inputs the second revision lists (T041623 and T041629, variant module), and its alternative not taken,
+  "listing it by a row of class F in the revision of 2026-11-30 before any run", is what answer 28 chose, in the second
+  revision rather than the first. Reading PR-12 is narrowed as the note beside its table says, and is otherwise
+  unchanged. The second revision reads the first's words "The place the library gives an `export * as` diagnostic, at
+  the `as` token" against the comparison's decoded places: the base's binder places it at the `as` token, and the
+  library at the exported name.
+- **The predeclared list (PR-20), extended**, recorded as written after the development comparison was seen, and
+  widening no class beyond the two revisions of 2026-11-30:
+  - Class F's row EE0075: `BinderChecks.cs`'s row "early error in an overridden function of sloppy eval code is not
+    reported" (`function f() { return super.x; } function f() {}`, sloppy eval code), accepted at the base and refused
+    after with `2212@1:23`, revised with a dated comment quoting what it replaces.
+  - Class F's row EE0054's place: T048863 and T049556 (`test/language/statements/for-in/` and `for-of/`'s
+    `head-lhs-cover-non-asnmt-trgt.js`), variants strict and sloppy, `2205:24:7` at the base and `2205:24:6` after.
+  - Class F's row EE0170's place: T041623 (`early-dup-export-as-star-as.js`) and T041629
+    (`early-dup-export-star-as-dflt.js`), variant module, `2402:19:10` at the base and `2402:19:13` after.
+  - Class F's row EA0005, the list shrinking to one: the 21 inputs of variant E6 the second revision lists (T028769,
+    T029604, T029650, T029826, T029835, T034250, T034356, T034374, T034570, T045954, T046060, T046078, T046286,
+    T048958, T049004, T049329, T049338, T053003, T053320, T053321 and T053361), two or four `2216:0:0` at the base and
+    one 2216 at the library's place after.
+  - The five `BinderChecks.cs` rows the list above left out, each revised with a dated comment quoting the row it
+    replaces and naming its class, and listed in SJL-15.3's cut-over record: "early error: arguments in eval code in a
+    field initialiser, read and written, once" (`2216@0:0` to `2216@1:1`, the move from 0:0, class F's row EA0005);
+    "early error: arguments in eval code in a field initialiser, once for each reference" (`2216@0:0 2216@0:0` to
+    `2216@1:1`, class F's row EA0005, place and count); "early errors are in source order" (`2207@1:1 2212@1:30` to
+    `2207@1:1`, class S7); "early errors stop at 64" (sixty-four 2207 to the first alone, class S7); and the overridden
+    function's row, class F's row EE0075.
+  - The comparison's other differences, already in the list above or in classes the rule gives: T034967 and T046768
+    (`grammar-private-environment-on-class-heritage-chained-usage.js`, variants strict and sloppy), three 2217 at line
+    36 to the first alone, class S7 as PR-12 reads it; the seven E6 lines of answer 20, accepted at the base and refused
+    after with 2216, class F's row EA0005; and the inputs of variant E6 whose one 2216 moves from 0:0 to the library's
+    place, class F's row EA0005.
