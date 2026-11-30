@@ -577,6 +577,20 @@ commit was seen, and is no decision entry of this record, since each change is t
 dated note naming it, narrowing readings PR-12 and PR-12a by dated notes beside them, and extending the predeclared
 list.
 
+*(Note of 2026-11-30, later yet, on the same branch, after its code commits `edd7da87`, `0aa38e9b` and `a6b8ba06` and
+before its function-facts commit, and before any run of any part of bundle `sjl-15-001`'s rule for window 1; the notes
+above are left as written.)* Bundle `sjl-15-001` gains its rule's third revision of that day,
+[`decision-rule-area-revised-2026-11-30c.md`](../../../../docs/evidence/sjl-15-001/decision-rule-area-revised-2026-11-30c.md),
+which adds to the two before it and carries the owner's own answers 30 and 31 of 2026-11-30, quoted verbatim there: ten
+inputs listed by row under part B's class P, each with the kind it shows (an `arguments` need that came from a mention
+of `arguments` that does not reach the object; a direct-eval mark that came from a candidate inside a nested arrow),
+class P's kinds not read wider; and class F's row EA0005's reach, nine inputs of eval code in a field initialiser that
+declare `var arguments` and never reference it, refused at the base and accepted after the binder's deletion, citing
+PerformEval step 11.h and ContainsArguments. It keeps the rule commit at `8b4e7d62`, says that it was written after the
+scratch development comparisons of a draft of the function-facts commit and of a stand-in for the binder's deletion were
+seen, and is no decision entry of this record, since each change is the owner's; the bundle's README gains a dated note
+naming it and extending the predeclared list.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its

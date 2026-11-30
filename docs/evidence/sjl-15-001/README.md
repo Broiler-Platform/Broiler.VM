@@ -1020,3 +1020,39 @@ rule file, and what it carries goes into SJL-15.3's cut-over record when that re
     head's architecture tests failed on the same names as the base's. The parse corpus and `--checks` runs were not
     repeated from the archives. For two runs, two build trees were on disk at once, where the stage's rule is one;
     free disk stayed above the gate's floor.
+
+*(Noted 2026-11-30, later yet, on the branch `vm-w1-2026-11-29` after its records commit `a3ad801d` and before its
+function-facts commit, and before any run of any part of the rule for window 1; the notes above are left as written.
+**It is written after the scratch development comparisons of a draft of the function-facts commit (09:35 to 10:06Z,
+the stop written at 10:54Z) and of a stand-in for the binder's deletion (08:52 to 09:15Z) were seen**, which are no
+runs of the rule and decide nothing.)* **The rule is revised a third time before any run** by
+[`decision-rule-area-revised-2026-11-30c.md`](decision-rule-area-revised-2026-11-30c.md), on the owner's own answers 30
+and 31 of 2026-11-30, quoted there verbatim, which adds to the two revisions of that day and leaves them as written:
+part B's class P lists by row the ten inputs whose function facts move in kinds its lines did not list, each with the
+kind it shows, and does not read class P's kinds wider; and class F's row EA0005's reach admits the nine inputs of
+variant E6 that declare `var arguments` and never reference it, refused with 2216 at the base and accepted once the
+binder is deleted, citing PerformEval step 11.h and ContainsArguments at the pinned edition. It says, in its words, that
+"the rule commit, as the rule names it, stays the commit that carries all five files, `8b4e7d62`", and "The commits" is
+otherwise unchanged; it touches no other rule file.
+
+- **The predeclared list (PR-20), extended again**, recorded as written after the development comparisons above were
+  seen, and widening no class beyond the three revisions of 2026-11-30:
+  - Class P, by row (answer 30): T029470 (`f`, 10:1) and T040409 (`f3`, 40:1), row FF3, an `arguments` object no
+    longer materialised where the binder's need came from a mention of `arguments` that does not reach the function's
+    object; J000698 (the top-level function expression, 1:2), T029213 (`foo`, 10:1), T052540 (17:1 and 49:1), T052876
+    (26:1), T052877 (`test`, 15:1, and the arrow at 17:43) and T053449 (22:1 and 34:1), row FF5, a function no longer
+    treated as direct-eval contaminated where its mark came from a direct-eval candidate inside a nested arrow; and
+    T052160 (14:1) and T052874 (10:1), that kind beside a listed one. Each moves in its sloppy variants of B1 (bytecode
+    and native), B2 (bytecode) and B3 (E0, E2, E4, E5, E6 and E7), J000698 outside B2; its artifact alone moves.
+  - Class F's row EA0005's reach (answer 31): T048897, T048898, T050189, T050191, T051463, T051465, T051467, T051469
+    and T051470, variant E6, bytecode, refused at the base with `2216:0:0` (T048897 with two) and accepted after the
+    binder's deletion, which makes the lowering lower a `var` binding named `arguments` in eval code whose caller is a
+    field initialiser where it asserted against one.
+  - Every other function-facts move of the comparison falls in class P's kinds as the revision of 2026-11-30 lists them:
+    the separate variable environment wider (row FF4), the `arguments` need narrower where only a mention of `eval`
+    gave it (row FF3), and the direct-eval mark narrower for a mention of `eval` that is not a direct call (row FF5), in
+    the body and in the parameters. The binder's deletion stand-in's other moves, the 2217 refusals of eval code outside
+    a class body (93 inputs, variants E0 to E6), crashed in the stand-in because the library was given no visible
+    private names to check them against; they are not listed here: the branch is to pass such eval code an empty set
+    of visible private names (row PN1's request), and the commits that do it and that delete the binder are compared
+    against the base and their parents like every other, any move they show judged as the rule judges it.
