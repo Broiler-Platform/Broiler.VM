@@ -131,8 +131,12 @@ public sealed partial class JsCompiler
     /// <param name="isAsync">Whether it is async.</param>
     /// <param name="sourceStart">The offset its source text begins at, or -1.</param>
     /// <param name="sourceEnd">The offset just past its source text, or -1.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=7E0099
-    // Broiler-Falsified-If: a function's unit differs in any byte, position or source span from the one the lowering made of the wide parser's tree for it
+    // (Revised 2026-11-30, at SJL-15.3's window 1: the function's facts are the shared model's, and a unit whose
+    // arguments object, body environment or eval marks follow the model where the binder's approximation differed is
+    // part B's class P of bundle sjl-15-001, not a defect. The criterion read "a function's unit differs in any byte,
+    // position or source span from the one the lowering made of the wide parser's tree for it".)
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=F97B02
+    // Broiler-Falsified-If: a function's unit differs in any byte, position or source span from the one the lowering made of the wide parser's tree for it, other than where its arguments object, its body's own variable environment or its direct-eval marks follow the shared model's facts (rows FF3, FF4, FF5) where the binder's differed
     // Broiler-Human:        PENDING
     private int CompileFunction(
         SyntaxNode function,
@@ -155,7 +159,11 @@ public sealed partial class JsCompiler
         // WHAT THE FUNCTION IS WAS DECIDED ONCE, BY THE BINDER (SJL-12.6 item 1): its strictness, its
         // parameter list's shape, its `arguments` object and its records. Each emission reads the
         // same answers - a function written in a `finally` block is compiled once per path out of it.
-        var facts = binder.Function(function);
+        // (Revised 2026-11-30, at SJL-15.3's window 1: the answers are the shared model's, read through the
+        // unit's view, and the binder answers none of them; correspondence rows FF3, FF4 and FF5, part B's class
+        // P of bundle sjl-15-001. This line read "var facts = binder.Function(function);".)
+        var facts = view.FactsOf(function);
+        var environment = view.EnvironmentOf(function);
         var outerBuffer = buffer;
         var outerScope = scope;
         var outerDepth = blockDepth;
@@ -226,7 +234,7 @@ public sealed partial class JsCompiler
         // right, the name resolves to the LAST occurrence as the language says it does, and the
         // runtime can map position `i` to slot `i` without being told which names repeat
         // *(corrected: JSeal V05)*.
-        var simple = facts.SimpleParameters;
+        var simple = facts.HasSimpleParameterList;
 
         if (!simple)
         {
@@ -316,7 +324,10 @@ public sealed partial class JsCompiler
         // order the code below already produces *(corrected: JSC-82)*. The binder's answer says all of
         // it: not an arrow, no parameter binding the name, and a mention of `arguments` - or of
         // `eval`, which may read it - in the function's own code.
-        var usesArguments = facts.UsesArguments;
+        // (Revised 2026-11-30, at SJL-15.3's window 1: the need is the shared model's (row FF3), a reference that
+        // resolves to the object or a direct-eval candidate in the function's own code, its arrows' included, where the
+        // binder's was any mention of `arguments` or of `eval`; it read "var usesArguments = facts.UsesArguments;".)
+        var usesArguments = environment.ArgumentsNeeded;
 
         if (usesArguments)
         {
@@ -326,7 +337,10 @@ public sealed partial class JsCompiler
             EmitScoped(JsOpcode.InitialiseScoped, 0, slot);
         }
 
-        var bodyEval = facts.BodyMayEvaluate;
+        // (Revised 2026-11-30, at SJL-15.3's window 1: a direct-eval candidate of sloppy code in the body's own code,
+        // the shared model's fact (row FF5), where the binder's was any mention of `eval`; it read
+        // "var bodyEval = facts.BodyMayEvaluate;".)
+        var bodyEval = environment.DirectEvalInBody;
 
         // THE BODY GETS A VARIABLE ENVIRONMENT OF ITS OWN WHEN ANYTHING COULD TELL (JSeal V15-finish,
         // FunctionDeclarationInstantiation step 28). The specification gives one to every body whose
@@ -336,7 +350,11 @@ public sealed partial class JsCompiler
         // the specification makes a new binding of the body's environment. Everywhere else the one
         // record keeps the parameters and the body, and a call pays for no second record. The binder
         // decides it, behind the same `!simple` and `!strict` gates.
-        scope.SeparateBody = facts.SeparateBody;
+        // (Revised 2026-11-30, at SJL-15.3's window 1: the body's own variable environment is the shared model's
+        // fact (row FF4), FunctionDeclarationInstantiation step 28's, for every parameter list with expressions,
+        // where the binder pushed it only where a closure or an eval could tell; the paragraph above is left as
+        // written. This line read "scope.SeparateBody = facts.SeparateBody;".)
+        scope.SeparateBody = facts.HasSeparateVariableEnvironment;
 
         if (!simple)
         {
@@ -345,7 +363,9 @@ public sealed partial class JsCompiler
             // (JSeal V15, JSD-0026 step 9). What the parameters' record binds so far - the
             // parameters, and the `arguments` object beside them - is the part of the function its
             // evaluations see, and collide with.
-            if (facts.ParametersMayEvaluate)
+            // (Revised 2026-11-30, at SJL-15.3's window 1: a direct-eval candidate of sloppy code in the parameters,
+            // the shared model's fact (row FF5); it read "if (facts.ParametersMayEvaluate)".)
+            if (environment.DirectEvalInParameters)
             {
                 scope.EvalVariables = true;
             }
