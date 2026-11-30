@@ -209,7 +209,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=4D6F56
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C9ED84
     // Broiler-Human:        PENDING
     private void CompileVariable(VariableDeclaration variable)
     {
@@ -261,7 +261,7 @@ public sealed partial class JsCompiler
                     ? scope.SlotOf(name)
                     : scope.Declare(name, constant: true);
 
-                CompileNamedValue(initialiser!, name);
+                CompileNamedValue(initialiser!);
                 EmitRegistration(span, disposal);
                 EmitScoped(JsOpcode.InitialiseScoped, 0, resource);
                 continue;
@@ -282,7 +282,7 @@ public sealed partial class JsCompiler
                     }
                     else
                     {
-                        CompileNamedValue(initialiser, name);
+                        CompileNamedValue(initialiser);
                     }
 
                     Emit(JsOpcode.InitialiseGlobalLexical, InternedName(name));
@@ -294,7 +294,7 @@ public sealed partial class JsCompiler
                     continue;
                 }
 
-                CompileNamedValue(initialiser, name);
+                CompileNamedValue(initialiser);
                 Emit(JsOpcode.StoreGlobal, InternedName(name));
                 continue;
             }
@@ -317,13 +317,13 @@ public sealed partial class JsCompiler
                 var initialised = name;
 
                 if (TryEmitShadowedReference(
-                    span, initialised, read: false, () => CompileNamedValue(initialiser, initialised)))
+                    span, initialised, read: false, () => CompileNamedValue(initialiser)))
                 {
                     Emit(JsOpcode.Pop);
                     continue;
                 }
 
-                CompileNamedValue(initialiser, name);
+                CompileNamedValue(initialiser);
                 StoreName(span, name);
                 Emit(JsOpcode.Pop);
                 continue;
@@ -339,7 +339,7 @@ public sealed partial class JsCompiler
             }
             else
             {
-                CompileNamedValue(initialiser, name);
+                CompileNamedValue(initialiser);
             }
 
             EmitScoped(JsOpcode.InitialiseScoped, 0, slot);

@@ -520,7 +520,7 @@ public sealed partial class JsCompiler
     }
 
     /// <summary>Emits the module's body, which is its statements minus the declarations.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=DAEA19
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=425C87
     // Broiler-Human:        PENDING
     private int EmitModuleBody(ProgramNode program, ModuleBuild build)
     {
@@ -589,7 +589,7 @@ public sealed partial class JsCompiler
                     // export is, and not in the general lowering of a function expression.
                     // A CLASS IS NAMED THE SAME WAY, and `export default (class { })` reaches here
                     // as a class expression: until 2026-10-04 only a function was (JSC-255).
-                    CompileNamedValue(value, "default");
+                    CompileNamedValue(value);
 
                     EmitScoped(
                         JsOpcode.InitialiseScoped,

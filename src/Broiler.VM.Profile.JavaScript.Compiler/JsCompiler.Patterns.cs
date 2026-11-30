@@ -98,9 +98,9 @@ public sealed partial class JsCompiler
     }
 
     /// <summary>Replaces <c>undefined</c> on the top of the stack with an initialiser's value.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=AB80F5
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=E2215D
     // Broiler-Human:        PENDING
-    private void ApplyDefault(Expression? initialiser, string inferred)
+    private void ApplyDefault(Expression? initialiser)
     {
         if (initialiser is null)
         {
@@ -117,7 +117,7 @@ public sealed partial class JsCompiler
         // A DEFAULT IS ONE OF THE PLACES A NAME IS INFERRED. `function f(g = () => {})` gives the
         // arrow the name `g`, and so does `var { g = () => {} } = {}` - the binding the default is
         // for is the name, and it is the leaf's rather than the property's key.
-        CompileNamedValue(initialiser, inferred);
+        CompileNamedValue(initialiser);
         Mark(keep);
     }
 
@@ -261,7 +261,7 @@ public sealed partial class JsCompiler
     /// which is the one budget a lowering-only change leaves alone.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C515A7
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=A67450
     // Broiler-Falsified-If: a pattern leaves an iterator that is not done unclosed on any completion
     // Broiler-Human:        PENDING
     private void BindArrayPattern(ArrayPattern pattern, BindMode mode)
@@ -307,7 +307,7 @@ public sealed partial class JsCompiler
                 continue;
             }
 
-            ApplyDefault(JsTreeFacts.ElementDefault(element), InferredFrom(JsTreeFacts.ElementTarget(element)));
+            ApplyDefault(JsTreeFacts.ElementDefault(element));
             BindPrepared(JsTreeFacts.ElementTarget(element), mode, prepared);
         }
 
@@ -522,7 +522,7 @@ public sealed partial class JsCompiler
     /// binding is found where it is written *(corrected: JSC-160)*.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=40FCC3
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C7690A
     // Broiler-Human:        PENDING
     private void BindObjectPattern(ObjectPattern pattern, BindMode mode)
     {
@@ -599,7 +599,7 @@ public sealed partial class JsCompiler
                 Emit(JsOpcode.GetIndex);
             }
 
-            ApplyDefault(JsTreeFacts.ElementDefault(property.Value), InferredFrom(JsTreeFacts.ElementTarget(property.Value)));
+            ApplyDefault(JsTreeFacts.ElementDefault(property.Value));
             BindPrepared(JsTreeFacts.ElementTarget(property.Value), mode, prepared);
         }
 

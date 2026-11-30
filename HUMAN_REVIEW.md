@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6261 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6263 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 323 |
-| Code units | 11085 |
-| Relevant | 6261 |
+| Code units | 11087 |
+| Relevant | 6263 |
 | Exempt | 4824 |
-| Assessed | 6261 of 6261 (100%) |
-| Human reviewed | 0 of 6261 (0%) |
-| Unverified | 6261 |
+| Assessed | 6263 of 6263 (100%) |
+| Human reviewed | 0 of 6263 (0%) |
+| Unverified | 6263 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,7 +96,7 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6261 |
+| HUMAN_PENDING | 6263 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
@@ -162,7 +162,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Expressions.cs` | 3 | 3 | 0 | 3 | None | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Functions.cs` | 11 | 11 | 0 | 11 | Low | High | 1/1 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Hoisting.cs` | 12 | 10 | 2 | 10 | None | Medium | 1/0 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Literals.cs` | 16 | 16 | 0 | 16 | Low | High | 3/3 |
+| `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Literals.cs` | 15 | 15 | 0 | 15 | Low | High | 3/3 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Modules.cs` | 15 | 15 | 0 | 15 | Low | High | 1/1 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs` | 19 | 19 | 0 | 19 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Operators.cs` | 14 | 14 | 0 | 14 | None | Medium | 0/0 |
@@ -177,7 +177,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontendDiagnostics.Texts.cs` | 6 | 6 | 0 | 6 | Low | Medium | 4/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontendDiagnostics.cs` | 5 | 5 | 0 | 5 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsJsonModule.cs` | 5 | 5 | 0 | 5 | None | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` | 46 | 22 | 24 | 22 | None | High | 5/4 |
+| `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` | 49 | 25 | 24 | 25 | None | High | 7/6 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsNativeBackend.cs` | 23 | 12 | 11 | 12 | None | Medium | 4/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsNativeCompiler.cs` | 9 | 7 | 2 | 7 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsNumericAdmission.cs` | 14 | 12 | 2 | 12 | None | High | 5/5 |
@@ -743,6 +743,10 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a block-level declaration is answered admitted where the model gives it no alias, or not admitted where it gives one
 - `Broiler.VM.Profile.JavaScript.Compiler.JsModelView.ContinueTarget(ContinueStatement)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` - Security=High, Spec=none cited, `25FCFB`, PENDING
   - Falsified if: a continue is answered a statement other than the iteration statement the model's TargetOf names
+- `Broiler.VM.Profile.JavaScript.Compiler.JsModelView.NamedEvaluationName(Expression)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` - Security=High, Spec=none cited, `140BB3`, PENDING
+  - Falsified if: a value is answered a name other than the model's NamedEvaluationName of its definition, or a name where the model gives none
+- `Broiler.VM.Profile.JavaScript.Compiler.JsModelView.NamedByKey(Expression)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` - Security=High, Spec=none cited, `4BE75D`, PENDING
+  - Falsified if: a value is answered named by its key where the model's NamedEvaluationKey gives no key, or not where it gives one
 - `Broiler.VM.Profile.JavaScript.Compiler.JsModelView.Hoisted(SyntaxNode, bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` - Security=High, Spec=none cited, `89B58E`, PENDING
   - Falsified if: a hoisting scope answers a var name, a function or a lexical name its model scope does not declare, in another order or multiplicity, or Annex B aliases in strict code
 - `Broiler.VM.Profile.JavaScript.Compiler.JsNumericAdmission` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsNumericAdmission.cs` - Security=High, Spec=none cited, `27925C`, PENDING
@@ -4325,7 +4329,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6122 of the 6261 assessed units declare
+That is not a figure of speech. 6124 of the 6263 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

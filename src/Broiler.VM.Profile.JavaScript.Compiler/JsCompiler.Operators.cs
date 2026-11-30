@@ -549,7 +549,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=6536C5
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=11E20A
     // Broiler-Human:        PENDING
     private void CompileAssignment(AssignmentExpression assignment)
     {
@@ -561,15 +561,13 @@ public sealed partial class JsCompiler
         {
             if (target is Identifier name)
             {
-                var inferred = JsTreeFacts.ParenthesisedTarget(assignment) ? string.Empty : name.Name;
-
                 if (TryEmitShadowedReference(
-                    span, name.Name, read: false, () => CompileNamedValue(assignment.Value, inferred)))
+                    span, name.Name, read: false, () => CompileNamedValue(assignment.Value)))
                 {
                     return;
                 }
 
-                CompileNamedValue(assignment.Value, inferred);
+                CompileNamedValue(assignment.Value);
                 StoreName(span, name.Name);
                 return;
             }
@@ -725,7 +723,7 @@ public sealed partial class JsCompiler
         Emit(JsOpcode.ThrowReferenceError);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=40BDF1
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=2CAC5C
     // Broiler-Human:        PENDING
     private void CompileLogicalAssignment(AssignmentExpression assignment)
     {
@@ -780,7 +778,7 @@ public sealed partial class JsCompiler
         }
 
         Emit(JsOpcode.Pop);
-        CompileNamedValue(assignment.Value, JsTreeFacts.ParenthesisedTarget(assignment) ? string.Empty : name.Name);
+        CompileNamedValue(assignment.Value);
         StoreName(span, name.Name);
         Mark(end);
     }

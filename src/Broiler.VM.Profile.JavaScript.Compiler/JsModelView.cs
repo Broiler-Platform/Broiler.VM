@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   22
-// Annotated:        22/22
+// Relevant units:   25
+// Annotated:        25/25
 // Exempt:           24
-// Human-reviewed:   0/22
+// Human-reviewed:   0/25
 // IP risk:          None
 // Security risk:    High
-// Criteria:         5/4
+// Criteria:         7/6
 // Resource impact:  3/10 max
-// Unverified:       22
+// Unverified:       25
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -237,6 +237,40 @@ internal sealed class JsModelView
     // Broiler-Falsified-If: a continue is answered a statement other than the iteration statement the model's TargetOf names
     // Broiler-Human:        PENDING
     internal Statement? ContinueTarget(ContinueStatement jump) => model.TargetOf(jump)?.Statement;
+
+    /// <summary>
+    /// The name the model's named evaluation passes an anonymous function, arrow or class definition, read through any
+    /// parentheses (correspondence row NE1; <c>SemanticModel.NamedEvaluationName</c>), or the empty string where the
+    /// model passes none: where the value is no anonymous definition, where the site is no named evaluation, and where
+    /// the name is a computed key's, known only at run time (<see cref="NamedByKey"/>).
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=140BB3
+    // Broiler-Falsified-If: a value is answered a name other than the model's NamedEvaluationName of its definition, or a name where the model gives none
+    // Broiler-Human:        PENDING
+    internal string NamedEvaluationName(Expression written) =>
+        DefinitionOf(written) is { } definition ? model.NamedEvaluationName(definition) ?? string.Empty : string.Empty;
+
+    /// <summary>
+    /// Whether the model names an anonymous function, arrow or class definition by a computed key's value at run time, an
+    /// object literal's <c>[k]: f</c> or a class field's <c>[k] = f</c> (correspondence row NE1;
+    /// <c>SemanticModel.NamedEvaluationKey</c>).
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=4BE75D
+    // Broiler-Falsified-If: a value is answered named by its key where the model's NamedEvaluationKey gives no key, or not where it gives one
+    // Broiler-Human:        PENDING
+    internal bool NamedByKey(Expression written) =>
+        DefinitionOf(written) is { } definition && model.NamedEvaluationKey(definition) is not null;
+
+    /// <summary>The node the model's named evaluation is keyed by: an anonymous definition's function or class, through parentheses.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=F74393
+    // Broiler-Human:        PENDING
+    private static SyntaxNode? DefinitionOf(Expression written) => JsTreeFacts.Unwrap(written) switch
+    {
+        FunctionExpression { Function.Name: null } function => function.Function,
+        ArrowFunctionExpression arrow => arrow.Function,
+        ClassExpression { Class.Name: null } definition => definition.Class,
+        _ => null,
+    };
 
     /// <summary>Every private name one class body declares, in source order and once each.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=4BE2C0

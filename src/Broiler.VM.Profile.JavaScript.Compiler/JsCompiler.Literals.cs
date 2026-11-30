@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   16
-// Annotated:        16/16
+// Relevant units:   15
+// Annotated:        15/15
 // Exempt:           0
-// Human-reviewed:   0/16
+// Human-reviewed:   0/15
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         3/3
 // Resource impact:  3/10 max
-// Unverified:       16
+// Unverified:       15
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -51,10 +51,16 @@ public sealed partial class JsCompiler
     /// about.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=2312AA
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=9A0D5A
     // Broiler-Human:        PENDING
-    private void CompileNamedValue(Expression written, string inferred)
+    // (Revised 2026-11-30, at SJL-15.3's window 1: the name is the shared model's NamedEvaluationName, read through the
+    // unit's view (correspondence row NE1, part B's class F of bundle sjl-15-001 under the owner's answer 22), and no
+    // caller computes one; the remarks above are left as written, the positions they name being the model's. The method
+    // read "private void CompileNamedValue(Expression written, string inferred)", its callers passing the name.)
+    private void CompileNamedValue(Expression written)
     {
+        var inferred = view.NamedEvaluationName(written);
+
         if (inferred.Length == 0)
         {
             CompileExpression(written);
@@ -94,25 +100,22 @@ public sealed partial class JsCompiler
     /// is the class's name and must not be overwritten. Such a class keeps the empty name, which the
     /// record of this change states (JSP-6, JSC-238).
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=47E0AE
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=72F78F
     // Broiler-Human:        PENDING
-    private static bool NamedAtRunTime(Expression written)
+    // (Revised 2026-11-30, at SJL-15.3's window 1: whether the value is named by its key is the shared model's
+    // NamedEvaluationKey (row NE1); the lowering keeps its own one limit, a class with a static element, whose name the
+    // executor cannot give after its static elements ran (JSC-238). The method was static and read the value's shape: a
+    // function expression without a name, an arrow, or a class expression without a name and without a static element.)
+    private bool NamedAtRunTime(Expression written)
     {
-        var value = JsTreeFacts.Unwrap(written);
-
-        if (value is FunctionExpression function)
-        {
-            return function.Function.Name is null;
-        }
-
-        if (value is ArrowFunctionExpression)
-        {
-            return true;
-        }
-
-        if (value is not ClassExpression { Class.Name: null } anonymous)
+        if (!view.NamedByKey(written))
         {
             return false;
+        }
+
+        if (JsTreeFacts.Unwrap(written) is not ClassExpression anonymous)
+        {
+            return true;
         }
 
         foreach (var member in anonymous.Class.Elements)
@@ -125,17 +128,6 @@ public sealed partial class JsCompiler
 
         return true;
     }
-
-    /// <summary>The name a pattern's leaf infers for an anonymous default, or the empty string.</summary>
-    /// <remarks>
-    /// <b>Only a leaf that is one NAME infers anything.</b> <c>[a = function () {}]</c> names the
-    /// function <c>a</c>; <c>[o.p = function () {}]</c> names nothing, and neither does a leaf that is
-    /// itself a pattern - there is no one name for the default to take.
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=E4B4B0
-    // Broiler-Human:        PENDING
-    private static string InferredFrom(Pattern target) =>
-        JsTreeFacts.IsSimpleName(target, out var name) ? name : string.Empty;
 
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=6686C6
     // Broiler-Human:        PENDING
@@ -283,7 +275,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C07AAE
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=166871
     // Broiler-Human:        PENDING
     private void CompileObject(ObjectLiteral literal)
     {
@@ -393,7 +385,7 @@ public sealed partial class JsCompiler
             }
             else
             {
-                CompileNamedValue(value, key);
+                CompileNamedValue(value);
             }
 
             Emit(JsOpcode.DefineField, InternedName(key));

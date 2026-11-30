@@ -594,7 +594,7 @@ public sealed partial class JsCompiler
     /// than bolted onto the lowering.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=E2E6FD
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=9A2E33
     // Broiler-Human:        PENDING
     private void CompileParameters(
         System.Collections.Generic.IReadOnlyList<Pattern> parameters)
@@ -619,7 +619,7 @@ public sealed partial class JsCompiler
                 // A DEFAULT RUNS WHEN THE ARGUMENT IS `undefined`, WHICH IS NOT THE SAME AS ABSENT.
                 // `f(undefined)` takes the default and `f(null)` does not, so the test is against
                 // the value rather than against the argument count.
-                ApplyDefault(initialiser, InferredFrom(parameter));
+                ApplyDefault(initialiser);
             }
 
             BindPattern(parameter, BindMode.Initialise);

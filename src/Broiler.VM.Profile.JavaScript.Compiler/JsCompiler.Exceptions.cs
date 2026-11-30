@@ -239,7 +239,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=FBCDBD
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C8A4AE
     // Broiler-Human:        PENDING
     private void CompileReturn(SliceSourceSpan span, Expression? value)
     {
@@ -292,9 +292,9 @@ public sealed partial class JsCompiler
                 return;
             }
 
-            if (fieldValueName is { } named)
+            if (fieldValueName is not null)
             {
-                CompileNamedValue(value, named);
+                CompileNamedValue(value);
             }
             else
             {

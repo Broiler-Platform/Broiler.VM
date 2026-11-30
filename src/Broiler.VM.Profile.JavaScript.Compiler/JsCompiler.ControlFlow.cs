@@ -298,7 +298,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=DA3876
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=B52E77
     // Broiler-Human:        PENDING
     private void CompileForIn(ForInStatement loop, int completion, string label)
     {
@@ -317,7 +317,7 @@ public sealed partial class JsCompiler
         // name. The parser admitted the form and this lowering dropped the value.
         if (each.Initialiser is { } initialiser)
         {
-            CompileNamedValue(initialiser, each.Name);
+            CompileNamedValue(initialiser);
             StoreName(JsTreeFacts.At(loop), each.Name);
             Emit(JsOpcode.Pop);
         }
