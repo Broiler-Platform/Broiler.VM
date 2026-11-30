@@ -882,6 +882,9 @@ class.)* Three things the note above leaves out:
   reads. Not taken: listing it by a row of class F in the revision of 2026-11-30 before any run, which answer 25's
   words leave open and for which they name no row. The reading was taken in the branch's first commit, with the
   revision; its alternative is recorded here. The owner may overturn it.
+  *(Pointer noted 2026-11-30, after review of the branch; the bullet above is left as written.)* This reading is
+  narrowed by the owner's answer 28: see the bullet "Readings narrowed, each left as written" of the note of the same
+  day, latest, below.
 - **Reading PR-27a, part G under the revision's change 4.** Change 4 ends "one that moves by class F's row NE1 or MR2's
   byte-only move is compared against the after arm's own hash, as class P's", and its reading "Part G and part J" says
   "A twin or a workload whose artifact moves by class P, by row NE1 or by MR2's byte-only move is compared against the
@@ -941,3 +944,79 @@ files, `8b4e7d62`", and "The commits" is otherwise unchanged; it touches no othe
     36 to the first alone, class S7 as PR-12 reads it; the seven E6 lines of answer 20, accepted at the base and refused
     after with 2216, class F's row EA0005; and the inputs of variant E6 whose one 2216 moves from 0:0 to the library's
     place, class F's row EA0005.
+
+*(Noted 2026-11-30, after review of the branch `vm-w1-2026-11-29` at `a6b8ba06`, before any run of any part of the
+rule for window 1; the notes above are left as written. It is written after the development comparisons of the
+branch's code commits were seen, which are no runs of the rule and decide nothing; it widens no class and changes no
+rule file, and what it carries goes into SJL-15.3's cut-over record when that record is written.)*
+- **The revised `--checks` rows, base name beside after name.** Part H takes its population of `--checks` rows as the
+  base holds them and compares each row's verdict at the base against the after commit. Four of the five rows the
+  predeclared list's extension above names were renamed by the branch's first code commit (`edd7da87`), and part H
+  pairs each base row with its after row by this list:
+  - "early error: arguments in eval code in a field initialiser, once for each reference" (`2216@0:0 2216@0:0`) is
+    "early error: arguments in eval code in a field initialiser, once, at the first reference" (`2216@1:1`): class F's
+    row EA0005, its place and its count.
+  - "early error: arguments in eval code in a field initialiser, read and written, once" keeps its name (`2216@0:0` to
+    `2216@1:1`): class F's row EA0005, its place.
+  - "early errors are in source order" (`2207@1:1 2212@1:30`) is "early errors: the first in source order is reported
+    alone" (`2207@1:1`): class S7.
+  - "early errors stop at 64" (the sixty-four 2207s from `2207@1:1`, seven columns apart) is "early errors: seventy are
+    reported as the first alone" (`2207@1:1`): class S7.
+  - "early error in an overridden function of sloppy eval code is not reported" (accepted, no diagnostic) is "early
+    error in an overridden function of sloppy eval code is reported" (refused, `2212@1:23`): class F's row EE0075.
+  The alternative not taken: keeping the base names and changing only the expected values, under which the names would
+  say the opposite of what the rows check.
+- **Reading PR-MR2a, the bytes of MR2's byte-only move.** The revision of 2026-11-30 admits "an input accepted at both
+  commits, the same outcome, whose artifact differs only in a module body unit's flags". The flags are written as a
+  variable-length number, so clearing the flag that enters a module body as an async frame can shorten the field by a
+  byte, and the length of the record that holds the field shortens with it: the development comparison's modules
+  (T036135, T036146, T036318, T040870 and T040875, variant module, both forms) each differ in the flags field and in
+  that one enclosing length, and in nothing else. Taken: a length or prefix byte that changes only because the flags
+  field's encoding changed size is part of MR2's byte-only move, listed with the decoded flag and the decoded length.
+  Not taken: reading "only in a module body unit's flags" as the flags field's own bytes, under which each such module
+  would be a regression although nothing but the flag moved. The owner may overturn it.
+- **Reading PR-12 under the second revision.** The second revision says PR-12 "stands as it was recorded, as answer
+  27's chosen option reads"; the note beside PR-12's table says its last clause is narrowed by answer 28. Both hold, and
+  they are read together: answer 27 kept PR-12's reading that place moves are not S7's, so EE0054's place is admitted
+  by its class F row and not by S7, and answer 28 narrowed only PR-12's clause on the `export * as` place, which class
+  F's row EE0170 now lists.
+- **Row EA0005's place moves, listed by row.** The development comparison of the branch's head against the base shows
+  inputs of variant E6 refused at both whose one 2216 moves from 0:0 to the library's place: T028763, T028765, T028767,
+  T028770, T029651, T029969, T030092, T030248, T030353, T035786, T035790, T035818, T035871, T035874, T035878, T035882,
+  T035886, T035889, T035894, T035897, T038101, T038120, T038139, T039577, T039578, T039594, T039615, T039616, T039632,
+  T039653, T039654, T039686, T039687, T048824, T049005 and J001074, each class F's row EA0005 under answer 25, the
+  specification step PerformEval step 11.h; the cut-over record and part B list each with its base and after place.
+- **What the branch holds, and what it does not.** The branch's code commits are the plan's commit 1 (`edd7da87`, the
+  model asked for on the wide path, early errors from the library), the view of the model for declarations, aliases and
+  private names (`0aa38e9b`), and the module record's top-level await (`a6b8ba06`, row MR2). Corrections and open
+  items, each for the cut-over record:
+  - **Row NE1 is not taken.** `a6b8ba06`'s message says it is "the plan's commit 4 in its one remaining part"; that is
+    not so. Under answer 22 the plan's commit 4 also makes the lowering read the model's NamedEvaluation names (reading
+    PR-NE1), and the lowering at `a6b8ba06` still names values itself (`CompileNamedValue` and its callers), so it is
+    still a second producer of row NE1's names. JSC-238's note of 2026-11-30 describes the state window 1 is to reach,
+    not the branch's state now. Row NE1 is owed as a code commit of its own, compared against the base and against the
+    commit before it, its moves listed under class F's row NE1 with place and decoded name.
+  - **The plan's commit 3 (resolution, PR-23) is neither attempted nor compared.** The stage took the function facts
+    before it, and expected resolution to differ from the binder's eval marks at the places that stop the facts commit;
+    that expectation rests on no draft and no comparison and is a guess.
+  - **The function-facts commit (row FF3, FF4 and FF5, class P) is not made.** Its development comparison moved inputs
+    outside class P's kinds as the revision of 2026-11-30 lists them, and the stage stopped there for the owner.
+    `a6b8ba06` was made after that stop; its differences are all MR2's byte-only move. Whether it stays on the branch
+    while the facts question is open, or is set aside until it is answered, is the owner's to decide; it stays until
+    then.
+  - **Second producers still on the branch**, each owed by window 1 under JSD-0088's falsifier: the binder's early
+    errors, still run on a unit the model accepted; the binder's function facts (rows FF3, FF4, FF5); the admission
+    walk's top-level-await answer (`JsAdmissionWalk.SawTopLevelAwait`), still computed though no longer read; and the
+    lowering's own NamedEvaluation names.
+  - **The double parse.** A unit the model refuses is parsed once more without the model, so that the syntax and
+    admission refusals come first, in the order the binder's came. The alternative not taken is one parse, the model's
+    refusal first, which moved one test262 input's first diagnostic from 2201 to 2402 in the stage's scratch run. Its
+    cost was measured with one whole-corpus run of each variant, which noise dominates, so the cost is not known; part
+    J's rehearsal measures the second parse alone, on the model-refused units.
+  - **How the development comparisons were taken.** The runs for the three code commits were taken from snapshots of
+    the worktree made just before each commit, with the assurance generator's output copied back, and not from a
+    `git archive` of the commit as the plan's W1-1 says; the snapshots' digests were not kept. A review rebuilt each of
+    the three commits from a `git archive`, Release, with build servers disabled: each built with no warning, and the
+    head's architecture tests failed on the same names as the base's. The parse corpus and `--checks` runs were not
+    repeated from the archives. For two runs, two build trees were on disk at once, where the stage's rule is one;
+    free disk stayed above the gate's floor.
