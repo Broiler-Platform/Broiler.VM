@@ -550,6 +550,15 @@ decision D-pin; JSD-0083 gains a note on its decision D30; the SJL-15 milestone 
 folder `pin-13/`, the listing for decision D30 and the pin commit's before and after runs; bundle `sjl-17-001`'s README
 gains a note on its sentence on the vectors pin, with its manifest written again; the programme ledger records it in its
 entry of 2026-11-29, later yet, its SJL-15 row, its Next list and "Last updated".)*
+*(Note of 2026-11-30, at SJL-15.3, window 1, on the branch `vm-w1-2026-11-29` as its first commit, before any code
+of the window: bundle `sjl-15-001` gains its rule's revision of that day,
+[`decision-rule-area-revised-2026-11-30.md`](../../../../docs/evidence/sjl-15-001/decision-rule-area-revised-2026-11-30.md),
+which carries the owner's own answers of 2026-11-29 to the window-1 class questions (row NE1, class P in either
+direction, MR2's byte-only move, rows EA0005 and EE0130), quoted verbatim there, keeps the rule commit at `8b4e7d62`,
+and is no decision entry of this record, since each change is the owner's and none is taken under the owner's direction
+of 2026-10-18; its README gains a dated note reading the pin commit's merge `61a9c37f` and the window-1 readings PR-1 to
+PR-32 with their alternatives and the rehearsal's predeclared list; JSC-238 gains a dated note, as answer 22's chosen
+option asks.)*
 
 ## What this record does not decide
 

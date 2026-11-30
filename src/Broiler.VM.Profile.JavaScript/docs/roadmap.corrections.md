@@ -10252,6 +10252,14 @@ them the `node` declarations on cases 295 and 301 of `the-general-surface.js`.
 **Authority and date.** The implementation of 2026-10-03 in this checkout and
 [record JSP-MECH-001](../../../docs/evidence/jsp-mech-001/README.md). 2026-10-03.
 
+*(Noted 2026-11-30, at SJL-15.3, window 1, before any code of the window; the entry above is left as written.)* Its line
+"An anonymous class with a static element, at a computed key, keeps the empty name." is the lowering's own naming. On
+the owner's answer of 2026-11-29 ("Add NE1 to class F"), window 1's lowering reads the shared model's NamedEvaluation
+names (row NE1 of bundle `sjl-15-001`'s correspondence), and a name that moves for that reason is listed under part B's
+class F, row NE1, by the bundle's
+[rule revision of 2026-11-30](../../../docs/evidence/sjl-15-001/decision-rule-area-revised-2026-11-30.md). Whether this
+class keeps the empty name after window 1 is read from window 1's runs, and is not decided here.
+
 ### JSC-239
 
 **Where:** the parity roadmap's [section 4.3](roadmap.parity.md#43-the-types-and-surfaces-that-are-absent)

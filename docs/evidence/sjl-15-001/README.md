@@ -741,3 +741,111 @@ commit that carries any part of window 1; neither may lie inside SJL-11.4's wind
 it; and part E's population there is "every vector of the semantics area at the corpus revision src/tests/vectors/pins
 pins at the window-1 base, which the pin commit moved to". If SJL-15.4 needs a later published version than SJL-15.3, a
 second pin commit of the same kind precedes its base. No other item changes.
+
+*(Noted 2026-11-30, at SJL-15.3, window 1, on the branch `vm-w1-2026-11-29` as its first commit, before any code of the
+window and before the branch merges; the list and the notes above are left as written.)* The note above of 2026-11-29,
+later yet, reads "Its file condition, "It changes no product source but `Directory.Packages.props`, the allow-list, the
+notices and the vectors pin", is read on the branch and again on the merge itself, by a dated note once it has merged",
+and "window 1's base is next". **The pin commit merged** as `61a9c37fd0369d14ee30bb95bc5633cc365f01de`
+(Broiler-Platform/Broiler.VM#239), a true merge whose first parent is `45e1fbe2` (Broiler-Platform/Broiler.VM#238) and
+second parent `aa32ac6d`, the branch `vm-pin-2026-11-29`'s head. Read on the merge itself: `git diff --name-only
+61a9c37f^1 61a9c37f` names `Directory.Packages.props`, `THIRD_PARTY_NOTICES.md`, `eng/packages/README.md`, the allow-list
+`src/tests/Broiler.VM.Architecture.Tests/admitted-packages.json`, rule I1's two witnesses, `src/tests/vectors/pins/`
+(its README, `vectors.pin` and the two archives), and under `docs/` this bundle's README and `pin-13/`, bundle
+`sjl-17-001`'s README and manifest, the SJL-15 milestone file and the programme ledger, and under the profile's `docs/`
+JSD-0083, JSD-0088, `packages.md`, `roadmap.corrections.md`, `support.md` and bundle `js-10-018`; so it changes no product
+source but `Directory.Packages.props`, the allow-list, the notices and the vectors pin. `Directory.Packages.props` pins
+the four packages at `0.1.0-preview.13`, and `vectors.pin` names Broiler.JS `cc69a455`, corpus revision 44. The merge
+descends from the rule commit `8b4e7d62`, the tools commit `0ef50e22` and bundle `sjl-13-002`'s after commit `467ad7c3`
+(`git merge-base --is-ancestor`, each). The rule's five files are the blobs the rule commit holds, `decision-rule-area.md`
+blob `2ddc5203` among them. Answer 21's stop, "any moved answer stops the move", did not fire: the note above records
+that nothing moved between the tools commit and the branch's `99213fc8` but the vectors report, which moves with the
+pin. The merge's three readings that note names as the pin commit's and not the owner's answer's, and that the session
+read under the owner's direction of 2026-10-18 before the merge (test262's exhausted variants spending their allowance
+on the wall clock in one run and on fuel in another read as no moved answer, as bundle `sjl-13-001`'s part A reads such
+a move; rule N37's failure at `99213fc8` read as the package baseline's lag; and bundle JS-10-018 read as collected in a
+repository whose objects come from an alternates store), are read here as recorded, not revisited. **The merge before it,
+Broiler-Platform/Broiler.VM#238** (`b596f2eb`, merged as `45e1fbe2`), is a contract-test change that touches
+`src/tests/Broiler.VM.Contract.Tests/` alone (`git diff --name-only 0ef50e22 45e1fbe2` names
+`DisposalAndCancellationTests.cs`, `FixtureComposition.cs` and `FuelChargeExactnessTests.cs`), no path the rule freezes
+and no SJL work; window 1's base will descend from it, which the base's conditions allow. **SJL-11.4 is not open**: no
+remote branch carries the entry `regexp-duplicate-named-groups` in `SuiteFeatures.cs`, and bundle `sjl-11-001`'s README
+and the programme ledger record no admission commit.
+
+**Window 1 is being built, and its runs are not taken.** This branch, `vm-w1-2026-11-29`, made from `origin/main` at the
+pin merge, is the branch whose merge is to be window 1's after commit; window 1's base is its merge's first parent, which
+does not exist yet. The State paragraph above, "No run of the rule has been taken ... A collector joins this bundle when
+there is a run to take", still holds: nothing on this branch is a run of the rule, and every output the branch is built
+and checked with is a development check that decides nothing ("No run is taken before the base it names exists. A run
+at any other commit ... is not a run of this rule and decides nothing."). **The rule is revised before any run** by
+[`decision-rule-area-revised-2026-11-30.md`](decision-rule-area-revised-2026-11-30.md), on the owner's answers of
+2026-11-29 to the window-1 class questions, quoted there verbatim: row NE1, MR2's byte-only move and rows EA0005 and
+EE0130 in part B's class F, class P in either direction, and parts G and J reading row NE1 and MR2's byte-only move as
+they read class P. It says, in its words, that "the rule commit, as the rule names it, stays the commit that carries all
+five files, `8b4e7d62`", and "The commits" is otherwise unchanged.
+
+**The readings before any run of window 1** (each the session's, taken as recommended under the owner's direction of
+2026-10-18, "Please do all recommended decisions and skip waiting for review", with the alternative not taken; the owner
+may overturn any by a dated file before the run it governs). They are filed here before any base of window 1 exists.
+
+| # | Reading | Taken | Not taken |
+|---|---|---|---|
+| PR-1 | Parts whose MET line needs both windows | Read "MET on the retained runs of window 1, limited to them"; the part's verdict waits for window 2's runs | A verdict at window 1: the MET lines say "of each window" |
+| PR-2 | Part S at window 1, whose control names "a copy of the window-2 base report" and whose `SliceSourcePrograms` rows are "as the window-2 base holds them" | The words kept: at window 1 part S reads B4 and the census, nothing admitted; its control and those rows are taken at window 2 | Read them as the window-1 base's, a change of the rule's words that would need a dated file |
+| PR-3 | The local machine | "The one" by processor count, SDK and operating system as bundle `sjl-13-002` names it, with no other build, test or run on it while a run of this bundle is taken, held by PR-31 and recorded per run | Another machine, which would need a reading the owner may overturn |
+| PR-4 | Part A's hosted SDK and images | Recorded per run, as the workflow configures them | Pinning the SDK, a change of a frozen workflow |
+| PR-5 | "A clean checkout" for a run of the rule | A `git archive` of the named commit, `docs/` included, on disk under the home directory | Leaving out the retained reports; development trees (this branch's checks, a rehearsal, controls) leave out `docs/evidence/` but `sjl-13-001/inputs/`, which binds no run of the rule |
+| PR-6 | Part A's dispatcher | The orchestrating session, two dispatches after the merge, base first | A stage dispatching |
+| PR-7 | The hold on the default branch | From the pre-merge check of window 1's branch to the merge of window 1's evidence, as bundle `sjl-13-002`'s step 2 held it | A shorter hold, or none |
+| PR-8 | Row PN1's mechanics | The eval request carries the site's visible private names; the parse corpus's E7 passes none, read as "not given", so sub-population B3 shows no class T input and class T is expected in part A's and part H's eval files. Eval code refused at both commits whose first code moves to EA0009 (the library orders by place, this family checked private names first) is read by S7 where its words hold, otherwise listed as a regression | "In a class body, no names" as an empty set, under which every E7 private name would refuse at compile time with no base run-time refusal to match class T |
+| PR-9 | The module-requests path | The model is not asked for on `JsCompiler.Requests`, through `TryParse`'s new parameter | Asking for it there, which refuses modules that path accepts today |
+| PR-10 | The caller's scopes | `CallerScopes` stays unset at window 1; EA0007 and EA0008 stay the executor's run-time checks | Passing them: an outcome move with no class, class T being row PN1 alone |
+| PR-11 | `JsCompiler.Walk` and `JsAdmissionWalk.SawTopLevelAwait` | Both deleted; `awaited` is read from the model's module record; each named by member in rule I5 and in SJL-15.3's cut-over record | Keeping them, or reading `ProgramNode.HasTopLevelAwait`, a second producer of the fact |
+| PR-12 | Inputs refused at both commits whose list moves | Class S7 where the after list is the library's first refusal alone and every base diagnostic at or after its place is absent; the module repeats read so. Place moves are not S7's: EA0005's from no place (0:0) is class F's by row under answer 25, and the place of `export * as` at the `as` token is a regression unless listed by a row, which the revision of 2026-11-30 does not list | Admitting place moves under S7, against the ordering line and the precedent of `sjl-13-001`'s N14 and F29 |
+| PR-13 | FF4's clause in class P | Read in both directions, as the revision of 2026-11-30 gives class P under answer 23 | Reading one direction only, which answer 23 did not choose |
+| PR-14 | Part J's lane | Not controlled: read, and no speed claim | Controlled |
+| PR-15 | Differing artifacts | Both commits' bytes for each differing input, compressed, with digests, under `base/` and `after/` | Uncompressed |
+| PR-16 | "a later bundle shows this file unchanged" | The rule's blob `2ddc5203` at the rule commit, the base, the after commit and the evidence head, in the conditions table | None recorded |
+| PR-17 | Window order | Window 1 first | Window 2 first |
+| PR-18 | `JsBinder.DeclaratorNames` and `JsBinder.Where` | Moved to `JsTreeFacts`, named in SJL-15.3's cut-over record | A stub `JsBinder`, which part D's control re-declares |
+| PR-19 | Row H18's change | In the one merge | A separate merge, which the rule allows only if each is named, with the after runs at the last |
+| PR-20 | The rehearsal's predeclared list | Below, before any rehearsal | Listing after the rehearsal (the precedent of answer 20) |
+| PR-21 | Row H18's mechanics | A new request mark carrying parameters, body and kind, read by `JsCompiler.TryReadProgramRequest` and mapped to the library's two goals with its function kind; fuel charged on the assembled text as now; the mark documented beside the existing marks | Parsing in the runtime, which breaks rule I3; re-splitting the assembled `(function anonymous(` text in the compiler, a second reading of a source the mark makes explicit |
+| PR-22 | Row PN1's fuel and API | Fuel charged on the encoded source's bytes alone; the API changes additively only | Charging the new payload: fuel moves with no class |
+| PR-23 | Resolution | Read from the model's resolution; slots stay the lowering's; an inherited name in eval code mapped onto today's caller-chain path; no byte moves | Leaving the lowering's resolution computing for itself, which JSD-0088's falsifier names |
+| PR-24 | The module record | The `default` slot name and this family's request keys kept at the wide module compile, read from the model where the facts agree; no byte moves | The specification's `*default*`: "Slot naming stays each engine's" |
+| PR-25 | Row LB1's `break` mapping | The exit a `break` to an outer label uses is unchanged; probed in the predeclared list | Following the library's label-set mapping into emission |
+| PR-26 | Row AB1 in eval code with no caller scopes | Which of D-ab1's eval-code cases (V029, V030) window 1 corrects with `CallerScopes` unset is recorded in SJL-15.3's cut-over record before any run, and class F's AB1 inputs are listed to match; a case it cannot correct moves no byte | Passing `CallerScopes` for the alias decision, which also moves EA0007 and EA0008 |
+| PR-27 | Parts G and J against class F byte moves | A rehearsal checks that no twin or workload artifact moves for row AB1; one that moves for row NE1 or MR2's byte-only move is read as the revision of 2026-11-30 reads it; one that moves for row AB1 puts question Q-W1-5 to the owner | Silence |
+| PR-28 | Rule I3's register row | Read whether it names the frontend clause's subject, as part D's MET line asks, and edited with a dated note if it does not | Left as it is, so part D could not read MET |
+| PR-29 | The rule commit | Stays `8b4e7d62`, the commit that carries all five files; the dated file of 2026-11-30 says so and is filed on this branch | Renaming it to a later merge, which voids the tools commit; a separate docs merge with a new base condition, which changes "The commits" after the tools commit exists |
+| PR-30 | SJL-15.3's cut-over record and answer 21's listing | SJL-15.3's cut-over record is window 1's part of "SJL-15's cut-over record", and names the `pin-13/` listing; SJL-15.4's completes it | Naming the listing only at window 2 |
+| PR-31 | One run, one lock | Each bundle run, from its first step to its last, is one invocation of the gated run script, disk checked before it | One lock per command, under which another stage may build between steps |
+| PR-32 | The hold's budget | Read before the pre-merge check | - |
+| PR-NE1 | The lowering's names where the language names a value (row NE1) | Under answer 22 the lowering reads the model's NamedEvaluation names; a name that moves is class F's row NE1 | Keeping this family's naming, which answer 22 did not choose |
+
+**The predeclared list (PR-20)**, before any rehearsal; a rehearsal decides nothing, and a difference outside the classes
+as filed and outside this list stops it:
+- `--checks` rows the merge revises: `BinderChecks.cs`'s row "early error: continue to the outer label of a label set
+  stays refused" (`a: b: while (1) { continue a; }`, `2208@1:19`), class F row LB1; every other row of part H's suites
+  the merge revises or deletes is listed with its diff in SJL-15.3's cut-over record. The revision of 2026-11-16b's "a
+  --checks row outside the population that the window's merge deletes or rewrites because it reads a type the window
+  deletes": none, since `git grep JsBinder` finds no hit under `src/compositions/`.
+- Rows RS1 and RS2 (resolution) and MR1 (the module record): no difference expected.
+- Row LB1's `break` case `A: B: while (1) break A;`: no difference expected (PR-25).
+- Row PN1: the test262 eval-code paths where a private name moves from the executor's refusal to the compile's (class T),
+  and the eval-code inputs refused at both whose first code moves to EA0009 (PR-8).
+- Row EA0005: the inputs refused at both whose EA0005 moves from 0:0 to the library's place, and the inputs accepted at
+  the base and refused after with its code, the seven E6 lines of answer 20 among them if the base accepts them (T028759,
+  T028761, T028764, T028766, T028768, T029504 and T029513, variant E6); row EE0130's arrow-parameter reach, an input
+  using `arguments` in an arrow's parameters in a field, accepted at the base and refused after.
+- Row NE1: an anonymous class with a static element at a computed key (JSC-238); `[(a) = function () {}] = []`, which
+  this family names "a" and the specification does not; `using` declarations and auto-accessor fields, the model's
+  names beyond the edition.
+- Row MR2's byte-only move: a module accepted at both commits whose body unit's flags move.
+- Class P: FF3, FF4 and FF5 moves in either direction.
+- Row AB1: `semantics/annex-b/ab1/0005` and test262's
+  `annexB/language/function-code/block-decl-func-skip-arguments.js`; D-ab1's eval-code cases as PR-26 records them.
+- Rows H18 and H20: the dynamic function's goals and `continue` to a label of a loop's label set, fail to pass.
+- Noise, listed apart and not a stop: part A's C4 kinds, and the native form's exhausted variants whose allowance moves
+  between the wall clock and fuel or nested loads.
