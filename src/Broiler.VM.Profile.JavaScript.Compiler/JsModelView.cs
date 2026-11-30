@@ -146,6 +146,12 @@ internal sealed class JsModelView
                 }
 
                 aliased.Add(statement);
+
+                // (Noted 2026-11-30, after review: the owner is the hoisting scope the block or switch scope sits in, the
+                // model's own scope chain walked up to it. The model's alias decision says THAT the block function is
+                // aliased; the scope that owns the alias's binding is the one the lowering declares it in, and the walk
+                // reads the model's parent links, deciding nothing the model decides. Reading the owner from the
+                // Declaration that AnnexBAlias returns was the alternative not taken.)
                 var owner = VariableScopeOf(scope).Node;
 
                 if (!aliases.TryGetValue(owner, out var names))
@@ -321,6 +327,9 @@ internal sealed class JsModelView
             }
         }
 
+        // (Noted 2026-11-30, after review: the strictness test is a guard and not a second decision. The model aliases no
+        // block function of strict code, so the test drops nothing the model's alias decision admitted; it keeps a
+        // strict body from declaring a sloppy alias if the two ever disagreed. Dropping it was the alternative not taken.)
         var owned = !strict && aliases.TryGetValue(node, out var aliased) ? aliased : [];
         var answer = new HoistingScope(
             strict,

@@ -138,8 +138,13 @@ internal static class JsFrontend
     /// model's refusal is then handed on in <see cref="Parsed.SemanticRefusals"/> for the caller to report where
     /// the binder's were. An accepted unit is parsed once.
     /// </remarks>
+    // (Revised 2026-11-30, at SJL-15.3's window 1, after review: the criterion below states the contract of the
+    // double parse above and no longer ties a module's top-level await to the admission walk, which the lowering stops
+    // reading at the branch's commit on the module record (row MR2). It read "a unit with any library diagnostic or
+    // admission refusal answers a tree, a unit with none answers a refusal, or an accepted unit's top-level-await
+    // answer is not the admission walk's".)
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=A874B6
-    // Broiler-Falsified-If: a unit with any library diagnostic or admission refusal answers a tree, a unit with none answers a refusal, or an accepted unit's top-level-await answer is not the admission walk's
+    // Broiler-Falsified-If: a unit with a syntax diagnostic or an admission refusal answers a tree, a unit only the model refuses and the admission walk admits answers anything but the model-off parse's tree with the model's refusals and no model, or a unit parsed with the model that nothing refuses answers anything but its tree and its model with no refusal
     // Broiler-Human:        PENDING
     internal static Parsed Parse(string text, SliceParseOptions options, bool forceStrict, bool admitsBigInt, bool model)
     {

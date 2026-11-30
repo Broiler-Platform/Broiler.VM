@@ -329,6 +329,8 @@ internal static class BinderChecks
         // errors alone, the first in source order, so a unit with several holds that one, and seventy reach no cap;
         // part B's class S7. The rows were named "early errors are in source order" and "early errors stop at 64",
         // and read "2207@1:1 2212@1:30" and sixty-four 2207s, "2207@1:1" to "2207@1:442", seven columns apart.)
+        // (noted 2026-11-30, later, after review: the cap row's expected value read, verbatim,
+        // "string.Join(" ", Enumerable.Range(0, 64).Select(i => "2207@1:" + (1 + (7 * i))))".)
         yield return Refused(
             "early errors: the first in source order is reported alone",
             "break; function f() { return super.x; }",
