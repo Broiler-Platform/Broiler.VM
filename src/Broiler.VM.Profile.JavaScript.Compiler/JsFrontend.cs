@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   4
-// Annotated:        4/4
-// Exempt:           4
-// Human-reviewed:   0/4
+// Relevant units:   5
+// Annotated:        5/5
+// Exempt:           6
+// Human-reviewed:   0/5
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         3/3
+// Criteria:         4/4
 // Resource impact:  2/10 max
-// Unverified:       4
+// Unverified:       5
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -92,6 +92,28 @@ internal static class JsFrontend
         internal System.Collections.Generic.IReadOnlyDictionary<SyntaxNode, bool> Strictness { get; init; } =
             new System.Collections.Generic.Dictionary<SyntaxNode, bool>();
 
+        /// <summary>
+        /// The library's semantic model of the unit (SJL-15.3, window 1), or <see langword="null"/> when the
+        /// model was not asked for, or the unit's model refused it and <see cref="SemanticRefusals"/> holds why.
+        /// </summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=9F4662
+        // Broiler-Human:        PENDING
+        internal Broiler.ECMAScript.Semantics.SemanticModel? Model { get; init; }
+
+        /// <summary>
+        /// The library's first refusal of the model's own early errors, the stage table's <c>semantics</c> rows,
+        /// mapped onto this family's registry; empty when the model admitted the unit or was not asked for.
+        /// </summary>
+        /// <remarks>
+        /// <b>It is reported where the binder's refusals were</b>, after the admission walk's and the numeric
+        /// admission's, so that a unit those stages refuse is refused by them as before, and a unit only the
+        /// model refuses has the library's first refusal alone in place of the binder's list (correspondence
+        /// rows EE1 and EE2, part B's class S7 of bundle <c>sjl-15-001</c>).
+        /// </remarks>
+        // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=9C95F9
+        // Broiler-Falsified-If: a unit the model refuses is reported with a list other than the library's first refusal, or before the admission walk's or the numeric admission's refusal of the same unit
+        // Broiler-Human:        PENDING
+        internal System.Collections.Generic.IReadOnlyList<SliceSourceDiagnostic> SemanticRefusals { get; init; } = [];
     }
 
     /// <summary>
@@ -106,12 +128,40 @@ internal static class JsFrontend
     /// binder alike (decision D16).
     /// </param>
     /// <param name="admitsBigInt">Whether the request's manifest admits BigInt literals.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=498599
+    /// <param name="model">
+    /// Whether the library also builds its semantic model (SJL-15.3, window 1): on for the units the binder ran on,
+    /// a script, eval code and a module compiled, and off for the module-requests path, which never ran the binder.
+    /// </param>
+    /// <remarks>
+    /// <b>A unit the model refuses is parsed once more without it</b>, so that the syntax refusals, the admission
+    /// walk's and the numeric admission's come first, in the order the binder's refusals came after them; the
+    /// model's refusal is then handed on in <see cref="Parsed.SemanticRefusals"/> for the caller to report where
+    /// the binder's were. An accepted unit is parsed once.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=A874B6
     // Broiler-Falsified-If: a unit with any library diagnostic or admission refusal answers a tree, a unit with none answers a refusal, or an accepted unit's top-level-await answer is not the admission walk's
     // Broiler-Human:        PENDING
-    internal static Parsed Parse(string text, SliceParseOptions options, bool forceStrict, bool admitsBigInt)
+    internal static Parsed Parse(string text, SliceParseOptions options, bool forceStrict, bool admitsBigInt, bool model)
     {
-        var result = SyntaxParser.Parse(Request(text, options, forceStrict));
+        var result = SyntaxParser.Parse(Request(text, options, forceStrict, model));
+        System.Collections.Generic.List<SliceSourceDiagnostic>? semantic = null;
+
+        if (model && result.Diagnostics.Count != 0 && OnlySemantic(result.Diagnostics))
+        {
+            semantic = new System.Collections.Generic.List<SliceSourceDiagnostic>(result.Diagnostics.Count);
+
+            foreach (var diagnostic in result.Diagnostics)
+            {
+                if (semantic.Count >= SliceSourceDiagnostic.MaximumPerStage)
+                {
+                    break;
+                }
+
+                semantic.Add(JsFrontendDiagnostics.Map(diagnostic, text));
+            }
+
+            result = SyntaxParser.Parse(Request(text, options, forceStrict, model: false));
+        }
 
         if (result.Diagnostics.Count != 0 || result.Tree is null)
         {
@@ -154,7 +204,25 @@ internal static class JsFrontend
             Tokens = result.Tokens,
             BigInts = admission.BigIntValues,
             Strictness = strictness,
+            Model = semantic is null ? result.Model : null,
+            SemanticRefusals = semantic is null ? [] : semantic,
         };
+    }
+
+    /// <summary>Whether every diagnostic of a refused parse is one of the model's own, a <c>semantics</c> row.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=3FF6B5
+    // Broiler-Human:        PENDING
+    private static bool OnlySemantic(System.Collections.Generic.IReadOnlyList<SyntaxDiagnostic> diagnostics)
+    {
+        foreach (var diagnostic in diagnostics)
+        {
+            if (diagnostic.Phase != DiagnosticPhase.Semantics)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /// <summary>The library's request for one unit, from this family's options (decision D16).</summary>
@@ -179,10 +247,10 @@ internal static class JsFrontend
     /// retained for the module goal alone, whose anchors the tree does not carry (decision D15).
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=8B2805
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=FECA6A
     // Broiler-Falsified-If: the caller's forced strictness does not force strict code, an eval unit's function flag does not admit new.target, a script's options admit top-level await, a module's nesting bound differs from its options', or a refused unit reports more than one parse diagnostic
     // Broiler-Human:        PENDING
-    private static ParseRequest Request(string text, SliceParseOptions options, bool forceStrict)
+    private static ParseRequest Request(string text, SliceParseOptions options, bool forceStrict, bool model)
     {
         var flags = options.EvalFlags;
         var evaluated = options.IsEval;
@@ -210,6 +278,7 @@ internal static class JsFrontend
             {
                 Switches = switches,
                 Limits = limits,
+                BuildSemanticModel = model,
                 Context = new InheritedContext
                 {
                     InFunction = (flags & Format.JsFormat.EvalRequestFlags.InFunction) != 0,
@@ -222,6 +291,7 @@ internal static class JsFrontend
             {
                 Switches = switches,
                 Limits = limits,
+                BuildSemanticModel = model,
                 RetainTokens = goal == ParseGoal.Module,
             };
     }

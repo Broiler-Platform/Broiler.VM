@@ -48,6 +48,15 @@ namespace Broiler.VM.Composition.JavaScript.SliceCompiler;
 /// 2026-11-08: it read "after its 2207", the code registry revision 19 left for 2219)</i>.
 /// </para>
 /// <para>
+/// <i>Revised 2026-11-30, at SJL-15.3's window 1: the wide path asks the library for its semantic model, and a
+/// unit the model refuses is refused with the library's first refusal alone, where the binder's list was
+/// (correspondence rows EE1 and EE2). Five rows move and each quotes what it read: the list in source order and
+/// its cap of 64 hold the first refusal alone (part B's class S7); the two rows on <c>arguments</c> in eval code
+/// in a field initialiser hold the library's one diagnostic at its place (class F, row EA0005); and the
+/// overridden function of sloppy eval code is refused (class F, row EE0075). The paragraph above is left as
+/// written.</i>
+/// </para>
+/// <para>
 /// <i>Revised 2026-11-09, at SJL-13.3's step 1: the wide path parses through the shared syntax library,
 /// which reports its first refusal alone (JSD-0083 decision D11) and checks at the parse the rules the
 /// stage table assigns <c>syntax</c> (decisions D10 and D20). Rows whose list held a diagnostic after
@@ -268,15 +277,21 @@ internal static class BinderChecks
             "early error: arguments in a static block",
             "class A { static { arguments; } }",
             "2216@1:11");
+        // (revised 2026-11-30, at SJL-15.3's window 1: the library reports EA0005, `arguments` in eval code whose
+        // caller is a field initialiser, once for the unit, at its first reference, where the binder reported it at
+        // no place once for each reference; part B's class F, row EA0005, its move from 0:0 and its list shrinking to
+        // the library's one diagnostic, as the owner's answers 25 and 29 and bundle sjl-15-001's revisions of
+        // 2026-11-30 read. The first row was named "early error: arguments in eval code in a field initialiser, once
+        // for each reference" and read "2216@0:0 2216@0:0"; the second read "2216@0:0".)
         yield return Refused(
-            "early error: arguments in eval code in a field initialiser, once for each reference",
+            "early error: arguments in eval code in a field initialiser, once, at the first reference",
             "arguments; arguments;",
-            "2216@0:0 2216@0:0",
+            "2216@1:1",
             inField);
         yield return Refused(
             "early error: arguments in eval code in a field initialiser, read and written, once",
             "arguments += 1;",
-            "2216@0:0",
+            "2216@1:1",
             inField);
 
         // a module's declaration, collision and export checks
@@ -310,14 +325,18 @@ internal static class BinderChecks
 
         // the list: source order where the lowering reported the hoisted function first, the cap, and
         // one report for a finally block the lowering compiled twice
+        // (revised 2026-11-30, at SJL-15.3's window 1: the library reports its first refusal of the model's early
+        // errors alone, the first in source order, so a unit with several holds that one, and seventy reach no cap;
+        // part B's class S7. The rows were named "early errors are in source order" and "early errors stop at 64",
+        // and read "2207@1:1 2212@1:30" and sixty-four 2207s, "2207@1:1" to "2207@1:442", seven columns apart.)
         yield return Refused(
-            "early errors are in source order",
+            "early errors: the first in source order is reported alone",
             "break; function f() { return super.x; }",
-            "2207@1:1 2212@1:30");
+            "2207@1:1");
         yield return Refused(
-            "early errors stop at 64",
+            "early errors: seventy are reported as the first alone",
             string.Concat(Enumerable.Repeat("break; ", 70)),
-            string.Join(" ", Enumerable.Range(0, 64).Select(i => "2207@1:" + (1 + (7 * i)))));
+            "2207@1:1");
         yield return Refused(
             "early error in a finally block is reported once",
             "try {} finally { break; }",
@@ -330,9 +349,16 @@ internal static class BinderChecks
         // code the lowering never lowers is walked silently: a sloppy evaluated program's function
         // that a later one of the same name overrides is never compiled, so its early error is none
         // and the program stays accepted
-        yield return Accepted(
-            "early error in an overridden function of sloppy eval code is not reported",
+        // (revised 2026-11-30, at SJL-15.3's window 1: the library checks every function declaration, an overridden
+        // one included, so the `super` of its body is refused, clause 15.2.1's "It is a Syntax Error if FunctionBody
+        // Contains SuperProperty is true."; part B's class F, row EE0075, as the owner's answer 26 and bundle
+        // sjl-15-001's second revision of 2026-11-30 read. The row was named "early error in an overridden function of
+        // sloppy eval code is not reported" and was an Accepted row: "expected the compilation to produce bytes with
+        // no diagnostic". The comment above is left as written.)
+        yield return Refused(
+            "early error in an overridden function of sloppy eval code is reported",
             "function f() { return super.x; } function f() {}",
+            "2212@1:23",
             EvalFlags.None);
 
         // and what a construct the binder refuses holds is walked, as every refused construct is: the

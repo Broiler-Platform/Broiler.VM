@@ -734,7 +734,7 @@ public sealed partial class JsCompiler
     /// raises reaches the caller as it would have on the caller's own thread.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=94C0CA
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=43913A
     // Broiler-Falsified-If: the parse of a module's requests runs on the calling thread
     // Broiler-Human:        PENDING
     public static JsModuleRequests Requests(string text, SliceParseOptions options) =>
@@ -742,7 +742,7 @@ public sealed partial class JsCompiler
         {
             var compiler = new JsCompiler();
 
-            if (!compiler.TryParse(text, options, forceStrict: true, out var program))
+            if (!compiler.TryParse(text, options, forceStrict: true, model: false, out var program))
             {
                 return new JsModuleRequests(false, [], compiler.diagnostics);
             }
@@ -847,7 +847,7 @@ public sealed partial class JsCompiler
         });
 
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=29B57C
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=2CFBE8
     // Broiler-Human:        PENDING
     private JsCompilation Run(
         System.Collections.Generic.IReadOnlyList<JsScriptUnit> scripts,
@@ -874,7 +874,7 @@ public sealed partial class JsCompiler
             var forceStrict = script.ForceStrict ||
                 (evaluated && (script.Options.EvalFlags & JsFormat.EvalRequestFlags.Strict) != 0);
 
-            var parsed = JsFrontend.Parse(script.Text, script.Options, forceStrict, request.AdmitsBigIntLiterals);
+            var parsed = JsFrontend.Parse(script.Text, script.Options, forceStrict, request.AdmitsBigIntLiterals, model: true);
 
             if (parsed.Diagnostics.Count != 0)
             {
@@ -906,6 +906,16 @@ public sealed partial class JsCompiler
             // unit's lowering reads it from the binder, so the facts and the emission cannot be told
             // two different strictnesses.
             unitParse = parsed;
+
+            // THE MODEL'S OWN EARLY ERRORS REFUSE THE UNIT WHERE THE BINDER'S DID (SJL-15.3, window 1): after
+            // the parse, the admission walk and the numeric admission, and before any of it is lowered. The list
+            // is the library's first refusal alone (correspondence rows EE1 and EE2).
+            if (parsed.SemanticRefusals.Count != 0)
+            {
+                diagnostics.AddRange(parsed.SemanticRefusals);
+                return Refused(first, script.SourceName);
+            }
+
             binder = JsBinder.Bind(parsed, forceStrict, script.Options);
 
             // A UNIT ITS BINDER REFUSES IS NOT LOWERED (SJL-12.6 item 2, JSD-0080 decisions D10 and
@@ -1004,8 +1014,15 @@ public sealed partial class JsCompiler
                 }
             }
 
-            if (!TryParse(text, module.Options, forceStrict: true, out var program))
+            if (!TryParse(text, module.Options, forceStrict: true, model: true, out var program))
             {
+                return new JsCompilation(false, null, diagnostics);
+            }
+
+            // A MODULE THE MODEL REFUSES IS NOT LOWERED, its refusal standing where the binder's did.
+            if (unitParse.SemanticRefusals.Count != 0)
+            {
+                diagnostics.AddRange(unitParse.SemanticRefusals);
                 return new JsCompilation(false, null, diagnostics);
             }
 
@@ -1070,13 +1087,13 @@ public sealed partial class JsCompiler
         return new JsCompilation(false, null, diagnostics);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=862D22
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=689114
     // Broiler-Human:        PENDING
     private bool TryParse(
-        string text, SliceParseOptions options, bool forceStrict, out Broiler.ECMAScript.Syntax.ProgramNode program)
+        string text, SliceParseOptions options, bool forceStrict, bool model, out Broiler.ECMAScript.Syntax.ProgramNode program)
     {
         program = null!;
-        var parsed = JsFrontend.Parse(text, options, forceStrict, request.AdmitsBigIntLiterals);
+        var parsed = JsFrontend.Parse(text, options, forceStrict, request.AdmitsBigIntLiterals, model);
         awaited = parsed.SawTopLevelAwait;
         unitParse = parsed;
 
