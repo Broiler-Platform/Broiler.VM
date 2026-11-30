@@ -54,7 +54,10 @@ namespace Broiler.VM.Composition.JavaScript.SliceCompiler;
 /// its cap of 64 hold the first refusal alone (part B's class S7); the two rows on <c>arguments</c> in eval code
 /// in a field initialiser hold the library's one diagnostic at its place (class F, row EA0005); and the
 /// overridden function of sloppy eval code is refused (class F, row EE0075). The paragraph above is left as
-/// written.</i>
+/// written. (Added later that day, after review: a sixth row moves too, the <c>continue</c> to the outer label of a
+/// label set, accepted from hand-off H20 (class F, row LB1), with its own dated comment; and three Annex B rows are added
+/// for a block function named <c>arguments</c> that the model resolves dynamically, which the commit taking the model's
+/// resolution, <c>82de2bd9</c>, refused with the lowering's defect. "Five rows move" is left as written.)</i>
 /// </para>
 /// <para>
 /// <i>Revised 2026-11-09, at SJL-13.3's step 1: the wide path parses through the shared syntax library,
@@ -102,6 +105,27 @@ internal static class BinderChecks
             "annex b admits a block function named after the function expression around it",
             "(function g() { var before = typeof g; { function g() {} } return before + ':' + typeof g; })();",
             "undefined:function");
+
+        // (Added 2026-11-30, after review, at SJL-15.3's window 1: a block function named `arguments` where the variable
+        // environment holds no `arguments` binding, an arrow's or a function's with parameter expressions, which the shared
+        // model resolves dynamically with reason BlockFunction (Annex B.3.2, FunctionDeclarationInstantiation step
+        // 32.a.i.2.c). The lowering keeps its Annex B alias for it and compiles it, as the commit before the resolution
+        // commit did; that commit, 82de2bd9, raised its defect on all three.)
+        yield return Language(
+            "annex b: a block function named arguments in an arrow is the arrow's alias",
+            "(function () { return (() => { { function arguments() { return 1; } } return typeof arguments; })(); })();",
+            "function");
+
+        yield return Language(
+            "annex b: a block function named arguments in a function with parameter expressions is its alias",
+            "function f(a = 1) { { function arguments() { return 1; } } return typeof arguments; } f();",
+            "function");
+
+        yield return Language(
+            "annex b: a block function named arguments in an arrow inside a function with parameter expressions",
+            "var g = function (a = 0) { var h = () => { { function arguments() {} } return typeof arguments; }; return h(); };" +
+            " g();",
+            "function");
 
         foreach (var row in EarlyErrors())
         {

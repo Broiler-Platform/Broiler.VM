@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   26
-// Annotated:        26/26
+// Relevant units:   27
+// Annotated:        27/27
 // Exempt:           24
-// Human-reviewed:   0/26
+// Human-reviewed:   0/27
 // IP risk:          None
 // Security risk:    High
-// Criteria:         8/7
+// Criteria:         9/8
 // Resource impact:  3/10 max
-// Unverified:       26
+// Unverified:       27
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -282,17 +282,35 @@ internal sealed class JsModelView
     /// <b>The reference is the node the name is written as</b>: an identifier reference, a binding identifier, or an
     /// assignment pattern's leaf, seen through its parentheses. A node that is none of them is the lowering's defect.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=32D56C
-    // Broiler-Falsified-If: a name the model resolves dynamically is answered static, one it resolves otherwise is answered dynamic, or a search that passes a direct eval's variables is answered as passing none
+    /// <remarks>
+    /// <b>An <c>arguments</c> binding a block function's evaluation may create is the lowering's Annex B alias</b>
+    /// (correction of 2026-11-30, after review): the model answers such a name <see cref="ResolutionKind.Dynamic"/>, with
+    /// the variable environment's scope as an entry whose reason is <see cref="DynamicReason.BlockFunction"/> (Annex B.3.2,
+    /// FunctionDeclarationInstantiation step 32.a.i.2.c), and the lowering declares the alias the model's
+    /// <c>AnnexBAlias</c> answers in that function's record, as it did before window 1. So the entries searched are those
+    /// before the first that stands for a function whose record holds an <c>arguments</c> alias, and every other entry
+    /// that is not a <c>with</c> scope is searched only where a sloppy direct eval may add to it, as the model's entry
+    /// contract tells the two apart (<c>EnvironmentOf(entry.Node)</c>'s <c>DirectEvalInParameters</c> and
+    /// <c>DirectEvalInBody</c>); an answer with no searched entry is lowered statically.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=129834
+    // Broiler-Falsified-If: a name the model resolves dynamically through a with scope or a sloppy direct eval's variables before the lowering's Annex B alias of arguments is answered static, one it resolves otherwise is answered dynamic, or a search that passes a direct eval's variables is answered as passing none
     // Broiler-Human:        PENDING
+    // (Revised 2026-11-30, after review, at SJL-15.3's window 1: every Dynamic answer was answered searched, and every
+    // entry that is not a with scope as a direct eval's variables, so an `arguments` the model answers dynamic through a
+    // block function's entry alone (an arrow's, or a function's with parameter expressions) reached the lowering's
+    // defect, which its parent compiled. The Falsified-If read "a name the model resolves dynamically is answered static,
+    // one it resolves otherwise is answered dynamic, or a search that passes a direct eval's variables is answered as
+    // passing none".)
     internal bool ResolvesDynamically(SyntaxNode reference, out bool throughEval)
     {
-        var resolution = reference switch
+        var (resolution, name) = reference switch
         {
-            Identifier identifier => model.Resolve(identifier),
-            BindingIdentifier binding => model.Resolve(binding),
-            TargetPattern { Target: var written } when JsTreeFacts.Unwrap(written) is Identifier identifier => model.Resolve(identifier),
-            Expression written when JsTreeFacts.Unwrap(written) is Identifier identifier => model.Resolve(identifier),
+            Identifier identifier => (model.Resolve(identifier), identifier.Name),
+            BindingIdentifier binding => (model.Resolve(binding), binding.Name),
+            TargetPattern { Target: var written } when JsTreeFacts.Unwrap(written) is Identifier identifier =>
+                (model.Resolve(identifier), identifier.Name),
+            Expression written when JsTreeFacts.Unwrap(written) is Identifier identifier => (model.Resolve(identifier), identifier.Name),
             _ => throw new System.InvalidOperationException(
                 "the lowering asked the model's resolution of a node that names no binding, at " +
                     JsTreeFacts.At(reference).Line + ":" + JsTreeFacts.At(reference).Column),
@@ -305,12 +323,52 @@ internal sealed class JsModelView
             return false;
         }
 
+        var searched = false;
+
         foreach (var dynamic in resolution.DynamicScopes)
         {
-            throughEval |= dynamic.Kind != ScopeKind.With;
+            if (dynamic.Kind == ScopeKind.With)
+            {
+                searched = true;
+                continue;
+            }
+
+            // THE LOWERING'S ALIAS OF `arguments` IS WHERE ITS SEARCH STOPS: the record of the function this entry
+            // stands for holds the binding, and the entries past it are past the binding.
+            if (name == "arguments" && aliases.TryGetValue(dynamic.Node, out var owned) && owned.Contains(name))
+            {
+                break;
+            }
+
+            if (name == "arguments" && !GainsByEval(dynamic))
+            {
+                break;
+            }
+
+            searched = true;
+            throughEval = true;
         }
 
-        return true;
+        return searched;
+    }
+
+    /// <summary>
+    /// Whether a dynamic entry that is not a <c>with</c> scope stands for an environment a sloppy direct <c>eval</c> may add
+    /// to, as the model's entry contract reads it: a <see cref="ScopeKind.Parameters"/> entry where the function's
+    /// parameters hold such a call, or its body does and the variable environment is not separate; any other entry where
+    /// the function's body holds one. An entry that is neither may gain <c>arguments</c> alone, by a block function.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=858675
+    // Broiler-Falsified-If: an entry the model adds for a sloppy direct eval is answered false, or one it adds for a block function's arguments alone is answered true
+    // Broiler-Human:        PENDING
+    private bool GainsByEval(Scope entry)
+    {
+        var environment = model.EnvironmentOf(entry.Node);
+
+        return entry.Kind == ScopeKind.Parameters
+            ? environment.DirectEvalInParameters ||
+                (environment.DirectEvalInBody && !model.FactsOf(entry.Node).HasSeparateVariableEnvironment)
+            : environment.DirectEvalInBody;
     }
 
     /// <summary>Every private name one class body declares, in source order and once each.</summary>
