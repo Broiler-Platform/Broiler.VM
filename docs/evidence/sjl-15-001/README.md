@@ -1106,3 +1106,13 @@ and the binder pass is deleted. SJL-15.3's cut-over record, window 1's part of S
 - **Rule I3's register row (reading PR-28).** It names the frontend clause's subject, Broiler.ECMAScript.Frontend as the
   compiler references it; its version, `0.1.0-preview.10` in its note of 2026-11-08, is now `0.1.0-preview.13`, and the
   row gains a dated note saying so. The subject is unchanged.
+
+*(Noted 2026-11-30, last, on the same branch after its records commit `841e6147`; the notes above are left as written.)*
+**How the last code commits were checked.** The cut-over record's "from a `git archive` of each commit's tree" holds
+exactly for the commits `52ffd1f2`, `23c5f0fb` and `2fb4e4fb`, and for `53eaf9b1`, whose tree was also run whole (build,
+tests, `--checks --verbose`, the parse corpus and census) and with the engine-level vectors. For `45631458`, `9ccc1a21`,
+`82de2bd9` and `53eaf9b1` the parse corpus, `--checks` and the full tests were first run on trees that the commits then
+changed in their generated files and in no compiled line: the profile's API baseline (the additive lines of rows PN1 and
+H18), two annotation lines of H18's units that rules J1, J2 and J10 asked for, and one dated comment of the admission walk
+moved above its annotation block; the generator and the architecture tests were then run on each commit's own tree, and
+failed on the base's names alone. The comparisons against the base and against each commit's parent are those runs'.
