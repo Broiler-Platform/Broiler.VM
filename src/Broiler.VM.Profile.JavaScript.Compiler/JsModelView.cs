@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   25
-// Annotated:        25/25
+// Relevant units:   26
+// Annotated:        26/26
 // Exempt:           24
-// Human-reviewed:   0/25
+// Human-reviewed:   0/26
 // IP risk:          None
 // Security risk:    High
-// Criteria:         7/6
+// Criteria:         8/7
 // Resource impact:  3/10 max
-// Unverified:       25
+// Unverified:       26
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -271,6 +271,47 @@ internal sealed class JsModelView
         ClassExpression { Class.Name: null } definition => definition.Class,
         _ => null,
     };
+
+    /// <summary>
+    /// Whether the shared model resolves a name the lowering meets dynamically, through a <c>with</c> object or a sloppy
+    /// direct <c>eval</c>'s variables (<c>SemanticModel.Resolve</c>, <c>ResolutionKind.Dynamic</c>; correspondence rows RS1
+    /// and RS2), and whether a direct eval's variables are among the records the search passes. A name the model resolves
+    /// statically, to the global object or through eval code's caller is not searched for.
+    /// </summary>
+    /// <remarks>
+    /// <b>The reference is the node the name is written as</b>: an identifier reference, a binding identifier, or an
+    /// assignment pattern's leaf, seen through its parentheses. A node that is none of them is the lowering's defect.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=32D56C
+    // Broiler-Falsified-If: a name the model resolves dynamically is answered static, one it resolves otherwise is answered dynamic, or a search that passes a direct eval's variables is answered as passing none
+    // Broiler-Human:        PENDING
+    internal bool ResolvesDynamically(SyntaxNode reference, out bool throughEval)
+    {
+        var resolution = reference switch
+        {
+            Identifier identifier => model.Resolve(identifier),
+            BindingIdentifier binding => model.Resolve(binding),
+            TargetPattern { Target: var written } when JsTreeFacts.Unwrap(written) is Identifier identifier => model.Resolve(identifier),
+            Expression written when JsTreeFacts.Unwrap(written) is Identifier identifier => model.Resolve(identifier),
+            _ => throw new System.InvalidOperationException(
+                "the lowering asked the model's resolution of a node that names no binding, at " +
+                    JsTreeFacts.At(reference).Line + ":" + JsTreeFacts.At(reference).Column),
+        };
+
+        throughEval = false;
+
+        if (resolution.Kind != ResolutionKind.Dynamic)
+        {
+            return false;
+        }
+
+        foreach (var dynamic in resolution.DynamicScopes)
+        {
+            throughEval |= dynamic.Kind != ScopeKind.With;
+        }
+
+        return true;
+    }
 
     /// <summary>Every private name one class body declares, in source order and once each.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=4BE2C0

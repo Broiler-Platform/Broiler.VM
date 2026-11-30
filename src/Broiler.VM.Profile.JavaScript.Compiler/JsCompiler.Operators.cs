@@ -25,7 +25,7 @@ namespace Broiler.VM.Profile.JavaScript.Compiler;
 public sealed partial class JsCompiler
 {
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=A81EBE
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=2181D1
     // Broiler-Human:        PENDING
     private void CompileUnary(UnaryExpression unary)
     {
@@ -42,12 +42,12 @@ public sealed partial class JsCompiler
             case SliceTokenKind.Typeof when operand is Identifier name &&
                 !Resolvable(name.Name) &&
                 (module is null || !module.Imports.ContainsKey(name.Name)):
-                if (Shadowable(name.Name, out var absent))
+                if (Shadowable(name.Name, name, out var absent))
                 {
                     // `with (o) { typeof x }` is the object's value when it has one and the absent
                     // global's `"undefined"` when nothing has it, so the search's fall-back arm is
                     // the read that does not throw.
-                    EmitDynamicName(name.Name, absent, wantsBase: false, orUndefined: true);
+                    EmitDynamicName(name.Name, name, absent, wantsBase: false, orUndefined: true);
                 }
                 else if (TryEvalHops(out var evalHops))
                 {
@@ -68,7 +68,7 @@ public sealed partial class JsCompiler
             // fall-back arm pushes. The operand is NOT evaluated on either path, because `delete` of
             // a reference never evaluates it.
             case SliceTokenKind.Delete when operand is Identifier bare &&
-                Shadowable(bare.Name, out var reachable):
+                Shadowable(bare.Name, bare, out var reachable):
             {
                 var live = buffer.Height;
                 var key = InternedName(bare.Name);
@@ -270,7 +270,7 @@ public sealed partial class JsCompiler
         Emit(add);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=3202E2
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=8FF17A
     // Broiler-Human:        PENDING
     private void CompileUpdate(UpdateExpression update)
     {
@@ -281,14 +281,14 @@ public sealed partial class JsCompiler
         var one = request.AdmitsBigIntLiterals ? (ushort)0 : NumberConstant(1);
         var add = update.Operator == UpdateOperator.Increment ? JsOpcode.Add : JsOpcode.Subtract;
 
-        if (operand is Identifier postfixed && !update.IsPrefix && Shadowable(postfixed.Name, out _))
+        if (operand is Identifier postfixed && !update.IsPrefix && Shadowable(postfixed.Name, postfixed, out _))
         {
             // THE OLD VALUE IS THE ANSWER AND THE WRITE GOES THROUGH THE REFERENCE, so the numeric
             // old value is kept in a slot of its own while the reference's two branches write.
             var owner = FunctionScope();
             var kept = owner.Declare("#update" + owner.SlotCount, constant: false);
 
-            TryEmitShadowedReference(span, postfixed.Name, read: true, () =>
+            TryEmitShadowedReference(span, postfixed.Name, postfixed, read: true, () =>
             {
                 EmitUpdateOperand();
                 Emit(JsOpcode.Duplicate);
@@ -302,7 +302,7 @@ public sealed partial class JsCompiler
         }
 
         if (operand is Identifier prefixed && update.IsPrefix &&
-            TryEmitShadowedReference(span, prefixed.Name, read: true, () =>
+            TryEmitShadowedReference(span, prefixed.Name, prefixed, read: true, () =>
             {
                 EmitUpdateOperand();
                 EmitUpdateStep(add, one);
@@ -313,20 +313,20 @@ public sealed partial class JsCompiler
 
         if (operand is Identifier name)
         {
-            LoadName(span, name.Name);
+            LoadName(span, name.Name, name);
             EmitUpdateOperand();
 
             if (!update.IsPrefix)
             {
                 Emit(JsOpcode.Duplicate);
                 EmitUpdateStep(add, one);
-                StoreName(span, name.Name);
+                StoreName(span, name.Name, name);
                 Emit(JsOpcode.Pop);
                 return;
             }
 
             EmitUpdateStep(add, one);
-            StoreName(span, name.Name);
+            StoreName(span, name.Name, name);
             return;
         }
 
@@ -549,7 +549,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=11E20A
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=13DEFA
     // Broiler-Human:        PENDING
     private void CompileAssignment(AssignmentExpression assignment)
     {
@@ -562,13 +562,13 @@ public sealed partial class JsCompiler
             if (target is Identifier name)
             {
                 if (TryEmitShadowedReference(
-                    span, name.Name, read: false, () => CompileNamedValue(assignment.Value)))
+                    span, name.Name, name, read: false, () => CompileNamedValue(assignment.Value)))
                 {
                     return;
                 }
 
                 CompileNamedValue(assignment.Value);
-                StoreName(span, name.Name);
+                StoreName(span, name.Name, name);
                 return;
             }
 
@@ -626,7 +626,7 @@ public sealed partial class JsCompiler
 
         if (target is Identifier identifier)
         {
-            if (TryEmitShadowedReference(span, identifier.Name, read: true, () =>
+            if (TryEmitShadowedReference(span, identifier.Name, identifier, read: true, () =>
             {
                 CompileExpression(assignment.Value);
                 Emit(opcode);
@@ -635,10 +635,10 @@ public sealed partial class JsCompiler
                 return;
             }
 
-            LoadName(span, identifier.Name);
+            LoadName(span, identifier.Name, identifier);
             CompileExpression(assignment.Value);
             Emit(opcode);
-            StoreName(span, identifier.Name);
+            StoreName(span, identifier.Name, identifier);
             return;
         }
 
@@ -723,7 +723,7 @@ public sealed partial class JsCompiler
         Emit(JsOpcode.ThrowReferenceError);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=2CAC5C
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=D3C4BA
     // Broiler-Human:        PENDING
     private void CompileLogicalAssignment(AssignmentExpression assignment)
     {
@@ -756,7 +756,7 @@ public sealed partial class JsCompiler
                 span, "a logical assignment to a target that is neither a name nor a property");
         }
 
-        LoadName(span, name.Name);
+        LoadName(span, name.Name, name);
         var end = NewLabel();
         Emit(JsOpcode.Duplicate);
 
@@ -779,7 +779,7 @@ public sealed partial class JsCompiler
 
         Emit(JsOpcode.Pop);
         CompileNamedValue(assignment.Value);
-        StoreName(span, name.Name);
+        StoreName(span, name.Name, name);
         Mark(end);
     }
 

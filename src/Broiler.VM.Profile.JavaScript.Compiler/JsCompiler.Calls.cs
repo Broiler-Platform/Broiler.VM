@@ -75,7 +75,7 @@ public sealed partial class JsCompiler
     /// it. This is the one place that decision is made, so an ordinary call and a tagged template
     /// cannot drift apart on it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=234CC8
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=F17580
     // Broiler-Human:        PENDING
     private void EmitCallee(Expression written)
     {
@@ -120,9 +120,9 @@ public sealed partial class JsCompiler
         // `undefined`, and the difference is decided by which of the two branches the search took -
         // which is why the receiver is produced by the same lowering that produced the callee
         // rather than pushed after it.
-        if (callee is Identifier bare && Shadowable(bare.Name, out var limit))
+        if (callee is Identifier bare && Shadowable(bare.Name, bare, out var limit))
         {
-            EmitDynamicName(bare.Name, limit, wantsBase: true, orUndefined: false);
+            EmitDynamicName(bare.Name, bare, limit, wantsBase: true, orUndefined: false);
             return;
         }
 

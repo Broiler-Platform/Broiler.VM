@@ -160,7 +160,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=14497D
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=E01E12
     // Broiler-Human:        PENDING
     private void BindLeaf(SyntaxNode target, BindMode mode)
     {
@@ -178,7 +178,7 @@ public sealed partial class JsCompiler
 
         if (mode == BindMode.Var)
         {
-            StoreName(JsTreeFacts.At(target), name);
+            StoreName(JsTreeFacts.At(target), name, target);
             Emit(JsOpcode.Pop);
             return;
         }

@@ -27,7 +27,7 @@ public sealed partial class JsCompiler
 
     // ---- expressions ---------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=21BC13
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=E97F78
     // Broiler-Human:        PENDING
     private void CompileExpression(Expression written)
     {
@@ -66,7 +66,7 @@ public sealed partial class JsCompiler
                 break;
 
             case Identifier identifier:
-                LoadName(JsTreeFacts.At(identifier), identifier.Name);
+                LoadName(JsTreeFacts.At(identifier), identifier.Name, identifier);
                 break;
 
             case RegularExpressionLiteral pattern:

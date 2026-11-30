@@ -209,7 +209,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C9ED84
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=BDC4EB
     // Broiler-Human:        PENDING
     private void CompileVariable(VariableDeclaration variable)
     {
@@ -317,14 +317,14 @@ public sealed partial class JsCompiler
                 var initialised = name;
 
                 if (TryEmitShadowedReference(
-                    span, initialised, read: false, () => CompileNamedValue(initialiser)))
+                    span, initialised, declarator.Target, read: false, () => CompileNamedValue(initialiser)))
                 {
                     Emit(JsOpcode.Pop);
                     continue;
                 }
 
                 CompileNamedValue(initialiser);
-                StoreName(span, name);
+                StoreName(span, name, declarator.Target);
                 Emit(JsOpcode.Pop);
                 continue;
             }

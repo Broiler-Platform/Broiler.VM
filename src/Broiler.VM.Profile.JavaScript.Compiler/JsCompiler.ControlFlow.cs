@@ -298,7 +298,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=B52E77
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=37E45E
     // Broiler-Human:        PENDING
     private void CompileForIn(ForInStatement loop, int completion, string label)
     {
@@ -318,7 +318,7 @@ public sealed partial class JsCompiler
         if (each.Initialiser is { } initialiser)
         {
             CompileNamedValue(initialiser);
-            StoreName(JsTreeFacts.At(loop), each.Name);
+            StoreName(JsTreeFacts.At(loop), each.Name, ((VariableDeclaration)loop.Left).Declarations[0].Target);
             Emit(JsOpcode.Pop);
         }
 
@@ -402,7 +402,7 @@ public sealed partial class JsCompiler
         }
         else if (each.Declaration == SliceDeclarationKind.Var)
         {
-            StoreName(JsTreeFacts.At(loop), each.Name);
+            StoreName(JsTreeFacts.At(loop), each.Name, ((VariableDeclaration)loop.Left).Declarations[0].Target);
             Emit(JsOpcode.Pop);
         }
         else if (each.Target is not null)
@@ -458,7 +458,7 @@ public sealed partial class JsCompiler
     /// reproduced defect in the language.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=0265B6
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=B481D5
     // Broiler-Human:        PENDING
     private void CompileForOf(ForOfStatement loop, int completion, string label)
     {
@@ -595,7 +595,7 @@ public sealed partial class JsCompiler
         }
         else if (each.Declaration == SliceDeclarationKind.Var)
         {
-            StoreName(JsTreeFacts.At(loop), each.Name);
+            StoreName(JsTreeFacts.At(loop), each.Name, ((VariableDeclaration)loop.Left).Declarations[0].Target);
             Emit(JsOpcode.Pop);
         }
         else if (each.Target is not null)

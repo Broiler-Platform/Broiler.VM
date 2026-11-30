@@ -275,7 +275,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=166871
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=002D04
     // Broiler-Human:        PENDING
     private void CompileObject(ObjectLiteral literal)
     {
@@ -381,7 +381,7 @@ public sealed partial class JsCompiler
             {
                 // A SHORTHAND'S VALUE IS ITS NAME, READ AT THE ENTRY, as the wide parser's tree held it.
                 Position(span);
-                LoadName(span, key);
+                LoadName(span, key, entry.Value);
             }
             else
             {

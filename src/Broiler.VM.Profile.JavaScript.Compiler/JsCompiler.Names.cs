@@ -25,7 +25,7 @@ namespace Broiler.VM.Profile.JavaScript.Compiler;
 public sealed partial class JsCompiler
 {
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=91D781
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=BE7EC3
     // Broiler-Human:        PENDING
     private void CompileStoreTo(SyntaxNode written)
     {
@@ -34,7 +34,7 @@ public sealed partial class JsCompiler
         switch (target)
         {
             case Identifier or BindingIdentifier when JsTreeFacts.IsSimpleName(target, out var name):
-                StoreName(JsTreeFacts.At(target), name);
+                StoreName(JsTreeFacts.At(target), name, target);
                 break;
 
             case MemberExpression { Property: PrivateIdentifier } privateAccess:
@@ -101,15 +101,15 @@ public sealed partial class JsCompiler
 
     // ---- names ---------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=8A3878
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=37ECCE
     // Broiler-Human:        PENDING
-    private void LoadName(SliceSourceSpan span, string name)
+    private void LoadName(SliceSourceSpan span, string name, SyntaxNode reference)
     {
         _ = span;
 
-        if (Shadowable(name, out var limit))
+        if (Shadowable(name, reference, out var limit))
         {
-            EmitDynamicName(name, limit, wantsBase: false, orUndefined: false);
+            EmitDynamicName(name, reference, limit, wantsBase: false, orUndefined: false);
             return;
         }
 
@@ -154,11 +154,11 @@ public sealed partial class JsCompiler
             InternedName(name));
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=EDF5A4
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=B5587B
     // Broiler-Human:        PENDING
-    private void StoreName(SliceSourceSpan span, string name)
+    private void StoreName(SliceSourceSpan span, string name, SyntaxNode reference)
     {
-        StoreNameAfterTheValue(span, name);
+        StoreNameAfterTheValue(span, name, reference);
     }
 
     /// <summary>
@@ -182,11 +182,11 @@ public sealed partial class JsCompiler
     /// writes it as an object environment record does, which is a ReferenceError in strict code
     /// when the property is gone.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=6ACC9D
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=1B5BED
     // Broiler-Human:        PENDING
-    private bool TryEmitShadowedReference(SliceSourceSpan span, string name, bool read, System.Action produce)
+    private bool TryEmitShadowedReference(SliceSourceSpan span, string name, SyntaxNode reference, bool read, System.Action produce)
     {
-        if (!Shadowable(name, out var limit))
+        if (!Shadowable(name, reference, out var limit))
         {
             return false;
         }
@@ -242,15 +242,15 @@ public sealed partial class JsCompiler
     /// For the writes that have no right-hand side to order against - a declaration's initialiser
     /// and a loop variable - where resolving at the write is resolving first.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=8E88CB
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=9EF37A
     // Broiler-Human:        PENDING
-    private void StoreNameAfterTheValue(SliceSourceSpan span, string name)
+    private void StoreNameAfterTheValue(SliceSourceSpan span, string name, SyntaxNode reference)
     {
         // A WRITE ASKS THE SAME OBJECTS A READ ASKS, AND THE TWO ANSWERS DIFFER. `with (o) { x = 1 }`
         // sets `o.x` when the object has the name and reaches the enclosing binding when it does
         // not, so the write is the read's shape with `SetProperty` where `GetProperty` was. Both
         // branches leave the assigned value on the stack, because an assignment is an expression.
-        if (Shadowable(name, out var limit))
+        if (Shadowable(name, reference, out var limit))
         {
             // The value is already on the stack and both branches give it back, so the height at
             // the join is the height here - which the straight-line model cannot see, because the
@@ -387,10 +387,10 @@ public sealed partial class JsCompiler
     /// has a wrong <c>LoadScoped</c> in it before it has a wrong search.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=B1DA0C
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=21154A
     // Broiler-Falsified-If: the bound reaches a record at or beyond the binding this name resolves to
     // Broiler-Human:        PENDING
-    private bool Shadowable(string name, out int limit) => Shadowable(name, out limit, out _);
+    private bool Shadowable(string name, SyntaxNode reference, out int limit) => Shadowable(name, reference, out limit, out _);
 
     /// <summary>
     /// <see cref="Shadowable(string, out int)"/>, also answering whether the search can pass a
@@ -403,13 +403,24 @@ public sealed partial class JsCompiler
     /// binding exactly as it searches a <c>with</c> object. A name the function binds is not searched
     /// there, because an evaluation never introduces one - its declaration writes the existing slot.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=7112BF
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=F50ABA
     // Broiler-Falsified-If: the bound reaches a record at or beyond the binding this name resolves to, or a function that may hold eval variables inside the bound is not reported
     // Broiler-Human:        PENDING
-    private bool Shadowable(string name, out int limit, out bool evalVariables)
+    // (Revised 2026-11-30, at SJL-15.3's window 1, reading PR-23: WHETHER the name is searched for, and whether a direct
+    // eval's variables are among what the search passes, is the shared model's resolution of the reference
+    // (SemanticModel.Resolve, ResolutionKind.Dynamic; rows RS1 and RS2), read through the view; the walk below now gives
+    // the search's bound alone, the lowering's address as (hops, slot) is, over the records the lowering keeps. The
+    // method read "Shadowable(string name, out int limit, out bool evalVariables)" and decided both by the walk, a with
+    // record or a function marked for eval variables before the binding making the name searchable.)
+    private bool Shadowable(string name, SyntaxNode reference, out int limit, out bool evalVariables)
     {
         limit = 0;
-        evalVariables = false;
+
+        if (!view.ResolvesDynamically(reference, out evalVariables))
+        {
+            return false;
+        }
+
         var outermost = -1;
         var hops = 0;
         var current = scope;
@@ -427,7 +438,6 @@ public sealed partial class JsCompiler
             else if (current.EvalVariables)
             {
                 outermost = hops;
-                evalVariables = true;
             }
 
             hops++;
@@ -436,7 +446,10 @@ public sealed partial class JsCompiler
 
         if (outermost < 0)
         {
-            return false;
+            throw new System.InvalidOperationException(
+                "the shared model resolves `" + name + "` dynamically at " + JsTreeFacts.At(reference).Line + ":" +
+                    JsTreeFacts.At(reference).Column +
+                    ", and no record the lowering keeps before its binding is a with object or a function's eval variables");
         }
 
         limit = System.Math.Min(outermost + 1, (int)JsFormat.CeilingScopeDepth);
@@ -464,9 +477,9 @@ public sealed partial class JsCompiler
     /// language says the second read sees that. That is the price of the construct rather than a
     /// shortcoming of this lowering, and it is why nothing outside a <c>with</c> body pays any of it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=97592B
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=D3E64B
     // Broiler-Human:        PENDING
-    private void EmitDynamicName(string name, int limit, bool wantsBase, bool orUndefined)
+    private void EmitDynamicName(string name, SyntaxNode reference, int limit, bool wantsBase, bool orUndefined)
     {
         var live = buffer.Height;
         var key = InternedName(name);
@@ -494,7 +507,7 @@ public sealed partial class JsCompiler
 
             // AND IT IS `undefined` WHEN A FUNCTION'S EVAL VARIABLES ANSWERED, an object no guest code
             // may hold (JSeal V15). Only a search that can pass one pays the instruction.
-            if (Shadowable(name, out _, out var evalVariables) && evalVariables)
+            if (Shadowable(name, reference, out _, out var evalVariables) && evalVariables)
             {
                 Emit(JsOpcode.WithBaseObject);
             }
