@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   27
 // Annotated:        27/27
-// Exempt:           51
+// Exempt:           50
 // Human-reviewed:   0/27
 // IP risk:          Low
 // Security risk:    High
@@ -458,15 +458,6 @@ public sealed partial class JsCompiler
     // Broiler-Human:        PENDING
     private bool strict;
 
-    /// <summary>The facts of the unit being lowered, which its binder pass computed before it was.</summary>
-    /// <remarks>
-    /// <b>One per unit, made when the unit is and read by every emission of it</b> (SJL-12.6 item 1,
-    /// JSD-0080 decision D11): a <c>finally</c> block lowered at three jumps reads the same facts three
-    /// times rather than walking its statements three times.
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=3F1F66
-    // Broiler-Human:        PENDING
-    private JsBinder binder = null!;
 
     /// <summary>
     /// The unit's view of the shared library's semantic model (SJL-15.3, window 1): what each scope declares, the Annex
@@ -900,7 +891,7 @@ public sealed partial class JsCompiler
         });
 
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=F14CE9
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=379ED9
     // Broiler-Human:        PENDING
     private JsCompilation Run(
         System.Collections.Generic.IReadOnlyList<JsScriptUnit> scripts,
@@ -982,18 +973,11 @@ public sealed partial class JsCompiler
                 return Refused(first, script.SourceName);
             }
 
-            binder = JsBinder.Bind(parsed, forceStrict, script.Options);
+            // (Revised 2026-11-30, at SJL-15.3's window 1: the binder is deleted, its early errors being the model's, refused
+            // above, and its facts the model's, read through the view; JSD-0088's deletion. The unit was bound here, by
+            // "binder = JsBinder.Bind(parsed, forceStrict, script.Options);", and a unit whose binder reported a diagnostic
+            // was refused with the binder's list.)
             view = JsModelView.Of(parsed);
-
-            // A UNIT ITS BINDER REFUSES IS NOT LOWERED (SJL-12.6 item 2, JSD-0080 decisions D10 and
-            // D12). An early error the binder reports is found once, in source order, before any of
-            // the unit is lowered, so it never produces bytes and a `finally` block lowered three
-            // times does not report it three times.
-            if (binder.Diagnostics.Count != 0)
-            {
-                diagnostics.AddRange(binder.Diagnostics);
-                return Refused(first, script.SourceName);
-            }
 
             scriptReferrer = script.Referrer;
             currentSource = AddSource(script.Text);
@@ -1095,16 +1079,10 @@ public sealed partial class JsCompiler
 
             // A MODULE IS BOUND AS A SCRIPT IS, and it is strict whatever it says. Whether its body is
             // an async unit is the parser's answer, which the binder reads as the lowering does.
-            binder = JsBinder.Bind(unitParse, imposed: true, module.Options);
+            // (Revised 2026-11-30, at SJL-15.3's window 1: no binder binds the module, as no binder binds a script; its
+            // declaration, collision and export checks are the model's, refused above. It read "binder =
+            // JsBinder.Bind(unitParse, imposed: true, module.Options);" and refused a module its binder reported on.)
             view = JsModelView.Of(unitParse);
-
-            // AND A MODULE ITS BINDER REFUSES IS NOT LOWERED EITHER: its declaration, collision and
-            // export checks are the binder's with the rest.
-            if (binder.Diagnostics.Count != 0)
-            {
-                diagnostics.AddRange(binder.Diagnostics);
-                return new JsCompilation(false, null, diagnostics);
-            }
 
             currentSource = AddSource(text);
             CompileModule(program, module);

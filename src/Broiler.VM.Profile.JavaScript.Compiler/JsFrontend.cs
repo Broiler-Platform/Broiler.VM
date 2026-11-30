@@ -60,15 +60,16 @@ internal static class JsFrontend
     /// The library's first refusal alone (decision D11), or the admission walk's refusals, in the order
     /// this family reports them; empty for an accepted unit.
     /// </param>
-    /// <param name="SawTopLevelAwait">
-    /// Whether the unit awaits outside every function, by the wide parser's rule (decision D20).
-    /// </param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B3A11F
+    /// <remarks>
+    /// (Revised 2026-11-30, at SJL-15.3's window 1: the record's third member, <c>SawTopLevelAwait</c>, "Whether the unit
+    /// awaits outside every function, by the wide parser's rule (decision D20)", is deleted with the admission walk's
+    /// answer it carried; a module's top-level await is the model's module record's (row MR2, reading PR-11).)
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7D9A9C
     // Broiler-Human:        PENDING
     internal sealed record Parsed(
         ProgramNode? Tree,
-        System.Collections.Generic.IReadOnlyList<SliceSourceDiagnostic> Diagnostics,
-        bool SawTopLevelAwait)
+        System.Collections.Generic.IReadOnlyList<SliceSourceDiagnostic> Diagnostics)
     {
         /// <summary>The unit's source text, which a string literal's raw text and the end of the source are read from.</summary>
         // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=C91EFB
@@ -143,7 +144,7 @@ internal static class JsFrontend
     // reading at the branch's commit on the module record (row MR2). It read "a unit with any library diagnostic or
     // admission refusal answers a tree, a unit with none answers a refusal, or an accepted unit's top-level-await
     // answer is not the admission walk's".)
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=94AEE9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=956428
     // Broiler-Falsified-If: a unit with a syntax diagnostic or an admission refusal answers a tree, a unit only the model refuses and the admission walk admits answers anything but the model-off parse's tree with the model's refusals and no model, or a unit parsed with the model that nothing refuses answers anything but its tree and its model with no refusal
     // Broiler-Human:        PENDING
     internal static Parsed Parse(
@@ -188,14 +189,14 @@ internal static class JsFrontend
                 refusals.Add(JsFrontendDiagnostics.Map(diagnostic, text));
             }
 
-            return new Parsed(null, refusals, false);
+            return new Parsed(null, refusals);
         }
 
         var admission = JsAdmissionWalk.Walk(result.Tree, options, admitsBigInt);
 
         if (admission.Count != 0)
         {
-            return new Parsed(null, admission.Refusals(), false);
+            return new Parsed(null, admission.Refusals());
         }
 
         var tables = result.Declarations ?? throw new System.InvalidOperationException(
@@ -209,7 +210,7 @@ internal static class JsFrontend
             strictness[facts.Node] = facts.IsStrict;
         }
 
-        return new Parsed(result.Tree, [], admission.SawTopLevelAwait)
+        return new Parsed(result.Tree, [])
         {
             Text = text,
             Tokens = result.Tokens,

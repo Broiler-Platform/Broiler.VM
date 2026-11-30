@@ -267,11 +267,11 @@ public sealed partial class JsCompiler
     /// which is the stage the lowering cannot see past.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=A9BE31
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=F3944D
     // Broiler-Falsified-If: the lowering refuses a source with a language early error rather than failing, or lowers past one
     // Broiler-Human:        PENDING
     private static System.InvalidOperationException BinderAdmitted(SliceSourceSpan span, string what) =>
-        new("the binder admitted " + what + " at " + JsBinder.Where(span) +
+        new("the binder admitted " + what + " at " + JsTreeFacts.Where(span) +
             ", which its early errors refuse, and the lowering cannot lower it");
 
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=1B7878

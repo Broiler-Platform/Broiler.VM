@@ -877,7 +877,12 @@ public sealed class DiagnosticRegistryRuleTests
         // (JSD-0088): JsModelView.cs, the lookups the lowering makes on the semantic model the parse built, made per
         // unit and holding its tables in the instance, as the binder's were, which this rule reads and correctly does
         // not report. The count read 58 before.
-        Assert.Equal(59, lowering.Length);
+        //
+        // AND FOUR OF THEM ARE GONE, deleted 2026-11-30 by SJL-15.3's window 1 (JSD-0088's deletion): JsBinder.cs,
+        // JsBinder.Walks.cs and JsBinder.EarlyErrors.cs, the binder pass the paragraphs above added, whose facts and early
+        // errors are the shared model's, and JsCompiler.Walk.cs, the searches the binder computed its facts with. The
+        // count read 59 before.
+        Assert.Equal(55, lowering.Length);
         Assert.Contains(
             ArchitectureRules.N12([], filesScanned: 0),
             violation => violation.Contains(

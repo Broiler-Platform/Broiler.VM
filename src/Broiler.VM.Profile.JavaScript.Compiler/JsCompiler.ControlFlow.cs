@@ -188,7 +188,7 @@ public sealed partial class JsCompiler
         Mark(exit.Break!);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C2A6A6
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=10858C
     // Broiler-Human:        PENDING
     private void CompileFor(ForStatement loop, int completion, string label)
     {
@@ -199,7 +199,7 @@ public sealed partial class JsCompiler
         {
             foreach (var declarator in head.Declarations)
             {
-                JsBinder.DeclaratorNames(declarator, lexical);
+                JsTreeFacts.DeclaratorNames(declarator, lexical);
             }
         }
 

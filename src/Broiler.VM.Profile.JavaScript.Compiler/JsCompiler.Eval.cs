@@ -301,11 +301,18 @@ public sealed partial class JsCompiler
     /// <c>ContainsArguments</c> the specification's <c>PerformEval</c> tests, and what the binder's
     /// reading of where <c>arguments</c> is bound follows.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=AD8E12
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=785F70
     // Broiler-Human:        PENDING
     private void EmitEvalName(JsOpcode opcode, byte hops, string name)
     {
+        // (Revised 2026-11-30, at SJL-15.3's window 1: the library refuses a reference to `arguments` in eval code whose
+        // caller is a field initialiser, ContainsArguments being about IdentifierReferences, and a `var` binding named
+        // `arguments` that nothing references is admitted and its store lowered as any var's (PerformEval step 11.h;
+        // class F's row EA0005's reach under the owner's answer 31). A read still asserts. The test read "if
+        // ((evalFlags & JsFormat.EvalRequestFlags.InClassFieldInitializer) != 0 && string.Equals(name, "arguments",
+        // System.StringComparison.Ordinal))", stores included.)
         if ((evalFlags & JsFormat.EvalRequestFlags.InClassFieldInitializer) != 0 &&
+            opcode != JsOpcode.StoreEvalName &&
             string.Equals(name, "arguments", System.StringComparison.Ordinal))
         {
             throw BinderAdmitted(
