@@ -1097,14 +1097,19 @@ public sealed partial class JsCompiler
         return new JsCompilation(false, null, diagnostics);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=689114
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=16C9DA
     // Broiler-Human:        PENDING
     private bool TryParse(
         string text, SliceParseOptions options, bool forceStrict, bool model, out Broiler.ECMAScript.Syntax.ProgramNode program)
     {
         program = null!;
         var parsed = JsFrontend.Parse(text, options, forceStrict, request.AdmitsBigIntLiterals, model);
-        awaited = parsed.SawTopLevelAwait;
+
+        // WHETHER A MODULE AWAITS AT ITS TOP LEVEL IS THE SHARED MODEL'S ANSWER (SJL-15.3, window 1; hand-off H19,
+        // correspondence row MR2), its module record's, and not the admission walk's, which was a second producer of
+        // the fact (reading PR-11). The module-requests path asks for no model and reads no answer here; a unit the
+        // model refused is not lowered. (Revised 2026-11-30: this line read "awaited = parsed.SawTopLevelAwait;".)
+        awaited = parsed.Model is { Module: { } moduleRecord } && moduleRecord.HasTopLevelAwait;
         unitParse = parsed;
 
         if (parsed.Diagnostics.Count == 0)
