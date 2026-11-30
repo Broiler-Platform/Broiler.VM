@@ -704,6 +704,112 @@ no input of the parse corpus; the census and sub-population B4 moved nowhere. Th
 and the architecture tests failed on the base's names alone at each commit as committed. The engine-level vectors
 at revision 44 at the branch's head are in the bundle README's dated note of the same day.
 
+*(Added 2026-11-30, after review, on the same branch, by the review fixes `19896097` and `dd05c93b` and this records
+commit, before the branch merges and before any run of any part of the rule for window 1; the paragraphs above are left
+as written and each item below quotes what it qualifies.)*
+
+- **The resolution commit refused inputs its parent compiled, and `19896097` restores them.** As committed, `82de2bd9`
+  answered every `ResolutionKind.Dynamic` resolution as searched, and every entry that is not a `with` scope as a direct
+  eval's variables. The model also answers `arguments` dynamic where a block function named `arguments` stands in a
+  function whose variable environment holds no `arguments` binding, an arrow's or a function's with parameter
+  expressions, with reason `DynamicReason.BlockFunction` (Annex B.3.2, FunctionDeclarationInstantiation step
+  32.a.i.2.c); the lowering keeps its Annex B alias there and found no record to search, and raised its defect (an
+  unhandled `InvalidOperationException`) on valid sloppy code its parent `9ccc1a21` compiled and ran: for example
+  `(function () { return (() => { { function arguments() { return 1; } } return typeof arguments; })(); })();` and
+  `function f(a = 1) { { function arguments() { return 1; } } return typeof arguments; } f();`, each `function` at the
+  parent. That is a move no class of the rule admits, of inputs the parse corpus does not hold, so the commit's
+  comparisons, which moved nothing, could not show it: the sentence "The commits for H20, NE1, H18 and the resolution
+  moved no input of the parse corpus" holds for the corpus and not beyond it. `19896097` reads the model's entries as
+  the lowering keeps its records: the search stops at the first entry standing for a function whose record holds the
+  model's Annex B alias of `arguments` (the `AnnexBAlias` the view hoists), and an entry that is not a `with` scope is a
+  direct eval's variables only where `EnvironmentOf(entry.Node)` says a sloppy direct eval stands in that function's
+  parameters, or in its body (where it is the `Function` entry, or the `Parameters` entry of a function whose variable
+  environment is not separate), the model's own contract for telling the reasons apart. An answer with no searched entry
+  is lowered statically, as the parent lowered it. Three `--checks` rows of `BinderChecks.cs` pin the three inputs the
+  review found (`function` each); they are added rows, outside part H's population, which is the rows as the base holds
+  them. **Not taken:** lowering the gain itself, an `arguments` binding created when the block function's declaration is
+  evaluated, which would answer the outer `arguments` before it (the language's answer: `object` before and `function`
+  after, where the lowering, at its parent as now, answers `undefined` before): a byte and outcome move for these inputs
+  that no class admits, left to the owner. The session's reading under the owner's direction of 2026-10-18; the owner
+  may overturn it. The `undefined` before is itself a move of earlier commits outside the corpus: the base answered the
+  outer `object` there, `0aa38e9b` answered `undefined` in an arrow and `52ffd1f2` in a function with parameter
+  expressions; the bundle README's note of the same day lists those moves for the owner.
+- **What the resolution's comparison rested on, widened.** The scratch instrumentation that compared the lowering's
+  decision with the model's at the resolution commit covered identifier reads alone and the model's first reason. It was
+  taken again at `19896097` over every call of the lowering's search decision (loads, stores, compound assignments,
+  `typeof`, `delete`, callees, `for`-`in` and `for`-`of` heads, declarator and pattern binding identifiers and the
+  receiver's re-ask), comparing the pair (searched, through a direct eval's variables) three ways: the view's answer,
+  the walk over the lowering's records that the parent decided by, and the reading `82de2bd9` committed (any `Dynamic`
+  searched, any entry that is not a `with` scope a direct eval's). Over the parse corpus (562,100 compilations, B1 to
+  B5, 46,805,124 calls) the three agree at every call. Over 41 targeted inputs (Annex B `arguments` in arrows, in
+  functions with parameter expressions, in generators and async arrows, beside a direct eval of the same function, under
+  a `with` inside and around, and plain `with` and eval reads, writes, calls, deletes and loop heads) the view's answer
+  and the parent's walk agree at every call; the committed reading differs at each Annex B `arguments` reference and
+  nowhere else. The outcomes of the targeted inputs at `19896097` and at the parent and the base are in the bundle
+  README's note of the same day.
+- **How the development checks were taken, qualified.** The sentence "(scratch, from a `git archive` of each commit's
+  tree, Release, through the gate, one tree at a time, each compared with the parse corpus of the branch point and of
+  the commit before; they decide nothing)" and the sentence "the architecture tests failed on the base's names alone at
+  each commit as committed" do not hold for the window's first three code commits: `edd7da87`, `0aa38e9b` and `a6b8ba06`
+  were compared from snapshots of the worktree, whose digests were not kept, and for two of those runs two build trees
+  were on disk at once; of the three, only `a6b8ba06`'s architecture tests were run again from a `git archive` of the
+  commit, and `edd7da87`'s and `0aa38e9b`'s were only built from one. `45631458`, `9ccc1a21`, `82de2bd9` and `53eaf9b1`
+  were first run on trees that differ from the commits only in generated files, annotation lines and one moved comment,
+  as the bundle README's note "How the last code commits were checked" says. The review's fixes were each run from a
+  `git archive` of the commit's own tree, one tree at a time.
+- **Reading PR-MR2a** (the session's, under the owner's direction of 2026-10-18, taken beside the owner's answer 31 and
+  recorded in the bundle README's predeclared list). A length or prefix byte that changes only because the flags field's
+  variable-length encoding shrank, when the flag that enters a module body as an async frame is cleared, is part of
+  MR2's byte-only move ("an input accepted at both commits, the same outcome, whose artifact differs only in a module
+  body unit's flags"), listed with the decoded flag and the decoded length. It covers the five modules T036135, T036146,
+  T036318, T040870 and T040875 (variant module, both forms), each differing in the flags field and in that one enclosing
+  length and in nothing else. **Not taken:** reading the length byte as outside MR2's letter, which would have been an
+  owner question before the commit.
+- **Hand-off H18's mark reaches guest code.** From `9ccc1a21` the `Function` constructor and its generator and async
+  siblings send `JsFormat.FunctionRequestMark` (`0x04`), not the script source with `direct: false`; JSD-0024's section
+  16 and JSD-0026's route paragraph and step 8 gain dated notes saying so. A provider built before window 1 reads `0x04`
+  as a reserved mark and refuses it, so every guest `Function(...)` against it is a `SyntaxError`; every provider in
+  this repository reads requests through `JsCompiler.TryReadProgramRequest`, which reads it. The source-provider
+  capability stays at version 2 (`minimumProviderCapabilityVersion: 2`): an earlier provider then refuses the dynamic
+  function alone, where version 3 would unregister it for every guest load. **Not taken:** the bump to version 3. The
+  session's reading; the owner may overturn it.
+- **Class P's two inputs whose eval mark came from a mention that is not a call, by row.** The development comparison
+  attributes them to the listed kind "FF5 body, narrower, mentions eval": each function's body mentions `eval` without
+  calling it (`var ieval = eval`), and its direct calls stand in nested function expressions, which the model does not
+  count for the outer function and the binder's walk did not enter. Nine lines each, in the sloppy variants of B1
+  (bytecode and native), B2 (bytecode) and B3 (E0, E2, E4, E5, E6 and E7, bytecode); their FF3 lines are the listed kind
+  "FF3, narrower, eval only".
+
+| Input | Path | Variants and forms | Function and place | Fact and kind | Class |
+|---|---|---|---|---|---|
+| T052882 | `test/staging/sm/async-functions/no-expression-closure.js` | B1 sloppy (bytecode, native); B2 sloppy (bytecode); B3 E0, E2, E4, E5, E6, E7 (bytecode) | the function at 10:1 | FF5 body, narrower, mentions eval (direct calls only in nested functions) | P |
+| T052982 | `test/staging/sm/destructuring/constant-folding.js` | B1 sloppy (bytecode, native); B2 sloppy (bytecode); B3 E0, E2, E4, E5, E6, E7 (bytecode) | the function at 9:1 | FF5 body, narrower, mentions eval (direct calls only in nested functions) | P |
+
+- **Reading PR-26's last sentence.** "No byte moves for a case window 1 does not correct." is the expectation the
+  rehearsal will check, not a finding: which of D-ab1's eval-code cases V029 and V030 window 1 corrects with the caller
+  scopes unset is still owed to the rehearsal, before any run, and filed then as a dated addition here, with row AB1's
+  inputs listed to match.
+- **The rule's third revision cites two steps.** The note above on the revision of 2026-11-30c, "citing PerformEval step
+  11.h and ContainsArguments", is read with step 10.b.vi, which the revision quotes too: step 10.b.vi sets
+  _inClassFieldInitializer_ where the caller is a field initialiser, and step 11.h throws where ContainsArguments of the
+  body is true.
+- **Deleted and changed after review** (`dd05c93b`). `JsTreeFacts.ParenthesisedTarget`, the lowering's own rule that a
+  parenthesised name target infers no function name, which row NE1 left with no caller, is deleted and registered by
+  member in rule I5's register, with a dated paragraph. The eval request's fuel is counted from the payload, less the
+  mark, the flags and the names, and the dynamic function's from the request's two texts and the fixed text around them,
+  each the same figure as before without encoding or assembling the source a second time. The walk that collects eval
+  code's visible private names answers no names (the plain request, and the executor's own check) where it cannot
+  finish, rather than the names it had collected. `fieldValueName` and `StartsWithReservedMark`'s remarks gain dated
+  notes. Two compiler warnings that `9ccc1a21` and `45631458` brought, which the first build of each commit's tree
+  showed and the development checks' build count, taken after the generator, did not, are cleared with no compiled line
+  changed: a nullable dereference of the loader in `RunProgramRequest` and an ambiguous `cref` to `EvalRequest`.
+- **What the fixes' checks showed** (scratch, as above). Each fix commit was run whole from a `git archive` of its own
+  tree (build, tests, `--checks --verbose`, the parse corpus and census): no build warning; the architecture tests
+  failed on the base's 19 names alone; `--checks` passed 727 rows, the 724 of `53eaf9b1` with every figure unchanged and
+  the three Annex B rows `19896097` adds; the parse corpus and census identical, byte for byte, to `53eaf9b1`'s, so the
+  comparison against the base is the head's as above, every line in a class the rule admits, with class P's two inputs
+  above read from this record's table and nothing pending.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its

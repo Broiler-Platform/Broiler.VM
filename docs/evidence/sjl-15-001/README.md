@@ -1116,3 +1116,62 @@ changed in their generated files and in no compiled line: the profile's API base
 H18), two annotation lines of H18's units that rules J1, J2 and J10 asked for, and one dated comment of the admission walk
 moved above its annotation block; the generator and the architecture tests were then run on each commit's own tree, and
 failed on the base's names alone. The comparisons against the base and against each commit's parent are those runs'.
+
+*(Noted 2026-11-30, after review, on the same branch, with the review fixes `19896097` and `dd05c93b` and the records
+commit that carries this note; the notes above are left as written.)* **What review found, and what the fixes change.**
+
+- **The resolution commit `82de2bd9` carries a move no class admits, outside the parse corpus.** As committed it raised
+  the lowering's defect on valid sloppy code its parent `9ccc1a21` compiled and ran: a block function named `arguments`
+  in an arrow, or in a function with parameter expressions, which the model resolves dynamically with reason
+  `BlockFunction`. The note above, "Rows RS1, RS2 and MR1: no difference, as expected", holds for the parse corpus,
+  which holds no such input, and not for the commit as made. The commit stays on the branch (no commit is amended or
+  dropped); `19896097` restores its parent's outcome for every such input, and JSD-0088's cut-over record lists the
+  move, the reading taken and the alternative not taken in its dated addition of the same day. The move is the owner's
+  to read: from `82de2bd9` to `19896097` alone, an input of that shape is refused by the lowering's defect, and at the
+  base, at `9ccc1a21` and from `19896097` on it is compiled as before.
+- **The targeted inputs** (`function` where the block function's binding answers; scratch, the CLI built from a `git
+  archive` of each commit, through the gate, one tree at a time): 41 inputs, at the base `e2f5c3ed`, at `edd7da87`,
+  `0aa38e9b`, `a6b8ba06`, `52ffd1f2`, `9ccc1a21` and the head's last code commit `dd05c93b`. At `dd05c93b` every one
+  answers as at `9ccc1a21`, the three the review found (`function` each) included, which `82de2bd9` refused with its
+  defect. Against the base, the inputs that move are these, each at the commit named and none at the fixes:
+
+| Input | Base | `0aa38e9b` | `52ffd1f2` | `9ccc1a21` and the head | The language's answer |
+|---|---|---|---|---|---|
+| a block function named `arguments` in an arrow, read after it (p1, p11, q03, q10, q30) | `object` (q30 `undefined`) | `function` | `function` | `function` | `function` |
+| the same in a function with parameter expressions, a generator's, a `switch` clause's (p2, q27, q29) | `object` | `function` | `function` | `function` | `function` |
+| the same beside a direct eval of the same function (q05, q06) and under a `with` around the arrow (q07) | `object`, `number` | `function` | `function` | `function` | `function` |
+| the same, called (q14) | `TypeError` | `called` | `called` | `called` | `called` |
+| an arrow's `arguments` read before its block function and after (q01, q04) | `object:object` | `undefined:function` | `undefined:function` | `undefined:function` | `object:function` |
+| a function's with parameter expressions, read before and after (q02) | `object:object` | `object:function` | `undefined:function` | `undefined:function` | `object:function` |
+| the dynamic function's parameter text closing the parameter list (p7, H18) | accepted | accepted | accepted | `SyntaxError` | `SyntaxError` |
+| `continue` to the outer label of a label set (p8, H20, row LB1; moved between `52ffd1f2` and `9ccc1a21`) | refused, 2208 | refused | refused | `3` | `3` |
+
+  The read before a block function named `arguments` has been evaluated answers `undefined` from `0aa38e9b` in an arrow
+  and from `52ffd1f2` in a function with parameter expressions, where the language answers the arguments object the
+  environment outside holds (FunctionDeclarationInstantiation's web-compatibility steps at the pinned edition create no
+  binding for `F` = `arguments` until the declaration is evaluated, which then creates it): moves outside the parse
+  corpus, of window 1's earlier commits and not of the fixes, which no class of the rule lists by row. They are put to
+  the owner with the review's finding; the fixes keep `9ccc1a21`'s answers rather than move them.
+- **The instrumentation, widened** (scratch). Every call of the lowering's search decision was compared three ways at
+  `19896097`: the view's answer, the walk over the lowering's records that `9ccc1a21` decided by, and the reading
+  `82de2bd9` committed. Over the parse corpus (562,100 compilations, 46,805,124 calls) the three agree at every call;
+  over the 41 targeted inputs the view and the walk agree at every call, and the committed reading differs at each Annex
+  B `arguments` reference alone. The earlier instrumentation, which read identifier loads and the model's first reason
+  only, was narrower than the commit it was taken for; the sentence above that the lowering's own decision whether a
+  name is searched for is gone holds, the decision being the model's resolution read through its Annex B alias.
+- **The two class P inputs judged in scratch are listed by row.** T052882 and T052982 are listed in JSD-0088's dated
+  addition, with their path, variants and forms, function and place, fact and kind; the scratch classifier now reads
+  that table from the branch's records, and the per-commit classification at the head, run without any scratch list,
+  leaves nothing pending and nothing unclassified.
+- **The note above on the rule's third revision** ("citing PerformEval step 11.h and ContainsArguments") is read with
+  step 10.b.vi too, which that revision quotes beside step 11.h.
+- **How the window's first three code commits were checked** is said in JSD-0088's dated addition: `edd7da87`,
+  `0aa38e9b` and `a6b8ba06` were compared from worktree snapshots whose digests were not kept, two trees were on disk at
+  once for two runs, and only `a6b8ba06`'s architecture tests were run again from a `git archive`.
+- **The fixes' own checks** (scratch, each from a `git archive` of the commit, one tree at a time): `19896097` and
+  `dd05c93b` each built without a warning in the checks' build after the generator (and `dd05c93b`'s first build too,
+  once it cleared two that `9ccc1a21` and `45631458` brought, which every earlier first build showed), failed the
+  architecture tests on the base's 19 names alone, passed 727 `--checks` rows (the 724 of `53eaf9b1`, every figure
+  unchanged, and `19896097`'s three), and gave a parse corpus and census identical, byte for byte, to `53eaf9b1`'s;
+  against the base, every difference is in a class the rule admits, read from the records at this commit with no scratch
+  list. The engine-level vectors at `dd05c93b` are identical, line for line, to those at `53eaf9b1` in the note above.
