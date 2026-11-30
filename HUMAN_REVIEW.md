@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6239 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6260 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -78,13 +78,13 @@ date, any annotation is malformed or any generated artefact is stale.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 322 |
-| Code units | 11037 |
-| Relevant | 6239 |
-| Exempt | 4798 |
-| Assessed | 6239 of 6239 (100%) |
-| Human reviewed | 0 of 6239 (0%) |
-| Unverified | 6239 |
+| Files scanned | 323 |
+| Code units | 11083 |
+| Relevant | 6260 |
+| Exempt | 4823 |
+| Assessed | 6260 of 6260 (100%) |
+| Human reviewed | 0 of 6260 (0%) |
+| Unverified | 6260 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6239 |
+| HUMAN_PENDING | 6260 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 4798 |
+| EXEMPT | 4823 |
 
 ## 5. Aliases In The Tree
 
@@ -171,12 +171,13 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Statements.cs` | 9 | 9 | 0 | 9 | None | High | 1/1 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.SupportingTypes.cs` | 101 | 23 | 78 | 23 | Low | High | 1/1 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Walk.cs` | 6 | 6 | 0 | 6 | None | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.cs` | 75 | 27 | 48 | 27 | Low | High | 2/1 |
+| `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.cs` | 76 | 27 | 49 | 27 | Low | High | 2/1 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompilerUnicode.cs` | 8 | 7 | 1 | 7 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs` | 11 | 5 | 6 | 5 | Low | High | 4/4 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontendDiagnostics.Texts.cs` | 6 | 6 | 0 | 6 | Low | Medium | 4/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontendDiagnostics.cs` | 5 | 5 | 0 | 5 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsJsonModule.cs` | 5 | 5 | 0 | 5 | None | Medium | 0/0 |
+| `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` | 45 | 21 | 24 | 21 | None | High | 4/3 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsNativeBackend.cs` | 23 | 12 | 11 | 12 | None | Medium | 4/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsNativeCompiler.cs` | 9 | 7 | 2 | 7 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsNumericAdmission.cs` | 14 | 12 | 2 | 12 | None | High | 5/5 |
@@ -698,7 +699,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a region is emitted whose start offset equals its end offset
 - `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.UnwindAbove(int, Exit?)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Exceptions.cs` - Security=High, Spec=none cited, `8C6605`, PENDING
   - Falsified if: an exit that owns regions is unwound without its start being answered, or a region open at the jump is left with no instruction outside the answered starts
-- `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.CompileFunction(SyntaxNode, SliceSourceSpan, string, System.Collections.Generic.IReadOnlyList<Pattern>, System.Collections.Generic.IReadOnlyList<Statement>, Expression?, bool, bool, bool, int, int, JsFormat.FunctionFlags, bool, bool, bool, bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Functions.cs` - Security=High, Spec=none cited, `C8F3C8`, PENDING
+- `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.CompileFunction(SyntaxNode, SliceSourceSpan, string, System.Collections.Generic.IReadOnlyList<Pattern>, System.Collections.Generic.IReadOnlyList<Statement>, Expression?, bool, bool, bool, int, int, JsFormat.FunctionFlags, bool, bool, bool, bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Functions.cs` - Security=High, Spec=none cited, `7E0099`, PENDING
   - Falsified if: a function's unit differs in any byte, position or source span from the one the lowering made of the wide parser's tree for it
 - `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.CompileTemplate(TemplateLiteral)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Literals.cs` - Security=High, Spec=none cited, `C9AE08`, PENDING
   - Falsified if: a substitution coerces through `valueOf` before `toString`, or a Symbol substitution does not throw
@@ -736,6 +737,12 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a library diagnostic reaches a caller under a registry code other than the one frontend-mapping.tsv gives its shared code, or at another line or column than the library reported
 - `Broiler.VM.Profile.JavaScript.Compiler.JsFrontendDiagnostics.Map(SyntaxDiagnostic, string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontendDiagnostics.cs` - Security=High, Spec=none cited, `EFDE9C`, PENDING
   - Falsified if: the registry code, line or column of the answer differs from the mapping's code for the diagnostic's shared code and the library's span
+- `Broiler.VM.Profile.JavaScript.Compiler.JsModelView` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` - Security=High, Spec=none cited, `3B79EF`, PENDING
+  - Falsified if: a list the view answers holds a name, a function or an alias the model's scope does not, or in an order other than the scope's, or the view computes a fact the model answers
+- `Broiler.VM.Profile.JavaScript.Compiler.JsModelView.AdmitsAnnexB(FunctionDeclaration)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` - Security=High, Spec=none cited, `3692F7`, PENDING
+  - Falsified if: a block-level declaration is answered admitted where the model gives it no alias, or not admitted where it gives one
+- `Broiler.VM.Profile.JavaScript.Compiler.JsModelView.Hoisted(SyntaxNode, bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` - Security=High, Spec=none cited, `89B58E`, PENDING
+  - Falsified if: a hoisting scope answers a var name, a function or a lexical name its model scope does not declare, in another order or multiplicity, or Annex B aliases in strict code
 - `Broiler.VM.Profile.JavaScript.Compiler.JsNumericAdmission` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsNumericAdmission.cs` - Security=High, Spec=none cited, `27925C`, PENDING
   - Falsified if: a construct outside the numeric manifest reaches the lowering unrefused, or a construct the manifest admits is refused
 - `Broiler.VM.Profile.JavaScript.Compiler.JsNumericAdmission.Statement(Statement, bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsNumericAdmission.cs` - Security=High, Spec=none cited, `E77E9B`, PENDING
@@ -4316,7 +4323,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6100 of the 6239 assessed units declare
+That is not a figure of speech. 6121 of the 6260 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

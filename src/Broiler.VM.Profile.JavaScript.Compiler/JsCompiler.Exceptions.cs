@@ -25,7 +25,7 @@ namespace Broiler.VM.Profile.JavaScript.Compiler;
 public sealed partial class JsCompiler
 {
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=6EECEF
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=2DCF79
     // Broiler-Human:        PENDING
     private void CompileTry(TryStatement guarded, int completion)
     {
@@ -108,7 +108,7 @@ public sealed partial class JsCompiler
             // are: a closure created above a `let` resolves to that `let`, in its dead zone, and
             // not to a name outside. Until 2026-10-03 a catch body declared each name only when
             // its declaration was reached (JSC-254).
-            var catchDeclarations = binder.Block(guarded.Handler.Body);
+            var catchDeclarations = view.Block(guarded.Handler.Body);
             DeclareLexical(catchDeclarations.Lexical);
             HoistBlockFunctions(catchDeclarations);
 

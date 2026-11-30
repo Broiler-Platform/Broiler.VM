@@ -48,7 +48,7 @@ public sealed partial class JsCompiler
     /// for the lifetime of the instance, and <c>globalThis.x</c> must not see it.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=4B4708
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=D7615C
     // Broiler-Human:        PENDING
     private void CompileModule(ProgramNode program, JsModuleUnit unit)
     {
@@ -77,13 +77,13 @@ public sealed partial class JsCompiler
         var outerModule = module;
 
         // A MODULE IS STRICT WHATEVER IT SAYS, and the binder bound it so.
-        strict = binder.Program.Strict;
+        strict = view.Program.Strict;
         module = build;
         scope = build.Scope;
         blockDepth = 0;
 
         DeclareImports(program.Body, build);
-        var variables = DeclareModuleBindings(binder.Program, program.Body, build);
+        var variables = DeclareModuleBindings(view.Program, program.Body, build);
         DeclareExports(program.Body, build);
 
         build.InitialiserUnit = EmitModuleInitialiser(program, build, variables);
@@ -328,10 +328,10 @@ public sealed partial class JsCompiler
     /// lexical ones are declared and left uninitialised, which is the temporal dead zone and is what
     /// an importer that reads too early has to meet.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=4ED922
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=72C5B6
     // Broiler-Human:        PENDING
     private System.Collections.Generic.IReadOnlyList<string> DeclareModuleBindings(
-        JsBinder.HoistingScope unit,
+        JsModelView.HoistingScope unit,
         System.Collections.Generic.IReadOnlyList<Statement> body,
         ModuleBuild build)
     {
@@ -363,7 +363,7 @@ public sealed partial class JsCompiler
         // it, and the slot it reads through has to exist and be uninitialised until the class is
         // evaluated. A DESTRUCTURING DECLARATOR DECLARES EVERY NAME IN ITS PATTERN, each where the
         // binder's reading of the module's declarations lists it.
-        foreach (var declaration in binder.ModuleDeclarations)
+        foreach (var declaration in view.ModuleDeclarations)
         {
             Declared(build, declaration.Name, declaration.Constant);
         }

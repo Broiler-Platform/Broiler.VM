@@ -1,0 +1,543 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// Broiler Code Assurance
+// ----------------------
+// Relevant units:   21
+// Annotated:        21/21
+// Exempt:           24
+// Human-reviewed:   0/21
+// IP risk:          None
+// Security risk:    High
+// Criteria:         4/3
+// Resource impact:  3/10 max
+// Unverified:       21
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
+using Broiler.ECMAScript.Semantics;
+using Broiler.ECMAScript.Syntax;
+
+namespace Broiler.VM.Profile.JavaScript.Compiler;
+
+/// <summary>
+/// The wide lowering's view of the shared library's semantic model (SJL-15.3, window 1, JSD-0088 X6): the
+/// questions the binder answered, answered by lookups on the model the parse built.
+/// </summary>
+/// <remarks>
+/// <para>
+/// <b>IT LOOKS UP AND RECOMPUTES NOTHING</b> (JSD-0088's falsifier, "a fact it names that the lowering still
+/// computes for itself after window 1"). Every list it answers is a scope's own <see cref="Scope.Declarations"/>,
+/// filtered by kind and read in the model's order, which is source order (decision D10): the order the binder's
+/// walks produced, which is the order the lowering allocates its slots in, so no slot moves. What it adds to the
+/// model is the node a declaration's name stands in: the function whose name it is, or the statement that declares
+/// it, which the tree holds and the model's declaration names by its identifier.
+/// </para>
+/// <para>
+/// <b>No shared type crosses the assembly's surface</b> (rule I6): the view is internal and sealed, and is made per
+/// unit, from the unit's parse, and dropped with the compiler that asked for it.
+/// </para>
+/// <para>
+/// <b>Every table is keyed by node identity.</b> The nodes are records, whose equality is their content, so each table
+/// here uses <see cref="System.Collections.Generic.ReferenceEqualityComparer"/>.
+/// </para>
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=3B79EF
+// Broiler-Falsified-If: a list the view answers holds a name, a function or an alias the model's scope does not, or in an order other than the scope's, or the view computes a fact the model answers
+// Broiler-Human:        PENDING
+internal sealed class JsModelView
+{
+    /// <summary>The model the view reads.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=0D786F
+    // Broiler-Human:        PENDING
+    private readonly SemanticModel model;
+
+    /// <summary>Each scope of the tables' kinds, by its node, the program's, a function's, a block's and a switch's.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=F229B2
+    // Broiler-Human:        PENDING
+    private readonly System.Collections.Generic.Dictionary<SyntaxNode, Scope> scopes =
+        new(System.Collections.Generic.ReferenceEqualityComparer.Instance);
+
+    /// <summary>Each function the model holds facts for, by the identifier that names it.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=B67360
+    // Broiler-Human:        PENDING
+    private readonly System.Collections.Generic.Dictionary<SyntaxNode, FunctionNode> functions =
+        new(System.Collections.Generic.ReferenceEqualityComparer.Instance);
+
+    /// <summary>The block-level declarations whose Annex B alias the model admits, by the declaration's statement.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=745D7A
+    // Broiler-Human:        PENDING
+    private readonly System.Collections.Generic.HashSet<FunctionDeclaration> aliased =
+        new(System.Collections.Generic.ReferenceEqualityComparer.Instance);
+
+    /// <summary>The hoisting scopes already answered, by node, so that a finally body compiled twice asks once.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=B966F6
+    // Broiler-Human:        PENDING
+    private readonly System.Collections.Generic.Dictionary<SyntaxNode, HoistingScope> hoisting =
+        new(System.Collections.Generic.ReferenceEqualityComparer.Instance);
+
+    /// <summary>The Annex B aliases of each hoisting scope, by the scope's node, in the model's scope order.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=70762F
+    // Broiler-Human:        PENDING
+    private readonly System.Collections.Generic.Dictionary<SyntaxNode, System.Collections.Generic.List<string>> aliases =
+        new(System.Collections.Generic.ReferenceEqualityComparer.Instance);
+
+    /// <summary>The class or function an <c>export default</c> declares without a name, from the model's declaration.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=4D1BC4
+    // Broiler-Human:        PENDING
+    private readonly SyntaxNode? anonymousDefault;
+
+    /// <summary>Builds the view of one unit's model.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C714E4
+    // Broiler-Human:        PENDING
+    private JsModelView(SemanticModel model, ProgramNode program)
+    {
+        this.model = model;
+
+        foreach (var facts in model.Functions)
+        {
+            if (facts.Node is FunctionNode { Name: { } name } function)
+            {
+                functions[name] = function;
+            }
+        }
+
+        foreach (var scope in model.Scopes)
+        {
+            if (scope.Kind is ScopeKind.Script or ScopeKind.Module or ScopeKind.Function or ScopeKind.StaticBlock
+                or ScopeKind.Block or ScopeKind.Switch)
+            {
+                scopes.TryAdd(scope.Node, scope);
+            }
+
+            if (scope.Kind == ScopeKind.Module)
+            {
+                foreach (var declaration in scope.Declarations)
+                {
+                    if (declaration is { Kind: BindingKind.ExportDefault, Node: ExportDefaultDeclaration exported })
+                    {
+                        anonymousDefault = exported.Declaration switch
+                        {
+                            FunctionDeclaration declared => declared.Function,
+                            ClassDeclaration declared => declared.Class,
+                            _ => null,
+                        };
+                    }
+                }
+            }
+        }
+
+        // THE ALIASES ARE READ IN THE MODEL'S SCOPE ORDER, a scope before the scopes inside it and each scope's
+        // declarations in source order: the order the binder's scan judged them in, a block's own declarations
+        // before anything inside it, which is the order the lowering declares them in.
+        foreach (var scope in model.Scopes)
+        {
+            if (scope.Kind is not (ScopeKind.Block or ScopeKind.Switch))
+            {
+                continue;
+            }
+
+            foreach (var declaration in scope.Declarations)
+            {
+                if (!declaration.IsBlockFunction || model.AnnexBAlias(declaration) is null ||
+                    StatementOf(scope, declaration) is not { } statement)
+                {
+                    continue;
+                }
+
+                aliased.Add(statement);
+                var owner = VariableScopeOf(scope).Node;
+
+                if (!aliases.TryGetValue(owner, out var names))
+                {
+                    aliases[owner] = names = [];
+                }
+
+                names.Add(declaration.Name);
+            }
+        }
+
+        Program = Hoisted(program, FactsOf(program).IsStrict);
+        ModuleDeclarations = ModuleDeclarationsOf(program);
+    }
+
+    /// <summary>The view of one unit's model; the unit's parse must have asked for it and been admitted.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=87822E
+    // Broiler-Falsified-If: a unit whose parse carries no model is answered with a view rather than refused as the lowering's defect
+    // Broiler-Human:        PENDING
+    internal static JsModelView Of(JsFrontend.Parsed parsed) =>
+        new(parsed.Model ?? throw new System.InvalidOperationException(
+                "the unit's parse carries no semantic model; the lowering asked for a view of a unit it did not parse with one"),
+            parsed.Tree!);
+
+    /// <summary>What the unit's own top level declares, and the strictness it is lowered under.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=E57119
+    // Broiler-Human:        PENDING
+    internal HoistingScope Program { get; }
+
+    /// <summary>What a module's top level declares lexically, each class, <c>let</c> and <c>const</c> name, in source order.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=31DBB9
+    // Broiler-Human:        PENDING
+    internal System.Collections.Generic.IReadOnlyList<ModuleDeclaration> ModuleDeclarations { get; }
+
+    /// <summary>A declared function's name, as the wide parser named it: its own, <c>default</c>, or empty.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=951EE3
+    // Broiler-Human:        PENDING
+    internal string NameOf(FunctionNode function) =>
+        JsTreeFacts.DeclaredName(function.Name, function, anonymousDefault);
+
+    /// <summary>A class's name, as the wide parser named it: its own, <c>default</c>, or empty.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=121307
+    // Broiler-Human:        PENDING
+    internal string NameOf(ClassNode definition) =>
+        JsTreeFacts.DeclaredName(definition.Name, definition, anonymousDefault);
+
+    /// <summary>What a function's, a static block's or a field initialiser's body declares, and its strictness.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=54251C
+    // Broiler-Human:        PENDING
+    internal HoistingScope Body(SyntaxNode function) => Hoisted(function, FactsOf(function).IsStrict);
+
+    /// <summary>The model's facts of one function, static block, initialised field or program.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=494BD8
+    // Broiler-Human:        PENDING
+    internal FunctionFacts FactsOf(SyntaxNode function) => model.FactsOf(function);
+
+    /// <summary>The model's environment facts of one function or static block.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=B9D2CF
+    // Broiler-Human:        PENDING
+    internal EnvironmentFacts EnvironmentOf(SyntaxNode function) => model.EnvironmentOf(function);
+
+    /// <summary>What one block's statement list declares: a block, a <c>try</c> or <c>finally</c> block, a catch block, or an <c>if</c> clause that is a function declaration.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=45E627
+    // Broiler-Human:        PENDING
+    internal Declarations Block(SyntaxNode block) => DeclarationsOf(block);
+
+    /// <summary>What a <c>switch</c>'s clauses declare, which are one statement list and one record.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=A382D1
+    // Broiler-Human:        PENDING
+    internal Declarations Switch(SwitchStatement switched) => DeclarationsOf(switched);
+
+    /// <summary>Whether the model gives a block-level function declaration a <c>var</c>-scoped binding too (Annex B.3.3).</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=3692F7
+    // Broiler-Falsified-If: a block-level declaration is answered admitted where the model gives it no alias, or not admitted where it gives one
+    // Broiler-Human:        PENDING
+    internal bool AdmitsAnnexB(FunctionDeclaration declaration) => aliased.Contains(declaration);
+
+    /// <summary>Every private name one class body declares, in source order and once each.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=4BE2C0
+    // Broiler-Human:        PENDING
+    internal System.Collections.Generic.IReadOnlyList<string> PrivateNames(ClassNode definition)
+    {
+        var names = new System.Collections.Generic.List<string>();
+
+        foreach (var binding in model.PrivateEnvironmentOf(definition).Names)
+        {
+            names.Add(binding.Name);
+        }
+
+        return names;
+    }
+
+    /// <summary>The statement list's declarations of one scope of the tables' kinds, by the scope's node.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=650469
+    // Broiler-Human:        PENDING
+    private Declarations DeclarationsOf(SyntaxNode node)
+    {
+        if (!scopes.TryGetValue(node, out var scope))
+        {
+            return Declarations.None;
+        }
+
+        System.Collections.Generic.List<Declaration>? lexical = null;
+        System.Collections.Generic.List<FunctionDeclaration>? declared = null;
+
+        foreach (var declaration in scope.Declarations)
+        {
+            switch (declaration.Kind)
+            {
+                case BindingKind.Let or BindingKind.Const or BindingKind.Using or BindingKind.AwaitUsing or BindingKind.Class:
+                    (lexical ??= []).Add(new Declaration(declaration.Name, !declaration.IsMutable, isFunction: false));
+                    break;
+
+                case BindingKind.Function when StatementOf(scope, declaration) is { } statement:
+                    (lexical ??= []).Add(new Declaration(declaration.Name, constant: false, isFunction: true));
+                    (declared ??= []).Add(statement);
+                    break;
+            }
+        }
+
+        return new Declarations(lexical is null ? [] : [.. lexical], declared is null ? [] : [.. declared]);
+    }
+
+    /// <summary>What one hoisting scope declares, read from its scope of the model.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=89B58E
+    // Broiler-Falsified-If: a hoisting scope answers a var name, a function or a lexical name its model scope does not declare, in another order or multiplicity, or Annex B aliases in strict code
+    // Broiler-Human:        PENDING
+    private HoistingScope Hoisted(SyntaxNode node, bool strict)
+    {
+        if (hoisting.TryGetValue(node, out var known))
+        {
+            return known;
+        }
+
+        var lexical = new System.Collections.Generic.List<Declaration>();
+        var names = new System.Collections.Generic.List<string>();
+        var declared = new System.Collections.Generic.List<FunctionNode>();
+
+        if (scopes.TryGetValue(node, out var scope))
+        {
+            foreach (var declaration in scope.Declarations)
+            {
+                switch (declaration.Kind)
+                {
+                    case BindingKind.Var:
+                        names.Add(declaration.Name);
+                        break;
+
+                    case BindingKind.Let or BindingKind.Const or BindingKind.Using or BindingKind.AwaitUsing or BindingKind.Class:
+                        lexical.Add(new Declaration(declaration.Name, !declaration.IsMutable, isFunction: false));
+                        break;
+
+                    case BindingKind.Function when functions.TryGetValue(declaration.Node, out var function):
+                        lexical.Add(new Declaration(declaration.Name, constant: false, isFunction: true));
+                        declared.Add(function);
+                        break;
+
+                    case BindingKind.ExportDefault when declaration.Node is ExportDefaultDeclaration exported:
+                        switch (exported.Declaration)
+                        {
+                            case FunctionDeclaration function:
+                                lexical.Add(new Declaration(NameOf(function.Function), constant: false, isFunction: true));
+                                declared.Add(function.Function);
+                                break;
+
+                            case ClassDeclaration definition:
+                                lexical.Add(new Declaration(NameOf(definition.Class), constant: false, isFunction: false));
+                                break;
+                        }
+
+                        break;
+                }
+            }
+        }
+
+        var owned = !strict && aliases.TryGetValue(node, out var aliased) ? aliased : [];
+        var answer = new HoistingScope(
+            strict,
+            new Declarations([.. lexical], []),
+            [.. names],
+            [.. declared],
+            [.. owned]);
+
+        hoisting[node] = answer;
+        return answer;
+    }
+
+    /// <summary>A module's top-level lexical declarations, an exported one in the export's place.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=DFC51E
+    // Broiler-Human:        PENDING
+    private ModuleDeclaration[] ModuleDeclarationsOf(ProgramNode program)
+    {
+        if (!scopes.TryGetValue(program, out var scope) || scope.Kind != ScopeKind.Module)
+        {
+            return [];
+        }
+
+        var declared = new System.Collections.Generic.List<ModuleDeclaration>();
+
+        foreach (var declaration in scope.Declarations)
+        {
+            switch (declaration.Kind)
+            {
+                case BindingKind.Let or BindingKind.Const or BindingKind.Using or BindingKind.AwaitUsing or BindingKind.Class:
+                    declared.Add(new ModuleDeclaration(declaration.Name, !declaration.IsMutable));
+                    break;
+
+                case BindingKind.ExportDefault when declaration.Node is ExportDefaultDeclaration { Declaration: ClassDeclaration definition }:
+                    declared.Add(new ModuleDeclaration(NameOf(definition.Class), false));
+                    break;
+            }
+        }
+
+        return [.. declared];
+    }
+
+    /// <summary>The hoisting scope a block or <c>switch</c> scope is inside of: its nearest program, function or static block.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=E5A6EC
+    // Broiler-Human:        PENDING
+    private Scope VariableScopeOf(Scope scope)
+    {
+        var current = scope;
+
+        while (current.Kind is not (ScopeKind.Script or ScopeKind.Module or ScopeKind.Function or ScopeKind.StaticBlock) &&
+               model.ParentOf(current) is { } outer)
+        {
+            current = outer;
+        }
+
+        return current;
+    }
+
+    /// <summary>
+    /// The statement of a block's list, or the <c>if</c> clause, that declares a function declaration of the scope, looking
+    /// through labels: the tree's node the model's declaration names by its identifier.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=C7845D
+    // Broiler-Human:        PENDING
+    private static FunctionDeclaration? StatementOf(Scope scope, Broiler.ECMAScript.Semantics.Declaration declaration)
+    {
+        System.Collections.Generic.IReadOnlyList<Statement> list = scope.Node switch
+        {
+            BlockStatement block => block.Body,
+            SwitchStatement switched => SwitchList(switched),
+            FunctionDeclaration clause => [clause],
+            _ => [],
+        };
+
+        foreach (var written in list)
+        {
+            var statement = written;
+
+            while (statement is LabelledStatement labelled)
+            {
+                statement = labelled.Body;
+            }
+
+            if (statement is FunctionDeclaration { Function.Name: { } name } function &&
+                ReferenceEquals(name, declaration.Node))
+            {
+                return function;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>A <c>switch</c>'s clauses' statements, which are one list.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=6CA61C
+    // Broiler-Human:        PENDING
+    private static System.Collections.Generic.List<Statement> SwitchList(SwitchStatement switched)
+    {
+        var all = new System.Collections.Generic.List<Statement>();
+
+        foreach (var clause in switched.Cases)
+        {
+            all.AddRange(clause.Consequent);
+        }
+
+        return all;
+    }
+
+    /// <summary>One name a module's top level declares lexically.</summary>
+    /// <param name="Name">The name.</param>
+    /// <param name="Constant">Whether its binding is immutable: a <c>const</c> or a resource.</param>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=7460C8
+    // Broiler-Human:        PENDING
+    internal readonly record struct ModuleDeclaration(string Name, bool Constant);
+
+    /// <summary>One name a statement list declares lexically.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=5735E7
+    // Broiler-Human:        PENDING
+    internal readonly struct Declaration
+    {
+        // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=59FF8F
+        // Broiler-Human:        PENDING
+        internal Declaration(string name, bool constant, bool isFunction)
+        {
+            Name = name;
+            Constant = constant;
+            IsFunction = isFunction;
+        }
+
+        /// <summary>The name.</summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=2FD56F
+        // Broiler-Human:        PENDING
+        internal string Name { get; }
+
+        /// <summary>Whether the binding is immutable: a <c>const</c> or a resource; a class's and a function's are mutable.</summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=8BDC16
+        // Broiler-Human:        PENDING
+        internal bool Constant { get; }
+
+        /// <summary>Whether a function declaration makes it, which a script's and an evaluated program's top level count as <c>var</c>-scoped.</summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=5409E3
+        // Broiler-Human:        PENDING
+        internal bool IsFunction { get; }
+    }
+
+    /// <summary>What one statement list declares where it stands: its lexical names, and its function declarations.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=03A603
+    // Broiler-Human:        PENDING
+    internal sealed class Declarations
+    {
+        /// <summary>A list that declares nothing.</summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=B7DA82
+        // Broiler-Human:        PENDING
+        internal static readonly Declarations None = new([], []);
+
+        // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=D294A1
+        // Broiler-Human:        PENDING
+        internal Declarations(Declaration[] lexical, FunctionDeclaration[] functions)
+        {
+            Lexical = lexical;
+            Functions = functions;
+        }
+
+        /// <summary>Every name the list declares lexically, in source order and as often as it is declared.</summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=B578CE
+        // Broiler-Human:        PENDING
+        internal System.Collections.Generic.IReadOnlyList<Declaration> Lexical { get; }
+
+        /// <summary>The named function declarations written directly in the list, looking through labels, in source order.</summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=064DEF
+        // Broiler-Human:        PENDING
+        internal System.Collections.Generic.IReadOnlyList<FunctionDeclaration> Functions { get; }
+    }
+
+    /// <summary>What one hoisting scope declares: a program's, a function's or a static block's.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=7141FB
+    // Broiler-Human:        PENDING
+    internal sealed class HoistingScope
+    {
+        // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=F51571
+        // Broiler-Human:        PENDING
+        internal HoistingScope(
+            bool strict,
+            Declarations topLevel,
+            string[] varNames,
+            FunctionNode[] functions,
+            string[] annexBAliases)
+        {
+            Strict = strict;
+            TopLevel = topLevel;
+            VarNames = varNames;
+            Functions = functions;
+            AnnexBAliases = annexBAliases;
+        }
+
+        /// <summary>Whether the scope's code is strict, the model's fact.</summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=7384C1
+        // Broiler-Human:        PENDING
+        internal bool Strict { get; }
+
+        /// <summary>What the scope's own statement list declares lexically, its function declarations included.</summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=2A94C9
+        // Broiler-Human:        PENDING
+        internal Declarations TopLevel { get; }
+
+        /// <summary>Every name a <c>var</c> anywhere in the scope declares, in source order and as often as it is declared.</summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=A14A28
+        // Broiler-Human:        PENDING
+        internal System.Collections.Generic.IReadOnlyList<string> VarNames { get; }
+
+        /// <summary>The function declarations at the scope's own top level, looking through labels, in source order.</summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=65D8CA
+        // Broiler-Human:        PENDING
+        internal System.Collections.Generic.IReadOnlyList<FunctionNode> Functions { get; }
+
+        /// <summary>The names of the block-level declarations the model aliases in this scope (Annex B.3.3), in the model's order; none in strict code.</summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=D9CF15
+        // Broiler-Human:        PENDING
+        internal System.Collections.Generic.IReadOnlyList<string> AnnexBAliases { get; }
+    }
+}

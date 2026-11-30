@@ -872,7 +872,12 @@ public sealed class DiagnosticRegistryRuleTests
         // JsSyntax.cs, the tree the lowering read, and JsFrontendAdapter.cs, JsFrontendAdapter.Expressions.cs,
         // JsFrontendAdapter.Functions.cs and JsFrontendAdapter.Modules.cs, the adapter that built it.
         // JsTreeFacts.cs stays, holding the readings the adapter made. The count read 63 before.
-        Assert.Equal(58, lowering.Length);
+        //
+        // THE FIFTY-NINTH IS THE LOWERING'S VIEW OF THE SHARED MODEL, added 2026-11-30 by SJL-15.3's window 1
+        // (JSD-0088): JsModelView.cs, the lookups the lowering makes on the semantic model the parse built, made per
+        // unit and holding its tables in the instance, as the binder's were, which this rule reads and correctly does
+        // not report. The count read 58 before.
+        Assert.Equal(59, lowering.Length);
         Assert.Contains(
             ArchitectureRules.N12([], filesScanned: 0),
             violation => violation.Contains(

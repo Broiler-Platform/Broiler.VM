@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   27
 // Annotated:        27/27
-// Exempt:           48
+// Exempt:           49
 // Human-reviewed:   0/27
 // IP risk:          Low
 // Security risk:    High
@@ -451,6 +451,14 @@ public sealed partial class JsCompiler
     private JsBinder binder = null!;
 
     /// <summary>
+    /// The unit's view of the shared library's semantic model (SJL-15.3, window 1): what each scope declares, the Annex
+    /// B aliases and the private names, read from the model the parse built.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=C2915E
+    // Broiler-Human:        PENDING
+    private JsModelView view = null!;
+
+    /// <summary>
     /// The unit being lowered's parse: its text, its tokens and the side tables beside the shared tree
     /// (SJL-13.3, step 2).
     /// </summary>
@@ -459,14 +467,14 @@ public sealed partial class JsCompiler
     private JsFrontend.Parsed unitParse = null!;
 
     /// <summary>A declared function's name, as the wide parser named it: its own, <c>default</c>, or empty.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=F81520
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=0ED949
     // Broiler-Human:        PENDING
-    private string NameOf(Broiler.ECMAScript.Syntax.FunctionNode function) => binder.NameOf(function);
+    private string NameOf(Broiler.ECMAScript.Syntax.FunctionNode function) => view.NameOf(function);
 
     /// <summary>A class's name, as the wide parser named it: its own, <c>default</c>, or empty.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=5D7B3D
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=8B9F8A
     // Broiler-Human:        PENDING
-    private string NameOf(Broiler.ECMAScript.Syntax.ClassNode definition) => binder.NameOf(definition);
+    private string NameOf(Broiler.ECMAScript.Syntax.ClassNode definition) => view.NameOf(definition);
 
     /// <summary>A literal property key's spelling, a BigInt's by the admission walk's value.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=125A2F
@@ -847,7 +855,7 @@ public sealed partial class JsCompiler
         });
 
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=2CFBE8
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=9C4A41
     // Broiler-Human:        PENDING
     private JsCompilation Run(
         System.Collections.Generic.IReadOnlyList<JsScriptUnit> scripts,
@@ -917,6 +925,7 @@ public sealed partial class JsCompiler
             }
 
             binder = JsBinder.Bind(parsed, forceStrict, script.Options);
+            view = JsModelView.Of(parsed);
 
             // A UNIT ITS BINDER REFUSES IS NOT LOWERED (SJL-12.6 item 2, JSD-0080 decisions D10 and
             // D12). An early error the binder reports is found once, in source order, before any of
@@ -1029,6 +1038,7 @@ public sealed partial class JsCompiler
             // A MODULE IS BOUND AS A SCRIPT IS, and it is strict whatever it says. Whether its body is
             // an async unit is the parser's answer, which the binder reads as the lowering does.
             binder = JsBinder.Bind(unitParse, imposed: true, module.Options);
+            view = JsModelView.Of(unitParse);
 
             // AND A MODULE ITS BINDER REFUSES IS NOT LOWERED EITHER: its declaration, collision and
             // export checks are the binder's with the rest.

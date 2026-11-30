@@ -804,7 +804,7 @@ public sealed partial class JsCompiler
         DeclarePatternNames(pattern, constant);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=AFDE51
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=5CA42C
     // Broiler-Human:        PENDING
     private void CompileSwitch(SwitchStatement switched, int completion, string label)
     {
@@ -828,7 +828,7 @@ public sealed partial class JsCompiler
         // separately would build the first clause's closure before the second clause's slot
         // existed, and a call across the two would resolve to a global again. The binder read the
         // clauses as the one list they are.
-        var declarations = binder.Switch(switched);
+        var declarations = view.Switch(switched);
         DeclareLexical(declarations.Lexical);
         HoistBlockFunctions(declarations);
 

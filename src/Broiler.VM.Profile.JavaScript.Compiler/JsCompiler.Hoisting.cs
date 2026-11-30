@@ -33,10 +33,10 @@ public sealed partial class JsCompiler
     /// and the Annex B aliases one per name. The instructions below still create every binding; the
     /// row lets the executor run the specification's checks before the first of them.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=F29283
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=6A704D
     // Broiler-Human:        PENDING
     private (string[] LexicalNames, string[] VarNames, string[] FunctionNames, string[] AnnexBNames) HoistProgram(
-        JsBinder.HoistingScope unit)
+        JsModelView.HoistingScope unit)
     {
         var names = unit.VarNames;
         var functions = unit.Functions;
@@ -154,12 +154,12 @@ public sealed partial class JsCompiler
     /// The parameters' record when the body has a variable environment of its own - the current
     /// scope, one record inside it - or <see langword="null"/> when one record holds both.
     /// </param>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=1308C4
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=1873DE
     // Broiler-Human:        PENDING
-    private void HoistFunction(JsBinder.FunctionFacts facts, Scope? parameters = null)
+    private void HoistFunction(JsModelView.HoistingScope body, Scope? parameters = null)
     {
-        var names = facts.Body.VarNames;
-        var functions = facts.Body.Functions;
+        var names = body.VarNames;
+        var functions = body.Functions;
 
         foreach (var name in names)
         {
@@ -193,7 +193,7 @@ public sealed partial class JsCompiler
         // declaration: `function t() { const a = 1; function f() { return a; } return f(); }`
         // threw "a is not defined" (VM-FIX-D). A block already declared its whole set up front for
         // the same reason (JSC-138); the top level of a body is that rule's other half.
-        var bodyLexical = facts.Body.TopLevel.Lexical;
+        var bodyLexical = body.TopLevel.Lexical;
         DeclareLexical(bodyLexical);
 
         // THOSE SLOTS ARE THE BODY'S LEXICAL HALF even though they precede the function names and
@@ -233,7 +233,7 @@ public sealed partial class JsCompiler
         // gains nothing here, which is what makes `function f() { } { function f() { } }` ONE
         // binding that the block's declaration then updates rather than two that disagree. The
         // binder found the aliases, and finds none in strict code.
-        foreach (var alias in facts.Body.AnnexBAliases)
+        foreach (var alias in body.AnnexBAliases)
         {
             if (scope.Has(alias))
             {
@@ -254,9 +254,9 @@ public sealed partial class JsCompiler
     /// A function declared at that level is not one of them: there it is <c>var</c>-scoped. The names
     /// are taken in the binder's order, which is source order (SJL-12.6 items 1 and 3).
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=B50B97
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=2CFAF4
     // Broiler-Human:        PENDING
-    private static void CollectLexicalKinds(JsBinder.Declarations declarations, SourceOrderedLexicals kinds)
+    private static void CollectLexicalKinds(JsModelView.Declarations declarations, SourceOrderedLexicals kinds)
     {
         foreach (var declaration in declarations.Lexical)
         {

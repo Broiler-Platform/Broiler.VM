@@ -92,14 +92,14 @@ public sealed partial class JsCompiler
     /// was written would have collapsed the middle two and been wrong about both.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=5EA1E1
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C8E219
     // Broiler-Human:        PENDING
     private void CompileClass(ClassNode node, string inferredName)
     {
         var outer = scope;
         var own = NameOf(node);
         var named = own.Length != 0;
-        var privates = binder.PrivateNames(node);
+        var privates = view.PrivateNames(node);
         var heritage = node.Heritage is not null;
 
         // THE SCOPE EXISTS FOR THE PRIVATE NAMES TOO AND NOT ONLY FOR THE CLASS'S OWN BINDING. An

@@ -39,7 +39,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=AE49FD
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=93AB40
     // Broiler-Human:        PENDING
     private void CompileStatement(Statement statement, int completion)
     {
@@ -75,7 +75,7 @@ public sealed partial class JsCompiler
             // makes `if (x) { function f() { } }` leave `f` undefined when `x` is false, and what
             // makes the aliased value the block binding's CURRENT one rather than its first.
             case FunctionDeclaration declared:
-                if (binder.AdmitsAnnexB(declared))
+                if (view.AdmitsAnnexB(declared))
                 {
                     EmitAnnexBAlias(NameOf(declared.Function));
                 }
@@ -399,9 +399,9 @@ public sealed partial class JsCompiler
     /// <c>#switch</c> temporary a <c>switch</c> declares first or a duplicate the parser has
     /// already refused, and neither wants a second binding.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=D2B45A
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=69A313
     // Broiler-Human:        PENDING
-    private void DeclareLexical(System.Collections.Generic.IReadOnlyList<JsBinder.Declaration> lexical)
+    private void DeclareLexical(System.Collections.Generic.IReadOnlyList<JsModelView.Declaration> lexical)
     {
         foreach (var declaration in lexical)
         {
@@ -431,9 +431,9 @@ public sealed partial class JsCompiler
     /// alias — where there is one — is written later, by the declaration itself.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=03C424
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=62CA8A
     // Broiler-Human:        PENDING
-    private void HoistBlockFunctions(JsBinder.Declarations declarations)
+    private void HoistBlockFunctions(JsModelView.Declarations declarations)
     {
         var declared = declarations.Functions;
 
@@ -457,11 +457,11 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=25CF5F
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=F1F9A6
     // Broiler-Human:        PENDING
     private void CompileBlock(SyntaxNode block, System.Collections.Generic.IReadOnlyList<Statement> body, int completion)
     {
-        var declarations = binder.Block(block);
+        var declarations = view.Block(block);
         var pushed = declarations.Lexical.Count != 0;
         var outer = scope;
 

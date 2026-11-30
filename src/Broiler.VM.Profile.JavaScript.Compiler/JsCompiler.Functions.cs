@@ -27,7 +27,7 @@ public sealed partial class JsCompiler
 
     // ---- units ---------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=9115EC
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=86687A
     // Broiler-Human:        PENDING
     private int CompileProgram(ProgramNode program)
     {
@@ -47,7 +47,7 @@ public sealed partial class JsCompiler
 
         // THE SCRIPT'S STRICTNESS IS THE BINDER'S, which bound it under its prologue and what the
         // caller imposed; every fact about its functions and its Annex B aliases followed the same.
-        strict = binder.Program.Strict;
+        strict = view.Program.Strict;
         var index = units.Count;
         buffer = new UnitBuffer(0, JsFormat.FunctionFlags.ProgramBody | Strictness());
         units.Add(buffer);
@@ -63,7 +63,7 @@ public sealed partial class JsCompiler
         Emit(JsOpcode.LoadUndefined);
         EmitScoped(JsOpcode.InitialiseScoped, 0, completion);
 
-        var declared = HoistProgram(binder.Program);
+        var declared = HoistProgram(view.Program);
 
         // THE ROW IS WRITTEN ONLY FOR A BODY THAT DECLARES SOMETHING: one that declares nothing has
         // no check to run, and the `Function` constructor's assembled source is one of those.
@@ -131,7 +131,7 @@ public sealed partial class JsCompiler
     /// <param name="isAsync">Whether it is async.</param>
     /// <param name="sourceStart">The offset its source text begins at, or -1.</param>
     /// <param name="sourceEnd">The offset just past its source text, or -1.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=C8F3C8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=7E0099
     // Broiler-Falsified-If: a function's unit differs in any byte, position or source span from the one the lowering made of the wide parser's tree for it
     // Broiler-Human:        PENDING
     private int CompileFunction(
@@ -195,7 +195,8 @@ public sealed partial class JsCompiler
 
         // A FUNCTION IS STRICT WHEN ITS DEFINER IS OR ITS OWN PROLOGUE SAYS SO, which is the binder's
         // reading too: it walked the function under its definer's strictness.
-        strict = facts.Body.Strict;
+        var hoisted = view.Body(function);
+        strict = hoisted.Strict;
 
         var flags = Strictness() | JsFormat.FunctionFlags.Constructible;
 
@@ -396,7 +397,7 @@ public sealed partial class JsCompiler
             scope.EvalVariables = true;
         }
 
-        HoistFunction(facts, parameters);
+        HoistFunction(hoisted, parameters);
 
         // EVERYTHING DECLARED FROM HERE ON AT THE FUNCTION'S TOP LEVEL IS LEXICAL - a `let`, a
         // `const`, a `class` - or a temporary nobody can name. The specification gives a sloppy
