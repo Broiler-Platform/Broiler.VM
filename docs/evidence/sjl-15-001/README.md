@@ -68,6 +68,18 @@ has been taken.** No run can be taken yet: the rule takes every base at the firs
 neither window, nor the tools commit, nor the pin commit that admits a stream version carrying the model, exists. A
 collector joins this bundle when there is a run to take.
 
+*(Noted 2026-11-30, at SJL-15.3, window 1, on the branch `vm-w1-2026-11-29` as its second commit, before any code of the
+window; the paragraph above is left as written.)* Its sentence "No run can be taken yet: the rule takes every base at
+the first parent of a window's merge, and neither window, nor the tools commit, nor the pin commit that admits a stream
+version carrying the model, exists." no longer holds in its last clause: the tools commit `0ef50e22`
+(Broiler-Platform/Broiler.VM#237) and the pin commit `61a9c37f` (Broiler-Platform/Broiler.VM#239) exist. It now reads:
+no run can be taken yet, because the rule takes every base at the first parent of a window's merge, and neither
+window's merge, and so neither window's base, exists. Its other sentences, "Nothing here is a verdict, and no run of the
+rule has been taken." and "A collector joins this bundle when there is a run to take.", still hold. Window 1's branch is
+read in the note of 2026-11-30 at the end of this README ("Window 1 is being built, and its runs are not taken"), whose
+quotation of this paragraph, "No run of the rule has been taken ... A collector joins this bundle when there is a run to
+take", leaves out the clause read here.
+
 **What the rule names before it exists**, each by definition: the rule commit (the commit that carries the rule); the
 tools commit; the pin commit, which admits the version of the shared stream the owner publishes with the model and moves
 the vectors pin to the `semantics` vectors; and, for each window, the after commit (the merge that lands it) and the base
@@ -849,3 +861,28 @@ as filed and outside this list stops it:
 - Rows H18 and H20: the dynamic function's goals and `continue` to a label of a loop's label set, fail to pass.
 - Noise, listed apart and not a stop: part A's C4 kinds, and the native form's exhausted variants whose allowance moves
   between the wall clock and fuel or nested loads.
+
+*(Noted 2026-11-30, later, on the branch `vm-w1-2026-11-29` as its second commit, before any code of the window; the
+notes above are left as written. It is written after a development comparison of a draft of the branch's next commit
+was seen, which is no run of the rule and decides nothing, and it widens neither the predeclared list above nor any
+class.)* Three things the note above leaves out:
+- **Its heading.** "Window 1 is being built, and its runs are not taken." keeps that wording on purpose while the branch
+  carries its records commits alone; the form "window 1 is built, and its runs are not taken" waits for the window's
+  code commits.
+- **Reading PR-12a, the place of an `export * as` diagnostic.** Taken: no row admits it. Answer 25's chosen option adds
+  rows EA0005 and EE0130 to class F and says "The `export * as` place stays a regression unless listed the same way";
+  the revision of 2026-11-30 lists no row for it (its change 3), so a moved place for it is a regression, as PR-12
+  reads. Not taken: listing it by a row of class F in the revision of 2026-11-30 before any run, which answer 25's
+  words leave open and for which they name no row. The reading was taken in the branch's first commit, with the
+  revision; its alternative is recorded here. The owner may overturn it.
+- **Reading PR-27a, part G under the revision's change 4.** Change 4 ends "one that moves by class F's row NE1 or MR2's
+  byte-only move is compared against the after arm's own hash, as class P's", and its reading "Part G and part J" says
+  "A twin or a workload whose artifact moves by class P, by row NE1 or by MR2's byte-only move is compared against the
+  after arm's own hash and listed". The rule's part G gives class P's twins no hash comparison ("a twin whose artifact
+  moves by part B's class P is listed, and must still give the base's verdict at each ceiling tried"); only part J's
+  condition reads "compared against the after arm's own hash". Taken: in part G, the hash comparison the revision adds
+  reaches the twins that move by row NE1 or by MR2's byte-only move alone, in part J's form, and "as class P's" is read
+  as "as part J compares class P's"; part G's MET line still compares each twin's verdict at each ceiling tried, and a
+  twin that moves by class P is read on its verdicts, as part G gives it. Not taken: reading the revision's "Part G and
+  part J" line as adding a hash comparison for class P's twins in part G, which none of its five changes makes. The
+  owner's words, quoted in the revision, are left as quoted. The owner may overturn it.

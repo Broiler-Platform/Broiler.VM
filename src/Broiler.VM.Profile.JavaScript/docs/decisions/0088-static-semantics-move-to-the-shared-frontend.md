@@ -559,6 +559,12 @@ and is no decision entry of this record, since each change is the owner's and no
 of 2026-10-18; its README gains a dated note reading the pin commit's merge `61a9c37f` and the window-1 readings PR-1 to
 PR-32 with their alternatives and the rehearsal's predeclared list; JSC-238 gains a dated note, as answer 22's chosen
 option asks.)*
+*(Note of 2026-11-30, later, on the same branch as its second commit, before any code of the window; the note above is
+left as written.)* The note above names the README's readings "PR-1 to PR-32"; the README's table also holds PR-NE1
+(the lowering's names under answer 22, with its alternative), and the README's note of the same day, later, adds PR-12a
+(no row for the place of an `export * as` diagnostic) and PR-27a (part G's reading of the revision's change 4), each
+with its alternative, and a dated note on the bundle's State paragraph, whose clause on the tools commit and the pin
+commit no longer holds.
 
 ## What this record does not decide
 
