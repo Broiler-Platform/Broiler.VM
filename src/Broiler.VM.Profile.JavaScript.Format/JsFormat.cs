@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   55
-// Annotated:        55/55
+// Relevant units:   58
+// Annotated:        58/58
 // Exempt:           60
-// Human-reviewed:   0/55
+// Human-reviewed:   0/58
 // IP risk:          None
 // Security risk:    High
-// Criteria:         1/1
+// Criteria:         4/4
 // Resource impact:  1/10 max
-// Unverified:       55
+// Unverified:       58
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -1180,6 +1180,127 @@ public static class JsFormat
     }
 
     /// <summary>
+    /// The first byte of a guest-initiated load that asks for a String compiled as DIRECT <c>eval</c> code for one call
+    /// site inside a class body, with the private names the classes around the call declare (SJL-15.3, window 1;
+    /// correspondence row PN1 of bundle <c>sjl-15-001</c>; JSD-0083's decision D16 as its dated note of 2026-11-30 reads).
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// <b><see cref="EvalRequestMark"/>'s question with one more answer carried</b>: the flags byte, then the number of
+    /// names as two bytes, little-endian, then each name as a four-byte little-endian length and its
+    /// <see cref="EncodeText"/> bytes, then the source as <see cref="EncodeText"/> encodes it. A provider hands the names
+    /// to the parse of the eval code as its visible private names (ECMA-262 PerformEval, AllPrivateIdentifiersValid), so
+    /// that a private name no class around the call declares refuses the evaluated program when it is compiled rather than
+    /// when it runs: the timing class T that row PN1 names. Each name is <c>#</c> followed by its IdentifierName.
+    /// </para>
+    /// <para>
+    /// <b>U+0003 begins no program</b>, as the other marks' bytes begin none, so a provider written before this byte
+    /// existed refuses it as a reserved mark rather than compiling it as something else; the executor binds the answer to
+    /// the request as it binds an <see cref="EvalRequestMark"/> answer.
+    /// </para>
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=938FDC
+    // Broiler-Falsified-If: a payload this mark begins is read as anything but eval code with its flags, its visible private names and its source, or a source that begins with this byte is sent as a program
+    // Broiler-Human:        PENDING
+    public const byte EvalWithPrivateNamesRequestMark = 0x03;
+
+    /// <summary>
+    /// The request payload that asks a provider for <paramref name="source"/> compiled as direct <c>eval</c> code under
+    /// <paramref name="flags"/>, with <paramref name="visiblePrivateNames"/> the private names the classes around the call
+    /// declare (<see cref="EvalWithPrivateNamesRequestMark"/>).
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=3F34FB
+    // Broiler-Falsified-If: the payload does not read back, through TryReadEvalRequest, as the flags, the names in their order and the source it was given
+    // Broiler-Human:        PENDING
+    public static byte[] EvalRequest(
+        EvalRequestFlags flags, string source, System.Collections.Generic.IReadOnlyList<string> visiblePrivateNames)
+    {
+        System.ArgumentNullException.ThrowIfNull(visiblePrivateNames);
+
+        if (visiblePrivateNames.Count > ushort.MaxValue)
+        {
+            throw new System.ArgumentException("more visible private names than the request can carry", nameof(visiblePrivateNames));
+        }
+
+        var payload = new System.Collections.Generic.List<byte>(source.Length + 16) { EvalWithPrivateNamesRequestMark, (byte)flags };
+        payload.Add((byte)visiblePrivateNames.Count);
+        payload.Add((byte)(visiblePrivateNames.Count >> 8));
+
+        foreach (var name in visiblePrivateNames)
+        {
+            var encoded = EncodeText(name);
+            payload.Add((byte)encoded.Length);
+            payload.Add((byte)(encoded.Length >> 8));
+            payload.Add((byte)(encoded.Length >> 16));
+            payload.Add((byte)(encoded.Length >> 24));
+            payload.AddRange(encoded);
+        }
+
+        payload.AddRange(EncodeText(source));
+        return [.. payload];
+    }
+
+    /// <summary>
+    /// Reads what <see cref="EvalRequest(EvalRequestFlags, string, System.Collections.Generic.IReadOnlyList{string})"/>
+    /// wrote, or answers false; a flags byte naming an undefined bit, a count or a length past the payload's end, or a
+    /// name that is not <c>#</c> and at least one character is not a request this build wrote.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=4723B2
+    // Broiler-Falsified-If: a malformed payload is answered true, or a well-formed one false or with other flags, names or source than were written
+    // Broiler-Human:        PENDING
+    public static bool TryReadEvalRequest(
+        System.ReadOnlySpan<byte> payload,
+        out EvalRequestFlags flags,
+        out string source,
+        out System.Collections.Generic.IReadOnlyList<string> visiblePrivateNames)
+    {
+        flags = EvalRequestFlags.None;
+        source = string.Empty;
+        visiblePrivateNames = [];
+
+        if (payload.Length < 4 || payload[0] != EvalWithPrivateNamesRequestMark ||
+            (payload[1] & ~(byte)EvalRequestFlagBits) != 0)
+        {
+            return false;
+        }
+
+        var count = payload[2] | (payload[3] << 8);
+        var at = 4;
+        var names = new string[count];
+
+        for (var index = 0; index < count; index++)
+        {
+            if (payload.Length - at < 4)
+            {
+                return false;
+            }
+
+            var length = (long)(payload[at] | (payload[at + 1] << 8) | (payload[at + 2] << 16)) | ((long)payload[at + 3] << 24);
+            at += 4;
+
+            if (length > payload.Length - at)
+            {
+                return false;
+            }
+
+            var name = DecodeText(payload.Slice(at, (int)length));
+            at += (int)length;
+
+            if (name.Length < 2 || name[0] != '#')
+            {
+                return false;
+            }
+
+            names[index] = name;
+        }
+
+        flags = (EvalRequestFlags)payload[1];
+        source = DecodeText(payload[at..]);
+        visiblePrivateNames = names;
+        return true;
+    }
+
+    /// <summary>
     /// Whether a payload begins with a control byte this format reserves for a request mark and
     /// does not define, which a source provider refuses as a malformed encoding.
     /// </summary>
@@ -1190,13 +1311,14 @@ public static class JsFormat
     /// refuses, and a provider that compiled it as source would be answering a question it cannot
     /// have understood. The three marks this build defines are not reserved: they are read.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=53A2BE
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=F58C6F
     // Broiler-Human:        PENDING
     public static bool StartsWithReservedMark(System.ReadOnlySpan<byte> payload) =>
         payload.Length != 0 &&
         payload[0] != ModuleRequestMark &&
         payload[0] != EvalRequestMark &&
         payload[0] != ScriptRequestMark &&
+        payload[0] != EvalWithPrivateNamesRequestMark &&
         (payload[0] <= 0x08 || payload[0] is >= 0x0E and <= 0x1F);
 
     /// <summary>

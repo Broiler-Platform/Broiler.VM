@@ -405,20 +405,27 @@ internal sealed partial class JsEngine
     /// name before its first instruction.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=825417
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=DAFD35
     // Broiler-Falsified-If: guest source becomes executable bytes without passing through the mediator, or an answer that is not eval code compiled under the requested flags is returned
     // Broiler-Human:        PENDING
-    private (JsProgram Program, uint Unit, JsEvalDeclaration Declaration) LoadEvalCode(JsFormat.EvalRequestFlags flags, string text)
+    // (Revised 2026-11-30, at SJL-15.3's window 1, row PN1: a call inside a class body sends the private names the
+    // classes around it declare, through the additive request mark; the fuel stays one and the encoded source's bytes,
+    // the names charged nothing (reading PR-22). The method read "LoadEvalCode(JsFormat.EvalRequestFlags flags, string
+    // text)" and always sent JsFormat.EvalRequest(flags, text).)
+    private (JsProgram Program, uint Unit, JsEvalDeclaration Declaration) LoadEvalCode(
+        JsFormat.EvalRequestFlags flags, string text, System.Collections.Generic.IReadOnlyList<string>? visiblePrivateNames = null)
     {
         if (Loader is null)
         {
             throw Error("EvalError", "this composition registered no artifact provider, so no source can become code");
         }
 
-        var payload = JsFormat.EvalRequest(flags, text);
+        var payload = visiblePrivateNames is null
+            ? JsFormat.EvalRequest(flags, text)
+            : JsFormat.EvalRequest(flags, text, visiblePrivateNames);
 
         // Proportional to the source, exactly as every other evaluation is charged.
-        Charge(1 + (ulong)(payload.Length - 2));
+        Charge(1 + (ulong)JsFormat.EncodeText(text).Length);
 
         var request = new VmArtifactRequest(JavaScriptProfile.Id, default, default, 1, default, cancellation, new VmBytes(payload));
 
@@ -492,12 +499,15 @@ internal sealed partial class JsEngine
     /// its caller's is a write to the caller's own slot - which every closure over that record sees.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=EAD7E6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=32680A
     // Broiler-Falsified-If: guest source becomes executable bytes without passing through the mediator, or an answer that is not eval code compiled under the site's flags runs
     // Broiler-Human:        PENDING
     private JsValue EvaluateAtSite(JsProgram caller, JsEvalSite site, JsEnvironment record, string text, JsValue thisValue, JsCell? thisBinding, JsValue newTarget, JsScriptFunction? active)
     {
-        var (evaluated, unit, declaration) = LoadEvalCode(site.Flags, text);
+        var (evaluated, unit, declaration) = LoadEvalCode(
+            site.Flags,
+            text,
+            (site.Flags & JsFormat.EvalRequestFlags.InClassBody) != 0 ? EvalVisiblePrivateNames(caller, site, record) : null);
         var view = new JsEvalView(caller, site);
         var code = evaluated.Functions[(int)unit];
         var boundary = new JsEnvironment((int)code.ScopeSlots, record, view);

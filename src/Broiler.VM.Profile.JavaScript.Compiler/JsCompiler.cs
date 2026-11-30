@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   27
 // Annotated:        27/27
-// Exempt:           49
+// Exempt:           50
 // Human-reviewed:   0/27
 // IP risk:          Low
 // Security risk:    High
@@ -45,6 +45,16 @@ public sealed record JsScriptUnit(
     bool ForceStrict = false,
     string Referrer = "")
 {
+    /// <summary>
+    /// The private names the classes around a direct <c>eval</c>'s call declare, each <c>#</c> and its name, as the
+    /// executor's request carried them (SJL-15.3, window 1; correspondence row PN1); <see langword="null"/> where the
+    /// request carried none. Eval code whose request flags place it outside every class body is parsed with none visible
+    /// whatever this holds.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=363B07
+    // Broiler-Human:        PENDING
+    internal System.Collections.Generic.IReadOnlyList<string>? VisiblePrivateNames { get; init; }
+
     /// <summary>
     /// <b>The name a diagnostic about this text is attributed to, and nothing else.</b>
     /// </summary>
@@ -666,7 +676,7 @@ public sealed partial class JsCompiler
     /// a question this component does not answer.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=4CF8C0
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=C2C4E3
     // Broiler-Falsified-If: a payload that begins with a reserved mark, or with the eval or script mark and no well-formed request, is answered as source to compile
     // Broiler-Human:        PENDING
     public static bool TryReadProgramRequest(System.ReadOnlySpan<byte> payload, out JsScriptUnit script)
@@ -674,6 +684,18 @@ public sealed partial class JsCompiler
         if (JsFormat.TryReadEvalRequest(payload, out var flags, out var evaluated))
         {
             script = new JsScriptUnit("eval", evaluated, SliceParseOptions.Eval(flags));
+            return true;
+        }
+
+        // EVAL CODE IN A CLASS BODY, WITH THE PRIVATE NAMES THE CLASSES AROUND THE CALL DECLARE (SJL-15.3, window 1; row
+        // PN1): the names are handed to the library's parse, which refuses one the eval code uses and no class declares.
+        if (JsFormat.TryReadEvalRequest(payload, out var classFlags, out var classEvaluated, out var visible))
+        {
+            script = new JsScriptUnit("eval", classEvaluated, SliceParseOptions.Eval(classFlags))
+            {
+                VisiblePrivateNames = visible,
+            };
+
             return true;
         }
 
@@ -697,6 +719,7 @@ public sealed partial class JsCompiler
 
         if (payload.Length != 0 &&
             (payload[0] == JsFormat.EvalRequestMark || payload[0] == JsFormat.ScriptRequestMark ||
+                payload[0] == JsFormat.EvalWithPrivateNamesRequestMark ||
                 JsFormat.StartsWithReservedMark(payload)))
         {
             return false;
@@ -855,7 +878,7 @@ public sealed partial class JsCompiler
         });
 
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=9C4A41
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=5AB1AC
     // Broiler-Human:        PENDING
     private JsCompilation Run(
         System.Collections.Generic.IReadOnlyList<JsScriptUnit> scripts,
@@ -882,7 +905,8 @@ public sealed partial class JsCompiler
             var forceStrict = script.ForceStrict ||
                 (evaluated && (script.Options.EvalFlags & JsFormat.EvalRequestFlags.Strict) != 0);
 
-            var parsed = JsFrontend.Parse(script.Text, script.Options, forceStrict, request.AdmitsBigIntLiterals, model: true);
+            var parsed = JsFrontend.Parse(
+                script.Text, script.Options, forceStrict, request.AdmitsBigIntLiterals, model: true, script.VisiblePrivateNames);
 
             if (parsed.Diagnostics.Count != 0)
             {

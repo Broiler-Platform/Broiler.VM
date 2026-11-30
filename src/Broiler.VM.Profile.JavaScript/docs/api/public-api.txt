@@ -1814,6 +1814,7 @@
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRefusal.VarDeclarations : const Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRefusal = 1
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRefusal.value__ : System.Byte
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRequest(Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRequestFlags flags, System.String source) : static System.Byte[]
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRequest(Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRequestFlags flags, System.String source, System.Collections.Generic.IReadOnlyList<System.String> visiblePrivateNames) : static System.Byte[]
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRequestFlagBits : const Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRequestFlags = 63
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRequestFlags.InClassBody : const Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRequestFlags = 32
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRequestFlags.InClassFieldInitializer : const Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRequestFlags = 16
@@ -1833,6 +1834,7 @@
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalScopeKind.Program : const Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalScopeKind = 5
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalScopeKind.With : const Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalScopeKind = 4
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalScopeKind.value__ : System.Byte
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalWithPrivateNamesRequestMark : const System.Byte = 3
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.FormatVersion : const System.UInt32 = 2
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionFlags.Arrow : const Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionFlags = 2
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionFlags.Async : const Broiler.VM.Profile.JavaScript.Format.JsFormat.FunctionFlags = 512
@@ -1883,6 +1885,7 @@
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.SplitTypedSpecifier(System.String typed, out System.String type) : static System.String
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.StartsWithReservedMark(System.ReadOnlySpan<System.Byte> payload) : static System.Boolean
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.TryReadEvalRequest(System.ReadOnlySpan<System.Byte> payload, out Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRequestFlags flags, out System.String source) : static System.Boolean
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.TryReadEvalRequest(System.ReadOnlySpan<System.Byte> payload, out Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRequestFlags flags, out System.String source, out System.Collections.Generic.IReadOnlyList<System.String> visiblePrivateNames) : static System.Boolean
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.TryReadModuleRequest(System.ReadOnlySpan<System.Byte> payload, out System.String referrer, out System.String specifier) : static System.Boolean
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.TryReadScriptRequest(System.ReadOnlySpan<System.Byte> payload, out Broiler.VM.Profile.JavaScript.Format.JsFormat.ScriptRequestFlags flags, out System.String sourceName, out System.String source) : static System.Boolean
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.TypedSpecifier(System.String specifier, System.String type) : static System.String

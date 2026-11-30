@@ -143,12 +143,18 @@ internal static class JsFrontend
     // reading at the branch's commit on the module record (row MR2). It read "a unit with any library diagnostic or
     // admission refusal answers a tree, a unit with none answers a refusal, or an accepted unit's top-level-await
     // answer is not the admission walk's".)
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=A874B6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=94AEE9
     // Broiler-Falsified-If: a unit with a syntax diagnostic or an admission refusal answers a tree, a unit only the model refuses and the admission walk admits answers anything but the model-off parse's tree with the model's refusals and no model, or a unit parsed with the model that nothing refuses answers anything but its tree and its model with no refusal
     // Broiler-Human:        PENDING
-    internal static Parsed Parse(string text, SliceParseOptions options, bool forceStrict, bool admitsBigInt, bool model)
+    internal static Parsed Parse(
+        string text,
+        SliceParseOptions options,
+        bool forceStrict,
+        bool admitsBigInt,
+        bool model,
+        System.Collections.Generic.IReadOnlyList<string>? visiblePrivateNames = null)
     {
-        var result = SyntaxParser.Parse(Request(text, options, forceStrict, model));
+        var result = SyntaxParser.Parse(Request(text, options, forceStrict, model, visiblePrivateNames));
         System.Collections.Generic.List<SliceSourceDiagnostic>? semantic = null;
 
         if (model && result.Diagnostics.Count != 0 && OnlySemantic(result.Diagnostics))
@@ -165,7 +171,7 @@ internal static class JsFrontend
                 semantic.Add(JsFrontendDiagnostics.Map(diagnostic, text));
             }
 
-            result = SyntaxParser.Parse(Request(text, options, forceStrict, model: false));
+            result = SyntaxParser.Parse(Request(text, options, forceStrict, model: false, visiblePrivateNames));
         }
 
         if (result.Diagnostics.Count != 0 || result.Tree is null)
@@ -252,10 +258,19 @@ internal static class JsFrontend
     /// retained for the module goal alone, whose anchors the tree does not carry (decision D15).
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=FECA6A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=ED4001
     // Broiler-Falsified-If: the caller's forced strictness does not force strict code, an eval unit's function flag does not admit new.target, a script's options admit top-level await, a module's nesting bound differs from its options', or a refused unit reports more than one parse diagnostic
     // Broiler-Human:        PENDING
-    private static ParseRequest Request(string text, SliceParseOptions options, bool forceStrict, bool model)
+    // (Revised 2026-11-30, at SJL-15.3's window 1, row PN1: eval code's visible private names are passed, the request's
+    // where it carried them and none where its flags place the call outside every class body; the remarks' "The visible
+    // private names are not passed (decision D16)" is left as written, and JSD-0083's decision D16 gets a dated note.
+    // The criterion is unchanged.)
+    private static ParseRequest Request(
+        string text,
+        SliceParseOptions options,
+        bool forceStrict,
+        bool model,
+        System.Collections.Generic.IReadOnlyList<string>? visiblePrivateNames)
     {
         var flags = options.EvalFlags;
         var evaluated = options.IsEval;
@@ -290,6 +305,13 @@ internal static class JsFrontend
                     InMethod = (flags & Format.JsFormat.EvalRequestFlags.InMethod) != 0,
                     InDerivedConstructor = (flags & Format.JsFormat.EvalRequestFlags.InDerivedConstructor) != 0,
                     InClassFieldInitializer = (flags & Format.JsFormat.EvalRequestFlags.InClassFieldInitializer) != 0,
+
+                    // A CALL OUTSIDE EVERY CLASS BODY SEES NO PRIVATE NAME (PerformEval's privateEnv is null), so the
+                    // library checks every private name the eval code uses against none; a call inside one sees the names
+                    // its request carried, and where it carried none the check stays the executor's, as before.
+                    VisiblePrivateNames = (flags & Format.JsFormat.EvalRequestFlags.InClassBody) == 0
+                        ? []
+                        : visiblePrivateNames,
                 },
             }
             : new ParseRequest(source, goal, JsCompilerUnicode.Tables, JsRegularExpressionValidator.Instance)

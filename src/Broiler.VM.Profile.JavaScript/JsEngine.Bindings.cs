@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   12
-// Annotated:        12/12
+// Relevant units:   13
+// Annotated:        13/13
 // Exempt:           6
-// Human-reviewed:   0/12
+// Human-reviewed:   0/13
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         4/4
+// Criteria:         5/5
 // Resource impact:  5/10 max
-// Unverified:       12
+// Unverified:       13
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -273,6 +273,74 @@ internal sealed partial class JsEngine
             row = shape.Parent;
             record = record.Parent;
         }
+    }
+
+    /// <summary>
+    /// The private names the classes around a direct-eval site declare, each <c>#</c> and its name, read through the
+    /// caller's verified map from the site's scope outward, through an enclosing evaluation's own caller, as
+    /// <see cref="EvalPrivateNameDeclared"/> reads one (SJL-15.3, window 1; correspondence row PN1).
+    /// </summary>
+    /// <remarks>
+    /// <b>It charges nothing</b>: the request's fuel is the source's (reading PR-22), and the walk is bounded by the
+    /// format's scope-depth ceiling and the map's verified rows. A private name's slot is spelled <c>#</c> and the name,
+    /// whose own spelling begins with <c>#</c>, so a slot whose name begins <c>##</c> is a class's private name and no
+    /// other slot is.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=661E63
+    // Broiler-Falsified-If: a name a class around the site declares is left out, a name no class around it declares is answered, or the walk charges fuel
+    // Broiler-Human:        PENDING
+    private System.Collections.Generic.List<string> EvalVisiblePrivateNames(JsProgram caller, JsEvalSite site, JsEnvironment record)
+    {
+        var visible = new System.Collections.Generic.List<string>();
+        var map = caller.EvalMap;
+        var row = site.Scope;
+        JsEnvironment? current = record;
+
+        for (var guard = 0; guard <= 4 * (int)JsFormat.CeilingScopeDepth + 64; guard++)
+        {
+            if (current is null || map is null || (uint)row >= (uint)map.Shapes.Length)
+            {
+                break;
+            }
+
+            var shape = map.Shapes[row];
+
+            if (shape.Kind != JsFormat.EvalScopeKind.With)
+            {
+                foreach (var name in shape.PrivateSlotNames())
+                {
+                    var spelled = name[1..];
+
+                    if (!visible.Contains(spelled))
+                    {
+                        visible.Add(spelled);
+                    }
+                }
+            }
+
+            if (shape.Kind is JsFormat.EvalScopeKind.Program or JsFormat.EvalScopeKind.Module)
+            {
+                break;
+            }
+
+            if (shape.Kind == JsFormat.EvalScopeKind.Eval)
+            {
+                if (current.EvalView is not { Program: { } outerProgram } outer)
+                {
+                    break;
+                }
+
+                map = outerProgram.EvalMap;
+                row = outer.Site!.Scope;
+                current = current.Parent;
+                continue;
+            }
+
+            row = shape.Parent;
+            current = current.Parent;
+        }
+
+        return visible;
     }
 
     /// <summary>Reads a resolved binding, or the realm's global scope when it resolved to neither kind.</summary>
