@@ -15,12 +15,12 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 323 |
 | Files carrying an annotation | 323 |
-| Code units | 11083 |
-| Relevant | 6260 |
-| Exempt by predicate | 4823 |
-| Annotated | 6260 of 6260 (100%) |
-| Human reviewed | 0 of 6260 (0%) |
-| Unverified | 6260 |
+| Code units | 11085 |
+| Relevant | 6261 |
+| Exempt by predicate | 4824 |
+| Annotated | 6261 of 6261 (100%) |
+| Human reviewed | 0 of 6261 (0%) |
+| Unverified | 6261 |
 
 ## Review states
 
@@ -28,17 +28,17 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6260 |
+| HUMAN_PENDING | 6261 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 4823 |
+| EXEMPT | 4824 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
-| None | 1636 |
+| None | 1638 |
 | Low | 6038 |
 | Medium | 90 |
 | High | 0 |
@@ -51,8 +51,8 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | None | 9 |
 | Low | 1437 |
-| Medium | 4394 |
-| High | 1671 |
+| Medium | 4395 |
+| High | 1672 |
 | Critical | 253 |
 | *not annotated* | 0 |
 
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.7 / 10 |
-| Units scored | 6260 |
+| Units scored | 6261 |
 
 ## High-security review areas
 
@@ -210,6 +210,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.Compiler.JsFrontendDiagnostics.Map(SyntaxDiagnostic, string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontendDiagnostics.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.Compiler.JsModelView` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.Compiler.JsModelView.AdmitsAnnexB(FunctionDeclaration)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.Compiler.JsModelView.ContinueTarget(ContinueStatement)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.Compiler.JsModelView.Hoisted(SyntaxNode, bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.Compiler.JsNumericAdmission` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsNumericAdmission.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.Compiler.JsNumericAdmission.Statement(Statement, bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsNumericAdmission.cs` - Security=High, human line PENDING
@@ -1995,8 +1996,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 2086 |
-| Units required to carry one | 1924 |
+| Units carrying a criterion | 2087 |
+| Units required to carry one | 1925 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -2023,7 +2024,7 @@ that the rule is reviewable in one place rather than in several hundred.
 
 | Case | Units |
 |---|---:|
-| TrivialPropertyOrAccessor | 1568 |
+| TrivialPropertyOrAccessor | 1569 |
 | ParameterAssigningConstructor | 152 |
 | TrivialExpressionBodiedMember | 66 |
 | CompilerSuppliedRecordOrEnumMember | 25 |
@@ -2112,7 +2113,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-11083 of them, exempt and relevant alike - with the fingerprint of its declaration.
+11085 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in

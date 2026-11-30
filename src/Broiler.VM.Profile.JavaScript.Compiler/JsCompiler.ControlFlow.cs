@@ -142,7 +142,7 @@ public sealed partial class JsCompiler
         CompileBlock(clause, [clause], completion);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=BD0D9A
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=377B08
     // Broiler-Human:        PENDING
     private void CompileWhile(WhileStatement loop, int completion, string label)
     {
@@ -150,6 +150,7 @@ public sealed partial class JsCompiler
         var top = NewLabel();
         var exit = new Exit(ExitKind.Loop, label, blockDepth)
         {
+            Statement = loop,
             Break = NewLabel(),
             Continue = top,
         };
@@ -164,7 +165,7 @@ public sealed partial class JsCompiler
         Mark(exit.Break!);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=32DF94
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=1CC053
     // Broiler-Human:        PENDING
     private void CompileDoWhile(DoWhileStatement loop, int completion, string label)
     {
@@ -172,6 +173,7 @@ public sealed partial class JsCompiler
         var top = NewLabel();
         var exit = new Exit(ExitKind.Loop, label, blockDepth)
         {
+            Statement = loop,
             Break = NewLabel(),
             Continue = NewLabel(),
         };
@@ -186,7 +188,7 @@ public sealed partial class JsCompiler
         Mark(exit.Break!);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=B9E835
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C2A6A6
     // Broiler-Human:        PENDING
     private void CompileFor(ForStatement loop, int completion, string label)
     {
@@ -249,6 +251,7 @@ public sealed partial class JsCompiler
         var top = NewLabel();
         var exit = new Exit(ExitKind.Loop, label, blockDepth)
         {
+            Statement = loop,
             Break = NewLabel(),
             Continue = NewLabel(),
         };
@@ -295,7 +298,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=59CB3D
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=DA3876
     // Broiler-Human:        PENDING
     private void CompileForIn(ForInStatement loop, int completion, string label)
     {
@@ -364,6 +367,7 @@ public sealed partial class JsCompiler
         var top = NewLabel();
         var exit = new Exit(ExitKind.Loop, label, blockDepth)
         {
+            Statement = loop,
             Break = NewLabel(),
             Continue = NewLabel(),
         };
@@ -454,7 +458,7 @@ public sealed partial class JsCompiler
     /// reproduced defect in the language.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=8A9826
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=0265B6
     // Broiler-Human:        PENDING
     private void CompileForOf(ForOfStatement loop, int completion, string label)
     {
@@ -531,6 +535,7 @@ public sealed partial class JsCompiler
         var top = NewLabel();
         var exit = new Exit(ExitKind.Loop, label, blockDepth)
         {
+            Statement = loop,
             Level = level,
             Break = NewLabel(),
             Continue = NewLabel(),

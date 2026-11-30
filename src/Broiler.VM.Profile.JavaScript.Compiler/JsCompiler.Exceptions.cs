@@ -449,9 +449,10 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=21C28E
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=FDC800
     // Broiler-Human:        PENDING
-    private void CompileJumpOut(SliceSourceSpan span, string label, bool wantsContinue)
+    private void CompileJumpOut(
+        SliceSourceSpan span, string label, bool wantsContinue, Broiler.ECMAScript.Syntax.Statement? loop = null)
     {
         var targetAt = -1;
 
@@ -461,6 +462,20 @@ public sealed partial class JsCompiler
 
             if (candidate.Kind == ExitKind.Finally)
             {
+                continue;
+            }
+
+            // A `continue` GOES TO THE LOOP THE SHARED MODEL NAMES (SJL-15.3, window 1; hand-off H20, row LB1), the
+            // exit that is that loop; a `break` still leaves the exit its label or the nearest loop or switch is, so
+            // the exit a `break` to an outer label uses is unchanged (reading PR-25).
+            if (loop is not null)
+            {
+                if (candidate.Continue is not null && ReferenceEquals(candidate.Statement, loop))
+                {
+                    targetAt = index;
+                    break;
+                }
+
                 continue;
             }
 

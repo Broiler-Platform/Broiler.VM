@@ -156,10 +156,13 @@ internal static class BinderChecks
         yield return Refused("early error: break outside a loop or switch", "break;", "2207@1:1");
         yield return Refused("early error: break to no such label", "a: { while (1) { break b; } }", "2207@1:18");
         yield return Refused("early error: continue outside a loop", "continue;", "2208@1:1");
-        yield return Refused(
-            "early error: continue to the outer label of a label set stays refused",
-            "a: b: while (1) { continue a; }",
-            "2208@1:19");
+        // (revised 2026-11-30, at SJL-15.3's window 1: a label of a loop's label set names that loop, as the shared model's
+        // TargetOf answers (hand-off H20, correspondence row LB1), so the binder no longer refuses the `continue` and the
+        // lowering continues the loop; part B's class F, row LB1, of bundle sjl-15-001. The row was named "early error:
+        // continue to the outer label of a label set stays refused" and was a Refused row reading "2208@1:19".)
+        yield return Accepted(
+            "continue to the outer label of a label set continues its loop",
+            "a: b: while (1) { continue a; }");
 
         // return in a class static block, under 2219, the lowering's 2207 until registry revision 19
         // (JSD-0080 decision D12, JSD-0083 decision D12): beside another early error it is reported in its

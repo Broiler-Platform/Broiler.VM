@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   21
-// Annotated:        21/21
+// Relevant units:   22
+// Annotated:        22/22
 // Exempt:           24
-// Human-reviewed:   0/21
+// Human-reviewed:   0/22
 // IP risk:          None
 // Security risk:    High
-// Criteria:         4/3
+// Criteria:         5/4
 // Resource impact:  3/10 max
-// Unverified:       21
+// Unverified:       22
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -228,6 +228,15 @@ internal sealed class JsModelView
     // Broiler-Falsified-If: a block-level declaration is answered admitted where the model gives it no alias, or not admitted where it gives one
     // Broiler-Human:        PENDING
     internal bool AdmitsAnnexB(FunctionDeclaration declaration) => aliased.Contains(declaration);
+
+    /// <summary>
+    /// The loop a <c>continue</c> continues, the shared model's <c>TargetOf</c> (hand-off H20, correspondence row LB1): a
+    /// label of a loop's label set names that loop; <see langword="null"/> where the model names none.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=25FCFB
+    // Broiler-Falsified-If: a continue is answered a statement other than the iteration statement the model's TargetOf names
+    // Broiler-Human:        PENDING
+    internal Statement? ContinueTarget(ContinueStatement jump) => model.TargetOf(jump)?.Statement;
 
     /// <summary>Every private name one class body declares, in source order and once each.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=4BE2C0

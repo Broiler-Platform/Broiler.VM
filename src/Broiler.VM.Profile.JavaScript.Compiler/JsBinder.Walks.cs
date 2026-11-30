@@ -494,7 +494,7 @@ internal sealed partial class JsBinder
     /// <see cref="Frame.Silent"/>.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=BE7EF3
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=E8DB27
     // Broiler-Falsified-If: a node that holds a function, a class, a block, a switch or a jump is left unvisited, a node of a kind the walk does not name passes it without failing, or an early error is found where the lowering lowered the node without refusing it
     // Broiler-Human:        PENDING
     private void Visit(System.Collections.Generic.List<Pending> pending, Pending visiting)
@@ -686,19 +686,15 @@ internal sealed partial class JsBinder
                 return;
             }
 
+            // (Revised 2026-11-30, at SJL-15.3's window 1: a `continue` the library admits has the loop the shared model's
+            // TargetOf names, a label of a loop's label set among them (hand-off H20, correspondence row LB1), and the
+            // lowering reads that target; the binder no longer refuses one its own exit stack finds no loop for, which was a
+            // second producer of the fact and refused `a: b: while (1) { continue a; }`. A `continue` with no target at all
+            // is the library's syntax refusal, before the binder runs. This case reported 2208, "`continue` names no
+            // enclosing loop", where JumpTarget(jump) was null.)
             case ContinueStatement jump:
             {
                 jumps[jump] = Target(context.Exits, jump.Label?.Name ?? string.Empty, continues: true);
-
-                if (JumpTarget(jump) is null)
-                {
-                    Report(
-                        context,
-                        JsTreeFacts.At(jump),
-                        SliceSourceDiagnosticCode.IllegalContinue,
-                        "`continue` names no enclosing loop");
-                }
-
                 return;
             }
 

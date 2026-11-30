@@ -39,7 +39,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=93AB40
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=3AADFF
     // Broiler-Human:        PENDING
     private void CompileStatement(Statement statement, int completion)
     {
@@ -123,7 +123,11 @@ public sealed partial class JsCompiler
                 break;
 
             case ContinueStatement jump:
-                CompileJumpOut(JsTreeFacts.At(jump), jump.Label?.Name ?? string.Empty, wantsContinue: true);
+                // THE LOOP A `continue` CONTINUES IS THE SHARED MODEL'S ANSWER (SJL-15.3, window 1; hand-off H20, row
+                // LB1): a label of a loop's label set names that loop, so `a: b: while (1) { continue a; }` continues
+                // it, where the label the exit stack carried was the loop's own alone.
+                CompileJumpOut(
+                    JsTreeFacts.At(jump), jump.Label?.Name ?? string.Empty, wantsContinue: true, view.ContinueTarget(jump));
                 break;
 
             case ReturnStatement returned:

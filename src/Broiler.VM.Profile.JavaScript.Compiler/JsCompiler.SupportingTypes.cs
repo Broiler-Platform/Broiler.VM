@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   23
 // Annotated:        23/23
-// Exempt:           78
+// Exempt:           79
 // Human-reviewed:   0/23
 // IP risk:          Low
 // Security risk:    High
@@ -135,6 +135,14 @@ public sealed partial class JsCompiler
         // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=41DC9B
         // Broiler-Human:        PENDING
         internal Broiler.ECMAScript.Syntax.BlockStatement? Finaliser { get; init; }
+
+        /// <summary>
+        /// The loop this exit is, or <see langword="null"/> for any other exit: the statement the shared model's
+        /// <c>TargetOf</c> names for a <c>continue</c> (SJL-15.3, window 1; hand-off H20, correspondence row LB1).
+        /// </summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=C13E0E
+        // Broiler-Human:        PENDING
+        internal Broiler.ECMAScript.Syntax.Statement? Statement { get; init; }
 
         /// <summary>
         /// The slot holding this loop's iterator record, or -1 when it is not a <c>for … of</c>.
