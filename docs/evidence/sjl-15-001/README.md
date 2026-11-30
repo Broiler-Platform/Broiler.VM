@@ -1056,3 +1056,53 @@ otherwise unchanged; it touches no other rule file.
     private names to check them against; they are not listed here: the branch is to pass such eval code an empty set
     of visible private names (row PN1's request), and the commits that do it and that delete the binder are compared
     against the base and their parents like every other, any move they show judged as the rule judges it.
+
+*(Noted 2026-11-30, latest yet, on the branch `vm-w1-2026-11-29` with the window's records commit after its code, before
+the branch merges and before any run of any part of the rule for window 1; the notes above are left as written. It is
+written after the development comparisons of the branch's code commits were seen, which are no runs of the rule and decide
+nothing.)* **Window 1 is built, and its runs are not taken.** The heading's form the note of 2026-11-30, later, kept
+back ("the form "window 1 is built, and its runs are not taken" waits for the window's code commits") is now this one; that
+note's heading is left as written. The branch's code reads the shared model for every fact JSD-0088 names for window 1,
+and the binder pass is deleted. SJL-15.3's cut-over record, window 1's part of SJL-15's, is JSD-0088's dated section
+"SJL-15.3's cut-over record, window 1"; it lists the commits, the deletions and moves, the API additions, the revised
+`--checks` rows, the readings taken and their alternatives, and what the development checks showed.
+
+- **The predeclared list (PR-20) against the development comparisons.** Every entry the list names that the parse corpus
+  reaches showed as listed: class P (FF3, FF4, FF5, either direction, and the ten inputs by row); row AB1 (T000754,
+  T053164 and T053366, below); row MR2's byte-only move (the five modules reading PR-MR2a names); row EA0005 (its seven
+  outcomes, its places, its counts, and its reach, the nine inputs of variant E6 at the deletion); rows EE0054's and
+  EE0170's places; and class S7 (T034967 and T046768). Rows RS1, RS2 and MR1: no difference, as expected. Rows LB1 (H20),
+  NE1 and H18: no input of the parse corpus moved; `BinderChecks.cs`'s H20 row moved as listed. Row PN1: the parse
+  corpus's E7 passes no names, so no class T input shows there, as reading PR-8 expected; eval code outside a class body is
+  now checked by the library, and T034967's and T046768's lists in B3's variants E0 to E6 shrink to the first, class S7.
+  Entries the parse corpus does not reach (part A's eval-code and dynamic-function files, part H's suites, the LB1 `break`
+  case, the names beyond the edition, and row AB1's eval-code cases V029 and V030) are owed to the rehearsal, before any
+  run.
+- **Row AB1's inputs, by row.** T000754 (`test/annexB/language/function-code/block-decl-func-skip-arguments.js`), T053164
+  (`test/staging/sm/lexical-environment/block-scoped-functions-annex-b-arguments.js`) and T053366
+  (`test/staging/sm/regress/regress-602621.js`), each a sloppy block function named `arguments` whose binding the pinned
+  edition aliases (D-ab1's V028), accepted at both commits, the bytes alone moving, in their sloppy variants of B1
+  (bytecode and native), B2 (bytecode) and B3 (E0, E2, E4, E5, E6 and E7), nine lines each.
+
+| Input | Path | Row |
+|---|---|---|
+| T000754 | `test/annexB/language/function-code/block-decl-func-skip-arguments.js` | AB1 |
+| T053164 | `test/staging/sm/lexical-environment/block-scoped-functions-annex-b-arguments.js` | AB1 |
+| T053366 | `test/staging/sm/regress/regress-602621.js` | AB1 |
+
+- **Second producers.** The note of 2026-11-30 after review listed four still on the branch: the binder's early errors,
+  its function facts, the admission walk's top-level-await answer and the lowering's own named-evaluation names. Each is
+  gone at the branch's head, and so is the lowering's own decision whether a name is searched for, which JSD-0088's X1
+  names; what the lowering still computes is its address of a binding (slot, hops, the search's bound), which the milestone
+  leaves to it ("Slot allocation stays in the lowering").
+- **The engine-level vectors at corpus revision 44**, run at the branch's last code commit `53eaf9b1` (scratch, the
+  vectors command of part E against the pinned archive, compared with the branch point's run): four vectors move from a
+  classified divergence to a match, `semantics/jumps/lb1/0001` to `0003` (row LB1, hand-off H20) and
+  `semantics/annex-b/ab1/0005` (row AB1), which part E's class C1 names ("a vector whose verdict is difference or
+  classified-divergence at the base and match after, listed with its row of the correspondence"); no other vector's
+  verdict moves, and none is an unclassified difference. The divergence lines these four rest on are for the next corpus
+  revision to retire once window 1's evidence has merged, as the rule's part E reads ("a divergence field that no
+  longer holds is retired by the next corpus revision").
+- **Rule I3's register row (reading PR-28).** It names the frontend clause's subject, Broiler.ECMAScript.Frontend as the
+  compiler references it; its version, `0.1.0-preview.10` in its note of 2026-11-08, is now `0.1.0-preview.13`, and the
+  row gains a dated note saying so. The subject is unchanged.

@@ -498,6 +498,17 @@ merge. The tools commit merged as `0ef50e22` (Broiler-Platform/Broiler.VM#237) b
 is next, and is not taken here. If SJL-15.4 needs a later published version than SJL-15.3, a second pin commit of the
 same kind precedes its base. Nothing is revised.
 
+*(Noted 2026-11-30, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`, not yet merged and before any run of bundle
+`sjl-15-001`'s rule for window 1; the notes above are left as written.)* Window 1 is built on its branch, and its runs are
+not taken. The lowering reads the shared model for every item this milestone lists under SJL-15.3: the early errors (the
+library's, the binder's deleted), the declarations and the Annex B aliases, the function facts, the jump targets (H20), the
+module record's top-level await (H19), the named-evaluation names (NE1), the visible private names of eval code (PN1), the
+dynamic function's goals (H18), and whether a name is resolved statically or searched for; "Slot allocation stays in the
+lowering". The binder pass of SJL-12 is deleted. The rule is revised three times before any run, by the dated files of
+2026-11-30 in bundle `sjl-15-001`, on the owner's answers 22 to 31, the rule commit staying `8b4e7d62`. SJL-15.3's cut-over
+record is JSD-0088's dated section of that day. Nothing is met or accepted here: the window's after commit is its merge,
+and its parts are read on runs taken after it.
+
 ### SJL-15.3 — Broiler.VM's lowering consumes it
 
 The binder pass of SJL-12 is replaced by the shared model, and is deleted. The lowering reads:

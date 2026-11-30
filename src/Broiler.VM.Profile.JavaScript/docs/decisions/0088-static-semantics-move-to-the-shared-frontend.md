@@ -591,6 +591,119 @@ scratch development comparisons of a draft of the function-facts commit and of a
 seen, and is no decision entry of this record, since each change is the owner's; the bundle's README gains a dated note
 naming it and extending the predeclared list.
 
+*(Note of 2026-11-30, latest, on the same branch, with the window's records commit after its code; the notes above are
+left as written.)* SJL-15.3's cut-over record for window 1 is the dated section "SJL-15.3's cut-over record, window 1"
+below, filed in this record as JSD-0087 filed SJL-13.3 step 2's (its decision D3's form); it names the pin commit's
+listing (`pin-13/listing.md`) as answer 21 of 2026-11-29 asked "SJL-15's cut-over record" to, and SJL-15.4's record
+completes it. Every second producer this record's falsifier reaches that the bundle's README listed as still on the
+branch is gone at its head: the binder's early errors, its function facts and its jump targets; the admission walk's
+top-level-await answer; the lowering's own named-evaluation names; and the lowering's own decision whether a name is
+searched for, which reads the model's resolution. The slots, the hop counts and the search's bound stay the lowering's,
+as the milestone's "Slot allocation stays in the lowering" reads.
+
+### SJL-15.3's cut-over record, window 1
+
+*(Filed 2026-11-30, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`, with the window's records commit after its
+code, before the branch merges and before any run of any part of bundle `sjl-15-001`'s rule for window 1; nothing above is
+edited.)* This section is window 1's part of "SJL-15's cut-over record" (the bundle's reading PR-30); SJL-15.4's record
+completes it. It records what the window's commits changed, what they deleted and moved, the readings and decisions they
+took with the alternative not taken, and what their development checks showed, which decide nothing ("No run is taken
+before the base it names exists. A run at any other commit ... is not a run of this rule and decides nothing."). Nothing
+here is met or accepted.
+
+**The commits, in the order taken.** Records: `2fac4e85` and `e2f5c3ed`; the rule's three revisions of 2026-11-30,
+filed by `2fac4e85`, `1995e0e9` and `db9a1fa2`; the review records `9b0e61e5`, `04458cc5` and `a3ad801d`. Code: the
+wide path asks for the model and reports its early errors (`edd7da87`); the view of the model for declarations, aliases
+and private names (`0aa38e9b`); the module record's top-level await, row MR2 (`a6b8ba06`); the function facts, rows FF3,
+FF4 and FF5 (`52ffd1f2`); a `continue`'s target from `TargetOf`, hand-off H20 (`23c5f0fb`); the named-evaluation names,
+row NE1 (`2fb4e4fb`); the visible private names of eval code, row PN1 (`45631458`); the dynamic function's goals,
+hand-off H18 (`9ccc1a21`); whether a name is searched for, from the model's resolution, rows RS1 and RS2 (`82de2bd9`);
+and the binder's deletion (`53eaf9b1`). **Reordered from the plan** (its commits 3 to 10): the
+resolution commit, the plan's third, is taken after H18 and before the deletion, so that the commits whose moves the
+owner's answers admit come first and the resolution, which no class admits a move for, is compared last against a head
+that already reads every other fact; not taken: the plan's order. The generated files (the review record, the assurance
+manifest and the profile's API baseline) are carried by each code commit that changes them, so that each commit builds and
+passes its tests on its own; not taken: the plan's commit 10, one commit of generated artefacts after the code.
+
+**Deleted, and how rule I5 reads it.** `JsBinder.cs`, `JsBinder.Walks.cs` and `JsBinder.EarlyErrors.cs`, the binder pass;
+`JsCompiler.Walk.cs`, the searches the binder computed its facts with; `JsAdmissionWalk.SawTopLevelAwait` and the function
+depth the walk kept for it; the parse answer's `SawTopLevelAwait`; the binder's refusal of a `continue` its exit stack found
+no loop for (with H20, before the binder). I5's register retires `JsBinder` and `JsCompiler.Walk` by type and
+`JsAdmissionWalk.SawTopLevelAwait` by member; its paragraph of 2026-11-30 names by kind what it does not register
+(`JsBinder`'s constructor and its record structs' positional parameters, `JsFrontend.Parsed`'s positional parameter
+`SawTopLevelAwait`, the admission walk's depth parameter and field). I5's scanned list drops the two deleted binder files;
+rule N12's count and the review record's count each lose the four deleted files, each with a dated paragraph.
+
+**Moved** (reading PR-18): `JsBinder.DeclaratorNames` and `JsBinder.Where` to `JsTreeFacts`, with their text; the
+binder's private `PatternNames`, which `DeclaratorNames` calls, is `JsTreeFacts.DeclaratorPatternNames`, beside
+`JsTreeFacts`' own recursive `PatternNames`, a name changed so that both fit in one type.
+
+**Added to the public surface** (rule N10's baseline only gains lines; reading PR-22): `JsFormat.EvalWithPrivateNamesRequestMark`
+(0x03), `JsFormat.EvalRequest(EvalRequestFlags, string, IReadOnlyList<string>)` and the `TryReadEvalRequest` overload that
+reads it (row PN1); `JsFormat.FunctionRequestMark` (0x04), `JsFormat.FunctionRequestKind`, `JsFormat.FunctionSource`,
+`JsFormat.FunctionRequest` and `JsFormat.TryReadFunctionRequest` (hand-off H18). `StartsWithReservedMark` no longer
+reserves the two new marks; its signature is unchanged. The existing `EvalRequest`, `TryReadEvalRequest`,
+`SliceParseOptions.Eval` and every member fact 5 of the bundle's plan freezes keep their signatures, with no `[Obsolete]`.
+Each new mark is documented beside the existing marks, against JSD-0026's section 5 and JSD-0024's section 15 as they are.
+
+**The `--checks` rows revised** (part H; each with a dated comment quoting what it replaces): "early error: arguments in
+eval code in a field initialiser, once for each reference" is "[...], once, at the first reference" (class F, row EA0005,
+place and count); "[...], read and written, once" keeps its name (row EA0005, place); "early errors are in source order"
+is "early errors: the first in source order is reported alone" and "early errors stop at 64" is "early errors: seventy are
+reported as the first alone" (class S7); "early error in an overridden function of sloppy eval code is not reported" is
+"[...] is reported" (row EE0075); "early error: continue to the outer label of a label set stays refused" is "continue to
+the outer label of a label set continues its loop", an Accepted row (row LB1, H20). No other row's verdict moves; the
+fuel figures some passing rows print move with class P's function facts.
+
+**Readings and decisions taken here** (each the session's under the owner's direction of 2026-10-18; the owner may overturn
+any):
+- *The double parse.* A unit the model refuses is parsed once more without it, so the syntax and admission refusals come
+  first; not taken: one parse, the model's refusal first, which moved one test262 input's first diagnostic. Part J's
+  rehearsal measures the second parse.
+- *Resolution* (reading PR-23). The model decides whether a name is searched for (`ResolutionKind.Dynamic`) and whether a
+  direct eval's variables are among the records searched; the lowering keeps the address: the slot, the hop count, the
+  search's bound over its own records, and the static fall-back (a slot, an import, a name of eval code's caller, or a
+  global as it placed the binding). A script's top-level declaration, which the model resolves statically, stays the
+  global object's or the realm's, as the lowering places it. Not taken: mapping the model's scopes onto the lowering's
+  records for the bound too, which needs the lowering's records to carry their nodes and moves nothing.
+- *Row NE1.* The model's names, and the lowering's one limit for a class with a static element at a computed key (JSC-238's
+  dated note of 2026-11-30, later); not taken: naming that class after it is defined.
+- *Row PN1* (readings PR-8, PR-10, PR-22). Eval code outside every class body is parsed with no private name visible; in a
+  class body with the names the executor collects through the caller's verified scope map, a walk that charges nothing,
+  the evaluation charged one and its source's bytes as before; with no names given (the parse corpus's E7) the check stays
+  the executor's. Not taken: charging the walk, which moves fuel with no class.
+- *Hand-off H18* (reading PR-21). The two texts travel in UTF-8 as the platform encodes them, the assembled source's
+  encoding before; not taken: the format's own encoding, which keeps an unpaired surrogate and would change the source
+  compiled for such a text. A refusal of either text is placed within that text, the library's place; the assembled
+  source's places are the compile's.
+- *Rows EA0005's reach and H20 at the deletion.* The lowering lowers a `var` binding named `arguments` in eval code whose
+  caller is a field initialiser as any var's store, and a read of `arguments` there still asserts (the library refuses it).
+- *Reading PR-26* (row AB1 in eval code with no caller scopes). The branch's development comparison moved row AB1's bytes
+  for three Script inputs, T000754 (`annexB/language/function-code/block-decl-func-skip-arguments.js`), T053164
+  (`staging/sm/lexical-environment/block-scoped-functions-annex-b-arguments.js`) and T053366
+  (`staging/sm/regress/regress-602621.js`), each a sloppy block function named `arguments` (D-ab1's V028), in their sloppy
+  variants of B1, B2 and B3. Which of D-ab1's eval-code cases, V029 and V030, window 1 corrects with the caller scopes
+  unset is not shown by the parse corpus, whose eval variants carry no caller; it is owed to the rehearsal, before any run,
+  and recorded then. No byte moves for a case window 1 does not correct.
+
+**The pin commit's listing** (answer 21 of 2026-11-29, reading PR-30): bundle `sjl-15-001`'s
+[`pin-13/listing.md`](../../../../docs/evidence/sjl-15-001/pin-13/listing.md) is the listing of every Frontend change
+from `0.1.0-preview.11` to `0.1.0-preview.13`, per commit and file, that this record was to name.
+
+**What the development checks showed** (scratch, from a `git archive` of each commit's tree, Release, through the gate, one
+tree at a time, each compared with the parse corpus of the branch point and of the commit before; they decide nothing).
+Every difference fell in a class the rule as its three revisions of 2026-11-30 give it admits, attributed by a classifier
+reading the by-row lists from this branch's records: class P's function facts (the kinds the revision of 2026-11-30 lists,
+the ten inputs the revision of 2026-11-30c lists by row, and two inputs, T052882 and T052982, whose eval mark came from a
+mention that is not a call, the listed kind); class F's rows AB1 (above), MR2's byte-only move (the five modules reading
+PR-MR2a names), EA0005 (its seven outcomes, its places, its counts), EE0054's and EE0170's places, and EA0005's reach (the
+nine inputs of variant E6 the revision of 2026-11-30c lists, refused with 2216 at the base and accepted at the deletion);
+and class S7 (T034967 and T046768, whose three 2217 diagnostics become the library's first alone in B1, B2 and, once the
+visible private names reach the parse, in B3's variants E0 to E6). The commits for H20, NE1, H18 and the resolution moved
+no input of the parse corpus; the census and sub-population B4 moved nowhere. The `--checks` rows moved as listed above,
+and the architecture tests failed on the base's names alone at each commit as committed. The engine-level vectors
+at revision 44 at the branch's head are in the bundle README's dated note of the same day.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its

@@ -696,6 +696,19 @@ day's second round, is one more, so H18 to H25 are what the correspondence hands
 | H24 | the correspondence (row R35, J1k) | Broiler.JS's opt-in tiering recompile parses a promoted function's text under the Script goal whatever goal the function was compiled under, and gets strictness by a `'use strict';` prefix | SJL-14's W1 (the bridge passes the function's goal and forced strictness at that site), or Broiler.JS's own backlog | behind a switch that is off by default; no probe reaches it (F26) |
 | H25 | the correspondence (row T33; the catalogue's slice-path cell on EE0004; `J000262`, `J001009`) *(added 2026-11-09, later that day)* | the slice path's defects that step 1 leaves: `SliceTokenizer`'s scan of a regular-expression literal whose body ends with a backslash at the end of the text, which throws `ArgumentOutOfRangeException` (T33), and `SliceParser`'s directive prologue, which keeps a string with a legacy octal or non-octal decimal escape in strict code with no early error (EE0004, JSE1204) | SJL-15.4, which rebuilds the slice path on the shared library and deletes `SliceParser` and `SliceTokenizer` (D60) | step 1 changes neither the slice path nor its tokenizer (decision D21's note of 2026-11-09, later that day; bundle `sjl-13-001`'s part F lists both inputs) |
 
+*(Noted 2026-11-30, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`; the rows above are left as written.)* Three
+rows are taken by window 1's commits, each listed in SJL-15.3's cut-over record (JSD-0088's dated section of that day):
+row H18 ("Broiler.VM's dynamic function parses its parameters and its body under the library's FormalParameters and
+FunctionBody goals before it compiles the assembled function") by the commit whose function request mark,
+`FunctionRequestMark` (0x04), carries the parameter text and the body text apart, which the compiler checks under those
+two goals with the kind's function kind before it compiles the assembled source as before; row H19 ("Broiler.VM counts an
+`await` inside an async arrow at a module's top level as a top-level `await`") by the commit `a6b8ba06`, whose module
+body reads the shared model's module record's top-level await, the admission walk's answer deleted with the binder; and
+row H20 ("Broiler.VM's binder refuses `continue` naming an outer label of a loop's label set") by the commit whose
+lowering reads the loop a `continue` continues from the model's `TargetOf`, the binder's refusal and then the binder
+deleted, and `BinderChecks.cs`'s row revised with a dated comment. Each is a correction of this family by part B's class
+F of bundle `sjl-15-001`, whose runs are window 1's, after its merge.
+
 ## The owner's decisions of 2026-10-26
 
 Each decision below was taken on 2026-10-26 by the owner, under the direction quoted above, but decision D1, which is
@@ -1399,6 +1412,17 @@ reason: no public shared type in this family (I6). Eval's private names are chec
 so passing them would move a run-time check to parse time, a behaviour change the model may take at SJL-15 as a
 correction. The plan's text ended "which leaves an eval program's undeclared private name to the executor's run-time
 check." It said nothing of the caller's lexical names (finding F21).
+
+*(Noted 2026-11-30, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`; the decision above is left as written.)*
+Its sentence "**The visible private names are not passed at SJL-13**: the request's private-name set is absent, which
+leaves an eval program's undeclared private name to the executor's run-time check" no longer holds from window 1's
+commit for row PN1 of bundle `sjl-15-001`'s correspondence: a direct eval inside a class body sends the private names the
+classes around the call declare, by the format's additive request mark `EvalWithPrivateNamesRequestMark` (0x03), and the
+compiler hands them to the library as the inherited context's visible private names, so an evaluated program's private
+name that no class around the call declares is refused when the program is compiled; eval code whose request flags place
+it outside every class body is parsed with none visible. The executor's run-time check stays, behind the compile's. The
+caller's lexical names (the inherited context's caller scopes) stay unset at window 1 (the bundle's reading PR-10), and
+the rest of the decision is unchanged. SJL-15.3's cut-over record (JSD-0088's dated section of that day) lists the change.
 
 **Decision D18 - this family's admission steps** *(revised 2026-10-26, finding F6)*. `JsParser` makes the BigInt
 refusals during the parse, in source order, and the wide compiler stops on any parser diagnostic before
