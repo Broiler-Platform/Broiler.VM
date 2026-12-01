@@ -1058,6 +1058,258 @@ otherwise.)* **The review of `e26f1a5d`, what `a06855a4` changes, and the cases 
   records at `fdc6a444` with no scratch list; the engine-level vectors identical, line for line, to `3877caba`'s. The
   figures are in the bundle README's note of the same day.
 
+*(Added 2026-12-01, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`, by the code commits `f5692f2c` and `61e2dc4d` and the
+records commit after them, under the owner's answers 33 and 34, before the branch merges and before any run of any part
+of the rule for window 1; the additions above are left as written.)*
+
+- **The owner's answer 33**, quoted as the session's notes record it, the owner's own, asked after the fourth W1-1 stage
+  (notes `SCRATCH/sjl-rest/w1/s04/`, branch head `91b861a0`) and its verifier, before any run of any part of the rule for
+  window 1:
+
+  > Asked (2026-12-01, in chat; header "8 eval cases"): "The `arguments` fix (answer 32) is committed and verified. Corpus, vectors and checks are unchanged, and answer 32's three programs now give the spec's answer. Eight harder programs still don't: an arrow that calls `eval` itself, or eval code run inside one, reads or writes `arguments` before its block `function arguments(){}` runs (x02, x05–x08, y03, y04, y06). Six of them were right at the base. No test262 test, corpus input or vector covers them. Fixing them needs a change to the compiled code's format: a new opcode, or a new eval-map entry. How should window 1 treat them?" Chosen: "Fix now, additive opcode (Recommended)", whose text was: "One more W1-1 stage adds an opcode, used only in these cases, that searches for the name starting past the unset binding. It is drafted and compared in scratch first, and committed only if no corpus input, vector or check moves and no probe moves away from the spec. Otherwise it comes back to you. Delays the dry run by roughly half a day." Not taken: "Defer to window 2" ("Keep the branch as it is. A dated register row lists the eight programs with their answers as a known defect, fixed in SJL-15.4. Window 1 ships six regressions against the base, in cases the rule's checks don't see. The dry run starts now."); "Fix now, any format change" ("As the first option, but the stage may also change the eval map's format if that is cleaner. Every unit that has an eval map would then change its bytes, which needs a class or row the rule doesn't have, so it would probably come back to you.").
+
+  No rule file carries answer 33: it changes no class.
+- **The session's readings (c) and (d)**, taken under the owner's direction of 2026-10-18 beside answer 33, as the
+  session's notes record them, with their alternatives:
+
+  > Session readings taken under the owner's direction of 2026-10-18 at the same time (alternatives recorded): (c) `e26f1a5d` stays as committed although it was committed before a run of its exact content and moved x03 and y07 away from the edition, restored at `a06855a4`; JSD-0088 records it (alternative: a rebuilt branch, not taken under the never-amend rule); (d) p9 (`eval("var arguments = 1; 2")` in a field initialiser, a runtime SyntaxError at the base and every commit since, edition `2`) is unmoved and outside answers 32 and 33; it is recorded for window 2 (SJL-15.4) with a dated note, not fixed in window 1 (alternative: fix it in the answer-33 stage).
+
+- **The fifth W1-1 stage made no commit.** It found that an opcode that starts the name search past the unset binding
+  (answer 33's chosen text) reaches y06 alone: eval code reads a record through its scope map, by name, and never through
+  the gate, so a lower bound on the lowering's own search cannot reach the seven cases that run eval code; and adding any
+  opcode changes the counts two passing `--checks` rows print. It tested a lowering-only change (called E2 in the stage's
+  notes) for y06's kind and asked the owner again.
+- **The owner's answer 34**, quoted as the session's notes record it, the owner's own, asked after the fifth W1-1 stage
+  (notes `SCRATCH/sjl-rest/w1/s05/`, branch head still `91b861a0`, no commit) and its verifier, before any run of any
+  part of the rule for window 1:
+
+  > Asked (2026-12-01, in chat; header "Answer 33"): "The answer-33 opcode can't be committed as you set it. The stage made no commit: the branch is still at 91b861a0 and nothing is pushed. (1) Adding any opcode changes the text of two passing checks, which count the opcodes (145 becomes 146). They still pass, but the old text is also in a retained log, and your condition was that no check moves. (2) Even with that allowed, the opcode fixes only y06, where a `with` object is asked twice. The other seven cases (x02, x05–x08, y03, y04) involve eval code. Eval code never sees the hidden binding that tracks whether the `arguments` function has been declared yet, so a start-past-it search can't reach them. Seven of the eight were right at the base, so the branch makes them worse. Tested in scratch: a compiler-only change with no new opcode (E2) fixes y06 and five similar new cases, in both bytecode and native. Corpus, census, vectors and checks stayed identical. Writes and deletes are still to do, plus annotations. Untested idea for the seven: an opcode that creates the function's eval variable when the declaration runs. It would also change the two count checks. How should I proceed?" Chosen: "Allow counts, fix all 8 (Recommended)", whose text was: "The two count checks may change from 145 to 146 and must still pass; the retained log stays as a dated snapshot. One more stage: E2 finished for reads, writes, typeof, delete and calls, plus the eval-variable opcode for the seven. Same conditions otherwise. Anything that still fails is committed partially (E2 at least) and reported. About another half day before the dry run." Not taken: "E2 now, defer the seven" ("Commit only the compiler change (no new opcode, checks unchanged) for y06 and its kind. Record x02, x05–x08, y03 and y04 as known regressions against the base for window 2, then go to the dry run. Shorter delay."); "Defer all eight" ("No code change. Record the eight (and the new z cases) for window 2 and go straight to the dry run. The branch keeps seven regressions against the base until then.").
+
+  No rule file carries answer 34: it changes no class. The retained js-10-004 `publish-and-run.log` is not edited.
+- **The session's readings (e), (f) and (g)**, taken under the owner's direction of 2026-10-18 beside answer 34, as the
+  session's notes record them, with their alternatives:
+
+  > Session readings taken under the owner's direction of 2026-10-18 at the same time (alternatives recorded): (e) "the two count checks" are `--checks` rows 675 (defined/undefined byte counts, from `NativeTemplateScanChecks.cs:193/215`) and 677 (opcodes classified for the baseline partition, `:469`); each may change only in its counts by the opcodes added, must stay `ok`, and its run-alone list may grow only if an added opcode runs alone (recorded and reported); if more than one opcode is needed the counts move by that number (alternative: exactly 146, which would forbid a second opcode without asking); (f) E2 is committed even if the eval-variable opcode cannot meet the conditions, so that the y06 kind (y06, z01–z05, z10, z14) is fixed in window 1 (the chosen option's "E2 at least"); (g) z01–z14 are probes of the same kind as answer 33's eight and are held to the same condition (alternative: an owner question for the new probes).
+
+- **What the pinned edition asks** (ECMA-262, ES2026 `spec.html` at tc39/ecma262 `0248456c`; the steps the addition of
+  `e26f1a5d` quotes, and): GetIdentifierReference, "Let _exists_ be ? _env_.HasBinding(_name_). If _exists_ is *true*,
+  then Return the Reference Record { [[Base]]: _env_ ... }. Let _outer_ be _env_.[[OuterEnv]]. Return ?
+  GetIdentifierReference(_outer_, _name_, _strict_)." - each record is asked once; an object record's HasBinding, "Let
+  _foundBinding_ be ? HasProperty(_bindingObject_, _N_)", its GetBindingValue, "Let _value_ be ? HasProperty(...)", and
+  its SetMutableBinding, "Let _stillExists_ be ? HasProperty(...)", ask the object, and its DeleteBinding, "Return ?
+  _bindingObject_.[[Delete]](_N_)", does not; a declarative record's SetMutableBinding, "If _envRec_ does not have a
+  binding for _N_, then ... Perform ! _envRec_.CreateMutableBinding(_N_, *true*)", which Annex B.3.2.1's evaluation step
+  "Perform ? _fEnv_.SetMutableBinding(_F_, _fObj_, *false*)" reaches for `arguments` in an arrow or a body beside
+  parameter expressions; PerformEval, whose eval code's LexicalEnvironment is a new declarative record over the caller's
+  running LexicalEnvironment, and EvalDeclarationInstantiation, which creates a sloppy evaluation's `var` in the
+  caller's VariableEnvironment where it has no such binding.
+- **What `f5692f2c` changes (E2, finished).** Where the search of a name falls back to an `arguments` binding a block
+  function's evaluation has not made, behind the gate `e26f1a5d` keeps, the gate is now read before the search, and one
+  search is made: made, the search up to the binding and then the binding; not made, the one search past it, the next
+  gate read the same way. Reads, `typeof` and calls (`EmitDynamicName`, its search moved unchanged to
+  `EmitDynamicNameSearch`), a declaration's or a loop head's write (`StoreNameAfterTheValue`, its search moved to
+  `EmitStoreSearch`) and `delete` (`EmitDeletePastGate`, its search moved to `EmitDeleteSearch`, which `CompileUnary`'s
+  arm now calls) read the gate first. An assignment, a compound assignment and an update resolve their reference once
+  through the gates (`EmitGatedResolve`, `EmitResolveBefore`) and then read and write the binding the same gates select
+  without a second search (`EmitStaticLoad` and `EmitStaticStore` with `searched`); the write past a gate is still
+  written to the slot as well, for eval code, as `a06855a4` made it. A `with` object between the reference and the
+  binding is so asked once to resolve it and once more by the read, the write or the call the object record answers,
+  as the edition asks it. The model stays the only producer of the alias, of Annex B's applicability and of the
+  resolution (J88); the lowering decides only where the search starts and how the write is made. Where no gate is on
+  the way the bytes are `91b861a0`'s. **Why the smallest:** no opcode and no format change; the alternative, answer
+  33's opcode that starts the search past the unset binding, does what the gate read first does at the cost of an
+  opcode, and reaches no eval case either.
+- **What `61e2dc4d` changes (the eval-variable opcode).** An opcode is added, `SetEvalVariable` (`0x9C`, `js.set_eval_variable`,
+  operands `u8 u16`: the records out from the current one, and the constant naming the binding; stack `[v] → []`).
+  It pops the value and sets the name among the eval variables of the function record the hop count reaches,
+  creating the binding there when the record has none, deletable: a declarative record's SetMutableBinding for a name
+  it holds no slot for, made where a sloppy evaluation's `var` is made. A record that is not a function's declarative
+  record is the executor's internal defect. **Fuel**: the per-instruction charge, as `StoreEvalVariable`, the existing
+  binding-creating eval instruction, is charged, and the eval-variables object and a new binding are retained as an
+  evaluation's `var` is (`IntroduceEvalVariable`); the hop count is walked as `LoadScoped` walks it, uncharged, bounded
+  by the scope-depth ceiling. **Where emitted**: only by a block function named `arguments` whose Annex B alias the
+  model gives the variable environment of an arrow or of a body beside parameter expressions, where a direct-`eval`
+  candidate of the model's (`SemanticModel.DirectEvalCalls`, asked after `EnvironmentOf(...).DirectEvalOrWithWithin`)
+  stands in the function's code or code nested in it (`JsModelView.ArgumentsAliasByName`). There the alias has no slot
+  and no gate: the declaration emits the opcode (`EmitAnnexBAlias`); every read, write, `typeof`, `delete` and call of
+  the name searches the record as it searches a direct eval's variables (`Shadowable`, and the view's
+  `ResolvesDynamically`, which reads such an alias's entry as searched, not as the end of the search); and the eval
+  scope map, which names slots, does not name it, so eval code finds the binding by name, after the record's slots,
+  only once the declaration has made it, and before that reads past the record, to the arguments object of the
+  enclosing function, a `with` object's property, an enclosing `let`, or a global, as the edition resolves it. An
+  evaluation's own `var arguments` in such a record makes the same eval variable, which the declaration then sets.
+  **Complete where an opcode must be**: the instruction set's definition (`JsOpcode`, the opcode list, the operand
+  shape, the stack effect) and the bytecode document's table with a dated note; the verifier (the constant must name a
+  name); the interpreter's arm; the native back end's two helper tables (the block step of the baseline form, the value
+  step and its arm of the value form) and the value layout's residency (a unit that carries the opcode keeps no binding
+  resident); `NativeTemplateScanChecks`' baseline classes (class P, reaching no guest code, so it does not run alone and
+  the run-alone list is unchanged); the public API list (a line added); J10 `Falsified-If` lines on every new
+  high-risk unit. There is no disassembler of its own: the opcode table is read through `JsOpcode`. The eval scope
+  map's format does not change (answer 33's exclusion). No opcode set or format version is in a path fact 5 freezes.
+  **Why one opcode and the smallest change**: the binding must be made where eval code already looks names up, by
+  name, which no existing instruction does from a function's own code (`StoreEvalVariable` writes an evaluation's
+  boundary's variable environment, from eval code); a second opcode was not needed, since the lowering's searches
+  already find an eval variable. **Alternatives not taken**: a row for the gate in the eval scope map (a format change,
+  answer 33's option not taken); the search's lower bound of answer 33's chosen text (reaches y06 alone); deciding the
+  storage on `DirectEvalOrWithWithin` alone (the model's transitive fact, wider: it also moves the gated functions that
+  hold only a `with`, which need no eval variable and which `f5692f2c` already serves); keeping the slot for direct code and
+  making the eval variable beside it for eval code (two bindings, which a write by either side would part).
+- **The two count rows** (reading (e)): `--checks` rows 675 (the defined and undefined bytes, from
+  `NativeTemplateScanChecks.cs`) and 677 (the opcodes classified for the baseline partition) change in their counts by
+  the opcode added and stay `ok`; the run-alone list does not grow. The retained js-10-004 `publish-and-run.log` is
+  not edited; it stays a dated snapshot of the rows as they read when it was taken.
+- **p9, for window 2** (reading (d)): `class C { f = eval("var arguments = 1; 2"); } new C().f;`, whose answer the edition
+  makes `2` (PerformEval step 11.h is about a reference to `arguments`; `var arguments` is a binding identifier), is a
+  run-time `SyntaxError` at the base and at every commit since, unmoved by `f5692f2c` and `61e2dc4d`; it is recorded for SJL-15.4
+  (window 2) and not fixed in window 1.
+- **The probes** (scratch, the CLI from a `git archive` of each tree, through the gate, one tree at a time; each answer
+  in the bytecode form, and the native form `--native x86-64-sysv` the same unless shown). The fifth stage's probes and those
+  written for this stage (w01 to w18, w08 and w14 in two parts each, expected answers written from the steps above before any run, hashed and
+  timed in the stage's notes). Each commit's column is its exact content, run before the commit; its draft (the code before the generator)
+  answered every probe the same.
+
+  | Probe | The edition | Base `e2f5c3ed` | `91b861a0` | `f5692f2c` | `61e2dc4d` |
+  |---|---|---|---|---|---|
+  | p1 | `function` | `object` | `function` | `function` | `function` |
+  | p2 | `function` | `object` | `function` | `function` | `function` |
+  | p3 | `5` | `5` | `5` | `5` | `5` |
+  | p4 | `SyntaxError` | `SyntaxError` | `SyntaxError` | `SyntaxError` | `SyntaxError` |
+  | p5 | `SyntaxError` | `SyntaxError` | `SyntaxError` | `SyntaxError` | `SyntaxError` |
+  | p6 | `7` | `7` | `7` | `7` | `7` |
+  | p7 | `SyntaxError 3` | `accepted 3` | `SyntaxError 3` | `SyntaxError 3` | `SyntaxError 3` |
+  | p8 | `3` | `2208:IllegalContinue (early)` | `3` | `3` | `3` |
+  | p9 | `2` | `SyntaxError` | `SyntaxError` | `SyntaxError` | `SyntaxError` |
+  | p10 | `1 5` | `1 5` | `1 5` | `1 5` | `1 5` |
+  | p11 | `function` | `object` | `function` | `function` | `function` |
+  | q01 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | q02 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | q03 | `function` | `object` | `function` | `function` | `function` |
+  | q04 | `object:function:1` | `object:object:1` | `object:function:1` | `object:function:1` | `object:function:1` |
+  | q05 | `function:2` | `object:2` | `function:2` | `function:2` | `function:2` |
+  | q06 | `function:3` | `object:3` | `function:3` | `function:3` | `function:3` |
+  | q07 | `function` | `number` | `function` | `function` | `function` |
+  | q08 | `number` | `number` | `number` | `number` | `number` |
+  | q09 | `uncaught SyntaxError` | `SyntaxError` | `SyntaxError` | `SyntaxError` | `SyntaxError` |
+  | q10 | `function` | `object` | `function` | `function` | `function` |
+  | q11 | `4` | `4` | `4` | `4` | `4` |
+  | q12 | `string` | `string` | `string` | `string` | `string` |
+  | q13 | `true` | `false` | `true` | `true` | `true` |
+  | q14 | `called` | `TypeError` | `called` | `called` | `called` |
+  | q15 | `k` | `k` | `k` | `k` | `k` |
+  | q16 | `8` | `8` | `8` | `8` | `8` |
+  | q17 | `SyntaxError (early)` | `2209:ReservedWordAsBinding ` | `2209:ReservedWordAsBinding ` | `2209:ReservedWordAsBinding ` | `2209:ReservedWordAsBinding ` |
+  | q18 | `3` | `3` | `3` | `3` | `3` |
+  | q19 | `numberundefined` | `numberundefined` | `numberundefined` | `numberundefined` | `numberundefined` |
+  | q20 | `true` | `true` | `true` | `true` | `true` |
+  | q21 | `true` | `true` | `true` | `true` | `true` |
+  | q22 | `5` | `5` | `5` | `5` | `5` |
+  | q23 | `2` | `2` | `2` | `2` | `2` |
+  | q24 | `6` | `6` | `6` | `6` | `6` |
+  | q25 | `3` | `3` | `3` | `3` | `3` |
+  | q26 | `number` | `number` | `number` | `number` | `number` |
+  | q27 | `function` | `object` | `function` | `function` | `function` |
+  | q28 | `SyntaxError (early)` | `2209:ReservedWordAsBin` | `2209:ReservedWordAsBin` | `2209:ReservedWordAsBin` | `2209:ReservedWordAsBin` |
+  | q29 | `function` | `object` | `function` | `function` | `function` |
+  | q30 | `function` | `undefined` | `function` | `function` | `function` |
+  | r01 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | r02 | `object:2:called` | `TypeError` | `object:2:called` | `object:2:called` | `object:2:called` |
+  | r03 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | r04 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | r05 | `object:function:1` | `object:object:1` | `object:function:1` | `object:function:1` | `object:function:1` |
+  | r06 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | r07 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | r08 | `number:function` | `number:number` | `number:function` | `number:function` | `number:function` |
+  | r09 | `object,function,function,function` | `object,object,object,object` | `object,function,function,function` | `object,function,function,function` | `object,function,function,function` |
+  | r10 | `2:called` | `TypeError` | `2:called` | `2:called` | `2:called` |
+  | r11a | `SyntaxError` | `SyntaxError` | `SyntaxError` | `SyntaxError` | `SyntaxError` |
+  | r11b | `undefined:undefined` | `undefined:undefined` | `undefined:undefined` | `undefined:undefined` | `undefined:undefined` |
+  | r12a | `number:number` | `number:number` | `number:number` | `number:number` | `number:number` |
+  | r12b | `number:number` | `number:number` | `number:number` | `number:number` | `number:number` |
+  | r13a | `number:object` | `number:object` | `number:object` | `number:object` | `number:object` |
+  | r13b | `object` | `object` | `object` | `object` | `object` |
+  | r13c | `number:function` | `number:number` | `number:function` | `number:function` | `number:function` |
+  | r14 | `ReferenceError` | `ReferenceError` | `ReferenceError` | `ReferenceError` | `ReferenceError` |
+  | r15 | `undefined:function` | `undefined:undefined` | `undefined:function` | `undefined:function` | `undefined:function` |
+  | r16 | `number` | `number` | `number` | `number` | `number` |
+  | r17 | `number:function` | `number:number` | `number:function` | `number:function` | `number:function` |
+  | r18 | `true:object` | `false:object` | `true:object` | `true:object` | `true:object` |
+  | r19 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | r20 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | w01 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | w02 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | w03 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | w04 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | w05 | `object:function:function` | `object:object:object` | `undefined:function:function` | `undefined:function:function` | `object:function:function` |
+  | w06 | `number:function` | `number:number` | `undefined:function` | `undefined:function` | `number:function` |
+  | w07 | `number:function` | `number:number` | `undefined:function` | `undefined:function` | `number:function` |
+  | w08a | `object:undefined:undefined` | `object:undefined:undefined` | `object:undefined:undefined` | `object:undefined:undefined` | `object:undefined:undefined` |
+  | w08b | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | w09 | `object,function,function,function` | `object,object,object,object` | `object,function,function,function` | `object,function,function,function` | `object,function,function,function` |
+  | w10 | `number:function:function` | `number:number:number` | `number:function:function` | `number:function:function` | `number:function:function` |
+  | w11 | `number` | `number` | `number` | `number` | `number` |
+  | w12 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | w13 | `number:function:number` | `number:number:number` | `object:function:object` | `object:function:object` | `number:function:number` |
+  | w14a | `true:object` | `false:object` | `false:function` | `false:function` | `true:object` |
+  | w14b | `true:object` | `false:object` | `false:function` | `false:function` | `true:object` |
+  | w15 | `true:fn` | `true:true` | `TypeError` | `TypeError` | `true:fn` |
+  | w16 | `5` | `5` | `1` | `1` | `5` |
+  | w17 | `undefined:o2,o1` | `undefined:o2,o1` | `undefined:o2` | `undefined:o2` | `undefined:o2,o1` |
+  | w18 | `true` | `TypeError` | `true` | `true` | `true` |
+  | x01 | `true` | `true` | `true` | `true` | `true` |
+  | x02 | `number` | `number` | `object` | `object` | `number` |
+  | x03 | `number:function` | `number:number` | `number:function` | `number:function` | `number:function` |
+  | x04 | `object:object` | `object:object` | `object:object` | `object:object` | `object:object` |
+  | x05 | `number:function` | `number:number` | `undefined:function` | `undefined:function` | `number:function` |
+  | x06 | `ReferenceError` | `ReferenceError` | `read` | `read` | `ReferenceError` |
+  | x07 | `number:function` | `number:number` | `undefined:function` | `undefined:function` | `number:function` |
+  | x08 | `number` | `number` | `object` | `object` | `number` |
+  | x09 | `false:function` | `false:object` | `false:function` | `false:function` | `false:function` |
+  | x11 | `1:2:function` | `1:2:number` | `1:2:function` | `1:2:function` | `1:2:function` |
+  | x12 | `string` | `string` | `string` | `string` | `string` |
+  | x13 | `k` | `k` | `k` | `k` | `k` |
+  | x14 | `8` | `8` | `8` | `8` | `8` |
+  | x20 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | x21 | `true:false:function` | `true:false:undefined` | `true:false:function` | `true:false:function` | `true:false:function` |
+  | x22 | `object:function/function` | `object:object/object` | `object:function/function` | `object:function/function` | `object:function/function` |
+  | y01 | `true` | `true` | `true` | `true` | `true` |
+  | y02 | `object:object` | `object:object` | `object:object` | `object:object` | `object:object` |
+  | y03 | `number:function` | `number:number` | `undefined:function` | `undefined:function` | `number:function` |
+  | y04 | `function:function` | `object:object` | `undefined:function` | `undefined:function` | `function:function` |
+  | y05 | `number:function` | `number:number` | `number:function` | `number:function` | `number:function` |
+  | y06 | `undefined:o2,o1` | `undefined:o2,o1` | `undefined:o2,o2,o1` | `undefined:o2,o1` | `undefined:o2,o1` |
+  | y07 | `6:function` | `6:number` | `6:function` | `6:function` | `6:function` |
+  | y08 | `SyntaxError (early; erratum EXPECTED-y2)` | `2209:ReservedWordAs` | `2209:ReservedWordAs` | `2209:ReservedWordAs` | `2209:ReservedWordAs` |
+  | y09 | `false` | `Typ` | `false` | `false` | `false` |
+  | z01 | `7:o2,o1,o1` | `7:o2,o1,o1` | `7:o2,o2,o1,o1` | `7:o2,o1,o1` | `7:o2,o1,o1` |
+  | z02 | `5:o2,o1,o1` | `5:o2,o1,o1` | `5:o2,o2,o1` | `5:o2,o1,o1` | `5:o2,o1,o1` |
+  | z03 | `number:o2,o1,o1` | `number:o2,o1,o1` | `number:o2,o2,o1,o1` | `number:o2,o1,o1` | `number:o2,o1,o1` |
+  | z04 | `true:false:o2,o1` | `true:false:o2,o1` | `true:false:o2,o2,o1` | `true:false:o2,o1` | `true:false:o2,o1` |
+  | z05 | `true:o2,o1,o1` | `true:o2,o1,o1` | `true:o2,o2,o1,o1` | `true:o2,o1,o1` | `true:o2,o1,o1` |
+  | z06 | `function` | `object` | `function` | `function` | `function` |
+  | z07 | `function:function` | `number:number` | `function:function` | `function:function` | `function:function` |
+  | z08 | `1:2` | `TypeErr` | `1:2` | `1:2` | `1:2` |
+  | z09 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | z10 | `undefined:o3,o2,o1` | `undefined:o3,o2,o1` | `undefined:o3,o3,o2,o3,o2,o1` | `undefined:o3,o2,o1` | `undefined:o3,o2,o1` |
+  | z11 | `object:undefined` | `object:undefined` | `object:undefined` | `object:undefined` | `object:undefined` |
+  | z12 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | z13 | `object,function,function,function` | `object,object,object,object` | `object,function,function,function` | `object,function,function,function` | `object,function,function,function` |
+  | z14 | `undefined,function:o2,o1,o2` | `undefined,undefined:o2,o1,o2,o1` | `undefined,function:o2,o2,o1,o2` | `undefined,function:o2,o1,o2` | `undefined,function:o2,o1,o2` |
+
+  Every probe answers the edition's answer at `61e2dc4d` but p9 (above). At `f5692f2c` y06, z01 to z05, z10 and z14 move to it; at
+  `61e2dc4d` x02, x05 to x08, y03 and y04, and w05, w06, w07, w13, w14a, w14b, w15, w16 and w17 move to it; none moves away
+  from it, in either form.
+- **The `--checks` rows.** `f5692f2c` adds a BinderChecks row for each of z01 to z05, z10 and z14, their Proxy `with`
+  objects logging each `has` of the name. The eval cases have no row, since the checks' runtime does not serve a direct
+  `eval`; they are pinned by the scratch probes alone, as the addition of `a06855a4` says of its own.
+- **Decisions and their alternatives**, beside those above: E2's reads, `typeof` and calls kept as the fifth stage
+  tested them, the writes and the delete written the same way (alternative: one shared resolution helper for every
+  kind, which would have moved bytes where no gate is on the way); the opcode's class P and its place in the block
+  (alternative: run alone as `StoreEvalVariable` does, which would have grown the run-alone list for no guest entry);
+  the opcode's byte `0x9C`, next to the eval instructions (alternative: `0xB8`, after the last added); the commits' order,
+  `f5692f2c` alone first as the brief asks, then `61e2dc4d`.
+- **Nothing left for the owner from answers 33 and 34**: every one of the eight, and the y06 kind's z cases, answers the
+  edition's answer at `61e2dc4d`.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its

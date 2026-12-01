@@ -1243,3 +1243,49 @@ cases left for the owner under answer 32.
   before the commit."
 - **The predeclared list (PR-20)** is not extended: `a06855a4` moves no input of the parse corpus, no vector and no
   `--checks` row the base holds; it adds seven `--checks` rows, outside part H's population.
+
+*(Noted 2026-12-01, latest, on the branch `vm-w1-2026-11-29` with the code commits `f5692f2c` and `61e2dc4d` and the records commit
+that carries this note, before the branch merges and before any run of any part of the rule for window 1; the notes above
+are left as written.)* **The eight eval-and-arrow `arguments` cases, fixed under the owner's answers 33 and 34.** The
+owner answered the fourth stage's question ("8 eval cases") with "Fix now, additive opcode (Recommended)", and the fifth
+stage's ("Answer 33"), after it found that opcode could not be committed as set, with "Allow counts, fix all 8
+(Recommended)": "The two count checks may change from 145 to 146 and must still pass; the retained log stays as a dated
+snapshot. One more stage: E2 finished for reads, writes, typeof, delete and calls, plus the eval-variable opcode for the
+seven. Same conditions otherwise. Anything that still fails is committed partially (E2 at least) and reported. About
+another half day before the dry run." JSD-0088's cut-over record quotes both answers whole, with the options not taken
+and the session's readings (c) to (g), the edition's steps, the two changes, the opcode, the decisions and their
+alternatives, and the probes.
+
+- **The state.** The branch's head is this records commit, on `61e2dc4d`, on `f5692f2c`, on `91b861a0`. `f5692f2c` reads the gate of an
+  `arguments` binding a block function's evaluation has not made before the search, for reads, writes, `typeof`,
+  `delete` and calls, so a `with` object is asked once. `61e2dc4d` adds one opcode, `SetEvalVariable` (`0x9C`), and makes
+  such a binding, where a direct eval may run in the function or code nested in it, among the record's eval variables
+  when the declaration runs. No rule file is touched or added: answers 33 and 34 change no class.
+- **What the comparison showed** (scratch, through the gate, one tree at a time, each tree a `git archive` of the commit
+  before it with the draft applied, then the commit's exact content, file for file, run before the commit; decides
+  nothing). Each commit's draft and then its exact content: the first build without a
+  warning; the architecture tests failing on the base's 19 names alone; the generator changing no file; 750 `--checks
+  --verbose` rows passed, 3 not run on this machine and claimed by nothing (`91b861a0`'s 743, the 7 `f5692f2c` adds);
+  against `91b861a0`, normalised (elapsed lines, addresses and timings dropped), the seven added rows and the summary
+  line at `f5692f2c`, and at `61e2dc4d` also rows 675 and 677, whose text differs in its digits alone ("145 defined
+  bytes ...; 111 undefined bytes" to "146 ...; 110 ...", "145 opcodes classified; 28 run alone" to "146 ...; 28 run
+  alone", the run-alone list the same). The parse corpus (562,100 keys, B1 to B5, one worker), B4 and the census
+  identical, byte for byte, to `91b861a0`'s at both commits, so the comparison against the base is `91b861a0`'s (57,659
+  lines, 6,688 inputs: P 57,393; P by row 107; AB1 27; MR2 15; EA0005 count 21, outcome 7, place 36, reach 9; EE0054 12;
+  EE0170 6; S7 26; B4 none), read from the records at `f5692f2c`; the vectors identical, line for line, to `91b861a0`'s
+  (111,377: 111,316 match, 61 classified, 0 unclassified), and against the base the four C1 moves.
+- **The probes.** 124 programs: the fifth stage's 104 and 20 written for this stage (w01 to w18, w08 and w14 in two
+  each), their expected answers written from the pinned edition before any run. At `f5692f2c` y06, z01 to z05, z10 and
+  z14 move to the edition's answer; at `61e2dc4d` x02, x05 to x08, y03, y04 and w05, w06, w07, w13, w14a, w14b, w15,
+  w16, w17; none moves away from it, and the bytecode and native forms answer alike at every commit. Every probe gives
+  the edition's answer at `61e2dc4d` but p9 (a field initialiser's eval of `var arguments`), unmoved since the base and
+  recorded for window 2 under reading (d). The table is in JSD-0088's addition of the same day.
+- **The two count rows** (reading (e)): rows 675 and 677 of `--checks` change only in their counts, by the one opcode
+  added, and stay `ok`; the run-alone list is unchanged. The retained js-10-004 `publish-and-run.log` is not edited and
+  stays a dated snapshot.
+- **The predeclared list (PR-20)** gains one entry, written after the fifth stage's development comparison was seen and
+  before any run of any part of the rule: `--checks` rows 675 ("the baseline partition table is the
+  predicates") and 677 ("every opcode is classified for the baseline partition"), each changed only in its counts by
+  the one opcode `61e2dc4d` adds, both `ok`, as the owner's answer 34 allows and reading (e) reads it. Nothing else is added:
+  neither commit moves an input of the parse corpus or a vector, and `f5692f2c`'s seven added `--checks` rows are outside
+  part H's population, which is the rows as the base holds them.
