@@ -810,6 +810,121 @@ as written and each item below quotes what it qualifies.)*
   comparison against the base is the head's as above, every line in a class the rule admits, with class P's two inputs
   above read from this record's table and nothing pending.
 
+*(Added 2026-12-01, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`, by the code commit `e26f1a5d` and the
+records commit that carries this paragraph, before the branch merges and before any run of any part of bundle
+`sjl-15-001`'s rule for window 1; the paragraphs above are left as written.)* **An `arguments` read before a block
+function named `arguments` has run, under the owner's answer 32.**
+
+- **The owner's answer 32**, quoted as the session's notes record it, the owner's own, asked after the third W1-1 stage
+  and its verifier had run probes outside the corpus and before any run of any part of the rule for window 1:
+
+  > Asked (2026-12-01, in chat; header "Q-W1 args"): "On the window-1 branch, reading `arguments` before a block-level `function arguments(){}` has run now gives `undefined`; the base and the spec both give the arguments object. Three hand-written programs show it (q01 and q04 with arrow functions, q02 with parameter defaults). No test262 test, corpus input or vector covers them, so the rule's checks don't see the move. How should window 1 treat it?" Chosen: "Fix in code now (Recommended)", whose text was: "Before the dry run, add a commit that keeps the arguments object until the block function's declaration runs, so the three programs give `object:function` as the spec does. It is drafted and compared in scratch first. If the fix moves any corpus input that no class or row admits, it is not committed and I come back to you." Not taken: "Defer to window 2" ("Keep the branch as it is. Record the three programs as a known defect, with a dated register row, to be fixed in SJL-15.4 (window 2). Window 1 ships a regression the rule's checks can't see."); "Admit by a class F row" ("Write a fourth dated rule file with a class F row that lists the three programs, as answers 26–31 did. This admits a move away from the spec, which no earlier row has done.").
+
+  No rule file carries it: it changes no class, and no rule file is touched or added by `e26f1a5d` or this records
+  commit.
+- **What the pinned edition asks** (ECMA-262, ES2026 `spec.html` at tc39/ecma262 `0248456c`,
+  FunctionDeclarationInstantiation). Step 32.a's web-compatibility steps read: "If replacing the |FunctionDeclaration|
+  _f_ with a |VariableStatement| that has _F_ as a |BindingIdentifier| would not produce any Early Errors for _func_ and
+  _parameterNames_ does not contain _F_, then ... If _instantiatedVarNames_ does not contain _F_ and _F_ is not
+  *"arguments"*, then Perform ! _varEnv_.CreateMutableBinding(_F_, *false*). ... When the |FunctionDeclaration| _f_ is
+  evaluated, perform the following steps in place of the |FunctionDeclaration| Evaluation algorithm ...: Let _fEnv_ be
+  the running execution context's VariableEnvironment. Let _bEnv_ be the running execution context's LexicalEnvironment.
+  Let _fObj_ be ! _bEnv_.GetBindingValue(_F_, *false*). Perform ! _fEnv_.SetMutableBinding(_F_, _fObj_, *false*)." A
+  declarative Environment Record's SetMutableBinding, where the record has no binding for the name and _S_ is false,
+  performs "! _envRec_.CreateMutableBinding(_N_, *true*)" and initialises it, so the binding is made then, and is
+  deletable. Where the function has an arguments object and no parameter expressions, _instantiatedVarNames_ starts as a
+  copy of _parameterBindings_, which holds `arguments` (steps 22 and 29), and the evaluation sets the arguments binding
+  itself; in an arrow (step 16: no arguments object) and in a function with parameter expressions (step 30: a variable
+  environment of its own, _instantiatedVarNames_ empty) the variable environment holds no `arguments` binding until the
+  declaration is evaluated, so a reference before then resolves outward: to the function's own arguments object in the
+  parameters' environment, or, for an arrow, to an enclosing function's, a `with` object's property, an enclosing
+  lexical binding or the global object; and a write before then writes that binding.
+- **What `e26f1a5d` changes.** The shared model already answers such a reference `ResolutionKind.Dynamic` with an entry
+  of reason `BlockFunction` (Annex B.3.2, step 32.a.i.2.c), and its `AnnexBAlias`; it stays the only producer of both
+  (J88: nothing here decides whether Annex B applies or what a name resolves to). The lowering decides how the binding
+  is stored and when it is written: where its variable environment's record holds no `arguments` of its own, the alias's
+  slot gets a second, hidden slot that says whether the declaration has made the binding, false at entry and set by the
+  declaration's write (`EmitAnnexBAlias`). Every read, write, `typeof`, `delete`, callee and assignment-target of the
+  name that reaches the slot reads that gate (`JsCompiler.EmitArgumentsGate`): once made, the slot; before, the name as
+  the records past the binding resolve it, searched where the model's resolution names a `with` object or a direct
+  eval's variables past the alias's entry (`JsModelView.ResolvesDynamically` takes the gates a read has passed), and
+  static otherwise. A `delete` of the made binding answers `true` and clears the gate. The slot itself holds the
+  function's arguments object until then where the name resolves to one, for eval code that reads it by name through the
+  eval scope map. **Kept as before:** a record a direct eval may add to (an arrow or a body whose own code holds a
+  sloppy direct `eval`) keeps the slot alone, ungated, since an evaluation's `var arguments` writes it by name; its slot
+  now holds the arguments object until the declaration runs where the name resolves to one, so a read before answers the
+  object there too. A function with its own arguments object and no parameter expressions is unchanged: its alias is the
+  arguments binding itself.
+- **Not taken, the owner's:** deferring the fix to window 2 with a dated register row, and a class F row admitting the
+  three programs (answer 32's options not chosen). **Not taken, the session's:** the slot alone, initialised with the
+  outer arguments object and never gated, which answers the three programs but writes the arrow's slot where the
+  language writes the enclosing binding, reads a `with` object's property or an enclosing `let` at entry rather than at
+  the read, and reads a top-level arrow's free `arguments` without its `ReferenceError`; and lowering the binding as a
+  run-time record of names, as a direct eval's variables are, which no instruction outside eval code can create without
+  a format change.
+- **The probes** (scratch, the CLI built from a `git archive` of each commit, `e26f1a5d`'s draft applied to
+  `3877caba`'s, through the gate, one tree at a time; the expected answers were written from the steps above before the
+  new probes were run). The three the owner named, and the cases the brief of this stage names:
+
+  | Probe | Program | The edition | Base `e2f5c3ed` | `3877caba` | `e26f1a5d` |
+  |---|---|---|---|---|---|
+  | q01 | an arrow, read before and after (the owner's q01) | `object:function` | `object:object` | `undefined:function` | `object:function` |
+  | q02 | a function with parameter expressions, before and after (q02) | `object:function` | `object:object` | `undefined:function` | `object:function` |
+  | q04 | an arrow in a function with a direct eval, before and after (q04) | `object:function:1` | `object:object:1` | `undefined:function:1` | `object:function:1` |
+  | r01 | a function with its own arguments object and simple parameters | `object:function` | `object:object` | `object:function` | `object:function` |
+  | r02 | an arrow: `typeof`, a plain read (`.length`) before, a call after | `object:2:called` | `TypeError` | `TypeError` | `object:2:called` |
+  | r03 | an async arrow | `object:function` | `object:object` | `undefined:function` | `object:function` |
+  | r04 | a generator with parameter expressions | `object:function` | `object:object` | `undefined:function` | `object:function` |
+  | r05 | an arrow with its own direct eval (the slot kept ungated) | `object:function:1` | `object:object:1` | `undefined:function:1` | `object:function:1` |
+  | r06 | nested arrows | `object:function` | `object:object` | `undefined:function` | `object:function` |
+  | r07 | an inner arrow reading the outer arrow's binding, called before and after | `object:function` | `object:object` | `undefined:function` | `object:function` |
+  | r08 | a `with` object around the arrow | `number:function` | `number:number` | `undefined:function` | `number:function` |
+  | r09 | a loop that runs the declaration twice | `object,function,function,function` | `object,object,object,object` | `undefined,function,function,function` | `object,function,function,function` |
+  | r10 | parameter expressions: a plain read before, a call after | `2:called` | `TypeError` | `TypeError` | `2:called` |
+  | r11a | a strict function (no Annex B): `function arguments` refused | `SyntaxError` | `SyntaxError` | `SyntaxError` | `SyntaxError` |
+  | r11b | a strict function: no Annex B binding for a block function | `undefined:undefined` | `undefined:undefined` | `undefined:undefined` | `undefined:undefined` |
+  | r12a | a parameter named `arguments` (no Annex B) | `number:number` | `number:number` | `number:number` | `number:number` |
+  | r12b | the same, with a parameter expression | `number:number` | `number:number` | `number:number` | `number:number` |
+  | r13a | a `let arguments` in an enclosing block (no Annex B) | `number:object` | `number:object` | `number:object` | `number:object` |
+  | r13b | the same in an arrow | `object` | `object` | `object` | `object` |
+  | r13c | a `let arguments` around the arrow | `number:function` | `number:number` | `undefined:function` | `number:function` |
+  | r14 | a top-level arrow, a plain read before | `ReferenceError` | `ReferenceError` | `read` | `ReferenceError` |
+  | r15 | a top-level arrow, `typeof` before and after | `undefined:function` | `undefined:undefined` | `undefined:function` | `undefined:function` |
+  | r16 | a write before, in an arrow | `number` | `number` | `object` | `number` |
+  | r17 | a write before, with parameter expressions and a parameter closure | `number:function` | `number:number` | `object:function` | `number:function` |
+  | r18 | `delete arguments` after | `true:object` | `false:object` | `false:function` | `true:object` |
+  | r19 | eval code in an inner arrow reading it before and after | `object:function` | `object:object` | `undefined:function` | `object:function` |
+  | r20 | a parameter closure and the body, after | `object:function` | `object:object` | `object:function` | `object:function` |
+  | q13 | `delete arguments` after (an existing probe) | `true` | `false` | `false` | `true` |
+
+Every probe of the 41 the third stage's verifier wrote and of the 24 written for this stage answers the pinned edition's
+answer at `e26f1a5d`, but one: `class C { f = eval("var arguments = 1; 2"); } new C().f;` (p9), whose answer the edition
+makes `2` (PerformEval step 11.h is about a reference to `arguments`, and `var arguments` is a binding identifier), is a
+`SyntaxError` the run-time eval refuses at the base, at `3877caba` and at `e26f1a5d` alike: no move, outside answer 32,
+and left to the window's later records. `delete arguments` after a block function named `arguments` in a function with
+parameter expressions (q13) moves from `false`, at the base and at `3877caba`, to `true`, the edition's answer.
+- **The other probe moves since the base, re-checked** (the session's reading (b) after answer 32). Each expected answer
+  was written again from the edition's steps before its result was looked at again: p1, p2, p11, q03, q05, q06, q07,
+  q10, q14, q27, q29 and q30 (a block function named `arguments` read after it has run: `function`, `function:2`,
+  `function:3`, `called`), p7 (CreateDynamicFunction parses the parameters' text alone, so `"a /*"` is a `SyntaxError`,
+  and the second call answers `3`) and p8 (`continue a` targets the loop whose label set holds `a` and `b`: `3`). Each
+  answers the edition's answer at `3877caba` and at `e26f1a5d`; none is fixed here.
+- **The session's readings after answer 32** (under the owner's direction of 2026-10-18, as the session's notes record
+  them beside the answer). (a) The history stays as committed: `82de2bd9` and `53eaf9b1` carry the lowering's defect on
+  block-function `arguments` inputs that `19896097` undoes, and `45631458` to `19896097` carry the two first-build
+  warnings (CS0419, CS8602) that `dd05c93b` clears, as the dated additions above say. **Not taken:** a rebuilt branch
+  with the fixes folded in, which rewrites committed history. (b) The other probe moves since the base are read as moves
+  toward the edition, and re-checked above. **Not taken:** an owner question per probe.
+- **What `e26f1a5d`'s checks showed** (scratch; they decide nothing). From the commit's own tree (a `git archive`,
+  Release, through the gate, one tree at a time): the first build without a warning; the architecture tests failing on
+  the base's names alone; every `--checks --verbose` row passed, `3877caba`'s unchanged and the commit's added rows
+  among them; the generator changing no file; the parse corpus and the census identical, byte for byte, to `3877caba`'s,
+  so that the comparison against the base is `3877caba`'s, every line in a class the rule admits, read from the records
+  at the commit with no scratch list; the engine-level vectors identical, line for line, to `3877caba`'s. The figures
+  are in the bundle README's note of the same day. The draft, the same code on `3877caba`'s tree before the generator
+  filled its fingerprints, gave the same corpus, census, vectors and probes; two of its added `--checks` rows used a
+  direct `eval`, which the checks' runtime does not serve, and were replaced before the commit.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its

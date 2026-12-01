@@ -1175,3 +1175,33 @@ commit that carries this note; the notes above are left as written.)* **What rev
   unchanged, and `19896097`'s three), and gave a parse corpus and census identical, byte for byte, to `53eaf9b1`'s;
   against the base, every difference is in a class the rule admits, read from the records at this commit with no scratch
   list. The engine-level vectors at `dd05c93b` are identical, line for line, to those at `53eaf9b1` in the note above.
+
+*(Noted 2026-12-01, on the branch `vm-w1-2026-11-29` with the code commit `e26f1a5d` and the records commit that carries
+this note, before the branch merges and before any run of any part of the rule for window 1; the notes above are left as
+written.)* **The read of `arguments` before a block function named `arguments` has run, fixed under the owner's answer
+32.** The owner answered the question the third stage's verifier raised ("Q-W1 args") with "Fix in code now
+(Recommended)": "Before the dry run, add a commit that keeps the arguments object until the block function's declaration
+runs, so the three programs give `object:function` as the spec does. It is drafted and compared in scratch first. If the
+fix moves any corpus input that no class or row admits, it is not committed and I come back to you." JSD-0088's cut-over
+record quotes the answer whole, with the options not taken, the edition's steps, the decision and its alternatives, and
+the probes.
+
+- **The state.** The branch's head is this records commit, on `e26f1a5d`, on `3877caba`. `e26f1a5d` makes an `arguments`
+  binding a block function's evaluation creates, in an arrow or a function with parameter expressions, a binding the
+  declaration makes when it runs, read through a gate before then; the model stays the only producer of the alias and of
+  the resolution. No rule file is touched or added: answer 32 changes no class.
+- **What the comparison showed** (scratch, the draft on `3877caba`'s tree and then `e26f1a5d`'s own tree, each from a
+  `git archive`, through the gate, one tree at a time; decides nothing). Against `3877caba`: no difference in the parse
+  corpus or the census, none in the vectors, and in `--checks` the nine added rows alone. Against the base: `3877caba`'s
+  comparison unchanged, every line in a class the rule admits (57,659 lines, 6,688 inputs: P 57,393; P by row 107; AB1
+  27; MR2 15; EA0005 count 21, outcome 7, place 36, reach 9; EE0054 12; EE0170 6; S7 26; B4 none), and the vectors' four
+  C1 moves. `e26f1a5d`'s own tree built without a warning at its first build, failed the architecture tests on the
+  base's 19 names alone, passed 736 `--checks` rows and left the generator nothing to change.
+- **The probes.** The owner's three programs answer `object:function` (q01, q02) and `object:function:1` (q04), as the
+  edition does; every probe of the third stage's 41 and of the 24 written for this stage answers the edition's answer at
+  `e26f1a5d` but p9 (an eval of `var arguments` in a field initialiser, a `SyntaxError` at the base, at `3877caba` and
+  at `e26f1a5d`: unmoved, outside answer 32). q13 (`delete arguments` after the declaration) moves from `false` to the
+  edition's `true`. The table is in JSD-0088's addition of the same day.
+- **The predeclared list (PR-20)** is not extended: `e26f1a5d` moves no input of the parse corpus, no vector and no
+  `--checks` row the base holds; it adds nine `--checks` rows, outside part H's population, which is the rows as the
+  base holds them.
