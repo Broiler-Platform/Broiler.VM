@@ -1294,9 +1294,10 @@ public enum JsOpcode : byte
     /// <para>
     /// <b>It is a declarative record's <c>SetMutableBinding</c> for a name the record holds no slot for</b>, which is
     /// what a block function named <c>arguments</c> performs when its declaration is evaluated in an arrow, or in a body
-    /// beside parameter expressions (ECMA-262 at the pinned edition, Annex B.3.2.1's change to
-    /// FunctionDeclarationInstantiation: "Perform ? fEnv.SetMutableBinding(F, fObj, false)"; a declarative record's
-    /// SetMutableBinding "If envRec does not have a binding for N ... Perform ! envRec.CreateMutableBinding(N, true)").
+    /// beside parameter expressions (ECMA-262 at the pinned edition, FunctionDeclarationInstantiation's normative-optional
+    /// web-compatibility step, the evaluation step <c>step-functiondeclarationinstantiation-alt-funcdecl-eval</c>: "Perform !
+    /// _fEnv_.SetMutableBinding(_F_, _fObj_, *false*)"; a declarative record's SetMutableBinding "If envRec does not have a
+    /// binding for N ... Perform ! envRec.CreateMutableBinding(N, true)").
     /// The binding is made where a direct evaluation's <c>var</c> is made, among the record's eval variables, so eval code
     /// finds it by name only once the declaration has run, the lowering's searches find it as they find any eval
     /// variable, and a <c>delete</c> removes it.
@@ -1309,6 +1310,10 @@ public enum JsOpcode : byte
     /// </remarks>
     // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: "The two count checks may change from 145 to
     // 146 and must still pass".)
+    // (Corrected 2026-12-01, after review: the edition's step was misquoted and credited to a section the edition does not
+    // have; the remarks read "(ECMA-262 at the pinned edition, Annex B.3.2.1's change to FunctionDeclarationInstantiation:
+    // "Perform ? fEnv.SetMutableBinding(F, fObj, false)"; ...". At 0248456c the step reads "Perform !" and stands in
+    // FunctionDeclarationInstantiation itself, in its web-compatibility step.)
     SetEvalVariable = 0x9C,
     // ---- resource scopes: `using` and `await using` (JSeal F21-F22, JSD-0034) ---------------------
     //
@@ -1915,6 +1920,8 @@ public static class JsOpcodes
             case JsOpcode.StoreGlobal:
             case JsOpcode.StoreEvalName:
             case JsOpcode.StoreEvalVariable:
+            // (Added 2026-12-01, under the owner's answer 34; the group's line before it read "case
+            // JsOpcode.StoreEvalVariable:", followed by "case JsOpcode.InitialiseGlobalLexical:".)
             case JsOpcode.SetEvalVariable:
             case JsOpcode.InitialiseGlobalLexical:
             case JsOpcode.ThrowImmutable:

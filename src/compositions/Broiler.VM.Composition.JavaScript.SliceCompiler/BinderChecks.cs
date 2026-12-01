@@ -295,6 +295,52 @@ internal static class BinderChecks
             " } { function arguments() {} } } return out.join(','); })(); } r + ':' + log.join(',');",
             "undefined,function:o2,o1,o2");
 
+        // (Added 2026-12-01, after review, at SJL-15.3's window 1, under the owner's answer 34: a write to an `arguments`
+        // binding a block function's evaluation creates goes to the binding the name resolved to before the right-hand
+        // side ran (AssignmentExpression: lref first, then the right-hand side, then PutValue), made again where the
+        // right-hand side deleted it, as a declarative record's SetMutableBinding makes it, and left where the right-hand
+        // side ran the declaration. These are the review's scratch probes v01 to v04 and the fixer's f02 and f04, quoted
+        // with single quotes; none needs a direct eval.)
+        yield return Language(
+            "annex b: an assignment whose right-hand side deletes an arrow's made block-function binding makes it again",
+            "function f() { var r = (() => { { function arguments() {} } arguments = (delete arguments, 1); return " +
+            "typeof arguments; })(); return r + ':' + typeof arguments; } f();",
+            "number:object");
+
+        yield return Language(
+            "annex b: the same assignment inside a with object makes the arrow's binding again",
+            "function f() { var r = (() => { { function arguments() {} } with ({}) { arguments = (delete argument" +
+            "s, 1); } return typeof arguments; })(); return r + ':' + typeof arguments; } f();",
+            "number:object");
+
+        yield return Language(
+            "annex b: an assignment whose right-hand side runs the body's block function writes the parameters' binding",
+            "var it, w, read, body; function* g(a = 0, r = () => arguments) { read = r; body = () => arguments; w =" +
+            " () => { arguments = (it.next(), 1); }; yield; { function arguments() {} } yield; } it = g(); it.next" +
+            "(); w(); typeof read() + ':' + typeof body();",
+            "number:function");
+
+        yield return Language(
+            "annex b: the same assignment inside a with object writes the parameters' binding",
+            "var it, w, read, body; function* g(a = 0, r = () => arguments) { read = r; body = () => arguments; w =" +
+            " () => { with ({}) { arguments = (it.next(), 1); } }; yield; { function arguments() {} } yield; } it " +
+            "= g(); it.next(); w(); typeof read() + ':' + typeof body();",
+            "number:function");
+
+        yield return Language(
+            "annex b: a postfix update whose conversion deletes an arrow's made block-function binding makes it again",
+            "function f() { var r = (() => { { function arguments() {} } var d = () => (delete arguments, 5); argu" +
+            "ments.valueOf = d; var old = arguments++; return old + ':' + typeof arguments; })(); return r + ':' " +
+            "+ typeof arguments; } f();",
+            "5:number:object");
+
+        yield return Language(
+            "annex b: an inner arrow's assignment before its block function writes the outer arrow's binding it resolved to",
+            "function f() { var r = (() => { { function arguments() {} } var s = (() => { arguments = (delete argu" +
+            "ments, 1); { function arguments() {} } return typeof arguments; })(); return s + ':' + typeof argume" +
+            "nts; })(); return r + ':' + typeof arguments; } f();",
+            "function:number:object");
+
         foreach (var row in EarlyErrors())
         {
             yield return row;

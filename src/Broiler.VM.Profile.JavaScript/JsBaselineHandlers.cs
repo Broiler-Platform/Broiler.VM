@@ -228,6 +228,8 @@ internal static unsafe class JsBaselineHandlers
         slots[(int)JsOpcode.DeleteEvalName] = (nint)(delegate* unmanaged<JsBaselineFrame*, int, int>)&DeleteEvalName;
         slots[(int)JsOpcode.WithBaseObject] = (nint)(delegate* unmanaged<JsBaselineFrame*, int, int>)&WithBaseObject;
         slots[(int)JsOpcode.StoreEvalVariable] = (nint)(delegate* unmanaged<JsBaselineFrame*, int, int>)&StoreEvalVariable;
+        // (Added 2026-12-01, under the owner's answer 34; the table's line before it read "slots[(int)JsOpcode.StoreEvalVariable]
+        // = ...&StoreEvalVariable;", followed by the DisposeScope entry.)
         slots[(int)JsOpcode.SetEvalVariable] = (nint)(delegate* unmanaged<JsBaselineFrame*, int, int>)&SetEvalVariable;
 
         slots[(int)JsOpcode.DisposeScope] = (nint)(delegate* unmanaged<JsBaselineFrame*, int, int>)&DisposeScope;

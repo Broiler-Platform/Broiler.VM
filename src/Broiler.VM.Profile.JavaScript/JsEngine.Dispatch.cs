@@ -130,7 +130,7 @@ internal sealed partial class JsEngine
     /// instruction pointer are integers and are handed back when the step stops.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=F5F1EB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=A042AA
     // Broiler-Falsified-If: an instantiation over a per-opcode step mode runs more or fewer than one charged instruction per call, the block instantiation stops anywhere but at the first boundary after its first instruction at which JsBaselineBlocks.StopsAfter holds, or the interpreted instantiation behaves differently from the loop before it was made generic
     // Broiler-Human:        PENDING
     internal JsValue ExecuteCore<TMode>(JsProgram program, int unitIndex, JsEnvironment? environment, JsValue thisValue, JsValue[] actualArguments, JsScriptFunction? self,
@@ -688,10 +688,14 @@ internal sealed partial class JsEngine
                             {
                                 var record = scopes[^1].Ancestor(code[pc + 1]);
 
+                                // (Revised 2026-12-01, after review: the check is that the record is declarative, an
+                                // object record's or an eval view's being the executor's defect, as the instruction's
+                                // documentation says; compiled code names a function's variable environment. The
+                                // message read "an eval variable's record is no function's".)
                                 if (record is null || record.Binding is not null || record.EvalView is not null)
                                 {
                                     throw new JsAbort(
-                                        JsAbortKind.InternalDefect, "an eval variable's record is no function's");
+                                        JsAbortKind.InternalDefect, "an eval variable's record is not declarative");
                                 }
 
                                 SetEvalVariable(record, names[U16(code, pc + 1)], stack[--sp]);

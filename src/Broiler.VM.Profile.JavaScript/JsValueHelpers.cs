@@ -198,6 +198,8 @@ internal static unsafe class JsValueHelpers
         slots[(int)JsOpcode.DeleteEvalName] = (nint)(delegate* unmanaged<JsValueFrame*, int, int>)&DeleteEvalName;
         slots[(int)JsOpcode.WithBaseObject] = (nint)(delegate* unmanaged<JsValueFrame*, int, int>)&WithBaseObject;
         slots[(int)JsOpcode.StoreEvalVariable] = (nint)(delegate* unmanaged<JsValueFrame*, int, int>)&StoreEvalVariable;
+        // (Added 2026-12-01, under the owner's answer 34; the table's line before it read "slots[(int)JsOpcode.StoreEvalVariable]
+        // = ...&StoreEvalVariable;", followed by the DisposeScope entry.)
         slots[(int)JsOpcode.SetEvalVariable] = (nint)(delegate* unmanaged<JsValueFrame*, int, int>)&SetEvalVariable;
         slots[(int)JsOpcode.DisposeScope] = (nint)(delegate* unmanaged<JsValueFrame*, int, int>)&DisposeScope;
         slots[(int)JsOpcode.DisposeAdd] = (nint)(delegate* unmanaged<JsValueFrame*, int, int>)&DisposeAdd;

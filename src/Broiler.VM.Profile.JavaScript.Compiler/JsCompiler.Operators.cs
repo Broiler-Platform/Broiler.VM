@@ -390,7 +390,7 @@ public sealed partial class JsCompiler
         Emit(add);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=8FF17A
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=D8B636
     // Broiler-Human:        PENDING
     private void CompileUpdate(UpdateExpression update)
     {
@@ -401,7 +401,12 @@ public sealed partial class JsCompiler
         var one = request.AdmitsBigIntLiterals ? (ushort)0 : NumberConstant(1);
         var add = update.Operator == UpdateOperator.Increment ? JsOpcode.Add : JsOpcode.Subtract;
 
-        if (operand is Identifier postfixed && !update.IsPrefix && Shadowable(postfixed.Name, postfixed, out _))
+        // (Revised 2026-12-01, after review, at SJL-15.3's window 1, under the owner's answer 34: a name whose search falls
+        // back to an `arguments` binding a block function's evaluation creates takes this lowering too, so the binding is
+        // resolved, its gates read once, before the old value is converted (TryEmitShadowedReference); the test read
+        // "operand is Identifier postfixed && !update.IsPrefix && Shadowable(postfixed.Name, postfixed, out _)".)
+        if (operand is Identifier postfixed && !update.IsPrefix &&
+            (Shadowable(postfixed.Name, postfixed, out _) || GatedHere(postfixed.Name)))
         {
             // THE OLD VALUE IS THE ANSWER AND THE WRITE GOES THROUGH THE REFERENCE, so the numeric
             // old value is kept in a slot of its own while the reference's two branches write.

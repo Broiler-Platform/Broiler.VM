@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   31
-// Annotated:        31/31
+// Relevant units:   32
+// Annotated:        32/32
 // Exempt:           0
-// Human-reviewed:   0/31
+// Human-reviewed:   0/32
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         10/10
+// Criteria:         11/11
 // Resource impact:  3/10 max
-// Unverified:       31
+// Unverified:       32
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -196,7 +196,8 @@ public sealed partial class JsCompiler
     /// or an update reads it.</param>
     /// <param name="produce">Emits the new value, with the old one on top when
     /// <paramref name="read"/>; it is emitted once, between the read and the write.</param>
-    /// <returns>False when no <c>with</c> can shadow the name, and nothing was emitted.</returns>
+    /// <returns>False when no <c>with</c> can shadow the name and its search falls back to no <c>arguments</c> binding a
+    /// block function's evaluation creates, and nothing was emitted.</returns>
     /// <remarks>
     /// <b>The language resolves the reference first and writes through it last</b>: the binding
     /// the write reaches is the one the name meant when the assignment began, even when a getter
@@ -207,7 +208,7 @@ public sealed partial class JsCompiler
     /// writes it as an object environment record does, which is a ReferenceError in strict code
     /// when the property is gone.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=E63EDA
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=4AE5F9
     // Broiler-Human:        PENDING
     // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: WHERE THE SEARCH FALLS BACK TO AN `arguments`
     // BINDING A BLOCK FUNCTION'S EVALUATION CREATES, the reference is resolved by the gates first (EmitGatedResolve), one
@@ -216,9 +217,20 @@ public sealed partial class JsCompiler
     // GetIdentifierReference and an object record's SetMutableBinding ask it. The resolution read "EmitResolve(limit, key);",
     // the static read "EmitStaticLoad(name, orUndefined: false, reference);" and the static write "EmitStaticStore(span,
     // name, reference);", which searched again past a gate not made.)
+    // (Revised 2026-12-01, after review, at SJL-15.3's window 1, under the owner's answer 34: A NAME WHOSE SEARCH FALLS BACK
+    // TO SUCH A BINDING IS LOWERED HERE TOO, with no with object or eval variable before the binding, and the gates are read
+    // once, before the right-hand side: each gate's answer is kept (EmitGatedResolve) and the static write goes to the
+    // binding the kept answers select (EmitGatedStore), made again where a delete in the right-hand side removed it, as a
+    // declarative record's SetMutableBinding makes it. The test read "if (!Shadowable(name, reference, out var limit)) {
+    // return false; }", such a name was lowered as the value and then StoreName, and the static write read
+    // "EmitStaticStore(span, name, reference, searched: gated);", which read each gate again after the right-hand side; the
+    // returns read "False when no <c>with</c> can shadow the name, and nothing was emitted.")
     private bool TryEmitShadowedReference(SliceSourceSpan span, string name, SyntaxNode reference, bool read, System.Action produce)
     {
-        if (!Shadowable(name, reference, out var limit))
+        var shadowed = Shadowable(name, reference, out var limit);
+        var gated = GatedHere(name);
+
+        if (!shadowed && !gated)
         {
             return false;
         }
@@ -227,11 +239,11 @@ public sealed partial class JsCompiler
         var key = InternedName(name);
         var staticWrite = NewLabel();
         var done = NewLabel();
-        var gated = GatedHere(name);
+        var kept = new System.Collections.Generic.List<int>();
 
         if (gated)
         {
-            EmitGatedResolve(name, reference, key, 0);
+            EmitGatedResolve(name, reference, key, 0, kept);
         }
         else
         {
@@ -270,7 +282,15 @@ public sealed partial class JsCompiler
         Mark(staticWrite);
         buffer.Rejoin(live + 2);
         Emit(JsOpcode.Pop);
-        EmitStaticStore(span, name, reference, searched: gated);
+
+        if (gated)
+        {
+            EmitGatedStore(span, name, reference, 0, kept);
+        }
+        else
+        {
+            EmitStaticStore(span, name, reference);
+        }
 
         Mark(done);
         buffer.Rejoin(live + 1);
@@ -287,25 +307,36 @@ public sealed partial class JsCompiler
     /// gate not made is passed, and the next is read, as GetIdentifierReference passes a record with no binding of the name.
     /// The static half that follows is the binding the same gates select (<c>searched: true</c>).
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=892A08
-    // Broiler-Falsified-If: a with object or eval variable is asked more than once, a record past a made arguments binding is asked, or the records past a binding not made are not asked
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=1BAF7A
+    // Broiler-Falsified-If: a with object or eval variable is asked more than once, a record past a made arguments binding is asked, the records past a binding not made are not asked, or a gate read is not kept for the write
     // Broiler-Human:        PENDING
-    private void EmitGatedResolve(string name, SyntaxNode reference, ushort key, int gates)
+    // (Revised 2026-12-01, after review, at SJL-15.3's window 1, under the owner's answer 34: EACH GATE READ IS KEPT, in a
+    // temporary of the function's own record, one per gate the resolution reads, listed in kept by gate, so the write
+    // goes to the binding these answers select (EmitGatedStore) and not to the one the gates select after the right-hand
+    // side has run. The signature read "EmitGatedResolve(string name, SyntaxNode reference, ushort key, int gates)", the
+    // gate's read "EmitScoped(JsOpcode.LoadScoped, (byte)hops, made); Branch(JsOpcode.JumpIfFalse, notMade);", and the
+    // falsification line ended "or the records past a binding not made are not asked".)
+    private void EmitGatedResolve(string name, SyntaxNode reference, ushort key, int gates, System.Collections.Generic.List<int> kept)
     {
         if (TryResolveGated(name, gates, out var hops, out _, out _, out var made) && made >= 0)
         {
             var live = buffer.Height;
             var notMade = NewLabel();
             var done = NewLabel();
+            var owner = FunctionScope();
+            var answer = owner.Declare("#gate" + owner.SlotCount, constant: false);
+            kept.Add(answer);
 
             EmitScoped(JsOpcode.LoadScoped, (byte)hops, made);
+            Emit(JsOpcode.Duplicate);
+            EmitScoped(JsOpcode.InitialiseScoped, (byte)blockDepth, answer);
             Branch(JsOpcode.JumpIfFalse, notMade);
             EmitResolveBefore(name, reference, key, gates);
             Branch(JsOpcode.Jump, done);
 
             Mark(notMade);
             buffer.Rejoin(live);
-            EmitGatedResolve(name, reference, key, gates + 1);
+            EmitGatedResolve(name, reference, key, gates + 1, kept);
 
             Mark(done);
             buffer.Rejoin(live + 1);
@@ -313,6 +344,63 @@ public sealed partial class JsCompiler
         }
 
         EmitResolveBefore(name, reference, key, gates);
+    }
+
+    /// <summary>
+    /// Writes the value on the stack to the static binding the gates' answers <paramref name="kept"/> select, past
+    /// <paramref name="gates"/> gates: the first binding whose gate was made when <see cref="EmitGatedResolve"/> read it, or
+    /// the binding past every gate, leaving the value on the stack.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// Added 2026-12-01, after review, at SJL-15.3's window 1, under the owner's answer 34. <b>The reference is the one the
+    /// name resolved to before the right-hand side ran</b> (ECMA-262 at the pinned edition, AssignmentExpression: "Let lref
+    /// be ? Evaluation of LeftHandSideExpression" before the right-hand side, then "Perform ? PutValue(lref, rval)"), so a
+    /// right-hand side that deletes the binding, or runs the declaration that makes it, does not move the write. A binding
+    /// made when it was resolved and deleted since is made again, as a declarative record's SetMutableBinding makes it ("If
+    /// envRec does not have a binding for N ... Perform ! envRec.CreateMutableBinding(N, true)"): its slot is written and its
+    /// gate set.
+    /// </para>
+    /// <para>
+    /// A write past a gate is the slot's too while the binding is still not made, for eval code that reads the name by
+    /// name (<see cref="EmitArgumentsGate"/>); once the right-hand side has made it, the slot is the binding's and is left.
+    /// </para>
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=F92F15
+    // Broiler-Falsified-If: the write goes to a binding other than the one the kept gate answers select, a binding made when resolved and deleted since is not made again, or a made binding's slot is overwritten by a write past its gate
+    // Broiler-Human:        PENDING
+    private void EmitGatedStore(SliceSourceSpan span, string name, SyntaxNode reference, int gates, System.Collections.Generic.List<int> kept)
+    {
+        if (!TryResolveGated(name, gates, out var hops, out var slot, out _, out var made) || made < 0)
+        {
+            EmitStaticStore(span, name, reference, gates);
+            return;
+        }
+
+        var live = buffer.Height;
+        var notMade = NewLabel();
+        var done = NewLabel();
+
+        EmitScoped(JsOpcode.LoadScoped, (byte)blockDepth, kept[gates]);
+        Branch(JsOpcode.JumpIfFalse, notMade);
+        Emit(JsOpcode.Duplicate);
+        EmitScoped(JsOpcode.StoreScoped, (byte)hops, slot);
+        Emit(JsOpcode.LoadTrue);
+        EmitScoped(JsOpcode.StoreScoped, (byte)hops, made);
+        Branch(JsOpcode.Jump, done);
+
+        Mark(notMade);
+        buffer.Rejoin(live);
+        EmitGatedStore(span, name, reference, gates + 1, kept);
+
+        // THE WRITE PAST THE GATE IS THE SLOT'S TOO, while the binding is still not made.
+        EmitScoped(JsOpcode.LoadScoped, (byte)hops, made);
+        Branch(JsOpcode.JumpIfTrue, done);
+        Emit(JsOpcode.Duplicate);
+        EmitScoped(JsOpcode.StoreScoped, (byte)hops, slot);
+
+        Mark(done);
+        buffer.Rejoin(live);
     }
 
     /// <summary>
@@ -430,7 +518,7 @@ public sealed partial class JsCompiler
     /// <c>with</c> around the assignment changes which branch runs rather than what the rule is —
     /// which is what that remark always wanted and did not have.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=4110AA
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=EB4DF0
     // Broiler-Human:        PENDING
     // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the gate of an `arguments` binding a block
     // function's evaluation creates is read first, and the write goes past it while it is not made; the signature read
@@ -438,7 +526,12 @@ public sealed partial class JsCompiler
     // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: searched, as EmitStaticLoad's, writes the
     // next binding past a gate not made with no second search; the signature read "EmitStaticStore(SliceSourceSpan span,
     // string name, SyntaxNode reference, int gates = 0)".)
-    private void EmitStaticStore(SliceSourceSpan span, string name, SyntaxNode reference, int gates = 0, bool searched = false)
+    // (Revised 2026-12-01, after review, at SJL-15.3's window 1, under the owner's answer 34: the searched form went to
+    // EmitGatedStore, which writes the binding the gates' answers kept before the right-hand side select, where this form
+    // read each gate again at the write; the signature read "EmitStaticStore(SliceSourceSpan span, string name, SyntaxNode
+    // reference, int gates = 0, bool searched = false)" and the gate's past "searched ? () => EmitStaticStore(span, name,
+    // reference, gates + 1, searched: true) : () => StoreNameAfterTheValue(span, name, reference, gates + 1)".)
+    private void EmitStaticStore(SliceSourceSpan span, string name, SyntaxNode reference, int gates = 0)
     {
         if (TryResolveGated(name, gates, out var hops, out var slot, out var constant, out var made))
         {
@@ -448,9 +541,7 @@ public sealed partial class JsCompiler
                     hops,
                     slot,
                     made,
-                    searched
-                        ? () => EmitStaticStore(span, name, reference, gates + 1, searched: true)
-                        : () => StoreNameAfterTheValue(span, name, reference, gates + 1),
+                    () => StoreNameAfterTheValue(span, name, reference, gates + 1),
                     pushes: 0,
                     store: true);
 
