@@ -702,3 +702,18 @@ signs nothing. Evidence: VM `docs/evidence/jseal-vm-module-gaps/README.md`.
   before signing, because that review is what a signature on this record claims.
 - **What would change this recommendation:** a direct `eval` observed resolving a name to a binding
   other than the one the caller's scope map names, which is the record's own falsifier.
+
+---
+
+*(Noted 2026-12-01, after review, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`, under the owner's answer 34;
+the record above is left as written.)* **A function's own code can now make one eval variable.** Section 13 says
+"`JsEnvironment.EvalVariables` is a prototype-less object created by the first evaluation that declares something in the
+function" and "**Two instructions more than section 5 lists**: `WithBaseObject` (`0x9A`) ... and `StoreEvalVariable`
+(`0x9B`, ...) writes the variable environment directly". Since `61e2dc4d`, a third instruction, `SetEvalVariable`
+(`0x9C`, `u8 u16`), lets the declaration of a block function named `arguments` make or set that name among a function
+record's eval variables, creating `EvalVariables` if no evaluation has: where the shared model's direct-eval candidates
+stand in an arrow's code, or in a body's beside parameter expressions, or in code nested in either, so that eval code
+finds the Annex B alias by name only once the declaration has run. The binding is made as an evaluation's `var` is made
+(deletable, retained as `IntroduceEvalVariable` retains it), and the lowering's searches find it as they find any eval
+variable. JSD-0088's cut-over section, in its additions of 2026-12-01 under the owner's answers 33 and 34, records the
+opcode, its alternatives and its comparison.

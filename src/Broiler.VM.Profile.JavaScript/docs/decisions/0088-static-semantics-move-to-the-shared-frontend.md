@@ -1310,6 +1310,125 @@ of the rule for window 1; the additions above are left as written.)*
 - **Nothing left for the owner from answers 33 and 34**: every one of the eight, and the y06 kind's z cases, answers the
   edition's answer at `61e2dc4d`.
 
+*(Added 2026-12-01, after review, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`, by the code commit `5979c08f`
+and the records commit after it, under the owner's answer 34, before the branch merges and before any run of any part of
+the rule for window 1; the additions above are left as written, and where this note corrects one it quotes it.)*
+
+- **A write's gates were read again after its right-hand side (found in review; fixed by `5979c08f`).** The addition
+  above says of `f5692f2c`: "An assignment, a compound assignment and an update resolve their reference once through the
+  gates (`EmitGatedResolve`, `EmitResolveBefore`) and then read and write the binding the same gates select without a
+  second search (`EmitStaticLoad` and `EmitStaticStore` with `searched`)". The static write read each gate again at the
+  write, after the right-hand side, and a name with no `with` object or eval variable before its binding was lowered as
+  the value and then `StoreName`, which reads the gate after the value too; so a right-hand side that deleted the made
+  binding (`delete arguments`) or ran the declaration (a suspended generator resumed) moved the write to another binding
+  than the one the reference resolved to. The edition resolves first and writes last (AssignmentExpression: "Let _lref_
+  be ? Evaluation of |LeftHandSideExpression|", then the right-hand side, then "Perform ? PutValue(_lref_, _rval_)";
+  UpdateExpression: the reference, then "? ToNumeric(? GetValue(_lhs_))", then PutValue), and a declarative record's
+  SetMutableBinding makes a binding a delete removed again (quoted above). **What `5979c08f` changes**: an assignment, a
+  compound assignment and a prefix or postfix update of a name whose search falls back to an `arguments` binding a
+  block function's evaluation creates go through `TryEmitShadowedReference` whether or not a `with` object stands
+  before the binding; `EmitGatedResolve` keeps each gate's answer as it reads it, in a temporary of the function's own
+  record (one per gate the resolution reads, as `CompileUpdate` and the optional call chain keep theirs); the new
+  `EmitGatedStore` writes the binding those answers select, a binding made when resolved having its slot written and its
+  gate set (so one deleted since is made again), and past a gate the next binding, with the slot written as well for
+  eval code only while the binding is still not made. `EmitStaticStore` loses its `searched` form. No opcode and no
+  format change; bytes change only where such a gate stands, and a function with such a write keeps one more slot per
+  gate. Six BinderChecks rows pin it (v01 to v04, f02, f04 below). **Alternatives not taken**: the answers kept on the
+  stack under the reference (a selector per gate depth, shuffled at each write; the temporaries are this lowering's
+  existing way to keep a value across a right-hand side); the right-hand side emitted once per gate state (it would
+  compile the functions inside it twice); recording v01 to v04 as not fixed for window 2 (the reviewer's fallback),
+  since the fix moves bytes only where a gate stands and met every condition.
+- **The comparison of `5979c08f`** (scratch, through the gate, one tree at a time, each a `git archive` without
+  `docs/evidence/` but its `sjl-13-001/inputs`; decides nothing). The draft (the code before the check rows and the
+  generator) built the CLI without a warning and moved v01 to v04, f01 to f04 and f06 to the edition's answer, every
+  other probe answering as at `61e2dc4d`. The commit's exact content, run before the commit: the first build without a
+  warning; the architecture tests failing on the base's 19 names alone; the generator changing no file; 756 `--checks
+  --verbose` rows passed, 3 not run on this machine and claimed by nothing, which against `61e2dc4d`'s exact-content run,
+  normalised, are the six added rows and the summary line alone; the parse corpus (562,100 keys), B4 and the census
+  identical, byte for byte, to `91b861a0`'s, so the comparison against the base is `91b861a0`'s, every line in a class
+  the rule admits; the vectors identical, line for line, to `91b861a0`'s. No probe moves away from the edition, and the
+  bytecode and native forms answer alike.
+- **The probes of the review and of the fix** (the review's v01 to v15, its expected answers written before any run in
+  its notes, `SCRATCH/sjl-rest/w1/s06/rv-code/probes/`; the fixer's f01 to f06, written the same way,
+  `SCRATCH/sjl-rest/w1/s06/fx/probes/`, `EXPECTED-f.txt` hashed and timed 2026-12-01T13:54:38Z). The `61e2dc4d` column
+  is the run of `cd581a06`, whose code is `61e2dc4d`'s; every answer is the bytecode form's, and the native form's is
+  the same. The 124 probes of the table above answer at `5979c08f` exactly as in its `61e2dc4d` column.
+
+  | Probe | The edition | Base `e2f5c3ed` | `91b861a0` | `61e2dc4d` | `5979c08f` |
+  |---|---|---|---|---|---|
+  | v01 | `number:object` | `number:number` | `number:number` | `number:number` | `number:object` |
+  | v02 | `number:object` | `number:number` | `number:number` | `number:number` | `number:object` |
+  | v03 | `number:function` | `number:number` | `object:number` | `object:number` | `number:function` |
+  | v04 | `number:function` | `number:number` | `object:number` | `object:number` | `number:function` |
+  | v05 | `5:h,h` | `5:h` | `5:h` | `5:h` | `5:h` |
+  | v06 | `5:o2,o1,o1` | `5:o2,o1` | `5:o2,o2,o1` | `5:o2,o1` | `5:o2,o1` |
+  | v07 | `5:o2,o1,o1,o1` | `5:o2,o1,o1,o2,o1` | `5:o2,o2,o1,o1,o2,o2,o1` | `5:o2,o1,o1,o2,o1` | `5:o2,o1,o1,o2,o1` |
+  | v08 | `number:object` | `number:number` | `number:object` | `number:object` | `number:object` |
+  | v09 | `number:function` | `number:number` | `object:number` | `number:function` | `number:function` |
+  | v10 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | v12 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | v13 | `object:function` | `object:object` | `object:function` | `object:function` | `object:function` |
+  | v14 | `string` | `string` | `string` | `string` | `string` |
+  | v15 | `function:number` | `number:number` | `function:object` | `function:number` | `function:number` |
+  | f01 | `string:object` | `string:string` | `string:string` | `string:string` | `string:object` |
+  | f02 | `5:number:object` | `5:number:number` | `5:number:number` | `5:number:number` | `5:number:object` |
+  | f03 | `6:number:object` | `6:number:number` | `6:number:number` | `6:number:number` | `6:number:object` |
+  | f04 | `function:number:object` | `number:number:number` | `function:number:number` | `function:number:number` | `function:number:object` |
+  | f05 | `function:number` | `number:number` | `function:number` | `function:number` | `function:number` |
+  | f06 | `string:function` | `string:string` | `object:string` | `object:string` | `string:function` |
+
+  v01: an arrow's `arguments = (delete arguments, 1)` after its block function; v02: the same inside `with ({})`; v03: a
+  write from an arrow whose right-hand side resumes the generator into its body's block function; v04: v03 inside
+  `with ({})`; v05: a control, `for (x of [5])` inside a `with` over a proxy logging `has`; v06: `for (arguments of
+  [5])` inside two proxy `with` objects around a gated arrow; v07: `arguments ||= 5` in the same shape; v08 to v15: the
+  same kinds where a direct eval makes the alias by name. f01: `arguments += (delete arguments, 1)`; f02, f03: postfix
+  and prefix `arguments++` whose `valueOf` deletes the binding; f04: an inner arrow, before its own block function,
+  writes the outer arrow's made binding and deletes it in the right-hand side; f05: a write before the declaration, a
+  control; f06: v03's shape as a compound assignment.
+- **Not fixed, found in review** (each away from the edition at the base already, so none moves away in this
+  window; `91b861a0` asked the inner object of v06 and v07 once more, and `f5692f2c` gave them back the base's
+  answers): (1) a loop head's or a declaration's write (`StoreNameAfterTheValue`,
+  `EmitStoreSearch`) writes a `with` object with `SetProperty`, so an object record's SetMutableBinding, "Let
+  _stillExists_ be ? HasProperty(_bindingObject_, _N_)", does not ask it again, and a `var` initialiser's reference is
+  resolved at the write (v05 `5:h`, edition `5:h,h`; v06 `5:o2,o1`, edition `5:o2,o1,o1`); a destructuring assignment's
+  name targets take the same path (not probed). Smallest change: `EmitStoreSearch` writes with `SetObjectBinding`, the
+  reference resolved before a `var` initialiser. (2) A logical assignment (`||=`, `&&=`, `??=`) to a name resolves it
+  twice (`CompileLogicalAssignment`: `LoadName`, then `StoreName`), where the edition resolves once (v07
+  `5:o2,o1,o1,o2,o1`, edition `5:o2,o1,o1,o1`); for a gated name it also reads the gates again after the right-hand
+  side, as the assignment did before `5979c08f`. Smallest change: a single-resolve lowering like
+  `TryEmitShadowedReference` with the write made only when the test wants it. Both change the bytes of `with` code where
+  no gate stands, which no class or row admits, so neither is made in window 1: both are recorded for SJL-15.4 (window
+  2), or for a class the owner may give. The addition's "**Nothing left for the owner from answers 33 and 34**" stands
+  for the eight and the z cases; these two kinds are outside them.
+- **Corrections of the addition above, after review** (each quoted; the text above is left as written):
+  - *Reading (f)'s alternative.* The addition says "The session's readings (e), (f) and (g) ... with their
+    alternatives", and the quoted reading (f) carries none: the session's notes record no alternative for (f). The
+    alternative the stage could have taken is to commit nothing unless both the change and the opcode met the
+    conditions, and to ask the owner again; answer 34's "Anything that still fails is committed partially (E2 at
+    least)" is why it was not.
+  - *The edition's step.* The addition says "Annex B.3.2.1's evaluation step "Perform ? _fEnv_.SetMutableBinding(_F_,
+    _fObj_, *false*)"". At `0248456c` the step reads "Perform ! _fEnv_.SetMutableBinding(_F_, _fObj_, *false*)." and
+    stands in FunctionDeclarationInstantiation itself, in its normative-optional web-compatibility step (the evaluation
+    step `step-functiondeclarationinstantiation-alt-funcdecl-eval`); the annex has no B.3.2.1. `61e2dc4d`'s commit
+    message carries the same slip and stays as written; `5979c08f` corrects `JsOpcode.SetEvalVariable`'s documentation
+    with a dated note. No expected answer rests on it.
+  - *Rows 675 and 677.* The numbers are the rows' lines in `91b861a0`'s `--checks --verbose` output; the rows are "ok
+    the baseline partition table is the predicates: ..." and "ok   every opcode is classified for the baseline
+    partition: ...". From `f5692f2c` on they are lines 689 and 691, and from `5979c08f` on lines 701 and 703, as rows
+    are added before them; their text is what reading (e) reads.
+  - *Cells cut short in the table above.* q17's, q28's and y08's cells at every commit are the early error
+    `2209:ReservedWordAsBinding` in full ("2209:ReservedWordAsBinding at 1:65: `arguments` is not a function name in
+    strict code" for q17, at 1:44 for q28, at 1:69 for y08); y09's base cell is "uncaught TypeError: 1 is not a
+    function" and z08's base cell "uncaught TypeError: object is not a function". Every other cell is the output in full.
+  - *Two decisions' alternatives.* The commits' order, `f5692f2c` alone first and then `61e2dc4d`: the alternative was
+    one commit carrying the change and the opcode together, which the brief ruled out by asking for the change first and
+    on its own. The records in a commit of their own after both code commits: the alternative was the records folded
+    into each code commit, which the brief allowed; it was not taken so that each code commit is the exact content its
+    run took.
+  - *The README's "asked once".* The README's state note of the same day says `f5692f2c` makes "a `with` object ...
+    asked once"; it is asked once by the search, and once more by the read, write or call an object record answers, as
+    the addition above says.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its

@@ -1289,3 +1289,48 @@ alternatives, and the probes.
   the one opcode `61e2dc4d` adds, both `ok`, as the owner's answer 34 allows and reading (e) reads it. Nothing else is added:
   neither commit moves an input of the parse corpus or a vector, and `f5692f2c`'s seven added `--checks` rows are outside
   part H's population, which is the rows as the base holds them.
+
+*(Noted 2026-12-01, after review, on the branch `vm-w1-2026-11-29` with the code commit `5979c08f` and the records commit
+that carries this note, before the branch merges and before any run of any part of the rule for window 1; the notes above
+are left as written, and where this note corrects one it quotes it.)* **The review of the sixth stage's commits.**
+
+- **The state.** The branch's head is this records commit, on `5979c08f`, on `cd581a06`. `5979c08f` reads the gates of an
+  `arguments` binding a block function's evaluation creates once, before a write's right-hand side, and writes the
+  binding they select, made again where the right-hand side deleted it; until then a write read them again after the
+  right-hand side (the review's probes v01 to v04). It also words the `SetEvalVariable` arm's abort as what it checks,
+  corrects the opcode's quotation of the edition, and dates three opcode-table entries. No opcode, no format change, no
+  rule file: bytes change only where such a gate stands.
+- **What the comparison showed** (scratch, through the gate, one tree at a time; decides nothing). `5979c08f`'s exact
+  content: the first build without a warning; the architecture tests failing on the base's 19 names alone; the
+  generator changing no file; 756 `--checks --verbose` rows passed, 3 not run on this machine and claimed by nothing,
+  which are `61e2dc4d`'s 750 and the six rows `5979c08f` adds; the parse corpus (562,100 keys), B4 and the census
+  identical, byte for byte, to `91b861a0`'s, so the comparison against the base is `91b861a0`'s; the vectors identical,
+  line for line, to `91b861a0`'s. Of the probes, the review's v01 to v04 and the fix's f01 to f04 and f06 move to the
+  edition's answer; none moves away from it; bytecode and native answer alike. JSD-0088's addition of the same day has
+  the table, and the two kinds the review found that stay unfixed for window 2 (a loop head's or a declaration's write
+  through a `with` object, and a logical assignment to a name, each asking the object a different number of times than
+  the edition, as at the base).
+- **The predeclared list (PR-20)**: `5979c08f`'s six added `--checks` rows, like `f5692f2c`'s seven, are outside part H's
+  population, which is the rows as the base holds them; rows 675 and 677 are, from `5979c08f` on, lines 701 and 703 of
+  the verbose output, their text unchanged since `61e2dc4d`. Nothing is added to the list.
+- **Corrections of the note above** (dated 2026-12-01, after review; the note is left as written):
+  - It says "Each commit's draft and then its exact content: the first build without a warning; the architecture tests
+    failing on the base's 19 names alone; the generator changing no file; 750 `--checks --verbose` rows passed".
+    The drafts (the code before the generator filled its fingerprints) built without a warning and gave the same parse
+    corpus, census, B4, vectors and `--checks` rows as the exact contents; their architecture tests failed on more names
+    than the base's 19 (25 at `f5692f2c`'s draft, 26 at `61e2dc4d`'s, the generator's assurance and review-record tests
+    among them) and the generator changed 5 and 16 files there, because a draft carries no generator output. The
+    architecture-test and generator results belong to each commit's exact content alone, as the code commits' own
+    messages say.
+  - It says each commit's "exact content, file for file" was run. The run trees are a `git archive` of the commit
+    without `docs/evidence/` but its `sjl-13-001/inputs/`, as every stage's runs since the first; apart from that they
+    are the commit's files, byte for byte.
+  - It says `f5692f2c` makes "a `with` object ... asked once". It is asked once by the search, and once more by the
+    read, write or call that an object record answers, as JSD-0088's addition says.
+  - *The PR-20 entry's time.* The entry says it was "written after the fifth stage's development comparison was seen
+    and before any run of any part of the rule". It was also written after the sixth stage's own development and
+    exact-content comparisons were seen: `f5692f2c`'s exact-content run took its `--checks` at 2026-12-01T12:11:51Z and
+    ended at 12:31:01Z, `61e2dc4d`'s took its `--checks` at 13:06:58Z, showing the two rows' new counts, and ended at
+    13:26:56Z, and the records commit `cd581a06` is of 13:29:09Z. The sixth stage's brief asked for no PR-20 change, so
+    the entry is that stage's own decision; the alternative not taken was to leave PR-20 as it is and let part H read
+    rows 675 and 677 under the owner's answer 34 directly. The entry widens no class.
