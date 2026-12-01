@@ -154,7 +154,7 @@ public sealed partial class JsCompiler
     /// The parameters' record when the body has a variable environment of its own - the current
     /// scope, one record inside it - or <see langword="null"/> when one record holds both.
     /// </param>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=1873DE
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=BE6EF2
     // Broiler-Human:        PENDING
     private void HoistFunction(JsModelView.HoistingScope body, Scope? parameters = null)
     {
@@ -233,6 +233,17 @@ public sealed partial class JsCompiler
         // gains nothing here, which is what makes `function f() { } { function f() { } }` ONE
         // binding that the block's declaration then updates rather than two that disagree. The
         // binder found the aliases, and finds none in strict code.
+        //
+        // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: AN `arguments` ALIAS IS NO BINDING UNTIL
+        // ITS DECLARATION IS EVALUATED. The pinned edition's FunctionDeclarationInstantiation step 32.a.i.2 creates none for
+        // `arguments`, and the declaration's evaluation sets the variable environment's binding, which a declarative record
+        // creates when it has none - an arrow's, or a body's beside parameter expressions, the records that reach here
+        // without one. So its slot has a gate beside it, false until the declaration writes the binding
+        // (EmitAnnexBAlias), and every read and write goes past the binding while the gate is false
+        // (EmitArgumentsGate), to the function's own arguments object, an enclosing one, a with object or a global, as
+        // the language resolves it. A record a direct eval may add to keeps the slot alone, as before, since an
+        // evaluation's `var arguments` writes it by name. The slot itself holds the function's arguments object until
+        // then where the name resolves to one, for eval code that reads it by name, and undefined otherwise.)
         foreach (var alias in body.AnnexBAliases)
         {
             if (scope.Has(alias))
@@ -240,9 +251,35 @@ public sealed partial class JsCompiler
                 continue;
             }
 
-            var slot = scope.Declare(alias, constant: false);
-            Emit(JsOpcode.LoadUndefined);
-            EmitScoped(JsOpcode.InitialiseScoped, 0, slot);
+            if (!string.Equals(alias, "arguments", System.StringComparison.Ordinal))
+            {
+                var slot = scope.Declare(alias, constant: false);
+                Emit(JsOpcode.LoadUndefined);
+                EmitScoped(JsOpcode.InitialiseScoped, 0, slot);
+                continue;
+            }
+
+            var held = ArgumentsObjectSlot(alias, out var heldHops);
+
+            if (held >= 0)
+            {
+                EmitScoped(JsOpcode.LoadScoped, (byte)heldHops, held);
+            }
+            else
+            {
+                Emit(JsOpcode.LoadUndefined);
+            }
+
+            var binding = scope.Declare(alias, constant: false);
+            EmitScoped(JsOpcode.InitialiseScoped, 0, binding);
+
+            if (!scope.EvalVariables)
+            {
+                var made = scope.Declare("#arguments" + scope.SlotCount, constant: false);
+                Emit(JsOpcode.LoadFalse);
+                EmitScoped(JsOpcode.InitialiseScoped, 0, made);
+                scope.ArgumentsGate = (binding, made);
+            }
         }
     }
 

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   19
-// Annotated:        19/19
+// Relevant units:   25
+// Annotated:        25/25
 // Exempt:           0
-// Human-reviewed:   0/19
+// Human-reviewed:   0/25
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         2/2
+// Criteria:         5/5
 // Resource impact:  3/10 max
-// Unverified:       19
+// Unverified:       25
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -101,7 +101,7 @@ public sealed partial class JsCompiler
 
     // ---- names ---------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=37ECCE
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=B5C177
     // Broiler-Human:        PENDING
     private void LoadName(SliceSourceSpan span, string name, SyntaxNode reference)
     {
@@ -113,16 +113,30 @@ public sealed partial class JsCompiler
             return;
         }
 
-        EmitStaticLoad(name, orUndefined: false);
+        EmitStaticLoad(name, orUndefined: false, reference);
     }
 
     /// <summary>Pushes a name the way the enclosing scopes alone would resolve it.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=7426D8
+    /// <remarks>
+    /// <b>An <c>arguments</c> binding a block function's evaluation creates is read only once it is made</b>
+    /// (<see cref="EmitArgumentsGate"/>): before that the name is read as the records past it resolve it.
+    /// <paramref name="gates"/> counts the gates the read has already passed, and <paramref name="reference"/> is the node
+    /// whose resolution the shared model answers, which says whether the records past a gate are searched.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=133CD6
     // Broiler-Human:        PENDING
-    private void EmitStaticLoad(string name, bool orUndefined)
+    // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the gate of an `arguments` binding a block
+    // function's evaluation creates is read first; the signature read "EmitStaticLoad(string name, bool orUndefined)".)
+    private void EmitStaticLoad(string name, bool orUndefined, SyntaxNode reference, int gates = 0)
     {
-        if (TryResolve(name, out var hops, out var slot, out _))
+        if (TryResolveGated(name, gates, out var hops, out var slot, out _, out var made))
         {
+            if (made >= 0)
+            {
+                EmitArgumentsGate(hops, slot, made, () => EmitLoadPastGate(name, orUndefined, reference, gates + 1), pushes: 1);
+                return;
+            }
+
             EmitScoped(JsOpcode.LoadScoped, (byte)hops, slot);
             return;
         }
@@ -182,7 +196,7 @@ public sealed partial class JsCompiler
     /// writes it as an object environment record does, which is a ReferenceError in strict code
     /// when the property is gone.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=1B5BED
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C1AFE9
     // Broiler-Human:        PENDING
     private bool TryEmitShadowedReference(SliceSourceSpan span, string name, SyntaxNode reference, bool read, System.Action produce)
     {
@@ -211,7 +225,7 @@ public sealed partial class JsCompiler
 
             Mark(staticRead);
             buffer.Rejoin(live + 1);
-            EmitStaticLoad(name, orUndefined: false);
+            EmitStaticLoad(name, orUndefined: false, reference);
 
             Mark(readDone);
             buffer.Rejoin(live + 2);
@@ -230,7 +244,7 @@ public sealed partial class JsCompiler
         Mark(staticWrite);
         buffer.Rejoin(live + 2);
         Emit(JsOpcode.Pop);
-        EmitStaticStore(span, name);
+        EmitStaticStore(span, name, reference);
 
         Mark(done);
         buffer.Rejoin(live + 1);
@@ -242,15 +256,18 @@ public sealed partial class JsCompiler
     /// For the writes that have no right-hand side to order against - a declaration's initialiser
     /// and a loop variable - where resolving at the write is resolving first.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=9EF37A
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=B84803
     // Broiler-Human:        PENDING
-    private void StoreNameAfterTheValue(SliceSourceSpan span, string name, SyntaxNode reference)
+    // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the gates already passed are counted, and
+    // the static write is the reference's; the signature read "StoreNameAfterTheValue(SliceSourceSpan span, string name,
+    // SyntaxNode reference)" and the two writes "EmitStaticStore(span, name)".)
+    private void StoreNameAfterTheValue(SliceSourceSpan span, string name, SyntaxNode reference, int gates = 0)
     {
         // A WRITE ASKS THE SAME OBJECTS A READ ASKS, AND THE TWO ANSWERS DIFFER. `with (o) { x = 1 }`
         // sets `o.x` when the object has the name and reaches the enclosing binding when it does
         // not, so the write is the read's shape with `SetProperty` where `GetProperty` was. Both
         // branches leave the assigned value on the stack, because an assignment is an expression.
-        if (Shadowable(name, reference, out var limit))
+        if (Shadowable(name, reference, gates, out var limit, out _))
         {
             // The value is already on the stack and both branches give it back, so the height at
             // the join is the height here - which the straight-line model cannot see, because the
@@ -272,13 +289,13 @@ public sealed partial class JsCompiler
 
             Mark(enclosing);
             Emit(JsOpcode.Pop);
-            EmitStaticStore(span, name);
+            EmitStaticStore(span, name, reference, gates);
             Mark(done);
             buffer.Rejoin(live);
             return;
         }
 
-        EmitStaticStore(span, name);
+        EmitStaticStore(span, name, reference, gates);
     }
 
     /// <summary>Writes a name the way the enclosing scopes alone would resolve it.</summary>
@@ -291,12 +308,23 @@ public sealed partial class JsCompiler
     /// <c>with</c> around the assignment changes which branch runs rather than what the rule is —
     /// which is what that remark always wanted and did not have.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=52AA67
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=EB4DF0
     // Broiler-Human:        PENDING
-    private void EmitStaticStore(SliceSourceSpan span, string name)
+    // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the gate of an `arguments` binding a block
+    // function's evaluation creates is read first, and the write goes past it while it is not made; the signature read
+    // "EmitStaticStore(SliceSourceSpan span, string name)".)
+    private void EmitStaticStore(SliceSourceSpan span, string name, SyntaxNode reference, int gates = 0)
     {
-        if (TryResolve(name, out var hops, out var slot, out var constant))
+        if (TryResolveGated(name, gates, out var hops, out var slot, out var constant, out var made))
         {
+            if (made >= 0)
+            {
+                EmitArgumentsGate(
+                    hops, slot, made, () => StoreNameAfterTheValue(span, name, reference, gates + 1), pushes: 0, store: true);
+
+                return;
+            }
+
             // A WRITE TO A CONSTANT COMPILES AND THROWS, and until 2026-09-05 it was refused at the
             // front end instead. The language makes it a run-time `TypeError`, which is why
             // `assert.throws(TypeError, function () { x = 1; })` is a program every engine runs -
@@ -403,7 +431,7 @@ public sealed partial class JsCompiler
     /// binding exactly as it searches a <c>with</c> object. A name the function binds is not searched
     /// there, because an evaluation never introduces one - its declaration writes the existing slot.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=F50ABA
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=AE87D4
     // Broiler-Falsified-If: the bound reaches a record at or beyond the binding this name resolves to, or a function that may hold eval variables inside the bound is not reported
     // Broiler-Human:        PENDING
     // (Revised 2026-11-30, at SJL-15.3's window 1, reading PR-23: WHETHER the name is searched for, and whether a direct
@@ -412,11 +440,26 @@ public sealed partial class JsCompiler
     // the search's bound alone, the lowering's address as (hops, slot) is, over the records the lowering keeps. The
     // method read "Shadowable(string name, out int limit, out bool evalVariables)" and decided both by the walk, a with
     // record or a function marked for eval variables before the binding making the name searchable.)
-    private bool Shadowable(string name, SyntaxNode reference, out int limit, out bool evalVariables)
+    private bool Shadowable(string name, SyntaxNode reference, out int limit, out bool evalVariables) =>
+        Shadowable(name, reference, 0, out limit, out evalVariables);
+
+    /// <summary>
+    /// <see cref="Shadowable(string, SyntaxNode, out int, out bool)"/> for the records past <paramref name="gates"/> gates of
+    /// an <c>arguments</c> binding a block function's evaluation creates, which a read reaches while that binding is not
+    /// made (<see cref="EmitArgumentsGate"/>); with none, the records before the first.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=13E2D6
+    // Broiler-Falsified-If: the bound reaches a record at or beyond the binding this name resolves to past the gates passed, or stops at a gate the read has passed
+    // Broiler-Human:        PENDING
+    // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the gates already passed are walked
+    // through, and the model is asked about the entries past them; the method read "Shadowable(string name, SyntaxNode
+    // reference, out int limit, out bool evalVariables)", asking "view.ResolvesDynamically(reference, out evalVariables)"
+    // and ending the walk at the first record that binds the name.)
+    private bool Shadowable(string name, SyntaxNode reference, int gates, out int limit, out bool evalVariables)
     {
         limit = 0;
 
-        if (!view.ResolvesDynamically(reference, out evalVariables))
+        if (!view.ResolvesDynamically(reference, gates, out evalVariables))
         {
             return false;
         }
@@ -424,6 +467,7 @@ public sealed partial class JsCompiler
         var outermost = -1;
         var hops = 0;
         var current = scope;
+        var passed = 0;
 
         while (current is not null)
         {
@@ -433,6 +477,14 @@ public sealed partial class JsCompiler
             }
             else if (current.Has(name))
             {
+                if (passed < gates && IsArgumentsGate(current, name))
+                {
+                    passed++;
+                    hops++;
+                    current = current.Parent;
+                    continue;
+                }
+
                 break;
             }
             else if (current.EvalVariables)
@@ -477,9 +529,13 @@ public sealed partial class JsCompiler
     /// language says the second read sees that. That is the price of the construct rather than a
     /// shortcoming of this lowering, and it is why nothing outside a <c>with</c> body pays any of it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=D3E64B
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=E356EE
     // Broiler-Human:        PENDING
-    private void EmitDynamicName(string name, SyntaxNode reference, int limit, bool wantsBase, bool orUndefined)
+    // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the gates already passed are counted, for
+    // the receiver's question and the static read; the signature read "EmitDynamicName(string name, SyntaxNode reference,
+    // int limit, bool wantsBase, bool orUndefined)", the question "Shadowable(name, reference, out _, out var
+    // evalVariables)" and the read "EmitStaticLoad(name, orUndefined)".)
+    private void EmitDynamicName(string name, SyntaxNode reference, int limit, bool wantsBase, bool orUndefined, int gates = 0)
     {
         var live = buffer.Height;
         var key = InternedName(name);
@@ -507,7 +563,7 @@ public sealed partial class JsCompiler
 
             // AND IT IS `undefined` WHEN A FUNCTION'S EVAL VARIABLES ANSWERED, an object no guest code
             // may hold (JSeal V15). Only a search that can pass one pays the instruction.
-            if (Shadowable(name, reference, out _, out var evalVariables) && evalVariables)
+            if (Shadowable(name, reference, gates, out _, out var evalVariables) && evalVariables)
             {
                 Emit(JsOpcode.WithBaseObject);
             }
@@ -526,7 +582,7 @@ public sealed partial class JsCompiler
         }
         else
         {
-            EmitStaticLoad(name, orUndefined);
+            EmitStaticLoad(name, orUndefined, reference, gates);
 
             if (wantsBase)
             {
@@ -616,6 +672,156 @@ public sealed partial class JsCompiler
         slot = 0;
         constant = false;
         return false;
+    }
+
+    /// <summary>
+    /// <see cref="TryResolve"/> past <paramref name="gates"/> gates of an <c>arguments</c> binding a block function's
+    /// evaluation creates, answering the binding's gate in <paramref name="made"/> where the slot found is one
+    /// (<see cref="Scope.ArgumentsGate"/>), and -1 otherwise.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=D39F82
+    // Broiler-Falsified-If: a slot past fewer or more gates than asked is answered, or a gated slot is answered without its gate
+    // Broiler-Human:        PENDING
+    private bool TryResolveGated(string name, int gates, out int hops, out int slot, out bool constant, out int made)
+    {
+        hops = 0;
+        made = -1;
+        var passed = 0;
+        var current = scope;
+
+        while (current is not null)
+        {
+            if (current.TryGet(name, out slot, out constant))
+            {
+                if (IsArgumentsGate(current, name))
+                {
+                    if (passed < gates)
+                    {
+                        passed++;
+                        hops++;
+                        current = current.Parent;
+                        continue;
+                    }
+
+                    made = current.ArgumentsGate!.Value.Made;
+                }
+
+                return true;
+            }
+
+            hops++;
+            current = current.Parent;
+        }
+
+        slot = 0;
+        constant = false;
+        return false;
+    }
+
+    /// <summary>Whether <paramref name="record"/>'s binding of <paramref name="name"/> is an <c>arguments</c> binding a block function's evaluation creates.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=0B279C
+    // Broiler-Human:        PENDING
+    private static bool IsArgumentsGate(Scope record, string name) =>
+        record.ArgumentsGate is { } gate && record.TryGet(name, out var slot, out _) && slot == gate.Binding;
+
+    /// <summary>
+    /// Emits the read or the write of an <c>arguments</c> binding that a block function's evaluation creates: the binding's
+    /// slot once its declaration has made it, and otherwise what <paramref name="past"/> emits, the name as the records past
+    /// the binding resolve it.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// <b>The binding does not exist until the declaration is evaluated</b> (ECMA-262 at the pinned edition,
+    /// FunctionDeclarationInstantiation step 32.a.i.2: no binding is created for <c>arguments</c>, and the declaration's
+    /// evaluation performs <c>fEnv.SetMutableBinding("arguments", fObj, false)</c>, which a declarative record answers by
+    /// creating a deletable binding). In an arrow, or in a body beside parameter expressions, a read before then resolves
+    /// outward, to the function's own arguments object, an enclosing function's, a <c>with</c> object's property or a
+    /// global, and a write before then writes that binding. The shared model answers such a reference
+    /// <see cref="Broiler.ECMAScript.Semantics.ResolutionKind.Dynamic"/> with an entry of reason
+    /// <c>BlockFunction</c>; the lowering stores the binding as a slot and a second slot that says whether it is made,
+    /// written by the declaration (<see cref="EmitAnnexBAlias"/>) and cleared by a <c>delete</c>.
+    /// </para>
+    /// <para>
+    /// The stack is the same on both paths: one value more for a read (<paramref name="pushes"/> 1), the written value kept
+    /// for a write, and the answer of a <c>delete</c> (<paramref name="deletes"/>), which clears the gate.
+    /// </para>
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=B9E35E
+    // Broiler-Falsified-If: the binding's slot is read or written while its declaration has not made it, or the name past it is read or written once it has
+    // Broiler-Human:        PENDING
+    private void EmitArgumentsGate(int hops, int slot, int made, System.Action past, int pushes, bool store = false, bool deletes = false)
+    {
+        var live = buffer.Height;
+        var notMade = NewLabel();
+        var done = NewLabel();
+
+        EmitScoped(JsOpcode.LoadScoped, (byte)hops, made);
+        Branch(JsOpcode.JumpIfFalse, notMade);
+
+        if (deletes)
+        {
+            Emit(JsOpcode.LoadFalse);
+            EmitScoped(JsOpcode.StoreScoped, (byte)hops, made);
+            Emit(JsOpcode.LoadTrue);
+        }
+        else if (store)
+        {
+            Emit(JsOpcode.Duplicate);
+            EmitScoped(JsOpcode.StoreScoped, (byte)hops, slot);
+        }
+        else
+        {
+            EmitScoped(JsOpcode.LoadScoped, (byte)hops, slot);
+        }
+
+        Branch(JsOpcode.Jump, done);
+
+        Mark(notMade);
+        buffer.Rejoin(live);
+        past();
+
+        Mark(done);
+        buffer.Rejoin(live + pushes);
+    }
+
+    /// <summary>A read past <paramref name="gates"/> gates: searched where the model's resolution says, else static.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=6CF9CB
+    // Broiler-Human:        PENDING
+    private void EmitLoadPastGate(string name, bool orUndefined, SyntaxNode reference, int gates)
+    {
+        if (Shadowable(name, reference, gates, out var limit, out _))
+        {
+            EmitDynamicName(name, reference, limit, wantsBase: false, orUndefined, gates);
+            return;
+        }
+
+        EmitStaticLoad(name, orUndefined, reference, gates);
+    }
+
+    /// <summary>
+    /// The slot of the function's own arguments object that <paramref name="name"/> resolves to from here, through no gate,
+    /// or -1 (with the hops in <paramref name="hops"/>): the value an <c>arguments</c> binding a block function's evaluation
+    /// creates is given before the declaration makes it, for the eval code that reads it by name (<see cref="Scope.ArgumentsObject"/>).
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=7180FC
+    // Broiler-Human:        PENDING
+    private int ArgumentsObjectSlot(string name, out int hops)
+    {
+        hops = 0;
+        var current = scope;
+
+        while (current is not null)
+        {
+            if (current.TryGet(name, out var slot, out _))
+            {
+                return current.ArgumentsGate is null && current.ArgumentsObject == slot ? slot : -1;
+            }
+
+            hops++;
+            current = current.Parent;
+        }
+
+        return -1;
     }
 
     /// <summary>

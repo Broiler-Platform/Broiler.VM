@@ -361,7 +361,7 @@ public sealed partial class JsCompiler
     /// write to whatever else answered, because a wrong write is worse than a missing one.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=84DFE0
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=49B784
     // Broiler-Falsified-If: the write lands on the block's own binding rather than the hoisting scope's
     // Broiler-Human:        PENDING
     private void EmitAnnexBAlias(string name)
@@ -377,6 +377,15 @@ public sealed partial class JsCompiler
         if (target.Kind != ScopeKind.Program && target.TryGet(name, out var alias, out _))
         {
             EmitScoped(JsOpcode.StoreScoped, (byte)Hops(target), alias);
+
+            // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the write makes an `arguments`
+            // binding the variable environment did not hold, so its gate is set; EmitArgumentsGate reads it.)
+            if (target.ArgumentsGate is { } gate && gate.Binding == alias)
+            {
+                Emit(JsOpcode.LoadTrue);
+                EmitScoped(JsOpcode.StoreScoped, (byte)Hops(target), gate.Made);
+            }
+
             return;
         }
 

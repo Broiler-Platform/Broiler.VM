@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   23
 // Annotated:        23/23
-// Exempt:           79
+// Exempt:           81
 // Human-reviewed:   0/23
 // IP risk:          Low
 // Security risk:    High
@@ -313,6 +313,21 @@ public sealed partial class JsCompiler
         // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=9784BB
         // Broiler-Human:        PENDING
         internal bool SeparateBody { get; set; }
+
+        /// <summary>
+        /// The slots of an <c>arguments</c> binding a block function's evaluation creates in this variable environment, which
+        /// binds no <c>arguments</c> of its own (an arrow's, or a body's beside parameter expressions; ECMA-262 at the pinned
+        /// edition, FunctionDeclarationInstantiation step 32.a.i.2): the binding's slot, and the slot that says whether the
+        /// declaration has made it yet. Null for every other record (SJL-15.3, window 1, the owner's answer 32).
+        /// </summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=2D5268
+        // Broiler-Human:        PENDING
+        internal (int Binding, int Made)? ArgumentsGate { get; set; }
+
+        /// <summary>The slot of the function's own arguments object, where this record binds it, or -1.</summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=C0FFE2
+        // Broiler-Human:        PENDING
+        internal int ArgumentsObject { get; set; } = -1;
 
         /// <summary>Whether the binding in <paramref name="slot"/> is a lexical declaration.</summary>
         // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=2DACF0

@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6172 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6181 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 319 |
-| Code units | 10938 |
-| Relevant | 6172 |
-| Exempt | 4766 |
-| Assessed | 6172 of 6172 (100%) |
-| Human reviewed | 0 of 6172 (0%) |
-| Unverified | 6172 |
+| Code units | 10949 |
+| Relevant | 6181 |
+| Exempt | 4768 |
+| Assessed | 6181 of 6181 (100%) |
+| Human reviewed | 0 of 6181 (0%) |
+| Unverified | 6181 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6172 |
+| HUMAN_PENDING | 6181 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 4766 |
+| EXEMPT | 4768 |
 
 ## 5. Aliases In The Tree
 
@@ -161,12 +161,12 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Hoisting.cs` | 12 | 10 | 2 | 10 | None | Medium | 1/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Literals.cs` | 15 | 15 | 0 | 15 | Low | High | 3/3 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Modules.cs` | 15 | 15 | 0 | 15 | Low | High | 1/1 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs` | 19 | 19 | 0 | 19 | Low | High | 2/2 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Operators.cs` | 14 | 14 | 0 | 14 | None | Medium | 0/0 |
+| `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs` | 25 | 25 | 0 | 25 | Low | High | 5/5 |
+| `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Operators.cs` | 17 | 17 | 0 | 17 | None | High | 1/1 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Patterns.cs` | 16 | 13 | 3 | 13 | None | Medium | 1/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.ResourceScopes.cs` | 7 | 7 | 0 | 7 | Low | High | 3/3 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Statements.cs` | 9 | 9 | 0 | 9 | None | High | 1/1 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.SupportingTypes.cs` | 102 | 23 | 79 | 23 | Low | High | 1/1 |
+| `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.SupportingTypes.cs` | 104 | 23 | 81 | 23 | Low | High | 1/1 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.cs` | 77 | 27 | 50 | 27 | Low | High | 2/1 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompilerUnicode.cs` | 8 | 7 | 1 | 7 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs` | 12 | 6 | 6 | 6 | Low | High | 5/5 |
@@ -667,8 +667,8 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a region is emitted whose start offset equals its end offset
 - `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.UnwindAbove(int, Exit?)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Exceptions.cs` - Security=High, Spec=none cited, `8C6605`, PENDING
   - Falsified if: an exit that owns regions is unwound without its start being answered, or a region open at the jump is left with no instruction outside the answered starts
-- `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.CompileFunction(SyntaxNode, SliceSourceSpan, string, System.Collections.Generic.IReadOnlyList<Pattern>, System.Collections.Generic.IReadOnlyList<Statement>, Expression?, bool, bool, bool, int, int, JsFormat.FunctionFlags, bool, bool, bool, bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Functions.cs` - Security=High, Spec=none cited, `F97B02`, PENDING
-  - Falsified if: a function's unit differs in any byte, position or source span from the one the lowering made of the wide parser's tree for it, other than where its arguments object, its body's own variable environment or its direct-eval marks follow the shared model's facts (rows FF3, FF4, FF5) where the binder's differed
+- `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.CompileFunction(SyntaxNode, SliceSourceSpan, string, System.Collections.Generic.IReadOnlyList<Pattern>, System.Collections.Generic.IReadOnlyList<Statement>, Expression?, bool, bool, bool, int, int, JsFormat.FunctionFlags, bool, bool, bool, bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Functions.cs` - Security=High, Spec=none cited, `C65140`, PENDING
+  - Falsified if: a function's unit differs in any byte, position or source span from the one the lowering made of the wide parser's tree for it, other than where its arguments object, its body's own variable environment or its direct-eval marks follow the shared model's facts (rows FF3, FF4, FF5) where the binder's differed, or where an arguments binding a block function's evaluation creates is read and written through its gate
 - `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.CompileTemplate(TemplateLiteral)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Literals.cs` - Security=High, Spec=none cited, `C9AE08`, PENDING
   - Falsified if: a substitution coerces through `valueOf` before `toString`, or a Symbol substitution does not throw
 - `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.EmitToString(Expression)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Literals.cs` - Security=High, Spec=none cited, `A371A7`, PENDING
@@ -679,15 +679,23 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an export with a non-empty specifier is not a re-export, one written from the empty string or with no specifier is, or its attributes differ from the wide parser's
 - `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.Shadowable(string, SyntaxNode, out int)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs` - Security=High, Spec=none cited, `21154A`, PENDING
   - Falsified if: the bound reaches a record at or beyond the binding this name resolves to
-- `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.Shadowable(string, SyntaxNode, out int, out bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs` - Security=High, Spec=none cited, `F50ABA`, PENDING
+- `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.Shadowable(string, SyntaxNode, out int, out bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs` - Security=High, Spec=none cited, `AE87D4`, PENDING
   - Falsified if: the bound reaches a record at or beyond the binding this name resolves to, or a function that may hold eval variables inside the bound is not reported
+- `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.Shadowable(string, SyntaxNode, int, out int, out bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs` - Security=High, Spec=none cited, `13E2D6`, PENDING
+  - Falsified if: the bound reaches a record at or beyond the binding this name resolves to past the gates passed, or stops at a gate the read has passed
+- `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.TryResolveGated(string, int, out int, out int, out bool, out int)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs` - Security=High, Spec=none cited, `D39F82`, PENDING
+  - Falsified if: a slot past fewer or more gates than asked is answered, or a gated slot is answered without its gate
+- `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.EmitArgumentsGate(int, int, int, System.Action, int, bool, bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs` - Security=High, Spec=none cited, `B9E35E`, PENDING
+  - Falsified if: the binding's slot is read or written while its declaration has not made it, or the name past it is read or written once it has
+- `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.EmitStaticDelete(Identifier, int)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Operators.cs` - Security=High, Spec=none cited, `D38CFB`, PENDING
+  - Falsified if: a slot binding other than a made arguments binding a block function's evaluation creates is answered deletable, or that binding is answered not deletable or survives the deletion
 - `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.BeginDisposal(SliceSourceSpan, bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.ResourceScopes.cs` - Security=High, Spec=none cited, `83FAFA`, PENDING
   - Falsified if: a resource registered in the list can be left without its scope being disposed, by falling off the end, a jump, a return, a throw or a forced return
 - `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.EndDisposal(Exit)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.ResourceScopes.cs` - Security=High, Spec=none cited, `FDF86E`, PENDING
   - Falsified if: the handler of a resource scope runs a disposer the normal path already ran, or re-raises anything other than the folded completion or the forced return it was entered with
 - `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.EmitDisposal(Exit, bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.ResourceScopes.cs` - Security=High, Spec=none cited, `5B2B12`, PENDING
   - Falsified if: an asynchronous disposal is emitted into a unit that may not await, or a rejected disposer's reason escapes without being folded into the completion
-- `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.EmitAnnexBAlias(string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Statements.cs` - Security=High, Spec=none cited, `84DFE0`, PENDING
+- `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.EmitAnnexBAlias(string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Statements.cs` - Security=High, Spec=none cited, `49B784`, PENDING
   - Falsified if: the write lands on the block's own binding rather than the hoisting scope's
 - `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.UnitBuffer.Leave(int, int)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.SupportingTypes.cs` - Security=High, Spec=none cited, `9DE8CE`, PENDING
   - Falsified if: a region of the statement at the given level, or of one nested in it, is closed with a row covering an instruction between start and the cursor at the call
@@ -717,8 +725,8 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a value is answered a name other than the model's NamedEvaluationName of its definition, or a name where the model gives none
 - `Broiler.VM.Profile.JavaScript.Compiler.JsModelView.NamedByKey(Expression)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` - Security=High, Spec=none cited, `4BE75D`, PENDING
   - Falsified if: a value is answered named by its key where the model's NamedEvaluationKey gives no key, or not where it gives one
-- `Broiler.VM.Profile.JavaScript.Compiler.JsModelView.ResolvesDynamically(SyntaxNode, out bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` - Security=High, Spec=none cited, `129834`, PENDING
-  - Falsified if: a name the model resolves dynamically through a with scope or a sloppy direct eval's variables before the lowering's Annex B alias of arguments is answered static, one it resolves otherwise is answered dynamic, or a search that passes a direct eval's variables is answered as passing none
+- `Broiler.VM.Profile.JavaScript.Compiler.JsModelView.ResolvesDynamically(SyntaxNode, int, out bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` - Security=High, Spec=none cited, `B49EFD`, PENDING
+  - Falsified if: a name the model resolves dynamically through a with scope or a sloppy direct eval's variables before the lowering's Annex B alias of arguments, or past the gates asked about, is answered static, one it resolves otherwise is answered dynamic, or a search that passes a direct eval's variables is answered as passing none
 - `Broiler.VM.Profile.JavaScript.Compiler.JsModelView.GainsByEval(Scope)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` - Security=High, Spec=none cited, `858675`, PENDING
   - Falsified if: an entry the model adds for a sloppy direct eval is answered false, or one it adds for a block function's arguments alone is answered true
 - `Broiler.VM.Profile.JavaScript.Compiler.JsModelView.Hoisted(SyntaxNode, bool)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` - Security=High, Spec=none cited, `89B58E`, PENDING
@@ -4321,7 +4329,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6033 of the 6172 assessed units declare
+That is not a figure of speech. 6042 of the 6181 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

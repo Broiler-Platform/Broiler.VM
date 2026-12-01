@@ -293,8 +293,8 @@ internal sealed class JsModelView
     /// contract tells the two apart (<c>EnvironmentOf(entry.Node)</c>'s <c>DirectEvalInParameters</c> and
     /// <c>DirectEvalInBody</c>); an answer with no searched entry is lowered statically.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=129834
-    // Broiler-Falsified-If: a name the model resolves dynamically through a with scope or a sloppy direct eval's variables before the lowering's Annex B alias of arguments is answered static, one it resolves otherwise is answered dynamic, or a search that passes a direct eval's variables is answered as passing none
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=B49EFD
+    // Broiler-Falsified-If: a name the model resolves dynamically through a with scope or a sloppy direct eval's variables before the lowering's Annex B alias of arguments, or past the gates asked about, is answered static, one it resolves otherwise is answered dynamic, or a search that passes a direct eval's variables is answered as passing none
     // Broiler-Human:        PENDING
     // (Revised 2026-11-30, after review, at SJL-15.3's window 1: every Dynamic answer was answered searched, and every
     // entry that is not a with scope as a direct eval's variables, so an `arguments` the model answers dynamic through a
@@ -302,7 +302,12 @@ internal sealed class JsModelView
     // defect, which its parent compiled. The Falsified-If read "a name the model resolves dynamically is answered static,
     // one it resolves otherwise is answered dynamic, or a search that passes a direct eval's variables is answered as
     // passing none".)
-    internal bool ResolvesDynamically(SyntaxNode reference, out bool throughEval)
+    // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the lowering's alias of `arguments` in an
+    // arrow, or in a body beside parameter expressions, is a binding the block function's evaluation makes, read through a
+    // gate (JsCompiler.EmitArgumentsGate); a read that finds it not made asks again with the gates it has passed, and is
+    // answered from the entries past them. The signature read "ResolvesDynamically(SyntaxNode reference, out bool
+    // throughEval)", which is gates 0, and the criterion lacked ", or past the gates asked about".)
+    internal bool ResolvesDynamically(SyntaxNode reference, int gates, out bool throughEval)
     {
         var (resolution, name) = reference switch
         {
@@ -324,9 +329,23 @@ internal sealed class JsModelView
         }
 
         var searched = false;
+        var passed = 0;
 
         foreach (var dynamic in resolution.DynamicScopes)
         {
+            var owns = name == "arguments" && aliases.TryGetValue(dynamic.Node, out var owned) && owned.Contains(name);
+
+            // THE GATES A READ HAS PASSED, AND THE ENTRIES BEFORE THEM, WERE ANSWERED BY THE ASKS BEFORE THIS ONE.
+            if (passed < gates)
+            {
+                if (owns)
+                {
+                    passed++;
+                }
+
+                continue;
+            }
+
             if (dynamic.Kind == ScopeKind.With)
             {
                 searched = true;
@@ -335,7 +354,7 @@ internal sealed class JsModelView
 
             // THE LOWERING'S ALIAS OF `arguments` IS WHERE ITS SEARCH STOPS: the record of the function this entry
             // stands for holds the binding, and the entries past it are past the binding.
-            if (name == "arguments" && aliases.TryGetValue(dynamic.Node, out var owned) && owned.Contains(name))
+            if (owns)
             {
                 break;
             }

@@ -135,8 +135,12 @@ public sealed partial class JsCompiler
     // arguments object, body environment or eval marks follow the model where the binder's approximation differed is
     // part B's class P of bundle sjl-15-001, not a defect. The criterion read "a function's unit differs in any byte,
     // position or source span from the one the lowering made of the wide parser's tree for it".)
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=F97B02
-    // Broiler-Falsified-If: a function's unit differs in any byte, position or source span from the one the lowering made of the wide parser's tree for it, other than where its arguments object, its body's own variable environment or its direct-eval marks follow the shared model's facts (rows FF3, FF4, FF5) where the binder's differed
+    // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: an `arguments` binding a block function's
+    // evaluation creates, in an arrow or a body beside parameter expressions, is made when the declaration is evaluated
+    // and read and written through its gate before then, which the pinned edition asks and the parent of this revision
+    // did not do. The criterion read "... the shared model's facts (rows FF3, FF4, FF5) where the binder's differed".)
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=C65140
+    // Broiler-Falsified-If: a function's unit differs in any byte, position or source span from the one the lowering made of the wide parser's tree for it, other than where its arguments object, its body's own variable environment or its direct-eval marks follow the shared model's facts (rows FF3, FF4, FF5) where the binder's differed, or where an arguments binding a block function's evaluation creates is read and written through its gate
     // Broiler-Human:        PENDING
     private int CompileFunction(
         SyntaxNode function,
@@ -333,6 +337,7 @@ public sealed partial class JsCompiler
         {
             buffer.Flags |= JsFormat.FunctionFlags.UsesArguments;
             var slot = scope.Declare("arguments", constant: false);
+            scope.ArgumentsObject = slot;
             Emit(JsOpcode.NewArguments);
             EmitScoped(JsOpcode.InitialiseScoped, 0, slot);
         }

@@ -127,6 +127,63 @@ internal static class BinderChecks
             " g();",
             "function");
 
+        // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: an `arguments` binding a block function's
+        // evaluation creates, in an arrow or a function with parameter expressions, does not exist before the declaration
+        // is evaluated (FunctionDeclarationInstantiation step 32.a.i.2; a declarative record's SetMutableBinding creates
+        // it, deletable), so a read or a write before reaches what the name resolved to past it, and a delete after
+        // removes it. The rows above pin the reads after; the parent of this revision answered `undefined` before.)
+        yield return Language(
+            "annex b: arguments before an arrow's block function named arguments is the enclosing function's object",
+            "var r = (function () { return (() => { var b = typeof arguments; { function arguments() {} } return b " +
+            "+ ':' + typeof arguments; })(1); })(); r;",
+            "object:function");
+
+        yield return Language(
+            "annex b: arguments before the block function named arguments of a function with parameter expressions is its object",
+            "function f(a = 1) { var b = typeof arguments; { function arguments() {} } return b + ':' + typeof " +
+            "arguments; } f();",
+            "object:function");
+
+        yield return Language(
+            "annex b: arguments before an async arrow's block function named arguments is the enclosing function's object",
+            "var out; (function () { (async () => { var b = typeof arguments; { function arguments() {} } out = b + " +
+            "':' + typeof arguments; })(); })(); out;",
+            "object:function");
+
+        yield return Language(
+            "annex b: an arrow's arguments before its block function reaches a with object around it",
+            "var o = { arguments: 7 }; var r; with (o) { r = (() => { var b = typeof arguments; { function " +
+            "arguments() {} } return b + ':' + typeof arguments; })(); } r;",
+            "number:function");
+
+        yield return Language(
+            "annex b: an arguments binding a block function's evaluation made stays made in a loop",
+            "function f(a = 0) { var out = []; for (var i = 0; i < 2; i++) { out.push(typeof arguments); { " +
+            "function arguments() {} } out.push(typeof arguments); } return out.join(','); } f();",
+            "object,function,function,function");
+
+        yield return Language(
+            "annex b: a write to arguments before an arrow's block function writes the enclosing function's",
+            "function f() { (() => { arguments = 5; { function arguments() {} } })(); return typeof arguments; } f();",
+            "number");
+
+        yield return Language(
+            "annex b: an arguments binding a block function's evaluation made is deletable",
+            "function f(a = 1) { { function arguments() {} } var d = delete arguments; return d + ':' + typeof " +
+            "arguments; } f();",
+            "true:object");
+
+        yield return Language(
+            "annex b: an arrow's arguments read before its block function, at the top level, is a free name",
+            "(() => { var b = typeof arguments; { function arguments() {} } return b + ':' + typeof arguments; })();",
+            "undefined:function");
+
+        yield return Language(
+            "annex b: an arrow's arguments before its block function reaches a let binding around it",
+            "function f() { { let arguments = 5; return (() => { var b = typeof arguments; { function arguments() {} " +
+            "} return b + ':' + typeof arguments; })(); } } f();",
+            "number:function");
+
         foreach (var row in EarlyErrors())
         {
             yield return row;

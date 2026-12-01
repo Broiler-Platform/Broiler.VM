@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   14
-// Annotated:        14/14
+// Relevant units:   17
+// Annotated:        17/17
 // Exempt:           0
-// Human-reviewed:   0/14
+// Human-reviewed:   0/17
 // IP risk:          None
-// Security risk:    Medium
-// Criteria:         0/0
+// Security risk:    High
+// Criteria:         1/1
 // Resource impact:  3/10 max
-// Unverified:       14
+// Unverified:       17
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -24,8 +24,83 @@ namespace Broiler.VM.Profile.JavaScript.Compiler;
 // Broiler-Human:        PENDING
 public sealed partial class JsCompiler
 {
+    /// <summary>
+    /// <c>delete</c> of a name no <c>with</c> object or eval variable answered: <c>false</c> for a slot binding, the
+    /// caller's deletion for eval code's free name, the global's otherwise; for an <c>arguments</c> binding a block
+    /// function's evaluation creates, <c>true</c> and the binding gone once it is made, and the deletion past it before.
+    /// </summary>
+    /// <remarks>
+    /// <b>`delete x` FOR A BARE NAME NEVER EVALUATES `x`.</b> The operator takes a reference and asks whether it can be
+    /// removed, so a lowering that read the name and threw the value away answered `true` for a `var` the language says is
+    /// not deletable and threw a `ReferenceError` for a name nobody declared - where the language answers `true`. A name
+    /// this unit resolves to a SLOT is answered here, because a slot binding is never deletable and the compiler already
+    /// knows which names those are. <b>A NAME EVAL CODE DOES NOT BIND IS DELETED WHERE THE CALLER'S SCOPE BINDS IT</b>,
+    /// which is `false` for a declarative binding and a deletion for a `with` object's property. <b>The one deletable slot
+    /// binding</b> is an `arguments` binding a block function's evaluation created: the declarative record's
+    /// SetMutableBinding creates it with CreateMutableBinding(N, true), and DeleteBinding removes it and answers `true`
+    /// (added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32), which clears its gate.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=D38CFB
+    // Broiler-Falsified-If: a slot binding other than a made arguments binding a block function's evaluation creates is answered deletable, or that binding is answered not deletable or survives the deletion
+    // Broiler-Human:        PENDING
+    private void EmitStaticDelete(Identifier name, int gates)
+    {
+        if (TryResolveGated(name.Name, gates, out var hops, out _, out _, out var made))
+        {
+            if (made < 0)
+            {
+                Emit(JsOpcode.LoadFalse);
+                return;
+            }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=2181D1
+            EmitArgumentsGate(hops, -1, made, () => EmitDeletePastGate(name, gates + 1), pushes: 1, deletes: true);
+            return;
+        }
+
+        if (TryEvalHops(out var deleteHops))
+        {
+            EmitEvalName(JsOpcode.DeleteEvalName, deleteHops, name.Name);
+            return;
+        }
+
+        Emit(JsOpcode.DeleteGlobalBinding, InternedName(name.Name));
+    }
+
+    /// <summary>A deletion past <paramref name="gates"/> gates: through the records the model's resolution searches, else static.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=9FA1B9
+    // Broiler-Human:        PENDING
+    private void EmitDeletePastGate(Identifier name, int gates)
+    {
+        if (!Shadowable(name.Name, name, gates, out var reachable, out _))
+        {
+            EmitStaticDelete(name, gates);
+            return;
+        }
+
+        var live = buffer.Height;
+        var key = InternedName(name.Name);
+        var enclosing = NewLabel();
+        var settled = NewLabel();
+
+        EmitResolve(reachable, key);
+        Emit(JsOpcode.Duplicate);
+        Branch(JsOpcode.JumpIfFalse, enclosing);
+        Emit(JsOpcode.DeleteProperty, key);
+        Branch(JsOpcode.Jump, settled);
+
+        Mark(enclosing);
+        Emit(JsOpcode.Pop);
+        EmitStaticDelete(name, gates);
+        Mark(settled);
+        buffer.Rejoin(live + 1);
+    }
+
+    /// <summary>Whether a name read here reaches an <c>arguments</c> binding a block function's evaluation creates.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=4ABD90
+    // Broiler-Human:        PENDING
+    private bool GatedHere(string name) => TryResolveGated(name, 0, out _, out _, out _, out var made) && made >= 0;
+
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=41D42B
     // Broiler-Human:        PENDING
     private void CompileUnary(UnaryExpression unary)
     {
@@ -39,6 +114,21 @@ public sealed partial class JsCompiler
             // an imported binding IS declared, so a read of one before its module initialised it is
             // the dead-zone `ReferenceError` the language gives - and answering `"undefined"` here
             // would have hidden exactly the case a cyclic import produces.
+            // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: `typeof` OF AN `arguments` BINDING A
+            // BLOCK FUNCTION'S EVALUATION CREATES reads past it, while it is not made, as `typeof` reads an absent name.)
+            case SliceTokenKind.Typeof when operand is Identifier gated && GatedHere(gated.Name):
+                if (Shadowable(gated.Name, gated, out var searched))
+                {
+                    EmitDynamicName(gated.Name, gated, searched, wantsBase: false, orUndefined: true);
+                }
+                else
+                {
+                    EmitStaticLoad(gated.Name, orUndefined: true, gated);
+                }
+
+                Emit(JsOpcode.TypeOf);
+                return;
+
             case SliceTokenKind.Typeof when operand is Identifier name &&
                 !Resolvable(name.Name) &&
                 (module is null || !module.Imports.ContainsKey(name.Name)):
@@ -83,18 +173,10 @@ public sealed partial class JsCompiler
 
                 Mark(enclosing);
                 Emit(JsOpcode.Pop);
-                if (Resolvable(bare.Name))
-                {
-                    Emit(JsOpcode.LoadFalse);
-                }
-                else if (TryEvalHops(out var evalHops))
-                {
-                    EmitEvalName(JsOpcode.DeleteEvalName, evalHops, bare.Name);
-                }
-                else
-                {
-                    Emit(JsOpcode.DeleteGlobalBinding, InternedName(bare.Name));
-                }
+                // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the static half is
+                // EmitStaticDelete, which reads an `arguments` binding's gate; it read "if (Resolvable(bare.Name)) {
+                // LoadFalse } else if (TryEvalHops(out var evalHops)) { DeleteEvalName } else { DeleteGlobalBinding }".)
+                EmitStaticDelete(bare, 0);
                 Mark(settled);
                 buffer.Rejoin(live + 1);
                 return;
@@ -159,22 +241,10 @@ public sealed partial class JsCompiler
             // `ReferenceError` for a name nobody declared - where the language answers `true`. A
             // name this unit resolves to a SLOT is answered here, because a slot binding is never
             // deletable and the compiler already knows which names those are.
+            // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the arm is EmitStaticDelete, whose
+            // body is the arm as it stood with an `arguments` binding's gate read first; the comments below moved there.)
             case SliceTokenKind.Delete when operand is Identifier plain:
-                if (Resolvable(plain.Name))
-                {
-                    Emit(JsOpcode.LoadFalse);
-                    return;
-                }
-
-                // A NAME EVAL CODE DOES NOT BIND IS DELETED WHERE THE CALLER'S SCOPE BINDS IT, which
-                // is `false` for a declarative binding and a deletion for a `with` object's property.
-                if (TryEvalHops(out var deleteHops))
-                {
-                    EmitEvalName(JsOpcode.DeleteEvalName, deleteHops, plain.Name);
-                    return;
-                }
-
-                Emit(JsOpcode.DeleteGlobalBinding, InternedName(plain.Name));
+                EmitStaticDelete(plain, 0);
                 return;
 
             // `delete super.x` AND `delete super[k]` ARE A ReferenceError, after the this binding
