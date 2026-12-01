@@ -184,6 +184,54 @@ internal static class BinderChecks
             "} return b + ':' + typeof arguments; })(); } } f();",
             "number:function");
 
+        // (Added 2026-12-01, after review, at SJL-15.3's window 1: the probe cases of the owner's answer 32 that the rows
+        // above left unpinned and that need no direct eval, which this runtime does not serve - a plain read and a call, a
+        // generator with parameter expressions, nested arrows, an inner arrow reading the binding before and after, a
+        // top-level arrow's plain read, and a call before the declaration that a with object's method answers, called
+        // against that object (EvaluateCall: the reference's base is the object record, whose WithBaseObject is the
+        // object). The eval cases are pinned by the scratch probes alone, as JSD-0088's note of the same day says.)
+        yield return Language(
+            "annex b: an arrow's arguments read and its length before its block function, and the function called after",
+            "var r = (function () { return (() => { var a = typeof arguments; var n = arguments.length; { function " +
+            "arguments() { return 'called'; } } return a + ':' + n + ':' + arguments(); })(); })(7, 8); r;",
+            "object:2:called");
+
+        yield return Language(
+            "annex b: arguments before the block function named arguments of a generator with parameter expressions",
+            "function* g(a = 1) { var b = typeof arguments; { function arguments() {} } yield b + ':' + typeof " +
+            "arguments; } g().next().value;",
+            "object:function");
+
+        yield return Language(
+            "annex b: arguments before the block function of an arrow in an arrow is the enclosing function's object",
+            "var r = (function () { return (() => (() => { var b = typeof arguments; { function arguments() {} } " +
+            "return b + ':' + typeof arguments; })())(); })(); r;",
+            "object:function");
+
+        yield return Language(
+            "annex b: an inner arrow reads an arrow's arguments binding through its gate, before and after",
+            "var r = (function () { return (() => { var g = () => typeof arguments; var b = g(); { function " +
+            "arguments() {} } return b + ':' + g(); })(); })(); r;",
+            "object:function");
+
+        yield return Language(
+            "annex b: a plain read before the block function named arguments with parameter expressions, a call after",
+            "function f(a = 1) { var n = arguments.length; { function arguments() { return 'called'; } } return n + " +
+            "':' + arguments(); } f(5, 6);",
+            "2:called");
+
+        yield return Language(
+            "annex b: a top-level arrow's plain read of arguments before its block function is a ReferenceError",
+            "var r; try { r = (() => { var b = arguments; { function arguments() {} } return 'read'; })(); } catch " +
+            "(e) { r = e.constructor.name; } r;",
+            "ReferenceError");
+
+        yield return Language(
+            "annex b: a call of arguments before an arrow's block function is the with object's method, called on it",
+            "var o = { arguments: function () { return this === o; } }; var r; with (o) { r = (() => { var b = " +
+            "arguments(); { function arguments() {} } return b; })(); } r;",
+            "true");
+
         foreach (var row in EarlyErrors())
         {
             yield return row;

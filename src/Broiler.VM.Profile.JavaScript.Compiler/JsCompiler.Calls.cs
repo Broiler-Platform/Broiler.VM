@@ -75,7 +75,7 @@ public sealed partial class JsCompiler
     /// it. This is the one place that decision is made, so an ordinary call and a tagged template
     /// cannot drift apart on it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=F17580
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=858E91
     // Broiler-Human:        PENDING
     private void EmitCallee(Expression written)
     {
@@ -123,6 +123,15 @@ public sealed partial class JsCompiler
         if (callee is Identifier bare && Shadowable(bare.Name, bare, out var limit))
         {
             EmitDynamicName(bare.Name, bare, limit, wantsBase: true, orUndefined: false);
+            return;
+        }
+
+        // A CALLEE THAT REACHES AN `arguments` BINDING A BLOCK FUNCTION'S EVALUATION CREATES is the binding once it is made,
+        // called against `undefined`, and the reference past it before then, with that reference's receiver: a `with`
+        // object around the arrow is `this` for its own method (added 2026-12-01, after review, at SJL-15.3's window 1).
+        if (callee is Identifier gated && GatedHere(gated.Name))
+        {
+            EmitStaticCallee(gated.Name, gated, 0);
             return;
         }
 

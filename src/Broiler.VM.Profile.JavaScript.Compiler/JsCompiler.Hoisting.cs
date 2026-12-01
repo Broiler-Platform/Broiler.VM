@@ -154,7 +154,7 @@ public sealed partial class JsCompiler
     /// The parameters' record when the body has a variable environment of its own - the current
     /// scope, one record inside it - or <see langword="null"/> when one record holds both.
     /// </param>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=BE6EF2
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=EF984D
     // Broiler-Human:        PENDING
     private void HoistFunction(JsModelView.HoistingScope body, Scope? parameters = null)
     {
@@ -244,6 +244,13 @@ public sealed partial class JsCompiler
         // the language resolves it. A record a direct eval may add to keeps the slot alone, as before, since an
         // evaluation's `var arguments` writes it by name. The slot itself holds the function's arguments object until
         // then where the name resolves to one, for eval code that reads it by name, and undefined otherwise.)
+        //
+        // (Added 2026-12-01, after review, at SJL-15.3's window 1: EVAL CODE READS AND WRITES THE SLOT, NOT THE GATE. The
+        // eval scope map names the slot and no gate, so the slot is kept in step with what direct code reaches past the
+        // gate where the lowering can: a write past the gate is written to the slot as well, and a delete of the made
+        // binding gives the slot its seed back (EmitArgumentsGate). Eval code's own write before the declaration, and its
+        // read where the name past the gate is a with object's property, an enclosing lexical binding, another gated
+        // binding or a global, still reach the slot: the residual cases JSD-0088's note of the same day lists.)
         foreach (var alias in body.AnnexBAliases)
         {
             if (scope.Has(alias))
@@ -278,7 +285,7 @@ public sealed partial class JsCompiler
                 var made = scope.Declare("#arguments" + scope.SlotCount, constant: false);
                 Emit(JsOpcode.LoadFalse);
                 EmitScoped(JsOpcode.InitialiseScoped, 0, made);
-                scope.ArgumentsGate = (binding, made);
+                scope.ArgumentsGate = (binding, made, heldHops, held);
             }
         }
     }

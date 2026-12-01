@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   25
-// Annotated:        25/25
+// Relevant units:   27
+// Annotated:        27/27
 // Exempt:           0
-// Human-reviewed:   0/25
+// Human-reviewed:   0/27
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         5/5
+// Criteria:         6/6
 // Resource impact:  3/10 max
-// Unverified:       25
+// Unverified:       27
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -529,7 +529,7 @@ public sealed partial class JsCompiler
     /// language says the second read sees that. That is the price of the construct rather than a
     /// shortcoming of this lowering, and it is why nothing outside a <c>with</c> body pays any of it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=E356EE
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C1FCB5
     // Broiler-Human:        PENDING
     // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the gates already passed are counted, for
     // the receiver's question and the static read; the signature read "EmitDynamicName(string name, SyntaxNode reference,
@@ -575,19 +575,19 @@ public sealed partial class JsCompiler
         Emit(JsOpcode.Pop);
 
         // A CALLEE EVAL CODE DOES NOT BIND IS RESOLVED WITH ITS BASE, because the caller's own `with`
-        // records lie past the boundary and the receiver is whichever of them answered.
-        if (wantsBase && !Resolvable(name) && TryEvalHops(out var evalHops))
+        // records lie past the boundary and the receiver is whichever of them answered; and a callee that reaches an
+        // `arguments` binding a block function's evaluation has not made keeps the receiver of the reference past it
+        // (EmitStaticCallee, revised 2026-12-01, after review, at SJL-15.3's window 1: this branch read "if (wantsBase &&
+        // !Resolvable(name) && TryEvalHops(out var evalHops)) { EmitEvalName(JsOpcode.LoadEvalNameWithBase, evalHops,
+        // name); } else { EmitStaticLoad(name, orUndefined, reference, gates); if (wantsBase) { Emit(JsOpcode.LoadUndefined);
+        // } }").
+        if (wantsBase)
         {
-            EmitEvalName(JsOpcode.LoadEvalNameWithBase, evalHops, name);
+            EmitStaticCallee(name, reference, gates);
         }
         else
         {
             EmitStaticLoad(name, orUndefined, reference, gates);
-
-            if (wantsBase)
-            {
-                Emit(JsOpcode.LoadUndefined);
-            }
         }
 
         Mark(done);
@@ -742,14 +742,36 @@ public sealed partial class JsCompiler
     /// written by the declaration (<see cref="EmitAnnexBAlias"/>) and cleared by a <c>delete</c>.
     /// </para>
     /// <para>
-    /// The stack is the same on both paths: one value more for a read (<paramref name="pushes"/> 1), the written value kept
-    /// for a write, and the answer of a <c>delete</c> (<paramref name="deletes"/>), which clears the gate.
+    /// The stack is the same on both paths: one value more for a read (<paramref name="pushes"/> 1), two for a callee and
+    /// its receiver (<paramref name="receiver"/>, <c>undefined</c> for the made binding, a declarative record's
+    /// WithBaseObject), the written value kept for a write, and the answer of a <c>delete</c> (<paramref name="deletes"/>),
+    /// which clears the gate.
+    /// </para>
+    /// <para>
+    /// <b>Eval code reads and writes the slot, by name, and never the gate</b>: the eval scope map has no row for a gate.
+    /// So while the binding is not made the slot is kept holding what eval code should read where the lowering knows it:
+    /// a write past the gate is written to the slot too, and a delete of the made binding gives the slot back its seed
+    /// (<paramref name="seed"/>, the slot of the arguments object it held at entry, records out from the binding's own
+    /// record, or -1 for <c>undefined</c>).
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=B9E35E
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=E01518
     // Broiler-Falsified-If: the binding's slot is read or written while its declaration has not made it, or the name past it is read or written once it has
     // Broiler-Human:        PENDING
-    private void EmitArgumentsGate(int hops, int slot, int made, System.Action past, int pushes, bool store = false, bool deletes = false)
+    // (Revised 2026-12-01, after review, at SJL-15.3's window 1: a callee's receiver, the slot kept in step for eval code by
+    // a write past the gate and by a delete; the signature read "EmitArgumentsGate(int hops, int slot, int made,
+    // System.Action past, int pushes, bool store = false, bool deletes = false)", a write past the gate left the slot as it
+    // was and a delete only cleared the gate.)
+    private void EmitArgumentsGate(
+        int hops,
+        int slot,
+        int made,
+        System.Action past,
+        int pushes,
+        bool store = false,
+        bool deletes = false,
+        bool receiver = false,
+        (int Hops, int Slot) seed = default)
     {
         var live = buffer.Height;
         var notMade = NewLabel();
@@ -762,6 +784,17 @@ public sealed partial class JsCompiler
         {
             Emit(JsOpcode.LoadFalse);
             EmitScoped(JsOpcode.StoreScoped, (byte)hops, made);
+
+            if (seed.Slot >= 0)
+            {
+                EmitScoped(JsOpcode.LoadScoped, (byte)(hops + seed.Hops), seed.Slot);
+            }
+            else
+            {
+                Emit(JsOpcode.LoadUndefined);
+            }
+
+            EmitScoped(JsOpcode.StoreScoped, (byte)hops, slot);
             Emit(JsOpcode.LoadTrue);
         }
         else if (store)
@@ -772,6 +805,11 @@ public sealed partial class JsCompiler
         else
         {
             EmitScoped(JsOpcode.LoadScoped, (byte)hops, slot);
+
+            if (receiver)
+            {
+                Emit(JsOpcode.LoadUndefined);
+            }
         }
 
         Branch(JsOpcode.Jump, done);
@@ -779,6 +817,13 @@ public sealed partial class JsCompiler
         Mark(notMade);
         buffer.Rejoin(live);
         past();
+
+        // THE WRITE PAST THE GATE IS THE SLOT'S TOO, for eval code that reads the name by name before the declaration.
+        if (store)
+        {
+            Emit(JsOpcode.Duplicate);
+            EmitScoped(JsOpcode.StoreScoped, (byte)hops, slot);
+        }
 
         Mark(done);
         buffer.Rejoin(live + pushes);
@@ -796,6 +841,62 @@ public sealed partial class JsCompiler
         }
 
         EmitStaticLoad(name, orUndefined, reference, gates);
+    }
+
+    /// <summary>
+    /// A callee named <paramref name="name"/> and its receiver past <paramref name="gates"/> gates: searched with its base
+    /// where the model's resolution says, else <see cref="EmitStaticCallee"/>.
+    /// </summary>
+    /// <remarks>
+    /// Added 2026-12-01, after review, at SJL-15.3's window 1: a call through an <c>arguments</c> binding a block
+    /// function's evaluation has not made yet is EvaluateCall's on the reference past it, so a <c>with</c> object that
+    /// answers is the receiver, as it is for any callee a with object answers.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=3EA3EA
+    // Broiler-Human:        PENDING
+    private void EmitCalleePastGate(string name, SyntaxNode reference, int gates)
+    {
+        if (Shadowable(name, reference, gates, out var limit, out _))
+        {
+            EmitDynamicName(name, reference, limit, wantsBase: true, orUndefined: false, gates);
+            return;
+        }
+
+        EmitStaticCallee(name, reference, gates);
+    }
+
+    /// <summary>
+    /// A callee named <paramref name="name"/> and its receiver as the records past <paramref name="gates"/> gates resolve
+    /// it with no search: an <c>arguments</c> binding a block function's evaluation creates through its gate, eval code's
+    /// free name with its caller's base, and otherwise the static read and <c>undefined</c>.
+    /// </summary>
+    /// <remarks>
+    /// Added 2026-12-01, after review, at SJL-15.3's window 1. With no gate on the way it emits what
+    /// <see cref="EmitDynamicName"/>'s enclosing branch emitted for a callee before, byte for byte.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=B3C80A
+    // Broiler-Falsified-If: a callee that reaches an arguments binding a block function's evaluation creates is called against anything but undefined once the binding is made, or the receiver of the reference past it is lost while it is not
+    // Broiler-Human:        PENDING
+    private void EmitStaticCallee(string name, SyntaxNode reference, int gates)
+    {
+        var found = TryResolveGated(name, gates, out var hops, out var slot, out _, out var made);
+
+        if (found && made >= 0)
+        {
+            EmitArgumentsGate(
+                hops, slot, made, () => EmitCalleePastGate(name, reference, gates + 1), pushes: 2, receiver: true);
+
+            return;
+        }
+
+        if (!found && TryEvalHops(out var evalHops))
+        {
+            EmitEvalName(JsOpcode.LoadEvalNameWithBase, evalHops, name);
+            return;
+        }
+
+        EmitStaticLoad(name, orUndefined: false, reference, gates);
+        Emit(JsOpcode.LoadUndefined);
     }
 
     /// <summary>

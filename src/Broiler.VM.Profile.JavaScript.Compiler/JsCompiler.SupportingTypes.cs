@@ -319,10 +319,14 @@ public sealed partial class JsCompiler
         /// binds no <c>arguments</c> of its own (an arrow's, or a body's beside parameter expressions; ECMA-262 at the pinned
         /// edition, FunctionDeclarationInstantiation step 32.a.i.2): the binding's slot, and the slot that says whether the
         /// declaration has made it yet. Null for every other record (SJL-15.3, window 1, the owner's answer 32).
+        /// <see cref="ArgumentsGate"/>'s <c>Seed</c> is the slot, <c>SeedHops</c> records out, whose value the binding's slot
+        /// holds while the binding is not made, or -1 for <c>undefined</c>: what eval code reads by name until then.
         /// </summary>
-        // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=2D5268
+        // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=505C3B
         // Broiler-Human:        PENDING
-        internal (int Binding, int Made)? ArgumentsGate { get; set; }
+        // (Revised 2026-12-01, after review, at SJL-15.3's window 1: the seed is kept, so a delete of the made binding gives
+        // the slot back the value it held before; the property read "(int Binding, int Made)? ArgumentsGate".)
+        internal (int Binding, int Made, int SeedHops, int Seed)? ArgumentsGate { get; set; }
 
         /// <summary>The slot of the function's own arguments object, where this record binds it, or -1.</summary>
         // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=C0FFE2

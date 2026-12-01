@@ -40,12 +40,12 @@ public sealed partial class JsCompiler
     /// SetMutableBinding creates it with CreateMutableBinding(N, true), and DeleteBinding removes it and answers `true`
     /// (added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32), which clears its gate.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=D38CFB
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=BEDC1A
     // Broiler-Falsified-If: a slot binding other than a made arguments binding a block function's evaluation creates is answered deletable, or that binding is answered not deletable or survives the deletion
     // Broiler-Human:        PENDING
     private void EmitStaticDelete(Identifier name, int gates)
     {
-        if (TryResolveGated(name.Name, gates, out var hops, out _, out _, out var made))
+        if (TryResolveGated(name.Name, gates, out var hops, out var slot, out _, out var made))
         {
             if (made < 0)
             {
@@ -53,7 +53,27 @@ public sealed partial class JsCompiler
                 return;
             }
 
-            EmitArgumentsGate(hops, -1, made, () => EmitDeletePastGate(name, gates + 1), pushes: 1, deletes: true);
+            // (Revised 2026-12-01, after review, at SJL-15.3's window 1: the slot gets its seed back, for eval code that
+            // reads it by name; the call read "EmitArgumentsGate(hops, -1, made, () => EmitDeletePastGate(name, gates + 1),
+            // pushes: 1, deletes: true)".)
+            var record = scope;
+
+            for (var hop = 0; hop < hops; hop++)
+            {
+                record = record!.Parent;
+            }
+
+            var gate = record!.ArgumentsGate!.Value;
+
+            EmitArgumentsGate(
+                hops,
+                slot,
+                made,
+                () => EmitDeletePastGate(name, gates + 1),
+                pushes: 1,
+                deletes: true,
+                seed: (gate.SeedHops, gate.Seed));
+
             return;
         }
 
