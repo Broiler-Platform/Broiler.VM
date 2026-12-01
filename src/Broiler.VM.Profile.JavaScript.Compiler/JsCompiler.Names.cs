@@ -580,13 +580,16 @@ public sealed partial class JsCompiler
     /// an <c>arguments</c> binding a block function's evaluation creates, which a read reaches while that binding is not
     /// made (<see cref="EmitArgumentsGate"/>); with none, the records before the first.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=13E2D6
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=44B70B
     // Broiler-Falsified-If: the bound reaches a record at or beyond the binding this name resolves to past the gates passed, or stops at a gate the read has passed
     // Broiler-Human:        PENDING
     // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the gates already passed are walked
     // through, and the model is asked about the entries past them; the method read "Shadowable(string name, SyntaxNode
     // reference, out int limit, out bool evalVariables)", asking "view.ResolvesDynamically(reference, out evalVariables)"
     // and ending the walk at the first record that binds the name.)
+    // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: a record whose `arguments` alias is made by
+    // name (Scope.ArgumentsByName) is searched for `arguments` as a function's eval variables are; the test read "else if
+    // (current.EvalVariables)".)
     private bool Shadowable(string name, SyntaxNode reference, int gates, out int limit, out bool evalVariables)
     {
         limit = 0;
@@ -619,7 +622,7 @@ public sealed partial class JsCompiler
 
                 break;
             }
-            else if (current.EvalVariables)
+            else if (current.EvalVariables || (current.ArgumentsByName && string.Equals(name, "arguments", System.StringComparison.Ordinal)))
             {
                 outermost = hops;
             }

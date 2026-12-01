@@ -653,7 +653,7 @@ public static class JsValueLayout
     /// <param name="residentBindings">Whether any binding may be resident, as the artifact's form byte says.</param>
     /// <param name="plan">The plan, when the answer is <see langword="true"/>.</param>
     /// <param name="refusal">Why there is no plan, when the answer is <see langword="false"/>.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=73F3D8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=272EE2
     // Broiler-Falsified-If: a plan it answers has a height or depth other than the verifier's at some instruction, a resident depth the remark refuses, or an inline decision for an instruction whose height is not known
     // Broiler-Human:        PENDING
     public static bool TryPlan(
@@ -711,7 +711,10 @@ public static class JsValueLayout
                 case JsOpcode.CallEval or JsOpcode.CallEvalSpread or JsOpcode.PushObjectScope or
                     JsOpcode.ResolveName or JsOpcode.LoadEvalName or JsOpcode.LoadEvalNameOrUndefined or
                     JsOpcode.StoreEvalName or JsOpcode.LoadEvalNameWithBase or JsOpcode.DeleteEvalName or
-                    JsOpcode.StoreEvalVariable or JsOpcode.WithBaseObject:
+                    JsOpcode.StoreEvalVariable or JsOpcode.WithBaseObject or
+                    // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: an eval variable is made on
+                    // the record itself; the arm ended "JsOpcode.StoreEvalVariable or JsOpcode.WithBaseObject:".)
+                    JsOpcode.SetEvalVariable:
                     eligible = false;
                     break;
 

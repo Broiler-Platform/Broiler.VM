@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   23
 // Annotated:        23/23
-// Exempt:           81
+// Exempt:           82
 // Human-reviewed:   0/23
 // IP risk:          Low
 // Security risk:    High
@@ -327,6 +327,16 @@ public sealed partial class JsCompiler
         // (Revised 2026-12-01, after review, at SJL-15.3's window 1: the seed is kept, so a delete of the made binding gives
         // the slot back the value it held before; the property read "(int Binding, int Made)? ArgumentsGate".)
         internal (int Binding, int Made, int SeedHops, int Seed)? ArgumentsGate { get; set; }
+
+        /// <summary>
+        /// Whether this variable environment's <c>arguments</c> alias is made by name, among the record's eval variables,
+        /// with no slot and no gate (<see cref="JsModelView.ArgumentsAliasByName"/>): the declaration emits
+        /// <see cref="JsOpcode.SetEvalVariable"/>, and every read and write of the name searches this record as it searches
+        /// a direct eval's variables (SJL-15.3, window 1, the owner's answer 34; added 2026-12-01).
+        /// </summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=0BDB1E
+        // Broiler-Human:        PENDING
+        internal bool ArgumentsByName { get; set; }
 
         /// <summary>The slot of the function's own arguments object, where this record binds it, or -1.</summary>
         // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=C0FFE2

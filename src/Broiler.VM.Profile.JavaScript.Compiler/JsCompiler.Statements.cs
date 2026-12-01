@@ -361,7 +361,7 @@ public sealed partial class JsCompiler
     /// write to whatever else answered, because a wrong write is worse than a missing one.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=49B784
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=61DB79
     // Broiler-Falsified-If: the write lands on the block's own binding rather than the hoisting scope's
     // Broiler-Human:        PENDING
     private void EmitAnnexBAlias(string name)
@@ -373,6 +373,15 @@ public sealed partial class JsCompiler
 
         EmitScoped(JsOpcode.LoadScoped, (byte)hops, slot);
         var target = VariableScope();
+
+        // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: an `arguments` alias made by name is
+        // set among the variable environment's eval variables, the binding made there if it has none, as the declarative
+        // record's SetMutableBinding makes it.)
+        if (target.ArgumentsByName && string.Equals(name, "arguments", System.StringComparison.Ordinal))
+        {
+            EmitScoped(JsOpcode.SetEvalVariable, (byte)Hops(target), InternedName(name));
+            return;
+        }
 
         if (target.Kind != ScopeKind.Program && target.TryGet(name, out var alias, out _))
         {

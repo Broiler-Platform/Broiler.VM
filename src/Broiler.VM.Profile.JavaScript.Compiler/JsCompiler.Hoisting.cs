@@ -154,7 +154,7 @@ public sealed partial class JsCompiler
     /// The parameters' record when the body has a variable environment of its own - the current
     /// scope, one record inside it - or <see langword="null"/> when one record holds both.
     /// </param>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=EF984D
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=9980D8
     // Broiler-Human:        PENDING
     private void HoistFunction(JsModelView.HoistingScope body, Scope? parameters = null)
     {
@@ -263,6 +263,20 @@ public sealed partial class JsCompiler
                 var slot = scope.Declare(alias, constant: false);
                 Emit(JsOpcode.LoadUndefined);
                 EmitScoped(JsOpcode.InitialiseScoped, 0, slot);
+                continue;
+            }
+
+            // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: AN ALIAS EVAL CODE MAY REACH IS MADE
+            // BY NAME. Where a direct eval may run in the function's code or code nested in it, the binding is no slot: the
+            // declaration makes it among the record's eval variables (EmitAnnexBAlias, SetEvalVariable), where eval code
+            // looks a name up after the record's slots and an evaluation's own `var arguments` makes it, and every read,
+            // write, typeof, delete and call of the name searches the record for it (Shadowable). So eval code before the
+            // declaration reads past the record, as the edition's GetIdentifierReference does, and after it the
+            // function. Such a record kept the slot alone, holding its seed, or the slot and its gate, which eval code
+            // never reads.)
+            if (body.ArgumentsByName)
+            {
+                scope.ArgumentsByName = true;
                 continue;
             }
 

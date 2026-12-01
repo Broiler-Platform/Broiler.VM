@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   27
-// Annotated:        27/27
-// Exempt:           24
-// Human-reviewed:   0/27
+// Relevant units:   28
+// Annotated:        28/28
+// Exempt:           26
+// Human-reviewed:   0/28
 // IP risk:          None
 // Security risk:    High
-// Criteria:         9/8
+// Criteria:         10/9
 // Resource impact:  3/10 max
-// Unverified:       27
+// Unverified:       28
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -80,6 +80,13 @@ internal sealed class JsModelView
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=70762F
     // Broiler-Human:        PENDING
     private readonly System.Collections.Generic.Dictionary<SyntaxNode, System.Collections.Generic.List<string>> aliases =
+        new(System.Collections.Generic.ReferenceEqualityComparer.Instance);
+
+    /// <summary>Whether each hoisting scope's <c>arguments</c> alias is made by name, by the scope's node, as answered.</summary>
+    /// <remarks>Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34.</remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=E0EA3F
+    // Broiler-Human:        PENDING
+    private readonly System.Collections.Generic.Dictionary<SyntaxNode, bool> byName =
         new(System.Collections.Generic.ReferenceEqualityComparer.Instance);
 
     /// <summary>The class or function an <c>export default</c> declares without a name, from the model's declaration.</summary>
@@ -293,7 +300,7 @@ internal sealed class JsModelView
     /// contract tells the two apart (<c>EnvironmentOf(entry.Node)</c>'s <c>DirectEvalInParameters</c> and
     /// <c>DirectEvalInBody</c>); an answer with no searched entry is lowered statically.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=B49EFD
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=334D9C
     // Broiler-Falsified-If: a name the model resolves dynamically through a with scope or a sloppy direct eval's variables before the lowering's Annex B alias of arguments, or past the gates asked about, is answered static, one it resolves otherwise is answered dynamic, or a search that passes a direct eval's variables is answered as passing none
     // Broiler-Human:        PENDING
     // (Revised 2026-11-30, after review, at SJL-15.3's window 1: every Dynamic answer was answered searched, and every
@@ -333,7 +340,13 @@ internal sealed class JsModelView
 
         foreach (var dynamic in resolution.DynamicScopes)
         {
-            var owns = name == "arguments" && aliases.TryGetValue(dynamic.Node, out var owned) && owned.Contains(name);
+            // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: an alias made by name, among the
+            // record's eval variables (ArgumentsAliasByName), is no gate and no end of the search: its record is searched
+            // as a direct eval's variables are, and the entries past it after it. The line read "var owns = name ==
+            // "arguments" && aliases.TryGetValue(dynamic.Node, out var owned) && owned.Contains(name);".)
+            var owner = name == "arguments" && aliases.TryGetValue(dynamic.Node, out var owned) && owned.Contains(name);
+            var named = owner && ArgumentsAliasByName(dynamic.Node);
+            var owns = owner && !named;
 
             // THE GATES A READ HAS PASSED, AND THE ENTRIES BEFORE THEM, WERE ANSWERED BY THE ASKS BEFORE THIS ONE.
             if (passed < gates)
@@ -359,6 +372,13 @@ internal sealed class JsModelView
                 break;
             }
 
+            if (named)
+            {
+                searched = true;
+                throughEval = true;
+                continue;
+            }
+
             if (name == "arguments" && !GainsByEval(dynamic))
             {
                 break;
@@ -369,6 +389,59 @@ internal sealed class JsModelView
         }
 
         return searched;
+    }
+
+    /// <summary>
+    /// Whether the <c>arguments</c> alias of the hoisting scope <paramref name="node"/> owns is made by name, among the
+    /// record's eval variables, rather than in a slot behind a gate: where a direct-<c>eval</c> candidate of the model's
+    /// (<c>SemanticModel.DirectEvalCalls</c>) stands in the function's code, its nested code included, so that eval code
+    /// may read or write the record by name.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34. <b>Eval code reads a record through its
+    /// scope map, by name, and never through a gate</b>: an alias kept in a slot the map names is seen by eval code before
+    /// the declaration has made it, and one kept out of the map is never seen. Made by name where an evaluation's
+    /// <c>var</c> is made, the binding is seen by eval code exactly from the declaration on, and the lowering's own reads
+    /// search the record for it as they search a direct eval's variables (<see cref="ResolvesDynamically"/>).
+    /// </para>
+    /// <para>
+    /// The model's <c>DirectEvalOrWithWithin</c> is asked first and is the model's transitive fact; the candidates' places
+    /// tell the direct evals from the <c>with</c> statements it also counts, so a function that holds a <c>with</c> and no
+    /// eval keeps its gate. Deciding on <c>DirectEvalOrWithWithin</c> alone was the alternative not taken: it is wider,
+    /// and moves the gated functions that hold only a <c>with</c>, which need no eval variable.
+    /// </para>
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=563BBD
+    // Broiler-Falsified-If: an alias of arguments is answered by name where no direct-eval candidate stands in its function's code or nested code, or answered not by name where one does
+    // Broiler-Human:        PENDING
+    internal bool ArgumentsAliasByName(SyntaxNode node)
+    {
+        if (byName.TryGetValue(node, out var known))
+        {
+            return known;
+        }
+
+        var answer = false;
+
+        if (aliases.TryGetValue(node, out var owned) && owned.Contains("arguments") &&
+            node is FunctionNode && model.EnvironmentOf(node).DirectEvalOrWithWithin)
+        {
+            var start = node.Span.Offset;
+            var end = JsTreeFacts.EndOf(node);
+
+            foreach (var call in model.DirectEvalCalls)
+            {
+                if (call.Span.Offset >= start && JsTreeFacts.EndOf(call) <= end)
+                {
+                    answer = true;
+                    break;
+                }
+            }
+        }
+
+        byName[node] = answer;
+        return answer;
     }
 
     /// <summary>
@@ -437,7 +510,7 @@ internal sealed class JsModelView
     }
 
     /// <summary>What one hoisting scope declares, read from its scope of the model.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=89B58E
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=FCD167
     // Broiler-Falsified-If: a hoisting scope answers a var name, a function or a lexical name its model scope does not declare, in another order or multiplicity, or Annex B aliases in strict code
     // Broiler-Human:        PENDING
     private HoistingScope Hoisted(SyntaxNode node, bool strict)
@@ -497,7 +570,10 @@ internal sealed class JsModelView
             new Declarations([.. lexical], []),
             [.. names],
             [.. declared],
-            [.. owned]);
+            [.. owned])
+        {
+            ArgumentsByName = !strict && ArgumentsAliasByName(node),
+        };
 
         hoisting[node] = answer;
         return answer;
@@ -709,5 +785,13 @@ internal sealed class JsModelView
         // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=D9CF15
         // Broiler-Human:        PENDING
         internal System.Collections.Generic.IReadOnlyList<string> AnnexBAliases { get; }
+
+        /// <summary>
+        /// Whether the scope's alias of <c>arguments</c> is made by name, among its record's eval variables
+        /// (<see cref="ArgumentsAliasByName"/>; added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34).
+        /// </summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=652033
+        // Broiler-Human:        PENDING
+        internal bool ArgumentsByName { get; init; }
     }
 }

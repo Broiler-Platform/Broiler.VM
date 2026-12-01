@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   12
-// Annotated:        12/12
+// Relevant units:   13
+// Annotated:        13/13
 // Exempt:           0
-// Human-reviewed:   0/12
+// Human-reviewed:   0/13
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         3/3
+// Criteria:         4/4
 // Resource impact:  5/10 max
-// Unverified:       12
+// Unverified:       13
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -493,6 +493,39 @@ internal sealed partial class JsEngine
             Retain(96);
             introduced.SetOwnProperty(name, JsProperty.Data(JsValue.Undefined, JsPropertyAttributes.Default));
         }
+    }
+
+    /// <summary>
+    /// Sets <paramref name="name"/> among a function record's eval variables, creating the binding when the record has
+    /// none: the write <see cref="JsOpcode.SetEvalVariable"/> performs.
+    /// </summary>
+    /// <remarks>
+    /// Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34. It is a declarative record's
+    /// <c>SetMutableBinding</c> for a name the record holds no slot for (ECMA-262 at the pinned edition: "If envRec does not
+    /// have a binding for N ... Perform ! envRec.CreateMutableBinding(N, true)"), made where
+    /// <see cref="IntroduceEvalVariable"/> makes an evaluation's <c>var</c>, deletable, and retained as that is; a binding
+    /// already there, an evaluation's or an earlier run of the same declaration's, is written.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=3533CB
+    // Broiler-Falsified-If: the binding is made anywhere but the given record's eval variables, is made not deletable, or a binding already there is not written
+    // Broiler-Human:        PENDING
+    private void SetEvalVariable(JsEnvironment record, string name, JsValue value)
+    {
+        var introduced = record.EvalVariables;
+
+        if (introduced is null)
+        {
+            introduced = new JsEvalVariables();
+            Retain(64);
+            record.EvalVariables = introduced;
+        }
+
+        if (!introduced.HasOwnProperty(name))
+        {
+            Retain(96);
+        }
+
+        introduced.SetOwnProperty(name, JsProperty.Data(value, JsPropertyAttributes.Default));
     }
 
     /// <summary>
