@@ -854,7 +854,9 @@ function named `arguments` has run, under the owner's answer 32.**
   sloppy direct `eval`) keeps the slot alone, ungated, since an evaluation's `var arguments` writes it by name; its slot
   now holds the arguments object until the declaration runs where the name resolves to one, so a read before answers the
   object there too. A function with its own arguments object and no parameter expressions is unchanged: its alias is the
-  arguments binding itself.
+  arguments binding itself. *(Note 2026-12-01, after review: in such a record a read or a write before the declaration
+  reaches the slot, not what the name resolves to past it, so it answers the edition's answer only where that is the
+  function's arguments object, unchanged since entry; the addition after this one lists the cases.)*
 - **Not taken, the owner's:** deferring the fix to window 2 with a dated register row, and a class F row admitting the
   three programs (answer 32's options not chosen). **Not taken, the session's:** the slot alone, initialised with the
   outer arguments object and never gated, which answers the three programs but writes the arrow's slot where the
@@ -897,12 +899,18 @@ function named `arguments` has run, under the owner's answer 32.**
   | r20 | a parameter closure and the body, after | `object:function` | `object:object` | `object:function` | `object:function` |
   | q13 | `delete arguments` after (an existing probe) | `true` | `false` | `false` | `true` |
 
-Every probe of the 41 the third stage's verifier wrote and of the 24 written for this stage answers the pinned edition's
-answer at `e26f1a5d`, but one: `class C { f = eval("var arguments = 1; 2"); } new C().f;` (p9), whose answer the edition
-makes `2` (PerformEval step 11.h is about a reference to `arguments`, and `var arguments` is a binding identifier), is a
-`SyntaxError` the run-time eval refuses at the base, at `3877caba` and at `e26f1a5d` alike: no move, outside answer 32,
-and left to the window's later records. `delete arguments` after a block function named `arguments` in a function with
-parameter expressions (q13) moves from `false`, at the base and at `3877caba`, to `true`, the edition's answer.
+  *(Revised 2026-12-01, after review, by the records commit after `a06855a4`: this paragraph stood at the left margin,
+  outside the list item it belongs to, named the probes' counts, which go to the bundle README, and said every probe the
+  third stage's verifier wrote and every probe written for this stage answered the edition's answer at `e26f1a5d` but
+  p9, which the review's probes showed did not hold for the probes the review wrote; the README's note of the same day
+  quotes the paragraph as it read.)* Every probe the third stage's verifier wrote and every probe written for this stage
+  before `e26f1a5d` answers the pinned edition's answer at `e26f1a5d`, but one: `class C { f = eval("var arguments = 1; 2"); } new
+  C().f;` (p9), whose answer the edition makes `2` (PerformEval step 11.h is about a reference to `arguments`, and `var
+  arguments` is a binding identifier), is a `SyntaxError` the run-time eval refuses at the base, at `3877caba` and at
+  `e26f1a5d` alike: no move, outside answer 32, and left to the window's later records. `delete arguments` after a block
+  function named `arguments` in a function with parameter expressions (q13) moves from `false`, at the base and at
+  `3877caba`, to `true`, the edition's answer. The probes the review wrote after `e26f1a5d`, some of which do not
+  answer the edition's answer, are in the addition after this one.
 - **The other probe moves since the base, re-checked** (the session's reading (b) after answer 32). Each expected answer
   was written again from the edition's steps before its result was looked at again: p1, p2, p11, q03, q05, q06, q07,
   q10, q14, q27, q29 and q30 (a block function named `arguments` read after it has run: `function`, `function:2`,
@@ -922,8 +930,133 @@ parameter expressions (q13) moves from `false`, at the base and at `3877caba`, t
   so that the comparison against the base is `3877caba`'s, every line in a class the rule admits, read from the records
   at the commit with no scratch list; the engine-level vectors identical, line for line, to `3877caba`'s. The figures
   are in the bundle README's note of the same day. The draft, the same code on `3877caba`'s tree before the generator
-  filled its fingerprints, gave the same corpus, census, vectors and probes; two of its added `--checks` rows used a
-  direct `eval`, which the checks' runtime does not serve, and were replaced before the commit.
+  filled its fingerprints, gave the same corpus, census, vectors and probes; some of its added `--checks` rows used a
+  direct `eval`, which the checks' runtime does not serve, and were replaced before the commit. *(Revised 2026-12-01,
+  after review: the sentence named the count of those rows, which the README's note of the same day quotes; and the
+  replaced rows and the generator's output were first run in `e26f1a5d`'s own tree, after the commit, as the addition
+  after this one says.)*
+
+*(Added 2026-12-01, after review, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`, by the code commit `a06855a4`
+and the records commit that carries this paragraph, before the branch merges and before any run of any part of bundle
+`sjl-15-001`'s rule for window 1; the paragraphs above are left as written but where a dated note in them says
+otherwise.)* **The review of `e26f1a5d`, what `a06855a4` changes, and the cases left for the owner under answer 32.**
+
+- **What the review found.** Probes written by the review from the edition's steps (FunctionDeclarationInstantiation step
+  32.a, a declarative record's SetMutableBinding, GetIdentifierReference, EvaluateCall's _thisValue_, PerformEval)
+  showed cases the addition above did not list, all of which the base answered as the edition does: a call of
+  `arguments` before the declaration where the name past the gate is a `with` object's method lost its receiver; eval
+  code, which reads and writes the binding's slot by name through the eval scope map and never its gate, read a value
+  direct code did not (after a direct write before the declaration, `e26f1a5d` moved this probe away from the edition's
+  answer, which `3877caba` gave; after a `delete`; after an eval code's own write); and in a record a direct eval may add
+  to, kept ungated, a read or a write before the declaration reaches the slot, not what the name resolves to past it.
+  So the addition's sentence that every probe answered the edition's answer but p9, and its "Kept as before" item's
+  account of such a record, did not hold at `e26f1a5d`; the dated notes beside them say so.
+- **What `a06855a4` changes.** A callee goes through the gate as a read does (`EmitStaticCallee`,
+  `EmitCalleePastGate`): once the binding is made, its slot called against `undefined`; before, the reference past it,
+  with its base where the model's resolution names a `with` object, so that object is `this` (EvaluateCall: the
+  reference's base is the object record, whose WithBaseObject is the object). The slot eval code reads is kept in step
+  with what direct code reaches where the lowering knows it: a write past the gate is written to the slot as well, and a
+  `delete` of the made binding gives the slot back the value it held at entry, which the gate now keeps
+  (`EmitArgumentsGate`). The model stays the only producer of the alias and of the resolution (J88). **Not taken:** an
+  eval scope map row for the gate, so eval code reads and writes through it; an instruction that makes a function's eval
+  variable from its own code, so the binding is made where a direct eval's `var arguments` makes it and a record a
+  direct eval may add to is gated too; a lower bound for the search, so a `with` object inside the gated record is not
+  asked again past it. Each is a format change, outside the lowering's alias handling where the brief of this stage
+  places the fix.
+- **The probes `a06855a4` moves** (scratch, the CLI from a `git archive` of each commit, through the gate, one tree at a
+  time; the review's expected answers were written before its runs, and the session's before its own, each file kept
+  with its SHA-256 in the stage's notes):
+
+  | Probe | Program | The edition | Base `e2f5c3ed` | `3877caba` | `e26f1a5d` | `a06855a4` |
+  |---|---|---|---|---|---|---|
+  | x01 | a call before the declaration that a `with` object's method around the arrow answers | `true` | `true` | `TypeError` | `false` | `true` |
+  | y01 | a call before, a `with` inside the arrow without the name and one around it with it | `true` | `true` | `TypeError` | `false` | `true` |
+  | x03 | eval code in an inner arrow reading after a direct write before the declaration | `number:function` | `number:number` | `number:function` | `object:function` | `number:function` |
+  | y07 | eval code in an inner arrow reading after a write and a compound write before | `6:function` | `6:number` | `6:function` | `[object Arguments]:function` | `6:function` |
+  | x04 | eval code in an inner arrow after `delete arguments`, with parameter expressions | `object:object` | `object:object` | `function:function` | `function:object` | `object:object` |
+  | y02 | eval code in an inner arrow after `delete arguments`, in an arrow | `object:object` | `object:object` | `function:function` | `function:object` | `object:object` |
+
+- **The cases left for the owner** (none answers the edition's answer at `3877caba`, `e26f1a5d` or `a06855a4`; the
+  base answered x02, x05 to x08 and y06 as the edition does, and y03's read before the declaration, and answered y04
+  wrongly too; none is a corpus input, a vector or a `--checks` row, so the rule's checks do not see them; none moves
+  between `e26f1a5d` and `a06855a4`). Under answer 32's terms they are reported to the owner, who chooses: the session
+  neither defers them to window 2 with a register row nor admits them by a class F row, since those are answer 32's
+  options not taken and the owner's to choose. x02, y03 and y04 are eval code reaching the slot where the binding past
+  the gate is not the slot's seed; x05 to x08 are a record a direct eval may add to, kept ungated; y06 is the search
+  asking a `with` object inside the gated record again past it.
+
+  | Probe | Program | The edition | Base `e2f5c3ed` | `3877caba` | `e26f1a5d` | `a06855a4` |
+  |---|---|---|---|---|---|---|
+  | x02 | eval code in an inner arrow writing before the declaration | `number` | `number` | `object` | `object` | `object` |
+  | x05 | a `with` object around an arrow with its own direct eval, read before | `number:function` | `number:number` | `undefined:function` | `undefined:function` | `undefined:function` |
+  | x06 | a top-level arrow with its own direct eval, a plain read before | `ReferenceError` | `ReferenceError` | `read` | `read` | `read` |
+  | x07 | a `let arguments` around an arrow with its own direct eval, read before | `number:function` | `number:number` | `undefined:function` | `undefined:function` | `undefined:function` |
+  | x08 | a write before, in an arrow with its own direct eval | `number` | `number` | `object` | `object` | `object` |
+  | y03 | eval code in an inner arrow reading before, a `with` object around the arrow | `number:function` | `number:number` | `undefined:function` | `undefined:function` | `undefined:function` |
+  | y04 | eval code in an inner arrow reading before, in an arrow inside an arrow whose binding is made | `function:function` | `object:object` | `undefined:function` | `undefined:function` | `undefined:function` |
+  | y06 | a Proxy `with` object inside the arrow and one around it, each `has` call logged | `undefined:o2,o1` | `undefined:o2,o1` | `undefined:o2` | `undefined:o2,o2,o1` | `undefined:o2,o2,o1` |
+
+- **The probes the review and this stage added that answer the edition's answer at `a06855a4`, unmoved by it:**
+
+  | Probe | Program | The edition | Base `e2f5c3ed` | `3877caba` | `e26f1a5d` | `a06855a4` |
+  |---|---|---|---|---|---|---|
+  | x09 | `delete arguments` before the declaration | `false:function` | `false:object` | `false:function` | `false:function` | `false:function` |
+  | x11 | a postfix `++` before, a `with` object around | `1:2:function` | `1:2:number` | `NaN:1:function` | `1:2:function` | `1:2:function` |
+  | x12 | a compound assignment before | `string` | `string` | `object` | `string` | `string` |
+  | x13 | a for-in head before | `k` | `k` | `[object Arguments]` | `k` | `k` |
+  | x14 | a destructuring assignment before | `8` | `8` | `[object Arguments]` | `8` | `8` |
+  | x20 | a `with` without the name inside the arrow, before and after | `object:function` | `object:object` | `undefined:function` | `object:function` | `object:function` |
+  | x21 | `delete arguments` before, a `with` object around | `true:false:function` | `true:false:undefined` | `false:true:function` | `true:false:function` | `true:false:function` |
+  | x22 | two arrows in a function with parameter expressions, each with its own gate | `object:function/function` | `object:object/object` | `undefined:function/function` | `object:function/function` | `object:function/function` |
+  | y05 | eval code's `var arguments` in an arrow with its own direct eval, before and after | `number:function` | `number:number` | `number:function` | `number:function` | `number:function` |
+  | y08 | a strict callee named `arguments` (the session's expected answer was wrong; see below) | `SyntaxError` (early) | `2209:ReservedWordAsBinding` (early) | `2209:ReservedWordAsBinding` (early) | `2209:ReservedWordAsBinding` (early) | `2209:ReservedWordAsBinding` (early) |
+  | y09 | a call after the declaration, a `with` object around: called against `undefined` | `false` | `TypeError` | `false` | `false` | `false` |
+
+  The expected answer the session wrote for y08 before its run (`true`) was wrong: a function named `arguments` whose
+  body has a `"use strict"` directive is an early `SyntaxError` (the function's early errors:
+  FunctionBodyContainsUseStrict and a BindingIdentifier `arguments`), which every commit answers. y09, a sloppy callee
+  written after y08's run was seen and before its own, replaces it.
+- **The other probe moves since the base, with their base answers** (the item above named them with the edition's answer
+  alone):
+
+  | Probe | The edition | Base `e2f5c3ed` | `3877caba` | `e26f1a5d` | `a06855a4` |
+  |---|---|---|---|---|---|
+  | p1 | `function` | `object` | `function` | `function` | `function` |
+  | p2 | `function` | `object` | `function` | `function` | `function` |
+  | p11 | `function` | `object` | `function` | `function` | `function` |
+  | q03 | `function` | `object` | `function` | `function` | `function` |
+  | q05 | `function:2` | `object:2` | `function:2` | `function:2` | `function:2` |
+  | q06 | `function:3` | `object:3` | `function:3` | `function:3` | `function:3` |
+  | q07 | `function` | `number` | `function` | `function` | `function` |
+  | q10 | `function` | `object` | `function` | `function` | `function` |
+  | q14 | `called` | `uncaught TypeError` | `called` | `called` | `called` |
+  | q27 | `function` | `object` | `function` | `function` | `function` |
+  | q29 | `function` | `object` | `function` | `function` | `function` |
+  | q30 | `function` | `undefined` | `function` | `function` | `function` |
+  | p7 | `SyntaxError 3` | `accepted 3` | `SyntaxError 3` | `SyntaxError 3` | `SyntaxError 3` |
+  | p8 | `3` | `2208:IllegalContinue (early)` | `3` | `3` | `3` |
+
+- **The `--checks` rows.** `a06855a4` adds seven rows: the plain read and the call (r02, r10), the generator with
+  parameter expressions (r04), nested arrows (r06), the inner arrow before and after (r07), the top-level arrow's plain
+  read (r14), and the call a `with` object's method answers (x01). The eval cases (q04, r05, r19 and the review's and
+  this stage's eval probes) have no row, since the checks' runtime does not serve a direct `eval`; they are pinned by the
+  scratch probes alone.
+- **The order of `e26f1a5d` and its first run.** The addition above says the draft's two eval rows "were replaced before
+  the commit". What the stage's notes show: `e26f1a5d` was made before any run of its own content; the draft run before
+  it had two failing `--checks` rows (the eval rows) and was not run with the generator's output; the commit's gate (the
+  full set passing, the generator changing nothing) was first shown by the run of `e26f1a5d`'s own tree, which began
+  after the commit. Whether that satisfies the brief's "commit only if" is the lead's to read. `a06855a4` was made after
+  a run of its exact content (the same tree, file for file) showed the full set passing.
+- **The expected answers' order.** The addition above says the expected answers "were written from the steps above
+  before the new probes were run". The stage's notes do not show that order: the file holding them was written after
+  every probe run, and no earlier copy or hash was kept. What they show is that the expected answers were written from
+  the steps quoted above and did not change after the draft's table of 06:41Z. The claim is read as narrowed to that.
+- **What `a06855a4`'s checks showed** (scratch; they decide nothing): the first build without a warning; the architecture
+  tests failing on the base's names alone; every `--checks --verbose` row passed, `3877caba`'s unchanged and the added
+  rows among them; the generator changing no file; the parse corpus and the census identical, byte for byte, to
+  `3877caba`'s, so the comparison against the base is `3877caba`'s, every line in a class the rule admits, read from the
+  records at `fdc6a444` with no scratch list; the engine-level vectors identical, line for line, to `3877caba`'s. The
+  figures are in the bundle README's note of the same day.
 
 ## What this record does not decide
 

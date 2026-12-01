@@ -1205,3 +1205,41 @@ the probes.
 - **The predeclared list (PR-20)** is not extended: `e26f1a5d` moves no input of the parse corpus, no vector and no
   `--checks` row the base holds; it adds nine `--checks` rows, outside part H's population, which is the rows as the
   base holds them.
+
+*(Noted 2026-12-01, after review, on the branch `vm-w1-2026-11-29` with the code commit `a06855a4` and the records commit
+that carries this note, before the branch merges and before any run of any part of the rule for window 1; the notes above
+are left as written.)* **The review of `e26f1a5d` and `a06855a4`.** JSD-0088's cut-over record gains a dated addition of
+the same day with the review's findings, what `a06855a4` changes, the probes with their answers at each commit, and the
+cases left for the owner under answer 32.
+
+- **The state.** The branch's head is this records commit, on `a06855a4`, on `fdc6a444`, on `e26f1a5d`. `a06855a4`
+  calls a callee that reaches an `arguments` binding a block function's evaluation has not made against the receiver of
+  the reference past it, and keeps the binding's slot, which eval code reads by name, in step with a write past the gate
+  and a delete of the made binding. No rule file is touched or added.
+- **What the comparison showed** (scratch, through the gate, one tree at a time; decides nothing). The draft (the code on
+  `fdc6a444`'s tree before the generator) built without a warning and passed 743 `--checks` rows. Then `a06855a4`'s
+  exact content (the draft and the generator's output, the same tree file for file as the commit's), run before the
+  commit: the first build without a warning; the architecture tests failing on the base's 19 names alone; 743
+  `--checks --verbose` rows passed (`3877caba`'s 727, `e26f1a5d`'s 9 and `a06855a4`'s 7), 3 not run on this machine
+  and claimed by nothing; the generator changing no file. Against `3877caba` (and so `e26f1a5d`): no difference in the
+  parse corpus (562,100 keys) or the census, none in the vectors (111,377: 111,316 match, 61 classified, 0
+  unclassified). Against the base: `3877caba`'s comparison unchanged (57,659 lines, 6,688 inputs: P 57,393; P by row
+  107; AB1 27; MR2 15; EA0005 count 21, outcome 7, place 36, reach 9; EE0054 12; EE0170 6; S7 26; B4 none), read from
+  the records at `fdc6a444`, and the vectors' four C1 moves.
+- **The probes.** 90 programs: the third stage's verifier's 41, the 24 written for this stage before `e26f1a5d`, the
+  review's 16 and 9 written after it (y01 to y09; y08's expected answer was wrong, and y09 replaces it). At
+  `a06855a4` x01, y01, x03, y07, x04 and y02 move to the edition's answer (x03 and y07 had moved away from it at
+  `e26f1a5d`); none moves away from it; 8 do not give it (x02, x05, x06, x07, x08, y03, y04, y06), unmoved from
+  `e26f1a5d`, and are left for the owner under answer 32; p9 is unmoved, outside answer 32.
+- **JSD-0088's revised wordings, as they read** (revised by this records commit; the decision record carries no
+  figures). The paragraph after the addition's probe table read: "Every probe of the 41 the third stage's verifier wrote
+  and of the 24 written for this stage answers the pinned edition's answer at `e26f1a5d`, but one: `class C { f =
+  eval("var arguments = 1; 2"); } new C().f;` (p9), whose answer the edition makes `2` (PerformEval step 11.h is about a
+  reference to `arguments`, and `var arguments` is a binding identifier), is a `SyntaxError` the run-time eval refuses at
+  the base, at `3877caba` and at `e26f1a5d` alike: no move, outside answer 32, and left to the window's later records.
+  `delete arguments` after a block function named `arguments` in a function with parameter expressions (q13) moves from
+  `false`, at the base and at `3877caba`, to `true`, the edition's answer." The checks item's last sentence read: "...
+  two of its added `--checks` rows used a direct `eval`, which the checks' runtime does not serve, and were replaced
+  before the commit."
+- **The predeclared list (PR-20)** is not extended: `a06855a4` moves no input of the parse corpus, no vector and no
+  `--checks` row the base holds; it adds seven `--checks` rows, outside part H's population.
