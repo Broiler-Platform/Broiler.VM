@@ -232,6 +232,69 @@ internal static class BinderChecks
             "arguments(); { function arguments() {} } return b; })(); } r;",
             "true");
 
+        // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: a with object between a reference and an
+        // `arguments` binding a block function's evaluation has not made is asked once to resolve the reference, as
+        // GetIdentifierReference asks each record once, and once more by the read, write or call an object record answers
+        // (GetBindingValue, SetMutableBinding; DeleteBinding asks no second time). The proxies log each `has` of the name.
+        // These are the scratch probes z01-z05, z10 and z14 of the fifth stage, quoted with single quotes; none needs a
+        // direct eval, which this runtime does not serve.)
+        yield return Language(
+            "annex b: a read inside a with object inside an arrow, before its block function, asks each with object once",
+            "var log = []; function P(n, t) { return new Proxy(t, { has: function (x, k) { if (k === 'arguments')" +
+            " { log.push(n); } return k in x; } }); } var o1 = P('o1', { arguments: 7 }); var r; with (o1) { r = " +
+            "(() => { var o2 = P('o2', {}); var b; with (o2) { b = arguments; } { function arguments() {} } retur" +
+            "n b; })(); } r + ':' + log.join(',');",
+            "7:o2,o1,o1");
+
+        yield return Language(
+            "annex b: a write inside a with object inside an arrow, before its block function, asks each with object once to resolve",
+            "var log = []; function P(n, t) { return new Proxy(t, { has: function (x, k) { if (k === 'arguments')" +
+            " { log.push(n); } return k in x; } }); } var t1 = { arguments: 1 }; var o1 = P('o1', t1); with (o1) " +
+            "{ (() => { var o2 = P('o2', {}); with (o2) { arguments = 5; } { function arguments() {} } })(); } t1" +
+            ".arguments + ':' + log.join(',');",
+            "5:o2,o1,o1");
+
+        yield return Language(
+            "annex b: typeof inside a with object inside an arrow, before its block function, asks each with object once",
+            "var log = []; function P(n, t) { return new Proxy(t, { has: function (x, k) { if (k === 'arguments')" +
+            " { log.push(n); } return k in x; } }); } var o1 = P('o1', { arguments: 7 }); var r; with (o1) { r = " +
+            "(() => { var o2 = P('o2', {}); var b; with (o2) { b = typeof arguments; } { function arguments() {} " +
+            "} return b; })(); } r + ':' + log.join(',');",
+            "number:o2,o1,o1");
+
+        yield return Language(
+            "annex b: a delete inside a with object inside an arrow, before its block function, asks each with object once",
+            "var log = []; function P(n, t) { return new Proxy(t, { has: function (x, k) { if (k === 'arguments')" +
+            " { log.push(n); } return k in x; } }); } var t1 = { arguments: 1 }; var o1 = P('o1', t1); var r; wit" +
+            "h (o1) { r = (() => { var o2 = P('o2', {}); var d; with (o2) { d = delete arguments; } { function ar" +
+            "guments() {} } return d; })(); } r + ':' + ('arguments' in t1) + ':' + log.join(',');",
+            "true:false:o2,o1");
+
+        yield return Language(
+            "annex b: a call inside a with object inside an arrow, before its block function, asks each with object once",
+            "var log = []; function P(n, t) { return new Proxy(t, { has: function (x, k) { if (k === 'arguments')" +
+            " { log.push(n); } return k in x; } }); } var o1; o1 = P('o1', { arguments: function () { return this" +
+            " === o1; } }); var r; with (o1) { r = (() => { var o2 = P('o2', {}); var c; with (o2) { c = argument" +
+            "s(); } { function arguments() {} } return c; })(); } r + ':' + log.join(',');",
+            "true:o2,o1,o1");
+
+        yield return Language(
+            "annex b: typeof past two arrows' block functions not yet run asks each of three with objects once",
+            "var log = []; function P(n, t) { return new Proxy(t, { has: function (x, k) { if (k === 'arguments')" +
+            " { log.push(n); } return k in x; } }); } var o1 = P('o1', {}); var r; with (o1) { r = (() => { var o" +
+            "2 = P('o2', {}); var s; with (o2) { s = (() => { var o3 = P('o3', {}); var b; with (o3) { b = typeof" +
+            " arguments; } { function arguments() {} } return b; })(); } { function arguments() {} } return s; })" +
+            "(); } r + ':' + log.join(',');",
+            "undefined:o3,o2,o1");
+
+        yield return Language(
+            "annex b: typeof inside a with object in a loop that runs an arrow's block function twice",
+            "var log = []; function P(n, t) { return new Proxy(t, { has: function (x, k) { if (k === 'arguments')" +
+            " { log.push(n); } return k in x; } }); } var o1 = P('o1', {}); var r; with (o1) { r = (() => { var o" +
+            "2 = P('o2', {}); var out = []; for (var i = 0; i < 2; i++) { with (o2) { out.push(typeof arguments);" +
+            " } { function arguments() {} } } return out.join(','); })(); } r + ':' + log.join(',');",
+            "undefined,function:o2,o1,o2");
+
         foreach (var row in EarlyErrors())
         {
             yield return row;

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   17
-// Annotated:        17/17
+// Relevant units:   18
+// Annotated:        18/18
 // Exempt:           0
-// Human-reviewed:   0/17
+// Human-reviewed:   0/18
 // IP risk:          None
 // Security risk:    High
-// Criteria:         1/1
+// Criteria:         2/2
 // Resource impact:  3/10 max
-// Unverified:       17
+// Unverified:       18
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -87,8 +87,13 @@ public sealed partial class JsCompiler
     }
 
     /// <summary>A deletion past <paramref name="gates"/> gates: through the records the model's resolution searches, else static.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=9FA1B9
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=DB66C9
     // Broiler-Human:        PENDING
+    // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: where the search falls back to an
+    // `arguments` binding a block function's evaluation creates, its gate is read first, as EmitDynamicName reads it: made,
+    // the search up to the binding and the binding's deletion; not made, the one search past it. It is now also the
+    // deletion of `delete x` through any searched name (CompileUnary), which emitted the same instructions itself; the
+    // search went straight to the records before the gate, and a deletion the gate turned away searched them again.)
     private void EmitDeletePastGate(Identifier name, int gates)
     {
         if (!Shadowable(name.Name, name, gates, out var reachable, out _))
@@ -97,6 +102,42 @@ public sealed partial class JsCompiler
             return;
         }
 
+        if (TryResolveGated(name.Name, gates, out var gateHops, out _, out _, out var gateMade) && gateMade >= 0)
+        {
+            var gateLive = buffer.Height;
+            var gateNotMade = NewLabel();
+            var gateDone = NewLabel();
+
+            EmitScoped(JsOpcode.LoadScoped, (byte)gateHops, gateMade);
+            Branch(JsOpcode.JumpIfFalse, gateNotMade);
+            EmitDeleteSearch(name, reachable, gates);
+            Branch(JsOpcode.Jump, gateDone);
+
+            Mark(gateNotMade);
+            buffer.Rejoin(gateLive);
+            EmitDeletePastGate(name, gates + 1);
+
+            Mark(gateDone);
+            buffer.Rejoin(gateLive + 1);
+            return;
+        }
+
+        EmitDeleteSearch(name, reachable, gates);
+    }
+
+    /// <summary>
+    /// <c>delete</c> of a name through a search within <paramref name="reachable"/> records: the property of the object that
+    /// answered, else the static deletion past <paramref name="gates"/> gates. The name is never evaluated.
+    /// </summary>
+    /// <remarks>
+    /// Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: the instructions <see cref="EmitDeletePastGate"/>
+    /// and <see cref="CompileUnary"/> each emitted until then, byte for byte.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=D8EB9C
+    // Broiler-Falsified-If: a record outside reachable is asked, the name is evaluated, or the static deletion runs when a with object or eval variable within reachable answered
+    // Broiler-Human:        PENDING
+    private void EmitDeleteSearch(Identifier name, int reachable, int gates)
+    {
         var live = buffer.Height;
         var key = InternedName(name.Name);
         var enclosing = NewLabel();
@@ -120,7 +161,7 @@ public sealed partial class JsCompiler
     // Broiler-Human:        PENDING
     private bool GatedHere(string name) => TryResolveGated(name, 0, out _, out _, out _, out var made) && made >= 0;
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=41D42B
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=48DE52
     // Broiler-Human:        PENDING
     private void CompileUnary(UnaryExpression unary)
     {
@@ -178,27 +219,16 @@ public sealed partial class JsCompiler
             // fall-back arm pushes. The operand is NOT evaluated on either path, because `delete` of
             // a reference never evaluates it.
             case SliceTokenKind.Delete when operand is Identifier bare &&
-                Shadowable(bare.Name, bare, out var reachable):
+                Shadowable(bare.Name, bare, out _):
             {
-                var live = buffer.Height;
-                var key = InternedName(bare.Name);
-                var enclosing = NewLabel();
-                var settled = NewLabel();
-
-                EmitResolve(reachable, key);
-                Emit(JsOpcode.Duplicate);
-                Branch(JsOpcode.JumpIfFalse, enclosing);
-                Emit(JsOpcode.DeleteProperty, key);
-                Branch(JsOpcode.Jump, settled);
-
-                Mark(enclosing);
-                Emit(JsOpcode.Pop);
                 // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the static half is
                 // EmitStaticDelete, which reads an `arguments` binding's gate; it read "if (Resolvable(bare.Name)) {
                 // LoadFalse } else if (TryEvalHops(out var evalHops)) { DeleteEvalName } else { DeleteGlobalBinding }".)
-                EmitStaticDelete(bare, 0);
-                Mark(settled);
-                buffer.Rejoin(live + 1);
+                // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: the search and its static half
+                // are EmitDeletePastGate's, which reads an `arguments` binding's gate before the search; this arm emitted
+                // the same search itself, "EmitResolve(reachable, key); Duplicate; JumpIfFalse enclosing; DeleteProperty
+                // key; Jump settled; enclosing: Pop; EmitStaticDelete(bare, 0)", with reachable from the arm's condition.)
+                EmitDeletePastGate(bare, 0);
                 return;
             }
 

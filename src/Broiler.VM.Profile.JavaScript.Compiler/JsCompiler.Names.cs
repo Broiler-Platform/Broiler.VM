@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   27
-// Annotated:        27/27
+// Relevant units:   31
+// Annotated:        31/31
 // Exempt:           0
-// Human-reviewed:   0/27
+// Human-reviewed:   0/31
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         6/6
+// Criteria:         10/10
 // Resource impact:  3/10 max
-// Unverified:       27
+// Unverified:       31
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -123,17 +123,28 @@ public sealed partial class JsCompiler
     /// <paramref name="gates"/> counts the gates the read has already passed, and <paramref name="reference"/> is the node
     /// whose resolution the shared model answers, which says whether the records past a gate are searched.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=133CD6
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=7A5F78
     // Broiler-Human:        PENDING
     // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the gate of an `arguments` binding a block
     // function's evaluation creates is read first; the signature read "EmitStaticLoad(string name, bool orUndefined)".)
-    private void EmitStaticLoad(string name, bool orUndefined, SyntaxNode reference, int gates = 0)
+    // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: SEARCHED SAYS THE SEARCH PAST EVERY GATE NOT
+    // MADE HAS RUN (EmitGatedResolve), so past a gate not made the read is the next binding's, with no second search; the
+    // signature read "EmitStaticLoad(string name, bool orUndefined, SyntaxNode reference, int gates = 0)".)
+    private void EmitStaticLoad(string name, bool orUndefined, SyntaxNode reference, int gates = 0, bool searched = false)
     {
         if (TryResolveGated(name, gates, out var hops, out var slot, out _, out var made))
         {
             if (made >= 0)
             {
-                EmitArgumentsGate(hops, slot, made, () => EmitLoadPastGate(name, orUndefined, reference, gates + 1), pushes: 1);
+                EmitArgumentsGate(
+                    hops,
+                    slot,
+                    made,
+                    searched
+                        ? () => EmitStaticLoad(name, orUndefined, reference, gates + 1, searched: true)
+                        : () => EmitLoadPastGate(name, orUndefined, reference, gates + 1),
+                    pushes: 1);
+
                 return;
             }
 
@@ -196,8 +207,15 @@ public sealed partial class JsCompiler
     /// writes it as an object environment record does, which is a ReferenceError in strict code
     /// when the property is gone.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C1AFE9
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=E63EDA
     // Broiler-Human:        PENDING
+    // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: WHERE THE SEARCH FALLS BACK TO AN `arguments`
+    // BINDING A BLOCK FUNCTION'S EVALUATION CREATES, the reference is resolved by the gates first (EmitGatedResolve), one
+    // search past the gates not made, and its static read and write go to the binding the gates select without searching
+    // again (searched: true), so a with object is asked once to resolve the reference and once more by the write, as
+    // GetIdentifierReference and an object record's SetMutableBinding ask it. The resolution read "EmitResolve(limit, key);",
+    // the static read "EmitStaticLoad(name, orUndefined: false, reference);" and the static write "EmitStaticStore(span,
+    // name, reference);", which searched again past a gate not made.)
     private bool TryEmitShadowedReference(SliceSourceSpan span, string name, SyntaxNode reference, bool read, System.Action produce)
     {
         if (!Shadowable(name, reference, out var limit))
@@ -209,8 +227,16 @@ public sealed partial class JsCompiler
         var key = InternedName(name);
         var staticWrite = NewLabel();
         var done = NewLabel();
+        var gated = GatedHere(name);
 
-        EmitResolve(limit, key);
+        if (gated)
+        {
+            EmitGatedResolve(name, reference, key, 0);
+        }
+        else
+        {
+            EmitResolve(limit, key);
+        }
 
         if (read)
         {
@@ -225,7 +251,7 @@ public sealed partial class JsCompiler
 
             Mark(staticRead);
             buffer.Rejoin(live + 1);
-            EmitStaticLoad(name, orUndefined: false, reference);
+            EmitStaticLoad(name, orUndefined: false, reference, searched: gated);
 
             Mark(readDone);
             buffer.Rejoin(live + 2);
@@ -244,11 +270,67 @@ public sealed partial class JsCompiler
         Mark(staticWrite);
         buffer.Rejoin(live + 2);
         Emit(JsOpcode.Pop);
-        EmitStaticStore(span, name, reference);
+        EmitStaticStore(span, name, reference, searched: gated);
 
         Mark(done);
         buffer.Rejoin(live + 1);
         return true;
+    }
+
+    /// <summary>
+    /// Pushes the reference of a name whose search falls back to an <c>arguments</c> binding a block function's evaluation
+    /// creates, past <paramref name="gates"/> gates: the object a search answered with, or a false value for the static
+    /// binding, the gates read first and one search made, over the records before the first binding that is made.
+    /// </summary>
+    /// <remarks>
+    /// Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34. A gate made ends the search at its binding; a
+    /// gate not made is passed, and the next is read, as GetIdentifierReference passes a record with no binding of the name.
+    /// The static half that follows is the binding the same gates select (<c>searched: true</c>).
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=892A08
+    // Broiler-Falsified-If: a with object or eval variable is asked more than once, a record past a made arguments binding is asked, or the records past a binding not made are not asked
+    // Broiler-Human:        PENDING
+    private void EmitGatedResolve(string name, SyntaxNode reference, ushort key, int gates)
+    {
+        if (TryResolveGated(name, gates, out var hops, out _, out _, out var made) && made >= 0)
+        {
+            var live = buffer.Height;
+            var notMade = NewLabel();
+            var done = NewLabel();
+
+            EmitScoped(JsOpcode.LoadScoped, (byte)hops, made);
+            Branch(JsOpcode.JumpIfFalse, notMade);
+            EmitResolveBefore(name, reference, key, gates);
+            Branch(JsOpcode.Jump, done);
+
+            Mark(notMade);
+            buffer.Rejoin(live);
+            EmitGatedResolve(name, reference, key, gates + 1);
+
+            Mark(done);
+            buffer.Rejoin(live + 1);
+            return;
+        }
+
+        EmitResolveBefore(name, reference, key, gates);
+    }
+
+    /// <summary>
+    /// The search over the records past <paramref name="gates"/> gates and before the next binding, or <c>undefined</c>
+    /// where the model's resolution searches none of them.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=CA2782
+    // Broiler-Falsified-If: the search reaches a record at or past the binding past the gates, or a record the model's resolution searches past the gates is not asked
+    // Broiler-Human:        PENDING
+    private void EmitResolveBefore(string name, SyntaxNode reference, ushort key, int gates)
+    {
+        if (Shadowable(name, reference, gates, out var limit, out _))
+        {
+            EmitResolve(limit, key);
+            return;
+        }
+
+        Emit(JsOpcode.LoadUndefined);
     }
 
     /// <summary>Writes the value on the stack to a name, resolving it now.</summary>
@@ -256,11 +338,15 @@ public sealed partial class JsCompiler
     /// For the writes that have no right-hand side to order against - a declaration's initialiser
     /// and a loop variable - where resolving at the write is resolving first.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=B84803
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=82B949
     // Broiler-Human:        PENDING
     // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the gates already passed are counted, and
     // the static write is the reference's; the signature read "StoreNameAfterTheValue(SliceSourceSpan span, string name,
     // SyntaxNode reference)" and the two writes "EmitStaticStore(span, name)".)
+    // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: where the search falls back to an
+    // `arguments` binding a block function's evaluation creates, its gate is read first, as EmitDynamicName reads it: made,
+    // the search up to the binding; not made, the one search past it. The searched branch read the same with no gate
+    // before it, and a write the gate turned away searched the records before it a second time.)
     private void StoreNameAfterTheValue(SliceSourceSpan span, string name, SyntaxNode reference, int gates = 0)
     {
         // A WRITE ASKS THE SAME OBJECTS A READ ASKS, AND THE TWO ANSWERS DIFFER. `with (o) { x = 1 }`
@@ -269,33 +355,69 @@ public sealed partial class JsCompiler
         // branches leave the assigned value on the stack, because an assignment is an expression.
         if (Shadowable(name, reference, gates, out var limit, out _))
         {
-            // The value is already on the stack and both branches give it back, so the height at
-            // the join is the height here - which the straight-line model cannot see, because the
-            // path it walks is only one of the two.
-            var live = buffer.Height;
-            var key = InternedName(name);
-            var enclosing = NewLabel();
-            var done = NewLabel();
+            if (TryResolveGated(name, gates, out var gateHops, out _, out _, out var gateMade) && gateMade >= 0)
+            {
+                var gateLive = buffer.Height;
+                var gateNotMade = NewLabel();
+                var gateDone = NewLabel();
 
-            EmitResolve(limit, key);
-            Emit(JsOpcode.Duplicate);
-            Branch(JsOpcode.JumpIfFalse, enclosing);
+                EmitScoped(JsOpcode.LoadScoped, (byte)gateHops, gateMade);
+                Branch(JsOpcode.JumpIfFalse, gateNotMade);
+                EmitStoreSearch(span, name, reference, limit, gates);
+                Branch(JsOpcode.Jump, gateDone);
 
-            // The value is under the base and `SetProperty` wants it above, so one exchange turns
-            // [value, base] into [base, value] and the instruction gives the value back.
-            Emit(JsOpcode.Swap);
-            Emit(JsOpcode.SetProperty, key);
-            Branch(JsOpcode.Jump, done);
+                Mark(gateNotMade);
+                buffer.Rejoin(gateLive);
+                StoreNameAfterTheValue(span, name, reference, gates + 1);
 
-            Mark(enclosing);
-            Emit(JsOpcode.Pop);
-            EmitStaticStore(span, name, reference, gates);
-            Mark(done);
-            buffer.Rejoin(live);
+                Mark(gateDone);
+                buffer.Rejoin(gateLive);
+                return;
+            }
+
+            EmitStoreSearch(span, name, reference, limit, gates);
             return;
         }
 
         EmitStaticStore(span, name, reference, gates);
+    }
+
+    /// <summary>
+    /// The search <see cref="StoreNameAfterTheValue"/> lowers a write to: the object a search within <paramref name="limit"/>
+    /// answered with is written, and otherwise the static binding past <paramref name="gates"/> gates.
+    /// </summary>
+    /// <remarks>
+    /// Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: the searched branch
+    /// <see cref="StoreNameAfterTheValue"/> had until then, byte for byte.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=CA6312
+    // Broiler-Falsified-If: a record outside limit is asked, or the static binding is written when a with object or eval variable within it answered
+    // Broiler-Human:        PENDING
+    private void EmitStoreSearch(SliceSourceSpan span, string name, SyntaxNode reference, int limit, int gates)
+    {
+        // The value is already on the stack and both branches give it back, so the height at
+        // the join is the height here - which the straight-line model cannot see, because the
+        // path it walks is only one of the two.
+        var live = buffer.Height;
+        var key = InternedName(name);
+        var enclosing = NewLabel();
+        var done = NewLabel();
+
+        EmitResolve(limit, key);
+        Emit(JsOpcode.Duplicate);
+        Branch(JsOpcode.JumpIfFalse, enclosing);
+
+        // The value is under the base and `SetProperty` wants it above, so one exchange turns
+        // [value, base] into [base, value] and the instruction gives the value back.
+        Emit(JsOpcode.Swap);
+        Emit(JsOpcode.SetProperty, key);
+        Branch(JsOpcode.Jump, done);
+
+        Mark(enclosing);
+        Emit(JsOpcode.Pop);
+        EmitStaticStore(span, name, reference, gates);
+        Mark(done);
+        buffer.Rejoin(live);
     }
 
     /// <summary>Writes a name the way the enclosing scopes alone would resolve it.</summary>
@@ -308,19 +430,29 @@ public sealed partial class JsCompiler
     /// <c>with</c> around the assignment changes which branch runs rather than what the rule is —
     /// which is what that remark always wanted and did not have.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=EB4DF0
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=4110AA
     // Broiler-Human:        PENDING
     // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the gate of an `arguments` binding a block
     // function's evaluation creates is read first, and the write goes past it while it is not made; the signature read
     // "EmitStaticStore(SliceSourceSpan span, string name)".)
-    private void EmitStaticStore(SliceSourceSpan span, string name, SyntaxNode reference, int gates = 0)
+    // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: searched, as EmitStaticLoad's, writes the
+    // next binding past a gate not made with no second search; the signature read "EmitStaticStore(SliceSourceSpan span,
+    // string name, SyntaxNode reference, int gates = 0)".)
+    private void EmitStaticStore(SliceSourceSpan span, string name, SyntaxNode reference, int gates = 0, bool searched = false)
     {
         if (TryResolveGated(name, gates, out var hops, out var slot, out var constant, out var made))
         {
             if (made >= 0)
             {
                 EmitArgumentsGate(
-                    hops, slot, made, () => StoreNameAfterTheValue(span, name, reference, gates + 1), pushes: 0, store: true);
+                    hops,
+                    slot,
+                    made,
+                    searched
+                        ? () => EmitStaticStore(span, name, reference, gates + 1, searched: true)
+                        : () => StoreNameAfterTheValue(span, name, reference, gates + 1),
+                    pushes: 0,
+                    store: true);
 
                 return;
             }
@@ -529,13 +661,63 @@ public sealed partial class JsCompiler
     /// language says the second read sees that. That is the price of the construct rather than a
     /// shortcoming of this lowering, and it is why nothing outside a <c>with</c> body pays any of it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C1FCB5
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=3F5737
     // Broiler-Human:        PENDING
     // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the gates already passed are counted, for
     // the receiver's question and the static read; the signature read "EmitDynamicName(string name, SyntaxNode reference,
     // int limit, bool wantsBase, bool orUndefined)", the question "Shadowable(name, reference, out _, out var
     // evalVariables)" and the read "EmitStaticLoad(name, orUndefined)".)
+    // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: WHERE THE SEARCH FALLS BACK TO AN `arguments`
+    // BINDING A BLOCK FUNCTION'S EVALUATION CREATES, ITS GATE IS READ FIRST, so a with object between the reference and the
+    // binding is asked once, as GetIdentifierReference asks each record once: made, the search up to the binding and then
+    // the binding; not made, the one search past it, from the innermost record. The search itself moved, unchanged, to
+    // EmitDynamicNameSearch; the method was that search alone, so a read the gate turned away searched the records before
+    // it a second time, past it.)
     private void EmitDynamicName(string name, SyntaxNode reference, int limit, bool wantsBase, bool orUndefined, int gates = 0)
+    {
+        if (TryResolveGated(name, gates, out var gateHops, out _, out _, out var gateMade) && gateMade >= 0)
+        {
+            var gateLive = buffer.Height;
+            var gateNotMade = NewLabel();
+            var gateDone = NewLabel();
+
+            EmitScoped(JsOpcode.LoadScoped, (byte)gateHops, gateMade);
+            Branch(JsOpcode.JumpIfFalse, gateNotMade);
+            EmitDynamicNameSearch(name, reference, limit, wantsBase, orUndefined, gates);
+            Branch(JsOpcode.Jump, gateDone);
+
+            Mark(gateNotMade);
+            buffer.Rejoin(gateLive);
+
+            if (wantsBase)
+            {
+                EmitCalleePastGate(name, reference, gates + 1);
+            }
+            else
+            {
+                EmitLoadPastGate(name, orUndefined, reference, gates + 1);
+            }
+
+            Mark(gateDone);
+            buffer.Rejoin(gateLive + (wantsBase ? 2 : 1));
+            return;
+        }
+
+        EmitDynamicNameSearch(name, reference, limit, wantsBase, orUndefined, gates);
+    }
+
+    /// <summary>
+    /// The search <see cref="EmitDynamicName"/> lowers a name to: ask the records within <paramref name="limit"/>, and fall
+    /// back to the static address past <paramref name="gates"/> gates.
+    /// </summary>
+    /// <remarks>
+    /// Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: the body <see cref="EmitDynamicName"/> had until
+    /// then, byte for byte, so that a name whose search meets no gate is lowered exactly as before.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=3145C1
+    // Broiler-Falsified-If: a record outside limit is asked, the fall-back is reached when a with object or eval variable within it answered, or a callee's receiver is an eval-variables object
+    // Broiler-Human:        PENDING
+    private void EmitDynamicNameSearch(string name, SyntaxNode reference, int limit, bool wantsBase, bool orUndefined, int gates)
     {
         var live = buffer.Height;
         var key = InternedName(name);
