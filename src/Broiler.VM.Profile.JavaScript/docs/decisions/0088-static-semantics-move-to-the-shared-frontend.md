@@ -1429,6 +1429,87 @@ the rule for window 1; the additions above are left as written, and where this n
     asked once"; it is asked once by the search, and once more by the read, write or call an object record answers, as
     the addition above says.
 
+*(Added 2026-12-01, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`, by the records commit that carries this
+paragraph, under the owner's answers 35a to 35d, which were asked after the rehearsal's runs were seen and before any
+judged run of any part of bundle `sjl-15-001`'s rule for window 1; the additions above are left as written, and where
+this one qualifies one it quotes it.)* **The rehearsal, and the owner's answers 35a to 35d.**
+
+- **The rehearsal** (scratch, 2026-12-01, notes `SCRATCH/sjl-rest/w1/rehearsal/`): a clean `git archive` of
+  `origin/main` at `61a9c37f` and one of this branch at `e995ee00`, each without `docs/evidence/` but its
+  `sjl-13-001/inputs`, one tree at a time, through the gate: the parse corpus B1 to B5 with the census, `--checks
+  --verbose`, the engine-level vectors at revision 44, test262 on the wide manifest in both forms, part G's twins and
+  their artifacts, part J's workloads' hashes, and probes, compared with the bundle's own tools against a list of the
+  differences expected, written and hashed (2026-12-01T16:48:34Z) before any run (`rehearsal/predeclared.md`). It is no
+  run of the rule ("A run at any other commit ... is not a run of this rule and decides nothing."), and nothing here is
+  met or accepted. Every difference fell in that list but two passing `--checks` rows' counts (reading PR-35a below); no
+  twin or workload moved for a class F row, so question Q-W1-5 was not asked. Two failures that did not repeat, and a
+  records item on reading PR-26, were seen apart (answers 35c and 35d below).
+- **The owner's answers 35a to 35d**, quoted as the session's notes record them, each the owner's own, asked after the
+  rehearsal's runs (workflow run `wf_1e72ed79-390`, branch head `e995ee00`, base `61a9c37f`) were seen and before any
+  judged run of any part of the rule for window 1; they are written after those runs were seen:
+
+  > Asked (2026-12-01, in chat; header "Count rows"): "W1-2 rehearsal stop: two passing --checks rows print a different count at the head than at main 61a9c37f. 'suspending-units-keep-bindings-resident' goes from 13 to 14 of 14, and 'the plan keeps its own books' from 3341 to 3344 answers. Both stay ok. Decoded, each is one function whose parameters have defaults ('params' in the generators program; 'f' in 'destructuring parameters with defaults'). Each gains a body environment (one PushScope, +3 bytes), which is FF4 'wider', class P under answer 23. Both first move at 52ffd1f2, the function-facts commit. The expected-differences list admitted only fuel figures as printed text that may move. How should these two counts be treated?" Chosen: "Admit as class P (Recommended)", whose text was: "Dated reading: a count a passing --checks row prints that moves only with a decoded class P function fact belongs to class P, the same footing as JSD-0088's fuel-figure sentence. Recorded with both decodes; W1-3 proceeds." Not taken: "Name these two rows only" ("Record just these two rows by name in JSD-0088's cut-over section. Any other count that moves in a later run is a stop again."); "Hold window 1" ("Admit neither. W1-3 waits while a stage looks for a compiler change that keeps both counts (unlikely without undoing FF4).").
+
+  > Asked (2026-12-01, in chat; header "List sources"): "Three entries on the W1-2 expected-differences list come from neither the three dated rule files, PR-20 nor the plan's noise kinds. Two come from JSD-0088: the fuel figures passing rows print, which moved five times (for example 186→188 and 12679746→12682035), and test262 T052882/T052982. The third comes from pin-13's README ('the same split in the bytecode form'). The list was hashed before any run. Do these stay as admitted for W1-6/W1-7's judged runs?" Chosen: "Keep all three (Recommended)", whose text was: "They stay admitted as written, with a dated note naming where each comes from." Not taken: "Rule files only" ("Drop them: any move they covered becomes a stop that comes to you in the judged runs.").
+
+  > Asked (2026-12-01, in chat; header "Run flakes"): "Two failures appeared once in W1-2 and did not come back, and no noise kind covers either. (1) In one base build of main, four value/differential --checks rows failed on a NaN sign: bytecode 7ff80000, value fff80000. Three fresh builds passed, but that build was deleted before it could be run again. (2) In one head run, test262 Atomics/notify/notify-all.js [sloppy] failed in bytecode with an uncaught TypeError; it passed in 13+ later runs at both archives. Neither is a difference between main and the branch. How should W1-6/W1-7's judged runs treat something like this?" Chosen: "Rerun once, then ask (Recommended)", whose text was: "No new noise kind. The failing build is kept and rerun once on the same binaries; whether or not it repeats, it is recorded and brought to you before judgement." Not taken: "Add a noise kind now" ("A dated rule revision admitting, as noise, a failure on both archives' kinds that does not repeat on a same-binary rerun. A revision written after runs were seen."); "Investigate first" ("Before W1-3, a stage chases both causes (the NaN sign looks like a JIT or hardware path; the Atomics test is multi-agent timing).").
+
+  > Asked (2026-12-01, in chat; header "PR-26 note"): "W1-2 found a records item. PR-26's two cases V029/V030 (row AB1) are recorded in Broiler.JS correspondence.md:92 as a Broiler.VM defect. Run alone, both answer 'undefined' at both main and the branch, which is the edition's answer. They answer 'function' only when run in one realm after V023, which creates a global g; there the edition also gives 'function'. So no VM defect shows, and PR-26 does not move. Where should that be recorded?" Chosen: "Note in this bundle (Recommended)", whose text was: "Dated note in sjl-15-001's records at W1-9. Broiler.JS's correspondence row is corrected at its next records change." Not taken: "Leave to SJL-15.4" ("Record nothing now; window 2 picks it up with p9 and v05–v07."); "Also fix Broiler.JS now" ("The bundle note, plus a separate Broiler.JS records PR correcting correspondence.md now.").
+
+  No rule file carries answers 35a to 35d: none adds a class or a row, and no rule file is touched or added by this
+  commit.
+- **Reading PR-35a** (answer 35a; the owner's dated reading of 2026-12-01, written after the rehearsal's runs were
+  seen). A count that a passing `--checks` row prints, which moves only with a decoded class P function fact, belongs to
+  class P, on the same footing as this record's sentence "the fuel figures some passing rows print move with class P's
+  function facts" (the cut-over record's paragraph "The `--checks` rows revised"): it is listed with its row, its
+  program, the function and its place, and the decoded difference, and the row stays `ok`. A count that moves
+  otherwise, or a row whose verdict moves, is not class P's by this reading. The two rows the rehearsal showed, each the
+  same at `a6b8ba06` as at the base and first moving at `52ffd1f2`, the function-facts commit (rows FF3, FF4 and FF5),
+  where it is as at the head:
+
+  | Row | At the base `61a9c37f` | At `e995ee00` | Program, function and place | Decoded difference |
+  |---|---|---|---|---|
+  | `value/frame-codec/suspending-units-keep-bindings-resident` (`ValueFormChecks.cs:876`, its programs at :784) | "13 of 14 suspending units keep bindings resident" | "14 of 14 suspending units keep bindings resident" | the program `generators`, its generator `params(a, b = a * 2, ...rest)` at 12:1 (`ValueFormChecks.cs:798`), unit 6 | FF4, wider: the model gives the function a variable environment of its own (its parameters hold an expression) where the base binder did not; the parameters' record holds 4 slots where it held 5, and one added `PushScope` (+3 bytes, the unit's code 81 to 84 bytes) makes a body environment holding `s`, which stays resident across the `yield` (resident words 0 to 1), so the unit is the fourteenth that keeps bindings resident. Units 7 and 8 (`catching`, `nested`) differ only in seven absolute jump targets, each shifted by those 3 bytes; nothing else differs |
+  | `the plan keeps its own books` (`NativeTemplateScanChecks.cs:518`) | "... 3341 answers run through the dispatches ..." | "... 3344 answers run through the dispatches ..." | the program "destructuring parameters with defaults" (`NativeTemplateScanChecks.cs:1102`), its function `f` at 1:1, unit 1 | FF4, wider, the same way: one added `PushScope` (+3 bytes, the unit's code 181 to 184 bytes); the record's slots unchanged (5), and the unit's heads and layout entries unchanged (32 and 199). The dispatches walk every offset of the unit, so its answers go from 186 to 189, and the row's total by those 3; nothing else differs |
+
+  The line numbers are at `e995ee00`. The decodes are scratch (`SCRATCH/sjl-rest/w1/rehearsal/fix1/compare/`,
+  `susp-generators-units.txt` and `books-destructuring-units.txt`): a reading aid that calls the checks' own helpers
+  reproduces each row's figures at the base, `a6b8ba06`, `52ffd1f2` and `e995ee00`, and the lowering's facts, read at
+  `52ffd1f2` by an instrumented build, differ from the base binder's in these programs in one fact alone, FF4 wider, at
+  the function named. Under the owner's answer 23 class P admits FF4 in either direction (the rule's revision of
+  2026-11-30), so both moves are class P's.
+- **Answer 35b's note: what W1-6's and W1-7's judged runs admit beyond the rule's three dated revisions of 2026-11-30
+  and reading PR-20** (W1-6 and W1-7 are the session's plan's local base and after runs, taken after the merge). The
+  predeclared list stays as hashed. Its entries that come from neither the rule, as its revisions give it, nor reading
+  PR-20 with its noise kinds, and the one this commit adds, each with its source:
+  - the fuel figures passing `--checks` rows print, which move with class P's function facts: this record's cut-over
+    sentence quoted above;
+  - test262 T052882 and T052982 under class P's listed FF5 kind: this record's table of 2026-11-30, after review
+    ("Class P's two inputs whose eval mark came from a mention that is not a call, by row");
+  - "the same split in the bytecode form", an exhausted variant whose allowance moves between fuel and the wall clock in
+    the bytecode form as in the native, listed apart as noise: bundle `sjl-15-001`'s
+    [`pin-13/README.md`](../../../../docs/evidence/sjl-15-001/pin-13/README.md), its paragraph "The exhausted variants"
+    ("it is which of two ceilings a busy machine reaches first, not an answer that moved");
+  - and reading PR-35a, above.
+- **Answer 35c's note: a failing build in the judged runs.** In W1-6 and W1-7, a build whose run fails keeps its
+  binaries until it is run once more on the same binaries; whatever that rerun shows, the failure is recorded and goes
+  to the owner before judgement; no noise kind is added. The two instances the rehearsal observed, in a rehearsal that
+  decides nothing, neither a difference between the base and the branch: (1) in one build of the base `61a9c37f`, four
+  rows failed on a NaN's sign, `value/differential/binary`, `value-flat/differential/binary`,
+  `value/differential/bindings-and-the-stack` and `value-flat/differential/bindings-and-the-stack` (bytecode
+  `0 27 28 7ff80000.1`, value `0 27 28 fff80000.0`); three fresh builds of the same commit passed them, and the failing
+  build was deleted before it was run again, so whether the build or the run caused it is not known; (2) in one run of
+  the head `e995ee00`, test262's `test/built-ins/Atomics/notify/notify-all.js` [sloppy] failed in the bytecode form with
+  an uncaught `TypeError`, and it passed in every later run at both archives (a second whole run of the head's bytecode
+  form, and runs of its directory in both forms).
+- **Answer 35d** (dated 2026-12-01): the note on reading PR-26's cases V029 and V030, which the addition of 2026-11-30,
+  after review, says is "owed to the rehearsal, before any run, and filed then as a dated addition here", is a records
+  item of W1-9 (the session's plan's judgement and evidence records of window 1), in this bundle, and is not filed here.
+- **The session's readings (h) and (i)**, taken under the owner's direction of 2026-10-18 beside answers 35a to 35d, as
+  the session's notes record them, with their alternatives (the paths in them are under `SCRATCH/sjl-rest/w1/`):
+
+  > Session readings taken under the owner's direction of 2026-10-18 at the same time (alternatives recorded): (h) the declarations.js workload move (part J; 150 functions FF4 wider, 150 nested generators shifted only in absolute jump targets; decoded in `rehearsal/fix1/compare/declarations-units.txt`) is class P as answer 23 already reads it, listed against the after arm's own hash, and is not a stop (alternative: an owner question); (i) the r05/r06 probes did not reproduce V029/V030 and are superseded by Broiler.JS's run_probes.sh runs at both archives (`rehearsal/fix1/{base,head}/probes/`), which are what 35d rests on (alternative: re-run the rehearsal's probe step).
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its

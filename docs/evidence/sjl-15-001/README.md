@@ -1334,3 +1334,28 @@ are left as written, and where this note corrects one it quotes it.)* **The revi
     13:26:56Z, and the records commit `cd581a06` is of 13:29:09Z. The sixth stage's brief asked for no PR-20 change, so
     the entry is that stage's own decision; the alternative not taken was to leave PR-20 as it is and let part H read
     rows 675 and 677 under the owner's answer 34 directly. The entry widens no class.
+
+*(Noted 2026-12-01, last, on the branch `vm-w1-2026-11-29` with the records commit that carries this note, after the
+rehearsal's runs were seen and before any judged run of any part of the rule for window 1; the notes above are left as
+written.)* **The rehearsal is taken, and the owner has answered what it raised.**
+
+- **The state.** The branch's head is this records commit, on `e995ee00`; the branch's code is complete. The rehearsal
+  was taken on 2026-12-01 in scratch, from clean archives of `61a9c37f` and `e995ee00`, against a list of the
+  differences expected written and hashed before any run. It is no run of the rule ("A run at any other commit ... is
+  not a run of this rule and decides nothing."): window 1's base still does not exist, the State paragraph's "No run of
+  the rule has been taken" still holds, and nothing here is met or accepted.
+- **What it showed.** Every difference fell in that list but the counts two passing `--checks` rows print; no part G
+  twin or part J workload moved for a class F row, so question Q-W1-5 was not asked. Two failures that did not repeat,
+  and a records item on reading PR-26, were seen apart.
+- **The owner's answers 35a to 35d**, asked after the rehearsal's runs were seen and before any judged run, each quoted
+  whole in JSD-0088's cut-over record with the options not taken, beside the session's readings (h) and (i): 35a,
+  "Admit as class P", the dated reading PR-35a, recorded there with both rows' decodes; 35b, "Keep all three", the
+  predeclared list kept as hashed, with a note there naming each entry's source; 35c, "Rerun once, then ask", which
+  binds the judged runs' scripts (a failing build kept, rerun once on the same binaries, and the owner asked before
+  judgement); 35d, "Note in this bundle", a records item of window 1's evidence records. No rule file is touched or
+  added: none of the four adds a class or a row.
+- **The predeclared list (PR-20)** is not edited. Beside it and the rule's three revisions of 2026-11-30, the judged runs
+  admit the entries JSD-0088's addition of the same day names with their sources: the fuel figures passing rows print,
+  T052882 and T052982, the bytecode form's split of an exhausted allowance, and reading PR-35a.
+- **Next.** The review of the whole branch from `61a9c37f`, its fixes, and the pre-merge check; then the branch is
+  pushed and its merge proposed, under the hold of reading PR-7.
