@@ -1359,3 +1359,14 @@ written.)* **The rehearsal is taken, and the owner has answered what it raised.*
   T052882 and T052982, the bytecode form's split of an exhausted allowance, and reading PR-35a.
 - **Next.** The review of the whole branch from `61a9c37f`, its fixes, and the pre-merge check; then the branch is
   pushed and its merge proposed, under the hold of reading PR-7.
+
+*(Noted 2026-12-02, after review of the whole branch from `61a9c37f`, on the branch `vm-w1-2026-11-29`, before any judged
+run of any part of the rule for window 1; each item is added by the records commit after review that carries it, and
+the notes above are left as written.)* **What the review of the whole branch found in the records.**
+
+- **`a6b8ba06` stays on the branch.** The note of 2026-11-30, after review of the branch at `a6b8ba06`, says "Whether it
+  stays on the branch while the facts question is open, or is set aside until it is answered, is the owner's to decide;
+  it stays until then." The session decided it that day, under the owner's direction of 2026-10-18, beside the owner's
+  answers 30 and 31: `a6b8ba06` stays, since its moves are MR2's byte-only move alone. Not taken: setting it aside until
+  the owner's answer 30 was given. JSD-0088's cut-over record quotes the reading with its alternative in its addition of
+  2026-12-02; the note of 2026-11-30 is left as written.

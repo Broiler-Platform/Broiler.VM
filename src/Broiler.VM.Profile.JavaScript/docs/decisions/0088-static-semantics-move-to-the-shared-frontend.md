@@ -1510,6 +1510,25 @@ this one qualifies one it quotes it.)* **The rehearsal, and the owner's answers 
 
   > Session readings taken under the owner's direction of 2026-10-18 at the same time (alternatives recorded): (h) the declarations.js workload move (part J; 150 functions FF4 wider, 150 nested generators shifted only in absolute jump targets; decoded in `rehearsal/fix1/compare/declarations-units.txt`) is class P as answer 23 already reads it, listed against the after arm's own hash, and is not a stop (alternative: an owner question); (i) the r05/r06 probes did not reproduce V029/V030 and are superseded by Broiler.JS's run_probes.sh runs at both archives (`rehearsal/fix1/{base,head}/probes/`), which are what 35d rests on (alternative: re-run the rehearsal's probe step).
 
+*(Added 2026-12-02, after review of the whole branch from `61a9c37f`, at SJL-15.3's window 1, on the branch
+`vm-w1-2026-11-29`, before any judged run of any part of bundle `sjl-15-001`'s rule for window 1; each item is added by
+the records commit after review that carries it, the additions above are left as written, and where an item qualifies
+one it quotes it.)* **What the review of the whole branch found in the records.**
+
+- **Commit `a6b8ba06` stays on the branch: the session's reading of 2026-11-30, filed.** The bundle README's note of
+  2026-11-30, after review of the branch at `a6b8ba06`, says: "`a6b8ba06` was made after that stop; its differences are
+  all MR2's byte-only move. Whether it stays on the branch while the facts question is open, or is set aside until it is
+  answered, is the owner's to decide; it stays until then." The session decided it that day, under the owner's
+  direction of 2026-10-18, beside the owner's answers 30 and 31 and with reading PR-MR2a (which the addition of
+  2026-11-30, after review, above records with its alternative), and no record on the branch said so until this item.
+  As the session's notes record the two readings, with their alternatives:
+
+  > Session readings taken under the owner's direction of 2026-10-18 at the same time (alternatives recorded): commit `a6b8ba06` (MR2, made after the facts stop) stays on the branch, since its moves are MR2's byte-only move alone (alternative: set it aside until answer 30); reading PR-MR2a (a length byte that changes only because the flags varint shrank is part of MR2's byte-only move) stands (alternative: the length byte outside MR2's letter, an owner question).
+
+  So `a6b8ba06` stays on the branch, since its moves are MR2's byte-only move alone. **Not taken:** setting it aside
+  until the owner's answer 30 was given. The README's note is left as written; this item settles its "it stays until
+  then".
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its
