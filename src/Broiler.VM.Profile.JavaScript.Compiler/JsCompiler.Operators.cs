@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   14
-// Annotated:        14/14
+// Relevant units:   18
+// Annotated:        18/18
 // Exempt:           0
-// Human-reviewed:   0/14
+// Human-reviewed:   0/18
 // IP risk:          None
-// Security risk:    Medium
-// Criteria:         0/0
+// Security risk:    High
+// Criteria:         2/2
 // Resource impact:  3/10 max
-// Unverified:       14
+// Unverified:       18
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -24,8 +24,144 @@ namespace Broiler.VM.Profile.JavaScript.Compiler;
 // Broiler-Human:        PENDING
 public sealed partial class JsCompiler
 {
+    /// <summary>
+    /// <c>delete</c> of a name no <c>with</c> object or eval variable answered: <c>false</c> for a slot binding, the
+    /// caller's deletion for eval code's free name, the global's otherwise; for an <c>arguments</c> binding a block
+    /// function's evaluation creates, <c>true</c> and the binding gone once it is made, and the deletion past it before.
+    /// </summary>
+    /// <remarks>
+    /// <b>`delete x` FOR A BARE NAME NEVER EVALUATES `x`.</b> The operator takes a reference and asks whether it can be
+    /// removed, so a lowering that read the name and threw the value away answered `true` for a `var` the language says is
+    /// not deletable and threw a `ReferenceError` for a name nobody declared - where the language answers `true`. A name
+    /// this unit resolves to a SLOT is answered here, because a slot binding is never deletable and the compiler already
+    /// knows which names those are. <b>A NAME EVAL CODE DOES NOT BIND IS DELETED WHERE THE CALLER'S SCOPE BINDS IT</b>,
+    /// which is `false` for a declarative binding and a deletion for a `with` object's property. <b>The one deletable slot
+    /// binding</b> is an `arguments` binding a block function's evaluation created: the declarative record's
+    /// SetMutableBinding creates it with CreateMutableBinding(N, true), and DeleteBinding removes it and answers `true`
+    /// (added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32), which clears its gate.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=BEDC1A
+    // Broiler-Falsified-If: a slot binding other than a made arguments binding a block function's evaluation creates is answered deletable, or that binding is answered not deletable or survives the deletion
+    // Broiler-Human:        PENDING
+    private void EmitStaticDelete(Identifier name, int gates)
+    {
+        if (TryResolveGated(name.Name, gates, out var hops, out var slot, out _, out var made))
+        {
+            if (made < 0)
+            {
+                Emit(JsOpcode.LoadFalse);
+                return;
+            }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=A81EBE
+            // (Revised 2026-12-01, after review, at SJL-15.3's window 1: the slot gets its seed back, for eval code that
+            // reads it by name; the call read "EmitArgumentsGate(hops, -1, made, () => EmitDeletePastGate(name, gates + 1),
+            // pushes: 1, deletes: true)".)
+            var record = scope;
+
+            for (var hop = 0; hop < hops; hop++)
+            {
+                record = record!.Parent;
+            }
+
+            var gate = record!.ArgumentsGate!.Value;
+
+            EmitArgumentsGate(
+                hops,
+                slot,
+                made,
+                () => EmitDeletePastGate(name, gates + 1),
+                pushes: 1,
+                deletes: true,
+                seed: (gate.SeedHops, gate.Seed));
+
+            return;
+        }
+
+        if (TryEvalHops(out var deleteHops))
+        {
+            EmitEvalName(JsOpcode.DeleteEvalName, deleteHops, name.Name);
+            return;
+        }
+
+        Emit(JsOpcode.DeleteGlobalBinding, InternedName(name.Name));
+    }
+
+    /// <summary>A deletion past <paramref name="gates"/> gates: through the records the model's resolution searches, else static.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=DB66C9
+    // Broiler-Human:        PENDING
+    // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: where the search falls back to an
+    // `arguments` binding a block function's evaluation creates, its gate is read first, as EmitDynamicName reads it: made,
+    // the search up to the binding and the binding's deletion; not made, the one search past it. It is now also the
+    // deletion of `delete x` through any searched name (CompileUnary), which emitted the same instructions itself; the
+    // search went straight to the records before the gate, and a deletion the gate turned away searched them again.)
+    private void EmitDeletePastGate(Identifier name, int gates)
+    {
+        if (!Shadowable(name.Name, name, gates, out var reachable, out _))
+        {
+            EmitStaticDelete(name, gates);
+            return;
+        }
+
+        if (TryResolveGated(name.Name, gates, out var gateHops, out _, out _, out var gateMade) && gateMade >= 0)
+        {
+            var gateLive = buffer.Height;
+            var gateNotMade = NewLabel();
+            var gateDone = NewLabel();
+
+            EmitScoped(JsOpcode.LoadScoped, (byte)gateHops, gateMade);
+            Branch(JsOpcode.JumpIfFalse, gateNotMade);
+            EmitDeleteSearch(name, reachable, gates);
+            Branch(JsOpcode.Jump, gateDone);
+
+            Mark(gateNotMade);
+            buffer.Rejoin(gateLive);
+            EmitDeletePastGate(name, gates + 1);
+
+            Mark(gateDone);
+            buffer.Rejoin(gateLive + 1);
+            return;
+        }
+
+        EmitDeleteSearch(name, reachable, gates);
+    }
+
+    /// <summary>
+    /// <c>delete</c> of a name through a search within <paramref name="reachable"/> records: the property of the object that
+    /// answered, else the static deletion past <paramref name="gates"/> gates. The name is never evaluated.
+    /// </summary>
+    /// <remarks>
+    /// Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: the instructions <see cref="EmitDeletePastGate"/>
+    /// and <see cref="CompileUnary"/> each emitted until then, byte for byte.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=D8EB9C
+    // Broiler-Falsified-If: a record outside reachable is asked, the name is evaluated, or the static deletion runs when a with object or eval variable within reachable answered
+    // Broiler-Human:        PENDING
+    private void EmitDeleteSearch(Identifier name, int reachable, int gates)
+    {
+        var live = buffer.Height;
+        var key = InternedName(name.Name);
+        var enclosing = NewLabel();
+        var settled = NewLabel();
+
+        EmitResolve(reachable, key);
+        Emit(JsOpcode.Duplicate);
+        Branch(JsOpcode.JumpIfFalse, enclosing);
+        Emit(JsOpcode.DeleteProperty, key);
+        Branch(JsOpcode.Jump, settled);
+
+        Mark(enclosing);
+        Emit(JsOpcode.Pop);
+        EmitStaticDelete(name, gates);
+        Mark(settled);
+        buffer.Rejoin(live + 1);
+    }
+
+    /// <summary>Whether a name read here reaches an <c>arguments</c> binding a block function's evaluation creates.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=4ABD90
+    // Broiler-Human:        PENDING
+    private bool GatedHere(string name) => TryResolveGated(name, 0, out _, out _, out _, out var made) && made >= 0;
+
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=48DE52
     // Broiler-Human:        PENDING
     private void CompileUnary(UnaryExpression unary)
     {
@@ -39,15 +175,30 @@ public sealed partial class JsCompiler
             // an imported binding IS declared, so a read of one before its module initialised it is
             // the dead-zone `ReferenceError` the language gives - and answering `"undefined"` here
             // would have hidden exactly the case a cyclic import produces.
+            // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: `typeof` OF AN `arguments` BINDING A
+            // BLOCK FUNCTION'S EVALUATION CREATES reads past it, while it is not made, as `typeof` reads an absent name.)
+            case SliceTokenKind.Typeof when operand is Identifier gated && GatedHere(gated.Name):
+                if (Shadowable(gated.Name, gated, out var searched))
+                {
+                    EmitDynamicName(gated.Name, gated, searched, wantsBase: false, orUndefined: true);
+                }
+                else
+                {
+                    EmitStaticLoad(gated.Name, orUndefined: true, gated);
+                }
+
+                Emit(JsOpcode.TypeOf);
+                return;
+
             case SliceTokenKind.Typeof when operand is Identifier name &&
                 !Resolvable(name.Name) &&
                 (module is null || !module.Imports.ContainsKey(name.Name)):
-                if (Shadowable(name.Name, out var absent))
+                if (Shadowable(name.Name, name, out var absent))
                 {
                     // `with (o) { typeof x }` is the object's value when it has one and the absent
                     // global's `"undefined"` when nothing has it, so the search's fall-back arm is
                     // the read that does not throw.
-                    EmitDynamicName(name.Name, absent, wantsBase: false, orUndefined: true);
+                    EmitDynamicName(name.Name, name, absent, wantsBase: false, orUndefined: true);
                 }
                 else if (TryEvalHops(out var evalHops))
                 {
@@ -68,35 +219,16 @@ public sealed partial class JsCompiler
             // fall-back arm pushes. The operand is NOT evaluated on either path, because `delete` of
             // a reference never evaluates it.
             case SliceTokenKind.Delete when operand is Identifier bare &&
-                Shadowable(bare.Name, out var reachable):
+                Shadowable(bare.Name, bare, out _):
             {
-                var live = buffer.Height;
-                var key = InternedName(bare.Name);
-                var enclosing = NewLabel();
-                var settled = NewLabel();
-
-                EmitResolve(reachable, key);
-                Emit(JsOpcode.Duplicate);
-                Branch(JsOpcode.JumpIfFalse, enclosing);
-                Emit(JsOpcode.DeleteProperty, key);
-                Branch(JsOpcode.Jump, settled);
-
-                Mark(enclosing);
-                Emit(JsOpcode.Pop);
-                if (Resolvable(bare.Name))
-                {
-                    Emit(JsOpcode.LoadFalse);
-                }
-                else if (TryEvalHops(out var evalHops))
-                {
-                    EmitEvalName(JsOpcode.DeleteEvalName, evalHops, bare.Name);
-                }
-                else
-                {
-                    Emit(JsOpcode.DeleteGlobalBinding, InternedName(bare.Name));
-                }
-                Mark(settled);
-                buffer.Rejoin(live + 1);
+                // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the static half is
+                // EmitStaticDelete, which reads an `arguments` binding's gate; it read "if (Resolvable(bare.Name)) {
+                // LoadFalse } else if (TryEvalHops(out var evalHops)) { DeleteEvalName } else { DeleteGlobalBinding }".)
+                // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: the search and its static half
+                // are EmitDeletePastGate's, which reads an `arguments` binding's gate before the search; this arm emitted
+                // the same search itself, "EmitResolve(reachable, key); Duplicate; JumpIfFalse enclosing; DeleteProperty
+                // key; Jump settled; enclosing: Pop; EmitStaticDelete(bare, 0)", with reachable from the arm's condition.)
+                EmitDeletePastGate(bare, 0);
                 return;
             }
 
@@ -159,22 +291,10 @@ public sealed partial class JsCompiler
             // `ReferenceError` for a name nobody declared - where the language answers `true`. A
             // name this unit resolves to a SLOT is answered here, because a slot binding is never
             // deletable and the compiler already knows which names those are.
+            // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the arm is EmitStaticDelete, whose
+            // body is the arm as it stood with an `arguments` binding's gate read first; the comments below moved there.)
             case SliceTokenKind.Delete when operand is Identifier plain:
-                if (Resolvable(plain.Name))
-                {
-                    Emit(JsOpcode.LoadFalse);
-                    return;
-                }
-
-                // A NAME EVAL CODE DOES NOT BIND IS DELETED WHERE THE CALLER'S SCOPE BINDS IT, which
-                // is `false` for a declarative binding and a deletion for a `with` object's property.
-                if (TryEvalHops(out var deleteHops))
-                {
-                    EmitEvalName(JsOpcode.DeleteEvalName, deleteHops, plain.Name);
-                    return;
-                }
-
-                Emit(JsOpcode.DeleteGlobalBinding, InternedName(plain.Name));
+                EmitStaticDelete(plain, 0);
                 return;
 
             // `delete super.x` AND `delete super[k]` ARE A ReferenceError, after the this binding
@@ -270,7 +390,7 @@ public sealed partial class JsCompiler
         Emit(add);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=3202E2
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=D8B636
     // Broiler-Human:        PENDING
     private void CompileUpdate(UpdateExpression update)
     {
@@ -281,14 +401,19 @@ public sealed partial class JsCompiler
         var one = request.AdmitsBigIntLiterals ? (ushort)0 : NumberConstant(1);
         var add = update.Operator == UpdateOperator.Increment ? JsOpcode.Add : JsOpcode.Subtract;
 
-        if (operand is Identifier postfixed && !update.IsPrefix && Shadowable(postfixed.Name, out _))
+        // (Revised 2026-12-01, after review, at SJL-15.3's window 1, under the owner's answer 34: a name whose search falls
+        // back to an `arguments` binding a block function's evaluation creates takes this lowering too, so the binding is
+        // resolved, its gates read once, before the old value is converted (TryEmitShadowedReference); the test read
+        // "operand is Identifier postfixed && !update.IsPrefix && Shadowable(postfixed.Name, postfixed, out _)".)
+        if (operand is Identifier postfixed && !update.IsPrefix &&
+            (Shadowable(postfixed.Name, postfixed, out _) || GatedHere(postfixed.Name)))
         {
             // THE OLD VALUE IS THE ANSWER AND THE WRITE GOES THROUGH THE REFERENCE, so the numeric
             // old value is kept in a slot of its own while the reference's two branches write.
             var owner = FunctionScope();
             var kept = owner.Declare("#update" + owner.SlotCount, constant: false);
 
-            TryEmitShadowedReference(span, postfixed.Name, read: true, () =>
+            TryEmitShadowedReference(span, postfixed.Name, postfixed, read: true, () =>
             {
                 EmitUpdateOperand();
                 Emit(JsOpcode.Duplicate);
@@ -302,7 +427,7 @@ public sealed partial class JsCompiler
         }
 
         if (operand is Identifier prefixed && update.IsPrefix &&
-            TryEmitShadowedReference(span, prefixed.Name, read: true, () =>
+            TryEmitShadowedReference(span, prefixed.Name, prefixed, read: true, () =>
             {
                 EmitUpdateOperand();
                 EmitUpdateStep(add, one);
@@ -313,20 +438,20 @@ public sealed partial class JsCompiler
 
         if (operand is Identifier name)
         {
-            LoadName(span, name.Name);
+            LoadName(span, name.Name, name);
             EmitUpdateOperand();
 
             if (!update.IsPrefix)
             {
                 Emit(JsOpcode.Duplicate);
                 EmitUpdateStep(add, one);
-                StoreName(span, name.Name);
+                StoreName(span, name.Name, name);
                 Emit(JsOpcode.Pop);
                 return;
             }
 
             EmitUpdateStep(add, one);
-            StoreName(span, name.Name);
+            StoreName(span, name.Name, name);
             return;
         }
 
@@ -549,7 +674,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=6536C5
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=13DEFA
     // Broiler-Human:        PENDING
     private void CompileAssignment(AssignmentExpression assignment)
     {
@@ -561,16 +686,14 @@ public sealed partial class JsCompiler
         {
             if (target is Identifier name)
             {
-                var inferred = JsTreeFacts.ParenthesisedTarget(assignment) ? string.Empty : name.Name;
-
                 if (TryEmitShadowedReference(
-                    span, name.Name, read: false, () => CompileNamedValue(assignment.Value, inferred)))
+                    span, name.Name, name, read: false, () => CompileNamedValue(assignment.Value)))
                 {
                     return;
                 }
 
-                CompileNamedValue(assignment.Value, inferred);
-                StoreName(span, name.Name);
+                CompileNamedValue(assignment.Value);
+                StoreName(span, name.Name, name);
                 return;
             }
 
@@ -628,7 +751,7 @@ public sealed partial class JsCompiler
 
         if (target is Identifier identifier)
         {
-            if (TryEmitShadowedReference(span, identifier.Name, read: true, () =>
+            if (TryEmitShadowedReference(span, identifier.Name, identifier, read: true, () =>
             {
                 CompileExpression(assignment.Value);
                 Emit(opcode);
@@ -637,10 +760,10 @@ public sealed partial class JsCompiler
                 return;
             }
 
-            LoadName(span, identifier.Name);
+            LoadName(span, identifier.Name, identifier);
             CompileExpression(assignment.Value);
             Emit(opcode);
-            StoreName(span, identifier.Name);
+            StoreName(span, identifier.Name, identifier);
             return;
         }
 
@@ -725,7 +848,7 @@ public sealed partial class JsCompiler
         Emit(JsOpcode.ThrowReferenceError);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=40BDF1
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=D3C4BA
     // Broiler-Human:        PENDING
     private void CompileLogicalAssignment(AssignmentExpression assignment)
     {
@@ -758,7 +881,7 @@ public sealed partial class JsCompiler
                 span, "a logical assignment to a target that is neither a name nor a property");
         }
 
-        LoadName(span, name.Name);
+        LoadName(span, name.Name, name);
         var end = NewLabel();
         Emit(JsOpcode.Duplicate);
 
@@ -780,8 +903,8 @@ public sealed partial class JsCompiler
         }
 
         Emit(JsOpcode.Pop);
-        CompileNamedValue(assignment.Value, JsTreeFacts.ParenthesisedTarget(assignment) ? string.Empty : name.Name);
-        StoreName(span, name.Name);
+        CompileNamedValue(assignment.Value);
+        StoreName(span, name.Name, name);
         Mark(end);
     }
 

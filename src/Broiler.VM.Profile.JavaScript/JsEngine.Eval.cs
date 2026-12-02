@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   8
-// Annotated:        8/8
+// Relevant units:   10
+// Annotated:        10/10
 // Exempt:           0
-// Human-reviewed:   0/8
+// Human-reviewed:   0/10
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         7/7
+// Criteria:         9/9
 // Resource impact:  7/10 max
-// Unverified:       8
+// Unverified:       10
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -60,7 +60,7 @@ internal sealed partial class JsEngine
     /// defect to be discovered later.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=E1E172
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=978175
     // Broiler-Falsified-If: guest source becomes executable bytes without passing through the mediator
     // Broiler-Human:        PENDING
     internal JsValue Evaluate(JsValue[] arguments, bool direct, JsFormat.FunctionFlags callerFlags)
@@ -112,13 +112,60 @@ internal sealed partial class JsEngine
             return ThrowSyntaxError("the evaluated source is not a program this profile admits");
         }
 
+        return RunProgramRequest(bytes);
+    }
+
+    /// <summary>
+    /// The <c>Function</c> constructor's evaluation, and its generator and async siblings' (SJL-15.3, window 1; hand-off
+    /// H18): the parameter text and the body text sent apart by the function request mark, charged as the source they
+    /// assemble into was charged, one and its UTF-8 bytes, and the answer run as an indirect evaluation's.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=7E6B9A
+    // Broiler-Falsified-If: guest source becomes executable bytes without passing through the mediator, or the charge differs from one and the assembled source's UTF-8 bytes
+    // Broiler-Human:        PENDING
+    internal JsValue EvaluateFunction(JsFormat.FunctionRequestKind kind, string parameters, string body)
+    {
+        if (Loader is null)
+        {
+            throw Error(
+                "EvalError",
+                "this composition registered no artifact provider, so no source can become code");
+        }
+
+        // The assembled source's UTF-8 bytes, counted from the request's two texts and the fixed text around them rather
+        // than from the assembled string: the parentheses, the keyword, " anonymous(", a line feed and ") {", a line feed
+        // before the body and after it, and "})". (Revised 2026-11-30, after review: it read "Charge(1 +
+        // (ulong)Encoding.UTF8.GetByteCount(JsFormat.FunctionSource(kind, parameters, body)));", charged before the
+        // request was built, which assembled the source only to count it.)
+        var payload = JsFormat.FunctionRequest(kind, parameters, body);
+        var keyword = kind switch
+        {
+            JsFormat.FunctionRequestKind.Generator => "function*".Length,
+            JsFormat.FunctionRequestKind.Async => "async function".Length,
+            JsFormat.FunctionRequestKind.AsyncGenerator => "async function*".Length,
+            _ => "function".Length,
+        };
+
+        Charge(1 + (ulong)(payload.Length - 6) + (ulong)(keyword + "( anonymous(\n) {\n\n})".Length));
+
+        return RunProgramRequest(payload);
+    }
+
+    /// <summary>Sends one program request, already charged, and runs the program it answers as an indirect evaluation's.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=5D2C5D
+    // Broiler-Falsified-If: an answer runs that is not a program of this profile, checked by the core, with a main entry, or a provider's refusal is answered other than as a SyntaxError
+    // Broiler-Human:        PENDING
+    private JsValue RunProgramRequest(byte[] bytes)
+    {
         // The request carries the profile's identity, a nesting depth of one, and the source. The
         // core fills in and enforces everything else - the operation the work is charged to, the
         // remaining allowance, the real depth - which is why a profile may state a nesting depth
         // here without that being a way to relax one.
         var request = new VmArtifactRequest(JavaScriptProfile.Id, default, default, 1, default, cancellation, new VmBytes(bytes));
 
-        var loaded = Loader.RequestLoad(in request);
+        // (Noted 2026-11-30, after review: each caller has refused a composition with no provider before it charged, so
+        // the loader is there; the line read "var loaded = Loader.RequestLoad(in request);", which the compiler warned of.)
+        var loaded = Loader!.RequestLoad(in request);
 
         // A PROVIDER REFUSAL IS A `SyntaxError` AND NOT AN `EvalError`, and the two are different
         // answers to different questions. `ProviderRefused` is what the mediator reports when the
@@ -405,20 +452,42 @@ internal sealed partial class JsEngine
     /// name before its first instruction.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=825417
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=84AA48
     // Broiler-Falsified-If: guest source becomes executable bytes without passing through the mediator, or an answer that is not eval code compiled under the requested flags is returned
     // Broiler-Human:        PENDING
-    private (JsProgram Program, uint Unit, JsEvalDeclaration Declaration) LoadEvalCode(JsFormat.EvalRequestFlags flags, string text)
+    // (Revised 2026-11-30, at SJL-15.3's window 1, row PN1: a call inside a class body sends the private names the
+    // classes around it declare, through the additive request mark; the fuel stays one and the encoded source's bytes,
+    // the names charged nothing (reading PR-22). The method read "LoadEvalCode(JsFormat.EvalRequestFlags flags, string
+    // text)" and always sent JsFormat.EvalRequest(flags, text).)
+    private (JsProgram Program, uint Unit, JsEvalDeclaration Declaration) LoadEvalCode(
+        JsFormat.EvalRequestFlags flags, string text, System.Collections.Generic.IReadOnlyList<string>? visiblePrivateNames = null)
     {
         if (Loader is null)
         {
             throw Error("EvalError", "this composition registered no artifact provider, so no source can become code");
         }
 
-        var payload = JsFormat.EvalRequest(flags, text);
+        var payload = visiblePrivateNames is null
+            ? JsFormat.EvalRequest(flags, text)
+            : JsFormat.EvalRequest(flags, text, visiblePrivateNames);
 
-        // Proportional to the source, exactly as every other evaluation is charged.
-        Charge(1 + (ulong)(payload.Length - 2));
+        // Proportional to the source, exactly as every other evaluation is charged: the payload's length less what the
+        // request puts before the encoded source, the mark and the flags, and with names their count and each name's
+        // length and bytes. (Revised 2026-11-30, after review: it read "Charge(1 + (ulong)JsFormat.EncodeText(text).Length);",
+        // which encoded the source a second time to count it.)
+        var header = 2;
+
+        if (visiblePrivateNames is not null)
+        {
+            header += 2;
+
+            foreach (var name in visiblePrivateNames)
+            {
+                header += 4 + JsFormat.EncodeText(name).Length;
+            }
+        }
+
+        Charge(1 + (ulong)(payload.Length - header));
 
         var request = new VmArtifactRequest(JavaScriptProfile.Id, default, default, 1, default, cancellation, new VmBytes(payload));
 
@@ -492,12 +561,15 @@ internal sealed partial class JsEngine
     /// its caller's is a write to the caller's own slot - which every closure over that record sees.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=EAD7E6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=32680A
     // Broiler-Falsified-If: guest source becomes executable bytes without passing through the mediator, or an answer that is not eval code compiled under the site's flags runs
     // Broiler-Human:        PENDING
     private JsValue EvaluateAtSite(JsProgram caller, JsEvalSite site, JsEnvironment record, string text, JsValue thisValue, JsCell? thisBinding, JsValue newTarget, JsScriptFunction? active)
     {
-        var (evaluated, unit, declaration) = LoadEvalCode(site.Flags, text);
+        var (evaluated, unit, declaration) = LoadEvalCode(
+            site.Flags,
+            text,
+            (site.Flags & JsFormat.EvalRequestFlags.InClassBody) != 0 ? EvalVisiblePrivateNames(caller, site, record) : null);
         var view = new JsEvalView(caller, site);
         var code = evaluated.Functions[(int)unit];
         var boundary = new JsEnvironment((int)code.ScopeSlots, record, view);

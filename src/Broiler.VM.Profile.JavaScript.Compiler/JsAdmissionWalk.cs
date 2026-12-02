@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   24
 // Annotated:        24/24
-// Exempt:           6
+// Exempt:           4
 // Human-reviewed:   0/24
 // IP risk:          Low
 // Security risk:    High
@@ -51,10 +51,13 @@ namespace Broiler.VM.Profile.JavaScript.Compiler;
 /// <c>await</c> expression, a <c>for await</c> or an <c>await using</c> that no function other than an
 /// arrow and no static block encloses. Eval code inside a function starts one function deep, and a
 /// field's initialiser raises nothing. It is not the library's <c>ProgramNode.HasTopLevelAwait</c>.
+/// (Noted 2026-11-30, at SJL-15.3's window 1: this paragraph is left as written; the answer it describes is deleted, a
+/// module's top-level await being the shared model's module record's, reading PR-11.)
 /// </para>
 /// </remarks>
+// (Revised 2026-11-30, at SJL-15.3's window 1: the binder and the walk's top-level-await answer are deleted; the criterion read "a BigInt literal outside an admitting manifest, a BigInt wider than the format's ceiling, or a module specifier that is not well-formed reaches the numeric admission, the binder or the lowering unrefused, a source the wide parser admitted is refused here, or an admitted BigInt's value or the top-level-await answer differs from the one the wide path gave at SJL-13.3 step 2's base".)
 // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=420490
-// Broiler-Falsified-If: a BigInt literal outside an admitting manifest, a BigInt wider than the format's ceiling, or a module specifier that is not well-formed reaches the numeric admission, the binder or the lowering unrefused, a source the wide parser admitted is refused here, or an admitted BigInt's value or the top-level-await answer differs from the one the wide path gave at SJL-13.3 step 2's base
+// Broiler-Falsified-If: a BigInt literal outside an admitting manifest, a BigInt wider than the format's ceiling, or a module specifier that is not well-formed reaches the numeric admission or the lowering unrefused, a source the wide parser admitted is refused here, or an admitted BigInt's value differs from the one the wide path gave at SJL-13.3 step 2's base
 // Broiler-Human:        PENDING
 internal sealed class JsAdmissionWalk
 {
@@ -74,18 +77,17 @@ internal sealed class JsAdmissionWalk
     private readonly System.Collections.Generic.Dictionary<NumericLiteral, System.Numerics.BigInteger> values =
         new(System.Collections.Generic.ReferenceEqualityComparer.Instance);
 
-    /// <summary>How many functions other than arrows, and static blocks, enclose the node being visited.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=837D17
+    /// <summary>A walk under a manifest that does or does not admit BigInt literals.</summary>
+    /// <remarks>
+    /// (Revised 2026-11-30, at SJL-15.3's window 1: the walk kept a function depth, "How many functions other than arrows,
+    /// and static blocks, enclose the node being visited", for its top-level-await answer alone, and the constructor took
+    /// it as a second parameter; both are deleted with that answer.)
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=2F95FD
     // Broiler-Human:        PENDING
-    private int functionDepth;
-
-    /// <summary>A walk under a manifest that does or does not admit BigInt literals, from a function depth.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=B3D5C5
-    // Broiler-Human:        PENDING
-    private JsAdmissionWalk(bool admitsBigIntLiterals, int depth)
+    private JsAdmissionWalk(bool admitsBigIntLiterals)
     {
         admitsBigInt = admitsBigIntLiterals;
-        functionDepth = depth;
     }
 
     /// <summary>How many refusals the walk has made.</summary>
@@ -93,10 +95,9 @@ internal sealed class JsAdmissionWalk
     // Broiler-Human:        PENDING
     internal int Count => found.Count;
 
-    /// <summary>Whether the unit awaits outside every function, by the wide parser's rule.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=ACE465
-    // Broiler-Human:        PENDING
-    internal bool SawTopLevelAwait { get; private set; }
+    // (Deleted 2026-11-30, at SJL-15.3's window 1, reading PR-11: "internal bool SawTopLevelAwait { get; private set; }",
+    // "Whether the unit awaits outside every function, by the wide parser's rule", a second producer of the model's
+    // module record's top-level await, which the lowering reads; the depth the walk kept for it goes with it.)
 
     /// <summary>Each admitted BigInt literal's value, a key's included, by the literal's identity.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=D3D3AA
@@ -104,19 +105,21 @@ internal sealed class JsAdmissionWalk
     internal System.Collections.Generic.IReadOnlyDictionary<NumericLiteral, System.Numerics.BigInteger> BigIntValues => values;
 
     /// <summary>
-    /// Walks an accepted parse's tree: eval code inside a function starts one function deep.
+    /// Walks an accepted parse's tree.
     /// </summary>
+    /// <remarks>(Revised 2026-11-30, at SJL-15.3's window 1: the summary read "Walks an accepted parse's tree: eval code
+    /// inside a function starts one function deep.", and the criterion began "eval code inside a function is walked from
+    /// depth zero, or"; the depth is deleted with the top-level-await answer it served.)</remarks>
     /// <param name="tree">The library's tree, of a parse that reported nothing.</param>
     /// <param name="options">The unit's options.</param>
     /// <param name="admitsBigIntLiterals">Whether the request's manifest admits BigInt literals.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2B626E
-    // Broiler-Falsified-If: eval code inside a function is walked from depth zero, or any statement of the program is not walked
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=BFCEEB
+    // Broiler-Falsified-If: any statement of the program is not walked
     // Broiler-Human:        PENDING
     internal static JsAdmissionWalk Walk(ProgramNode tree, SliceParseOptions options, bool admitsBigIntLiterals)
     {
-        var walk = new JsAdmissionWalk(
-            admitsBigIntLiterals,
-            options.IsEval && (options.EvalFlags & Format.JsFormat.EvalRequestFlags.InFunction) != 0 ? 1 : 0);
+        _ = options;
+        var walk = new JsAdmissionWalk(admitsBigIntLiterals);
 
         walk.Statements(tree.Body);
         return walk;
@@ -169,7 +172,7 @@ internal sealed class JsAdmissionWalk
     /// initialiser, then the object, then the body; an <c>await using</c> or a <c>for await</c> is a
     /// top-level await outside every function.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=8E313E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=BF9FF8
     // Broiler-Falsified-If: a statement's child that the walk visited at SJL-13.3 step 2's base is not visited, is visited in another order, or a child it did not visit there is visited
     // Broiler-Human:        PENDING
     private void Statement(Statement statement)
@@ -223,11 +226,6 @@ internal sealed class JsAdmissionWalk
                 Statement(loop.Body);
                 break;
             case ForOfStatement loop:
-                if (loop.IsAwait)
-                {
-                    SawTopLevelAwait |= functionDepth == 0;
-                }
-
                 Head(loop.Left);
                 Expression(loop.Right);
                 Statement(loop.Body);
@@ -326,15 +324,10 @@ internal sealed class JsAdmissionWalk
     /// A variable declaration: an <c>await using</c> outside every function is a top-level await, and each
     /// declarator's pattern, when it is not a name, comes before its initialiser.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=DBF3FC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=AC4FED
     // Broiler-Human:        PENDING
     private void Variables(VariableDeclaration declaration)
     {
-        if (declaration.DeclarationKind == DeclarationKind.AwaitUsing)
-        {
-            SawTopLevelAwait |= functionDepth == 0;
-        }
-
         foreach (var declarator in declaration.Declarations)
         {
             if (declarator.Target is not BindingIdentifier)
@@ -369,24 +362,19 @@ internal sealed class JsAdmissionWalk
     }
 
     /// <summary>
-    /// A function other than an arrow, one function deeper: its parameters, then its body.
+    /// A function other than an arrow: its parameters, then its body.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=69A9D1
-    // Broiler-Falsified-If: a function other than an arrow leaves the depth an await inside it is read at unraised, or leaves it raised after it
+    /// <remarks>(Revised 2026-11-30, at SJL-15.3's window 1: the summary read "A function other than an arrow, one function
+    /// deeper: its parameters, then its body.", and the criterion "a function other than an arrow leaves the depth an await
+    /// inside it is read at unraised, or leaves it raised after it"; the depth is deleted with the top-level-await answer.)
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=351A63
+    // Broiler-Falsified-If: a function's parameters or body are not walked
     // Broiler-Human:        PENDING
     private void Function(FunctionNode function)
     {
-        functionDepth++;
-
-        try
-        {
-            Parameters(function.Parameters);
-            Statements(function.Body);
-        }
-        finally
-        {
-            functionDepth--;
-        }
+        Parameters(function.Parameters);
+        Statements(function.Body);
     }
 
     /// <summary>An arrow, at the depth it stands at: its parameters, then its body or its expression.</summary>
@@ -483,7 +471,7 @@ internal sealed class JsAdmissionWalk
     /// A class: its heritage, then each member in source order, a member's key before its function; a
     /// method and a static block one function deeper, and a field's initialiser at the class's depth.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=0A336A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D0B532
     // Broiler-Falsified-If: a class's heritage, key or member function that the walk visited at SJL-13.3 step 2's base is not visited or is visited in another order, a decorator is visited, or a field's initialiser is read one function deeper
     // Broiler-Human:        PENDING
     private void Class(ClassNode declared)
@@ -503,16 +491,7 @@ internal sealed class JsAdmissionWalk
                     Optional(field.Value);
                     break;
                 case StaticBlock block:
-                    functionDepth++;
-
-                    try
-                    {
-                        Statements(block.Body);
-                    }
-                    finally
-                    {
-                        functionDepth--;
-                    }
+                    Statements(block.Body);
 
                     break;
             }
@@ -554,7 +533,7 @@ internal sealed class JsAdmissionWalk
     /// One expression, its children in the adapter's order; a parenthesis is the expression it holds, a
     /// shorthand's value is not visited, and an <c>await</c> outside every function is a top-level await.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=D296C2
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=A38956
     // Broiler-Falsified-If: an expression's child that the walk visited at SJL-13.3 step 2's base is not visited, is visited in another order, or a child it did not visit there is visited
     // Broiler-Human:        PENDING
     private void Expression(Expression expression)
@@ -663,7 +642,6 @@ internal sealed class JsAdmissionWalk
                 Expression(unary.Operand);
                 break;
             case AwaitExpression awaited:
-                SawTopLevelAwait |= functionDepth == 0;
                 Expression(awaited.Argument);
                 break;
             case BinaryExpression binary:

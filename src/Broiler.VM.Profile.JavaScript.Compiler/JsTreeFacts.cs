@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   50
-// Annotated:        50/50
+// Relevant units:   53
+// Annotated:        53/53
 // Exempt:           3
-// Human-reviewed:   0/50
+// Human-reviewed:   0/53
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         14/14
-// Resource impact:  1/10 max
-// Unverified:       50
+// Criteria:         14/13
+// Resource impact:  2/10 max
+// Unverified:       53
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -578,6 +578,114 @@ internal static class JsTreeFacts
     internal static Expression? Computed(MemberExpression member) =>
         member.IsComputed ? (Expression)member.Property : null;
 
+    // (Moved 2026-11-30, at SJL-15.3's window 1, from JsBinder, which the window deletes (reading PR-18): syntactic
+    // answers about one node, which the lowering asks where it allocates a loop head's bindings and names a place in its
+    // own defect's text. Each keeps its text but one name: the binder's private PatternNames is DeclaratorPatternNames here,
+    // beside JsTreeFacts' own PatternNames, which walks the same patterns recursively; the binder's callers are gone.)
+    /// <summary>Every name one declarator introduces, whether it names one or destructures.</summary>
+    /// <remarks>
+    /// A syntactic answer about one node rather than a fact about the unit, so the lowering asks it
+    /// too, where it allocates a loop head's or a module's bindings.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=FE2E51
+    // Broiler-Human:        PENDING
+    internal static void DeclaratorNames(VariableDeclarator declarator, System.Collections.Generic.List<string> names) =>
+        HeadNames(
+            declarator.Target is BindingIdentifier name ? name.Name : string.Empty,
+            declarator.Target is BindingIdentifier ? null : declarator.Target,
+            names);
+
+    /// <summary>The name a binding head gives, or every name its pattern does.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=7E8CBA
+    // Broiler-Human:        PENDING
+    private static void HeadNames(string name, Pattern? pattern, System.Collections.Generic.List<string> names)
+    {
+        if (pattern is null)
+        {
+            names.Add(name);
+            return;
+        }
+
+        DeclaratorPatternNames(pattern, names);
+    }
+
+    /// <summary>Every name a binding pattern binds, in the order the pattern writes them.</summary>
+    /// <remarks>
+    /// Elements before the rest, properties before the rest, and each nested pattern's names where the
+    /// pattern stands: the order of the recursive collector this replaced.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=6C3499
+    // Broiler-Falsified-If: the names of a pattern come out in an order other than the pattern writes them
+    // Broiler-Human:        PENDING
+    private static void DeclaratorPatternNames(Pattern pattern, System.Collections.Generic.List<string> names)
+    {
+        var pending = new System.Collections.Generic.Stack<Pattern>();
+        pending.Push(pattern);
+
+        while (pending.Count != 0)
+        {
+            switch (pending.Pop())
+            {
+                case BindingIdentifier identifier:
+                    names.Add(identifier.Name);
+                    break;
+
+                case TargetPattern leaf when Unwrap(leaf.Target) is Identifier identifier:
+                    names.Add(identifier.Name);
+                    break;
+
+                // AN ELEMENT'S DEFAULT IS NOT A NAME; ITS TARGET'S ARE, and a rest's after every element.
+                case AssignmentPattern defaulted:
+                    pending.Push(defaulted.Target);
+                    break;
+
+                case RestElement rest:
+                    pending.Push(rest.Argument);
+                    break;
+
+                case ArrayPattern array:
+                    for (var at = array.Elements.Count - 1; at >= 0; at--)
+                    {
+                        if (array.Elements[at] is { } element)
+                        {
+                            pending.Push(element);
+                        }
+                    }
+
+                    break;
+
+                case ObjectPattern shape:
+                    for (var at = shape.Properties.Count - 1; at >= 0; at--)
+                    {
+                        switch (shape.Properties[at])
+                        {
+                            case PatternProperty property:
+                                pending.Push(property.Value);
+                                break;
+                            case RestElement rest:
+                                pending.Push(rest.Argument);
+                                break;
+                        }
+                    }
+
+                    break;
+
+                default:
+                    break;
+            }
+        }
+    }
+
+    /// <summary>
+    /// A place, as a diagnostic names one - <c>line:column</c> - for the binder's failures and the
+    /// lowering's alike.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=00A7C1
+    // Broiler-Human:        PENDING
+    internal static string Where(SliceSourceSpan span) =>
+        span.Line.ToString(System.Globalization.CultureInfo.InvariantCulture) + ":" +
+        span.Column.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
     /// <summary>A member access's name: the dotted name, the private name with its <c>#</c>, or empty when computed.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=1E14AC
     // Broiler-Human:        PENDING
@@ -604,16 +712,10 @@ internal static class JsTreeFacts
     internal static Expression AssignedTarget(AssignmentExpression assignment) =>
         Unwrap(assignment.Target is TargetPattern leaf ? leaf.Target : (Expression)assignment.Target);
 
-    /// <summary>
-    /// Whether an assignment's target is a name written in parentheses, which assigns the name and infers
-    /// no function name from it.
-    /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=97FB53
-    // Broiler-Falsified-If: a parenthesised name target infers a function's name, or an unparenthesised one does not
-    // Broiler-Human:        PENDING
-    internal static bool ParenthesisedTarget(AssignmentExpression assignment) =>
-        (assignment.Target is TargetPattern leaf ? leaf.Target : assignment.Target) is ParenthesizedExpression &&
-        AssignedTarget(assignment) is Identifier;
+    // (Noted 2026-11-30, after review, at SJL-15.3's window 1: ParenthesisedTarget, whether an assignment's target is a
+    // name written in parentheses and so infers no function name, is deleted. Its callers, the lowering's own
+    // named-evaluation rule in CompileAssignment and CompileLogicalAssignment, went with row NE1 (2fb4e4fb), the model's
+    // NamedEvaluationName answering instead, and it is registered by member in rule I5's register.)
 
     /// <summary>A property key's computed expression, or <see langword="null"/> for a literal key.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=F7A7BC

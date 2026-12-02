@@ -48,7 +48,7 @@ public sealed partial class JsCompiler
     /// for the lifetime of the instance, and <c>globalThis.x</c> must not see it.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=4B4708
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=D7615C
     // Broiler-Human:        PENDING
     private void CompileModule(ProgramNode program, JsModuleUnit unit)
     {
@@ -77,13 +77,13 @@ public sealed partial class JsCompiler
         var outerModule = module;
 
         // A MODULE IS STRICT WHATEVER IT SAYS, and the binder bound it so.
-        strict = binder.Program.Strict;
+        strict = view.Program.Strict;
         module = build;
         scope = build.Scope;
         blockDepth = 0;
 
         DeclareImports(program.Body, build);
-        var variables = DeclareModuleBindings(binder.Program, program.Body, build);
+        var variables = DeclareModuleBindings(view.Program, program.Body, build);
         DeclareExports(program.Body, build);
 
         build.InitialiserUnit = EmitModuleInitialiser(program, build, variables);
@@ -328,10 +328,10 @@ public sealed partial class JsCompiler
     /// lexical ones are declared and left uninitialised, which is the temporal dead zone and is what
     /// an importer that reads too early has to meet.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=4ED922
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=72C5B6
     // Broiler-Human:        PENDING
     private System.Collections.Generic.IReadOnlyList<string> DeclareModuleBindings(
-        JsBinder.HoistingScope unit,
+        JsModelView.HoistingScope unit,
         System.Collections.Generic.IReadOnlyList<Statement> body,
         ModuleBuild build)
     {
@@ -363,7 +363,7 @@ public sealed partial class JsCompiler
         // it, and the slot it reads through has to exist and be uninitialised until the class is
         // evaluated. A DESTRUCTURING DECLARATOR DECLARES EVERY NAME IN ITS PATTERN, each where the
         // binder's reading of the module's declarations lists it.
-        foreach (var declaration in binder.ModuleDeclarations)
+        foreach (var declaration in view.ModuleDeclarations)
         {
             Declared(build, declaration.Name, declaration.Constant);
         }
@@ -404,14 +404,14 @@ public sealed partial class JsCompiler
     /// the binder refuses before any of the module is lowered (SJL-12.6 item 2); the lowering only
     /// asserts them (<see cref="BinderAdmitted"/>).
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=44CF0E
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=9E5CB7
     // Broiler-Human:        PENDING
     private void DeclareExports(
         System.Collections.Generic.IReadOnlyList<Statement> body, ModuleBuild build)
     {
         foreach (var exported in body)
         {
-            if (JsTreeFacts.Exports(exported, unitParse.Tokens, out var from) is not { } specifiers)
+            if (JsTreeFacts.Exports(exported, unitParse.Tokens, out _) is not { } specifiers)
             {
                 continue;
             }
@@ -430,7 +430,18 @@ public sealed partial class JsCompiler
                         specifier.Span, "the export name `" + specifier.Exported + "`, published twice");
                 }
 
-                if (from.Length != 0)
+                // (Revised 2026-12-02, at SJL-15.3's window 1, after CI's source fuzz on PR #240 found
+                // `export {a as in} from "";` thrown at: AN EXPORT WRITTEN WITH A `from` CLAUSE IS AN INDIRECT
+                // EXPORT BY ITS SYNTAX, whatever specifier the clause names. The pinned edition reads the entry's
+                // module request off the clause ("Let module be the sole element of the ModuleRequests of
+                // ExportDeclaration", ExportEntries of `export ExportFromClause FromClause`), and the SV of `""` is a
+                // specifier like any other, so the entry is an indirect one and its local name need not be
+                // declared. The test read "if (from.Length != 0)", on the specifier JsTreeFacts.SourceOrNone reads
+                // `from ""` and no `from` alike as, so a re-export from `""` was taken for a local export of a name
+                // nothing declares: the binder refused it so (ExportNameNotDeclared) until 53eaf9b1 deleted it, and
+                // after that this lowering threw. It now takes the request path `export * from ""` already took,
+                // through TypedFrom and RequestIndex; the statement above read "out var from" for that test.)
+                if (exported is ExportAllDeclaration or ExportNamedDeclaration { Source: not null })
                 {
                     var request = RequestIndex(build, TypedFrom(exported));
 
@@ -520,7 +531,7 @@ public sealed partial class JsCompiler
     }
 
     /// <summary>Emits the module's body, which is its statements minus the declarations.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=DAEA19
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=425C87
     // Broiler-Human:        PENDING
     private int EmitModuleBody(ProgramNode program, ModuleBuild build)
     {
@@ -589,7 +600,7 @@ public sealed partial class JsCompiler
                     // export is, and not in the general lowering of a function expression.
                     // A CLASS IS NAMED THE SAME WAY, and `export default (class { })` reaches here
                     // as a class expression: until 2026-10-04 only a function was (JSC-255).
-                    CompileNamedValue(value, "default");
+                    CompileNamedValue(value);
 
                     EmitScoped(
                         JsOpcode.InitialiseScoped,

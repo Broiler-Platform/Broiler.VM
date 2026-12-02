@@ -301,11 +301,18 @@ public sealed partial class JsCompiler
     /// <c>ContainsArguments</c> the specification's <c>PerformEval</c> tests, and what the binder's
     /// reading of where <c>arguments</c> is bound follows.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=AD8E12
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=785F70
     // Broiler-Human:        PENDING
     private void EmitEvalName(JsOpcode opcode, byte hops, string name)
     {
+        // (Revised 2026-11-30, at SJL-15.3's window 1: the library refuses a reference to `arguments` in eval code whose
+        // caller is a field initialiser, ContainsArguments being about IdentifierReferences, and a `var` binding named
+        // `arguments` that nothing references is admitted and its store lowered as any var's (PerformEval step 11.h;
+        // class F's row EA0005's reach under the owner's answer 31). A read still asserts. The test read "if
+        // ((evalFlags & JsFormat.EvalRequestFlags.InClassFieldInitializer) != 0 && string.Equals(name, "arguments",
+        // System.StringComparison.Ordinal))", stores included.)
         if ((evalFlags & JsFormat.EvalRequestFlags.InClassFieldInitializer) != 0 &&
+            opcode != JsOpcode.StoreEvalName &&
             string.Equals(name, "arguments", System.StringComparison.Ordinal))
         {
             throw BinderAdmitted(
@@ -339,7 +346,7 @@ public sealed partial class JsCompiler
     /// request's flags before any of the program is lowered (SJL-12.6 item 2).
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=E9DC50
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=D5EAA3
     // Broiler-Human:        PENDING
     private int CompileEvalProgram(ProgramNode program, JsFormat.EvalRequestFlags flags)
     {
@@ -362,7 +369,7 @@ public sealed partial class JsCompiler
         // ITS STRICTNESS IS THE BINDER'S, which bound it under its prologue and the request's strict
         // flag: the choice between a strict evaluation's own slots and the caller's variable
         // environment below follows the same answer the unit's facts do.
-        strict = binder.Program.Strict;
+        strict = view.Program.Strict;
         var index = units.Count;
         buffer = new UnitBuffer(0, JsFormat.FunctionFlags.EvalCode | Strictness());
         units.Add(buffer);
@@ -377,7 +384,7 @@ public sealed partial class JsCompiler
         Emit(JsOpcode.LoadUndefined);
         EmitScoped(JsOpcode.InitialiseScoped, 0, completion);
 
-        var (varNames, lexicalNames, functionNames, annexBNames) = HoistEval(binder.Program);
+        var (varNames, lexicalNames, functionNames, annexBNames) = HoistEval(view.Program);
 
         // A DIRECTIVE'S STRING IS A COMPLETION VALUE IN EVAL CODE AS IN A SCRIPT: `eval("'1'")` is
         // `"1"`. The script lowering has always said so; this one did not until the global
@@ -441,10 +448,10 @@ public sealed partial class JsCompiler
     /// into the variable environment with <see cref="JsOpcode.StoreEvalVariable"/>.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=A353FD
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=E81572
     // Broiler-Human:        PENDING
     private (string[] VarNames, string[] LexicalNames, string[] FunctionNames, string[] AnnexBNames) HoistEval(
-        JsBinder.HoistingScope unit)
+        JsModelView.HoistingScope unit)
     {
         // IN SOURCE ORDER *(SJL-12.6 item 3)*: the slots and the declaration row's lexical names are
         // both written by walking the list, which until 2026-10-20 was a dictionary.

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   442
-// Annotated:        442/442
+// Relevant units:   445
+// Annotated:        445/445
 // Exempt:           1
-// Human-reviewed:   0/442
+// Human-reviewed:   0/445
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         443/443
+// Criteria:         446/446
 // Resource impact:  4/10 max
-// Unverified:       442
+// Unverified:       445
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -58,7 +58,7 @@ internal static unsafe class JsValueHelpers
     /// <b>A static constructor and not a module initializer</b>, so the table is built the first time a
     /// value-form instance asks for it and never in a process that runs no value form.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=366577
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=3751C2
     // Broiler-Falsified-If: the published table maps a defined opcode byte to an entry point built for another opcode, or an undefined byte to anything but the refusing entry point
     // Broiler-Human:        PENDING
     static JsValueHelpers()
@@ -198,6 +198,9 @@ internal static unsafe class JsValueHelpers
         slots[(int)JsOpcode.DeleteEvalName] = (nint)(delegate* unmanaged<JsValueFrame*, int, int>)&DeleteEvalName;
         slots[(int)JsOpcode.WithBaseObject] = (nint)(delegate* unmanaged<JsValueFrame*, int, int>)&WithBaseObject;
         slots[(int)JsOpcode.StoreEvalVariable] = (nint)(delegate* unmanaged<JsValueFrame*, int, int>)&StoreEvalVariable;
+        // (Added 2026-12-01, under the owner's answer 34; the table's line before it read "slots[(int)JsOpcode.StoreEvalVariable]
+        // = ...&StoreEvalVariable;", followed by the DisposeScope entry.)
+        slots[(int)JsOpcode.SetEvalVariable] = (nint)(delegate* unmanaged<JsValueFrame*, int, int>)&SetEvalVariable;
         slots[(int)JsOpcode.DisposeScope] = (nint)(delegate* unmanaged<JsValueFrame*, int, int>)&DisposeScope;
         slots[(int)JsOpcode.DisposeAdd] = (nint)(delegate* unmanaged<JsValueFrame*, int, int>)&DisposeAdd;
         slots[(int)JsOpcode.DisposeFold] = (nint)(delegate* unmanaged<JsValueFrame*, int, int>)&DisposeFold;
@@ -1380,6 +1383,15 @@ internal static unsafe class JsValueHelpers
     [System.Runtime.InteropServices.UnmanagedCallersOnly]
     private static int StoreEvalVariable(JsValueFrame* frame, int pc) =>
         JsNativeActivation.StepValue<ArmStoreEvalVariable>(frame, pc, JsOpcode.StoreEvalVariable);
+
+    /// <summary>The entry point for <see cref="JsOpcode.SetEvalVariable"/> (0x9C): one value step of it.</summary>
+    /// <remarks>Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=F91439
+    // Broiler-Falsified-If: this runs anything other than one SetEvalVariable at the offset the managed side expects, through its own step
+    // Broiler-Human:        PENDING
+    [System.Runtime.InteropServices.UnmanagedCallersOnly]
+    private static int SetEvalVariable(JsValueFrame* frame, int pc) =>
+        JsNativeActivation.StepValue<ArmSetEvalVariable>(frame, pc, JsOpcode.SetEvalVariable);
 
     /// <summary>The entry point for <see cref="JsOpcode.DisposeScope"/> (0xA0): one value step of it.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=411816
@@ -3858,6 +3870,25 @@ internal static unsafe class JsValueHelpers
             [System.Runtime.CompilerServices.MethodImpl(
                 System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
             get => JsOpcode.StoreEvalVariable;
+        }
+    }
+
+    /// <summary>The one-instruction mode that runs the arm of <see cref="JsOpcode.SetEvalVariable"/>.</summary>
+    /// <remarks>Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=CD731F
+    // Broiler-Falsified-If: this mode names an opcode other than SetEvalVariable
+    // Broiler-Human:        PENDING
+    internal readonly struct ArmSetEvalVariable : IJsExecutionMode
+    {
+        /// <summary>Always <see cref="JsOpcode.SetEvalVariable"/>.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4148C0
+        // Broiler-Falsified-If: this answers any opcode other than SetEvalVariable
+        // Broiler-Human:        PENDING
+        public static JsOpcode Opcode
+        {
+            [System.Runtime.CompilerServices.MethodImpl(
+                System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+            get => JsOpcode.SetEvalVariable;
         }
     }
 

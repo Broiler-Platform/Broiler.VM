@@ -80,13 +80,16 @@ public sealed class I5RetiredDuplicatesRuleTests
         // list named since step 1, is deleted whole with the adapter (JSD-0083, decisions D15 and D20); the numeric
         // key its Key read through NumberText.ToString is JsTreeFacts.Key's (JsTreeFacts.cs), so that file is named
         // instead. JsCompiler.Modules.cs, where JsModuleNames's DefaultBindingName and StarName live now, is added.)
+        // (Revised 2026-11-30, at SJL-15.3's window 1: JsBinder.Walks.cs and JsBinder.EarlyErrors.cs, which the list named
+        // since SJL-13's step 1, are deleted whole with the binder (JSD-0088's deletion); the members the register retires
+        // from them are searched for in every file the list names, JsTreeFacts.cs among them, where DeclaratorNames and
+        // Where live now.)
         Assert.Equal(FamilyAssemblies.Order(StringComparer.Ordinal), covered.Select(static f => f.Assembly).Distinct().Order(StringComparer.Ordinal));
         foreach (var file in (string[])["src/Broiler.VM.Profile.JavaScript/JsNumberFormat.cs", "src/Broiler.VM.Profile.JavaScript/JsRealm.Number.cs",
                                          "src/Broiler.VM.Profile.JavaScript.Compiler/JsTreeFacts.cs", "src/Broiler.VM.Profile.JavaScript.Compiler/JsAdmissionWalk.cs",
                                          "src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Modules.cs",
                                          "src/Broiler.VM.Profile.JavaScript.Compiler/SliceTokenizer.cs",
                                          "src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs", "src/Broiler.VM.Profile.JavaScript.Compiler/JsRegularExpressionValidator.cs",
-                                         "src/Broiler.VM.Profile.JavaScript.Compiler/JsBinder.Walks.cs", "src/Broiler.VM.Profile.JavaScript.Compiler/JsBinder.EarlyErrors.cs",
                                          "src/Broiler.VM.Profile.JavaScript/JsValue.cs", "src/Broiler.VM.Profile.JavaScript/JsBinary.cs",
                                          "src/Broiler.VM.Profile.JavaScript/JsRealm.Math.cs", "src/Broiler.VM.Profile.JavaScript/JsTemporal.Conversions.cs",
                                          "src/Broiler.VM.Profile.JavaScript/JsRealm.NumberFormat.cs", "src/Broiler.VM.Profile.JavaScript/JsBigInt.cs",

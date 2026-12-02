@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   23
 // Annotated:        23/23
-// Exempt:           78
+// Exempt:           82
 // Human-reviewed:   0/23
 // IP risk:          Low
 // Security risk:    High
@@ -135,6 +135,14 @@ public sealed partial class JsCompiler
         // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=41DC9B
         // Broiler-Human:        PENDING
         internal Broiler.ECMAScript.Syntax.BlockStatement? Finaliser { get; init; }
+
+        /// <summary>
+        /// The loop this exit is, or <see langword="null"/> for any other exit: the statement the shared model's
+        /// <c>TargetOf</c> names for a <c>continue</c> (SJL-15.3, window 1; hand-off H20, correspondence row LB1).
+        /// </summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=C13E0E
+        // Broiler-Human:        PENDING
+        internal Broiler.ECMAScript.Syntax.Statement? Statement { get; init; }
 
         /// <summary>
         /// The slot holding this loop's iterator record, or -1 when it is not a <c>for … of</c>.
@@ -305,6 +313,35 @@ public sealed partial class JsCompiler
         // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=9784BB
         // Broiler-Human:        PENDING
         internal bool SeparateBody { get; set; }
+
+        /// <summary>
+        /// The slots of an <c>arguments</c> binding a block function's evaluation creates in this variable environment, which
+        /// binds no <c>arguments</c> of its own (an arrow's, or a body's beside parameter expressions; ECMA-262 at the pinned
+        /// edition, FunctionDeclarationInstantiation step 32.a.i.2): the binding's slot, and the slot that says whether the
+        /// declaration has made it yet. Null for every other record (SJL-15.3, window 1, the owner's answer 32).
+        /// <see cref="ArgumentsGate"/>'s <c>Seed</c> is the slot, <c>SeedHops</c> records out, whose value the binding's slot
+        /// holds while the binding is not made, or -1 for <c>undefined</c>: what eval code reads by name until then.
+        /// </summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=505C3B
+        // Broiler-Human:        PENDING
+        // (Revised 2026-12-01, after review, at SJL-15.3's window 1: the seed is kept, so a delete of the made binding gives
+        // the slot back the value it held before; the property read "(int Binding, int Made)? ArgumentsGate".)
+        internal (int Binding, int Made, int SeedHops, int Seed)? ArgumentsGate { get; set; }
+
+        /// <summary>
+        /// Whether this variable environment's <c>arguments</c> alias is made by name, among the record's eval variables,
+        /// with no slot and no gate (<see cref="JsModelView.ArgumentsAliasByName"/>): the declaration emits
+        /// <see cref="JsOpcode.SetEvalVariable"/>, and every read and write of the name searches this record as it searches
+        /// a direct eval's variables (SJL-15.3, window 1, the owner's answer 34; added 2026-12-01).
+        /// </summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=0BDB1E
+        // Broiler-Human:        PENDING
+        internal bool ArgumentsByName { get; set; }
+
+        /// <summary>The slot of the function's own arguments object, where this record binds it, or -1.</summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=C0FFE2
+        // Broiler-Human:        PENDING
+        internal int ArgumentsObject { get; set; } = -1;
 
         /// <summary>Whether the binding in <paramref name="slot"/> is a lexical declaration.</summary>
         // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=2DACF0

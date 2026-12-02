@@ -61,6 +61,15 @@ runs its entry with a fresh environment whose parent is `null` and `this` bound 
 `EvalError`. Indirect `eval` and the `Function` constructor take the same route with `direct: false`.
 The only payload vocabulary is `JsFormat.ModuleRequestMark` (`0x00`) for dynamic `import()`.
 
+*(Noted 2026-11-30, after review, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`; the paragraph above is left as
+written.)* "Indirect `eval` and the `Function` constructor take the same route with `direct: false`" holds for indirect
+`eval` and no longer for the `Function` constructor: from hand-off H18 (commit `9ccc1a21`) it calls
+`JsEngine.EvaluateFunction`, which charges one and the assembled source's UTF-8 bytes as before and sends
+`JsFormat.FunctionRequest`, the mark `0x04`, the kind and the parameter and body texts apart, so that the provider checks
+each under its own goal before it compiles the source the format assembles from them; the answer runs as an indirect
+evaluation's. JSD-0024's section 16 note of the same day says what a provider that does not read the mark answers and why
+the capability version stays 2.
+
 **Compile permission is the provider's answer.** A composition that registers no provider refuses
 every route; JSeal's `VmSourceProvider` consumes a one-shot host permit at the top of `Answer` and
 otherwise refuses guest compilation unless `AllowGuestEval` (J04). Because every route reaches the
@@ -542,6 +551,10 @@ signs nothing. Evidence: VM `docs/evidence/jseal-v15/README.md`.
   strict script's direct call) and run against a boundary record with no parent and a view of the
   global scope. The `Function` constructor keeps the script path: its assembled source declares
   nothing at its top level, so the two goals cannot differ for it.
+  *(Noted 2026-11-30, after review, at SJL-15.3's window 1; the sentence before is left as written: "The `Function`
+  constructor keeps the script path" holds for the goal the assembled source is compiled under, a Script unit named
+  `main`, and no longer for the request: from hand-off H18 it sends the function request mark `0x04` with its two texts,
+  which the provider checks under the parameter and body goals first, as the note on the route above says.)*
 - **Step 9: a parameter-initialiser site gets a row of its own.** The function's row as its
   parameter list sees it carries the parameters and the `arguments` object as colliding bindings
   and hides the body's declarations; the function record is the variable environment, and the
@@ -689,3 +702,18 @@ signs nothing. Evidence: VM `docs/evidence/jseal-vm-module-gaps/README.md`.
   before signing, because that review is what a signature on this record claims.
 - **What would change this recommendation:** a direct `eval` observed resolving a name to a binding
   other than the one the caller's scope map names, which is the record's own falsifier.
+
+---
+
+*(Noted 2026-12-01, after review, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`, under the owner's answer 34;
+the record above is left as written.)* **A function's own code can now make one eval variable.** Section 13 says
+"`JsEnvironment.EvalVariables` is a prototype-less object created by the first evaluation that declares something in the
+function" and "**Two instructions more than section 5 lists**: `WithBaseObject` (`0x9A`) ... and `StoreEvalVariable`
+(`0x9B`, ...) writes the variable environment directly". Since `61e2dc4d`, a third instruction, `SetEvalVariable`
+(`0x9C`, `u8 u16`), lets the declaration of a block function named `arguments` make or set that name among a function
+record's eval variables, creating `EvalVariables` if no evaluation has: where the shared model's direct-eval candidates
+stand in an arrow's code, or in a body's beside parameter expressions, or in code nested in either, so that eval code
+finds the Annex B alias by name only once the declaration has run. The binding is made as an evaluation's `var` is made
+(deletable, retained as `IntroduceEvalVariable` retains it), and the lowering's searches find it as they find any eval
+variable. JSD-0088's cut-over section, in its additions of 2026-12-01 under the owner's answers 33 and 34, records the
+opcode, its alternatives and its comparison.

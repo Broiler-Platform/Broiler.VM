@@ -164,6 +164,23 @@
     "stays as adapters is not here: JsFrontend, which builds the request, calls the library and hands its tree on with",
     "the side tables the lowering reads; JsTreeFacts, the readings of that tree; JsAdmissionWalk, which walks it; and",
     "JsFrontendDiagnostics and its texts."
+ ,
+    "",
+    "SJL-15.3, window 1 (JSD-0088, 2026-11-30): the binder pass. JsBinder is deleted whole and registered by type, which",
+    "refuses its nested types (JsBinder.Declarations, JsBinder.HoistingScope, JsBinder.Frame and the others) and every",
+    "member with it; its facts, its declarations, its aliases, its jump targets and its early errors are the shared",
+    "model's, which the lowering reads through JsModelView. JsCompiler.Walk, the searches the binder computed its facts",
+    "with, is deleted whole and registered by type. JsAdmissionWalk.SawTopLevelAwait, a second producer of the module",
+    "record's top-level await, is registered by member. Not registered, and named here by kind: JsBinder's constructor",
+    "and its record structs' positional parameters (JsBinder.ModuleDeclaration's Name, Constant, Span and IsClass),",
+    "covered by its row; JsFrontend.Parsed's positional parameter SawTopLevelAwait, deleted from a record that stays; and",
+    "JsAdmissionWalk's private constructor's depth parameter and its field functionDepth, which served that answer alone.",
+    "What moved is not here: JsBinder.DeclaratorNames and JsBinder.Where, which JsTreeFacts declares now with their text."
+ ,
+    "",
+    "(Added 2026-11-30, after review, at SJL-15.3's window 1.) JsTreeFacts.ParenthesisedTarget, the lowering's own rule",
+    "that a parenthesised name target infers no function name, is registered by member: its callers went with row NE1,",
+    "the model's NamedEvaluationName answering instead, and the helper was left with none until review found it."
   ],
   "retired": [
     {
@@ -3360,6 +3377,26 @@
       "member": "Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.Unwrapped",
       "milestone": "SJL-13.3",
       "replacedBy": "JsTreeFacts.Unwrapped (over Broiler.ECMAScript.Syntax's export declarations)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.JsBinder",
+      "milestone": "SJL-15.3",
+      "replacedBy": "Broiler.ECMAScript.Semantics.SemanticModel, read by the lowering through JsModelView (declarations, Annex B aliases, function facts, jump targets) and through the parse's semantic refusals (early errors), JSD-0088's deletion; DeclaratorNames and Where moved to JsTreeFacts"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.Walk",
+      "milestone": "SJL-15.3",
+      "replacedBy": "the shared model's EnvironmentFacts and FunctionFacts (rows FF3, FF4, FF5), which replaced the binder's facts these searches computed"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.JsAdmissionWalk.SawTopLevelAwait",
+      "milestone": "SJL-15.3",
+      "replacedBy": "Broiler.ECMAScript.Semantics.ModuleRecord.HasTopLevelAwait, read by the module compile (row MR2, hand-off H19)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.JsTreeFacts.ParenthesisedTarget",
+      "milestone": "SJL-15.3",
+      "replacedBy": "Broiler.ECMAScript.Semantics.SemanticModel.NamedEvaluationName, read by the lowering through JsModelView (row NE1)"
     }
   ]
 }

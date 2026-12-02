@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   15
-// Annotated:        15/15
+// Relevant units:   16
+// Annotated:        16/16
 // Exempt:           18
-// Human-reviewed:   0/15
+// Human-reviewed:   0/16
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         3/3
 // Resource impact:  2/10 max
-// Unverified:       15
+// Unverified:       16
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -66,6 +66,23 @@ internal sealed class JsEvalShape(JsFormat.EvalScopeKind kind, int parent, Dicti
         immutable = false;
         functionName = false;
         return false;
+    }
+
+    /// <summary>
+    /// The names of the private-name slots the scope binds and does not hide, each spelled <c>#</c> and the name, which
+    /// itself begins with <c>#</c> (SJL-15.3, window 1; row PN1).
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=078670
+    // Broiler-Human:        PENDING
+    internal System.Collections.Generic.IEnumerable<string> PrivateSlotNames()
+    {
+        foreach (var (name, found) in names)
+        {
+            if (!found.Hidden && !found.Import && name.Length > 2 && name[0] == '#' && name[1] == '#')
+            {
+                yield return name;
+            }
+        }
     }
 
     /// <summary>

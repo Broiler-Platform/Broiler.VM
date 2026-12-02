@@ -48,6 +48,18 @@ namespace Broiler.VM.Composition.JavaScript.SliceCompiler;
 /// 2026-11-08: it read "after its 2207", the code registry revision 19 left for 2219)</i>.
 /// </para>
 /// <para>
+/// <i>Revised 2026-11-30, at SJL-15.3's window 1: the wide path asks the library for its semantic model, and a
+/// unit the model refuses is refused with the library's first refusal alone, where the binder's list was
+/// (correspondence rows EE1 and EE2). Five rows move and each quotes what it read: the list in source order and
+/// its cap of 64 hold the first refusal alone (part B's class S7); the two rows on <c>arguments</c> in eval code
+/// in a field initialiser hold the library's one diagnostic at its place (class F, row EA0005); and the
+/// overridden function of sloppy eval code is refused (class F, row EE0075). The paragraph above is left as
+/// written. (Added later that day, after review: a sixth row moves too, the <c>continue</c> to the outer label of a
+/// label set, accepted from hand-off H20 (class F, row LB1), with its own dated comment; and three Annex B rows are added
+/// for a block function named <c>arguments</c> that the model resolves dynamically, which the commit taking the model's
+/// resolution, <c>82de2bd9</c>, refused with the lowering's defect. "Five rows move" is left as written.)</i>
+/// </para>
+/// <para>
 /// <i>Revised 2026-11-09, at SJL-13.3's step 1: the wide path parses through the shared syntax library,
 /// which reports its first refusal alone (JSD-0083 decision D11) and checks at the parse the rules the
 /// stage table assigns <c>syntax</c> (decisions D10 and D20). Rows whose list held a diagnostic after
@@ -93,6 +105,241 @@ internal static class BinderChecks
             "annex b admits a block function named after the function expression around it",
             "(function g() { var before = typeof g; { function g() {} } return before + ':' + typeof g; })();",
             "undefined:function");
+
+        // (Added 2026-11-30, after review, at SJL-15.3's window 1: a block function named `arguments` where the variable
+        // environment holds no `arguments` binding, an arrow's or a function's with parameter expressions, which the shared
+        // model resolves dynamically with reason BlockFunction (Annex B.3.2, FunctionDeclarationInstantiation step
+        // 32.a.i.2.c). The lowering keeps its Annex B alias for it and compiles it, as the commit before the resolution
+        // commit did; that commit, 82de2bd9, raised its defect on all three.)
+        yield return Language(
+            "annex b: a block function named arguments in an arrow is the arrow's alias",
+            "(function () { return (() => { { function arguments() { return 1; } } return typeof arguments; })(); })();",
+            "function");
+
+        yield return Language(
+            "annex b: a block function named arguments in a function with parameter expressions is its alias",
+            "function f(a = 1) { { function arguments() { return 1; } } return typeof arguments; } f();",
+            "function");
+
+        yield return Language(
+            "annex b: a block function named arguments in an arrow inside a function with parameter expressions",
+            "var g = function (a = 0) { var h = () => { { function arguments() {} } return typeof arguments; }; return h(); };" +
+            " g();",
+            "function");
+
+        // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: an `arguments` binding a block function's
+        // evaluation creates, in an arrow or a function with parameter expressions, does not exist before the declaration
+        // is evaluated (FunctionDeclarationInstantiation step 32.a.i.2; a declarative record's SetMutableBinding creates
+        // it, deletable), so a read or a write before reaches what the name resolved to past it, and a delete after
+        // removes it. The rows above pin the reads after; the parent of this revision answered `undefined` before.)
+        yield return Language(
+            "annex b: arguments before an arrow's block function named arguments is the enclosing function's object",
+            "var r = (function () { return (() => { var b = typeof arguments; { function arguments() {} } return b " +
+            "+ ':' + typeof arguments; })(1); })(); r;",
+            "object:function");
+
+        yield return Language(
+            "annex b: arguments before the block function named arguments of a function with parameter expressions is its object",
+            "function f(a = 1) { var b = typeof arguments; { function arguments() {} } return b + ':' + typeof " +
+            "arguments; } f();",
+            "object:function");
+
+        yield return Language(
+            "annex b: arguments before an async arrow's block function named arguments is the enclosing function's object",
+            "var out; (function () { (async () => { var b = typeof arguments; { function arguments() {} } out = b + " +
+            "':' + typeof arguments; })(); })(); out;",
+            "object:function");
+
+        yield return Language(
+            "annex b: an arrow's arguments before its block function reaches a with object around it",
+            "var o = { arguments: 7 }; var r; with (o) { r = (() => { var b = typeof arguments; { function " +
+            "arguments() {} } return b + ':' + typeof arguments; })(); } r;",
+            "number:function");
+
+        yield return Language(
+            "annex b: an arguments binding a block function's evaluation made stays made in a loop",
+            "function f(a = 0) { var out = []; for (var i = 0; i < 2; i++) { out.push(typeof arguments); { " +
+            "function arguments() {} } out.push(typeof arguments); } return out.join(','); } f();",
+            "object,function,function,function");
+
+        yield return Language(
+            "annex b: a write to arguments before an arrow's block function writes the enclosing function's",
+            "function f() { (() => { arguments = 5; { function arguments() {} } })(); return typeof arguments; } f();",
+            "number");
+
+        yield return Language(
+            "annex b: an arguments binding a block function's evaluation made is deletable",
+            "function f(a = 1) { { function arguments() {} } var d = delete arguments; return d + ':' + typeof " +
+            "arguments; } f();",
+            "true:object");
+
+        yield return Language(
+            "annex b: an arrow's arguments read before its block function, at the top level, is a free name",
+            "(() => { var b = typeof arguments; { function arguments() {} } return b + ':' + typeof arguments; })();",
+            "undefined:function");
+
+        yield return Language(
+            "annex b: an arrow's arguments before its block function reaches a let binding around it",
+            "function f() { { let arguments = 5; return (() => { var b = typeof arguments; { function arguments() {} " +
+            "} return b + ':' + typeof arguments; })(); } } f();",
+            "number:function");
+
+        // (Added 2026-12-01, after review, at SJL-15.3's window 1: the probe cases of the owner's answer 32 that the rows
+        // above left unpinned and that need no direct eval, which this runtime does not serve - a plain read and a call, a
+        // generator with parameter expressions, nested arrows, an inner arrow reading the binding before and after, a
+        // top-level arrow's plain read, and a call before the declaration that a with object's method answers, called
+        // against that object (EvaluateCall: the reference's base is the object record, whose WithBaseObject is the
+        // object). The eval cases are pinned by the scratch probes alone, as JSD-0088's note of the same day says.)
+        yield return Language(
+            "annex b: an arrow's arguments read and its length before its block function, and the function called after",
+            "var r = (function () { return (() => { var a = typeof arguments; var n = arguments.length; { function " +
+            "arguments() { return 'called'; } } return a + ':' + n + ':' + arguments(); })(); })(7, 8); r;",
+            "object:2:called");
+
+        yield return Language(
+            "annex b: arguments before the block function named arguments of a generator with parameter expressions",
+            "function* g(a = 1) { var b = typeof arguments; { function arguments() {} } yield b + ':' + typeof " +
+            "arguments; } g().next().value;",
+            "object:function");
+
+        yield return Language(
+            "annex b: arguments before the block function of an arrow in an arrow is the enclosing function's object",
+            "var r = (function () { return (() => (() => { var b = typeof arguments; { function arguments() {} } " +
+            "return b + ':' + typeof arguments; })())(); })(); r;",
+            "object:function");
+
+        yield return Language(
+            "annex b: an inner arrow reads an arrow's arguments binding through its gate, before and after",
+            "var r = (function () { return (() => { var g = () => typeof arguments; var b = g(); { function " +
+            "arguments() {} } return b + ':' + g(); })(); })(); r;",
+            "object:function");
+
+        yield return Language(
+            "annex b: a plain read before the block function named arguments with parameter expressions, a call after",
+            "function f(a = 1) { var n = arguments.length; { function arguments() { return 'called'; } } return n + " +
+            "':' + arguments(); } f(5, 6);",
+            "2:called");
+
+        yield return Language(
+            "annex b: a top-level arrow's plain read of arguments before its block function is a ReferenceError",
+            "var r; try { r = (() => { var b = arguments; { function arguments() {} } return 'read'; })(); } catch " +
+            "(e) { r = e.constructor.name; } r;",
+            "ReferenceError");
+
+        yield return Language(
+            "annex b: a call of arguments before an arrow's block function is the with object's method, called on it",
+            "var o = { arguments: function () { return this === o; } }; var r; with (o) { r = (() => { var b = " +
+            "arguments(); { function arguments() {} } return b; })(); } r;",
+            "true");
+
+        // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: a with object between a reference and an
+        // `arguments` binding a block function's evaluation has not made is asked once to resolve the reference, as
+        // GetIdentifierReference asks each record once, and once more by the read, write or call an object record answers
+        // (GetBindingValue, SetMutableBinding; DeleteBinding asks no second time). The proxies log each `has` of the name.
+        // These are the scratch probes z01-z05, z10 and z14 of the fifth stage, quoted with single quotes; none needs a
+        // direct eval, which this runtime does not serve.)
+        yield return Language(
+            "annex b: a read inside a with object inside an arrow, before its block function, asks each with object once",
+            "var log = []; function P(n, t) { return new Proxy(t, { has: function (x, k) { if (k === 'arguments')" +
+            " { log.push(n); } return k in x; } }); } var o1 = P('o1', { arguments: 7 }); var r; with (o1) { r = " +
+            "(() => { var o2 = P('o2', {}); var b; with (o2) { b = arguments; } { function arguments() {} } retur" +
+            "n b; })(); } r + ':' + log.join(',');",
+            "7:o2,o1,o1");
+
+        yield return Language(
+            "annex b: a write inside a with object inside an arrow, before its block function, asks each with object once to resolve",
+            "var log = []; function P(n, t) { return new Proxy(t, { has: function (x, k) { if (k === 'arguments')" +
+            " { log.push(n); } return k in x; } }); } var t1 = { arguments: 1 }; var o1 = P('o1', t1); with (o1) " +
+            "{ (() => { var o2 = P('o2', {}); with (o2) { arguments = 5; } { function arguments() {} } })(); } t1" +
+            ".arguments + ':' + log.join(',');",
+            "5:o2,o1,o1");
+
+        yield return Language(
+            "annex b: typeof inside a with object inside an arrow, before its block function, asks each with object once",
+            "var log = []; function P(n, t) { return new Proxy(t, { has: function (x, k) { if (k === 'arguments')" +
+            " { log.push(n); } return k in x; } }); } var o1 = P('o1', { arguments: 7 }); var r; with (o1) { r = " +
+            "(() => { var o2 = P('o2', {}); var b; with (o2) { b = typeof arguments; } { function arguments() {} " +
+            "} return b; })(); } r + ':' + log.join(',');",
+            "number:o2,o1,o1");
+
+        yield return Language(
+            "annex b: a delete inside a with object inside an arrow, before its block function, asks each with object once",
+            "var log = []; function P(n, t) { return new Proxy(t, { has: function (x, k) { if (k === 'arguments')" +
+            " { log.push(n); } return k in x; } }); } var t1 = { arguments: 1 }; var o1 = P('o1', t1); var r; wit" +
+            "h (o1) { r = (() => { var o2 = P('o2', {}); var d; with (o2) { d = delete arguments; } { function ar" +
+            "guments() {} } return d; })(); } r + ':' + ('arguments' in t1) + ':' + log.join(',');",
+            "true:false:o2,o1");
+
+        yield return Language(
+            "annex b: a call inside a with object inside an arrow, before its block function, asks each with object once",
+            "var log = []; function P(n, t) { return new Proxy(t, { has: function (x, k) { if (k === 'arguments')" +
+            " { log.push(n); } return k in x; } }); } var o1; o1 = P('o1', { arguments: function () { return this" +
+            " === o1; } }); var r; with (o1) { r = (() => { var o2 = P('o2', {}); var c; with (o2) { c = argument" +
+            "s(); } { function arguments() {} } return c; })(); } r + ':' + log.join(',');",
+            "true:o2,o1,o1");
+
+        yield return Language(
+            "annex b: typeof past two arrows' block functions not yet run asks each of three with objects once",
+            "var log = []; function P(n, t) { return new Proxy(t, { has: function (x, k) { if (k === 'arguments')" +
+            " { log.push(n); } return k in x; } }); } var o1 = P('o1', {}); var r; with (o1) { r = (() => { var o" +
+            "2 = P('o2', {}); var s; with (o2) { s = (() => { var o3 = P('o3', {}); var b; with (o3) { b = typeof" +
+            " arguments; } { function arguments() {} } return b; })(); } { function arguments() {} } return s; })" +
+            "(); } r + ':' + log.join(',');",
+            "undefined:o3,o2,o1");
+
+        yield return Language(
+            "annex b: typeof inside a with object in a loop that runs an arrow's block function twice",
+            "var log = []; function P(n, t) { return new Proxy(t, { has: function (x, k) { if (k === 'arguments')" +
+            " { log.push(n); } return k in x; } }); } var o1 = P('o1', {}); var r; with (o1) { r = (() => { var o" +
+            "2 = P('o2', {}); var out = []; for (var i = 0; i < 2; i++) { with (o2) { out.push(typeof arguments);" +
+            " } { function arguments() {} } } return out.join(','); })(); } r + ':' + log.join(',');",
+            "undefined,function:o2,o1,o2");
+
+        // (Added 2026-12-01, after review, at SJL-15.3's window 1, under the owner's answer 34: a write to an `arguments`
+        // binding a block function's evaluation creates goes to the binding the name resolved to before the right-hand
+        // side ran (AssignmentExpression: lref first, then the right-hand side, then PutValue), made again where the
+        // right-hand side deleted it, as a declarative record's SetMutableBinding makes it, and left where the right-hand
+        // side ran the declaration. These are the review's scratch probes v01 to v04 and the fixer's f02 and f04, quoted
+        // with single quotes; none needs a direct eval.)
+        yield return Language(
+            "annex b: an assignment whose right-hand side deletes an arrow's made block-function binding makes it again",
+            "function f() { var r = (() => { { function arguments() {} } arguments = (delete arguments, 1); return " +
+            "typeof arguments; })(); return r + ':' + typeof arguments; } f();",
+            "number:object");
+
+        yield return Language(
+            "annex b: the same assignment inside a with object makes the arrow's binding again",
+            "function f() { var r = (() => { { function arguments() {} } with ({}) { arguments = (delete argument" +
+            "s, 1); } return typeof arguments; })(); return r + ':' + typeof arguments; } f();",
+            "number:object");
+
+        yield return Language(
+            "annex b: an assignment whose right-hand side runs the body's block function writes the parameters' binding",
+            "var it, w, read, body; function* g(a = 0, r = () => arguments) { read = r; body = () => arguments; w =" +
+            " () => { arguments = (it.next(), 1); }; yield; { function arguments() {} } yield; } it = g(); it.next" +
+            "(); w(); typeof read() + ':' + typeof body();",
+            "number:function");
+
+        yield return Language(
+            "annex b: the same assignment inside a with object writes the parameters' binding",
+            "var it, w, read, body; function* g(a = 0, r = () => arguments) { read = r; body = () => arguments; w =" +
+            " () => { with ({}) { arguments = (it.next(), 1); } }; yield; { function arguments() {} } yield; } it " +
+            "= g(); it.next(); w(); typeof read() + ':' + typeof body();",
+            "number:function");
+
+        yield return Language(
+            "annex b: a postfix update whose conversion deletes an arrow's made block-function binding makes it again",
+            "function f() { var r = (() => { { function arguments() {} } var d = () => (delete arguments, 5); argu" +
+            "ments.valueOf = d; var old = arguments++; return old + ':' + typeof arguments; })(); return r + ':' " +
+            "+ typeof arguments; } f();",
+            "5:number:object");
+
+        yield return Language(
+            "annex b: an inner arrow's assignment before its block function writes the outer arrow's binding it resolved to",
+            "function f() { var r = (() => { { function arguments() {} } var s = (() => { arguments = (delete argu" +
+            "ments, 1); { function arguments() {} } return typeof arguments; })(); return s + ':' + typeof argume" +
+            "nts; })(); return r + ':' + typeof arguments; } f();",
+            "function:number:object");
 
         foreach (var row in EarlyErrors())
         {
@@ -147,10 +394,13 @@ internal static class BinderChecks
         yield return Refused("early error: break outside a loop or switch", "break;", "2207@1:1");
         yield return Refused("early error: break to no such label", "a: { while (1) { break b; } }", "2207@1:18");
         yield return Refused("early error: continue outside a loop", "continue;", "2208@1:1");
-        yield return Refused(
-            "early error: continue to the outer label of a label set stays refused",
-            "a: b: while (1) { continue a; }",
-            "2208@1:19");
+        // (revised 2026-11-30, at SJL-15.3's window 1: a label of a loop's label set names that loop, as the shared model's
+        // TargetOf answers (hand-off H20, correspondence row LB1), so the binder no longer refuses the `continue` and the
+        // lowering continues the loop; part B's class F, row LB1, of bundle sjl-15-001. The row was named "early error:
+        // continue to the outer label of a label set stays refused" and was a Refused row reading "2208@1:19".)
+        yield return Accepted(
+            "continue to the outer label of a label set continues its loop",
+            "a: b: while (1) { continue a; }");
 
         // return in a class static block, under 2219, the lowering's 2207 until registry revision 19
         // (JSD-0080 decision D12, JSD-0083 decision D12): beside another early error it is reported in its
@@ -268,15 +518,21 @@ internal static class BinderChecks
             "early error: arguments in a static block",
             "class A { static { arguments; } }",
             "2216@1:11");
+        // (revised 2026-11-30, at SJL-15.3's window 1: the library reports EA0005, `arguments` in eval code whose
+        // caller is a field initialiser, once for the unit, at its first reference, where the binder reported it at
+        // no place once for each reference; part B's class F, row EA0005, its move from 0:0 and its list shrinking to
+        // the library's one diagnostic, as the owner's answers 25 and 29 and bundle sjl-15-001's revisions of
+        // 2026-11-30 read. The first row was named "early error: arguments in eval code in a field initialiser, once
+        // for each reference" and read "2216@0:0 2216@0:0"; the second read "2216@0:0".)
         yield return Refused(
-            "early error: arguments in eval code in a field initialiser, once for each reference",
+            "early error: arguments in eval code in a field initialiser, once, at the first reference",
             "arguments; arguments;",
-            "2216@0:0 2216@0:0",
+            "2216@1:1",
             inField);
         yield return Refused(
             "early error: arguments in eval code in a field initialiser, read and written, once",
             "arguments += 1;",
-            "2216@0:0",
+            "2216@1:1",
             inField);
 
         // a module's declaration, collision and export checks
@@ -307,17 +563,41 @@ internal static class BinderChecks
             "var a; export { a }; export { a };",
             "2402@1:31");
         yield return RefusedModule("early error: an export of no declared binding", "export { b };", "2403@1:10");
+        // (added 2026-12-02, at SJL-15.3's window 1, after CI's source fuzz on PR #240: an export written with a `from`
+        // clause is an indirect export whatever its specifier, the empty one included, so its local name need not be
+        // declared (ExportedBindings of `export ExportFromClause FromClause` is empty) and the module is lowered with
+        // the request `""` left for the host to resolve. The first row's source is the fuzz finding's mutant of J000574;
+        // the base refused the first three with 2403 and the window's branch threw on them until this fix. The fourth,
+        // `export *` from `""`, was lowered so at both.)
+        yield return AcceptedModule(
+            "no early error: an indirect export from the empty specifier, under an export name `in`",
+            "export {a as in} from \"\";");
+        yield return AcceptedModule(
+            "no early error: an indirect export from the empty specifier",
+            "export {a} from \"\";");
+        yield return AcceptedModule(
+            "no early error: a namespace re-export from the empty specifier",
+            "export * as ns from \"\";");
+        yield return AcceptedModule(
+            "no early error: a star re-export from the empty specifier",
+            "export * from \"\";");
 
         // the list: source order where the lowering reported the hoisted function first, the cap, and
         // one report for a finally block the lowering compiled twice
+        // (revised 2026-11-30, at SJL-15.3's window 1: the library reports its first refusal of the model's early
+        // errors alone, the first in source order, so a unit with several holds that one, and seventy reach no cap;
+        // part B's class S7. The rows were named "early errors are in source order" and "early errors stop at 64",
+        // and read "2207@1:1 2212@1:30" and sixty-four 2207s, "2207@1:1" to "2207@1:442", seven columns apart.)
+        // (noted 2026-11-30, later, after review: the cap row's expected value read, verbatim,
+        // "string.Join(" ", Enumerable.Range(0, 64).Select(i => "2207@1:" + (1 + (7 * i))))".)
         yield return Refused(
-            "early errors are in source order",
+            "early errors: the first in source order is reported alone",
             "break; function f() { return super.x; }",
-            "2207@1:1 2212@1:30");
+            "2207@1:1");
         yield return Refused(
-            "early errors stop at 64",
+            "early errors: seventy are reported as the first alone",
             string.Concat(Enumerable.Repeat("break; ", 70)),
-            string.Join(" ", Enumerable.Range(0, 64).Select(i => "2207@1:" + (1 + (7 * i)))));
+            "2207@1:1");
         yield return Refused(
             "early error in a finally block is reported once",
             "try {} finally { break; }",
@@ -330,9 +610,16 @@ internal static class BinderChecks
         // code the lowering never lowers is walked silently: a sloppy evaluated program's function
         // that a later one of the same name overrides is never compiled, so its early error is none
         // and the program stays accepted
-        yield return Accepted(
-            "early error in an overridden function of sloppy eval code is not reported",
+        // (revised 2026-11-30, at SJL-15.3's window 1: the library checks every function declaration, an overridden
+        // one included, so the `super` of its body is refused, clause 15.2.1's "It is a Syntax Error if FunctionBody
+        // Contains SuperProperty is true."; part B's class F, row EE0075, as the owner's answer 26 and bundle
+        // sjl-15-001's second revision of 2026-11-30 read. The row was named "early error in an overridden function of
+        // sloppy eval code is not reported" and was an Accepted row: "expected the compilation to produce bytes with
+        // no diagnostic". The comment above is left as written.)
+        yield return Refused(
+            "early error in an overridden function of sloppy eval code is reported",
             "function f() { return super.x; } function f() {}",
+            "2212@1:23",
             EvalFlags.None);
 
         // and what a construct the binder refuses holds is walked, as every refused construct is: the
@@ -400,6 +687,37 @@ internal static class BinderChecks
                     new JsModuleUnit("main", source, SliceParseOptions.Module, [new JsResolvedRequest("lib", "lib")]),
                 ]),
             expected);
+
+    /// <summary>
+    /// One row as a script's <see cref="Accepted"/> is, for a module importing a library: it compiles to bytes with
+    /// no diagnostic at all, and without throwing.
+    /// </summary>
+    private static (string, bool, string) AcceptedModule(string name, string source)
+    {
+        JsCompilation compiled;
+
+        try
+        {
+            compiled = JsCompiler.Compile(
+                [],
+                [
+                    new JsModuleUnit("lib", "export var a = 1;", SliceParseOptions.Module),
+                    new JsModuleUnit("main", source, SliceParseOptions.Module, [new JsResolvedRequest("lib", "lib")]),
+                ]);
+        }
+        catch (System.InvalidOperationException failure)
+        {
+            return (name, false, "expected the compilation to produce bytes with no diagnostic, and it threw: " + failure.Message);
+        }
+
+        var answer = string.Join(" ", compiled.Diagnostics.Select(d => (int)d.Code + "@" + d.Line + ":" + d.Column));
+
+        return (
+            name,
+            compiled.Succeeded && compiled.Artifact is not null && compiled.Diagnostics.Count == 0,
+            $"expected the compilation to produce bytes with no diagnostic, and it reported `{answer}`" +
+                (compiled.Artifact is null ? " with no bytes" : string.Empty));
+    }
 
     /// <summary>Compares a compilation's refusal with what the row expects.</summary>
     private static (string, bool, string) Refused(string name, JsCompilation compiled, string expected)

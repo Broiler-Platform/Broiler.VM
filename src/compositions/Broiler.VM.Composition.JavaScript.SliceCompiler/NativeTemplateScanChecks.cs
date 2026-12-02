@@ -375,6 +375,13 @@ internal static class NativeTemplateScanChecks
         (JsOpcode.DeleteEvalName, "E"),
         (JsOpcode.WithBaseObject, "P"),
         (JsOpcode.StoreEvalVariable, "E"),
+
+        // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34, whose chosen text reads "The two count
+        // checks may change from 145 to 146 and must still pass": the opcode writes an object no guest code holds and
+        // reaches no guest code, so it is P and does not run alone, and the run-alone list is unchanged. The list's eval
+        // rows ended at "(JsOpcode.StoreEvalVariable, \"E\"),"; this row and the row of defined bytes count it.)
+        (JsOpcode.SetEvalVariable, "P"),
+
         (JsOpcode.DisposeScope, "P"),
         (JsOpcode.DisposeAdd, "R"),
         (JsOpcode.DisposeFold, "P"),

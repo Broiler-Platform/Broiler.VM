@@ -4067,7 +4067,7 @@ internal sealed class JsVerifier
             return Ok;
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=31C1C6
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=EBDC5A
         // Broiler-Human:        PENDING
         private VmVerifierOutcome Check(JsCodeUnit unit, JsOpcode opcode, uint operand, int offset)
         {
@@ -4419,6 +4419,19 @@ internal sealed class JsVerifier
                 // binding, which is a wrong ANSWER and never a reachable slot, because the search
                 // reads object records and a declarative record has no names in it to match.
                 case JsOpcode.ResolveName:
+                    return NamesAName(operand & 0xFFFF)
+                        ? Ok
+                        : Invalid(
+                            VmReason.SemanticValidationFailed,
+                            JavaScriptDiagnosticCode.ConstantIndexOutOfRange,
+                            (ulong)offset);
+
+                // A FUNCTION RECORD'S EVAL VARIABLE IS NAMED BY A CONSTANT, as a search's name is (added 2026-12-01, at
+                // SJL-15.3's window 1, under the owner's answer 34). The high half is a hop count that one byte bounds as
+                // the scope ceiling does; that the record it reaches is a function's declarative record is a fact about
+                // the source the lowering read, which the executor checks and answers as an internal defect. It is not an
+                // eval name instruction: the record is one of its own unit's chain, reached by hops as a slot's is, in any unit.
+                case JsOpcode.SetEvalVariable:
                     return NamesAName(operand & 0xFFFF)
                         ? Ok
                         : Invalid(

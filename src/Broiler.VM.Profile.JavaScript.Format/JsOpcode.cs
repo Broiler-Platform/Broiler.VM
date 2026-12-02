@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   25
 // Annotated:        25/25
-// Exempt:           150
+// Exempt:           151
 // Human-reviewed:   0/25
 // IP risk:          None
 // Security risk:    Medium
@@ -98,7 +98,7 @@ namespace Broiler.VM.Profile.JavaScript.Format;
 /// queue the host drains.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=391387
+// Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=69976E
 // Broiler-Human:        PENDING
 public enum JsOpcode : byte
 {
@@ -1285,6 +1285,36 @@ public enum JsOpcode : byte
     /// </para>
     /// </remarks>
     StoreEvalVariable = 0x9B,
+
+    /// <summary>
+    /// Pop a value into name <c>u16</c> of the eval variables of the function record <c>u8</c> records up, creating the
+    /// binding there when it has none.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// <b>It is a declarative record's <c>SetMutableBinding</c> for a name the record holds no slot for</b>, which is
+    /// what a block function named <c>arguments</c> performs when its declaration is evaluated in an arrow, or in a body
+    /// beside parameter expressions (ECMA-262 at the pinned edition, FunctionDeclarationInstantiation's normative-optional
+    /// web-compatibility step, the evaluation step <c>step-functiondeclarationinstantiation-alt-funcdecl-eval</c>: "Perform !
+    /// _fEnv_.SetMutableBinding(_F_, _fObj_, *false*)"; a declarative record's SetMutableBinding "If envRec does not have a
+    /// binding for N ... Perform ! envRec.CreateMutableBinding(N, true)").
+    /// The binding is made where a direct evaluation's <c>var</c> is made, among the record's eval variables, so eval code
+    /// finds it by name only once the declaration has run, the lowering's searches find it as they find any eval
+    /// variable, and a <c>delete</c> removes it.
+    /// </para>
+    /// <para>
+    /// <b>It is emitted only for that alias, and only where code a direct eval runs may reach the record</b> (SJL-15.3,
+    /// window 1, under the owner's answer 34). It resolves nothing and reaches no guest code: the eval variables are an
+    /// object no guest code holds. A record that is not declarative is the executor's internal defect.
+    /// </para>
+    /// </remarks>
+    // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: "The two count checks may change from 145 to
+    // 146 and must still pass".)
+    // (Corrected 2026-12-01, after review: the edition's step was misquoted and credited to a section the edition does not
+    // have; the remarks read "(ECMA-262 at the pinned edition, Annex B.3.2.1's change to FunctionDeclarationInstantiation:
+    // "Perform ? fEnv.SetMutableBinding(F, fObj, false)"; ...". At 0248456c the step reads "Perform !" and stands in
+    // FunctionDeclarationInstantiation itself, in its web-compatibility step.)
+    SetEvalVariable = 0x9C,
     // ---- resource scopes: `using` and `await using` (JSeal F21-F22, JSD-0034) ---------------------
     //
     // FIVE INSTRUCTIONS OVER ONE HIDDEN VALUE, AND THE COMPLETION LIVES IN THAT VALUE RATHER THAN ON
@@ -1620,7 +1650,7 @@ public static class JsOpcodes
         ElementIsMethod | ElementIsGetter | ElementIsSetter | ElementIsNamedValue;
 
     /// <summary>Every opcode format version 2 defines, in ascending numeric order.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=126109
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=00F172
     // Broiler-Human:        PENDING
     public static readonly JsOpcode[] All =
     [
@@ -1673,6 +1703,9 @@ public static class JsOpcodes
         JsOpcode.LoadEvalName, JsOpcode.LoadEvalNameOrUndefined, JsOpcode.StoreEvalName,
         JsOpcode.LoadEvalNameWithBase, JsOpcode.DeleteEvalName,
         JsOpcode.WithBaseObject, JsOpcode.StoreEvalVariable,
+        // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34; the list ended its eval row at
+        // "JsOpcode.WithBaseObject, JsOpcode.StoreEvalVariable,".)
+        JsOpcode.SetEvalVariable,
         JsOpcode.DisposeScope, JsOpcode.DisposeAdd, JsOpcode.DisposeFold, JsOpcode.DisposeStep,
         JsOpcode.DisposeEnd,
         JsOpcode.ToNumeric, JsOpcode.Increment, JsOpcode.Decrement,
@@ -1726,7 +1759,7 @@ public static class JsOpcodes
     /// The operand shape of <paramref name="opcode"/>, or <see langword="null"/> when this format
     /// version does not define it.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=603319
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=2F784D
     // Broiler-Human:        PENDING
     public static JsOperandShape? Shape(JsOpcode opcode) => opcode switch
     {
@@ -1799,7 +1832,9 @@ public static class JsOpcodes
         JsOpcode.LoadScoped or JsOpcode.StoreScoped or JsOpcode.InitialiseScoped or
         JsOpcode.ResolveName or
         JsOpcode.LoadEvalName or JsOpcode.LoadEvalNameOrUndefined or JsOpcode.StoreEvalName or
-        JsOpcode.LoadEvalNameWithBase or JsOpcode.DeleteEvalName or JsOpcode.StoreEvalVariable
+        JsOpcode.LoadEvalNameWithBase or JsOpcode.DeleteEvalName or JsOpcode.StoreEvalVariable or
+        // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34; the arm ended "JsOpcode.StoreEvalVariable".)
+        JsOpcode.SetEvalVariable
             => JsOperandShape.U8U16,
 
         _ => null,
@@ -1813,7 +1848,7 @@ public static class JsOpcodes
     /// and the verifier's abstract height is computed from them alone. A false answer means the
     /// opcode is not one this format version defines - not that its effect is unknown.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=C76FDE
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=8AA3EF
     // Broiler-Human:        PENDING
     public static bool TryDescribe(JsOpcode opcode, uint operand, out int pops, out int pushes)
     {
@@ -1885,6 +1920,9 @@ public static class JsOpcodes
             case JsOpcode.StoreGlobal:
             case JsOpcode.StoreEvalName:
             case JsOpcode.StoreEvalVariable:
+            // (Added 2026-12-01, under the owner's answer 34; the group's line before it read "case
+            // JsOpcode.StoreEvalVariable:", followed by "case JsOpcode.InitialiseGlobalLexical:".)
+            case JsOpcode.SetEvalVariable:
             case JsOpcode.InitialiseGlobalLexical:
             case JsOpcode.ThrowImmutable:
             case JsOpcode.Pop:

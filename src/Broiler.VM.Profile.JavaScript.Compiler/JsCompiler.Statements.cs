@@ -39,7 +39,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=AE49FD
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=3AADFF
     // Broiler-Human:        PENDING
     private void CompileStatement(Statement statement, int completion)
     {
@@ -75,7 +75,7 @@ public sealed partial class JsCompiler
             // makes `if (x) { function f() { } }` leave `f` undefined when `x` is false, and what
             // makes the aliased value the block binding's CURRENT one rather than its first.
             case FunctionDeclaration declared:
-                if (binder.AdmitsAnnexB(declared))
+                if (view.AdmitsAnnexB(declared))
                 {
                     EmitAnnexBAlias(NameOf(declared.Function));
                 }
@@ -123,7 +123,11 @@ public sealed partial class JsCompiler
                 break;
 
             case ContinueStatement jump:
-                CompileJumpOut(JsTreeFacts.At(jump), jump.Label?.Name ?? string.Empty, wantsContinue: true);
+                // THE LOOP A `continue` CONTINUES IS THE SHARED MODEL'S ANSWER (SJL-15.3, window 1; hand-off H20, row
+                // LB1): a label of a loop's label set names that loop, so `a: b: while (1) { continue a; }` continues
+                // it, where the label the exit stack carried was the loop's own alone.
+                CompileJumpOut(
+                    JsTreeFacts.At(jump), jump.Label?.Name ?? string.Empty, wantsContinue: true, view.ContinueTarget(jump));
                 break;
 
             case ReturnStatement returned:
@@ -205,7 +209,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=4D6F56
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=BDC4EB
     // Broiler-Human:        PENDING
     private void CompileVariable(VariableDeclaration variable)
     {
@@ -257,7 +261,7 @@ public sealed partial class JsCompiler
                     ? scope.SlotOf(name)
                     : scope.Declare(name, constant: true);
 
-                CompileNamedValue(initialiser!, name);
+                CompileNamedValue(initialiser!);
                 EmitRegistration(span, disposal);
                 EmitScoped(JsOpcode.InitialiseScoped, 0, resource);
                 continue;
@@ -278,7 +282,7 @@ public sealed partial class JsCompiler
                     }
                     else
                     {
-                        CompileNamedValue(initialiser, name);
+                        CompileNamedValue(initialiser);
                     }
 
                     Emit(JsOpcode.InitialiseGlobalLexical, InternedName(name));
@@ -290,7 +294,7 @@ public sealed partial class JsCompiler
                     continue;
                 }
 
-                CompileNamedValue(initialiser, name);
+                CompileNamedValue(initialiser);
                 Emit(JsOpcode.StoreGlobal, InternedName(name));
                 continue;
             }
@@ -313,14 +317,14 @@ public sealed partial class JsCompiler
                 var initialised = name;
 
                 if (TryEmitShadowedReference(
-                    span, initialised, read: false, () => CompileNamedValue(initialiser, initialised)))
+                    span, initialised, declarator.Target, read: false, () => CompileNamedValue(initialiser)))
                 {
                     Emit(JsOpcode.Pop);
                     continue;
                 }
 
-                CompileNamedValue(initialiser, name);
-                StoreName(span, name);
+                CompileNamedValue(initialiser);
+                StoreName(span, name, declarator.Target);
                 Emit(JsOpcode.Pop);
                 continue;
             }
@@ -335,7 +339,7 @@ public sealed partial class JsCompiler
             }
             else
             {
-                CompileNamedValue(initialiser, name);
+                CompileNamedValue(initialiser);
             }
 
             EmitScoped(JsOpcode.InitialiseScoped, 0, slot);
@@ -357,7 +361,7 @@ public sealed partial class JsCompiler
     /// write to whatever else answered, because a wrong write is worse than a missing one.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=84DFE0
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=61DB79
     // Broiler-Falsified-If: the write lands on the block's own binding rather than the hoisting scope's
     // Broiler-Human:        PENDING
     private void EmitAnnexBAlias(string name)
@@ -370,9 +374,27 @@ public sealed partial class JsCompiler
         EmitScoped(JsOpcode.LoadScoped, (byte)hops, slot);
         var target = VariableScope();
 
+        // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: an `arguments` alias made by name is
+        // set among the variable environment's eval variables, the binding made there if it has none, as the declarative
+        // record's SetMutableBinding makes it.)
+        if (target.ArgumentsByName && string.Equals(name, "arguments", System.StringComparison.Ordinal))
+        {
+            EmitScoped(JsOpcode.SetEvalVariable, (byte)Hops(target), InternedName(name));
+            return;
+        }
+
         if (target.Kind != ScopeKind.Program && target.TryGet(name, out var alias, out _))
         {
             EmitScoped(JsOpcode.StoreScoped, (byte)Hops(target), alias);
+
+            // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the write makes an `arguments`
+            // binding the variable environment did not hold, so its gate is set; EmitArgumentsGate reads it.)
+            if (target.ArgumentsGate is { } gate && gate.Binding == alias)
+            {
+                Emit(JsOpcode.LoadTrue);
+                EmitScoped(JsOpcode.StoreScoped, (byte)Hops(target), gate.Made);
+            }
+
             return;
         }
 
@@ -399,9 +421,9 @@ public sealed partial class JsCompiler
     /// <c>#switch</c> temporary a <c>switch</c> declares first or a duplicate the parser has
     /// already refused, and neither wants a second binding.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=D2B45A
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=69A313
     // Broiler-Human:        PENDING
-    private void DeclareLexical(System.Collections.Generic.IReadOnlyList<JsBinder.Declaration> lexical)
+    private void DeclareLexical(System.Collections.Generic.IReadOnlyList<JsModelView.Declaration> lexical)
     {
         foreach (var declaration in lexical)
         {
@@ -431,9 +453,9 @@ public sealed partial class JsCompiler
     /// alias — where there is one — is written later, by the declaration itself.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=03C424
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=62CA8A
     // Broiler-Human:        PENDING
-    private void HoistBlockFunctions(JsBinder.Declarations declarations)
+    private void HoistBlockFunctions(JsModelView.Declarations declarations)
     {
         var declared = declarations.Functions;
 
@@ -457,11 +479,11 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=25CF5F
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=F1F9A6
     // Broiler-Human:        PENDING
     private void CompileBlock(SyntaxNode block, System.Collections.Generic.IReadOnlyList<Statement> body, int completion)
     {
-        var declarations = binder.Block(block);
+        var declarations = view.Block(block);
         var pushed = declarations.Lexical.Count != 0;
         var outer = scope;
 

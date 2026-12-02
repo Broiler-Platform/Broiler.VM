@@ -187,6 +187,15 @@ recorded in Broiler.VM and still owed in Broiler.JS or a component repository). 
 for collation; every milestone still `Not started`). Before that: 2026-10-11 (ledger created; every
 milestone `Not started`; every decision open).
 
+*(Noted 2026-11-30, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`, not yet merged; the line above is left as
+written.)* SJL-15 stays `In progress`. Window 1's branch carries the rule's three dated revisions of 2026-11-30 (bundle
+`sjl-15-001`, on the owner's answers 22 to 31, the rule commit staying `8b4e7d62`) and the window's code: the lowering reads
+the shared model, and the binder pass is deleted. Its development checks are scratch and decide nothing; no run of the
+rule for window 1 is taken, since its base is the first parent of its merge. SJL-15.3's cut-over record is JSD-0088's dated
+section of that day.
+*(Moved here 2026-11-30, after review: the note above was filed inside the "Last updated" paragraph, between its first line
+and the rest, which it split; its words are as filed, and "the line above" is that paragraph's first line.)*
+
 **Authority:** this file is the authoritative current-evidence ledger for the milestones in
 [the programme roadmap](roadmap.md). The roadmap and the [milestone files](milestones/) define the
 planned work and the objective exit gates. This ledger records whether those gates have evidence.

@@ -27,7 +27,7 @@ public sealed partial class JsCompiler
 
     // ---- units ---------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=9115EC
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=86687A
     // Broiler-Human:        PENDING
     private int CompileProgram(ProgramNode program)
     {
@@ -47,7 +47,7 @@ public sealed partial class JsCompiler
 
         // THE SCRIPT'S STRICTNESS IS THE BINDER'S, which bound it under its prologue and what the
         // caller imposed; every fact about its functions and its Annex B aliases followed the same.
-        strict = binder.Program.Strict;
+        strict = view.Program.Strict;
         var index = units.Count;
         buffer = new UnitBuffer(0, JsFormat.FunctionFlags.ProgramBody | Strictness());
         units.Add(buffer);
@@ -63,7 +63,7 @@ public sealed partial class JsCompiler
         Emit(JsOpcode.LoadUndefined);
         EmitScoped(JsOpcode.InitialiseScoped, 0, completion);
 
-        var declared = HoistProgram(binder.Program);
+        var declared = HoistProgram(view.Program);
 
         // THE ROW IS WRITTEN ONLY FOR A BODY THAT DECLARES SOMETHING: one that declares nothing has
         // no check to run, and the `Function` constructor's assembled source is one of those.
@@ -131,8 +131,16 @@ public sealed partial class JsCompiler
     /// <param name="isAsync">Whether it is async.</param>
     /// <param name="sourceStart">The offset its source text begins at, or -1.</param>
     /// <param name="sourceEnd">The offset just past its source text, or -1.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=C8F3C8
-    // Broiler-Falsified-If: a function's unit differs in any byte, position or source span from the one the lowering made of the wide parser's tree for it
+    // (Revised 2026-11-30, at SJL-15.3's window 1: the function's facts are the shared model's, and a unit whose
+    // arguments object, body environment or eval marks follow the model where the binder's approximation differed is
+    // part B's class P of bundle sjl-15-001, not a defect. The criterion read "a function's unit differs in any byte,
+    // position or source span from the one the lowering made of the wide parser's tree for it".)
+    // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: an `arguments` binding a block function's
+    // evaluation creates, in an arrow or a body beside parameter expressions, is made when the declaration is evaluated
+    // and read and written through its gate before then, which the pinned edition asks and the parent of this revision
+    // did not do. The criterion read "... the shared model's facts (rows FF3, FF4, FF5) where the binder's differed".)
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=C65140
+    // Broiler-Falsified-If: a function's unit differs in any byte, position or source span from the one the lowering made of the wide parser's tree for it, other than where its arguments object, its body's own variable environment or its direct-eval marks follow the shared model's facts (rows FF3, FF4, FF5) where the binder's differed, or where an arguments binding a block function's evaluation creates is read and written through its gate
     // Broiler-Human:        PENDING
     private int CompileFunction(
         SyntaxNode function,
@@ -155,7 +163,11 @@ public sealed partial class JsCompiler
         // WHAT THE FUNCTION IS WAS DECIDED ONCE, BY THE BINDER (SJL-12.6 item 1): its strictness, its
         // parameter list's shape, its `arguments` object and its records. Each emission reads the
         // same answers - a function written in a `finally` block is compiled once per path out of it.
-        var facts = binder.Function(function);
+        // (Revised 2026-11-30, at SJL-15.3's window 1: the answers are the shared model's, read through the
+        // unit's view, and the binder answers none of them; correspondence rows FF3, FF4 and FF5, part B's class
+        // P of bundle sjl-15-001. This line read "var facts = binder.Function(function);".)
+        var facts = view.FactsOf(function);
+        var environment = view.EnvironmentOf(function);
         var outerBuffer = buffer;
         var outerScope = scope;
         var outerDepth = blockDepth;
@@ -195,7 +207,8 @@ public sealed partial class JsCompiler
 
         // A FUNCTION IS STRICT WHEN ITS DEFINER IS OR ITS OWN PROLOGUE SAYS SO, which is the binder's
         // reading too: it walked the function under its definer's strictness.
-        strict = facts.Body.Strict;
+        var hoisted = view.Body(function);
+        strict = hoisted.Strict;
 
         var flags = Strictness() | JsFormat.FunctionFlags.Constructible;
 
@@ -225,7 +238,7 @@ public sealed partial class JsCompiler
         // right, the name resolves to the LAST occurrence as the language says it does, and the
         // runtime can map position `i` to slot `i` without being told which names repeat
         // *(corrected: JSeal V05)*.
-        var simple = facts.SimpleParameters;
+        var simple = facts.HasSimpleParameterList;
 
         if (!simple)
         {
@@ -315,17 +328,24 @@ public sealed partial class JsCompiler
         // order the code below already produces *(corrected: JSC-82)*. The binder's answer says all of
         // it: not an arrow, no parameter binding the name, and a mention of `arguments` - or of
         // `eval`, which may read it - in the function's own code.
-        var usesArguments = facts.UsesArguments;
+        // (Revised 2026-11-30, at SJL-15.3's window 1: the need is the shared model's (row FF3), a reference that
+        // resolves to the object or a direct-eval candidate in the function's own code, its arrows' included, where the
+        // binder's was any mention of `arguments` or of `eval`; it read "var usesArguments = facts.UsesArguments;".)
+        var usesArguments = environment.ArgumentsNeeded;
 
         if (usesArguments)
         {
             buffer.Flags |= JsFormat.FunctionFlags.UsesArguments;
             var slot = scope.Declare("arguments", constant: false);
+            scope.ArgumentsObject = slot;
             Emit(JsOpcode.NewArguments);
             EmitScoped(JsOpcode.InitialiseScoped, 0, slot);
         }
 
-        var bodyEval = facts.BodyMayEvaluate;
+        // (Revised 2026-11-30, at SJL-15.3's window 1: a direct-eval candidate of sloppy code in the body's own code,
+        // the shared model's fact (row FF5), where the binder's was any mention of `eval`; it read
+        // "var bodyEval = facts.BodyMayEvaluate;".)
+        var bodyEval = environment.DirectEvalInBody;
 
         // THE BODY GETS A VARIABLE ENVIRONMENT OF ITS OWN WHEN ANYTHING COULD TELL (JSeal V15-finish,
         // FunctionDeclarationInstantiation step 28). The specification gives one to every body whose
@@ -335,7 +355,11 @@ public sealed partial class JsCompiler
         // the specification makes a new binding of the body's environment. Everywhere else the one
         // record keeps the parameters and the body, and a call pays for no second record. The binder
         // decides it, behind the same `!simple` and `!strict` gates.
-        scope.SeparateBody = facts.SeparateBody;
+        // (Revised 2026-11-30, at SJL-15.3's window 1: the body's own variable environment is the shared model's
+        // fact (row FF4), FunctionDeclarationInstantiation step 28's, for every parameter list with expressions,
+        // where the binder pushed it only where a closure or an eval could tell; the paragraph above is left as
+        // written. This line read "scope.SeparateBody = facts.SeparateBody;".)
+        scope.SeparateBody = facts.HasSeparateVariableEnvironment;
 
         if (!simple)
         {
@@ -344,7 +368,9 @@ public sealed partial class JsCompiler
             // (JSeal V15, JSD-0026 step 9). What the parameters' record binds so far - the
             // parameters, and the `arguments` object beside them - is the part of the function its
             // evaluations see, and collide with.
-            if (facts.ParametersMayEvaluate)
+            // (Revised 2026-11-30, at SJL-15.3's window 1: a direct-eval candidate of sloppy code in the parameters,
+            // the shared model's fact (row FF5); it read "if (facts.ParametersMayEvaluate)".)
+            if (environment.DirectEvalInParameters)
             {
                 scope.EvalVariables = true;
             }
@@ -396,7 +422,7 @@ public sealed partial class JsCompiler
             scope.EvalVariables = true;
         }
 
-        HoistFunction(facts, parameters);
+        HoistFunction(hoisted, parameters);
 
         // EVERYTHING DECLARED FROM HERE ON AT THE FUNCTION'S TOP LEVEL IS LEXICAL - a `let`, a
         // `const`, a `class` - or a temporary nobody can name. The specification gives a sloppy
@@ -573,7 +599,7 @@ public sealed partial class JsCompiler
     /// than bolted onto the lowering.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=E2E6FD
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=9A2E33
     // Broiler-Human:        PENDING
     private void CompileParameters(
         System.Collections.Generic.IReadOnlyList<Pattern> parameters)
@@ -598,7 +624,7 @@ public sealed partial class JsCompiler
                 // A DEFAULT RUNS WHEN THE ARGUMENT IS `undefined`, WHICH IS NOT THE SAME AS ABSENT.
                 // `f(undefined)` takes the default and `f(null)` does not, so the test is against
                 // the value rather than against the argument count.
-                ApplyDefault(initialiser, InferredFrom(parameter));
+                ApplyDefault(initialiser);
             }
 
             BindPattern(parameter, BindMode.Initialise);

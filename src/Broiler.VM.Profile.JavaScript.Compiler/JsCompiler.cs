@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   27
 // Annotated:        27/27
-// Exempt:           48
+// Exempt:           50
 // Human-reviewed:   0/27
 // IP risk:          Low
 // Security risk:    High
@@ -45,6 +45,24 @@ public sealed record JsScriptUnit(
     bool ForceStrict = false,
     string Referrer = "")
 {
+    /// <summary>
+    /// The private names the classes around a direct <c>eval</c>'s call declare, each <c>#</c> and its name, as the
+    /// executor's request carried them (SJL-15.3, window 1; correspondence row PN1); <see langword="null"/> where the
+    /// request carried none. Eval code whose request flags place it outside every class body is parsed with none visible
+    /// whatever this holds.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=363B07
+    // Broiler-Human:        PENDING
+    internal System.Collections.Generic.IReadOnlyList<string>? VisiblePrivateNames { get; init; }
+
+    /// <summary>
+    /// The kind, parameter text and body text of the dynamic function this unit's source was assembled from, as the
+    /// function request carried them (SJL-15.3, window 1; hand-off H18); <see langword="null"/> for every other unit.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=5A7B45
+    // Broiler-Human:        PENDING
+    internal (JsFormat.FunctionRequestKind Kind, string Parameters, string Body)? DynamicFunction { get; init; }
+
     /// <summary>
     /// <b>The name a diagnostic about this text is attributed to, and nothing else.</b>
     /// </summary>
@@ -440,15 +458,14 @@ public sealed partial class JsCompiler
     // Broiler-Human:        PENDING
     private bool strict;
 
-    /// <summary>The facts of the unit being lowered, which its binder pass computed before it was.</summary>
-    /// <remarks>
-    /// <b>One per unit, made when the unit is and read by every emission of it</b> (SJL-12.6 item 1,
-    /// JSD-0080 decision D11): a <c>finally</c> block lowered at three jumps reads the same facts three
-    /// times rather than walking its statements three times.
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=3F1F66
+
+    /// <summary>
+    /// The unit's view of the shared library's semantic model (SJL-15.3, window 1): what each scope declares, the Annex
+    /// B aliases and the private names, read from the model the parse built.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=C2915E
     // Broiler-Human:        PENDING
-    private JsBinder binder = null!;
+    private JsModelView view = null!;
 
     /// <summary>
     /// The unit being lowered's parse: its text, its tokens and the side tables beside the shared tree
@@ -459,14 +476,14 @@ public sealed partial class JsCompiler
     private JsFrontend.Parsed unitParse = null!;
 
     /// <summary>A declared function's name, as the wide parser named it: its own, <c>default</c>, or empty.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=F81520
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=0ED949
     // Broiler-Human:        PENDING
-    private string NameOf(Broiler.ECMAScript.Syntax.FunctionNode function) => binder.NameOf(function);
+    private string NameOf(Broiler.ECMAScript.Syntax.FunctionNode function) => view.NameOf(function);
 
     /// <summary>A class's name, as the wide parser named it: its own, <c>default</c>, or empty.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=5D7B3D
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=8B9F8A
     // Broiler-Human:        PENDING
-    private string NameOf(Broiler.ECMAScript.Syntax.ClassNode definition) => binder.NameOf(definition);
+    private string NameOf(Broiler.ECMAScript.Syntax.ClassNode definition) => view.NameOf(definition);
 
     /// <summary>A literal property key's spelling, a BigInt's by the admission walk's value.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=125A2F
@@ -547,6 +564,10 @@ public sealed partial class JsCompiler
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=36E506
     // Broiler-Human:        PENDING
+    // (Noted 2026-11-30, after review, at SJL-15.3's window 1: since row NE1 (2fb4e4fb) only its presence is read, at the
+    // initialiser's return, which then lowers the value through CompileNamedValue and the model's NamedEvaluationName;
+    // the name it holds is no longer the one the function takes. Turning it into a flag was the alternative not taken,
+    // since its text above is left as written.)
     private string? fieldValueName;
 
     /// <summary>
@@ -658,7 +679,7 @@ public sealed partial class JsCompiler
     /// a question this component does not answer.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=4CF8C0
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=E8A098
     // Broiler-Falsified-If: a payload that begins with a reserved mark, or with the eval or script mark and no well-formed request, is answered as source to compile
     // Broiler-Human:        PENDING
     public static bool TryReadProgramRequest(System.ReadOnlySpan<byte> payload, out JsScriptUnit script)
@@ -666,6 +687,31 @@ public sealed partial class JsCompiler
         if (JsFormat.TryReadEvalRequest(payload, out var flags, out var evaluated))
         {
             script = new JsScriptUnit("eval", evaluated, SliceParseOptions.Eval(flags));
+            return true;
+        }
+
+        // EVAL CODE IN A CLASS BODY, WITH THE PRIVATE NAMES THE CLASSES AROUND THE CALL DECLARE (SJL-15.3, window 1; row
+        // PN1): the names are handed to the library's parse, which refuses one the eval code uses and no class declares.
+        if (JsFormat.TryReadEvalRequest(payload, out var classFlags, out var classEvaluated, out var visible))
+        {
+            script = new JsScriptUnit("eval", classEvaluated, SliceParseOptions.Eval(classFlags))
+            {
+                VisiblePrivateNames = visible,
+            };
+
+            return true;
+        }
+
+        // A DYNAMIC FUNCTION (SJL-15.3, window 1; hand-off H18): its parameters and body are checked each under its own
+        // goal when the unit is compiled, and the source compiled is the one the format assembles from them, the text the
+        // constructor sent before the mark existed.
+        if (JsFormat.TryReadFunctionRequest(payload, out var kind, out var parameters, out var body))
+        {
+            script = new JsScriptUnit("main", JsFormat.FunctionSource(kind, parameters, body), SliceParseOptions.Script)
+            {
+                DynamicFunction = (kind, parameters, body),
+            };
+
             return true;
         }
 
@@ -689,6 +735,8 @@ public sealed partial class JsCompiler
 
         if (payload.Length != 0 &&
             (payload[0] == JsFormat.EvalRequestMark || payload[0] == JsFormat.ScriptRequestMark ||
+                payload[0] == JsFormat.EvalWithPrivateNamesRequestMark ||
+                payload[0] == JsFormat.FunctionRequestMark ||
                 JsFormat.StartsWithReservedMark(payload)))
         {
             return false;
@@ -734,7 +782,7 @@ public sealed partial class JsCompiler
     /// raises reaches the caller as it would have on the caller's own thread.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=94C0CA
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=43913A
     // Broiler-Falsified-If: the parse of a module's requests runs on the calling thread
     // Broiler-Human:        PENDING
     public static JsModuleRequests Requests(string text, SliceParseOptions options) =>
@@ -742,7 +790,7 @@ public sealed partial class JsCompiler
         {
             var compiler = new JsCompiler();
 
-            if (!compiler.TryParse(text, options, forceStrict: true, out var program))
+            if (!compiler.TryParse(text, options, forceStrict: true, model: false, out var program))
             {
                 return new JsModuleRequests(false, [], compiler.diagnostics);
             }
@@ -847,7 +895,7 @@ public sealed partial class JsCompiler
         });
 
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=29B57C
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=379ED9
     // Broiler-Human:        PENDING
     private JsCompilation Run(
         System.Collections.Generic.IReadOnlyList<JsScriptUnit> scripts,
@@ -870,11 +918,24 @@ public sealed partial class JsCompiler
             // ITS CALLER'S STRICTNESS AND FUNCTION CONTEXT, which is all the parser can be told: `with` in
             // strict code and `new.target` outside a function are syntax errors of the parse, and the
             // request flags are what say where the source is being evaluated (JSD-0026 section 5).")
+            // A DYNAMIC FUNCTION'S TWO TEXTS ARE CHECKED FIRST, EACH UNDER ITS OWN GOAL (CreateDynamicFunction; hand-off
+            // H18): the parameters as FormalParameters and the body as FunctionBody, with the kind's yield and await, so
+            // that a parameter text that closes the list or a comment the body closes is refused as the language refuses
+            // it. The source they assemble into is then compiled as every script is, which is CreateDynamicFunction's own
+            // last parse.
+            if (script.DynamicFunction is { } assembled &&
+                JsFrontend.CheckDynamicFunction(assembled.Kind, assembled.Parameters, assembled.Body) is { Count: > 0 } refused)
+            {
+                diagnostics.AddRange(refused);
+                return Refused(first, script.SourceName);
+            }
+
             var evaluated = script.Options.IsEval;
             var forceStrict = script.ForceStrict ||
                 (evaluated && (script.Options.EvalFlags & JsFormat.EvalRequestFlags.Strict) != 0);
 
-            var parsed = JsFrontend.Parse(script.Text, script.Options, forceStrict, request.AdmitsBigIntLiterals);
+            var parsed = JsFrontend.Parse(
+                script.Text, script.Options, forceStrict, request.AdmitsBigIntLiterals, model: true, script.VisiblePrivateNames);
 
             if (parsed.Diagnostics.Count != 0)
             {
@@ -906,17 +967,21 @@ public sealed partial class JsCompiler
             // unit's lowering reads it from the binder, so the facts and the emission cannot be told
             // two different strictnesses.
             unitParse = parsed;
-            binder = JsBinder.Bind(parsed, forceStrict, script.Options);
 
-            // A UNIT ITS BINDER REFUSES IS NOT LOWERED (SJL-12.6 item 2, JSD-0080 decisions D10 and
-            // D12). An early error the binder reports is found once, in source order, before any of
-            // the unit is lowered, so it never produces bytes and a `finally` block lowered three
-            // times does not report it three times.
-            if (binder.Diagnostics.Count != 0)
+            // THE MODEL'S OWN EARLY ERRORS REFUSE THE UNIT WHERE THE BINDER'S DID (SJL-15.3, window 1): after
+            // the parse, the admission walk and the numeric admission, and before any of it is lowered. The list
+            // is the library's first refusal alone (correspondence rows EE1 and EE2).
+            if (parsed.SemanticRefusals.Count != 0)
             {
-                diagnostics.AddRange(binder.Diagnostics);
+                diagnostics.AddRange(parsed.SemanticRefusals);
                 return Refused(first, script.SourceName);
             }
+
+            // (Revised 2026-11-30, at SJL-15.3's window 1: the binder is deleted, its early errors being the model's, refused
+            // above, and its facts the model's, read through the view; JSD-0088's deletion. The unit was bound here, by
+            // "binder = JsBinder.Bind(parsed, forceStrict, script.Options);", and a unit whose binder reported a diagnostic
+            // was refused with the binder's list.)
+            view = JsModelView.Of(parsed);
 
             scriptReferrer = script.Referrer;
             currentSource = AddSource(script.Text);
@@ -1004,22 +1069,24 @@ public sealed partial class JsCompiler
                 }
             }
 
-            if (!TryParse(text, module.Options, forceStrict: true, out var program))
+            if (!TryParse(text, module.Options, forceStrict: true, model: true, out var program))
             {
+                return new JsCompilation(false, null, diagnostics);
+            }
+
+            // A MODULE THE MODEL REFUSES IS NOT LOWERED, its refusal standing where the binder's did.
+            if (unitParse.SemanticRefusals.Count != 0)
+            {
+                diagnostics.AddRange(unitParse.SemanticRefusals);
                 return new JsCompilation(false, null, diagnostics);
             }
 
             // A MODULE IS BOUND AS A SCRIPT IS, and it is strict whatever it says. Whether its body is
             // an async unit is the parser's answer, which the binder reads as the lowering does.
-            binder = JsBinder.Bind(unitParse, imposed: true, module.Options);
-
-            // AND A MODULE ITS BINDER REFUSES IS NOT LOWERED EITHER: its declaration, collision and
-            // export checks are the binder's with the rest.
-            if (binder.Diagnostics.Count != 0)
-            {
-                diagnostics.AddRange(binder.Diagnostics);
-                return new JsCompilation(false, null, diagnostics);
-            }
+            // (Revised 2026-11-30, at SJL-15.3's window 1: no binder binds the module, as no binder binds a script; its
+            // declaration, collision and export checks are the model's, refused above. It read "binder =
+            // JsBinder.Bind(unitParse, imposed: true, module.Options);" and refused a module its binder reported on.)
+            view = JsModelView.Of(unitParse);
 
             currentSource = AddSource(text);
             CompileModule(program, module);
@@ -1070,14 +1137,19 @@ public sealed partial class JsCompiler
         return new JsCompilation(false, null, diagnostics);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=862D22
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=16C9DA
     // Broiler-Human:        PENDING
     private bool TryParse(
-        string text, SliceParseOptions options, bool forceStrict, out Broiler.ECMAScript.Syntax.ProgramNode program)
+        string text, SliceParseOptions options, bool forceStrict, bool model, out Broiler.ECMAScript.Syntax.ProgramNode program)
     {
         program = null!;
-        var parsed = JsFrontend.Parse(text, options, forceStrict, request.AdmitsBigIntLiterals);
-        awaited = parsed.SawTopLevelAwait;
+        var parsed = JsFrontend.Parse(text, options, forceStrict, request.AdmitsBigIntLiterals, model);
+
+        // WHETHER A MODULE AWAITS AT ITS TOP LEVEL IS THE SHARED MODEL'S ANSWER (SJL-15.3, window 1; hand-off H19,
+        // correspondence row MR2), its module record's, and not the admission walk's, which was a second producer of
+        // the fact (reading PR-11). The module-requests path asks for no model and reads no answer here; a unit the
+        // model refused is not lowered. (Revised 2026-11-30: this line read "awaited = parsed.SawTopLevelAwait;".)
+        awaited = parsed.Model is { Module: { } moduleRecord } && moduleRecord.HasTopLevelAwait;
         unitParse = parsed;
 
         if (parsed.Diagnostics.Count == 0)

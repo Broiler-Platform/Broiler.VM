@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   206
-// Annotated:        206/206
+// Relevant units:   207
+// Annotated:        207/207
 // Exempt:           1
-// Human-reviewed:   0/206
+// Human-reviewed:   0/207
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         207/207
+// Criteria:         208/208
 // Resource impact:  4/10 max
-// Unverified:       206
+// Unverified:       207
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -86,7 +86,7 @@ internal static unsafe class JsBaselineHandlers
     /// <b>A static constructor and not a module initializer</b>, so the table is built the first time
     /// a baseline instance asks for it and never in a process that runs only bytecode.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Critical; Resources=4; Fingerprint=261A84
+    // Broiler-AI:           Origin=AI; IP=None; Security=Critical; Resources=4; Fingerprint=159FD1
     // Broiler-Falsified-If: the published table maps a defined opcode byte to an entry point built for another opcode, or an undefined byte to anything but the refusing entry point
     // Broiler-Human:        PENDING
     static JsBaselineHandlers()
@@ -228,6 +228,9 @@ internal static unsafe class JsBaselineHandlers
         slots[(int)JsOpcode.DeleteEvalName] = (nint)(delegate* unmanaged<JsBaselineFrame*, int, int>)&DeleteEvalName;
         slots[(int)JsOpcode.WithBaseObject] = (nint)(delegate* unmanaged<JsBaselineFrame*, int, int>)&WithBaseObject;
         slots[(int)JsOpcode.StoreEvalVariable] = (nint)(delegate* unmanaged<JsBaselineFrame*, int, int>)&StoreEvalVariable;
+        // (Added 2026-12-01, under the owner's answer 34; the table's line before it read "slots[(int)JsOpcode.StoreEvalVariable]
+        // = ...&StoreEvalVariable;", followed by the DisposeScope entry.)
+        slots[(int)JsOpcode.SetEvalVariable] = (nint)(delegate* unmanaged<JsBaselineFrame*, int, int>)&SetEvalVariable;
 
         slots[(int)JsOpcode.DisposeScope] = (nint)(delegate* unmanaged<JsBaselineFrame*, int, int>)&DisposeScope;
         slots[(int)JsOpcode.DisposeAdd] = (nint)(delegate* unmanaged<JsBaselineFrame*, int, int>)&DisposeAdd;
@@ -1266,6 +1269,15 @@ internal static unsafe class JsBaselineHandlers
     // Broiler-Human:        PENDING
     [UnmanagedCallersOnly]
     private static int WithBaseObject(JsBaselineFrame* frame, int pc) => JsNativeActivation.Step<JsStepBlock>(frame, pc, JsOpcode.WithBaseObject);
+
+    /// <summary>The entry point for <see cref="JsOpcode.SetEvalVariable"/> (0x9C): a block step starting at one.</summary>
+    /// <remarks>Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34; it does not run alone, as
+    /// <see cref="JsOpcode.WithBaseObject"/> does not: its arm reaches no guest code.</remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=B3E34E
+    // Broiler-Falsified-If: this runs anything other than a block step starting at one SetEvalVariable at the offset the managed side expects
+    // Broiler-Human:        PENDING
+    [UnmanagedCallersOnly]
+    private static int SetEvalVariable(JsBaselineFrame* frame, int pc) => JsNativeActivation.Step<JsStepBlock>(frame, pc, JsOpcode.SetEvalVariable);
 
     /// <summary>The entry point for <see cref="JsOpcode.StoreEvalVariable"/> (0x9B), which runs alone.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=A7B57E

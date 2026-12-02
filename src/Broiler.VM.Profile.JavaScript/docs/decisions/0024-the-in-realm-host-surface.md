@@ -757,6 +757,22 @@ it speaks it; a provider that does not refuses it as a reserved mark, which the 
 additive, and bumping the version would have unregistered every provider for a request only an
 embedder that asks for it sends.
 
+*(Noted 2026-11-30, after review, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`; the paragraph above is left as
+written.)* Its sentence "a guest's `eval` sends the eval mark, a dynamic `import()` the module mark, the `Function`
+constructor source that begins with `(`" no longer holds for the `Function` constructor: from hand-off H18 (commit
+`9ccc1a21`) `JsRealm.Dynamic.FromSource` sends a fifth mark, `JsFormat.FunctionRequestMark` (`0x04`), followed by the
+kind, the parameter text's length and the two texts (`JsFormat.FunctionRequest`), for every guest `Function`,
+`GeneratorFunction`, `AsyncFunction` and `AsyncGeneratorFunction` call; a direct eval inside a class body sends a fourth
+guest mark, `JsFormat.EvalWithPrivateNamesRequestMark` (`0x03`, row PN1). The embedder's script mark stays the one mark no
+guest sends, so the authorisation reading above holds. Unlike the script mark, `0x04` is sent for guest code: a provider
+built before window 1 reads it as a reserved mark and refuses it, so every guest `Function(...)` against such a provider is
+the `SyntaxError` a refusal becomes. Every provider in this repository reads requests through
+`JsCompiler.TryReadProgramRequest`, which reads both new marks, so a provider of the same build answers them. The
+capability stays at version 2 (`JavaScriptProfile`'s `minimumProviderCapabilityVersion: 2`), the session's reading under
+the owner's direction of 2026-10-18, recorded in JSD-0088's cut-over record for window 1: a provider of an earlier build
+then refuses the dynamic function alone, by name, where a bump to 3 would unregister it for every guest load, `eval` and
+`import()` included; not taken: the bump to version 3.
+
 **Charged, bracketed, latched.** The member opens with `Enter` (section 7, rule N21): one
 `HostCalls` unit and 4 fuel, then the request's length in fuel as every evaluation is charged, then
 the verified answer's own verification and execution under the same allowance. A guest throw reaches

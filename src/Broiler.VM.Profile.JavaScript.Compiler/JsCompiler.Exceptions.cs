@@ -25,7 +25,7 @@ namespace Broiler.VM.Profile.JavaScript.Compiler;
 public sealed partial class JsCompiler
 {
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=6EECEF
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=2DCF79
     // Broiler-Human:        PENDING
     private void CompileTry(TryStatement guarded, int completion)
     {
@@ -108,7 +108,7 @@ public sealed partial class JsCompiler
             // are: a closure created above a `let` resolves to that `let`, in its dead zone, and
             // not to a name outside. Until 2026-10-03 a catch body declared each name only when
             // its declaration was reached (JSC-254).
-            var catchDeclarations = binder.Block(guarded.Handler.Body);
+            var catchDeclarations = view.Block(guarded.Handler.Body);
             DeclareLexical(catchDeclarations.Lexical);
             HoistBlockFunctions(catchDeclarations);
 
@@ -239,7 +239,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=FBCDBD
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C8A4AE
     // Broiler-Human:        PENDING
     private void CompileReturn(SliceSourceSpan span, Expression? value)
     {
@@ -292,9 +292,9 @@ public sealed partial class JsCompiler
                 return;
             }
 
-            if (fieldValueName is { } named)
+            if (fieldValueName is not null)
             {
-                CompileNamedValue(value, named);
+                CompileNamedValue(value);
             }
             else
             {
@@ -449,9 +449,10 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=21C28E
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=FDC800
     // Broiler-Human:        PENDING
-    private void CompileJumpOut(SliceSourceSpan span, string label, bool wantsContinue)
+    private void CompileJumpOut(
+        SliceSourceSpan span, string label, bool wantsContinue, Broiler.ECMAScript.Syntax.Statement? loop = null)
     {
         var targetAt = -1;
 
@@ -461,6 +462,20 @@ public sealed partial class JsCompiler
 
             if (candidate.Kind == ExitKind.Finally)
             {
+                continue;
+            }
+
+            // A `continue` GOES TO THE LOOP THE SHARED MODEL NAMES (SJL-15.3, window 1; hand-off H20, row LB1), the
+            // exit that is that loop; a `break` still leaves the exit its label or the nearest loop or switch is, so
+            // the exit a `break` to an outer label uses is unchanged (reading PR-25).
+            if (loop is not null)
+            {
+                if (candidate.Continue is not null && ReferenceEquals(candidate.Statement, loop))
+                {
+                    targetAt = index;
+                    break;
+                }
+
                 continue;
             }
 

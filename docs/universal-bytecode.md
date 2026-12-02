@@ -2083,6 +2083,7 @@ common rows. Effects are the wide interpreter's, from `JsOpcodes.TryDescribe`.
 | `0x95` | `DeleteEvalName` | `js.delete_eval_name` | `u8 u16` | `[] → [v]` | D | absent |
 | `0x9A` | `WithBaseObject` | `js.with_base_object` | — | `[v] → [v]` | D | absent |
 | `0x9B` | `StoreEvalVariable` | `js.store_eval_variable` | `u8 u16` | `[v] → []` | D | absent |
+| `0x9C` | `SetEvalVariable` | `js.set_eval_variable` | `u8 u16` | `[v] → []` | D | absent |
 | `0xA0` | `DisposeScope` | `js.dispose_scope` | — | `[] → [v]` | D | absent |
 | `0xA1` | `DisposeAdd` | `js.dispose_add` | `u8` | `[v] → []` (value beneath stays) | D | absent |
 | `0xA2` | `DisposeFold` | `js.dispose_fold` | — | `[v v] → []` | D | absent |
@@ -2091,6 +2092,11 @@ common rows. Effects are the wide interpreter's, from `JsOpcodes.TryDescribe`.
 | `0xB0` | `ToNumeric` | `js.to_numeric` | — | `[v] → [v]` | D | absent |
 | `0xB1` | `Increment` | `js.increment` | — | `[v] → [v]` | D | absent |
 | `0xB2` | `Decrement` | `js.decrement` | — | `[v] → [v]` | D | absent |
+
+*(Dated note, 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: the row `0x9C` `SetEvalVariable` is added;
+the table went from the `0x9B` row to the `0xA0` row with no row between. It writes a function record's own eval variable,
+which is what a block function named `arguments` sets where eval code may reach the record; it is D, as the other eval
+instructions are, and runs in a block (class P of the baseline partition), not alone.)*
 
 **Rows the wide table adds that `JsOpcode` does not have: none.** What lands at a region's handler is
 the family's `OnLand` (5.10) and needs no instruction; a catch handler's first instruction today is

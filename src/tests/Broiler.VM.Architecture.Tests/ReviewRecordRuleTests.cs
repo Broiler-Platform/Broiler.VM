@@ -1404,7 +1404,15 @@ public sealed class ReviewRecordRuleTests
         // JsFrontendAdapter.Expressions.cs, JsFrontendAdapter.Functions.cs and JsFrontendAdapter.Modules.cs, the
         // adapter that built it from the shared library's; the lowering reads the library's tree itself, through
         // JsTreeFacts.cs, which stays. The count read 327 before.
-        Assert.Equal(322, AssuranceSources.Files.Count);
+        //
+        // AND THE LOWERING ON THE SHARED MODEL (SJL-15.3's window 1, 2026-11-30, JSD-0088) ADDED ONE: the compiler's
+        // JsModelView.cs, the lowering's view of the semantic model the parse built. It is covered on the same terms
+        // as every other product file, and nothing in it has been read by a human. The count read 322 before.
+        //
+        // AND THE BINDER'S DELETION (SJL-15.3's window 1, 2026-11-30, JSD-0088) TOOK FOUR AWAY: the compiler's
+        // JsBinder.cs, JsBinder.Walks.cs and JsBinder.EarlyErrors.cs, whose facts and early errors the shared model
+        // answers, and JsCompiler.Walk.cs, the searches the binder computed its facts with. The count read 323 before.
+        Assert.Equal(319, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

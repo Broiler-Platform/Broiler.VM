@@ -142,7 +142,7 @@ public sealed partial class JsCompiler
         CompileBlock(clause, [clause], completion);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=BD0D9A
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=377B08
     // Broiler-Human:        PENDING
     private void CompileWhile(WhileStatement loop, int completion, string label)
     {
@@ -150,6 +150,7 @@ public sealed partial class JsCompiler
         var top = NewLabel();
         var exit = new Exit(ExitKind.Loop, label, blockDepth)
         {
+            Statement = loop,
             Break = NewLabel(),
             Continue = top,
         };
@@ -164,7 +165,7 @@ public sealed partial class JsCompiler
         Mark(exit.Break!);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=32DF94
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=1CC053
     // Broiler-Human:        PENDING
     private void CompileDoWhile(DoWhileStatement loop, int completion, string label)
     {
@@ -172,6 +173,7 @@ public sealed partial class JsCompiler
         var top = NewLabel();
         var exit = new Exit(ExitKind.Loop, label, blockDepth)
         {
+            Statement = loop,
             Break = NewLabel(),
             Continue = NewLabel(),
         };
@@ -186,7 +188,7 @@ public sealed partial class JsCompiler
         Mark(exit.Break!);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=B9E835
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=10858C
     // Broiler-Human:        PENDING
     private void CompileFor(ForStatement loop, int completion, string label)
     {
@@ -197,7 +199,7 @@ public sealed partial class JsCompiler
         {
             foreach (var declarator in head.Declarations)
             {
-                JsBinder.DeclaratorNames(declarator, lexical);
+                JsTreeFacts.DeclaratorNames(declarator, lexical);
             }
         }
 
@@ -249,6 +251,7 @@ public sealed partial class JsCompiler
         var top = NewLabel();
         var exit = new Exit(ExitKind.Loop, label, blockDepth)
         {
+            Statement = loop,
             Break = NewLabel(),
             Continue = NewLabel(),
         };
@@ -295,7 +298,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=59CB3D
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=37E45E
     // Broiler-Human:        PENDING
     private void CompileForIn(ForInStatement loop, int completion, string label)
     {
@@ -314,8 +317,8 @@ public sealed partial class JsCompiler
         // name. The parser admitted the form and this lowering dropped the value.
         if (each.Initialiser is { } initialiser)
         {
-            CompileNamedValue(initialiser, each.Name);
-            StoreName(JsTreeFacts.At(loop), each.Name);
+            CompileNamedValue(initialiser);
+            StoreName(JsTreeFacts.At(loop), each.Name, ((VariableDeclaration)loop.Left).Declarations[0].Target);
             Emit(JsOpcode.Pop);
         }
 
@@ -364,6 +367,7 @@ public sealed partial class JsCompiler
         var top = NewLabel();
         var exit = new Exit(ExitKind.Loop, label, blockDepth)
         {
+            Statement = loop,
             Break = NewLabel(),
             Continue = NewLabel(),
         };
@@ -398,7 +402,7 @@ public sealed partial class JsCompiler
         }
         else if (each.Declaration == SliceDeclarationKind.Var)
         {
-            StoreName(JsTreeFacts.At(loop), each.Name);
+            StoreName(JsTreeFacts.At(loop), each.Name, ((VariableDeclaration)loop.Left).Declarations[0].Target);
             Emit(JsOpcode.Pop);
         }
         else if (each.Target is not null)
@@ -454,7 +458,7 @@ public sealed partial class JsCompiler
     /// reproduced defect in the language.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=8A9826
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=B481D5
     // Broiler-Human:        PENDING
     private void CompileForOf(ForOfStatement loop, int completion, string label)
     {
@@ -531,6 +535,7 @@ public sealed partial class JsCompiler
         var top = NewLabel();
         var exit = new Exit(ExitKind.Loop, label, blockDepth)
         {
+            Statement = loop,
             Level = level,
             Break = NewLabel(),
             Continue = NewLabel(),
@@ -590,7 +595,7 @@ public sealed partial class JsCompiler
         }
         else if (each.Declaration == SliceDeclarationKind.Var)
         {
-            StoreName(JsTreeFacts.At(loop), each.Name);
+            StoreName(JsTreeFacts.At(loop), each.Name, ((VariableDeclaration)loop.Left).Declarations[0].Target);
             Emit(JsOpcode.Pop);
         }
         else if (each.Target is not null)
@@ -804,7 +809,7 @@ public sealed partial class JsCompiler
         DeclarePatternNames(pattern, constant);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=AFDE51
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=5CA42C
     // Broiler-Human:        PENDING
     private void CompileSwitch(SwitchStatement switched, int completion, string label)
     {
@@ -828,7 +833,7 @@ public sealed partial class JsCompiler
         // separately would build the first clause's closure before the second clause's slot
         // existed, and a call across the two would resolve to a global again. The binder read the
         // clauses as the one list they are.
-        var declarations = binder.Switch(switched);
+        var declarations = view.Switch(switched);
         DeclareLexical(declarations.Lexical);
         HoistBlockFunctions(declarations);
 

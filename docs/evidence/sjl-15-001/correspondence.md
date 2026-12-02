@@ -879,3 +879,13 @@ this family's code reads none of the model before SJL-15.3.
 
 From JSD-0083's table: H18 (the dynamic function's goals; recommended there for "SJL-15's Broiler.VM window, which re-pins
 the frontend"), H19 (MR2), H20 (LB1), H23 and H25 (SL4). JSD-0088 routes each.
+
+*(Noted 2026-11-30, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`; every row above is left as written.)* Row
+NE1's last cell, "SJL-15.3 reads the model's name", is taken: the lowering's `CompileNamedValue` names an anonymous
+function, arrow or class definition by the model's `NamedEvaluationName`, and a definition named by a computed key at run
+time is the model's `NamedEvaluationKey`, read through the unit's view; no caller computes a name. One limit stays the
+lowering's: a class with a static element at a computed key keeps the empty name, which the executor cannot give after its
+static elements ran (JSC-238). In the branch's development comparison no input of the parse corpus moved for it. Rows FF3,
+FF4 and FF5 (the model's function facts), LB1 (H20, `TargetOf`), MR2 (H19), PN1 (the visible private names), RS1 and RS2
+(the model's resolution, whether a name is searched for) are read the same way at window 1, each listed in SJL-15.3's
+cut-over record (JSD-0088).

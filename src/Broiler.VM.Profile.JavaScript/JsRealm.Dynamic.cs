@@ -153,7 +153,7 @@ internal sealed partial class JsRealm
     /// value, which is what the constructor has to return.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=3FCD43
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=C97B50
     // Broiler-Falsified-If: the assembled source is evaluated anywhere but the global scope
     // Broiler-Human:        PENDING
     private static JsValue FromSource(JsEngine engine, JsValue[] arguments, string keyword = "function")
@@ -174,16 +174,18 @@ internal sealed partial class JsRealm
             ? string.Empty
             : engine.ToStringValue(arguments[^1]);
 
-        var source = new System.Text.StringBuilder()
-            .Append('(')
-            .Append(keyword)
-            .Append(" anonymous(")
-            .Append(parameters)
-            .Append("\n) {\n")
-            .Append(body)
-            .Append("\n})")
-            .ToString();
+        // (Revised 2026-11-30, at SJL-15.3's window 1, hand-off H18: the two texts go to the provider apart, by the
+        // function request mark, so that each is checked under its own goal; the source is assembled by the format, the
+        // same text as before, and charged as before. This read: the source assembled here with the keyword, then
+        // "return engine.Evaluate([JsValue.String(source)], direct: false, JsFormat.FunctionFlags.ProgramBody);".)
+        var kind = keyword switch
+        {
+            "function*" => JsFormat.FunctionRequestKind.Generator,
+            "async function" => JsFormat.FunctionRequestKind.Async,
+            "async function*" => JsFormat.FunctionRequestKind.AsyncGenerator,
+            _ => JsFormat.FunctionRequestKind.Normal,
+        };
 
-        return engine.Evaluate([JsValue.String(source)], direct: false, JsFormat.FunctionFlags.ProgramBody);
+        return engine.EvaluateFunction(kind, parameters.ToString(), body);
     }
 }

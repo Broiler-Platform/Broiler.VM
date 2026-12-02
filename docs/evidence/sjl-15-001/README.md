@@ -68,6 +68,18 @@ has been taken.** No run can be taken yet: the rule takes every base at the firs
 neither window, nor the tools commit, nor the pin commit that admits a stream version carrying the model, exists. A
 collector joins this bundle when there is a run to take.
 
+*(Noted 2026-11-30, at SJL-15.3, window 1, on the branch `vm-w1-2026-11-29` as its second commit, before any code of the
+window; the paragraph above is left as written.)* Its sentence "No run can be taken yet: the rule takes every base at
+the first parent of a window's merge, and neither window, nor the tools commit, nor the pin commit that admits a stream
+version carrying the model, exists." no longer holds in its last clause: the tools commit `0ef50e22`
+(Broiler-Platform/Broiler.VM#237) and the pin commit `61a9c37f` (Broiler-Platform/Broiler.VM#239) exist. It now reads:
+no run can be taken yet, because the rule takes every base at the first parent of a window's merge, and neither
+window's merge, and so neither window's base, exists. Its other sentences, "Nothing here is a verdict, and no run of the
+rule has been taken." and "A collector joins this bundle when there is a run to take.", still hold. Window 1's branch is
+read in the note of 2026-11-30 at the end of this README ("Window 1 is being built, and its runs are not taken"), whose
+quotation of this paragraph, "No run of the rule has been taken ... A collector joins this bundle when there is a run to
+take", leaves out the clause read here.
+
 **What the rule names before it exists**, each by definition: the rule commit (the commit that carries the rule); the
 tools commit; the pin commit, which admits the version of the shared stream the owner publishes with the model and moves
 the vectors pin to the `semantics` vectors; and, for each window, the after commit (the merge that lands it) and the base
@@ -741,3 +753,697 @@ commit that carries any part of window 1; neither may lie inside SJL-11.4's wind
 it; and part E's population there is "every vector of the semantics area at the corpus revision src/tests/vectors/pins
 pins at the window-1 base, which the pin commit moved to". If SJL-15.4 needs a later published version than SJL-15.3, a
 second pin commit of the same kind precedes its base. No other item changes.
+
+*(Noted 2026-11-30, at SJL-15.3, window 1, on the branch `vm-w1-2026-11-29` as its first commit, before any code of the
+window and before the branch merges; the list and the notes above are left as written.)* The note above of 2026-11-29,
+later yet, reads "Its file condition, "It changes no product source but `Directory.Packages.props`, the allow-list, the
+notices and the vectors pin", is read on the branch and again on the merge itself, by a dated note once it has merged",
+and "window 1's base is next". **The pin commit merged** as `61a9c37fd0369d14ee30bb95bc5633cc365f01de`
+(Broiler-Platform/Broiler.VM#239), a true merge whose first parent is `45e1fbe2` (Broiler-Platform/Broiler.VM#238) and
+second parent `aa32ac6d`, the branch `vm-pin-2026-11-29`'s head. Read on the merge itself: `git diff --name-only
+61a9c37f^1 61a9c37f` names `Directory.Packages.props`, `THIRD_PARTY_NOTICES.md`, `eng/packages/README.md`, the allow-list
+`src/tests/Broiler.VM.Architecture.Tests/admitted-packages.json`, rule I1's two witnesses, `src/tests/vectors/pins/`
+(its README, `vectors.pin` and the two archives), and under `docs/` this bundle's README and `pin-13/`, bundle
+`sjl-17-001`'s README and manifest, the SJL-15 milestone file and the programme ledger, and under the profile's `docs/`
+JSD-0083, JSD-0088, `packages.md`, `roadmap.corrections.md`, `support.md` and bundle `js-10-018`; so it changes no product
+source but `Directory.Packages.props`, the allow-list, the notices and the vectors pin. `Directory.Packages.props` pins
+the four packages at `0.1.0-preview.13`, and `vectors.pin` names Broiler.JS `cc69a455`, corpus revision 44. The merge
+descends from the rule commit `8b4e7d62`, the tools commit `0ef50e22` and bundle `sjl-13-002`'s after commit `467ad7c3`
+(`git merge-base --is-ancestor`, each). The rule's five files are the blobs the rule commit holds, `decision-rule-area.md`
+blob `2ddc5203` among them. Answer 21's stop, "any moved answer stops the move", did not fire: the note above records
+that nothing moved between the tools commit and the branch's `99213fc8` but the vectors report, which moves with the
+pin. The merge's three readings that note names as the pin commit's and not the owner's answer's, and that the session
+read under the owner's direction of 2026-10-18 before the merge (test262's exhausted variants spending their allowance
+on the wall clock in one run and on fuel in another read as no moved answer, as bundle `sjl-13-001`'s part A reads such
+a move; rule N37's failure at `99213fc8` read as the package baseline's lag; and bundle JS-10-018 read as collected in a
+repository whose objects come from an alternates store), are read here as recorded, not revisited. **The merge before it,
+Broiler-Platform/Broiler.VM#238** (`b596f2eb`, merged as `45e1fbe2`), is a contract-test change that touches
+`src/tests/Broiler.VM.Contract.Tests/` alone (`git diff --name-only 0ef50e22 45e1fbe2` names
+`DisposalAndCancellationTests.cs`, `FixtureComposition.cs` and `FuelChargeExactnessTests.cs`), no path the rule freezes
+and no SJL work; window 1's base will descend from it, which the base's conditions allow. **SJL-11.4 is not open**: no
+remote branch carries the entry `regexp-duplicate-named-groups` in `SuiteFeatures.cs`, and bundle `sjl-11-001`'s README
+and the programme ledger record no admission commit.
+
+**Window 1 is being built, and its runs are not taken.** This branch, `vm-w1-2026-11-29`, made from `origin/main` at the
+pin merge, is the branch whose merge is to be window 1's after commit; window 1's base is its merge's first parent, which
+does not exist yet. The State paragraph above, "No run of the rule has been taken ... A collector joins this bundle when
+there is a run to take", still holds: nothing on this branch is a run of the rule, and every output the branch is built
+and checked with is a development check that decides nothing ("No run is taken before the base it names exists. A run
+at any other commit ... is not a run of this rule and decides nothing."). **The rule is revised before any run** by
+[`decision-rule-area-revised-2026-11-30.md`](decision-rule-area-revised-2026-11-30.md), on the owner's answers of
+2026-11-29 to the window-1 class questions, quoted there verbatim: row NE1, MR2's byte-only move and rows EA0005 and
+EE0130 in part B's class F, class P in either direction, and parts G and J reading row NE1 and MR2's byte-only move as
+they read class P. It says, in its words, that "the rule commit, as the rule names it, stays the commit that carries all
+five files, `8b4e7d62`", and "The commits" is otherwise unchanged.
+
+**The readings before any run of window 1** (each the session's, taken as recommended under the owner's direction of
+2026-10-18, "Please do all recommended decisions and skip waiting for review", with the alternative not taken; the owner
+may overturn any by a dated file before the run it governs). They are filed here before any base of window 1 exists.
+
+| # | Reading | Taken | Not taken |
+|---|---|---|---|
+| PR-1 | Parts whose MET line needs both windows | Read "MET on the retained runs of window 1, limited to them"; the part's verdict waits for window 2's runs | A verdict at window 1: the MET lines say "of each window" |
+| PR-2 | Part S at window 1, whose control names "a copy of the window-2 base report" and whose `SliceSourcePrograms` rows are "as the window-2 base holds them" | The words kept: at window 1 part S reads B4 and the census, nothing admitted; its control and those rows are taken at window 2 | Read them as the window-1 base's, a change of the rule's words that would need a dated file |
+| PR-3 | The local machine | "The one" by processor count, SDK and operating system as bundle `sjl-13-002` names it, with no other build, test or run on it while a run of this bundle is taken, held by PR-31 and recorded per run | Another machine, which would need a reading the owner may overturn |
+| PR-4 | Part A's hosted SDK and images | Recorded per run, as the workflow configures them | Pinning the SDK, a change of a frozen workflow |
+| PR-5 | "A clean checkout" for a run of the rule | A `git archive` of the named commit, `docs/` included, on disk under the home directory | Leaving out the retained reports; development trees (this branch's checks, a rehearsal, controls) leave out `docs/evidence/` but `sjl-13-001/inputs/`, which binds no run of the rule |
+| PR-6 | Part A's dispatcher | The orchestrating session, two dispatches after the merge, base first | A stage dispatching |
+| PR-7 | The hold on the default branch | From the pre-merge check of window 1's branch to the merge of window 1's evidence, as bundle `sjl-13-002`'s step 2 held it | A shorter hold, or none |
+| PR-8 | Row PN1's mechanics | The eval request carries the site's visible private names; the parse corpus's E7 passes none, read as "not given", so sub-population B3 shows no class T input and class T is expected in part A's and part H's eval files. Eval code refused at both commits whose first code moves to EA0009 (the library orders by place, this family checked private names first) is read by S7 where its words hold, otherwise listed as a regression | "In a class body, no names" as an empty set, under which every E7 private name would refuse at compile time with no base run-time refusal to match class T |
+| PR-9 | The module-requests path | The model is not asked for on `JsCompiler.Requests`, through `TryParse`'s new parameter | Asking for it there, which refuses modules that path accepts today |
+| PR-10 | The caller's scopes | `CallerScopes` stays unset at window 1; EA0007 and EA0008 stay the executor's run-time checks | Passing them: an outcome move with no class, class T being row PN1 alone |
+| PR-11 | `JsCompiler.Walk` and `JsAdmissionWalk.SawTopLevelAwait` | Both deleted; `awaited` is read from the model's module record; each named by member in rule I5 and in SJL-15.3's cut-over record | Keeping them, or reading `ProgramNode.HasTopLevelAwait`, a second producer of the fact |
+| PR-12 | Inputs refused at both commits whose list moves | Class S7 where the after list is the library's first refusal alone and every base diagnostic at or after its place is absent; the module repeats read so. Place moves are not S7's: EA0005's from no place (0:0) is class F's by row under answer 25, and the place of `export * as` at the `as` token is a regression unless listed by a row, which the revision of 2026-11-30 does not list | Admitting place moves under S7, against the ordering line and the precedent of `sjl-13-001`'s N14 and F29 |
+| PR-13 | FF4's clause in class P | Read in both directions, as the revision of 2026-11-30 gives class P under answer 23 | Reading one direction only, which answer 23 did not choose |
+| PR-14 | Part J's lane | Not controlled: read, and no speed claim | Controlled |
+| PR-15 | Differing artifacts | Both commits' bytes for each differing input, compressed, with digests, under `base/` and `after/` | Uncompressed |
+| PR-16 | "a later bundle shows this file unchanged" | The rule's blob `2ddc5203` at the rule commit, the base, the after commit and the evidence head, in the conditions table | None recorded |
+| PR-17 | Window order | Window 1 first | Window 2 first |
+| PR-18 | `JsBinder.DeclaratorNames` and `JsBinder.Where` | Moved to `JsTreeFacts`, named in SJL-15.3's cut-over record | A stub `JsBinder`, which part D's control re-declares |
+| PR-19 | Row H18's change | In the one merge | A separate merge, which the rule allows only if each is named, with the after runs at the last |
+| PR-20 | The rehearsal's predeclared list | Below, before any rehearsal | Listing after the rehearsal (the precedent of answer 20) |
+| PR-21 | Row H18's mechanics | A new request mark carrying parameters, body and kind, read by `JsCompiler.TryReadProgramRequest` and mapped to the library's two goals with its function kind; fuel charged on the assembled text as now; the mark documented beside the existing marks | Parsing in the runtime, which breaks rule I3; re-splitting the assembled `(function anonymous(` text in the compiler, a second reading of a source the mark makes explicit |
+| PR-22 | Row PN1's fuel and API | Fuel charged on the encoded source's bytes alone; the API changes additively only | Charging the new payload: fuel moves with no class |
+| PR-23 | Resolution | Read from the model's resolution; slots stay the lowering's; an inherited name in eval code mapped onto today's caller-chain path; no byte moves | Leaving the lowering's resolution computing for itself, which JSD-0088's falsifier names |
+| PR-24 | The module record | The `default` slot name and this family's request keys kept at the wide module compile, read from the model where the facts agree; no byte moves | The specification's `*default*`: "Slot naming stays each engine's" |
+| PR-25 | Row LB1's `break` mapping | The exit a `break` to an outer label uses is unchanged; probed in the predeclared list | Following the library's label-set mapping into emission |
+| PR-26 | Row AB1 in eval code with no caller scopes | Which of D-ab1's eval-code cases (V029, V030) window 1 corrects with `CallerScopes` unset is recorded in SJL-15.3's cut-over record before any run, and class F's AB1 inputs are listed to match; a case it cannot correct moves no byte | Passing `CallerScopes` for the alias decision, which also moves EA0007 and EA0008 |
+| PR-27 | Parts G and J against class F byte moves | A rehearsal checks that no twin or workload artifact moves for row AB1; one that moves for row NE1 or MR2's byte-only move is read as the revision of 2026-11-30 reads it; one that moves for row AB1 puts question Q-W1-5 to the owner | Silence |
+| PR-28 | Rule I3's register row | Read whether it names the frontend clause's subject, as part D's MET line asks, and edited with a dated note if it does not | Left as it is, so part D could not read MET |
+| PR-29 | The rule commit | Stays `8b4e7d62`, the commit that carries all five files; the dated file of 2026-11-30 says so and is filed on this branch | Renaming it to a later merge, which voids the tools commit; a separate docs merge with a new base condition, which changes "The commits" after the tools commit exists |
+| PR-30 | SJL-15.3's cut-over record and answer 21's listing | SJL-15.3's cut-over record is window 1's part of "SJL-15's cut-over record", and names the `pin-13/` listing; SJL-15.4's completes it | Naming the listing only at window 2 |
+| PR-31 | One run, one lock | Each bundle run, from its first step to its last, is one invocation of the gated run script, disk checked before it | One lock per command, under which another stage may build between steps |
+| PR-32 | The hold's budget | Read before the pre-merge check | - |
+| PR-NE1 | The lowering's names where the language names a value (row NE1) | Under answer 22 the lowering reads the model's NamedEvaluation names; a name that moves is class F's row NE1 | Keeping this family's naming, which answer 22 did not choose |
+
+*(Noted 2026-11-30, latest, beside reading PR-12; the table above is left as written.)* Reading PR-12's last clause, "the place of `export * as` at the `as` token is a regression unless listed by a row, which the revision of 2026-11-30
+does not list", is narrowed by the owner's answer 28 of 2026-11-30: the rule's second revision of that day,
+[`decision-rule-area-revised-2026-11-30b.md`](decision-rule-area-revised-2026-11-30b.md), lists that place by class F's
+row EE0170 for the inputs it names, and lists the place of EE0054 for a parenthesised for-in or for-of head by row
+EE0054 under answer 27, whose chosen option keeps PR-12 "as it stands". PR-12's reading of place moves as no S7
+readings is unchanged. The note at the end of this README, of the same day, latest, gives the rows.
+
+**The predeclared list (PR-20)**, before any rehearsal; a rehearsal decides nothing, and a difference outside the classes
+as filed and outside this list stops it:
+- `--checks` rows the merge revises: `BinderChecks.cs`'s row "early error: continue to the outer label of a label set
+  stays refused" (`a: b: while (1) { continue a; }`, `2208@1:19`), class F row LB1; every other row of part H's suites
+  the merge revises or deletes is listed with its diff in SJL-15.3's cut-over record. The revision of 2026-11-16b's "a
+  --checks row outside the population that the window's merge deletes or rewrites because it reads a type the window
+  deletes": none, since `git grep JsBinder` finds no hit under `src/compositions/`.
+- Rows RS1 and RS2 (resolution) and MR1 (the module record): no difference expected.
+- Row LB1's `break` case `A: B: while (1) break A;`: no difference expected (PR-25).
+- Row PN1: the test262 eval-code paths where a private name moves from the executor's refusal to the compile's (class T),
+  and the eval-code inputs refused at both whose first code moves to EA0009 (PR-8).
+- Row EA0005: the inputs refused at both whose EA0005 moves from 0:0 to the library's place, and the inputs accepted at
+  the base and refused after with its code, the seven E6 lines of answer 20 among them if the base accepts them (T028759,
+  T028761, T028764, T028766, T028768, T029504 and T029513, variant E6); row EE0130's arrow-parameter reach, an input
+  using `arguments` in an arrow's parameters in a field, accepted at the base and refused after.
+- Row NE1: an anonymous class with a static element at a computed key (JSC-238); `[(a) = function () {}] = []`, which
+  this family names "a" and the specification does not; `using` declarations and auto-accessor fields, the model's
+  names beyond the edition.
+- Row MR2's byte-only move: a module accepted at both commits whose body unit's flags move.
+- Class P: FF3, FF4 and FF5 moves in either direction.
+- Row AB1: `semantics/annex-b/ab1/0005` and test262's
+  `annexB/language/function-code/block-decl-func-skip-arguments.js`; D-ab1's eval-code cases as PR-26 records them.
+- Rows H18 and H20: the dynamic function's goals and `continue` to a label of a loop's label set, fail to pass.
+- Noise, listed apart and not a stop: part A's C4 kinds, and the native form's exhausted variants whose allowance moves
+  between the wall clock and fuel or nested loads.
+
+*(Noted 2026-11-30, later, on the branch `vm-w1-2026-11-29` as its second commit, before any code of the window; the
+notes above are left as written. It is written after a development comparison of a draft of the branch's next commit
+was seen, which is no run of the rule and decides nothing, and it widens neither the predeclared list above nor any
+class.)* Three things the note above leaves out:
+- **Its heading.** "Window 1 is being built, and its runs are not taken." keeps that wording on purpose while the branch
+  carries its records commits alone; the form "window 1 is built, and its runs are not taken" waits for the window's
+  code commits.
+- **Reading PR-12a, the place of an `export * as` diagnostic.** Taken: no row admits it. Answer 25's chosen option adds
+  rows EA0005 and EE0130 to class F and says "The `export * as` place stays a regression unless listed the same way";
+  the revision of 2026-11-30 lists no row for it (its change 3), so a moved place for it is a regression, as PR-12
+  reads. Not taken: listing it by a row of class F in the revision of 2026-11-30 before any run, which answer 25's
+  words leave open and for which they name no row. The reading was taken in the branch's first commit, with the
+  revision; its alternative is recorded here. The owner may overturn it.
+  *(Pointer noted 2026-11-30, after review of the branch; the bullet above is left as written.)* This reading is
+  narrowed by the owner's answer 28: see the bullet "Readings narrowed, each left as written" of the note of the same
+  day, latest, below.
+- **Reading PR-27a, part G under the revision's change 4.** Change 4 ends "one that moves by class F's row NE1 or MR2's
+  byte-only move is compared against the after arm's own hash, as class P's", and its reading "Part G and part J" says
+  "A twin or a workload whose artifact moves by class P, by row NE1 or by MR2's byte-only move is compared against the
+  after arm's own hash and listed". The rule's part G gives class P's twins no hash comparison ("a twin whose artifact
+  moves by part B's class P is listed, and must still give the base's verdict at each ceiling tried"); only part J's
+  condition reads "compared against the after arm's own hash". Taken: in part G, the hash comparison the revision adds
+  reaches the twins that move by row NE1 or by MR2's byte-only move alone, in part J's form, and "as class P's" is read
+  as "as part J compares class P's"; part G's MET line still compares each twin's verdict at each ceiling tried, and a
+  twin that moves by class P is read on its verdicts, as part G gives it. Not taken: reading the revision's "Part G and
+  part J" line as adding a hash comparison for class P's twins in part G, which none of its five changes makes. The
+  owner's words, quoted in the revision, are left as quoted. The owner may overturn it.
+
+*(Noted 2026-11-30, latest, on the branch `vm-w1-2026-11-29` as its third commit, before any code of the window and
+before any run of any part of the rule for window 1; the notes above are left as written. **It is written after the
+branch's first commit and after a development comparison of a draft of the branch's first code commit was seen**, a
+comparison taken in scratch only from 06:25 to 06:41Z that day, which is no run of the rule and decides nothing.)*
+**The rule is revised again before any run** by
+[`decision-rule-area-revised-2026-11-30b.md`](decision-rule-area-revised-2026-11-30b.md), on the owner's own answers 26
+to 29 of 2026-11-30, quoted there verbatim, which adds to the revision of 2026-11-30 and leaves it as written: class F's
+row EE0075 for a function declaration of sloppy eval code that a later one of the same name overrides, refused after
+for its `super` (clause 15.2.1); row EE0054's place for a parenthesised for-in or for-of head (clause 14.7.5.1); row
+EE0170's place for an `export * as` name, from the `as` token to the exported name (clause 16.2.1.1); and row EA0005's
+clause covering a list of EA0005 diagnostics at no place shrinking to the library's one at its place, for the 21 inputs
+it names. It says, in its words, that "the rule commit, as the rule names it, stays the commit that carries all five
+files, `8b4e7d62`", and "The commits" is otherwise unchanged; it touches no other rule file.
+
+- **Readings narrowed, each left as written.** Reading PR-12a (the note above, of the same day, later), "Taken: no row
+  admits it", is narrowed by answer 28: the place of an `export * as` diagnostic is now admitted by class F's row EE0170
+  for the inputs the second revision lists (T041623 and T041629, variant module), and its alternative not taken,
+  "listing it by a row of class F in the revision of 2026-11-30 before any run", is what answer 28 chose, in the second
+  revision rather than the first. Reading PR-12 is narrowed as the note beside its table says, and is otherwise
+  unchanged. The second revision reads the first's words "The place the library gives an `export * as` diagnostic, at
+  the `as` token" against the comparison's decoded places: the base's binder places it at the `as` token, and the
+  library at the exported name.
+- **The predeclared list (PR-20), extended**, recorded as written after the development comparison was seen, and
+  widening no class beyond the two revisions of 2026-11-30:
+  - Class F's row EE0075: `BinderChecks.cs`'s row "early error in an overridden function of sloppy eval code is not
+    reported" (`function f() { return super.x; } function f() {}`, sloppy eval code), accepted at the base and refused
+    after with `2212@1:23`, revised with a dated comment quoting what it replaces.
+  - Class F's row EE0054's place: T048863 and T049556 (`test/language/statements/for-in/` and `for-of/`'s
+    `head-lhs-cover-non-asnmt-trgt.js`), variants strict and sloppy, `2205:24:7` at the base and `2205:24:6` after.
+  - Class F's row EE0170's place: T041623 (`early-dup-export-as-star-as.js`) and T041629
+    (`early-dup-export-star-as-dflt.js`), variant module, `2402:19:10` at the base and `2402:19:13` after.
+  - Class F's row EA0005, the list shrinking to one: the 21 inputs of variant E6 the second revision lists (T028769,
+    T029604, T029650, T029826, T029835, T034250, T034356, T034374, T034570, T045954, T046060, T046078, T046286,
+    T048958, T049004, T049329, T049338, T053003, T053320, T053321 and T053361), two or four `2216:0:0` at the base and
+    one 2216 at the library's place after.
+  - The five `BinderChecks.cs` rows the list above left out, each revised with a dated comment quoting the row it
+    replaces and naming its class, and listed in SJL-15.3's cut-over record: "early error: arguments in eval code in a
+    field initialiser, read and written, once" (`2216@0:0` to `2216@1:1`, the move from 0:0, class F's row EA0005);
+    "early error: arguments in eval code in a field initialiser, once for each reference" (`2216@0:0 2216@0:0` to
+    `2216@1:1`, class F's row EA0005, place and count); "early errors are in source order" (`2207@1:1 2212@1:30` to
+    `2207@1:1`, class S7); "early errors stop at 64" (sixty-four 2207 to the first alone, class S7); and the overridden
+    function's row, class F's row EE0075.
+  - The comparison's other differences, already in the list above or in classes the rule gives: T034967 and T046768
+    (`grammar-private-environment-on-class-heritage-chained-usage.js`, variants strict and sloppy), three 2217 at line
+    36 to the first alone, class S7 as PR-12 reads it; the seven E6 lines of answer 20, accepted at the base and refused
+    after with 2216, class F's row EA0005; and the inputs of variant E6 whose one 2216 moves from 0:0 to the library's
+    place, class F's row EA0005.
+
+*(Noted 2026-11-30, after review of the branch `vm-w1-2026-11-29` at `a6b8ba06`, before any run of any part of the
+rule for window 1; the notes above are left as written. It is written after the development comparisons of the
+branch's code commits were seen, which are no runs of the rule and decide nothing; it widens no class and changes no
+rule file, and what it carries goes into SJL-15.3's cut-over record when that record is written.)*
+- **The revised `--checks` rows, base name beside after name.** Part H takes its population of `--checks` rows as the
+  base holds them and compares each row's verdict at the base against the after commit. Four of the five rows the
+  predeclared list's extension above names were renamed by the branch's first code commit (`edd7da87`), and part H
+  pairs each base row with its after row by this list:
+  - "early error: arguments in eval code in a field initialiser, once for each reference" (`2216@0:0 2216@0:0`) is
+    "early error: arguments in eval code in a field initialiser, once, at the first reference" (`2216@1:1`): class F's
+    row EA0005, its place and its count.
+  - "early error: arguments in eval code in a field initialiser, read and written, once" keeps its name (`2216@0:0` to
+    `2216@1:1`): class F's row EA0005, its place.
+  - "early errors are in source order" (`2207@1:1 2212@1:30`) is "early errors: the first in source order is reported
+    alone" (`2207@1:1`): class S7.
+  - "early errors stop at 64" (the sixty-four 2207s from `2207@1:1`, seven columns apart) is "early errors: seventy are
+    reported as the first alone" (`2207@1:1`): class S7.
+  - "early error in an overridden function of sloppy eval code is not reported" (accepted, no diagnostic) is "early
+    error in an overridden function of sloppy eval code is reported" (refused, `2212@1:23`): class F's row EE0075.
+  The alternative not taken: keeping the base names and changing only the expected values, under which the names would
+  say the opposite of what the rows check.
+- **Reading PR-MR2a, the bytes of MR2's byte-only move.** The revision of 2026-11-30 admits "an input accepted at both
+  commits, the same outcome, whose artifact differs only in a module body unit's flags". The flags are written as a
+  variable-length number, so clearing the flag that enters a module body as an async frame can shorten the field by a
+  byte, and the length of the record that holds the field shortens with it: the development comparison's modules
+  (T036135, T036146, T036318, T040870 and T040875, variant module, both forms) each differ in the flags field and in
+  that one enclosing length, and in nothing else. Taken: a length or prefix byte that changes only because the flags
+  field's encoding changed size is part of MR2's byte-only move, listed with the decoded flag and the decoded length.
+  Not taken: reading "only in a module body unit's flags" as the flags field's own bytes, under which each such module
+  would be a regression although nothing but the flag moved. The owner may overturn it.
+- **Reading PR-12 under the second revision.** The second revision says PR-12 "stands as it was recorded, as answer
+  27's chosen option reads"; the note beside PR-12's table says its last clause is narrowed by answer 28. Both hold, and
+  they are read together: answer 27 kept PR-12's reading that place moves are not S7's, so EE0054's place is admitted
+  by its class F row and not by S7, and answer 28 narrowed only PR-12's clause on the `export * as` place, which class
+  F's row EE0170 now lists.
+- **Row EA0005's place moves, listed by row.** The development comparison of the branch's head against the base shows
+  inputs of variant E6 refused at both whose one 2216 moves from 0:0 to the library's place: T028763, T028765, T028767,
+  T028770, T029651, T029969, T030092, T030248, T030353, T035786, T035790, T035818, T035871, T035874, T035878, T035882,
+  T035886, T035889, T035894, T035897, T038101, T038120, T038139, T039577, T039578, T039594, T039615, T039616, T039632,
+  T039653, T039654, T039686, T039687, T048824, T049005 and J001074, each class F's row EA0005 under answer 25, the
+  specification step PerformEval step 11.h; the cut-over record and part B list each with its base and after place.
+- **What the branch holds, and what it does not.** The branch's code commits are the plan's commit 1 (`edd7da87`, the
+  model asked for on the wide path, early errors from the library), the view of the model for declarations, aliases and
+  private names (`0aa38e9b`), and the module record's top-level await (`a6b8ba06`, row MR2). Corrections and open
+  items, each for the cut-over record:
+  - **Row NE1 is not taken.** `a6b8ba06`'s message says it is "the plan's commit 4 in its one remaining part"; that is
+    not so. Under answer 22 the plan's commit 4 also makes the lowering read the model's NamedEvaluation names (reading
+    PR-NE1), and the lowering at `a6b8ba06` still names values itself (`CompileNamedValue` and its callers), so it is
+    still a second producer of row NE1's names. JSC-238's note of 2026-11-30 describes the state window 1 is to reach,
+    not the branch's state now. Row NE1 is owed as a code commit of its own, compared against the base and against the
+    commit before it, its moves listed under class F's row NE1 with place and decoded name.
+  - **The plan's commit 3 (resolution, PR-23) is neither attempted nor compared.** The stage took the function facts
+    before it, and expected resolution to differ from the binder's eval marks at the places that stop the facts commit;
+    that expectation rests on no draft and no comparison and is a guess.
+  - **The function-facts commit (row FF3, FF4 and FF5, class P) is not made.** Its development comparison moved inputs
+    outside class P's kinds as the revision of 2026-11-30 lists them, and the stage stopped there for the owner.
+    `a6b8ba06` was made after that stop; its differences are all MR2's byte-only move. Whether it stays on the branch
+    while the facts question is open, or is set aside until it is answered, is the owner's to decide; it stays until
+    then.
+  - **Second producers still on the branch**, each owed by window 1 under JSD-0088's falsifier: the binder's early
+    errors, still run on a unit the model accepted; the binder's function facts (rows FF3, FF4, FF5); the admission
+    walk's top-level-await answer (`JsAdmissionWalk.SawTopLevelAwait`), still computed though no longer read; and the
+    lowering's own NamedEvaluation names.
+  - **The double parse.** A unit the model refuses is parsed once more without the model, so that the syntax and
+    admission refusals come first, in the order the binder's came. The alternative not taken is one parse, the model's
+    refusal first, which moved one test262 input's first diagnostic from 2201 to 2402 in the stage's scratch run. Its
+    cost was measured with one whole-corpus run of each variant, which noise dominates, so the cost is not known; part
+    J's rehearsal measures the second parse alone, on the model-refused units.
+  - **How the development comparisons were taken.** The runs for the three code commits were taken from snapshots of
+    the worktree made just before each commit, with the assurance generator's output copied back, and not from a
+    `git archive` of the commit as the plan's W1-1 says; the snapshots' digests were not kept. A review rebuilt each of
+    the three commits from a `git archive`, Release, with build servers disabled: each built with no warning, and the
+    head's architecture tests failed on the same names as the base's. The parse corpus and `--checks` runs were not
+    repeated from the archives. For two runs, two build trees were on disk at once, where the stage's rule is one;
+    free disk stayed above the gate's floor.
+
+*(Noted 2026-11-30, later yet, on the branch `vm-w1-2026-11-29` after its records commit `a3ad801d` and before its
+function-facts commit, and before any run of any part of the rule for window 1; the notes above are left as written.
+**It is written after the scratch development comparisons of a draft of the function-facts commit (09:35 to 10:06Z,
+the stop written at 10:54Z) and of a stand-in for the binder's deletion (08:52 to 09:15Z) were seen**, which are no
+runs of the rule and decide nothing.)* **The rule is revised a third time before any run** by
+[`decision-rule-area-revised-2026-11-30c.md`](decision-rule-area-revised-2026-11-30c.md), on the owner's own answers 30
+and 31 of 2026-11-30, quoted there verbatim, which adds to the two revisions of that day and leaves them as written:
+part B's class P lists by row the ten inputs whose function facts move in kinds its lines did not list, each with the
+kind it shows, and does not read class P's kinds wider; and class F's row EA0005's reach admits the nine inputs of
+variant E6 that declare `var arguments` and never reference it, refused with 2216 at the base and accepted once the
+binder is deleted, citing PerformEval step 11.h and ContainsArguments at the pinned edition. It says, in its words, that
+"the rule commit, as the rule names it, stays the commit that carries all five files, `8b4e7d62`", and "The commits" is
+otherwise unchanged; it touches no other rule file.
+
+- **The predeclared list (PR-20), extended again**, recorded as written after the development comparisons above were
+  seen, and widening no class beyond the three revisions of 2026-11-30:
+  - Class P, by row (answer 30): T029470 (`f`, 10:1) and T040409 (`f3`, 40:1), row FF3, an `arguments` object no
+    longer materialised where the binder's need came from a mention of `arguments` that does not reach the function's
+    object; J000698 (the top-level function expression, 1:2), T029213 (`foo`, 10:1), T052540 (17:1 and 49:1), T052876
+    (26:1), T052877 (`test`, 15:1, and the arrow at 17:43) and T053449 (22:1 and 34:1), row FF5, a function no longer
+    treated as direct-eval contaminated where its mark came from a direct-eval candidate inside a nested arrow; and
+    T052160 (14:1) and T052874 (10:1), that kind beside a listed one. Each moves in its sloppy variants of B1 (bytecode
+    and native), B2 (bytecode) and B3 (E0, E2, E4, E5, E6 and E7), J000698 outside B2; its artifact alone moves.
+  - Class F's row EA0005's reach (answer 31): T048897, T048898, T050189, T050191, T051463, T051465, T051467, T051469
+    and T051470, variant E6, bytecode, refused at the base with `2216:0:0` (T048897 with two) and accepted after the
+    binder's deletion, which makes the lowering lower a `var` binding named `arguments` in eval code whose caller is a
+    field initialiser where it asserted against one.
+  - Every other function-facts move of the comparison falls in class P's kinds as the revision of 2026-11-30 lists them:
+    the separate variable environment wider (row FF4), the `arguments` need narrower where only a mention of `eval`
+    gave it (row FF3), and the direct-eval mark narrower for a mention of `eval` that is not a direct call (row FF5), in
+    the body and in the parameters. The binder's deletion stand-in's other moves, the 2217 refusals of eval code outside
+    a class body (93 inputs, variants E0 to E6), crashed in the stand-in because the library was given no visible
+    private names to check them against; they are not listed here: the branch is to pass such eval code an empty set
+    of visible private names (row PN1's request), and the commits that do it and that delete the binder are compared
+    against the base and their parents like every other, any move they show judged as the rule judges it.
+
+*(Noted 2026-11-30, latest yet, on the branch `vm-w1-2026-11-29` with the window's records commit after its code, before
+the branch merges and before any run of any part of the rule for window 1; the notes above are left as written. It is
+written after the development comparisons of the branch's code commits were seen, which are no runs of the rule and decide
+nothing.)* **Window 1 is built, and its runs are not taken.** The heading's form the note of 2026-11-30, later, kept
+back ("the form "window 1 is built, and its runs are not taken" waits for the window's code commits") is now this one; that
+note's heading is left as written. The branch's code reads the shared model for every fact JSD-0088 names for window 1,
+and the binder pass is deleted. SJL-15.3's cut-over record, window 1's part of SJL-15's, is JSD-0088's dated section
+"SJL-15.3's cut-over record, window 1"; it lists the commits, the deletions and moves, the API additions, the revised
+`--checks` rows, the readings taken and their alternatives, and what the development checks showed.
+
+- **The predeclared list (PR-20) against the development comparisons.** Every entry the list names that the parse corpus
+  reaches showed as listed: class P (FF3, FF4, FF5, either direction, and the ten inputs by row); row AB1 (T000754,
+  T053164 and T053366, below); row MR2's byte-only move (the five modules reading PR-MR2a names); row EA0005 (its seven
+  outcomes, its places, its counts, and its reach, the nine inputs of variant E6 at the deletion); rows EE0054's and
+  EE0170's places; and class S7 (T034967 and T046768). Rows RS1, RS2 and MR1: no difference, as expected. Rows LB1 (H20),
+  NE1 and H18: no input of the parse corpus moved; `BinderChecks.cs`'s H20 row moved as listed. Row PN1: the parse
+  corpus's E7 passes no names, so no class T input shows there, as reading PR-8 expected; eval code outside a class body is
+  now checked by the library, and T034967's and T046768's lists in B3's variants E0 to E6 shrink to the first, class S7.
+  Entries the parse corpus does not reach (part A's eval-code and dynamic-function files, part H's suites, the LB1 `break`
+  case, the names beyond the edition, and row AB1's eval-code cases V029 and V030) are owed to the rehearsal, before any
+  run.
+- **Row AB1's inputs, by row.** T000754 (`test/annexB/language/function-code/block-decl-func-skip-arguments.js`), T053164
+  (`test/staging/sm/lexical-environment/block-scoped-functions-annex-b-arguments.js`) and T053366
+  (`test/staging/sm/regress/regress-602621.js`), each a sloppy block function named `arguments` whose binding the pinned
+  edition aliases (D-ab1's V028), accepted at both commits, the bytes alone moving, in their sloppy variants of B1
+  (bytecode and native), B2 (bytecode) and B3 (E0, E2, E4, E5, E6 and E7), nine lines each.
+
+| Input | Path | Row |
+|---|---|---|
+| T000754 | `test/annexB/language/function-code/block-decl-func-skip-arguments.js` | AB1 |
+| T053164 | `test/staging/sm/lexical-environment/block-scoped-functions-annex-b-arguments.js` | AB1 |
+| T053366 | `test/staging/sm/regress/regress-602621.js` | AB1 |
+
+- **Second producers.** The note of 2026-11-30 after review listed four still on the branch: the binder's early errors,
+  its function facts, the admission walk's top-level-await answer and the lowering's own named-evaluation names. Each is
+  gone at the branch's head, and so is the lowering's own decision whether a name is searched for, which JSD-0088's X1
+  names; what the lowering still computes is its address of a binding (slot, hops, the search's bound), which the milestone
+  leaves to it ("Slot allocation stays in the lowering").
+- **The engine-level vectors at corpus revision 44**, run at the branch's last code commit `53eaf9b1` (scratch, the
+  vectors command of part E against the pinned archive, compared with the branch point's run): four vectors move from a
+  classified divergence to a match, `semantics/jumps/lb1/0001` to `0003` (row LB1, hand-off H20) and
+  `semantics/annex-b/ab1/0005` (row AB1), which part E's class C1 names ("a vector whose verdict is difference or
+  classified-divergence at the base and match after, listed with its row of the correspondence"); no other vector's
+  verdict moves, and none is an unclassified difference. The divergence lines these four rest on are for the next corpus
+  revision to retire once window 1's evidence has merged, as the rule's part E reads ("a divergence field that no
+  longer holds is retired by the next corpus revision").
+- **Rule I3's register row (reading PR-28).** It names the frontend clause's subject, Broiler.ECMAScript.Frontend as the
+  compiler references it; its version, `0.1.0-preview.10` in its note of 2026-11-08, is now `0.1.0-preview.13`, and the
+  row gains a dated note saying so. The subject is unchanged.
+
+*(Noted 2026-11-30, last, on the same branch after its records commit `841e6147`; the notes above are left as written.)*
+**How the last code commits were checked.** The cut-over record's "from a `git archive` of each commit's tree" holds
+exactly for the commits `52ffd1f2`, `23c5f0fb` and `2fb4e4fb`, and for `53eaf9b1`, whose tree was also run whole (build,
+tests, `--checks --verbose`, the parse corpus and census) and with the engine-level vectors. For `45631458`, `9ccc1a21`,
+`82de2bd9` and `53eaf9b1` the parse corpus, `--checks` and the full tests were first run on trees that the commits then
+changed in their generated files and in no compiled line: the profile's API baseline (the additive lines of rows PN1 and
+H18), two annotation lines of H18's units that rules J1, J2 and J10 asked for, and one dated comment of the admission walk
+moved above its annotation block; the generator and the architecture tests were then run on each commit's own tree, and
+failed on the base's names alone. The comparisons against the base and against each commit's parent are those runs'.
+
+*(Noted 2026-11-30, after review, on the same branch, with the review fixes `19896097` and `dd05c93b` and the records
+commit that carries this note; the notes above are left as written.)* **What review found, and what the fixes change.**
+
+- **The resolution commit `82de2bd9` carries a move no class admits, outside the parse corpus.** As committed it raised
+  the lowering's defect on valid sloppy code its parent `9ccc1a21` compiled and ran: a block function named `arguments`
+  in an arrow, or in a function with parameter expressions, which the model resolves dynamically with reason
+  `BlockFunction`. The note above, "Rows RS1, RS2 and MR1: no difference, as expected", holds for the parse corpus,
+  which holds no such input, and not for the commit as made. The commit stays on the branch (no commit is amended or
+  dropped); `19896097` restores its parent's outcome for every such input, and JSD-0088's cut-over record lists the
+  move, the reading taken and the alternative not taken in its dated addition of the same day. The move is the owner's
+  to read: from `82de2bd9` to `19896097` alone, an input of that shape is refused by the lowering's defect, and at the
+  base, at `9ccc1a21` and from `19896097` on it is compiled as before.
+- **The targeted inputs** (`function` where the block function's binding answers; scratch, the CLI built from a `git
+  archive` of each commit, through the gate, one tree at a time): 41 inputs, at the base `e2f5c3ed`, at `edd7da87`,
+  `0aa38e9b`, `a6b8ba06`, `52ffd1f2`, `9ccc1a21` and the head's last code commit `dd05c93b`. At `dd05c93b` every one
+  answers as at `9ccc1a21`, the three the review found (`function` each) included, which `82de2bd9` refused with its
+  defect. Against the base, the inputs that move are these, each at the commit named and none at the fixes:
+
+| Input | Base | `0aa38e9b` | `52ffd1f2` | `9ccc1a21` and the head | The language's answer |
+|---|---|---|---|---|---|
+| a block function named `arguments` in an arrow, read after it (p1, p11, q03, q10, q30) | `object` (q30 `undefined`) | `function` | `function` | `function` | `function` |
+| the same in a function with parameter expressions, a generator's, a `switch` clause's (p2, q27, q29) | `object` | `function` | `function` | `function` | `function` |
+| the same beside a direct eval of the same function (q05, q06) and under a `with` around the arrow (q07) | `object`, `number` | `function` | `function` | `function` | `function` |
+| the same, called (q14) | `TypeError` | `called` | `called` | `called` | `called` |
+| an arrow's `arguments` read before its block function and after (q01, q04) | `object:object` | `undefined:function` | `undefined:function` | `undefined:function` | `object:function` |
+| a function's with parameter expressions, read before and after (q02) | `object:object` | `object:function` | `undefined:function` | `undefined:function` | `object:function` |
+| the dynamic function's parameter text closing the parameter list (p7, H18) | accepted | accepted | accepted | `SyntaxError` | `SyntaxError` |
+| `continue` to the outer label of a label set (p8, H20, row LB1; moved between `52ffd1f2` and `9ccc1a21`) | refused, 2208 | refused | refused | `3` | `3` |
+
+  The read before a block function named `arguments` has been evaluated answers `undefined` from `0aa38e9b` in an arrow
+  and from `52ffd1f2` in a function with parameter expressions, where the language answers the arguments object the
+  environment outside holds (FunctionDeclarationInstantiation's web-compatibility steps at the pinned edition create no
+  binding for `F` = `arguments` until the declaration is evaluated, which then creates it): moves outside the parse
+  corpus, of window 1's earlier commits and not of the fixes, which no class of the rule lists by row. They are put to
+  the owner with the review's finding; the fixes keep `9ccc1a21`'s answers rather than move them.
+- **The instrumentation, widened** (scratch). Every call of the lowering's search decision was compared three ways at
+  `19896097`: the view's answer, the walk over the lowering's records that `9ccc1a21` decided by, and the reading
+  `82de2bd9` committed. Over the parse corpus (562,100 compilations, 46,805,124 calls) the three agree at every call;
+  over the 41 targeted inputs the view and the walk agree at every call, and the committed reading differs at each Annex
+  B `arguments` reference alone. The earlier instrumentation, which read identifier loads and the model's first reason
+  only, was narrower than the commit it was taken for; the sentence above that the lowering's own decision whether a
+  name is searched for is gone holds, the decision being the model's resolution read through its Annex B alias.
+- **The two class P inputs judged in scratch are listed by row.** T052882 and T052982 are listed in JSD-0088's dated
+  addition, with their path, variants and forms, function and place, fact and kind; the scratch classifier now reads
+  that table from the branch's records, and the per-commit classification at the head, run without any scratch list,
+  leaves nothing pending and nothing unclassified.
+- **The note above on the rule's third revision** ("citing PerformEval step 11.h and ContainsArguments") is read with
+  step 10.b.vi too, which that revision quotes beside step 11.h.
+- **How the window's first three code commits were checked** is said in JSD-0088's dated addition: `edd7da87`,
+  `0aa38e9b` and `a6b8ba06` were compared from worktree snapshots whose digests were not kept, two trees were on disk at
+  once for two runs, and only `a6b8ba06`'s architecture tests were run again from a `git archive`.
+- **The fixes' own checks** (scratch, each from a `git archive` of the commit, one tree at a time): `19896097` and
+  `dd05c93b` each built without a warning in the checks' build after the generator (and `dd05c93b`'s first build too,
+  once it cleared two that `9ccc1a21` and `45631458` brought, which every earlier first build showed), failed the
+  architecture tests on the base's 19 names alone, passed 727 `--checks` rows (the 724 of `53eaf9b1`, every figure
+  unchanged, and `19896097`'s three), and gave a parse corpus and census identical, byte for byte, to `53eaf9b1`'s;
+  against the base, every difference is in a class the rule admits, read from the records at this commit with no scratch
+  list. The engine-level vectors at `dd05c93b` are identical, line for line, to those at `53eaf9b1` in the note above.
+
+*(Noted 2026-12-01, on the branch `vm-w1-2026-11-29` with the code commit `e26f1a5d` and the records commit that carries
+this note, before the branch merges and before any run of any part of the rule for window 1; the notes above are left as
+written.)* **The read of `arguments` before a block function named `arguments` has run, fixed under the owner's answer
+32.** The owner answered the question the third stage's verifier raised ("Q-W1 args") with "Fix in code now
+(Recommended)": "Before the dry run, add a commit that keeps the arguments object until the block function's declaration
+runs, so the three programs give `object:function` as the spec does. It is drafted and compared in scratch first. If the
+fix moves any corpus input that no class or row admits, it is not committed and I come back to you." JSD-0088's cut-over
+record quotes the answer whole, with the options not taken, the edition's steps, the decision and its alternatives, and
+the probes.
+
+- **The state.** The branch's head is this records commit, on `e26f1a5d`, on `3877caba`. `e26f1a5d` makes an `arguments`
+  binding a block function's evaluation creates, in an arrow or a function with parameter expressions, a binding the
+  declaration makes when it runs, read through a gate before then; the model stays the only producer of the alias and of
+  the resolution. No rule file is touched or added: answer 32 changes no class.
+- **What the comparison showed** (scratch, the draft on `3877caba`'s tree and then `e26f1a5d`'s own tree, each from a
+  `git archive`, through the gate, one tree at a time; decides nothing). Against `3877caba`: no difference in the parse
+  corpus or the census, none in the vectors, and in `--checks` the nine added rows alone. Against the base: `3877caba`'s
+  comparison unchanged, every line in a class the rule admits (57,659 lines, 6,688 inputs: P 57,393; P by row 107; AB1
+  27; MR2 15; EA0005 count 21, outcome 7, place 36, reach 9; EE0054 12; EE0170 6; S7 26; B4 none), and the vectors' four
+  C1 moves. `e26f1a5d`'s own tree built without a warning at its first build, failed the architecture tests on the
+  base's 19 names alone, passed 736 `--checks` rows and left the generator nothing to change.
+- **The probes.** The owner's three programs answer `object:function` (q01, q02) and `object:function:1` (q04), as the
+  edition does; every probe of the third stage's 41 and of the 24 written for this stage answers the edition's answer at
+  `e26f1a5d` but p9 (an eval of `var arguments` in a field initialiser, a `SyntaxError` at the base, at `3877caba` and
+  at `e26f1a5d`: unmoved, outside answer 32). q13 (`delete arguments` after the declaration) moves from `false` to the
+  edition's `true`. The table is in JSD-0088's addition of the same day.
+- **The predeclared list (PR-20)** is not extended: `e26f1a5d` moves no input of the parse corpus, no vector and no
+  `--checks` row the base holds; it adds nine `--checks` rows, outside part H's population, which is the rows as the
+  base holds them.
+
+*(Noted 2026-12-01, after review, on the branch `vm-w1-2026-11-29` with the code commit `a06855a4` and the records commit
+that carries this note, before the branch merges and before any run of any part of the rule for window 1; the notes above
+are left as written.)* **The review of `e26f1a5d` and `a06855a4`.** JSD-0088's cut-over record gains a dated addition of
+the same day with the review's findings, what `a06855a4` changes, the probes with their answers at each commit, and the
+cases left for the owner under answer 32.
+
+- **The state.** The branch's head is this records commit, on `a06855a4`, on `fdc6a444`, on `e26f1a5d`. `a06855a4`
+  calls a callee that reaches an `arguments` binding a block function's evaluation has not made against the receiver of
+  the reference past it, and keeps the binding's slot, which eval code reads by name, in step with a write past the gate
+  and a delete of the made binding. No rule file is touched or added.
+- **What the comparison showed** (scratch, through the gate, one tree at a time; decides nothing). The draft (the code on
+  `fdc6a444`'s tree before the generator) built without a warning and passed 743 `--checks` rows. Then `a06855a4`'s
+  exact content (the draft and the generator's output, the same tree file for file as the commit's), run before the
+  commit: the first build without a warning; the architecture tests failing on the base's 19 names alone; 743
+  `--checks --verbose` rows passed (`3877caba`'s 727, `e26f1a5d`'s 9 and `a06855a4`'s 7), 3 not run on this machine
+  and claimed by nothing; the generator changing no file. Against `3877caba` (and so `e26f1a5d`): no difference in the
+  parse corpus (562,100 keys) or the census, none in the vectors (111,377: 111,316 match, 61 classified, 0
+  unclassified). Against the base: `3877caba`'s comparison unchanged (57,659 lines, 6,688 inputs: P 57,393; P by row
+  107; AB1 27; MR2 15; EA0005 count 21, outcome 7, place 36, reach 9; EE0054 12; EE0170 6; S7 26; B4 none), read from
+  the records at `fdc6a444`, and the vectors' four C1 moves.
+- **The probes.** 90 programs: the third stage's verifier's 41, the 24 written for this stage before `e26f1a5d`, the
+  review's 16 and 9 written after it (y01 to y09; y08's expected answer was wrong, and y09 replaces it). At
+  `a06855a4` x01, y01, x03, y07, x04 and y02 move to the edition's answer (x03 and y07 had moved away from it at
+  `e26f1a5d`); none moves away from it; 8 do not give it (x02, x05, x06, x07, x08, y03, y04, y06), unmoved from
+  `e26f1a5d`, and are left for the owner under answer 32; p9 is unmoved, outside answer 32.
+- **JSD-0088's revised wordings, as they read** (revised by this records commit; the decision record carries no
+  figures). The paragraph after the addition's probe table read: "Every probe of the 41 the third stage's verifier wrote
+  and of the 24 written for this stage answers the pinned edition's answer at `e26f1a5d`, but one: `class C { f =
+  eval("var arguments = 1; 2"); } new C().f;` (p9), whose answer the edition makes `2` (PerformEval step 11.h is about a
+  reference to `arguments`, and `var arguments` is a binding identifier), is a `SyntaxError` the run-time eval refuses at
+  the base, at `3877caba` and at `e26f1a5d` alike: no move, outside answer 32, and left to the window's later records.
+  `delete arguments` after a block function named `arguments` in a function with parameter expressions (q13) moves from
+  `false`, at the base and at `3877caba`, to `true`, the edition's answer." The checks item's last sentence read: "...
+  two of its added `--checks` rows used a direct `eval`, which the checks' runtime does not serve, and were replaced
+  before the commit."
+- **The predeclared list (PR-20)** is not extended: `a06855a4` moves no input of the parse corpus, no vector and no
+  `--checks` row the base holds; it adds seven `--checks` rows, outside part H's population.
+
+*(Noted 2026-12-01, latest, on the branch `vm-w1-2026-11-29` with the code commits `f5692f2c` and `61e2dc4d` and the records commit
+that carries this note, before the branch merges and before any run of any part of the rule for window 1; the notes above
+are left as written.)* **The eight eval-and-arrow `arguments` cases, fixed under the owner's answers 33 and 34.** The
+owner answered the fourth stage's question ("8 eval cases") with "Fix now, additive opcode (Recommended)", and the fifth
+stage's ("Answer 33"), after it found that opcode could not be committed as set, with "Allow counts, fix all 8
+(Recommended)": "The two count checks may change from 145 to 146 and must still pass; the retained log stays as a dated
+snapshot. One more stage: E2 finished for reads, writes, typeof, delete and calls, plus the eval-variable opcode for the
+seven. Same conditions otherwise. Anything that still fails is committed partially (E2 at least) and reported. About
+another half day before the dry run." JSD-0088's cut-over record quotes both answers whole, with the options not taken
+and the session's readings (c) to (g), the edition's steps, the two changes, the opcode, the decisions and their
+alternatives, and the probes.
+
+- **The state.** The branch's head is this records commit, on `61e2dc4d`, on `f5692f2c`, on `91b861a0`. `f5692f2c` reads the gate of an
+  `arguments` binding a block function's evaluation has not made before the search, for reads, writes, `typeof`,
+  `delete` and calls, so a `with` object is asked once. `61e2dc4d` adds one opcode, `SetEvalVariable` (`0x9C`), and makes
+  such a binding, where a direct eval may run in the function or code nested in it, among the record's eval variables
+  when the declaration runs. No rule file is touched or added: answers 33 and 34 change no class.
+- **What the comparison showed** (scratch, through the gate, one tree at a time, each tree a `git archive` of the commit
+  before it with the draft applied, then the commit's exact content, file for file, run before the commit; decides
+  nothing). Each commit's draft and then its exact content: the first build without a
+  warning; the architecture tests failing on the base's 19 names alone; the generator changing no file; 750 `--checks
+  --verbose` rows passed, 3 not run on this machine and claimed by nothing (`91b861a0`'s 743, the 7 `f5692f2c` adds);
+  against `91b861a0`, normalised (elapsed lines, addresses and timings dropped), the seven added rows and the summary
+  line at `f5692f2c`, and at `61e2dc4d` also rows 675 and 677, whose text differs in its digits alone ("145 defined
+  bytes ...; 111 undefined bytes" to "146 ...; 110 ...", "145 opcodes classified; 28 run alone" to "146 ...; 28 run
+  alone", the run-alone list the same). The parse corpus (562,100 keys, B1 to B5, one worker), B4 and the census
+  identical, byte for byte, to `91b861a0`'s at both commits, so the comparison against the base is `91b861a0`'s (57,659
+  lines, 6,688 inputs: P 57,393; P by row 107; AB1 27; MR2 15; EA0005 count 21, outcome 7, place 36, reach 9; EE0054 12;
+  EE0170 6; S7 26; B4 none), read from the records at `f5692f2c`; the vectors identical, line for line, to `91b861a0`'s
+  (111,377: 111,316 match, 61 classified, 0 unclassified), and against the base the four C1 moves.
+- **The probes.** 124 programs: the fifth stage's 104 and 20 written for this stage (w01 to w18, w08 and w14 in two
+  each), their expected answers written from the pinned edition before any run. At `f5692f2c` y06, z01 to z05, z10 and
+  z14 move to the edition's answer; at `61e2dc4d` x02, x05 to x08, y03, y04 and w05, w06, w07, w13, w14a, w14b, w15,
+  w16, w17; none moves away from it, and the bytecode and native forms answer alike at every commit. Every probe gives
+  the edition's answer at `61e2dc4d` but p9 (a field initialiser's eval of `var arguments`), unmoved since the base and
+  recorded for window 2 under reading (d). The table is in JSD-0088's addition of the same day.
+- **The two count rows** (reading (e)): rows 675 and 677 of `--checks` change only in their counts, by the one opcode
+  added, and stay `ok`; the run-alone list is unchanged. The retained js-10-004 `publish-and-run.log` is not edited and
+  stays a dated snapshot.
+- **The predeclared list (PR-20)** gains one entry, written after the fifth stage's development comparison was seen and
+  before any run of any part of the rule: `--checks` rows 675 ("the baseline partition table is the
+  predicates") and 677 ("every opcode is classified for the baseline partition"), each changed only in its counts by
+  the one opcode `61e2dc4d` adds, both `ok`, as the owner's answer 34 allows and reading (e) reads it. Nothing else is added:
+  neither commit moves an input of the parse corpus or a vector, and `f5692f2c`'s seven added `--checks` rows are outside
+  part H's population, which is the rows as the base holds them.
+
+*(Noted 2026-12-01, after review, on the branch `vm-w1-2026-11-29` with the code commit `5979c08f` and the records commit
+that carries this note, before the branch merges and before any run of any part of the rule for window 1; the notes above
+are left as written, and where this note corrects one it quotes it.)* **The review of the sixth stage's commits.**
+
+- **The state.** The branch's head is this records commit, on `5979c08f`, on `cd581a06`. `5979c08f` reads the gates of an
+  `arguments` binding a block function's evaluation creates once, before a write's right-hand side, and writes the
+  binding they select, made again where the right-hand side deleted it; until then a write read them again after the
+  right-hand side (the review's probes v01 to v04). It also words the `SetEvalVariable` arm's abort as what it checks,
+  corrects the opcode's quotation of the edition, and dates three opcode-table entries. No opcode, no format change, no
+  rule file: bytes change only where such a gate stands.
+- **What the comparison showed** (scratch, through the gate, one tree at a time; decides nothing). `5979c08f`'s exact
+  content: the first build without a warning; the architecture tests failing on the base's 19 names alone; the
+  generator changing no file; 756 `--checks --verbose` rows passed, 3 not run on this machine and claimed by nothing,
+  which are `61e2dc4d`'s 750 and the six rows `5979c08f` adds; the parse corpus (562,100 keys), B4 and the census
+  identical, byte for byte, to `91b861a0`'s, so the comparison against the base is `91b861a0`'s; the vectors identical,
+  line for line, to `91b861a0`'s. Of the probes, the review's v01 to v04 and the fix's f01 to f04 and f06 move to the
+  edition's answer; none moves away from it; bytecode and native answer alike. JSD-0088's addition of the same day has
+  the table, and the two kinds the review found that stay unfixed for window 2 (a loop head's or a declaration's write
+  through a `with` object, and a logical assignment to a name, each asking the object a different number of times than
+  the edition, as at the base).
+- **The predeclared list (PR-20)**: `5979c08f`'s six added `--checks` rows, like `f5692f2c`'s seven, are outside part H's
+  population, which is the rows as the base holds them; rows 675 and 677 are, from `5979c08f` on, lines 701 and 703 of
+  the verbose output, their text unchanged since `61e2dc4d`. Nothing is added to the list.
+- **Corrections of the note above** (dated 2026-12-01, after review; the note is left as written):
+  - It says "Each commit's draft and then its exact content: the first build without a warning; the architecture tests
+    failing on the base's 19 names alone; the generator changing no file; 750 `--checks --verbose` rows passed".
+    The drafts (the code before the generator filled its fingerprints) built without a warning and gave the same parse
+    corpus, census, B4, vectors and `--checks` rows as the exact contents; their architecture tests failed on more names
+    than the base's 19 (25 at `f5692f2c`'s draft, 26 at `61e2dc4d`'s, the generator's assurance and review-record tests
+    among them) and the generator changed 5 and 16 files there, because a draft carries no generator output. The
+    architecture-test and generator results belong to each commit's exact content alone, as the code commits' own
+    messages say.
+  - It says each commit's "exact content, file for file" was run. The run trees are a `git archive` of the commit
+    without `docs/evidence/` but its `sjl-13-001/inputs/`, as every stage's runs since the first; apart from that they
+    are the commit's files, byte for byte.
+  - It says `f5692f2c` makes "a `with` object ... asked once". It is asked once by the search, and once more by the
+    read, write or call that an object record answers, as JSD-0088's addition says.
+  - *The PR-20 entry's time.* The entry says it was "written after the fifth stage's development comparison was seen
+    and before any run of any part of the rule". It was also written after the sixth stage's own development and
+    exact-content comparisons were seen: `f5692f2c`'s exact-content run took its `--checks` at 2026-12-01T12:11:51Z and
+    ended at 12:31:01Z, `61e2dc4d`'s took its `--checks` at 13:06:58Z, showing the two rows' new counts, and ended at
+    13:26:56Z, and the records commit `cd581a06` is of 13:29:09Z. The sixth stage's brief asked for no PR-20 change, so
+    the entry is that stage's own decision; the alternative not taken was to leave PR-20 as it is and let part H read
+    rows 675 and 677 under the owner's answer 34 directly. The entry widens no class.
+
+*(Noted 2026-12-01, last, on the branch `vm-w1-2026-11-29` with the records commit that carries this note, after the
+rehearsal's runs were seen and before any judged run of any part of the rule for window 1; the notes above are left as
+written.)* **The rehearsal is taken, and the owner has answered what it raised.**
+
+- **The state.** The branch's head is this records commit, on `e995ee00`; the branch's code is complete. The rehearsal
+  was taken on 2026-12-01 in scratch, from clean archives of `61a9c37f` and `e995ee00`, against a list of the
+  differences expected written and hashed before any run. It is no run of the rule ("A run at any other commit ... is
+  not a run of this rule and decides nothing."): window 1's base still does not exist, the State paragraph's "No run of
+  the rule has been taken" still holds, and nothing here is met or accepted.
+- **What it showed.** Every difference fell in that list but the counts two passing `--checks` rows print; no part G
+  twin or part J workload moved for a class F row, so question Q-W1-5 was not asked. Two failures that did not repeat,
+  and a records item on reading PR-26, were seen apart.
+- **The owner's answers 35a to 35d**, asked after the rehearsal's runs were seen and before any judged run, each quoted
+  whole in JSD-0088's cut-over record with the options not taken, beside the session's readings (h) and (i): 35a,
+  "Admit as class P", the dated reading PR-35a, recorded there with both rows' decodes; 35b, "Keep all three", the
+  predeclared list kept as hashed, with a note there naming each entry's source; 35c, "Rerun once, then ask", which
+  binds the judged runs' scripts (a failing build kept, rerun once on the same binaries, and the owner asked before
+  judgement); 35d, "Note in this bundle", a records item of window 1's evidence records. No rule file is touched or
+  added: none of the four adds a class or a row.
+- **The predeclared list (PR-20)** is not edited. Beside it and the rule's three revisions of 2026-11-30, the judged runs
+  admit the entries JSD-0088's addition of the same day names with their sources: the fuel figures passing rows print,
+  T052882 and T052982, the bytecode form's split of an exhausted allowance, and reading PR-35a.
+- **Next.** The review of the whole branch from `61a9c37f`, its fixes, and the pre-merge check; then the branch is
+  pushed and its merge proposed, under the hold of reading PR-7.
+
+*(Noted 2026-12-02, after review of the whole branch from `61a9c37f`, on the branch `vm-w1-2026-11-29`, before any judged
+run of any part of the rule for window 1; each item is added by the records commit after review that carries it, and
+the notes above are left as written.)* **What the review of the whole branch found in the records.**
+
+- **`a6b8ba06` stays on the branch.** The note of 2026-11-30, after review of the branch at `a6b8ba06`, says "Whether it
+  stays on the branch while the facts question is open, or is set aside until it is answered, is the owner's to decide;
+  it stays until then." The session decided it that day, under the owner's direction of 2026-10-18, beside the owner's
+  answers 30 and 31: `a6b8ba06` stays, since its moves are MR2's byte-only move alone. Not taken: setting it aside until
+  the owner's answer 30 was given. JSD-0088's cut-over record quotes the reading with its alternative in its addition of
+  2026-12-02; the note of 2026-11-30 is left as written.
+- **The note of 2026-12-01 on the rehearsal and answers 35a to 35d, corrected**; it is left as written, and JSD-0088's
+  addition of 2026-12-02 gives each correction whole.
+  - *"Before any run".* Row PR-26 above says which of V029 and V030 window 1 corrects "is recorded in SJL-15.3's
+    cut-over record before any run", and the note of 2026-11-30 on the development comparisons says those cases "are
+    owed to the rehearsal, before any run". Under the owner's answer 35d the note on them is filed at W1-9, after the
+    judged runs. The rehearsal found no move for either case, and its list of expected differences, hashed before any
+    run, already read that as window 1 not correcting it; so no row AB1 input is listed for them, and PR-26's "a case it
+    cannot correct moves no byte" is what the judged runs check. Answer 35d's second half, "Broiler.JS's correspondence
+    row is corrected at its next records change", is Broiler.JS's.
+  - *Which list.* The note's words on answer 35b, "the predeclared list kept as hashed", mean the rehearsal's list of
+    expected differences (`rehearsal/predeclared.md`, hashed before any run); PR-20 is this README's, and is not edited.
+  - *What the judged runs admit.* "Beside it and the rule's three revisions of 2026-11-30, the judged runs admit the
+    entries JSD-0088's addition of the same day names with their sources" is read: beside PR-20, the rule as R0 and its
+    revisions give it, and the plan's noise kinds (part A's C4 kinds (a), (b), (c') and (e), from the rule; the native
+    form's exhausted variants, from the ledger), the judged runs admit the four entries that addition names. The
+    bytecode form's split is named so by the rehearsal's list; its source is pin-13's README, paragraph "The exhausted
+    variants".
+  - *The date.* The note is dated 2026-12-01; the records commit that carries it is of 2026-12-02, 00:01:49 UTC.
+- **Stale comments, for window 2.** Summaries in `JsAdmissionWalk.cs` still describe the binder, the walk's
+  top-level-await answer and its function depth, which `53eaf9b1` deleted, and `BinderChecks.cs`'s dated remark says
+  "three Annex B rows are added" where the branch adds 32. Changing them is a code change after the rehearsal, which
+  would void its head side; they are recorded in JSD-0088's addition of 2026-12-02, with their lines, for SJL-15.4.
+- **Two commits whose own trees fail two assurance tests.** The pre-merge check built every commit from `61a9c37f` from
+  its own archive. `9b0e61e5` and `04458cc5` each fail, beyond the base's names, two architecture tests that compare
+  the generated files with the generator's output (`J5_Every_Generated_Artefact_Is_What_The_Generator_Would_Write` and
+  `The_Generated_Artefacts_Are_Written_In_Write_Mode_And_Asserted_Otherwise`): `HUMAN_REVIEW.md` quotes the criterion
+  `9b0e61e5` restates, and `a3ad801d` commits the regenerated line. The session's reading (j), recorded with its
+  alternative in JSD-0088's addition of 2026-12-02, keeps the history as committed, as reading (a) does for the
+  warnings of `45631458` to `19896097`.
+
+*(Noted 2026-12-02, later, on the branch `vm-w1-2026-11-29` with the code commit `a894fd54` and the records commit that
+carries this note, after the pull request's first CI run was seen and before any judged run of any part of this
+bundle's rule for window 1; the notes above are left as written.)* **State: the CI source-fuzz finding is fixed.**
+Pull request #240's CI job `quick / slice checks and source fuzz` found that the wide source fuzz's mutant
+`export {a as in} from "";` of J000574 made the lowering throw: `DeclareExports` took an empty specifier for no `from`
+clause, and with the binder deleted nothing refused the module first (the base refused it with ExportNameNotDeclared,
+which the edition does not ask for). `a894fd54` decides an indirect export by the syntax tree, as `export * from ""`
+already went; a module that compiled before compiles to the same bytes, and `BinderChecks` gains four rows. Its exact
+content, run before the commit, passed the CI fuzz step with no finding on the JIT build and out of the Native AOT
+image, and W1-2's head side taken again is identical to W1-2's head but for the four added `--checks` rows and noise
+of a kind the rehearsal's list names (native test262 variants exhausting on the wall clock, not fuel). JSD-0088's
+addition of 2026-12-02 on the finding gives the cause, the decision with its alternatives, the probe table and the
+comparison, and records for SJL-15.4 what was not changed (the empty specifier is never handed to the host). Nothing
+here is met or accepted; the judged runs come after the merge, as before.
+
+*(Noted 2026-12-02, later still, on the branch `vm-w1-2026-11-29` with the records commit that carries this note, after
+review of `a894fd54` and `c3f6a164` and before any judged run of any part of this bundle's rule for window 1; the notes
+above are left as written.)* **State: the fuzz fix moves modules that compiled before; the move is the owner's.** The
+note above reads "a module that compiled before compiles to the same bytes". That holds for every input of the parse
+corpus, the census, the vectors and test262, none of which has the shape, but not for a module outside them with an
+`export {x} from ""` whose `x` is declared or imported: at the base and at `0a8a23a3` it compiled as a local export, or
+as a re-export through the import, and ran; at `a894fd54` it is an indirect export from `""`, the edition's answer, and
+its load fails. The stage's brief left such a move to the owner, so whether it is accepted, or a further code commit
+keeps those bytes and the base's answer, is brought to the owner before the push; nothing here accepts it. The note
+above's "the empty specifier is never handed to the host" also leaves out that a json-typed import from `""` is handed
+to it, and `export {} from ""` still runs where the edition fails its load. JSD-0088 gains a further dated addition,
+after the one on the finding, with the probes of these shapes at `61a9c37f`, `0a8a23a3` and `a894fd54`, the
+smallest changes and what each would move, and the corrections of its wording. Nothing here is met or accepted.
+
+*(Noted 2026-12-02, after the owner's answers 36a and 36b, on the branch `vm-w1-2026-11-29` with the records commit
+`d3e4600c` and, after a review the same day and before the push, the records commit that follows it, which narrows the
+second item of answer 36b to the shapes the probes show; written after the rehearsal's runs, the pull request's first
+CI run and the fix stage's probes were seen and before any judged run of any part of this bundle's rule for window 1;
+the notes above are left as written.)*
+**State: the owner's answers 36a and 36b are recorded; the branch is ready for the push.** The note above reads
+"whether it is accepted, or a further code commit keeps those bytes and the base's answer, is brought to the owner
+before the push; nothing here accepts it". The owner answered on 2026-12-02. Answer 36a, "Keep a894fd54": `a894fd54`
+stays as committed, and the move of a module with an `export {x} from ""` whose `x` is declared or imported, from
+running to a load that fails, the edition's answer, is admitted by the owner's answer, not by a class or row of the
+rule; no corpus input, census entry, vector or test262 test has the shape, so it is recorded for W1-9's judgement.
+Answer 36b, "Record for SJL-15.4": `export {} from ""` still running, and a load from `""` failing at the verifier
+rather than at the host for a re-export from `""` and for an import from `""` with no attribute clause (a json-typed
+import from `""` reaches the host, and one with an unsupported attribute is refused with 2405 when it compiles, at the
+base as now), stay as they are in window 1, neither a regression from the base, and go on the SJL-15.4 list.
+JSD-0088's addition on the two answers quotes both, with the options not taken. No rule file is touched or added, and
+no source file changes. What follows: the session pushes the branch to the pull request and watches CI on #240, and
+W1-4, the merge after CI, comes next; the hold stays on. Nothing here is declared met.
