@@ -1579,6 +1579,26 @@ one it quotes it.)* **What the review of the whole branch found in the records.*
   - *Its date.* The addition and the README's note of the same day are dated 2026-12-01, as the stage that wrote them
     set; the records commit that carries them, `1e7d3e2b`, is of 2026-12-02, 00:01:49 UTC, just after midnight. They
     are left as written; this addition and the records commits after review are of 2026-12-02.
+- **Comments in two source files that the branch left stale, recorded and not corrected in window 1.** Nothing reads
+  them, and no compiled byte or answer depends on them.
+  - `JsAdmissionWalk.cs`: summaries written before the branch still describe what `53eaf9b1` deleted, the binder, the
+    walk's top-level-await answer and the function depth it kept for it: the type's summary ("before the numeric
+    admission and the binder", "and whether the unit awaits at its top level", :26 and :28), and the summaries of
+    `Statement` (:172-173, "is a top-level await outside every function"), `Variables` (:324, "outside every function is
+    a top-level await"), `Arrow` (:380, "at the depth it stands at"), `Class` (:471-472, "a method and a static block
+    one function deeper, and a field's initialiser at the class's depth") and `Expression` (:534, "outside every
+    function is a top-level await"), line numbers at `e995ee00`. The type's remarks and criterion, and the deleted members, carry
+    dated notes; these summaries do not.
+  - `BinderChecks.cs`: the type's dated remark of 2026-11-30, after review, says "three Annex B rows are added". The
+    branch adds 32 rows named "annex b:" in all, in five groups each under its own dated comment: 3 after review on
+    2026-11-30, 9 under the owner's answer 32, 7 after review of that fix, 7 under the owner's answer 34, and 6 after
+    review of that stage. The remark was not extended.
+  - *Why not now.* A changed comment in a source file is a code change for this stage: the assurance generator's member
+    fingerprints read those files, and any code change after the rehearsal voids its head side, which would then be
+    taken again; code fixes after review are for a real defect on a realistic path, and these are records defects in
+    comments. They go to SJL-15.4 (window 2), whose first code commit to touch either file corrects them with dated
+    notes quoting what they replace. **Not taken:** correcting them now, with the generator run and the rehearsal's head
+    side taken again.
 
 ## What this record does not decide
 

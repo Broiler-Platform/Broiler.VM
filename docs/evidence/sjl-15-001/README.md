@@ -1388,3 +1388,7 @@ the notes above are left as written.)* **What the review of the whole branch fou
     bytecode form's split is named so by the rehearsal's list; its source is pin-13's README, paragraph "The exhausted
     variants".
   - *The date.* The note is dated 2026-12-01; the records commit that carries it is of 2026-12-02, 00:01:49 UTC.
+- **Stale comments, for window 2.** Summaries in `JsAdmissionWalk.cs` still describe the binder, the walk's
+  top-level-await answer and its function depth, which `53eaf9b1` deleted, and `BinderChecks.cs`'s dated remark says
+  "three Annex B rows are added" where the branch adds 32. Changing them is a code change after the rehearsal, which
+  would void its head side; they are recorded in JSD-0088's addition of 2026-12-02, with their lines, for SJL-15.4.
