@@ -1738,6 +1738,122 @@ left as written.)* **The CI source-fuzz finding on pull request #240, and its fi
     fix and its rows alone, so both go to SJL-15.4 with the others that addition lists. **Not taken:** correcting them
     in `a894fd54`.
 
+*(Added 2026-12-02, later, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`, by the records commit that carries
+this paragraph, after review of `a894fd54` and `c3f6a164`; written after the rehearsal's runs, the pull request's first
+CI run and the reviewers' probes were seen, and before any judged run of any part of bundle `sjl-15-001`'s rule for
+window 1. The addition above on the CI source-fuzz finding is left as written; each item below quotes the words it
+corrects. No source file is touched, and nothing is declared met or accepted.)* **The CI source-fuzz addition, corrected
+after review.**
+
+- **Modules that compiled before do move.** The addition above reads "A module that compiled before compiles to the same
+  bytes: the test differs from the old one only for an export statement with a `from ""` clause and specifiers, each of
+  which threw." That is wrong. At `0a8a23a3`, as at the base, a specifier of an export with a `from ""` clause did not
+  throw when its local name was imported or declared: `DeclareExports` tried the import path next ("if
+  (build.Imports.TryGetValue(specifier.Local, out var entry))", an indirect export on the IMPORT's request) and then the
+  local-export path, and the base's binder admitted both ("if (from.Length != 0 || imports.Contains(specifier.Local) ||
+  declared.Contains(specifier.Local))", `JsBinder.EarlyErrors.cs:571` at `61a9c37f`). At `a894fd54` each such specifier
+  is an indirect export with the request `""`, which is the edition's answer (ExportEntries of `export ExportFromClause
+  FromClause` take "the sole element of the ModuleRequests of ExportDeclaration", whatever the local name), so the
+  module's artifact differs and its load fails where it ran before. The shape is an `export {x} from ""` whose `x` is
+  declared or imported in the module. Read: every input of the parse corpus, the census, the vectors and test262
+  compiles to the same bytes at `a894fd54` as at `0a8a23a3` (none has the shape, and the addition's comparison found
+  each identical); a module outside them with that shape does not. The same words are in `a894fd54`'s message ("so every
+  input that compiled before compiles to the same bytes"), which stays as committed and is read so, and in the bundle
+  README's note of the same day ("a module that compiled before compiles to the same bytes"), which the README's note
+  after it corrects.
+- **The move is the owner's to accept, and it is not accepted here.** The stage's brief kept "every byte of every input
+  that compiles at `0a8a23a3` unchanged" and left a change that needs more to the owner, uncommitted. This move was
+  found after `a894fd54` was committed, by review. It is brought to the session for the owner before the push. **The two
+  answers open:** (keep) `a894fd54` as committed: the edition's answer, with the move above; (byte-keeping) a further
+  code commit in which a specifier of an export from `""` tries the import path and the local-export path before the
+  request path, as `0a8a23a3` did, so every module that compiled before keeps its bytes and only the modules that threw
+  take the request `""`; that keeps the base's answer, which is not the edition's, for the shape above (m11 and m12r
+  below go on running). Neither is drafted or run here.
+- **The probes of that shape, and of the shapes the addition above left unprobed** (scratch,
+  `SCRATCH/sjl-rest/w1/s08/fx/`, the CLI from a `git archive` of `61a9c37f`, `0a8a23a3` and `a894fd54`, through the
+  gate, one tree at a time; each probe a module in the bytecode form and the native form `--native x86-64-sysv`, which
+  answered alike, byte for byte, in every column; the expected answers written from the pinned edition before any run,
+  hashed and timed, `fx/EXPECTED-fx.txt`, 2026-12-02T08:43:35Z, sha256 `581cb4e5...`). The cells use the words of
+  the addition's table; "lib" is a module `export var a = "lib";` the CLI loads. The edition's answer for every row but m11c is a valid
+  module whose load fails, so nothing runs; m11c prints "ran local".
+
+  | Probe | Module | `61a9c37f` | `0a8a23a3` | `a894fd54` |
+  |---|---|---|---|---|
+  | m11 | `var a = "local"; export {a} from ""; print("ran " + a);` | prints "ran local", exit 0 | prints "ran local", exit 0 | verifier 1614, exit 4 |
+  | m11c | `var a = "local"; export {a}; print("ran " + a);` (control) | prints "ran local", exit 0 | prints "ran local", exit 0 | prints "ran local", exit 0 |
+  | m12 | `import {a} from "./absent.mjs"; export {a} from ""; print("ran");` | host: no file, exit 6 | host: no file, exit 6 | host: no file, exit 6 |
+  | m12r | `import {a} from "./lib.mjs"; export {a} from ""; print("ran " + a);` | prints "ran lib", exit 0 | prints "ran lib", exit 0 | verifier 1614, exit 4 |
+  | m13 | `import {a} from "./m11-....mjs"; print("got " + a);` | prints "ran local", "got local", exit 0 | prints "ran local", "got local", exit 0 | verifier 1614 at byte 1, exit 4 |
+  | m14 | `export {} from ""; print("ran");` | prints "ran", exit 0 | prints "ran", exit 0 | prints "ran", exit 0 |
+  | m14i | `import {} from ""; print("ran");` | verifier 1614, exit 4 | verifier 1614, exit 4 | verifier 1614, exit 4 |
+  | m15 | `export {a} from "" with {foo: "bar"}; print("ran");` | 2403:ExportNameNotDeclared at 1:9, exit 3 | threw InvalidOperationException (`BinderAdmitted`), exit 7 | verifier 1614, exit 4 |
+  | m15i | `import {a} from "" with {foo: "bar"}; print("ran");` | 2405:UnsupportedImportAttribute at 1:1, exit 3 | 2405:UnsupportedImportAttribute at 1:1, exit 3 | 2405:UnsupportedImportAttribute at 1:1, exit 3 |
+  | m16 | `export {a} from "" with {type: "json"}; print("ran");` | 2403:ExportNameNotDeclared at 1:9, exit 3 | threw InvalidOperationException (`BinderAdmitted`), exit 7 | verifier 1615, exit 4 |
+  | m16i | `import j from "" with {type: "json"}; print("ran");` | host: resolves only `./`, `../`, `/`, exit 6 | host: resolves only `./`, `../`, `/`, exit 6 | host: resolves only `./`, `../`, `/`, exit 6 |
+
+  By the code paths, m12's artifact moves as m12r's does (its re-export no longer goes through the import's request; not
+  measured byte for byte), but the host refuses `./absent.mjs` first at every commit. A reviewer's probes of the same
+  shapes, with their expected answers written and hashed first (`SCRATCH/sjl-rest/w1/s08/rv-c/`, 2026-12-02T08:36:05Z,
+  sha256 `7f4ff4f6...`), answered alike at the three commits.
+- **`export {} from ""` still runs.** The addition's list "Not fixed, recorded for SJL-15.4" reads "none moves away from
+  the edition's answer at `a894fd54`, and each was so at the base", and names no export with an empty clause. m14 runs
+  at all three commits, where the edition fails the load (the ModuleRequests of `export ExportFromClause FromClause` is
+  the clause's request, `{}` included), as `import {} from ""` (m14i) and `export {} from "./absent.mjs"` (the host's
+  refusal) do. Cause: `DeclareImports` records a re-export's request only "when ReExport(statement, out var from, out
+  var attributes)" (`JsCompiler.Modules.cs:161`), and `ReExport` answers "return from.Length != 0;" (:271), which is
+  false for `""`; `DeclareExports` has no specifier to take to its new test. The smallest change records that request in
+  `DeclareImports` by the syntax (an `ExportNamedDeclaration` with a source, or an `ExportAllDeclaration`), with the
+  refusing attribute check; it moves the bytes of `export {} from ""`, which compiled before, so it is the owner's with
+  the item above, and it is not made. It would also put a re-export's request from `""` in source order (the addition's
+  "Request order" item) and refuse m15's attribute as m15i's is.
+- **Attributes on a re-export from `""`, now probed.** The addition reads "An attribute clause on a re-export from `""`
+  is not refused as one on an import is ... unprobed", and its first "Not fixed" item reads "the verifier refuses the
+  artifact (1614) where the host refuses `"x"`". m15 and m16 above probe it: an unsupported attribute on a re-export
+  from `""` is not refused with 2405 (verifier 1614), where the import (m15i) and a re-export from `"./lib.mjs"` are;
+  and a json-typed re-export from `""` fails at the verifier with 1615, where the json-typed import (m16i) reaches the
+  host, since its typed specifier is not of length zero. So not every `""` shape fails with the verifier's 1614. Each
+  fails to load and none throws; at `0a8a23a3` m15 and m16 threw, and at the base the binder refused both with 2403,
+  which the edition does not ask for (it fails their load: a SyntaxError for the unsupported attribute, otherwise the
+  host's failure). Recorded for SJL-15.4, beside the item above, whose change would align m15 with m15i.
+- **The smallest change that hands `""` to the host.** The addition's first "Not fixed" item cites "if (specifier.Length
+  != 0 && !specifiers.Contains(specifier))" (`JsCompiler.cs:812`) as what leaves `""` out. Removing that test alone is
+  not that change: for a re-export from `""` the arm "when ReExport(statement, out _, out _) =>
+  compiler.TypedFrom(statement)" is never taken, since `ReExport` is false first, and the statement falls to "_ =>
+  string.Empty", as every statement that requests nothing does; without the length test that empty string would be added
+  for each of them. The smallest change makes `JsCompiler.Requests` tell a written `""` from no request in both arms
+  (the import's `Source.Value`, and a re-export judged by its syntax, not by `ReExport`), for example with a specifier
+  that is null for no request. It moves the module-requests answer's shape for `""` and each composition's resolution of
+  `""`, so it is outside this fix, as the item says. Whether the verifier's refusal (1614, exit 4) stands as window 1's
+  reading of "the load fails", or this change is made, is a question for the owner; until then it stays on the SJL-15.4
+  list.
+- **An output no caller reads, and two notions of a re-export.** Since `a894fd54` no caller reads the `out string from`
+  of `JsTreeFacts.Exports` (`JsTreeFacts.cs:918`): the binder's read went with it at `53eaf9b1`, and the read in
+  `DeclareExports` became "out _". Its summary ("and the module specifier it re-exports from, through SourceOrNone") and criterion ("or
+  its specifier, differ from the wide parser's") still describe that output. `ReExport`'s criterion (falsified if "an
+  export with a non-empty specifier is not a re-export, one written from the empty string or with no specifier is, ...")
+  still decides for `DeclareImports` and `JsCompiler.Requests`, while `DeclareExports` decides a re-export by its
+  syntax, so the two disagree on `from ""`. Read as no criterion change under J10: each unit still computes what its
+  criterion states, and only which callers read it changed; the addition's "no unit's falsification criterion changes"
+  stands so. Both are recorded for SJL-15.4, beside the item above, whose change would end the disagreement.
+- **The fuzz tally at `0a8a23a3`.** The addition reads "where `0a8a23a3` had 31 accepted, 167 refused and the two
+  findings". The tool printed "J000574 module: 200 mutants, 31 accepted, 169 refused", the refused counting the two
+  escapes ("2  escaped:InvalidOperationException" in its breakdown); `SCRATCH/sjl-rest/w1/s08/base/ci240-head-fuzz.out`.
+- **The not-run count.** The addition reads "(760 passed, 3 not run, as the job expects on `linux-x64`)". The job
+  compares only the count of rows not run (3 on `linux-x64`; 12 on `linux-arm64`, the runner whose job failed), and
+  checks no count of rows passed. Read: 3 not run, the count the job expects on `linux-x64`.
+- **The four rows and the library.** The addition reads "each a module compiled beside a library", and
+  `AcceptedModule`'s summary in `BinderChecks.cs` reads "One row as a script's Accepted is, for a module importing a
+  library". None of the four rows imports the library: each requests `""` alone, and the library unit and its resolved
+  request are unused. Read: a module compiled beside a library it does not import. The summary goes to SJL-15.4 with the
+  stale comments the addition lists, as does the changed out argument at `JsCompiler.Modules.cs:414` ("out _"), which
+  has no dated comment of its own: the comment at the test quotes it, its closing words being: the statement above read
+  "out var from" for that test.
+- **The addition's long lines and figures.** Some lines of the addition above run past the record's wrap, and it quotes
+  run figures as the earlier additions of window 1 do; both are left as written. This item adds no run figure but the
+  tool's line it quotes and the job's counts.
+- **What `a894fd54`'s message leaves out**, beyond the native test262 noise the addition names: the move of the shape in
+  the first item.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its

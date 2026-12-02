@@ -1414,3 +1414,17 @@ of a kind the rehearsal's list names (native test262 variants exhausting on the 
 addition of 2026-12-02 on the finding gives the cause, the decision with its alternatives, the probe table and the
 comparison, and records for SJL-15.4 what was not changed (the empty specifier is never handed to the host). Nothing
 here is met or accepted; the judged runs come after the merge, as before.
+
+*(Noted 2026-12-02, later still, on the branch `vm-w1-2026-11-29` with the records commit that carries this note, after
+review of `a894fd54` and `c3f6a164` and before any judged run of any part of this bundle's rule for window 1; the notes
+above are left as written.)* **State: the fuzz fix moves modules that compiled before; the move is the owner's.** The
+note above reads "a module that compiled before compiles to the same bytes". That holds for every input of the parse
+corpus, the census, the vectors and test262, none of which has the shape, but not for a module outside them with an
+`export {x} from ""` whose `x` is declared or imported: at the base and at `0a8a23a3` it compiled as a local export, or
+as a re-export through the import, and ran; at `a894fd54` it is an indirect export from `""`, the edition's answer, and
+its load fails. The stage's brief left such a move to the owner, so whether it is accepted, or a further code commit
+keeps those bytes and the base's answer, is brought to the owner before the push; nothing here accepts it. The note
+above's "the empty specifier is never handed to the host" also leaves out that a json-typed import from `""` is handed
+to it, and `export {} from ""` still runs where the edition fails its load. JSD-0088 gains a further dated addition,
+after the one on the finding, with the probes of these shapes at `61a9c37f`, `0a8a23a3` and `a894fd54`, the
+smallest changes and what each would move, and the corrections of its wording. Nothing here is met or accepted.
