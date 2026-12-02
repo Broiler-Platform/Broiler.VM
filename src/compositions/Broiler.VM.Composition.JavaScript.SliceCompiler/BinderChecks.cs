@@ -563,6 +563,24 @@ internal static class BinderChecks
             "var a; export { a }; export { a };",
             "2402@1:31");
         yield return RefusedModule("early error: an export of no declared binding", "export { b };", "2403@1:10");
+        // (added 2026-12-02, at SJL-15.3's window 1, after CI's source fuzz on PR #240: an export written with a `from`
+        // clause is an indirect export whatever its specifier, the empty one included, so its local name need not be
+        // declared (ExportedBindings of `export ExportFromClause FromClause` is empty) and the module is lowered with
+        // the request `""` left for the host to resolve. The first row's source is the fuzz finding's mutant of J000574;
+        // the base refused the first three with 2403 and the window's branch threw on them until this fix. The fourth,
+        // `export *` from `""`, was lowered so at both.)
+        yield return AcceptedModule(
+            "no early error: an indirect export from the empty specifier, under an export name `in`",
+            "export {a as in} from \"\";");
+        yield return AcceptedModule(
+            "no early error: an indirect export from the empty specifier",
+            "export {a} from \"\";");
+        yield return AcceptedModule(
+            "no early error: a namespace re-export from the empty specifier",
+            "export * as ns from \"\";");
+        yield return AcceptedModule(
+            "no early error: a star re-export from the empty specifier",
+            "export * from \"\";");
 
         // the list: source order where the lowering reported the hoisted function first, the cap, and
         // one report for a finally block the lowering compiled twice
@@ -669,6 +687,37 @@ internal static class BinderChecks
                     new JsModuleUnit("main", source, SliceParseOptions.Module, [new JsResolvedRequest("lib", "lib")]),
                 ]),
             expected);
+
+    /// <summary>
+    /// One row as a script's <see cref="Accepted"/> is, for a module importing a library: it compiles to bytes with
+    /// no diagnostic at all, and without throwing.
+    /// </summary>
+    private static (string, bool, string) AcceptedModule(string name, string source)
+    {
+        JsCompilation compiled;
+
+        try
+        {
+            compiled = JsCompiler.Compile(
+                [],
+                [
+                    new JsModuleUnit("lib", "export var a = 1;", SliceParseOptions.Module),
+                    new JsModuleUnit("main", source, SliceParseOptions.Module, [new JsResolvedRequest("lib", "lib")]),
+                ]);
+        }
+        catch (System.InvalidOperationException failure)
+        {
+            return (name, false, "expected the compilation to produce bytes with no diagnostic, and it threw: " + failure.Message);
+        }
+
+        var answer = string.Join(" ", compiled.Diagnostics.Select(d => (int)d.Code + "@" + d.Line + ":" + d.Column));
+
+        return (
+            name,
+            compiled.Succeeded && compiled.Artifact is not null && compiled.Diagnostics.Count == 0,
+            $"expected the compilation to produce bytes with no diagnostic, and it reported `{answer}`" +
+                (compiled.Artifact is null ? " with no bytes" : string.Empty));
+    }
 
     /// <summary>Compares a compilation's refusal with what the row expects.</summary>
     private static (string, bool, string) Refused(string name, JsCompilation compiled, string expected)

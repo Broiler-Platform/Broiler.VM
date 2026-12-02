@@ -404,14 +404,14 @@ public sealed partial class JsCompiler
     /// the binder refuses before any of the module is lowered (SJL-12.6 item 2); the lowering only
     /// asserts them (<see cref="BinderAdmitted"/>).
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=44CF0E
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=9E5CB7
     // Broiler-Human:        PENDING
     private void DeclareExports(
         System.Collections.Generic.IReadOnlyList<Statement> body, ModuleBuild build)
     {
         foreach (var exported in body)
         {
-            if (JsTreeFacts.Exports(exported, unitParse.Tokens, out var from) is not { } specifiers)
+            if (JsTreeFacts.Exports(exported, unitParse.Tokens, out _) is not { } specifiers)
             {
                 continue;
             }
@@ -430,7 +430,18 @@ public sealed partial class JsCompiler
                         specifier.Span, "the export name `" + specifier.Exported + "`, published twice");
                 }
 
-                if (from.Length != 0)
+                // (Revised 2026-12-02, at SJL-15.3's window 1, after CI's source fuzz on PR #240 found
+                // `export {a as in} from "";` thrown at: AN EXPORT WRITTEN WITH A `from` CLAUSE IS AN INDIRECT
+                // EXPORT BY ITS SYNTAX, whatever specifier the clause names. The pinned edition reads the entry's
+                // module request off the clause ("Let module be the sole element of the ModuleRequests of
+                // ExportDeclaration", ExportEntries of `export ExportFromClause FromClause`), and the SV of `""` is a
+                // specifier like any other, so the entry is an indirect one and its local name need not be
+                // declared. The test read "if (from.Length != 0)", on the specifier JsTreeFacts.SourceOrNone reads
+                // `from ""` and no `from` alike as, so a re-export from `""` was taken for a local export of a name
+                // nothing declares: the binder refused it so (ExportNameNotDeclared) until 53eaf9b1 deleted it, and
+                // after that this lowering threw. It now takes the request path `export * from ""` already took,
+                // through TypedFrom and RequestIndex; the statement above read "out var from" for that test.)
+                if (exported is ExportAllDeclaration or ExportNamedDeclaration { Source: not null })
                 {
                     var request = RequestIndex(build, TypedFrom(exported));
 
