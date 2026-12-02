@@ -1399,3 +1399,18 @@ the notes above are left as written.)* **What the review of the whole branch fou
   `9b0e61e5` restates, and `a3ad801d` commits the regenerated line. The session's reading (j), recorded with its
   alternative in JSD-0088's addition of 2026-12-02, keeps the history as committed, as reading (a) does for the
   warnings of `45631458` to `19896097`.
+
+*(Noted 2026-12-02, later, on the branch `vm-w1-2026-11-29` with the code commit `a894fd54` and the records commit that
+carries this note, after the pull request's first CI run was seen and before any judged run of any part of this
+bundle's rule for window 1; the notes above are left as written.)* **State: the CI source-fuzz finding is fixed.**
+Pull request #240's CI job `quick / slice checks and source fuzz` found that the wide source fuzz's mutant
+`export {a as in} from "";` of J000574 made the lowering throw: `DeclareExports` took an empty specifier for no `from`
+clause, and with the binder deleted nothing refused the module first (the base refused it with ExportNameNotDeclared,
+which the edition does not ask for). `a894fd54` decides an indirect export by the syntax tree, as `export * from ""`
+already went; a module that compiled before compiles to the same bytes, and `BinderChecks` gains four rows. Its exact
+content, run before the commit, passed the CI fuzz step with no finding on the JIT build and out of the Native AOT
+image, and W1-2's head side taken again is identical to W1-2's head but for the four added `--checks` rows and noise
+of a kind the rehearsal's list names (native test262 variants exhausting on the wall clock, not fuel). JSD-0088's
+addition of 2026-12-02 on the finding gives the cause, the decision with its alternatives, the probe table and the
+comparison, and records for SJL-15.4 what was not changed (the empty specifier is never handed to the host). Nothing
+here is met or accepted; the judged runs come after the merge, as before.

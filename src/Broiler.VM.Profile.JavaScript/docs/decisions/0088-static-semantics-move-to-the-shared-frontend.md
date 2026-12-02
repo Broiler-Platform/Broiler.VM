@@ -1617,6 +1617,127 @@ one it quotes it.)* **What the review of the whole branch found in the records.*
   the commit that ends it. **Not taken:** a rebuilt branch with `a3ad801d`'s one line folded into `9b0e61e5`, which
   rewrites committed history.
 
+*(Added 2026-12-02, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`, by the records commit that carries this
+paragraph, after the code commit `a894fd54` it describes; written after the rehearsal's runs and the pull request's first CI
+run were seen, and before any judged run of any part of bundle `sjl-15-001`'s rule for window 1. The additions above are
+left as written.)* **The CI source-fuzz finding on pull request #240, and its fix.**
+
+- **The finding.** The pull request's CI job `quick / slice checks and source fuzz (linux-arm64)` failed at its step
+  "Fuzz the JavaScript wide path from bundle sjl-13-001's seeds", which runs the Native AOT slice compiler as
+  `--fuzz-wide src/tests/corpus/parse-1 --seeds docs/evidence/sjl-13-001/inputs/fuzz-seeds.txt --findings
+  artifacts/wide-fuzz-findings` (mutator seed 1, so every runner decides alike). It found two mutants of J000574, numbers
+  98 and 196, both the module `export {a as in} from "";`: "the compiler threw instead of answering:
+  System.InvalidOperationException: the binder admitted the export of `a`, which nothing declares at 1:9, which its early
+  errors refuse, and the lowering cannot lower it". The session reproduced it at `0a8a23a3` with a Release (JIT) build
+  (scratch, `SCRATCH/sjl-rest/w1/ci240/`) and said so on the pull request. No corpus input, vector or test262 test has
+  the shape, so neither the W1-1 comparisons nor the rehearsal met it.
+- **The cause.** `JsCompiler.DeclareExports` (`JsCompiler.Modules.cs:409` at `0a8a23a3`) took "if (from.Length != 0)"
+  (:433) to mean "this export has a `from` clause". `JsTreeFacts.SourceOrNone` reads a missing source and the empty
+  specifier `""` alike, as the empty string (its criterion says so), so an indirect export from `""` fell through to
+  the local-export path, found no local `a`, and threw its assertion `BinderAdmitted`. At the base `61a9c37f` the
+  binder's export check made the same test ("if (from.Length != 0 || imports.Contains(specifier.Local) ||",
+  `JsBinder.EarlyErrors.cs:571`) and refused the module with ExportNameNotDeclared (2403) at 1:9. The pinned edition
+  does not ask for that refusal: the ExportedBindings of `export ExportFromClause FromClause` is empty, the early error
+  of 16.2.1.1 ("any element of the ExportedBindings of ModuleItemList does not also occur in ...") reads only those, and
+  ExportEntries takes the entry's module request off the clause ("Let module be the sole element of the ModuleRequests of
+  ExportDeclaration"), whose SV `""` is a specifier like any other. With the binder deleted (`53eaf9b1`), the library
+  accepts the module, as the edition does, and the lowering's assertion was reached. `export * as ns from ""` met the
+  same path (the base: 2403 at 1:10); `export * from ""` never did, since `DeclareExports` sends a star export with no
+  name to the request path before that test.
+- **The decision** (the session's, under the owner's direction of 2026-10-18, taken after the CI run was seen). Fix it
+  in the lowering, toward the edition: an export statement with a `from` clause is an indirect export by the syntax tree
+  (an `ExportAllDeclaration`, or an `ExportNamedDeclaration` with a source), not by the specifier's length, and it takes
+  the request path `export * from ""` already took (`TypedFrom`, `RequestIndex`). **Not taken:** (B) refusing `from ""`
+  in the lowering as the base's binder did, which is a second producer of early errors beside the library's, for one the edition does not
+  have (this record's row X1 leaves the library the only one); (C) leaving it and recording it for SJL-15.4, which leaves CI red
+  and the pull request unmergeable.
+- **What `a894fd54` changes.** In `DeclareExports`, the test "if (from.Length != 0)" becomes "if (exported is
+  ExportAllDeclaration or ExportNamedDeclaration { Source: not null })", and the out argument it read, "out var from",
+  becomes "out _"; a dated comment at the test quotes both. `ReExport`, `SourceOrNone`, `TypedFrom`, `DeclareImports`
+  and the module-requests answer are unchanged, and no unit's falsification criterion changes. A module that compiled
+  before compiles to the same bytes: the test differs from the old one only for an export statement with a `from ""`
+  clause and specifiers, each of which threw. The generator's output (the member and file fingerprints in
+  `JsCompiler.Modules.cs` and `assurance.manifest.json`) is committed with it. `BinderChecks` gains four `--checks` rows,
+  each a module compiled beside a library and lowered to bytes with no diagnostic (a new `AcceptedModule`, beside
+  `RefusedModule`): `export {a as in} from "";` (the fuzz finding's mutant), `export {a} from "";`, `export * as ns from
+  "";`, and the control `export * from "";`, lowered so at the base and at `0a8a23a3` too. The branch keeps no folder of
+  source-fuzz regression inputs that this stage may write to (`src/tests/corpus/parse-1` and
+  `docs/evidence/sjl-13-001/inputs` are the CI step's own inputs and frozen), so the first row carries the mutant's text,
+  and the CI job runs it out of the Native AOT image with every row by name.
+- **The probes** (scratch, `SCRATCH/sjl-rest/w1/s08/`, the CLI from a `git archive` of each tree, through the gate, one
+  tree at a time; each probe a module, `.mjs`, in the bytecode form and the native form `--native x86-64-sysv`, which
+  answered alike in every column; the expected answers written from the pinned edition before any run, hashed and timed,
+  `mprobes/EXPECTED-m.txt`, 2026-12-02T07:00:28Z, sha256 `062b432f...`). The CLI resolves only a specifier that
+  begins with `./`, `../` or `/`, so every specifier here names no module it can load; "verifier 1614" is "the verifier
+  refused an artifact this host produced: 1614 (InvalidArtifact/InconsistentStructure) at byte 0", exit 4, and "host" is
+  the host's refusal of the request, exit 6.
+
+  | Probe | Module | The edition | `61a9c37f` | `0a8a23a3` | `a894fd54` |
+  |---|---|---|---|---|---|
+  | m01 | `export {a as in} from "";` | valid; the load fails (`""` names no module) | 2403:ExportNameNotDeclared at 1:9, exit 3 | threw InvalidOperationException (`BinderAdmitted`), exit 7 | verifier 1614, exit 4 |
+  | m02 | `export {a} from "";` | valid; the load fails (`""` names no module) | 2403:ExportNameNotDeclared at 1:9, exit 3 | threw InvalidOperationException (`BinderAdmitted`), exit 7 | verifier 1614, exit 4 |
+  | m02x | `export {a} from "x";` | valid; the load fails (`"x"` names no module) | host: resolves only `./`, `../`, `/`, exit 6 | host: resolves only `./`, `../`, `/`, exit 6 | host: resolves only `./`, `../`, `/`, exit 6 |
+  | m03 | `export * as ns from "";` | valid; the load fails (`""` names no module) | 2403:ExportNameNotDeclared at 1:10, exit 3 | threw InvalidOperationException (`BinderAdmitted`), exit 7 | verifier 1614, exit 4 |
+  | m03x | `export * as ns from "x";` | valid; the load fails (`"x"` names no module) | host: resolves only `./`, `../`, `/`, exit 6 | host: resolves only `./`, `../`, `/`, exit 6 | host: resolves only `./`, `../`, `/`, exit 6 |
+  | m04 | `export * from "";` | valid; the load fails (`""` names no module) | verifier 1614, exit 4 | verifier 1614, exit 4 | verifier 1614, exit 4 |
+  | m04x | `export * from "x";` | valid; the load fails (`"x"` names no module) | host: resolves only `./`, `../`, `/`, exit 6 | host: resolves only `./`, `../`, `/`, exit 6 | host: resolves only `./`, `../`, `/`, exit 6 |
+  | m05 | `import {a} from "";` | valid; the load fails (`""` names no module) | verifier 1614, exit 4 | verifier 1614, exit 4 | verifier 1614, exit 4 |
+  | m05x | `import {a} from "x";` | valid; the load fails (`"x"` names no module) | host: resolves only `./`, `../`, `/`, exit 6 | host: resolves only `./`, `../`, `/`, exit 6 | host: resolves only `./`, `../`, `/`, exit 6 |
+  | m06 | `import "";` | valid; the load fails (`""` names no module) | verifier 1614, exit 4 | verifier 1614, exit 4 | verifier 1614, exit 4 |
+  | m06x | `import "x";` | valid; the load fails (`"x"` names no module) | host: resolves only `./`, `../`, `/`, exit 6 | host: resolves only `./`, `../`, `/`, exit 6 | host: resolves only `./`, `../`, `/`, exit 6 |
+  | m07 | `export {a};` | SyntaxError: ExportNameNotDeclared at 1:9 | 2403:ExportNameNotDeclared at 1:9, exit 3 | 2403:ExportNameNotDeclared at 1:9, exit 3 | 2403:ExportNameNotDeclared at 1:9, exit 3 |
+  | m08 | `export {a as in} from "x";` | valid; the load fails (`"x"` names no module) | host: resolves only `./`, `../`, `/`, exit 6 | host: resolves only `./`, `../`, `/`, exit 6 | host: resolves only `./`, `../`, `/`, exit 6 |
+  | m09 | `export {a as in} from "./absent.mjs";` | valid; the load fails (no file) | host: no file, exit 6 | host: no file, exit 6 | host: no file, exit 6 |
+  | m10 | `export {a} from ""; export {a} from "";` | SyntaxError: DuplicateExportName at 1:29 | 2403:ExportNameNotDeclared at 1:9, exit 3 | 2402:DuplicateExportName at 1:29, exit 3 | 2402:DuplicateExportName at 1:29, exit 3 |
+
+  The three shapes that threw at `0a8a23a3` now answer as `export * from ""`, `import {a} from ""` and `import ""` answer
+  at all three commits: compiled, with the request `""` left unresolved, and refused when loaded. `export {a};` stays
+  refused by the library (ExportNameNotDeclared at 1:9), and two re-exports of one name from `""` stay refused as the
+  library refuses them (DuplicateExportName at the second, 1:29); the base's first refusal there was the binder's 2403.
+  The 150 probes of the W1-1 stages and the rehearsal answer at `a894fd54` as at `0a8a23a3`, which answers them as `e995ee00`
+  did, in both forms.
+- **The CI fuzz step and the checks, on the commit's exact content** (a `git archive` of its tree, run through the gate
+  before the commit): the first build of the fresh tree with no warning; the architecture tests failing on the base's 19
+  names alone; the generator changing no file; the fuzz step as CI runs it, on the JIT build, no finding (25,950 compilations of the 16,950 mutants of 102 seeds; J000574's module mutants 33 accepted and 167 refused, where `0a8a23a3` had 31 accepted, 167 refused and the two findings); the Native AOT
+  publish the CI job uses (`-r linux-x64 -p:PublishAot=true -p:TreatWarningsAsErrors=true`) built with no warning, and out of it `--closure`, `--checks --verbose` (760 passed, 3 not run, as the job expects on `linux-x64`), the slice source fuzz at seeds 1 to 4 (2,000 iterations each, as the pull request's workflow sets) with no finding, and the wide fuzz with no finding and the JIT build's tallies; `src/tests/corpus/parse-1`
+  and `docs/evidence/sjl-13-001/inputs` byte-identical after each session (their digests before and after; the step's
+  `git diff --exit-code`, read on an archive).
+- **W1-2's head side, taken again at `a894fd54`** (the exact content, the same run; the rehearsal's commands, as its verifier
+  took them) and compared with W1-2's head (`rehearsal/head`, `rehearsal/verify/head`; the parse corpus copy that both
+  match, byte for byte):
+  - *The parse corpus* B1 to B5 (562,100 compilations): identical, byte for byte, to W1-2's head, so B4 and every
+    difference against the base are as W1-2 read them; the bundle's `compare-parse-corpus.py identity` finds no
+    difference. *The census*, over the corpus's inputs and the pinned suite's `test/`: identical, byte for byte.
+  - *`--checks --verbose`*: 760 rows passed, 3 not run on this machine and claimed by nothing; normalised as W1-2 read
+    them, the four rows `a894fd54` adds and the summary line alone differ, and every printed figure is as at W1-2's head.
+  - *The vectors* at revision 44: identical, line for line (111,316 match, 61 classified, 0 unclassified).
+  - *test262* on the wide manifest in both forms: the bytecode form identical in every verdict to W1-2's head (`--same-form`,
+    no difference); the native form differing in 11 variants, each a wall-clock exhaustion on one side against a fuel
+    exhaustion on the other (class (c'), a noise kind the rehearsal's list names: the native form's exhausted variants
+    whose allowance moves between the wall clock and fuel), with the same totals line; bytecode against native at
+    `a894fd54`, the same 34 unclassified differences as at W1-2's head and 12 wall-clock exhaustions (class (c)) where W1-2
+    had 1. No failure appeared that W1-2 did not have, so answer 35c's rerun had nothing to take.
+  - *Part G's twins* (fuel parity at the base's figures) and their artifacts, and *part J's workloads*: identical.
+  - *The probes*: the 150 of the W1-1 stages and the rehearsal identical in both forms; the module probes as above.
+  - *The code commit's message* says the head side is "identical to W1-2's head but for the four added --checks rows";
+    it leaves out the native test262 noise above, which this item names.
+- **Not fixed, recorded for SJL-15.4** (none moves away from the edition's answer at `a894fd54`, and each was so at the base):
+  - *The empty specifier never reaches the host.* `JsCompiler.Requests`, the module-requests answer a composition walks
+    a graph through, leaves out a specifier of length zero ("if (specifier.Length != 0 && !specifiers.Contains(specifier))",
+    `JsCompiler.cs:812`), so the CLI host never resolves `""`; the compilation records the request verbatim and the
+    verifier refuses the artifact (1614) where the host refuses `"x"`. The edition leaves loading to the host, so both
+    are a load that fails; but the failure for `""` is the verifier's, not the host's. Answering `""` as a request is a
+    change of that answer's shape, outside this fix; it is not made.
+  - *Request order and attributes.* A re-export's request from `""` is added when the exports are declared, after the
+    imports' requests, as `export * from ""`'s always was, where the edition's ModuleRequests keep source order; no host
+    can resolve `""` today, so the order is not observable. An attribute clause on a re-export from `""` is not refused
+    as one on an import is (`DeclareImports` sees no re-export there), as for `export * from ""` before; unprobed.
+  - *Stale comments.* `DeclareExports`' remarks still say the binder refuses a doubly published name and an undeclared
+    local export before any of the module is lowered; the library does since `53eaf9b1`. `BinderChecks.cs`, which
+    `a894fd54` touches, keeps the remark the addition above records ("three Annex B rows are added"). The code commit is the
+    fix and its rows alone, so both go to SJL-15.4 with the others that addition lists. **Not taken:** correcting them
+    in `a894fd54`.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its
