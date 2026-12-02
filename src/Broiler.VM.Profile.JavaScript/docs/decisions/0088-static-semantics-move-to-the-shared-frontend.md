@@ -1855,11 +1855,12 @@ after review.**
   the first item.
 
 *(Added 2026-12-02, after the owner's answers 36a and 36b, at SJL-15.3's window 1, on the branch `vm-w1-2026-11-29`,
-by the records commit that carries this paragraph; written after the rehearsal's runs, the pull request's first CI run
-and the fix stage's probes were seen, and before any judged run of any part of bundle `sjl-15-001`'s rule for window 1.
-The additions above, those of `c3f6a164` and `89e209c3` among them, are left as written; where this one closes or
-qualifies an item it quotes it. No source file is touched, and nothing is declared met.)* **The owner's answers 36a and
-36b.**
+by the records commit `d3e4600c` and, after a review the same day and before the push, the records commit that follows
+it, which narrows the second item of answer 36b to the shapes the probes show and makes two pointers and a quote exact;
+written after the rehearsal's runs, the pull request's first CI run and the fix stage's probes were seen, and before
+any judged run of any part of bundle `sjl-15-001`'s rule for window 1. The additions above, those of `c3f6a164` and
+`89e209c3` among them, are left as written; where this one closes or qualifies an item it quotes it. No source file is
+touched, and nothing is declared met.)* **The owner's answers 36a and 36b.**
 
 - **The owner's answers 36a and 36b**, quoted as the session's notes record them, each the owner's own, asked after the
   CI source-fuzz fix stage (`a894fd54`, `c3f6a164`, `89e209c3`; the pull request's head still `0a8a23a3`; base
@@ -1873,7 +1874,7 @@ qualifies an item it quotes it. No source file is touched, and nothing is declar
   > Asked (2026-12-02, in chat; header "Leftovers"): "Two related cases the review found are not fixed. First, `export {} from "";` (an empty list) still runs at every commit, but under the edition its load should fail. Fixing it changes a module that compiles today. Second, every import or re-export from "" fails with a verifier refusal (1614/1615) rather than at the host when the request "" can't be resolved. Moving that failure to the host would change the module-requests answer's shape. What should happen to these two?" Chosen: "Record for SJL-15.4 (Recommended)", whose text was: "Window 1 keeps its current behaviour for both (recorded as known, not a regression from the base). Both go on the SJL-15.4 list. No more code in this PR." Not taken: "Fix export {} now, defer host" ("Another code stage in this PR makes `export {} from ""` record its request (its load then fails like the rest), then a full rerun. The verifier-vs-host point goes to SJL-15.4."); "Fix both now" ("Two code changes in this PR, including the module-requests answer's shape for "", then a full rerun.").
 
   No rule file carries answers 36a and 36b: neither adds or changes a class or a row. No rule file is touched or added
-  by this commit; R0 and the rule commit R5 `8b4e7d62` are unchanged.
+  by the commits of this addition; R0 and the rule commit R5 `8b4e7d62` are unchanged.
 - **Answer 36a: the move is admitted by the owner's answer.** `a894fd54` stays as committed. The move the addition of
   `89e209c3` left open, of a module that compiled at `0a8a23a3` and has an `export {x} from ""` whose `x` is declared or
   imported, from running to a load that fails (verifier 1614; the edition's answer, the export being indirect with the
@@ -1881,12 +1882,13 @@ qualifies an item it quotes it. No source file is touched, and nothing is declar
   of the rule. The probes that show it are m11, m12r and m13 (the probe table in the addition of `89e209c3`) and a
   reviewer's v01, v02 and v08 (scratch, `SCRATCH/sjl-rest/w1/s08/rv-c/`; v01 and v02 are m11's and m12r's text, and v08
   imports v01 as m13 imports m11): each ran at `61a9c37f` and at `0a8a23a3` and fails its load at `a894fd54`, in both
-  forms (the reviewer's last column is `c3f6a164`, which touches no source file after `a894fd54`; the fix stage's
-  verifier took all six again at `89e209c3`, with the same answers). Their answers are in that table and are not
-  repeated here. No corpus input, census entry, vector or
-  test262 test has the shape, so the judged runs of W1-6 and W1-7 do not see the move; it is recorded here, as the
-  owner's, for W1-9's judgement. The `--checks` row a reviewer suggested for the shape is not added: this commit is
-  records only.
+  forms. The addition of `89e209c3` reads that the reviewer's probes "answered alike at the three commits"; the
+  reviewer's last column is `c3f6a164`, not `a894fd54`, and `c3f6a164` touches no source file after `a894fd54`; the
+  fix stage's verifier took all six again at `89e209c3`, with the same answers. m11's, m12r's and m13's answers are in
+  that table and are not repeated here; v01, v02 and v08 are not rows of it, and answer as m11, m12r and m13 do. No
+  corpus input, census entry, vector or test262 test has the shape, so the judged runs of W1-6 and W1-7 do not see the
+  move; it is recorded here, as the owner's, for W1-9's judgement. The `--checks` row a reviewer suggested for the shape
+  is not added: the commits of this addition are records only.
   - *The item it closes.* The addition of `89e209c3` reads "The move is the owner's to accept, and it is not accepted
     here." and "It is brought to the session for the owner before the push." It was brought to the owner before the
     push, and answer 36a settles it: of "**The two answers open:**" there, (keep) is taken and (byte-keeping), "a
@@ -1898,23 +1900,32 @@ qualifies an item it quotes it. No source file is touched, and nothing is declar
     `0a8a23a3` and `a894fd54`), where the edition fails its load. It ran so at the base. The addition of `89e209c3`
     records its cause and the smallest change, which "moves the bytes of `export {} from ""`, which compiled before, so
     it is the owner's with the item above, and it is not made"; by answer 36b it is not made in window 1.
-  - *A load from `""` fails at the verifier, not at the host* (1614, or 1615 for the json-typed re-export m16; m15 and
-    m16 in that table, and m01 to m06 in the table of `c3f6a164`'s addition). At the base an import or a star export
-    from `""` failed at the verifier alike (m04 to m06); the re-exports from `""` whose local name is neither declared
-    nor imported, which now reach the verifier, were refused at the base by the binder's ExportNameNotDeclared (m01 to
-    m03, m15, m16), which the edition does not ask for; and those whose local name is declared or imported are answer
-    36a's move, above. The addition of `89e209c3` records the smallest change ("The smallest change makes
-    `JsCompiler.Requests` tell a written `""` from no request in both arms") and leaves "Whether the verifier's refusal
-    (1614, exit 4) stands as window 1's reading of "the load fails", or this change is made" to the owner. By answer 36b
-    the verifier's refusal stands for window 1, and the change is not made.
+  - *A load from `""` fails at the verifier, not at the host, for a re-export from `""` and for an import from `""`
+    with no attribute clause* (1614, or 1615 for the json-typed re-export m16; m01 to m06 in the table of `c3f6a164`'s
+    addition, and m14i, m15 and m16 in the table of `89e209c3`'s). Two imports from `""` are not so, at `61a9c37f`,
+    `0a8a23a3` and `a894fd54` alike, as that table records: the json-typed import m16i reaches the host, which refuses
+    `""` (exit 6), and the import with an unsupported attribute m15i is refused when it compiles, with
+    2405:UnsupportedImportAttribute (exit 3); the addition of `89e209c3` reads "So not every `""` shape fails with the
+    verifier's 1614". The owner's question 36b, quoted above, reads "every import or re-export from "" fails with a
+    verifier refusal (1614/1615) rather than at the host"; the item it puts on the SJL-15.4 list is read with those two
+    exceptions, and without `export {} from ""` (m14, the item above), whose load does not fail. At the base an import
+    with no attribute clause or a star export from `""` failed at the verifier alike (m04 to m06, m14i); the re-exports
+    from `""` whose local name is neither declared nor imported, which now reach the verifier, were refused at the base
+    by the binder's ExportNameNotDeclared (m01 to m03, m15, m16), which the edition does not ask for; and those whose
+    local name is declared or imported are answer 36a's move, above. The addition of `89e209c3` records the smallest
+    change ("The smallest change makes `JsCompiler.Requests` tell a written `""` from no request in both arms") and
+    leaves "Whether the verifier's refusal (1614, exit 4) stands as window 1's reading of "the load fails", or this
+    change is made" to the owner. By answer 36b the verifier's refusal stands for window 1 for these shapes, and the
+    change is not made.
 
-  Both go on the SJL-15.4 list (window 2), alongside its earlier items: p9 (reading (d)); v05 to v07 (the `with` code
-  the addition of 2026-12-01 on `5979c08f` names); the stale comments the additions of 2026-12-02 list; and what the
-  additions of `c3f6a164` and `89e209c3` record for SJL-15.4 (the request order, attributes on a re-export from `""`,
-  the unread `from` output of `JsTreeFacts.Exports` and the two notions of a re-export). No more code is made in this
-  pull request for either.
-- **What this commit does not change.** No source file, `--checks` row, retained output or frozen path is touched, and
-  no rule file is touched or added. Nothing here is declared met; the judged runs come after the merge, as before.
+  Both go on the SJL-15.4 list (window 2), alongside its earlier items: p9 (reading (d)); the 2026-12-01 probes v05 to
+  v07 (the `with` code the addition of 2026-12-01 on `5979c08f` names, not the reviewer's probes of the same names in
+  `rv-c/`); the stale comments the additions of 2026-12-02 list; and what the additions of `c3f6a164` and `89e209c3`
+  record for SJL-15.4 (the request order, attributes on a re-export from `""`, the unread `from` output of
+  `JsTreeFacts.Exports` and the two notions of a re-export). No more code is made in this pull request for either.
+- **What the commits of this addition do not change.** No source file, `--checks` row, retained output or frozen path
+  is touched, and no rule file is touched or added. Nothing here is declared met; the judged runs come after the merge,
+  as before.
 
 ## What this record does not decide
 

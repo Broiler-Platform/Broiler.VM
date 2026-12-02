@@ -1429,9 +1429,11 @@ to it, and `export {} from ""` still runs where the edition fails its load. JSD-
 after the one on the finding, with the probes of these shapes at `61a9c37f`, `0a8a23a3` and `a894fd54`, the
 smallest changes and what each would move, and the corrections of its wording. Nothing here is met or accepted.
 
-*(Noted 2026-12-02, after the owner's answers 36a and 36b, on the branch `vm-w1-2026-11-29` with the records commit that
-carries this note, written after the rehearsal's runs, the pull request's first CI run and the fix stage's probes were
-seen and before any judged run of any part of this bundle's rule for window 1; the notes above are left as written.)*
+*(Noted 2026-12-02, after the owner's answers 36a and 36b, on the branch `vm-w1-2026-11-29` with the records commit
+`d3e4600c` and, after a review the same day and before the push, the records commit that follows it, which narrows the
+second item of answer 36b to the shapes the probes show; written after the rehearsal's runs, the pull request's first
+CI run and the fix stage's probes were seen and before any judged run of any part of this bundle's rule for window 1;
+the notes above are left as written.)*
 **State: the owner's answers 36a and 36b are recorded; the branch is ready for the push.** The note above reads
 "whether it is accepted, or a further code commit keeps those bytes and the base's answer, is brought to the owner
 before the push; nothing here accepts it". The owner answered on 2026-12-02. Answer 36a, "Keep a894fd54": `a894fd54`
@@ -1439,7 +1441,9 @@ stays as committed, and the move of a module with an `export {x} from ""` whose 
 running to a load that fails, the edition's answer, is admitted by the owner's answer, not by a class or row of the
 rule; no corpus input, census entry, vector or test262 test has the shape, so it is recorded for W1-9's judgement.
 Answer 36b, "Record for SJL-15.4": `export {} from ""` still running, and a load from `""` failing at the verifier
-rather than at the host, stay as they are in window 1, neither a regression from the base, and go on the SJL-15.4 list.
+rather than at the host for a re-export from `""` and for an import from `""` with no attribute clause (a json-typed
+import from `""` reaches the host, and one with an unsupported attribute is refused with 2405 when it compiles, at the
+base as now), stay as they are in window 1, neither a regression from the base, and go on the SJL-15.4 list.
 JSD-0088's addition on the two answers quotes both, with the options not taken. No rule file is touched or added, and
 no source file changes. What follows: the session pushes the branch to the pull request and watches CI on #240, and
 W1-4, the merge after CI, comes next; the hold stays on. Nothing here is declared met.
