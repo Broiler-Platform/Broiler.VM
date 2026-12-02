@@ -1370,3 +1370,21 @@ the notes above are left as written.)* **What the review of the whole branch fou
   answers 30 and 31: `a6b8ba06` stays, since its moves are MR2's byte-only move alone. Not taken: setting it aside until
   the owner's answer 30 was given. JSD-0088's cut-over record quotes the reading with its alternative in its addition of
   2026-12-02; the note of 2026-11-30 is left as written.
+- **The note of 2026-12-01 on the rehearsal and answers 35a to 35d, corrected**; it is left as written, and JSD-0088's
+  addition of 2026-12-02 gives each correction whole.
+  - *"Before any run".* Row PR-26 above says which of V029 and V030 window 1 corrects "is recorded in SJL-15.3's
+    cut-over record before any run", and the note of 2026-11-30 on the development comparisons says those cases "are
+    owed to the rehearsal, before any run". Under the owner's answer 35d the note on them is filed at W1-9, after the
+    judged runs. The rehearsal found no move for either case, and its list of expected differences, hashed before any
+    run, already read that as window 1 not correcting it; so no row AB1 input is listed for them, and PR-26's "a case it
+    cannot correct moves no byte" is what the judged runs check. Answer 35d's second half, "Broiler.JS's correspondence
+    row is corrected at its next records change", is Broiler.JS's.
+  - *Which list.* The note's words on answer 35b, "the predeclared list kept as hashed", mean the rehearsal's list of
+    expected differences (`rehearsal/predeclared.md`, hashed before any run); PR-20 is this README's, and is not edited.
+  - *What the judged runs admit.* "Beside it and the rule's three revisions of 2026-11-30, the judged runs admit the
+    entries JSD-0088's addition of the same day names with their sources" is read: beside PR-20, the rule as R0 and its
+    revisions give it, and the plan's noise kinds (part A's C4 kinds (a), (b), (c') and (e), from the rule; the native
+    form's exhausted variants, from the ledger), the judged runs admit the four entries that addition names. The
+    bytecode form's split is named so by the rehearsal's list; its source is pin-13's README, paragraph "The exhausted
+    variants".
+  - *The date.* The note is dated 2026-12-01; the records commit that carries it is of 2026-12-02, 00:01:49 UTC.

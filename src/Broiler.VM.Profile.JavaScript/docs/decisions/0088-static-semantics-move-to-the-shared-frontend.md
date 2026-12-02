@@ -1528,6 +1528,57 @@ one it quotes it.)* **What the review of the whole branch found in the records.*
   So `a6b8ba06` stays on the branch, since its moves are MR2's byte-only move alone. **Not taken:** setting it aside
   until the owner's answer 30 was given. The README's note is left as written; this item settles its "it stays until
   then".
+- **The addition of 2026-12-01 on answers 35a to 35d, corrected.** It is left as written; each item below quotes the
+  words it corrects.
+  - *Answer 35d and "before any run".* Its pointer quotes the addition of 2026-11-30, after review, "owed to the
+    rehearsal, before any run, and filed then as a dated addition here", and qualifies no other record that says the
+    same. Three more do: this record's paragraph on reading PR-26, "it is owed to the rehearsal, before any run, and
+    recorded then"; the bundle README's row PR-26, "is recorded in SJL-15.3's cut-over record before any run"; and the
+    README's note of 2026-11-30 on the development comparisons, whose entries the parse corpus does not reach "are owed
+    to the rehearsal, before any run". Under the owner's answer 35d ("Dated note in sjl-15-001's records at W1-9"), the
+    note on V029 and V030 is filed at W1-9, after the judged runs, and each of the four is read so for those two cases.
+    What the judged runs read meanwhile: the rehearsal found no move for either case (run alone, each answers `undefined` at both archives,
+    the edition's answer, as answer 35d says, by Broiler.JS's `run_probes.sh` runs that the session's reading (i)
+    names), and the rehearsal's list of expected differences, hashed before any run, already read that outcome: "no move
+    means window 1 does not correct it with caller scopes unset". So no row AB1 input is listed for V029 or V030, and
+    reading PR-26's "a case it cannot correct moves no byte" is what the judged runs check. The pointer also names only
+    the first half of answer 35d; its second, "Broiler.JS's correspondence row is corrected at its next records change",
+    is Broiler.JS's `correspondence.md:92`, at Broiler.JS's next records change, outside this repository.
+  - *Answer 35b's note, its sources.* It reads "Its entries that come from neither the rule, as its revisions give it,
+    nor reading PR-20 with its noise kinds". The noise kinds are not reading PR-20's: the owner's question names them
+    apart ("come from neither the three dated rule files, PR-20 nor the plan's noise kinds"), and they come from two
+    sources of their own: part A's C4 kinds (a), (b), (c') and (e), from the rule ("C4 harness and environment - bundle
+    sjl-13-001's part A's classes (a), (b), (c') and (e)"), and the native form's exhausted variants, from the ledger
+    (`docs/javascript-shared-libraries/status.md`, its entry of 2026-11-13 on the move to `0.1.0-preview.11`, item "What
+    did not move": "the allowance some exhausted variants spend moves between the wall clock and fuel or nested
+    loads"). Read: its entries that come from neither the rule as R0 and its revisions give it, nor reading PR-20, nor
+    the plan's noise kinds (part A's C4 kinds, from the rule; the native form's exhausted variants, from the ledger).
+    The four entries it names, with their sources, are unchanged.
+  - *"the same split in the bytecode form".* The addition sets these words in quotation marks beside pin-13's README.
+    They are not in pin-13's README or anywhere in this repository: they are the name the rehearsal's list of expected
+    differences (`SCRATCH/sjl-rest/w1/rehearsal/predeclared.md`, its section 3, "Noise, listed apart, not a stop")
+    gives the entry, as the owner's question quotes it. Pin-13's paragraph "The exhausted variants" is the source of the
+    reading, by the sentence the addition quotes from it.
+  - *Two lists called "the predeclared list".* The addition's "The predeclared list stays as hashed" and the README's
+    "the predeclared list kept as hashed", in its note of the same day, are the rehearsal's list of expected differences
+    (`rehearsal/predeclared.md`, hashed 2026-12-01T16:48:34Z before any run), which answer 35b keeps; the README's "The
+    predeclared list (PR-20)" is the README's own entry, which is not edited.
+  - *Reading PR-35a: the session's two sentences.* The owner's chosen text is the reading's first sentence and the
+    record of both decodes. The addition goes on: "it is listed with its row, its program, the function and its place,
+    and the decoded difference, and the row stays `ok`. A count that moves otherwise, or a row whose verdict moves, is
+    not class P's by this reading." These are the session's reading of how PR-35a is applied, taken under the owner's
+    direction of 2026-10-18 when the addition was written, not the owner's words: the first follows class P's own
+    listing under answer 23 ("Each is listed as now"); the second says what "a passing --checks row" and "moves only
+    with" already leave out. **Not taken:** PR-35a in the owner's words alone, with no listing asked of a moved count.
+  - *PR-35a's decodes, cited whole.* The addition names `susp-generators-units.txt` and
+    `books-destructuring-units.txt` as the decodes. Those hold the moved units' decode before and after (the slots, the
+    code's length, the added `PushScope`, the fact, the shifted jump targets). The table's per-commit figures (resident
+    words; the heads, layout entries and answers; the unchanged slots) are the reading aid's outputs,
+    `rehearsal/fix1/{base,a6b8,f52f,head}/susp.txt` and `books.txt`, and the instrumented build's facts are
+    `rehearsal/fix1/f52f/susp.facts.txt` and `books.facts.txt`. The figures are as the table gives them.
+  - *Its date.* The addition and the README's note of the same day are dated 2026-12-01, as the stage that wrote them
+    set; the records commit that carries them, `1e7d3e2b`, is of 2026-12-02, 00:01:49 UTC, just after midnight. They
+    are left as written; this addition and the records commits after review are of 2026-12-02.
 
 ## What this record does not decide
 
