@@ -1392,3 +1392,10 @@ the notes above are left as written.)* **What the review of the whole branch fou
   top-level-await answer and its function depth, which `53eaf9b1` deleted, and `BinderChecks.cs`'s dated remark says
   "three Annex B rows are added" where the branch adds 32. Changing them is a code change after the rehearsal, which
   would void its head side; they are recorded in JSD-0088's addition of 2026-12-02, with their lines, for SJL-15.4.
+- **Two commits whose own trees fail two assurance tests.** The pre-merge check built every commit from `61a9c37f` from
+  its own archive. `9b0e61e5` and `04458cc5` each fail, beyond the base's names, two architecture tests that compare
+  the generated files with the generator's output (`J5_Every_Generated_Artefact_Is_What_The_Generator_Would_Write` and
+  `The_Generated_Artefacts_Are_Written_In_Write_Mode_And_Asserted_Otherwise`): `HUMAN_REVIEW.md` quotes the criterion
+  `9b0e61e5` restates, and `a3ad801d` commits the regenerated line. The session's reading (j), recorded with its
+  alternative in JSD-0088's addition of 2026-12-02, keeps the history as committed, as reading (a) does for the
+  warnings of `45631458` to `19896097`.

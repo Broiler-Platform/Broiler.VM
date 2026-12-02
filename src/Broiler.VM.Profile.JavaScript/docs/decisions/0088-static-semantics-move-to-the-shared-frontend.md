@@ -1599,6 +1599,23 @@ one it quotes it.)* **What the review of the whole branch found in the records.*
     comments. They go to SJL-15.4 (window 2), whose first code commit to touch either file corrects them with dated
     notes quoting what they replace. **Not taken:** correcting them now, with the generator run and the rehearsal's head
     side taken again.
+- **Two commits whose own trees fail two assurance tests, the session's reading (j).** The pre-merge check of this
+  stage built every commit from `61a9c37f` from its own `git archive`, behind the gate. `9b0e61e5` (the frontend's
+  criterion restated, and two notes on the view) and `04458cc5` (the README's note after review, which changes no
+  source file and so keeps `9b0e61e5`'s generated files) each fail, beyond the base's names, the architecture tests
+  `AssuranceRuleTests.J5_Every_Generated_Artefact_Is_What_The_Generator_Would_Write` and
+  `AssuranceGeneratorTests.The_Generated_Artefacts_Are_Written_In_Write_Mode_And_Asserted_Otherwise`: `9b0e61e5`
+  changes the falsification criterion `JsFrontend.cs` carries, which `HUMAN_REVIEW.md` quotes, and the generator's
+  output for those trees changes `HUMAN_REVIEW.md` alone. `a3ad801d` ("the review record carries the frontend's
+  restated criterion") commits that output, and from it on every commit's own tree passes them. The earlier run of
+  `9b0e61e5` wrote the generator's output before its tests, so it tested a changed tree and did not show this. Both
+  commits build with no warning; no compiled byte, answer or `--checks` row depends on the file. Reading (a) above
+  names the warnings of `45631458` to `19896097` and the lowering defect of `82de2bd9` and `53eaf9b1`, not this.
+  **Read** (the session's, under the owner's direction of 2026-10-18, written at the pre-merge check after the
+  rehearsal's runs were seen and before any judged run): the history stays as committed, as under reading (a), and the
+  two commits are named here as the second exception to "every commit passes the suite on its own", with `a3ad801d` as
+  the commit that ends it. **Not taken:** a rebuilt branch with `a3ad801d`'s one line folded into `9b0e61e5`, which
+  rewrites committed history.
 
 ## What this record does not decide
 
