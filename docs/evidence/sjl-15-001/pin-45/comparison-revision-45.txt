@@ -1,0 +1,76 @@
+Comparison of this family's run on corpus revision 45, on this branch's pin, with its run on corpus revision 44, on the
+pin before it moved, both at engine level, and of the run's negative control with the run. Written by
+compare-revision-45.py here from the files below. These are the pin move's checks, not a run of bundle sjl-15-001's rule,
+and decide nothing.
+
+base:     run-base-revision-44.tsv.gz here (decompressed 92ad96f10faa44943942c6e5847d81209dbed315dffef04483b5d84821a171be)
+after:    run-revision-45.tsv.gz here (decompressed a20019b266a872e68df455136833cb9144cb30b2c543383f8323ac89fe6f0238)
+control:  run-negative-control-revision-45.tsv.gz here (decompressed 511ae0b00953dc3f6fe25f64dcf5025b8d3abb55639b705a76481357f3c2a50b)
+vectors:  the extracted archives of cc69a455 (revision 44) and 783e5759 (revision 45), read record by record
+
+######## the summary lines (# ...)
+base:
+  # engine: broiler-vm
+  # corpus: Broiler-Platform/broiler.js@cc69a455740e57e4bdedcdf96603437cb41514b5 content sha256 783926efcef34ed1883d39b72243f818969fdc596107547bc9d43d9a8ef507a5
+  # vectors: 111377
+  # match: 111316
+  # classified-divergence: 61
+  # difference: 0
+  # divergence no longer holds: 4
+after:
+  # engine: broiler-vm
+  # corpus: Broiler-Platform/broiler.js@783e57592d09ac4410a169de6300fb8b7c9e7400 content sha256 734b7d0608bfca28ac98e3f37b7ccd45994c27dce4fa83287d097dc06d0e528f
+  # vectors: 111377
+  # match: 111316
+  # classified-divergence: 61
+  # difference: 0
+  # divergence no longer holds: 0
+
+######## the vectors
+rows: base 111377, after 111377; in both 111377; only after 0; only in the base 0
+records: revision 44 111395, revision 45 111395; only in 44 []; only in 45 []
+
+######## the records of the vectors in both revisions, field by field (revision 44 against revision 45)
+  semantics/annex-b/ab1/0005  divergence.broiler-vm: ["row AB1: Broiler.VM keeps the arguments object for a block function named arguments, where the pinned edition's FunctionDeclarationInstantiation, which makes no var binding for arguments, sets the arguments binding to the function when the declaration is evaluated (Broiler.JS's bundle sjl-15-001's correspondence-broiler-js.md, row AB1, probe V028); test262's annexB/language/function-code/block-decl-func-skip-arguments.js at ccaac100 asserts Broiler.VM's answer, an earlier edition's reading; a correction of Broiler.VM across both engines, which SJL-15.3, its lowering on the model's alias decision, answers (JSD-0088; the row is not yet among the corrections its bundle sjl-15-001's rule lists by row)"] -> None
+          revision 45, vm-ab1 (row AB1): revision 45 retires its divergence.broiler-vm field, which SJL-15.3 window 1 corrects and bundle sjl-15-001's part E lists in class C1 (R0:221)
+  semantics/jumps/lb1/0001  class: ['divergence'] -> ['normative']
+          revision 45, vm-lb1 (row LB1, JSD-0083's hand-off H20): revision 45 retires its divergence.broiler-vm field, which SJL-15.3 window 1 corrects and bundle sjl-15-001's part E lists in class C1 (R0:221)
+  semantics/jumps/lb1/0001  divergence.broiler-vm: ["row LB1: Broiler.VM's binder refuses continue naming an outer label of a loop's label set (Broiler.VM's bundle sjl-15-001's correspondence, row LB1; bundle sjl-13-001's row D30, JSD-0083's hand-off H20); a correction of Broiler.VM, class F of its bundle sjl-15-001's rule, which SJL-15.3 makes from the model's jump targets (JSD-0088's decision D-handoffs)"] -> None
+          revision 45, vm-lb1 (row LB1, JSD-0083's hand-off H20): revision 45 retires its divergence.broiler-vm field, which SJL-15.3 window 1 corrects and bundle sjl-15-001's part E lists in class C1 (R0:221)
+  semantics/jumps/lb1/0002  class: ['divergence'] -> ['normative']
+          revision 45, vm-lb1 (row LB1, JSD-0083's hand-off H20): revision 45 retires its divergence.broiler-vm field, which SJL-15.3 window 1 corrects and bundle sjl-15-001's part E lists in class C1 (R0:221)
+  semantics/jumps/lb1/0002  divergence.broiler-vm: ["row LB1: Broiler.VM's binder refuses continue naming an outer label of a loop's label set (Broiler.VM's bundle sjl-15-001's correspondence, row LB1; bundle sjl-13-001's row D30, JSD-0083's hand-off H20); a correction of Broiler.VM, class F of its bundle sjl-15-001's rule, which SJL-15.3 makes from the model's jump targets (JSD-0088's decision D-handoffs)"] -> None
+          revision 45, vm-lb1 (row LB1, JSD-0083's hand-off H20): revision 45 retires its divergence.broiler-vm field, which SJL-15.3 window 1 corrects and bundle sjl-15-001's part E lists in class C1 (R0:221)
+  semantics/jumps/lb1/0003  class: ['divergence'] -> ['normative']
+          revision 45, vm-lb1 (row LB1, JSD-0083's hand-off H20): revision 45 retires its divergence.broiler-vm field, which SJL-15.3 window 1 corrects and bundle sjl-15-001's part E lists in class C1 (R0:221)
+  semantics/jumps/lb1/0003  divergence.broiler-vm: ["row LB1: Broiler.VM's binder refuses continue naming an outer label of a loop's label set (Broiler.VM's bundle sjl-15-001's correspondence, row LB1; bundle sjl-13-001's row D30, JSD-0083's hand-off H20); a correction of Broiler.VM, class F of its bundle sjl-15-001's rule, which SJL-15.3 makes from the model's jump targets (JSD-0088's decision D-handoffs)"] -> None
+          revision 45, vm-lb1 (row LB1, JSD-0083's hand-off H20): revision 45 retires its divergence.broiler-vm field, which SJL-15.3 window 1 corrects and bundle sjl-15-001's part E lists in class C1 (R0:221)
+       1  semantics/annex-b  divergence.broiler-vm
+       3  semantics/jumps  class
+       3  semantics/jumps  divergence.broiler-vm
+  (a field this list does not name is unchanged in every vector of both revisions)
+field changes not attributed: 0 []
+
+######## every verdict that moves, attributed
+  semantics/annex-b/ab1/0005  match (divergence no longer holds) -> match
+          revision 45, vm-ab1 (row AB1): revision 45 retires its divergence.broiler-vm field, which SJL-15.3 window 1 corrects and bundle sjl-15-001's part E lists in class C1 (R0:221)
+  semantics/jumps/lb1/0001  match (divergence no longer holds) -> match
+          revision 45, vm-lb1 (row LB1, JSD-0083's hand-off H20): revision 45 retires its divergence.broiler-vm field, which SJL-15.3 window 1 corrects and bundle sjl-15-001's part E lists in class C1 (R0:221)
+  semantics/jumps/lb1/0002  match (divergence no longer holds) -> match
+          revision 45, vm-lb1 (row LB1, JSD-0083's hand-off H20): revision 45 retires its divergence.broiler-vm field, which SJL-15.3 window 1 corrects and bundle sjl-15-001's part E lists in class C1 (R0:221)
+  semantics/jumps/lb1/0003  match (divergence no longer holds) -> match
+          revision 45, vm-lb1 (row LB1, JSD-0083's hand-off H20): revision 45 retires its divergence.broiler-vm field, which SJL-15.3 window 1 corrects and bundle sjl-15-001's part E lists in class C1 (R0:221)
+verdicts that move among the vectors in both: 4; not attributed: 0 []
+the four retired fields' vectors after: [('semantics/annex-b/ab1/0005', 'impl-defined', 'match'), ('semantics/jumps/lb1/0001', 'normative', 'match'), ('semantics/jumps/lb1/0002', 'normative', 'match'), ('semantics/jumps/lb1/0003', 'normative', 'match')]
+
+######## the vectors in both runs, other columns
+       3  semantics/jumps  class divergence -> normative  (revision 45, revision 45 retires its divergence.broiler-vm field, which SJL-15.3 window 1 corrects and bundle sjl-15-001's part E lists in class C1 (R0:221))
+other column changes not attributed: 0 []
+
+######## the negative control against the run
+rows that differ: 1
+  run:     semantics/named-evaluation/ne1/0001	normative	value: str:"f"	value: str:"f"	match
+  control: semantics/named-evaluation/ne1/0001	normative	value: str:"f0"	value: str:"f"	difference
+summary lines that differ:
+  run: # match: 111316  | control: # match: 111315
+  run: # difference: 0  | control: # difference: 1

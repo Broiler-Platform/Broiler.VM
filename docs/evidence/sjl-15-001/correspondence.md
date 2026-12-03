@@ -889,3 +889,15 @@ static elements ran (JSC-238). In the branch's development comparison no input o
 FF4 and FF5 (the model's function facts), LB1 (H20, `TargetOf`), MR2 (H19), PN1 (the visible private names), RS1 and RS2
 (the model's resolution, whether a name is searched for) are read the same way at window 1, each listed in SJL-15.3's
 cut-over record (JSD-0088).
+
+*(Noted 2026-12-03, at the move of this family's vectors pin to corpus revision 45, on the branch `vm-pin45`; every
+row above is left as written.)* Row AB1's column "Broiler.JS" reads, across both engines, "Correction of Broiler.VM for
+V028 (a block function named `arguments`, the pinned edition against test262 at `ccaac100`, which the Script vector
+`semantics/annex-b/ab1/0005` also shows), and in eval code for V029 (an intermediate `let`) and V030 (strict eval
+code)", taken from Broiler.JS's `correspondence-broiler-js.md`, as the note above of 2026-11-26, later yet, quotes it.
+The part on V029 and V030 is not borne out: run alone, each answers `undefined`, the pinned edition's answer, and
+`function` only after V023 in one realm, where the edition also gives `function`, so no defect of this family shows for
+them (the owner's answer 35d of 2026-12-01, the README's note "Reading PR-26's V029 and V030 (answer 35d)"). Broiler.JS
+corrects its row at corpus revision 45 (Broiler-Platform/Broiler.JS#1156, `783e5759`), as the README's note of this
+date, "Answer 35d's correction is made in Broiler.JS", quotes; the cell is read with it, V028 staying as recorded. No
+row's class changes.
