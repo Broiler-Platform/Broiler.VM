@@ -1,0 +1,10 @@
+conformance/jit publish exit 0
+conformance/jit/js-3a run exit 0
+conformance/jit/ingest-shape run exit 0
+conformance/trimmed publish exit 0
+conformance/trimmed/js-3a run exit 0
+conformance/trimmed/ingest-shape run exit 0
+conformance/aot publish exit 0
+conformance/aot/js-3a run exit 0
+conformance/aot/ingest-shape run exit 0
+conformance: every mode published and run: True

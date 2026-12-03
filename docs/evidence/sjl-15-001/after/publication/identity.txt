@@ -1,0 +1,6 @@
+identity of part I's publication
+commit 7661ae1e6af332e4c722496b685d379f3adb5930 (a clean git archive, docs/ included; PR-5)
+content-sha256 content-sha256 c315bde717d22534cda735757009bc7462db2169e9969941dc5a20421d4bf8a3 (sha256 of sha256sum over every file, C-sorted, bin/ and obj/ excluded)
+sdk 10.0.404
+machine Linux 6.18.44-fc-v1098 x86_64 cpus=4 Ubuntu 24.04.5 LTS
+NuGetAudit=false (as bundle sjl-13-002's after/publication/ set it)

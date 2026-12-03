@@ -1,0 +1,7 @@
+executiononly/jit publish exit 0
+executiononly/jit/corpus run exit 0
+executiononly/trimmed publish exit 0
+executiononly/trimmed/corpus run exit 0
+executiononly/aot publish exit 0
+executiononly/aot/corpus run exit 0
+executiononly: every mode published and run: True

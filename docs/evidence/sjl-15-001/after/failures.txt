@@ -1,0 +1,1 @@
+2026-12-02T17:40:18Z	identity	rc=1	rerun rc=1	logs /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/after/logs/{identity,identity-rerun}.*
