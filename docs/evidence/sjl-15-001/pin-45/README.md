@@ -40,8 +40,10 @@ configuration "at the window-1 base and after commit"; the README reads it "judg
 for window 2" names "Every part's verdict but E's and G's (PR-1)". The header's "part H's engine-level vector runner"
 (`:39`) names part E's tool. No other part's population, configuration, comparison or class, in the rule or its seven
 dated revisions, reads the vectors pin or `vectors.pin`; the rule's "The commits" names the pin commit as an ancestor
-of every base and a second pin commit only "If SJL-15.4 needs a later published version than SJL-15.3" (`:97-101`). So
-no window-2 judgement reads the vectors pin, and no part compares window 2's base and after on a pin window 1 did not
+of every base and a second pin commit only "If SJL-15.4 needs a later published version than SJL-15.3" (`:97-101`).
+Part E's "How it is read" reads "this family's pin moves to them in the pin commit, before window 1's base, so no
+product merge of this window carries them" (`:227-229`); revision 45 adds no vector, so no merge of window 2 carries
+any. So no window-2 judgement reads the vectors pin, and no part compares window 2's base and after on a pin window 1 did not
 hold. **The reading taken** (the session's, under the owner's direction of 2026-10-18): this move lands before window
 2's base, and so in window 2's base and after commit alike. *Not taken:* hold the pin at revision 44 until SJL-15.4
 merges.
@@ -90,7 +92,11 @@ committed at `f982aaeb`, was emptied of its checked-out files before the run and
 the form of the owner's answer 39d; the base run was taken before the worktree was made. During the head run's archive
 step the session wrote, by hand and read-only, a `git archive` of `cc69a455`'s corpus into its notes for the
 comparison: no build, test or run, and nothing in the run's tree, but not the "nothing by hand inside a lock" the
-stage's brief asks; it is recorded here and in the session's notes.
+stage's brief asks; it is recorded here and in the session's notes. During the base run's archive step the session
+also wrote, by hand and read-only, a copy of the ledger as `82990052` holds it (`git show`) into its notes: no build,
+test or run, and nothing in the run's tree, and not the brief's "nothing by hand inside a lock" either. It was found in
+review and is recorded here and in the session's notes, dated 2026-12-03. Two by-hand steps fell inside a lock, both
+read-only `git`.
 
 ## Files
 
