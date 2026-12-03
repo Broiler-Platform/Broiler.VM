@@ -1,0 +1,7 @@
+2026-12-03T05:32:55Z start im.sh pid 1633; 12597 MiB free
+2026-12-03T05:32:57Z start same-form-bytecode
+2026-12-03T05:32:57Z end same-form-bytecode rc=1
+2026-12-03T05:32:57Z start same-form-native
+2026-12-03T05:32:58Z end same-form-native rc=1
+2026-12-03T05:32:58Z work folder /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/import-work deleted (suite extract, tool archive, decompressed reports); 12587 MiB free
+2026-12-03T05:32:58Z done

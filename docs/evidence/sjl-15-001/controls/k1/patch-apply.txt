@@ -1,0 +1,4 @@
+patching file src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs
+patched content-sha256 9f2c307789617c0be3a11744b54a94f0096404525c952bc9f06f02760b801601
+patching file src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs
+reverted content-sha256 968280740b5a52bc9a798f811deca7690491385732b037b0c7255a0d3b9e2fbc

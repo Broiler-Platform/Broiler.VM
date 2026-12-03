@@ -1,0 +1,10 @@
+2026-12-03T05:33:14Z start control b pid 2398; 12586 MiB free
+2026-12-03T05:33:16Z start control-make (12410 MiB free)
+2026-12-03T05:33:28Z end control-make rc=0
+2026-12-03T05:33:28Z start control-code (12382 MiB free)
+2026-12-03T05:33:36Z end control-code rc=0
+2026-12-03T05:33:38Z start control-identity (12353 MiB free)
+2026-12-03T05:33:47Z end control-identity rc=1 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T05:33:47Z start control-identity-rerun (12353 MiB free)
+2026-12-03T05:33:55Z end control-identity-rerun rc=1 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T05:33:56Z build trees deleted (/home/user/w1-ctl-build, /home/user/w1-after-build): 0 remain; 12528 MiB free

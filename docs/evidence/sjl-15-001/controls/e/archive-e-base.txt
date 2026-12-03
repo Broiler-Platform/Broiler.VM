@@ -1,0 +1,9 @@
+commit 61a9c37fd0369d14ee30bb95bc5633cc365f01de
+tree 165757af9a47254f6d209d62b7a140b642ad230e
+mode partial: git archive of the commit without docs/evidence/ but docs/evidence/sjl-13-001/inputs/ (plan W1-8)
+made 2026-12-03T06:00:31Z
+command git -C /home/user/vm-w1 archive --format=tar 61a9c37fd0369d14ee30bb95bc5633cc365f01de -- . ':(exclude)docs/evidence' | tar -xf - -C /home/user/w1-ctl-build/e-base; and the same for docs/evidence/sjl-13-001/inputs
+files-owed 6436
+extracted-files 6436
+du-mib 176
+content-sha256 8a14a5c6053d78a6d56fabfa44ea53fcb5a9c73dde5e91e002ff735c09116e20 (lib.sh's treedigest: sha256 of sha256sum over every file, C-sorted, bin/ and obj/ excluded)

@@ -1,0 +1,17 @@
+# the tool and the suite, from a clean git archive of the after commit 7661ae1e6af332e4c722496b685d379f3adb5930 (2026-12-03T05:32:55Z)
+tool eng/compare-test262-forms.py blob 48e3091a872921849bab1f903b46698be0c69e33 (base: 48e3091a872921849bab1f903b46698be0c69e33), sha256 261f0fa1e51b10574cf692e596a57d417a86db1c2e73e37e0995176f704a23e7
+pin src/tests/conformance/pins/test262.pin sha256 794eea961c9a912f28034312f5b044135111494d23deb83474d29ad6f03ee7b6; its lines:
+  suite test262
+  upstream tc39/test262
+  revision ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e
+  archive https://codeload.github.com/tc39/test262/tar.gz/ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e
+  archive-sha256 f58ce79141529c9fa33592e22ff3ff0d83b83830ac8e372ecd32e1623db1c040
+  content-sha256 46d54f57ae3a4803c6ebc5f4625dd4b417254ed65058836732f182801e1cfe93
+  files 56560
+  archived yes
+  archived-at src/tests/conformance/pins/test262-ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e.tar.gz
+suite archive test262-ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e.tar.gz sha256 f58ce79141529c9fa33592e22ff3ff0d83b83830ac8e372ecd32e1623db1c040; the pin's archive-sha256 f58ce79141529c9fa33592e22ff3ff0d83b83830ac8e372ecd32e1623db1c040; equal
+suite extracted: 56560 files (the pin's files: 56560) under test262-ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e/, outside ev/, deleted after the comparisons
+content digest as the vectors pin describes its own (path LF sha256 LF, C-sorted): 46d54f57ae3a4803c6ebc5f4625dd4b417254ed65058836732f182801e1cfe93; the pin's content-sha256 46d54f57ae3a4803c6ebc5f4625dd4b417254ed65058836732f182801e1cfe93; equal
+base run.txt suite pin line: suite pin: src/tests/conformance/pins/test262.pin sha256=794eea961c9a912f28034312f5b044135111494d23deb83474d29ad6f03ee7b6
+after run.txt suite pin line: suite pin: src/tests/conformance/pins/test262.pin sha256=794eea961c9a912f28034312f5b044135111494d23deb83474d29ad6f03ee7b6

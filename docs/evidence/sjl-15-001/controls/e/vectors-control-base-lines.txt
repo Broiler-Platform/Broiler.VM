@@ -1,0 +1,11 @@
+# base (61a9c37fd0369d14ee30bb95bc5633cc365f01de): exit 1
+# engine: broiler-vm
+# corpus: Broiler-Platform/broiler.js@cc69a455740e57e4bdedcdf96603437cb41514b5 content sha256 783926efcef34ed1883d39b72243f818969fdc596107547bc9d43d9a8ef507a5
+# vectors: 111377
+# match: 111311
+# classified-divergence: 65
+# difference: 1
+# divergence no longer holds: 0
+semantics/arguments/ee0130/0001	normative	value: f64:0x4000000000000001	value: f64:0x4000000000000000	difference
+broiler-js-conformance: negative control: semantics/arguments/ee0130/0001 expects `value: f64:0x4000000000000001`
+broiler-js-conformance: 111377 vectors: 111311 match, 65 classified divergences, 1 unclassified differences; 18 vectors whose out is a status skipped, library-level (SCHEMA.md section 4): regexp/budget/k-catastrophic/0001, regexp/budget/k-catastrophic/0002, regexp/budget/k-catastrophic/0003, regexp/budget/k-catastrophic/0004, regexp/budget/k-catastrophic/0005, regexp/budget/a-alternation/0001, reg

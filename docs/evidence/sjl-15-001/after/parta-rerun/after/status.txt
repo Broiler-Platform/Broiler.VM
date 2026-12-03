@@ -1,0 +1,42 @@
+2026-12-03T07:35:01Z start after mode c commit 7661ae1e6af332e4c722496b685d379f3adb5930 pid 16480; 12411 MiB free
+2026-12-03T07:35:11Z archive made; 11186 MiB free
+2026-12-03T07:35:17Z suite extracted; 10939 MiB free
+2026-12-03T07:35:17Z start build (10939 MiB free)
+2026-12-03T07:35:49Z end build rc=0
+2026-12-03T07:35:49Z built; 10904 MiB free
+2026-12-03T07:35:49Z start c1-bytecode (test/staging/sm/Date/dst-offset-caching-5-of-8.js [strict], bytecode, wall 5000; 10904 MiB free)
+2026-12-03T07:35:56Z end c1-bytecode rc=1
+2026-12-03T07:35:56Z start c2-native (test/annexB/built-ins/RegExp/RegExp-leading-escape-BMP.js [strict], native, wall 5000; 10904 MiB free)
+2026-12-03T07:36:01Z end c2-native rc=1
+2026-12-03T07:36:01Z start c3-native (test/built-ins/decodeURI/S15.1.3.1_A2.5_T1.js [sloppy], native, wall 5000; 10904 MiB free)
+2026-12-03T07:36:09Z end c3-native rc=1
+2026-12-03T07:36:09Z start c4-native (test/built-ins/decodeURI/S15.1.3.1_A2.5_T1.js [strict], native, wall 5000; 10904 MiB free)
+2026-12-03T07:36:18Z end c4-native rc=1
+2026-12-03T07:36:18Z start c5-native (test/staging/sm/Date/dst-offset-caching-4-of-8.js [sloppy], native, wall 5000; 10904 MiB free)
+2026-12-03T07:36:27Z end c5-native rc=1
+2026-12-03T07:36:27Z start c6-native (test/staging/sm/Date/dst-offset-caching-4-of-8.js [strict], native, wall 5000; 10904 MiB free)
+2026-12-03T07:36:37Z end c6-native rc=1
+2026-12-03T07:36:37Z start c7-native (test/staging/sm/TypedArray/sort_large_countingsort.js [strict], native, wall 5000; 10904 MiB free)
+2026-12-03T07:36:47Z end c7-native rc=1
+2026-12-03T07:36:47Z start u1-bytecode (test/annexB/language/function-code/block-decl-func-skip-arguments.js [sloppy], bytecode, wall 5000; 10904 MiB free)
+2026-12-03T07:36:48Z end u1-bytecode rc=1
+2026-12-03T07:36:48Z start u1-native (test/annexB/language/function-code/block-decl-func-skip-arguments.js [sloppy], native, wall 5000; 10904 MiB free)
+2026-12-03T07:36:50Z end u1-native rc=1
+2026-12-03T07:36:50Z start u2-bytecode (test/staging/sm/Function/invalid-parameter-list.js [sloppy], bytecode, wall 5000; 10904 MiB free)
+2026-12-03T07:36:52Z end u2-bytecode rc=0
+2026-12-03T07:36:52Z start u2-native (test/staging/sm/Function/invalid-parameter-list.js [sloppy], native, wall 5000; 10904 MiB free)
+2026-12-03T07:36:54Z end u2-native rc=0
+2026-12-03T07:36:54Z start u3-bytecode (test/staging/sm/Function/invalid-parameter-list.js [strict], bytecode, wall 5000; 10904 MiB free)
+2026-12-03T07:36:55Z end u3-bytecode rc=0
+2026-12-03T07:36:55Z start u3-native (test/staging/sm/Function/invalid-parameter-list.js [strict], native, wall 5000; 10904 MiB free)
+2026-12-03T07:36:57Z end u3-native rc=0
+2026-12-03T07:36:57Z start u4-bytecode (test/staging/sm/lexical-environment/block-scoped-functions-annex-b-arguments.js [sloppy], bytecode, wall 5000; 10904 MiB free)
+2026-12-03T07:36:59Z end u4-bytecode rc=0
+2026-12-03T07:36:59Z start u4-native (test/staging/sm/lexical-environment/block-scoped-functions-annex-b-arguments.js [sloppy], native, wall 5000; 10904 MiB free)
+2026-12-03T07:37:01Z end u4-native rc=0
+2026-12-03T07:37:01Z start u5-bytecode (test/staging/sm/regress/regress-602621.js [sloppy], bytecode, wall 5000; 10904 MiB free)
+2026-12-03T07:37:02Z end u5-bytecode rc=0
+2026-12-03T07:37:02Z start u5-native (test/staging/sm/regress/regress-602621.js [sloppy], native, wall 5000; 10904 MiB free)
+2026-12-03T07:37:04Z end u5-native rc=0
+2026-12-03T07:37:12Z build folder /home/user/w1-a-build deleted (0 remain); 12410 MiB free
+2026-12-03T07:37:12Z done

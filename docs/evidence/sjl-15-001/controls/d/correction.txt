@@ -1,0 +1,31 @@
+# correction.txt, written 2026-12-03T06:26:49Z after review (W1-8 fixer), next to the outputs it corrects. Data only; no verdict.
+# shown.txt is left as the run wrote it. See also ev/notes-c/notes.txt, "Corrections after review", 1 and 5.
+
+1. THE SHOWN-TEST WAS WRONG. shown.txt reads "NOT shown as stated on the first run (exit 1); answer 35c: the I5 tests once
+   more on the same tree" and "rerun: NOT shown (exit 1)". The scripted test (notes-c/scripts/c-d.sh:23) wanted "Failed!"
+   and "JsBinder" in stdout; this SDK prints "Test Run Failed." (to stderr) and "Failed: 1", and xUnit cuts the violation
+   text short before the type's name. The rule lines: R16:146-151 (the revision of 2026-11-16, item 6: "the type JsBinder
+   declared again, with one of its deleted members, in a scratch copy of the window-1 after commit, ...") and R16:164
+   (item 7: '"both controls are refused" reads "every control is refused"'). The lines that show the control refused, the
+   same in both runs (exit 1 each, logs/i5-control.exit.txt and logs/i5-control-rerun.exit.txt; no "error CS" in either):
+     logs/i5-control.out.txt (= i5-control.log.gz, paths relative):
+       :24  Failed Broiler.VM.Architecture.Tests.I5RetiredDuplicatesRuleTests.I5_No_Retired_Member_Is_Declared_Again [2 s]
+       :26  Assert.Empty() Failure: Collection was not empty
+       :27  Collection: ["src/Broiler.VM.Profile.JavaScript.Compiler/Control"···]
+       :29  at ...I5RetiredDuplicatesRuleTests.I5_No_Retired_Member_Is_Declared_Again() in .../I5RetiredDuplicatesRuleTests.cs:line 111
+       :35-37  Total tests: 2 / Passed: 1 / Failed: 1
+     logs/i5-control.err.txt:2  Test Run Failed.
+     logs/i5-control-rerun.out.txt :20, :22, :23, :31-33 (the same lines); logs/i5-control-rerun.err.txt:2 Test Run Failed.
+   The only file the control added is src/Broiler.VM.Profile.JavaScript.Compiler/ControlI5.cs (digests.txt; the
+   collection's cut-short entry begins with that folder and "Control"). On the reverted build both tests pass
+   (logs/i5-reverted.out.txt:11 "Test Run Successful."; i5-reverted-lines.txt).
+
+2. THE RULE-MESSAGE FOLDERS ARE EMPTY. rule-messages/, rule-messages-rerun/ and rule-messages-reverted/ are empty: c-d.sh:20
+   and :37 set BROILER_RULE_MESSAGES as bundle sjl-13-002's I5 control did, but at 7661ae1e I5RetiredDuplicatesRuleTests.cs
+   has no RuleReport.Write call (it asserts Assert.Empty(Violations(retired, declared)) at line 111;
+   RuleMessageReport.cs's RuleReport.Write is called from other rule test files, e.g. AssuranceRuleTests.cs and
+   CompilationStackRuleTests.cs, not from I5's). So the full violation text is not retained; only xUnit's cut-short
+   collection line names what I5 found.
+
+3. HASH LIST. hashes.txt was regenerated after this file was written, with ctl-lib.sh finish()'s own command; the run's
+   list (35 entries, sha256 6478971be3e7cbdd181f16ea79eeda2ee271e9bffb43faca91716c4a015e7534) is unchanged in every entry it had; the new list adds DONE and correction.txt.

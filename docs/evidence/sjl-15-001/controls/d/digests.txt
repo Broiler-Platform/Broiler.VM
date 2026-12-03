@@ -1,0 +1,2 @@
+2026-12-03T05:57:01Z control placed at src/Broiler.VM.Profile.JavaScript.Compiler/ControlI5.cs; content-sha256 07f3e9aef842f4f8f27a198da5beebd3f2bd4da4476f6cb1ee1412afc0c595ee
+2026-12-03T05:57:26Z control removed; content-sha256 968280740b5a52bc9a798f811deca7690491385732b037b0c7255a0d3b9e2fbc

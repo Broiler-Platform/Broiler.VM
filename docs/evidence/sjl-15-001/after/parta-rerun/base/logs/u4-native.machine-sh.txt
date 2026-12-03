@@ -1,0 +1,16 @@
+time: 2026-12-03T07:34:05Z
+loadavg: 1.86 1.14 1.10 1/133 14030
+nproc: 4
+dotnet --info, .NET SDK:
+  .NET SDK:
+   Version:           10.0.404
+   Commit:            2ab2854867
+   Workload version:  10.0.400-manifests.ad9f6d83
+   MSBuild version:   18.9.15+2ab285486
+  
+  .NET SDKs installed:
+    10.0.404 [/root/.dotnet/sdk]
+  
+processes (dotnet, VBCSCompiler, MSBuild, testhost):
+/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/machine.sh: line 15: /proc/13396/cmdline: No such file or directory
+  none

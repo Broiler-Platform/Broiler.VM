@@ -1,0 +1,5 @@
+# fuzz-wide-control: exit 1; FINDING lines 2750
+broiler-js-wide-fuzz: 2750 finding(s), 32 retained under /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/controls/f/wide-findings
+broiler-js-wide-fuzz: FINDING at T028068 2 E1: the compiler threw instead of answering: System.InvalidOperationException: control of part F: the lowering throws on a strict program's model fact
+broiler-js-wide-fuzz: FINDING at T028068 2 E3: the compiler threw instead of answering: System.InvalidOperationException: control of part F: the lowering throws on a strict program's model fact
+broiler-js-wide-fuzz: FINDING at T028068 5 E1: the compiler threw instead of answering: System.InvalidOperationException: control of part F: the lowering throws on a strict program's model fact

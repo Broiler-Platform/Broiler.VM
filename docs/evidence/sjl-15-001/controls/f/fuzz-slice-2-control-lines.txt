@@ -1,0 +1,2 @@
+# fuzz-slice-2-control: exit 0; FINDING lines 0
+broiler-js-source-fuzz: no finding

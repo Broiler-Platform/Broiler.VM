@@ -1,0 +1,4 @@
+checks: the source-order row FAILS
+identity against W1-7R's after run 1: artifact differences 277493
+identity against W1-6R's base run 1: artifact differences 292237
+reverted build: the source-order row passes; broiler-js-slice-compiler: 760 checks passed, 3 not run on this machine and claimed by nothing

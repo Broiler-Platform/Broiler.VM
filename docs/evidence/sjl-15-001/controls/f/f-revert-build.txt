@@ -1,0 +1,3 @@
+2026-12-03T06:13:50Z f reverted tree moved to /home/user/w1-after-build/tree, bin/ obj/ removed; content-sha256 968280740b5a52bc9a798f811deca7690491385732b037b0c7255a0d3b9e2fbc
+list sha256 08926095e947a82938fe2120a46e17b333c703df24a98aaace2b3543c5451297, W1-7R arm A list sha256 08926095e947a82938fe2120a46e17b333c703df24a98aaace2b3543c5451297
+equal to W1-7R's arm A list (35 files)

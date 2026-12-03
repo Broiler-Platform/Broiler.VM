@@ -1,0 +1,8 @@
+build	rc=0	started=2026-12-03T06:10:35Z	ended=2026-12-03T06:11:35Z	free-after=12113 MiB	load=4.58 2.51 2.04
+fuzz-wide-control	rc=1	started=2026-12-03T06:11:35Z	ended=2026-12-03T06:11:45Z	free-after=12113 MiB	load=4.19 2.49 2.04
+fuzz-slice-1-control	rc=0	started=2026-12-03T06:11:45Z	ended=2026-12-03T06:12:16Z	free-after=12112 MiB	load=2.93 2.35 2.00
+fuzz-slice-2-control	rc=0	started=2026-12-03T06:12:16Z	ended=2026-12-03T06:12:48Z	free-after=12112 MiB	load=2.17 2.23 1.97
+fuzz-slice-3-control	rc=0	started=2026-12-03T06:12:48Z	ended=2026-12-03T06:13:19Z	free-after=12112 MiB	load=1.71 2.11 1.94
+fuzz-slice-4-control	rc=0	started=2026-12-03T06:13:19Z	ended=2026-12-03T06:13:49Z	free-after=12112 MiB	load=1.43 2.00 1.91
+f-reverted-build	rc=0	started=2026-12-03T06:13:51Z	ended=2026-12-03T06:15:00Z	free-after=12111 MiB	load=3.44 2.65 2.15
+fuzz-wide-reverted	rc=0	started=2026-12-03T06:15:01Z	ended=2026-12-03T06:15:13Z	free-after=12111 MiB	load=3.12 2.62 2.15

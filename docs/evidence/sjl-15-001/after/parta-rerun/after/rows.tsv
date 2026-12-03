@@ -1,0 +1,18 @@
+id	form	variant	label	rc	wall	result row
+c1	bytecode	strict	c1-bytecode	1	5000	result|test/staging/sm/Date/dst-offset-caching-5-of-8.js|strict|Exhausted||Fuel|||the allowance was spent running the test
+c2	native	strict	c2-native	1	5000	result|test/annexB/built-ins/RegExp/RegExp-leading-escape-BMP.js|strict|Exhausted||NestedLoadFanOut|||the allowance was spent running the test
+c3	native	sloppy	c3-native	1	5000	result|test/built-ins/decodeURI/S15.1.3.1_A2.5_T1.js|sloppy|Exhausted||Fuel|||the allowance was spent running the test
+c4	native	strict	c4-native	1	5000	result|test/built-ins/decodeURI/S15.1.3.1_A2.5_T1.js|strict|Exhausted||Fuel|||the allowance was spent running the test
+c5	native	sloppy	c5-native	1	5000	result|test/staging/sm/Date/dst-offset-caching-4-of-8.js|sloppy|Exhausted||Fuel|||the allowance was spent running the test
+c6	native	strict	c6-native	1	5000	result|test/staging/sm/Date/dst-offset-caching-4-of-8.js|strict|Exhausted||Fuel|||the allowance was spent running the test
+c7	native	strict	c7-native	1	5000	result|test/staging/sm/TypedArray/sort_large_countingsort.js|strict|Exhausted||Fuel|||the allowance was spent running the test
+u1	bytecode	sloppy	u1-bytecode	1	5000	result|test/annexB/language/function-code/block-decl-func-skip-arguments.js|sloppy|Failed|||an uncaught Test262Error||uncaught Error: Expected SameValue(«"function arguments() {}"», «"[object Arguments]"») to be true
+u1	native	sloppy	u1-native	1	5000	result|test/annexB/language/function-code/block-decl-func-skip-arguments.js|sloppy|Failed|||an uncaught Test262Error||uncaught Error: Expected SameValue(«"function arguments() {}"», «"[object Arguments]"») to be true
+u2	bytecode	sloppy	u2-bytecode	0	5000	result|test/staging/sm/Function/invalid-parameter-list.js|sloppy|Passed|||||
+u2	native	sloppy	u2-native	0	5000	result|test/staging/sm/Function/invalid-parameter-list.js|sloppy|Passed|||||
+u3	bytecode	strict	u3-bytecode	0	5000	result|test/staging/sm/Function/invalid-parameter-list.js|strict|Passed|||||
+u3	native	strict	u3-native	0	5000	result|test/staging/sm/Function/invalid-parameter-list.js|strict|Passed|||||
+u4	bytecode	sloppy	u4-bytecode	0	5000	result|test/staging/sm/lexical-environment/block-scoped-functions-annex-b-arguments.js|sloppy|Passed|||||
+u4	native	sloppy	u4-native	0	5000	result|test/staging/sm/lexical-environment/block-scoped-functions-annex-b-arguments.js|sloppy|Passed|||||
+u5	bytecode	sloppy	u5-bytecode	0	5000	result|test/staging/sm/regress/regress-602621.js|sloppy|Passed|||||
+u5	native	sloppy	u5-native	0	5000	result|test/staging/sm/regress/regress-602621.js|sloppy|Passed|||||
