@@ -1,0 +1,30 @@
+# W1-9's git reads after review, 2026-12-03T08:59:44Z; evidence head as of the read: 5f0349aa70c067c3d6dd5fd4a019ddda2ba9c800
+$ git fetch origin   (started 2026-12-03T08:59:44Z)
+(rc=0, ended 2026-12-03T08:59:45Z)
+
+$ git rev-parse origin/main
+7661ae1e6af332e4c722496b685d379f3adb5930
+
+$ git rev-parse 8b4e7d62:docs/evidence/sjl-15-001/decision-rule-area.md
+2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+
+$ git rev-parse 61a9c37fd0369d14ee30bb95bc5633cc365f01de:docs/evidence/sjl-15-001/decision-rule-area.md
+2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+
+$ git rev-parse 7661ae1e6af332e4c722496b685d379f3adb5930:docs/evidence/sjl-15-001/decision-rule-area.md
+2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+
+$ git rev-parse HEAD:docs/evidence/sjl-15-001/decision-rule-area.md
+2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+
+$ git diff --stat 7661ae1e6af332e4c722496b685d379f3adb5930 HEAD -- 'docs/evidence/sjl-15-001/decision-rule-area*.md'
+(empty: no rule file changes)
+
+# SJL-11.4 (R0:111-112): its admission commit adds regexp-duplicate-named-groups to SuiteFeatures.cs's AdmittedProposals
+remote refs searched: 86
+$ git grep -c regexp-duplicate-named-groups <each remote ref> -- '*SuiteFeatures.cs'   (matches listed; none listed means none)
+(end of list)
+$ git grep -l SuiteFeatures <each of origin/main, 7661ae1e6af332e4c722496b685d379f3adb5930, 61a9c37fd0369d14ee30bb95bc5633cc365f01de> -- '*SuiteFeatures.cs'   (the file the search reads exists)
+origin/main: src/compositions/Broiler.VM.Composition.JavaScript.Conformance/SuiteFeatures.cs
+7661ae1e6af332e4c722496b685d379f3adb5930: src/compositions/Broiler.VM.Composition.JavaScript.Conformance/SuiteFeatures.cs
+61a9c37fd0369d14ee30bb95bc5633cc365f01de: src/compositions/Broiler.VM.Composition.JavaScript.Conformance/SuiteFeatures.cs

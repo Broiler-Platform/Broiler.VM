@@ -1,0 +1,53 @@
+# Part B's listing, by row: the fields the class clauses name that listing.tsv.gz leaves as '-'
+# Written 2026-12-03, at W1-9 after review, beside listing.tsv.gz, which is left as written. It adds, for each row of
+# class F whose clause names a field the listing does not carry, that field, constant for every line of the row, and
+# names the words that admit two inputs the listing labels P-row. Nothing here changes a line's class or row, widens a
+# class or moves a verdict; no rule file changes. Places are line:column of the source as the corpus manifest names it
+# (src/tests/corpus/parse-1/corpus.manifest at 7661ae1e), columns from 1 at the function's first token, the form the
+# listing's class P places use ("19:2 fn"); the same in every population and variant, which compile the same source.
+
+## Row AB1 (class F, R23 change 4, decision-rule-area-revised-2026-11-23.md:104-108): "each listed with the row, the
+## function's place and the decoded difference (the instructions and records that move), as class P's are"
+# The decoded difference is the listing's (columns 10 to 12, decode.tsv.gz): each line's units that differ gain
+# LoadScoped and StoreScoped, the alias store. The units that differ are the functions that enclose a block function
+# named arguments; the block functions' own units do not differ. Units are numbered in source order (u0 the script).
+# input   file (pinned suite, ccaac100)                                                         unit (B1, B3 / B2)    the enclosing function, its place   the block function named arguments, its place
+T000754   test/annexB/language/function-code/block-decl-func-skip-arguments.js                 u1 / u18              27:2 function()                     31:5 function arguments() {}
+T000754   test/annexB/language/function-code/block-decl-func-skip-arguments.js                 u3 / u20              38:2 function(x)                    42:5 function arguments() {}
+T000754   test/annexB/language/function-code/block-decl-func-skip-arguments.js                 u5 / u22              49:2 function(..._)                 53:5 function arguments() {}
+T053164   test/staging/sm/lexical-environment/block-scoped-functions-annex-b-arguments.js      u1 / u18              13:2 function()                     15:5 function arguments() {}
+T053366   test/staging/sm/regress/regress-602621.js                                            u1 / u18              13:1 function test(arg)             16:9 function arguments() { return 1; }
+# Lines: T000754 B1 sloppy (bytecode, native), B2 sloppy (bytecode), B3 E0, E2, E4, E5, E6, E7 (bytecode); the same
+# for T053164 and T053366; 27 in all. Each file was read at the pinned suite with the digest the manifest gives it
+# (8a225aef..., 1bc4233b..., 43ec595a...).
+
+## The specification step, by row
+# row                class F clause that asks for it                                          the specification step
+F-EA0005-outcome     R30 change 2 (revised-2026-11-30.md:83-96): "listed with the row and       PerformEval, step 11.h ("If inClassFieldInitializer is true and
+                     the specification step" (7 lines)                                          ContainsArguments of body is true, throw a SyntaxError"), read with
+                                                                                               step 10.b.vi, which sets inClassFieldInitializer (README, note of
+                                                                                               2026-11-30 after review: "read with step 10.b.vi too")
+F-EA0005-place       R30 change 2: the same clause, "an input refused at both commits whose     PerformEval, step 11.h, with step 10.b.vi, as above
+                     EA0005 moves from no place (0:0) to the library's place" (36 lines)
+F-EA0005-count       R30b change 2 (revised-2026-11-30b.md:159-165): "listed with the row,      PerformEval, step 11.h, with step 10.b.vi, as above (the second
+                     the base list, the after list and the specification step" (21 lines)       revision's table: "the specification step, as the revision of
+                                                                                               2026-11-30 names it for row EA0005: PerformEval step 11.h")
+F-EA0005-reach       R30c change 2 (revised-2026-11-30c.md:153-158): "listed with the row,      PerformEval, steps 10.b.vi and 11.h, and Static Semantics:
+                     the base list and the specification steps" (9 lines)                      ContainsArguments (revised-2026-11-30c.md:131-140)
+F-EE0054-place       R30b change 1 (revised-2026-11-30b.md:152-157): "listed with the row,      clause 14.7.5.1, Static Semantics: Early Errors, for a for-in or
+                     both places and the specification step" (12 lines)                         for-of head (revised-2026-11-30b.md:89-92)
+F-EE0170-place       R30b change 1: the same words (6 lines)                                    clause 16.2.1.1, Static Semantics: Early Errors, for a Module,
+                                                                                               "It is a Syntax Error if the ExportedNames of ModuleItemList
+                                                                                               contains any duplicate entries." (revised-2026-11-30b.md:99-104)
+# Rows the listing labels and whose clauses name no step: F-AB1-bytes (place above), F-MR2-bytes ("listed with the row
+# and the decoded flag", the listing's decode), S7, P and P-row (row, place and decoded difference, the listing's).
+
+## The two inputs labelled P-row that class P's base kind admits
+# T052882 (test/staging/sm/async-functions/no-expression-closure.js, the function at 10:1) and T052982
+# (test/staging/sm/destructuring/constant-folding.js, the function at 9:1), 9 lines each, carry the listing's label
+# P-row because the classifier reads their row from JSD-0088's table of 2026-11-30, after review
+# (0088-static-semantics-move-to-the-shared-frontend.md:697, :785-786). They are not among the ten inputs R30c change 1
+# lists by row. The words that admit them are class P's base FF5 kind, R30 change 1: "a function no longer treated as
+# direct-eval contaminated for a mention of eval that is not a direct call" (each source binds `var ieval = eval;`, a
+# mention that is not a call), and answer 35b (common-rules-1118.md:109), "Keep all three", which keeps them admitted as
+# the list hashed before the runs names them. The listing's other ten P-row inputs are R30c change 1's.

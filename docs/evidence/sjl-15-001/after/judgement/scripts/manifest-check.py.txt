@@ -1,0 +1,17 @@
+"""manifest-check.py <tree>: W1-9. Reads docs/evidence/sjl-15-001/manifest.json in an extracted tree and checks that
+its files list is exactly the bundle's files on disk but the manifest itself, each with the listed SHA-256."""
+import hashlib, json, os, sys
+t = sys.argv[1]; B = os.path.join(t, 'docs/evidence/sjl-15-001')
+m = json.load(open(os.path.join(B, 'manifest.json')))
+disk = {}
+for r, ds, fs in os.walk(B):
+    for f in fs:
+        p = os.path.join(r, f); rel = os.path.relpath(p, B)
+        if rel == 'manifest.json': continue
+        disk[rel] = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+listed = m['files']
+missing = sorted(set(listed) - set(disk)); extra = sorted(set(disk) - set(listed))
+bad = sorted(k for k in set(listed) & set(disk) if listed[k] != disk[k])
+print('manifest collected-at %s: %d listed, %d on disk; missing %d, unlisted %d, differing %d' % (m['collected-at'], len(listed), len(disk), len(missing), len(extra), len(bad)))
+for x in missing[:5] + extra[:5] + bad[:5]: print('  ', x)
+sys.exit(0 if not (missing or extra or bad) else 1)
