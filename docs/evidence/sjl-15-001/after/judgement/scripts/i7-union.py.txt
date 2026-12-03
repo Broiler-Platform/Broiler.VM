@@ -1,0 +1,24 @@
+"""i7-union.py <worktree> <closures dir>...: W1-9. Rule I7 (AdmissionRuleTests.I7_A_Bundle_Carrying_An_Admitted_Package_Records_
+Its_Upstream_Identity) reads the identity record beside each folder's closure-*.txt files (admitted-packages.json, or
+manifest.json); part I's runs wrote one per root under i7-<root>/. This writes <closures dir>/admitted-packages.json with
+the tree's own eng/admitted_packages.write_identities over the union of the packages those per-root records name, and
+checks every entry it writes equals, field for field, the entry of the same id in each per-root record. Nothing the run
+wrote is changed."""
+import glob, importlib.util, json, os, sys
+wt = sys.argv[1]
+sys.path.insert(0, os.path.join(wt, 'eng'))
+spec = importlib.util.spec_from_file_location('admitted_packages', os.path.join(wt, 'eng', 'admitted_packages.py'))
+ap = importlib.util.module_from_spec(spec); spec.loader.exec_module(ap)
+for d in sys.argv[2:]:
+    per = {}
+    for f in sorted(glob.glob(os.path.join(d, 'i7-*', 'admitted-packages.json'))):
+        for e in json.load(open(f))['admittedPackages']:
+            per.setdefault(e['id'], []).append((f, e))
+    target = os.path.join(d, 'admitted-packages.json')
+    assert not os.path.exists(target), target
+    recs = ap.write_identities(d, sorted(per), root=wt)
+    bad = 0
+    for r in recs:
+        for f, e in per[r['id']]:
+            if e != r: bad += 1; print('DIFFERS', r['id'], f)
+    print('%s: %d packages from %d per-root records; entries differing from a per-root record: %d' % (d, len(recs), len(glob.glob(os.path.join(d, 'i7-*', 'admitted-packages.json'))), bad))

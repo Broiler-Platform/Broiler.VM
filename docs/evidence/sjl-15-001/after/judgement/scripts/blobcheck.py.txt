@@ -1,0 +1,29 @@
+"""blobcheck.py <repo> <bundle-subdir> <src-root>=<dest-subdir> ...: after `git add`, each staged file under each dest
+subdir is compared with the scratch file it was copied from: the sha256 of the blob git stores (index) against the
+sha256 of the scratch file. Files the import made (split parts, *.parts.sha256, *.split.txt, imported.txt copies,
+added measurement files) are checked against the copy on disk instead. Prints one line per mismatch and a summary."""
+import hashlib, os, subprocess, sys
+repo = sys.argv[1]
+def git(*a):
+    return subprocess.run(['git', '-C', repo] + list(a), capture_output=True, check=True).stdout
+bad = 0; n = 0; nsrc = 0
+for spec in sys.argv[2:]:
+    src, dest = spec.split('=', 1)
+    out = git('ls-files', '-s', '-z', '--', dest).split(b'\0')
+    for rec in out:
+        if not rec: continue
+        meta, path = rec.split(b'\t', 1); path = path.decode()
+        blob = meta.split()[1].decode()
+        data = git('cat-file', 'blob', blob)
+        h = hashlib.sha256(data).hexdigest()
+        rel = os.path.relpath(path, dest)
+        s = os.path.join(src, rel)
+        if os.path.isfile(s):
+            ref = hashlib.sha256(open(s, 'rb').read()).hexdigest(); nsrc += 1
+        else:
+            ref = hashlib.sha256(open(os.path.join(repo, path), 'rb').read()).hexdigest()
+        n += 1
+        if h != ref:
+            bad += 1; print('MISMATCH', path, h, ref)
+print('checked %d staged files (%d against their scratch source, %d against the worktree copy): %d mismatch(es)' % (n, nsrc, n - nsrc, bad))
+sys.exit(1 if bad else 0)

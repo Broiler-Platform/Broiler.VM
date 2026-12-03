@@ -1,0 +1,47 @@
+"""parth-rows.py <bundle> <repo>: W1-9's read of part H's --checks rows (readings.md H1); reads only. A --checks line
+belongs to part H's population when its row name (the text before the first ': ', or before the second) is a string
+the six suites' sources hold at the base (EvalScopeCorpus, ScriptDeclarationCorpus, ScriptReferrerCorpus,
+WideLoweringChecks, FinallyMatrixChecks, BinderChecks). Writes after/judgement/parth/rows.txt: every such base row with
+its verdict at both commits, and each whose line differs, with both lines."""
+import re, subprocess, sys, os
+B, R = sys.argv[1], sys.argv[2]
+S = 'src/compositions/Broiler.VM.Composition.JavaScript.SliceCompiler/'
+suites = ['EvalScopeCorpus', 'ScriptDeclarationCorpus', 'ScriptReferrerCorpus', 'WideLoweringChecks', 'FinallyMatrixChecks', 'BinderChecks']
+def src(c, f): return subprocess.run(['git', '-C', R, 'show', '%s:%s%s.cs' % (c, S, f)], capture_output=True, text=True).stdout
+text = {c: {f: src(c, f) for f in suites} for c in ('61a9c37f', '7661ae1e')}
+def lines(p):
+    out = []
+    for l in open(p, encoding='utf-8'):
+        m = re.match(r'^(ok|FAIL|SKIP)\s+(.*)$', l.rstrip('\n'))
+        if m: out.append((m.group(1), m.group(2)))
+    return out
+def suite_of(body, c):
+    parts = body.split(': ')
+    for k in (1, 2):
+        name = ': '.join(parts[:k])
+        for f in suites:
+            if '"' + name + '"' in text[c][f] or '"' + name + ':' in text[c][f] or '$"' + name in text[c][f]: return f, name
+    return None, None
+base = lines(os.path.join(B, 'base/checks.txt')); after = lines(os.path.join(B, 'after/checks.txt'))
+after_by = {}
+for v, body in after:
+    f, n = suite_of(body, '7661ae1e')
+    if f: after_by.setdefault(n, []).append((v, body))
+out = ['# part H --checks rows (the six suites, as the base holds them), base against after; parth-rows.py, reads only']
+counts = {'rows': 0, 'identical': 0, 'differs': 0, 'absent after': 0, 'not ok': 0}
+seen = set()
+for v, body in base:
+    f, n = suite_of(body, '61a9c37f')
+    if not f: continue
+    counts['rows'] += 1
+    al = [x for x in after_by.get(n, []) if x[1] == body]
+    if v != 'ok': counts['not ok'] += 1
+    if al: counts['identical'] += 1; continue
+    cand = after_by.get(n, [])
+    if cand: counts['differs'] += 1; out.append('DIFFERS %s | %s\n  base:  %s %s\n  after: %s' % (f, n, v, body[:400], ' || '.join(x[0] + ' ' + x[1][:400] for x in cand)))
+    else: counts['absent after'] += 1; out.append('ABSENT AFTER (by name) %s | %s\n  base:  %s %s' % (f, n, v, body[:400]))
+na = sum(1 for v, body in after if suite_of(body, '7661ae1e')[0] and v != 'ok')
+out.insert(1, '# counts: %s; after rows of the six suites not ok: %d' % (counts, na))
+os.makedirs(os.path.join(B, 'after/judgement/parth'), exist_ok=True)
+open(os.path.join(B, 'after/judgement/parth/rows.txt'), 'w').write('\n'.join(out) + '\n')
+print('\n'.join(out[:2]))

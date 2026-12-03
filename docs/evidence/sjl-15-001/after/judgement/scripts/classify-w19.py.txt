@@ -1,0 +1,200 @@
+# classify-w19.py (W1-9: s03/scripts/classify.py, unchanged in its classes, with --listing added, which writes every line
+# with its class, its facts and its decoded difference from W1-9's decoder output, --decode) <compare.txt> [--records COMMIT] [--facts x3.txt.gz ...] [--ne1 ne1.txt.gz ...] [--pending pending.tsv]
+#
+# Each difference line of an identity comparison (eng/compare-parse-corpus.py identity), given the class the rule as the
+# three 2026-11-30 revisions revise it admits it by, or UNCLASSIFIED. Scratch only; decides nothing.
+#
+# The by-row lists are read from the branch's records at COMMIT (default HEAD of /home/user/vm-w1):
+#   - decision-rule-area-revised-2026-11-30b.md: rows EE0054's and EE0170's place (tables, base and after lists), row
+#     EA0005's count (the 21-row table, base and after lists);
+#   - decision-rule-area-revised-2026-11-30c.md: class P's ten inputs (table) and row EA0005's reach (the nine, base list);
+#   - README.md: row EA0005's place (the bullet "Row EA0005's place moves, listed by row"), the seven E6 lines of answer
+#     20 (the predeclared list), MR2's byte-only modules (reading PR-MR2a), row AB1's test262 path (the predeclared list),
+#     and, once SJL-15.3's cut-over record exists on the branch, its row lists (any "| Txxxxxx |" table row naming a row
+#     id in its row column), read from docs/evidence/sjl-15-001/README.md and the cut-over record file if present.
+# Class P's listed kinds are attributed per compilation by a scratch instrumentation (--facts, x3's format: BEGIN lines
+# keyed id/population/variant/form, then FACTS lines naming the fact, direction and why). Row NE1 by --ne1 (NE1 lines:
+# BEGIN keys, then NAME lines, place, the lowering's name, the model's name).
+# --pending names id<TAB>class<TAB>why rows that the records do not list yet (each printed as PENDING:<class>).
+import sys, re, gzip, subprocess, collections, argparse
+
+ap = argparse.ArgumentParser()
+ap.add_argument('compare')
+ap.add_argument('--records', default='HEAD')
+ap.add_argument('--facts', action='append', default=[])
+ap.add_argument('--ne1', action='append', default=[])
+ap.add_argument('--pending')
+ap.add_argument('--judged')
+ap.add_argument('--show', type=int, default=400)
+ap.add_argument('--listing')
+ap.add_argument('--decode')
+a = ap.parse_args()
+
+def show(path):
+    r = subprocess.run(['git', '-C', '/home/user/vm-w1', 'show', a.records + ':' + path], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else ''
+
+B = 'docs/evidence/sjl-15-001/'
+r30b = show(B + 'decision-rule-area-revised-2026-11-30b.md')
+r30c = show(B + 'decision-rule-area-revised-2026-11-30c.md')
+readme = show(B + 'README.md')
+cutover = show(B + 'window-1/cut-over.md')
+# (fixer, 2026-11-30: SJL-15.3's cut-over record is JSD-0088's dated section; its by-input tables are read too, and a table
+# row whose class cell is exactly P lists a class P input by row, as the 30c file's table does)
+jsd88 = show('src/Broiler.VM.Profile.JavaScript/docs/decisions/0088-static-semantics-move-to-the-shared-frontend.md')
+assert r30b and readme, 'records not found at ' + a.records
+
+def table_rows(text):
+    for l in text.split('\n'):
+        m = re.match(r'^\s*\| ([TJ]\d{6}) \|(.*)\|\s*$', l)
+        if m:
+            yield m.group(1), [c.strip() for c in m.group(2).split('|')]
+
+def codes(cell):
+    return re.findall(r'`([0-9:;]+)`', cell)
+
+# 30b: place rows and the count rows
+sec = r30b[r30b.index('## What was seen'):r30b.index('## What changed')]
+ee0054 = {}; ee0170 = {}; eacount = {}
+part = None
+for l in sec.split('\n'):
+    if 'Row EE0054' in l: part = 'EE0054'
+    elif 'Row EE0170' in l: part = 'EE0170'
+    elif 'Row EA0005' in l: part = 'EACOUNT'
+    m = re.match(r'^\s*\| ([TJ]\d{6}) \|(.*)\|\s*$', l)
+    if m and part:
+        cells = [c.strip() for c in m.group(2).split('|')]
+        base, after = codes(cells[-2]), codes(cells[-1])
+        if base and after:
+            {'EE0054': ee0054, 'EE0170': ee0170, 'EACOUNT': eacount}[part][m.group(1)] = (base[0], after[0])
+
+# 30c: class P's ten and row EA0005's reach
+p_rows = {}; reach = {}
+if r30c:
+    sec = r30c[r30c.index('## What was seen'):r30c.index('## What changed')]
+    part = None
+    for l in sec.split('\n'):
+        if 'Class P, the ten inputs' in l: part = 'P'
+        elif "Class F, row EA0005's" in l: part = 'REACH'
+        m = re.match(r'^\s*\| ([TJ]\d{6}) \|(.*)\|\s*$', l)
+        if m and part == 'P': p_rows[m.group(1)] = [c.strip() for c in m.group(2).split('|')]
+        elif m and part == 'REACH':
+            cells = [c.strip() for c in m.group(2).split('|')]
+            reach[m.group(1)] = codes(cells[-2])[0]
+
+# README: EA0005 place list, the seven, MR2 modules, AB1 path
+def ids_between(text, start, end):
+    i = text.index(start); j = text.index(end, i)
+    return set(re.findall(r'[TJ]\d{6}', text[i:j]))
+ea_place = ids_between(readme, "**Row EA0005's place moves, listed by row.**", "each class F's row EA0005 under answer 25")
+seven = ids_between(readme, 'the seven E6 lines of answer 20 among them if the base accepts them', 'variant E6); row EE0130')
+mr2 = ids_between(readme, '**Reading PR-MR2a, the bytes of MR2', 'Taken: a length or prefix byte')
+ab1_paths = re.findall(r"`(annexB/[^`]+\.js)`", readme[readme.index('Row AB1: `semantics/annex-b/ab1/0005`'):][:400])
+# the cut-over record's rows, once it exists: | id | row | ...
+listed = collections.defaultdict(set)
+p_listed = set()
+for i, cells in table_rows(jsd88):
+    if any(c == 'P' for c in cells): p_listed.add(i)
+for text in (readme, cutover, jsd88):
+    for i, cells in table_rows(text):
+        for c in cells:
+            mm = re.match(r'^(AB1|MR2|NE1|LB1|H18|H20|PN1|EA0005|S7)\b', c)
+            if mm: listed[mm.group(1)].add(i)
+
+manifest = {}
+for l in open('/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-j/partb/corpus.manifest', encoding='utf-8'):
+    if l[:1] in 'TJ':
+        f = l.split('\t'); manifest[f[0]] = f[2]
+ab1 = {i for i, p in manifest.items() if any(p == 'test/' + q for q in ab1_paths)} | listed['AB1']
+
+pending = {}
+if a.pending:
+    for l in open(a.pending, encoding='utf-8'):
+        if l.strip() and not l.startswith('#'):
+            f = l.rstrip('\n').split('\t'); pending[f[0]] = (f[1], f[2] if len(f) > 2 else '')
+judged = {}
+if a.judged:
+    for l in open(a.judged, encoding='utf-8'):
+        if l.strip() and not l.startswith('#'):
+            f = l.rstrip('\n').split('\t'); judged[f[0]] = f[1]
+
+def read_keyed(paths, tag):
+    out = collections.defaultdict(list)
+    for p in paths:
+        op = gzip.open if p.endswith('.gz') else open
+        k = None
+        for l in op(p, 'rt', encoding='utf-8', errors='replace'):
+            f = l.rstrip('\n').split('\t')
+            if f[0] == 'BEGIN': k = ' '.join(f[1:5])
+            elif f[0] == tag and k: out[k].append(f[1:])
+    return out
+facts = read_keyed(a.facts, 'FACTS')
+names = read_keyed(a.ne1, 'NAME')
+
+LISTED_P = {('FF4', 'wider'), ('FF3', 'narrower', 'eval-only'), ('FF5body', 'narrower', 'mentions-eval'),
+            ('FF5params', 'narrower', 'mentions-eval'), ('FF3', 'wider'), ('FF5body', 'wider'), ('FF5params', 'wider')}
+def p_kind(i, key):
+    fl = facts.get(key)
+    if not fl: return None
+    kinds = set()
+    for f in fl:
+        k3 = (f[0], f[1], f[2]); k2 = (f[0], f[1])
+        if k3 in LISTED_P or k2 in LISTED_P: kinds.add('P')
+        elif i in p_rows or i in p_listed: kinds.add('P-row')
+        elif i in judged: kinds.add('P-judged')
+        else: return 'UNLISTED-P-KIND ' + '/'.join(f[:3])
+    return 'P' if kinds == {'P'} else ('P-row' if 'P-row' in kinds else 'P-judged')
+
+def diags(s): return [] if s in ('', '-') else s.split(';')
+
+out = collections.Counter(); rows = []
+for line in open(a.compare, encoding='utf-8'):
+    if line.startswith('#') or line.startswith('id\t') or not line.strip(): continue
+    f = line.rstrip('\n').split('\t'); i, pop, var, form, what, base, after = f[:7]
+    if what == 'incomplete':
+        c = 'INCOMPLETE'
+    else:
+        key = '%s %s %s %s' % (i, pop, var, form); c = 'UNCLASSIFIED'
+        if what == 'diagnostics':
+            b, af = diags(base), diags(after)
+            if i in ee0170 and b == [ee0170[i][0]] and af == [ee0170[i][1]]: c = 'F-EE0170-place'
+            elif i in ee0054 and b == [ee0054[i][0]] and af == [ee0054[i][1]]: c = 'F-EE0054-place'
+            elif i in eacount and ';'.join(b) == eacount[i][0] and af == [eacount[i][1]]: c = 'F-EA0005-count'
+            elif i in ea_place and var == 'E6' and b == ['2216:0:0'] and len(af) == 1 and af[0].startswith('2216:') and af[0] != '2216:0:0': c = 'F-EA0005-place'
+            elif len(af) == 1 and len(b) > 1 and b[0] == af[0]: c = 'S7'
+        elif what == 'outcome':
+            if var == 'E6' and base.startswith('accepted') and after.startswith('refused 2216:') and i in seven: c = 'F-EA0005-outcome'
+            elif var == 'E6' and i in reach and base == 'refused ' + reach[i] and after.startswith('accepted'): c = 'F-EA0005-reach'
+            elif i in pending: c = 'PENDING:' + pending[i][0]
+        elif what == 'artifact':
+            cs = []
+            pk = p_kind(i, key)
+            if pk and not pk.startswith('UNLISTED'): cs.append(pk)
+            if i in ab1: cs.append('F-AB1-bytes')
+            if i in mr2 and pop in ('B1', 'B2'): cs.append('F-MR2-bytes')
+            if names.get(key): cs.append('F-NE1-name')
+            if i in pending: cs.append('PENDING:' + pending[i][0])
+            if cs: c = '+'.join(cs)
+            elif pk: c = 'UNCLASSIFIED(' + pk + ')'
+    out[c] += 1; rows.append((c, line.rstrip('\n')))
+for c, n in sorted(out.items()): print('%-40s %d' % (c, n))
+if a.listing:
+    dec = {}
+    if a.decode:
+        for l in open(a.decode, encoding='utf-8'):
+            if l.startswith('#'): continue
+            f = l.rstrip('\n').split('\t'); dec[f[0]] = f[1:]
+    with open(a.listing, 'w', encoding='utf-8') as o:
+        o.write('class\tid\tpopulation\tvariant\tform\twhat\tbase\tafter\tfacts (row direction why place fn|arrow)\tdecoded: sections that differ\tdecoded: units base/after\tdecoded: units that differ\n')
+        for c, l in rows:
+            f = l.split('\t'); key = '%s %s %s %s' % tuple(f[:4])
+            fl = '; '.join(' '.join(x for x in ff if x) for ff in facts.get(key, [])) or '-'
+            d = dec.get('%s.%s.%s.%s.bin' % tuple(f[:4]), ['-', '-', '-', '-', '-']) if f[4] == 'artifact' else ['-', '-', '-', '-', '-']
+            o.write('\t'.join([c] + f[:7] + [fl, d[2], d[3], d[4]]) + '\n')
+shown = 0
+for c, l in rows:
+    if c.startswith('UNCLASSIFIED') or c.startswith('PENDING') or c == 'INCOMPLETE':
+        if shown < a.show: print('  ', c, l[:300]); shown += 1
+print('# records at', a.records, '- lists read: EE0054', len(ee0054), 'EE0170', len(ee0170), 'EA0005-count', len(eacount),
+      'EA0005-place', len(ea_place), 'seven', len(seven), 'MR2', len(mr2), 'AB1', len(ab1), 'P-rows', len(p_rows),
+      'EA0005-reach', len(reach), 'P-listed (JSD-0088)', len(p_listed), 'cut-over rows', {k: len(v) for k, v in listed.items()})

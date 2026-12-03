@@ -1,0 +1,47 @@
+"""partb-check.py <listing.tsv> <dump.txt> <out>: W1-9's read of part B's listing against its decoded differences
+(readings.md B2, B3); reads only. Per class: the lines, and for each artifact line whether its decode shows the move
+its class names: class P's FF4 wider a unit gaining PushScope; FF3 narrower a unit losing NewArguments; FF5 narrower a
+unit losing a name search (ResolveName, GetObjectBinding, SetObjectBinding, WithBaseObject) or a flag; row AB1 a unit
+gaining the alias store (LoadScoped, StoreScoped); MR2's byte-only move a unit's flags losing Async with its code the
+same. Lines that do not show it are listed with their operand-level dump where one was taken."""
+import collections, re, sys
+rows = [l.rstrip('\n').split('\t') for l in open(sys.argv[1], encoding='utf-8')][1:]
+out = []
+cnt = collections.Counter(r[0] for r in rows)
+out.append('# lines per class: ' + ', '.join('%s %d' % kv for kv in sorted(cnt.items())) + '; total %d' % len(rows))
+what = collections.Counter((r[0], r[5]) for r in rows)
+out.append('# lines per class and what differs: ' + ', '.join('%s/%s %d' % (a, b, n) for (a, b), n in sorted(what.items())))
+miss = []
+shown = collections.Counter()
+for r in rows:
+    if r[5] != 'artifact': continue
+    d = r[11]
+    if r[0] == 'F-AB1-bytes': ok = '+LoadScoped +StoreScoped' in d; shown['AB1', ok] += 1
+    elif r[0] == 'F-MR2-bytes': ok = bool(re.search(r'flags=0x[0-9a-f]+\([^)]*Async\)->0x[0-9a-f]+\((?![^)]*Async)', d)) and d.endswith('code same'); shown['MR2', ok] += 1
+    else:
+        kinds = set(' '.join(x.split()[:2]) for x in r[8].split('; '))
+        ok = True
+        for k in kinds:
+            if k == 'FF4 wider': o = '+PushScope' in d
+            elif k == 'FF3 narrower': o = '-NewArguments' in d
+            elif k.startswith('FF5'): o = bool(re.search(r'-(ResolveName|GetObjectBinding|SetObjectBinding|WithBaseObject)', d)) or 'flags=' in d
+            else: o = False
+            shown[k, o] += 1; ok = ok and o
+    if not ok: miss.append(r)
+out.append('# decode shows the move the class names, per class or fact kind (True) or not (False): ' + ', '.join('%s %s %d' % (k, o, n) for (k, o), n in sorted(shown.items())))
+out.append('# artifact lines whose decode does not show it at the unit level: %d (each below, with the operand-level dump of dump.txt where taken)' % len(miss))
+dump = collections.defaultdict(list)
+for l in open(sys.argv[2], encoding='utf-8'):
+    f = l.rstrip('\n').split('\t'); dump[f[0]].append(f)
+for r in miss:
+    name = '.'.join(r[1:5]) + '.bin'
+    out.append('%s %s %s %s %s | facts: %s | units: %s' % (r[0], r[1], r[2], r[3], r[4], r[8], r[11]))
+    if name in dump:
+        b = {f[2]: f for f in dump[name] if f[1] == 'base'}; a = {f[2]: f for f in dump[name] if f[1] == 'after'}
+        for u in sorted(set(b) & set(a), key=lambda s: int(s[1:])):
+            if b[u][5] != a[u][5]:
+                bi = b[u][5].split('; '); ai = a[u][5].split('; ')
+                diffs = ['%s -> %s' % (x, y) for x, y in zip(bi, ai) if x != y]
+                out.append('    %s %s: %d instruction(s) differ in operands: %s' % (u, b[u][3], len(diffs), '; '.join(diffs[:6])))
+open(sys.argv[3], 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+print('\n'.join(out[:4]))
