@@ -1928,3 +1928,43 @@ Every part's verdict but E's and G's (PR-1); part S's control and `SliceSourcePr
 window-2 controls and part F's slice control; classes R and C of part S, listed from the window-2 base's reports before
 any after run of window 2. Corpus revision 45, which retires the four divergence lines part E's C1 lists, follows this
 evidence's merge. Nothing here is declared met or accepted, and the hold of reading PR-7 ends when this evidence merges.
+
+### Corpus revision 45 and the vectors pin's move
+
+*(Noted 2026-12-03, at the move of this family's vectors pin to corpus revision 45, on the branch `vm-pin45`, before
+it merges; the notes above are left as written.)* Part E's reading above reads "Their divergence lines are for the next
+corpus revision to retire (R0:221).", and "What waits for window 2" reads "Corpus revision 45, which retires the four
+divergence lines part E's C1 lists, follows this evidence's merge." **Corpus revision 45 merged** in Broiler.JS as
+Broiler-Platform/Broiler.JS#1156, `783e57592d09ac4410a169de6300fb8b7c9e7400`, after this evidence's merge `82990052`
+(Broiler-Platform/Broiler.VM#241). Its row 45 in `conformance/vectors/REVISIONS.md` "Retires Broiler.VM's
+`divergence.broiler-vm` fields of the semantics area, every one, 4 fields under 2 reasons, which its SJL-15.3 window 1,
+its lowering on the model, corrects": `semantics/annex-b/ab1/0005` (reason `vm-ab1`, row AB1), which stays
+`impl-defined`, and `semantics/jumps/lb1/0001`, `0002` and `0003` (reason `vm-lb1`, row LB1), which become `normative`
+again, the four changes part E lists in its class C1, by the rule's "a divergence field that no longer holds is retired
+by the next corpus revision (decision D61, the route the syntax vectors took)" (R0:221). Broiler.JS lists them in its
+`docs/evidence/corpus-revision-45/retired-divergences-revision-45.tsv`. **This family's vectors pin takes it**: the
+branch's first commit `f982aaeb` moves `src/tests/vectors/pins/vectors.pin` from revision 44 (Broiler.JS `cc69a455`)
+to the merge `783e5759`, in the form of the pin commit's `99213fc8` (Broiler-Platform/Broiler.VM#239), and
+[`pin-45/`](pin-45/README.md) files its base and head runs, the negative control and their comparison, as `pin-13/`
+filed the pin commit's. Every verdict that moves is one of the four retired fields' vectors, from matching where the
+divergence no longer holds to matching, and the negative control reports its one vector. Part E's verdict, judged at
+window 1 alone on its retained runs at revision 44, is not read again, and no part's verdict moves.
+
+**When it lands.** Read before anything was committed: part E is the one part whose population names the vectors pin,
+"at the window-1 base" (R0:217), and no part judged at window 2 reads it, so the move is no part of window 2's window
+(R0:107). The reading taken, the session's under the owner's direction of 2026-10-18: it lands before window 2's
+branch is cut, and so in window 2's base and after commit alike. *Not taken:* hold the pin at revision 44 until SJL-15.4
+merges. The lines read are in `pin-45/README.md`.
+
+**Answer 35d's correction is made in Broiler.JS.** The note above on PR-26's V029 and V030 reads "Broiler.JS's
+correspondence row is corrected at its next records change." Corpus revision 45 is that change: Broiler.JS's bundle
+`sjl-15-001`'s `correspondence-broiler-js.md` gains, at `783e5759`, a note that opens "*(Noted 2026-12-03, at corpus
+revision 45, under the owner's answer 35d of 2026-12-01; the row and the finding above are left as written.)* **Row
+AB1 and finding J6 on probes V029 and V030.** Broiler.VM's SJL-15.3 window 1 found, at its rehearsal, that the
+Broiler.VM answers this column records for V029 and V030 come from the probes' order, not from Broiler.VM's Annex B",
+and reads row AB1's probes and class cells and finding J6 without V029 and V030, V028 staying as recorded. It also reads
+this README's "at both the base and the after commit", in the note on V029 and V030, as naming the rehearsal's commits,
+the base `61a9c37f` and the window branch's `e995ee00`, and finds the same answer at the after commit `7661ae1e` and
+at `82990052` in the vectors `semantics/annex-b/ab1/0012` and `0013`. This bundle's own copy of row AB1 in
+[`correspondence.md`](correspondence.md) gains a note of this date pointing here. No class of this bundle's rule moves:
+V029 and V030 were never in a correction list.
