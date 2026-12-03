@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# decode-run.sh: W1-9's reading aid for part B's decoded differences (readings.md B2), one locked run through run.sh.
+# Outside the lock: a git archive of the after commit without docs/evidence/ (no rule run; the format assembly alone is
+# built from it) under /home/user/vm-w1ev-build/dec. Inside one lock (steps.sh): build the format project in Release with
+# --disable-build-servers, build the decoder against it, check both bytes archives' sha256 against the runs' records, and
+# decode every pair. Afterwards the tree and the decoder's bin/obj are deleted.
+set -u
+E2=/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2
+J=/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-j
+EV=/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev
+W=/home/user/vm-w1ev-build/dec; O=$J/decode; mkdir -p $O
+[ -e /home/user/vm-w1ev-build ] && { echo "REFUSED: build folder exists" >> $O/status.txt; exit 3; }
+f=$(df -m / | awk 'NR==2{print $4}'); echo "$(date -u +%FT%TZ) free $f MiB before the archive" >> $O/status.txt
+mkdir -p $W/tree
+git -C /home/user/Broiler.VM archive --format=tar 7661ae1e6af332e4c722496b685d379f3adb5930 -- . ':(exclude)docs/evidence' | tar -x -C $W/tree
+echo "$(date -u +%FT%TZ) archive 7661ae1e without docs/evidence: $(du -sm $W/tree | cut -f1) MiB; free $(df -m / | awk 'NR==2{print $4}') MiB" >> $O/status.txt
+cat > $W/steps.sh <<'EOS'
+set -u
+O=$1; EV=$2; J=$3
+cd tree
+dotnet build src/Broiler.VM.Profile.JavaScript.Format -c Release --disable-build-servers -nologo > $O/build-format.log 2>&1; echo "build-format rc=$?" >> $O/status.txt
+FMT=$(ls $PWD/src/Broiler.VM.Profile.JavaScript.Format/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.Format.dll)
+dotnet build $J/decoder/decoder.csproj -c Release --disable-build-servers -nologo -p:FmtDll=$FMT > $O/build-decoder.log 2>&1; echo "build-decoder rc=$?" >> $O/status.txt
+( cd $EV && sha256sum base/bytes-run/bytes-base.tar.gz after/compare/bytes-after.tar.gz ) > $O/archives.sha256
+grep -q 6978ea08c853eb7d883f890d56578f2801afddb3cf8f346b1e9d4a5464495497 $O/archives.sha256 && grep -q 24df383c6ed181f87dcc6e14c65b7a776fbf030a164130879be9f077fb0694bf $O/archives.sha256 && echo "archives equal the runs' digests" >> $O/status.txt
+dotnet $J/decoder/bin/Release/net10.0/w19decode.dll $EV/base/bytes-run/bytes-base.tar.gz $EV/after/compare/bytes-after.tar.gz $O/decode.tsv > $O/decode.out.txt 2>&1; echo "decode rc=$?" >> $O/status.txt
+EOS
+bash $E2/scripts/run.sh decode $O $W -- bash $W/steps.sh $O $EV $J
+echo "$(date -u +%FT%TZ) run rc=$?" >> $O/status.txt
+rm -rf /home/user/vm-w1ev-build $J/decoder/bin $J/decoder/obj
+echo "$(date -u +%FT%TZ) deleted the tree and the decoder's bin/obj; free $(df -m / | awk 'NR==2{print $4}') MiB" >> $O/status.txt
+echo DONE > $O/DONE

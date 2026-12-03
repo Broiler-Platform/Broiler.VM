@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# git-reads.sh <repo> <out-dir>: W1-9's git reads for the conditions table (README, after sjl-13-001/README.md:579-587)
+# and part D (rules N12, N16, I5, I3), over the repository's objects; reads only. Each line names the command it ran.
+set -u
+R=$1; O=$2; mkdir -p $O/commits $O/partd
+G() { echo "\$ git $*"; git -C $R "$@" 2>&1; echo; }
+A=7661ae1e6af332e4c722496b685d379f3adb5930; BASE=61a9c37fd0369d14ee30bb95bc5633cc365f01de
+R5=8b4e7d62; T=0ef50e22; PIN=61a9c37f; S2=467ad7c395234b335c816b8f49ae5b505740e32c
+{
+echo "# W1-9's git reads of the commits the rule names (R0:85-118), $(date -u +%FT%TZ); evidence head as of the read: $(git -C $R rev-parse HEAD)"
+G rev-parse $R5 $T $PIN $S2 $BASE $A
+G log -1 --format='%H %P %s' $A
+G rev-parse "$A^1" "$A^2"
+G rev-list --first-parent $BASE..$A
+for c in $R5 $T $PIN $S2; do echo "\$ git merge-base --is-ancestor $c $BASE"; git -C $R merge-base --is-ancestor $c $BASE && echo yes || echo NO; done; echo
+echo "\$ git merge-base --is-ancestor $R5 $T"; git -C $R merge-base --is-ancestor $R5 $T && echo yes || echo NO; echo
+G diff --name-only "$T^1" $T
+G diff --name-only "$PIN^1" $PIN
+for c in $R5 $BASE $A HEAD; do G rev-parse "$c:docs/evidence/sjl-15-001/decision-rule-area.md"; done
+G ls-tree $A docs/evidence/sjl-15-001/ 
+echo "\$ git diff --stat $A HEAD -- 'docs/evidence/sjl-15-001/decision-rule-area*.md'"; git -C $R diff --stat $A HEAD -- 'docs/evidence/sjl-15-001/decision-rule-area*.md'; echo "(empty: no rule file changes)"; echo
+for p in .github/workflows/test262-evidence.yml eng/test262-evidence.py eng/compare-test262-forms.py eng/compare-parse-corpus.py src/compositions/Broiler.VM.Composition.JavaScript.SliceCompiler/ParseCorpus.cs src/tests/corpus/parse-1/corpus.manifest src/tests/vectors/pins/vectors.pin src/tests/conformance/pins/test262.pin; do G rev-parse "$T:$p" "$BASE:$p" "$A:$p"; done
+G show $BASE:src/tests/vectors/pins/vectors.pin
+echo "# SJL-11.4 (R0:111-112): its admission commit adds regexp-duplicate-named-groups to SuiteFeatures.cs's AdmittedProposals"
+echo "\$ git grep -c regexp-duplicate-named-groups <every remote ref> -- '*SuiteFeatures.cs'"
+for r in $(git -C $R for-each-ref --format='%(refname)' refs/remotes/); do n=$(git -C $R grep -c regexp-duplicate-named-groups $r -- '*SuiteFeatures.cs' 2>/dev/null | wc -l); [ "$n" != 0 ] && echo "$r: $n"; done; echo "(end of list)"
+G log --oneline -3 origin/main
+} > $O/commits/commit-conditions.txt
+{
+echo "# W1-9's git reads for part D (R0:209 as R16:152-164), $(date -u +%FT%TZ)"
+G diff --name-status $BASE $A -- src/Broiler.VM.Profile.JavaScript.Compiler/
+echo "\$ grep -n the N12 count and its dated paragraphs (DiagnosticRegistryRuleTests.cs at $A)"; git -C $R show $A:src/tests/Broiler.VM.Architecture.Tests/DiagnosticRegistryRuleTests.cs | grep -n -E 'FIFTY-NINTH|FOUR OF THEM ARE GONE|count read 58|Assert.Equal\(55'; echo
+git -C $R show $A:src/tests/Broiler.VM.Architecture.Tests/DiagnosticRegistryRuleTests.cs | sed -n '876,885p'; echo
+echo "\$ rule I5's register rows of milestone SJL-15.3 (retired-members.json at $A)"; git -C $R show $A:src/tests/Broiler.VM.Architecture.Tests/retired-members.json | grep -n -B1 -A2 '"milestone": "SJL-15.3"'; echo
+echo "\$ rule I5's register paragraph for SJL-15.3 (retired-members.json at $A)"; git -C $R show $A:src/tests/Broiler.VM.Architecture.Tests/retired-members.json | sed -n '/SJL-15.3, window 1 (JSD-0088, 2026-11-30)/,/^ *"[A-Z(].*\]/p' | head -30; echo
+echo "\$ rule I5's scanned file list (I5RetiredDuplicatesRuleTests.cs at $A), lines naming JsBinder"; git -C $R show $A:src/tests/Broiler.VM.Architecture.Tests/I5RetiredDuplicatesRuleTests.cs | grep -n 'JsBinder' ; echo "(none means the deleted files are no longer scanned)"; echo
+echo "\$ rule I3's register row (rules.register.json at $A), its nonVacuousWhen"; git -C $R show $A:src/tests/Broiler.VM.Architecture.Tests/rules.register.json | python3 -c "import json,sys; d=json.load(sys.stdin); rs=d['rules'] if isinstance(d,dict) else d; [print(r['nonVacuousWhen']) for r in rs if r.get('id')=='I3']"; echo
+echo "\$ rule N16: its test and the slice manifest unchanged between the base and the after commit"
+G diff --stat $BASE $A -- src/tests/Broiler.VM.Architecture.Tests/N16WideSurfaceRuleTests.cs
+G diff --stat $BASE $A -- src/Broiler.VM.Profile.JavaScript.Format/
+echo "(an empty diff stat means unchanged)"
+} > $O/partd/partd-reads.txt
+echo done

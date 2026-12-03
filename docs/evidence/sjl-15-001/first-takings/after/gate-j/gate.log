@@ -1,0 +1,4 @@
+2026-12-02T13:46:01Z lock w17-j WAIT
+2026-12-02T13:46:01Z lock w17-j HELD
+2026-12-02T13:46:01Z gate w17-j PASS load1=0.96 procs=none checks=0
+2026-12-02T13:48:12Z stop-servers: done, remaining:

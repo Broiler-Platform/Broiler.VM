@@ -1,0 +1,59 @@
+2026-12-02T16:47:38Z start after 7661ae1e6af332e4c722496b685d379f3adb5930 pid 10209
+2026-12-02T16:47:49Z start build (12125 MiB free)
+2026-12-02T16:49:26Z end build rc=0
+2026-12-02T16:49:26Z start partd (11979 MiB free)
+2026-12-02T16:50:16Z end partd rc=0
+2026-12-02T16:50:16Z start checks (11977 MiB free)
+2026-12-02T16:56:36Z end checks rc=0
+2026-12-02T16:56:36Z start parse-corpus-run1 (11977 MiB free)
+2026-12-02T17:09:28Z end parse-corpus-run1 rc=0
+2026-12-02T17:09:28Z start parse-corpus-run2 (11909 MiB free)
+2026-12-02T17:22:09Z end parse-corpus-run2 rc=0
+2026-12-02T17:22:09Z start parse-corpus-run3 (11841 MiB free)
+2026-12-02T17:39:31Z end parse-corpus-run3 rc=0
+2026-12-02T17:39:31Z start census-inputs (11726 MiB free)
+2026-12-02T17:39:33Z end census-inputs rc=0
+2026-12-02T17:39:34Z start census-test (11479 MiB free)
+2026-12-02T17:39:55Z end census-test rc=0
+2026-12-02T17:39:56Z start identity (11726 MiB free)
+2026-12-02T17:40:07Z end identity rc=1
+2026-12-02T17:40:07Z FAILED identity rc=1: answer 35c, the same function once more on the same binaries (identity-rerun)
+2026-12-02T17:40:18Z end identity-rerun rc=1
+2026-12-02T17:40:18Z start determinism (11702 MiB free)
+2026-12-02T17:40:42Z end determinism rc=0
+2026-12-02T17:40:42Z start bytes-after (11702 MiB free)
+2026-12-02T17:44:31Z end bytes-after rc=0
+2026-12-02T17:45:35Z after bytes written and compressed; 11493 MiB free
+2026-12-02T17:45:35Z start vectors (11493 MiB free)
+2026-12-02T17:51:40Z end vectors rc=0
+2026-12-02T17:51:40Z start fuzz-wide (11482 MiB free)
+2026-12-02T17:51:56Z end fuzz-wide rc=0
+2026-12-02T17:51:56Z start fuzz-slice-1 (11482 MiB free)
+2026-12-02T17:52:34Z end fuzz-slice-1 rc=0
+2026-12-02T17:52:34Z start fuzz-slice-2 (11482 MiB free)
+2026-12-02T17:53:13Z end fuzz-slice-2 rc=0
+2026-12-02T17:53:13Z start fuzz-slice-3 (11482 MiB free)
+2026-12-02T17:53:51Z end fuzz-slice-3 rc=0
+2026-12-02T17:53:51Z start fuzz-slice-4 (11482 MiB free)
+2026-12-02T17:54:27Z end fuzz-slice-4 rc=0
+2026-12-02T17:54:27Z start twins (11482 MiB free)
+2026-12-02T17:54:46Z end twins rc=0
+2026-12-02T17:54:46Z start publication-executiononly (11482 MiB free)
+2026-12-02T17:56:04Z end publication-executiononly rc=0
+2026-12-02T17:56:05Z publication-executiononly: publish folders and the root's RID intermediates deleted; 11479 MiB free
+2026-12-02T17:56:05Z start publication-slicecompiler (11479 MiB free)
+2026-12-02T18:15:46Z end publication-slicecompiler rc=0
+2026-12-02T18:15:47Z publication-slicecompiler: publish folders and the root's RID intermediates deleted; 11470 MiB free
+2026-12-02T18:15:47Z start publication-conformance (11470 MiB free)
+2026-12-02T18:17:55Z end publication-conformance rc=0
+2026-12-02T18:17:56Z publication-conformance: publish folders and the root's RID intermediates deleted; 11464 MiB free
+2026-12-02T18:17:56Z start publication-cli (11464 MiB free)
+2026-12-02T18:19:50Z end publication-cli rc=0
+2026-12-02T18:19:50Z publication-cli: publish folders and the root's RID intermediates deleted; 11459 MiB free
+2026-12-02T18:19:50Z start publication-polyglotcli (11459 MiB free)
+2026-12-02T18:21:40Z end publication-polyglotcli rc=0
+2026-12-02T18:21:41Z publication-polyglotcli: publish folders and the root's RID intermediates deleted; 11455 MiB free
+2026-12-02T18:22:12Z tree /home/user/w1-after-build deleted; 12989 MiB free
+2026-12-02T18:28:33Z part J start; build trees on disk: (none expected); arms: /home/user/w1-armA/net10.0 /home/user/w1-armB/net10.0 
+2026-12-02T18:30:41Z part J collector rc=0, children exiting other than 0: 0
+2026-12-02T18:30:41Z part J done; arm B (ok against base/armB-binaries-in-tree.sha256) and arm A (ok against after/armA-binaries-in-tree.sha256) deleted; 12798 MiB free

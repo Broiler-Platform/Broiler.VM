@@ -1,0 +1,11 @@
+# disk-sizing.sh 2026-12-02T15:50:03Z
+free now (df -m /): 8848 MiB
+gzip dry run saves: 211 MiB (gzip-dryrun.sh)
+best reachable before W1-6R: 9059 MiB
+trees: base blob 1171 du 1225; after blob 1172 du 1225 (first takings' archive.txt)
+retained (first takings): ev/base 36; arm B 10 (armB.txt: 10); ev/after 568, of which base-bytes outputs 211 and 35c-rerun copies 22; arm A 10 (assumed equal to arm B)
+W1-6R      start ~ 9059 | line 54 needs  9363 (short  304) | line 68 needs  9417 before extraction (short  358)
+W1-7R      start ~ 9013 | line 54 needs  9364 (short  351) | line 68 needs  9417 before extraction (short  404)
+base-bytes start ~ 8646 | line 54 needs  9363 (short  717) | line 68 needs  9417 before extraction (short  771)
+(if no 35c rerun copies) start ~ 8668 | line 54 needs  9363 (short  695) | line 68 needs  9417 before extraction (short  749)
+J          start ~8435: no tree, no build; only the 6G floor (6144) applies (CR:25), met

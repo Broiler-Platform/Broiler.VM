@@ -1,0 +1,29 @@
+2026-12-02T11:27:14Z start base 61a9c37fd0369d14ee30bb95bc5633cc365f01de pid 1748
+2026-12-02T11:27:42Z start build (8269 MiB free)
+2026-12-02T11:29:08Z end build rc=0
+2026-12-02T11:29:08Z start partd (8123 MiB free)
+2026-12-02T11:29:52Z end partd rc=0
+2026-12-02T11:29:52Z start checks (8121 MiB free)
+2026-12-02T11:35:22Z end checks rc=0
+2026-12-02T11:35:22Z start parse-corpus-run1 (8113 MiB free)
+2026-12-02T11:46:55Z end parse-corpus-run1 rc=0
+2026-12-02T11:46:55Z start census-inputs (8045 MiB free)
+2026-12-02T11:46:57Z end census-inputs rc=0
+2026-12-02T11:46:58Z start census-test (7798 MiB free)
+2026-12-02T11:47:20Z end census-test rc=0
+2026-12-02T11:47:22Z start vectors (8045 MiB free)
+2026-12-02T11:53:12Z end vectors rc=0
+2026-12-02T11:53:12Z start fuzz-wide (8034 MiB free)
+2026-12-02T11:53:28Z end fuzz-wide rc=0
+2026-12-02T11:53:28Z start fuzz-slice-1 (8034 MiB free)
+2026-12-02T11:54:06Z end fuzz-slice-1 rc=0
+2026-12-02T11:54:06Z start fuzz-slice-2 (8034 MiB free)
+2026-12-02T11:54:43Z end fuzz-slice-2 rc=0
+2026-12-02T11:54:43Z start fuzz-slice-3 (8034 MiB free)
+2026-12-02T11:55:21Z end fuzz-slice-3 rc=0
+2026-12-02T11:55:21Z start fuzz-slice-4 (8034 MiB free)
+2026-12-02T11:55:58Z end fuzz-slice-4 rc=0
+2026-12-02T11:55:58Z start twins (8034 MiB free)
+2026-12-02T11:58:18Z end twins rc=0
+2026-12-02T11:58:18Z arm B moved to /home/user/w1-armB/net10.0, every file's sha256 unchanged (35 files, 10 MiB)
+2026-12-02T11:58:30Z tree /home/user/w1-base-build deleted; 9440 MiB free

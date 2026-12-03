@@ -1,0 +1,7 @@
+slicecompiler/jit publish exit 0
+slicecompiler/jit/checks run exit 0
+slicecompiler/trimmed publish exit 0
+slicecompiler/trimmed/checks run exit 0
+slicecompiler/aot publish exit 0
+slicecompiler/aot/checks run exit 0
+slicecompiler: every mode published and run: True

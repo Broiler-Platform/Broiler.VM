@@ -1,0 +1,5 @@
+# findings after the sessions, 2026-12-02T11:55:58Z
+wide --findings /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/base/fuzz/wide-findings: absent files
+in-tree: ./docs/evidence/sjl-13-002/base/local/fuzz-findings.txt, 1 files
+in-tree: ./docs/evidence/sjl-13-002/after/local/fuzz-findings.txt, 1 files
+end of list

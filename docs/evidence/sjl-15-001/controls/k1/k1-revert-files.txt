@@ -1,0 +1,2 @@
+# k1: the reverted tree's file list (bin/ and obj/ excluded) against the clean archive's (clean-k1.files.sha256), 2026-12-03T05:51:17Z
+equal (6433 files)

@@ -1,0 +1,9 @@
+# part A completeness (sjl-13-001 part A, as R0:126 takes it), read by parta-reads.py from base/hosted, after/hosted and after/parta-comparisons; reads only
+## base: dispatched ref: refs/heads/main at 7661ae1e6af332e4c722496b685d379f3adb5930 | tested commit: 61a9c37fd0369d14ee30bb95bc5633cc365f01de | tested tree: clean | partition: 4 runners of 4 shards per form, 16 shards | allowance: fuel=100000000 wallClockMs=5000 | merging job: image ubuntu24 20261129.29.1; Linux-7.0.0-1018-aws-x86_64-with-glibc2.39 x86_64 cpus=4; sdk 11.0.100
+base bytecode: shard logs 16 of 16; run log exit code 1 (admitted 0, 1, 4); retention retainable=True reasons=[]; coverage whole=True; binaries log 5 lists, 1 distinct; whole: yes
+base native: shard logs 16 of 16; run log exit code 4 (admitted 0, 1, 4); retention retainable=True reasons=[]; coverage whole=True; binaries log 5 lists, 1 distinct; whole: yes
+## after: dispatched ref: refs/heads/main at 7661ae1e6af332e4c722496b685d379f3adb5930 | tested commit: 7661ae1e6af332e4c722496b685d379f3adb5930 | tested tree: clean | partition: 4 runners of 4 shards per form, 16 shards | allowance: fuel=100000000 wallClockMs=5000 | merging job: image ubuntu24 20261129.29.1; Linux-7.0.0-1018-aws-x86_64-with-glibc2.39 x86_64 cpus=4; sdk 11.0.100
+after bytecode: shard logs 16 of 16; run log exit code 1 (admitted 0, 1, 4); retention retainable=True reasons=[]; coverage whole=True; binaries log 5 lists, 1 distinct; whole: yes
+after native: shard logs 16 of 16; run log exit code 4 (admitted 0, 1, 4); retention retainable=True reasons=[]; coverage whole=True; binaries log 5 lists, 1 distinct; whole: yes
+comparison bytecode: variants in both 101742, differ 6, present in only one report 0
+comparison native: variants in both 101742, differ 11, present in only one report 0

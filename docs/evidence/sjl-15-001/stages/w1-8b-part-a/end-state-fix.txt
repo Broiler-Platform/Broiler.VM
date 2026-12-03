@@ -1,0 +1,63 @@
+taken 2026-12-03T07:47:54Z
+worktree /home/user/vm-w1 branch vm-w1-2026-11-29 head c00a4edb8e0dc4a023da321c03730ceef1a626e4
+status entries: 0
+Broiler.VM working tree status entries: 0; head b8b4b3733ccf8337340a5652e6e9a5ec56f61233
+broiler.js working tree status entries: 0; head bc858d1a6154f8cd26ffda33a972c400dade148a
+origin/main 7661ae1e6af332e4c722496b685d379f3adb5930 (after git fetch in /home/user/Broiler.VM)
+after 7661ae1e6af332e4c722496b685d379f3adb5930 parents 61a9c37fd0369d14ee30bb95bc5633cc365f01de c00a4edb8e0dc4a023da321c03730ceef1a626e4 
+first-parent base..after: 7661ae1e6af332e4c722496b685d379f3adb5930 
+R0 at 8b4e7d62: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+R0 at 61a9c37f: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+R0 at 7661ae1e: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+blob eng/compare-test262-forms.py: base 48e3091a872921849bab1f903b46698be0c69e33 after 48e3091a872921849bab1f903b46698be0c69e33
+blob eng/run-test262.py: base 695674a86701368e4ee19536198c446c77cbeee1 after 695674a86701368e4ee19536198c446c77cbeee1
+blob src/tests/conformance/pins/test262.pin: base f8678de1ad261b1774f68cb46ec43b66f3a4d539 after f8678de1ad261b1774f68cb46ec43b66f3a4d539
+blob .github/workflows/test262-evidence.yml: base 740a70f8d919ced6cd4bdf31f8bb2408f12fdcf7 after 740a70f8d919ced6cd4bdf31f8bb2408f12fdcf7
+blob eng/test262-evidence.py: base 55f71ee3da6844dd3e3aeb23ea98d24143222a88 after 55f71ee3da6844dd3e3aeb23ea98d24143222a88
+tree blob-size MiB (lib.sh rounding, +1): base 1171 after 1172
+disk: 12406 MiB free on /; /dev/shm 16088 MiB free
+machine: nproc 4, sdk 10.0.404, Ubuntu 24.04.5 LTS, Linux 6.18.44-fc-v1157 x86_64
+loadavg: 0.17 0.25 0.61 1/115 1514
+/home/user: Broiler.VM broiler-platform broiler.js broiler.regex broiler.unicode js-ci-teststep-build js-s115 js-w2jbase-build js-w2perf-build vm-w1 vm-w1-build 
+w1 build dirs and arms: (none expected)
+gate lock: -rw-r--r-- 1 root root 0 Dec  3 07:34 /dev/shm/s2-gate.lock; holders: 
+dotnet-like processes:
+ev/ entries: after after-first base base-first controls hosted hosted-import notes notes-a notes-c notes-r part-a-local 
+brief sha256: e0818ffc526fd3337d33daca6d080f52f6b83add70325063b44dcacc34307315
+gate scripts: 56c81ca44a7c7a580b9175f4763d16166cc4d517d2b5cf002a84caa88a7f55aa  sjl-rest/s2/ev2/scripts/run.sh;9061c28c15b706a90c44cada2e1d5ae1335f3f7d3c53d894fff4b2f06c7a819b  sjl-rest/s2/ev2/scripts/gate.sh;f405ecf873173e8742cbfe3798b810e8d2abcf6f31a155cdcc5c8c08f468c344  sjl-rest/s2/ev2/scripts/machine.sh;d83c3d96eafaf96e7e9e3ce96a4c53f6d07ee6ba1219e28d2b626d2602845f41  sjl-rest/s2/ev2/scripts/timed.py;
+# folder content digests (sha256 over sha256sum of every file, C-sorted by path) and file counts
+folder base files 135 digest 82b1c455de2abfea09c46d299ff15c18faa167e835d7f25331c45f3d6f13e29f
+folder after files 232 digest fd1d19bb0e889a9baeb17e27fa9a8481e37d2334b20bc4211f824b3a500d592a
+folder base-first files 126 digest 153aeac53e63a7854b582203c9e41b8c439663d9a723af541c9a0814834f2c7e
+folder after-first files 271 digest 3bbbf6ff330758c089ebe35767caa0dbff8b24833ab30648bc28a45d4cedcd99
+folder notes files 42 digest d2e3b11cd5f2f8182f1a44055ff3a72b9cfa014463689881976f320bc7a30c21
+folder notes-r files 518 digest 19a6d5adfe650548ae9ec96b2d7ca0011c039d2f0148b8301af0dc3095f49706
+folder notes-c files 366 digest a2b9191d7e1815cc6a9f1054872df473aa22cab7a95634ef5b3b261d43b349c4
+folder controls files 257 digest 6a5835b6011b9e323ae56c0503722073d7d358efb3a6861dead6ee411f9746a5
+folder hosted files 114 digest 3a36a68c51e85c922666b91bc27ee651f3036bf9250a80d49c5593eb63940ba9
+folder hosted-import files 125 digest 0692c865a4cbcc1a5992f885d790022e2cbb481a7d8cabb8616dd43ffc415aae
+# hash lists, checked in place (sha256sum -c from the list's folder)
+list base/hashes-post.txt: entries 134, OK 134; not OK: 
+list after/hashes-post.txt: entries 231, OK 231; not OK: 
+list base/bytes-run/hashes.txt: entries 13, OK 13; not OK: 
+list base-first/hashes.txt: entries 62, OK 62; not OK: 
+list after-first/hashes.txt: entries 138, OK 138; not OK: 
+list after-first/measurement/hashes.txt: entries 8, OK 8; not OK: 
+list notes-r/hashes-post-2.txt: entries 123, OK 123; not OK: 
+list notes-r/verify-r/hashes-vf.txt: entries 392, OK 392; not OK: 
+list controls/b/hashes.txt: entries 31, OK 31; not OK: 
+list controls/d/hashes.txt: entries 37, OK 37; not OK: 
+list controls/e/hashes.txt: entries 33, OK 33; not OK: 
+list controls/f/hashes.txt: entries 92, OK 92; not OK: 
+list controls/k1/hashes.txt: entries 56, OK 56; not OK: 
+list hosted-import/hashes.txt: entries 124, OK 124; not OK: 
+list notes-c/hashes-fix.txt: entries 82, OK 82; not OK: 
+list notes-c/scripts.sha256: entries 13, OK 13; not OK: 
+list notes-c/verify-c/out/b/hashes.txt: entries 23, OK 21; not OK: control-mode.tsv.gz part-b-control.tsv.gz 
+list notes-c/verify-c/out/d/hashes.txt: entries 23, OK 23; not OK: 
+list notes-c/verify-c/out/e/hashes.txt: entries 29, OK 29; not OK: 
+list notes-c/verify-c/out/f/hashes.txt: entries 77, OK 77; not OK: 
+list notes-c/verify-c/out/k1/hashes.txt: entries 46, OK 42; not OK: k1-identity-after.tsv.gz k1-identity-base.tsv.gz k1-parse-corpus.tsv.gz tools/corpus.manifest 
+notes-r/hashes-post-2.sha256: hashes-post-2.txt: OK 
+notes-r/predeclared.sha256 (first two fields; W1-8 correction 9): predeclared.md: OK 
+notes/scripts-fix.sha256: 10 OK of 10

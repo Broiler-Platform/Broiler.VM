@@ -1,0 +1,2 @@
+2026-12-03T05:33:15Z before the archive of /home/user/w1-ctl-build/b: 12586 MiB free; the floor is 8192 MiB plus the tree's size (1171 MiB, the whole commit's, lib.sh's figure) = 9363
+2026-12-03T05:33:16Z after the archive of /home/user/w1-ctl-build/b, before the build: 12410 MiB free

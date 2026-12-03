@@ -1,0 +1,885 @@
+[cli/jit] publish exit 0
+dotnet publish src/compositions/Broiler.VM.Composition.JavaScript.Cli/Broiler.VM.Composition.JavaScript.Cli.csproj -c Release --nologo -p:TreatWarningsAsErrors=true -o /home/user/w1-after-build/tree/artifacts/js-publish/cli/jit -r linux-x64 --self-contained false -p:PublishTrimmed=false --disable-build-servers
+  Determining projects to restore...
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Abstractions/Broiler.VM.Abstractions.csproj (in 202 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Binary/Broiler.VM.Binary.csproj (in 202 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript.Format/Broiler.VM.Profile.JavaScript.Format.csproj (in 238 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript.Compiler/Broiler.VM.Profile.JavaScript.Compiler.csproj (in 238 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Runtime/Broiler.VM.Runtime.csproj (in 12 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Profile.MachineCode/Broiler.VM.Profile.MachineCode.csproj (in 7 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript/Broiler.VM.Profile.JavaScript.csproj (in 11 ms).
+  Restored /home/user/w1-after-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.Cli/Broiler.VM.Composition.JavaScript.Cli.csproj (in 26 ms).
+  Broiler.VM.Binary -> /home/user/w1-after-build/tree/src/Broiler.VM.Binary/bin/Release/net10.0/Broiler.VM.Binary.dll
+  Broiler.VM.Abstractions -> /home/user/w1-after-build/tree/src/Broiler.VM.Abstractions/bin/Release/net10.0/Broiler.VM.Abstractions.dll
+  Broiler.VM.Profile.JavaScript.Format -> /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript.Format/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.Format.dll
+  Broiler.VM.Profile.MachineCode -> /home/user/w1-after-build/tree/src/Broiler.VM.Profile.MachineCode/bin/Release/net10.0/Broiler.VM.Profile.MachineCode.dll
+  Broiler.VM.Runtime -> /home/user/w1-after-build/tree/src/Broiler.VM.Runtime/bin/Release/net10.0/Broiler.VM.Runtime.dll
+  Broiler.VM.Profile.JavaScript.Compiler -> /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript.Compiler/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.Compiler.dll
+  Broiler.VM.Profile.JavaScript -> /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.dll
+  Broiler.VM.Composition.JavaScript.Cli -> /home/user/w1-after-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/linux-x64/Broiler.VM.Composition.JavaScript.Cli.dll
+  Broiler.VM.Composition.JavaScript.Cli -> /home/user/w1-after-build/tree/artifacts/js-publish/cli/jit/
+
+
+[cli/jit] --closure exit 0
+# broiler-vm-composition core-contract-version=1
+composition Broiler.VM.Composition.JavaScript.Cli
+label narrow-runtime-compiler
+carries-lowering yes
+profiles 1
+profile broiler.javascript Broiler.VM.Profile.JavaScript 1 4
+manifest broiler.javascript.slice broiler.javascript.wide broiler.javascript.numeric
+format-versions 1 2
+lowering Broiler.VM.Profile.JavaScript.Compiler
+
+
+[cli/jit/runs] run exit 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-base-constructor-builds-from-new-target.js  Derived true true derived
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-bigint-is-not-a-number.js  bigint / object / TypeError / TypeError / TypeError / false / true / true / true / true / true / 18446744073709551617 / true / 9007199254740993 / 9007199254740992 / TypeError / 255 / 15 / 5 / 9007199254740993 / -9223372036854775808 / 2 / -2 / 1180591620717411303424 / -1 / 255
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-boolean.js  true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-call-as-an-assignment-target.js  ReferenceError:f / ReferenceError:f / ReferenceError:f / ReferenceError:f / ReferenceError:f
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-call-past-the-operand-width.js  call=300:0:299 ordered=true new=300 super=300 method=300:0:299 optional=300:0:299 max=299 tagged=301:301:300:true one-site=true
+the dispatcher true no receiver true false the object no receiver
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-call-through-a-with-gets-the-object.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-body-is-strict-code.js  undefined TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-expression-binds-its-own-name.js  true Inner Anonymous undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-field-defines-rather-than-assigns.js  setter:2/1 / 1 undefined / through the getter 2 / true false
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-field-runs-per-instance.js  key:a key:b init:a ctor init:a ctor / 3 undefined Counted / a,bare,b / false / truetruetrue
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-in-a-parameter-default.js  default/named
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-member-is-not-enumerable.js  own falsetruetrue false falsefalsefalse
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-static-block.js  key:first key:second field:first block:this-is-the-class:true field:second block:sees:4 / 3 4 5 / length,name,prototype,first,fromBlock,second
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-with-methods-and-accessors.js  250
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-with-one-constructor-and-a-static-one.js  7 / static / 1
+arrived h0
+arrived h0,h1
+arrived h0,h1,h2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-cleanup-callback-arrives.js  true 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-closure-in-a-for-of-body.js  1,2,3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-coalesce-mixed-with-parentheses.js  0 / fallback / 0 / last / 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-collection-subclass-uses-its-own-adder.js  map 1 / map 2 / set 3 / weakmap 4 / weakset object / true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-completion-value-with-no-prototype.js  [object Object]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-created-realm-is-a-realm-of-its-own.js  own global true, own Array true
+shared Symbol.iterator true, shared registry true
+its TypeError true, not ours true
+an intrinsic of the new target's realm true
+its global for a sloppy this true
+another realm's Array is no species true
+a realm from a realm true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-deep-weak-map-chain.js  100000
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-delegation-that-forwards-a-throw.js  inner caught BANG / outer got inner-return / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-destructuring-assignment.js  2 1 7 8 {"b":9}
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-destructuring-catch-parameter.js  TypeError/true 3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-destructuring-declaration.js  1 2 5 {"c":3,"d":4} 10 9 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-destructuring-parameter.js  n:2:0,0 n:5:1,2 1
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-finally-that-yields-defers-the-return.js  one from the finaliser/false asked/true undefined/true
+1,2;3,4;5,6;14,16
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-await-in-an-async-function.js  [object Promise]
+g1,g2;p1,p2,p3;t1,t2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-await-over-the-three-kinds-of-source.js  [object Promise]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-in-binding-per-iteration.js  p,q / p,q / p,q / p,q / ReferenceError / ReferenceError / ReferenceError / outside
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-in-initialiser.js  1 / -1 / q / 0 / c
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-in-that-observes-deletion.js  a,c / a / a,c / a
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-of-over-the-iteration-protocol.js  a1,b2,x,y
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-of-that-closes-its-iterator.js  next,closed,next,closed,RangeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-function-a-block-declares.js  2 first second switch try undefined aliased undefined clause undefined undefined undefined undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-function-named-by-a-computed-key-or-a-field.js  computed / [sym] / arrow / key value / field / arrow / #hidden / shared / computed / [sym] / counted 1
+before,default,called,resumed
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-default-runs-at-the-call.js  undefined
+10
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-in-a-for-of-source.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-member-of-a-class-body.js  11,13,15 / a,b / function function true / TypeError
+11,13,15
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-method-of-an-object-literal.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-prototype-chain.js  true 0 true object constructor,next,return,throw [object Generator] true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-that-is-already-running.js  TypeError then done=true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-that-yields-twice.js  1,11,done,undefined,true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-key-defined-again-goes-last.js  0,2,p2,p4,p1 / k30,k31,k32,k33,k34,k35,k36,k37,k38,k39,k5 / 99 / false / b,a / 999 / {"x":0,"y":3} / b,a
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-label-reused-where-it-is-not-in-force.js  first, second, inner 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-legacy-octal-escape-in-sloppy-code.js  65 / 0 / 0,56 / 10 / 255 / 32,48 / 83,52 / 7,97 / 56 / 57
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-let-before-a-line-break-in-a-with-body.js  1 undefined 5
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-line-separator-in-a-string.js  5 2028 2029 4 2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-loop-that-ends.js  45
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-match-with-indices.js  [[2,4],null,[3,4]] / letter:undefined / true / 0,1,2,index,input,groups,indices / [[0,3],[0,2],[2,3]] / {"first":[0,2],"second":[2,3]} / undefined / false
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-method-resolves-super-through-its-home-object.js  Upper Upper
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-module-goal-program.js  3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-parameter-default.js  a-a- a+a+ a-z 1
+third
+number
+3:2
+captured
+4
+2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-parameter-named-arguments.js  parameter-named-arguments ok
+["","g","","k"] true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-parenthesised-name-and-a-symbol-rejection.js  [object Promise]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-private-brand-is-per-class-evaluation.js  true false false / true false / 1 1 / TypeError TypeError TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-private-method-and-accessor.js  95 205 206 / 2 true false / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-private-name-is-not-a-property.js  42 / visible visible 0 visible {"visible":1} visible visible visible
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-product.js  42
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-rest-parameter.js  1:0::true 1:2:2,3:true 1
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-return-from-a-catch-inside-a-finally.js  caught/finalised
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-return-that-runs-a-finally-across-a-yield.js  caught=0 finalised=1 value=forced done=true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-reviver-reads-the-source-text.js  a=1.50 0="\u0041" 1=-0 2=1e3 b=- c=- =-
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-shadow-realm-keeps-its-own-realm.js  evaluate 42
+its own global undefined
+an object threw TypeError of ours
+a wrapper 5 function 2 true
+an object argument threw TypeError of ours
+a callable argument 41
+an exception threw TypeError of ours
+a new wrapper each time false
+shared Symbols true true
+state kept 2
+host members undefined undefined
+nested 2
+bad source threw SyntaxError
+settled at the drain timed-out
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-shared-buffer-and-atomics.js  a shared buffer [object SharedArrayBuffer] 16 false
+add then load 0 5
+compareExchange 5 9
+narrowed to the element 300 44 44 1
+BigInt64 -5 -5 -3
+notify with no waiter 0
+wait threw TypeError
+an ArrayBuffer member on it threw TypeError
+grow 8 8
+waitAsync true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-slash-after-a-block-or-a-name.js  1 3 3 3 NaN NaN NaN if while /1/ /2/ /3/g 4 5 b b NaN 3 NaN
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-spread-element-and-argument.js  1,2,3 1/2/3 a,b 3
+declared 3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-strict-script-with-a-function-declaration.js  undefined
+plain / conditional / true / comma / finally / block / spread / method / RangeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-strict-tail-call-at-any-depth.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-string-object-keeps-its-own-keys.js  0,1,length / 0,1,5,7,length,x / 6 / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-super-call-through-three-classes.js  base-middle-leaf Leaf>Base true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-super-key-converted-once.js  compound 11:1 / update 2:1 / logical 2:1 / nullish 2:1 / plain 12:4 / base 2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-suspension-a-parameter-list-still-admits.js  name:d 1 20/22 function 3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-symbol-completion-value.js  Symbol(x)
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-symbol-held-weakly.js  value / false / true / false / true / true / true / TypeError / TypeError / TypeError / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-tagged-template-with-an-invalid-escape.js  undefined:\unicode / undefined:\xg / undefined:\u{110000} / undefined:\01 / undefined:\1 / 4 / \8 and \u{
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-template-literal-in-a-spread-argument.js  a-b-c 2
+4:255,0,255,3
+undefined:false
+4:0,1,2,3
+7
+0,2,2,255
+16909060:67305985:1
+2:67305985
+0:undefined:0:8
+TypeError
+function:object:function
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-typed-array-over-a-buffer.js  typed-array-over-a-buffer ok
+012 012 13 00010210 finally returned:3 inside/RangeError/undefined 02
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-left-by-every-exit.js  undefined
+from-the-prototype the object function string my own values function 3 outer on the object
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-over-a-prototype-chain.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-reference-resolved-once.js  6:0 / 6:0 / 1 / 2:10 / 5:7 / 9:0 / 4
+the enclosing binding the property the enclosing binding first second outer:false inner:true at capture changed after the with ended the enclosing binding 2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-resolved-again-at-every-mention.js  undefined
+written outer-before written-outside assigned/the variable on the prototype on the instance true set:7 false 3 100
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-that-assigns-in-both-directions.js  undefined
+hoisted/callable still the function's true false true on the prototype false/still here
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-that-hoists-and-deletes.js  undefined
+held-var held-let held-const outer-var outer-let outer-const held passed undefined undefined undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-that-shadows-and-does-not.js  undefined
+3 b ABC 42.00 6 true 3 10-20-30 1 1,2,3 3 2 TypeError TypeError named 0 function
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-whose-object-is-coerced.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-array-literal-with-a-hole.js  3 false undefined 2
+2:false:1
+2:1
+3:2
+2:2:3:4
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-array-literal-with-holes.js  array-literal-holes ok
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-arrow-body-on-the-next-line.js  8 / 5 / -6
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-assignment-to-a-class-binding.js  TypeError function true
+Base/derived/false plain
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-arrow-closes-over-this.js  [object Promise]
+from-the-default,from-the-array [object AsyncFunction]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-arrow-in-a-pattern-default.js  [object Promise]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-call-starts-its-body-and-a-generators-does-not.js  before,async-body,after
+first:n1,inner-throw:E,recovered:recovered:false,inner-return:R,ended:R:true,closed-before-told,missing:TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-delegation-forwards-an-abrupt-resumption.js  [object Promise]
+i1,i2,after:inner-done,s1,s2,after:sync-done,a1,a2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-delegation.js  [object Promise]
+TypeError true 2 declared false true AsyncFunction [object AsyncFunction] [object AsyncFunction] member
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-function-is-not-a-constructor.js  undefined
+call-returned early:TypeError:before late:RangeError:after
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-function-that-throws-before-its-first-await.js  [object Promise]
+made,body,first:1:false,second:2:false,third:undefined:true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-function.js  [object Promise]
+field;block
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-in-a-class-field-initialiser.js  [object Promise]
+base,instance;static
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-method-of-a-class-body.js  [object Promise]
+7,8;keyed
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-method-of-an-object-literal.js  [object Promise]
+[object AsyncGeneratorFunction];[object AsyncGenerator];true;[object AsyncGenerator];true;function;true;constructor+next+return+throw;true;AsyncGeneratorFunction;true;false;true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-prototype-chain.js  undefined
+first:1,awaited,finalised,returned:R:true,after:undefined:true,throw:rejected:early,finalised,inside:rejected:inside
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-returned-and-thrown-into.js  [object Promise]
+1,2;static
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-with-a-private-name.js  [object Promise]
+all-four-called,sent:b,awaited:w,1:false,2:false,done:true,undefined:true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generators-request-queue.js  [object Promise]
+break:closed,break:after,labelled:closed,labelled:after,return:closed,return:returned,throw:closed,throw:caught:boom,continue:closed,continue:seen:3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-iterator-closed-by-every-abrupt-exit.js  [object Promise]
+Base/tag/m
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-method-resolves-this-and-super.js  [object Promise]
+try,finally-in,finally-out,settled:from-try b
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-await-inside-a-finally-defers-the-return.js  [object Promise]
+a1,t1,a2,t2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-await-of-a-plain-value-still-yields-to-the-queue.js  [object Promise]
+ok:0,f0,ok:1,f1,caught:bad,f2,ok:3,f3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-await-of-a-rejection-reaches-the-bodys-own-catch.js  [object Promise]
+then-entered,1,then-resumed,2,got:value,3,4,5
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-await-of-a-thenable-costs-a-second-turn.js  [object Promise]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-error-has-a-stack.js  string / true / stack,message / function/function/false/true / Error: boom >     at inner (an-error-has-a-stack.js:8:27) >     at outer (an-error-has-a-stack.js:9:27) / Error: sub >     at make (an-error-has-a-stack.js:14:26) / TypeError: Cannot read properties of undefined (reading 'value') >     at read (an-error-has-a-stack.js:16:37) >     at caught (an-error-has-a-stack.js:17:27) / 11 / Error: after / replaced / 0 / {} / false
+3
+42
+42
+5:2:function
+42
+42:object
+local:2
+introduced:1:true:undefined
+undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-indirect-eval.js  indirect-eval ok
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-object-spread-copies-symbol-keys.js  spread / false / spread / 2 / Symbol(tag)
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-object-spread.js  {"a":1,"b":3,"c":4} {}
+the queue ran after it
+and kept running
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-unhandled-rejection-does-not-stop-the-drain.js  [object Promise]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/annex-b-string-date-and-regexp-members.js  <a name="a&quot;b">x</a><big>x</big><blink>x</blink><b>x</b><tt>x</tt><font color="red">x</font><font size="7">x</font><i>x</i><a href="u">x</a><small>x</small><strike>x</strike><sub>x</sub><sup>x</sup> / true / trimEnd / 120 1999 / true / true b+ i 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/apply-reads-its-length-with-tolength.js  -Infinity / 1 / 2 / RangeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/bound-length-and-the-immutable-root.js  2 / 0 / 0 / 0 / 0 / Infinity / 0 / 2147483648 / 2 / 0 / TypeError / true / false / TypeError / TypeError / TypeError / undefined / #m() {} / function () { [native code] } / function max() { [native code] }
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/built-ins-as-the-edition-defines-them.js  true / true / TypeError / TypeError / x / TypeError / 0 / -62183116800000 / 8640000000000000 / NaN / -0012 / RangeError / 5 / undefined / true / 3 / lastIndex+a / TypeError / next0+next1+return / 2 / true / SyntaxError / 201
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/delegation-deletion-and-catch-scopes.js  false / 1 / 5 / 1 / ReferenceError / ReferenceError / 1 / outside / inside / number / true / undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/delete-through-a-primitive-base.js  false / false / true / true / true / TypeError / TypeError / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/function-prototype-has-instance.js  function / false,false,false / [Symbol.hasInstance] / 1 / true / false / true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/function-source-text.js  function /* a */ f /* b */ (x, y) /* c */ { return x + y; } @@ async function* g() { yield 1; } @@ x => x * 2 @@ async (a, b) => { await a; } @@ m() { return 1; } @@ get "k e y"() { return 2; } @@ set s(v) {} @@ *gen() {} @@ ["c" + 1](a) {} @@ class A extends Object { constructor() { super(); } static /* s */ async m() {} #p() {} q() { return this.#p; } } @@ async m() {} @@ #p() {} @@ class B {} @@ class {} @@ function anonymous(a,b~) {~return a + b~} @@ function anonymous(~) {~return 1~} @@ function e() { /* inside eval */ } @@ function t() { return `nested ${1}`; } @@ function max() { [native code] } @@ function () { [native code] } @@ function call() { [native code] }
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/html-like-comments-in-a-script.js  1 / 5 / 7
+true set set / TypeError 1 / 1,2 / true,true / 1,2,3,2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/keys-targets-and-a-live-set-walk.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/locale-compare-canonical-equivalence.js  0 / 0 / 0 / 0 / -1 / 1 / 0 / 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/names-and-punctuators-read-by-context.js  2 / 4 / 2 / /re/g / 1e-7+1e+21+1.23e-18 / g / 0.3 / 99 / 9 / function
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/property-keys-that-convert-to-symbols.js  true true true RangeError RangeError 1 1 true true 5 true 7 7 true false 3 1+3 2 key>descriptor got got 13
+true,true,true / true / key,target,get / TypeError / has:p,has:p,set:p / 42 / undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/receivers-keys-and-finally-completions.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/regexp-pattern-modifiers.js  true:false / true:false / true:false:false / true:false / true:false / AbC / true:false / true:false / true / true / SyntaxError,SyntaxError,SyntaxError,SyntaxError,SyntaxError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-declarations-a-clause-still-admits.js  consequent/alternate/label/an ordinary name
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-edition-members-the-realm-lacked.js  true,true,false,false / 1,1,symbol / function false true / undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-host-members-that-refuse.js  typeof read=function typeof $262.gc=function
+read: TypeError: read: no reader is installed in this realm - the host-capability table cannot carry a file's contents back to a guest, and this composition installed none through the host-object surface
+gc: TypeError: $262.gc: this host exposes no collection hook
+detachArrayBuffer: TypeError: $262.detachArrayBuffer: the host of this realm installed no detach operation
+evalScript: TypeError: $262.evalScript: the host of this realm installed no script evaluation
+agent.start: TypeError: $262.agent.start: this profile runs no second agent
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-keys-an-object-literal-still-admits.js  set:12 1 2 4 5 6 7 8 function function function 11 from-the-prototype from-the-prototype private-field/private-method/private-static
+true / true,true,true / true / true / 2,5,true / true / 9 / function,false,true / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-legacy-caller-and-arguments.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-names-an-escape-may-still-spell.js  1/2/3/4
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-names-one-scope-may-hold-twice.js  1/a/b/second/reached/inner/shadow/last-wins/one-scope
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-patterns-a-rest-and-a-shorthand-still-admit.js  1:2/3 4:{"q":5,"r":6} 2:9 7/8 10:11:12 13:14 15:16 17/18
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-suspending-function-constructors.js  1+2 / async 41, async generator / [object Promise] / true / anonymous,anonymous,anonymous
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-v-flag.js  true false true false true false ab true false false true true true v dgimsvy true false SyntaxError SyntaxError SyntaxError SyntaxError SyntaxError SyntaxError SyntaxError SyntaxError SyntaxError 1 3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/two-number-literals-one-unit-apart.js  false 2.9802322387695312e-8 2.980232238769531e-8
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/two-parameters-with-one-name.js  2/undefined/2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/uint8array-base64-and-hex.js  SGn7/w== / SGn7_w / 4869fbff / 72,105,33 /  / SyntaxError / 72,105 / 5:2:72,105,0,0 / 0:0:0,0 / SyntaxError:72,105,0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/unicode-default-case-conversion.js  SS / FF / ʼN / ἈΙ / ας / σς / σ / ας. / ασ́β / ας́ / 2 / I / Ǆǆ / true / 2 / SS / ας / false / true / false
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/yield-and-await-as-labels.js  yield 0, yield 2, await, of
+# 147 files
+# Completed: 147
+
+
+[cli/jit] publish folder (8074132 bytes) deleted after its run
+
+[cli/trimmed] publish exit 0
+dotnet publish src/compositions/Broiler.VM.Composition.JavaScript.Cli/Broiler.VM.Composition.JavaScript.Cli.csproj -c Release --nologo -p:TreatWarningsAsErrors=true -o /home/user/w1-after-build/tree/artifacts/js-publish/cli/trimmed -r linux-x64 --self-contained true --disable-build-servers
+  Determining projects to restore...
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Binary/Broiler.VM.Binary.csproj (in 235 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Abstractions/Broiler.VM.Abstractions.csproj (in 235 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Profile.MachineCode/Broiler.VM.Profile.MachineCode.csproj (in 241 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript/Broiler.VM.Profile.JavaScript.csproj (in 245 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Runtime/Broiler.VM.Runtime.csproj (in 6 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript.Format/Broiler.VM.Profile.JavaScript.Format.csproj (in 8 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript.Compiler/Broiler.VM.Profile.JavaScript.Compiler.csproj (in 9 ms).
+  Restored /home/user/w1-after-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.Cli/Broiler.VM.Composition.JavaScript.Cli.csproj (in 17 ms).
+  Broiler.VM.Abstractions -> /home/user/w1-after-build/tree/src/Broiler.VM.Abstractions/bin/Release/net10.0/Broiler.VM.Abstractions.dll
+  Broiler.VM.Binary -> /home/user/w1-after-build/tree/src/Broiler.VM.Binary/bin/Release/net10.0/Broiler.VM.Binary.dll
+  Broiler.VM.Profile.JavaScript.Format -> /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript.Format/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.Format.dll
+  Broiler.VM.Profile.MachineCode -> /home/user/w1-after-build/tree/src/Broiler.VM.Profile.MachineCode/bin/Release/net10.0/Broiler.VM.Profile.MachineCode.dll
+  Broiler.VM.Profile.JavaScript -> /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.dll
+  Broiler.VM.Profile.JavaScript.Compiler -> /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript.Compiler/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.Compiler.dll
+  Broiler.VM.Runtime -> /home/user/w1-after-build/tree/src/Broiler.VM.Runtime/bin/Release/net10.0/Broiler.VM.Runtime.dll
+  Broiler.VM.Composition.JavaScript.Cli -> /home/user/w1-after-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/linux-x64/Broiler.VM.Composition.JavaScript.Cli.dll
+  Optimizing assemblies for size. This process might take a while.
+  Broiler.VM.Composition.JavaScript.Cli -> /home/user/w1-after-build/tree/artifacts/js-publish/cli/trimmed/
+
+
+[cli/trimmed] --closure exit 0
+# broiler-vm-composition core-contract-version=1
+composition Broiler.VM.Composition.JavaScript.Cli
+label narrow-runtime-compiler
+carries-lowering yes
+profiles 1
+profile broiler.javascript Broiler.VM.Profile.JavaScript 1 4
+manifest broiler.javascript.slice broiler.javascript.wide broiler.javascript.numeric
+format-versions 1 2
+lowering Broiler.VM.Profile.JavaScript.Compiler
+
+
+[cli/trimmed/runs] run exit 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-base-constructor-builds-from-new-target.js  Derived true true derived
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-bigint-is-not-a-number.js  bigint / object / TypeError / TypeError / TypeError / false / true / true / true / true / true / 18446744073709551617 / true / 9007199254740993 / 9007199254740992 / TypeError / 255 / 15 / 5 / 9007199254740993 / -9223372036854775808 / 2 / -2 / 1180591620717411303424 / -1 / 255
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-boolean.js  true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-call-as-an-assignment-target.js  ReferenceError:f / ReferenceError:f / ReferenceError:f / ReferenceError:f / ReferenceError:f
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-call-past-the-operand-width.js  call=300:0:299 ordered=true new=300 super=300 method=300:0:299 optional=300:0:299 max=299 tagged=301:301:300:true one-site=true
+the dispatcher true no receiver true false the object no receiver
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-call-through-a-with-gets-the-object.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-body-is-strict-code.js  undefined TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-expression-binds-its-own-name.js  true Inner Anonymous undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-field-defines-rather-than-assigns.js  setter:2/1 / 1 undefined / through the getter 2 / true false
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-field-runs-per-instance.js  key:a key:b init:a ctor init:a ctor / 3 undefined Counted / a,bare,b / false / truetruetrue
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-in-a-parameter-default.js  default/named
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-member-is-not-enumerable.js  own falsetruetrue false falsefalsefalse
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-static-block.js  key:first key:second field:first block:this-is-the-class:true field:second block:sees:4 / 3 4 5 / length,name,prototype,first,fromBlock,second
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-with-methods-and-accessors.js  250
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-with-one-constructor-and-a-static-one.js  7 / static / 1
+arrived h0
+arrived h0,h1
+arrived h0,h1,h2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-cleanup-callback-arrives.js  true 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-closure-in-a-for-of-body.js  1,2,3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-coalesce-mixed-with-parentheses.js  0 / fallback / 0 / last / 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-collection-subclass-uses-its-own-adder.js  map 1 / map 2 / set 3 / weakmap 4 / weakset object / true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-completion-value-with-no-prototype.js  [object Object]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-created-realm-is-a-realm-of-its-own.js  own global true, own Array true
+shared Symbol.iterator true, shared registry true
+its TypeError true, not ours true
+an intrinsic of the new target's realm true
+its global for a sloppy this true
+another realm's Array is no species true
+a realm from a realm true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-deep-weak-map-chain.js  100000
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-delegation-that-forwards-a-throw.js  inner caught BANG / outer got inner-return / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-destructuring-assignment.js  2 1 7 8 {"b":9}
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-destructuring-catch-parameter.js  TypeError/true 3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-destructuring-declaration.js  1 2 5 {"c":3,"d":4} 10 9 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-destructuring-parameter.js  n:2:0,0 n:5:1,2 1
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-finally-that-yields-defers-the-return.js  one from the finaliser/false asked/true undefined/true
+1,2;3,4;5,6;14,16
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-await-in-an-async-function.js  [object Promise]
+g1,g2;p1,p2,p3;t1,t2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-await-over-the-three-kinds-of-source.js  [object Promise]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-in-binding-per-iteration.js  p,q / p,q / p,q / p,q / ReferenceError / ReferenceError / ReferenceError / outside
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-in-initialiser.js  1 / -1 / q / 0 / c
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-in-that-observes-deletion.js  a,c / a / a,c / a
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-of-over-the-iteration-protocol.js  a1,b2,x,y
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-of-that-closes-its-iterator.js  next,closed,next,closed,RangeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-function-a-block-declares.js  2 first second switch try undefined aliased undefined clause undefined undefined undefined undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-function-named-by-a-computed-key-or-a-field.js  computed / [sym] / arrow / key value / field / arrow / #hidden / shared / computed / [sym] / counted 1
+before,default,called,resumed
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-default-runs-at-the-call.js  undefined
+10
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-in-a-for-of-source.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-member-of-a-class-body.js  11,13,15 / a,b / function function true / TypeError
+11,13,15
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-method-of-an-object-literal.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-prototype-chain.js  true 0 true object constructor,next,return,throw [object Generator] true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-that-is-already-running.js  TypeError then done=true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-that-yields-twice.js  1,11,done,undefined,true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-key-defined-again-goes-last.js  0,2,p2,p4,p1 / k30,k31,k32,k33,k34,k35,k36,k37,k38,k39,k5 / 99 / false / b,a / 999 / {"x":0,"y":3} / b,a
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-label-reused-where-it-is-not-in-force.js  first, second, inner 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-legacy-octal-escape-in-sloppy-code.js  65 / 0 / 0,56 / 10 / 255 / 32,48 / 83,52 / 7,97 / 56 / 57
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-let-before-a-line-break-in-a-with-body.js  1 undefined 5
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-line-separator-in-a-string.js  5 2028 2029 4 2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-loop-that-ends.js  45
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-match-with-indices.js  [[2,4],null,[3,4]] / letter:undefined / true / 0,1,2,index,input,groups,indices / [[0,3],[0,2],[2,3]] / {"first":[0,2],"second":[2,3]} / undefined / false
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-method-resolves-super-through-its-home-object.js  Upper Upper
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-module-goal-program.js  3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-parameter-default.js  a-a- a+a+ a-z 1
+third
+number
+3:2
+captured
+4
+2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-parameter-named-arguments.js  parameter-named-arguments ok
+["","g","","k"] true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-parenthesised-name-and-a-symbol-rejection.js  [object Promise]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-private-brand-is-per-class-evaluation.js  true false false / true false / 1 1 / TypeError TypeError TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-private-method-and-accessor.js  95 205 206 / 2 true false / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-private-name-is-not-a-property.js  42 / visible visible 0 visible {"visible":1} visible visible visible
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-product.js  42
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-rest-parameter.js  1:0::true 1:2:2,3:true 1
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-return-from-a-catch-inside-a-finally.js  caught/finalised
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-return-that-runs-a-finally-across-a-yield.js  caught=0 finalised=1 value=forced done=true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-reviver-reads-the-source-text.js  a=1.50 0="\u0041" 1=-0 2=1e3 b=- c=- =-
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-shadow-realm-keeps-its-own-realm.js  evaluate 42
+its own global undefined
+an object threw TypeError of ours
+a wrapper 5 function 2 true
+an object argument threw TypeError of ours
+a callable argument 41
+an exception threw TypeError of ours
+a new wrapper each time false
+shared Symbols true true
+state kept 2
+host members undefined undefined
+nested 2
+bad source threw SyntaxError
+settled at the drain timed-out
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-shared-buffer-and-atomics.js  a shared buffer [object SharedArrayBuffer] 16 false
+add then load 0 5
+compareExchange 5 9
+narrowed to the element 300 44 44 1
+BigInt64 -5 -5 -3
+notify with no waiter 0
+wait threw TypeError
+an ArrayBuffer member on it threw TypeError
+grow 8 8
+waitAsync true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-slash-after-a-block-or-a-name.js  1 3 3 3 NaN NaN NaN if while /1/ /2/ /3/g 4 5 b b NaN 3 NaN
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-spread-element-and-argument.js  1,2,3 1/2/3 a,b 3
+declared 3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-strict-script-with-a-function-declaration.js  undefined
+plain / conditional / true / comma / finally / block / spread / method / RangeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-strict-tail-call-at-any-depth.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-string-object-keeps-its-own-keys.js  0,1,length / 0,1,5,7,length,x / 6 / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-super-call-through-three-classes.js  base-middle-leaf Leaf>Base true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-super-key-converted-once.js  compound 11:1 / update 2:1 / logical 2:1 / nullish 2:1 / plain 12:4 / base 2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-suspension-a-parameter-list-still-admits.js  name:d 1 20/22 function 3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-symbol-completion-value.js  Symbol(x)
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-symbol-held-weakly.js  value / false / true / false / true / true / true / TypeError / TypeError / TypeError / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-tagged-template-with-an-invalid-escape.js  undefined:\unicode / undefined:\xg / undefined:\u{110000} / undefined:\01 / undefined:\1 / 4 / \8 and \u{
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-template-literal-in-a-spread-argument.js  a-b-c 2
+4:255,0,255,3
+undefined:false
+4:0,1,2,3
+7
+0,2,2,255
+16909060:67305985:1
+2:67305985
+0:undefined:0:8
+TypeError
+function:object:function
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-typed-array-over-a-buffer.js  typed-array-over-a-buffer ok
+012 012 13 00010210 finally returned:3 inside/RangeError/undefined 02
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-left-by-every-exit.js  undefined
+from-the-prototype the object function string my own values function 3 outer on the object
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-over-a-prototype-chain.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-reference-resolved-once.js  6:0 / 6:0 / 1 / 2:10 / 5:7 / 9:0 / 4
+the enclosing binding the property the enclosing binding first second outer:false inner:true at capture changed after the with ended the enclosing binding 2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-resolved-again-at-every-mention.js  undefined
+written outer-before written-outside assigned/the variable on the prototype on the instance true set:7 false 3 100
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-that-assigns-in-both-directions.js  undefined
+hoisted/callable still the function's true false true on the prototype false/still here
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-that-hoists-and-deletes.js  undefined
+held-var held-let held-const outer-var outer-let outer-const held passed undefined undefined undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-that-shadows-and-does-not.js  undefined
+3 b ABC 42.00 6 true 3 10-20-30 1 1,2,3 3 2 TypeError TypeError named 0 function
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-whose-object-is-coerced.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-array-literal-with-a-hole.js  3 false undefined 2
+2:false:1
+2:1
+3:2
+2:2:3:4
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-array-literal-with-holes.js  array-literal-holes ok
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-arrow-body-on-the-next-line.js  8 / 5 / -6
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-assignment-to-a-class-binding.js  TypeError function true
+Base/derived/false plain
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-arrow-closes-over-this.js  [object Promise]
+from-the-default,from-the-array [object AsyncFunction]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-arrow-in-a-pattern-default.js  [object Promise]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-call-starts-its-body-and-a-generators-does-not.js  before,async-body,after
+first:n1,inner-throw:E,recovered:recovered:false,inner-return:R,ended:R:true,closed-before-told,missing:TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-delegation-forwards-an-abrupt-resumption.js  [object Promise]
+i1,i2,after:inner-done,s1,s2,after:sync-done,a1,a2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-delegation.js  [object Promise]
+TypeError true 2 declared false true AsyncFunction [object AsyncFunction] [object AsyncFunction] member
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-function-is-not-a-constructor.js  undefined
+call-returned early:TypeError:before late:RangeError:after
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-function-that-throws-before-its-first-await.js  [object Promise]
+made,body,first:1:false,second:2:false,third:undefined:true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-function.js  [object Promise]
+field;block
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-in-a-class-field-initialiser.js  [object Promise]
+base,instance;static
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-method-of-a-class-body.js  [object Promise]
+7,8;keyed
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-method-of-an-object-literal.js  [object Promise]
+[object AsyncGeneratorFunction];[object AsyncGenerator];true;[object AsyncGenerator];true;function;true;constructor+next+return+throw;true;AsyncGeneratorFunction;true;false;true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-prototype-chain.js  undefined
+first:1,awaited,finalised,returned:R:true,after:undefined:true,throw:rejected:early,finalised,inside:rejected:inside
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-returned-and-thrown-into.js  [object Promise]
+1,2;static
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-with-a-private-name.js  [object Promise]
+all-four-called,sent:b,awaited:w,1:false,2:false,done:true,undefined:true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generators-request-queue.js  [object Promise]
+break:closed,break:after,labelled:closed,labelled:after,return:closed,return:returned,throw:closed,throw:caught:boom,continue:closed,continue:seen:3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-iterator-closed-by-every-abrupt-exit.js  [object Promise]
+Base/tag/m
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-method-resolves-this-and-super.js  [object Promise]
+try,finally-in,finally-out,settled:from-try b
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-await-inside-a-finally-defers-the-return.js  [object Promise]
+a1,t1,a2,t2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-await-of-a-plain-value-still-yields-to-the-queue.js  [object Promise]
+ok:0,f0,ok:1,f1,caught:bad,f2,ok:3,f3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-await-of-a-rejection-reaches-the-bodys-own-catch.js  [object Promise]
+then-entered,1,then-resumed,2,got:value,3,4,5
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-await-of-a-thenable-costs-a-second-turn.js  [object Promise]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-error-has-a-stack.js  string / true / stack,message / function/function/false/true / Error: boom >     at inner (an-error-has-a-stack.js:8:27) >     at outer (an-error-has-a-stack.js:9:27) / Error: sub >     at make (an-error-has-a-stack.js:14:26) / TypeError: Cannot read properties of undefined (reading 'value') >     at read (an-error-has-a-stack.js:16:37) >     at caught (an-error-has-a-stack.js:17:27) / 11 / Error: after / replaced / 0 / {} / false
+3
+42
+42
+5:2:function
+42
+42:object
+local:2
+introduced:1:true:undefined
+undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-indirect-eval.js  indirect-eval ok
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-object-spread-copies-symbol-keys.js  spread / false / spread / 2 / Symbol(tag)
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-object-spread.js  {"a":1,"b":3,"c":4} {}
+the queue ran after it
+and kept running
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-unhandled-rejection-does-not-stop-the-drain.js  [object Promise]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/annex-b-string-date-and-regexp-members.js  <a name="a&quot;b">x</a><big>x</big><blink>x</blink><b>x</b><tt>x</tt><font color="red">x</font><font size="7">x</font><i>x</i><a href="u">x</a><small>x</small><strike>x</strike><sub>x</sub><sup>x</sup> / true / trimEnd / 120 1999 / true / true b+ i 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/apply-reads-its-length-with-tolength.js  -Infinity / 1 / 2 / RangeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/bound-length-and-the-immutable-root.js  2 / 0 / 0 / 0 / 0 / Infinity / 0 / 2147483648 / 2 / 0 / TypeError / true / false / TypeError / TypeError / TypeError / undefined / #m() {} / function () { [native code] } / function max() { [native code] }
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/built-ins-as-the-edition-defines-them.js  true / true / TypeError / TypeError / x / TypeError / 0 / -62183116800000 / 8640000000000000 / NaN / -0012 / RangeError / 5 / undefined / true / 3 / lastIndex+a / TypeError / next0+next1+return / 2 / true / SyntaxError / 201
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/delegation-deletion-and-catch-scopes.js  false / 1 / 5 / 1 / ReferenceError / ReferenceError / 1 / outside / inside / number / true / undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/delete-through-a-primitive-base.js  false / false / true / true / true / TypeError / TypeError / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/function-prototype-has-instance.js  function / false,false,false / [Symbol.hasInstance] / 1 / true / false / true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/function-source-text.js  function /* a */ f /* b */ (x, y) /* c */ { return x + y; } @@ async function* g() { yield 1; } @@ x => x * 2 @@ async (a, b) => { await a; } @@ m() { return 1; } @@ get "k e y"() { return 2; } @@ set s(v) {} @@ *gen() {} @@ ["c" + 1](a) {} @@ class A extends Object { constructor() { super(); } static /* s */ async m() {} #p() {} q() { return this.#p; } } @@ async m() {} @@ #p() {} @@ class B {} @@ class {} @@ function anonymous(a,b~) {~return a + b~} @@ function anonymous(~) {~return 1~} @@ function e() { /* inside eval */ } @@ function t() { return `nested ${1}`; } @@ function max() { [native code] } @@ function () { [native code] } @@ function call() { [native code] }
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/html-like-comments-in-a-script.js  1 / 5 / 7
+true set set / TypeError 1 / 1,2 / true,true / 1,2,3,2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/keys-targets-and-a-live-set-walk.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/locale-compare-canonical-equivalence.js  0 / 0 / 0 / 0 / -1 / 1 / 0 / 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/names-and-punctuators-read-by-context.js  2 / 4 / 2 / /re/g / 1e-7+1e+21+1.23e-18 / g / 0.3 / 99 / 9 / function
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/property-keys-that-convert-to-symbols.js  true true true RangeError RangeError 1 1 true true 5 true 7 7 true false 3 1+3 2 key>descriptor got got 13
+true,true,true / true / key,target,get / TypeError / has:p,has:p,set:p / 42 / undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/receivers-keys-and-finally-completions.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/regexp-pattern-modifiers.js  true:false / true:false / true:false:false / true:false / true:false / AbC / true:false / true:false / true / true / SyntaxError,SyntaxError,SyntaxError,SyntaxError,SyntaxError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-declarations-a-clause-still-admits.js  consequent/alternate/label/an ordinary name
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-edition-members-the-realm-lacked.js  true,true,false,false / 1,1,symbol / function false true / undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-host-members-that-refuse.js  typeof read=function typeof $262.gc=function
+read: TypeError: read: no reader is installed in this realm - the host-capability table cannot carry a file's contents back to a guest, and this composition installed none through the host-object surface
+gc: TypeError: $262.gc: this host exposes no collection hook
+detachArrayBuffer: TypeError: $262.detachArrayBuffer: the host of this realm installed no detach operation
+evalScript: TypeError: $262.evalScript: the host of this realm installed no script evaluation
+agent.start: TypeError: $262.agent.start: this profile runs no second agent
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-keys-an-object-literal-still-admits.js  set:12 1 2 4 5 6 7 8 function function function 11 from-the-prototype from-the-prototype private-field/private-method/private-static
+true / true,true,true / true / true / 2,5,true / true / 9 / function,false,true / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-legacy-caller-and-arguments.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-names-an-escape-may-still-spell.js  1/2/3/4
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-names-one-scope-may-hold-twice.js  1/a/b/second/reached/inner/shadow/last-wins/one-scope
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-patterns-a-rest-and-a-shorthand-still-admit.js  1:2/3 4:{"q":5,"r":6} 2:9 7/8 10:11:12 13:14 15:16 17/18
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-suspending-function-constructors.js  1+2 / async 41, async generator / [object Promise] / true / anonymous,anonymous,anonymous
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-v-flag.js  true false true false true false ab true false false true true true v dgimsvy true false SyntaxError SyntaxError SyntaxError SyntaxError SyntaxError SyntaxError SyntaxError SyntaxError SyntaxError 1 3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/two-number-literals-one-unit-apart.js  false 2.9802322387695312e-8 2.980232238769531e-8
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/two-parameters-with-one-name.js  2/undefined/2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/uint8array-base64-and-hex.js  SGn7/w== / SGn7_w / 4869fbff / 72,105,33 /  / SyntaxError / 72,105 / 5:2:72,105,0,0 / 0:0:0,0 / SyntaxError:72,105,0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/unicode-default-case-conversion.js  SS / FF / ʼN / ἈΙ / ας / σς / σ / ας. / ασ́β / ας́ / 2 / I / Ǆǆ / true / 2 / SS / ας / false / true / false
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/yield-and-await-as-labels.js  yield 0, yield 2, await, of
+# 147 files
+# Completed: 147
+
+
+[cli/trimmed] publish folder (31523379 bytes) deleted after its run
+
+[cli/aot] publish exit 0
+dotnet publish src/compositions/Broiler.VM.Composition.JavaScript.Cli/Broiler.VM.Composition.JavaScript.Cli.csproj -c Release --nologo -p:TreatWarningsAsErrors=true -o /home/user/w1-after-build/tree/artifacts/js-publish/cli/aot -r linux-x64 -p:PublishAot=true -p:IlcGenerateMstatFile=true --disable-build-servers
+  Determining projects to restore...
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Abstractions/Broiler.VM.Abstractions.csproj (in 356 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript.Compiler/Broiler.VM.Profile.JavaScript.Compiler.csproj (in 356 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript.Format/Broiler.VM.Profile.JavaScript.Format.csproj (in 357 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Binary/Broiler.VM.Binary.csproj (in 356 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Runtime/Broiler.VM.Runtime.csproj (in 34 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript/Broiler.VM.Profile.JavaScript.csproj (in 34 ms).
+  Restored /home/user/w1-after-build/tree/src/Broiler.VM.Profile.MachineCode/Broiler.VM.Profile.MachineCode.csproj (in 36 ms).
+  Restored /home/user/w1-after-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.Cli/Broiler.VM.Composition.JavaScript.Cli.csproj (in 36 ms).
+  Broiler.VM.Binary -> /home/user/w1-after-build/tree/src/Broiler.VM.Binary/bin/Release/net10.0/Broiler.VM.Binary.dll
+  Broiler.VM.Abstractions -> /home/user/w1-after-build/tree/src/Broiler.VM.Abstractions/bin/Release/net10.0/Broiler.VM.Abstractions.dll
+  Broiler.VM.Profile.MachineCode -> /home/user/w1-after-build/tree/src/Broiler.VM.Profile.MachineCode/bin/Release/net10.0/Broiler.VM.Profile.MachineCode.dll
+  Broiler.VM.Profile.JavaScript.Format -> /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript.Format/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.Format.dll
+  Broiler.VM.Runtime -> /home/user/w1-after-build/tree/src/Broiler.VM.Runtime/bin/Release/net10.0/Broiler.VM.Runtime.dll
+  Broiler.VM.Profile.JavaScript.Compiler -> /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript.Compiler/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.Compiler.dll
+  Broiler.VM.Profile.JavaScript -> /home/user/w1-after-build/tree/src/Broiler.VM.Profile.JavaScript/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.dll
+  Broiler.VM.Composition.JavaScript.Cli -> /home/user/w1-after-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/linux-x64/Broiler.VM.Composition.JavaScript.Cli.dll
+  Generating native code
+  Broiler.VM.Composition.JavaScript.Cli -> /home/user/w1-after-build/tree/artifacts/js-publish/cli/aot/
+
+
+[cli/aot] --closure exit 0
+# broiler-vm-composition core-contract-version=1
+composition Broiler.VM.Composition.JavaScript.Cli
+label narrow-runtime-compiler
+carries-lowering yes
+profiles 1
+profile broiler.javascript Broiler.VM.Profile.JavaScript 1 4
+manifest broiler.javascript.slice broiler.javascript.wide broiler.javascript.numeric
+format-versions 1 2
+lowering Broiler.VM.Profile.JavaScript.Compiler
+
+
+[cli/aot/runs] run exit 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-base-constructor-builds-from-new-target.js  Derived true true derived
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-bigint-is-not-a-number.js  bigint / object / TypeError / TypeError / TypeError / false / true / true / true / true / true / 18446744073709551617 / true / 9007199254740993 / 9007199254740992 / TypeError / 255 / 15 / 5 / 9007199254740993 / -9223372036854775808 / 2 / -2 / 1180591620717411303424 / -1 / 255
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-boolean.js  true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-call-as-an-assignment-target.js  ReferenceError:f / ReferenceError:f / ReferenceError:f / ReferenceError:f / ReferenceError:f
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-call-past-the-operand-width.js  call=300:0:299 ordered=true new=300 super=300 method=300:0:299 optional=300:0:299 max=299 tagged=301:301:300:true one-site=true
+the dispatcher true no receiver true false the object no receiver
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-call-through-a-with-gets-the-object.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-body-is-strict-code.js  undefined TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-expression-binds-its-own-name.js  true Inner Anonymous undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-field-defines-rather-than-assigns.js  setter:2/1 / 1 undefined / through the getter 2 / true false
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-field-runs-per-instance.js  key:a key:b init:a ctor init:a ctor / 3 undefined Counted / a,bare,b / false / truetruetrue
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-in-a-parameter-default.js  default/named
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-member-is-not-enumerable.js  own falsetruetrue false falsefalsefalse
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-static-block.js  key:first key:second field:first block:this-is-the-class:true field:second block:sees:4 / 3 4 5 / length,name,prototype,first,fromBlock,second
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-with-methods-and-accessors.js  250
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-class-with-one-constructor-and-a-static-one.js  7 / static / 1
+arrived h0
+arrived h0,h1
+arrived h0,h1,h2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-cleanup-callback-arrives.js  true 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-closure-in-a-for-of-body.js  1,2,3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-coalesce-mixed-with-parentheses.js  0 / fallback / 0 / last / 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-collection-subclass-uses-its-own-adder.js  map 1 / map 2 / set 3 / weakmap 4 / weakset object / true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-completion-value-with-no-prototype.js  [object Object]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-created-realm-is-a-realm-of-its-own.js  own global true, own Array true
+shared Symbol.iterator true, shared registry true
+its TypeError true, not ours true
+an intrinsic of the new target's realm true
+its global for a sloppy this true
+another realm's Array is no species true
+a realm from a realm true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-deep-weak-map-chain.js  100000
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-delegation-that-forwards-a-throw.js  inner caught BANG / outer got inner-return / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-destructuring-assignment.js  2 1 7 8 {"b":9}
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-destructuring-catch-parameter.js  TypeError/true 3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-destructuring-declaration.js  1 2 5 {"c":3,"d":4} 10 9 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-destructuring-parameter.js  n:2:0,0 n:5:1,2 1
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-finally-that-yields-defers-the-return.js  one from the finaliser/false asked/true undefined/true
+1,2;3,4;5,6;14,16
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-await-in-an-async-function.js  [object Promise]
+g1,g2;p1,p2,p3;t1,t2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-await-over-the-three-kinds-of-source.js  [object Promise]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-in-binding-per-iteration.js  p,q / p,q / p,q / p,q / ReferenceError / ReferenceError / ReferenceError / outside
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-in-initialiser.js  1 / -1 / q / 0 / c
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-in-that-observes-deletion.js  a,c / a / a,c / a
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-of-over-the-iteration-protocol.js  a1,b2,x,y
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-for-of-that-closes-its-iterator.js  next,closed,next,closed,RangeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-function-a-block-declares.js  2 first second switch try undefined aliased undefined clause undefined undefined undefined undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-function-named-by-a-computed-key-or-a-field.js  computed / [sym] / arrow / key value / field / arrow / #hidden / shared / computed / [sym] / counted 1
+before,default,called,resumed
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-default-runs-at-the-call.js  undefined
+10
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-in-a-for-of-source.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-member-of-a-class-body.js  11,13,15 / a,b / function function true / TypeError
+11,13,15
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-method-of-an-object-literal.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-prototype-chain.js  true 0 true object constructor,next,return,throw [object Generator] true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-that-is-already-running.js  TypeError then done=true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-generator-that-yields-twice.js  1,11,done,undefined,true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-key-defined-again-goes-last.js  0,2,p2,p4,p1 / k30,k31,k32,k33,k34,k35,k36,k37,k38,k39,k5 / 99 / false / b,a / 999 / {"x":0,"y":3} / b,a
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-label-reused-where-it-is-not-in-force.js  first, second, inner 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-legacy-octal-escape-in-sloppy-code.js  65 / 0 / 0,56 / 10 / 255 / 32,48 / 83,52 / 7,97 / 56 / 57
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-let-before-a-line-break-in-a-with-body.js  1 undefined 5
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-line-separator-in-a-string.js  5 2028 2029 4 2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-loop-that-ends.js  45
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-match-with-indices.js  [[2,4],null,[3,4]] / letter:undefined / true / 0,1,2,index,input,groups,indices / [[0,3],[0,2],[2,3]] / {"first":[0,2],"second":[2,3]} / undefined / false
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-method-resolves-super-through-its-home-object.js  Upper Upper
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-module-goal-program.js  3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-parameter-default.js  a-a- a+a+ a-z 1
+third
+number
+3:2
+captured
+4
+2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-parameter-named-arguments.js  parameter-named-arguments ok
+["","g","","k"] true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-parenthesised-name-and-a-symbol-rejection.js  [object Promise]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-private-brand-is-per-class-evaluation.js  true false false / true false / 1 1 / TypeError TypeError TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-private-method-and-accessor.js  95 205 206 / 2 true false / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-private-name-is-not-a-property.js  42 / visible visible 0 visible {"visible":1} visible visible visible
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-product.js  42
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-rest-parameter.js  1:0::true 1:2:2,3:true 1
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-return-from-a-catch-inside-a-finally.js  caught/finalised
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-return-that-runs-a-finally-across-a-yield.js  caught=0 finalised=1 value=forced done=true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-reviver-reads-the-source-text.js  a=1.50 0="\u0041" 1=-0 2=1e3 b=- c=- =-
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-shadow-realm-keeps-its-own-realm.js  evaluate 42
+its own global undefined
+an object threw TypeError of ours
+a wrapper 5 function 2 true
+an object argument threw TypeError of ours
+a callable argument 41
+an exception threw TypeError of ours
+a new wrapper each time false
+shared Symbols true true
+state kept 2
+host members undefined undefined
+nested 2
+bad source threw SyntaxError
+settled at the drain timed-out
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-shared-buffer-and-atomics.js  a shared buffer [object SharedArrayBuffer] 16 false
+add then load 0 5
+compareExchange 5 9
+narrowed to the element 300 44 44 1
+BigInt64 -5 -5 -3
+notify with no waiter 0
+wait threw TypeError
+an ArrayBuffer member on it threw TypeError
+grow 8 8
+waitAsync true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-slash-after-a-block-or-a-name.js  1 3 3 3 NaN NaN NaN if while /1/ /2/ /3/g 4 5 b b NaN 3 NaN
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-spread-element-and-argument.js  1,2,3 1/2/3 a,b 3
+declared 3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-strict-script-with-a-function-declaration.js  undefined
+plain / conditional / true / comma / finally / block / spread / method / RangeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-strict-tail-call-at-any-depth.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-string-object-keeps-its-own-keys.js  0,1,length / 0,1,5,7,length,x / 6 / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-super-call-through-three-classes.js  base-middle-leaf Leaf>Base true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-super-key-converted-once.js  compound 11:1 / update 2:1 / logical 2:1 / nullish 2:1 / plain 12:4 / base 2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-suspension-a-parameter-list-still-admits.js  name:d 1 20/22 function 3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-symbol-completion-value.js  Symbol(x)
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-symbol-held-weakly.js  value / false / true / false / true / true / true / TypeError / TypeError / TypeError / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-tagged-template-with-an-invalid-escape.js  undefined:\unicode / undefined:\xg / undefined:\u{110000} / undefined:\01 / undefined:\1 / 4 / \8 and \u{
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-template-literal-in-a-spread-argument.js  a-b-c 2
+4:255,0,255,3
+undefined:false
+4:0,1,2,3
+7
+0,2,2,255
+16909060:67305985:1
+2:67305985
+0:undefined:0:8
+TypeError
+function:object:function
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-typed-array-over-a-buffer.js  typed-array-over-a-buffer ok
+012 012 13 00010210 finally returned:3 inside/RangeError/undefined 02
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-left-by-every-exit.js  undefined
+from-the-prototype the object function string my own values function 3 outer on the object
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-over-a-prototype-chain.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-reference-resolved-once.js  6:0 / 6:0 / 1 / 2:10 / 5:7 / 9:0 / 4
+the enclosing binding the property the enclosing binding first second outer:false inner:true at capture changed after the with ended the enclosing binding 2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-resolved-again-at-every-mention.js  undefined
+written outer-before written-outside assigned/the variable on the prototype on the instance true set:7 false 3 100
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-that-assigns-in-both-directions.js  undefined
+hoisted/callable still the function's true false true on the prototype false/still here
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-that-hoists-and-deletes.js  undefined
+held-var held-let held-const outer-var outer-let outer-const held passed undefined undefined undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-that-shadows-and-does-not.js  undefined
+3 b ABC 42.00 6 true 3 10-20-30 1 1,2,3 3 2 TypeError TypeError named 0 function
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/a-with-whose-object-is-coerced.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-array-literal-with-a-hole.js  3 false undefined 2
+2:false:1
+2:1
+3:2
+2:2:3:4
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-array-literal-with-holes.js  array-literal-holes ok
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-arrow-body-on-the-next-line.js  8 / 5 / -6
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-assignment-to-a-class-binding.js  TypeError function true
+Base/derived/false plain
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-arrow-closes-over-this.js  [object Promise]
+from-the-default,from-the-array [object AsyncFunction]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-arrow-in-a-pattern-default.js  [object Promise]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-call-starts-its-body-and-a-generators-does-not.js  before,async-body,after
+first:n1,inner-throw:E,recovered:recovered:false,inner-return:R,ended:R:true,closed-before-told,missing:TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-delegation-forwards-an-abrupt-resumption.js  [object Promise]
+i1,i2,after:inner-done,s1,s2,after:sync-done,a1,a2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-delegation.js  [object Promise]
+TypeError true 2 declared false true AsyncFunction [object AsyncFunction] [object AsyncFunction] member
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-function-is-not-a-constructor.js  undefined
+call-returned early:TypeError:before late:RangeError:after
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-function-that-throws-before-its-first-await.js  [object Promise]
+made,body,first:1:false,second:2:false,third:undefined:true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-function.js  [object Promise]
+field;block
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-in-a-class-field-initialiser.js  [object Promise]
+base,instance;static
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-method-of-a-class-body.js  [object Promise]
+7,8;keyed
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-method-of-an-object-literal.js  [object Promise]
+[object AsyncGeneratorFunction];[object AsyncGenerator];true;[object AsyncGenerator];true;function;true;constructor+next+return+throw;true;AsyncGeneratorFunction;true;false;true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-prototype-chain.js  undefined
+first:1,awaited,finalised,returned:R:true,after:undefined:true,throw:rejected:early,finalised,inside:rejected:inside
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-returned-and-thrown-into.js  [object Promise]
+1,2;static
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generator-with-a-private-name.js  [object Promise]
+all-four-called,sent:b,awaited:w,1:false,2:false,done:true,undefined:true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-generators-request-queue.js  [object Promise]
+break:closed,break:after,labelled:closed,labelled:after,return:closed,return:returned,throw:closed,throw:caught:boom,continue:closed,continue:seen:3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-iterator-closed-by-every-abrupt-exit.js  [object Promise]
+Base/tag/m
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-async-method-resolves-this-and-super.js  [object Promise]
+try,finally-in,finally-out,settled:from-try b
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-await-inside-a-finally-defers-the-return.js  [object Promise]
+a1,t1,a2,t2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-await-of-a-plain-value-still-yields-to-the-queue.js  [object Promise]
+ok:0,f0,ok:1,f1,caught:bad,f2,ok:3,f3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-await-of-a-rejection-reaches-the-bodys-own-catch.js  [object Promise]
+then-entered,1,then-resumed,2,got:value,3,4,5
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-await-of-a-thenable-costs-a-second-turn.js  [object Promise]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-error-has-a-stack.js  string / true / stack,message / function/function/false/true / Error: boom >     at inner (an-error-has-a-stack.js:8:27) >     at outer (an-error-has-a-stack.js:9:27) / Error: sub >     at make (an-error-has-a-stack.js:14:26) / TypeError: Cannot read properties of undefined (reading 'value') >     at read (an-error-has-a-stack.js:16:37) >     at caught (an-error-has-a-stack.js:17:27) / 11 / Error: after / replaced / 0 / {} / false
+3
+42
+42
+5:2:function
+42
+42:object
+local:2
+introduced:1:true:undefined
+undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-indirect-eval.js  indirect-eval ok
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-object-spread-copies-symbol-keys.js  spread / false / spread / 2 / Symbol(tag)
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-object-spread.js  {"a":1,"b":3,"c":4} {}
+the queue ran after it
+and kept running
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/an-unhandled-rejection-does-not-stop-the-drain.js  [object Promise]
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/annex-b-string-date-and-regexp-members.js  <a name="a&quot;b">x</a><big>x</big><blink>x</blink><b>x</b><tt>x</tt><font color="red">x</font><font size="7">x</font><i>x</i><a href="u">x</a><small>x</small><strike>x</strike><sub>x</sub><sup>x</sup> / true / trimEnd / 120 1999 / true / true b+ i 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/apply-reads-its-length-with-tolength.js  -Infinity / 1 / 2 / RangeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/bound-length-and-the-immutable-root.js  2 / 0 / 0 / 0 / 0 / Infinity / 0 / 2147483648 / 2 / 0 / TypeError / true / false / TypeError / TypeError / TypeError / undefined / #m() {} / function () { [native code] } / function max() { [native code] }
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/built-ins-as-the-edition-defines-them.js  true / true / TypeError / TypeError / x / TypeError / 0 / -62183116800000 / 8640000000000000 / NaN / -0012 / RangeError / 5 / undefined / true / 3 / lastIndex+a / TypeError / next0+next1+return / 2 / true / SyntaxError / 201
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/delegation-deletion-and-catch-scopes.js  false / 1 / 5 / 1 / ReferenceError / ReferenceError / 1 / outside / inside / number / true / undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/delete-through-a-primitive-base.js  false / false / true / true / true / TypeError / TypeError / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/function-prototype-has-instance.js  function / false,false,false / [Symbol.hasInstance] / 1 / true / false / true
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/function-source-text.js  function /* a */ f /* b */ (x, y) /* c */ { return x + y; } @@ async function* g() { yield 1; } @@ x => x * 2 @@ async (a, b) => { await a; } @@ m() { return 1; } @@ get "k e y"() { return 2; } @@ set s(v) {} @@ *gen() {} @@ ["c" + 1](a) {} @@ class A extends Object { constructor() { super(); } static /* s */ async m() {} #p() {} q() { return this.#p; } } @@ async m() {} @@ #p() {} @@ class B {} @@ class {} @@ function anonymous(a,b~) {~return a + b~} @@ function anonymous(~) {~return 1~} @@ function e() { /* inside eval */ } @@ function t() { return `nested ${1}`; } @@ function max() { [native code] } @@ function () { [native code] } @@ function call() { [native code] }
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/html-like-comments-in-a-script.js  1 / 5 / 7
+true set set / TypeError 1 / 1,2 / true,true / 1,2,3,2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/keys-targets-and-a-live-set-walk.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/locale-compare-canonical-equivalence.js  0 / 0 / 0 / 0 / -1 / 1 / 0 / 0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/names-and-punctuators-read-by-context.js  2 / 4 / 2 / /re/g / 1e-7+1e+21+1.23e-18 / g / 0.3 / 99 / 9 / function
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/property-keys-that-convert-to-symbols.js  true true true RangeError RangeError 1 1 true true 5 true 7 7 true false 3 1+3 2 key>descriptor got got 13
+true,true,true / true / key,target,get / TypeError / has:p,has:p,set:p / 42 / undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/receivers-keys-and-finally-completions.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/regexp-pattern-modifiers.js  true:false / true:false / true:false:false / true:false / true:false / AbC / true:false / true:false / true / true / SyntaxError,SyntaxError,SyntaxError,SyntaxError,SyntaxError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-declarations-a-clause-still-admits.js  consequent/alternate/label/an ordinary name
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-edition-members-the-realm-lacked.js  true,true,false,false / 1,1,symbol / function false true / undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-host-members-that-refuse.js  typeof read=function typeof $262.gc=function
+read: TypeError: read: no reader is installed in this realm - the host-capability table cannot carry a file's contents back to a guest, and this composition installed none through the host-object surface
+gc: TypeError: $262.gc: this host exposes no collection hook
+detachArrayBuffer: TypeError: $262.detachArrayBuffer: the host of this realm installed no detach operation
+evalScript: TypeError: $262.evalScript: the host of this realm installed no script evaluation
+agent.start: TypeError: $262.agent.start: this profile runs no second agent
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-keys-an-object-literal-still-admits.js  set:12 1 2 4 5 6 7 8 function function function 11 from-the-prototype from-the-prototype private-field/private-method/private-static
+true / true,true,true / true / true / 2,5,true / true / 9 / function,false,true / TypeError
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-legacy-caller-and-arguments.js  undefined
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-names-an-escape-may-still-spell.js  1/2/3/4
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-names-one-scope-may-hold-twice.js  1/a/b/second/reached/inner/shadow/last-wins/one-scope
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-patterns-a-rest-and-a-shorthand-still-admit.js  1:2/3 4:{"q":5,"r":6} 2:9 7/8 10:11:12 13:14 15:16 17/18
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-suspending-function-constructors.js  1+2 / async 41, async generator / [object Promise] / true / anonymous,anonymous,anonymous
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/the-v-flag.js  true false true false true false ab true false false true true true v dgimsvy true false SyntaxError SyntaxError SyntaxError SyntaxError SyntaxError SyntaxError SyntaxError SyntaxError SyntaxError 1 3
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/two-number-literals-one-unit-apart.js  false 2.9802322387695312e-8 2.980232238769531e-8
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/two-parameters-with-one-name.js  2/undefined/2
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/uint8array-base64-and-hex.js  SGn7/w== / SGn7_w / 4869fbff / 72,105,33 /  / SyntaxError / 72,105 / 5:2:72,105,0,0 / 0:0:0,0 / SyntaxError:72,105,0
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/unicode-default-case-conversion.js  SS / FF / ʼN / ἈΙ / ας / σς / σ / ας. / ασ́β / ας́ / 2 / I / Ǆǆ / true / 2 / SS / ας / false / true / false
+ok       /home/user/w1-after-build/tree/src/tests/cli/runs/yield-and-await-as-labels.js  yield 0, yield 2, await, of
+# 147 files
+# Completed: 147
+
+
+[cli/aot] publish folder (25692055 bytes) deleted after its run
+
+[cli] catalog tables identical across modes: True

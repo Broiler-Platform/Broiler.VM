@@ -1,0 +1,10 @@
+# base-bytes:archive.txt (vs base-first/archive.txt, suite lines aside): differs; 4 masked lines differ
+# raw unified diff, first taking (-) against the retake (+); retake /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/../base/bytes-run/archive.txt, first /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/../base-first/archive.txt
+--- first/archive.txt (vs base-first/archive.txt, suite lines aside)
++++ retake/archive.txt (vs base-first/archive.txt, suite lines aside)
+@@ -4 +4 @@
+-made 2026-12-02T11:27:40Z
++made 2026-12-02T18:23:33Z
+@@ -10,2 +9,0 @@
+-suite archive sha256 f58ce79141529c9fa33592e22ff3ff0d83b83830ac8e372ecd32e1623db1c040, test262.pin archive-sha256 f58ce79141529c9fa33592e22ff3ff0d83b83830ac8e372ecd32e1623db1c040
+-suite extracted: 56560 files at /home/user/w1-base-build/suite/test262-ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e

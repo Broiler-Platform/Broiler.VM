@@ -1,0 +1,4 @@
+base report /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/base/parse-corpus-run1.tsv.gz sha256 f4afe2e50dbac559aedff90e38b7becd4c37e9e5ca3f667546dada3fafc546d2 (W1-6R, run 1)
+ffeb014c89c5ac366db6c385faf9b443fa9381ff72ae4e5b115206ac3e5324e9  eng/compare-parse-corpus.py
+1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc  src/tests/corpus/parse-1/corpus.manifest
+compare-parse-corpus.py blob at the base 46ecf36475e2b57286245cf83f46d389620e66a4, the tools commit 46ecf36475e2b57286245cf83f46d389620e66a4, the after commit 46ecf36475e2b57286245cf83f46d389620e66a4

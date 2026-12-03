@@ -1,0 +1,25 @@
+# c-k1 2026-12-03T05:34:55Z
+scripts/c-b.sh: OK
+scripts/c-d.sh: OK
+scripts/c-e.sh: OK
+scripts/c-f.sh: OK
+scripts/c-k1.sh: OK
+scripts/ctl-lib.sh: OK
+scripts/diagcode.py: OK
+scripts/im.sh: OK
+scripts/patches/ControlI5.cs: OK
+scripts/patches/k1.patch: OK
+scripts/patches/partf-control-wide.patch: OK
+scripts/state-c.sh: OK
+scripts/wrapc.sh: OK
+scripts/fix-hashes.sh: OK
+scripts/lib.sh: OK
+scripts/prune-dups.py: OK
+scripts/pubroot.py: OK
+scripts/redo-extract-identity.py: OK
+scripts/tar-members-sha256.py: OK
+scripts/w16-base.sh: OK
+scripts/w17-after.sh: OK
+scripts/w17-bytes-redo.sh: OK
+scripts/w17-j.sh: OK
+rc 0 0

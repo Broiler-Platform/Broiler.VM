@@ -1,0 +1,26 @@
+taken 2026-12-02T15:42:26Z, before anything of the retake stage (brief-w1-12-retake.md) is changed
+worktree /home/user/vm-w1 branch vm-w1-2026-11-29 head c00a4edb8e0dc4a023da321c03730ceef1a626e4
+status entries: 0
+origin/main 7661ae1e6af332e4c722496b685d379f3adb5930 (after git fetch in /home/user/Broiler.VM)
+after 7661ae1e6af332e4c722496b685d379f3adb5930 parents 61a9c37fd0369d14ee30bb95bc5633cc365f01de c00a4edb8e0dc4a023da321c03730ceef1a626e4
+after tree a5e90cc35d1dcbadcce6e04f2736c3bd016be248 c00a4edb tree a5e90cc35d1dcbadcce6e04f2736c3bd016be248
+base 61a9c37fd0369d14ee30bb95bc5633cc365f01de tree 165757af9a47254f6d209d62b7a140b642ad230e
+first-parent base..after: 7661ae1e6af332e4c722496b685d379f3adb5930 
+8b4e7d62 ancestor of base
+0ef50e22 ancestor of base
+467ad7c3 ancestor of base
+R0 at 8b4e7d62: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+R0 at 61a9c37f: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+R0 at 7661ae1e: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+vectors.pin 61a9c37f: revision cc69a455740e57e4bdedcdf96603437cb41514b5 archived-at src/tests/vectors/pins/broiler-js-vectors-cc69a455740e57e4bdedcdf96603437cb41514b5.tar.gz 
+vectors.pin 7661ae1e: revision cc69a455740e57e4bdedcdf96603437cb41514b5 archived-at src/tests/vectors/pins/broiler-js-vectors-cc69a455740e57e4bdedcdf96603437cb41514b5.tar.gz 
+inputs diff base..after (corpus, conformance pins, vectors pins, forms, sjl-13-001, compare tools, ParseCorpus.cs): [0 paths]
+eng/compare-parse-corpus.py blob at after 46ecf36475e2b57286245cf83f46d389620e66a4, at tools commit 0ef50e22 46ecf36475e2b57286245cf83f46d389620e66a4
+tree blob-size MiB (lib.sh rounding, +1): base 1171 after 1172
+disk: 8850 MiB free on /; /dev/shm 16088 MiB free
+machine: nproc 4, sdk 10.0.404, Ubuntu 24.04.5 LTS, Linux 6.18.44-fc-v1098 x86_64
+loadavg: 0.47 0.31 0.13 1/112 630
+build dirs: /home/user/js-ci-teststep-build /home/user/js-w2jbase-build /home/user/js-w2perf-build /home/user/vm-w1-build 
+gate lock holders (fuser /dev/shm/s2-gate.lock): Specified filename /dev/shm/s2-gate.lock does not exist.
+dotnet-like processes: 
+ev/ entries: after base hosted notes notes-r 

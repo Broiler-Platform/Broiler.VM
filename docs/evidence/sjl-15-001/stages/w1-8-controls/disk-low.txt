@@ -1,0 +1,14 @@
+c-b: rc=0; lowest free sample (time MiB): 2026-12-03T05:33:39Z 12353; samples 10; ended 2026-12-03T05:33:56Z
+c-k1: rc=0; lowest free sample (time MiB): 2026-12-03T05:51:07Z 12116; samples 265; ended 2026-12-03T05:56:53Z
+c-d: rc=0; lowest free sample (time MiB): 2026-12-03T05:58:40Z 12125; samples 22; ended 2026-12-03T05:58:41Z
+c-e: rc=0; lowest free sample (time MiB): 2026-12-03T06:06:01Z 12226; samples 118; ended 2026-12-03T06:10:16Z
+c-f: rc=0; lowest free sample (time MiB): 2026-12-03T06:15:03Z 12111; samples 58; ended 2026-12-03T06:15:14Z
+# corrected 2026-12-03T06:27:27Z after review (W1-8 fixer). The lines above give the lowest 5-second SAMPLE only. Each run's lowest
+# RECORDED point is the minimum of its samples and its controls/<c>/steps.tsv free-after figures (the report's method):
+c-b: lowest recorded 12353 MiB (sample 05:33:39Z; steps.tsv control-code, control-identity, control-identity-rerun free-after=12353)
+c-k1: lowest recorded 12062 MiB (steps.tsv k1-identity-base free-after=12062; lowest sample 12116 at 05:51:07Z)
+c-d: lowest recorded 12118 MiB (steps.tsv d-reverted-build and i5-reverted free-after=12118; lowest sample 12125 at 05:58:40Z)
+c-e: lowest recorded 12215 MiB (steps.tsv vectors-control-after free-after=12215; lowest sample 12226 at 06:06:01Z)
+c-f: lowest recorded 12111 MiB (sample 06:15:03Z; steps.tsv f-reverted-build and fuzz-wide-reverted free-after=12111)
+im.sh: no lowest point recorded; only its start (05:32:55Z 12597 MiB) and end (05:32:58Z, work folder deleted, 12587 MiB) were measured (im.sh:19, :82); nothing was sampled while the suite was extracted
+# Neither figure is a true lowest point: samples are 5 s apart and steps.tsv figures are taken at each step's end.

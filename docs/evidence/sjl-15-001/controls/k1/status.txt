@@ -1,0 +1,16 @@
+2026-12-03T05:34:55Z start control k1 pid 4674; 12528 MiB free
+2026-12-03T05:34:57Z start build (12342 MiB free)
+2026-12-03T05:36:27Z end build rc=0
+2026-12-03T05:36:28Z start checks (12196 MiB free)
+2026-12-03T05:41:07Z end checks rc=1 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T05:41:07Z start k1-parse-corpus (12196 MiB free)
+2026-12-03T05:50:53Z end k1-parse-corpus rc=0
+2026-12-03T05:50:53Z start k1-identity-after (12167 MiB free)
+2026-12-03T05:51:02Z end k1-identity-after rc=1 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T05:51:02Z start k1-identity-base (12116 MiB free)
+2026-12-03T05:51:12Z end k1-identity-base rc=1 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T05:51:17Z start k1-reverted-build (12266 MiB free)
+2026-12-03T05:52:21Z end k1-reverted-build rc=0
+2026-12-03T05:52:21Z start reverted-checks (12120 MiB free)
+2026-12-03T05:56:52Z end reverted-checks rc=0 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T05:56:53Z build trees deleted (/home/user/w1-ctl-build, /home/user/w1-after-build): 0 remain; 12441 MiB free

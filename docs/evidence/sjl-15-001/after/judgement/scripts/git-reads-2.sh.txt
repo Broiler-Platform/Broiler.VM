@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# git-reads-2.sh <repo> <out-file>: W1-9 after review (2026-12-03). Reads again two rows of the conditions table that
+# git-reads.sh (sha256 1486b73b...) read at 7ca0a4e6: R0's blob and the rule files at the evidence head as it stands,
+# and SJL-11.4's window over every remote ref after a fetch, with the fetch's time and the number of refs searched.
+# Reads only, but for the one `git fetch origin`, which moves no local branch.
+set -u
+R=$1; O=$2
+A=7661ae1e6af332e4c722496b685d379f3adb5930; R5=8b4e7d62; BASE=61a9c37fd0369d14ee30bb95bc5633cc365f01de
+{
+echo "# W1-9's git reads after review, $(date -u +%FT%TZ); evidence head as of the read: $(git -C $R rev-parse HEAD)"
+echo "\$ git fetch origin   (started $(date -u +%FT%TZ))"; git -C $R fetch origin 2>&1; echo "(rc=$?, ended $(date -u +%FT%TZ))"; echo
+echo "\$ git rev-parse origin/main"; git -C $R rev-parse origin/main; echo
+for c in $R5 $BASE $A HEAD; do echo "\$ git rev-parse $c:docs/evidence/sjl-15-001/decision-rule-area.md"; git -C $R rev-parse "$c:docs/evidence/sjl-15-001/decision-rule-area.md"; echo; done
+echo "\$ git diff --stat $A HEAD -- 'docs/evidence/sjl-15-001/decision-rule-area*.md'"; git -C $R diff --stat $A HEAD -- 'docs/evidence/sjl-15-001/decision-rule-area*.md'; echo "(empty: no rule file changes)"; echo
+echo "# SJL-11.4 (R0:111-112): its admission commit adds regexp-duplicate-named-groups to SuiteFeatures.cs's AdmittedProposals"
+refs=$(git -C $R for-each-ref --format='%(refname)' refs/remotes/)
+echo "remote refs searched: $(echo "$refs" | grep -c .)"
+echo "\$ git grep -c regexp-duplicate-named-groups <each remote ref> -- '*SuiteFeatures.cs'   (matches listed; none listed means none)"
+for r in $refs; do n=$(git -C $R grep -c regexp-duplicate-named-groups $r -- '*SuiteFeatures.cs' 2>/dev/null | wc -l); [ "$n" != 0 ] && echo "$r: $n"; done; echo "(end of list)"
+echo "\$ git grep -l SuiteFeatures <each of origin/main, $A, $BASE> -- '*SuiteFeatures.cs'   (the file the search reads exists)"
+for c in origin/main $A $BASE; do git -C $R ls-tree -r --name-only $c | grep 'SuiteFeatures.cs$' | sed "s|^|$c: |"; done
+} > $O
+echo done

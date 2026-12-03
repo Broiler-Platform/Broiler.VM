@@ -1,0 +1,47 @@
+# fix-review-1.py output (data only); ev /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/..
+
+## 1. masks needed per identical-under-masks row (recorded = compare-first.py's 'masks N' note)
+base	archive.txt	recorded 'masks 4'	needed: none; identical but the made line (run record)
+base	checks.txt	recorded 'masks 1,2'	needed: 1,2	needed masks alone give equality: True
+base	fuel-parity.log	recorded 'masks 3'	needed: 3	needed masks alone give equality: True
+base	fuzz/fuzz-wide.log	recorded 'masks 1'	needed: 1	needed masks alone give equality: True
+after	archive.txt	recorded 'masks 4'	needed: none; identical but the made line (run record)
+after	checks.txt	recorded 'masks 1,2'	needed: 1,2	needed masks alone give equality: True
+after	fuel-parity.log	recorded 'masks 3'	needed: 3	needed masks alone give equality: True
+after	measurement/lanes.txt.gz	recorded 'masks 6'	needed: 6	needed masks alone give equality: n/a (mask 6 only)
+after	measurement/runs.tsv	recorded 'masks 6'	needed: 6	needed masks alone give equality: n/a (mask 6 only)
+after	measurement/summary.txt	recorded 'masks 6'	needed: 6	needed masks alone give equality: n/a (mask 6 only)
+
+## 2a. rows where mask 1's clock pattern matched the clock part of a space-separated date-time (either side)
+base	rules/results/partd.trx	result differs	lines with such a match 2; e.g. '<TestRun id="2bbc9f1d-81ca-43f4-99d9-7cb99962828a" name="@vm 2026-12-02 16:15:58" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">'
+after	rules/results/partd.trx	result differs	lines with such a match 2; e.g. '<TestRun id="b049b98b-f6d1-407e-87f4-3f2fd2083fbd" name="@vm 2026-12-02 16:49:31" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">'
+rows with such a match: 2
+
+## 2b. identical-under-masks rows recomputed with M1[0] narrowed (no match after 'YYYY-MM-DD ')
+base	archive.txt	still equal with the narrowed pattern: True
+base	checks.txt	still equal with the narrowed pattern: True
+base	fuel-parity.log	still equal with the narrowed pattern: True
+base	fuzz/fuzz-wide.log	still equal with the narrowed pattern: True
+after	archive.txt	still equal with the narrowed pattern: True
+after	checks.txt	still equal with the narrowed pattern: True
+after	fuel-parity.log	still equal with the narrowed pattern: True
+after	measurement/lanes.txt.gz	still equal with the narrowed pattern: True
+after	measurement/runs.tsv	still equal with the narrowed pattern: True
+after	measurement/summary.txt	still equal with the narrowed pattern: True
+
+## 3. partd.trx normalised (GUIDs, date-times, duration values, _vm_ root) and sorted
+base	partd.trx	lines retake 2390 first 2390	same multiset: False	only in retake 3, only in first 3	same order: False; first order difference at line 8: retake '    <UnitTestResult executionId="<G>" testId="<G>" testName="Broiler.VM.Architecture.Tests.CldrPinRuleTests.N27_Rejects_A_Changed_Input_Byte' first '    <UnitTestResult executionId="<G>" testId="<G>" testName="Broiler.VM.Architecture.Tests.ApiSurfaceTests.M1_Rejects_A_Baseline_That_Omits_'
+base	partd.trx	outcomes retake {'Passed': 393} first {'Passed': 393}
+after	partd.trx	lines retake 2390 first 2390	same multiset: False	only in retake 4, only in first 4	same order: False; first order difference at line 8: retake '    <UnitTestResult executionId="<G>" testId="<G>" testName="Broiler.VM.Architecture.Tests.AssemblyMetadataRuleTests.B6_No_Product_Assembly_' first '    <UnitTestResult executionId="<G>" testId="<G>" testName="Broiler.VM.Architecture.Tests.DiagnosticRegistryRuleTests.N6_Every_Code_Maps_On'
+after	partd.trx	outcomes retake {'Passed': 393} first {'Passed': 393}
+
+## 4. base-bytes archive.txt vs base-first/archive.txt, the made line and the two suite lines set aside
+equal: True; lines retake 8 first 8; diff: []
+(the base-bytes run extracted no suite; base-first/archive.txt is W1-6's first record, whose run also extracted the suite)
+
+## 5. after bytes lists and selected report against the first taking's redo copies
+retake after/compare/bytes-after.files.sha256 1110e89cfb2db4778c71f23d4f1b780a987176a2591b846b348d7308d259f2c1	first after-first/compare/bytes-after-redo.files.sha256 1110e89cfb2db4778c71f23d4f1b780a987176a2591b846b348d7308d259f2c1	identical
+retake after/compare/bytes-after-selected.tsv.gz 036a1e43a040b2501e470e4ebe966f844236ee9ccca27264fcec920b48a07c9f	first after-first/compare/bytes-after-redo-selected.tsv.gz 036a1e43a040b2501e470e4ebe966f844236ee9ccca27264fcec920b48a07c9f	identical
+
+## 6. diffs cut off by compare-first.py (it writes the first 4000 raw diff lines)
+after--journal__parse-corpus-run3.journal.gz.diff: ... 1750066 more diff lines not shown; whole outputs kept: retake after/journal/parse-corpus-run3.journal.gz 1d752ce44e46109634da280cf8bf53615df535364a68daaa5fabdfffbf680ebf, first after-first/journal/parse-corpus-run3.journal.gz 4133bad301a882f3d84e100a00a8069801d3fdf61185ed60ddca8c94d045e78b; order-check.txt has their masked multiset comparison

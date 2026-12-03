@@ -1,0 +1,4 @@
+broiler-js-slice-compiler: B1: accepted 15124
+broiler-js-slice-compiler: B2: accepted 13055
+broiler-js-slice-compiler: B3: accepted 29372, refused 7
+broiler-js-slice-compiler: --parse-corpus reported 57558 compilations of 55751 inputs with 1 worker(s) in 228.8 s; 0 crashed

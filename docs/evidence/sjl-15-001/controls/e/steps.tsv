@@ -1,0 +1,4 @@
+build-base	rc=0	started=2026-12-03T06:00:32Z	ended=2026-12-03T06:01:04Z	free-after=12227 MiB	load=2.55 2.68 1.94
+vectors-control-base	rc=1	started=2026-12-03T06:01:04Z	ended=2026-12-03T06:05:29Z	free-after=12217 MiB	load=1.38 1.84 1.76
+build-after	rc=0	started=2026-12-03T06:05:32Z	ended=2026-12-03T06:06:00Z	free-after=12226 MiB	load=4.25 2.48 1.98
+vectors-control-after	rc=1	started=2026-12-03T06:06:01Z	ended=2026-12-03T06:10:14Z	free-after=12215 MiB	load=1.28 1.72 1.78

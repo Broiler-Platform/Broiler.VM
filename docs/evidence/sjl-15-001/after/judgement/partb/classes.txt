@@ -1,0 +1,12 @@
+F-AB1-bytes                              27
+F-EA0005-count                           21
+F-EA0005-outcome                         7
+F-EA0005-place                           36
+F-EA0005-reach                           9
+F-EE0054-place                           12
+F-EE0170-place                           6
+F-MR2-bytes                              15
+P                                        57393
+P-row                                    107
+S7                                       26
+# records at 7661ae1e6af332e4c722496b685d379f3adb5930 - lists read: EE0054 2 EE0170 2 EA0005-count 21 EA0005-place 36 seven 7 MR2 5 AB1 3 P-rows 10 EA0005-reach 9 P-listed (JSD-0088) 2 cut-over rows {'AB1': 3}

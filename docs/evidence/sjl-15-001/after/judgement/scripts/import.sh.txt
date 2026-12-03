@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# import.sh <group>: W1-9's import of bundle sjl-15-001's retained window-1 runs from scratch into the worktree's bundle
+# folder, one group per call (a commit follows each). Copies with cp -a (contents byte for byte), leaves out the
+# verifiers' re-runs (notes*/verify-*) (copies by tar, since rsync is not installed), splits each bytes archive over 45 MB byte-exact (split -b 45M -d -a 2) and
+# checks the reassembly before the whole archive is removed from the copy. Nothing in scratch is changed.
+set -eu
+EV=/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev
+B=/home/user/vm-w1ev/docs/evidence/sjl-15-001
+LOG=$EV/notes-j/logs/import.log
+g=$1
+note() { echo "$(date -u +%FT%TZ) [$g] $*" >> "$LOG"; }
+copy() { # copy <src dir> <dest dir> [rsync excludes...]
+  local s=$1 d=$2; shift 2
+  [ -e "$d" ] && { note "REFUSED: $d exists"; exit 3; }
+  mkdir -p "$d"
+  tar -C "$s" "$@" -cf - . | tar -C "$d" -xf -
+  note "copied $s -> ${d#$B/} ($(find "$d" -type f | wc -l) files, $(du -sm "$d" | cut -f1) MiB)"
+}
+split_one() { # split_one <path of archive inside the copy>
+  local f=$1 dir name whole n
+  dir=$(dirname "$f"); name=$(basename "$f")
+  whole=$(sha256sum "$f" | cut -d' ' -f1); n=$(stat -c %s "$f")
+  ( cd "$dir" && split -b 45M -d -a 2 "$name" "$name.part-" )
+  ( cd "$dir" && sha256sum "$name".part-* > "$name.parts.sha256" )
+  local re; re=$(cd "$dir" && cat "$name".part-* | sha256sum | cut -d' ' -f1)
+  {
+    echo "# $name, split at W1-9's import ($(date -u +%FT%TZ)) because it is over GitHub's file limit; the archive itself is not committed."
+    echo "# whole archive: sha256 $whole, $n bytes (the digest the run recorded for it)."
+    echo "# split: split -b 45M -d -a 2 $name $name.part-   ($(ls "$dir"/"$name".part-* | wc -l) parts, each part's sha256 in $name.parts.sha256)"
+    echo "# reassemble and check: cat $name.part-* | sha256sum   # must print $whole"
+    echo "# checked at the split: $re $([ "$re" = "$whole" ] && echo equal || echo DIFFERS)"
+  } > "$dir/$name.split.txt"
+  [ "$re" = "$whole" ] || { note "SPLIT CHECK FAILED $f"; exit 4; }
+  cmp -s <(cd "$dir" && cat "$name".part-*) "$f" || { note "SPLIT CMP FAILED $f"; exit 4; }
+  rm "$f"
+  note "split ${f#$B/}: $whole $n bytes -> $(ls "$dir"/"$name".part-* | wc -l) parts, reassembly equal"
+}
+case $g in
+  base)  copy $EV/base $B/base; split_one $B/base/bytes-run/bytes-base.tar.gz ;;
+  after) copy $EV/after $B/after; split_one $B/after/compare/bytes-after.tar.gz ;;
+  measurement)
+    copy $EV/after/measurement $B/measurement
+    for f in measurement-collector.log measurement-collector.stderr.txt measurement-machine-before.txt measurement-machine-after.txt; do cp -a $EV/after/$f $B/measurement/$f; done
+    mkdir -p $B/measurement/measurement-inputs; tar -C $EV/after/measurement-inputs -cf - . | tar -C $B/measurement/measurement-inputs -xf -
+    note "measurement: added the run's collector log, stderr, machine records and measurement-inputs/ beside measurement/'s own files" ;;
+  hosted)
+    copy $EV/hosted-import/base $B/base/hosted; cp -a $EV/hosted-import/imported.txt $B/base/hosted/imported.txt
+    copy $EV/hosted-import/after $B/after/hosted; cp -a $EV/hosted-import/imported.txt $B/after/hosted/imported.txt
+    mkdir -p $B/after/parta-comparisons
+    mkdir -p $B/after/parta-comparisons/compare; tar -C $EV/hosted-import/compare -cf - . | tar -C $B/after/parta-comparisons/compare -xf -
+    for f in pr4.txt status.txt imported.txt hashes.txt; do cp -a $EV/hosted-import/$f $B/after/parta-comparisons/$f; done
+    note "parta-comparisons: compare/, pr4.txt, status.txt, imported.txt and the import's hashes.txt (paths read from hosted-import/)" ;;
+  parta) copy $EV/part-a-local $B/after/parta-rerun ;;
+  controls) copy $EV/controls $B/controls ;;
+  first)
+    copy $EV/base-first $B/first-takings/base
+    copy $EV/after-first $B/first-takings/after
+    split_one $B/first-takings/after/compare/bytes-base.tar.gz
+    split_one $B/first-takings/after/compare/bytes-after.tar.gz ;;
+  stages)
+    copy $EV/notes $B/stages/w1-6-w1-7-first --exclude=./verify-w1-11
+    copy $EV/notes-r $B/stages/w1-6r-w1-7r --exclude=./verify-r
+    copy $EV/notes-c $B/stages/w1-8-controls --exclude=./verify-c
+    copy $EV/notes-a $B/stages/w1-8b-part-a ;;
+  *) echo "unknown group $g"; exit 2 ;;
+esac
+note "done; free $(df -m / | awk 'NR==2{print $4}') MiB"

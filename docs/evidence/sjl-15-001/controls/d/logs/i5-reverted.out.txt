@@ -1,0 +1,15 @@
+Test run for /home/user/w1-after-build/tree/src/tests/Broiler.VM.Architecture.Tests/bin/Release/net10.0/Broiler.VM.Architecture.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v4.0.1+0f7d528729 (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.17]   Discovering: Broiler.VM.Architecture.Tests
+[xUnit.net 00:00:00.49]   Discovered:  Broiler.VM.Architecture.Tests
+[xUnit.net 00:00:00.65]   Starting:    Broiler.VM.Architecture.Tests
+  Passed Broiler.VM.Architecture.Tests.I5RetiredDuplicatesRuleTests.I5_A_Retired_Member_Declared_Again_Is_Reported [1 s]
+[xUnit.net 00:00:03.23]   Finished:    Broiler.VM.Architecture.Tests (ID = '3b1464d138c71cf86838aef4ac3bbd4c135f86499a7e46ed5fe1d1cf2d410769')
+  Passed Broiler.VM.Architecture.Tests.I5RetiredDuplicatesRuleTests.I5_No_Retired_Member_Is_Declared_Again [717 ms]
+
+Test Run Successful.
+Total tests: 2
+     Passed: 2
+ Total time: 3.5859 Seconds
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

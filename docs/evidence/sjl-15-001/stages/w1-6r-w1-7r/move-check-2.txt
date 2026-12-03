@@ -1,0 +1,13 @@
+# second attempt, 2026-12-02T16:12:26Z: the addendum's check that the first takings' lists verify as move-check.txt records (scripts/verify-lists.sh, sha256 in scripts.sha256)
+# base-first-check-2 2026-12-02T16:12:26Z in ../base-first
+hashes.txt: entries 62, OK 62, not OK 0
+hashes-logs-gate.txt: entries 61, OK 61, not OK 0
+hashes-inrun.txt: entries 67, OK 65, not OK 2; not OK: gate/gate.log: FAILED;gate/w16-base.machine.txt: FAILED;
+files 126, content listing sha256 153aeac53e63a7854b582203c9e41b8c439663d9a723af541c9a0814834f2c7e
+# after-first-check-2 2026-12-02T16:12:26Z in ../after-first
+hashes.txt: entries 138, OK 138, not OK 0
+hashes-logs-gate.txt: entries 130, OK 130, not OK 0
+hashes-hand.txt: entries 137, OK 133, not OK 4; not OK: compare/bytes.sha256: FAILED;compare/bytes.txt: FAILED;disk.txt: FAILED;failures.txt: FAILED;
+measurement/hashes.txt: entries 8, OK 8
+compare/bytes.sha256: entries 9, OK 7; sha256sum: bytes-after-partial.tar.gz: No such file or directory;bytes-after-partial.tar.gz: FAILED open or read;sha256sum: WARNING: 1 listed file could not be read;
+files 271, content listing sha256 3bbbf6ff330758c089ebe35767caa0dbff8b24833ab30648bc28a45d4cedcd99

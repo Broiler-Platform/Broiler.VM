@@ -1,0 +1,7 @@
+# base:fuzz/fuzz-wide.log: identical-under-masks; masks 1
+# raw unified diff, first taking (-) against the retake (+); retake /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/../base/fuzz/fuzz-wide.log, first /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/../base-first/fuzz/fuzz-wide.log
+--- first/fuzz/fuzz-wide.log
++++ retake/fuzz/fuzz-wide.log
+@@ -128 +128 @@
+-broiler-js-wide-fuzz: elapsed 15.0 s; the slowest compilation 135 ms, at T028068 37 E0
++broiler-js-wide-fuzz: elapsed 14.6 s; the slowest compilation 111 ms, at T028068 37 E0

@@ -1,0 +1,3 @@
+shown: the wide session reports 2750 FINDING line(s); broiler-js-wide-fuzz: 2750 finding(s), 32 retained under /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/controls/f/wide-findings
+slice sessions under the window-1 control (data only): seed 1: broiler-js-source-fuzz: no finding; seed 2: broiler-js-source-fuzz: no finding; seed 3: broiler-js-source-fuzz: no finding; seed 4: broiler-js-source-fuzz: no finding; 
+reverted build: the wide session exit 0; broiler-js-wide-fuzz: no finding

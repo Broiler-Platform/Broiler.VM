@@ -1,0 +1,5 @@
+2026-12-02T18:22:23Z lock wbb-base-bytes WAIT
+2026-12-02T18:22:23Z lock wbb-base-bytes HELD
+2026-12-02T18:22:23Z gate wbb-base-bytes WAIT load1=2.35 procs=none
+2026-12-02T18:23:25Z gate wbb-base-bytes PASS load1=0.86 procs=none checks=6
+2026-12-02T18:28:20Z stop-servers: done, remaining:

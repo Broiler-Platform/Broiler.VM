@@ -1,0 +1,1 @@
+# control (scripted, bundle sjl-15-001 part B, notes-c/scripts/diagcode.py): T000741 B1 strict bytecode, its first diagnostic's code 2210 at 18:4 changed to 2101 (the most frequent first code of refused B1 bytecode compilations other than 2210); nothing else differs from the control mode's output

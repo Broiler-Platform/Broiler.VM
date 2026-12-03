@@ -1,0 +1,116 @@
+# W1-9's git reads for part D (R0:209 as R16:152-164), 2026-12-03T08:26:00Z
+$ git diff --name-status 61a9c37fd0369d14ee30bb95bc5633cc365f01de 7661ae1e6af332e4c722496b685d379f3adb5930 -- src/Broiler.VM.Profile.JavaScript.Compiler/
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsAdmissionWalk.cs
+D	src/Broiler.VM.Profile.JavaScript.Compiler/JsBinder.EarlyErrors.cs
+D	src/Broiler.VM.Profile.JavaScript.Compiler/JsBinder.Walks.cs
+D	src/Broiler.VM.Profile.JavaScript.Compiler/JsBinder.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Calls.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Classes.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.ControlFlow.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Emission.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Eval.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Exceptions.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Expressions.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Functions.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Hoisting.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Literals.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Modules.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Operators.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Patterns.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Statements.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.SupportingTypes.cs
+D	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Walk.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs
+A	src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs
+M	src/Broiler.VM.Profile.JavaScript.Compiler/JsTreeFacts.cs
+
+$ grep -n the N12 count and its dated paragraphs (DiagnosticRegistryRuleTests.cs at 7661ae1e6af332e4c722496b685d379f3adb5930)
+876:        // THE FIFTY-NINTH IS THE LOWERING'S VIEW OF THE SHARED MODEL, added 2026-11-30 by SJL-15.3's window 1
+879:        // not report. The count read 58 before.
+881:        // AND FOUR OF THEM ARE GONE, deleted 2026-11-30 by SJL-15.3's window 1 (JSD-0088's deletion): JsBinder.cs,
+885:        Assert.Equal(55, lowering.Length);
+
+        // THE FIFTY-NINTH IS THE LOWERING'S VIEW OF THE SHARED MODEL, added 2026-11-30 by SJL-15.3's window 1
+        // (JSD-0088): JsModelView.cs, the lookups the lowering makes on the semantic model the parse built, made per
+        // unit and holding its tables in the instance, as the binder's were, which this rule reads and correctly does
+        // not report. The count read 58 before.
+        //
+        // AND FOUR OF THEM ARE GONE, deleted 2026-11-30 by SJL-15.3's window 1 (JSD-0088's deletion): JsBinder.cs,
+        // JsBinder.Walks.cs and JsBinder.EarlyErrors.cs, the binder pass the paragraphs above added, whose facts and early
+        // errors are the shared model's, and JsCompiler.Walk.cs, the searches the binder computed its facts with. The
+        // count read 59 before.
+        Assert.Equal(55, lowering.Length);
+
+$ rule I5's register rows of milestone SJL-15.3 (retired-members.json at 7661ae1e6af332e4c722496b685d379f3adb5930)
+3382-      "member": "Broiler.VM.Profile.JavaScript.Compiler.JsBinder",
+3383:      "milestone": "SJL-15.3",
+3384-      "replacedBy": "Broiler.ECMAScript.Semantics.SemanticModel, read by the lowering through JsModelView (declarations, Annex B aliases, function facts, jump targets) and through the parse's semantic refusals (early errors), JSD-0088's deletion; DeclaratorNames and Where moved to JsTreeFacts"
+3385-    },
+--
+3387-      "member": "Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.Walk",
+3388:      "milestone": "SJL-15.3",
+3389-      "replacedBy": "the shared model's EnvironmentFacts and FunctionFacts (rows FF3, FF4, FF5), which replaced the binder's facts these searches computed"
+3390-    },
+--
+3392-      "member": "Broiler.VM.Profile.JavaScript.Compiler.JsAdmissionWalk.SawTopLevelAwait",
+3393:      "milestone": "SJL-15.3",
+3394-      "replacedBy": "Broiler.ECMAScript.Semantics.ModuleRecord.HasTopLevelAwait, read by the module compile (row MR2, hand-off H19)"
+3395-    },
+--
+3397-      "member": "Broiler.VM.Profile.JavaScript.Compiler.JsTreeFacts.ParenthesisedTarget",
+3398:      "milestone": "SJL-15.3",
+3399-      "replacedBy": "Broiler.ECMAScript.Semantics.SemanticModel.NamedEvaluationName, read by the lowering through JsModelView (row NE1)"
+3400-    }
+
+$ rule I5's register paragraph for SJL-15.3 (retired-members.json at 7661ae1e6af332e4c722496b685d379f3adb5930)
+    "SJL-15.3, window 1 (JSD-0088, 2026-11-30): the binder pass. JsBinder is deleted whole and registered by type, which",
+    "refuses its nested types (JsBinder.Declarations, JsBinder.HoistingScope, JsBinder.Frame and the others) and every",
+    "member with it; its facts, its declarations, its aliases, its jump targets and its early errors are the shared",
+    "model's, which the lowering reads through JsModelView. JsCompiler.Walk, the searches the binder computed its facts",
+    "with, is deleted whole and registered by type. JsAdmissionWalk.SawTopLevelAwait, a second producer of the module",
+    "record's top-level await, is registered by member. Not registered, and named here by kind: JsBinder's constructor",
+    "and its record structs' positional parameters (JsBinder.ModuleDeclaration's Name, Constant, Span and IsClass),",
+    "covered by its row; JsFrontend.Parsed's positional parameter SawTopLevelAwait, deleted from a record that stays; and",
+    "JsAdmissionWalk's private constructor's depth parameter and its field functionDepth, which served that answer alone.",
+    "What moved is not here: JsBinder.DeclaratorNames and JsBinder.Where, which JsTreeFacts declares now with their text."
+ ,
+    "",
+    "(Added 2026-11-30, after review, at SJL-15.3's window 1.) JsTreeFacts.ParenthesisedTarget, the lowering's own rule",
+    "that a parenthesised name target infers no function name, is registered by member: its callers went with row NE1,",
+    "the model's NamedEvaluationName answering instead, and the helper was left with none until review found it."
+  ],
+  "retired": [
+    {
+      "member": "Broiler.VM.Profile.JavaScript.JsNumberFormat.ToJsString",
+      "milestone": "SJL-3.4",
+      "replacedBy": "Broiler.ECMAScript.Numbers.NumberText.ToString, behind JsNumberFormat.NumberToString"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.JsNumberFormat.Decompose",
+      "milestone": "SJL-3.4",
+      "replacedBy": "Broiler.ECMAScript.Numbers.NumberText.ToString, behind JsNumberFormat.NumberToString"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.JsNumberFormat.Place",
+      "milestone": "SJL-3.4",
+
+$ rule I5's scanned file list (I5RetiredDuplicatesRuleTests.cs at 7661ae1e6af332e4c722496b685d379f3adb5930), lines naming JsBinder
+77:        // checks the binder's CheckRegExp made, and JsBinder.Walks.cs and JsBinder.EarlyErrors.cs, where
+83:        // (Revised 2026-11-30, at SJL-15.3's window 1: JsBinder.Walks.cs and JsBinder.EarlyErrors.cs, which the list named
+(none means the deleted files are no longer scanned)
+
+$ rule I3's register row (rules.register.json at 7661ae1e6af332e4c722496b685d379f3adb5930), its nonVacuousWhen
+The optional-data clause is decided over real closures today: two roots declare the Intl data assembly and carry it, and every other root's closure is read and holds none. THE FRONTEND CLAUSE HAS NO SUBJECT UNTIL SJL-3: no frontend package exists, so it cannot fail on the graph yet, and the programme's governance lists this rule as minted at SJL-2 and active from SJL-3 for that reason; the row is Active because its other clause is, and the frontend clause is shown refusing both of its witnesses, a closure listing and an mstat-shaped image. (Corrected 2026-11-08, at SJL-13.3's step 1, JSD-0083 decision D29: "UNTIL SJL-3" was wrong, since no frontend package existed until the shared syntax library of SJL-13.2 was published. From this change the frontend clause has its subject: Broiler.ECMAScript.Frontend 0.1.0-preview.10 is admitted for Broiler.VM.Profile.JavaScript.Compiler alone and referenced by it, so every root that carries the compiler reaches it and the compiler-free roots, JavaScript.ExecutionOnly and JavaScript.Android, are read and hold none.) SINCE SJL-7.4 the segmentation package is optional data too: the roots that declare the Intl data carry it by the graph, every other root is read and holds none, and a closure listing of the execution-only root carrying it is refused for it alone. (Noted 2026-11-30, at SJL-15.3's window 1, reading PR-28 of bundle sjl-15-001: the frontend clause's subject is named above, Broiler.ECMAScript.Frontend referenced by Broiler.VM.Profile.JavaScript.Compiler alone; the version the note of 2026-11-08 names, 0.1.0-preview.10, is the one admitted then, and the pin commit 61a9c37f admits 0.1.0-preview.13, the subject unchanged. Window 1 makes the compiler read the frontend's semantic model and deletes its binder; no compiler-free root gains the frontend.)
+
+$ rule N16: its test and the slice manifest unchanged between the base and the after commit
+$ git diff --stat 61a9c37fd0369d14ee30bb95bc5633cc365f01de 7661ae1e6af332e4c722496b685d379f3adb5930 -- src/tests/Broiler.VM.Architecture.Tests/N16WideSurfaceRuleTests.cs
+
+$ git diff --stat 61a9c37fd0369d14ee30bb95bc5633cc365f01de 7661ae1e6af332e4c722496b685d379f3adb5930 -- src/Broiler.VM.Profile.JavaScript.Format/
+ .../JsFormat.cs                                    | 261 ++++++++++++++++++++-
+ .../JsOpcode.cs                                    |  50 +++-
+ .../JsValueLayout.cs                               |   7 +-
+ 3 files changed, 302 insertions(+), 16 deletions(-)
+
+(an empty diff stat means unchanged)

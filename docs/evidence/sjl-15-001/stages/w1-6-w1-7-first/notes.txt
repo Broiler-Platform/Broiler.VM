@@ -1,0 +1,194 @@
+W1-6 and W1-7: bundle sjl-15-001's judged local runs of window 1 (brief SCRATCH/sjl-rest/w1/brief-w1-11-judged-runs.md).
+Runs only: no verdict, no commit, no push, no PR, no dispatch; hosted artifacts (ev/hosted/, the session's W1-5) not read.
+
+COMMITS. base 61a9c37fd0369d14ee30bb95bc5633cc365f01de (after^1); after 7661ae1e6af332e4c722496b685d379f3adb5930.
+State before any step: notes/base/state.txt (R0 blob 2ddc5203 at R5, base, after; first-parent base..after = after
+alone; R5, T, 467ad7c3 ancestors of base; vectors.pin names cc69a455, corpus revision 44, at both; corpus, conformance
+and vectors pins, forms, sjl-13-001 inputs, compare tools and ParseCorpus.cs byte-identical base..after).
+
+RULE LINES EACH RUN RESTS ON (R0 = docs/evidence/sjl-15-001/decision-rule-area.md, blob 2ddc5203):
+- When: "The other parts are taken locally from a clean checkout of each commit they name, after the window's after
+  commit has merged." (R0:113-114). Clean checkout read as a git archive of the commit, docs/ included (PR-5).
+- Machine: "The local machine is the one bundle sjl-13-002's local runs were taken on, as that bundle names it by
+  processor count, SDK and operating system, with no other build, test or run on it while a run of this bundle is
+  taken." (R0:80-81); PR-3: 4, 10.0.404, Ubuntu 24.04.5 LTS. Each run.sh invocation records machine.sh and the
+  machine before and after; lib.sh's step records machine.sh before every step (logs/<label>.machine-sh.txt).
+- PR-31: one RUN per run, the lock held from its first step to its last. Taken as: W1-6 whole = one RUN (w16-base);
+  W1-7 all but J = one RUN (w17-after); part J = one RUN (w17-j). No other stage's build could land inside any run.
+- B: "the slice compiler's --parse-corpus mode, as the tools commit holds it and unchanged at each after commit,
+  built in Release from a clean checkout on the local machine; at each window, run at its base and at its after
+  commit, and with --census at both; for every input whose hash differs, the artifact bytes at both commits written
+  and retained" (R0:143).
+- S: census "over src/tests/corpus/parse-1/inputs/ and over the test/ directory of the suite extracted from the pinned
+  archive" (R0:169), the suite's digest checked against test262.pin.
+- C: "run 1 with one worker, run 2 with one worker, and run 3 with two workers compiling every input twice
+  concurrently, once on each" (R0:194) -> --workers 1, --workers 1, --twice-concurrent.
+- D: "dotnet test of Broiler.VM.Architecture.Tests in Release from a clean checkout of each after commit, with
+  BROILER_RULE_MESSAGES set to a directory of the bundle, the test log and the rule-message files retained; the same
+  at each base, retained and read, not judged" (R0:207). Run first in each tree, --no-build on the solution's build;
+  BROILER_RULE_MESSAGES = ev/<side>/rules/rule-messages (scratch; W1-9 imports).
+- E: "every vector of the semantics area at the corpus revision src/tests/vectors/pins pins at the window-1 base"
+  (R0:217), "bundle sjl-13-001's part H's runner and reading, at the window-1 base and after commit" (R0:218): the
+  conformance root's --vectors <archive> --expect vectors.pin --report (rehearsal side.sh's command).
+- F: "bundle sjl-13-001's part G's, both sessions, with its seeds file, at each after commit, and the same sessions at
+  each base, retained and read, not judged" (R0:235): --fuzz-wide with fuzz-seeds.txt; --fuzz seeds 1-4, 2000 each
+  (the seeds file's slice lines; bundle sjl-13-002's s9-main.sh commands).
+- G: "the bisect taken at the window-1 base and retained as sjl-15-001/base/fuel-parity.log" (R0:245); after: "at each
+  ceiling tried" (R0:247), the base figure and one less (sjl-13-001 part I). twins.py = rehearsal/scripts/twins.py,
+  byte-identical to s2/ev1/scripts/twins.py.
+- I: "each root published in Release at each after commit, and run in three modes (JIT, trimmed and Native AOT), on the
+  local machine, with its closure listed" (R0:274); roots as bundle sjl-13-002's after/publication/ took them
+  (executiononly, slicecompiler, conformance, cli, polyglotcli; Android EX-126). pubroot.py reuses the tree's
+  eng/collect-js-evidence.py functions and sjl-3-001's polyglot runs; adds --disable-build-servers and deletes each
+  publish after its run (brief); NuGetAudit=false as sjl-13-002 set it.
+- J: "bundle sjl-13-001's part J's, with its workloads, at each window, B that window's base build and A its after
+  commit's" (R0:289); collector docs/evidence/sjl-13-001/collect-measurement.py of the after commit, unchanged.
+
+TEST262 LOCALLY: not taken. Neither R0 nor the plan names it for a part W1-6/W1-7 take: part A is hosted ("Part A's
+base and after runs are dispatched", R0:113); part H's test262 files are "read from part A's runs, not run again"
+(R0:256); only part A's C4 "re-runs on the local machine" (R0:130) are local, and plan W1-7 takes them "if owed".
+The plan names local test262 only for the rehearsal (W1-2: "test262 locally on the wide manifest in both forms").
+C4 re-runs: none owed before W1-5's hosted runs are compared; none taken.
+
+READINGS TAKEN HERE (each with its alternative):
+- R1 the base bytes of differing inputs are written in W1-7 by arm B's binaries (the base's Release build of W1-6,
+  kept for part J) over the after tree's corpus, which is byte-identical to the base's (git diff empty); the base
+  tree is not on disk then (one tree at a time). Alt: re-extract the base archive in W1-7 (disk cannot hold two trees),
+  or write every artifact's bytes at W1-6.
+- R2 answer 35c's "a run fails" read as any step exiting other than 0 (a test, a --checks row, a crash, a fuzz
+  finding, a twin not completing), rerun once on the same binaries in the same tree; a failed build is built once
+  more in the same tree. Part J: a collector failure or a child exiting other than 0 is rerun; a condition that
+  differs from arm B is not ("a failed condition is a NOT MET, not a re-run", sjl-13-001 part J readings). Alt: rerun
+  part J on any differing condition (the class P workload moves would always trigger it).
+- R3 part D run with --no-build on the solution's Release build (same binaries as every other part). Alt: dotnet test
+  building again (bundle sjl-13-002's partd.sh), an incremental no-op.
+
+DISK. Before W1-6: 9171 MiB free, under 8192 + 1171; prune-dups.py deleted 339 byte-identical duplicate copies under
+w1/s0*, w1/rehearsal, w1/s08 (340,031,068 bytes; logged in w1/s01/freed.txt, .pruned pointers left) -> 9494.
+
+AS RUN (UTC; gate times from each run.sh's gate.log/runs.tsv):
+- W1-6 w16-base: lock+gate PASS 11:27:13Z (load 0.09, no process), ended 11:58:31Z, rc 0. No step failed.
+- W1-7 w17-after: started 11:58:39Z, ended 13:39:41Z, rc 0. Only nonzero step: identity (compare-parse-corpus.py
+  identity returns 1 by design when differences exist, line 550); lib.sh reran it (identity-rerun), byte-identical.
+- w17-bytes-redo: 13:40:49Z-13:45:53Z, rc 0 (see R4).
+- w17-j: 13:46:02Z-13:48:11Z, rc 0; 30 children, none exiting other than 0.
+- R4 (incident, mine): during W1-7 the disk fell to 6370 MiB while bytes-base wrote; I hashed and compressed
+  compare/bytes-after by hand, and that raced w17-after.sh's own compression loop, whose tar of the half-deleted folder
+  overwrote my archive (10672 of 57551 files). The per-file hashes (bytes-after.files.sha256) had been taken first.
+  The after bytes were written again in their own gated run with arm A's binaries (the after Release build of W1-7)
+  over a git archive of the after commit's src/tests/corpus/parse-1 and src/tests/conformance/pins alone, same keys:
+  every file's sha256 and the selected report identical to the first writing's. The partial archive was deleted.
+  Alternative: leave the bytes partial and take them at W1-9 from a new build.
+- Arm A and arm B binaries equal their builds' output lists (binaries-SliceCompiler.sha256), moved unchanged, deleted
+  after part J.
+- fuzz-findings.txt's two "in-tree" lines are committed files of bundle sjl-13-002 (docs/evidence/sjl-13-002/*/local/
+  fuzz-findings.txt) matched by the precedent's find pattern; nothing was copied; no session wrote findings.
+
+FIX STAGE AFTER REVIEW (2026-12-02T14:00:08Z; the lines above are left as written; nothing was built or run again, and no hosted
+file was opened: ev/hosted/ is described below by file mtimes alone, from find -printf).
+- F1 HOSTED ACTIVITY INSIDE W1-6'S LOCKED RUN (R0:80-81, for the owner). W1-6 held the lock 11:27:13Z-11:58:31Z
+  (base/gate/gate.log). Inside it, outside the gate's lock, the session's W1-5 handling wrote under ev/hosted/:
+  after/test262-evidence.zip and after/run.json at 11:32:21Z (a download); after/x/ and base/x/ (directory mtimes
+  11:32:27Z; the extracted files keep the zip's own times, 11:31-11:32 for after, 11:22 for base) and
+  tools/compare-test262-forms.py at 11:32:27Z (an extraction and a copy); cmp/same-bytecode.txt at 11:34:05Z, the
+  output of a compare-test262-forms.py run (a process run on this machine). All of it fell in W1-6's checks step
+  (base/steps.tsv: checks 11:29:52Z-11:35:22Z). The gate checked once, at 11:27:13Z; lib.sh's machine.sh records at
+  11:29:52Z and 11:35:23Z were taken before and after. base/hosted's zip (11:23:56Z) predates the lock. Nothing under
+  ev/hosted/ is newer than 11:34:06Z, so nothing of it fell inside w17-after, w17-bytes-redo or w17-j. R0:80-81 reads
+  "with no other build, test or run on it while a run of this bundle is taken"; the brief reads "No other stage runs on
+  this machine." Whether W1-6 conforms is the owner's question (owner item O-1); plan.md's note says the --same-form
+  comparisons are taken in W1-8/W1-9, and this stage neither read nor judged cmp/same-bytecode.txt.
+- F2 R4 EXTENDED (for the owner, with R4). (a) The redo's input was not a clean full archive: w17-bytes-redo.sh:14 is
+  "git -C $REPO archive --format=tar $AFTER src/tests/corpus/parse-1 src/tests/conformance/pins | tar -xf - -C $T",
+  docs/ and every other path left out, which departs from PR-5 ("A `git archive` of the named commit, `docs/`
+  included"). (b) Its file list and digest were not recorded at the time (no archive.txt for /home/user/w1-bytes-build).
+  Taken now from the same commit: git ls-tree -r 7661ae1e src/tests/corpus/parse-1 src/tests/conformance/pins |
+  sha256sum = 5840647290c265fbfb65b3db30df82f8a1233ddaba0a4764c26e3fe74b7fdadb,
+  2276 entries, trees parse-1 dfc7e4a0bd7b7e090990910947dcf25da62a79c8 and pins 5c868813c5afba923400b28cb9574431b1f3722d;
+  the same git archive's tar stream (git 2.43.0) sha256 e61e1cf35e86547756e8a8454ca29131af11d47fb301ef33bca3cdf610dbba8a;
+  its 2276 members hashed (scripts/redo-extract-identity.py, list digest a155c2b98ba0e518...) and each equal to the same
+  path's sha256 in after/tree.sha256.gz, W1-7's full archive (0 missing, 0 differing; 2276 files under the two paths).
+  (c) The first writing's per-file list it was checked against (compare/bytes-after.files.sha256, 12:58:34Z) was taken
+  by hand during the locked w17-after run, inside its bytes-base step (12:55:53Z-12:59:31Z), not by the script; the
+  hand compression (12:58:34Z-13:01Z) and w17-bytes-redo.sh itself (written 13:11:28Z, during publication-executiononly)
+  were also hand work inside that run, under its lock. (d) Outcome, checked again now: bytes-after.files.sha256 and
+  bytes-after-redo.files.sha256 both 1110e89c...; the selected reports both 036a1e43...; every one of
+  bytes-after.tar.gz's 57551 members (24df383c...) equals bytes-after.files.sha256. If the owner wants PR-5 as written,
+  the alternative is to write the after bytes again from a full archive of 7661ae1e in a gated run.
+- F3 THE RULE'S DATED REVISIONS AND JSD-0088'S ADDITIONS, AT THE AFTER COMMIT (docs/evidence/sjl-15-001/, each
+  decision-rule-area-revised-2026-11-<d>.md). None changes a command or parameter of W1-6 or W1-7:
+  - 16 (its "What this revision does not change", :192-196): "Every other part, class and control; "The commits" but
+    the tools commit's member and its path; the local machine; part S's configuration and controls; parts A, B, C, E, F,
+    G, I and J; and the section "What this file does not decide" but its third item." It changes part S's population
+    (adding the --checks rows over SliceSourcePrograms, "as the window-2 base holds them"), part S's classes, part D's
+    controls (scratch copies: W1-8's) and MET line, and part H's classes; the --checks --verbose step both runs take
+    covers part S's rows, and no command changes.
+  - 16b (:90-95): "Every other part, class and control, the commits and the local machine, and every line of part S the
+    revision of 2026-11-16 did not write." It changes part S's classes H, R and C (window 2): no command.
+  - 23 (:157-164): "Every other line of the rule and of its revisions of 2026-11-16: every other part, class and
+    control; [...] part B's population, configuration, completeness, controls and comparison, [...] parts S, C, D, E, F,
+    G, H, I and J; [...]". It adds part A's class ED and row AB1 to part B's class F: classes only.
+  - 28 (:138-145): "Every other line of the rule and of its revisions of 2026-11-16, 2026-11-16b and 2026-11-23: every
+    part, class and control; [...] the local machine; parts A, B, S, C, D, E, F, G, H, I and J; [...]". It changes the
+    tools commit's path condition alone.
+  - 30 (:147-152): "Every other line of the rule and of its four revisions: [...] the local machine; part A whole; part
+    B's population, configuration, completeness, controls and comparison, its classes T and S7, its row AB1 and its
+    window-2 and B4 lines; parts S, C, D, E, F, H and I; part G's and part J's other lines; [...]". It changes part B's
+    classes P and F and its ordering line, and part G's and part J's lines quoted with G and J below.
+  - 30b (:206-213): "Every other line of the rule, of its four earlier revisions and of the revision of 2026-11-30:
+    [...] the local machine; part A whole; part B's population, configuration, completeness, controls and comparison,
+    [...] parts S, C, D, E, F, G, H, I and J; [...]". It changes part B's class F (rows EE0075, EE0054, EE0170, EA0005)
+    and its ordering line: classes only.
+  - 30c (:190-198): "Every other line of the rule, of its four earlier revisions and of the two revisions of
+    2026-11-30: [...] the local machine; part A whole; part B's population, configuration, completeness, controls and
+    comparison, [...] parts S, C, D, E, F, G, H, I and J; [...]". It changes part B's class P (ten inputs) and class F's
+    row EA0005: classes only.
+  - G, with revision 30 (its item 4): part G's admitted classes now read "admitted difference classes: none; a twin
+    whose artifact moves by part B's class P, or by class F's row NE1 or MR2's byte-only move, is listed, and must still
+    give the base's verdict at each ceiling tried; one that moves by class F's row NE1 or MR2's byte-only move is
+    compared against the after arm's own hash, as class P's". The twins step's command is unchanged.
+  - J, with revision 30 (its item 5): part J's condition now reads "[...] except that at window 1 a workload whose
+    artifact moves by part B's class P, or by class F's row NE1 or MR2's byte-only move, is compared against the after
+    arm's own hash in its A/A lane, and listed". The collector's command is unchanged.
+  - JSD-0088's cut-over additions at the after commit (src/Broiler.VM.Profile.JavaScript/docs/decisions/0088-*.md):
+    reading PR-35a (:1461, a count a passing --checks row prints that moves only with a decoded class P fact is class
+    P's) and answer 35b's note (:1481, the predeclared list kept, each source named) are readings for W1-9, no command;
+    answer 35c's note (:1494): "In W1-6 and W1-7, a build whose run fails keeps its binaries until it is run once more
+    on the same binaries; whatever that rerun shows, the failure is recorded and goes to the owner before judgement; no
+    noise kind is added."; answer 36a (:1878-1889) admits the export-from-"" move by the owner's answer and reads "No
+    corpus input, census entry, vector or test262 test has the shape, so the judged runs of W1-6 and W1-7 do not see the
+    move".
+  - lib.sh's step() rests on answer 35c (common-rules-1118.md:110): "The failing build is kept and rerun once on the
+    same binaries; whether or not it repeats, it is recorded and brought to you before judgement."
+- F4 R2 COMPLETED. A failing build's or run's binaries are kept through its same-binary rerun (step() reruns before
+  the script goes on) and deleted with the tree at the run's end (w16-base.sh:46, w17-after.sh:87), which
+  holds 35c's text ("kept and rerun once"); none failed, so nothing was deleted that a rerun needed. after/failures.txt's
+  identity line is compare-parse-corpus.py identity's exit 1 by design (differences present), not a failure under 35c;
+  a dated note now says so in failures.txt. No build or run of W1-6 or W1-7 failed.
+- F5 HASH LISTS (scripts/fix-hashes.sh). base/hashes.txt as written in the run (8e205f6d..., w16-base.sh:47) was taken
+  while run.sh still wrote gate/gate.log and gate/w16-base.machine.txt, and those two entries no longer verify; it is
+  kept unchanged as base/hashes-inrun.txt. after/hashes.txt as written in the run (w17-after.sh:88, 13:39:41Z) was
+  overwritten by hand at 13:48:32Z, after part J, by the same rule, so as to cover the files w17-bytes-redo and w17-j
+  wrote; the in-run list's content and hash are lost. That hand list (5ed76d6b...) is kept unchanged as
+  after/hashes-hand.txt. Both sides' hashes.txt are now written again by one rule (no hashes*.txt, no logs/, no gate*),
+  after every run had ended and after the dated notes below were appended; hashes-logs-gate.txt on each side covers
+  logs/, gate*/ and measurement/hashes.txt (the per-step machine.sh records, every step's stdout and stderr, the
+  identity and identity-rerun logs); notes/scripts-fix.sha256 covers notes/scripts/ now, w17-bytes-redo.sh among them
+  (scripts-w17.sha256, 11:58:38Z, predates it).
+- F6 DISK. The low point and the scripted path's figure are now in after/disk.txt: 6370 MiB at 12:59Z; without the
+  hand compression about 6056 MiB after bytes-base and about 5845 MiB while the loop wrote the first archive, under the
+  6 GiB floor (6144 MiB). PR-15's "their size budgeted against the 6 GiB floor" was not checked by the script.
+- F7 PLACEMENT OF THE BYTES. Both commits' bytes are under ev/after/compare/ (bytes-base.tar.gz 6978ea08...,
+  bytes-after.tar.gz 24df383c...), not under B/{base,after}/ as PR-15 places them in the bundle; W1-9 files them there.
+  compare/bytes-base.files.sha256 (new) is the base side's per-file list, hashed from the archive; each of its 57549
+  entries equals its row's sha256 in bytes-base-selected.tsv.gz (after: 57551 equal). bytes.txt's 8812-file line and
+  bytes.sha256's e916fdba entry are annotated as the raced partial.
+- F8 TREE CHECK. tree-compare.txt is one check, at the end of each run; with part D's before/after digests
+  (rules/tree-digest.txt) the archive was unchanged at the end of the run and around part D, not checked after every step.
+- F5, the lists as they stand (2026-12-02T14:00:35Z): base/hashes.txt afc3733f... (62 files), base/hashes-logs-gate.txt 2e592776...
+  (61), base/hashes-inrun.txt 8e205f6d... (kept; its gate/gate.log and gate/w16-base.machine.txt entries fail, as
+  above); after/hashes.txt 783889d9... (138, compare/bytes-base.files.sha256 among them), after/hashes-logs-gate.txt
+  35e37112... (130), after/hashes-hand.txt 5ed76d6b... (kept; its entries for compare/bytes.txt, compare/bytes.sha256,
+  disk.txt and failures.txt now fail because the fix stage appended dated notes to those four files; each file's lines
+  above its dated note are as that list hashed them); notes/scripts-fix.sha256 4ca6094e.... Every file under ev/base/
+  and ev/after/ is now in a list that verifies, but the lists themselves.

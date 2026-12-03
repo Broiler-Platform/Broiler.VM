@@ -1,0 +1,42 @@
+# Part A's class ED listing (R23's part A line, row AB1, JSD-0088 decision D-ab1), W1-9, 2026-12-03, read from W1-8b's
+# data (after/parta-rerun/unclassified.tsv) and its quotes (stages/w1-8b-part-a/diff/moves.txt and diff/tests/, the
+# test files as the pinned suite archive holds them), and the archived pinned edition
+# src/Broiler.VM.Profile.JavaScript/docs/specification/ecma-262-es2026-spec.html at 7661ae1e. Reads only.
+
+## ED (i): test/annexB/language/function-code/block-decl-func-skip-arguments.js [sloppy], bytecode and native, Passed -> Failed
+The assertion the variant makes (lines 27-35, repeated at 38-46 and 49-57):
+    (function() {
+      assert.sameValue(arguments.toString(), "[object Arguments]");
+      {
+        assert.sameValue(arguments(), undefined);
+        function arguments() {}
+        assert.sameValue(arguments(), undefined);
+      }
+      assert.sameValue(arguments.toString(), "[object Arguments]");
+    }());
+  that after the block `arguments` is still the arguments object; its info block quotes an earlier edition's step
+  "22. If argumentsObjectNeeded is true, then f. Append "arguments" to parameterNames.", under which Annex B's
+  "_F_ is not an element of _parameterNames_" declines a block function named `arguments`.
+What the engine gives: the base passes; after, "uncaught Error: Expected SameValue(«"function arguments() {}"»,
+  «"[object Arguments]"») to be true": after the block `arguments` is the block function.
+The pinned edition's text it contradicts (FunctionDeclarationInstantiation, ES2026 at tc39/ecma262@0248456c):
+  :13822 "Let _parameterBindings_ be the list-concatenation of _parameterNames_ and « *"arguments"* »." (the
+         arguments name is added to parameterBindings, not to parameterNames);
+  :13862 "If replacing the |FunctionDeclaration| _f_ with a |VariableStatement| that has _F_ as a |BindingIdentifier|
+         would not produce any Early Errors for _func_ and _parameterNames_ does not contain _F_, then";
+  :13864 "If _instantiatedVarNames_ does not contain _F_ and _F_ is not *"arguments"*, then" (only the var binding's
+         creation is skipped for `arguments`; the evaluation step that follows still sets the function where it is
+         declared, so after the block `arguments` is the function).
+The move: the lowering reads the model's Annex B.3.3 alias decision (JsModelView.cs:149-155, :237;
+  JsCompiler.Statements.cs:77-81 at 7661ae1e), where the base's binder blocked `arguments` (JsBinder.Walks.cs:339-352
+  at 61a9c37f, ScanAnnexB at :388). Part B lists the same input, T000754, under class F's row AB1 with its decode.
+
+## ED (ii): moves from fail to pass for the same reason
+- test/staging/sm/lexical-environment/block-scoped-functions-annex-b-arguments.js [sloppy], both forms, Failed -> Passed:
+  the variant asserts `typeof arguments` is "object" before and "function" after the block (lines 14, 16), the pinned
+  edition's answer; the base failed "Expected SameValue(«"object"», «"function"») to be true". Part B: T053164, row AB1.
+- test/staging/sm/regress/regress-602621.js [sloppy], both forms, Failed -> Passed: the variant asserts
+  "function sub-statement must override arguments" (line 21), the pinned edition's answer, with a direct eval in the
+  function (JsModelView.cs:418-432, ArgumentsAliasByName); the base failed "Expected SameValue(«"function"», «"object"»)
+  to be true". Part B: T053366, row AB1.
+No variant moves from pass to fail under ED (ii).

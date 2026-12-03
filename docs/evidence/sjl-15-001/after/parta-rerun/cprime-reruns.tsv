@@ -1,0 +1,9 @@
+# (c') rows: each row's re-run at the base and at the after commit, its own variant's verdict and exhausted dimension; 'same' compares the two re-runs only (predeclared item 3); data, no class
+id	form	path	variant	hosted base -> after	base re-run	after re-run	same verdict and dimension	labels
+c1	bytecode	test/staging/sm/Date/dst-offset-caching-5-of-8.js	strict	Exhausted/WallClock -> Exhausted/Fuel	Exhausted/Fuel	Exhausted/Fuel	yes	c1-bytecode c1-bytecode
+c2	native	test/annexB/built-ins/RegExp/RegExp-leading-escape-BMP.js	strict	Exhausted/NestedLoadFanOut -> Exhausted/WallClock	Exhausted/NestedLoadFanOut	Exhausted/NestedLoadFanOut	yes	c2-native c2-native
+c3	native	test/built-ins/decodeURI/S15.1.3.1_A2.5_T1.js	sloppy	Exhausted/Fuel -> Exhausted/WallClock	Exhausted/Fuel	Exhausted/Fuel	yes	c3-native c3-native
+c4	native	test/built-ins/decodeURI/S15.1.3.1_A2.5_T1.js	strict	Exhausted/Fuel -> Exhausted/WallClock	Exhausted/Fuel	Exhausted/Fuel	yes	c4-native c4-native
+c5	native	test/staging/sm/Date/dst-offset-caching-4-of-8.js	sloppy	Exhausted/Fuel -> Exhausted/WallClock	Exhausted/Fuel	Exhausted/Fuel	yes	c5-native c5-native
+c6	native	test/staging/sm/Date/dst-offset-caching-4-of-8.js	strict	Exhausted/Fuel -> Exhausted/WallClock	Exhausted/Fuel	Exhausted/Fuel	yes	c6-native c6-native
+c7	native	test/staging/sm/TypedArray/sort_large_countingsort.js	strict	Exhausted/Fuel -> Exhausted/WallClock	Exhausted/Fuel	Exhausted/Fuel	yes	c7-native c7-native

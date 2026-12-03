@@ -1,0 +1,8 @@
+2026-12-02T11:27:13Z launch W1-6 through run.sh (label w16-base), free 9494 MiB
+2026-12-02T11:58:38Z launch W1-7 through run.sh (label w17-after), free 9440 MiB
+2026-12-02T12:59:33Z disk: compressed ev/after/compare/bytes-after (867 MiB on disk) by hand during bytes-base, free fell to 6370 MiB; hashed first (bytes-after.files.sha256)
+2026-12-02T13:01:17Z bytes-after.tar.gz found incomplete (10672 of 57551 files): my hand compression raced with w17-after.sh's own compression loop (which began when bytes-base ended, while my rm -rf was still running) and the loop's tar of the half-deleted folder overwrote mine. bytes-after.files.sha256 (all 57551 files' sha256) was taken before. Remedy: after W1-7's run, write the after bytes again with arm A's binaries (the after build) over a corpus-only extract of the after commit, its own gated run, before part J.
+2026-12-02T13:39:57Z launch bytes re-write through run.sh (label w17-bytes-redo)
+2026-12-02T13:46:01Z deleted compare/bytes-after-partial.tar.gz (sha256 e916fdba..., the raced partial; superseded by the re-write, identical to the first writing's hashes)
+2026-12-02T13:46:01Z launch part J through run.sh (label w17-j)
+2026-12-02T13:48:31Z part J done; arm A and arm B binaries deleted (/home/user/w1-armA, /home/user/w1-armB); free 8867 -> 8886 MiB

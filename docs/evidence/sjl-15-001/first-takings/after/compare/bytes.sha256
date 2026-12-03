@@ -1,0 +1,9 @@
+e916fdbaa235bc3ff398d5a5578f96a26abb37175f405204734595395e880a81  bytes-after-partial.tar.gz
+24df383c6ed181f87dcc6e14c65b7a776fbf030a164130879be9f077fb0694bf  bytes-after.tar.gz
+6978ea08c853eb7d883f890d56578f2801afddb3cf8f346b1e9d4a5464495497  bytes-base.tar.gz
+036a1e43a040b2501e470e4ebe966f844236ee9ccca27264fcec920b48a07c9f  bytes-after-redo-selected.tsv.gz
+036a1e43a040b2501e470e4ebe966f844236ee9ccca27264fcec920b48a07c9f  bytes-after-selected.tsv.gz
+20159e28d7455bb41e2a8ef61638e7aa9e9889f3707c0db2fd925af1992f5382  bytes-base-selected.tsv.gz
+1110e89cfb2db4778c71f23d4f1b780a987176a2591b846b348d7308d259f2c1  bytes-after-redo.files.sha256
+1110e89cfb2db4778c71f23d4f1b780a987176a2591b846b348d7308d259f2c1  bytes-after.files.sha256
+# 2026-12-02T13:58:57Z (fix stage; the lines above are left as written) the e916fdba... entry is the raced partial bytes-after-partial.tar.gz (10672 of 57551 files), deleted 2026-12-02T13:46:01Z; sha256sum -c reports it unreadable by design; this entry is the only record of its hash. The 8812-file line of bytes.txt is the same partial, counted while the rm -rf was still deleting.

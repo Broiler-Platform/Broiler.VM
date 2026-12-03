@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# headchecks-final.sh (headchecks.sh with the bundle checks added: hashcheck.py and manifest-check.py over the archive) <repo> <commit> <outdir> <workdir> [archive-exclude-pathspec...]
+# W1-9 (bundle sjl-15-001, window 1): after SCRATCH/sjl-rest/s2/ev2/scripts/headchecks.sh. A clean git archive of <commit>
+# under <workdir> (on disk under /home/user, not /dev/shm), a Release build of Broiler.VM.slnx with --disable-build-servers
+# (warnings listed), the Architecture tests and the Contract tests, and every hashes.txt of bundle sjl-15-001 checked with
+# sha256sum -c from inside its own folder in the archive. The build, the tests and the hash checks run inside ONE run.sh
+# invocation (one lock from first step to last). The archive is deleted afterwards.
+E2=/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2
+J=/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-j
+repo=$1; c=$2; out=$3; w=$4; shift 4
+mkdir -p "$out"
+[ -e "$w" ] && { echo "REFUSED: $w exists" | tee -a "$out/status.txt"; exit 3; }
+mkdir -p "$w/tree"
+if [ $# -gt 0 ]; then
+  git -C "$repo" archive --format=tar "$c" -- . "$@" | tar -x -C "$w/tree"
+else
+  git -C "$repo" archive --format=tar "$c" | tar -x -C "$w/tree"
+fi
+{ echo "commit $(git -C $repo rev-parse $c)"; echo "tree $(git -C $repo rev-parse $c^{tree})"; echo "made $(date -u +%FT%TZ)"; echo "excluded: $*"; echo "files $(find $w/tree -type f | wc -l)"; echo "size-MiB $(du -sm $w/tree | cut -f1)"; echo "free-MiB-after-extract $(df -m / | awk 'NR==2{print $4}')"; } > "$out/archive.txt"
+cat > "$w/steps.sh" <<'EOS'
+set -u
+out=$1; J=/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-j
+cd tree
+dotnet build Broiler.VM.slnx -c Release --disable-build-servers -nologo > "$out/build.log" 2>&1; echo "build rc=$?" >> "$out/status.txt"
+dotnet test src/tests/Broiler.VM.Architecture.Tests -c Release --no-build --nologo --disable-build-servers --logger "console;verbosity=normal" > "$out/arch-tests.log" 2>&1; echo "arch rc=$?" >> "$out/status.txt"
+dotnet test src/tests/Broiler.VM.Contract.Tests -c Release --no-build --nologo --disable-build-servers --logger "console;verbosity=normal" > "$out/contract-tests.log" 2>&1; echo "contract rc=$?" >> "$out/status.txt"
+: > "$out/hashes-check.txt"
+for h in $(find docs/evidence/sjl-15-001 -name hashes.txt | sort); do
+  d=$(dirname "$h"); r=$( (cd "$d" && sha256sum -c --quiet hashes.txt) 2>&1 ); rc=$?
+  echo "$h rc=$rc lines=$(grep -c . "$h") files-in-folder-tree=$(find "$d" -type f ! -name hashes.txt | wc -l)" >> "$out/hashes-check.txt"
+  [ -n "$r" ] && echo "$r" | sed 's/^/  /' >> "$out/hashes-check.txt"
+done
+echo "hashes done" >> "$out/status.txt"
+python3 -I $J/scripts/hashcheck.py docs/evidence/sjl-15-001 "$out/hash-lists.txt" > /dev/null 2>&1; echo "hashcheck rc=$?" >> "$out/status.txt"
+python3 -I $J/scripts/manifest-check.py . > "$out/manifest-check.txt" 2>&1; echo "manifest-check rc=$?" >> "$out/status.txt"
+EOS
+bash $E2/scripts/run.sh headchecks "$out" "$w" -- bash "$w/steps.sh" "$out"
+echo "run rc=$?" >> "$out/status.txt"
+grep -E 'warning [A-Z]+[0-9]+' "$out/build.log" | sort -u > "$out/build-warnings.txt"; echo "warnings: $(wc -l < $out/build-warnings.txt)" >> "$out/build-warnings.txt"
+grep -E 'Warn|Error|Elapsed' "$out/build.log" | tail -5 > "$out/build-summary.txt"
+for t in arch-tests contract-tests; do grep -E '^(Passed!|Failed!|Total tests|     Passed|     Failed|     Skipped|Test Run)' "$out/$t.log" | tail -8 > "$out/$t-summary.txt"; grep -E '^\s+Failed ' "$out/$t.log" > "$out/$t-failed.txt"; done
+gzip -9n "$out/build.log" "$out/arch-tests.log" "$out/contract-tests.log"
+rm -rf "$w"
+echo "free-MiB-after-delete $(df -m / | awk 'NR==2{print $4}')" >> "$out/archive.txt"
+echo DONE > "$out/DONE"

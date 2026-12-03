@@ -1,0 +1,27 @@
+2026-12-03T08:15:43Z [base] copied /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/base -> base (135 files, 246 MiB)
+2026-12-03T08:15:43Z [base] split base/bytes-run/bytes-base.tar.gz: 6978ea08c853eb7d883f890d56578f2801afddb3cf8f346b1e9d4a5464495497 211544922 bytes -> 5 parts, reassembly equal
+2026-12-03T08:15:43Z [base] done; free 10926 MiB
+2026-12-03T08:16:06Z [after] copied /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/after -> after (232 files, 351 MiB)
+2026-12-03T08:16:07Z [after] split after/compare/bytes-after.tar.gz: 24df383c6ed181f87dcc6e14c65b7a776fbf030a164130879be9f077fb0694bf 211114952 bytes -> 5 parts, reassembly equal
+2026-12-03T08:16:07Z [after] done; free 10341 MiB
+2026-12-03T08:16:07Z [measurement] copied /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/after/measurement -> measurement (9 files, 1 MiB)
+2026-12-03T08:16:07Z [measurement] measurement: added the run's collector log, stderr, machine records and measurement-inputs/ beside measurement/'s own files
+2026-12-03T08:16:07Z [measurement] done; free 10340 MiB
+2026-12-03T08:16:33Z [hosted] copied /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/hosted-import/base -> base/hosted (56 files, 6 MiB)
+2026-12-03T08:16:33Z [hosted] copied /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/hosted-import/after -> after/hosted (56 files, 6 MiB)
+2026-12-03T08:16:33Z [hosted] parta-comparisons: compare/, pr4.txt, status.txt, imported.txt and the import's hashes.txt (paths read from hosted-import/)
+2026-12-03T08:16:33Z [hosted] done; free 10051 MiB
+2026-12-03T08:16:33Z [parta] copied /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/part-a-local -> after/parta-rerun (210 files, 3 MiB)
+2026-12-03T08:16:33Z [parta] done; free 10049 MiB
+2026-12-03T08:16:33Z [controls] copied /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/controls -> controls (257 files, 154 MiB)
+2026-12-03T08:16:33Z [controls] done; free 9895 MiB
+2026-12-03T08:18:19Z [first] copied /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/base-first -> first-takings/base (126 files, 36 MiB)
+2026-12-03T08:18:19Z [first] copied /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/after-first -> first-takings/after (271 files, 568 MiB)
+2026-12-03T08:18:20Z [first] split first-takings/after/compare/bytes-base.tar.gz: 6978ea08c853eb7d883f890d56578f2801afddb3cf8f346b1e9d4a5464495497 211544922 bytes -> 5 parts, reassembly equal
+2026-12-03T08:18:21Z [first] split first-takings/after/compare/bytes-after.tar.gz: 24df383c6ed181f87dcc6e14c65b7a776fbf030a164130879be9f077fb0694bf 211114952 bytes -> 5 parts, reassembly equal
+2026-12-03T08:18:21Z [first] done; free 9155 MiB
+2026-12-03T08:18:21Z [stages] copied /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes -> stages/w1-6-w1-7-first (20 files, 1 MiB)
+2026-12-03T08:18:21Z [stages] copied /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r -> stages/w1-6r-w1-7r (125 files, 3 MiB)
+2026-12-03T08:18:21Z [stages] copied /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-c -> stages/w1-8-controls (85 files, 1 MiB)
+2026-12-03T08:18:21Z [stages] copied /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-a -> stages/w1-8b-part-a (48 files, 1 MiB)
+2026-12-03T08:18:21Z [stages] done; free 9152 MiB

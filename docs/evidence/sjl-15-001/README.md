@@ -1447,3 +1447,484 @@ base as now), stay as they are in window 1, neither a regression from the base, 
 JSD-0088's addition on the two answers quotes both, with the options not taken. No rule file is touched or added, and
 no source file changes. What follows: the session pushes the branch to the pull request and watches CI on #240, and
 W1-4, the merge after CI, comes next; the hold stays on. Nothing here is declared met.
+
+## Window 1's evidence and its per-part readings (2026-12-03, W1-9)
+
+*(Noted 2026-12-03, on the branch `sjl-15-001-w1-evidence` from the window-1 after commit, after every judged run of
+window 1 was taken and seen; the notes above are left as written.)* The State paragraph's sentences "Nothing here is a
+verdict, and no run of the rule has been taken." and "A collector joins this bundle when there is a run to take." no
+longer hold for window 1: window 1's base and after commit exist, its judged runs are taken and retained here, and this
+section reads them part by part. It now reads: window 1's runs are taken and read below, per part, on the retained runs
+of window 1 and limited to them; window 2's are not taken; nothing is accepted. The note of 2026-11-30, "Window 1 is
+built, and its runs are not taken", holds until this note.
+
+### What this bundle now holds for window 1
+
+| Folder | What it holds | Taken by |
+|---|---|---|
+| [`base/`](base/) | the judged run at the base `61a9c37f` (W1-6R): build, parse corpus run 1, both census outputs, `--checks --verbose`, part D's rule run, the vectors, both fuzz sessions, the fuel-parity bisect (`base/fuel-parity.log`), arm B's binary lists; `bytes-run/`, the base's differing artifacts' bytes from a clean archive of the base with arm B's binaries | locked runs of 2026-12-02 |
+| [`after/`](after/) | the judged run at the after commit `7661ae1e` (W1-7R): runs 1 to 3 and census, identity against `base/`'s run 1 and its by-design rerun, determinism, the after side's differing artifacts' bytes, `--checks`, part D, the vectors, the fuzz sessions, the twins, part I's publication and closures, and part J's outputs where its run wrote them | locked runs of 2026-12-02 |
+| [`measurement/`](measurement/) | part J's measurement (R0:289), a copy of the collector's outputs with its run's log, machine records and inputs | the part J run of 2026-12-02 |
+| [`base/hosted/`](base/hosted/), [`after/hosted/`](after/hosted/) | part A's hosted runs as downloaded (runs 46869223939 and 46870807363), each zip with GitHub's digest, `run.json`, its members extracted and `imported.txt` | W1-5 and the import of 2026-12-03 |
+| [`after/parta-comparisons/`](after/parta-comparisons/) | both same-form comparisons and the hosted machines' record (PR-4) | 2026-12-03 |
+| [`after/parta-rerun/`](after/parta-rerun/) | part A's C4 (c') re-runs alone at both commits on the local machine, and the first-diagnostic data of the five rows the comparisons leave unclassified | locked runs of 2026-12-03 |
+| [`controls/`](controls/) | the controls of window 1: part B's planted report, K1, part D's `JsBinder` control, part E's mutated vector, part F's planted throw | locked runs of 2026-12-03 |
+| [`first-takings/`](first-takings/) | the first takings of the base and after runs, whole, records only (answer 37a); W1-9 added one file, the I7 record beside its part I closures (below) | locked runs of 2026-12-02 |
+| [`stages/`](stages/) | each stage's notes, predeclared files, scripts, gate records and corrections (the verifiers' own re-runs stay outside) | the stages |
+| [`after/judgement/`](after/judgement/) | what W1-9 read and wrote to judge: the git reads, part A's tables and ED listing, part B's listing with its decoded differences, part D's, H's and J's reads, the hash-list check | 2026-12-03 |
+
+Each folder that a run wrote keeps its own hash lists; `after/judgement/import/hash-lists.txt` checks every
+`hashes.txt` and the base's and after's `hashes-post.txt`, and every failing entry has a recorded exception: an archive
+split for size, checked by reassembly; a `status.txt` a later step appended to (W1-7R's, part J's notes; W1-8b's two,
+written before their last line); and the import's own list, whose paths read from the import's folder.
+`manifest.json` lists every file once with its SHA-256.
+
+*(Added 2026-12-03, at W1-9 after review; the paragraph above is left as written.)*
+- **The check above was taken at `7ca0a4e6`**, before `after/judgement/hashes.txt` existed. The check at the head the
+  branch was pushed at before review, `5f0349aa`, is retained as
+  [`import/hash-lists-5f0349aa.txt`](after/judgement/import/hash-lists-5f0349aa.txt) and
+  [`import/manifest-check-5f0349aa.txt`](after/judgement/import/manifest-check-5f0349aa.txt), with the scripts that
+  ran it (`after/judgement/scripts/headchecks-final.sh.txt`, `manifest-check.py.txt`). A commit cannot hold the check
+  of itself: the check at the final head, by `headchecks-final-2.sh` and `hashcheck-2.py` (retained beside them), is
+  kept in the session's notes and reported with the pull request.
+- **Other retained lists that fail as they stand**, each failure recorded by the stage that wrote it, the list kept as
+  written: the first takings' `after/hashes-hand.txt` (its entries for `compare/bytes.sha256`, `compare/bytes.txt`,
+  `disk.txt` and `failures.txt`, to which the fix stage appended dated notes, and the two split archives),
+  `base/hashes-inrun.txt` (its `gate/gate.log` and `gate/w16-base.machine.txt`) and `after/compare/bytes.sha256` (the
+  raced partial archive, deleted, and the split archives), recorded in `stages/w1-6-w1-7-first/notes.txt` (F2, F5) and
+  `stages/w1-6r-w1-7r/move-check.txt`; `stages/w1-6r-w1-7r/hashes-post.txt`, superseded by `hashes-post-2.txt`, which
+  passes and hashes it (`stages/w1-6r-w1-7r/hash-check-2.txt`); and `after/judgement/partb/decode-archives.sha256`,
+  which names the two archives split for size, checked by reassembly. `hashcheck-2.py` checks each of these lists and
+  takes a `status.txt` exception only where the listed digest is that of a line-prefix of the file as it stands.
+- **The I7 record beside part I's closures** (the addendum's item 3), `after/publication/closures/admitted-packages.json`,
+  was also written by W1-9 into the first takings' copy, `first-takings/after/publication/closures/`, the same file
+  from the same union of per-root records ([`import/i7-union.txt`](after/judgement/import/i7-union.txt)); no run wrote
+  either. Both are hashed in [`import/i7-records.sha256`](after/judgement/import/i7-records.sha256), whose paths read
+  from this bundle's folder; nothing the runs wrote is changed. The addendum's `logs/i7-union.txt` is that file.
+- **Control D's three empty folders** (`controls/d/rule-messages`, `rule-messages-rerun` and `rule-messages-reverted`),
+  empty in the run's folder, are not in this bundle: git stores no empty folder. `controls/d/hashes.txt` names no file
+  under them.
+
+**The archives split for size.** GitHub refuses a file over 100 MB. Each bytes archive the runs wrote (the base's and
+the after's differing artifacts, about 211 MB each, and the first takings' two copies, byte-identical to them) is
+split byte-exact into parts of 45 MB (`split -b 45M -d -a 2`) beside a `<name>.split.txt` that gives the whole
+archive's digest, the split command and the reassembly check (`cat <name>.part-* | sha256sum` prints the digest the
+run recorded), and a `<name>.parts.sha256`. The archive itself is not committed; the hash lists that name it are
+checked by reassembly. No file of the bundle is over 50 MB.
+
+### The readings W1-9 took
+
+Written and hashed before any part was judged (`stages/w1-9-judgement/readings.md`), each the session's under the owner's
+direction of 2026-10-18 with its alternative, and the owner's rulings and earlier readings cited, not taken again
+(PR-1, PR-2, PR-14; answers 35a to 38d; PR-12, PR-12a, PR-27a, PR-MR2a, PR-NE1; W1-8b's predeclared readings). The
+ones a verdict below rests on, every one the session's, each for the owner to confirm or overturn *(the rows from A4
+on added 2026-12-03, at W1-9 after review; the lead-in read "The ones a verdict below rests on:" and the table stopped
+at I-layout; every row is a reading of `readings.md` as hashed, none new)*:
+
+| # | Reading | Taken | Not taken |
+|---|---|---|---|
+| A1 | Part A's completeness | read from the imported artifacts: every shard log, the run log's exit code, the merged report's retention and coverage, one distinct binaries list, and no variant in one report only | the workflow run's conclusion alone |
+| A2 | Class ED's "the pinned edition's text" | the archived edition the profile pins, `src/Broiler.VM.Profile.JavaScript/docs/specification/`, by line | an edition from outside the repository |
+| A3 | C1's and ED's "for the reason of" | each row's verdict and error at both commits in both forms, and the change in the after diff that moves it | classing a row by its file name alone |
+| B1 | Part B's listing | every identity line given its class and row by the bundle's own by-row lists and, for class P, the function-facts attribution the development checks used, retained as a reading aid | a listing by class counts alone |
+| B2 | "The decoded difference (the instructions and records that move)" | every artifact line decoded per code unit from both commits' retained bytes by a reading aid built behind the gate, listing each unit whose row or instructions move | the facts attribution alone, which names no instruction and would read the rule's words narrower |
+| B3 | A line whose decode does not show its class's move | examined by hand; if still unexplained, a difference in no class, and part B stops for the owner | taking the attribution's word for it |
+| E1 | A vector "match (divergence no longer holds)" after, "classified-divergence" at the base | class C1's "classified-divergence at the base and match after", its divergence line for the next corpus revision to retire (R0:221) | a verdict other than match, under which part E would read NOT MET on the move R0:221 provides for |
+| G1 | Part G's twins | each twin's verdict at each ceiling and its answer, from both fuel-parity logs | the A/A hash comparison read into part G (PR-27a's alternative) |
+| H1 | Part H's rows | the six suites' rows as the base holds them, paired by name, the renamed rows by the note of 2026-11-30 after review; a row "not run on this machine and claimed by nothing" is not a failure, as bundle `sjl-13-002` read it | counting the rows the branch added |
+| J1 | Part J | read against its MET line on the retained runs of window 1; a reading of D against N says nothing about speed (PR-14) | a speed claim |
+| I-layout | The import | the runs' folders copied unchanged; part J's outputs kept where the run wrote them and copied to `measurement/`; the first takings whole | moving part J's files (their hash lists would fail by path); only the first takings' hash lists |
+| A4 | Part A's configuration | the hosted SDK and images read as configured (PR-4, as bundle `sjl-13-002`'s reading 3) | none stated in `readings.md` |
+| B5 | Part B's arms | the base report as control and the after as candidate, as identity ran; identity's rerun is answer 37b's | none stated in `readings.md` |
+| S1 | Part S at window 1 | identity's B4 lines and the two census pairs byte for byte; the `--checks` rows over `SliceSourcePrograms` "as the window-2 base holds them" not read now (PR-2) | none stated in `readings.md` |
+| C1 | Part C's controls and rows | K1 alone at window 1, K2 window 2's (PR-1); both rows read from W1-6R's and W1-7R's `checks.txt` | none stated in `readings.md` |
+| C2 | Part C's "one hash in all four compilations" | read from W1-7R's `compare/determinism-runs-1-2-3.tsv`, run 1 the population (B1 and B3) | none stated in `readings.md` |
+| D1 | Part D's "every test of the rules named passes" | read from W1-7R's architecture test run, every test passing, the named rules among them; the base's run read, not judged | none stated in `readings.md` |
+| D2 | Part D's deletion list | JSD-0088's window-1 deletion list with the cut-over record's, read against the files `git diff --name-status 61a9c37f 7661ae1e` deletes from the compiler assembly | none stated in `readings.md` |
+| H2 | Part H's test262 files | read from part A's comparison (R0:256), their changed variants in part A's classes | none stated in `readings.md` |
+| I1 | Part I's roots | "every JavaScript root this machine can publish" read as the roots W1-7R published (`identity.txt`), Android under EX-126 (JSD-0088's decision D-roots); I3 read from the closures listed | none stated in `readings.md` |
+| I-split | The archives over GitHub's limit | split byte-exact, checked by reassembly against the run's digest | re-packing per sub-population, which changes the bytes the runs recorded |
+| I-blobs | The import's bytes | every imported file checked after `git add` to be stored byte for byte | trusting `.gitattributes`' normalisation to leave the bytes alone |
+| I-check | The final head's check | a whole `git archive` if free disk meets 8192 MiB plus the tree, otherwise the archive without the split parts; at the check the floor was met instead by removing the evidence worktree's checked-out files for the run and restoring them from HEAD after it, which `readings.md` does not name | waiting for disk no stage may free |
+
+The readings `readings.md` lists as cited (PR-1, PR-2, PR-14, PR-3, PR-5, PR-31, answers 35a to 38d, the README's PR
+readings and W1-8b's) are not taken again here.
+
+Four readings were found after a part's data was seen (`stages/w1-9-judgement/readings-addendum-2026-12-03.md`), none
+moving a verdict: (1) the judged runs record no twin's artifact hash, so part G lists none, and its verdict reads
+verdicts and answers alone; (2) seventeen class P lines by row (inputs T029213 and J000698) move only in a nested
+arrow's `ResolveName` search bound, which `JsOpcode.cs` documents as "the number of records between the reference and the
+binding it resolved to": the arrow's search no longer asks the outer function's record, the kind their row names; (3)
+`admitted-packages.json` beside part I's closures, written by the tree's own `eng/admitted_packages.py` over the union of
+the run's per-root records, so rule I7's test reads them; (4) none of part A's changed variants is a class P input.
+
+### The commits, and the conditions the rule's header sets
+
+[`after/judgement/commits/commit-conditions.txt`](after/judgement/commits/commit-conditions.txt), git reads alone, taken
+on this branch; every condition holds on them, so no part is void.
+
+| Commit | Condition (R0:85-118, as the rule's revisions read it) | The git read, and what it shows |
+|---|---|---|
+| Rule commit R5 `8b4e7d62` (Broiler-Platform/Broiler.VM#235) | carries the five files; "a later bundle shows this file unchanged" (R0:306-307, PR-16) | `git rev-parse <commit>:docs/evidence/sjl-15-001/decision-rule-area.md` is `2ddc5203f61bf0a470e51f53fc7917990c1f3f26` at R5, at the base, at the after commit and at `7ca0a4e6`, the evidence head when the read was taken (`commit-conditions.txt`'s first line); `git diff --stat 7661ae1e HEAD -- 'docs/evidence/sjl-15-001/decision-rule-area*.md'` is empty there *(the evidence head named 2026-12-03, at W1-9 after review; read "at this branch's head")*; read again at `5f0349aa` after review, the same ([`commit-conditions-2.txt`](after/judgement/commits/commit-conditions-2.txt)), and `manifest.json`'s `rule-files` give the same blobs at the commit it describes |
+| Tools commit T `0ef50e22` (#237) | descends from the rule commit; its diff names only the paths the second condition allows (R16, R28); an ancestor of the base | `git merge-base --is-ancestor 8b4e7d62 0ef50e22`: yes; `git diff --name-only 0ef50e22^1 0ef50e22`: the slice compiler's folder, `docs/`, `eng/compare-parse-corpus.py`, `SliceSourceCompiler.cs`, the profile's API baseline and the assurance artefacts, as the note "Its three conditions" above read it; ancestor of the base: yes |
+| Pin commit `61a9c37f` (#239) | admits preview.13, moves the vectors pin to revision 44, changes no product source but the four kinds; an ancestor of the base | it is the base itself; `git diff --name-only 61a9c37f^1 61a9c37f` as the pin's records read it (`pin-13/`); `src/tests/vectors/pins/vectors.pin` at the base names revision 44 |
+| `467ad7c3` | bundle `sjl-13-002`'s after commit, an ancestor of the base | `git merge-base --is-ancestor 467ad7c3 61a9c37f`: yes |
+| Base `61a9c37fd0369d14ee30bb95bc5633cc365f01de` | the after commit's first parent; descends from R5, T, the pin commit and `467ad7c3` | `git rev-parse 7661ae1e^1` is `61a9c37f`; each `git merge-base --is-ancestor`: yes |
+| After commit `7661ae1e6af332e4c722496b685d379f3adb5930` (#240) | the one merge that lands SJL-15.3; the only first-parent commit carrying the window | parents `61a9c37f` and `c00a4edb`, a true merge; `git rev-list --first-parent 61a9c37f..7661ae1e` is `7661ae1e` alone, so the rule's provision for more than one merge does not apply |
+| SJL-11.4's window (R0:111-112) | neither commit lies inside it | no remote ref holds `regexp-duplicate-named-groups` in a `SuiteFeatures.cs` (`git grep` over every remote ref of the clone, matches alone listed), and no admission commit exists; read again after review behind a `git fetch` of 2026-12-03T08:59:44Z, over 86 remote refs, none matching ([`commit-conditions-2.txt`](after/judgement/commits/commit-conditions-2.txt)) *(the fetch, its time and the refs' number added 2026-12-03, at W1-9 after review; read "(`git grep` over every remote ref, after `git fetch`)", the first read's script fetching nothing and listing matches alone)* |
+| Part A's runs | dispatched at the base and the after commit, the workflow and driver at the dispatched ref the base's | each `run.txt` names its tested commit and the dispatched ref, `refs/heads/main` at `7661ae1e`; `.github/workflows/test262-evidence.yml` is `740a70f8…` and `eng/test262-evidence.py` `55f71ee3…` at the base and at the after commit |
+| Parts B to J | taken locally from a clean `git archive` of each commit, docs included, after the merge (PR-5) | each run's `archive.txt`; the first takings broke R0:80-81 and were retaken (the history below) |
+| The default branch | nothing else merges until this evidence merges (PR-7) | `origin/main` read `7661ae1e` at every read of W1-9 *(2026-12-03, at W1-9 after review; this cell, written before the first push, read "at every read of W1-9, before each push"; the read before that push is not retained, the read after it is, in the session's notes)*; each read before a later push is kept in the session's notes with its time |
+
+### The readings, part by part
+
+**Each part decides alone, on the rule as its seven dated revisions read it.** Parts E and G are judged at window 1
+alone, their populations and configurations naming window 1 only (R0:217-218, :245-247). Parts A, B, C, D, F, H, I and J
+are read "MET on the retained runs of window 1, limited to them", and each one's verdict waits for window 2's runs
+(PR-1). Part S is read on B4 and the census only; its control and its `SliceSourcePrograms` rows wait for window 2
+(PR-2). No test262 suite total is quoted.
+
+| Part | Reading | What it reads |
+|---|---|---|
+| A, test262 in both forms | **read MET on the retained runs of window 1, limited to them**; its verdict waits for window 2 | [`after/judgement/parta/`](after/judgement/parta/); `base/hosted/`, `after/hosted/`, `after/parta-comparisons/`, `after/parta-rerun/` |
+| B, artifact identity | **read MET on the retained runs of window 1, limited to them** | `after/compare/identity-base-after.txt`; [`after/judgement/partb/`](after/judgement/partb/); `controls/b/` |
+| S, the slice corpus | **read on B4 and the census: no difference**; its control and `SliceSourcePrograms` rows wait for window 2 | identity's B4 count and both census pairs |
+| C, determinism | **read MET on the retained runs of window 1, limited to them** | `after/compare/determinism-runs-1-2-3.tsv`; `base/checks.txt`, `after/checks.txt`; `controls/k1/` |
+| D, the front end's rules | **read MET on the retained runs of window 1, limited to them** | `after/rules/`; [`after/judgement/partd/`](after/judgement/partd/partd-reads.txt); `controls/d/`; the base, read: `base/rules/` |
+| E, the `semantics` vectors | **MET** | `base/vectors.tsv.gz`, `after/vectors.tsv.gz`; `controls/e/` |
+| F, source fuzzing | **read MET on the retained runs of window 1, limited to them** | `after/fuzz/`; `controls/f/`; the base, read: `base/fuzz/` |
+| G, the fuel-parity twins | **MET** | `base/fuel-parity.log`, `after/fuel-parity.log`, `*/twins/attempts.log` |
+| H, the closure-sensitive suites | **read MET on the retained runs of window 1, limited to them** | [`after/judgement/parth/rows.txt`](after/judgement/parth/rows.txt); part A's comparisons |
+| I, publication in three modes | **read MET on the retained runs of window 1, limited to them** | `after/publication/` |
+| J, the measurement | **read MET on the retained runs of window 1, limited to them; no speed claim** | [`measurement/`](measurement/); [`after/judgement/partj/`](after/judgement/partj/note.txt) |
+
+#### Part A: read MET on the retained runs of window 1, limited to them
+
+"MET if and only if all four runs of each window are complete, and every changed verdict of either pair is in C1, ED or
+C4 and is listed." (`decision-rule-area.md:134` as `decision-rule-area-revised-2026-11-23.md:95-97` gives it; R0's "every other difference"
+line as R23 reads it, "a verdict that moves from pass to fail outside class ED among them", :93-94.)
+- **All four runs of window 1 are complete** ([`completeness.txt`](after/judgement/parta/completeness.txt), reading A1):
+  in each form at each commit every shard log of the partition is present, the run log's exit code is 1 in the
+  bytecode form and 4 in the native form, both of which completeness admits, the merged report is retainable and whole,
+  and the binaries log holds one distinct list; each comparison ignored no variant present in one report only.
+- **The configuration**: the base run tested `61a9c37f` and the after run `7661ae1e`, each dispatched from the default
+  branch at the after commit with `forms both`, the workflow and the driver the base's blobs; every runner and the
+  merging job report .NET SDK 11.0.100 on the images `imported.txt` and `pr4.txt` record, read as configured (A4, as
+  bundle `sjl-13-002`'s reading 3).
+- **Every changed verdict is listed with its class** ([`changed-verdicts.tsv`](after/judgement/parta/changed-verdicts.tsv)),
+  through `eng/compare-test262-forms.py` (blob `48e3091a` at both commits) over the pinned suite:
+  - **C4 (c')**, one row of the bytecode pair and six of the native pair, each a wall-clock exhaustion on one side; each
+    re-run alone at both commits on the local machine (`after/parta-rerun/cprime-reruns.tsv`) gives one verdict and one
+    exhausted dimension at both, Exhausted on fuel or on `NestedLoadFanOut`, never on the wall clock: the re-runs agree,
+    which (c') admits (W1-8b's predeclared reading of "agree"), so no row is owed (e).
+  - **C1, the dynamic function's goals (H18)**: `staging/sm/Function/invalid-parameter-list.js` [sloppy] and [strict],
+    both forms, Failed to Passed. The variant asserts `new Function(...)` throws a SyntaxError for parameter texts that
+    close the parameter list or open a comment the body closes; the base assembled `(function anonymous(` around both
+    texts and compiled it whole, so no SyntaxError was thrown; after, the parameters and the body are each checked under
+    their own goal from the request mark `FunctionRequestMark` (`JsCompiler.cs:705-716`, `JsFrontend.cs:236-262` at the
+    after commit), and the variant passes. A move from fail to pass for row H18's reason, listed with its row.
+  - **ED (i), row AB1**: `annexB/language/function-code/block-decl-func-skip-arguments.js` [sloppy], both forms, Passed
+    to Failed, the file class ED (i) names. The assertion the variant makes and the pinned edition's text it contradicts
+    are in [`ed-listing.txt`](after/judgement/parta/ed-listing.txt): the variant asserts that after the block
+    `arguments` is still the arguments object, quoting an earlier edition's "Append "arguments" to parameterNames";
+    the pinned edition adds `arguments` to _parameterBindings_ (:13822 of the archived edition) and skips only the var
+    binding's creation for it (:13864), so after the block `arguments` is the function, which the lowering now gives by
+    reading the model's alias decision.
+  - **ED (ii), row AB1**: `staging/sm/lexical-environment/block-scoped-functions-annex-b-arguments.js` and
+    `staging/sm/regress/regress-602621.js` [sloppy], both forms, Failed to Passed; each asserts the pinned edition's
+    answer, the block function named `arguments` after the block, which the base's `ScanAnnexB` declined and the
+    model's alias decision gives. No variant moves from pass to fail under ED (ii).
+- No C2, C3 or C5 row, and no unclassified row. The window-1 half of part A meets its MET line; the part's verdict
+  waits for window 2's four runs.
+
+#### Part B: read MET on the retained runs of window 1, limited to them
+
+"MET if and only if both runs of each window are complete, the control is reported as stated, and every difference is
+in the class its window admits and is listed." (`decision-rule-area.md:156`, unchanged in words by the revisions; its
+classes as R23 change 4, R30 changes 1 to 3, R30b changes 1 to 3 and R30c changes 1 and 2 give them.)
+- **Both runs are complete**: identity reports every compilation the manifest owes at both commits under the manifest's
+  digest, the same blob `2419aa2a` at both, with none incomplete, and each run of W1-6R and W1-7R exits 0. The
+  configuration holds: the slice compiler's `--parse-corpus` mode and `eng/compare-parse-corpus.py` are the tools
+  commit's blobs at the base and the after commit (`commit-conditions.txt`).
+- **Every difference is in a class window 1 admits, and is listed** ([`listing.tsv.gz`](after/judgement/partb/listing.tsv.gz),
+  readings B1 to B3): the outcome moves are class F's row EA0005 (its seven inputs accepted at the base and refused
+  after, answer 25) and row EA0005's reach (its nine inputs refused at the base and accepted after, answer 31); the
+  diagnostic moves are class F's rows EA0005 (its place and its count), EE0054's place and EE0170's place, and class
+  S7, each for the inputs its row lists; the artifact moves of inputs accepted at both commits are class P (its kinds in
+  either direction, and its ten inputs by row) and class F's rows AB1 and MR2's byte-only move. Row NE1 moves no input
+  of the corpus; B4 and B5 have no difference; the census pairs are identical byte for byte.
+- **The fields class F's rows name, by row** *(added 2026-12-03, at W1-9 after review)*
+  ([`partb/by-row-2026-12-03.txt`](after/judgement/partb/by-row-2026-12-03.txt), beside the listing, which is left as
+  written): row AB1's "the function's place" (R23 change 4), for each of its lines, the function whose unit gains the
+  alias store and the block function named `arguments` it encloses, by line and column (T000754: the functions at 27:2,
+  38:2 and 49:2, enclosing those at 31:5, 42:5 and 53:5; T053164: 13:2, enclosing 15:5; T053366: 13:1, enclosing 16:9);
+  and "the specification step" each of the other rows' clauses names, constant for every line of its row: row EA0005's
+  outcome, place and count, PerformEval step 11.h, read with step 10.b.vi (R30 change 2, R30b change 2); row EA0005's
+  reach, PerformEval steps 10.b.vi and 11.h and ContainsArguments (R30c change 2); row EE0054's place, clause 14.7.5.1
+  (R30b change 1); row EE0170's place, clause 16.2.1.1 (R30b change 1). The listing carries each line's row, lists and
+  places; with this note every field the clauses name is listed.
+- **Two inputs the listing labels P-row** *(added 2026-12-03, at W1-9 after review)*, T052882 and T052982, are not
+  among R30c's ten: they are admitted by class P's base FF5 kind (R30 change 1, "a function no longer treated as
+  direct-eval contaminated for a mention of eval that is not a direct call"), as JSD-0088's table of 2026-11-30, after
+  review, lists them, and answer 35b ("Keep all three") keeps them admitted as the list hashed before the runs names
+  them.
+- **Each artifact line's decoded difference** ([`decode-check.txt`](after/judgement/partb/decode-check.txt)) shows the
+  move its class names: FF4 wider, a unit gaining `PushScope`; FF3 narrower, a unit losing `NewArguments`; FF5
+  narrower, a unit losing a name search, or, for seventeen lines of two inputs listed by row, the search bound of a
+  nested arrow's `ResolveName` narrowed (the addendum's item 2); row AB1, the unit of each function enclosing a block function
+  named `arguments` gaining the alias store (`LoadScoped`, `StoreScoped`), the block function's own unit unchanged, for
+  T000754, T053164 and T053366 *(reworded 2026-12-03, at W1-9 after review; read "each block function's unit gaining
+  the alias store")*; MR2's byte-only move, the module body unit's
+  flags losing `Async` with its code unchanged, for T036135, T036146, T036318, T040870 and T040875 (PR-MR2a's length
+  byte in the Functions section). Every unit decode reads both commits' retained bytes
+  (`after/judgement/partb/decode.tsv.gz`).
+- **The control** (`controls/b/`), a copy of W1-6R's run 1 with one artifact hash changed, one outcome flipped and one
+  diagnostic's code changed, is reported as three differences, every one unclassified, as stated; its automatic check
+  looked for the wrong text and its rerun overwrote the first run's TSV, which the owner's answer 38a records (below).
+- None of part A's changed variants is a class P input, so class P's "verdict in part A unchanged" holds; row AB1's
+  three test262 inputs move in part A's class ED, which R23 allows.
+
+#### Part S, at window 1: no difference in B4 or the census
+
+At window 1 sub-population B4 and the census admit no class (R0:153). Identity reports no B4 difference, and both census
+outputs are identical byte for byte at the base and the after commit. Part S's control is "a copy of the window-2 base
+report" and its `SliceSourcePrograms` rows are "as the window-2 base holds them": both wait for window 2 (PR-2).
+
+#### Part C: read MET on the retained runs of window 1, limited to them
+
+"MET if and only if every accepted input gives one hash, and at window 2 one binding table, in all four compilations,
+both rows pass at both commits of each window, and both controls fail as stated and pass after their revert."
+(`decision-rule-area.md:198`, unchanged by the revisions.)
+- **One hash in all four compilations**: `eng/compare-parse-corpus.py determinism` over W1-7R's runs 1 to 3, run 1 the
+  population (B1 and B3 accepted), finds no compilation whose four results are not one accepted hash
+  (`after/compare/determinism-runs-1-2-3.tsv`).
+- **Both rows pass at both commits**: "the wide lowering is deterministic" and "the wide lowering declares lexical names in
+  source order" are `ok` in `base/checks.txt` and `after/checks.txt`.
+- **K1** (`controls/k1/`), the lowering reading the global scope's declarations in reverse, makes the source-order row
+  fail, and part B's comparison of its build against W1-7R's run 1 reports artifact differences; reverted, the tree's
+  file list equals the clean archive's, the reverted build's binaries equal arm A's list, and the row passes (answer
+  38d: the revert checked as taken). K2 is window 2's control.
+
+#### Part D: read MET on the retained runs of window 1, limited to them
+
+"MET if and only if every test of the rules named passes at each after commit; every witness they name is refused; N12's
+test counts the compiler assembly's files with a comment naming each file the window deleted and added; N16's test holds
+the slice manifest on its own path, unrevised; I5 registers every type and member the verdict's deletion list gives the
+window that the after commit no longer declares: each type deleted whole by type (JsBinder at window 1, which refuses its
+nested types and every member with it; [...]), since none of its members can be declared again without it; every member
+deleted from a type the after commit still declares ([...]) whose kind rule I5's reader reads, by member, one row per
+distinct name; and the constructors, positional record parameters and enumeration members the reader does not read, and
+each check that was lines of a member that stays, named in I5's register paragraph for the window and in the window's
+cut-over record, by kind for each type deleted whole and by member or by row for a type that stays, and not registered
+[...]; I3's register row names the frontend clause's subject; and every control is refused."
+(`decision-rule-area.md:209`, its I5 clause and its last words as `decision-rule-area-revised-2026-11-16.md:152-163` give them; the elisions
+are the window-2 types and the precedents the revision names.) At window 1 "every control" is part D's window-1
+control; its window-2 controls wait.
+- **Every test passes at the after commit** (`after/rules/test-summary.txt`, `failed-tests.txt` empty), after a Release
+  build from a clean archive with `BROILER_RULE_MESSAGES` set; the tests of rules N5 to N9, N12, N16, N19, I1 to I7, A2
+  and A7 among them, and each test refuses the witness its register row names.
+- **N12** counts the compiler assembly's files with dated comments naming the one file window 1 added,
+  `JsModelView.cs` ("The count read 58 before"), and the four it deleted, `JsBinder.cs`, `JsBinder.Walks.cs`,
+  `JsBinder.EarlyErrors.cs` and `JsCompiler.Walk.cs` ("The count read 59 before"): exactly the files
+  `git diff --name-status 61a9c37f 7661ae1e` adds to and deletes from the assembly
+  ([`partd-reads.txt`](after/judgement/partd/partd-reads.txt)).
+- **N16's test** and the slice manifest's path are unchanged between the base and the after commit.
+- **I5** registers, with milestone SJL-15.3, the types deleted whole by type, `JsBinder` and `JsCompiler.Walk`,
+  and the members deleted from types that stay, `JsAdmissionWalk.SawTopLevelAwait` and
+  `JsTreeFacts.ParenthesisedTarget`, by member, and its register paragraph for window 1 names by kind what its
+  reader does not read (`JsBinder`'s constructor and its record structs' positional parameters, `JsFrontend.Parsed`'s
+  positional parameter, the admission walk's depth): JSD-0088's deletion list for window 1 and the cut-over record's.
+- **I3's register row names the frontend clause's subject**, `Broiler.ECMAScript.Frontend` referenced by the compiler
+  alone, with the dated note of 2026-11-30 (PR-28).
+- **The control is refused** (`controls/d/`, with `correction.txt`): `JsBinder` declared again with its member
+  `AdmitsAnnexB` fails `I5_No_Retired_Member_Is_Declared_Again`; the reverted tree passes. The window-2 controls wait.
+- **The base, read and not judged** (`base/rules/`): every test passes, and the rule messages differ from the after
+  commit's only in group J's file.
+
+#### Part E: MET
+
+"MET if and only if every vector's verdict after is match or classified-divergence, every change is in C1 and is listed,
+and the control is reported." (`decision-rule-area.md:223`, unchanged by the revisions; part E is judged at window 1
+alone, its population "at the window-1 base", :217.)
+- Every vector at revision 44 gives match or classified-divergence after, none an unclassified difference
+  (`after/logs/vectors.out.txt`).
+- **Four changes, each C1** (reading E1), from classified-divergence at the base to match after, the runner noting that
+  the divergence no longer holds: `semantics/jumps/lb1/0001`, `0002` and `0003` (row LB1, hand-off H20) and
+  `semantics/annex-b/ab1/0005` (row AB1). Their divergence lines are for the next corpus revision to retire (R0:221).
+- **The control** (`controls/e/`), `semantics/arguments/ee0130/0001`'s expected value changed by `--mutate`, is reported
+  as a difference at the base and at the after commit (answer 38c: any value differing from this engine's answer is its
+  opposite).
+
+#### Part F: read MET on the retained runs of window 1, limited to them
+
+"MET if and only if no session of either after commit reports a finding and both controls are reported as stated."
+(`decision-rule-area.md:237`, unchanged by the revisions; "each session must report a finding under its control",
+:236, read by answer 38b.) At window 1 it reads window 1's after commit and window 1's control.
+- The wide session and the four slice sessions at the after commit each end "no finding", exit 0, with empty stderr
+  and no findings directory (`after/fuzz/`); the base's, read and not judged, report none either.
+- **The window-1 control** (`controls/f/`), the lowering throwing on a model fact the wide seeds reach, is reported as
+  findings by the wide session, and the reverted build's wide session reports none; the slice sessions under it are
+  data (answer 38b). The window-2 control waits.
+
+#### Part G: MET
+
+"MET if and only if every twin, in both forms, gives at the window-1 after commit the verdict it gave at the base at each
+ceiling tried, and completes with the base's answer where it completes." (`decision-rule-area.md:247`, unchanged by
+the revisions; part G is judged at window 1 alone, :245.) Its admitted classes, as `decision-rule-area-revised-2026-11-30.md`
+:103-107 (R30 change 4) give them: "admitted difference classes: none; a twin whose artifact moves by part B's class P,
+or by class F's row NE1 or MR2's byte-only move, is listed, and must still give the base's verdict at each ceiling
+tried; one that moves by class F's row NE1 or MR2's byte-only move is compared against the after arm's own hash, as
+class P's". Each of the ten twins in both forms, at the
+base's bisected figure and one less (`base/fuel-parity.log`, `after/fuel-parity.log`), completes at the figure and is
+refused with `AllowanceExhausted` on fuel at one less at both commits, and completes after with the base's answer.
+*(The next sentence reworded 2026-12-03, at W1-9 after review; it read "The judged runs record no twin's artifact hash,
+so no twin is listed as moving (the addendum's item 1); the verdict does not turn on it.")* Whether any twin's artifact
+moved is not shown by the judged runs: they record no twin's artifact hash, and the twins (`src/tests/forms/wide/`) are
+not in the parse corpus, so part B's listing does not stand in for one. The rehearsal, which decides nothing, compared
+the twins' artifacts and found none moving (the addendum's item 1). The MET line reads verdicts and answers alone, and
+every twin gives the base's at each ceiling tried, so the verdict does not turn on it; the listing clause is left for
+the owner, on the list below.
+
+#### Part H: read MET on the retained runs of window 1, limited to them
+
+"MET if and only if every row the window keeps passes at both commits of each window, and every deleted row is listed as
+stated, every revised row is listed and pins what it did but for a listed class, and no test262 variant of the named
+directories changes outside part A's classes." (`decision-rule-area.md:260`, its first clause as
+`decision-rule-area-revised-2026-11-16.md:170-171`, R16 change 8, gives it.)
+- **Every row the window keeps passes at both commits**: the six suites' rows as the base holds them are `ok` at the
+  base and their rows `ok` after; the three rows of the whole `--checks` run "not run on this machine and claimed by
+  nothing" are none of the six suites' ([`rows.txt`](after/judgement/parth/rows.txt), reading H1).
+- **Every deleted row is listed as stated**: the window deletes no row of the six suites. The three rows `rows.txt`
+  finds absent after by name ("early errors are in source order", "early errors stop at 64", "early error in an
+  overridden function of sloppy eval code is not reported") are renamed, not deleted: each is a row the window keeps,
+  under the name the note of 2026-11-30 after review pairs it with, and is read below as revised; so no deleted row is
+  owed a listing *(this bullet and the MET line's words "the window keeps" and "every deleted row" added 2026-12-03, at
+  W1-9 after review; the first bullet read "Every row passes at both commits")*.
+- **Every revised row is listed, and pins what it did but for a listed class**: the six `BinderChecks.cs` rows the
+  merge revises, paired by the note of 2026-11-30 after review: the outer-label `continue` (`2208@1:19` refused, to
+  accepted, class F row LB1); `arguments` in eval code in a field initialiser, once for each reference
+  (`2216@0:0 2216@0:0` to `2216@1:1`, row EA0005's place and count) and read and written, once (`2216@0:0` to
+  `2216@1:1`, its place); early errors in source order and stopping at 64 (to the first alone, class S7); and the
+  overridden function of sloppy eval code (accepted, to `2212@1:23`, row EE0075). No other row of the six suites moves.
+- **No test262 variant of the named directories changes outside part A's classes**: the one changed variant there,
+  `annexB/language/function-code/block-decl-func-skip-arguments.js`, is part A's class ED.
+
+#### Part I: read MET on the retained runs of window 1, limited to them
+
+"MET if and only if every root of the population publishes and runs in all three modes at each after commit, and rule
+I3 holds on each Native AOT image's closure." (`decision-rule-area.md:275`, unchanged by the revisions; at window 1,
+window 1's after commit.)
+Every JavaScript root this machine can publish, ExecutionOnly, SliceCompiler, Conformance, Cli and PolyglotCli (the
+Android root EX-126's), is published in Release and run under the JIT, trimmed and Native AOT at the after commit, each
+publish and run exiting 0 with its catalog the same across modes (`after/publication/closures/publish-and-run-*.log`).
+**Rule I3 holds** on each closure, the Native AOT images' included: ExecutionOnly's carries no frontend assembly, and the
+compiler-bearing roots carry `Broiler.ECMAScript.Frontend` (`closure-*.txt`).
+
+#### Part J: read MET on the retained runs of window 1, limited to them; no speed claim
+
+"MET if and only if every lane's condition passes, every effective-configuration line is identical, and for every
+workload D <= N." (`decision-rule-area.md:292`, unchanged by the revisions.) Its condition, :290 as
+`decision-rule-area-revised-2026-11-30.md:108-111` (R30 change 5) gives it: "condition: as bundle sjl-13-001's part J's, except that at window
+1 a workload whose artifact moves by part B's class P, or by class F's row NE1 or MR2's byte-only move, is compared
+against the after arm's own hash in its A/A lane, and listed". (`measurement/summary.txt`, Q the median of the
+retained repetitions, in ms.)
+- **Every lane's condition passes**: every condition line of arms A and A-again equals arm B's but `declarations.js`'s,
+  whose artifact moves by class P (FF4 wider; reading (h)) and is compared against the after arm's own hash, equal in
+  every line of A and A-again ([`partj/note.txt`](after/judgement/partj/note.txt), the rehearsal's decode of the same
+  two artifacts beside it); no child exited other than 0.
+- **One effective-configuration line** across arms, lanes and repetitions.
+- **D and N**: classes (D −50.2, N 23.2), declarations (−21.7, 38.1), expressions (4.8, 15.3), literals (−9.2, 13.8),
+  module (−11.8, 6.7), statements (−25.4, 1.2): D <= N for every workload.
+- The lane is not controlled (PR-14): the reading decides no speed claim and nothing about another machine.
+
+### Window 1's history, as dated notes
+
+*(Each noted 2026-12-03, at W1-9, from the stages' records retained in `stages/`; no figure is new.)*
+- **The first takings and the retake (answers 37a to 37c).** The first takings of the base and after runs (2026-12-02)
+  did not hold R0:80-81 as written: the session's own handling of part A's hosted artifacts ran on this machine inside
+  the base run's lock, and hand work ran inside the after run's, after which the after bytes were rewritten over a
+  partial archive and the base bytes over the after tree. Both runs were retaken whole, declared the judged runs before
+  they ran, with the masks a retake is compared under written and hashed first (`stages/w1-6r-w1-7r/predeclared.md`).
+  The owner answered on 2026-12-02 (answer 37a): "The retakes are the judged W1-6/W1-7 as predeclared. The
+  differences are recorded in W1-9's evidence as differences between takings in lines no part judges. No class or
+  noise kind is added, and the first takings stay as records." The first takings are in `first-takings/`.
+- **The differences between the takings, lines no part judges (37a).** Every judged answer of the retakes equals the
+  first takings'. Outside the masks: the slowest compilation's variant label in the wide fuzz log; the allocation and
+  heap-curve figures of the JIT publish-and-run logs; date-time and GUID lines; masked lines in another order; test
+  result ids, times and order; and records the retake's scripts changed
+  (`stages/w1-6r-w1-7r/retake-vs-first/`). No part's verdict reads any of them.
+- **Identity's by-design exit (37b).** `eng/compare-parse-corpus.py identity` exits 1 whenever differences exist; the
+  run script reran it once on the same binaries, byte-identical. Answer 37b: "A comparison tool's by-design exit 1 is
+  its answer, not a failed run. It is recorded with its byte-identical rerun, and 35c is not engaged."
+- **The disk sampler and the harness's writes (37c).** Inside the retakes' locks ran the run script's own `df` sampler,
+  during part J's timed measurement among them, and the Claude harness wrote a cleanup stamp, an `rm` guard and a
+  skills manifest under `/root/.claude`. Answer 37c: "The sampler is a scripted step of the run itself, and the harness
+  writes are not a build, test or run. The retakes hold R0:80-81."
+- **The controls' wrong checks and B's overwritten TSV (38a).** Controls B and D showed on their first runs; their
+  automatic checks looked for the wrong text and took answer 35c's rerun, and B's rerun overwrote the first run's TSV,
+  whose header the first run's stdout keeps byte-identical. Answer 38a: "Not a 35c failure": the controls stand on
+  their first runs, the reruns and B's overwritten TSV recorded with the correction files (`controls/b/correction.txt`,
+  `controls/d/correction.txt`), nothing retaken.
+- **The readings of F, E and K1 (38b to 38d).** Part F's "each session must report a finding under its control" is read
+  per its own control: the wide session under window 1's, the slice sessions under window 2's (38b). Part E's
+  "opposite answer" is met by `--mutate` (38c). K1's revert is checked by the binaries and the row, part B's comparison
+  not run again (38d).
+- **Reading PR-26's V029 and V030 (answer 35d).** Row AB1's eval-code cases V029 and V030, recorded in Broiler.JS's
+  `correspondence.md` as a Broiler.VM defect, answer `undefined` when run alone at both the base and the after
+  commit, the pinned edition's answer, and `function` only when run in one realm after V023, which creates a global
+  `g`, where the edition also gives `function`. So no defect of this family shows and PR-26 does not move: no row AB1
+  input is listed for them. Broiler.JS's correspondence row is corrected at its next records change.
+- **The byte move kept (answer 36a).** `a894fd54` reads any `export ... from ""` as a re-export from the module `""`,
+  the edition's answer, so a module outside the corpus with `export {x} from ""` whose `x` is declared or imported moves
+  from running to a load failure. Answer 36a, "Keep a894fd54", admits it as the owner's; no corpus input, census entry,
+  vector or test262 test has the shape, so no part of the rule reads it.
+- **Two leftovers for SJL-15.4 (answer 36b).** `export {} from ""` still runs where the edition fails its load, and a
+  load from `""` fails at the verifier rather than at the host. Both stay as they are in window 1, neither a
+  regression from the base, on the SJL-15.4 list.
+- **W1-8b's two own-script items.** Its read-only state script ran once before it was hashed, its content unchanged
+  since (`stages/w1-8b-part-a/addendum-2026-12-03-review.txt` item 1); and its run script wrote each commit's
+  `hashes.txt` before the last line of `status.txt`, so that one entry of each fails, recorded beside them (item 2).
+
+### Left to the owner
+
+*(Added 2026-12-03, at W1-9 after review; it adds no reading and moves no verdict.)* Each reading above is the
+session's, under the owner's direction of 2026-10-18, and is the owner's to confirm or overturn; the ones a part turns
+on, with what the alternative would do to it:
+- **A1, A3**: read otherwise, part A's completeness or its classes would be read from the workflow's conclusion or from
+  file names, and would have to be read again from the artifacts before a verdict.
+- **A2**: an edition from outside the repository would change the text ED (i)'s listing quotes, not the class R23 names
+  the file under.
+- **A4**: a configuration read other than as the runs record it would leave part A waiting on its runs' configuration.
+- **B1, B2, B3**: the facts attribution alone would list no instruction for class P and row AB1, and part B's listing
+  would lack the decoded difference the clauses name; `readings.md` records that narrower reading as the owner's.
+- **E1**: a verdict other than match for the four vectors would read part E NOT MET on the move R0:221 provides for.
+- **G1, and the addendum's item 1**: the judged runs do not show whether a twin's artifact moved; the listing clause of
+  part G's admitted classes is unread on them, and the verdict reads verdicts and answers alone.
+- **H1**: rows paired by name alone would read the three renamed rows as deleted, each then owed a listing with its
+  replacement under R16 change 8.
+- **I1**: a wider set of roots would hold part I open on roots this machine does not publish.
+- **I-layout, I-split, I-blobs, I-check, and the addendum's item 3**: the import's form; none moves a part. Leaving out
+  the I7 record would fail rule I7's test at the evidence head over records the run did write.
+- **B5, S1, C1, C2, D1, D2, H2, J1**: as the table gives them; `readings.md` states no alternative for most of them.
+
+*(Added 2026-12-03, after W1-9's push and before the evidence PR was opened: the owner's answers 39a to 39d, on the
+readings W1-9 found after a part's data was seen. Each confirms the reading as taken; none moves a verdict and no rule
+file carries them.)*
+- **39a, part G's twins' artifacts (the addendum's item 1).** Chosen: "MET, clause unread": "G stands MET at window 1
+  on verdicts and answers. The listing clause is recorded as unread on the judged runs, a limit of those runs. Window
+  2's runs record twin artifact hashes." Not taken: "G waits for window 2"; "Use the rehearsal".
+- **39b, part B's 17 operand-only lines (the addendum's item 2, reading B3).** Chosen: "Explained": "The 17 lines are
+  explained by the documented search-bound operand, under row 30c's class P." Not taken: "Unexplained, [O]".
+- **39c, the I7 record beside part I's closures (the addendum's item 3).** Chosen: "Keep it": "The union record stays
+  beside the closures, hashed in after/judgement/import/i7-records.sha256, with its origin noted in the README." Not
+  taken: "Leave it out".
+- **39d, the final local check's disk.** Chosen: "Stands as taken": "Both final checks stand: the implementer's run
+  with the worktree emptied and restored, and the verifier's run under I-check's fallback." Not taken: "Retake under
+  I-check".
+
+### What waits for window 2
+
+Every part's verdict but E's and G's (PR-1); part S's control and `SliceSourcePrograms` rows (PR-2); K2, part D's two
+window-2 controls and part F's slice control; classes R and C of part S, listed from the window-2 base's reports before
+any after run of window 2. Corpus revision 45, which retires the four divergence lines part E's C1 lists, follows this
+evidence's merge. Nothing here is declared met or accepted, and the hold of reading PR-7 ends when this evidence merges.

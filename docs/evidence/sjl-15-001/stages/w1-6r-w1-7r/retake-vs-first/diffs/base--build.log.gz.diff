@@ -1,0 +1,110 @@
+# base:build.log.gz: differs; 34 masked lines differ
+# raw unified diff, first taking (-) against the retake (+); retake /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/../base/build.log.gz, first /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/../base-first/build.log.gz
+--- first/build.log.gz
++++ retake/build.log.gz
+@@ -2,12 +2,10 @@
+-  Restored /home/user/w1-base-build/tree/src/tests/Broiler.VM.Fuzz.Host/Broiler.VM.Fuzz.Host.csproj (in 385 ms).
+-  Restored /home/user/w1-base-build/tree/src/tests/Broiler.VM.Fixtures/Broiler.VM.Fixtures.csproj (in 4 ms).
+-  Restored /home/user/w1-base-build/tree/src/tests/Broiler.VM.Fixtures.Host/Broiler.VM.Fixtures.Host.csproj (in 778 ms).
+-  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.ExecutionOnly/Broiler.VM.Composition.JavaScript.ExecutionOnly.csproj (in 1.24 sec).
+-  Restored /home/user/w1-base-build/tree/src/tests/Broiler.VM.Soak.Host/Broiler.VM.Soak.Host.csproj (in 1.25 sec).
+-  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Profile.JavaScript/Broiler.VM.Profile.JavaScript.csproj (in 4 ms).
+-  Restored /home/user/w1-base-build/tree/src/tests/Broiler.VM.Bench.Host/Broiler.VM.Bench.Host.csproj (in 6 ms).
+-  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Profile.JavaScript.Format/Broiler.VM.Profile.JavaScript.Format.csproj (in 1 ms).
+-  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Profile.JavaScript.Intl/Broiler.VM.Profile.JavaScript.Intl.csproj (in 5 ms).
+-  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Profile.JavaScript.Compiler/Broiler.VM.Profile.JavaScript.Compiler.csproj (in 5 ms).
+-  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Emitter.Bytecode/Broiler.VM.Emitter.Bytecode.csproj (in 3 ms).
+-  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Abstractions/Broiler.VM.Abstractions.csproj (in 1 ms).
++  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Profile.MachineCode/Broiler.VM.Profile.MachineCode.csproj (in 207 ms).
++  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Ubc/Broiler.VM.Ubc.csproj (in 988 ms).
++  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.Calculator/Broiler.VM.Composition.Calculator.csproj (in 1.31 sec).
++  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Runtime/Broiler.VM.Runtime.csproj (in 4 ms).
++  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.Conformance/Broiler.VM.Composition.JavaScript.Conformance.csproj (in 1.31 sec).
++  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.Cli/Broiler.VM.Composition.JavaScript.Cli.csproj (in 1.31 sec).
++  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Profile.WebAssembly/Broiler.VM.Profile.WebAssembly.csproj (in 7 ms).
++  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Profile.JavaScript.Format/Broiler.VM.Profile.JavaScript.Format.csproj (in 2 ms).
++  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Profile.JavaScript.Intl/Broiler.VM.Profile.JavaScript.Intl.csproj (in 3 ms).
++  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Profile.JavaScript/Broiler.VM.Profile.JavaScript.csproj (in 5 ms).
+@@ -14,0 +13,5 @@
++  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Profile.JavaScript.Compiler/Broiler.VM.Profile.JavaScript.Compiler.csproj (in 4 ms).
++  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Abstractions/Broiler.VM.Abstractions.csproj (in 2 ms).
++  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Emitter.Bytecode/Broiler.VM.Emitter.Bytecode.csproj (in 4 ms).
++  Restored /home/user/w1-base-build/tree/src/tests/Broiler.VM.Bench.Host/Broiler.VM.Bench.Host.csproj (in 9 ms).
++  Restored /home/user/w1-base-build/tree/src/tests/Com.Example.Tally/Com.Example.Tally.csproj (in 7 ms).
+@@ -16,4 +19,7 @@
+-  Restored /home/user/w1-base-build/tree/src/tests/Com.Example.Tally/Com.Example.Tally.csproj (in 3 ms).
+-  Restored /home/user/w1-base-build/tree/src/tests/Com.Example.Calculator/Com.Example.Calculator.csproj (in 3 ms).
+-  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.Workbench/Broiler.VM.Composition.Workbench.csproj (in 7 ms).
+-  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.WebAssembly.Harness/Broiler.VM.Composition.WebAssembly.Harness.csproj (in 5 ms).
++  Restored /home/user/w1-base-build/tree/src/tests/Com.Example.Calculator/Com.Example.Calculator.csproj (in 4 ms).
++  Restored /home/user/w1-base-build/tree/src/tests/Broiler.VM.Soak.Host/Broiler.VM.Soak.Host.csproj (in 6 ms).
++  Restored /home/user/w1-base-build/tree/src/tests/Broiler.VM.Fuzz.Host/Broiler.VM.Fuzz.Host.csproj (in 4 ms).
++  Restored /home/user/w1-base-build/tree/src/tests/Broiler.VM.Fixtures/Broiler.VM.Fixtures.csproj (in 3 ms).
++  Restored /home/user/w1-base-build/tree/src/tests/Broiler.VM.Fixtures.Host/Broiler.VM.Fixtures.Host.csproj (in 7 ms).
++  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.Workbench/Broiler.VM.Composition.Workbench.csproj (in 8 ms).
++  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.WebAssembly.Harness/Broiler.VM.Composition.WebAssembly.Harness.csproj (in 14 ms).
+@@ -21,12 +27,6 @@
+-  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.Ubc.Fixture/Broiler.VM.Composition.Ubc.Fixture.csproj (in 6 ms).
+-  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.PolyglotCli/Broiler.VM.Composition.PolyglotCli.csproj (in 12 ms).
+-  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.SliceCompiler/Broiler.VM.Composition.JavaScript.SliceCompiler.csproj (in 9 ms).
+-  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.Conformance/Broiler.VM.Composition.JavaScript.Conformance.csproj (in 8 ms).
+-  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.Cli/Broiler.VM.Composition.JavaScript.Cli.csproj (in 6 ms).
+-  Restored /home/user/w1-base-build/tree/src/tests/Broiler.VM.Architecture.Tests/Broiler.VM.Architecture.Tests.csproj (in 1.36 sec).
+-  Restored /home/user/w1-base-build/tree/src/tests/Broiler.VM.Contract.Tests/Broiler.VM.Contract.Tests.csproj (in 107 ms).
+-  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.Calculator/Broiler.VM.Composition.Calculator.csproj (in 5 ms).
+-  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Ubc/Broiler.VM.Ubc.csproj (in 2 ms).
+-  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Runtime/Broiler.VM.Runtime.csproj (in 3 ms).
+-  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Profile.MachineCode/Broiler.VM.Profile.MachineCode.csproj (in 2 ms).
+-  Restored /home/user/w1-base-build/tree/src/Broiler.VM.Profile.WebAssembly/Broiler.VM.Profile.WebAssembly.csproj (in 3 ms).
++  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.Ubc.Fixture/Broiler.VM.Composition.Ubc.Fixture.csproj (in 12 ms).
++  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.PolyglotCli/Broiler.VM.Composition.PolyglotCli.csproj (in 14 ms).
++  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.SliceCompiler/Broiler.VM.Composition.JavaScript.SliceCompiler.csproj (in 12 ms).
++  Restored /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.ExecutionOnly/Broiler.VM.Composition.JavaScript.ExecutionOnly.csproj (in 9 ms).
++  Restored /home/user/w1-base-build/tree/src/tests/Broiler.VM.Architecture.Tests/Broiler.VM.Architecture.Tests.csproj (in 194 ms).
++  Restored /home/user/w1-base-build/tree/src/tests/Broiler.VM.Contract.Tests/Broiler.VM.Contract.Tests.csproj (in 198 ms).
+@@ -35,0 +36,3 @@
++  Broiler.VM.Fixtures -> /home/user/w1-base-build/tree/src/tests/Broiler.VM.Fixtures/bin/Release/net10.0/Broiler.VM.Fixtures.dll
++  Broiler.VM.Profile.MachineCode -> /home/user/w1-base-build/tree/src/Broiler.VM.Profile.MachineCode/bin/Release/net10.0/Broiler.VM.Profile.MachineCode.dll
++  Broiler.VM.Runtime -> /home/user/w1-base-build/tree/src/Broiler.VM.Runtime/bin/Release/net10.0/Broiler.VM.Runtime.dll
+@@ -37 +39,0 @@
+-  Broiler.VM.Runtime -> /home/user/w1-base-build/tree/src/Broiler.VM.Runtime/bin/Release/net10.0/Broiler.VM.Runtime.dll
+@@ -40,2 +41,0 @@
+-  Broiler.VM.Profile.MachineCode -> /home/user/w1-base-build/tree/src/Broiler.VM.Profile.MachineCode/bin/Release/net10.0/Broiler.VM.Profile.MachineCode.dll
+-  Broiler.VM.Fixtures -> /home/user/w1-base-build/tree/src/tests/Broiler.VM.Fixtures/bin/Release/net10.0/Broiler.VM.Fixtures.dll
+@@ -42,0 +43,2 @@
++  Broiler.VM.Composition.Calculator -> /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.Calculator/bin/Release/net10.0/Broiler.VM.Composition.Calculator.dll
++  Broiler.VM.Profile.JavaScript -> /home/user/w1-base-build/tree/src/Broiler.VM.Profile.JavaScript/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.dll
+@@ -44,8 +46,3 @@
+-  Broiler.VM.Fuzz.Host -> /home/user/w1-base-build/tree/src/tests/Broiler.VM.Fuzz.Host/bin/Release/net10.0/Broiler.VM.Fuzz.Host.dll
+-  Broiler.VM.Soak.Host -> /home/user/w1-base-build/tree/src/tests/Broiler.VM.Soak.Host/bin/Release/net10.0/Broiler.VM.Soak.Host.dll
+-  Broiler.VM.Profile.JavaScript -> /home/user/w1-base-build/tree/src/Broiler.VM.Profile.JavaScript/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.dll
+-  Broiler.VM.Fixtures.Host -> /home/user/w1-base-build/tree/src/tests/Broiler.VM.Fixtures.Host/bin/Release/net10.0/Broiler.VM.Fixtures.Host.dll
+-  Broiler.VM.Bench.Host -> /home/user/w1-base-build/tree/src/tests/Broiler.VM.Bench.Host/bin/Release/net10.0/Broiler.VM.Bench.Host.dll
+-  Broiler.VM.Architecture.Tests -> /home/user/w1-base-build/tree/src/tests/Broiler.VM.Architecture.Tests/bin/Release/net10.0/Broiler.VM.Architecture.Tests.dll
+-  Broiler.VM.Composition.JavaScript.Cli -> /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli.dll
+-  Broiler.VM.Composition.Calculator -> /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.Calculator/bin/Release/net10.0/Broiler.VM.Composition.Calculator.dll
++  Com.Example.Tally -> /home/user/w1-base-build/tree/src/tests/Com.Example.Tally/bin/Release/net10.0/Com.Example.Tally.dll
++  Broiler.VM.Profile.WebAssembly -> /home/user/w1-base-build/tree/src/Broiler.VM.Profile.WebAssembly/bin/Release/net10.0/Broiler.VM.Profile.WebAssembly.dll
++  Broiler.VM.Emitter.Bytecode -> /home/user/w1-base-build/tree/src/Broiler.VM.Emitter.Bytecode/bin/Release/net10.0/Broiler.VM.Emitter.Bytecode.dll
+@@ -53,5 +49,0 @@
+-  Broiler.VM.Profile.WebAssembly -> /home/user/w1-base-build/tree/src/Broiler.VM.Profile.WebAssembly/bin/Release/net10.0/Broiler.VM.Profile.WebAssembly.dll
+-  Broiler.VM.Composition.JavaScript.Conformance -> /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.Conformance/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Conformance.dll
+-  Com.Example.Tally -> /home/user/w1-base-build/tree/src/tests/Com.Example.Tally/bin/Release/net10.0/Com.Example.Tally.dll
+-  Broiler.VM.Emitter.Bytecode -> /home/user/w1-base-build/tree/src/Broiler.VM.Emitter.Bytecode/bin/Release/net10.0/Broiler.VM.Emitter.Bytecode.dll
+-  Broiler.VM.Contract.Tests -> /home/user/w1-base-build/tree/src/tests/Broiler.VM.Contract.Tests/bin/Release/net10.0/Broiler.VM.Contract.Tests.dll
+@@ -60,0 +53 @@
++  Broiler.VM.Composition.JavaScript.Cli -> /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli.dll
+@@ -61,0 +55,7 @@
++  Broiler.VM.Composition.Ubc.Fixture -> /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.Ubc.Fixture/bin/Release/net10.0/Broiler.VM.Composition.Ubc.Fixture.dll
++  Broiler.VM.Fuzz.Host -> /home/user/w1-base-build/tree/src/tests/Broiler.VM.Fuzz.Host/bin/Release/net10.0/Broiler.VM.Fuzz.Host.dll
++  Broiler.VM.Soak.Host -> /home/user/w1-base-build/tree/src/tests/Broiler.VM.Soak.Host/bin/Release/net10.0/Broiler.VM.Soak.Host.dll
++  Broiler.VM.Fixtures.Host -> /home/user/w1-base-build/tree/src/tests/Broiler.VM.Fixtures.Host/bin/Release/net10.0/Broiler.VM.Fixtures.Host.dll
++  Broiler.VM.Contract.Tests -> /home/user/w1-base-build/tree/src/tests/Broiler.VM.Contract.Tests/bin/Release/net10.0/Broiler.VM.Contract.Tests.dll
++  Broiler.VM.Bench.Host -> /home/user/w1-base-build/tree/src/tests/Broiler.VM.Bench.Host/bin/Release/net10.0/Broiler.VM.Bench.Host.dll
++  Broiler.VM.Architecture.Tests -> /home/user/w1-base-build/tree/src/tests/Broiler.VM.Architecture.Tests/bin/Release/net10.0/Broiler.VM.Architecture.Tests.dll
+@@ -63 +63 @@
+-  Broiler.VM.Composition.Ubc.Fixture -> /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.Ubc.Fixture/bin/Release/net10.0/Broiler.VM.Composition.Ubc.Fixture.dll
++  Broiler.VM.Composition.JavaScript.Conformance -> /home/user/w1-base-build/tree/src/compositions/Broiler.VM.Composition.JavaScript.Conformance/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Conformance.dll
+@@ -69 +69 @@
+-Time Elapsed 00:01:24.95
++Time Elapsed 00:01:56.08

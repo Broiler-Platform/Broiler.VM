@@ -1,0 +1,2 @@
+2026-12-03T07:35:01Z before the archive: 12411 MiB free; the rule needs 8192 MiB plus the tree's size (1172 MiB) = 9364
+2026-12-03T07:35:11Z after the archive, before the build: 11186 MiB free

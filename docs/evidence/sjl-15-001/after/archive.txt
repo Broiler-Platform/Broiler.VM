@@ -1,0 +1,11 @@
+commit 7661ae1e6af332e4c722496b685d379f3adb5930
+tree a5e90cc35d1dcbadcce6e04f2736c3bd016be248
+mode full (git archive of the whole commit, docs/ included; PR-5)
+made 2026-12-02T16:47:46Z
+command git -C /home/user/vm-w1 archive --format=tar 7661ae1e6af332e4c722496b685d379f3adb5930 | tar -xf - -C /home/user/w1-after-build/tree
+files 18054
+extracted-files 18054
+blob-size-mib 1172; du-mib 1225
+content-sha256 c315bde717d22534cda735757009bc7462db2169e9969941dc5a20421d4bf8a3 (sha256 of sha256sum over every file, C-sorted, bin/ and obj/ excluded)
+suite archive sha256 f58ce79141529c9fa33592e22ff3ff0d83b83830ac8e372ecd32e1623db1c040, test262.pin archive-sha256 f58ce79141529c9fa33592e22ff3ff0d83b83830ac8e372ecd32e1623db1c040
+suite extracted: 56560 files at /home/user/w1-after-build/suite/test262-ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e

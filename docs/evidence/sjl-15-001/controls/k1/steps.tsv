@@ -1,0 +1,7 @@
+build	rc=0	started=2026-12-03T05:34:57Z	ended=2026-12-03T05:36:27Z	free-after=12196 MiB	load=3.70 1.41 0.58
+checks	rc=1	started=2026-12-03T05:36:28Z	ended=2026-12-03T05:41:07Z	free-after=12196 MiB	load=0.77 1.14 0.71
+k1-parse-corpus	rc=0	started=2026-12-03T05:41:07Z	ended=2026-12-03T05:50:53Z	free-after=12167 MiB	load=1.10 1.08 0.91
+k1-identity-after	rc=1	started=2026-12-03T05:50:53Z	ended=2026-12-03T05:51:02Z	free-after=12116 MiB	load=1.08 1.08 0.91
+k1-identity-base	rc=1	started=2026-12-03T05:51:02Z	ended=2026-12-03T05:51:12Z	free-after=12062 MiB	load=1.07 1.08 0.91
+k1-reverted-build	rc=0	started=2026-12-03T05:51:18Z	ended=2026-12-03T05:52:21Z	free-after=12120 MiB	load=6.02 2.71 1.50
+reverted-checks	rc=0	started=2026-12-03T05:52:21Z	ended=2026-12-03T05:56:52Z	free-after=12120 MiB	load=0.90 1.63 1.35

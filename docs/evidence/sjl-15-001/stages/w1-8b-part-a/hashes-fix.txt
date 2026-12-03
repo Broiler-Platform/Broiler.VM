@@ -1,0 +1,3 @@
+c125274b64209ccdaca0d7504f17c168e86bd2f37c6d61eb18a3e1ed21e73ce6  notes-a/addendum-2026-12-03-review.txt
+48dd2ea2eadd12c6c19eb57fbe46b89df0d187ad14b719192c5ad85c73310a7f  notes-a/end-state-fix.txt
+36940afbfcf72a08ebb6723d051055e86783ec2a07d0cf3f68f135cd5314f7f4  notes-a/hashes-post.txt

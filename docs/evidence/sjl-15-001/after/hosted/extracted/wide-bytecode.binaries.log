@@ -1,0 +1,7 @@
+# the SHA-256 of each list of the conformance root's assemblies, wide-bytecode; one distinct list is one build
+5fa82f77189a8c6b9bdf22d7ffd629b4f24abff6c43b07af4dcdbb5e85f71808  merge
+5fa82f77189a8c6b9bdf22d7ffd629b4f24abff6c43b07af4dcdbb5e85f71808  slice-bytecode-0
+5fa82f77189a8c6b9bdf22d7ffd629b4f24abff6c43b07af4dcdbb5e85f71808  slice-bytecode-1
+5fa82f77189a8c6b9bdf22d7ffd629b4f24abff6c43b07af4dcdbb5e85f71808  slice-bytecode-2
+5fa82f77189a8c6b9bdf22d7ffd629b4f24abff6c43b07af4dcdbb5e85f71808  slice-bytecode-3
+runners: 4; lists: 5; distinct lists: 1

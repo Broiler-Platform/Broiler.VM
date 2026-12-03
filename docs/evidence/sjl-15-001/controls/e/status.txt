@@ -1,0 +1,12 @@
+2026-12-03T06:00:30Z start control e pid 31984; 12438 MiB free
+2026-12-03T06:00:32Z start build-base (12262 MiB free)
+2026-12-03T06:01:04Z end build-base rc=0
+2026-12-03T06:01:04Z start vectors-control-base (12227 MiB free)
+2026-12-03T06:05:29Z end vectors-control-base rc=1 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T06:05:31Z tree /home/user/w1-ctl-build/e-base deleted; 12436 MiB free
+2026-12-03T06:05:32Z start build-after (12260 MiB free)
+2026-12-03T06:06:00Z end build-after rc=0
+2026-12-03T06:06:00Z start vectors-control-after (12226 MiB free)
+2026-12-03T06:10:14Z end vectors-control-after rc=1 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T06:10:16Z tree /home/user/w1-ctl-build/e-after deleted; 12435 MiB free
+2026-12-03T06:10:16Z build trees deleted (/home/user/w1-ctl-build, /home/user/w1-after-build): 0 remain; 12435 MiB free

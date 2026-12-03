@@ -1,0 +1,7 @@
+2026-12-02T15:50:52Z note on predeclared.md (sha256 cc72df2e..., hashed 2026-12-02T15:43:00Z; not edited, still read-only).
+Mask 5's parenthesis "(and the pdb id/checksum bytes that follow from it)" goes beyond brief-w1-12-retake.md:9(b), which names only
+"the pdb-path bytes in dll/pdb if the build path differs" and says "nothing else". The brief's list binds: the parenthesis is not
+applied. Any dll/pdb byte difference between a retake and its first taking other than the embedded pdb path bytes is recorded
+under (c), with both outputs, for the owner. Mask 5 applies at all only if the build path differs from the first taking's; the
+brief fixes the retake trees at the first takings' paths (/home/user/w1-base-build/tree, /home/user/w1-after-build/tree), so it
+should not apply. Written before any retake run; no run has been taken.

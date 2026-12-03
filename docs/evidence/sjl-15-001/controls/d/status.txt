@@ -1,0 +1,10 @@
+2026-12-03T05:57:00Z start control d pid 26818; 12440 MiB free
+2026-12-03T05:57:01Z start i5-control (12264 MiB free)
+2026-12-03T05:57:20Z end i5-control rc=1 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T05:57:20Z start i5-control-rerun (12225 MiB free)
+2026-12-03T05:57:26Z end i5-control-rerun rc=1 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T05:57:27Z start d-reverted-build (12263 MiB free)
+2026-12-03T05:58:36Z end d-reverted-build rc=0
+2026-12-03T05:58:36Z start i5-reverted (12118 MiB free)
+2026-12-03T05:58:40Z end i5-reverted rc=0 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T05:58:41Z build trees deleted (/home/user/w1-ctl-build, /home/user/w1-after-build): 0 remain; 12438 MiB free

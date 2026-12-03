@@ -1,0 +1,45 @@
+# retake against first taking, per side and result (compare-first.py; data only)
+after	differs	14
+after	identical	104
+after	identical-under-masks	6
+after	only-in-first	37
+after	run-record (listed, not compared)	107
+base	differs	4
+base	identical	50
+base	identical-under-masks	4
+base	only-in-first	11
+base	run-record (listed, not compared)	57
+base-bytes	differs	1
+base-bytes	identical	4
+base-bytes	only-in-retake (the base-bytes run's own record)	14
+# differs:
+base	build.log.gz	differs	34 masked lines differ
+base	fuzz/fuzz-findings.txt	differs	2 masked lines differ; every remaining differing line holds a date-time or a GUID
+base	rules/results/partd.trx	differs	2366 masked lines differ
+base	rules/test.log	differs	82 masked lines differ
+after	build.log.gz	differs	42 masked lines differ
+after	compare/bytes.sha256	differs	6 masked lines differ
+after	compare/bytes.txt	differs	7 masked lines differ
+after	fuzz/fuzz-findings.txt	differs	2 masked lines differ; every remaining differing line holds a date-time or a GUID
+after	fuzz/fuzz-wide.log	differs	2 masked lines differ
+after	journal/parse-corpus-run3.journal.gz	differs	1126892 masked lines differ
+after	measurement/manifest.txt	differs	2 masked lines differ; every remaining differing line holds a date-time or a GUID
+after	publication/closures/publish-and-run-cli.log	differs	4 masked lines differ
+after	publication/closures/publish-and-run-conformance.log	differs	16 masked lines differ
+after	publication/closures/publish-and-run-executiononly.log	differs	6 masked lines differ
+after	publication/closures/publish-and-run-polyglotcli.log	differs	20 masked lines differ
+after	publication/closures/publish-and-run-slicecompiler.log	differs	16 masked lines differ
+after	rules/results/partd.trx	differs	2366 masked lines differ
+after	rules/test.log	differs	154 masked lines differ
+base-bytes	archive.txt (vs base-first/archive.txt, suite lines aside)	differs	4 masked lines differ
+# identical-under-masks:
+base	archive.txt	masks 4
+base	checks.txt	masks 1,2
+base	fuel-parity.log	masks 3
+base	fuzz/fuzz-wide.log	masks 1
+after	archive.txt	masks 4
+after	checks.txt	masks 1,2
+after	fuel-parity.log	masks 3
+after	measurement/lanes.txt.gz	masks 6
+after	measurement/runs.tsv	masks 6
+after	measurement/summary.txt	masks 6

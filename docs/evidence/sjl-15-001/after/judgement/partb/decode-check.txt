@@ -1,0 +1,54 @@
+# lines per class: F-AB1-bytes 27, F-EA0005-count 21, F-EA0005-outcome 7, F-EA0005-place 36, F-EA0005-reach 9, F-EE0054-place 12, F-EE0170-place 6, F-MR2-bytes 15, P 57393, P-row 107, S7 26; total 57659
+# lines per class and what differs: F-AB1-bytes/artifact 27, F-EA0005-count/diagnostics 21, F-EA0005-outcome/outcome 7, F-EA0005-place/diagnostics 36, F-EA0005-reach/outcome 9, F-EE0054-place/diagnostics 12, F-EE0170-place/diagnostics 6, F-MR2-bytes/artifact 15, P/artifact 57393, P-row/artifact 107, S7/diagnostics 26
+# decode shows the move the class names, per class or fact kind (True) or not (False): AB1 True 27, FF3 narrower True 3499, FF4 wider True 53876, FF5body narrower False 17, FF5body narrower True 902, FF5params narrower True 9, MR2 True 15
+# artifact lines whose decode does not show it at the unit level: 17 (each below, with the operand-level dump of dump.txt where taken)
+P-row T029213 B1 sloppy bytecode | facts: FF5body narrower mentions-eval+direct-call-within 10:1 fn | units: u2 (anonymous) [] operands
+    u2 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+P-row T029213 B1 sloppy native | facts: FF5body narrower mentions-eval+direct-call-within 10:1 fn | units: u2 (anonymous) [] operands
+    u2 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+P-row J000698 B1 sloppy bytecode | facts: FF5body narrower mentions-eval+direct-call-within 1:2 fn | units: u2 (anonymous) [] operands ; u3 (anonymous) [] operands ; u4 (anonymous) [] operands
+    u2 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+    u3 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+    u4 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+P-row J000698 B1 sloppy native | facts: FF5body narrower mentions-eval+direct-call-within 1:2 fn | units: u2 (anonymous) [] operands ; u3 (anonymous) [] operands ; u4 (anonymous) [] operands
+    u2 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+    u3 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+    u4 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+P-row T029213 B2 sloppy bytecode | facts: FF5body narrower mentions-eval+direct-call-within 10:1 fn | units: u19 (anonymous) [] operands
+    u19 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.48.00 -> ResolveName 01.48.00
+P-row T029213 B3 E0 bytecode | facts: FF5body narrower mentions-eval+direct-call-within 10:1 fn | units: u2 (anonymous) [] operands
+    u2 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+P-row T029213 B3 E2 bytecode | facts: FF5body narrower mentions-eval+direct-call-within 10:1 fn | units: u2 (anonymous) [] operands
+    u2 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+P-row T029213 B3 E4 bytecode | facts: FF5body narrower mentions-eval+direct-call-within 10:1 fn | units: u2 (anonymous) [] operands
+    u2 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+P-row T029213 B3 E5 bytecode | facts: FF5body narrower mentions-eval+direct-call-within 10:1 fn | units: u2 (anonymous) [] operands
+    u2 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+P-row T029213 B3 E6 bytecode | facts: FF5body narrower mentions-eval+direct-call-within 10:1 fn | units: u2 (anonymous) [] operands
+    u2 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+P-row T029213 B3 E7 bytecode | facts: FF5body narrower mentions-eval+direct-call-within 10:1 fn | units: u2 (anonymous) [] operands
+    u2 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+P-row J000698 B3 E0 bytecode | facts: FF5body narrower mentions-eval+direct-call-within 1:2 fn | units: u2 (anonymous) [] operands ; u3 (anonymous) [] operands ; u4 (anonymous) [] operands
+    u2 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+    u3 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+    u4 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+P-row J000698 B3 E2 bytecode | facts: FF5body narrower mentions-eval+direct-call-within 1:2 fn | units: u2 (anonymous) [] operands ; u3 (anonymous) [] operands ; u4 (anonymous) [] operands
+    u2 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+    u3 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+    u4 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+P-row J000698 B3 E4 bytecode | facts: FF5body narrower mentions-eval+direct-call-within 1:2 fn | units: u2 (anonymous) [] operands ; u3 (anonymous) [] operands ; u4 (anonymous) [] operands
+    u2 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+    u3 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+    u4 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+P-row J000698 B3 E5 bytecode | facts: FF5body narrower mentions-eval+direct-call-within 1:2 fn | units: u2 (anonymous) [] operands ; u3 (anonymous) [] operands ; u4 (anonymous) [] operands
+    u2 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+    u3 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+    u4 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+P-row J000698 B3 E6 bytecode | facts: FF5body narrower mentions-eval+direct-call-within 1:2 fn | units: u2 (anonymous) [] operands ; u3 (anonymous) [] operands ; u4 (anonymous) [] operands
+    u2 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+    u3 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+    u4 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+P-row J000698 B3 E7 bytecode | facts: FF5body narrower mentions-eval+direct-call-within 1:2 fn | units: u2 (anonymous) [] operands ; u3 (anonymous) [] operands ; u4 (anonymous) [] operands
+    u2 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+    u3 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00
+    u4 (anonymous): 1 instruction(s) differ in operands: ResolveName 02.01.00 -> ResolveName 01.01.00

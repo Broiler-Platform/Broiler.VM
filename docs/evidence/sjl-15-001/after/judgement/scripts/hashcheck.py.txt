@@ -1,0 +1,49 @@
+"""hashcheck.py <bundle dir> <out>: W1-9's check of every hashes.txt (and base/ and after/'s hashes-post.txt; the stages' own lists name scratch paths and are not read here) of bundle sjl-15-001 from the
+list's own folder, each failing entry with its recorded exception: a split archive (checked by reassembly against the
+digest the list names), a status.txt a later step appended to (recorded by the stage that took the run), or a path the
+list reads from the folder the import stage wrote (after/parta-comparisons/hashes.txt, checked through the import's
+layout: base/ is base/hosted/, after/ is after/hosted/, the rest is after/parta-comparisons/). Reads only."""
+import hashlib, os, re, sys
+B, out = sys.argv[1], sys.argv[2]
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for c in iter(lambda: f.read(1 << 20), b''): h.update(c)
+    return h.hexdigest()
+def reassembled(p):
+    d, n = os.path.dirname(p), os.path.basename(p)
+    if not os.path.isdir(d): return None
+    parts = sorted(x for x in os.listdir(d) if x.startswith(n + '.part-'))
+    if not parts: return None
+    h = hashlib.sha256()
+    for x in parts:
+        with open(os.path.join(d, x), 'rb') as f:
+            for c in iter(lambda: f.read(1 << 20), b''): h.update(c)
+    return h.hexdigest()
+KNOWN_STATUS = {'after/hashes.txt': 'part J appended its notes to after/status.txt after W1-7R wrote this list (stages/w1-6r-w1-7r/notes.txt, second attempt; after/hashes-post.txt covers it)',
+                'after/parta-rerun/base/hashes.txt': "a-run.sh wrote the list before its last status line (stages/w1-8b-part-a/addendum-2026-12-03-review.txt item 2; answer 38a's own-script kind)",
+                'after/parta-rerun/after/hashes.txt': "the same, at the after commit"}
+lines = ['# hash lists of bundle sjl-15-001: every hashes.txt, and the hashes-post.txt of base/ and after/, sha256sum -c from its own folder; hashcheck.py, reads only']
+total_bad = 0
+for root, dirs, files in sorted(os.walk(B)):
+    for fn in sorted(files):
+        lp = os.path.join(root, fn); rel = os.path.relpath(lp, B); d = root
+        if not (fn == 'hashes.txt' or rel in ('base/hashes-post.txt', 'after/hashes-post.txt')): continue
+        ok = 0; exc = []; bad = []
+        for l in open(lp, encoding='utf-8', errors='replace'):
+            m = re.match(r'^([0-9a-f]{64})  (.+)$', l.rstrip('\n'))
+            if not m: continue
+            want, path = m.group(1), m.group(2)
+            p = os.path.join(d, path)
+            if rel == 'after/parta-comparisons/hashes.txt':
+                if path.startswith('base/'): p = os.path.join(B, 'base/hosted', path[5:])
+                elif path.startswith('after/'): p = os.path.join(B, 'after/hosted', path[6:])
+            if os.path.isfile(p) and sha(p) == want: ok += 1; continue
+            if not os.path.isfile(p) and reassembled(p) == want: exc.append('%s: split, reassembled to the listed digest' % path); continue
+            if os.path.basename(path) == 'status.txt' and rel in KNOWN_STATUS: exc.append('status.txt: %s' % KNOWN_STATUS[rel]); continue
+            bad.append(path)
+        total_bad += len(bad)
+        note = ' (paths read through the import layout)' if rel == 'after/parta-comparisons/hashes.txt' else ''
+        lines.append('%s: %d OK%s; %d by recorded exception%s; %d failing%s' % (rel, ok, note, len(exc), (': ' + '; '.join(exc)) if exc else '', len(bad), (': ' + ', '.join(bad[:10])) if bad else ''))
+lines.append('# entries failing with no recorded exception: %d' % total_bad)
+open(out, 'w').write('\n'.join(lines) + '\n'); print('\n'.join(lines))

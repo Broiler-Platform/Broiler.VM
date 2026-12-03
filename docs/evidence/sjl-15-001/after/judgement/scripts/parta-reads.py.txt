@@ -1,0 +1,57 @@
+"""parta-reads.py <bundle dir>: W1-9's read of part A (readings.md A1, A3), from the imported hosted artifacts, the
+import's comparisons and W1-8b's local re-runs and data; reads only. Writes after/judgement/parta/completeness.txt and
+changed-verdicts.tsv."""
+import json, os, re, sys, glob
+B = sys.argv[1]; out = os.path.join(B, 'after/judgement/parta'); os.makedirs(out, exist_ok=True)
+L = []
+for side in ('base', 'after'):
+    X = os.path.join(B, side, 'hosted/extracted')
+    run = open(os.path.join(X, 'run.txt')).read()
+    L.append('## %s: %s' % (side, ' | '.join(l for l in run.splitlines() if l.startswith(('tested commit', 'dispatched ref', 'tested tree', 'partition', 'allowance', 'merging job')))))
+    for form in ('bytecode', 'native'):
+        p = 'wide-' + form
+        shards = sorted(glob.glob(os.path.join(X, 'shards', p, 'shard-*.log.gz')))
+        runlog = open(os.path.join(X, p + '.run.log')).read()
+        code = re.findall(r'^exit code: (\d+)', runlog, re.M)
+        rep = json.load(open(os.path.join(X, p + '.test262.json')))
+        bins = [l.split()[0] for l in open(os.path.join(X, p + '.binaries.log')) if re.match(r'^[0-9a-f]{64}\s', l)]
+        ok = len(shards) == 16 and code and code[-1] in ('0', '1', '4') and rep['retention'].get('retainable') is True and rep['coverage'].get('whole') is True and len(set(bins)) == 1
+        L.append('%s %s: shard logs %d of 16; run log exit code %s (admitted 0, 1, 4); retention retainable=%s reasons=%s; coverage whole=%s; binaries log %d lists, %d distinct; whole: %s' % (
+            side, form, len(shards), code[-1] if code else 'none', rep['retention'].get('retainable'), rep['retention'].get('reasons'), rep['coverage'].get('whole'), len(bins), len(set(bins)), 'yes' if ok else 'NO'))
+C = os.path.join(B, 'after/parta-comparisons/compare')
+for pair in ('bytecode', 'native'):
+    t = open(os.path.join(C, 'same-form-%s.txt' % pair)).read()
+    m = re.search(r'# (\d+) variants in both reports, (\d+) differ; (\d+) variant\(s\) present in only one report were ignored', t)
+    L.append('comparison %s: variants in both %s, differ %s, present in only one report %s' % (pair, m.group(1), m.group(2), m.group(3)))
+open(os.path.join(out, 'completeness.txt'), 'w').write('# part A completeness (sjl-13-001 part A, as R0:126 takes it), read by parta-reads.py from base/hosted, after/hosted and after/parta-comparisons; reads only\n' + '\n'.join(L) + '\n')
+# changed verdicts: each row of both comparisons, with W1-8b's re-run or data and the class it is read in
+rr = {}
+for l in open(os.path.join(B, 'after/parta-rerun/cprime-reruns.tsv')):
+    f = l.rstrip('\n').split('\t')
+    if f[0].startswith('c'): rr[(f[1], f[2], f[3])] = f
+un = {}
+for l in open(os.path.join(B, 'after/parta-rerun/unclassified.tsv')):
+    f = l.rstrip('\n').split('\t')
+    if f[0].startswith('u'): un[(f[3], f[1], f[2])] = f
+CLS = {'u1': ('ED (i)', 'AB1', 'the lowering reads the model\'s Annex B.3.3 alias decision; the file at the pin asserts the base\'s answer, an earlier edition\'s reading (see the ED listing)'),
+       'u2': ('C1', 'the dynamic function\'s goals (H18)', 'parameters and body checked each under its own goal (FunctionRequestMark); the variant asserts a SyntaxError the base did not throw'),
+       'u3': ('C1', 'the dynamic function\'s goals (H18)', 'as u2'),
+       'u4': ('ED (ii)', 'AB1', 'the alias decision gives the pinned edition\'s answer (the block function named arguments is the binding after the block) where the base\'s ScanAnnexB did not'),
+       'u5': ('ED (ii)', 'AB1', 'as u4, with a direct eval in the function (JsModelView ArgumentsAliasByName)')}
+rows = ['pair\tpath\tvariant\thosted base -> after\tclass\trow\tlocal data (W1-8b)\twhy']
+for pair in ('bytecode', 'native'):
+    for l in open(os.path.join(C, 'same-form-%s.txt' % pair)):
+        m = re.match(r'^  (test/\S+) \[(\w+)\]: (\S+) -> (\S+)(.*)$', l.rstrip('\n'))
+        if not m: continue
+        path, var, b, a = m.group(1), m.group(2), m.group(3), m.group(4)
+        if (pair, path, var) in rr:
+            f = rr[(pair, path, var)]
+            rows.append('\t'.join([pair, path, var, b + ' -> ' + a, "C4 (c')", '-', 're-run base %s, after %s, same: %s (%s)' % (f[5], f[6], f[7], f[0]), 'a wall-clock exhaustion on one side; the re-runs alone at both commits agree']))
+        elif (pair, path, var) in un:
+            f = un[(pair, path, var)]
+            c = CLS[f[0]]
+            rows.append('\t'.join([pair, path, var, b + ' -> ' + a, c[0], c[1], 'base %s %s; after %s %s (%s)' % (f[5], f[7], f[8], f[10], f[0]), c[2]]))
+        else:
+            rows.append('\t'.join([pair, path, var, b + ' -> ' + a, 'UNCLASSIFIED', '-', '-', 'no re-run or data']))
+open(os.path.join(out, 'changed-verdicts.tsv'), 'w').write('# every changed verdict of part A\'s two same-form comparisons, with its class, row and the data it is read on; parta-reads.py, reads only\n' + '\n'.join(rows) + '\n')
+print('\n'.join(L)); print(len(rows) - 1, 'changed verdicts;', sum('UNCLASSIFIED' in r for r in rows), 'unclassified')

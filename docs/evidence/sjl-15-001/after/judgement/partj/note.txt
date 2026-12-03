@@ -1,0 +1,10 @@
+# Part J, the workload whose artifact moves (R0:290, as the revision of 2026-11-30 gives it), W1-9, 2026-12-03; reads only.
+measurement/conditions.tsv: every condition line of arms A and A-again equals arm B's but declarations.js's, whose 60
+lines (30 of A, 30 of A-again: before, after and condition, in each of 10 repetitions) carry the after arm's own artifact,
+sha256 72e21aa09ca7661326dd63b3394a86d1d432db39de207654ed42308560909211, length 240976, against arm B's 526a93dd...,
+240506; A and A-again equal each other on every one, and every other workload and control equals arm B's.
+declarations-units.txt (copied unchanged from the rehearsal's SCRATCH/sjl-rest/w1/rehearsal/fix1/compare/, scratch,
+deciding nothing) decodes exactly these two artifacts ("before artifact 526a93dda0a0b13c 240506; after 72e21aa09ca76613
+240976"): its units differ for the function facts reading (h) names, FF4 wider (a body environment, PushScope), and
+nested generators shifted in absolute jump targets alone; class P as answer 23 reads it (the owner's answers 35a-35d's
+reading (h)).

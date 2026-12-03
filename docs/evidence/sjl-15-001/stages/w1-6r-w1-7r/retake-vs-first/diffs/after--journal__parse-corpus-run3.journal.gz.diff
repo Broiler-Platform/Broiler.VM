@@ -1,0 +1,4003 @@
+# after:journal/parse-corpus-run3.journal.gz: differs; 1126892 masked lines differ
+# raw unified diff, first taking (-) against the retake (+); retake /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/../after/journal/parse-corpus-run3.journal.gz, first /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/../after-first/journal/parse-corpus-run3.journal.gz
+--- first/journal/parse-corpus-run3.journal.gz
++++ retake/journal/parse-corpus-run3.journal.gz
+@@ -6,0 +7 @@
++end	1	T000001	B1	strict	native	accepted
+@@ -8 +9 @@
+-end	1	T000001	B1	strict	native	accepted
++begin	2	T000001	B1	sloppy	bytecode
+@@ -10 +10,0 @@
+-begin	2	T000001	B1	sloppy	bytecode
+@@ -12,0 +13 @@
++begin	1	T000001	B1	sloppy	native
+@@ -14 +15 @@
+-begin	1	T000001	B1	sloppy	native
++end	1	T000001	B1	sloppy	native	accepted
+@@ -16 +17 @@
+-end	1	T000001	B1	sloppy	native	accepted
++begin	2	T000002	B1	strict	bytecode
+@@ -18 +18,0 @@
+-begin	2	T000002	B1	strict	bytecode
+@@ -22,0 +23 @@
++end	2	T000002	B1	strict	native	accepted
+@@ -24 +25 @@
+-end	2	T000002	B1	strict	native	accepted
++begin	1	T000002	B1	sloppy	bytecode
+@@ -26 +27 @@
+-begin	1	T000002	B1	sloppy	bytecode
++end	1	T000002	B1	sloppy	bytecode	accepted
+@@ -28 +29 @@
+-end	1	T000002	B1	sloppy	bytecode	accepted
++begin	2	T000002	B1	sloppy	native
+@@ -30 +31 @@
+-begin	2	T000002	B1	sloppy	native
++end	2	T000002	B1	sloppy	native	accepted
+@@ -32 +33 @@
+-end	2	T000002	B1	sloppy	native	accepted
++begin	1	T000003	B1	strict	bytecode
+@@ -34 +34,0 @@
+-begin	1	T000003	B1	strict	bytecode
+@@ -36,0 +37 @@
++begin	1	T000003	B1	strict	native
+@@ -38 +38,0 @@
+-begin	1	T000003	B1	strict	native
+@@ -44,0 +45 @@
++begin	2	T000003	B1	sloppy	native
+@@ -46 +47 @@
+-begin	2	T000003	B1	sloppy	native
++end	2	T000003	B1	sloppy	native	accepted
+@@ -48 +49 @@
+-end	2	T000003	B1	sloppy	native	accepted
++begin	1	T000004	B1	strict	bytecode
+@@ -50 +51 @@
+-begin	1	T000004	B1	strict	bytecode
++end	1	T000004	B1	strict	bytecode	accepted
+@@ -52 +53 @@
+-end	1	T000004	B1	strict	bytecode	accepted
++begin	2	T000004	B1	strict	native
+@@ -54 +55 @@
+-begin	2	T000004	B1	strict	native
++end	2	T000004	B1	strict	native	accepted
+@@ -56 +57 @@
+-end	2	T000004	B1	strict	native	accepted
++begin	1	T000004	B1	sloppy	bytecode
+@@ -58 +59 @@
+-begin	1	T000004	B1	sloppy	bytecode
++end	1	T000004	B1	sloppy	bytecode	accepted
+@@ -60 +61 @@
+-end	1	T000004	B1	sloppy	bytecode	accepted
++begin	2	T000004	B1	sloppy	native
+@@ -62 +63 @@
+-begin	2	T000004	B1	sloppy	native
++end	2	T000004	B1	sloppy	native	accepted
+@@ -64 +65 @@
+-end	2	T000004	B1	sloppy	native	accepted
++begin	1	T000005	B1	strict	bytecode
+@@ -66 +67 @@
+-begin	1	T000005	B1	strict	bytecode
++end	1	T000005	B1	strict	bytecode	accepted
+@@ -68 +69 @@
+-end	1	T000005	B1	strict	bytecode	accepted
++begin	2	T000005	B1	strict	native
+@@ -70 +70,0 @@
+-begin	2	T000005	B1	strict	native
+@@ -78,0 +79 @@
++end	2	T000005	B1	sloppy	native	accepted
+@@ -80 +80,0 @@
+-end	2	T000005	B1	sloppy	native	accepted
+@@ -82,0 +83 @@
++end	2	T000006	B1	strict	bytecode	accepted
+@@ -84 +85 @@
+-end	2	T000006	B1	strict	bytecode	accepted
++begin	1	T000006	B1	strict	native
+@@ -86 +87 @@
+-begin	1	T000006	B1	strict	native
++end	1	T000006	B1	strict	native	accepted
+@@ -88 +89 @@
+-end	1	T000006	B1	strict	native	accepted
++begin	2	T000006	B1	sloppy	bytecode
+@@ -90 +91 @@
+-begin	2	T000006	B1	sloppy	bytecode
++end	2	T000006	B1	sloppy	bytecode	accepted
+@@ -92 +93 @@
+-end	2	T000006	B1	sloppy	bytecode	accepted
++begin	1	T000006	B1	sloppy	native
+@@ -94 +95 @@
+-begin	1	T000006	B1	sloppy	native
++end	1	T000006	B1	sloppy	native	accepted
+@@ -96 +97 @@
+-end	1	T000006	B1	sloppy	native	accepted
++begin	2	T000007	B1	strict	bytecode
+@@ -98 +99 @@
+-begin	2	T000007	B1	strict	bytecode
++end	2	T000007	B1	strict	bytecode	accepted
+@@ -100 +101 @@
+-end	2	T000007	B1	strict	bytecode	accepted
++begin	1	T000007	B1	strict	native
+@@ -102 +103 @@
+-begin	1	T000007	B1	strict	native
++end	1	T000007	B1	strict	native	accepted
+@@ -104 +105 @@
+-end	1	T000007	B1	strict	native	accepted
++begin	2	T000007	B1	sloppy	bytecode
+@@ -106 +107 @@
+-begin	2	T000007	B1	sloppy	bytecode
++end	2	T000007	B1	sloppy	bytecode	accepted
+@@ -108 +109 @@
+-end	2	T000007	B1	sloppy	bytecode	accepted
++begin	1	T000007	B1	sloppy	native
+@@ -110 +110,0 @@
+-begin	1	T000007	B1	sloppy	native
+@@ -114,0 +115 @@
++end	1	T000008	B1	strict	bytecode	accepted
+@@ -116 +117 @@
+-end	1	T000008	B1	strict	bytecode	accepted
++begin	2	T000008	B1	strict	native
+@@ -118 +118,0 @@
+-begin	2	T000008	B1	strict	native
+@@ -150,0 +151 @@
++end	1	T000010	B1	strict	native	accepted
+@@ -152 +153 @@
+-end	1	T000010	B1	strict	native	accepted
++begin	2	T000010	B1	sloppy	bytecode
+@@ -154 +154,0 @@
+-begin	2	T000010	B1	sloppy	bytecode
+@@ -178,0 +179 @@
++end	1	T000012	B1	strict	bytecode	accepted
+@@ -180 +181 @@
+-end	1	T000012	B1	strict	bytecode	accepted
++begin	2	T000012	B1	strict	native
+@@ -182 +183 @@
+-begin	2	T000012	B1	strict	native
++end	2	T000012	B1	strict	native	accepted
+@@ -184 +185 @@
+-end	2	T000012	B1	strict	native	accepted
++begin	1	T000012	B1	sloppy	bytecode
+@@ -186 +187 @@
+-begin	1	T000012	B1	sloppy	bytecode
++end	1	T000012	B1	sloppy	bytecode	accepted
+@@ -188 +189 @@
+-end	1	T000012	B1	sloppy	bytecode	accepted
++begin	2	T000012	B1	sloppy	native
+@@ -190 +190,0 @@
+-begin	2	T000012	B1	sloppy	native
+@@ -286,0 +287 @@
++end	1	T000018	B1	sloppy	native	accepted
+@@ -288 +289 @@
+-end	1	T000018	B1	sloppy	native	accepted
++begin	2	T000019	B1	strict	bytecode
+@@ -290 +290,0 @@
+-begin	2	T000019	B1	strict	bytecode
+@@ -302,0 +303 @@
++end	2	T000019	B1	sloppy	native	accepted
+@@ -304 +305 @@
+-end	2	T000019	B1	sloppy	native	accepted
++begin	1	T000020	B1	strict	bytecode
+@@ -306 +307 @@
+-begin	1	T000020	B1	strict	bytecode
++end	1	T000020	B1	strict	bytecode	accepted
+@@ -308 +309 @@
+-end	1	T000020	B1	strict	bytecode	accepted
++begin	2	T000020	B1	strict	native
+@@ -310 +311 @@
+-begin	2	T000020	B1	strict	native
++end	2	T000020	B1	strict	native	accepted
+@@ -312 +313 @@
+-end	2	T000020	B1	strict	native	accepted
++begin	1	T000020	B1	sloppy	bytecode
+@@ -314 +315 @@
+-begin	1	T000020	B1	sloppy	bytecode
++end	1	T000020	B1	sloppy	bytecode	accepted
+@@ -316 +317 @@
+-end	1	T000020	B1	sloppy	bytecode	accepted
++begin	2	T000020	B1	sloppy	native
+@@ -318 +319 @@
+-begin	2	T000020	B1	sloppy	native
++end	2	T000020	B1	sloppy	native	accepted
+@@ -320 +321 @@
+-end	2	T000020	B1	sloppy	native	accepted
++begin	1	T000021	B1	strict	bytecode
+@@ -322 +323 @@
+-begin	1	T000021	B1	strict	bytecode
++end	1	T000021	B1	strict	bytecode	accepted
+@@ -324 +325 @@
+-end	1	T000021	B1	strict	bytecode	accepted
++begin	2	T000021	B1	strict	native
+@@ -326 +327 @@
+-begin	2	T000021	B1	strict	native
++end	2	T000021	B1	strict	native	accepted
+@@ -328 +329 @@
+-end	2	T000021	B1	strict	native	accepted
++begin	1	T000021	B1	sloppy	bytecode
+@@ -330 +331 @@
+-begin	1	T000021	B1	sloppy	bytecode
++end	1	T000021	B1	sloppy	bytecode	accepted
+@@ -332 +333 @@
+-end	1	T000021	B1	sloppy	bytecode	accepted
++begin	2	T000021	B1	sloppy	native
+@@ -334 +334,0 @@
+-begin	2	T000021	B1	sloppy	native
+@@ -338,0 +339 @@
++end	2	T000022	B1	strict	bytecode	accepted
+@@ -340 +341 @@
+-end	2	T000022	B1	strict	bytecode	accepted
++begin	1	T000022	B1	strict	native
+@@ -342 +342,0 @@
+-begin	1	T000022	B1	strict	native
+@@ -346,0 +347 @@
++end	2	T000022	B1	sloppy	bytecode	accepted
+@@ -348 +349 @@
+-end	2	T000022	B1	sloppy	bytecode	accepted
++begin	1	T000022	B1	sloppy	native
+@@ -350 +351 @@
+-begin	1	T000022	B1	sloppy	native
++end	1	T000022	B1	sloppy	native	accepted
+@@ -352 +353 @@
+-end	1	T000022	B1	sloppy	native	accepted
++begin	2	T000023	B1	strict	bytecode
+@@ -354 +355 @@
+-begin	2	T000023	B1	strict	bytecode
++end	2	T000023	B1	strict	bytecode	accepted
+@@ -356 +357 @@
+-end	2	T000023	B1	strict	bytecode	accepted
++begin	1	T000023	B1	strict	native
+@@ -358 +358,0 @@
+-begin	1	T000023	B1	strict	native
+@@ -362,0 +363 @@
++end	1	T000023	B1	sloppy	bytecode	accepted
+@@ -364 +365 @@
+-end	1	T000023	B1	sloppy	bytecode	accepted
++begin	2	T000023	B1	sloppy	native
+@@ -366 +367 @@
+-begin	2	T000023	B1	sloppy	native
++end	2	T000023	B1	sloppy	native	accepted
+@@ -368 +369 @@
+-end	2	T000023	B1	sloppy	native	accepted
++begin	1	T000024	B1	strict	bytecode
+@@ -370 +370,0 @@
+-begin	1	T000024	B1	strict	bytecode
+@@ -374,0 +375 @@
++end	2	T000024	B1	strict	native	accepted
+@@ -376 +377 @@
+-end	2	T000024	B1	strict	native	accepted
++begin	1	T000024	B1	sloppy	bytecode
+@@ -378 +379 @@
+-begin	1	T000024	B1	sloppy	bytecode
++end	1	T000024	B1	sloppy	bytecode	accepted
+@@ -380 +381 @@
+-end	1	T000024	B1	sloppy	bytecode	accepted
++begin	2	T000024	B1	sloppy	native
+@@ -382 +382,0 @@
+-begin	2	T000024	B1	sloppy	native
+@@ -386,0 +387 @@
++end	1	T000025	B1	strict	bytecode	accepted
+@@ -388 +389 @@
+-end	1	T000025	B1	strict	bytecode	accepted
++begin	2	T000025	B1	strict	native
+@@ -390 +391 @@
+-begin	2	T000025	B1	strict	native
++end	2	T000025	B1	strict	native	accepted
+@@ -392 +393 @@
+-end	2	T000025	B1	strict	native	accepted
++begin	1	T000025	B1	sloppy	bytecode
+@@ -394 +395 @@
+-begin	1	T000025	B1	sloppy	bytecode
++end	1	T000025	B1	sloppy	bytecode	accepted
+@@ -396 +397 @@
+-end	1	T000025	B1	sloppy	bytecode	accepted
++begin	2	T000025	B1	sloppy	native
+@@ -398 +399 @@
+-begin	2	T000025	B1	sloppy	native
++end	2	T000025	B1	sloppy	native	accepted
+@@ -400 +401 @@
+-end	2	T000025	B1	sloppy	native	accepted
++begin	1	T000026	B1	strict	bytecode
+@@ -402 +403 @@
+-begin	1	T000026	B1	strict	bytecode
++end	1	T000026	B1	strict	bytecode	accepted
+@@ -404 +405 @@
+-end	1	T000026	B1	strict	bytecode	accepted
++begin	2	T000026	B1	strict	native
+@@ -406 +406,0 @@
+-begin	2	T000026	B1	strict	native
+@@ -414,0 +415 @@
++end	2	T000026	B1	sloppy	native	accepted
+@@ -416 +417 @@
+-end	2	T000026	B1	sloppy	native	accepted
++begin	1	T000027	B1	strict	bytecode
+@@ -418 +418,0 @@
+-begin	1	T000027	B1	strict	bytecode
+@@ -434,0 +435 @@
++end	2	T000028	B1	strict	bytecode	accepted
+@@ -436 +437 @@
+-end	2	T000028	B1	strict	bytecode	accepted
++begin	1	T000028	B1	strict	native
+@@ -438 +438,0 @@
+-begin	1	T000028	B1	strict	native
+@@ -442,0 +443 @@
++end	2	T000028	B1	sloppy	bytecode	accepted
+@@ -444 +445 @@
+-end	2	T000028	B1	sloppy	bytecode	accepted
++begin	1	T000028	B1	sloppy	native
+@@ -446 +447 @@
+-begin	1	T000028	B1	sloppy	native
++end	1	T000028	B1	sloppy	native	accepted
+@@ -448 +449 @@
+-end	1	T000028	B1	sloppy	native	accepted
++begin	2	T000029	B1	strict	bytecode
+@@ -450 +451 @@
+-begin	2	T000029	B1	strict	bytecode
++end	2	T000029	B1	strict	bytecode	accepted
+@@ -452 +453 @@
+-end	2	T000029	B1	strict	bytecode	accepted
++begin	1	T000029	B1	strict	native
+@@ -454 +454,0 @@
+-begin	1	T000029	B1	strict	native
+@@ -462,0 +463 @@
++end	1	T000029	B1	sloppy	native	accepted
+@@ -464 +465 @@
+-end	1	T000029	B1	sloppy	native	accepted
++begin	2	T000030	B1	strict	bytecode
+@@ -466 +466,0 @@
+-begin	2	T000030	B1	strict	bytecode
+@@ -474,0 +475 @@
++end	2	T000030	B1	sloppy	bytecode	accepted
+@@ -476 +477 @@
+-end	2	T000030	B1	sloppy	bytecode	accepted
++begin	1	T000030	B1	sloppy	native
+@@ -478 +478,0 @@
+-begin	1	T000030	B1	sloppy	native
+@@ -482,0 +483 @@
++end	1	T000031	B1	strict	bytecode	accepted
+@@ -484 +485 @@
+-end	1	T000031	B1	strict	bytecode	accepted
++begin	2	T000031	B1	strict	native
+@@ -486 +486,0 @@
+-begin	2	T000031	B1	strict	native
+@@ -502,0 +503 @@
++end	1	T000032	B1	strict	native	accepted
+@@ -504 +505 @@
+-end	1	T000032	B1	strict	native	accepted
++begin	2	T000032	B1	sloppy	bytecode
+@@ -506 +507 @@
+-begin	2	T000032	B1	sloppy	bytecode
++end	2	T000032	B1	sloppy	bytecode	accepted
+@@ -508 +509 @@
+-end	2	T000032	B1	sloppy	bytecode	accepted
++begin	1	T000032	B1	sloppy	native
+@@ -510 +511 @@
+-begin	1	T000032	B1	sloppy	native
++end	2	T000032	B1	sloppy	native	accepted
+@@ -512 +513 @@
+-end	2	T000032	B1	sloppy	native	accepted
++begin	1	T000033	B1	strict	bytecode
+@@ -514 +514,0 @@
+-begin	1	T000033	B1	strict	bytecode
+@@ -518,0 +519 @@
++end	1	T000033	B1	strict	native	accepted
+@@ -520 +521 @@
+-end	1	T000033	B1	strict	native	accepted
++begin	2	T000033	B1	sloppy	bytecode
+@@ -522 +523 @@
+-begin	2	T000033	B1	sloppy	bytecode
++end	2	T000033	B1	sloppy	bytecode	accepted
+@@ -524 +525 @@
+-end	2	T000033	B1	sloppy	bytecode	accepted
++begin	1	T000033	B1	sloppy	native
+@@ -526 +527 @@
+-begin	1	T000033	B1	sloppy	native
++end	1	T000033	B1	sloppy	native	accepted
+@@ -528 +529 @@
+-end	1	T000033	B1	sloppy	native	accepted
++begin	2	T000034	B1	strict	bytecode
+@@ -530 +530,0 @@
+-begin	2	T000034	B1	strict	bytecode
+@@ -534,0 +535 @@
++end	1	T000034	B1	strict	native	accepted
+@@ -536 +537 @@
+-end	1	T000034	B1	strict	native	accepted
++begin	2	T000034	B1	sloppy	bytecode
+@@ -538 +539 @@
+-begin	2	T000034	B1	sloppy	bytecode
++end	2	T000034	B1	sloppy	bytecode	accepted
+@@ -540 +541 @@
+-end	2	T000034	B1	sloppy	bytecode	accepted
++begin	1	T000034	B1	sloppy	native
+@@ -542 +543 @@
+-begin	1	T000034	B1	sloppy	native
++end	1	T000034	B1	sloppy	native	accepted
+@@ -544 +545 @@
+-end	1	T000034	B1	sloppy	native	accepted
++begin	2	T000035	B1	strict	bytecode
+@@ -546 +547 @@
+-begin	2	T000035	B1	strict	bytecode
++end	2	T000035	B1	strict	bytecode	accepted
+@@ -548 +549 @@
+-end	2	T000035	B1	strict	bytecode	accepted
++begin	1	T000035	B1	strict	native
+@@ -550 +551 @@
+-begin	1	T000035	B1	strict	native
++end	1	T000035	B1	strict	native	accepted
+@@ -552 +553 @@
+-end	1	T000035	B1	strict	native	accepted
++begin	2	T000035	B1	sloppy	bytecode
+@@ -554 +555 @@
+-begin	2	T000035	B1	sloppy	bytecode
++end	2	T000035	B1	sloppy	bytecode	accepted
+@@ -556 +557 @@
+-end	2	T000035	B1	sloppy	bytecode	accepted
++begin	1	T000035	B1	sloppy	native
+@@ -558 +559 @@
+-begin	1	T000035	B1	sloppy	native
++end	1	T000035	B1	sloppy	native	accepted
+@@ -560 +561 @@
+-end	1	T000035	B1	sloppy	native	accepted
++begin	2	T000036	B1	strict	bytecode
+@@ -562 +563 @@
+-begin	2	T000036	B1	strict	bytecode
++end	1	T000036	B1	strict	bytecode	accepted
+@@ -564 +565 @@
+-end	1	T000036	B1	strict	bytecode	accepted
++begin	2	T000036	B1	strict	native
+@@ -566 +567 @@
+-begin	2	T000036	B1	strict	native
++end	1	T000036	B1	strict	native	accepted
+@@ -568 +569 @@
+-end	1	T000036	B1	strict	native	accepted
++begin	2	T000036	B1	sloppy	bytecode
+@@ -570 +571 @@
+-begin	2	T000036	B1	sloppy	bytecode
++end	2	T000036	B1	sloppy	bytecode	accepted
+@@ -572 +573 @@
+-end	2	T000036	B1	sloppy	bytecode	accepted
++begin	1	T000036	B1	sloppy	native
+@@ -574 +575 @@
+-begin	1	T000036	B1	sloppy	native
++end	1	T000036	B1	sloppy	native	accepted
+@@ -576 +577 @@
+-end	1	T000036	B1	sloppy	native	accepted
++begin	2	T000037	B1	strict	bytecode
+@@ -578 +578,0 @@
+-begin	2	T000037	B1	strict	bytecode
+@@ -586,0 +587 @@
++end	1	T000037	B1	sloppy	bytecode	accepted
+@@ -588 +589 @@
+-end	1	T000037	B1	sloppy	bytecode	accepted
++begin	2	T000037	B1	sloppy	native
+@@ -590 +591 @@
+-begin	2	T000037	B1	sloppy	native
++end	2	T000037	B1	sloppy	native	accepted
+@@ -592 +593 @@
+-end	2	T000037	B1	sloppy	native	accepted
++begin	1	T000038	B1	strict	bytecode
+@@ -594 +594,0 @@
+-begin	1	T000038	B1	strict	bytecode
+@@ -598,0 +599 @@
++end	2	T000038	B1	strict	native	accepted
+@@ -600 +601 @@
+-end	2	T000038	B1	strict	native	accepted
++begin	1	T000038	B1	sloppy	bytecode
+@@ -602 +603 @@
+-begin	1	T000038	B1	sloppy	bytecode
++end	1	T000038	B1	sloppy	bytecode	accepted
+@@ -604 +605 @@
+-end	1	T000038	B1	sloppy	bytecode	accepted
++begin	2	T000038	B1	sloppy	native
+@@ -606 +607 @@
+-begin	2	T000038	B1	sloppy	native
++end	2	T000038	B1	sloppy	native	accepted
+@@ -608 +609 @@
+-end	2	T000038	B1	sloppy	native	accepted
++begin	1	T000039	B1	strict	bytecode
+@@ -610 +611 @@
+-begin	1	T000039	B1	strict	bytecode
++end	1	T000039	B1	strict	bytecode	accepted
+@@ -612 +613 @@
+-end	1	T000039	B1	strict	bytecode	accepted
++begin	2	T000039	B1	strict	native
+@@ -614 +615 @@
+-begin	2	T000039	B1	strict	native
++end	2	T000039	B1	strict	native	accepted
+@@ -616 +617 @@
+-end	2	T000039	B1	strict	native	accepted
++begin	1	T000039	B1	sloppy	bytecode
+@@ -618 +619 @@
+-begin	1	T000039	B1	sloppy	bytecode
++end	1	T000039	B1	sloppy	bytecode	accepted
+@@ -620 +621 @@
+-end	1	T000039	B1	sloppy	bytecode	accepted
++begin	2	T000039	B1	sloppy	native
+@@ -622 +622,0 @@
+-begin	2	T000039	B1	sloppy	native
+@@ -626,0 +627 @@
++end	1	T000040	B1	strict	bytecode	accepted
+@@ -628 +629 @@
+-end	1	T000040	B1	strict	bytecode	accepted
++begin	2	T000040	B1	strict	native
+@@ -630 +630,0 @@
+-begin	2	T000040	B1	strict	native
+@@ -658,0 +659 @@
++end	1	T000042	B1	strict	bytecode	accepted
+@@ -660 +661 @@
+-end	1	T000042	B1	strict	bytecode	accepted
++begin	2	T000042	B1	strict	native
+@@ -662 +662,0 @@
+-begin	2	T000042	B1	strict	native
+@@ -674,0 +675 @@
++end	2	T000043	B1	strict	bytecode	accepted
+@@ -676 +677 @@
+-end	2	T000043	B1	strict	bytecode	accepted
++begin	1	T000043	B1	strict	native
+@@ -678 +678,0 @@
+-begin	1	T000043	B1	strict	native
+@@ -694,0 +695 @@
++end	1	T000044	B1	strict	native	accepted
+@@ -696 +697 @@
+-end	1	T000044	B1	strict	native	accepted
++begin	2	T000044	B1	sloppy	bytecode
+@@ -698 +699 @@
+-begin	2	T000044	B1	sloppy	bytecode
++end	2	T000044	B1	sloppy	bytecode	accepted
+@@ -700 +701 @@
+-end	2	T000044	B1	sloppy	bytecode	accepted
++begin	1	T000044	B1	sloppy	native
+@@ -702 +702,0 @@
+-begin	1	T000044	B1	sloppy	native
+@@ -710,0 +711 @@
++end	1	T000045	B1	strict	native	accepted
+@@ -712 +713 @@
+-end	1	T000045	B1	strict	native	accepted
++begin	2	T000045	B1	sloppy	bytecode
+@@ -714 +714,0 @@
+-begin	2	T000045	B1	sloppy	bytecode
+@@ -718,0 +719 @@
++end	1	T000045	B1	sloppy	native	accepted
+@@ -720 +721 @@
+-end	1	T000045	B1	sloppy	native	accepted
++begin	2	T000046	B1	strict	bytecode
+@@ -722 +723 @@
+-begin	2	T000046	B1	strict	bytecode
++end	2	T000046	B1	strict	bytecode	accepted
+@@ -724 +725 @@
+-end	2	T000046	B1	strict	bytecode	accepted
++begin	1	T000046	B1	strict	native
+@@ -726 +727 @@
+-begin	1	T000046	B1	strict	native
++end	1	T000046	B1	strict	native	accepted
+@@ -728 +729 @@
+-end	1	T000046	B1	strict	native	accepted
++begin	2	T000046	B1	sloppy	bytecode
+@@ -730 +730,0 @@
+-begin	2	T000046	B1	sloppy	bytecode
+@@ -734,0 +735 @@
++end	1	T000046	B1	sloppy	native	accepted
+@@ -736 +737 @@
+-end	1	T000046	B1	sloppy	native	accepted
++begin	2	T000047	B1	strict	bytecode
+@@ -738 +739 @@
+-begin	2	T000047	B1	strict	bytecode
++end	2	T000047	B1	strict	bytecode	accepted
+@@ -740 +741 @@
+-end	2	T000047	B1	strict	bytecode	accepted
++begin	1	T000047	B1	strict	native
+@@ -742 +742,0 @@
+-begin	1	T000047	B1	strict	native
+@@ -746,0 +747 @@
++end	2	T000047	B1	sloppy	bytecode	accepted
+@@ -748 +749 @@
+-end	2	T000047	B1	sloppy	bytecode	accepted
++begin	1	T000047	B1	sloppy	native
+@@ -750 +751 @@
+-begin	1	T000047	B1	sloppy	native
++end	1	T000047	B1	sloppy	native	accepted
+@@ -752 +753 @@
+-end	1	T000047	B1	sloppy	native	accepted
++begin	2	T000048	B1	strict	bytecode
+@@ -754 +755 @@
+-begin	2	T000048	B1	strict	bytecode
++end	2	T000048	B1	strict	bytecode	accepted
+@@ -756 +757 @@
+-end	2	T000048	B1	strict	bytecode	accepted
++begin	1	T000048	B1	strict	native
+@@ -758 +758,0 @@
+-begin	1	T000048	B1	strict	native
+@@ -770,0 +771 @@
++end	1	T000049	B1	strict	bytecode	accepted
+@@ -772 +773 @@
+-end	1	T000049	B1	strict	bytecode	accepted
++begin	2	T000049	B1	strict	native
+@@ -774 +774,0 @@
+-begin	2	T000049	B1	strict	native
+@@ -778,0 +779 @@
++end	1	T000049	B1	sloppy	bytecode	accepted
+@@ -780 +781 @@
+-end	1	T000049	B1	sloppy	bytecode	accepted
++begin	2	T000049	B1	sloppy	native
+@@ -782 +782,0 @@
+-begin	2	T000049	B1	sloppy	native
+@@ -818,0 +819 @@
++end	2	T000052	B1	strict	bytecode	accepted
+@@ -820 +821 @@
+-end	2	T000052	B1	strict	bytecode	accepted
++begin	1	T000052	B1	strict	native
+@@ -822 +822,0 @@
+-begin	1	T000052	B1	strict	native
+@@ -834,0 +835 @@
++end	1	T000053	B1	strict	bytecode	accepted
+@@ -836 +837 @@
+-end	1	T000053	B1	strict	bytecode	accepted
++begin	2	T000053	B1	strict	native
+@@ -838 +838,0 @@
+-begin	2	T000053	B1	strict	native
+@@ -842,0 +843 @@
++end	2	T000053	B1	sloppy	bytecode	accepted
+@@ -844 +845 @@
+-end	2	T000053	B1	sloppy	bytecode	accepted
++begin	1	T000053	B1	sloppy	native
+@@ -846 +847 @@
+-begin	1	T000053	B1	sloppy	native
++end	1	T000053	B1	sloppy	native	accepted
+@@ -848 +849 @@
+-end	1	T000053	B1	sloppy	native	accepted
++begin	2	T000054	B1	strict	bytecode
+@@ -850 +851 @@
+-begin	2	T000054	B1	strict	bytecode
++end	2	T000054	B1	strict	bytecode	accepted
+@@ -852 +853 @@
+-end	2	T000054	B1	strict	bytecode	accepted
++begin	1	T000054	B1	strict	native
+@@ -854 +854,0 @@
+-begin	1	T000054	B1	strict	native
+@@ -862,0 +863 @@
++end	1	T000054	B1	sloppy	native	accepted
+@@ -864 +865 @@
+-end	1	T000054	B1	sloppy	native	accepted
++begin	2	T000055	B1	strict	bytecode
+@@ -866 +867 @@
+-begin	2	T000055	B1	strict	bytecode
++end	2	T000055	B1	strict	bytecode	accepted
+@@ -868 +869 @@
+-end	2	T000055	B1	strict	bytecode	accepted
++begin	1	T000055	B1	strict	native
+@@ -870 +871 @@
+-begin	1	T000055	B1	strict	native
++end	1	T000055	B1	strict	native	accepted
+@@ -872 +873 @@
+-end	1	T000055	B1	strict	native	accepted
++begin	2	T000055	B1	sloppy	bytecode
+@@ -874 +875 @@
+-begin	2	T000055	B1	sloppy	bytecode
++end	2	T000055	B1	sloppy	bytecode	accepted
+@@ -876 +877 @@
+-end	2	T000055	B1	sloppy	bytecode	accepted
++begin	1	T000055	B1	sloppy	native
+@@ -878 +879 @@
+-begin	1	T000055	B1	sloppy	native
++end	1	T000055	B1	sloppy	native	accepted
+@@ -880 +881 @@
+-end	1	T000055	B1	sloppy	native	accepted
++begin	2	T000056	B1	strict	bytecode
+@@ -882 +882,0 @@
+-begin	2	T000056	B1	strict	bytecode
+@@ -918,0 +919 @@
++end	2	T000058	B1	strict	native	accepted
+@@ -920 +921 @@
+-end	2	T000058	B1	strict	native	accepted
++begin	1	T000058	B1	sloppy	bytecode
+@@ -922 +922,0 @@
+-begin	1	T000058	B1	sloppy	bytecode
+@@ -938,0 +939 @@
++end	2	T000059	B1	sloppy	bytecode	accepted
+@@ -940 +941 @@
+-end	2	T000059	B1	sloppy	bytecode	accepted
++begin	1	T000059	B1	sloppy	native
+@@ -942 +942,0 @@
+-begin	1	T000059	B1	sloppy	native
+@@ -986,0 +987 @@
++end	1	T000062	B1	sloppy	bytecode	accepted
+@@ -988 +989 @@
+-end	1	T000062	B1	sloppy	bytecode	accepted
++begin	2	T000062	B1	sloppy	native
+@@ -990 +991 @@
+-begin	2	T000062	B1	sloppy	native
++end	2	T000062	B1	sloppy	native	accepted
+@@ -992 +993 @@
+-end	2	T000062	B1	sloppy	native	accepted
++begin	1	T000063	B1	strict	bytecode
+@@ -994 +995 @@
+-begin	1	T000063	B1	strict	bytecode
++end	1	T000063	B1	strict	bytecode	accepted
+@@ -996 +997 @@
+-end	1	T000063	B1	strict	bytecode	accepted
++begin	2	T000063	B1	strict	native
+@@ -998 +998,0 @@
+-begin	2	T000063	B1	strict	native
+@@ -1002,0 +1003 @@
++end	1	T000063	B1	sloppy	bytecode	accepted
+@@ -1004 +1005 @@
+-end	1	T000063	B1	sloppy	bytecode	accepted
++begin	2	T000063	B1	sloppy	native
+@@ -1006 +1007 @@
+-begin	2	T000063	B1	sloppy	native
++end	2	T000063	B1	sloppy	native	accepted
+@@ -1008 +1009 @@
+-end	2	T000063	B1	sloppy	native	accepted
++begin	1	T000064	B1	strict	bytecode
+@@ -1010 +1011 @@
+-begin	1	T000064	B1	strict	bytecode
++end	1	T000064	B1	strict	bytecode	accepted
+@@ -1012 +1013 @@
+-end	1	T000064	B1	strict	bytecode	accepted
++begin	2	T000064	B1	strict	native
+@@ -1014 +1015 @@
+-begin	2	T000064	B1	strict	native
++end	2	T000064	B1	strict	native	accepted
+@@ -1016 +1017 @@
+-end	2	T000064	B1	strict	native	accepted
++begin	1	T000064	B1	sloppy	bytecode
+@@ -1018 +1019 @@
+-begin	1	T000064	B1	sloppy	bytecode
++end	1	T000064	B1	sloppy	bytecode	accepted
+@@ -1020 +1021 @@
+-end	1	T000064	B1	sloppy	bytecode	accepted
++begin	2	T000064	B1	sloppy	native
+@@ -1022 +1023 @@
+-begin	2	T000064	B1	sloppy	native
++end	2	T000064	B1	sloppy	native	accepted
+@@ -1024 +1025 @@
+-end	2	T000064	B1	sloppy	native	accepted
++begin	1	T000065	B1	strict	bytecode
+@@ -1026 +1027 @@
+-begin	1	T000065	B1	strict	bytecode
++end	2	T000065	B1	strict	bytecode	accepted
+@@ -1028 +1029 @@
+-end	2	T000065	B1	strict	bytecode	accepted
++begin	1	T000065	B1	strict	native
+@@ -1030 +1031 @@
+-begin	1	T000065	B1	strict	native
++end	1	T000065	B1	strict	native	accepted
+@@ -1032 +1033 @@
+-end	1	T000065	B1	strict	native	accepted
++begin	2	T000065	B1	sloppy	bytecode
+@@ -1034 +1035 @@
+-begin	2	T000065	B1	sloppy	bytecode
++end	2	T000065	B1	sloppy	bytecode	accepted
+@@ -1036 +1037 @@
+-end	2	T000065	B1	sloppy	bytecode	accepted
++begin	1	T000065	B1	sloppy	native
+@@ -1038 +1039 @@
+-begin	1	T000065	B1	sloppy	native
++end	1	T000065	B1	sloppy	native	accepted
+@@ -1040 +1041 @@
+-end	1	T000065	B1	sloppy	native	accepted
++begin	2	T000066	B1	strict	bytecode
+@@ -1042 +1043 @@
+-begin	2	T000066	B1	strict	bytecode
++end	2	T000066	B1	strict	bytecode	accepted
+@@ -1044 +1045 @@
+-end	2	T000066	B1	strict	bytecode	accepted
++begin	1	T000066	B1	strict	native
+@@ -1046 +1047 @@
+-begin	1	T000066	B1	strict	native
++end	1	T000066	B1	strict	native	accepted
+@@ -1048 +1049 @@
+-end	1	T000066	B1	strict	native	accepted
++begin	2	T000066	B1	sloppy	bytecode
+@@ -1050 +1051 @@
+-begin	2	T000066	B1	sloppy	bytecode
++end	2	T000066	B1	sloppy	bytecode	accepted
+@@ -1052 +1053 @@
+-end	2	T000066	B1	sloppy	bytecode	accepted
++begin	1	T000066	B1	sloppy	native
+@@ -1054 +1055 @@
+-begin	1	T000066	B1	sloppy	native
++end	1	T000066	B1	sloppy	native	accepted
+@@ -1056 +1057 @@
+-end	1	T000066	B1	sloppy	native	accepted
++begin	2	T000067	B1	strict	bytecode
+@@ -1058 +1059 @@
+-begin	2	T000067	B1	strict	bytecode
++end	1	T000067	B1	strict	bytecode	accepted
+@@ -1060 +1061 @@
+-end	1	T000067	B1	strict	bytecode	accepted
++begin	2	T000067	B1	strict	native
+@@ -1062 +1063 @@
+-begin	2	T000067	B1	strict	native
++end	2	T000067	B1	strict	native	accepted
+@@ -1064 +1065 @@
+-end	2	T000067	B1	strict	native	accepted
++begin	1	T000067	B1	sloppy	bytecode
+@@ -1066 +1067 @@
+-begin	1	T000067	B1	sloppy	bytecode
++end	1	T000067	B1	sloppy	bytecode	accepted
+@@ -1068 +1069 @@
+-end	1	T000067	B1	sloppy	bytecode	accepted
++begin	2	T000067	B1	sloppy	native
+@@ -1070 +1070,0 @@
+-begin	2	T000067	B1	sloppy	native
+@@ -1074,0 +1075 @@
++end	2	T000068	B1	strict	bytecode	accepted
+@@ -1076 +1077 @@
+-end	2	T000068	B1	strict	bytecode	accepted
++begin	1	T000068	B1	strict	native
+@@ -1078 +1079 @@
+-begin	1	T000068	B1	strict	native
++end	1	T000068	B1	strict	native	accepted
+@@ -1080 +1081 @@
+-end	1	T000068	B1	strict	native	accepted
++begin	2	T000068	B1	sloppy	bytecode
+@@ -1082 +1083 @@
+-begin	2	T000068	B1	sloppy	bytecode
++end	2	T000068	B1	sloppy	bytecode	accepted
+@@ -1084 +1085 @@
+-end	2	T000068	B1	sloppy	bytecode	accepted
++begin	1	T000068	B1	sloppy	native
+@@ -1086 +1086,0 @@
+-begin	1	T000068	B1	sloppy	native
+@@ -1122,0 +1123 @@
++end	1	T000071	B1	strict	bytecode	accepted
+@@ -1124 +1124,0 @@
+-end	1	T000071	B1	strict	bytecode	accepted
+@@ -1142,0 +1143 @@
++end	2	T000072	B1	strict	native	accepted
+@@ -1144 +1145 @@
+-end	2	T000072	B1	strict	native	accepted
++begin	1	T000072	B1	sloppy	bytecode
+@@ -1146 +1147 @@
+-begin	1	T000072	B1	sloppy	bytecode
++end	1	T000072	B1	sloppy	bytecode	accepted
+@@ -1148 +1149 @@
+-end	1	T000072	B1	sloppy	bytecode	accepted
++begin	2	T000072	B1	sloppy	native
+@@ -1150 +1151 @@
+-begin	2	T000072	B1	sloppy	native
++end	2	T000072	B1	sloppy	native	accepted
+@@ -1152 +1153 @@
+-end	2	T000072	B1	sloppy	native	accepted
++begin	1	T000073	B1	strict	bytecode
+@@ -1154 +1155 @@
+-begin	1	T000073	B1	strict	bytecode
++end	1	T000073	B1	strict	bytecode	accepted
+@@ -1156 +1157 @@
+-end	1	T000073	B1	strict	bytecode	accepted
++begin	2	T000073	B1	strict	native
+@@ -1158 +1159 @@
+-begin	2	T000073	B1	strict	native
++end	2	T000073	B1	strict	native	accepted
+@@ -1160 +1161 @@
+-end	2	T000073	B1	strict	native	accepted
++begin	1	T000073	B1	sloppy	bytecode
+@@ -1162 +1163 @@
+-begin	1	T000073	B1	sloppy	bytecode
++end	1	T000073	B1	sloppy	bytecode	accepted
+@@ -1164 +1165 @@
+-end	1	T000073	B1	sloppy	bytecode	accepted
++begin	2	T000073	B1	sloppy	native
+@@ -1166 +1167 @@
+-begin	2	T000073	B1	sloppy	native
++end	2	T000073	B1	sloppy	native	accepted
+@@ -1168 +1169 @@
+-end	2	T000073	B1	sloppy	native	accepted
++begin	1	T000074	B1	strict	bytecode
+@@ -1170 +1170,0 @@
+-begin	1	T000074	B1	strict	bytecode
+@@ -1190,0 +1191 @@
++end	1	T000075	B1	strict	native	accepted
+@@ -1192 +1193 @@
+-end	1	T000075	B1	strict	native	accepted
++begin	2	T000075	B1	sloppy	bytecode
+@@ -1194 +1195 @@
+-begin	2	T000075	B1	sloppy	bytecode
++end	2	T000075	B1	sloppy	bytecode	accepted
+@@ -1196 +1197 @@
+-end	2	T000075	B1	sloppy	bytecode	accepted
++begin	1	T000075	B1	sloppy	native
+@@ -1198 +1199 @@
+-begin	1	T000075	B1	sloppy	native
++end	1	T000075	B1	sloppy	native	accepted
+@@ -1200 +1201 @@
+-end	1	T000075	B1	sloppy	native	accepted
++begin	2	T000076	B1	strict	bytecode
+@@ -1202 +1202,0 @@
+-begin	2	T000076	B1	strict	bytecode
+@@ -1238,0 +1239 @@
++end	1	T000078	B1	strict	native	accepted
+@@ -1240 +1241 @@
+-end	1	T000078	B1	strict	native	accepted
++begin	2	T000078	B1	sloppy	bytecode
+@@ -1242 +1243 @@
+-begin	2	T000078	B1	sloppy	bytecode
++end	2	T000078	B1	sloppy	bytecode	accepted
+@@ -1244 +1245 @@
+-end	2	T000078	B1	sloppy	bytecode	accepted
++begin	1	T000078	B1	sloppy	native
+@@ -1246 +1246,0 @@
+-begin	1	T000078	B1	sloppy	native
+@@ -1252,0 +1253 @@
++begin	1	T000079	B1	strict	native
+@@ -1254 +1255 @@
+-begin	1	T000079	B1	strict	native
++end	1	T000079	B1	strict	native	accepted
+@@ -1256 +1257 @@
+-end	1	T000079	B1	strict	native	accepted
++begin	2	T000079	B1	sloppy	bytecode
+@@ -1258 +1259 @@
+-begin	2	T000079	B1	sloppy	bytecode
++end	2	T000079	B1	sloppy	bytecode	accepted
+@@ -1260 +1261 @@
+-end	2	T000079	B1	sloppy	bytecode	accepted
++begin	1	T000079	B1	sloppy	native
+@@ -1262 +1263 @@
+-begin	1	T000079	B1	sloppy	native
++end	1	T000079	B1	sloppy	native	accepted
+@@ -1264 +1265 @@
+-end	1	T000079	B1	sloppy	native	accepted
++begin	2	T000080	B1	strict	bytecode
+@@ -1266 +1267 @@
+-begin	2	T000080	B1	strict	bytecode
++end	2	T000080	B1	strict	bytecode	accepted
+@@ -1268 +1269 @@
+-end	2	T000080	B1	strict	bytecode	accepted
++begin	1	T000080	B1	strict	native
+@@ -1270 +1271 @@
+-begin	1	T000080	B1	strict	native
++end	1	T000080	B1	strict	native	accepted
+@@ -1272 +1273 @@
+-end	1	T000080	B1	strict	native	accepted
++begin	2	T000080	B1	sloppy	bytecode
+@@ -1274 +1275 @@
+-begin	2	T000080	B1	sloppy	bytecode
++end	2	T000080	B1	sloppy	bytecode	accepted
+@@ -1276 +1277 @@
+-end	2	T000080	B1	sloppy	bytecode	accepted
++begin	1	T000080	B1	sloppy	native
+@@ -1278 +1279 @@
+-begin	1	T000080	B1	sloppy	native
++end	2	T000080	B1	sloppy	native	accepted
+@@ -1280 +1281 @@
+-end	2	T000080	B1	sloppy	native	accepted
++begin	1	T000081	B1	strict	bytecode
+@@ -1282 +1283 @@
+-begin	1	T000081	B1	strict	bytecode
++end	1	T000081	B1	strict	bytecode	accepted
+@@ -1284 +1285 @@
+-end	1	T000081	B1	strict	bytecode	accepted
++begin	2	T000081	B1	strict	native
+@@ -1286 +1287 @@
+-begin	2	T000081	B1	strict	native
++end	2	T000081	B1	strict	native	accepted
+@@ -1288 +1289 @@
+-end	2	T000081	B1	strict	native	accepted
++begin	1	T000081	B1	sloppy	bytecode
+@@ -1290 +1291 @@
+-begin	1	T000081	B1	sloppy	bytecode
++end	1	T000081	B1	sloppy	bytecode	accepted
+@@ -1292 +1293 @@
+-end	1	T000081	B1	sloppy	bytecode	accepted
++begin	2	T000081	B1	sloppy	native
+@@ -1294 +1295 @@
+-begin	2	T000081	B1	sloppy	native
++end	2	T000081	B1	sloppy	native	accepted
+@@ -1296 +1297 @@
+-end	2	T000081	B1	sloppy	native	accepted
++begin	1	T000082	B1	strict	bytecode
+@@ -1298 +1298,0 @@
+-begin	1	T000082	B1	strict	bytecode
+@@ -1324,0 +1325 @@
++begin	1	T000083	B1	sloppy	native
+@@ -1326 +1326,0 @@
+-begin	1	T000083	B1	sloppy	native
+@@ -1342,0 +1343 @@
++end	2	T000084	B1	sloppy	native	accepted
+@@ -1344 +1345 @@
+-end	2	T000084	B1	sloppy	native	accepted
++begin	1	T000085	B1	strict	bytecode
+@@ -1346 +1346,0 @@
+-begin	1	T000085	B1	strict	bytecode
+@@ -1350,0 +1351 @@
++end	2	T000085	B1	strict	native	accepted
+@@ -1352 +1353 @@
+-end	2	T000085	B1	strict	native	accepted
++begin	1	T000085	B1	sloppy	bytecode
+@@ -1354 +1355 @@
+-begin	1	T000085	B1	sloppy	bytecode
++end	1	T000085	B1	sloppy	bytecode	accepted
+@@ -1356 +1357 @@
+-end	1	T000085	B1	sloppy	bytecode	accepted
++begin	2	T000085	B1	sloppy	native
+@@ -1358 +1358,0 @@
+-begin	2	T000085	B1	sloppy	native
+@@ -1362,0 +1363 @@
++end	2	T000086	B1	strict	bytecode	accepted
+@@ -1364 +1365 @@
+-end	2	T000086	B1	strict	bytecode	accepted
++begin	1	T000086	B1	strict	native
+@@ -1366 +1367 @@
+-begin	1	T000086	B1	strict	native
++end	1	T000086	B1	strict	native	accepted
+@@ -1368 +1369 @@
+-end	1	T000086	B1	strict	native	accepted
++begin	2	T000086	B1	sloppy	bytecode
+@@ -1370 +1371 @@
+-begin	2	T000086	B1	sloppy	bytecode
++end	2	T000086	B1	sloppy	bytecode	accepted
+@@ -1372 +1373 @@
+-end	2	T000086	B1	sloppy	bytecode	accepted
++begin	1	T000086	B1	sloppy	native
+@@ -1374 +1375 @@
+-begin	1	T000086	B1	sloppy	native
++end	1	T000086	B1	sloppy	native	accepted
+@@ -1376 +1377 @@
+-end	1	T000086	B1	sloppy	native	accepted
++begin	2	T000087	B1	strict	bytecode
+@@ -1378 +1379 @@
+-begin	2	T000087	B1	strict	bytecode
++end	2	T000087	B1	strict	bytecode	accepted
+@@ -1380 +1381 @@
+-end	2	T000087	B1	strict	bytecode	accepted
++begin	1	T000087	B1	strict	native
+@@ -1382 +1383 @@
+-begin	1	T000087	B1	strict	native
++end	1	T000087	B1	strict	native	accepted
+@@ -1384 +1385 @@
+-end	1	T000087	B1	strict	native	accepted
++begin	2	T000087	B1	sloppy	bytecode
+@@ -1386 +1387 @@
+-begin	2	T000087	B1	sloppy	bytecode
++end	2	T000087	B1	sloppy	bytecode	accepted
+@@ -1388 +1389 @@
+-end	2	T000087	B1	sloppy	bytecode	accepted
++begin	1	T000087	B1	sloppy	native
+@@ -1390 +1391 @@
+-begin	1	T000087	B1	sloppy	native
++end	1	T000087	B1	sloppy	native	accepted
+@@ -1392 +1393 @@
+-end	1	T000087	B1	sloppy	native	accepted
++begin	2	T000088	B1	strict	bytecode
+@@ -1394 +1395 @@
+-begin	2	T000088	B1	strict	bytecode
++end	2	T000088	B1	strict	bytecode	accepted
+@@ -1396 +1397 @@
+-end	2	T000088	B1	strict	bytecode	accepted
++begin	1	T000088	B1	strict	native
+@@ -1398 +1398,0 @@
+-begin	1	T000088	B1	strict	native
+@@ -1402,0 +1403 @@
++end	2	T000088	B1	sloppy	bytecode	accepted
+@@ -1404 +1405 @@
+-end	2	T000088	B1	sloppy	bytecode	accepted
++begin	1	T000088	B1	sloppy	native
+@@ -1406 +1407 @@
+-begin	1	T000088	B1	sloppy	native
++end	1	T000088	B1	sloppy	native	accepted
+@@ -1408 +1409 @@
+-end	1	T000088	B1	sloppy	native	accepted
++begin	2	T000089	B1	strict	bytecode
+@@ -1410 +1411 @@
+-begin	2	T000089	B1	strict	bytecode
++end	2	T000089	B1	strict	bytecode	accepted
+@@ -1412 +1413 @@
+-end	2	T000089	B1	strict	bytecode	accepted
++begin	1	T000089	B1	strict	native
+@@ -1414 +1414,0 @@
+-begin	1	T000089	B1	strict	native
+@@ -1422,0 +1423 @@
++end	2	T000089	B1	sloppy	native	accepted
+@@ -1424 +1425 @@
+-end	2	T000089	B1	sloppy	native	accepted
++begin	1	T000090	B1	strict	bytecode
+@@ -1426 +1427 @@
+-begin	1	T000090	B1	strict	bytecode
++end	1	T000090	B1	strict	bytecode	accepted
+@@ -1428 +1429 @@
+-end	1	T000090	B1	strict	bytecode	accepted
++begin	2	T000090	B1	strict	native
+@@ -1430 +1431 @@
+-begin	2	T000090	B1	strict	native
++end	2	T000090	B1	strict	native	accepted
+@@ -1432 +1433 @@
+-end	2	T000090	B1	strict	native	accepted
++begin	1	T000090	B1	sloppy	bytecode
+@@ -1434 +1435 @@
+-begin	1	T000090	B1	sloppy	bytecode
++end	1	T000090	B1	sloppy	bytecode	accepted
+@@ -1436 +1437 @@
+-end	1	T000090	B1	sloppy	bytecode	accepted
++begin	2	T000090	B1	sloppy	native
+@@ -1438 +1439 @@
+-begin	2	T000090	B1	sloppy	native
++end	2	T000090	B1	sloppy	native	accepted
+@@ -1440 +1441 @@
+-end	2	T000090	B1	sloppy	native	accepted
++begin	1	T000091	B1	strict	bytecode
+@@ -1442 +1443 @@
+-begin	1	T000091	B1	strict	bytecode
++end	1	T000091	B1	strict	bytecode	accepted
+@@ -1444 +1445 @@
+-end	1	T000091	B1	strict	bytecode	accepted
++begin	2	T000091	B1	strict	native
+@@ -1446 +1447 @@
+-begin	2	T000091	B1	strict	native
++end	2	T000091	B1	strict	native	accepted
+@@ -1448 +1449 @@
+-end	2	T000091	B1	strict	native	accepted
++begin	1	T000091	B1	sloppy	bytecode
+@@ -1450 +1450,0 @@
+-begin	1	T000091	B1	sloppy	bytecode
+@@ -1454,0 +1455 @@
++end	1	T000091	B1	sloppy	native	accepted
+@@ -1456 +1457 @@
+-end	1	T000091	B1	sloppy	native	accepted
++begin	2	T000092	B1	strict	bytecode
+@@ -1458 +1458,0 @@
+-begin	2	T000092	B1	strict	bytecode
+@@ -1462,0 +1463 @@
++end	1	T000092	B1	strict	native	accepted
+@@ -1464 +1465 @@
+-end	1	T000092	B1	strict	native	accepted
++begin	2	T000092	B1	sloppy	bytecode
+@@ -1466 +1467 @@
+-begin	2	T000092	B1	sloppy	bytecode
++end	2	T000092	B1	sloppy	bytecode	accepted
+@@ -1468 +1469 @@
+-end	2	T000092	B1	sloppy	bytecode	accepted
++begin	1	T000092	B1	sloppy	native
+@@ -1470 +1471 @@
+-begin	1	T000092	B1	sloppy	native
++end	1	T000092	B1	sloppy	native	accepted
+@@ -1472 +1473 @@
+-end	1	T000092	B1	sloppy	native	accepted
++begin	2	T000093	B1	strict	bytecode
+@@ -1474 +1474,0 @@
+-begin	2	T000093	B1	strict	bytecode
+@@ -1478,0 +1479 @@
++end	2	T000093	B1	strict	native	accepted
+@@ -1480 +1481 @@
+-end	2	T000093	B1	strict	native	accepted
++begin	1	T000093	B1	sloppy	bytecode
+@@ -1482 +1482,0 @@
+-begin	1	T000093	B1	sloppy	bytecode
+@@ -1490,0 +1491 @@
++end	1	T000094	B1	strict	bytecode	accepted
+@@ -1492 +1493 @@
+-end	1	T000094	B1	strict	bytecode	accepted
++begin	2	T000094	B1	strict	native
+@@ -1494 +1495 @@
+-begin	2	T000094	B1	strict	native
++end	2	T000094	B1	strict	native	accepted
+@@ -1496 +1497 @@
+-end	2	T000094	B1	strict	native	accepted
++begin	1	T000094	B1	sloppy	bytecode
+@@ -1498 +1499 @@
+-begin	1	T000094	B1	sloppy	bytecode
++end	1	T000094	B1	sloppy	bytecode	accepted
+@@ -1500 +1501 @@
+-end	1	T000094	B1	sloppy	bytecode	accepted
++begin	2	T000094	B1	sloppy	native
+@@ -1502 +1502,0 @@
+-begin	2	T000094	B1	sloppy	native
+@@ -1506,0 +1507 @@
++end	1	T000095	B1	strict	bytecode	accepted
+@@ -1508 +1509 @@
+-end	1	T000095	B1	strict	bytecode	accepted
++begin	2	T000095	B1	strict	native
+@@ -1510 +1511 @@
+-begin	2	T000095	B1	strict	native
++end	2	T000095	B1	strict	native	accepted
+@@ -1512 +1513 @@
+-end	2	T000095	B1	strict	native	accepted
++begin	1	T000095	B1	sloppy	bytecode
+@@ -1514 +1515 @@
+-begin	1	T000095	B1	sloppy	bytecode
++end	1	T000095	B1	sloppy	bytecode	accepted
+@@ -1516 +1517 @@
+-end	1	T000095	B1	sloppy	bytecode	accepted
++begin	2	T000095	B1	sloppy	native
+@@ -1518 +1519 @@
+-begin	2	T000095	B1	sloppy	native
++end	1	T000095	B1	sloppy	native	accepted
+@@ -1520 +1521 @@
+-end	1	T000095	B1	sloppy	native	accepted
++begin	2	T000096	B1	strict	bytecode
+@@ -1522 +1523 @@
+-begin	2	T000096	B1	strict	bytecode
++end	2	T000096	B1	strict	bytecode	accepted
+@@ -1524 +1525 @@
+-end	2	T000096	B1	strict	bytecode	accepted
++begin	1	T000096	B1	strict	native
+@@ -1526 +1527 @@
+-begin	1	T000096	B1	strict	native
++end	1	T000096	B1	strict	native	accepted
+@@ -1528 +1529 @@
+-end	1	T000096	B1	strict	native	accepted
++begin	2	T000096	B1	sloppy	bytecode
+@@ -1530 +1531 @@
+-begin	2	T000096	B1	sloppy	bytecode
++end	2	T000096	B1	sloppy	bytecode	accepted
+@@ -1532 +1533 @@
+-end	2	T000096	B1	sloppy	bytecode	accepted
++begin	1	T000096	B1	sloppy	native
+@@ -1534 +1535 @@
+-begin	1	T000096	B1	sloppy	native
++end	1	T000096	B1	sloppy	native	accepted
+@@ -1536 +1537 @@
+-end	1	T000096	B1	sloppy	native	accepted
++begin	2	T000097	B1	strict	bytecode
+@@ -1538 +1539 @@
+-begin	2	T000097	B1	strict	bytecode
++end	2	T000097	B1	strict	bytecode	accepted
+@@ -1540 +1541 @@
+-end	2	T000097	B1	strict	bytecode	accepted
++begin	1	T000097	B1	strict	native
+@@ -1542 +1543 @@
+-begin	1	T000097	B1	strict	native
++end	1	T000097	B1	strict	native	accepted
+@@ -1544 +1545 @@
+-end	1	T000097	B1	strict	native	accepted
++begin	2	T000097	B1	sloppy	bytecode
+@@ -1546 +1547 @@
+-begin	2	T000097	B1	sloppy	bytecode
++end	2	T000097	B1	sloppy	bytecode	accepted
+@@ -1548 +1549 @@
+-end	2	T000097	B1	sloppy	bytecode	accepted
++begin	1	T000097	B1	sloppy	native
+@@ -1550 +1551 @@
+-begin	1	T000097	B1	sloppy	native
++end	2	T000097	B1	sloppy	native	accepted
+@@ -1552 +1553 @@
+-end	2	T000097	B1	sloppy	native	accepted
++begin	1	T000098	B1	strict	bytecode
+@@ -1554 +1554,0 @@
+-begin	1	T000098	B1	strict	bytecode
+@@ -1582,0 +1583 @@
++end	1	T000099	B1	sloppy	native	accepted
+@@ -1584 +1585 @@
+-end	1	T000099	B1	sloppy	native	accepted
++begin	2	T000100	B1	strict	bytecode
+@@ -1586 +1587 @@
+-begin	2	T000100	B1	strict	bytecode
++end	2	T000100	B1	strict	bytecode	accepted
+@@ -1588 +1589 @@
+-end	2	T000100	B1	strict	bytecode	accepted
++begin	1	T000100	B1	strict	native
+@@ -1590 +1591 @@
+-begin	1	T000100	B1	strict	native
++end	1	T000100	B1	strict	native	accepted
+@@ -1592 +1593 @@
+-end	1	T000100	B1	strict	native	accepted
++begin	2	T000100	B1	sloppy	bytecode
+@@ -1594 +1595 @@
+-begin	2	T000100	B1	sloppy	bytecode
++end	2	T000100	B1	sloppy	bytecode	accepted
+@@ -1596 +1597 @@
+-end	2	T000100	B1	sloppy	bytecode	accepted
++begin	1	T000100	B1	sloppy	native
+@@ -1598 +1599 @@
+-begin	1	T000100	B1	sloppy	native
++end	1	T000100	B1	sloppy	native	accepted
+@@ -1600 +1601 @@
+-end	1	T000100	B1	sloppy	native	accepted
++begin	2	T000101	B1	strict	bytecode
+@@ -1602 +1603 @@
+-begin	2	T000101	B1	strict	bytecode
++end	2	T000101	B1	strict	bytecode	accepted
+@@ -1604 +1605 @@
+-end	2	T000101	B1	strict	bytecode	accepted
++begin	1	T000101	B1	strict	native
+@@ -1606 +1606,0 @@
+-begin	1	T000101	B1	strict	native
+@@ -1630,0 +1631 @@
++end	2	T000102	B1	sloppy	native	accepted
+@@ -1632 +1633 @@
+-end	2	T000102	B1	sloppy	native	accepted
++begin	1	T000103	B1	strict	bytecode
+@@ -1634 +1635 @@
+-begin	1	T000103	B1	strict	bytecode
++end	1	T000103	B1	strict	bytecode	accepted
+@@ -1636 +1637 @@
+-end	1	T000103	B1	strict	bytecode	accepted
++begin	2	T000103	B1	strict	native
+@@ -1638 +1638,0 @@
+-begin	2	T000103	B1	strict	native
+@@ -1646,0 +1647 @@
++end	1	T000103	B1	sloppy	native	accepted
+@@ -1648 +1649 @@
+-end	1	T000103	B1	sloppy	native	accepted
++begin	2	T000104	B1	strict	bytecode
+@@ -1650 +1651 @@
+-begin	2	T000104	B1	strict	bytecode
++end	2	T000104	B1	strict	bytecode	accepted
+@@ -1652 +1653 @@
+-end	2	T000104	B1	strict	bytecode	accepted
++begin	1	T000104	B1	strict	native
+@@ -1654 +1655 @@
+-begin	1	T000104	B1	strict	native
++end	1	T000104	B1	strict	native	accepted
+@@ -1656 +1657 @@
+-end	1	T000104	B1	strict	native	accepted
++begin	2	T000104	B1	sloppy	bytecode
+@@ -1658 +1658,0 @@
+-begin	2	T000104	B1	sloppy	bytecode
+@@ -1670,0 +1671 @@
++end	1	T000105	B1	strict	native	accepted
+@@ -1672 +1673 @@
+-end	1	T000105	B1	strict	native	accepted
++begin	2	T000105	B1	sloppy	bytecode
+@@ -1674 +1675 @@
+-begin	2	T000105	B1	sloppy	bytecode
++end	2	T000105	B1	sloppy	bytecode	accepted
+@@ -1676 +1677 @@
+-end	2	T000105	B1	sloppy	bytecode	accepted
++begin	1	T000105	B1	sloppy	native
+@@ -1678 +1678,0 @@
+-begin	1	T000105	B1	sloppy	native
+@@ -1684,0 +1685 @@
++begin	2	T000106	B1	strict	native
+@@ -1686 +1687 @@
+-begin	2	T000106	B1	strict	native
++end	2	T000106	B1	strict	native	accepted
+@@ -1688 +1689 @@
+-end	2	T000106	B1	strict	native	accepted
++begin	1	T000106	B1	sloppy	bytecode
+@@ -1690 +1691 @@
+-begin	1	T000106	B1	sloppy	bytecode
++end	1	T000106	B1	sloppy	bytecode	accepted
+@@ -1692 +1693 @@
+-end	1	T000106	B1	sloppy	bytecode	accepted
++begin	2	T000106	B1	sloppy	native
+@@ -1694 +1694,0 @@
+-begin	2	T000106	B1	sloppy	native
+@@ -1710,0 +1711 @@
++end	1	T000107	B1	sloppy	native	accepted
+@@ -1712 +1713 @@
+-end	1	T000107	B1	sloppy	native	accepted
++begin	2	T000108	B1	strict	bytecode
+@@ -1714 +1715 @@
+-begin	2	T000108	B1	strict	bytecode
++end	2	T000108	B1	strict	bytecode	accepted
+@@ -1716 +1717 @@
+-end	2	T000108	B1	strict	bytecode	accepted
++begin	1	T000108	B1	strict	native
+@@ -1718 +1719 @@
+-begin	1	T000108	B1	strict	native
++end	1	T000108	B1	strict	native	accepted
+@@ -1720 +1721 @@
+-end	1	T000108	B1	strict	native	accepted
++begin	2	T000108	B1	sloppy	bytecode
+@@ -1722 +1723 @@
+-begin	2	T000108	B1	sloppy	bytecode
++end	2	T000108	B1	sloppy	bytecode	accepted
+@@ -1724 +1725 @@
+-end	2	T000108	B1	sloppy	bytecode	accepted
++begin	1	T000108	B1	sloppy	native
+@@ -1726 +1726,0 @@
+-begin	1	T000108	B1	sloppy	native
+@@ -1730,0 +1731 @@
++end	2	T000109	B1	strict	bytecode	accepted
+@@ -1732 +1733 @@
+-end	2	T000109	B1	strict	bytecode	accepted
++begin	1	T000109	B1	strict	native
+@@ -1734 +1735 @@
+-begin	1	T000109	B1	strict	native
++end	1	T000109	B1	strict	native	accepted
+@@ -1736 +1737 @@
+-end	1	T000109	B1	strict	native	accepted
++begin	2	T000109	B1	sloppy	bytecode
+@@ -1738 +1738,0 @@
+-begin	2	T000109	B1	sloppy	bytecode
+@@ -1742,0 +1743 @@
++end	1	T000109	B1	sloppy	native	accepted
+@@ -1744 +1745 @@
+-end	1	T000109	B1	sloppy	native	accepted
++begin	2	T000110	B1	strict	bytecode
+@@ -1746 +1747 @@
+-begin	2	T000110	B1	strict	bytecode
++end	2	T000110	B1	strict	bytecode	accepted
+@@ -1748 +1749 @@
+-end	2	T000110	B1	strict	bytecode	accepted
++begin	1	T000110	B1	strict	native
+@@ -1750 +1751 @@
+-begin	1	T000110	B1	strict	native
++end	1	T000110	B1	strict	native	accepted
+@@ -1752 +1753 @@
+-end	1	T000110	B1	strict	native	accepted
++begin	2	T000110	B1	sloppy	bytecode
+@@ -1754 +1755 @@
+-begin	2	T000110	B1	sloppy	bytecode
++end	2	T000110	B1	sloppy	bytecode	accepted
+@@ -1756 +1757 @@
+-end	2	T000110	B1	sloppy	bytecode	accepted
++begin	1	T000110	B1	sloppy	native
+@@ -1758 +1759 @@
+-begin	1	T000110	B1	sloppy	native
++end	1	T000110	B1	sloppy	native	accepted
+@@ -1760 +1761 @@
+-end	1	T000110	B1	sloppy	native	accepted
++begin	2	T000111	B1	strict	bytecode
+@@ -1762 +1763 @@
+-begin	2	T000111	B1	strict	bytecode
++end	2	T000111	B1	strict	bytecode	accepted
+@@ -1764 +1765 @@
+-end	2	T000111	B1	strict	bytecode	accepted
++begin	1	T000111	B1	strict	native
+@@ -1766 +1767 @@
+-begin	1	T000111	B1	strict	native
++end	1	T000111	B1	strict	native	accepted
+@@ -1768 +1769 @@
+-end	1	T000111	B1	strict	native	accepted
++begin	2	T000111	B1	sloppy	bytecode
+@@ -1770 +1771 @@
+-begin	2	T000111	B1	sloppy	bytecode
++end	2	T000111	B1	sloppy	bytecode	accepted
+@@ -1772 +1773 @@
+-end	2	T000111	B1	sloppy	bytecode	accepted
++begin	1	T000111	B1	sloppy	native
+@@ -1774 +1775 @@
+-begin	1	T000111	B1	sloppy	native
++end	1	T000111	B1	sloppy	native	accepted
+@@ -1776 +1777 @@
+-end	1	T000111	B1	sloppy	native	accepted
++begin	2	T000112	B1	strict	bytecode
+@@ -1778 +1779 @@
+-begin	2	T000112	B1	strict	bytecode
++end	2	T000112	B1	strict	bytecode	accepted
+@@ -1780 +1781 @@
+-end	2	T000112	B1	strict	bytecode	accepted
++begin	1	T000112	B1	strict	native
+@@ -1782 +1783 @@
+-begin	1	T000112	B1	strict	native
++end	1	T000112	B1	strict	native	accepted
+@@ -1784 +1785 @@
+-end	1	T000112	B1	strict	native	accepted
++begin	2	T000112	B1	sloppy	bytecode
+@@ -1786 +1787 @@
+-begin	2	T000112	B1	sloppy	bytecode
++end	2	T000112	B1	sloppy	bytecode	accepted
+@@ -1788 +1789 @@
+-end	2	T000112	B1	sloppy	bytecode	accepted
++begin	1	T000112	B1	sloppy	native
+@@ -1790 +1791 @@
+-begin	1	T000112	B1	sloppy	native
++end	1	T000112	B1	sloppy	native	accepted
+@@ -1792 +1793 @@
+-end	1	T000112	B1	sloppy	native	accepted
++begin	2	T000113	B1	strict	bytecode
+@@ -1794 +1795 @@
+-begin	2	T000113	B1	strict	bytecode
++end	1	T000113	B1	strict	bytecode	accepted
+@@ -1796 +1797 @@
+-end	1	T000113	B1	strict	bytecode	accepted
++begin	2	T000113	B1	strict	native
+@@ -1798 +1799 @@
+-begin	2	T000113	B1	strict	native
++end	2	T000113	B1	strict	native	accepted
+@@ -1800 +1801 @@
+-end	2	T000113	B1	strict	native	accepted
++begin	1	T000113	B1	sloppy	bytecode
+@@ -1802 +1803 @@
+-begin	1	T000113	B1	sloppy	bytecode
++end	1	T000113	B1	sloppy	bytecode	accepted
+@@ -1804 +1805 @@
+-end	1	T000113	B1	sloppy	bytecode	accepted
++begin	2	T000113	B1	sloppy	native
+@@ -1806 +1807 @@
+-begin	2	T000113	B1	sloppy	native
++end	2	T000113	B1	sloppy	native	accepted
+@@ -1808 +1809 @@
+-end	2	T000113	B1	sloppy	native	accepted
++begin	1	T000114	B1	strict	bytecode
+@@ -1810 +1811 @@
+-begin	1	T000114	B1	strict	bytecode
++end	1	T000114	B1	strict	bytecode	accepted
+@@ -1812 +1813 @@
+-end	1	T000114	B1	strict	bytecode	accepted
++begin	2	T000114	B1	strict	native
+@@ -1814 +1815 @@
+-begin	2	T000114	B1	strict	native
++end	2	T000114	B1	strict	native	accepted
+@@ -1816 +1817 @@
+-end	2	T000114	B1	strict	native	accepted
++begin	1	T000114	B1	sloppy	bytecode
+@@ -1818 +1819 @@
+-begin	1	T000114	B1	sloppy	bytecode
++end	1	T000114	B1	sloppy	bytecode	accepted
+@@ -1820 +1821 @@
+-end	1	T000114	B1	sloppy	bytecode	accepted
++begin	2	T000114	B1	sloppy	native
+@@ -1822 +1823 @@
+-begin	2	T000114	B1	sloppy	native
++end	2	T000114	B1	sloppy	native	accepted
+@@ -1824 +1825 @@
+-end	2	T000114	B1	sloppy	native	accepted
++begin	1	T000115	B1	strict	bytecode
+@@ -1826 +1827 @@
+-begin	1	T000115	B1	strict	bytecode
++end	1	T000115	B1	strict	bytecode	accepted
+@@ -1828 +1829 @@
+-end	1	T000115	B1	strict	bytecode	accepted
++begin	2	T000115	B1	strict	native
+@@ -1830 +1831 @@
+-begin	2	T000115	B1	strict	native
++end	2	T000115	B1	strict	native	accepted
+@@ -1832 +1833 @@
+-end	2	T000115	B1	strict	native	accepted
++begin	1	T000115	B1	sloppy	bytecode
+@@ -1834 +1835 @@
+-begin	1	T000115	B1	sloppy	bytecode
++end	1	T000115	B1	sloppy	bytecode	accepted
+@@ -1836 +1837 @@
+-end	1	T000115	B1	sloppy	bytecode	accepted
++begin	2	T000115	B1	sloppy	native
+@@ -1838 +1839 @@
+-begin	2	T000115	B1	sloppy	native
++end	2	T000115	B1	sloppy	native	accepted
+@@ -1840 +1841 @@
+-end	2	T000115	B1	sloppy	native	accepted
++begin	1	T000116	B1	strict	bytecode
+@@ -1842 +1843 @@
+-begin	1	T000116	B1	strict	bytecode
++end	1	T000116	B1	strict	bytecode	accepted
+@@ -1844 +1845 @@
+-end	1	T000116	B1	strict	bytecode	accepted
++begin	2	T000116	B1	strict	native
+@@ -1846 +1847 @@
+-begin	2	T000116	B1	strict	native
++end	2	T000116	B1	strict	native	accepted
+@@ -1848 +1849 @@
+-end	2	T000116	B1	strict	native	accepted
++begin	1	T000116	B1	sloppy	bytecode
+@@ -1850 +1851 @@
+-begin	1	T000116	B1	sloppy	bytecode
++end	1	T000116	B1	sloppy	bytecode	accepted
+@@ -1852 +1853 @@
+-end	1	T000116	B1	sloppy	bytecode	accepted
++begin	2	T000116	B1	sloppy	native
+@@ -1854 +1855 @@
+-begin	2	T000116	B1	sloppy	native
++end	2	T000116	B1	sloppy	native	accepted
+@@ -1856 +1857 @@
+-end	2	T000116	B1	sloppy	native	accepted
++begin	1	T000117	B1	strict	bytecode
+@@ -1858 +1859 @@
+-begin	1	T000117	B1	strict	bytecode
++end	1	T000117	B1	strict	bytecode	accepted
+@@ -1860 +1861 @@
+-end	1	T000117	B1	strict	bytecode	accepted
++begin	2	T000117	B1	strict	native
+@@ -1862 +1863 @@
+-begin	2	T000117	B1	strict	native
++end	2	T000117	B1	strict	native	accepted
+@@ -1864 +1865 @@
+-end	2	T000117	B1	strict	native	accepted
++begin	1	T000117	B1	sloppy	bytecode
+@@ -1866 +1867 @@
+-begin	1	T000117	B1	sloppy	bytecode
++end	1	T000117	B1	sloppy	bytecode	accepted
+@@ -1868 +1869 @@
+-end	1	T000117	B1	sloppy	bytecode	accepted
++begin	2	T000117	B1	sloppy	native
+@@ -1870 +1871 @@
+-begin	2	T000117	B1	sloppy	native
++end	2	T000117	B1	sloppy	native	accepted
+@@ -1872 +1873 @@
+-end	2	T000117	B1	sloppy	native	accepted
++begin	1	T000118	B1	strict	bytecode
+@@ -1874 +1875 @@
+-begin	1	T000118	B1	strict	bytecode
++end	1	T000118	B1	strict	bytecode	accepted
+@@ -1876 +1877 @@
+-end	1	T000118	B1	strict	bytecode	accepted
++begin	2	T000118	B1	strict	native
+@@ -1878 +1879 @@
+-begin	2	T000118	B1	strict	native
++end	2	T000118	B1	strict	native	accepted
+@@ -1880 +1880,0 @@
+-end	2	T000118	B1	strict	native	accepted
+@@ -1886,0 +1887 @@
++end	2	T000118	B1	sloppy	native	accepted
+@@ -1888 +1889 @@
+-end	2	T000118	B1	sloppy	native	accepted
++begin	1	T000119	B1	strict	bytecode
+@@ -1890 +1891 @@
+-begin	1	T000119	B1	strict	bytecode
++end	1	T000119	B1	strict	bytecode	accepted
+@@ -1892 +1893 @@
+-end	1	T000119	B1	strict	bytecode	accepted
++begin	2	T000119	B1	strict	native
+@@ -1894 +1895 @@
+-begin	2	T000119	B1	strict	native
++end	2	T000119	B1	strict	native	accepted
+@@ -1896 +1897 @@
+-end	2	T000119	B1	strict	native	accepted
++begin	1	T000119	B1	sloppy	bytecode
+@@ -1898 +1899 @@
+-begin	1	T000119	B1	sloppy	bytecode
++end	1	T000119	B1	sloppy	bytecode	accepted
+@@ -1900 +1901 @@
+-end	1	T000119	B1	sloppy	bytecode	accepted
++begin	2	T000119	B1	sloppy	native
+@@ -1902 +1903 @@
+-begin	2	T000119	B1	sloppy	native
++end	2	T000119	B1	sloppy	native	accepted
+@@ -1904 +1905 @@
+-end	2	T000119	B1	sloppy	native	accepted
++begin	1	T000120	B1	strict	bytecode
+@@ -1906 +1907 @@
+-begin	1	T000120	B1	strict	bytecode
++end	1	T000120	B1	strict	bytecode	accepted
+@@ -1908 +1909 @@
+-end	1	T000120	B1	strict	bytecode	accepted
++begin	2	T000120	B1	strict	native
+@@ -1910 +1911 @@
+-begin	2	T000120	B1	strict	native
++end	2	T000120	B1	strict	native	accepted
+@@ -1912 +1913 @@
+-end	2	T000120	B1	strict	native	accepted
++begin	1	T000120	B1	sloppy	bytecode
+@@ -1914 +1915 @@
+-begin	1	T000120	B1	sloppy	bytecode
++end	1	T000120	B1	sloppy	bytecode	accepted
+@@ -1916 +1917 @@
+-end	1	T000120	B1	sloppy	bytecode	accepted
++begin	2	T000120	B1	sloppy	native
+@@ -1918 +1919 @@
+-begin	2	T000120	B1	sloppy	native
++end	2	T000120	B1	sloppy	native	accepted
+@@ -1920 +1921 @@
+-end	2	T000120	B1	sloppy	native	accepted
++begin	1	T000121	B1	strict	bytecode
+@@ -1922 +1923 @@
+-begin	1	T000121	B1	strict	bytecode
++end	1	T000121	B1	strict	bytecode	accepted
+@@ -1924 +1925 @@
+-end	1	T000121	B1	strict	bytecode	accepted
++begin	2	T000121	B1	strict	native
+@@ -1926 +1927 @@
+-begin	2	T000121	B1	strict	native
++end	2	T000121	B1	strict	native	accepted
+@@ -1928 +1929 @@
+-end	2	T000121	B1	strict	native	accepted
++begin	1	T000121	B1	sloppy	bytecode
+@@ -1930 +1931 @@
+-begin	1	T000121	B1	sloppy	bytecode
++end	1	T000121	B1	sloppy	bytecode	accepted
+@@ -1932 +1933 @@
+-end	1	T000121	B1	sloppy	bytecode	accepted
++begin	2	T000121	B1	sloppy	native
+@@ -1934 +1935 @@
+-begin	2	T000121	B1	sloppy	native
++end	2	T000121	B1	sloppy	native	accepted
+@@ -1936 +1937 @@
+-end	2	T000121	B1	sloppy	native	accepted
++begin	1	T000122	B1	strict	bytecode
+@@ -1938 +1938,0 @@
+-begin	1	T000122	B1	strict	bytecode
+@@ -1950,0 +1951 @@
++end	2	T000122	B1	sloppy	native	accepted
+@@ -1952 +1953 @@
+-end	2	T000122	B1	sloppy	native	accepted
++begin	1	T000123	B1	strict	bytecode
+@@ -1954 +1954,0 @@
+-begin	1	T000123	B1	strict	bytecode
+@@ -1958,0 +1959 @@
++end	2	T000123	B1	strict	native	accepted
+@@ -1960 +1961 @@
+-end	2	T000123	B1	strict	native	accepted
++begin	1	T000123	B1	sloppy	bytecode
+@@ -1962 +1963 @@
+-begin	1	T000123	B1	sloppy	bytecode
++end	1	T000123	B1	sloppy	bytecode	accepted
+@@ -1964 +1965 @@
+-end	1	T000123	B1	sloppy	bytecode	accepted
++begin	2	T000123	B1	sloppy	native
+@@ -1966 +1967 @@
+-begin	2	T000123	B1	sloppy	native
++end	2	T000123	B1	sloppy	native	accepted
+@@ -1968 +1969 @@
+-end	2	T000123	B1	sloppy	native	accepted
++begin	1	T000124	B1	strict	bytecode
+@@ -1970 +1971 @@
+-begin	1	T000124	B1	strict	bytecode
++end	1	T000124	B1	strict	bytecode	accepted
+@@ -1972 +1973 @@
+-end	1	T000124	B1	strict	bytecode	accepted
++begin	2	T000124	B1	strict	native
+@@ -1974 +1974,0 @@
+-begin	2	T000124	B1	strict	native
+@@ -1990,0 +1991 @@
++end	1	T000125	B1	strict	native	accepted
+@@ -1992 +1993 @@
+-end	1	T000125	B1	strict	native	accepted
++begin	2	T000125	B1	sloppy	bytecode
+@@ -1994 +1994,0 @@
+-begin	2	T000125	B1	sloppy	bytecode
+@@ -1998,0 +1999 @@
++end	1	T000125	B1	sloppy	native	accepted
+@@ -2000 +2001 @@
+-end	1	T000125	B1	sloppy	native	accepted
++begin	2	T000126	B1	strict	bytecode
+@@ -2002 +2002,0 @@
+-begin	2	T000126	B1	strict	bytecode
+@@ -2014,0 +2015 @@
++end	2	T000126	B1	sloppy	native	accepted
+@@ -2016 +2017 @@
+-end	2	T000126	B1	sloppy	native	accepted
++begin	1	T000127	B1	strict	bytecode
+@@ -2018 +2018,0 @@
+-begin	1	T000127	B1	strict	bytecode
+@@ -2038,0 +2039 @@
++end	2	T000128	B1	strict	native	accepted
+@@ -2040 +2041 @@
+-end	2	T000128	B1	strict	native	accepted
++begin	1	T000128	B1	sloppy	bytecode
+@@ -2042 +2043 @@
+-begin	1	T000128	B1	sloppy	bytecode
++end	1	T000128	B1	sloppy	bytecode	accepted
+@@ -2044 +2045 @@
+-end	1	T000128	B1	sloppy	bytecode	accepted
++begin	2	T000128	B1	sloppy	native
+@@ -2046 +2047 @@
+-begin	2	T000128	B1	sloppy	native
++end	2	T000128	B1	sloppy	native	accepted
+@@ -2048 +2049 @@
+-end	2	T000128	B1	sloppy	native	accepted
++begin	1	T000129	B1	strict	bytecode
+@@ -2050 +2051 @@
+-begin	1	T000129	B1	strict	bytecode
++end	1	T000129	B1	strict	bytecode	accepted
+@@ -2052 +2053 @@
+-end	1	T000129	B1	strict	bytecode	accepted
++begin	2	T000129	B1	strict	native
+@@ -2054 +2055 @@
+-begin	2	T000129	B1	strict	native
++end	2	T000129	B1	strict	native	accepted
+@@ -2056 +2057 @@
+-end	2	T000129	B1	strict	native	accepted
++begin	1	T000129	B1	sloppy	bytecode
+@@ -2058 +2059 @@
+-begin	1	T000129	B1	sloppy	bytecode
++end	1	T000129	B1	sloppy	bytecode	accepted
+@@ -2060 +2061 @@
+-end	1	T000129	B1	sloppy	bytecode	accepted
++begin	2	T000129	B1	sloppy	native
+@@ -2062 +2063 @@
+-begin	2	T000129	B1	sloppy	native
++end	2	T000129	B1	sloppy	native	accepted
+@@ -2064 +2065 @@
+-end	2	T000129	B1	sloppy	native	accepted
++begin	1	T000130	B1	strict	bytecode
+@@ -2066 +2067 @@
+-begin	1	T000130	B1	strict	bytecode
++end	1	T000130	B1	strict	bytecode	accepted
+@@ -2068 +2069 @@
+-end	1	T000130	B1	strict	bytecode	accepted
++begin	2	T000130	B1	strict	native
+@@ -2070 +2071 @@
+-begin	2	T000130	B1	strict	native
++end	2	T000130	B1	strict	native	accepted
+@@ -2072 +2073 @@
+-end	2	T000130	B1	strict	native	accepted
++begin	1	T000130	B1	sloppy	bytecode
+@@ -2074 +2074,0 @@
+-begin	1	T000130	B1	sloppy	bytecode
+@@ -2118,0 +2119 @@
++end	1	T000133	B1	strict	native	accepted
+@@ -2120 +2121 @@
+-end	1	T000133	B1	strict	native	accepted
++begin	2	T000133	B1	sloppy	bytecode
+@@ -2122 +2123 @@
+-begin	2	T000133	B1	sloppy	bytecode
++end	2	T000133	B1	sloppy	bytecode	accepted
+@@ -2124 +2125 @@
+-end	2	T000133	B1	sloppy	bytecode	accepted
++begin	1	T000133	B1	sloppy	native
+@@ -2126 +2127 @@
+-begin	1	T000133	B1	sloppy	native
++end	1	T000133	B1	sloppy	native	accepted
+@@ -2128 +2129 @@
+-end	1	T000133	B1	sloppy	native	accepted
++begin	2	T000134	B1	strict	bytecode
+@@ -2130 +2130,0 @@
+-begin	2	T000134	B1	strict	bytecode
+@@ -2166,0 +2167 @@
++end	1	T000136	B1	strict	native	accepted
+@@ -2168 +2169 @@
+-end	1	T000136	B1	strict	native	accepted
++begin	2	T000136	B1	sloppy	bytecode
+@@ -2170 +2171 @@
+-begin	2	T000136	B1	sloppy	bytecode
++end	2	T000136	B1	sloppy	bytecode	accepted
+@@ -2172 +2173 @@
+-end	2	T000136	B1	sloppy	bytecode	accepted
++begin	1	T000136	B1	sloppy	native
+@@ -2174 +2175 @@
+-begin	1	T000136	B1	sloppy	native
++end	1	T000136	B1	sloppy	native	accepted
+@@ -2176 +2177 @@
+-end	1	T000136	B1	sloppy	native	accepted
++begin	2	T000137	B1	strict	bytecode
+@@ -2178 +2179 @@
+-begin	2	T000137	B1	strict	bytecode
++end	2	T000137	B1	strict	bytecode	accepted
+@@ -2180 +2181 @@
+-end	2	T000137	B1	strict	bytecode	accepted
++begin	1	T000137	B1	strict	native
+@@ -2182 +2182,0 @@
+-begin	1	T000137	B1	strict	native
+@@ -2184,0 +2185 @@
++begin	1	T000137	B1	sloppy	bytecode
+@@ -2186 +2187 @@
+-begin	1	T000137	B1	sloppy	bytecode
++end	1	T000137	B1	sloppy	bytecode	accepted
+@@ -2188 +2189 @@
+-end	1	T000137	B1	sloppy	bytecode	accepted
++begin	2	T000137	B1	sloppy	native
+@@ -2190 +2191 @@
+-begin	2	T000137	B1	sloppy	native
++end	2	T000137	B1	sloppy	native	accepted
+@@ -2192 +2193 @@
+-end	2	T000137	B1	sloppy	native	accepted
++begin	1	T000138	B1	strict	bytecode
+@@ -2194 +2195 @@
+-begin	1	T000138	B1	strict	bytecode
++end	1	T000138	B1	strict	bytecode	accepted
+@@ -2196 +2197 @@
+-end	1	T000138	B1	strict	bytecode	accepted
++begin	2	T000138	B1	strict	native
+@@ -2198 +2199 @@
+-begin	2	T000138	B1	strict	native
++end	2	T000138	B1	strict	native	accepted
+@@ -2200 +2201 @@
+-end	2	T000138	B1	strict	native	accepted
++begin	1	T000138	B1	sloppy	bytecode
+@@ -2202 +2202,0 @@
+-begin	1	T000138	B1	sloppy	bytecode
+@@ -2250,0 +2251 @@
++end	1	T000141	B1	sloppy	bytecode	accepted
+@@ -2252 +2253 @@
+-end	1	T000141	B1	sloppy	bytecode	accepted
++begin	2	T000141	B1	sloppy	native
+@@ -2254 +2254,0 @@
+-begin	2	T000141	B1	sloppy	native
+@@ -2256,0 +2257 @@
++begin	1	T000142	B1	strict	bytecode
+@@ -2258 +2258,0 @@
+-begin	1	T000142	B1	strict	bytecode
+@@ -2262,0 +2263 @@
++end	2	T000142	B1	strict	native	accepted
+@@ -2264 +2265 @@
+-end	2	T000142	B1	strict	native	accepted
++begin	1	T000142	B1	sloppy	bytecode
+@@ -2266 +2267 @@
+-begin	1	T000142	B1	sloppy	bytecode
++end	1	T000142	B1	sloppy	bytecode	accepted
+@@ -2268 +2269 @@
+-end	1	T000142	B1	sloppy	bytecode	accepted
++begin	2	T000142	B1	sloppy	native
+@@ -2270 +2271 @@
+-begin	2	T000142	B1	sloppy	native
++end	2	T000142	B1	sloppy	native	accepted
+@@ -2272 +2273 @@
+-end	2	T000142	B1	sloppy	native	accepted
++begin	1	T000143	B1	strict	bytecode
+@@ -2274 +2275 @@
+-begin	1	T000143	B1	strict	bytecode
++end	1	T000143	B1	strict	bytecode	accepted
+@@ -2276 +2277 @@
+-end	1	T000143	B1	strict	bytecode	accepted
++begin	2	T000143	B1	strict	native
+@@ -2278 +2279 @@
+-begin	2	T000143	B1	strict	native
++end	2	T000143	B1	strict	native	accepted
+@@ -2280 +2281 @@
+-end	2	T000143	B1	strict	native	accepted
++begin	1	T000143	B1	sloppy	bytecode
+@@ -2282 +2282,0 @@
+-begin	1	T000143	B1	sloppy	bytecode
+@@ -2286,0 +2287 @@
++end	2	T000143	B1	sloppy	native	accepted
+@@ -2288 +2289 @@
+-end	2	T000143	B1	sloppy	native	accepted
++begin	1	T000144	B1	strict	bytecode
+@@ -2290 +2290,0 @@
+-begin	1	T000144	B1	strict	bytecode
+@@ -2294,0 +2295 @@
++end	2	T000144	B1	strict	native	accepted
+@@ -2296 +2297 @@
+-end	2	T000144	B1	strict	native	accepted
++begin	1	T000144	B1	sloppy	bytecode
+@@ -2298 +2299 @@
+-begin	1	T000144	B1	sloppy	bytecode
++end	1	T000144	B1	sloppy	bytecode	accepted
+@@ -2300 +2301 @@
+-end	1	T000144	B1	sloppy	bytecode	accepted
++begin	2	T000144	B1	sloppy	native
+@@ -2302 +2303 @@
+-begin	2	T000144	B1	sloppy	native
++end	2	T000144	B1	sloppy	native	accepted
+@@ -2304 +2305 @@
+-end	2	T000144	B1	sloppy	native	accepted
++begin	1	T000145	B1	strict	bytecode
+@@ -2306 +2307 @@
+-begin	1	T000145	B1	strict	bytecode
++end	1	T000145	B1	strict	bytecode	accepted
+@@ -2308 +2309 @@
+-end	1	T000145	B1	strict	bytecode	accepted
++begin	2	T000145	B1	strict	native
+@@ -2310 +2311 @@
+-begin	2	T000145	B1	strict	native
++end	2	T000145	B1	strict	native	accepted
+@@ -2312 +2313 @@
+-end	2	T000145	B1	strict	native	accepted
++begin	1	T000145	B1	sloppy	bytecode
+@@ -2314 +2315 @@
+-begin	1	T000145	B1	sloppy	bytecode
++end	1	T000145	B1	sloppy	bytecode	accepted
+@@ -2316 +2317 @@
+-end	1	T000145	B1	sloppy	bytecode	accepted
++begin	2	T000145	B1	sloppy	native
+@@ -2318 +2318,0 @@
+-begin	2	T000145	B1	sloppy	native
+@@ -2328,0 +2329 @@
++begin	1	T000146	B1	sloppy	bytecode
+@@ -2330 +2331 @@
+-begin	1	T000146	B1	sloppy	bytecode
++end	1	T000146	B1	sloppy	bytecode	accepted
+@@ -2332 +2333 @@
+-end	1	T000146	B1	sloppy	bytecode	accepted
++begin	2	T000146	B1	sloppy	native
+@@ -2334 +2335 @@
+-begin	2	T000146	B1	sloppy	native
++end	2	T000146	B1	sloppy	native	accepted
+@@ -2336 +2337 @@
+-end	2	T000146	B1	sloppy	native	accepted
++begin	1	T000147	B1	strict	bytecode
+@@ -2338 +2339 @@
+-begin	1	T000147	B1	strict	bytecode
++end	1	T000147	B1	strict	bytecode	accepted
+@@ -2340 +2341 @@
+-end	1	T000147	B1	strict	bytecode	accepted
++begin	2	T000147	B1	strict	native
+@@ -2342 +2343 @@
+-begin	2	T000147	B1	strict	native
++end	2	T000147	B1	strict	native	accepted
+@@ -2344 +2345 @@
+-end	2	T000147	B1	strict	native	accepted
++begin	1	T000147	B1	sloppy	bytecode
+@@ -2346 +2347 @@
+-begin	1	T000147	B1	sloppy	bytecode
++end	1	T000147	B1	sloppy	bytecode	accepted
+@@ -2348 +2349 @@
+-end	1	T000147	B1	sloppy	bytecode	accepted
++begin	2	T000147	B1	sloppy	native
+@@ -2350 +2351 @@
+-begin	2	T000147	B1	sloppy	native
++end	2	T000147	B1	sloppy	native	accepted
+@@ -2352 +2353 @@
+-end	2	T000147	B1	sloppy	native	accepted
++begin	1	T000148	B1	strict	bytecode
+@@ -2354 +2355 @@
+-begin	1	T000148	B1	strict	bytecode
++end	1	T000148	B1	strict	bytecode	accepted
+@@ -2356 +2357 @@
+-end	1	T000148	B1	strict	bytecode	accepted
++begin	2	T000148	B1	strict	native
+@@ -2358 +2359 @@
+-begin	2	T000148	B1	strict	native
++end	2	T000148	B1	strict	native	accepted
+@@ -2360 +2361 @@
+-end	2	T000148	B1	strict	native	accepted
++begin	1	T000148	B1	sloppy	bytecode
+@@ -2362 +2362,0 @@
+-begin	1	T000148	B1	sloppy	bytecode
+@@ -2394,0 +2395 @@
++end	1	T000150	B1	sloppy	bytecode	accepted
+@@ -2396 +2397 @@
+-end	1	T000150	B1	sloppy	bytecode	accepted
++begin	2	T000150	B1	sloppy	native
+@@ -2398 +2399 @@
+-begin	2	T000150	B1	sloppy	native
++end	2	T000150	B1	sloppy	native	accepted
+@@ -2400 +2401 @@
+-end	2	T000150	B1	sloppy	native	accepted
++begin	1	T000151	B1	strict	bytecode
+@@ -2402 +2403 @@
+-begin	1	T000151	B1	strict	bytecode
++end	1	T000151	B1	strict	bytecode	accepted
+@@ -2404 +2405 @@
+-end	1	T000151	B1	strict	bytecode	accepted
++begin	2	T000151	B1	strict	native
+@@ -2406 +2406,0 @@
+-begin	2	T000151	B1	strict	native
+@@ -2410,0 +2411 @@
++end	2	T000151	B1	sloppy	bytecode	accepted
+@@ -2412 +2413 @@
+-end	2	T000151	B1	sloppy	bytecode	accepted
++begin	1	T000151	B1	sloppy	native
+@@ -2414 +2415 @@
+-begin	1	T000151	B1	sloppy	native
++end	1	T000151	B1	sloppy	native	accepted
+@@ -2416 +2417 @@
+-end	1	T000151	B1	sloppy	native	accepted
++begin	2	T000152	B1	strict	bytecode
+@@ -2418 +2418,0 @@
+-begin	2	T000152	B1	strict	bytecode
+@@ -2430,0 +2431 @@
++end	1	T000152	B1	sloppy	native	accepted
+@@ -2432 +2433 @@
+-end	1	T000152	B1	sloppy	native	accepted
++begin	2	T000153	B1	strict	bytecode
+@@ -2434 +2435 @@
+-begin	2	T000153	B1	strict	bytecode
++end	1	T000153	B1	strict	bytecode	accepted
+@@ -2436 +2437 @@
+-end	1	T000153	B1	strict	bytecode	accepted
++begin	2	T000153	B1	strict	native
+@@ -2438 +2439 @@
+-begin	2	T000153	B1	strict	native
++end	2	T000153	B1	strict	native	accepted
+@@ -2440 +2441 @@
+-end	2	T000153	B1	strict	native	accepted
++begin	1	T000153	B1	sloppy	bytecode
+@@ -2442 +2443 @@
+-begin	1	T000153	B1	sloppy	bytecode
++end	1	T000153	B1	sloppy	bytecode	accepted
+@@ -2444 +2445 @@
+-end	1	T000153	B1	sloppy	bytecode	accepted
++begin	2	T000153	B1	sloppy	native
+@@ -2446 +2446,0 @@
+-begin	2	T000153	B1	sloppy	native
+@@ -2450,0 +2451 @@
++end	1	T000154	B1	strict	bytecode	accepted
+@@ -2452 +2453 @@
+-end	1	T000154	B1	strict	bytecode	accepted
++begin	2	T000154	B1	strict	native
+@@ -2454 +2455 @@
+-begin	2	T000154	B1	strict	native
++end	2	T000154	B1	strict	native	accepted
+@@ -2456 +2457 @@
+-end	2	T000154	B1	strict	native	accepted
++begin	1	T000154	B1	sloppy	bytecode
+@@ -2458 +2459 @@
+-begin	1	T000154	B1	sloppy	bytecode
++end	1	T000154	B1	sloppy	bytecode	accepted
+@@ -2460 +2461 @@
+-end	1	T000154	B1	sloppy	bytecode	accepted
++begin	2	T000154	B1	sloppy	native
+@@ -2462 +2463 @@
+-begin	2	T000154	B1	sloppy	native
++end	2	T000154	B1	sloppy	native	accepted
+@@ -2464 +2465 @@
+-end	2	T000154	B1	sloppy	native	accepted
++begin	1	T000155	B1	strict	bytecode
+@@ -2466 +2467 @@
+-begin	1	T000155	B1	strict	bytecode
++end	1	T000155	B1	strict	bytecode	accepted
+@@ -2468 +2469 @@
+-end	1	T000155	B1	strict	bytecode	accepted
++begin	2	T000155	B1	strict	native
+@@ -2470 +2470,0 @@
+-begin	2	T000155	B1	strict	native
+@@ -2482,0 +2483 @@
++end	2	T000156	B1	strict	bytecode	accepted
+@@ -2484 +2485 @@
+-end	2	T000156	B1	strict	bytecode	accepted
++begin	1	T000156	B1	strict	native
+@@ -2486 +2487 @@
+-begin	1	T000156	B1	strict	native
++end	1	T000156	B1	strict	native	accepted
+@@ -2488 +2489 @@
+-end	1	T000156	B1	strict	native	accepted
++begin	2	T000156	B1	sloppy	bytecode
+@@ -2490 +2491 @@
+-begin	2	T000156	B1	sloppy	bytecode
++end	2	T000156	B1	sloppy	bytecode	accepted
+@@ -2492 +2493 @@
+-end	2	T000156	B1	sloppy	bytecode	accepted
++begin	1	T000156	B1	sloppy	native
+@@ -2494 +2495 @@
+-begin	1	T000156	B1	sloppy	native
++end	1	T000156	B1	sloppy	native	accepted
+@@ -2496 +2497 @@
+-end	1	T000156	B1	sloppy	native	accepted
++begin	2	T000157	B1	strict	bytecode
+@@ -2498 +2498,0 @@
+-begin	2	T000157	B1	strict	bytecode
+@@ -2506,0 +2507 @@
++end	2	T000157	B1	sloppy	bytecode	accepted
+@@ -2508 +2509 @@
+-end	2	T000157	B1	sloppy	bytecode	accepted
++begin	1	T000157	B1	sloppy	native
+@@ -2510 +2510,0 @@
+-begin	1	T000157	B1	sloppy	native
+@@ -2514,0 +2515 @@
++end	2	T000158	B1	strict	bytecode	accepted
+@@ -2516 +2517 @@
+-end	2	T000158	B1	strict	bytecode	accepted
++begin	1	T000158	B1	strict	native
+@@ -2518 +2518,0 @@
+-begin	1	T000158	B1	strict	native
+@@ -2534,0 +2535 @@
++end	2	T000159	B1	strict	native	accepted
+@@ -2536 +2537 @@
+-end	2	T000159	B1	strict	native	accepted
++begin	1	T000159	B1	sloppy	bytecode
+@@ -2538 +2539 @@
+-begin	1	T000159	B1	sloppy	bytecode
++end	1	T000159	B1	sloppy	bytecode	accepted
+@@ -2540 +2541 @@
+-end	1	T000159	B1	sloppy	bytecode	accepted
++begin	2	T000159	B1	sloppy	native
+@@ -2542 +2542,0 @@
+-begin	2	T000159	B1	sloppy	native
+@@ -2578,0 +2579 @@
++end	2	T000162	B1	strict	bytecode	accepted
+@@ -2580 +2581 @@
+-end	2	T000162	B1	strict	bytecode	accepted
++begin	1	T000162	B1	strict	native
+@@ -2582 +2583 @@
+-begin	1	T000162	B1	strict	native
++end	1	T000162	B1	strict	native	accepted
+@@ -2584 +2585 @@
+-end	1	T000162	B1	strict	native	accepted
++begin	2	T000162	B1	sloppy	bytecode
+@@ -2586 +2586,0 @@
+-begin	2	T000162	B1	sloppy	bytecode
+@@ -2602,0 +2603 @@
++end	1	T000163	B1	sloppy	bytecode	accepted
+@@ -2604 +2605 @@
+-end	1	T000163	B1	sloppy	bytecode	accepted
++begin	2	T000163	B1	sloppy	native
+@@ -2606 +2606,0 @@
+-begin	2	T000163	B1	sloppy	native
+@@ -2618,0 +2619 @@
++end	1	T000164	B1	sloppy	bytecode	accepted
+@@ -2620 +2621 @@
+-end	1	T000164	B1	sloppy	bytecode	accepted
++begin	2	T000164	B1	sloppy	native
+@@ -2622 +2622,0 @@
+-begin	2	T000164	B1	sloppy	native
+@@ -2686,0 +2687 @@
++end	2	T000168	B1	sloppy	native	accepted
+@@ -2688 +2689 @@
+-end	2	T000168	B1	sloppy	native	accepted
++begin	1	T000169	B1	strict	bytecode
+@@ -2690 +2691 @@
+-begin	1	T000169	B1	strict	bytecode
++end	1	T000169	B1	strict	bytecode	accepted
+@@ -2692 +2693 @@
+-end	1	T000169	B1	strict	bytecode	accepted
++begin	2	T000169	B1	strict	native
+@@ -2694 +2695 @@
+-begin	2	T000169	B1	strict	native
++end	2	T000169	B1	strict	native	accepted
+@@ -2696 +2697 @@
+-end	2	T000169	B1	strict	native	accepted
++begin	1	T000169	B1	sloppy	bytecode
+@@ -2698 +2699 @@
+-begin	1	T000169	B1	sloppy	bytecode
++end	1	T000169	B1	sloppy	bytecode	accepted
+@@ -2700 +2701 @@
+-end	1	T000169	B1	sloppy	bytecode	accepted
++begin	2	T000169	B1	sloppy	native
+@@ -2702 +2703 @@
+-begin	2	T000169	B1	sloppy	native
++end	2	T000169	B1	sloppy	native	accepted
+@@ -2704 +2705 @@
+-end	2	T000169	B1	sloppy	native	accepted
++begin	1	T000170	B1	strict	bytecode
+@@ -2706 +2707 @@
+-begin	1	T000170	B1	strict	bytecode
++end	1	T000170	B1	strict	bytecode	accepted
+@@ -2708 +2709 @@
+-end	1	T000170	B1	strict	bytecode	accepted
++begin	2	T000170	B1	strict	native
+@@ -2710 +2711 @@
+-begin	2	T000170	B1	strict	native
++end	2	T000170	B1	strict	native	accepted
+@@ -2712 +2713 @@
+-end	2	T000170	B1	strict	native	accepted
++begin	1	T000170	B1	sloppy	bytecode
+@@ -2714 +2715 @@
+-begin	1	T000170	B1	sloppy	bytecode
++end	1	T000170	B1	sloppy	bytecode	accepted
+@@ -2716 +2717 @@
+-end	1	T000170	B1	sloppy	bytecode	accepted
++begin	2	T000170	B1	sloppy	native
+@@ -2718 +2719 @@
+-begin	2	T000170	B1	sloppy	native
++end	2	T000170	B1	sloppy	native	accepted
+@@ -2720 +2721 @@
+-end	2	T000170	B1	sloppy	native	accepted
++begin	1	T000171	B1	strict	bytecode
+@@ -2722 +2723 @@
+-begin	1	T000171	B1	strict	bytecode
++end	1	T000171	B1	strict	bytecode	accepted
+@@ -2724 +2725 @@
+-end	1	T000171	B1	strict	bytecode	accepted
++begin	2	T000171	B1	strict	native
+@@ -2726 +2726,0 @@
+-begin	2	T000171	B1	strict	native
+@@ -2734,0 +2735 @@
++end	1	T000171	B1	sloppy	native	accepted
+@@ -2736 +2737 @@
+-end	1	T000171	B1	sloppy	native	accepted
++begin	2	T000172	B1	strict	bytecode
+@@ -2738 +2739 @@
+-begin	2	T000172	B1	strict	bytecode
++end	2	T000172	B1	strict	bytecode	accepted
+@@ -2740 +2741 @@
+-end	2	T000172	B1	strict	bytecode	accepted
++begin	1	T000172	B1	strict	native
+@@ -2742 +2743 @@
+-begin	1	T000172	B1	strict	native
++end	1	T000172	B1	strict	native	accepted
+@@ -2744 +2745 @@
+-end	1	T000172	B1	strict	native	accepted
++begin	2	T000172	B1	sloppy	bytecode
+@@ -2746 +2747 @@
+-begin	2	T000172	B1	sloppy	bytecode
++end	2	T000172	B1	sloppy	bytecode	accepted
+@@ -2748 +2749 @@
+-end	2	T000172	B1	sloppy	bytecode	accepted
++begin	1	T000172	B1	sloppy	native
+@@ -2750 +2751 @@
+-begin	1	T000172	B1	sloppy	native
++end	1	T000172	B1	sloppy	native	accepted
+@@ -2752 +2753 @@
+-end	1	T000172	B1	sloppy	native	accepted
++begin	2	T000173	B1	strict	bytecode
+@@ -2754 +2755 @@
+-begin	2	T000173	B1	strict	bytecode
++end	2	T000173	B1	strict	bytecode	accepted
+@@ -2756 +2757 @@
+-end	2	T000173	B1	strict	bytecode	accepted
++begin	1	T000173	B1	strict	native
+@@ -2758 +2759 @@
+-begin	1	T000173	B1	strict	native
++end	1	T000173	B1	strict	native	accepted
+@@ -2760 +2761 @@
+-end	1	T000173	B1	strict	native	accepted
++begin	2	T000173	B1	sloppy	bytecode
+@@ -2762 +2763 @@
+-begin	2	T000173	B1	sloppy	bytecode
++end	2	T000173	B1	sloppy	bytecode	accepted
+@@ -2764 +2765 @@
+-end	2	T000173	B1	sloppy	bytecode	accepted
++begin	1	T000173	B1	sloppy	native
+@@ -2766 +2767 @@
+-begin	1	T000173	B1	sloppy	native
++end	1	T000173	B1	sloppy	native	accepted
+@@ -2768 +2769 @@
+-end	1	T000173	B1	sloppy	native	accepted
++begin	2	T000174	B1	strict	bytecode
+@@ -2770 +2771 @@
+-begin	2	T000174	B1	strict	bytecode
++end	2	T000174	B1	strict	bytecode	accepted
+@@ -2772 +2773 @@
+-end	2	T000174	B1	strict	bytecode	accepted
++begin	1	T000174	B1	strict	native
+@@ -2774 +2775 @@
+-begin	1	T000174	B1	strict	native
++end	1	T000174	B1	strict	native	accepted
+@@ -2776 +2777 @@
+-end	1	T000174	B1	strict	native	accepted
++begin	2	T000174	B1	sloppy	bytecode
+@@ -2778 +2778,0 @@
+-begin	2	T000174	B1	sloppy	bytecode
+@@ -2782,0 +2783 @@
++end	2	T000174	B1	sloppy	native	accepted
+@@ -2784 +2785 @@
+-end	2	T000174	B1	sloppy	native	accepted
++begin	1	T000175	B1	strict	bytecode
+@@ -2786 +2787 @@
+-begin	1	T000175	B1	strict	bytecode
++end	1	T000175	B1	strict	bytecode	accepted
+@@ -2788 +2789 @@
+-end	1	T000175	B1	strict	bytecode	accepted
++begin	2	T000175	B1	strict	native
+@@ -2790 +2790,0 @@
+-begin	2	T000175	B1	strict	native
+@@ -2838,0 +2839 @@
++end	1	T000178	B1	strict	native	accepted
+@@ -2840 +2841 @@
+-end	1	T000178	B1	strict	native	accepted
++begin	2	T000178	B1	sloppy	bytecode
+@@ -2842 +2842,0 @@
+-begin	2	T000178	B1	sloppy	bytecode
+@@ -2854,0 +2855 @@
++end	2	T000179	B1	strict	native	accepted
+@@ -2856 +2857 @@
+-end	2	T000179	B1	strict	native	accepted
++begin	1	T000179	B1	sloppy	bytecode
+@@ -2858 +2859 @@
+-begin	1	T000179	B1	sloppy	bytecode
++end	1	T000179	B1	sloppy	bytecode	accepted
+@@ -2860 +2861 @@
+-end	1	T000179	B1	sloppy	bytecode	accepted
++begin	2	T000179	B1	sloppy	native
+@@ -2862 +2862,0 @@
+-begin	2	T000179	B1	sloppy	native
+@@ -2866,0 +2867 @@
++end	2	T000180	B1	strict	bytecode	accepted
+@@ -2868 +2869 @@
+-end	2	T000180	B1	strict	bytecode	accepted
++begin	1	T000180	B1	strict	native
+@@ -2870 +2871 @@
+-begin	1	T000180	B1	strict	native
++end	2	T000180	B1	strict	native	accepted
+@@ -2872 +2873 @@
+-end	2	T000180	B1	strict	native	accepted
++begin	1	T000180	B1	sloppy	bytecode
+@@ -2874 +2875 @@
+-begin	1	T000180	B1	sloppy	bytecode
++end	1	T000180	B1	sloppy	bytecode	accepted
+@@ -2876 +2877 @@
+-end	1	T000180	B1	sloppy	bytecode	accepted
++begin	2	T000180	B1	sloppy	native
+@@ -2878 +2878,0 @@
+-begin	2	T000180	B1	sloppy	native
+@@ -2882,0 +2883 @@
++end	2	T000181	B1	strict	bytecode	accepted
+@@ -2884 +2885 @@
+-end	2	T000181	B1	strict	bytecode	accepted
++begin	1	T000181	B1	strict	native
+@@ -2886 +2886,0 @@
+-begin	1	T000181	B1	strict	native
+@@ -2890,0 +2891 @@
++end	2	T000181	B1	sloppy	bytecode	accepted
+@@ -2892 +2893 @@
+-end	2	T000181	B1	sloppy	bytecode	accepted
++begin	1	T000181	B1	sloppy	native
+@@ -2894 +2895 @@
+-begin	1	T000181	B1	sloppy	native
++end	1	T000181	B1	sloppy	native	accepted
+@@ -2896 +2897 @@
+-end	1	T000181	B1	sloppy	native	accepted
++begin	2	T000182	B1	strict	bytecode
+@@ -2898 +2898,0 @@
+-begin	2	T000182	B1	strict	bytecode
+@@ -2914,0 +2915 @@
++end	2	T000183	B1	strict	bytecode	accepted
+@@ -2916 +2917 @@
+-end	2	T000183	B1	strict	bytecode	accepted
++begin	1	T000183	B1	strict	native
+@@ -2918 +2919 @@
+-begin	1	T000183	B1	strict	native
++end	1	T000183	B1	strict	native	accepted
+@@ -2920 +2921 @@
+-end	1	T000183	B1	strict	native	accepted
++begin	2	T000183	B1	sloppy	bytecode
+@@ -2922 +2923 @@
+-begin	2	T000183	B1	sloppy	bytecode
++end	2	T000183	B1	sloppy	bytecode	accepted
+@@ -2924 +2925 @@
+-end	2	T000183	B1	sloppy	bytecode	accepted
++begin	1	T000183	B1	sloppy	native
+@@ -2926 +2927 @@
+-begin	1	T000183	B1	sloppy	native
++end	1	T000183	B1	sloppy	native	accepted
+@@ -2928 +2929 @@
+-end	1	T000183	B1	sloppy	native	accepted
++begin	2	T000184	B1	strict	bytecode
+@@ -2930 +2931 @@
+-begin	2	T000184	B1	strict	bytecode
++end	2	T000184	B1	strict	bytecode	accepted
+@@ -2932 +2933 @@
+-end	2	T000184	B1	strict	bytecode	accepted
++begin	1	T000184	B1	strict	native
+@@ -2934 +2935 @@
+-begin	1	T000184	B1	strict	native
++end	1	T000184	B1	strict	native	accepted
+@@ -2936 +2937 @@
+-end	1	T000184	B1	strict	native	accepted
++begin	2	T000184	B1	sloppy	bytecode
+@@ -2938 +2939 @@
+-begin	2	T000184	B1	sloppy	bytecode
++end	2	T000184	B1	sloppy	bytecode	accepted
+@@ -2940 +2941 @@
+-end	2	T000184	B1	sloppy	bytecode	accepted
++begin	1	T000184	B1	sloppy	native
+@@ -2942 +2943 @@
+-begin	1	T000184	B1	sloppy	native
++end	1	T000184	B1	sloppy	native	accepted
+@@ -2944 +2945 @@
+-end	1	T000184	B1	sloppy	native	accepted
++begin	2	T000185	B1	strict	bytecode
+@@ -2946 +2947 @@
+-begin	2	T000185	B1	strict	bytecode
++end	2	T000185	B1	strict	bytecode	accepted
+@@ -2948 +2949 @@
+-end	2	T000185	B1	strict	bytecode	accepted
++begin	1	T000185	B1	strict	native
+@@ -2950 +2951 @@
+-begin	1	T000185	B1	strict	native
++end	1	T000185	B1	strict	native	accepted
+@@ -2952 +2953 @@
+-end	1	T000185	B1	strict	native	accepted
++begin	2	T000185	B1	sloppy	bytecode
+@@ -2954 +2955 @@
+-begin	2	T000185	B1	sloppy	bytecode
++end	2	T000185	B1	sloppy	bytecode	accepted
+@@ -2956 +2957 @@
+-end	2	T000185	B1	sloppy	bytecode	accepted
++begin	1	T000185	B1	sloppy	native
+@@ -2958 +2958,0 @@
+-begin	1	T000185	B1	sloppy	native
+@@ -2974,0 +2975 @@
++end	1	T000186	B1	sloppy	native	accepted
+@@ -2976 +2977 @@
+-end	1	T000186	B1	sloppy	native	accepted
++begin	2	T000187	B1	strict	bytecode
+@@ -2978 +2979 @@
+-begin	2	T000187	B1	strict	bytecode
++end	2	T000187	B1	strict	bytecode	accepted
+@@ -2980 +2981 @@
+-end	2	T000187	B1	strict	bytecode	accepted
++begin	1	T000187	B1	strict	native
+@@ -2982 +2983 @@
+-begin	1	T000187	B1	strict	native
++end	2	T000187	B1	strict	native	accepted
+@@ -2984 +2985 @@
+-end	2	T000187	B1	strict	native	accepted
++begin	1	T000187	B1	sloppy	bytecode
+@@ -2986 +2987 @@
+-begin	1	T000187	B1	sloppy	bytecode
++end	2	T000187	B1	sloppy	bytecode	accepted
+@@ -2988 +2989 @@
+-end	2	T000187	B1	sloppy	bytecode	accepted
++begin	1	T000187	B1	sloppy	native
+@@ -2990 +2991 @@
+-begin	1	T000187	B1	sloppy	native
++end	2	T000187	B1	sloppy	native	accepted
+@@ -2992 +2993 @@
+-end	2	T000187	B1	sloppy	native	accepted
++begin	1	T000188	B1	strict	bytecode
+@@ -2994 +2994,0 @@
+-begin	1	T000188	B1	strict	bytecode
+@@ -2998,0 +2999 @@
++end	1	T000188	B1	strict	native	accepted
+@@ -3000 +3001 @@
+-end	1	T000188	B1	strict	native	accepted
++begin	2	T000188	B1	sloppy	bytecode
+@@ -3002 +3003 @@
+-begin	2	T000188	B1	sloppy	bytecode
++end	2	T000188	B1	sloppy	bytecode	accepted
+@@ -3004 +3005 @@
+-end	2	T000188	B1	sloppy	bytecode	accepted
++begin	1	T000188	B1	sloppy	native
+@@ -3006 +3006,0 @@
+-begin	1	T000188	B1	sloppy	native
+@@ -3010,0 +3011 @@
++end	1	T000189	B1	strict	bytecode	accepted
+@@ -3012 +3013 @@
+-end	1	T000189	B1	strict	bytecode	accepted
++begin	2	T000189	B1	strict	native
+@@ -3014 +3015 @@
+-begin	2	T000189	B1	strict	native
++end	2	T000189	B1	strict	native	accepted
+@@ -3016 +3017 @@
+-end	2	T000189	B1	strict	native	accepted
++begin	1	T000189	B1	sloppy	bytecode
+@@ -3018 +3019 @@
+-begin	1	T000189	B1	sloppy	bytecode
++end	1	T000189	B1	sloppy	bytecode	accepted
+@@ -3020 +3021 @@
+-end	1	T000189	B1	sloppy	bytecode	accepted
++begin	2	T000189	B1	sloppy	native
+@@ -3022 +3023 @@
+-begin	2	T000189	B1	sloppy	native
++end	2	T000189	B1	sloppy	native	accepted
+@@ -3024 +3025 @@
+-end	2	T000189	B1	sloppy	native	accepted
++begin	1	T000190	B1	strict	bytecode
+@@ -3026 +3027 @@
+-begin	1	T000190	B1	strict	bytecode
++end	1	T000190	B1	strict	bytecode	accepted
+@@ -3028 +3029 @@
+-end	1	T000190	B1	strict	bytecode	accepted
++begin	2	T000190	B1	strict	native
+@@ -3030 +3030,0 @@
+-begin	2	T000190	B1	strict	native
+@@ -3038,0 +3039 @@
++end	1	T000190	B1	sloppy	native	accepted
+@@ -3040 +3041 @@
+-end	1	T000190	B1	sloppy	native	accepted
++begin	2	T000191	B1	strict	bytecode
+@@ -3042 +3043 @@
+-begin	2	T000191	B1	strict	bytecode
++end	2	T000191	B1	strict	bytecode	accepted
+@@ -3044 +3045 @@
+-end	2	T000191	B1	strict	bytecode	accepted
++begin	1	T000191	B1	strict	native
+@@ -3046 +3047 @@
+-begin	1	T000191	B1	strict	native
++end	1	T000191	B1	strict	native	accepted
+@@ -3048 +3049 @@
+-end	1	T000191	B1	strict	native	accepted
++begin	2	T000191	B1	sloppy	bytecode
+@@ -3050 +3051 @@
+-begin	2	T000191	B1	sloppy	bytecode
++end	2	T000191	B1	sloppy	bytecode	accepted
+@@ -3052 +3053 @@
+-end	2	T000191	B1	sloppy	bytecode	accepted
++begin	1	T000191	B1	sloppy	native
+@@ -3054 +3055 @@
+-begin	1	T000191	B1	sloppy	native
++end	1	T000191	B1	sloppy	native	accepted
+@@ -3056 +3057 @@
+-end	1	T000191	B1	sloppy	native	accepted
++begin	2	T000192	B1	strict	bytecode
+@@ -3058 +3059 @@
+-begin	2	T000192	B1	strict	bytecode
++end	2	T000192	B1	strict	bytecode	accepted
+@@ -3060 +3061 @@
+-end	2	T000192	B1	strict	bytecode	accepted
++begin	1	T000192	B1	strict	native
+@@ -3062 +3062,0 @@
+-begin	1	T000192	B1	strict	native
+@@ -3066,0 +3067 @@
++end	1	T000192	B1	sloppy	bytecode	accepted
+@@ -3068 +3069 @@
+-end	1	T000192	B1	sloppy	bytecode	accepted
++begin	2	T000192	B1	sloppy	native
+@@ -3070 +3071 @@
+-begin	2	T000192	B1	sloppy	native
++end	2	T000192	B1	sloppy	native	accepted
+@@ -3072 +3073 @@
+-end	2	T000192	B1	sloppy	native	accepted
++begin	1	T000193	B1	strict	bytecode
+@@ -3074 +3075 @@
+-begin	1	T000193	B1	strict	bytecode
++end	1	T000193	B1	strict	bytecode	accepted
+@@ -3076 +3077 @@
+-end	1	T000193	B1	strict	bytecode	accepted
++begin	2	T000193	B1	strict	native
+@@ -3078 +3078,0 @@
+-begin	2	T000193	B1	strict	native
+@@ -3090,0 +3091 @@
++end	2	T000194	B1	strict	bytecode	accepted
+@@ -3092 +3093 @@
+-end	2	T000194	B1	strict	bytecode	accepted
++begin	1	T000194	B1	strict	native
+@@ -3094 +3095 @@
+-begin	1	T000194	B1	strict	native
++end	1	T000194	B1	strict	native	accepted
+@@ -3096 +3097 @@
+-end	1	T000194	B1	strict	native	accepted
++begin	2	T000194	B1	sloppy	bytecode
+@@ -3098 +3099 @@
+-begin	2	T000194	B1	sloppy	bytecode
++end	2	T000194	B1	sloppy	bytecode	accepted
+@@ -3100 +3101 @@
+-end	2	T000194	B1	sloppy	bytecode	accepted
++begin	1	T000194	B1	sloppy	native
+@@ -3102 +3103 @@
+-begin	1	T000194	B1	sloppy	native
++end	1	T000194	B1	sloppy	native	accepted
+@@ -3104 +3105 @@
+-end	1	T000194	B1	sloppy	native	accepted
++begin	2	T000195	B1	strict	bytecode
+@@ -3106 +3107 @@
+-begin	2	T000195	B1	strict	bytecode
++end	2	T000195	B1	strict	bytecode	accepted
+@@ -3108 +3109 @@
+-end	2	T000195	B1	strict	bytecode	accepted
++begin	1	T000195	B1	strict	native
+@@ -3110 +3110,0 @@
+-begin	1	T000195	B1	strict	native
+@@ -3118,0 +3119 @@
++end	2	T000195	B1	sloppy	native	accepted
+@@ -3120 +3121 @@
+-end	2	T000195	B1	sloppy	native	accepted
++begin	1	T000196	B1	strict	bytecode
+@@ -3122 +3123 @@
+-begin	1	T000196	B1	strict	bytecode
++end	1	T000196	B1	strict	bytecode	accepted
+@@ -3124 +3125 @@
+-end	1	T000196	B1	strict	bytecode	accepted
++begin	2	T000196	B1	strict	native
+@@ -3126 +3127 @@
+-begin	2	T000196	B1	strict	native
++end	2	T000196	B1	strict	native	accepted
+@@ -3128 +3129 @@
+-end	2	T000196	B1	strict	native	accepted
++begin	1	T000196	B1	sloppy	bytecode
+@@ -3130 +3131 @@
+-begin	1	T000196	B1	sloppy	bytecode
++end	1	T000196	B1	sloppy	bytecode	accepted
+@@ -3132 +3133 @@
+-end	1	T000196	B1	sloppy	bytecode	accepted
++begin	2	T000196	B1	sloppy	native
+@@ -3134 +3135 @@
+-begin	2	T000196	B1	sloppy	native
++end	2	T000196	B1	sloppy	native	accepted
+@@ -3136 +3137 @@
+-end	2	T000196	B1	sloppy	native	accepted
++begin	1	T000197	B1	strict	bytecode
+@@ -3138 +3138,0 @@
+-begin	1	T000197	B1	strict	bytecode
+@@ -3146,0 +3147 @@
++end	1	T000197	B1	sloppy	bytecode	accepted
+@@ -3148 +3149 @@
+-end	1	T000197	B1	sloppy	bytecode	accepted
++begin	2	T000197	B1	sloppy	native
+@@ -3150 +3151 @@
+-begin	2	T000197	B1	sloppy	native
++end	2	T000197	B1	sloppy	native	accepted
+@@ -3152 +3153 @@
+-end	2	T000197	B1	sloppy	native	accepted
++begin	1	T000198	B1	strict	bytecode
+@@ -3154 +3155 @@
+-begin	1	T000198	B1	strict	bytecode
++end	1	T000198	B1	strict	bytecode	accepted
+@@ -3156 +3157 @@
+-end	1	T000198	B1	strict	bytecode	accepted
++begin	2	T000198	B1	strict	native
+@@ -3158 +3159 @@
+-begin	2	T000198	B1	strict	native
++end	2	T000198	B1	strict	native	accepted
+@@ -3160 +3161 @@
+-end	2	T000198	B1	strict	native	accepted
++begin	1	T000198	B1	sloppy	bytecode
+@@ -3162 +3163 @@
+-begin	1	T000198	B1	sloppy	bytecode
++end	1	T000198	B1	sloppy	bytecode	accepted
+@@ -3164 +3165 @@
+-end	1	T000198	B1	sloppy	bytecode	accepted
++begin	2	T000198	B1	sloppy	native
+@@ -3166 +3166,0 @@
+-begin	2	T000198	B1	sloppy	native
+@@ -3170,0 +3171 @@
++end	1	T000199	B1	strict	bytecode	accepted
+@@ -3172 +3173 @@
+-end	1	T000199	B1	strict	bytecode	accepted
++begin	2	T000199	B1	strict	native
+@@ -3174 +3175 @@
+-begin	2	T000199	B1	strict	native
++end	2	T000199	B1	strict	native	accepted
+@@ -3176 +3177 @@
+-end	2	T000199	B1	strict	native	accepted
++begin	1	T000199	B1	sloppy	bytecode
+@@ -3178 +3179 @@
+-begin	1	T000199	B1	sloppy	bytecode
++end	1	T000199	B1	sloppy	bytecode	accepted
+@@ -3180 +3181 @@
+-end	1	T000199	B1	sloppy	bytecode	accepted
++begin	2	T000199	B1	sloppy	native
+@@ -3182 +3182,0 @@
+-begin	2	T000199	B1	sloppy	native
+@@ -3186,0 +3187 @@
++end	1	T000200	B1	strict	bytecode	accepted
+@@ -3188 +3189 @@
+-end	1	T000200	B1	strict	bytecode	accepted
++begin	2	T000200	B1	strict	native
+@@ -3190 +3190,0 @@
+-begin	2	T000200	B1	strict	native
+@@ -3214,0 +3215 @@
++end	1	T000201	B1	sloppy	native	accepted
+@@ -3216 +3217 @@
+-end	1	T000201	B1	sloppy	native	accepted
++begin	2	T000202	B1	strict	bytecode
+@@ -3218 +3218,0 @@
+-begin	2	T000202	B1	strict	bytecode
+@@ -3234,0 +3235 @@
++end	2	T000203	B1	strict	bytecode	accepted
+@@ -3236 +3237 @@
+-end	2	T000203	B1	strict	bytecode	accepted
++begin	1	T000203	B1	strict	native
+@@ -3238 +3238,0 @@
+-begin	1	T000203	B1	strict	native
+@@ -3274,0 +3275 @@
++end	2	T000205	B1	sloppy	bytecode	accepted
+@@ -3276 +3277 @@
+-end	2	T000205	B1	sloppy	bytecode	accepted
++begin	1	T000205	B1	sloppy	native
+@@ -3278 +3278,0 @@
+-begin	1	T000205	B1	sloppy	native
+@@ -3282,0 +3283 @@
++end	2	T000206	B1	strict	bytecode	accepted
+@@ -3284 +3285 @@
+-end	2	T000206	B1	strict	bytecode	accepted
++begin	1	T000206	B1	strict	native
+@@ -3286 +3286,0 @@
+-begin	1	T000206	B1	strict	native
+@@ -3290,0 +3291 @@
++end	1	T000206	B1	sloppy	bytecode	accepted
+@@ -3292 +3293 @@
+-end	1	T000206	B1	sloppy	bytecode	accepted
++begin	2	T000206	B1	sloppy	native
+@@ -3294 +3295 @@
+-begin	2	T000206	B1	sloppy	native
++end	1	T000206	B1	sloppy	native	accepted
+@@ -3296 +3297 @@
+-end	1	T000206	B1	sloppy	native	accepted
++begin	2	T000207	B1	strict	bytecode
+@@ -3298 +3298,0 @@
+-begin	2	T000207	B1	strict	bytecode
+@@ -3318,0 +3319 @@
++end	2	T000208	B1	strict	native	accepted
+@@ -3320 +3321 @@
+-end	2	T000208	B1	strict	native	accepted
++begin	1	T000208	B1	sloppy	bytecode
+@@ -3322 +3323 @@
+-begin	1	T000208	B1	sloppy	bytecode
++end	1	T000208	B1	sloppy	bytecode	accepted
+@@ -3324 +3325,2 @@
+-end	1	T000208	B1	sloppy	bytecode	accepted
++begin	2	T000208	B1	sloppy	native
++end	2	T000208	B1	sloppy	native	accepted
+@@ -3326 +3327,0 @@
+-begin	2	T000208	B1	sloppy	native
+@@ -3328 +3329 @@
+-end	2	T000208	B1	sloppy	native	accepted
++begin	1	T000209	B1	strict	bytecode
+@@ -3330 +3331 @@
+-begin	1	T000209	B1	strict	bytecode
++end	1	T000209	B1	strict	bytecode	accepted
+@@ -3332 +3333 @@
+-end	1	T000209	B1	strict	bytecode	accepted
++begin	2	T000209	B1	strict	native
+@@ -3334 +3335 @@
+-begin	2	T000209	B1	strict	native
++end	2	T000209	B1	strict	native	accepted
+@@ -3336 +3337 @@
+-end	2	T000209	B1	strict	native	accepted
++begin	1	T000209	B1	sloppy	bytecode
+@@ -3338 +3339 @@
+-begin	1	T000209	B1	sloppy	bytecode
++end	1	T000209	B1	sloppy	bytecode	accepted
+@@ -3340 +3341 @@
+-end	1	T000209	B1	sloppy	bytecode	accepted
++begin	2	T000209	B1	sloppy	native
+@@ -3342 +3342,0 @@
+-begin	2	T000209	B1	sloppy	native
+@@ -3346,0 +3347 @@
++end	1	T000210	B1	strict	bytecode	accepted
+@@ -3348 +3349 @@
+-end	1	T000210	B1	strict	bytecode	accepted
++begin	2	T000210	B1	strict	native
+@@ -3350 +3350,0 @@
+-begin	2	T000210	B1	strict	native
+@@ -3358,0 +3359 @@
++end	2	T000210	B1	sloppy	native	accepted
+@@ -3360 +3361 @@
+-end	2	T000210	B1	sloppy	native	accepted
++begin	1	T000211	B1	strict	bytecode
+@@ -3362 +3362,0 @@
+-begin	1	T000211	B1	strict	bytecode
+@@ -3434,0 +3435 @@
++end	1	T000215	B1	sloppy	bytecode	accepted
+@@ -3436 +3437 @@
+-end	1	T000215	B1	sloppy	bytecode	accepted
++begin	2	T000215	B1	sloppy	native
+@@ -3438 +3439 @@
+-begin	2	T000215	B1	sloppy	native
++end	2	T000215	B1	sloppy	native	accepted
+@@ -3440 +3441 @@
+-end	2	T000215	B1	sloppy	native	accepted
++begin	1	T000216	B1	strict	bytecode
+@@ -3442 +3442,0 @@
+-begin	1	T000216	B1	strict	bytecode
+@@ -3446,0 +3447 @@
++end	1	T000216	B1	strict	native	accepted
+@@ -3448 +3449 @@
+-end	1	T000216	B1	strict	native	accepted
++begin	2	T000216	B1	sloppy	bytecode
+@@ -3450 +3451 @@
+-begin	2	T000216	B1	sloppy	bytecode
++end	2	T000216	B1	sloppy	bytecode	accepted
+@@ -3452 +3453 @@
+-end	2	T000216	B1	sloppy	bytecode	accepted
++begin	1	T000216	B1	sloppy	native
+@@ -3454 +3455 @@
+-begin	1	T000216	B1	sloppy	native
++end	1	T000216	B1	sloppy	native	accepted
+@@ -3456 +3457 @@
+-end	1	T000216	B1	sloppy	native	accepted
++begin	2	T000217	B1	strict	bytecode
+@@ -3458 +3459 @@
+-begin	2	T000217	B1	strict	bytecode
++end	1	T000217	B1	strict	bytecode	accepted
+@@ -3460 +3461 @@
+-end	1	T000217	B1	strict	bytecode	accepted
++begin	2	T000217	B1	strict	native
+@@ -3462 +3462,0 @@
+-begin	2	T000217	B1	strict	native
+@@ -3474,0 +3475 @@
++end	2	T000218	B1	strict	bytecode	accepted
+@@ -3476 +3477 @@
+-end	2	T000218	B1	strict	bytecode	accepted
++begin	1	T000218	B1	strict	native
+@@ -3478 +3479 @@
+-begin	1	T000218	B1	strict	native
++end	1	T000218	B1	strict	native	accepted
+@@ -3480 +3481 @@
+-end	1	T000218	B1	strict	native	accepted
++begin	2	T000218	B1	sloppy	bytecode
+@@ -3482 +3483 @@
+-begin	2	T000218	B1	sloppy	bytecode
++end	2	T000218	B1	sloppy	bytecode	accepted
+@@ -3484 +3485 @@
+-end	2	T000218	B1	sloppy	bytecode	accepted
++begin	1	T000218	B1	sloppy	native
+@@ -3486 +3487 @@
+-begin	1	T000218	B1	sloppy	native
++end	1	T000218	B1	sloppy	native	accepted
+@@ -3488 +3489 @@
+-end	1	T000218	B1	sloppy	native	accepted
++begin	2	T000219	B1	strict	bytecode
+@@ -3490 +3491 @@
+-begin	2	T000219	B1	strict	bytecode
++end	2	T000219	B1	strict	bytecode	accepted
+@@ -3492 +3493 @@
+-end	2	T000219	B1	strict	bytecode	accepted
++begin	1	T000219	B1	strict	native
+@@ -3494 +3495 @@
+-begin	1	T000219	B1	strict	native
++end	1	T000219	B1	strict	native	accepted
+@@ -3496 +3497 @@
+-end	1	T000219	B1	strict	native	accepted
++begin	2	T000219	B1	sloppy	bytecode
+@@ -3498 +3499 @@
+-begin	2	T000219	B1	sloppy	bytecode
++end	2	T000219	B1	sloppy	bytecode	accepted
+@@ -3500 +3501 @@
+-end	2	T000219	B1	sloppy	bytecode	accepted
++begin	1	T000219	B1	sloppy	native
+@@ -3502 +3502,0 @@
+-begin	1	T000219	B1	sloppy	native
+@@ -3578,0 +3579 @@
++end	1	T000224	B1	sloppy	bytecode	accepted
+@@ -3580 +3581 @@
+-end	1	T000224	B1	sloppy	bytecode	accepted
++begin	2	T000224	B1	sloppy	native
+@@ -3582 +3583 @@
+-begin	2	T000224	B1	sloppy	native
++end	2	T000224	B1	sloppy	native	accepted
+@@ -3584 +3585 @@
+-end	2	T000224	B1	sloppy	native	accepted
++begin	1	T000225	B1	strict	bytecode
+@@ -3586 +3587 @@
+-begin	1	T000225	B1	strict	bytecode
++end	1	T000225	B1	strict	bytecode	accepted
+@@ -3588 +3589 @@
+-end	1	T000225	B1	strict	bytecode	accepted
++begin	2	T000225	B1	strict	native
+@@ -3590 +3591 @@
+-begin	2	T000225	B1	strict	native
++end	2	T000225	B1	strict	native	accepted
+@@ -3592 +3593 @@
+-end	2	T000225	B1	strict	native	accepted
++begin	1	T000225	B1	sloppy	bytecode
+@@ -3594 +3595 @@
+-begin	1	T000225	B1	sloppy	bytecode
++end	1	T000225	B1	sloppy	bytecode	accepted
+@@ -3596 +3597 @@
+-end	1	T000225	B1	sloppy	bytecode	accepted
++begin	2	T000225	B1	sloppy	native
+@@ -3598 +3599 @@
+-begin	2	T000225	B1	sloppy	native
++end	2	T000225	B1	sloppy	native	accepted
+@@ -3600 +3601 @@
+-end	2	T000225	B1	sloppy	native	accepted
++begin	1	T000226	B1	strict	bytecode
+@@ -3602 +3603 @@
+-begin	1	T000226	B1	strict	bytecode
++end	1	T000226	B1	strict	bytecode	accepted
+@@ -3604 +3605 @@
+-end	1	T000226	B1	strict	bytecode	accepted
++begin	2	T000226	B1	strict	native
+@@ -3606 +3607 @@
+-begin	2	T000226	B1	strict	native
++end	2	T000226	B1	strict	native	accepted
+@@ -3608 +3609 @@
+-end	2	T000226	B1	strict	native	accepted
++begin	1	T000226	B1	sloppy	bytecode
+@@ -3610 +3611 @@
+-begin	1	T000226	B1	sloppy	bytecode
++end	1	T000226	B1	sloppy	bytecode	accepted
+@@ -3612 +3613 @@
+-end	1	T000226	B1	sloppy	bytecode	accepted
++begin	2	T000226	B1	sloppy	native
+@@ -3614 +3615 @@
+-begin	2	T000226	B1	sloppy	native
++end	2	T000226	B1	sloppy	native	accepted
+@@ -3616 +3617 @@
+-end	2	T000226	B1	sloppy	native	accepted
++begin	1	T000227	B1	strict	bytecode
+@@ -3618 +3619 @@
+-begin	1	T000227	B1	strict	bytecode
++end	1	T000227	B1	strict	bytecode	accepted
+@@ -3620 +3621 @@
+-end	1	T000227	B1	strict	bytecode	accepted
++begin	2	T000227	B1	strict	native
+@@ -3622 +3623 @@
+-begin	2	T000227	B1	strict	native
++end	2	T000227	B1	strict	native	accepted
+@@ -3624 +3625 @@
+-end	2	T000227	B1	strict	native	accepted
++begin	1	T000227	B1	sloppy	bytecode
+@@ -3626 +3626,0 @@
+-begin	1	T000227	B1	sloppy	bytecode
+@@ -3634,0 +3635 @@
++end	1	T000228	B1	strict	bytecode	accepted
+@@ -3636 +3637 @@
+-end	1	T000228	B1	strict	bytecode	accepted
++begin	2	T000228	B1	strict	native
+@@ -3638 +3638,0 @@
+-begin	2	T000228	B1	strict	native
+@@ -3646,0 +3647 @@
++end	1	T000228	B1	sloppy	native	accepted
+@@ -3648 +3649 @@
+-end	1	T000228	B1	sloppy	native	accepted
++begin	2	T000229	B1	strict	bytecode
+@@ -3650 +3650,0 @@
+-begin	2	T000229	B1	strict	bytecode
+@@ -3654,0 +3655 @@
++end	2	T000229	B1	strict	native	accepted
+@@ -3656 +3657 @@
+-end	2	T000229	B1	strict	native	accepted
++begin	1	T000229	B1	sloppy	bytecode
+@@ -3658 +3658,0 @@
+-begin	1	T000229	B1	sloppy	bytecode
+@@ -3678,0 +3679 @@
++end	2	T000230	B1	sloppy	native	accepted
+@@ -3680 +3681 @@
+-end	2	T000230	B1	sloppy	native	accepted
++begin	1	T000231	B1	strict	bytecode
+@@ -3682 +3682,0 @@
+-begin	1	T000231	B1	strict	bytecode
+@@ -3686,0 +3687 @@
++end	2	T000231	B1	strict	native	accepted
+@@ -3688 +3689 @@
+-end	2	T000231	B1	strict	native	accepted
++begin	1	T000231	B1	sloppy	bytecode
+@@ -3690 +3691 @@
+-begin	1	T000231	B1	sloppy	bytecode
++end	1	T000231	B1	sloppy	bytecode	accepted
+@@ -3692 +3693 @@
+-end	1	T000231	B1	sloppy	bytecode	accepted
++begin	2	T000231	B1	sloppy	native
+@@ -3694 +3694,0 @@
+-begin	2	T000231	B1	sloppy	native
+@@ -3718,0 +3719 @@
++end	2	T000233	B1	strict	native	accepted
+@@ -3720 +3721 @@
+-end	2	T000233	B1	strict	native	accepted
++begin	1	T000233	B1	sloppy	bytecode
+@@ -3722 +3723 @@
+-begin	1	T000233	B1	sloppy	bytecode
++end	1	T000233	B1	sloppy	bytecode	accepted
+@@ -3724 +3725 @@
+-end	1	T000233	B1	sloppy	bytecode	accepted
++begin	2	T000233	B1	sloppy	native
+@@ -3726 +3727 @@
+-begin	2	T000233	B1	sloppy	native
++end	2	T000233	B1	sloppy	native	accepted
+@@ -3728 +3729 @@
+-end	2	T000233	B1	sloppy	native	accepted
++begin	1	T000234	B1	strict	bytecode
+@@ -3730 +3731 @@
+-begin	1	T000234	B1	strict	bytecode
++end	1	T000234	B1	strict	bytecode	accepted
+@@ -3732 +3733 @@
+-end	1	T000234	B1	strict	bytecode	accepted
++begin	2	T000234	B1	strict	native
+@@ -3734 +3735 @@
+-begin	2	T000234	B1	strict	native
++end	2	T000234	B1	strict	native	accepted
+@@ -3736 +3737 @@
+-end	2	T000234	B1	strict	native	accepted
++begin	1	T000234	B1	sloppy	bytecode
+@@ -3738 +3738,0 @@
+-begin	1	T000234	B1	sloppy	bytecode
+@@ -3766,0 +3767 @@
++end	2	T000236	B1	strict	native	accepted
+@@ -3768 +3769 @@
+-end	2	T000236	B1	strict	native	accepted
++begin	1	T000236	B1	sloppy	bytecode
+@@ -3770 +3771 @@
+-begin	1	T000236	B1	sloppy	bytecode
++end	1	T000236	B1	sloppy	bytecode	accepted
+@@ -3772 +3773 @@
+-end	1	T000236	B1	sloppy	bytecode	accepted
++begin	2	T000236	B1	sloppy	native
+@@ -3774 +3775 @@
+-begin	2	T000236	B1	sloppy	native
++end	1	T000236	B1	sloppy	native	accepted
+@@ -3776 +3777 @@
+-end	1	T000236	B1	sloppy	native	accepted
++begin	2	T000237	B1	strict	bytecode
+@@ -3778 +3779 @@
+-begin	2	T000237	B1	strict	bytecode
++end	2	T000237	B1	strict	bytecode	accepted
+@@ -3780 +3781 @@
+-end	2	T000237	B1	strict	bytecode	accepted
++begin	1	T000237	B1	strict	native
+@@ -3782 +3783 @@
+-begin	1	T000237	B1	strict	native
++end	1	T000237	B1	strict	native	accepted
+@@ -3784 +3785 @@
+-end	1	T000237	B1	strict	native	accepted
++begin	2	T000237	B1	sloppy	bytecode
+@@ -3786 +3787 @@
+-begin	2	T000237	B1	sloppy	bytecode
++end	2	T000237	B1	sloppy	bytecode	accepted
+@@ -3788 +3789 @@
+-end	2	T000237	B1	sloppy	bytecode	accepted
++begin	1	T000237	B1	sloppy	native
+@@ -3790 +3791 @@
+-begin	1	T000237	B1	sloppy	native
++end	1	T000237	B1	sloppy	native	accepted
+@@ -3792 +3793 @@
+-end	1	T000237	B1	sloppy	native	accepted
++begin	2	T000238	B1	strict	bytecode
+@@ -3794 +3795 @@
+-begin	2	T000238	B1	strict	bytecode
++end	2	T000238	B1	strict	bytecode	accepted
+@@ -3796 +3797 @@
+-end	2	T000238	B1	strict	bytecode	accepted
++begin	1	T000238	B1	strict	native
+@@ -3798 +3799 @@
+-begin	1	T000238	B1	strict	native
++end	1	T000238	B1	strict	native	accepted
+@@ -3800 +3801 @@
+-end	1	T000238	B1	strict	native	accepted
++begin	2	T000238	B1	sloppy	bytecode
+@@ -3802 +3803 @@
+-begin	2	T000238	B1	sloppy	bytecode
++end	2	T000238	B1	sloppy	bytecode	accepted
+@@ -3804 +3805 @@
+-end	2	T000238	B1	sloppy	bytecode	accepted
++begin	1	T000238	B1	sloppy	native
+@@ -3806 +3807 @@
+-begin	1	T000238	B1	sloppy	native
++end	1	T000238	B1	sloppy	native	accepted
+@@ -3808 +3809 @@
+-end	1	T000238	B1	sloppy	native	accepted
++begin	2	T000239	B1	strict	bytecode
+@@ -3810 +3811 @@
+-begin	2	T000239	B1	strict	bytecode
++end	2	T000239	B1	strict	bytecode	accepted
+@@ -3812 +3813 @@
+-end	2	T000239	B1	strict	bytecode	accepted
++begin	1	T000239	B1	strict	native
+@@ -3814 +3815 @@
+-begin	1	T000239	B1	strict	native
++end	1	T000239	B1	strict	native	accepted
+@@ -3816 +3817 @@
+-end	1	T000239	B1	strict	native	accepted
++begin	2	T000239	B1	sloppy	bytecode
+@@ -3818 +3819 @@
+-begin	2	T000239	B1	sloppy	bytecode
++end	2	T000239	B1	sloppy	bytecode	accepted
+@@ -3820 +3821 @@
+-end	2	T000239	B1	sloppy	bytecode	accepted
++begin	1	T000239	B1	sloppy	native
+@@ -3822 +3823 @@
+-begin	1	T000239	B1	sloppy	native
++end	1	T000239	B1	sloppy	native	accepted
+@@ -3824 +3825 @@
+-end	1	T000239	B1	sloppy	native	accepted
++begin	2	T000240	B1	strict	bytecode
+@@ -3826 +3827 @@
+-begin	2	T000240	B1	strict	bytecode
++end	2	T000240	B1	strict	bytecode	accepted
+@@ -3828 +3829 @@
+-end	2	T000240	B1	strict	bytecode	accepted
++begin	1	T000240	B1	strict	native
+@@ -3830 +3831 @@
+-begin	1	T000240	B1	strict	native
++end	1	T000240	B1	strict	native	accepted
+@@ -3832 +3833 @@
+-end	1	T000240	B1	strict	native	accepted
++begin	2	T000240	B1	sloppy	bytecode
+@@ -3834 +3834,0 @@
+-begin	2	T000240	B1	sloppy	bytecode
+@@ -3842,0 +3843 @@
++end	1	T000241	B1	strict	bytecode	accepted
+@@ -3844 +3845 @@
+-end	1	T000241	B1	strict	bytecode	accepted
++begin	2	T000241	B1	strict	native
+@@ -3846 +3847 @@
+-begin	2	T000241	B1	strict	native
++end	2	T000241	B1	strict	native	accepted
+@@ -3848 +3849 @@
+-end	2	T000241	B1	strict	native	accepted
++begin	1	T000241	B1	sloppy	bytecode
+@@ -3850 +3851 @@
+-begin	1	T000241	B1	sloppy	bytecode
++end	1	T000241	B1	sloppy	bytecode	accepted
+@@ -3852 +3853 @@
+-end	1	T000241	B1	sloppy	bytecode	accepted
++begin	2	T000241	B1	sloppy	native
+@@ -3854 +3854,0 @@
+-begin	2	T000241	B1	sloppy	native
+@@ -3858,0 +3859 @@
++end	1	T000242	B1	strict	bytecode	accepted
+@@ -3860 +3861 @@
+-end	1	T000242	B1	strict	bytecode	accepted
++begin	2	T000242	B1	strict	native
+@@ -3862 +3863 @@
+-begin	2	T000242	B1	strict	native
++end	2	T000242	B1	strict	native	accepted
+@@ -3864 +3864,0 @@
+-end	2	T000242	B1	strict	native	accepted
+@@ -3866,0 +3867 @@
++end	1	T000242	B1	sloppy	bytecode	accepted
+@@ -3868 +3869 @@
+-end	1	T000242	B1	sloppy	bytecode	accepted
++begin	2	T000242	B1	sloppy	native
+@@ -3870 +3871 @@
+-begin	2	T000242	B1	sloppy	native
++end	2	T000242	B1	sloppy	native	accepted
+@@ -3872 +3873 @@
+-end	2	T000242	B1	sloppy	native	accepted
++begin	1	T000243	B1	strict	bytecode
+@@ -3874 +3875 @@
+-begin	1	T000243	B1	strict	bytecode
++end	1	T000243	B1	strict	bytecode	accepted
+@@ -3876 +3877 @@
+-end	1	T000243	B1	strict	bytecode	accepted
++begin	2	T000243	B1	strict	native
+@@ -3878 +3879 @@
+-begin	2	T000243	B1	strict	native
++end	2	T000243	B1	strict	native	accepted
+@@ -3880 +3881 @@
+-end	2	T000243	B1	strict	native	accepted
++begin	1	T000243	B1	sloppy	bytecode
+@@ -3882 +3883 @@
+-begin	1	T000243	B1	sloppy	bytecode
++end	1	T000243	B1	sloppy	bytecode	accepted
+@@ -3884 +3885 @@
+-end	1	T000243	B1	sloppy	bytecode	accepted
++begin	2	T000243	B1	sloppy	native
+@@ -3886 +3887 @@
+-begin	2	T000243	B1	sloppy	native
++end	2	T000243	B1	sloppy	native	accepted
+@@ -3888 +3889 @@
+-end	2	T000243	B1	sloppy	native	accepted
++begin	1	T000244	B1	raw	bytecode
+@@ -3890 +3891 @@
+-begin	1	T000244	B1	raw	bytecode
++end	1	T000244	B1	raw	bytecode	accepted
+@@ -3892 +3893 @@
+-end	1	T000244	B1	raw	bytecode	accepted
++begin	2	T000244	B1	raw	native
+@@ -3894 +3895 @@
+-begin	2	T000244	B1	raw	native
++end	2	T000244	B1	raw	native	accepted
+@@ -3896 +3897 @@
+-end	2	T000244	B1	raw	native	accepted
++begin	1	T000245	B1	raw	bytecode
+@@ -3898 +3899 @@
+-begin	1	T000245	B1	raw	bytecode
++end	1	T000245	B1	raw	bytecode	accepted
+@@ -3900 +3901 @@
+-end	1	T000245	B1	raw	bytecode	accepted
++begin	2	T000245	B1	raw	native
+@@ -3902 +3903 @@
+-begin	2	T000245	B1	raw	native
++end	2	T000245	B1	raw	native	accepted
+@@ -3904 +3905 @@
+-end	2	T000245	B1	raw	native	accepted
++begin	1	T000246	B1	raw	bytecode
+@@ -3906 +3907 @@
+-begin	1	T000246	B1	raw	bytecode
++end	1	T000246	B1	raw	bytecode	accepted
+@@ -3908 +3909 @@
+-end	1	T000246	B1	raw	bytecode	accepted
++begin	2	T000246	B1	raw	native
+@@ -3910 +3911 @@
+-begin	2	T000246	B1	raw	native
++end	2	T000246	B1	raw	native	accepted
+@@ -3912 +3913 @@
+-end	2	T000246	B1	raw	native	accepted
++begin	1	T000247	B1	strict	bytecode
+@@ -3914 +3914,0 @@
+-begin	1	T000247	B1	strict	bytecode
+@@ -3918,0 +3919 @@
++end	1	T000247	B1	strict	native	accepted
+@@ -3920 +3921 @@
+-end	1	T000247	B1	strict	native	accepted
++begin	2	T000247	B1	sloppy	bytecode
+@@ -3922 +3922,0 @@
+-begin	2	T000247	B1	sloppy	bytecode
+@@ -3930,0 +3931 @@
++end	1	T000248	B1	strict	bytecode	accepted
+@@ -3932 +3933 @@
+-end	1	T000248	B1	strict	bytecode	accepted
++begin	2	T000248	B1	strict	native
+@@ -3934 +3935 @@
+-begin	2	T000248	B1	strict	native
++end	2	T000248	B1	strict	native	accepted
+@@ -3936 +3937 @@
+-end	2	T000248	B1	strict	native	accepted
++begin	1	T000248	B1	sloppy	bytecode
+@@ -3938 +3939 @@
+-begin	1	T000248	B1	sloppy	bytecode
++end	1	T000248	B1	sloppy	bytecode	accepted
+@@ -3940 +3941 @@
+-end	1	T000248	B1	sloppy	bytecode	accepted
++begin	2	T000248	B1	sloppy	native
+@@ -3942 +3943 @@
+-begin	2	T000248	B1	sloppy	native
++end	2	T000248	B1	sloppy	native	accepted
+@@ -3944 +3945 @@
+-end	2	T000248	B1	sloppy	native	accepted
++begin	1	T000249	B1	strict	bytecode
+@@ -3946 +3947 @@
+-begin	1	T000249	B1	strict	bytecode
++end	1	T000249	B1	strict	bytecode	accepted
+@@ -3948 +3949 @@
+-end	1	T000249	B1	strict	bytecode	accepted
++begin	2	T000249	B1	strict	native
+@@ -3950 +3951 @@
+-begin	2	T000249	B1	strict	native
++end	2	T000249	B1	strict	native	accepted
+@@ -3952 +3953 @@
+-end	2	T000249	B1	strict	native	accepted
++begin	1	T000249	B1	sloppy	bytecode
+@@ -3954 +3954,0 @@
+-begin	1	T000249	B1	sloppy	bytecode
+@@ -3956,0 +3957 @@
++begin	2	T000249	B1	sloppy	native
+@@ -3958 +3958,0 @@
+-begin	2	T000249	B1	sloppy	native
+@@ -3962,0 +3963 @@
++end	1	T000250	B1	sloppy	bytecode	accepted
+@@ -3964 +3965 @@
+-end	1	T000250	B1	sloppy	bytecode	accepted
++begin	2	T000250	B1	sloppy	native
+@@ -3966 +3967 @@
+-begin	2	T000250	B1	sloppy	native
++end	2	T000250	B1	sloppy	native	accepted
+@@ -3968 +3969 @@
+-end	2	T000250	B1	sloppy	native	accepted
++begin	1	T000251	B1	sloppy	bytecode
+@@ -3970 +3970,0 @@
+-begin	1	T000251	B1	sloppy	bytecode
+@@ -3974,0 +3975 @@
++end	2	T000251	B1	sloppy	native	accepted
+@@ -3976 +3977 @@
+-end	2	T000251	B1	sloppy	native	accepted
++begin	1	T000252	B1	sloppy	bytecode
+@@ -3978 +3979 @@
+-begin	1	T000252	B1	sloppy	bytecode
++end	1	T000252	B1	sloppy	bytecode	accepted
+@@ -3980 +3981 @@
+-end	1	T000252	B1	sloppy	bytecode	accepted
++begin	2	T000252	B1	sloppy	native
+@@ -3982 +3983 @@
+-begin	2	T000252	B1	sloppy	native
++end	2	T000252	B1	sloppy	native	accepted
+@@ -3984 +3985 @@
+-end	2	T000252	B1	sloppy	native	accepted
++begin	1	T000253	B1	sloppy	bytecode
+@@ -3986 +3987 @@
+-begin	1	T000253	B1	sloppy	bytecode
++end	1	T000253	B1	sloppy	bytecode	accepted
+@@ -3988 +3989 @@
+-end	1	T000253	B1	sloppy	bytecode	accepted
++begin	2	T000253	B1	sloppy	native
+@@ -3990 +3991 @@
+-begin	2	T000253	B1	sloppy	native
++end	2	T000253	B1	sloppy	native	accepted
+@@ -3992 +3993 @@
+-end	2	T000253	B1	sloppy	native	accepted
++begin	1	T000254	B1	sloppy	bytecode
+@@ -3994 +3995 @@
+-begin	1	T000254	B1	sloppy	bytecode
++end	1	T000254	B1	sloppy	bytecode	accepted
+@@ -3996 +3997 @@
+-end	1	T000254	B1	sloppy	bytecode	accepted
++begin	2	T000254	B1	sloppy	native
+@@ -3998 +3999 @@
+-begin	2	T000254	B1	sloppy	native
++end	2	T000254	B1	sloppy	native	accepted
+@@ -4000 +4001 @@
+-end	2	T000254	B1	sloppy	native	accepted
++begin	1	T000255	B1	sloppy	bytecode
+@@ -4002 +4003 @@
+-begin	1	T000255	B1	sloppy	bytecode
++end	1	T000255	B1	sloppy	bytecode	accepted
+@@ -4004 +4005 @@
+-end	1	T000255	B1	sloppy	bytecode	accepted
++begin	2	T000255	B1	sloppy	native
+@@ -4006 +4007 @@
+-begin	2	T000255	B1	sloppy	native
++end	2	T000255	B1	sloppy	native	accepted
+@@ -4008 +4009 @@
+-end	2	T000255	B1	sloppy	native	accepted
++begin	1	T000256	B1	sloppy	bytecode
+@@ -4010 +4011 @@
+-begin	1	T000256	B1	sloppy	bytecode
++end	1	T000256	B1	sloppy	bytecode	accepted
+@@ -4012 +4013 @@
+-end	1	T000256	B1	sloppy	bytecode	accepted
++begin	2	T000256	B1	sloppy	native
+@@ -4014 +4015 @@
+-begin	2	T000256	B1	sloppy	native
++end	2	T000256	B1	sloppy	native	accepted
+@@ -4016 +4017 @@
+-end	2	T000256	B1	sloppy	native	accepted
++begin	1	T000257	B1	sloppy	bytecode
+@@ -4018 +4018,0 @@
+-begin	1	T000257	B1	sloppy	bytecode
+@@ -4030,0 +4031 @@
++end	1	T000258	B1	sloppy	native	accepted
+@@ -4032 +4033 @@
+-end	1	T000258	B1	sloppy	native	accepted
++begin	2	T000259	B1	sloppy	bytecode
+@@ -4034 +4034,0 @@
+-begin	2	T000259	B1	sloppy	bytecode
+@@ -4038,0 +4039 @@
++end	2	T000259	B1	sloppy	native	accepted
+@@ -4040 +4041 @@
+-end	2	T000259	B1	sloppy	native	accepted
++begin	1	T000260	B1	sloppy	bytecode
+@@ -4042 +4043 @@
+-begin	1	T000260	B1	sloppy	bytecode
++end	1	T000260	B1	sloppy	bytecode	accepted
+@@ -4044 +4045 @@
+-end	1	T000260	B1	sloppy	bytecode	accepted
++begin	2	T000260	B1	sloppy	native
+@@ -4046 +4046,0 @@
+-begin	2	T000260	B1	sloppy	native
+@@ -4050,0 +4051 @@
++end	1	T000261	B1	sloppy	bytecode	accepted
+@@ -4052 +4053 @@
+-end	1	T000261	B1	sloppy	bytecode	accepted
++begin	2	T000261	B1	sloppy	native
+@@ -4054 +4055 @@
+-begin	2	T000261	B1	sloppy	native
++end	2	T000261	B1	sloppy	native	accepted
+@@ -4056 +4057 @@
+-end	2	T000261	B1	sloppy	native	accepted
++begin	1	T000262	B1	sloppy	bytecode
+@@ -4058 +4059 @@
+-begin	1	T000262	B1	sloppy	bytecode
++end	1	T000262	B1	sloppy	bytecode	accepted
+@@ -4060 +4061 @@
+-end	1	T000262	B1	sloppy	bytecode	accepted
++begin	2	T000262	B1	sloppy	native
+@@ -4062 +4062,0 @@
+-begin	2	T000262	B1	sloppy	native
+@@ -4082,0 +4083 @@
++end	2	T000265	B1	sloppy	bytecode	accepted
+@@ -4084 +4085 @@
+-end	2	T000265	B1	sloppy	bytecode	accepted
++begin	1	T000265	B1	sloppy	native
+@@ -4086 +4087 @@
+-begin	1	T000265	B1	sloppy	native
++end	1	T000265	B1	sloppy	native	accepted
+@@ -4088 +4089 @@
+-end	1	T000265	B1	sloppy	native	accepted
++begin	2	T000266	B1	sloppy	bytecode
+@@ -4090 +4091 @@
+-begin	2	T000266	B1	sloppy	bytecode
++end	2	T000266	B1	sloppy	bytecode	accepted
+@@ -4092 +4093 @@
+-end	2	T000266	B1	sloppy	bytecode	accepted
++begin	1	T000266	B1	sloppy	native
+@@ -4094 +4095 @@
+-begin	1	T000266	B1	sloppy	native
++end	1	T000266	B1	sloppy	native	accepted
+@@ -4096 +4097 @@
+-end	1	T000266	B1	sloppy	native	accepted
++begin	2	T000267	B1	sloppy	bytecode
+@@ -4098 +4099 @@
+-begin	2	T000267	B1	sloppy	bytecode
++end	2	T000267	B1	sloppy	bytecode	accepted
+@@ -4100 +4101 @@
+-end	2	T000267	B1	sloppy	bytecode	accepted
++begin	1	T000267	B1	sloppy	native
+@@ -4102 +4103 @@
+-begin	1	T000267	B1	sloppy	native
++end	1	T000267	B1	sloppy	native	accepted
+@@ -4104 +4105 @@
+-end	1	T000267	B1	sloppy	native	accepted
++begin	2	T000268	B1	sloppy	bytecode
+@@ -4106 +4107 @@
+-begin	2	T000268	B1	sloppy	bytecode
++end	2	T000268	B1	sloppy	bytecode	accepted
+@@ -4108 +4109 @@
+-end	2	T000268	B1	sloppy	bytecode	accepted
++begin	1	T000268	B1	sloppy	native
+@@ -4110 +4111 @@
+-begin	1	T000268	B1	sloppy	native
++end	1	T000268	B1	sloppy	native	accepted
+@@ -4112 +4113 @@
+-end	1	T000268	B1	sloppy	native	accepted
++begin	2	T000269	B1	sloppy	bytecode
+@@ -4114 +4115 @@
+-begin	2	T000269	B1	sloppy	bytecode
++end	2	T000269	B1	sloppy	bytecode	accepted
+@@ -4116 +4117 @@
+-end	2	T000269	B1	sloppy	bytecode	accepted
++begin	1	T000269	B1	sloppy	native
+@@ -4118 +4119 @@
+-begin	1	T000269	B1	sloppy	native
++end	1	T000269	B1	sloppy	native	accepted
+@@ -4120 +4121 @@
+-end	1	T000269	B1	sloppy	native	accepted
++begin	2	T000270	B1	sloppy	bytecode
+@@ -4122 +4123 @@
+-begin	2	T000270	B1	sloppy	bytecode
++end	2	T000270	B1	sloppy	bytecode	accepted
+@@ -4124 +4125 @@
+-end	2	T000270	B1	sloppy	bytecode	accepted
++begin	1	T000270	B1	sloppy	native
+@@ -4126 +4127 @@
+-begin	1	T000270	B1	sloppy	native
++end	1	T000270	B1	sloppy	native	accepted
+@@ -4128 +4129 @@
+-end	1	T000270	B1	sloppy	native	accepted
++begin	2	T000271	B1	sloppy	bytecode
+@@ -4130 +4131 @@
+-begin	2	T000271	B1	sloppy	bytecode
++end	2	T000271	B1	sloppy	bytecode	accepted
+@@ -4132 +4133 @@
+-end	2	T000271	B1	sloppy	bytecode	accepted
++begin	1	T000271	B1	sloppy	native
+@@ -4134 +4135 @@
+-begin	1	T000271	B1	sloppy	native
++end	1	T000271	B1	sloppy	native	accepted
+@@ -4136 +4137 @@
+-end	1	T000271	B1	sloppy	native	accepted
++begin	2	T000272	B1	sloppy	bytecode
+@@ -4138 +4139 @@
+-begin	2	T000272	B1	sloppy	bytecode
++end	2	T000272	B1	sloppy	bytecode	accepted
+@@ -4140 +4141 @@
+-end	2	T000272	B1	sloppy	bytecode	accepted
++begin	1	T000272	B1	sloppy	native
+@@ -4142 +4143 @@
+-begin	1	T000272	B1	sloppy	native
++end	1	T000272	B1	sloppy	native	accepted
+@@ -4144 +4145 @@
+-end	1	T000272	B1	sloppy	native	accepted
++begin	2	T000273	B1	sloppy	bytecode
+@@ -4146 +4147 @@
+-begin	2	T000273	B1	sloppy	bytecode
++end	2	T000273	B1	sloppy	bytecode	accepted
+@@ -4148 +4149 @@
+-end	2	T000273	B1	sloppy	bytecode	accepted
++begin	1	T000273	B1	sloppy	native
+@@ -4150 +4151 @@
+-begin	1	T000273	B1	sloppy	native
++end	1	T000273	B1	sloppy	native	accepted
+@@ -4152 +4153 @@
+-end	1	T000273	B1	sloppy	native	accepted
++begin	2	T000274	B1	sloppy	bytecode
+@@ -4154 +4155 @@
+-begin	2	T000274	B1	sloppy	bytecode
++end	2	T000274	B1	sloppy	bytecode	accepted
+@@ -4156 +4157 @@
+-end	2	T000274	B1	sloppy	bytecode	accepted
++begin	1	T000274	B1	sloppy	native
+@@ -4158 +4159 @@
+-begin	1	T000274	B1	sloppy	native
++end	1	T000274	B1	sloppy	native	accepted
+@@ -4160 +4161 @@
+-end	1	T000274	B1	sloppy	native	accepted
++begin	2	T000275	B1	sloppy	bytecode
+@@ -4162 +4163 @@
+-begin	2	T000275	B1	sloppy	bytecode
++end	2	T000275	B1	sloppy	bytecode	accepted
+@@ -4164 +4165 @@
+-end	2	T000275	B1	sloppy	bytecode	accepted
++begin	1	T000275	B1	sloppy	native
+@@ -4166 +4167 @@
+-begin	1	T000275	B1	sloppy	native
++end	1	T000275	B1	sloppy	native	accepted
+@@ -4168 +4169 @@
+-end	1	T000275	B1	sloppy	native	accepted
++begin	2	T000276	B1	sloppy	bytecode
+@@ -4170 +4171 @@
+-begin	2	T000276	B1	sloppy	bytecode
++end	2	T000276	B1	sloppy	bytecode	accepted
+@@ -4172 +4173 @@
+-end	2	T000276	B1	sloppy	bytecode	accepted
++begin	1	T000276	B1	sloppy	native
+@@ -4174 +4175 @@
+-begin	1	T000276	B1	sloppy	native
++end	1	T000276	B1	sloppy	native	accepted
+@@ -4176 +4177 @@
+-end	1	T000276	B1	sloppy	native	accepted
++begin	2	T000277	B1	sloppy	bytecode
+@@ -4178 +4179 @@
+-begin	2	T000277	B1	sloppy	bytecode
++end	2	T000277	B1	sloppy	bytecode	accepted
+@@ -4180 +4181 @@
+-end	2	T000277	B1	sloppy	bytecode	accepted
++begin	1	T000277	B1	sloppy	native
+@@ -4182 +4183 @@
+-begin	1	T000277	B1	sloppy	native
++end	1	T000277	B1	sloppy	native	accepted
+@@ -4184 +4185 @@
+-end	1	T000277	B1	sloppy	native	accepted
++begin	2	T000278	B1	sloppy	bytecode
+@@ -4186 +4187 @@
+-begin	2	T000278	B1	sloppy	bytecode
++end	2	T000278	B1	sloppy	bytecode	accepted
+@@ -4188 +4189 @@
+-end	2	T000278	B1	sloppy	bytecode	accepted
++begin	1	T000278	B1	sloppy	native
+@@ -4190 +4191 @@
+-begin	1	T000278	B1	sloppy	native
++end	1	T000278	B1	sloppy	native	accepted
+@@ -4192 +4193 @@
+-end	1	T000278	B1	sloppy	native	accepted
++begin	2	T000279	B1	sloppy	bytecode
+@@ -4194 +4194,0 @@
+-begin	2	T000279	B1	sloppy	bytecode
+@@ -4254,0 +4255 @@
++end	1	T000286	B1	sloppy	native	accepted
+@@ -4256 +4257 @@
+-end	1	T000286	B1	sloppy	native	accepted
++begin	2	T000287	B1	sloppy	bytecode
+@@ -4258 +4259 @@
+-begin	2	T000287	B1	sloppy	bytecode
++end	2	T000287	B1	sloppy	bytecode	accepted
+@@ -4260 +4261 @@
+-end	2	T000287	B1	sloppy	bytecode	accepted
++begin	1	T000287	B1	sloppy	native
+@@ -4262 +4263 @@
+-begin	1	T000287	B1	sloppy	native
++end	1	T000287	B1	sloppy	native	accepted
+@@ -4264 +4265 @@
+-end	1	T000287	B1	sloppy	native	accepted
++begin	2	T000288	B1	sloppy	bytecode
+@@ -4266 +4267 @@
+-begin	2	T000288	B1	sloppy	bytecode
++end	2	T000288	B1	sloppy	bytecode	accepted
+@@ -4268 +4269 @@
+-end	2	T000288	B1	sloppy	bytecode	accepted
++begin	1	T000288	B1	sloppy	native
+@@ -4270 +4271 @@
+-begin	1	T000288	B1	sloppy	native
++end	1	T000288	B1	sloppy	native	accepted
+@@ -4272 +4273 @@
+-end	1	T000288	B1	sloppy	native	accepted
++begin	2	T000289	B1	sloppy	bytecode
+@@ -4274 +4275 @@
+-begin	2	T000289	B1	sloppy	bytecode
++end	2	T000289	B1	sloppy	bytecode	accepted
+@@ -4276 +4277 @@
+-end	2	T000289	B1	sloppy	bytecode	accepted
++begin	1	T000289	B1	sloppy	native
+@@ -4278 +4278,0 @@
+-begin	1	T000289	B1	sloppy	native
+@@ -4286,0 +4287 @@
++end	2	T000290	B1	sloppy	native	accepted
+@@ -4288 +4289 @@
+-end	2	T000290	B1	sloppy	native	accepted
++begin	1	T000291	B1	sloppy	bytecode
+@@ -4290 +4291 @@
+-begin	1	T000291	B1	sloppy	bytecode
++end	2	T000291	B1	sloppy	bytecode	accepted
+@@ -4292 +4293 @@
+-end	2	T000291	B1	sloppy	bytecode	accepted
++begin	1	T000291	B1	sloppy	native
+@@ -4294 +4295 @@
+-begin	1	T000291	B1	sloppy	native
++end	1	T000291	B1	sloppy	native	accepted
+@@ -4296 +4297 @@
+-end	1	T000291	B1	sloppy	native	accepted
++begin	2	T000292	B1	sloppy	bytecode
+@@ -4298 +4299 @@
+-begin	2	T000292	B1	sloppy	bytecode
++end	2	T000292	B1	sloppy	bytecode	accepted
+@@ -4300 +4301 @@
+-end	2	T000292	B1	sloppy	bytecode	accepted
++begin	1	T000292	B1	sloppy	native
+@@ -4302 +4303 @@
+-begin	1	T000292	B1	sloppy	native
++end	1	T000292	B1	sloppy	native	accepted
+@@ -4304 +4305 @@
+-end	1	T000292	B1	sloppy	native	accepted
++begin	2	T000293	B1	sloppy	bytecode
+@@ -4306 +4307 @@
+-begin	2	T000293	B1	sloppy	bytecode
++end	2	T000293	B1	sloppy	bytecode	accepted
+@@ -4308 +4309 @@
+-end	2	T000293	B1	sloppy	bytecode	accepted
++begin	1	T000293	B1	sloppy	native
+@@ -4310 +4311 @@
+-begin	1	T000293	B1	sloppy	native
++end	1	T000293	B1	sloppy	native	accepted
+@@ -4312 +4313 @@
+-end	1	T000293	B1	sloppy	native	accepted
++begin	2	T000294	B1	sloppy	bytecode
+@@ -4314 +4315 @@
+-begin	2	T000294	B1	sloppy	bytecode
++end	2	T000294	B1	sloppy	bytecode	accepted
+@@ -4316 +4317 @@
+-end	2	T000294	B1	sloppy	bytecode	accepted
++begin	1	T000294	B1	sloppy	native
+@@ -4318 +4319 @@
+-begin	1	T000294	B1	sloppy	native
++end	1	T000294	B1	sloppy	native	accepted
+@@ -4320 +4321 @@
+-end	1	T000294	B1	sloppy	native	accepted
++begin	2	T000295	B1	sloppy	bytecode
+@@ -4322 +4323 @@
+-begin	2	T000295	B1	sloppy	bytecode
++end	2	T000295	B1	sloppy	bytecode	accepted
+@@ -4324 +4325 @@
+-end	2	T000295	B1	sloppy	bytecode	accepted
++begin	1	T000295	B1	sloppy	native
+@@ -4326 +4327 @@
+-begin	1	T000295	B1	sloppy	native
++end	2	T000295	B1	sloppy	native	accepted
+@@ -4328 +4329 @@
+-end	2	T000295	B1	sloppy	native	accepted
++begin	1	T000296	B1	sloppy	bytecode
+@@ -4330 +4330,0 @@
+-begin	1	T000296	B1	sloppy	bytecode
+@@ -4342,0 +4343 @@
++end	1	T000297	B1	sloppy	native	accepted
+@@ -4344 +4345 @@
+-end	1	T000297	B1	sloppy	native	accepted
++begin	2	T000298	B1	sloppy	bytecode
+@@ -4346 +4346,0 @@
+-begin	2	T000298	B1	sloppy	bytecode
+@@ -4382 +4381,0 @@
+-end	2	T000302	B1	sloppy	native	accepted
+@@ -4384,0 +4384,2 @@
++end	2	T000302	B1	sloppy	native	accepted
++begin	2	T000303	B1	sloppy	bytecode
+@@ -4386 +4387 @@
+-begin	2	T000303	B1	sloppy	bytecode
++end	2	T000303	B1	sloppy	bytecode	accepted
+@@ -4388 +4389 @@
+-end	2	T000303	B1	sloppy	bytecode	accepted
++begin	1	T000303	B1	sloppy	native
+@@ -4390 +4391 @@
+-begin	1	T000303	B1	sloppy	native
++end	1	T000303	B1	sloppy	native	accepted
+@@ -4392 +4393 @@
+-end	1	T000303	B1	sloppy	native	accepted
++begin	2	T000304	B1	sloppy	bytecode
+@@ -4394 +4395 @@
+-begin	2	T000304	B1	sloppy	bytecode
++end	2	T000304	B1	sloppy	bytecode	accepted
+@@ -4396 +4397 @@
+-end	2	T000304	B1	sloppy	bytecode	accepted
++begin	1	T000304	B1	sloppy	native
+@@ -4398 +4399 @@
+-begin	1	T000304	B1	sloppy	native
++end	1	T000304	B1	sloppy	native	accepted
+@@ -4400 +4401 @@
+-end	1	T000304	B1	sloppy	native	accepted
++begin	2	T000305	B1	sloppy	bytecode
+@@ -4402 +4402,0 @@
+-begin	2	T000305	B1	sloppy	bytecode
+@@ -4422,0 +4423 @@
++end	1	T000307	B1	sloppy	native	accepted
+@@ -4424 +4425 @@
+-end	1	T000307	B1	sloppy	native	accepted
++begin	2	T000308	B1	sloppy	bytecode
+@@ -4426 +4426,0 @@
+-begin	2	T000308	B1	sloppy	bytecode
+@@ -4446,0 +4447 @@
++end	2	T000310	B1	sloppy	native	accepted
+@@ -4448 +4449 @@
+-end	2	T000310	B1	sloppy	native	accepted
++begin	1	T000311	B1	sloppy	bytecode
+@@ -4450 +4451 @@
+-begin	1	T000311	B1	sloppy	bytecode
++end	1	T000311	B1	sloppy	bytecode	accepted
+@@ -4452 +4453 @@
+-end	1	T000311	B1	sloppy	bytecode	accepted
++begin	2	T000311	B1	sloppy	native
+@@ -4454 +4455 @@
+-begin	2	T000311	B1	sloppy	native
++end	2	T000311	B1	sloppy	native	accepted
+@@ -4456 +4457 @@
+-end	2	T000311	B1	sloppy	native	accepted
++begin	1	T000312	B1	sloppy	bytecode
+@@ -4458 +4459 @@
+-begin	1	T000312	B1	sloppy	bytecode
++end	1	T000312	B1	sloppy	bytecode	accepted
+@@ -4460 +4461 @@
+-end	1	T000312	B1	sloppy	bytecode	accepted
++begin	2	T000312	B1	sloppy	native
+@@ -4462 +4463 @@
+-begin	2	T000312	B1	sloppy	native
++end	2	T000312	B1	sloppy	native	accepted
+@@ -4464 +4465 @@
+-end	2	T000312	B1	sloppy	native	accepted
++begin	1	T000313	B1	sloppy	bytecode
+@@ -4466 +4467 @@
+-begin	1	T000313	B1	sloppy	bytecode
++end	1	T000313	B1	sloppy	bytecode	accepted
+@@ -4468 +4469 @@
+-end	1	T000313	B1	sloppy	bytecode	accepted
++begin	2	T000313	B1	sloppy	native
+@@ -4470 +4471 @@
+-begin	2	T000313	B1	sloppy	native
++end	2	T000313	B1	sloppy	native	accepted
+@@ -4472 +4473 @@
+-end	2	T000313	B1	sloppy	native	accepted
++begin	1	T000314	B1	sloppy	bytecode
+@@ -4474 +4475 @@
+-begin	1	T000314	B1	sloppy	bytecode
++end	1	T000314	B1	sloppy	bytecode	accepted
+@@ -4476 +4477 @@
+-end	1	T000314	B1	sloppy	bytecode	accepted
++begin	2	T000314	B1	sloppy	native
+@@ -4478 +4479 @@
+-begin	2	T000314	B1	sloppy	native
++end	2	T000314	B1	sloppy	native	accepted
+@@ -4480 +4481 @@
+-end	2	T000314	B1	sloppy	native	accepted
++begin	1	T000315	B1	sloppy	bytecode
+@@ -4482 +4483 @@
+-begin	1	T000315	B1	sloppy	bytecode
++end	1	T000315	B1	sloppy	bytecode	accepted
+@@ -4484 +4485 @@
+-end	1	T000315	B1	sloppy	bytecode	accepted
++begin	2	T000315	B1	sloppy	native
+@@ -4486 +4487 @@
+-begin	2	T000315	B1	sloppy	native
++end	2	T000315	B1	sloppy	native	accepted
+@@ -4488 +4489 @@
+-end	2	T000315	B1	sloppy	native	accepted
++begin	1	T000316	B1	sloppy	bytecode
+@@ -4490 +4491 @@
+-begin	1	T000316	B1	sloppy	bytecode
++end	1	T000316	B1	sloppy	bytecode	accepted
+@@ -4492 +4493 @@
+-end	1	T000316	B1	sloppy	bytecode	accepted
++begin	2	T000316	B1	sloppy	native
+@@ -4494 +4495 @@
+-begin	2	T000316	B1	sloppy	native
++end	2	T000316	B1	sloppy	native	accepted
+@@ -4496 +4497 @@
+-end	2	T000316	B1	sloppy	native	accepted
++begin	1	T000317	B1	sloppy	bytecode
+@@ -4498 +4499 @@
+-begin	1	T000317	B1	sloppy	bytecode
++end	1	T000317	B1	sloppy	bytecode	accepted
+@@ -4500 +4501 @@
+-end	1	T000317	B1	sloppy	bytecode	accepted
++begin	2	T000317	B1	sloppy	native
+@@ -4502 +4503 @@
+-begin	2	T000317	B1	sloppy	native
++end	2	T000317	B1	sloppy	native	accepted
+@@ -4504 +4505 @@
+-end	2	T000317	B1	sloppy	native	accepted
++begin	1	T000318	B1	sloppy	bytecode
+@@ -4506 +4506,0 @@
+-begin	1	T000318	B1	sloppy	bytecode
+@@ -4510,0 +4511 @@
++end	1	T000318	B1	sloppy	native	accepted
+@@ -4512 +4513 @@
+-end	1	T000318	B1	sloppy	native	accepted
++begin	2	T000319	B1	sloppy	bytecode
+@@ -4514 +4514,0 @@
+-begin	2	T000319	B1	sloppy	bytecode
+@@ -4530,0 +4531 @@
++end	2	T000321	B1	sloppy	bytecode	accepted
+@@ -4532 +4533 @@
+-end	2	T000321	B1	sloppy	bytecode	accepted
++begin	1	T000321	B1	sloppy	native
+@@ -4534 +4535 @@
+-begin	1	T000321	B1	sloppy	native
++end	1	T000321	B1	sloppy	native	accepted
+@@ -4536 +4537 @@
+-end	1	T000321	B1	sloppy	native	accepted
++begin	2	T000322	B1	sloppy	bytecode
+@@ -4538 +4539 @@
+-begin	2	T000322	B1	sloppy	bytecode
++end	2	T000322	B1	sloppy	bytecode	accepted
+@@ -4540 +4541 @@
+-end	2	T000322	B1	sloppy	bytecode	accepted
++begin	1	T000322	B1	sloppy	native
+@@ -4542 +4542,0 @@
+-begin	1	T000322	B1	sloppy	native
+@@ -4546,0 +4547 @@
++end	2	T000323	B1	sloppy	bytecode	accepted
+@@ -4548 +4549 @@
+-end	2	T000323	B1	sloppy	bytecode	accepted
++begin	1	T000323	B1	sloppy	native
+@@ -4550 +4551 @@
+-begin	1	T000323	B1	sloppy	native
++end	1	T000323	B1	sloppy	native	accepted
+@@ -4552 +4553 @@
+-end	1	T000323	B1	sloppy	native	accepted
++begin	2	T000324	B1	sloppy	bytecode
+@@ -4554 +4554,0 @@
+-begin	2	T000324	B1	sloppy	bytecode
+@@ -4590,0 +4591 @@
++end	1	T000328	B1	sloppy	native	accepted
+@@ -4592 +4593 @@
+-end	1	T000328	B1	sloppy	native	accepted
++begin	2	T000329	B1	sloppy	bytecode
+@@ -4594 +4595 @@
+-begin	2	T000329	B1	sloppy	bytecode
++end	2	T000329	B1	sloppy	bytecode	accepted
+@@ -4596 +4597 @@
+-end	2	T000329	B1	sloppy	bytecode	accepted
++begin	1	T000329	B1	sloppy	native
+@@ -4598 +4599 @@
+-begin	1	T000329	B1	sloppy	native
++end	2	T000329	B1	sloppy	native	accepted
+@@ -4600 +4601 @@
+-end	2	T000329	B1	sloppy	native	accepted
++begin	1	T000330	B1	sloppy	bytecode
+@@ -4602 +4602,0 @@
+-begin	1	T000330	B1	sloppy	bytecode
+@@ -4654,0 +4655 @@
++end	2	T000336	B1	sloppy	native	accepted
+@@ -4656 +4657 @@
+-end	2	T000336	B1	sloppy	native	accepted
++begin	1	T000337	B1	sloppy	bytecode
+@@ -4658 +4659 @@
+-begin	1	T000337	B1	sloppy	bytecode
++end	1	T000337	B1	sloppy	bytecode	accepted
+@@ -4660 +4661 @@
+-end	1	T000337	B1	sloppy	bytecode	accepted
++begin	2	T000337	B1	sloppy	native
+@@ -4662 +4663 @@
+-begin	2	T000337	B1	sloppy	native
++end	2	T000337	B1	sloppy	native	accepted
+@@ -4664 +4665 @@
+-end	2	T000337	B1	sloppy	native	accepted
++begin	1	T000338	B1	sloppy	bytecode
+@@ -4666 +4667 @@
+-begin	1	T000338	B1	sloppy	bytecode
++end	1	T000338	B1	sloppy	bytecode	accepted
+@@ -4668 +4669 @@
+-end	1	T000338	B1	sloppy	bytecode	accepted
++begin	2	T000338	B1	sloppy	native
+@@ -4670 +4671 @@
+-begin	2	T000338	B1	sloppy	native
++end	2	T000338	B1	sloppy	native	accepted
+@@ -4672 +4673 @@
+-end	2	T000338	B1	sloppy	native	accepted
++begin	1	T000339	B1	sloppy	bytecode
+@@ -4674 +4675 @@
+-begin	1	T000339	B1	sloppy	bytecode
++end	1	T000339	B1	sloppy	bytecode	accepted
+@@ -4676 +4677 @@
+-end	1	T000339	B1	sloppy	bytecode	accepted
++begin	2	T000339	B1	sloppy	native
+@@ -4678 +4679 @@
+-begin	2	T000339	B1	sloppy	native
++end	2	T000339	B1	sloppy	native	accepted
+@@ -4680 +4681 @@
+-end	2	T000339	B1	sloppy	native	accepted
++begin	1	T000340	B1	sloppy	bytecode
+@@ -4682 +4683 @@
+-begin	1	T000340	B1	sloppy	bytecode
++end	1	T000340	B1	sloppy	bytecode	accepted
+@@ -4684 +4685 @@
+-end	1	T000340	B1	sloppy	bytecode	accepted
++begin	2	T000340	B1	sloppy	native
+@@ -4686 +4687 @@
+-begin	2	T000340	B1	sloppy	native
++end	2	T000340	B1	sloppy	native	accepted
+@@ -4688 +4689 @@
+-end	2	T000340	B1	sloppy	native	accepted
++begin	1	T000341	B1	sloppy	bytecode
+@@ -4690 +4690,0 @@
+-begin	1	T000341	B1	sloppy	bytecode
+@@ -4694,0 +4695 @@
++end	2	T000341	B1	sloppy	native	accepted
+@@ -4696 +4697 @@
+-end	2	T000341	B1	sloppy	native	accepted
++begin	1	T000342	B1	sloppy	bytecode
+@@ -4698 +4699 @@
+-begin	1	T000342	B1	sloppy	bytecode
++end	1	T000342	B1	sloppy	bytecode	accepted
+@@ -4700 +4701 @@
+-end	1	T000342	B1	sloppy	bytecode	accepted
++begin	2	T000342	B1	sloppy	native
+@@ -4702 +4703 @@
+-begin	2	T000342	B1	sloppy	native
++end	2	T000342	B1	sloppy	native	accepted
+@@ -4704 +4705 @@
+-end	2	T000342	B1	sloppy	native	accepted
++begin	1	T000343	B1	sloppy	bytecode
+@@ -4706 +4707 @@
+-begin	1	T000343	B1	sloppy	bytecode
++end	1	T000343	B1	sloppy	bytecode	accepted
+@@ -4708 +4709 @@
+-end	1	T000343	B1	sloppy	bytecode	accepted
++begin	2	T000343	B1	sloppy	native
+@@ -4710 +4710,0 @@
+-begin	2	T000343	B1	sloppy	native
+@@ -4793,0 +4794 @@
++begin	1	T000354	B1	sloppy	bytecode
+@@ -4795 +4795,0 @@
+-begin	1	T000354	B1	sloppy	bytecode
+@@ -4806,0 +4807 @@
++end	2	T000355	B1	sloppy	native	accepted
+@@ -4808 +4809 @@
+-end	2	T000355	B1	sloppy	native	accepted
++begin	1	T000356	B1	sloppy	bytecode
+@@ -4810 +4811 @@
+-begin	1	T000356	B1	sloppy	bytecode
++end	1	T000356	B1	sloppy	bytecode	accepted
+@@ -4812 +4813 @@
+-end	1	T000356	B1	sloppy	bytecode	accepted
++begin	2	T000356	B1	sloppy	native
+@@ -4814 +4815 @@
+-begin	2	T000356	B1	sloppy	native
++end	2	T000356	B1	sloppy	native	accepted
+@@ -4816 +4817 @@
+-end	2	T000356	B1	sloppy	native	accepted
++begin	1	T000357	B1	sloppy	bytecode
+@@ -4818 +4819 @@
+-begin	1	T000357	B1	sloppy	bytecode
++end	2	T000357	B1	sloppy	bytecode	accepted
+@@ -4820 +4821 @@
+-end	2	T000357	B1	sloppy	bytecode	accepted
++begin	1	T000357	B1	sloppy	native
+@@ -4822 +4823 @@
+-begin	1	T000357	B1	sloppy	native
++end	2	T000357	B1	sloppy	native	accepted
+@@ -4824 +4825 @@
+-end	2	T000357	B1	sloppy	native	accepted
++begin	1	T000358	B1	sloppy	bytecode
+@@ -4826 +4827 @@
+-begin	1	T000358	B1	sloppy	bytecode
++end	1	T000358	B1	sloppy	bytecode	accepted
+@@ -4828 +4829 @@
+-end	1	T000358	B1	sloppy	bytecode	accepted
++begin	2	T000358	B1	sloppy	native
+@@ -4830 +4830,0 @@
+-begin	2	T000358	B1	sloppy	native
+@@ -4834,0 +4835 @@
++end	1	T000359	B1	sloppy	bytecode	accepted
+@@ -4836 +4837 @@
+-end	1	T000359	B1	sloppy	bytecode	accepted
++begin	2	T000359	B1	sloppy	native
+@@ -4838 +4839 @@
+-begin	2	T000359	B1	sloppy	native
++end	2	T000359	B1	sloppy	native	accepted
+@@ -4840 +4841 @@
+-end	2	T000359	B1	sloppy	native	accepted
++begin	1	T000360	B1	sloppy	bytecode
+@@ -4842 +4842,0 @@
+-begin	1	T000360	B1	sloppy	bytecode
+@@ -4846,0 +4847 @@
++end	1	T000360	B1	sloppy	native	accepted
+@@ -4848 +4849 @@
+-end	1	T000360	B1	sloppy	native	accepted
++begin	2	T000361	B1	sloppy	bytecode
+@@ -4850 +4851 @@
+-begin	2	T000361	B1	sloppy	bytecode
++end	2	T000361	B1	sloppy	bytecode	accepted
+@@ -4852 +4852,0 @@
+-end	2	T000361	B1	sloppy	bytecode	accepted
+@@ -4854,0 +4855 @@
++end	1	T000361	B1	sloppy	native	accepted
+@@ -4856 +4857 @@
+-end	1	T000361	B1	sloppy	native	accepted
++begin	2	T000362	B1	sloppy	bytecode
+@@ -4858 +4859 @@
+-begin	2	T000362	B1	sloppy	bytecode
++end	2	T000362	B1	sloppy	bytecode	accepted
+@@ -4860 +4861 @@
+-end	2	T000362	B1	sloppy	bytecode	accepted
++begin	1	T000362	B1	sloppy	native
+@@ -4862 +4862,0 @@
+-begin	1	T000362	B1	sloppy	native
+@@ -4866,0 +4867 @@
++end	2	T000363	B1	sloppy	bytecode	accepted
+@@ -4868 +4869 @@
+-end	2	T000363	B1	sloppy	bytecode	accepted
++begin	1	T000363	B1	sloppy	native
+@@ -4870 +4871 @@
+-begin	1	T000363	B1	sloppy	native
++end	1	T000363	B1	sloppy	native	accepted
+@@ -4872 +4873 @@
+-end	1	T000363	B1	sloppy	native	accepted
++begin	2	T000364	B1	sloppy	bytecode
+# ... 1750066 more diff lines not shown

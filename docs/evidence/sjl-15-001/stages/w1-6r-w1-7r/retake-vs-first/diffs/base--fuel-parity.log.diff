@@ -1,0 +1,7 @@
+# base:fuel-parity.log: identical-under-masks; masks 3
+# raw unified diff, first taking (-) against the retake (+); retake /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/../base/fuel-parity.log, first /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/../base-first/fuel-parity.log
+--- first/fuel-parity.log
++++ retake/fuel-parity.log
+@@ -23 +23 @@
+-# load average at the end: 1.06 1.10 1.06 1/120 7381
++# load average at the end: 1.04 1.12 1.09 1/122 9049

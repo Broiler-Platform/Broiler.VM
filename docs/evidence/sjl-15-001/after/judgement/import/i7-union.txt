@@ -1,0 +1,2 @@
+/home/user/vm-w1ev/docs/evidence/sjl-15-001/after/publication/closures: 5 packages from 5 per-root records; entries differing from a per-root record: 0
+/home/user/vm-w1ev/docs/evidence/sjl-15-001/first-takings/after/publication/closures: 5 packages from 5 per-root records; entries differing from a per-root record: 0

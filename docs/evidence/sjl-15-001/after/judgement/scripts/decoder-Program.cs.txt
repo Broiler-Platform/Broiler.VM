@@ -1,0 +1,152 @@
+// W1-9 (bundle sjl-15-001, window 1), scratch reading aid, never committed; decides nothing.
+// w19decode <bytes-base.tar.gz> <bytes-after.tar.gz> <out.tsv>   (and, added after the first run, a "dump" mode; see Dump)
+// Reads both retained bytes archives (each member <side-dir>/<id>.<pop>.<variant>.<form>.bin), and for every member name
+// present in both decodes each artifact per code unit (Work.Decode of the rehearsal's harness: sections, the Functions
+// rows, each unit's instruction sequence) and writes one line: the name, both artifacts' sha256 prefix and length, the
+// sections whose length or bytes differ, the unit counts, and each unit whose row or code differs, with the row fields
+// that move and the opcodes gained (+) and lost (-), or "operands" where the opcode sequence is the same.
+using System.Formats.Tar;
+using System.IO.Compression;
+using System.Security.Cryptography;
+using System.Text;
+using F = Broiler.VM.Profile.JavaScript.Format.JsFormat;
+using Op = Broiler.VM.Profile.JavaScript.Format.JsOpcode;
+using Ops = Broiler.VM.Profile.JavaScript.Format.JsOpcodes;
+
+static class P
+{
+    static Dictionary<string, byte[]> Load(string path)
+    {
+        var d = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+        using var gz = new GZipStream(File.OpenRead(path), CompressionMode.Decompress);
+        using var tr = new TarReader(gz);
+        TarEntry e;
+        while ((e = tr.GetNextEntry()) != null)
+        {
+            if (e.EntryType != TarEntryType.RegularFile && e.EntryType != TarEntryType.V7RegularFile) continue;
+            using var ms = new MemoryStream(); e.DataStream?.CopyTo(ms);
+            d[Path.GetFileName(e.Name)] = ms.ToArray();
+        }
+        return d;
+    }
+    static uint U(byte[] b, ref int at) { uint v = 0; var s = 0; while (true) { var x = b[at++]; v |= (uint)(x & 0x7F) << s; if ((x & 0x80) == 0) return v; s += 7; } }
+    sealed record Unit(string Name, string[] Fields, string CodeSha, List<string> Ops, List<string> Code);
+    sealed record Dec(string Sha, int Len, List<(string Kind, int Len, string Sha)> Sections, List<Unit> Units);
+    static string Sha(byte[] b) => Convert.ToHexStringLower(SHA256.HashData(b))[..16];
+    static Dec Decode(byte[] a)
+    {
+        var at = 4; U(a, ref at); var manifest = (int)U(a, ref at); at += manifest;
+        var count = U(a, ref at);
+        byte[] code = []; var rows = new List<uint[]>(); var names = new List<string>(); var secs = new List<(string, int, string)>();
+        for (var i = 0u; i < count; i++)
+        {
+            var kind = U(a, ref at); var length = (int)U(a, ref at); var cursor = at; at += length;
+            var body = a[cursor..at];
+            secs.Add((((F.SectionKind)kind).ToString(), length, Sha(body)));
+            if (kind == (uint)F.SectionKind.Code) code = body;
+            else if (kind == (uint)F.SectionKind.Functions)
+            {
+                var n = U(a, ref cursor);
+                for (var r = 0; r < n; r++) { var row = new uint[7]; for (var k = 0; k < 7; k++) row[k] = U(a, ref cursor); rows.Add(row); }
+            }
+            else if (kind == (uint)F.SectionKind.Constants)
+            {
+                var n = (int)U(a, ref cursor);
+                for (var e = 0; e < n; e++)
+                {
+                    var tag = (F.ConstantTag)a[cursor++];
+                    switch (tag)
+                    {
+                        case F.ConstantTag.Boolean: cursor++; names.Add("bool"); break;
+                        case F.ConstantTag.Number: cursor += 8; names.Add("number"); break;
+                        case F.ConstantTag.InternedName or F.ConstantTag.String: { var len = (int)U(a, ref cursor); names.Add(F.DecodeText(a.AsSpan(cursor, len))); cursor += len; break; }
+                        case F.ConstantTag.BigInt: { cursor++; var len = (int)U(a, ref cursor); cursor += len; names.Add("bigint"); break; }
+                        default: names.Add("?" + tag); e = n; break;
+                    }
+                }
+            }
+        }
+        var units = new List<Unit>();
+        for (var u = 0; u < rows.Count; u++)
+        {
+            var r = rows[u];
+            var name = r[0] == 0 ? "(anonymous)" : (int)r[0] - 1 < names.Count ? names[(int)r[0] - 1] : "#" + (r[0] - 1);
+            var unit = code[(int)r[4]..(int)(r[4] + r[5])];
+            var ops = new List<string>(); var full = new List<string>();
+            for (var pc = 0; pc < unit.Length;)
+            {
+                var op = (Op)unit[pc]; var w = Ops.InstructionWidth(op); ops.Add(op.ToString());
+                var sb = new StringBuilder(op.ToString()); for (var k = 1; k < w && pc + k < unit.Length; k++) sb.Append(k == 1 ? ' ' : '.').Append(unit[pc + k].ToString("x2"));
+                full.Add(sb.ToString()); pc += Math.Max(w, 1);
+            }
+            units.Add(new Unit(name, ["params=" + r[1], "scopeSlots=" + r[2], "maxStack=" + r[3], "codeLen=" + r[5], "flags=0x" + r[6].ToString("x") + "(" + ((F.FunctionFlags)r[6]) + ")"], Sha(unit), ops, full));
+        }
+        return new Dec(Convert.ToHexStringLower(SHA256.HashData(a))[..16], a.Length, secs, units);
+    }
+    static int Dump(string[] args)
+    {
+        // w19decode dump <bytes-base.tar.gz> <bytes-after.tar.gz> <names.txt> <out.txt>: each named member at both
+        // commits, every unit's row and its instructions with their operand bytes (the harness's CODE lines).
+        var b = Load(args[1]); var a = Load(args[2]);
+        using var o = new StreamWriter(args[4], false, new UTF8Encoding(false));
+        foreach (var name in File.ReadAllLines(args[3]).Where(l => l.Length > 0))
+            foreach (var (side, d) in new[] { ("base", b), ("after", a) })
+            {
+                if (!d.TryGetValue(name, out var art)) { o.WriteLine($"{name}\t{side}\tabsent"); continue; }
+                var x = Decode(art);
+                for (var u = 0; u < x.Units.Count; u++)
+                    o.WriteLine($"{name}\t{side}\tu{u}\t{x.Units[u].Name}\t{string.Join(',', x.Units[u].Fields)}\t{string.Join("; ", x.Units[u].Code)}");
+            }
+        return 0;
+    }
+    static int Main(string[] args)
+    {
+        if (args[0] == "dump") return Dump(args);
+        var b = Load(args[0]); var a = Load(args[1]);
+        using var o = new StreamWriter(args[2], false, new UTF8Encoding(false));
+        o.WriteLine("# name\tbase sha16:len\tafter sha16:len\tsections that differ\tunits base/after\tunits that differ (index name [row fields that move] ops)");
+        int pairs = 0, errors = 0;
+        foreach (var name in a.Keys.Where(b.ContainsKey).OrderBy(k => k, StringComparer.Ordinal))
+        {
+            pairs++;
+            try
+            {
+                var x = Decode(b[name]); var y = Decode(a[name]);
+                var secs = new List<string>();
+                for (var i = 0; i < Math.Max(x.Sections.Count, y.Sections.Count); i++)
+                {
+                    var p = i < x.Sections.Count ? x.Sections[i] : ("-", 0, "-"); var q = i < y.Sections.Count ? y.Sections[i] : ("-", 0, "-");
+                    if (p != q) secs.Add(p.Item1 == q.Item1 ? $"{p.Item1}:{p.Item2}->{q.Item2}{(p.Item2 == q.Item2 ? "(bytes)" : "")}" : $"{p.Item1}->{q.Item1}");
+                }
+                var ud = new List<string>();
+                for (var u = 0; u < Math.Max(x.Units.Count, y.Units.Count); u++)
+                {
+                    if (u >= x.Units.Count || u >= y.Units.Count) { ud.Add($"u{u} {(u < y.Units.Count ? "added " + y.Units[u].Name : "removed " + x.Units[u].Name)}"); continue; }
+                    var p = x.Units[u]; var q = y.Units[u];
+                    var fields = p.Fields.Zip(q.Fields).Where(t => t.First != t.Second).Select(t => t.First + "->" + t.Second.Split('=', 2)[1]).ToList();
+                    if (p.Name != q.Name) fields.Insert(0, "name=" + p.Name + "->" + q.Name);
+                    if (fields.Count == 0 && p.CodeSha == q.CodeSha) continue;
+                    string ops;
+                    if (p.Ops.SequenceEqual(q.Ops)) ops = p.CodeSha == q.CodeSha ? "code same" : "operands";
+                    else
+                    {
+                        var ca = p.Ops.GroupBy(s => s).ToDictionary(g => g.Key, g => g.Count()); var cb = q.Ops.GroupBy(s => s).ToDictionary(g => g.Key, g => g.Count());
+                        var d = new List<string>();
+                        foreach (var k in cb.Keys.Union(ca.Keys).OrderBy(s => s, StringComparer.Ordinal))
+                        {
+                            var n = cb.GetValueOrDefault(k) - ca.GetValueOrDefault(k);
+                            if (n != 0) d.Add((n > 0 ? "+" : "-") + k + (Math.Abs(n) > 1 ? "x" + Math.Abs(n) : ""));
+                        }
+                        ops = d.Count == 0 ? "reordered" : string.Join(' ', d);
+                    }
+                    ud.Add($"u{u} {q.Name} [{string.Join(',', fields)}] {ops}");
+                }
+                o.WriteLine(string.Join('\t', name, x.Sha + ":" + x.Len, y.Sha + ":" + y.Len, secs.Count == 0 ? "-" : string.Join(' ', secs), x.Units.Count + "/" + y.Units.Count, ud.Count == 0 ? "-" : string.Join(" ; ", ud)));
+            }
+            catch (Exception ex) { errors++; o.WriteLine(name + "\tDECODE-ERROR\t" + ex.GetType().Name + ": " + ex.Message.Replace('\t', ' ').Replace('\n', ' ')); }
+        }
+        o.WriteLine($"# pairs {pairs}; decode errors {errors}; only in base {b.Keys.Count(k => !a.ContainsKey(k))}; only in after {a.Keys.Count(k => !b.ContainsKey(k))}");
+        Console.WriteLine($"pairs {pairs} errors {errors}");
+        return errors == 0 ? 0 : 1;
+    }
+}

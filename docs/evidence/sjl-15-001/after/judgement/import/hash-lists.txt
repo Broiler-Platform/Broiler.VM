@@ -1,0 +1,22 @@
+# hash lists of bundle sjl-15-001: every hashes.txt, and the hashes-post.txt of base/ and after/, sha256sum -c from its own folder; hashcheck.py, reads only
+after/hashes-post.txt: 230 OK; 1 by recorded exception: compare/bytes-after.tar.gz: split, reassembled to the listed digest; 0 failing
+after/hashes.txt: 117 OK; 2 by recorded exception: compare/bytes-after.tar.gz: split, reassembled to the listed digest; status.txt: part J appended its notes to after/status.txt after W1-7R wrote this list (stages/w1-6r-w1-7r/notes.txt, second attempt; after/hashes-post.txt covers it); 0 failing
+after/measurement/hashes.txt: 8 OK; 0 by recorded exception; 0 failing
+after/parta-comparisons/hashes.txt: 124 OK (paths read through the import layout); 0 by recorded exception; 0 failing
+after/parta-rerun/hashes.txt: 7 OK; 0 by recorded exception; 0 failing
+after/parta-rerun/after/hashes.txt: 100 OK; 1 by recorded exception: status.txt: the same, at the after commit; 0 failing
+after/parta-rerun/base/hashes.txt: 100 OK; 1 by recorded exception: status.txt: a-run.sh wrote the list before its last status line (stages/w1-8b-part-a/addendum-2026-12-03-review.txt item 2; answer 38a's own-script kind); 0 failing
+base/hashes-post.txt: 133 OK; 1 by recorded exception: bytes-run/bytes-base.tar.gz: split, reassembled to the listed digest; 0 failing
+base/hashes.txt: 61 OK; 0 by recorded exception; 0 failing
+base/bytes-run/hashes.txt: 12 OK; 1 by recorded exception: bytes-base.tar.gz: split, reassembled to the listed digest; 0 failing
+controls/b/hashes.txt: 31 OK; 0 by recorded exception; 0 failing
+controls/d/hashes.txt: 37 OK; 0 by recorded exception; 0 failing
+controls/e/hashes.txt: 33 OK; 0 by recorded exception; 0 failing
+controls/f/hashes.txt: 92 OK; 0 by recorded exception; 0 failing
+controls/k1/hashes.txt: 56 OK; 0 by recorded exception; 0 failing
+first-takings/after/hashes.txt: 136 OK; 2 by recorded exception: compare/bytes-after.tar.gz: split, reassembled to the listed digest; compare/bytes-base.tar.gz: split, reassembled to the listed digest; 0 failing
+first-takings/after/measurement/hashes.txt: 8 OK; 0 by recorded exception; 0 failing
+first-takings/base/hashes.txt: 62 OK; 0 by recorded exception; 0 failing
+measurement/hashes.txt: 8 OK; 0 by recorded exception; 0 failing
+pin-13/hashes.txt: 37 OK; 0 by recorded exception; 0 failing
+# entries failing with no recorded exception: 0

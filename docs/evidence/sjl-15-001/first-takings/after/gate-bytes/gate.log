@@ -1,0 +1,5 @@
+2026-12-02T13:39:57Z lock w17-bytes-redo WAIT
+2026-12-02T13:39:57Z lock w17-bytes-redo HELD
+2026-12-02T13:39:57Z gate w17-bytes-redo WAIT load1=2.31 procs=none
+2026-12-02T13:40:48Z gate w17-bytes-redo PASS load1=1.00 procs=none checks=5
+2026-12-02T13:45:53Z stop-servers: done, remaining:

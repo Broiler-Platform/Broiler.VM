@@ -1,0 +1,7 @@
+# base:fuzz/fuzz-findings.txt: differs; 2 masked lines differ; every remaining differing line holds a date-time or a GUID
+# raw unified diff, first taking (-) against the retake (+); retake /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/../base/fuzz/fuzz-findings.txt, first /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/../base-first/fuzz/fuzz-findings.txt
+--- first/fuzz/fuzz-findings.txt
++++ retake/fuzz/fuzz-findings.txt
+@@ -1 +1 @@
+-# findings after the sessions, 2026-12-02T11:55:58Z
++# findings after the sessions, 2026-12-02T16:44:29Z

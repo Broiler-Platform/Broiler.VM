@@ -1,0 +1,53 @@
+# W1-8b notes (brief-w1-14-part-a-reruns.md, sha256 e0818ffc...): part A's C4 (c') local re-runs and the five
+# unclassified rows' first-diagnostic data. Data only; no verdict, no class, nothing "admitted".
+
+Times (UTC, date -u +%FT%TZ):
+- 07:26:49Z base answers, notes-a/base/state.txt (scripts/state-a.sh, read-only but for git fetch; run before it was
+  hashed; unchanged since: its hash in scripts.sha256 was taken at 07:31:43Z and verifies).
+- 07:31:43Z predeclared.md hashed (predeclared.sha256 = f62e16e2c798430e661c78ae39a0b4801d83feb8ef6eb93f2c569c39d4e7af61,
+  hash alone on its line; file made read-only); scripts.sha256 written (a-run.sh, wrapa.sh, a-table.py, rows.tsv,
+  state-a.sh). Both before the first gated run.
+- a-base, one locked run (run.sh a-base -> wrapa.sh -> a-run.sh base c): lock HELD 07:31:49Z, gate PASS 07:31:50Z
+  (load1 0.04, procs none), run 07:31:50Z-07:34:19Z, rc 0; stop-servers 07:34:19Z, none remaining.
+- a-after, one locked run (a-run.sh after c): lock HELD 07:34:39Z, gate WAIT 07:34:40Z (load1 1.24), PASS 07:35:00Z
+  (load1 0.89, procs none), run 07:35:01Z-07:37:12Z, rc 0; stop-servers 07:37:13Z, none remaining.
+- No (e) run: e-owed.tsv lists no row (predeclared item 4).
+- 07:37:3xZ onwards, outside any lock: a-table.py cprime and unclassified; the after-diff search (diff/moves.txt, the
+  test sources in diff/tests/ extracted read-only from the pinned archive blob at 7661ae1e).
+
+Hands while a lock was held: none but read-only polling (until-loops testing for gate/a-*/a-*.exit.txt and
+part-a-local/base/DONE, every 15 s), one of which the harness moved to the background (task bsz25nsu4, the same
+read-only loop, ended at a-base's exit). No build, test, run, git archive, dotnet or python by hand inside a lock.
+
+Machine (PR-3), run.sh's record before and after each run: nproc 4, sdk 10.0.404, Ubuntu 24.04.5 LTS, Linux
+6.18.44-fc-v1157 x86_64. Native reports' form row: "form|native|x86-64-sysv"; allowance row "allowance|100000000|5000".
+
+Archives (PR-5, lib.sh archive): base content-sha256 3f2bda33... and after c315bde7..., each equal to the judged run's
+archive digest at the same commit (ev/base/archive.txt, ev/after/archive.txt). Suite: archive sha256 f58ce791... equal to
+test262.pin's archive-sha256; 56560 files; every process's stdout names "content sha256 46d54f57...".
+
+Builds: conformance root alone, rc 0 both, 0 warnings, 0 errors (build-summary.txt). Binaries (binaries-compared.txt):
+35 files each; against the judged run's list at the same commit: 17 equal (the packages' dlls, the apphost, deps.json,
+runtimeconfig.json, the xml docs), 18 DIFFER (each of this family's 9 project dlls and their 9 pdbs), at both commits.
+The judged builds were whole-solution builds at /home/user/w1-{base,after}-build/tree; these were at
+/home/user/w1-a-build/tree. Not read further (predeclared item 2).
+
+(c') re-runs (part-a-local/cprime-reruns.tsv): every row Exhausted/Fuel at both commits but c2 (Exhausted/NestedLoadFanOut
+at both); "same" yes for all 7; e-owed.tsv empty. No 35c failure (no failures.txt in either run).
+
+Unclassified rows (part-a-local/unclassified.tsv): each row's verdict and detail equal the hosted rows' at both commits
+in both forms.
+
+A wrong check in this stage's own script (answer 38a; not a failed run): a-run.sh writes hashes.txt, then appends
+"note done" to status.txt, so each run's hashes.txt lists status.txt without its last line. Lines that show it:
+  base:  listed fe0351317e4c...a308c8 = sha256 of status.txt without its last line; last line "2026-12-03T07:34:19Z done"
+  after: listed 869fe9eb5b44...25880e = sha256 of status.txt without its last line; last line "2026-12-03T07:37:12Z done"
+Every other entry verifies (100 of 101 per run). The run outputs are left as written; notes-a/hashes-post.txt (written
+last) lists every file as it now stands.
+
+Disk (lib.sh floor; wrapa.sh sampler every 5 s; lowest point = min of samples and steps.tsv free-after):
+  a-base:  before the archive 12412 MiB (floor 9363), after the archive 11188 (>= 8192); lowest 10905 MiB (07:34:01Z;
+           31 samples); end 12411.
+  a-after: before the archive 12411 MiB (floor 9364), after the archive 11186; lowest 10904 MiB (07:35:51Z; 28 samples);
+           end 12410.
+Build folder /home/user/w1-a-build deleted at the end of each run; none remains.

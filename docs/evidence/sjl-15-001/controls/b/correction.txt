@@ -1,0 +1,33 @@
+# correction.txt, written 2026-12-03T06:26:34Z after review (W1-8 fixer), next to the outputs it corrects. Data only; no verdict.
+# shown.txt is left as the run wrote it. See also ev/notes-c/notes.txt, "Corrections after review", 1 and 2.
+
+1. THE SHOWN-TEST WAS WRONG. shown.txt reads "NOT shown as stated on the first run; answer 35c: identity once more on the
+   same inputs" and "rerun: NOT shown". The scripted test (notes-c/scripts/c-b.sh:24) looked for the line
+   "# by what differs outcome 1, artifact 1, diagnostics 1, note 0, specifiers 0"; eng/compare-parse-corpus.py prints
+   "... note 0, bindings 0, messages 0, specifiers 0". The tool's output does show what R0:145 requires ("which the
+   comparison must report as three unclassified differences"). Both identity runs (rc=1 each, steps.tsv) print, in
+   logs/control-identity.out.txt and logs/control-identity-rerun.out.txt (byte-identical, sha256 7195eb89...):
+     :9  # differences 3, every one unclassified until the bundle lists it with a class
+     :10 # by sub-population B1 3, B2 0, B3 0, B4 0, B5 0
+     :11 # by what differs outcome 1, artifact 1, diagnostics 1, note 0, bindings 0, messages 0, specifiers 0
+   and part-b-control-identity.tsv's rows (lines 15-17) are the three changes changes.txt names, each "unclassified":
+     T000001 B1 strict bytecode artifact 4cdd8828...7c0d 1185 -> 4cdd8828...7c0c 1185 unclassified
+     T000001 B1 sloppy bytecode outcome accepted 888fb626... 1185 -> refused - unclassified
+     T000741 B1 strict bytecode diagnostics 2210:18:4 -> 2101:18:4 unclassified
+
+2. THE RERUN'S TEST READ A FILE THAT DID NOT EXIST. The v1 ctl-lib.sh once() (notes-c/scripts-v1/ctl-lib.sh:16) set
+   SUF="" before running the step, so the 35c rerun wrote --out part-b-control-identity.tsv, not
+   part-b-control-identity-rerun.tsv, and c-b.sh:29's "shown -rerun" grepped part-b-control-identity-rerun.tsv, which never
+   existed: notes-c/gate/c-b/c-b.err.txt reads "grep: .../controls/b/part-b-control-identity-rerun.tsv: No such file or
+   directory". So "rerun: NOT shown" has two causes: the wrong pattern (1) and the missing file.
+
+3. THE FIRST RUN'S TSV WAS OVERWRITTEN (owner item, as reported). The rerun was taken although the control had shown,
+   because the test (1) was wrong; the brief allows a 35c rerun only when a control does not show. part-b-control-identity.tsv
+   (written 05:33:55Z, sha256 3c7ed6ab...) is the RERUN's. The first run's TSV is lost: its 3 data rows were never retained
+   or hashed. What stands in for it: the first run's stdout, logs/control-identity.out.txt (13 lines, the report's '#'
+   header), which is byte-identical to the rerun's stdout and to part-b-control-identity-header.txt (both sha256 7195eb89...),
+   and the same inputs (part-b-control.tsv.gz, ev/base/parse-corpus-run1.tsv.gz, the same tool and manifest, inputs.txt).
+   B is not rerun to rebuild the lost file.
+
+4. HASH LIST. hashes.txt was regenerated after this file was written, with ctl-lib.sh finish()'s own command; the run's
+   list (29 entries, sha256 a425135021d962d8f31e11ec7671c8ce335edfe707855905b5d8fa7e16056a76) is unchanged in every entry it had; the new list adds DONE and correction.txt.

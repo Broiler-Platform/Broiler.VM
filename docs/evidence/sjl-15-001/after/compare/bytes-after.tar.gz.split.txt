@@ -1,0 +1,5 @@
+# bytes-after.tar.gz, split at W1-9's import (2026-12-03T08:16:07Z) because it is over GitHub's file limit; the archive itself is not committed.
+# whole archive: sha256 24df383c6ed181f87dcc6e14c65b7a776fbf030a164130879be9f077fb0694bf, 211114952 bytes (the digest the run recorded for it).
+# split: split -b 45M -d -a 2 bytes-after.tar.gz bytes-after.tar.gz.part-   (5 parts, each part's sha256 in bytes-after.tar.gz.parts.sha256)
+# reassemble and check: cat bytes-after.tar.gz.part-* | sha256sum   # must print 24df383c6ed181f87dcc6e14c65b7a776fbf030a164130879be9f077fb0694bf
+# checked at the split: 24df383c6ed181f87dcc6e14c65b7a776fbf030a164130879be9f077fb0694bf equal

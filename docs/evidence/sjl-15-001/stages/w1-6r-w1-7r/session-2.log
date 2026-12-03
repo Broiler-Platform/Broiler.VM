@@ -1,0 +1,8 @@
+2026-12-02T16:13:42Z launch W1-6R through run.sh (label w16r-base; logdir notes-r/gate/w16r-base; command wrap.sh w16r-base bash ev/notes/scripts/w16-base.sh), free 13396 MiB, load 0.06 0.03 0.01
+2026-12-02T16:47:37Z W1-6R ended (run.sh rc 0, lock 16:13:42Z-16:47:22Z); between runs, outside any lock: cmp of base/armB-binaries-in-tree.sha256 with base-first's (same) and of 11 base outputs with base-first's (read only)
+2026-12-02T16:47:37Z launch W1-7R through run.sh (label w17r-after; logdir notes-r/gate/w17r-after; command wrap.sh w17r-after bash notes-r/scripts/w17r-after.sh), free 13350 MiB, load 0.81 1.06 1.07
+2026-12-02T18:22:23Z W1-7R ended (run.sh rc 0, lock 16:47:37Z-18:22:12Z); between runs, outside any lock: read steps.tsv, status, bytes records (read only)
+2026-12-02T18:22:23Z launch base-bytes through run.sh (label wbb-base-bytes; logdir notes-r/gate/wbb-base-bytes; command wrap.sh wbb-base-bytes bash notes-r/scripts/wbb-base-bytes.sh), free 12989 MiB, load 2.35 3.42 2.60
+2026-12-02T18:28:32Z base-bytes ended (run.sh rc 0, lock 18:22:23Z-18:28:20Z); between runs: read its records (read only)
+2026-12-02T18:28:32Z launch part J through run.sh (label wj-part-j; logdir notes-r/gate/wj-part-j; command wrap.sh wj-part-j bash notes-r/scripts/wj.sh), free 12779 MiB, load 0.91 1.70 2.06; on disk under /home/user: Broiler.VM broiler-platform broiler.js broiler.regex broiler.unicode js-ci-teststep-build js-s115 js-w2jbase-build js-w2perf-build vm-w1 vm-w1-build w1-armA w1-armB 
+2026-12-02T18:36:18Z part J ended (run.sh rc 0, lock 18:28:32Z-18:30:42Z). After every run, outside any lock: compare-first.py, order-check.py, post-hash.sh written, hashed, run; notes.txt appended; post-hash.sh run again last

@@ -1,0 +1,4 @@
+polyglotcli/jit publish exit 0
+polyglotcli/trimmed publish exit 0
+polyglotcli/aot publish exit 0
+polyglotcli: every mode published and run: True

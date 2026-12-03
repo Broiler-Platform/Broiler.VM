@@ -1,0 +1,18 @@
+2026-12-03T06:10:32Z start control f pid 14319; 12435 MiB free
+2026-12-03T06:10:34Z start build (12259 MiB free)
+2026-12-03T06:11:35Z end build rc=0
+2026-12-03T06:11:35Z start fuzz-wide-control (12113 MiB free)
+2026-12-03T06:11:45Z end fuzz-wide-control rc=1 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T06:11:45Z start fuzz-slice-1-control (12113 MiB free)
+2026-12-03T06:12:16Z end fuzz-slice-1-control rc=0 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T06:12:16Z start fuzz-slice-2-control (12112 MiB free)
+2026-12-03T06:12:48Z end fuzz-slice-2-control rc=0 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T06:12:48Z start fuzz-slice-3-control (12112 MiB free)
+2026-12-03T06:13:19Z end fuzz-slice-3-control rc=0 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T06:13:19Z start fuzz-slice-4-control (12112 MiB free)
+2026-12-03T06:13:49Z end fuzz-slice-4-control rc=0 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T06:13:50Z start f-reverted-build (12257 MiB free)
+2026-12-03T06:15:00Z end f-reverted-build rc=0
+2026-12-03T06:15:00Z start fuzz-wide-reverted (12111 MiB free)
+2026-12-03T06:15:13Z end fuzz-wide-reverted rc=0 (run once; a nonzero exit here is not read as a failure by itself)
+2026-12-03T06:15:14Z build trees deleted (/home/user/w1-ctl-build, /home/user/w1-after-build): 0 remain; 12432 MiB free
