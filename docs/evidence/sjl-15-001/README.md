@@ -1907,6 +1907,21 @@ on, with what the alternative would do to it:
   the I7 record would fail rule I7's test at the evidence head over records the run did write.
 - **B5, S1, C1, C2, D1, D2, H2, J1**: as the table gives them; `readings.md` states no alternative for most of them.
 
+*(Added 2026-12-03, after W1-9's push and before the evidence PR was opened: the owner's answers 39a to 39d, on the
+readings W1-9 found after a part's data was seen. Each confirms the reading as taken; none moves a verdict and no rule
+file carries them.)*
+- **39a, part G's twins' artifacts (the addendum's item 1).** Chosen: "MET, clause unread": "G stands MET at window 1
+  on verdicts and answers. The listing clause is recorded as unread on the judged runs, a limit of those runs. Window
+  2's runs record twin artifact hashes." Not taken: "G waits for window 2"; "Use the rehearsal".
+- **39b, part B's 17 operand-only lines (the addendum's item 2, reading B3).** Chosen: "Explained": "The 17 lines are
+  explained by the documented search-bound operand, under row 30c's class P." Not taken: "Unexplained, [O]".
+- **39c, the I7 record beside part I's closures (the addendum's item 3).** Chosen: "Keep it": "The union record stays
+  beside the closures, hashed in after/judgement/import/i7-records.sha256, with its origin noted in the README." Not
+  taken: "Leave it out".
+- **39d, the final local check's disk.** Chosen: "Stands as taken": "Both final checks stand: the implementer's run
+  with the worktree emptied and restored, and the verifier's run under I-check's fallback." Not taken: "Retake under
+  I-check".
+
 ### What waits for window 2
 
 Every part's verdict but E's and G's (PR-1); part S's control and `SliceSourcePrograms` rows (PR-2); K2, part D's two
