@@ -595,7 +595,8 @@ as written.
 4. The binder pass is gone, and the lowering reads the model.
    *(Noted 2026-12-03, at bundle `sjl-15-001`'s window-1 evidence, on the branch `sjl-15-001-w1-evidence` before it
    merges; the clause is left as written.)* Window 1, SJL-15.3, merged as `7661ae1e` (Broiler-Platform/Broiler.VM#240):
-   the binder pass is deleted and the lowering reads the model. The bundle reads the parts that bear on the clause on
+   it deletes the files JSD-0088's window-1 deletion list names, `JsBinder`'s among them, and its lowering reads the
+   model's facts. The bundle reads the parts that bear on the clause on
    window 1's retained runs: part D (rule I5 registers `JsBinder` by type, and its other rules pass) and parts A, B, C, F,
    H, I and J are read met on the retained runs of window 1, limited to them, and parts E and G are met. The clause is
    not met here: the parts' verdicts wait for window 2's runs, the gate waits on the milestones the ledger names, and
