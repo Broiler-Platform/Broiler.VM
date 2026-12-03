@@ -593,6 +593,13 @@ as written.
 **Broiler.VM clauses**
 
 4. The binder pass is gone, and the lowering reads the model.
+   *(Noted 2026-12-03, at bundle `sjl-15-001`'s window-1 evidence, on the branch `sjl-15-001-w1-evidence` before it
+   merges; the clause is left as written.)* Window 1, SJL-15.3, merged as `7661ae1e` (Broiler-Platform/Broiler.VM#240):
+   the binder pass is deleted and the lowering reads the model. The bundle reads the parts that bear on the clause on
+   window 1's retained runs: part D (rule I5 registers `JsBinder` by type, and its other rules pass) and parts A, B, C, F,
+   H, I and J are read met on the retained runs of window 1, limited to them, and parts E and G are met. The clause is
+   not met here: the parts' verdicts wait for window 2's runs, the gate waits on the milestones the ledger names, and
+   nothing is accepted.
 5. The slice path is rebuilt on the shared model: `SliceParser` is gone, and the slice corpus's
    census counts, slot order and refusals are byte-identical before and after, but for the corrections the
    correspondence lists by row before any run (hand-offs H23 and H25), the refusals the library makes in place of the

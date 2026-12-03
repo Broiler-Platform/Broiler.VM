@@ -1927,6 +1927,25 @@ touched, and nothing is declared met.)* **The owner's answers 36a and 36b.**
   is touched, and no rule file is touched or added. Nothing here is declared met; the judged runs come after the merge,
   as before.
 
+*(Added 2026-12-03, at bundle `sjl-15-001`'s window-1 evidence, on the branch `sjl-15-001-w1-evidence` from the
+default branch at window 1's after commit, before it merges; the paragraphs above are left as written.)* **Window 1's
+runs, read.** This section is window 1's part of SJL-15's cut-over record (reading PR-30); SJL-15.4's completes it.
+Window 1 merged as `7661ae1e` (Broiler-Platform/Broiler.VM#240), one true merge, the bundle's window-1 after commit; its
+first parent `61a9c37f` is window 1's base. Its runs were taken after the merge: part A's hosted runs dispatched at both
+commits, and the other parts' runs taken locally from clean archives, retaken whole after the first takings broke the
+rule's "no other build, test or run" line, the retakes the judged runs by the owner's answers 37a to 37c; then the
+controls, read by the owner's answers 38a to 38d, and part A's local re-runs. Bundle
+[`sjl-15-001`](../../../../docs/evidence/sjl-15-001/README.md) retains every run, control and record, and its README's
+section of 2026-12-03 reads each part on its rule line: parts E and G met; parts A, B, C, D, F, H, I and J read met on
+the retained runs of window 1, limited to them, each verdict waiting for window 2's runs; part S showing no difference
+in B4 or the census at window 1. Part A's changed verdicts are in classes C1 (the dynamic function's goals, hand-off
+H18), ED (row AB1, decision D-ab1) and C4; part B's differences are in the classes the rule and its revisions of
+2026-11-30 admit, each listed with its row and the decoded difference of each artifact. The records items the owner's
+answers left to window 1's evidence are its README's dated notes: answer 35d's note on reading PR-26's cases V029 and
+V030, which show no defect of this family and move no row AB1 input; answer 36a's byte move, kept; and answer 36b's two
+leftovers, on the SJL-15.4 list. The falsifier below is read on these runs: no artifact of window 1 moves for a reason
+classes P, F, T and S7, as the rule's revisions give them, do not name. Nothing here is met or accepted.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its
