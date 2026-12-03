@@ -1774,6 +1774,18 @@ Revision 38, merged after step 1, kept them. This family's vectors pin moved to 
 2's base, and on it the conformance root matches those vectors with no `divergence.broiler-vm` field and moves no other
 verdict. The retirement after SJL-14's cut-over is still to come. The decision is left as written.
 
+*(Noted 2026-12-03, at the move of this family's vectors pin to Broiler.JS's corpus revision 45, on the branch
+`vm-pin45` before it merges; the decision and the note above are left as written.)* This decision says "SJL-15's
+`semantics` vectors follow the same route (decision D61)". After SJL-15.3's window 1, merged as `7661ae1e`
+(Broiler-Platform/Broiler.VM#240), which takes hand-off H20 (the note of 2026-11-30 under the hand-offs), that revision
+is corpus revision 45, merged in Broiler-Platform/Broiler.JS#1156 as `783e57592d09ac4410a169de6300fb8b7c9e7400`. It
+retires every `divergence.broiler-vm` field of the `semantics` area: those of row LB1, `continue` to an outer label of a
+loop's label set, which its row names as H20's, and that of row AB1. Bundle
+[`sjl-15-001`](../../../../docs/evidence/sjl-15-001/README.md)'s part E lists them in its class C1. The revision adds or
+removes no vector. This family's vectors pin moves to it on the branch `vm-pin45`, before window 2's branch is cut, and
+on it the conformance root matches those vectors with no `divergence.broiler-vm` field and moves no other verdict (the
+bundle's `pin-45/`). The decision is left as written.
+
 **Decision D26 - the classification of the corpus** *(revised 2026-10-26, item S1)*. Built at SJL-13.1 by
 `scripts/frontend/classify_parse_corpus.py` from test262 metadata, the stage table and both engines' SJL-12 after
 baselines, in two configurations (V, this family's request; J, Broiler.JS's), committed with the home's rule. **The

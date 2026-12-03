@@ -509,6 +509,20 @@ lowering". The binder pass of SJL-12 is deleted. The rule is revised three times
 record is JSD-0088's dated section of that day. Nothing is met or accepted here: the window's after commit is its merge,
 and its parts are read on runs taken after it.
 
+*(Noted 2026-12-03, at the move of this family's vectors pin to Broiler.JS's corpus revision 45, on the branch
+`vm-pin45` before it merges; the notes above are left as written.)* The note above of 2026-11-29, later yet, reads
+"moves this family's vectors pin to corpus revision 44, the `semantics` vectors (decision D61)". Window 1 merged as
+`7661ae1e` (Broiler-Platform/Broiler.VM#240), and its evidence, bundle `sjl-15-001`'s window-1 records, as `82990052`
+(Broiler-Platform/Broiler.VM#241), observed. Corpus revision 45 merged in Broiler.JS as Broiler-Platform/Broiler.JS#1156,
+`783e57592d09ac4410a169de6300fb8b7c9e7400`: its row in `conformance/vectors/REVISIONS.md` retires this family's
+`divergence.broiler-vm` fields of the semantics area, every one, of rows AB1 and LB1 (JSD-0083's hand-off H20), which
+window 1 corrects and the bundle's part E lists in its class C1 (decision D61), and adds or removes no vector. The branch
+`vm-pin45` moves the vectors pin from revision 44 to `783e5759`, in the form of the pin commit's move; it admits no
+package, the stream staying at `0.1.0-preview.13`, and is no pin commit as the rule names it. Its checks are filed in the
+bundle's [`pin-45/`](../../evidence/sjl-15-001/pin-45/README.md) and decide nothing. It lands before window 2's branch is
+cut, so window 2's base and after commit hold the same revision; part E is judged at window 1 alone. Nothing is met or
+accepted, and nothing is revised.
+
 ### SJL-15.3 — Broiler.VM's lowering consumes it
 
 The binder pass of SJL-12 is replaced by the shared model, and is deleted. The lowering reads:
