@@ -26,9 +26,11 @@ de9969255ec57c162f6d959baf10feb9fcc57b57784b0e131dfc88114cbf90c6  ./scripts/blob
 c218276c29f1c74bebc1790ad803520c4665adc289c8bf70d1646573c3d85688  ./scripts/decoder.csproj.txt
 6b83fc6bfe420441472d14eb44ab13e9b8af973ad0f5920164131a1660658a8f  ./scripts/dump-run.sh.txt
 1486b73b573bfa5002a8eed8db8a214f0c703def41d7c4276f9dce6c50ec6189  ./scripts/git-reads.sh.txt
+2846796d5f9c4543e6e2a911355aef6d1207ee41bc4a34a3702b81c5268eef70  ./scripts/hashcheck.py.txt
 9e9cbf18cc2d41770690208ad6a7361ef8bf67f8f41232f5dee54354568a15a1  ./scripts/headchecks.sh.txt
 21b4bb393cbb894ceed611e5ae87dbfd505511f94a52a2ce68139a73a50f5ebd  ./scripts/i7-union.py.txt
 60bead0fb1bb658820e3004310a54185f76a1297226792f2093bb6c194d5a05a  ./scripts/import.sh.txt
+67acb397fea7b27d806cb2dc191224d5a67e115592a5f37beca8ab8fa8a4ee61  ./scripts/manifest.py.txt
 444f3f1ccc055ed12a4fc289c9fa527b835fdd59ce5de4b70c0df2e841ffc201  ./scripts/parta-reads.py.txt
 0edbcc8a35ca6c5f0e3871b41ee607ca0f88b01f41f586060161b991d0626901  ./scripts/partb-check.py.txt
 00d0a35e5d6a8a6280e48efe76093f8c14edac5da630fccd87001d449ca8e2ce  ./scripts/parth-rows.py.txt
