@@ -1,0 +1,7 @@
+# in-run hash lists as they stand, 2026-12-02T18:36:19Z
+base/hashes.txt: entries 61, OK 61; not OK: 
+base/bytes-run/hashes.txt: entries 13, OK 13; not OK: 
+after/hashes.txt: entries 119, OK 118; not OK: status.txt: FAILED;
+2026-12-02T18:36:20Z base/hashes-post.txt: 134 files, sha256 5efaf4a60d134a0665980fae25ee6c51c8563a0313c56c50cc01c5d8deb4c43e
+2026-12-02T18:36:20Z after/hashes-post.txt: 231 files, sha256 0631c52f9062089069a4079613124ef849fc3ce44e430f11a7e7e6f4feacf4a4
+2026-12-02T18:36:20Z notes-r/hashes-post.txt: 114 files, sha256 67613aa176b7c5d938ebdc15200e4a3dc7688da3d2c333dcb9d39c6c6b1a5984

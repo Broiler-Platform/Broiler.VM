@@ -1,0 +1,82 @@
+# W1-8b addendum after review (written 2026-12-03T07:47:09Z-07:48Z, outside any lock, after every gated run had ended).
+# No run, build, git archive, dotnet or python was taken for it; the git reads are read-only (git show / git grep in
+# /home/user/vm-w1's object store). Every earlier notes-a and part-a-local file is left as written, so that
+# notes-a/hashes-post.txt (254 entries) still verifies; this file and notes-a/hashes-fix.txt are new. Data only: no
+# verdict, no class. Where this file and an earlier note differ, this file corrects the earlier note.
+
+## 1. state-a.sh ran once before it was hashed (owner / W1-9 item; not a failed run)
+- notes-a/scripts/state-a.sh: mtime 2026-12-03 07:26:47.72Z; first run 07:26:49Z (notes-a/base/state.txt "taken
+  2026-12-03T07:26:49Z"); hashed 07:31:43Z (scripts-hashed-at.txt; scripts.sha256 "a38f35e5... scripts/state-a.sh").
+  So it ran once, 4 min 54 s before it was hashed. The brief says "Hash every script before its first run".
+- scripts-hashed-at.txt reads "scripts hashed 2026-12-03T07:31:43Z, before their first run": true of a-run.sh, wrapa.sh,
+  a-table.py and rows.tsv, not of state-a.sh. notes.txt:5-6 records the order correctly.
+- Evidence that the content which ran is the content hashed: its mtime (07:26:47.72Z) is older than its first run and
+  has not changed since; its sha256 now is a38f35e5..., the listed hash; its second run (end-state.txt, "taken
+  2026-12-03T07:41:05Z") was after the hash.
+- What it does: reads only (git rev-parse/status/ls-tree/rev-list, ls, df, find, fuser, nproc, dotnet --version, /proc
+  reads, sha256sum and sha256sum -c of the hash lists), apart from `git -C /home/user/Broiler.VM fetch -q origin` (state-a.sh:14), and writes only its output file. It is not
+  a gated run and builds or runs nothing.
+
+## 2. Run-output hash lists: one known mismatch each (answer 38a item, already in notes.txt)
+- part-a-local/base/hashes.txt and part-a-local/after/hashes.txt: 1 of 101 entries each, status.txt, does not verify
+  (`sha256sum -c hashes.txt` gives "status.txt: FAILED"); a-run.sh writes hashes.txt before it appends "done" to
+  status.txt. The listed values equal the sha256 of status.txt without its last line (base fe0351317e4c...a308c8, last
+  line "2026-12-03T07:34:19Z done"; after 869fe9eb5b44...25880e, last line "2026-12-03T07:37:12Z done"). Left as
+  written (answer 38a). The list that verifies every file as it stands is notes-a/hashes-post.txt (254 entries, run
+  from ev/); see notes.txt's "A wrong check in this stage's own script" lines.
+
+## 3. Load while the (c') processes ran (data, no reading)
+steps.tsv's load= is /proc/loadavg (1, 5, 15 min) read when each step ended (a-run.sh:59); the load as a process started
+is the previous step's value. load1 at each step's end:
+  base  (gate PASS load1 0.04): build 3.51 (ended 07:32:53Z); c1-bytecode 3.47; c2-native 3.17; c3-native 2.99;
+        c4-native 2.69; c5-native 2.43; c6-native 2.21; c7-native 2.02.
+  after (gate PASS load1 0.89): build 2.47 (ended 07:35:49Z); c1-bytecode 2.25; c2-native 2.15; c3-native 2.06;
+        c4-native 1.89; c5-native 1.75; c6-native 1.64; c7-native 1.54.
+Every (c') re-run ended Exhausted/Fuel or Exhausted/NestedLoadFanOut, not WallClock (cprime-reruns.tsv).
+
+## 4. diff/moves.txt, additions and corrections (data only)
+### u1 (block-decl-func-skip-arguments.js)
+- moves.txt:54 cites README.md ":867" for the rehearsal's row AB1 item; the item is README.md:866-867 at 7661ae1e
+  (:866 "- Row AB1: `semantics/annex-b/ab1/0005` and test262's", :867 "`annexB/language/function-code/block-decl-func-skip-arguments.js`; D-ab1's eval-code cases as PR-26 records them.").
+
+### u2, u3 (invalid-parameter-list.js): the moving change with file:line
+- base, 61a9c37f, src/Broiler.VM.Profile.JavaScript/JsRealm.Dynamic.cs:159-187:
+    159 private static JsValue FromSource(JsEngine engine, JsValue[] arguments, string keyword = "function")
+    178-185 var source = new System.Text.StringBuilder().Append('(').Append(keyword).Append(" anonymous(")
+            .Append(parameters).Append("\n) {\n").Append(body).Append("\n})").ToString();   (" anonymous(" at :180)
+    187 return engine.Evaluate([JsValue.String(source)], direct: false, JsFormat.FunctionFlags.ProgramBody);
+- after, 7661ae1e, additions to moves.txt:71-81:
+    src/Broiler.VM.Profile.JavaScript/JsEngine.Eval.cs:126
+      "internal JsValue EvaluateFunction(JsFormat.FunctionRequestKind kind, string parameters, string body)"
+      (called from JsRealm.Dynamic.cs:189).
+    src/Broiler.VM.Profile.JavaScript.Format/JsFormat.cs:1355
+      "public static string FunctionSource(FunctionRequestKind kind, string parameters, string body) =>";
+      :1376 "public static byte[] FunctionRequest(FunctionRequestKind kind, string parameters, string body)";
+      :1396-1397 "public static bool TryReadFunctionRequest(System.ReadOnlySpan<byte> payload, out FunctionRequestKind
+      kind, out string parameters, out string body)" (the mark byte, FunctionRequestMark = 0x04, at :1327).
+    src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.cs:705-716, the site that reads the mark:
+      "// A DYNAMIC FUNCTION (SJL-15.3, window 1; hand-off H18): its parameters and body are checked each under its own
+       // goal when the unit is compiled, and the source compiled is the one the format assembles from them, the text the
+       // constructor sent before the mark existed.
+       if (JsFormat.TryReadFunctionRequest(payload, out var kind, out var parameters, out var body))
+       { script = new JsScriptUnit("main", JsFormat.FunctionSource(kind, parameters, body), SliceParseOptions.Script)
+         { DynamicFunction = (kind, parameters, body), }; return true; }"
+      (then :921-931, as moves.txt:74-77 quotes, and JsFrontend.cs:236-262).
+- Records: no rule or decision record at 7661ae1e names this test262 file; only earlier bundles' hosted failure lists do
+  (docs/evidence/sjl-0-001/wide-bytecode.failures.txt:145-146, wide-native.failures.txt:179-180, the wide-*.test262.json
+  beside them, and sjl-10-001's base/hosted and after/hosted copies, e.g. after/hosted/wide-bytecode.failures.txt:145-146).
+- Records naming the change (H18, the dynamic function's goals), not the file, added to moves.txt:84-90:
+  docs/evidence/sjl-15-001/correspondence.md:541 ("reads for rows LB1, MR2 and the dynamic function's goals \"an input
+  whose outcome or first diagnostic moves for that row's reason\""), :630 ("this family by one of the rows LB1, MR2 and
+  the dynamic function's goals (H20, H19, H18)"), :880 ("From JSD-0083's table: H18 (the dynamic function's goals;
+  recommended there for \"SJL-15's Broiler.VM window, which re-pins the frontend\")").
+
+### u4 (block-scoped-functions-annex-b-arguments.js), u5 (regress-602621.js): records naming the file
+- The record naming each file: docs/evidence/sjl-15-001/README.md:1081-1085 (part B's "Row AB1's inputs, by row":
+  T053164 = block-scoped-functions-annex-b-arguments.js, T053366 = regress-602621.js, "each a sloppy block function named
+  `arguments` whose binding the pinned edition aliases (D-ab1's V028)") and its table, :1090 (T053164, AB1) and :1091
+  (T053366, AB1).
+- moves.txt:105-107 and :124-125 list class ED's clause (ii) (decision-rule-area-revised-2026-11-23.md:90) under "Record
+  rows naming it". That is withdrawn: clause (ii) names neither file. It is rule text W1-9 may read against, no more;
+  this stage attributes no row to it.
+- Likewise moves.txt:84 "The change's rows" for u2/u3: rows naming the change, not the file (above).

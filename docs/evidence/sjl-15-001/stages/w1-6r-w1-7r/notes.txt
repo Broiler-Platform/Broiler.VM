@@ -1,0 +1,153 @@
+W1-6R and W1-7R (brief SCRATCH/sjl-rest/w1/brief-w1-12-retake.md): the retake of bundle sjl-15-001's judged local runs of
+window 1. Runs only: no verdict, no commit, no push, no PR, no dispatch; ev/hosted/ not read.
+
+2026-12-02T15:44:22Z STOPPED BEFORE ANY RUN, at "Before any run" item 3 (disk). Nothing was built or run; the gate lock was never taken.
+- base answers: base/state.txt (2026-12-02T15:42:26Z, before any change): vm-w1 clean at c00a4edb; origin/main = after 7661ae1e,
+  parents 61a9c37f, c00a4edb; R0 2ddc5203 at R5, base, after; inputs diff base..after 0 paths; no dotnet process; no lock holder.
+- item 1: predeclared.md written and hashed 2026-12-02T15:43:00Z, sha256 cc72df2e5a719f70da762914fd82154fce9dfafaa3c6040b782f4ffe473e8332
+  (predeclared.sha256); made read-only. No run exists, so nothing was seen before it.
+- item 2: ev/base -> ev/base-first and ev/after -> ev/after-first by mv (rename) at 2026-12-02T15:43:37Z; ev/notes untouched.
+  Every hash list verifies after the move exactly as before (move-check.txt): base hashes.txt 62/62, hashes-logs-gate.txt 61/61,
+  hashes-inrun.txt 65/67 (gate/gate.log, gate/w16-base.machine.txt: the known F5 failures); after hashes.txt 138/138,
+  hashes-logs-gate.txt 130/130, hashes-hand.txt 133/137 (bytes.sha256, bytes.txt, disk.txt, failures.txt: the known F5 failures),
+  measurement/hashes.txt 8/8, compare/bytes.sha256 7 of 8 entries (bytes-after-partial.tar.gz, deleted 13:46:01Z, notes F2) plus
+  its comment line. Whole-folder content digests equal before and after (base 153aeac5..., 126 files; after 3bbbf6ff..., 271 files).
+- item 3: disk.txt. 8851 MiB free; 9363 MiB needed before W1-6R's build (9364 before W1-7R's). Allowed means give about 211 MiB
+  (gzip dry run, disk-gzip-dryrun.txt) and about 0 from duplicates: about 9062 reachable, about 301 MiB short (about 348 before W1-7R).
+  Nothing compressed or deleted.
+
+2026-12-02T15:50:52Z CORRECTIONS after review (fixer; the lines above are left as written):
+- item 3: the shortfall above is understated. lib.sh archive() line 68 needs 8192 free after extraction (du 1225), i.e. 9417 before
+  it; and the base-bytes run, with W1-7R's outputs and arm A on disk, is the binding run: about 771 MiB short (749 if no 35c rerun
+  copies recur), against about 358 (W1-6R) and 404 (W1-7R); J needs no tree floor. See disk.txt's correction and disk-sizing.txt.
+- "A lower floor" is not a reading of CR:25 (8851 before extraction leaves about 7630 at the build). It would change lib.sh
+  archive() (lines 52-54, 68), against the brief's "reuse unchanged", and depart from plan.md:374-375/596, brief-w1-11:42,
+  brief-w1-12:11 and the task's 8192-plus-tree line: a plan change for the session or owner to record, not a way to meet the rules.
+- scripts/verify-lists.sh was hashed (15:44:22Z) after its runs (15:43:11Z, 15:43:37Z), against "hash every script before its
+  run"; its content verifies (sha256sum -c scripts.sha256: OK). The gzip dry run, the duplicate count and the disk sizing are now
+  scripts (scripts/gzip-dryrun.sh, dup-count.sh, disk-sizing.sh), hashed before their first runs (scripts-hashed-at.txt);
+  they reproduce 211.4 MiB and 2404 copies. base/state.txt still has no script (its commands were run inline; a one-off record
+  of state before the stage).
+- predeclared.md mask 5's parenthesis goes beyond the brief: see predeclared-note-2026-12-02.txt (not applied).
+- disk-gzip-dryrun.txt: its local-time stamp is 2026-12-02T15:39:51Z and its ev/base, ev/after paths now read ev/base-first,
+  ev/after-first (note appended there).
+- Rule for the retake proper, if it starts: each run script is hashed into scripts.sha256 before the RUN that uses it.
+STILL STOPPED: no run is possible until about 771 MiB more than the allowed compression is freed, or the session records a plan change.
+
+2026-12-02T18:36:18Z SECOND ATTEMPT (workflow run wf_2c235a06-bce; brief with its addendum, sha256 ebc837d0...). The lines above are left as written.
+- Base answers: base/state-2.txt (16:12:19Z, scripts/state.sh): vm-w1 clean at c00a4edb; origin/main = 7661ae1e (parents 61a9c37f, c00a4edb);
+  R0 2ddc5203 at R5, base, after; 13396 MiB free; no dotnet process; no lock file; no w1-* tree or arm on disk.
+- Items 1 and 2 not redone. predeclared.md still cc72df2e..., read-only. First takings' lists verify as move-check.txt records
+  (move-check-2.txt, 16:12:26Z: same counts, same content digests 153aeac5... and 3bbbf6ff...).
+- No compression, no deletion of other folders; lib.sh and every first-taking script unchanged (scripts-fix.sha256 checked inside
+  each run by wrap.sh: script-check-<label>.txt).
+- Scripts written and hashed 16:13:34Z, before W1-6R (scripts.sha256, scripts-hashed-at.txt): wrap.sh, w17r-after.sh,
+  wbb-base-bytes.sh, wj.sh. Reused unchanged: lib.sh, w16-base.sh, w17-j.sh, pubroot.py, tar-members-sha256.py, twins.py, run.sh.
+  Written after every run ended, hashed before their first run: compare-first.py, order-check.py, post-hash.sh.
+- Gate logs in notes-r/gate/<label>/ (outside ev/base, ev/after, so no in-run hash list covers a file run.sh still writes).
+- Runs, one locked run each, nothing else run on the machine inside a lock (between runs only reads of the outputs; no file written
+  during a lock but by the run itself):
+  W1-6R w16r-base     lock 16:13:42Z gate PASS 16:13:43Z (load 0.06) end 16:47:22Z rc 0; lowest free 11708 MiB (16:35:06Z)
+  W1-7R w17r-after    lock 16:47:37Z gate PASS 16:47:37Z (load 0.81) end 18:22:12Z rc 0; lowest free 10626 MiB (17:45:13Z)
+  base bytes wbb      lock 18:22:23Z gate PASS 18:23:25Z (load 0.86) end 18:28:20Z rc 0; lowest free 10689 MiB (18:27:46Z)
+  part J wj-part-j    lock 18:28:32Z gate PASS 18:28:32Z (load 0.91) end 18:30:42Z rc 0; lowest free 12779 MiB; arms deleted in-run
+- Answer 35c: no build or run failed. The only nonzero step is W1-7R's identity (compare-parse-corpus.py identity exits 1 by design
+  when differences exist); lib.sh's step() ran it once more (identity-rerun, byte-identical) and wrote a failures.txt line, as in
+  the first taking. By predeclared.md (c) that is a comparison tool's by-design exit, not a failure; failures.txt is left as written.
+- after/hashes.txt (in-run, w17r-after.sh's last step) no longer verifies for status.txt: part J's run appended its notes to
+  after/status.txt afterwards. Kept unchanged; after/hashes-post.txt covers every file now.
+- Retake against first taking: retake-vs-first/ (table.tsv, summary.txt, diffs/, order-check.txt). Every predeclared compared output
+  is identical or identical under the predeclared masks, but: after/fuzz/fuzz-wide.log (the slowest compilation's variant label,
+  T028068 35 E0 first, T028068 35 script retake); and outside the enumerated set: the JIT-mode slicecompiler publish-and-run log's
+  --checks row allocation figure (first 3877104, retake 3876712; trimmed and AOT rows and both checks.txt equal), date-time lines
+  (fuzz-findings.txt both sides, measurement/manifest.txt collected), line order (build.log.gz, rules/test.log, journal run 3,
+  publish-and-run logs), partd.trx ids and times, and the records whose script changed (compare/bytes.txt, compare/bytes.sha256,
+  bytes-run/archive.txt without suite lines). All go to the owner before judgement under predeclared.md (c); nothing was rerun.
+
+2026-12-02T18:48:01Z CORRECTIONS after review of the second attempt (fixer; outside any lock, after every retake run had ended;
+nothing built or run; the lines above are left as written). Data in retake-vs-first/review-fix-1.txt (scripts/fix-review-1.py,
+run 18:47:19Z) and review-fix-2.txt (scripts/fix-review-2.py); both hashed before their first runs (scripts-fix-review.sha256,
+scripts-hashed-at.txt).
+1. RULE LINES THE RETAKE RUNS REST ON. The retake adopts by reference the first taking's quotes, ev/notes/notes.txt:11-49 ("RULE
+   LINES EACH RUN RESTS ON", R0 = docs/evidence/sjl-15-001/decision-rule-area.md, blob 2ddc5203, the same blob at R5, base and
+   after: base/state-2.txt): R0:113-114 and PR-5 (when; clean checkout), R0:80-81 with PR-3 and PR-31 (machine; one run, one
+   lock), R0:143 (B), R0:169 (S), R0:194 (C), R0:207 (D), R0:217-218 (E), R0:235 (F), R0:245 and R0:247 (G), R0:274 (I),
+   R0:289 (J), R0:256 (no local test262). Each retake run rests on them as the first taking's did: W1-6R on R0:113-114, 80-81,
+   143, 169, 207, 217-218, 235, 245; W1-7R on those and R0:194, 247, 274; the base-bytes run on R0:143; part J on R0:289. Added:
+   - PR-15 (plan.md:466), for W1-7R's and the base-bytes run's "needed 6144 + 1100 = 7244" bytes check: "Both commits' bytes per
+     differing input, compressed, with digests, under `B/{base,after}/`; their size budgeted against the 6 GiB floor" (R0:143).
+   - the base-bytes run's full archive of 61a9c37f: R0:143 ("the artifact bytes at both commits written and retained") and PR-5
+     (plan.md:456): "A `git archive` of the named commit, `docs/` included, on disk under `/home/user/`" (bytes-run/archive.txt:
+     mode full, content-sha256 3f2bda33..., equal to W1-6R's and to the first taking's).
+   - PR-3 (plan.md:454): "with no other build, test or run on it while a run of this bundle is taken" (R0:80-81); PR-31
+     (plan.md:482): "Each bundle run, from its first step to its last ... is one `RUN` invocation; disk checked before it".
+2. DISK INVENTORY BEFORE PART J. session-2.log:7 (18:28:32Z) is a single line; it lists, in full: Broiler.VM broiler-platform
+   broiler.js broiler.regex broiler.unicode js-ci-teststep-build js-s115 js-w2jbase-build js-w2perf-build vm-w1 vm-w1-build
+   w1-armA w1-armB (the review read a cut line). /home/user now (18:48:01Z) holds the same less the two arms, deleted by part J's
+   run. Checked now: none of those other folders holds a .dll (js-s115 is 1087 MiB of Broiler.JS sources; vm-w1-build,
+   js-ci-teststep-build, js-w2perf-build, js-w2jbase-build hold no binaries); no Broiler.VM*.dll under /home/user. Every one
+   of them predates this stage (mtimes 2026-11-10 to 2026-12-02T11:03Z), so at part J only arm B's and arm A's VM binaries were
+   on disk. w17-j.sh's own line ("build trees on disk: (none expected)", after/status.txt:57) globs /home/user/w1-*build* only.
+3. MASK 1 AS IMPLEMENTED. compare-first.py's M1[0] (hh:mm:ss) also matched the clock part of space-separated date-times. It did so
+   in two rows only, both already "differs": base and after rules/results/partd.trx (the TestRun name "@vm 2026-12-02 16:15:58",
+   review-fix-1.txt 2a). Every identical-under-masks row is still equal with the pattern narrowed (2b): no result depended on it.
+4. MASKS NEEDED. table.tsv's "masks N" names every mask that changed a line, not the masks needed. Needed (review-fix-1.txt 1):
+   base and after checks.txt 1,2; fuel-parity.log 3; base fuzz/fuzz-wide.log 1; measurement lanes.txt.gz, runs.tsv, summary.txt
+   6. base and after archive.txt: no mask needed; identical but the "made" line (run record); table.tsv's "masks 4" for them is
+   wrong in that sense.
+5. BASE-BYTES archive.txt. The label "(vs base-first/archive.txt, suite lines aside)" was wrong: compare-first.py set only the
+   "made" line aside, and its "4 masked lines differ" counts the two suite lines (the base-bytes run extracted no suite). With
+   the made line and both suite lines set aside the two files are identical (review-fix-1.txt 4).
+6. HEADLINE RESTATED. The predeclared compared set (predeclared.md (b), "What is compared") includes "fuzz logs and findings" and
+   "parse-corpus runs". Inside that set, under predeclared masks 1-6, these differ: after fuzz/fuzz-wide.log (the slowest
+   compilation's variant label: first "T028068 35 E0", retake "T028068 35 script"); fuzz/fuzz-findings.txt on both sides (its
+   "# findings after the sessions, <date-time>" line only); after journal/parse-corpus-run3.journal.gz (line order only: same
+   masked multiset of 2248400 lines, order-check.txt). Part D's test summary, failed-test list and rule-message files
+   (rules/test-summary.txt, failed-tests.txt, rule-messages/) are identical. The rest are outside the enumerated set:
+   build.log.gz and rules/test.log line order ([O] 2), the JIT-mode
+   slicecompiler publish-and-run log's --checks allocation figure and the publish-and-run logs' line order ([O] 4),
+   measurement/manifest.txt's "collected" date-time, partd.trx ids and times ([O] 5), and the records whose script changed
+   (compare/bytes.txt, compare/bytes.sha256) ([O] 6). The line above that put fuzz-findings.txt and journal run 3 "outside the
+   enumerated set" is wrong. Every one goes to the owner before judgement under predeclared.md (c), as before; only the
+   classification changes. Nothing was rerun.
+7. partd.trx. [O] item 5 now reads: differs only in run ids, times, the deployment-root name AND TEST-RESULT ORDER. With GUIDs,
+   date-times, duration values and the _vm_<time> root replaced and the predeclared masks applied (mask 1: the xUnit.net elapsed
+   lines), both sides hold the same multiset of 2390 lines; unsorted, the UnitTestResult rows come in another order (first at
+   line 8) (review-fix-2.txt; review-fix-1.txt item 3, run without the masks, shows 3 and 4 xUnit elapsed lines left over).
+   Outcomes 393 Passed on every side.
+8. CUT-OFF DIFF. retake-vs-first/diffs/after--journal__parse-corpus-run3.journal.gz.diff is cut off ("1750066 more diff lines not
+   shown"; compare-first.py writes the first 4000). The full record is the two kept outputs, after/journal/parse-corpus-run3.
+   journal.gz (1d752ce4...) and after-first/journal/parse-corpus-run3.journal.gz (4133bad3...), and order-check.txt's multiset
+   line (review-fix-1.txt 6). No other diff is cut off.
+9. AFTER BYTES AGAINST THE FIRST TAKING'S REDO COPIES. after/compare/bytes-after.files.sha256 (1110e89c...) is identical to
+   after-first/compare/bytes-after-redo.files.sha256, and bytes-after-selected.tsv.gz (036a1e43...) to
+   bytes-after-redo-selected.tsv.gz (review-fix-1.txt 5); table.tsv lists the -redo copies only as only-in-first.
+10. LOWEST FREE. "lowest free" above and disk-low.txt's figures are the LOWEST SAMPLED FREE (df -m / every 5 s), from wrap.sh's
+   start (gate PASS) to the run's end, not a true lowest point: W1-6R 11708, W1-7R 10626, base bytes 10689, part J 12779 MiB.
+   The base-bytes sampler started at gate PASS 18:23:25Z, not at the lock 18:22:23Z (the gate waited 62 s; the run's first step
+   followed the PASS). status.txt and disk.txt (per-step free figures) agree with the samples.
+11. IN-RUN SCRIPT CHECK. wrap.sh checked notes-r/scripts.sha256 and ev/notes/scripts-fix.sha256 only (19 entries, rc 0 0 in all
+   four runs). The line above saying "lib.sh and every first-taking script ... checked inside each run" is right for those lists
+   only; the gate scripts (run.sh, gate.sh, machine.sh, timed.py) and rehearsal/scripts/twins.py were hashed before the runs in
+   full (base/state-2.txt:28, 16:12:19Z; rehearsal/scripts.sha256 line 4) but not checked inside each run. Checked after the
+   runs: reused-check-2.txt (post-hash-2.sh). scripts-hashed-at.txt's short hashes for them: full values in those two sources.
+12. NON-BUNDLE WRITES INSIDE THE LOCK WINDOWS (for the owner; none is a build, test or run, none by hand): /root/.claude/
+   .last-cleanup written 16:19:58Z (inside W1-6R's lock; mtime confirmed now); /root/.claude/rm-guard/1b0f.../words written
+   16:35:25Z (the run's own rm -rf of its suite extract through the PATH shim, at census-test's end, base/steps.tsv:6);
+   /root/.claude/skills/synced/.../manifest.json written 18:29:52Z, inside part J's lock, during the measurement (the review's
+   observation; the file has since been rewritten, mtime now 18:39:52Z, so it cannot be reconfirmed from mtime). Also: wrap.sh
+   ran a df sampler (one df -m / every 5 s) inside every run, part J's measurement included; the first taking's part J had no
+   such sampler. Part J's timing columns are masked (mask 6); whether the sampler matters for part J's lane (PR-14: read, no
+   speed claim) is for the owner.
+13. ANSWER 35c. The one record in 35c's form is after/failures.txt "2026-12-02T17:40:18Z identity rc=1 rerun rc=1": W1-7R's
+   identity step exited 1, was rerun once on the same binaries (identity-rerun), and its outputs are byte-identical to the
+   rerun's (compare/identity-base-after.txt, keys-base-after.tsv against their -rerun copies). Under the first taking's R2
+   (ev/notes/notes.txt:58, "any step exiting other than 0") it is a 35c instance; under predeclared.md (c)'s carve-out ("a
+   comparison tool's by-design exit") it is not. 35c's obligations (one same-binary rerun, recorded, to the owner) are met under
+   both; the reading is the owner's. "No instance" above is replaced by this.
+14. HASH LISTS. notes-r/hashes-post.txt does not verify at rest: post-hash.sh appended its summary lines to hash-check.txt after
+   taking the list, and this note changes notes.txt and scripts-hashed-at.txt. It is kept as written and superseded by
+   notes-r/hashes-post-2.txt (post-hash-2.sh, run last, after every other notes-r file is written), whose header line names its
+   exclusions (itself; hashes-post-2.sha256, which holds its hash). after/hashes.txt (in-run) fails on status.txt only (part J
+   appended to it; noted above). Exclusions per list: base/ and after/hashes-post.txt exclude only themselves; hash-check-2.txt
+   gives each list's state before hashes-post-2.txt is written.

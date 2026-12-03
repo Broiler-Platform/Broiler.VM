@@ -1,0 +1,28 @@
+taken 2026-12-02T16:12:19Z, second attempt (workflow run wf_2c235a06-bce), before anything of it is changed
+worktree /home/user/vm-w1 branch vm-w1-2026-11-29 head c00a4edb8e0dc4a023da321c03730ceef1a626e4
+status entries: 0
+origin/main 7661ae1e6af332e4c722496b685d379f3adb5930 (after git fetch in /home/user/Broiler.VM)
+after 7661ae1e6af332e4c722496b685d379f3adb5930 parents 61a9c37fd0369d14ee30bb95bc5633cc365f01de c00a4edb8e0dc4a023da321c03730ceef1a626e4 
+after tree a5e90cc35d1dcbadcce6e04f2736c3bd016be248 c00a4edb tree a5e90cc35d1dcbadcce6e04f2736c3bd016be248
+base 61a9c37fd0369d14ee30bb95bc5633cc365f01de tree 165757af9a47254f6d209d62b7a140b642ad230e
+first-parent base..after: 7661ae1e6af332e4c722496b685d379f3adb5930 
+8b4e7d62 ancestor of base
+0ef50e22 ancestor of base
+467ad7c3 ancestor of base
+R0 at 8b4e7d62: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+R0 at 61a9c37f: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+R0 at 7661ae1e: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+tree blob-size MiB (lib.sh rounding, +1): base 1171 after 1172
+disk: 13396 MiB free on /; /dev/shm 16088 MiB free
+machine: nproc 4, sdk 10.0.404, Ubuntu 24.04.5 LTS, Linux 6.18.44-fc-v1098 x86_64
+loadavg: 0.14 0.03 0.01 1/117 372
+w1 build dirs and arms: (none expected)
+other build dirs: /home/user/js-ci-teststep-build /home/user/js-w2jbase-build /home/user/js-w2perf-build /home/user/vm-w1-build 
+gate lock: ls: cannot access '/dev/shm/s2-gate.lock': No such file or directory; holders: Specified filename /dev/shm/s2-gate.lock does not exist.
+dotnet-like processes:
+ev/ entries: after-first base-first hosted notes notes-r 
+ev/base, ev/after exist?: ls: cannot access '/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/base': No such file or directory ls: cannot access '/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/after': No such file or directory 
+predeclared.md: cc72df2e5a719f70da762914fd82154fce9dfafaa3c6040b782f4ffe473e8332  predeclared.md mode -r--r--r--
+brief sha256: ebc837d0d8281344dc020754a88ee8b21581d2513c8a8ca4b9e5caace960a064
+first-takings' scripts (ev/notes/scripts-fix.sha256): 10 OK of 10
+gate scripts: 56c81ca44a7c7a580b9175f4763d16166cc4d517d2b5cf002a84caa88a7f55aa  sjl-rest/s2/ev2/scripts/run.sh;9061c28c15b706a90c44cada2e1d5ae1335f3f7d3c53d894fff4b2f06c7a819b  sjl-rest/s2/ev2/scripts/gate.sh;f405ecf873173e8742cbfe3798b810e8d2abcf6f31a155cdcc5c8c08f468c344  sjl-rest/s2/ev2/scripts/machine.sh;d83c3d96eafaf96e7e9e3ce96a4c53f6d07ee6ba1219e28d2b626d2602845f41  sjl-rest/s2/ev2/scripts/timed.py;

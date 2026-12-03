@@ -1,0 +1,125 @@
+# W1-8b, predeclared item 5: the change in `git diff 61a9c37f 7661ae1e` that moves each unclassified row, with file:line
+# and the record row that names it. Read-only (git show / git diff / git grep in /home/user/vm-w1's object store), after
+# every gated run had ended (a-after ended 2026-12-03T07:37:13Z). Data only: no verdict, no class.
+# Test sources: notes-a/diff/tests/ (extracted from the pinned archive src/tests/conformance/pins/test262-ccaac100...tar.gz
+# at 7661ae1e, member test262-ccaac100.../<path>).
+
+## u1 test/annexB/language/function-code/block-decl-func-skip-arguments.js [sloppy] - Passed at the base, Failed after, both forms
+The assertion (block-decl-func-skip-arguments.js:27-35, the first of three like it at :38-46 and :49-57):
+    27 (function() {
+    28   assert.sameValue(arguments.toString(), "[object Arguments]");
+    29   {
+    30     assert.sameValue(arguments(), undefined);
+    31     function arguments() {}
+    32     assert.sameValue(arguments(), undefined);
+    33   }
+    34   assert.sameValue(arguments.toString(), "[object Arguments]");
+    35 }());
+  The file's info block quotes "22. If argumentsObjectNeeded is true, then f. Append "arguments" to parameterNames." and
+  Annex B's "ii. If replacing the |FunctionDeclaration| _f_ with a |VariableStatement| ... and _F_ is not an element of
+  _parameterNames_, then" (:9-23).
+What the engine gives (local re-runs; the same as the hosted rows):
+  base  61a9c37f: Passed (bytecode and native; no detail).
+  after 7661ae1e: Failed, kind "an uncaught Test262Error", detail "uncaught Error: Expected SameValue(«"function arguments() {}"», «"[object Arguments]"») to be true" (bytecode and native).
+  The report carries no line. The actual value "function arguments() {}" is `arguments.toString()` with `arguments` the
+  block function; of the six assertions of that form (:28, :34, :39, :45, :50, :56), those after a block are :34, :45, :56.
+The pinned edition's text (archived src/Broiler.VM.Profile.JavaScript/docs/specification/ecma-262-es2026-spec.html,
+FunctionDeclarationInstantiation): :13822 "Let _parameterBindings_ be the list-concatenation of _parameterNames_ and
+« *"arguments"* »."; :13862 "If replacing the |FunctionDeclaration| _f_ with a |VariableStatement| that has _F_ as a
+|BindingIdentifier| would not produce any Early Errors for _func_ and _parameterNames_ does not contain _F_, then";
+:13864 "If _instantiatedVarNames_ does not contain _F_ and _F_ is not *"arguments"*, then".
+The moving change:
+  base: src/Broiler.VM.Profile.JavaScript.Compiler/JsBinder.Walks.cs:339-352 (61a9c37f; the file is deleted at 7661ae1e):
+    "// ANNEX B DECLINES A NAME THE PARAMETER LIST BINDS, `arguments`, AND EVERY LEXICAL NAME THE
+     // BODY'S TOP LEVEL DECLARES ... `arguments` IS A PARAMETER NAME WHENEVER THE OBJECT EXISTS, and the language says so
+     // in those words: function declaration instantiation appends it to `parameterNames` before
+     // Annex B's clause reads them. ..."
+    var blocked = new System.Collections.Generic.HashSet<string>(parameterNames, System.StringComparer.Ordinal) { "arguments", };
+    (then ScanAnnexB(body, blocked, aliases) at :388)
+  after: src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs:140-168 (new file): the aliases are read from the model,
+    "if (!declaration.IsBlockFunction || model.AnnexBAlias(declaration) is null || StatementOf(scope, declaration) is not { } statement) { continue; }
+     aliased.Add(statement); ..." (:149-155); JsModelView.cs:237 "internal bool AdmitsAnnexB(FunctionDeclaration declaration) => aliased.Contains(declaration);";
+    src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Statements.cs:77-81 "case FunctionDeclaration declared: if (view.AdmitsAnnexB(declared)) { EmitAnnexBAlias(NameOf(declared.Function)); }".
+  JSD-0088 (src/Broiler.VM.Profile.JavaScript/docs/decisions/0088-static-semantics-move-to-the-shared-frontend.md) names the
+  commit that carries the alias view: :616-617 "the view of the model for declarations, aliases and private names (`0aa38e9b`)".
+  (Not bisected here: no run was taken at 0aa38e9b.)
+Record rows naming it:
+  - Row AB1 / class ED: docs/evidence/sjl-15-001/decision-rule-area-revised-2026-11-23.md:90 (part A's added line "ED the
+    pinned edition against the pinned suite (window 1 only, row AB1, JSD-0088's decision D-ab1) - (i) a variant of
+    test/annexB/language/function-code/block-decl-func-skip-arguments.js whose verdict moves from pass to fail because the
+    lowering reads the model's Annex B.3.3 alias decision ..."); :48-50 (the ledger's "Test262's
+    `annexB/language/function-code/block-decl-func-skip-arguments.js` at `ccaac100` asserts this family's answer, an
+    earlier edition's reading").
+  - JSD-0088 :327-336, decision D-ab1.
+  - docs/evidence/sjl-15-001/README.md:34 (the 2026-11-23 note), :867 (the rehearsal's list: "Row AB1:
+    `semantics/annex-b/ab1/0005` and test262's `annexB/language/function-code/block-decl-func-skip-arguments.js`"),
+    :1081-1089 (part B's row AB1 inputs: T000754 = this file, row AB1).
+  - docs/evidence/sjl-15-001/correspondence.md:394-397 ("test262 at `ccaac100` asserts an earlier edition's reading for `block-decl-func-skip-arguments.js` ...; the model follows the pinned edition there").
+
+## u2, u3 test/staging/sm/Function/invalid-parameter-list.js [sloppy], [strict] - Failed at the base, Passed after, both forms
+The assertion (invalid-parameter-list.js:22-33): for each of five [parameters, body] pairs, e.g. ["/*", "*/) {"],
+["//", ") {"], ["a = `", "` ) {"], [") { var x = function (", "} "], ["x = function (", "}) {"]:
+    31     DumpFunction(...test);
+    32     assert.throws(SyntaxError, () => new Function(...test));
+What the engine gives: base Failed, "an uncaught Test262Error", "uncaught Error: Expected a SyntaxError to be thrown but no
+exception was thrown at all" (both variants, both forms); after Passed (no detail).
+The moving change (hand-off H18, the dynamic function's goals):
+  base: src/Broiler.VM.Profile.JavaScript/JsRealm.Dynamic.cs (61a9c37f) `FromSource` assembled "(" + keyword +
+    " anonymous(" + parameters + "\n) {\n" + body + "\n})" and called
+    "engine.Evaluate([JsValue.String(source)], direct: false, JsFormat.FunctionFlags.ProgramBody)" (the lines the after
+    file's dated comment quotes).
+  after: src/Broiler.VM.Profile.JavaScript/JsRealm.Dynamic.cs:177-189 "(Revised 2026-11-30, at SJL-15.3's window 1,
+    hand-off H18: the two texts go to the provider apart, by the function request mark, so that each is checked under its
+    own goal ...)" ... ":189 return engine.EvaluateFunction(kind, parameters.ToString(), body);";
+    src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.cs:921-931 "A DYNAMIC FUNCTION'S TWO TEXTS ARE CHECKED FIRST,
+    EACH UNDER ITS OWN GOAL (CreateDynamicFunction; hand-off H18): the parameters as FormalParameters and the body as
+    FunctionBody, ... so that a parameter text that closes the list or a comment the body closes is refused as the
+    language refuses it." and "JsFrontend.CheckDynamicFunction(assembled.Kind, assembled.Parameters, assembled.Body)";
+    src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs:236-262 `CheckDynamicFunction`, :247
+    "foreach (var (goal, text) in new[] { (ParseGoal.FormalParameters, parameters), (ParseGoal.FunctionBody, body) })";
+    plus the request mark in src/Broiler.VM.Profile.JavaScript.Format/JsFormat.cs (JSD-0088:644 "`JsFormat.FunctionRequest`
+    and `JsFormat.TryReadFunctionRequest` (hand-off H18)").
+  JSD-0088 :620 names the commit: "the dynamic function's goals, hand-off H18 (`9ccc1a21`)".
+Record rows naming it: no record at 7661ae1e names this test262 file (git grep finds it only in earlier bundles' hosted
+failure lists, e.g. docs/evidence/sjl-0-001/wide-bytecode.failures.txt:145-146). The change's rows: R0 part A C1 "the
+dynamic function's goals (sjl-13-001's P26 and D61, H18)" (decision-rule-area.md:129); sjl-13-001 correspondence.md:477
+(row P26, "The dynamic function's parameters and body (CreateDynamicFunction: parameters parsed alone as FormalParameters,
+body alone as FunctionBody)") and :903 (row D61); JSD-0088:252-255 (decision D-handoffs: "H18 ... is a correction of
+window 1") and :491 (table row H18 -> "Window 1, class F (decision D-handoffs)"); sjl-15-001 README.md:868 ("Rows H18 and
+H20: the dynamic function's goals and `continue` to a label of a loop's label set, fail to pass.") and :1146 (probe p7, "the
+dynamic function's parameter text closing the parameter list (p7, H18)": accepted at the base, SyntaxError after).
+
+## u4 test/staging/sm/lexical-environment/block-scoped-functions-annex-b-arguments.js [sloppy] - Failed at the base, Passed after, both forms
+The assertion (:13-17):
+    13 (function() {
+    14   assert.sameValue(typeof arguments, "object");
+    15   { function arguments() {} }
+    16   assert.sameValue(typeof arguments, "function");
+    17 })();
+What the engine gives: base Failed, "uncaught Error: Expected SameValue(«"object"», «"function"») to be true" (the
+assertion at :16; both forms); after Passed.
+The moving change: as u1 (base JsBinder.Walks.cs:339-352 declines `arguments`; after JsModelView.cs:149-155 and
+JsCompiler.Statements.cs:77-81 alias it by the model's AnnexBAlias).
+Record rows naming it: docs/evidence/sjl-15-001/README.md:1081-1084 and :1090 (T053164 = this file, row AB1, part B's
+class F, "each a sloppy block function named `arguments` whose binding the pinned edition aliases (D-ab1's V028)");
+class ED's clause (ii) (revision 2026-11-23:90: "any other variant whose verdict moves, from fail to pass or from pass to
+fail, because that alias decision gives the pinned edition's answer where the base's ScanAnnexB did not (a block function
+named arguments; ...)").
+
+## u5 test/staging/sm/regress/regress-602621.js [sloppy] - Failed at the base, Passed after, both forms
+The assertion (:13-21):
+    13 function test(arg) {
+    14     eval(arg);
+    15     {
+    16         function arguments() { return 1; }
+    17     }
+    18     return arguments;
+    19 }
+    21 assert.sameValue("function", typeof test("42"), "function sub-statement must override arguments");
+What the engine gives: base Failed, "uncaught Error: function sub-statement must override arguments Expected
+SameValue(«"function"», «"object"») to be true" (both forms); after Passed.
+The moving change: as u1 and u4; with a direct eval in the function, the after commit also reads
+JsModelView.cs:418-432 `ArgumentsAliasByName` (an alias of `arguments` answered by name where a direct-eval candidate
+stands in the function, "model.EnvironmentOf(node).DirectEvalOrWithWithin").
+Record rows naming it: docs/evidence/sjl-15-001/README.md:1081-1085 and :1091 (T053366 = this file, row AB1); class ED
+clause (ii) (revision 2026-11-23:90).

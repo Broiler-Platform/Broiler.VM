@@ -1,0 +1,13 @@
+build	rc=0	started=2026-12-02T11:27:43Z	ended=2026-12-02T11:29:08Z	free-after=8123 MiB	load=5.19 1.98 0.76
+partd	rc=0	started=2026-12-02T11:29:08Z	ended=2026-12-02T11:29:52Z	free-after=8122 MiB	load=4.33 2.19 0.89
+checks	rc=0	started=2026-12-02T11:29:52Z	ended=2026-12-02T11:35:22Z	free-after=8113 MiB	load=0.89 1.48 0.98
+parse-corpus-run1	rc=0	started=2026-12-02T11:35:23Z	ended=2026-12-02T11:46:55Z	free-after=8045 MiB	load=1.11 1.06 1.01
+census-inputs	rc=0	started=2026-12-02T11:46:55Z	ended=2026-12-02T11:46:57Z	free-after=8045 MiB	load=1.10 1.06 1.01
+census-test	rc=0	started=2026-12-02T11:46:59Z	ended=2026-12-02T11:47:20Z	free-after=7798 MiB	load=1.07 1.06 1.01
+vectors	rc=0	started=2026-12-02T11:47:22Z	ended=2026-12-02T11:53:12Z	free-after=8034 MiB	load=1.21 1.15 1.06
+fuzz-wide	rc=0	started=2026-12-02T11:53:12Z	ended=2026-12-02T11:53:28Z	free-after=8034 MiB	load=1.31 1.17 1.07
+fuzz-slice-1	rc=0	started=2026-12-02T11:53:28Z	ended=2026-12-02T11:54:06Z	free-after=8034 MiB	load=1.17 1.15 1.06
+fuzz-slice-2	rc=0	started=2026-12-02T11:54:06Z	ended=2026-12-02T11:54:43Z	free-after=8034 MiB	load=1.18 1.16 1.07
+fuzz-slice-3	rc=0	started=2026-12-02T11:54:43Z	ended=2026-12-02T11:55:21Z	free-after=8034 MiB	load=1.10 1.14 1.07
+fuzz-slice-4	rc=0	started=2026-12-02T11:55:21Z	ended=2026-12-02T11:55:58Z	free-after=8034 MiB	load=1.05 1.12 1.06
+twins	rc=0	started=2026-12-02T11:55:58Z	ended=2026-12-02T11:58:18Z	free-after=8034 MiB	load=1.06 1.10 1.06

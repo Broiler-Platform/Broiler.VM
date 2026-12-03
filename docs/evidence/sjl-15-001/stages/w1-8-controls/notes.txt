@@ -1,0 +1,84 @@
+# W1-8 notes (brief-w1-13-controls.md): the controls of bundle sjl-15-001 at window 1 and W1-5's hosted import. Data only;
+# no verdict. Written 2026-12-03T06:16:19Z.
+
+Base answers: base/state.txt (2026-12-03T05:17:02Z); end answers: end-state.txt. Differences between them: free disk,
+load, the gate lock file (now present, empty, created by run.sh), and ev/ entries controls and hosted-import (this stage's
+outputs). Every folder digest and hash list of ev/base, ev/after, ev/base-first, ev/after-first, ev/notes, ev/notes-r and
+ev/hosted is the same at both ends; vm-w1 clean at c00a4edb; Broiler.VM and broiler.js trees clean.
+
+Scripts: scripts.sha256, times in scripts-hashed-at.txt. Fix 1 (after c-b, before c-k1): ctl-lib.sh once() reset $SUF, so
+a 35c rerun's outputs named with $SUF overwrote the first's (v1 kept in scripts-v1/). Fix 2 (before c-k1): c-k1.sh's rerun
+identity reads the rerun's own report.
+
+Order: im.sh (part 2, outside any lock, before the first control, 05:32:55-05:32:58Z), then c-b, c-k1, c-d, c-e, c-f, each
+one locked run (run.sh + wrapc.sh); no build, test or run by hand inside a lock; read-only polling and reads of the
+run's own outputs only (05:44:12Z, 05:53:50Z in c-k1). [Wording corrected after review; it read "nothing by hand inside a
+lock": see Corrections after review, 3.]
+
+Scripted shown-tests that were wrong (the control's outputs show the rule line; the 35c rerun was taken by the script):
+- c-b: the test looked for "by what differs outcome 1, artifact 1, diagnostics 1, note 0, specifiers 0"; the tool prints
+  "... note 0, bindings 0, messages 0, specifiers 0". Both identity runs print the same header (logs/control-identity.out.txt
+  and -rerun.out.txt, byte-identical): differences 3, outcome 1, artifact 1, diagnostics 1. With fix 1 not yet made, the
+  rerun's TSV overwrote the first's at part-b-control-identity.tsv (same inputs, same tool).
+- c-d: the test wanted "Failed!" and "JsBinder" in the output; this SDK prints "Test Run Failed." and "Failed: 1", and xUnit
+  truncates the violation to "src/Broiler.VM.Profile.JavaScript.Compiler/Control···". Both runs: I5_No_Retired_Member_Is_
+  Declared_Again failed (Assert.Empty, the collection naming the control file), exit 1.
+
+Readings (plan's taken; alternative after each):
+- B: the copy is of W1-6R's base run 1; the mode's control (hash, outcome) and diagcode.py's code change (T000741 B1 strict
+  bytecode, 2210 -> 2101); identity --no-census as sjl-13-001/002 took their part B controls. Alt: the change by hand.
+- K1: part B's comparison = identity against W1-7R's after run 1 (and W1-6R's base run 1, data). Revert check: reverted
+  tree built at W1-7R's path, slice compiler binaries against arm A list 08926095. Alt: scratch path under mask 5.
+- D: JsBinder with its member AdmitsAnnexB (base JsBinder.cs:269); dotnet test (which builds), as sjl-13-002's I5 control.
+- E: "opposite answer" read as the runner's --mutate (a different value of the same kind), on a semantics vector, at base
+  and after. Alt: after only; or a vector whose answer has a two-valued opposite.
+- F: "each session ... under its control" read as the wide session under the window-1 control; the four slice sessions
+  were run under it as data (no finding). Alt: every session under the window-1 control must report a finding.
+- Part 2: base as the control, after as the candidate. Each archive's bytecode-vs-native same-form: not named for part A
+  (R0:127 names the bytecode pair and the native pair) or H; not taken. C4's (c') re-runs on the local machine (R0:130):
+  not this stage's; owed (1 bytecode row, 6 native rows).
+- im.sh wrote hosted-import/hashes.txt before its last status line; the list was regenerated afterwards (124/124 OK).
+
+Corrections after review (written 2026-12-03T06:27:49Z by the W1-8 fixer; data only, no verdict; no run was retaken):
+1. SHOWN-TESTS, NEXT TO THE OUTPUTS. controls/b/shown.txt and controls/d/shown.txt still read "NOT shown" (left as the runs
+   wrote them). Dated correction files now sit next to them: controls/b/correction.txt and controls/d/correction.txt, each
+   quoting the output lines that show the control. B: both identity runs print "# differences 3, ..." and "# by what differs
+   outcome 1, artifact 1, diagnostics 1, ..." (logs/control-identity.out.txt:9,:11, the same in -rerun), and
+   part-b-control-identity.tsv's three rows are all "unclassified". B's rerun test also read a file that never existed:
+   with v1 once() resetting SUF, the rerun wrote part-b-control-identity.tsv, and c-b.sh:29's "shown -rerun" grepped
+   part-b-control-identity-rerun.tsv (gate/c-b/c-b.err.txt: "No such file or directory"); so B's "rerun: NOT shown" had two
+   causes, the wrong pattern and the missing file. D: both runs exit 1 with I5_No_Retired_Member_Is_Declared_Again
+   "Failed", "Assert.Empty() Failure: Collection was not empty", "Collection: [\"src/Broiler.VM.Profile.JavaScript.
+   Compiler/Control\"···]" and "Test Run Failed." (stderr). controls/b/hashes.txt and controls/d/hashes.txt were
+   regenerated with finish()'s command; every earlier entry is unchanged, and DONE and correction.txt are added.
+2. B'S FIRST TSV LOST (owner item, as reported). The 35c rerun was taken although B had shown (the test was wrong); the brief
+   allows one only when a control does not show. What was lost: the first identity run's TSV (its 3 data rows were never
+   retained or hashed); part-b-control-identity.tsv (05:33:55Z) is the rerun's. What stands in for it: the first run's
+   stdout logs/control-identity.out.txt (its 13-line '#' header), byte-identical to the rerun's stdout and to
+   part-b-control-identity-header.txt (sha256 7195eb89...), on the same inputs and tool. B is not rerun to rebuild it.
+3. HANDS INSIDE A LOCK. The order line above said "nothing by hand inside a lock". Exactly: no build, test, run, dotnet, git
+   archive or python call by hand inside any lock; inside c-k1's lock (05:34:55-05:56:53Z) two read-only calls by hand
+   besides the polling loops: 05:44:12Z (cat of controls/k1 checks-named-rows.txt, checks-summary.txt, build-warnings.txt)
+   and 05:53:50Z (cat of controls/k1 shown.txt, k1-revert-files.txt, a grep, steps.tsv). Both read only the run's own outputs.
+4. DISK LOWS. disk-low.txt's first lines are the lowest 5-second samples only; its appended lines now give each run's lowest
+   recorded point (minimum of samples and steps.tsv free-after): c-b 12353, c-k1 12062, c-d 12118, c-e 12215 (not 12226),
+   c-f 12111 MiB. im.sh: only its start (12597) and end (12587) were measured; no lowest point during the run was recorded.
+5. D'S RULE-MESSAGE FOLDERS. controls/d/rule-messages, -rerun and -reverted are empty: BROILER_RULE_MESSAGES was set
+   (c-d.sh:20, :37), but at 7661ae1e I5RetiredDuplicatesRuleTests.cs writes no RuleReport (it asserts
+   Assert.Empty(Violations(retired, declared)) at line 111). That is why only xUnit's cut-short text shows what I5 named.
+   D's rule lines: R16:146-151 (item 6, the whole new text) and R16:164 ("every control is refused"), not R16:146-148 only.
+6. NOT TAKEN, ADDED. Part D's two window-2 controls, R16:146-151: "the type SliceParser declared again, with one of its
+   deleted members, in a scratch copy of the window-2 after commit, and the positional record SliceIdentifierReference
+   declared again in a second scratch copy of the window-2 after commit". Both are at window 2 by the rule's own words
+   (plan W1-8's table lists only JsBinder for D at window 1); with the window-2 halves of K2 and F and part S.
+7. E'S COUNTS, ADDED. "divergence no longer holds": base 0, after 4 (vectors-control-*-lines.txt). The after "match 111315"
+   includes those 4; the TSV's verdict column counts "match" 111311 and "match (divergence no longer holds)" 4:
+   semantics/annex-b/ab1/0005, semantics/jumps/lb1/0001, 0002, 0003.
+8. PR-4. hosted-import/pr4.txt now also quotes each run's extracted/run.txt:3 ("dispatched ref: refs/heads/main at
+   7661ae1e...") and :6 (inputs, "commit": the tested commit), which account for run.json's head_sha 7661ae1e on the base
+   run. hosted-import/hashes.txt regenerated; only pr4.txt's entry changed (124 entries, all OK).
+9. HASH LISTS. notes-r/predeclared.sha256 carries a trailing comment after the file name, so "sha256sum -c" reports
+   "FAILED open or read" (base/state.txt:50 and end-state.txt, the same at both ends); with the comment stripped (first two
+   fields) it verifies: "predeclared.md: OK" (checked 2026-12-03T06:27:49Z). notes-c now has its own list, hashes-fix.txt (written last):
+   every notes-c file except scripts/ (scripts.sha256 covers them) and hashes-fix.txt itself, plus each control's DONE and
+   each output folder's hashes.txt (controls/*, hosted-import).

@@ -1,0 +1,6 @@
+2026-12-03T07:31:49Z launching a-base (run.sh a-base ... wrapa.sh a-base a-run.sh base c)
+2026-12-03T07:34:39Z a-base ended rc=0; polling during it: read-only until-loops on gate/a-base/a-base.exit.txt and part-a-local/base/DONE (07:31:5x-07:34:2x)
+2026-12-03T07:34:39Z launching a-after (run.sh a-after ... wrapa.sh a-after a-run.sh after c)
+2026-12-03T07:37:17Z a-after ended rc=0; polling during it: read-only until-loop on gate/a-after/a-after.exit.txt
+2026-12-03T07:37:21Z a-table.py cprime and unclassified run (outside any lock, reads only part-a-local)
+2026-12-03T07:41:16Z end-state.txt taken; diff with base/state.txt: time, disk, load, gate lock mtime, ev/ entry part-a-local only; every folder digest and hash list equal

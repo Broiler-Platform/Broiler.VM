@@ -1,0 +1,43 @@
+2026-12-02T15:44:05Z disk before any retake build (brief-w1-12-retake.md, "Before any run", item 3). Nothing compressed or deleted.
+free on /: 8851 MiB (df -m /). /dev/shm is tmpfs and not used (the brief puts build trees on /).
+needed before W1-6R's build: 8192 + 1171 (61a9c37f's blob size, lib.sh's rounding) = 9363 MiB; before W1-7R's: 8192 + 1172 = 9364 MiB,
+  with W1-6R's retained outputs (first taking: 36 MiB) and arm B's binaries (10 MiB) then also on disk.
+allowed means, measured without writing anything:
+  - gzip -9n of every file over 1 MiB under w1/s01..s09, w1/rehearsal, ev/base-first, ev/after-first: 40 files, 311.4 MiB -> 99.9 MiB,
+    about 211 MiB freed (disk-gzip-dryrun.txt, per file).
+  - byte-identical duplicates left under w1/s0*, w1/rehearsal (prune-dups.py took every copy of 20 KiB or more on 2026-12-02):
+    2404 copies, 2.0 MiB apparent, about 6.6 MiB of blocks; each replaced by a .pruned pointer of one block, so about 0 freed.
+best reachable: about 8851 + 211 = 9062 MiB, short of 9363 by about 301 MiB before W1-6R's build and of 9364 by about
+  348 MiB before W1-7R's.
+result: the floor cannot be reached by the means the brief and brief-w1-11 allow. STOP before W1-6R, as the brief says
+  ("If the floor cannot be reached, stop and report the shortfall"). No compression was done (it alone cannot reach the floor,
+  and it would rewrite the first takings' and other stages' files for nothing); no run was started.
+
+2026-12-02T15:50:52Z CORRECTION after review (fixer; the lines above are left as written). Measured by scripts/disk-sizing.sh (disk-sizing.txt),
+scripts/gzip-dryrun.sh (disk-gzip-dryrun-2.txt) and scripts/dup-count.sh (dup-count.txt), each hashed before its run (scripts.sha256,
+scripts-hashed-at.txt). Nothing compressed, deleted, built or run.
+1. The floor binds AFTER extraction, not only before it. The reused ev/notes/scripts/lib.sh archive() checks twice: line 54
+   (8192 + blob size before the archive) and line 68 (8192 after the archive, before the build). Both first-taking trees measured
+   du 1225 MiB (archive.txt), so line 68 needs 8192 + 1225 = 9417 MiB free before extraction, more than line 54's 9363/9364.
+   This is also what plan.md:596 says ("each started only when df -m / shows 8192 MiB free after extraction") and CR:25 reads
+   the same way: its "before any build, at least 8G free" is measured at the build, which comes after the tree is extracted.
+2. Shortfall per run (best case: all 211 MiB of allowed compression done; retained sizes are the first takings', so rows 2-4
+   are estimates):
+     run         free at start  line 54 needs (short)  line 68 needs before extraction (short)
+     W1-6R       ~9059          9363 (304)             9417 (358)
+     W1-7R       ~9013          9364 (351)             9417 (404)   [ev/base 36 + arm B 10 retained]
+     base-bytes  ~8646..8668    9363 (695..717)        9417 (749..771)  [+ ev/after 568 less bytes-base 211
+                                                                         (less 22 of 35c-rerun copies if none recur) + arm A 10]
+     J           ~8435          no tree, no build: only the 6G floor (6144) applies; met
+   The base-bytes run is the binding one: about 771 MiB short (749 if no 35c rerun copies recur), not the 301/348 stated above.
+   The session must free about 771 MiB beyond the allowed compression (about 982 MiB beyond today's 8848 free) for all four runs
+   to start under the rules as they stand.
+3. "A lower floor" is not a reading of CR:25 and is not met by 8851: about 7630 MiB would be free at the build. Lowering it would
+   mean changing lib.sh archive() lines 52-54 and 68, against brief-w1-12's "reuse ev/notes/scripts/ unchanged", and departing
+   from brief-w1-12:11, brief-w1-11:42, plan.md:374-375 and :596 and the task's own "at least 8192 MiB plus the tree size". It is a
+   plan change for the session (or the owner) to record before any run, not a way to meet the rules as written.
+4. In-run low point (estimate from ev/after-first/disk.txt and steps.tsv): the first taking fell from 9439 to about 6923 after the
+   after-bytes step and about 6712 after writing bytes-after.tar.gz; the base bytes now have their own run, so W1-7R started at 9417
+   would bottom near 6690, above the 6 GiB floor (6144).
+5. Duplicates: dup-count.sh reproduces 2404 removable copies, 2.0 MiB apparent, 6.6 MiB allocated; replacing them with one-block
+   .pruned pointers frees about 0.

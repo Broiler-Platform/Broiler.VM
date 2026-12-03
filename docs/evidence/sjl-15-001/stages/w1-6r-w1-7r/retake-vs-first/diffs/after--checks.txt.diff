@@ -1,0 +1,1335 @@
+# after:checks.txt: identical-under-masks; masks 1,2
+# raw unified diff, first taking (-) against the retake (+); retake /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/../after/checks.txt, first /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/../after-first/checks.txt
+--- first/checks.txt
++++ retake/checks.txt
+@@ -1,0 +2,26 @@
++     elapsed 0.063 s
++ok   a-neighbours-adopted-default-does-reach-this-profile: adopting defaults beside a neighbour declaring 1 refused this artifact, naming SectionCount
++     elapsed 0.002 s
++ok   a-foreign-payload-is-not-projected: the neighbour's payload completed and projected as neither of this profile's
++     elapsed 0.012 s
++ok   registration-order-does-not-change-the-catalog-identity: both encodings are 729 bytes and equal
++     elapsed 0.001 s
++ok   descriptor-admitted-and-its-refusals-named: admitted, and four named negative cases were each refused
++     elapsed 0.003 s
++ok   every source the manifest admits compiles: 25 sources compiled
++     elapsed 0.067 s
++ok   every source the manifest excludes is refused by name: 33 sources refused with the recorded code
++     elapsed 18.739 s
++ok   every module-goal early error and refused request is refused with its own code: 17 sources and 2 requests, each refused by name
++     elapsed 0.228 s
++ok   every refused request is retained as the corpus producer writes it: 2 requests: 5 files and 2 manifest rows, each as the producer writes it
++     elapsed 0.023 s
++ok   the lowering is deterministic: 25 sources compiled twice to identical bytes
++     elapsed 0.023 s
++ok   the wide lowering is deterministic: 2359 sources, each four times - twice in turn and twice at once on two threads: the retained corpus's 87 wide and module rows rebuilt by their producer, every one its manifest lists; the parse corpus's 2269 stored inputs compiled, every one its manifest lists; and 3 lexical-order probes compiled, each accepted. 1982 artifacts identical in all four, every refusal refused all four times
++     elapsed 10.748 s
++ok   the wide lowering declares lexical names in source order: two scripts' 18 global lexical declarations and both script-declarations rows, and an evaluated program's 7 lexical slots and declaration row, sloppy and strict, all in source order
++     elapsed 0.022 s
++ok   two goals in one process do not reach each other: 200 concurrent script-and-module pairs, each answered by its own goal
++     elapsed 0.076 s
++ok   deep nesting is refused rather than survived: 20 levels compiled; 100,000 levels refused as NestingTooDeep, with no stack overflow
+@@ -3,3 +29,21 @@
+-ok   a-neighbours-adopted-default-does-reach-this-profile: adopting defaults beside a neighbour declaring 1 refused this artifact, naming SectionCount
+-     elapsed 0.001 s
+-ok   a-foreign-payload-is-not-projected: the neighbour's payload completed and projected as neither of this profile's
++ok   two goals on the wide path in one process do not reach each other: 200 concurrent Script and Module compilations of 3 texts through JsCompiler.Compile, each answering as its goal answers alone: one text a refusal as a script and an artifact as a module, two texts an artifact as a script and a refusal as a module
++     elapsed 0.769 s
++ok   a deep-nesting corpus is refused on the wide path rather than survived: 8 shapes through JsCompiler.Compile, each compiled inside its bound and refused as NestingTooDeep past it, with the process alive: brackets, parentheses, blocks, functions and template substitutions 100000 deep, and a binary, a member and a call chain 1000000 long
++     elapsed 0.115 s
++ok   a left operand's spine is charged to the chain it begins: 25 sources past the tree-depth bound of 10000 through JsCompiler.Compile, the four shapes the base compiled and one of each residual shape, each refused as NestingTooDeep with the process alive; and a chain within the bound that the base refused, compiled
++     elapsed 0.223 s
++ok   the shared and slice tokenizers agree on the slice path's inputs: 291 inputs the slice front end accepts (parse corpus B4 and SliceSourcePrograms.Accepted) compared, 316424 tokens, each the same in both streams by the field map: kind, cooked name and raw spelling, value, line, column, offset, end, line-terminator, legacy-octal and escaped flags; 0 templates; 2 accepted by the slice path and refused by the library, which the row lists and does not compare, as part F's configuration asks; 2 under JSE1204, the slice path's known defect handed on as H25, the two inputs the rule names: J000262 (JSE1204 strict.legacy-octal-escape, catalogue row EE0004, registry code 2210, at 1:15), J001009 (JSE1204 strict.legacy-octal-escape, catalogue row EE0004, registry code 2210, at 1:15)
++     elapsed 39.601 s
++ok   an early error never produces bytes: 33 refusals, none carrying an artifact
++     elapsed 18.004 s
++ok   the source fuzz guidance loop keeps a new answer and refuses a repeat: 1 of 3 offers kept, baseline 1
++     elapsed 0.002 s
++ok   every line terminator inside a literal is counted once, and a separator is a string character: 17 positions and 3 admissions as the language counts them
++     elapsed 0.012 s
++ok   a source name reaches its unit's diagnostics and nothing else: parse and static-semantics refusals named, a second unit's refusal named by its own unit, the unnamed form unchanged, the bytes identical
++     elapsed 0.005 s
++ok   a module compiled without top-level await refuses it by name, and one compiled with it does not: await, for await and await using at the top level refused without it with the diagnostic the same construct gets in a non-async function, and compiled with it; an async function inside compiled either way
++     elapsed 0.011 s
++ok   the constant pool's ceiling is refused once, naming it and where it was met: 70,000 distinct constants refused once, at line 65536 column 5, naming 65,535; 60,000 compiled
++     elapsed 0.600 s
++ok   a declining composition refuses at verification: InvalidArtifact/UnsupportedFeatureManifest/1608
+@@ -7,44 +50,0 @@
+-ok   registration-order-does-not-change-the-catalog-identity: both encodings are 729 bytes and equal
+-     elapsed 0.001 s
+-ok   descriptor-admitted-and-its-refusals-named: admitted, and four named negative cases were each refused
+-     elapsed 0.002 s
+-ok   every source the manifest admits compiles: 25 sources compiled
+-     elapsed 0.063 s
+-ok   every source the manifest excludes is refused by name: 33 sources refused with the recorded code
+-     elapsed 18.214 s
+-ok   every module-goal early error and refused request is refused with its own code: 17 sources and 2 requests, each refused by name
+-     elapsed 0.215 s
+-ok   every refused request is retained as the corpus producer writes it: 2 requests: 5 files and 2 manifest rows, each as the producer writes it
+-     elapsed 0.014 s
+-ok   the lowering is deterministic: 25 sources compiled twice to identical bytes
+-     elapsed 0.013 s
+-ok   the wide lowering is deterministic: 2359 sources, each four times - twice in turn and twice at once on two threads: the retained corpus's 87 wide and module rows rebuilt by their producer, every one its manifest lists; the parse corpus's 2269 stored inputs compiled, every one its manifest lists; and 3 lexical-order probes compiled, each accepted. 1982 artifacts identical in all four, every refusal refused all four times
+-     elapsed 9.143 s
+-ok   the wide lowering declares lexical names in source order: two scripts' 18 global lexical declarations and both script-declarations rows, and an evaluated program's 7 lexical slots and declaration row, sloppy and strict, all in source order
+-     elapsed 0.021 s
+-ok   two goals in one process do not reach each other: 200 concurrent script-and-module pairs, each answered by its own goal
+-     elapsed 0.058 s
+-ok   deep nesting is refused rather than survived: 20 levels compiled; 100,000 levels refused as NestingTooDeep, with no stack overflow
+-     elapsed 0.089 s
+-ok   two goals on the wide path in one process do not reach each other: 200 concurrent Script and Module compilations of 3 texts through JsCompiler.Compile, each answering as its goal answers alone: one text a refusal as a script and an artifact as a module, two texts an artifact as a script and a refusal as a module
+-     elapsed 0.551 s
+-ok   a deep-nesting corpus is refused on the wide path rather than survived: 8 shapes through JsCompiler.Compile, each compiled inside its bound and refused as NestingTooDeep past it, with the process alive: brackets, parentheses, blocks, functions and template substitutions 100000 deep, and a binary, a member and a call chain 1000000 long
+-     elapsed 0.099 s
+-ok   a left operand's spine is charged to the chain it begins: 25 sources past the tree-depth bound of 10000 through JsCompiler.Compile, the four shapes the base compiled and one of each residual shape, each refused as NestingTooDeep with the process alive; and a chain within the bound that the base refused, compiled
+-     elapsed 0.194 s
+-ok   the shared and slice tokenizers agree on the slice path's inputs: 291 inputs the slice front end accepts (parse corpus B4 and SliceSourcePrograms.Accepted) compared, 316424 tokens, each the same in both streams by the field map: kind, cooked name and raw spelling, value, line, column, offset, end, line-terminator, legacy-octal and escaped flags; 0 templates; 2 accepted by the slice path and refused by the library, which the row lists and does not compare, as part F's configuration asks; 2 under JSE1204, the slice path's known defect handed on as H25, the two inputs the rule names: J000262 (JSE1204 strict.legacy-octal-escape, catalogue row EE0004, registry code 2210, at 1:15), J001009 (JSE1204 strict.legacy-octal-escape, catalogue row EE0004, registry code 2210, at 1:15)
+-     elapsed 36.338 s
+-ok   an early error never produces bytes: 33 refusals, none carrying an artifact
+-     elapsed 18.338 s
+-ok   the source fuzz guidance loop keeps a new answer and refuses a repeat: 1 of 3 offers kept, baseline 1
+-     elapsed 0.002 s
+-ok   every line terminator inside a literal is counted once, and a separator is a string character: 17 positions and 3 admissions as the language counts them
+-     elapsed 0.009 s
+-ok   a source name reaches its unit's diagnostics and nothing else: parse and static-semantics refusals named, a second unit's refusal named by its own unit, the unnamed form unchanged, the bytes identical
+-     elapsed 0.005 s
+-ok   a module compiled without top-level await refuses it by name, and one compiled with it does not: await, for await and await using at the top level refused without it with the diagnostic the same construct gets in a non-async function, and compiled with it; an async function inside compiled either way
+-     elapsed 0.004 s
+-ok   the constant pool's ceiling is refused once, naming it and where it was met: 70,000 distinct constants refused once, at line 65536 column 5, naming 65,535; 60,000 compiled
+-     elapsed 0.517 s
+-ok   a declining composition refuses at verification: InvalidArtifact/UnsupportedFeatureManifest/1608
+-     elapsed 0.011 s
+@@ -52 +52 @@
+-     elapsed 0.133 s
++     elapsed 0.134 s
+@@ -54 +54 @@
+-     elapsed 0.002 s
++     elapsed 0.003 s
+@@ -60 +60 @@
+-     elapsed 0.004 s
++     elapsed 0.005 s
+@@ -66 +66 @@
+-     elapsed 0.293 s
++     elapsed 0.327 s
+@@ -68 +68 @@
+-     elapsed 0.009 s
++     elapsed 0.010 s
+@@ -70 +70 @@
+-     elapsed 0.006 s
++     elapsed 0.007 s
+@@ -72 +72 @@
+-     elapsed 0.682 s
++     elapsed 0.802 s
+@@ -80 +80 @@
+-     elapsed 0.002 s
++     elapsed 0.003 s
+@@ -82 +82 @@
+-     elapsed 0.005 s
++     elapsed 0.006 s
+@@ -84 +84 @@
+-     elapsed 0.003 s
++     elapsed 0.004 s
+@@ -86 +86 @@
+-     elapsed 0.003 s
++     elapsed 0.004 s
+@@ -88 +88 @@
+-     elapsed 0.489 s
++     elapsed 0.538 s
+@@ -89,0 +90,2 @@
++     elapsed 0.225 s
++ok   string equality is charged proportionally to its input: declared 8 comparisons over min(|a|,|b|) = n characters, granularity 1; measured against its own control at n=32:280, n=64:536, n=128:1048, n=256:2072
+@@ -91,2 +92,0 @@
+-ok   string equality is charged proportionally to its input: declared 8 comparisons over min(|a|,|b|) = n characters, granularity 1; measured against its own control at n=32:280, n=64:536, n=128:1048, n=256:2072
+-     elapsed 0.184 s
+@@ -94 +94 @@
+-     elapsed 0.344 s
++     elapsed 0.279 s
+@@ -96 +96 @@
+-     elapsed 0.261 s
++     elapsed 0.243 s
+@@ -98 +98 @@
+-     elapsed 0.191 s
++     elapsed 0.244 s
+@@ -100 +100 @@
+-     elapsed 0.194 s
++     elapsed 0.247 s
+@@ -102 +102 @@
+-     elapsed 0.181 s
++     elapsed 0.201 s
+@@ -104 +104 @@
+-     elapsed 0.020 s
++     elapsed 0.019 s
+@@ -106 +106 @@
+-     elapsed 0.006 s
++     elapsed 0.005 s
+@@ -108 +108 @@
+-     elapsed 0.004 s
++     elapsed 0.003 s
+@@ -118 +118 @@
+-     elapsed 0.002 s
++     elapsed 0.001 s
+@@ -120 +120 @@
+-     elapsed 0.003 s
++     elapsed 0.002 s
+@@ -132 +132 @@
+-     elapsed 0.004 s
++     elapsed 0.005 s
+@@ -134 +134 @@
+-     elapsed 0.003 s
++     elapsed 0.004 s
+@@ -136 +136 @@
+-     elapsed 0.006 s
++     elapsed 0.003 s
+@@ -146 +146 @@
+-     elapsed 0.003 s
++     elapsed 0.004 s
+@@ -150 +150 @@
+-     elapsed 0.002 s
++     elapsed 0.004 s
+@@ -156 +156 @@
+-     elapsed 0.003 s
++     elapsed 0.004 s
+@@ -158 +158 @@
+-     elapsed 0.003 s
++     elapsed 0.002 s
+@@ -170 +170 @@
+-     elapsed 0.002 s
++     elapsed 0.003 s
+@@ -172 +172 @@
+-     elapsed 0.006 s
++     elapsed 0.004 s
+@@ -212 +212 @@
+-     elapsed 0.004 s
++     elapsed 0.001 s
+@@ -256 +256 @@
+-     elapsed 0.013 s
++     elapsed 0.015 s
+@@ -258 +258 @@
+-     elapsed 0.009 s
++     elapsed 0.007 s
+@@ -290 +290 @@
+-     elapsed 0.001 s
++     elapsed 0.002 s
+@@ -298 +298 @@
+-     elapsed 0.001 s
++     elapsed 0.000 s
+@@ -312 +312 @@
+-     elapsed 0.001 s
++     elapsed 0.000 s
+@@ -316 +316 @@
+-     elapsed 0.077 s
++     elapsed 0.083 s
+@@ -328 +328 @@
+-     elapsed 0.007 s
++     elapsed 0.010 s
+@@ -330 +330 @@
+-     elapsed 0.003 s
++     elapsed 0.004 s
+@@ -336 +336 @@
+-     elapsed 0.000 s
++     elapsed 0.001 s
+@@ -338 +338 @@
+-     elapsed 0.005 s
++     elapsed 0.006 s
+@@ -340,3 +340,3 @@
+-     elapsed 0.001 s
+-ok   native/abi/stack-pointer-unchanged: before 0x7ffea9971600, after 0x7ffea9971600
+-     elapsed 0.009 s
++     elapsed 0.002 s
++ok   native/abi/stack-pointer-unchanged: before 0x7ffe33814b00, after 0x7ffe33814b00
++     elapsed 0.008 s
+@@ -349 +349 @@
+-ok   native/abi/frame-pointer-register: the frame pointer arrives in Rdi under x86-64-sysv, and the callee read 0x7ffea9971808
++ok   native/abi/frame-pointer-register: the frame pointer arrives in Rdi under x86-64-sysv, and the callee read 0x7ffe33814d08
+@@ -353 +353 @@
+-ok   native/abi/stack-aligned-at-the-call: the stack pointer at the call was 0x7ffea9971610, which is 0 modulo sixteen
++ok   native/abi/stack-aligned-at-the-call: the stack pointer at the call was 0x7ffe33814b10, which is 0 modulo sixteen
+@@ -364 +364 @@
+-     elapsed 0.045 s
++     elapsed 0.074 s
+@@ -366 +366 @@
+-     elapsed 0.063 s
++     elapsed 0.113 s
+@@ -368,10 +368,10 @@
+-     elapsed 0.002 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/an object literal and a property read: both answered completed value=3 (number) printed=0#e3b0c44298fc fuel=23; bytecode 9 ms, native 143 ms
+-     elapsed 5.262 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/string concatenation: both answered completed value=a012! (string) printed=0#e3b0c44298fc fuel=81; bytecode 2 ms, native 1 ms
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/a closure counter: both answered completed value=2 (number) printed=0#e3b0c44298fc fuel=60; bytecode 1 ms, native 75 ms
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/a class with super and private members: both answered completed value=6 (number) printed=0#e3b0c44298fc fuel=155; bytecode 8 ms, native 114 ms
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/try, catch and finally with a break through the finally: both answered completed value=e0fgfg (string) printed=0#e3b0c44298fc fuel=125; bytecode 2 ms, native 2 ms
++     elapsed 0.003 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/an object literal and a property read: both answered completed value=3 (number) printed=0#e3b0c44298fc fuel=23; bytecode 10 ms, native 166 ms
++     elapsed 5.224 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/string concatenation: both answered completed value=a012! (string) printed=0#e3b0c44298fc fuel=81; bytecode 2 ms, native 2 ms
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/a closure counter: both answered completed value=2 (number) printed=0#e3b0c44298fc fuel=60; bytecode 2 ms, native 69 ms
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/a class with super and private members: both answered completed value=6 (number) printed=0#e3b0c44298fc fuel=155; bytecode 6 ms, native 116 ms
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/try, catch and finally with a break through the finally: both answered completed value=e0fgfg (string) printed=0#e3b0c44298fc fuel=125; bytecode 2 ms, native 3 ms
+@@ -381 +381 @@
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/yield* over a generator and over an array: both answered completed value=10 (number) printed=0#e3b0c44298fc fuel=254; bytecode 4 ms, native 162 ms
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/yield* over a generator and over an array: both answered completed value=10 (number) printed=0#e3b0c44298fc fuel=254; bytecode 5 ms, native 161 ms
+@@ -385 +385 @@
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/an async generator with for await and yield* into an async iterator: both answered completed value=[object Promise] (object) printed=0#e3b0c44298fc fuel=344; bytecode 7 ms, native 94 ms
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/an async generator with for await and yield* into an async iterator: both answered completed value=[object Promise] (object) printed=0#e3b0c44298fc fuel=344; bytecode 8 ms, native 105 ms
+@@ -389,9 +389,9 @@
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/for-of with an early exit: both answered completed value=3 (number) printed=0#e3b0c44298fc fuel=103; bytecode 2 ms, native 48 ms
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/destructuring parameters with defaults: both answered completed value=15 (number) printed=0#e3b0c44298fc fuel=188; bytecode 2 ms, native 3 ms
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/a module with an import: both answered completed value=undefined (undefined) printed=0#e3b0c44298fc fuel=20; bytecode 16 ms, native 2 ms
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/a switch, a labelled continue and with: both answered completed value=116 (number) printed=0#e3b0c44298fc fuel=259; bytecode 2 ms, native 2 ms
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/a long linear run with a call in its middle: both answered completed value=1525 (number) printed=0#e3b0c44298fc fuel=2138; bytecode 2 ms, native 2 ms
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/for-of with an early exit: both answered completed value=3 (number) printed=0#e3b0c44298fc fuel=103; bytecode 1 ms, native 56 ms
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/destructuring parameters with defaults: both answered completed value=15 (number) printed=0#e3b0c44298fc fuel=188; bytecode 2 ms, native 2 ms
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/a module with an import: both answered completed value=undefined (undefined) printed=0#e3b0c44298fc fuel=20; bytecode 14 ms, native 2 ms
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/a switch, a labelled continue and with: both answered completed value=116 (number) printed=0#e3b0c44298fc fuel=259; bytecode 3 ms, native 2 ms
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/a long linear run with a call in its middle: both answered completed value=1525 (number) printed=0#e3b0c44298fc fuel=2138; bytecode 3 ms, native 2 ms
+@@ -401 +401 @@
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/getter and valueOf re-entry from the middle of a run: both answered completed value=105 (number) printed=0#e3b0c44298fc fuel=326; bytecode 2 ms, native 1 ms
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/getter and valueOf re-entry from the middle of a run: both answered completed value=105 (number) printed=0#e3b0c44298fc fuel=326; bytecode 1 ms, native 1 ms
+@@ -407,9 +407,9 @@
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/a generator resumed into the middle of a run: both answered completed value=22 (number) printed=0#e3b0c44298fc fuel=104; bytecode 4 ms, native 1 ms
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError at the engine's maximum call depth: both answered completed value=RangeError at depth 6000 (string) printed=0#e3b0c44298fc fuel=78051; bytecode 86 ms, native 72 ms
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/a throw from depth 5000 caught at the top: both answered completed value=from the bottom (string) printed=0#e3b0c44298fc fuel=70079; bytecode 78 ms, native 81 ms
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/a 100000-iteration throw and catch across a call: both answered completed value=100000 (number) printed=0#e3b0c44298fc fuel=3400026; bytecode 841 ms, native 1292 ms
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/a generator's return() through two finallys: both answered completed value=inner;outer;42:true (string) printed=0#e3b0c44298fc fuel=102; bytecode 4 ms, native 2 ms
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/a generator resumed into the middle of a run: both answered completed value=22 (number) printed=0#e3b0c44298fc fuel=104; bytecode 1 ms, native 1 ms
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError at the engine's maximum call depth: both answered completed value=RangeError at depth 6000 (string) printed=0#e3b0c44298fc fuel=78051; bytecode 106 ms, native 71 ms
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/a throw from depth 5000 caught at the top: both answered completed value=from the bottom (string) printed=0#e3b0c44298fc fuel=70079; bytecode 82 ms, native 92 ms
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/a 100000-iteration throw and catch across a call: both answered completed value=100000 (number) printed=0#e3b0c44298fc fuel=3400026; bytecode 970 ms, native 1114 ms
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/a generator's return() through two finallys: both answered completed value=inner;outer;42:true (string) printed=0#e3b0c44298fc fuel=102; bytecode 3 ms, native 2 ms
+@@ -419,9 +419,9 @@
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/an eval of a function that is called later: both answered completed value=42 (number) printed=0#e3b0c44298fc; bytecode 12 ms, native 122 ms; fuel reported and not compared: bytecode 73, native 73
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through a getter: both answered completed value=RangeError at depth 6000 (string) printed=0#e3b0c44298fc fuel=72053; bytecode 86 ms, native 97 ms
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through valueOf: both answered completed value=RangeError at depth 6000 (string) printed=0#e3b0c44298fc fuel=72052; bytecode 117 ms, native 133 ms
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through a Proxy get trap: both answered completed value=RangeError at depth 6000 (string) printed=0#e3b0c44298fc fuel=84065; bytecode 111 ms, native 259 ms
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through yield*: both answered completed value=RangeError at depth 3000 (string) printed=0#e3b0c44298fc fuel=132045; bytecode 163 ms, native 56 ms
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/an eval of a function that is called later: both answered completed value=42 (number) printed=0#e3b0c44298fc; bytecode 12 ms, native 113 ms; fuel reported and not compared: bytecode 73, native 73
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through a getter: both answered completed value=RangeError at depth 6000 (string) printed=0#e3b0c44298fc fuel=72053; bytecode 75 ms, native 136 ms
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through valueOf: both answered completed value=RangeError at depth 6000 (string) printed=0#e3b0c44298fc fuel=72052; bytecode 125 ms, native 173 ms
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through a Proxy get trap: both answered completed value=RangeError at depth 6000 (string) printed=0#e3b0c44298fc fuel=84065; bytecode 122 ms, native 187 ms
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through yield*: both answered completed value=RangeError at depth 3000 (string) printed=0#e3b0c44298fc fuel=132045; bytecode 148 ms, native 40 ms
+@@ -431,11 +431,11 @@
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through a thrown object's rendered message: both answered completed value=RangeError at depth 6000 (string) printed=0#e3b0c44298fc fuel=120065; bytecode 138 ms, native 152 ms
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through an indexed getter: both answered completed value=RangeError at depth 6000 (string) printed=0#e3b0c44298fc fuel=78058; bytecode 93 ms, native 108 ms
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/a direct eval against its caller's bindings, through a with and nested: both answered completed value=20:21:20 (string) printed=0#e3b0c44298fc; bytecode 13 ms, native 179 ms; fuel reported and not compared: bytecode 185, native 185
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/a direct eval spelled with a spread: both answered completed value=local (string) printed=0#e3b0c44298fc; bytecode 5 ms, native 110 ms; fuel reported and not compared: bytecode 72, native 72
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/a direct eval introducing its caller's var and functions: both answered completed value=1:object:2:undefined (string) printed=0#e3b0c44298fc; bytecode 6 ms, native 8 ms; fuel reported and not compared: bytecode 195, native 195
+-     elapsed 0.000 s
+-ok   native/baseline/two-forms-agree-over-the-wide-manifest/an indirect eval declaring a configurable global and keeping its let: both answered completed value=true:undefined (string) printed=0#e3b0c44298fc; bytecode 7 ms, native 2 ms; fuel reported and not compared: bytecode 71, native 71
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through a thrown object's rendered message: both answered completed value=RangeError at depth 6000 (string) printed=0#e3b0c44298fc fuel=120065; bytecode 113 ms, native 158 ms
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through an indexed getter: both answered completed value=RangeError at depth 6000 (string) printed=0#e3b0c44298fc fuel=78058; bytecode 96 ms, native 101 ms
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/a direct eval against its caller's bindings, through a with and nested: both answered completed value=20:21:20 (string) printed=0#e3b0c44298fc; bytecode 13 ms, native 187 ms; fuel reported and not compared: bytecode 185, native 185
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/a direct eval spelled with a spread: both answered completed value=local (string) printed=0#e3b0c44298fc; bytecode 3 ms, native 103 ms; fuel reported and not compared: bytecode 72, native 72
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/a direct eval introducing its caller's var and functions: both answered completed value=1:object:2:undefined (string) printed=0#e3b0c44298fc; bytecode 4 ms, native 3 ms; fuel reported and not compared: bytecode 195, native 195
++     elapsed 0.000 s
++ok   native/baseline/two-forms-agree-over-the-wide-manifest/an indirect eval declaring a configurable global and keeping its let: both answered completed value=true:undefined (string) printed=0#e3b0c44298fc; bytecode 3 ms, native 2 ms; fuel reported and not compared: bytecode 71, native 71
+@@ -443,0 +444,10 @@
++     elapsed 0.019 s
++ok   native/baseline/the-smallest-completing-allowance-is-one-figure/string concatenation: bytecode completes at 81 and not at 80 (7 attempts; consumption at completion 81); native completes at 81 and not at 80 (7 attempts; consumption at completion 81)
++     elapsed 0.022 s
++ok   native/baseline/the-smallest-completing-allowance-is-one-figure/a closure counter: bytecode completes at 60 and not at 59 (6 attempts; consumption at completion 60); native completes at 60 and not at 59 (6 attempts; consumption at completion 60)
++     elapsed 0.019 s
++ok   native/baseline/the-smallest-completing-allowance-is-one-figure/a class with super and private members: bytecode completes at 155 and not at 154 (8 attempts; consumption at completion 155); native completes at 155 and not at 154 (8 attempts; consumption at completion 155)
++     elapsed 0.026 s
++ok   native/baseline/the-smallest-completing-allowance-is-one-figure/try, catch and finally with a break through the finally: bytecode completes at 125 and not at 124 (7 attempts; consumption at completion 125); native completes at 125 and not at 124 (7 attempts; consumption at completion 125)
++     elapsed 0.023 s
++ok   native/baseline/the-smallest-completing-allowance-is-one-figure/a generator resumed by return() and throw() past a leaf of the tree: bytecode completes at 162 and not at 161 (8 attempts; consumption at completion 162); native completes at 162 and not at 161 (8 attempts; consumption at completion 162)
+@@ -445,3 +455 @@
+-ok   native/baseline/the-smallest-completing-allowance-is-one-figure/string concatenation: bytecode completes at 81 and not at 80 (7 attempts; consumption at completion 81); native completes at 81 and not at 80 (7 attempts; consumption at completion 81)
+-     elapsed 0.025 s
+-ok   native/baseline/the-smallest-completing-allowance-is-one-figure/a closure counter: bytecode completes at 60 and not at 59 (6 attempts; consumption at completion 60); native completes at 60 and not at 59 (6 attempts; consumption at completion 60)
++ok   native/baseline/the-smallest-completing-allowance-is-one-figure/yield* over a generator and over an array: bytecode completes at 254 and not at 253 (8 attempts; consumption at completion 254); native completes at 254 and not at 253 (8 attempts; consumption at completion 254)
+@@ -449 +457,11 @@
+-ok   native/baseline/the-smallest-completing-allowance-is-one-figure/a class with super and private members: bytecode completes at 155 and not at 154 (8 attempts; consumption at completion 155); native completes at 155 and not at 154 (8 attempts; consumption at completion 155)
++ok   native/baseline/the-smallest-completing-allowance-is-one-figure/async and await with a rejected await: bytecode completes at 139 and not at 138 (8 attempts; consumption at completion 139); native completes at 139 and not at 138 (8 attempts; consumption at completion 139)
++     elapsed 0.078 s
++ok   native/baseline/the-smallest-completing-allowance-is-one-figure/an async generator with for await and yield* into an async iterator: bytecode completes at 344 and not at 343 (9 attempts; consumption at completion 344); native completes at 344 and not at 343 (9 attempts; consumption at completion 344)
++     elapsed 0.040 s
++ok   native/baseline/the-smallest-completing-allowance-is-one-figure/for-in: bytecode completes at 53 and not at 52 (6 attempts; consumption at completion 53); native completes at 53 and not at 52 (6 attempts; consumption at completion 53)
++     elapsed 0.027 s
++ok   native/baseline/the-smallest-completing-allowance-is-one-figure/for-of with an early exit: bytecode completes at 103 and not at 102 (7 attempts; consumption at completion 103); native completes at 103 and not at 102 (7 attempts; consumption at completion 103)
++     elapsed 0.021 s
++ok   native/baseline/the-smallest-completing-allowance-is-one-figure/destructuring parameters with defaults: bytecode completes at 188 and not at 187 (8 attempts; consumption at completion 188); native completes at 188 and not at 187 (8 attempts; consumption at completion 188)
++     elapsed 0.034 s
++ok   native/baseline/the-smallest-completing-allowance-is-one-figure/a switch, a labelled continue and with: bytecode completes at 259 and not at 258 (9 attempts; consumption at completion 259); native completes at 259 and not at 258 (9 attempts; consumption at completion 259)
+@@ -451,18 +468,0 @@
+-ok   native/baseline/the-smallest-completing-allowance-is-one-figure/try, catch and finally with a break through the finally: bytecode completes at 125 and not at 124 (7 attempts; consumption at completion 125); native completes at 125 and not at 124 (7 attempts; consumption at completion 125)
+-     elapsed 0.027 s
+-ok   native/baseline/the-smallest-completing-allowance-is-one-figure/a generator resumed by return() and throw() past a leaf of the tree: bytecode completes at 162 and not at 161 (8 attempts; consumption at completion 162); native completes at 162 and not at 161 (8 attempts; consumption at completion 162)
+-     elapsed 0.031 s
+-ok   native/baseline/the-smallest-completing-allowance-is-one-figure/yield* over a generator and over an array: bytecode completes at 254 and not at 253 (8 attempts; consumption at completion 254); native completes at 254 and not at 253 (8 attempts; consumption at completion 254)
+-     elapsed 0.032 s
+-ok   native/baseline/the-smallest-completing-allowance-is-one-figure/async and await with a rejected await: bytecode completes at 139 and not at 138 (8 attempts; consumption at completion 139); native completes at 139 and not at 138 (8 attempts; consumption at completion 139)
+-     elapsed 0.093 s
+-ok   native/baseline/the-smallest-completing-allowance-is-one-figure/an async generator with for await and yield* into an async iterator: bytecode completes at 344 and not at 343 (9 attempts; consumption at completion 344); native completes at 344 and not at 343 (9 attempts; consumption at completion 344)
+-     elapsed 0.036 s
+-ok   native/baseline/the-smallest-completing-allowance-is-one-figure/for-in: bytecode completes at 53 and not at 52 (6 attempts; consumption at completion 53); native completes at 53 and not at 52 (6 attempts; consumption at completion 53)
+-     elapsed 0.021 s
+-ok   native/baseline/the-smallest-completing-allowance-is-one-figure/for-of with an early exit: bytecode completes at 103 and not at 102 (7 attempts; consumption at completion 103); native completes at 103 and not at 102 (7 attempts; consumption at completion 103)
+-     elapsed 0.022 s
+-ok   native/baseline/the-smallest-completing-allowance-is-one-figure/destructuring parameters with defaults: bytecode completes at 188 and not at 187 (8 attempts; consumption at completion 188); native completes at 188 and not at 187 (8 attempts; consumption at completion 188)
+-     elapsed 0.028 s
+-ok   native/baseline/the-smallest-completing-allowance-is-one-figure/a switch, a labelled continue and with: bytecode completes at 259 and not at 258 (9 attempts; consumption at completion 259); native completes at 259 and not at 258 (9 attempts; consumption at completion 259)
+-     elapsed 0.028 s
+@@ -470 +470 @@
+-     elapsed 0.042 s
++     elapsed 0.041 s
+@@ -472 +472 @@
+-     elapsed 0.023 s
++     elapsed 0.030 s
+@@ -476 +476 @@
+-     elapsed 0.054 s
++     elapsed 0.038 s
+@@ -478 +478 @@
+-     elapsed 0.020 s
++     elapsed 0.022 s
+@@ -482 +482 @@
+-     elapsed 3.097 s
++     elapsed 3.006 s
+@@ -484 +484 @@
+-     elapsed 2.112 s
++     elapsed 2.237 s
+@@ -486 +486 @@
+-     elapsed 35.763 s
++     elapsed 36.322 s
+@@ -488 +488 @@
+-     elapsed 0.026 s
++     elapsed 0.040 s
+@@ -490 +490 @@
+-     elapsed 0.015 s
++     elapsed 0.017 s
+@@ -492 +492 @@
+-     elapsed 3.663 s
++     elapsed 3.830 s
+@@ -494 +494 @@
+-     elapsed 4.048 s
++     elapsed 4.583 s
+@@ -496 +496 @@
+-     elapsed 4.319 s
++     elapsed 4.448 s
+@@ -498 +498 @@
+-     elapsed 2.157 s
++     elapsed 2.298 s
+@@ -500 +500 @@
+-     elapsed 0.030 s
++     elapsed 0.047 s
+@@ -502 +502 @@
+-     elapsed 3.997 s
++     elapsed 4.408 s
+@@ -504,4 +504,4 @@
+-     elapsed 3.745 s
+-ok   native/baseline/entry-points-survive/x86-64-sysv: 2 units, each entered 1000 times: unit 0 entered at pc 0 reached its handler at 0x7ffea99708b8; unit 1 entered at pc 29 reached its handler at 0x7ffea99708b8
+-     elapsed 0.007 s
+-ok   native/baseline/a-misaligned-reservation-is-caught/x86-64-sysv: unit 0 widened by eight reached its handler at 0x7ffea99708b0; unit 1 widened by eight reached its handler at 0x7ffea99708b0
++     elapsed 4.276 s
++ok   native/baseline/entry-points-survive/x86-64-sysv: 2 units, each entered 1000 times: unit 0 entered at pc 0 reached its handler at 0x7ffe33813db8; unit 1 entered at pc 29 reached its handler at 0x7ffe33813db8
++     elapsed 0.009 s
++ok   native/baseline/a-misaligned-reservation-is-caught/x86-64-sysv: unit 0 widened by eight reached its handler at 0x7ffe33813db0; unit 1 widened by eight reached its handler at 0x7ffe33813db0
+@@ -519,13 +519,13 @@
+-ok   native/baseline/frequent-collections/printing at every level of a 3000-deep recursion: both answered completed value=4501500 (number) printed=3001#9993d1cd7ffa fuel=123048; bytecode 195 ms, native 90 ms; collections forced: bytecode 3, native 3
+-     elapsed 0.742 s
+-ok   native/baseline/frequent-collections/printing from a generator between yields and in its finally: both answered completed value=2001000 (number) printed=2002#04431fabe032 fuel=118131; bytecode 12 ms, native 11 ms; collections forced: bytecode 2, native 2
+-     elapsed 0.000 s
+-ok   native/baseline/frequent-collections/printing from awaited continuations drained as jobs: both answered completed value=[object Promise] (object) printed=2501#019d03b77194 fuel=245073; bytecode 25 ms, native 41 ms; collections forced: bytecode 2, native 2
+-     elapsed 0.000 s
+-ok   native/baseline/frequent-collections/printing from catches of throws across a call: both answered completed value=3123750 (number) printed=2500#d5217e28ce7d fuel=135026; bytecode 35 ms, native 50 ms; collections forced: bytecode 2, native 2
+-     elapsed 0.000 s
+-ok   native/baseline/frequent-collections/printing from a function an eval defined: both answered completed value=6247500 (number) printed=2500#d9b1626371fb; bytecode 17 ms, native 20 ms; fuel reported and not compared: bytecode 115093, native 115093; collections forced: bytecode 2, native 2
+-     elapsed 0.000 s
+-ok   native/baseline/frequent-collections/printing while closures and strings accumulate: both answered completed value=13890 (number) printed=3000#a7823306255f fuel=237037; bytecode 46 ms, native 35 ms; collections forced: bytecode 3, native 3
+-     elapsed 0.000 s
+-ok   native/baseline/frequent-collections/printing from a getter at every level of a 1500-deep getter recursion: both answered completed value=1125750 (number) printed=1501#a3b3f97b2989 fuel=60050; bytecode 80 ms, native 70 ms; collections forced: bytecode 1, native 1
++ok   native/baseline/frequent-collections/printing at every level of a 3000-deep recursion: both answered completed value=4501500 (number) printed=3001#9993d1cd7ffa fuel=123048; bytecode 139 ms, native 72 ms; collections forced: bytecode 3, native 3
++     elapsed 0.753 s
++ok   native/baseline/frequent-collections/printing from a generator between yields and in its finally: both answered completed value=2001000 (number) printed=2002#04431fabe032 fuel=118131; bytecode 15 ms, native 17 ms; collections forced: bytecode 2, native 2
++     elapsed 0.000 s
++ok   native/baseline/frequent-collections/printing from awaited continuations drained as jobs: both answered completed value=[object Promise] (object) printed=2501#019d03b77194 fuel=245073; bytecode 30 ms, native 35 ms; collections forced: bytecode 2, native 2
++     elapsed 0.000 s
++ok   native/baseline/frequent-collections/printing from catches of throws across a call: both answered completed value=3123750 (number) printed=2500#d5217e28ce7d fuel=135026; bytecode 30 ms, native 36 ms; collections forced: bytecode 2, native 2
++     elapsed 0.000 s
++ok   native/baseline/frequent-collections/printing from a function an eval defined: both answered completed value=6247500 (number) printed=2500#d9b1626371fb; bytecode 16 ms, native 16 ms; fuel reported and not compared: bytecode 115093, native 115093; collections forced: bytecode 2, native 2
++     elapsed 0.000 s
++ok   native/baseline/frequent-collections/printing while closures and strings accumulate: both answered completed value=13890 (number) printed=3000#a7823306255f fuel=237037; bytecode 41 ms, native 49 ms; collections forced: bytecode 3, native 3
++     elapsed 0.000 s
++ok   native/baseline/frequent-collections/printing from a getter at every level of a 1500-deep getter recursion: both answered completed value=1125750 (number) printed=1501#a3b3f97b2989 fuel=60050; bytecode 115 ms, native 125 ms; collections forced: bytecode 1, native 1
+@@ -534 +534 @@
+-     elapsed 0.009 s
++     elapsed 0.011 s
+@@ -603,0 +604,188 @@
++     elapsed 0.006 s
++ok   an exponentiation is refused: no A64 instruction has its semantics: unit 0 at bytecode offset 22: the instruction `Exponent` has no A64 instruction: its JavaScript semantics are a library routine, and an emitted unit of this backend calls nothing
++     elapsed 0.000 s
++ok   a bitwise or is refused: ToInt32 is not what fcvtzs does: unit 0 at bytecode offset 22: the instruction `BitwiseOr` converts its operands with ToInt32, which truncates modulo two to the thirty-second, and A64's `fcvtzs` SATURATES for operands of magnitude two to the sixty-third or more instead; a template built on it would be right for small operands and silently wrong for large ones, which is the defect class a golden byte cannot see
++     elapsed 0.000 s
++ok   a shift is refused: ToInt32 is not what fcvtzs does: unit 0 at bytecode offset 22: the instruction `ShiftLeft` converts its operands with ToInt32, which truncates modulo two to the thirty-second, and A64's `fcvtzs` SATURATES for operands of magnitude two to the sixty-third or more instead; a template built on it would be right for small operands and silently wrong for large ones, which is the defect class a golden byte cannot see
++     elapsed 0.000 s
++ok   a strict equality is refused: a slab of doubles cannot tell undefined from NaN: unit 0 at bytecode offset 22: the instruction `StrictEquals` is the one family of operator that can tell `undefined` from a NaN, and this backend represents `undefined` as a NaN because a slab of doubles has no other encoding for it; a template here would be right for numbers and silently wrong for the completion value every program body carries
++     elapsed 0.000 s
++ok   a loose equality is refused: a slab of doubles cannot tell undefined from NaN: unit 0 at bytecode offset 22: the instruction `LooseEquals` is the one family of operator that can tell `undefined` from a NaN, and this backend represents `undefined` as a NaN because a slab of doubles has no other encoding for it; a template here would be right for numbers and silently wrong for the completion value every program body carries
++     elapsed 0.000 s
++ok   a global lexical binding is refused: the realm is an object graph: unit 0 at bytecode offset 5: the instruction `DeclareGlobalLet` reaches the realm, which is an object graph, and the frame an emitted unit is handed carries pointers to slabs of doubles and no managed reference at all - which is how this profile answers the rooting question by construction rather than by a scheme
++     elapsed 0.000 s
++ok   a function declaration is refused: its program body reaches the realm: unit 0 at bytecode offset 5: the instruction `DeclareGlobal` reaches the realm, which is an object graph, and the frame an emitted unit is handed carries pointers to slabs of doubles and no managed reference at all - which is how this profile answers the rooting question by construction rather than by a scheme
++     elapsed 0.000 s
++ok   a conditional branch past its reach is refused: the branch at word 262145 is -262145 words from its target, which the 19-bit displacement field cannot carry; a truncated displacement is a branch to somewhere else and is refused rather than encoded
++     elapsed 0.004 s
++ok   a conditional branch at its reach is still encoded: 0x54800000
++     elapsed 0.009 s
++ok   the arm64 frame offsets tile the declared layout: seven fields at 0, 8, 16, 24, 32, 40 and 48, and a stack frame of 64 bytes
++     elapsed 0.000 s
++ok   everything `x86-64-win64` emits, the template scan accepts: 13 of 14 programs emitted and scanned, 11452 bytes in all, 1 refused by the backend before any byte was emitted
++     elapsed 0.016 s
++ok   everything `x86-64-sysv` emits, the template scan accepts: 13 of 14 programs emitted and scanned, 11452 bytes in all, 1 refused by the backend before any byte was emitted
++     elapsed 0.006 s
++ok   everything `arm64-aapcs64` emits, the template scan accepts: 9 of 14 programs emitted and scanned, 4048 bytes in all, 5 refused by the backend before any byte was emitted
++     elapsed 0.007 s
++ok   every template `x86-64-win64` has is reached by one of these programs: 47 of 48 templates instantiated, with 1 named out of reach of this manifest (movq xmm0, rax)
++     elapsed 0.001 s
++ok   every template `x86-64-sysv` has is reached by one of these programs: 47 of 48 templates instantiated, with 1 named out of reach of this manifest (movq xmm0, rax)
++     elapsed 0.000 s
++ok   every template `arm64-aapcs64` has is reached by one of these programs: 44 of 44 templates instantiated
++     elapsed 0.000 s
++ok   the template table's frame constants are the convention table's: both conventions agree about the frame size, the spill slot and the register the frame pointer arrives in
++     elapsed 0.000 s
++ok   the template scan refuses a-native-payload-of-four-zero-bytes: NoTemplate at offset 0: the bytes at 0 match no instruction template this build's backends emit for this architecture
++     elapsed 0.001 s
++ok   the template scan refuses an arm64 payload of four zero bytes: NoTemplate at offset 0: the bytes at 0 match no instruction template this build's backends emit for this architecture
++     elapsed 0.000 s
++ok   the template scan refuses an indirect call through a register: NoTemplate at offset 0: the bytes at 0 match no instruction template this build's backends emit for this architecture
++     elapsed 0.000 s
++ok   the template scan refuses a syscall instruction: NoTemplate at offset 0: the bytes at 0 match no instruction template this build's backends emit for this architecture
++     elapsed 0.000 s
++ok   the template scan refuses a frame displacement between two declared fields: OperandOutOfRange at offset 0: the `mov rax, [r11+field]` at 0 carries 33 where its FrameField field admits no such value, so it is an instruction this build can spell and no backend of it asks for
++     elapsed 0.000 s
++ok   the template scan refuses a slab displacement off the eight-byte grid: OperandOutOfRange at offset 0: the `mov rdx, [rbx+slab]` at 0 carries 4 where its SlabDisplacement field admits no such value, so it is an instruction this build can spell and no backend of it asks for
++     elapsed 0.000 s
++ok   the template scan refuses a materialised immediate no unit answers with: OperandOutOfRange at offset 0: the `mov rax, imm64` at 0 carries 1 where its MaterialisedValue field admits no such value, so it is an instruction this build can spell and no backend of it asks for
++     elapsed 0.000 s
++ok   the template scan refuses a unit that runs off its own end: UnitDoesNotEndInAReturn at offset 1: code unit 0 ends without a return, so control would run off its last instruction into whatever follows it
++     elapsed 0.000 s
++ok   the template scan refuses a byte hidden in a unit's alignment padding: PaddingNotAlignment at offset 2: code unit 0 is followed by a byte that is neither an instruction of this unit nor the one-byte no-op an entry point is aligned with
++     elapsed 0.000 s
++ok   the template scan refuses a branch that leaves the unit: BranchLeavesUnit at offset 0: the `jmp rel32` at 0 targets 21, which is outside the emitted range of code unit 0
++     elapsed 0.000 s
++ok   the template scan refuses a branch into the middle of an instruction: BranchIntoInstruction at offset 0: the `jmp rel32` at 0 targets 6, which is inside an instruction rather than the first byte of one
++     elapsed 0.000 s
++ok   the template scan refuses an image emitted for the other calling convention: the same 393 bytes: accepted as System V, and as Windows NoTemplate at offset 1
++     elapsed 0.001 s
++ok   the unmutated image is accepted: 798 bytes emitted for one code unit
++     elapsed 0.001 s
++ok   the template scan refuses an image with its last return removed: UnitDoesNotEndInAReturn at offset 796: code unit 0 ends without a return, so control would run off its last instruction into whatever follows it
++     elapsed 0.000 s
++ok   the template scan refuses an image with one branch displacement moved: BranchIntoInstruction at offset 594: the `jmp rel32` at 594 targets 240, which is inside an instruction rather than the first byte of one
++     elapsed 0.000 s
++ok   an x86-64 payload of four zero bytes is refused at verification: InvalidArtifact/InconsistentStructure code 1625
++     elapsed 0.001 s
++ok   an arm64 payload of four zero bytes is refused at verification: InvalidArtifact/InconsistentStructure code 1625
++     elapsed 0.000 s
++ok   a payload that is one instruction still verifies: verified, and NOTHING INSTANTIATED IT: the row is about the verifier's answer, and the architecture it names is one no host of this build arms
++     elapsed 0.000 s
++ok   everything `x86-64-win64` emits for the wide manifest, the baseline scan accepts: all 20 programs emitted and scanned: 47 code units, 11078 bytes
++     elapsed 0.258 s
++ok   everything `x86-64-sysv` emits for the wide manifest, the baseline scan accepts: all 20 programs emitted and scanned: 47 code units, 11078 bytes
++     elapsed 0.000 s
++ok   every baseline template `x86-64-win64` has is reached by one of the wide programs: 21 of 21 templates instantiated, none out of reach
++     elapsed 0.000 s
++ok   every baseline template `x86-64-sysv` has is reached by one of the wide programs: 21 of 21 templates instantiated, none out of reach
++     elapsed 0.000 s
++ok   the baseline tables write no memory and transfer indirectly only through the handler table: 42 templates judged by their bytes: one handler-table call per table (FF 93 with a helper-slot disp32), no memory destination, no other transfer through memory or a register, no direct call, no unit-entry branch; 11 of 11 misnamed byte controls refused
++     elapsed 0.000 s
++ok   the baseline reservation and argument registers are the convention table's: both conventions agree about the reservation, the frame register and the program-counter register
++     elapsed 0.000 s
++ok   the golden program reaches every tail kind, a head that runs alone and a split landing tree: 4 units: 11 leave, 6 fall-through and 1 branch tails, 2 heads that run alone, 3 target compares, and at most 5 landings in a unit, where a leaf compares 4
++     elapsed 0.000 s
++ok   `x86-64-win64` emits the retained baseline bytes for a loop, a branch, a call, a throw and a generator: 719 bytes, 4 symbols; the bytecode, walked by width: unit 0 [0, 63): 0 LoadUndefined; 1 InitialiseScoped 0 0; 5 DeclareGlobal 0; 8 DeclareGlobal 1; 11 DeclareGlobal 2; 14 Closure 1; 17 StoreGlobal 0; 20 Closure 2; 23 StoreGlobal 1; 26 Closure 3; 29 StoreGlobal 2; 32 DeclareGlobalLet 5; 35 NewObject; 36 LoadConstant 4; 39 DefineField 6; 42 InitialiseGlobalLexical 5; 45 LoadGlobal 1; 48 LoadUndefined; 49 LoadConstant 4; 52 Call 1; 54 InitialiseScoped 0 0; 58 LoadScoped 0 0; 62 Return; regions: none; | unit 1 [63, 69): 63 LoadScoped 0 0; 67 Return; 68 ReturnUndefined; regions: none; | unit 2 [69, 136): 69 LoadConstant 3; 72 InitialiseScoped 0 1; 76 LoadScoped 0 1; 80 LoadConstant 4; 83 Add; 84 Duplicate; 85 StoreScoped 0 1; 89 Pop; 90 LoadScoped 0 1; 94 LoadScoped 0 0; 98 LessThan; 99 JumpIfTrue 76; 104 LoadScoped 0 0; 108 JumpIfFalse 131; 113 LoadGlobal 5; 116 GetProperty 6; 119 LoadGlobal 0; 122 LoadUndefined; 123 LoadScoped 0 1; 127 Call 1; 129 Add; 130 Return; 131 LoadConstant 4; 134 Throw; 135 ReturnUndefined; regions: none; | unit 3 [136, 157): 136 LoadConstant 4; 139 Yield; 140 Pop; 141 LoadConstant 7; 144 Yield; 145 Pop; 146 LoadConstant 8; 149 Yield; 150 Pop; 151 LoadConstant 9; 154 Yield; 155 Pop; 156 ReturnUndefined; regions: none;
++     elapsed 0.000 s
++ok   `x86-64-sysv` emits the retained baseline bytes for a loop, a branch, a call, a throw and a generator: 719 bytes, 4 symbols; the bytecode, walked by width: unit 0 [0, 63): 0 LoadUndefined; 1 InitialiseScoped 0 0; 5 DeclareGlobal 0; 8 DeclareGlobal 1; 11 DeclareGlobal 2; 14 Closure 1; 17 StoreGlobal 0; 20 Closure 2; 23 StoreGlobal 1; 26 Closure 3; 29 StoreGlobal 2; 32 DeclareGlobalLet 5; 35 NewObject; 36 LoadConstant 4; 39 DefineField 6; 42 InitialiseGlobalLexical 5; 45 LoadGlobal 1; 48 LoadUndefined; 49 LoadConstant 4; 52 Call 1; 54 InitialiseScoped 0 0; 58 LoadScoped 0 0; 62 Return; regions: none; | unit 1 [63, 69): 63 LoadScoped 0 0; 67 Return; 68 ReturnUndefined; regions: none; | unit 2 [69, 136): 69 LoadConstant 3; 72 InitialiseScoped 0 1; 76 LoadScoped 0 1; 80 LoadConstant 4; 83 Add; 84 Duplicate; 85 StoreScoped 0 1; 89 Pop; 90 LoadScoped 0 1; 94 LoadScoped 0 0; 98 LessThan; 99 JumpIfTrue 76; 104 LoadScoped 0 0; 108 JumpIfFalse 131; 113 LoadGlobal 5; 116 GetProperty 6; 119 LoadGlobal 0; 122 LoadUndefined; 123 LoadScoped 0 1; 127 Call 1; 129 Add; 130 Return; 131 LoadConstant 4; 134 Throw; 135 ReturnUndefined; regions: none; | unit 3 [136, 157): 136 LoadConstant 4; 139 Yield; 140 Pop; 141 LoadConstant 7; 144 Yield; 145 Pop; 146 LoadConstant 8; 149 Yield; 150 Pop; 151 LoadConstant 9; 154 Yield; 155 Pop; 156 ReturnUndefined; regions: none;
++     elapsed 0.000 s
++ok   the golden hand decode is the golden bytes: 178 instantiations decoded, 719 bytes: the Windows column is the retained Windows bytes and the System V column is the retained System V bytes
++     elapsed 0.000 s
++ok   the golden hand decode's listing is the golden program's width walk: 4 units, 68 lines: the retained listing is the walk
++     elapsed 0.000 s
++ok   the golden hand decode's plan is the plan the partition answers: 4 units, 22 lines: the retained plan is the partition's
++     elapsed 0.000 s
++ok   the two conventions' baseline emissions are one template sequence: 2453 instantiations compared across 20 programs
++     elapsed 0.000 s
++ok   every wide baseline artifact `x86-64-win64` writes re-emits byte for byte at verification: 20 artifacts verified with re-emission
++     elapsed 0.000 s
++ok   every wide baseline artifact `x86-64-sysv` writes re-emits byte for byte at verification: 20 artifacts verified with re-emission
++     elapsed 0.000 s
++ok   every verifier refuses a baseline payload whose handler call was swapped: the call at 57 swapped: without an emitter refused, InvalidArtifact/InconsistentStructure code 1625; with one refused, InvalidArtifact/InconsistentStructure code 1625
++     elapsed 0.000 s
++ok   the arm64 backend refuses the wide manifest's native form by name: 2307:CompileRequestNotServed at 0:0: the arm64 backend emits only for the numeric manifest; the baseline form over `broiler.javascript.wide` has no arm64 emitter in this build
++     elapsed 0.000 s
++ok   the baseline partition table is the predicates: 146 defined bytes agree with the width, EndsBlock and RunsAlone on both sides of a boundary; 110 undefined bytes stop a step on both sides; the unit's end is tested before the byte past it
++     elapsed 0.000 s
++ok   every opcode is classified for the baseline partition: 146 opcodes classified; 28 run alone (Call, Construct, CallEval, SuperCall, SuperCallForwarded, SpreadArray, CallSpread, ConstructSpread, SuperCallSpread, IterateStart, IterateNext, IterateRest, IterateClose, YieldDelegate, IterateStartAsync, IterateNextAsync, IterateCloseAsync, RunStaticElements, ImportCall, CallEvalSpread, LoadEvalName, LoadEvalNameOrUndefined, StoreEvalName, LoadEvalNameWithBase, DeleteEvalName, StoreEvalVariable, DisposeStep, DisposeEnd)
++     elapsed 0.000 s
++ok   the plan keeps its own books: 47 units of 20 programs planned from handler offsets grouped once per program: 295 heads, 1983 layout entries, each agreeing with a walk, as long as its grammar counts, resolving every branch and laying out its own block's tail; 3344 answers run through the dispatches, each landing reaching its own head and every other answer the defect or the epilogue
++     elapsed 0.000 s
++ok   a baseline layout is bounded by the code it lays out, and the scan's by the payload's instructions: 54 units of 23 programs within eight entries per head, three per landing and four, eleven per instruction and four, and a plan of 37 bytes per byte of code; the chain of 100000 jumps, whose plan takes 3700037 bytes and whose layout would take 12000220, scanned against a body of one jump answered DispatchNotTheLandings at 15, allocating 3703832 bytes, and against the body of 256 jumps and a return answered HandlerSlotNotTheOpcode at 7737 where the slot of head 1280 is at 7737, allocating 3876712 bytes; each within the plan and 524288
++     elapsed 0.000 s
++ok   the frozen layout payloads still test what they name: the unmutated payload scans clean with its program and its artifact verifies; each of 4 mutations answers the outcome and the offset its entry is named for, and its artifact is refused with code 1625
++     elapsed 0.000 s
++ok   the layout clauses refuse a real emission with one field changed, as DispatchNotTheLandings: a dispatch compare naming the head 28, which is not a landing (the `cmp eax, pc` at 23, unit 0 of string concatenation): the scan answered DispatchNotTheLandings at 23 - the `cmp eax, pc` at 23, instruction 2 of code unit 0's body, carries 28 where the layout of the program's partition has 0, so the unit's dispatch does not compare exactly its landings and branch each to its head; the admitting verifier refused, InvalidArtifact/InconsistentStructure code 1625
++     elapsed 0.000 s
++ok   the layout clauses refuse a real emission with one field changed, as CallsNotTheBlockHeads: a call sequence passing 1, inside the block of the head 0 (the `mov arg1d, pc` at 52, unit 0 of an object literal and a property read): the scan answered CallsNotTheBlockHeads at 52 - the `mov arg1d, pc` at 52, instruction 8 of code unit 0's body, carries 1 where the layout of the program's partition has 0, so the unit's handler calls are not exactly its block heads, in order; the admitting verifier refused, InvalidArtifact/InconsistentStructure code 1625
++     elapsed 0.000 s
++ok   the layout clauses refuse a real emission with one field changed, as HandlerSlotNotTheOpcode: the call of the head 0, a `LoadUndefined`, through `LoadNull`'s slot (the `call [rbx+slot]` at 57, unit 0 of an object literal and a property read): the scan answered HandlerSlotNotTheOpcode at 57 - the `call [rbx+slot]` at 57, instruction 9 of code unit 0's body, carries 16 where the layout of the program's partition has 8, so the call for the head 0 names a slot other than eight times the opcode there; the admitting verifier refused, InvalidArtifact/InconsistentStructure code 1625
++     elapsed 0.000 s
++ok   the layout clauses refuse a real emission with one field changed, as TailNotTheBlockEnd: the fall-through tail of the head 28 comparing 0 where its successor is 40 (the `cmp eax, pc` at 115, unit 0 of string concatenation): the scan answered TailNotTheBlockEnd at 115 - the `cmp eax, pc` at 115, instruction 20 of code unit 0's body, carries 0 where the layout of the program's partition has 40, so the tail of the head 28 is not the one its last instruction dictates; the admitting verifier refused, InvalidArtifact/InconsistentStructure code 1625
++     elapsed 0.000 s
++ok   the layout clauses refuse a clean emission scanned with no program: a closure counter: with its own program and symbols accepted; with no program BaselineWithoutProgram at 0: the baseline payload was scanned without the program its units were emitted from, so nothing can say which handler belongs at which program counter
++     elapsed 0.000 s
++ok   the layout clauses refuse a clean emission scanned with a program of one unit fewer: a closure counter: with its own program and symbols accepted; with a program of one unit fewer BaselineWithoutProgram at 0: the payload has 3 code units and the program handed with it has 2, so it is not the program the units were emitted from
++     elapsed 0.000 s
++ok   the layout clauses refuse a clean emission scanned with a program of one unit more, which no symbol names: a closure counter: with its own program and symbols accepted; with a program of one unit more, which no symbol names BaselineWithoutProgram at 0: the payload has 3 code units and the program handed with it has 4, so it is not the program the units were emitted from
++     elapsed 0.000 s
++ok   the layout clauses refuse a clean emission scanned whose second symbol names the first function: a closure counter: with its own program and symbols accepted; whose second symbol names the first function BaselineWithoutProgram at 240: code unit 1 of the payload names function 0, so the program's units are not the payload's units in order
++     elapsed 0.000 s
++ok   the Baseline scan refuses `call rax` in a baseline unit: NoTemplate at offset 15: the bytes at 15 match no instruction template this build's backends emit for this architecture
++     elapsed 0.000 s
++ok   the Baseline scan refuses a handler call through the slot of undefined byte 0x0B: OperandOutOfRange at offset 23: the `call [rbx+slot]` at 23 carries 88 where its HelperSlot field admits no such value, so it is an instruction this build can spell and no backend of it asks for
++     elapsed 0.000 s
++ok   the Baseline scan refuses a handler call between two slots: OperandOutOfRange at offset 23: the `call [rbx+slot]` at 23 carries 132 where its HelperSlot field admits no such value, so it is an instruction this build can spell and no backend of it asks for
++     elapsed 0.000 s
++ok   the Baseline scan refuses `mov eax, 2`, a status no unit materialises: OperandOutOfRange at offset 15: the `mov eax, status` at 15 carries 2 where its BaselineStatusValue field admits no such value, so it is an instruction this build can spell and no backend of it asks for
++     elapsed 0.000 s
++ok   the Baseline scan refuses a baseline unit with no prologue: FrameSequenceMalformed at offset 0: instruction 0 of code unit 0 is not the prologue's instruction 0, so the unit does not open with the one sequence that saves what it writes and loads the handler table
++     elapsed 0.000 s
++ok   the Baseline scan refuses `push rbx` in the middle of a baseline unit: FrameSequenceMalformed at offset 15: instruction 6 of code unit 0 is a prologue or epilogue instruction outside the unit's one prologue and one epilogue, so the stack pointer or a saved register is written somewhere the scan cannot pair
++     elapsed 0.000 s
++ok   the Baseline scan refuses a second `ret` in a baseline unit: FrameSequenceMalformed at offset 15: instruction 6 of code unit 0 is a prologue or epilogue instruction outside the unit's one prologue and one epilogue, so the stack pointer or a saved register is written somewhere the scan cannot pair
++     elapsed 0.000 s
++ok   the Baseline scan refuses a `jmp` to the epilogue's `pop rbx`: BranchIntoFrameSequence at offset 15: the `jmp rel32` at 15 targets 26, which is inside code unit 0's prologue or past the first instruction of its epilogue
++     elapsed 0.000 s
++ok   the Baseline scan refuses a `jmp` back into the prologue: BranchIntoFrameSequence at offset 15: the `jmp rel32` at 15 targets 3, which is inside code unit 0's prologue or past the first instruction of its epilogue
++     elapsed 0.000 s
++ok   the baseline scan's frame clauses accept a `jmp` to the epilogue's first instruction: every frame and branch clause accepted it, and the scan then asked for the program: the baseline payload was scanned without the program its units were emitted from, so nothing can say which handler belongs at which program counter
++     elapsed 0.000 s
++ok   the template scan refuses a numeric emission judged as baseline: NoTemplate at offset 1: the bytes at 1 match no instruction template this build's backends emit for this architecture
++     elapsed 0.000 s
++ok   the template scan refuses a baseline emission judged as numeric: NoTemplate at offset 1: the bytes at 1 match no instruction template this build's backends emit for this architecture
++     elapsed 0.000 s
++ok   unchanged: an x86-64 payload of four zero bytes under the wide manifest is no template at its first byte: NoTemplate at offset 0
++     elapsed 0.000 s
++ok   unchanged: an arm64 payload of four zero bytes under the wide manifest is no template: NoTemplate at offset 0
++     elapsed 0.000 s
++ok   unchanged: a one-instruction arm64 payload under the wide manifest is accepted: accepted against the arm64 table
++     elapsed 0.000 s
++ok   clone/i14/primitives-survive-including-negative-zero-and-nan: the program answered true,true,true,false,42,true,true,true,true,true
++     elapsed 0.023 s
++ok   clone/i14/an-ordinary-object-copies-own-enumerable-string-keys-in-order: the program answered 1|2|b|a|z,true,true,true,1+2,0,false,undefined
++     elapsed 0.011 s
++ok   clone/i14/getters-run-depth-first-and-a-deleted-key-is-skipped: the program answered azb,abd,1,2,true
++     elapsed 0.003 s
++ok   clone/i14/a-getter-throw-propagates-as-the-same-value: the program answered true
++     elapsed 0.004 s
++ok   clone/i14/cycles-terminate-and-shared-references-stay-shared: the program answered true,true,true,true,true,true,true
++     elapsed 0.003 s
++ok   clone/i14/holes-length-and-non-index-properties-of-an-array-survive: the program answered true,10,false,3,L,0|2|label,true,1000000001,5|1000000000,far
++     elapsed 0.003 s
++ok   clone/i14/mutation-does-not-cross-the-boundary-in-either-direction: the program answered 2,1+2+3,9,x+2,false
++     elapsed 0.003 s
++ok   clone/i14/functions-symbols-proxies-and-unlisted-brands-are-refused: the program answered refused,refused,refused,refused,refused,refused,refused,refused,refused,refused,refused,refused,refused,refused,refused,refused,refused,refused
++     elapsed 0.011 s
++ok   clone/i14/a-deep-chain-clones-without-recursing-on-the-host-stack: the program answered 200000,199999
++     elapsed 2.015 s
++ok   clone/i15/boolean-number-and-string-wrappers-keep-their-brand-and-value: the program answered object,[object Boolean],false,true,[object Number],true,[object String],ab,2,false,true
++     elapsed 0.006 s
++ok   clone/i15/a-date-keeps-its-time-value-and-nothing-else: the program answered [object Date],true,86400000,false,true,true
++     elapsed 0.005 s
++ok   clone/i15/a-regexp-keeps-source-and-flags-and-resets-lastindex: the program answered [object RegExp],a+(b),gy,reset,false,b,3,(?:),dimsu,true
++     elapsed 0.006 s
++ok   clone/i15/maps-and-sets-keep-order-cycles-and-repeated-keys-and-values: the program answered [object Map],7,7,object,true,true,zero,true,nan,true,false,[object Set],4,true,true,true,true,true
++     elapsed 0.011 s
++ok   clone/i15/errors-keep-their-listed-name-message-and-cause: the program answered [object Error],true,TypeError,bad,because,false,false/true/true,Error,true,-1,true,false,Error,false,-1,string,[object Object],refused
+@@ -605,179 +793 @@
+-ok   an exponentiation is refused: no A64 instruction has its semantics: unit 0 at bytecode offset 22: the instruction `Exponent` has no A64 instruction: its JavaScript semantics are a library routine, and an emitted unit of this backend calls nothing
+-     elapsed 0.000 s
+-ok   a bitwise or is refused: ToInt32 is not what fcvtzs does: unit 0 at bytecode offset 22: the instruction `BitwiseOr` converts its operands with ToInt32, which truncates modulo two to the thirty-second, and A64's `fcvtzs` SATURATES for operands of magnitude two to the sixty-third or more instead; a template built on it would be right for small operands and silently wrong for large ones, which is the defect class a golden byte cannot see
+-     elapsed 0.000 s
+-ok   a shift is refused: ToInt32 is not what fcvtzs does: unit 0 at bytecode offset 22: the instruction `ShiftLeft` converts its operands with ToInt32, which truncates modulo two to the thirty-second, and A64's `fcvtzs` SATURATES for operands of magnitude two to the sixty-third or more instead; a template built on it would be right for small operands and silently wrong for large ones, which is the defect class a golden byte cannot see
+-     elapsed 0.000 s
+-ok   a strict equality is refused: a slab of doubles cannot tell undefined from NaN: unit 0 at bytecode offset 22: the instruction `StrictEquals` is the one family of operator that can tell `undefined` from a NaN, and this backend represents `undefined` as a NaN because a slab of doubles has no other encoding for it; a template here would be right for numbers and silently wrong for the completion value every program body carries
+-     elapsed 0.000 s
+-ok   a loose equality is refused: a slab of doubles cannot tell undefined from NaN: unit 0 at bytecode offset 22: the instruction `LooseEquals` is the one family of operator that can tell `undefined` from a NaN, and this backend represents `undefined` as a NaN because a slab of doubles has no other encoding for it; a template here would be right for numbers and silently wrong for the completion value every program body carries
+-     elapsed 0.000 s
+-ok   a global lexical binding is refused: the realm is an object graph: unit 0 at bytecode offset 5: the instruction `DeclareGlobalLet` reaches the realm, which is an object graph, and the frame an emitted unit is handed carries pointers to slabs of doubles and no managed reference at all - which is how this profile answers the rooting question by construction rather than by a scheme
+-     elapsed 0.000 s
+-ok   a function declaration is refused: its program body reaches the realm: unit 0 at bytecode offset 5: the instruction `DeclareGlobal` reaches the realm, which is an object graph, and the frame an emitted unit is handed carries pointers to slabs of doubles and no managed reference at all - which is how this profile answers the rooting question by construction rather than by a scheme
+-     elapsed 0.000 s
+-ok   a conditional branch past its reach is refused: the branch at word 262145 is -262145 words from its target, which the 19-bit displacement field cannot carry; a truncated displacement is a branch to somewhere else and is refused rather than encoded
+-     elapsed 0.004 s
+-ok   a conditional branch at its reach is still encoded: 0x54800000
+-     elapsed 0.008 s
+-ok   the arm64 frame offsets tile the declared layout: seven fields at 0, 8, 16, 24, 32, 40 and 48, and a stack frame of 64 bytes
+-     elapsed 0.000 s
+-ok   everything `x86-64-win64` emits, the template scan accepts: 13 of 14 programs emitted and scanned, 11452 bytes in all, 1 refused by the backend before any byte was emitted
+-     elapsed 0.012 s
+-ok   everything `x86-64-sysv` emits, the template scan accepts: 13 of 14 programs emitted and scanned, 11452 bytes in all, 1 refused by the backend before any byte was emitted
+-     elapsed 0.007 s
+-ok   everything `arm64-aapcs64` emits, the template scan accepts: 9 of 14 programs emitted and scanned, 4048 bytes in all, 5 refused by the backend before any byte was emitted
+-     elapsed 0.011 s
+-ok   every template `x86-64-win64` has is reached by one of these programs: 47 of 48 templates instantiated, with 1 named out of reach of this manifest (movq xmm0, rax)
+-     elapsed 0.001 s
+-ok   every template `x86-64-sysv` has is reached by one of these programs: 47 of 48 templates instantiated, with 1 named out of reach of this manifest (movq xmm0, rax)
+-     elapsed 0.000 s
+-ok   every template `arm64-aapcs64` has is reached by one of these programs: 44 of 44 templates instantiated
+-     elapsed 0.000 s
+-ok   the template table's frame constants are the convention table's: both conventions agree about the frame size, the spill slot and the register the frame pointer arrives in
+-     elapsed 0.000 s
+-ok   the template scan refuses a-native-payload-of-four-zero-bytes: NoTemplate at offset 0: the bytes at 0 match no instruction template this build's backends emit for this architecture
+-     elapsed 0.001 s
+-ok   the template scan refuses an arm64 payload of four zero bytes: NoTemplate at offset 0: the bytes at 0 match no instruction template this build's backends emit for this architecture
+-     elapsed 0.000 s
+-ok   the template scan refuses an indirect call through a register: NoTemplate at offset 0: the bytes at 0 match no instruction template this build's backends emit for this architecture
+-     elapsed 0.000 s
+-ok   the template scan refuses a syscall instruction: NoTemplate at offset 0: the bytes at 0 match no instruction template this build's backends emit for this architecture
+-     elapsed 0.000 s
+-ok   the template scan refuses a frame displacement between two declared fields: OperandOutOfRange at offset 0: the `mov rax, [r11+field]` at 0 carries 33 where its FrameField field admits no such value, so it is an instruction this build can spell and no backend of it asks for
+-     elapsed 0.000 s
+-ok   the template scan refuses a slab displacement off the eight-byte grid: OperandOutOfRange at offset 0: the `mov rdx, [rbx+slab]` at 0 carries 4 where its SlabDisplacement field admits no such value, so it is an instruction this build can spell and no backend of it asks for
+-     elapsed 0.000 s
+-ok   the template scan refuses a materialised immediate no unit answers with: OperandOutOfRange at offset 0: the `mov rax, imm64` at 0 carries 1 where its MaterialisedValue field admits no such value, so it is an instruction this build can spell and no backend of it asks for
+-     elapsed 0.000 s
+-ok   the template scan refuses a unit that runs off its own end: UnitDoesNotEndInAReturn at offset 1: code unit 0 ends without a return, so control would run off its last instruction into whatever follows it
+-     elapsed 0.000 s
+-ok   the template scan refuses a byte hidden in a unit's alignment padding: PaddingNotAlignment at offset 2: code unit 0 is followed by a byte that is neither an instruction of this unit nor the one-byte no-op an entry point is aligned with
+-     elapsed 0.000 s
+-ok   the template scan refuses a branch that leaves the unit: BranchLeavesUnit at offset 0: the `jmp rel32` at 0 targets 21, which is outside the emitted range of code unit 0
+-     elapsed 0.000 s
+-ok   the template scan refuses a branch into the middle of an instruction: BranchIntoInstruction at offset 0: the `jmp rel32` at 0 targets 6, which is inside an instruction rather than the first byte of one
+-     elapsed 0.000 s
+-ok   the template scan refuses an image emitted for the other calling convention: the same 393 bytes: accepted as System V, and as Windows NoTemplate at offset 1
+-     elapsed 0.001 s
+-ok   the unmutated image is accepted: 798 bytes emitted for one code unit
+-     elapsed 0.002 s
+-ok   the template scan refuses an image with its last return removed: UnitDoesNotEndInAReturn at offset 796: code unit 0 ends without a return, so control would run off its last instruction into whatever follows it
+-     elapsed 0.000 s
+-ok   the template scan refuses an image with one branch displacement moved: BranchIntoInstruction at offset 594: the `jmp rel32` at 594 targets 240, which is inside an instruction rather than the first byte of one
+-     elapsed 0.000 s
+-ok   an x86-64 payload of four zero bytes is refused at verification: InvalidArtifact/InconsistentStructure code 1625
+-     elapsed 0.002 s
+-ok   an arm64 payload of four zero bytes is refused at verification: InvalidArtifact/InconsistentStructure code 1625
+-     elapsed 0.000 s
+-ok   a payload that is one instruction still verifies: verified, and NOTHING INSTANTIATED IT: the row is about the verifier's answer, and the architecture it names is one no host of this build arms
+-     elapsed 0.000 s
+-ok   everything `x86-64-win64` emits for the wide manifest, the baseline scan accepts: all 20 programs emitted and scanned: 47 code units, 11078 bytes
+-     elapsed 0.262 s
+-ok   everything `x86-64-sysv` emits for the wide manifest, the baseline scan accepts: all 20 programs emitted and scanned: 47 code units, 11078 bytes
+-     elapsed 0.000 s
+-ok   every baseline template `x86-64-win64` has is reached by one of the wide programs: 21 of 21 templates instantiated, none out of reach
+-     elapsed 0.000 s
+-ok   every baseline template `x86-64-sysv` has is reached by one of the wide programs: 21 of 21 templates instantiated, none out of reach
+-     elapsed 0.000 s
+-ok   the baseline tables write no memory and transfer indirectly only through the handler table: 42 templates judged by their bytes: one handler-table call per table (FF 93 with a helper-slot disp32), no memory destination, no other transfer through memory or a register, no direct call, no unit-entry branch; 11 of 11 misnamed byte controls refused
+-     elapsed 0.000 s
+-ok   the baseline reservation and argument registers are the convention table's: both conventions agree about the reservation, the frame register and the program-counter register
+-     elapsed 0.000 s
+-ok   the golden program reaches every tail kind, a head that runs alone and a split landing tree: 4 units: 11 leave, 6 fall-through and 1 branch tails, 2 heads that run alone, 3 target compares, and at most 5 landings in a unit, where a leaf compares 4
+-     elapsed 0.000 s
+-ok   `x86-64-win64` emits the retained baseline bytes for a loop, a branch, a call, a throw and a generator: 719 bytes, 4 symbols; the bytecode, walked by width: unit 0 [0, 63): 0 LoadUndefined; 1 InitialiseScoped 0 0; 5 DeclareGlobal 0; 8 DeclareGlobal 1; 11 DeclareGlobal 2; 14 Closure 1; 17 StoreGlobal 0; 20 Closure 2; 23 StoreGlobal 1; 26 Closure 3; 29 StoreGlobal 2; 32 DeclareGlobalLet 5; 35 NewObject; 36 LoadConstant 4; 39 DefineField 6; 42 InitialiseGlobalLexical 5; 45 LoadGlobal 1; 48 LoadUndefined; 49 LoadConstant 4; 52 Call 1; 54 InitialiseScoped 0 0; 58 LoadScoped 0 0; 62 Return; regions: none; | unit 1 [63, 69): 63 LoadScoped 0 0; 67 Return; 68 ReturnUndefined; regions: none; | unit 2 [69, 136): 69 LoadConstant 3; 72 InitialiseScoped 0 1; 76 LoadScoped 0 1; 80 LoadConstant 4; 83 Add; 84 Duplicate; 85 StoreScoped 0 1; 89 Pop; 90 LoadScoped 0 1; 94 LoadScoped 0 0; 98 LessThan; 99 JumpIfTrue 76; 104 LoadScoped 0 0; 108 JumpIfFalse 131; 113 LoadGlobal 5; 116 GetProperty 6; 119 LoadGlobal 0; 122 LoadUndefined; 123 LoadScoped 0 1; 127 Call 1; 129 Add; 130 Return; 131 LoadConstant 4; 134 Throw; 135 ReturnUndefined; regions: none; | unit 3 [136, 157): 136 LoadConstant 4; 139 Yield; 140 Pop; 141 LoadConstant 7; 144 Yield; 145 Pop; 146 LoadConstant 8; 149 Yield; 150 Pop; 151 LoadConstant 9; 154 Yield; 155 Pop; 156 ReturnUndefined; regions: none;
+-     elapsed 0.000 s
+-ok   `x86-64-sysv` emits the retained baseline bytes for a loop, a branch, a call, a throw and a generator: 719 bytes, 4 symbols; the bytecode, walked by width: unit 0 [0, 63): 0 LoadUndefined; 1 InitialiseScoped 0 0; 5 DeclareGlobal 0; 8 DeclareGlobal 1; 11 DeclareGlobal 2; 14 Closure 1; 17 StoreGlobal 0; 20 Closure 2; 23 StoreGlobal 1; 26 Closure 3; 29 StoreGlobal 2; 32 DeclareGlobalLet 5; 35 NewObject; 36 LoadConstant 4; 39 DefineField 6; 42 InitialiseGlobalLexical 5; 45 LoadGlobal 1; 48 LoadUndefined; 49 LoadConstant 4; 52 Call 1; 54 InitialiseScoped 0 0; 58 LoadScoped 0 0; 62 Return; regions: none; | unit 1 [63, 69): 63 LoadScoped 0 0; 67 Return; 68 ReturnUndefined; regions: none; | unit 2 [69, 136): 69 LoadConstant 3; 72 InitialiseScoped 0 1; 76 LoadScoped 0 1; 80 LoadConstant 4; 83 Add; 84 Duplicate; 85 StoreScoped 0 1; 89 Pop; 90 LoadScoped 0 1; 94 LoadScoped 0 0; 98 LessThan; 99 JumpIfTrue 76; 104 LoadScoped 0 0; 108 JumpIfFalse 131; 113 LoadGlobal 5; 116 GetProperty 6; 119 LoadGlobal 0; 122 LoadUndefined; 123 LoadScoped 0 1; 127 Call 1; 129 Add; 130 Return; 131 LoadConstant 4; 134 Throw; 135 ReturnUndefined; regions: none; | unit 3 [136, 157): 136 LoadConstant 4; 139 Yield; 140 Pop; 141 LoadConstant 7; 144 Yield; 145 Pop; 146 LoadConstant 8; 149 Yield; 150 Pop; 151 LoadConstant 9; 154 Yield; 155 Pop; 156 ReturnUndefined; regions: none;
+-     elapsed 0.000 s
+-ok   the golden hand decode is the golden bytes: 178 instantiations decoded, 719 bytes: the Windows column is the retained Windows bytes and the System V column is the retained System V bytes
+-     elapsed 0.000 s
+-ok   the golden hand decode's listing is the golden program's width walk: 4 units, 68 lines: the retained listing is the walk
+-     elapsed 0.000 s
+-ok   the golden hand decode's plan is the plan the partition answers: 4 units, 22 lines: the retained plan is the partition's
+-     elapsed 0.000 s
+-ok   the two conventions' baseline emissions are one template sequence: 2453 instantiations compared across 20 programs
+-     elapsed 0.000 s
+-ok   every wide baseline artifact `x86-64-win64` writes re-emits byte for byte at verification: 20 artifacts verified with re-emission
+-     elapsed 0.000 s
+-ok   every wide baseline artifact `x86-64-sysv` writes re-emits byte for byte at verification: 20 artifacts verified with re-emission
+-     elapsed 0.000 s
+-ok   every verifier refuses a baseline payload whose handler call was swapped: the call at 57 swapped: without an emitter refused, InvalidArtifact/InconsistentStructure code 1625; with one refused, InvalidArtifact/InconsistentStructure code 1625
+-     elapsed 0.000 s
+-ok   the arm64 backend refuses the wide manifest's native form by name: 2307:CompileRequestNotServed at 0:0: the arm64 backend emits only for the numeric manifest; the baseline form over `broiler.javascript.wide` has no arm64 emitter in this build
+-     elapsed 0.000 s
+-ok   the baseline partition table is the predicates: 146 defined bytes agree with the width, EndsBlock and RunsAlone on both sides of a boundary; 110 undefined bytes stop a step on both sides; the unit's end is tested before the byte past it
+-     elapsed 0.000 s
+-ok   every opcode is classified for the baseline partition: 146 opcodes classified; 28 run alone (Call, Construct, CallEval, SuperCall, SuperCallForwarded, SpreadArray, CallSpread, ConstructSpread, SuperCallSpread, IterateStart, IterateNext, IterateRest, IterateClose, YieldDelegate, IterateStartAsync, IterateNextAsync, IterateCloseAsync, RunStaticElements, ImportCall, CallEvalSpread, LoadEvalName, LoadEvalNameOrUndefined, StoreEvalName, LoadEvalNameWithBase, DeleteEvalName, StoreEvalVariable, DisposeStep, DisposeEnd)
+-     elapsed 0.000 s
+-ok   the plan keeps its own books: 47 units of 20 programs planned from handler offsets grouped once per program: 295 heads, 1983 layout entries, each agreeing with a walk, as long as its grammar counts, resolving every branch and laying out its own block's tail; 3344 answers run through the dispatches, each landing reaching its own head and every other answer the defect or the epilogue
+-     elapsed 0.000 s
+-ok   a baseline layout is bounded by the code it lays out, and the scan's by the payload's instructions: 54 units of 23 programs within eight entries per head, three per landing and four, eleven per instruction and four, and a plan of 37 bytes per byte of code; the chain of 100000 jumps, whose plan takes 3700037 bytes and whose layout would take 12000220, scanned against a body of one jump answered DispatchNotTheLandings at 15, allocating 3703832 bytes, and against the body of 256 jumps and a return answered HandlerSlotNotTheOpcode at 7737 where the slot of head 1280 is at 7737, allocating 3876712 bytes; each within the plan and 524288
+-     elapsed 0.000 s
+-ok   the frozen layout payloads still test what they name: the unmutated payload scans clean with its program and its artifact verifies; each of 4 mutations answers the outcome and the offset its entry is named for, and its artifact is refused with code 1625
+-     elapsed 0.000 s
+-ok   the layout clauses refuse a real emission with one field changed, as DispatchNotTheLandings: a dispatch compare naming the head 28, which is not a landing (the `cmp eax, pc` at 23, unit 0 of string concatenation): the scan answered DispatchNotTheLandings at 23 - the `cmp eax, pc` at 23, instruction 2 of code unit 0's body, carries 28 where the layout of the program's partition has 0, so the unit's dispatch does not compare exactly its landings and branch each to its head; the admitting verifier refused, InvalidArtifact/InconsistentStructure code 1625
+-     elapsed 0.000 s
+-ok   the layout clauses refuse a real emission with one field changed, as CallsNotTheBlockHeads: a call sequence passing 1, inside the block of the head 0 (the `mov arg1d, pc` at 52, unit 0 of an object literal and a property read): the scan answered CallsNotTheBlockHeads at 52 - the `mov arg1d, pc` at 52, instruction 8 of code unit 0's body, carries 1 where the layout of the program's partition has 0, so the unit's handler calls are not exactly its block heads, in order; the admitting verifier refused, InvalidArtifact/InconsistentStructure code 1625
+-     elapsed 0.000 s
+-ok   the layout clauses refuse a real emission with one field changed, as HandlerSlotNotTheOpcode: the call of the head 0, a `LoadUndefined`, through `LoadNull`'s slot (the `call [rbx+slot]` at 57, unit 0 of an object literal and a property read): the scan answered HandlerSlotNotTheOpcode at 57 - the `call [rbx+slot]` at 57, instruction 9 of code unit 0's body, carries 16 where the layout of the program's partition has 8, so the call for the head 0 names a slot other than eight times the opcode there; the admitting verifier refused, InvalidArtifact/InconsistentStructure code 1625
+-     elapsed 0.000 s
+-ok   the layout clauses refuse a real emission with one field changed, as TailNotTheBlockEnd: the fall-through tail of the head 28 comparing 0 where its successor is 40 (the `cmp eax, pc` at 115, unit 0 of string concatenation): the scan answered TailNotTheBlockEnd at 115 - the `cmp eax, pc` at 115, instruction 20 of code unit 0's body, carries 0 where the layout of the program's partition has 40, so the tail of the head 28 is not the one its last instruction dictates; the admitting verifier refused, InvalidArtifact/InconsistentStructure code 1625
+-     elapsed 0.000 s
+-ok   the layout clauses refuse a clean emission scanned with no program: a closure counter: with its own program and symbols accepted; with no program BaselineWithoutProgram at 0: the baseline payload was scanned without the program its units were emitted from, so nothing can say which handler belongs at which program counter
+-     elapsed 0.000 s
+-ok   the layout clauses refuse a clean emission scanned with a program of one unit fewer: a closure counter: with its own program and symbols accepted; with a program of one unit fewer BaselineWithoutProgram at 0: the payload has 3 code units and the program handed with it has 2, so it is not the program the units were emitted from
+-     elapsed 0.000 s
+-ok   the layout clauses refuse a clean emission scanned with a program of one unit more, which no symbol names: a closure counter: with its own program and symbols accepted; with a program of one unit more, which no symbol names BaselineWithoutProgram at 0: the payload has 3 code units and the program handed with it has 4, so it is not the program the units were emitted from
+-     elapsed 0.000 s
+-ok   the layout clauses refuse a clean emission scanned whose second symbol names the first function: a closure counter: with its own program and symbols accepted; whose second symbol names the first function BaselineWithoutProgram at 240: code unit 1 of the payload names function 0, so the program's units are not the payload's units in order
+-     elapsed 0.000 s
+-ok   the Baseline scan refuses `call rax` in a baseline unit: NoTemplate at offset 15: the bytes at 15 match no instruction template this build's backends emit for this architecture
+-     elapsed 0.000 s
+-ok   the Baseline scan refuses a handler call through the slot of undefined byte 0x0B: OperandOutOfRange at offset 23: the `call [rbx+slot]` at 23 carries 88 where its HelperSlot field admits no such value, so it is an instruction this build can spell and no backend of it asks for
+-     elapsed 0.000 s
+-ok   the Baseline scan refuses a handler call between two slots: OperandOutOfRange at offset 23: the `call [rbx+slot]` at 23 carries 132 where its HelperSlot field admits no such value, so it is an instruction this build can spell and no backend of it asks for
+-     elapsed 0.000 s
+-ok   the Baseline scan refuses `mov eax, 2`, a status no unit materialises: OperandOutOfRange at offset 15: the `mov eax, status` at 15 carries 2 where its BaselineStatusValue field admits no such value, so it is an instruction this build can spell and no backend of it asks for
+-     elapsed 0.000 s
+-ok   the Baseline scan refuses a baseline unit with no prologue: FrameSequenceMalformed at offset 0: instruction 0 of code unit 0 is not the prologue's instruction 0, so the unit does not open with the one sequence that saves what it writes and loads the handler table
+-     elapsed 0.000 s
+-ok   the Baseline scan refuses `push rbx` in the middle of a baseline unit: FrameSequenceMalformed at offset 15: instruction 6 of code unit 0 is a prologue or epilogue instruction outside the unit's one prologue and one epilogue, so the stack pointer or a saved register is written somewhere the scan cannot pair
+-     elapsed 0.000 s
+-ok   the Baseline scan refuses a second `ret` in a baseline unit: FrameSequenceMalformed at offset 15: instruction 6 of code unit 0 is a prologue or epilogue instruction outside the unit's one prologue and one epilogue, so the stack pointer or a saved register is written somewhere the scan cannot pair
+-     elapsed 0.000 s
+-ok   the Baseline scan refuses a `jmp` to the epilogue's `pop rbx`: BranchIntoFrameSequence at offset 15: the `jmp rel32` at 15 targets 26, which is inside code unit 0's prologue or past the first instruction of its epilogue
+-     elapsed 0.000 s
+-ok   the Baseline scan refuses a `jmp` back into the prologue: BranchIntoFrameSequence at offset 15: the `jmp rel32` at 15 targets 3, which is inside code unit 0's prologue or past the first instruction of its epilogue
+-     elapsed 0.000 s
+-ok   the baseline scan's frame clauses accept a `jmp` to the epilogue's first instruction: every frame and branch clause accepted it, and the scan then asked for the program: the baseline payload was scanned without the program its units were emitted from, so nothing can say which handler belongs at which program counter
+-     elapsed 0.000 s
+-ok   the template scan refuses a numeric emission judged as baseline: NoTemplate at offset 1: the bytes at 1 match no instruction template this build's backends emit for this architecture
+-     elapsed 0.000 s
+-ok   the template scan refuses a baseline emission judged as numeric: NoTemplate at offset 1: the bytes at 1 match no instruction template this build's backends emit for this architecture
+-     elapsed 0.000 s
+-ok   unchanged: an x86-64 payload of four zero bytes under the wide manifest is no template at its first byte: NoTemplate at offset 0
+-     elapsed 0.000 s
+-ok   unchanged: an arm64 payload of four zero bytes under the wide manifest is no template: NoTemplate at offset 0
+-     elapsed 0.000 s
+-ok   unchanged: a one-instruction arm64 payload under the wide manifest is accepted: accepted against the arm64 table
+-     elapsed 0.000 s
+-ok   clone/i14/primitives-survive-including-negative-zero-and-nan: the program answered true,true,true,false,42,true,true,true,true,true
+-     elapsed 0.018 s
+-ok   clone/i14/an-ordinary-object-copies-own-enumerable-string-keys-in-order: the program answered 1|2|b|a|z,true,true,true,1+2,0,false,undefined
+-     elapsed 0.008 s
+-ok   clone/i14/getters-run-depth-first-and-a-deleted-key-is-skipped: the program answered azb,abd,1,2,true
+-     elapsed 0.003 s
+-ok   clone/i14/a-getter-throw-propagates-as-the-same-value: the program answered true
+-     elapsed 0.003 s
+-ok   clone/i14/cycles-terminate-and-shared-references-stay-shared: the program answered true,true,true,true,true,true,true
+-     elapsed 0.002 s
+-ok   clone/i14/holes-length-and-non-index-properties-of-an-array-survive: the program answered true,10,false,3,L,0|2|label,true,1000000001,5|1000000000,far
+-     elapsed 0.003 s
+-ok   clone/i14/mutation-does-not-cross-the-boundary-in-either-direction: the program answered 2,1+2+3,9,x+2,false
+-     elapsed 0.002 s
+-ok   clone/i14/functions-symbols-proxies-and-unlisted-brands-are-refused: the program answered refused,refused,refused,refused,refused,refused,refused,refused,refused,refused,refused,refused,refused,refused,refused,refused,refused,refused
+-     elapsed 0.014 s
+-ok   clone/i14/a-deep-chain-clones-without-recursing-on-the-host-stack: the program answered 200000,199999
+-     elapsed 1.541 s
+-ok   clone/i15/boolean-number-and-string-wrappers-keep-their-brand-and-value: the program answered object,[object Boolean],false,true,[object Number],true,[object String],ab,2,false,true
++ok   clone/i15/buffers-copy-their-bytes-and-views-over-one-buffer-share-one-clone: the program answered [object ArrayBuffer],true,true,true,true,2/3,1/4,4/2,1+2+42+4+5+6+7+8,[object Uint8Array],[object DataView],[object Int16Array],false,true,true,4,42
+@@ -785,10 +794,0 @@
+-ok   clone/i15/a-date-keeps-its-time-value-and-nothing-else: the program answered [object Date],true,86400000,false,true,true
+-     elapsed 0.005 s
+-ok   clone/i15/a-regexp-keeps-source-and-flags-and-resets-lastindex: the program answered [object RegExp],a+(b),gy,reset,false,b,3,(?:),dimsu,true
+-     elapsed 0.009 s
+-ok   clone/i15/maps-and-sets-keep-order-cycles-and-repeated-keys-and-values: the program answered [object Map],7,7,object,true,true,zero,true,nan,true,false,[object Set],4,true,true,true,true,true
+-     elapsed 0.012 s
+-ok   clone/i15/errors-keep-their-listed-name-message-and-cause: the program answered [object Error],true,TypeError,bad,because,false,false/true/true,Error,true,-1,true,false,Error,false,-1,string,[object Object],refused
+-     elapsed 0.007 s
+-ok   clone/i15/buffers-copy-their-bytes-and-views-over-one-buffer-share-one-clone: the program answered [object ArrayBuffer],true,true,true,true,2/3,1/4,4/2,1+2+42+4+5+6+7+8,[object Uint8Array],[object DataView],[object Int16Array],false,true,true,4,42
+-     elapsed 0.008 s
+@@ -796 +796 @@
+-     elapsed 0.011 s
++     elapsed 0.019 s
+@@ -798 +798 @@
+-     elapsed 0.005 s
++     elapsed 0.006 s
+@@ -800 +800 @@
+-     elapsed 0.004 s
++     elapsed 0.006 s
+@@ -802 +802 @@
+-     elapsed 0.004 s
++     elapsed 0.005 s
+@@ -804 +804 @@
+-     elapsed 0.003 s
++     elapsed 0.005 s
+@@ -806 +806 @@
+-     elapsed 0.005 s
++     elapsed 0.006 s
+@@ -808 +808 @@
+-     elapsed 0.004 s
++     elapsed 0.006 s
+@@ -810 +810 @@
+-     elapsed 0.003 s
++     elapsed 0.004 s
+@@ -814 +814 @@
+-     elapsed 0.004 s
++     elapsed 0.005 s
+@@ -816 +816 @@
+-     elapsed 0.005 s
++     elapsed 0.008 s
+@@ -818 +818 @@
+-     elapsed 0.003 s
++     elapsed 0.005 s
+@@ -820 +820 @@
+-     elapsed 0.143 s
++     elapsed 0.176 s
+@@ -823,0 +824,10 @@
++     elapsed 0.011 s
++ok   clone/i14/the-clone-is-charged-in-proportion-to-the-graph: attributed fuel n=64: 1227, n=128: 2443, n=256: 4875, n=512: 9739
++     elapsed 0.577 s
++ok   weak-map/jsc-260/a-deep-chain-is-collected-in-one-walk: answered 100000,true (100000,true expected): every link survives a full collection, which finished within ten seconds
++     elapsed 0.404 s
++ok   weak-map/jsc-260/a-value-dies-with-its-key: answered true,100 (true,100 expected): at least 800 of the 900 values whose keys were dropped were collected although each refers to its key, and the 100 kept keys still answer their values
++     elapsed 0.029 s
++ok   weak-map/jsc-260/a-value-of-a-collected-map-is-dropped-from-its-key: answered true,1,2 (true,1,2 expected): the collected map's value left the live key when the key gained entries, and the live maps' entries are intact
++     elapsed 0.010 s
++ok   finalization/f4/a-drain-delivers-once-and-a-script-never: answered `marked||undefined|a|undefined|a` (`marked||undefined|a|undefined|a` expected): the callback ran once, at the first drain, with its held value - not in the script that marked the target and not at the second drain
+@@ -825,7 +835,13 @@
+-ok   clone/i14/the-clone-is-charged-in-proportion-to-the-graph: attributed fuel n=64: 1227, n=128: 2443, n=256: 4875, n=512: 9739
+-     elapsed 0.543 s
+-ok   weak-map/jsc-260/a-deep-chain-is-collected-in-one-walk: answered 100000,true (100000,true expected): every link survives a full collection, which finished within ten seconds
+-     elapsed 0.322 s
+-ok   weak-map/jsc-260/a-value-dies-with-its-key: answered true,100 (true,100 expected): at least 800 of the 900 values whose keys were dropped were collected although each refers to its key, and the 100 kept keys still answer their values
+-     elapsed 0.025 s
+-ok   weak-map/jsc-260/a-value-of-a-collected-map-is-dropped-from-its-key: answered true,1,2 (true,1,2 expected): the collected map's value left the live key when the key gained entries, and the live maps' entries are intact
++ok   finalization/f4/a-step-delivers-in-its-turn: answered `marked||a` (`marked||a` expected): a step over an empty queue swept, queued the cleanup and ran it in that turn
++     elapsed 0.003 s
++ok   finalization/f4/the-delegated-drain-never-sweeps: answered `ran=0 log=|undefined|inner=1 log=a|undefined|inner=1 log=a,b` (`ran=0 log=|undefined|inner=1 log=a|undefined|inner=1 log=a,b` expected): a script's delegated drain ran nothing and swept nothing; inside the first host drain a job's delegated drain ran the one cleanup job that drain's sweep had already queued, delivering only what was marked before the sweep, and swept nothing itself; the second host drain delivered the rest
++     elapsed 0.005 s
++ok   finalization/f4/an-unregister-before-the-job-prevents-the-call: answered `queued||removed=true log=` (`queued||removed=true log=` expected): the step's sweep queued the cleanup behind the job already due; that job unregistered the marked registration, answering true, and the cleanup that ran next called nothing
++     elapsed 0.005 s
++ok   finalization/f4/a-throwing-callback-faults-and-the-rest-arrive-later: answered `marked|uncaught Error: boom|x|undefined|x,y` (`marked|uncaught Error: boom|x|undefined|x,y` expected): the throw faulted the first drain after its held value was delivered, and the second drain's sweep queued a fresh job for the registration left marked
++     elapsed 0.004 s
++ok   finalization/f4/an-inert-composition-never-delivers: answered `marked|undefined|` (`marked|undefined|` expected): a realm built by the hosting door, which does not sweep, ran no callback
++     elapsed 0.004 s
++ok   finalization/f4/a-reachable-target-is-never-reported: answered `registered||undefined||undefined|:object` (`registered||undefined||undefined|:object` expected): two forced collections and two host drains reported nothing for a target the program still held
++     elapsed 0.011 s
++ok   realms/sr1/two-realms-share-the-agent-symbols: answered `true,true,true,b,false` (`true,true,true,b,false` expected): the well-known Symbols and the registry are one in both realms, and the Symbol constructor is each realm's own
+@@ -833,15 +849,13 @@
+-ok   finalization/f4/a-drain-delivers-once-and-a-script-never: answered `marked||undefined|a|undefined|a` (`marked||undefined|a|undefined|a` expected): the callback ran once, at the first drain, with its held value - not in the script that marked the target and not at the second drain
+-     elapsed 0.011 s
+-ok   finalization/f4/a-step-delivers-in-its-turn: answered `marked||a` (`marked||a` expected): a step over an empty queue swept, queued the cleanup and ran it in that turn
+-     elapsed 0.004 s
+-ok   finalization/f4/the-delegated-drain-never-sweeps: answered `ran=0 log=|undefined|inner=1 log=a|undefined|inner=1 log=a,b` (`ran=0 log=|undefined|inner=1 log=a|undefined|inner=1 log=a,b` expected): a script's delegated drain ran nothing and swept nothing; inside the first host drain a job's delegated drain ran the one cleanup job that drain's sweep had already queued, delivering only what was marked before the sweep, and swept nothing itself; the second host drain delivered the rest
+-     elapsed 0.004 s
+-ok   finalization/f4/an-unregister-before-the-job-prevents-the-call: answered `queued||removed=true log=` (`queued||removed=true log=` expected): the step's sweep queued the cleanup behind the job already due; that job unregistered the marked registration, answering true, and the cleanup that ran next called nothing
+-     elapsed 0.005 s
+-ok   finalization/f4/a-throwing-callback-faults-and-the-rest-arrive-later: answered `marked|uncaught Error: boom|x|undefined|x,y` (`marked|uncaught Error: boom|x|undefined|x,y` expected): the throw faulted the first drain after its held value was delivered, and the second drain's sweep queued a fresh job for the registration left marked
+-     elapsed 0.003 s
+-ok   finalization/f4/an-inert-composition-never-delivers: answered `marked|undefined|` (`marked|undefined|` expected): a realm built by the hosting door, which does not sweep, ran no callback
+-     elapsed 0.003 s
+-ok   finalization/f4/a-reachable-target-is-never-reported: answered `registered||undefined||undefined|:object` (`registered||undefined||undefined|:object` expected): two forced collections and two host drains reported nothing for a target the program still held
+-     elapsed 0.010 s
+-ok   realms/sr1/two-realms-share-the-agent-symbols: answered `true,true,true,b,false` (`true,true,true,b,false` expected): the well-known Symbols and the registry are one in both realms, and the Symbol constructor is each realm's own
++ok   realms/sr2/a-built-in-runs-in-its-own-realm: answered `true,false,true,true` (`true,false,true,true` expected): the other realm's map threw its own realm's TypeError, its concat built in its own realm because the first realm's Array is no species there, and its Object wrapped a number with its own Number.prototype
++     elapsed 0.004 s
++ok   realms/sr2/a-function-called-from-another-realm-runs-in-its-own: answered `true,true` (`true,true` expected): called through the other realm's Reflect.apply, the function built from its own Array.prototype and bound its own global as a sloppy this
++     elapsed 0.004 s
++ok   realms/sr7/the-host-is-told-of-a-created-realm: answered `1,2,object,false,2,ForeignRealm` (`1,2,object,false,2,ForeignRealm` expected): the surface was told of the first realm at instantiation and of the created one when the guest created it, gave the created one a host object of its own, and had the first realm's global refused by the created realm's view by name
++     elapsed 0.003 s
++ok   realms/sr7/a-created-realm-is-charged: answered `ResourceExhaustion/CeilingReached` (`ResourceExhaustion/CeilingReached` expected): each realm was charged its retained bytes before it was built, so the loop ended at the live-bytes ceiling rather than in the process's memory
++     elapsed 0.009 s
++ok   realms/sr3/a-declined-dynamic-surface-has-no-shadow-realm: answered `undefined/false` (`undefined/false` expected): a realm whose composition admitted the binary and BigInt surfaces and not the dynamic one built no ShadowRealm
++     elapsed 0.003 s
++ok   realms/sr3/the-shadow-realm-surface-alone-is-refused: the descriptor naming the ShadowRealm surface alone was refused, naming the dynamic surface it needs, and one naming both was built
++     elapsed 0.001 s
++ok   shared/s2/an-agent-that-may-not-block-refuses-wait: answered `TypeError` (`TypeError` expected): a realm whose host surface did not answer [[CanBlock]] refused Atomics.wait with a TypeError
+@@ -849,14 +862,0 @@
+-ok   realms/sr2/a-built-in-runs-in-its-own-realm: answered `true,false,true,true` (`true,false,true,true` expected): the other realm's map threw its own realm's TypeError, its concat built in its own realm because the first realm's Array is no species there, and its Object wrapped a number with its own Number.prototype
+-     elapsed 0.004 s
+-ok   realms/sr2/a-function-called-from-another-realm-runs-in-its-own: answered `true,true` (`true,true` expected): called through the other realm's Reflect.apply, the function built from its own Array.prototype and bound its own global as a sloppy this
+-     elapsed 0.004 s
+-ok   realms/sr7/the-host-is-told-of-a-created-realm: answered `1,2,object,false,2,ForeignRealm` (`1,2,object,false,2,ForeignRealm` expected): the surface was told of the first realm at instantiation and of the created one when the guest created it, gave the created one a host object of its own, and had the first realm's global refused by the created realm's view by name
+-     elapsed 0.002 s
+-ok   realms/sr7/a-created-realm-is-charged: answered `ResourceExhaustion/CeilingReached` (`ResourceExhaustion/CeilingReached` expected): each realm was charged its retained bytes before it was built, so the loop ended at the live-bytes ceiling rather than in the process's memory
+-     elapsed 0.008 s
+-ok   realms/sr3/a-declined-dynamic-surface-has-no-shadow-realm: answered `undefined/false` (`undefined/false` expected): a realm whose composition admitted the binary and BigInt surfaces and not the dynamic one built no ShadowRealm
+-     elapsed 0.002 s
+-ok   realms/sr3/the-shadow-realm-surface-alone-is-refused: the descriptor naming the ShadowRealm surface alone was refused, naming the dynamic surface it needs, and one naming both was built
+-     elapsed 0.000 s
+-ok   shared/s2/an-agent-that-may-not-block-refuses-wait: answered `TypeError` (`TypeError` expected): a realm whose host surface did not answer [[CanBlock]] refused Atomics.wait with a TypeError
+-     elapsed 0.006 s
+@@ -864 +864 @@
+-     elapsed 0.035 s
++     elapsed 0.036 s
+@@ -868 +868 @@
+-     elapsed 0.025 s
++     elapsed 0.026 s
+@@ -870 +870 @@
+-     elapsed 0.005 s
++     elapsed 0.008 s
+@@ -874 +874 @@
+-     elapsed 0.003 s
++     elapsed 0.004 s
+@@ -876 +876 @@
+-     elapsed 0.025 s
++     elapsed 0.028 s
+@@ -882 +882 @@
+-     elapsed 0.015 s
++     elapsed 0.014 s
+@@ -886 +886 @@
+-     elapsed 0.071 s
++     elapsed 0.064 s
+@@ -888 +888 @@
+-     elapsed 0.097 s
++     elapsed 0.118 s
+@@ -890 +890 @@
+-     elapsed 0.248 s
++     elapsed 0.280 s
+@@ -892 +892 @@
+-     elapsed 0.301 s
++     elapsed 0.312 s
+@@ -894 +894 @@
+-     elapsed 0.110 s
++     elapsed 0.111 s
+@@ -900 +900 @@
+-     elapsed 0.111 s
++     elapsed 0.129 s
+@@ -901,0 +902,34 @@
++     elapsed 0.013 s
++ok   intl/i4/german-and-english-lists-match-icu: all 481 lines answer as ICU 77.1 did, 36 of them as the divergences name
++     elapsed 0.101 s
++ok   intl/i4/german-and-english-relative-times-match-icu: all 2460 lines answer as ICU 77.1 did, 96 of them as the divergences name
++     elapsed 0.411 s
++ok   intl/i4/segments-match-icu: all 118 lines answer as ICU 77.1 did, 2 of them as the divergences name
++     elapsed 0.046 s
++ok   intl/i4/german-and-english-durations-match-icu: all 553 lines answer as ICU 77.1 did, 192 of them as the divergences name
++     elapsed 0.308 s
++ok   intl/i4/german-and-english-display-names-match-icu: all 823 lines answer as ICU 77.1 did, 64 of them as the divergences name
++     elapsed 0.192 s
++ok   tzdb/time-zone-offsets-match-icu: all 610 lines answer as ICU 77.1 did, 158 of them as the divergences name
++     elapsed 0.181 s
++ok   temporal/t1/a-door-handed-no-data-builds-no-temporal: answered `undefined:undefined`: every surface the composition could build, and Temporal is not one without the data
++     elapsed 0.003 s
++ok   temporal/t1/temporal-without-intl-and-bigint-is-refused: 2 of the 2 descriptors lacking Intl or BigInt were refused, and one naming all three answered `bigint`
++     elapsed 0.013 s
++ok   temporal/t1/data-without-the-tz-release-reads-its-zones: the family's data answered `-04:00 3 Asia/Calcutta`, and the same data without the release `-04:00 3 Asia/Calcutta`
++     elapsed 0.151 s
++ok   temporal/t1/temporal-matches-the-reference-polyfill: all 1629 lines answer as the reference polyfill did, 0 of them as the divergences name
++     elapsed 0.200 s
++ok   temporal/t2/intl-over-temporal-matches-the-reference-polyfill: all 1233 lines answer as the reference polyfill did, 82 of them as the divergences name
++     elapsed 0.100 s
++ok   temporal/t3/calendars-match-the-reference-polyfill: all 3999 lines answer as the reference polyfill did, 70 of them as the divergences name
++     elapsed 0.175 s
++ok   temporal/t3/calendar-conversions-match-icu4x: all 2055 conversions answer as ICU4X 2.3.0 did
++     elapsed 0.135 s
++ok   temporal/t4/calendar-formats-match-the-reference-polyfill: all 5951 lines answer as the reference polyfill did, 1395 of them as the divergences name
++     elapsed 0.311 s
++ok   temporal/t5/zone-names-match-the-reference-polyfill: all 2713 lines answer as the reference polyfill did, 275 of them as the divergences name
++     elapsed 0.866 s
++ok   intl/i0/canonicalization-replaces-aliases: answered `zh-Hans-CN-t-ca-u-ca-x-t-u gss ru-RU hy-AM sl-1994-biske-rozaj und-u-kb und-u-ca-ethioaa en-t-he und-u-rg-no50` (`zh-Hans-CN-t-ca-u-ca-x-t-u gss ru-RU hy-AM sl-1994-biske-rozaj und-u-kb und-u-ca-ethioaa en-t-he und-u-rg-no50` expected)
++     elapsed 0.006 s
++ok   intl/i4/a-variants-option-is-lowered-by-ascii-rules: answered `RangeError RangeError en-1994-kaaaa` (`RangeError RangeError en-1994-kaaaa` expected)
+@@ -903,34 +936,0 @@
+-ok   intl/i4/german-and-english-lists-match-icu: all 481 lines answer as ICU 77.1 did, 36 of them as the divergences name
+-     elapsed 0.106 s
+-ok   intl/i4/german-and-english-relative-times-match-icu: all 2460 lines answer as ICU 77.1 did, 96 of them as the divergences name
+-     elapsed 0.338 s
+-ok   intl/i4/segments-match-icu: all 118 lines answer as ICU 77.1 did, 2 of them as the divergences name
+-     elapsed 0.030 s
+-ok   intl/i4/german-and-english-durations-match-icu: all 553 lines answer as ICU 77.1 did, 192 of them as the divergences name
+-     elapsed 0.270 s
+-ok   intl/i4/german-and-english-display-names-match-icu: all 823 lines answer as ICU 77.1 did, 64 of them as the divergences name
+-     elapsed 0.124 s
+-ok   tzdb/time-zone-offsets-match-icu: all 610 lines answer as ICU 77.1 did, 158 of them as the divergences name
+-     elapsed 0.159 s
+-ok   temporal/t1/a-door-handed-no-data-builds-no-temporal: answered `undefined:undefined`: every surface the composition could build, and Temporal is not one without the data
+-     elapsed 0.002 s
+-ok   temporal/t1/temporal-without-intl-and-bigint-is-refused: 2 of the 2 descriptors lacking Intl or BigInt were refused, and one naming all three answered `bigint`
+-     elapsed 0.008 s
+-ok   temporal/t1/data-without-the-tz-release-reads-its-zones: the family's data answered `-04:00 3 Asia/Calcutta`, and the same data without the release `-04:00 3 Asia/Calcutta`
+-     elapsed 0.113 s
+-ok   temporal/t1/temporal-matches-the-reference-polyfill: all 1629 lines answer as the reference polyfill did, 0 of them as the divergences name
+-     elapsed 0.133 s
+-ok   temporal/t2/intl-over-temporal-matches-the-reference-polyfill: all 1233 lines answer as the reference polyfill did, 82 of them as the divergences name
+-     elapsed 0.094 s
+-ok   temporal/t3/calendars-match-the-reference-polyfill: all 3999 lines answer as the reference polyfill did, 70 of them as the divergences name
+-     elapsed 0.201 s
+-ok   temporal/t3/calendar-conversions-match-icu4x: all 2055 conversions answer as ICU4X 2.3.0 did
+-     elapsed 0.177 s
+-ok   temporal/t4/calendar-formats-match-the-reference-polyfill: all 5951 lines answer as the reference polyfill did, 1395 of them as the divergences name
+-     elapsed 0.221 s
+-ok   temporal/t5/zone-names-match-the-reference-polyfill: all 2713 lines answer as the reference polyfill did, 275 of them as the divergences name
+-     elapsed 0.782 s
+-ok   intl/i0/canonicalization-replaces-aliases: answered `zh-Hans-CN-t-ca-u-ca-x-t-u gss ru-RU hy-AM sl-1994-biske-rozaj und-u-kb und-u-ca-ethioaa en-t-he und-u-rg-no50` (`zh-Hans-CN-t-ca-u-ca-x-t-u gss ru-RU hy-AM sl-1994-biske-rozaj und-u-kb und-u-ca-ethioaa en-t-he und-u-rg-no50` expected)
+-     elapsed 0.005 s
+-ok   intl/i4/a-variants-option-is-lowered-by-ascii-rules: answered `RangeError RangeError en-1994-kaaaa` (`RangeError RangeError en-1994-kaaaa` expected)
+-     elapsed 0.009 s
+@@ -940 +940 @@
+-     elapsed 0.003 s
++     elapsed 0.004 s
+@@ -944 +944 @@
+-     elapsed 0.004 s
++     elapsed 0.005 s
+@@ -946 +946 @@
+-     elapsed 1.566 s
++     elapsed 1.709 s
+@@ -948 +948 @@
+-     elapsed 1.673 s
++     elapsed 1.948 s
+@@ -956 +956 @@
+-     elapsed 0.014 s
++     elapsed 0.015 s
+@@ -962 +962 @@
+-     elapsed 0.002 s
++     elapsed 0.003 s
+@@ -964 +964 @@
+-     elapsed 0.003 s
++     elapsed 0.004 s
+@@ -966 +966 @@
+-     elapsed 0.004 s
++     elapsed 0.002 s
+@@ -968 +968 @@
+-     elapsed 0.004 s
++     elapsed 0.005 s
+@@ -974 +974 @@
+-     elapsed 0.002 s
++     elapsed 0.003 s
+@@ -976 +976 @@
+-     elapsed 0.001 s
++     elapsed 0.002 s
+@@ -978 +978 @@
+-     elapsed 0.002 s
++     elapsed 0.003 s
+@@ -980 +980 @@
+-     elapsed 0.002 s
++     elapsed 0.007 s
+@@ -982 +982 @@
+-     elapsed 0.003 s
++     elapsed 0.005 s
+@@ -984 +984 @@
+-     elapsed 0.001 s
++     elapsed 0.002 s
+@@ -992 +992 @@
+-     elapsed 0.001 s
++     elapsed 0.002 s
+@@ -994 +994 @@
+-     elapsed 0.161 s
++     elapsed 0.211 s
+@@ -996 +996 @@
+-     elapsed 0.003 s
++     elapsed 0.006 s
+@@ -998 +998 @@
+-     elapsed 0.002 s
++     elapsed 0.004 s
+@@ -1000 +1000 @@
+-     elapsed 0.002 s
++     elapsed 0.003 s
+@@ -1004 +1004 @@
+-     elapsed 0.095 s
++     elapsed 0.059 s
+@@ -1008 +1008 @@
+-     elapsed 0.003 s
++     elapsed 0.004 s
+@@ -1012 +1012 @@
+-     elapsed 0.002 s
++     elapsed 0.003 s
+@@ -1014 +1014 @@
+-     elapsed 0.002 s
++     elapsed 0.003 s
+@@ -1016 +1016 @@
+-     elapsed 0.002 s
++     elapsed 0.003 s
+@@ -1018 +1018 @@
+-     elapsed 0.002 s
++     elapsed 0.003 s
+@@ -1020 +1020 @@
+-     elapsed 0.003 s
++     elapsed 0.004 s
+@@ -1022 +1022 @@
+-     elapsed 0.001 s
++     elapsed 0.002 s
+@@ -1024 +1024 @@
+-     elapsed 0.000 s
++     elapsed 0.001 s
+@@ -1026 +1026 @@
+-     elapsed 0.000 s
++     elapsed 0.001 s
+@@ -1028 +1028 @@
+-     elapsed 0.000 s
++     elapsed 0.001 s
+@@ -1030 +1030 @@
+-     elapsed 0.001 s
++     elapsed 0.000 s
+@@ -1042 +1042 @@
+-     elapsed 0.000 s
++     elapsed 0.001 s
+@@ -1044 +1044 @@
+-     elapsed 0.000 s
++     elapsed 0.001 s
+@@ -1054 +1054 @@
+-     elapsed 0.001 s
++     elapsed 0.000 s
+@@ -1060 +1060 @@
+-     elapsed 0.000 s
++     elapsed 0.001 s
+@@ -1068 +1068 @@
+-     elapsed 0.005 s
++     elapsed 0.009 s
+@@ -1069,0 +1070,24 @@
++     elapsed 0.019 s
++ok   bigint/b05/every-public-descriptor-door-admits-the-surface-when-named: the doors answered 18446744073709551616,18446744073709551616,18446744073709551616
++     elapsed 0.008 s
++ok   bigint/b05/an-update-expression-declares-nothing-and-steps-a-number: the program answered true,1,6,1,NaN,2.5,number
++     elapsed 0.003 s
++ok   bigint/b01/a-thrown-bigint-reaches-the-host-as-a-host-throw: the program answered host-throw:1|host-throw:2
++     elapsed 0.005 s
++ok   bigint/b06/a-declining-realm-refuses-a-host-bigint: declining answered TypeError; admitting answered bigint
++     elapsed 0.006 s
++ok   bigint/b06/a-host-crossing-is-charged-per-word: the wide crossings cost 40960 units more than the narrow ones (floor 40960)
++     elapsed 0.092 s
++ok   bigint/b02/a-bigint-property-key-is-exact-and-declares-nothing: the program answered 9007199254740993
++     elapsed 0.003 s
++ok   bigint/b05/a-long-decimal-text-is-charged-for-its-square: under 5000000 fuel it answered ResourceExhaustion/AllowanceExhausted; under the default allowance 863531764|true
++     elapsed 0.245 s
++ok   bigint/b03/a-wide-multiplication-is-charged-for-its-size: narrow answered done; wide answered ResourceExhaustion/AllowanceExhausted
++     elapsed 0.006 s
++ok   bigint/b03/formatting-the-widest-value-is-charged-for-its-square: under 5000000 fuel it answered ResourceExhaustion/AllowanceExhausted; under the default allowance 315653
++     elapsed 0.243 s
++ok   bigint/b03/cancellation-stops-a-long-formatting: the conversion charges 25835222 in 535 steps, the largest 9057305; cancellation requested at 12923386 ended it at 12923386 (poll bound 65536) with 'cancellation was requested'
++     elapsed 0.314 s
++ok   bigint/b04/as-int-n-and-as-uint-n-wrap-at-their-width: every width answered as specified, charging 16462
++     elapsed 1.509 s
++ok   bigint/b07/the-bigint-typed-arrays-need-both-surfaces: the compositions answered 1608|1608|1608|admitted|admitted|undefined,undefined,undefined,undefined,function|function,function,function,function,function|18446744073709551615
+@@ -1071,24 +1094,0 @@
+-ok   bigint/b05/every-public-descriptor-door-admits-the-surface-when-named: the doors answered 18446744073709551616,18446744073709551616,18446744073709551616
+-     elapsed 0.005 s
+-ok   bigint/b05/an-update-expression-declares-nothing-and-steps-a-number: the program answered true,1,6,1,NaN,2.5,number
+-     elapsed 0.002 s
+-ok   bigint/b01/a-thrown-bigint-reaches-the-host-as-a-host-throw: the program answered host-throw:1|host-throw:2
+-     elapsed 0.003 s
+-ok   bigint/b06/a-declining-realm-refuses-a-host-bigint: declining answered TypeError; admitting answered bigint
+-     elapsed 0.004 s
+-ok   bigint/b06/a-host-crossing-is-charged-per-word: the wide crossings cost 40960 units more than the narrow ones (floor 40960)
+-     elapsed 0.062 s
+-ok   bigint/b02/a-bigint-property-key-is-exact-and-declares-nothing: the program answered 9007199254740993
+-     elapsed 0.002 s
+-ok   bigint/b05/a-long-decimal-text-is-charged-for-its-square: under 5000000 fuel it answered ResourceExhaustion/AllowanceExhausted; under the default allowance 863531764|true
+-     elapsed 0.277 s
+-ok   bigint/b03/a-wide-multiplication-is-charged-for-its-size: narrow answered done; wide answered ResourceExhaustion/AllowanceExhausted
+-     elapsed 0.005 s
+-ok   bigint/b03/formatting-the-widest-value-is-charged-for-its-square: under 5000000 fuel it answered ResourceExhaustion/AllowanceExhausted; under the default allowance 315653
+-     elapsed 0.218 s
+-ok   bigint/b03/cancellation-stops-a-long-formatting: the conversion charges 25835222 in 535 steps, the largest 9057305; cancellation requested at 12923386 ended it at 12923386 (poll bound 65536) with 'cancellation was requested'
+-     elapsed 0.213 s
+-ok   bigint/b04/as-int-n-and-as-uint-n-wrap-at-their-width: every width answered as specified, charging 16462
+-     elapsed 1.495 s
+-ok   bigint/b07/the-bigint-typed-arrays-need-both-surfaces: the compositions answered 1608|1608|1608|admitted|admitted|undefined,undefined,undefined,undefined,function|function,function,function,function,function|18446744073709551615
+-     elapsed 0.010 s
+@@ -1096 +1096 @@
+-     elapsed 0.006 s
++     elapsed 0.007 s
+@@ -1098 +1098 @@
+-     elapsed 0.439 s
++     elapsed 0.463 s
+@@ -1160 +1160 @@
+-     elapsed 0.003 s
++     elapsed 0.004 s
+@@ -1166 +1166 @@
+-     elapsed 2.516 s
++     elapsed 2.598 s
+@@ -1168 +1168 @@
+-     elapsed 0.066 s
++     elapsed 0.054 s
+@@ -1170 +1170 @@
+-     elapsed 0.004 s
++     elapsed 0.003 s
+@@ -1176 +1176 @@
+-     elapsed 0.009 s
++     elapsed 0.008 s
+@@ -1192 +1192 @@
+-     elapsed 0.038 s
++     elapsed 0.031 s
+@@ -1194 +1194 @@
+-     elapsed 0.030 s
++     elapsed 0.029 s
+@@ -1218 +1218 @@
+-     elapsed 0.053 s
++     elapsed 0.050 s
+@@ -1220 +1220 @@
+-     elapsed 0.042 s
++     elapsed 0.044 s
+@@ -1226 +1226 @@
+-     elapsed 3.035 s
++     elapsed 3.074 s
+@@ -1300 +1300 @@
+-     elapsed 5.638 s
++     elapsed 5.510 s
+@@ -1374 +1374 @@
+-     elapsed 2.736 s
++     elapsed 2.672 s
+@@ -1448 +1448 @@
+-     elapsed 1.927 s
++     elapsed 1.682 s
+@@ -1478 +1478 @@
+-     elapsed 0.150 s
++     elapsed 0.163 s
+@@ -1496 +1496 @@
+-     elapsed 5.635 s
++     elapsed 5.684 s
+@@ -1508 +1508 @@
+-     elapsed 23.980 s
++     elapsed 26.641 s
+@@ -1510 +1510 @@
+-     elapsed 13.589 s
++     elapsed 14.493 s
+@@ -1512 +1512 @@
+-     elapsed 13.778 s
++     elapsed 14.408 s
+@@ -1514 +1514 @@
+-     elapsed 8.712 s
++     elapsed 9.044 s
+@@ -1516 +1516 @@
+-     elapsed 16.355 s
++     elapsed 18.103 s
+@@ -1518 +1518 @@
+-     elapsed 10.605 s
++     elapsed 11.784 s
+@@ -1520 +1520 @@
+-     elapsed 14.351 s
++     elapsed 16.938 s
+@@ -1522 +1522 @@
+-     elapsed 13.038 s
++     elapsed 14.157 s
+@@ -1524 +1524 @@
+-     elapsed 33.040 s
++     elapsed 35.220 s
+@@ -1526 +1526 @@
+-     elapsed 13.969 s
++     elapsed 15.441 s

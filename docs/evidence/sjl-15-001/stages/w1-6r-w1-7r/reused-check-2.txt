@@ -1,0 +1,8 @@
+# reused scripts not covered by wrap.sh's in-run check, checked 2026-12-02T18:48:55Z against hashes recorded before the runs
+sjl-rest/s2/ev2/scripts/run.sh: OK
+sjl-rest/s2/ev2/scripts/gate.sh: OK
+sjl-rest/s2/ev2/scripts/machine.sh: OK
+sjl-rest/s2/ev2/scripts/timed.py: OK
+rc gate 0
+twins.py: OK
+rc twins 0

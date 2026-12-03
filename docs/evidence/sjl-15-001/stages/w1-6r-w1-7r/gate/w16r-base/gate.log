@@ -1,0 +1,4 @@
+2026-12-02T16:13:42Z lock w16r-base WAIT
+2026-12-02T16:13:42Z lock w16r-base HELD
+2026-12-02T16:13:43Z gate w16r-base PASS load1=0.06 procs=none checks=0
+2026-12-02T16:47:22Z stop-servers: done, remaining:

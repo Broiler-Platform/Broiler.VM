@@ -1,0 +1,16 @@
+--- a/src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs
++++ b/src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs
+@@ -170,6 +170,13 @@
+             }
+         }
+ 
++        // CONTROL OF BUNDLE sjl-15-001 PART F (a scratch copy of the window-1 after commit, never merged): the lowering
++        // throws on one model fact the wide seeds reach, the program's strictness as the model gives it.
++        if (FactsOf(program).IsStrict)
++        {
++            throw new System.InvalidOperationException("control of part F: the lowering throws on a strict program's model fact");
++        }
++
+         Program = Hoisted(program, FactsOf(program).IsStrict);
+         ModuleDeclarations = ModuleDeclarationsOf(program);
+     }

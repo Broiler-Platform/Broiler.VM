@@ -1,0 +1,25 @@
+# base-before-move 2026-12-02T15:43:11Z in /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/../base
+hashes.txt: entries 62, OK 62, not OK 0
+hashes-logs-gate.txt: entries 61, OK 61, not OK 0
+hashes-inrun.txt: entries 67, OK 65, not OK 2; not OK: gate/gate.log: FAILED;gate/w16-base.machine.txt: FAILED;
+files 126, content listing sha256 153aeac53e63a7854b582203c9e41b8c439663d9a723af541c9a0814834f2c7e
+# after-before-move 2026-12-02T15:43:13Z in /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-r/../after
+hashes.txt: entries 138, OK 138, not OK 0
+hashes-logs-gate.txt: entries 130, OK 130, not OK 0
+hashes-hand.txt: entries 137, OK 133, not OK 4; not OK: compare/bytes.sha256: FAILED;compare/bytes.txt: FAILED;disk.txt: FAILED;failures.txt: FAILED;
+measurement/hashes.txt: entries 8, OK 8
+compare/bytes.sha256: entries 9, OK 7; sha256sum: bytes-after-partial.tar.gz: No such file or directory;bytes-after-partial.tar.gz: FAILED open or read;sha256sum: WARNING: 1 listed file could not be read;
+files 271, content listing sha256 3bbbf6ff330758c089ebe35767caa0dbff8b24833ab30648bc28a45d4cedcd99
+2026-12-02T15:43:37Z moved ev/base -> ev/base-first and ev/after -> ev/after-first (mv, same filesystem: a rename, no file rewritten); ev/notes left as it is
+# base-first-after-move 2026-12-02T15:43:37Z in /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/base-first
+hashes.txt: entries 62, OK 62, not OK 0
+hashes-logs-gate.txt: entries 61, OK 61, not OK 0
+hashes-inrun.txt: entries 67, OK 65, not OK 2; not OK: gate/gate.log: FAILED;gate/w16-base.machine.txt: FAILED;
+files 126, content listing sha256 153aeac53e63a7854b582203c9e41b8c439663d9a723af541c9a0814834f2c7e
+# after-first-after-move 2026-12-02T15:43:37Z in /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/after-first
+hashes.txt: entries 138, OK 138, not OK 0
+hashes-logs-gate.txt: entries 130, OK 130, not OK 0
+hashes-hand.txt: entries 137, OK 133, not OK 4; not OK: compare/bytes.sha256: FAILED;compare/bytes.txt: FAILED;disk.txt: FAILED;failures.txt: FAILED;
+measurement/hashes.txt: entries 8, OK 8
+compare/bytes.sha256: entries 9, OK 7; sha256sum: bytes-after-partial.tar.gz: No such file or directory;bytes-after-partial.tar.gz: FAILED open or read;sha256sum: WARNING: 1 listed file could not be read;
+files 271, content listing sha256 3bbbf6ff330758c089ebe35767caa0dbff8b24833ab30648bc28a45d4cedcd99

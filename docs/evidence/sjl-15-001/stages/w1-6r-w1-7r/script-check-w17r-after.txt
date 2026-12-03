@@ -1,0 +1,21 @@
+# w17r-after 2026-12-02T16:47:38Z
+scripts/verify-lists.sh: OK
+scripts/gzip-dryrun.sh: OK
+scripts/dup-count.sh: OK
+scripts/disk-sizing.sh: OK
+scripts/state.sh: OK
+scripts/wrap.sh: OK
+scripts/w17r-after.sh: OK
+scripts/wbb-base-bytes.sh: OK
+scripts/wj.sh: OK
+scripts/fix-hashes.sh: OK
+scripts/lib.sh: OK
+scripts/prune-dups.py: OK
+scripts/pubroot.py: OK
+scripts/redo-extract-identity.py: OK
+scripts/tar-members-sha256.py: OK
+scripts/w16-base.sh: OK
+scripts/w17-after.sh: OK
+scripts/w17-bytes-redo.sh: OK
+scripts/w17-j.sh: OK
+rc 0 0

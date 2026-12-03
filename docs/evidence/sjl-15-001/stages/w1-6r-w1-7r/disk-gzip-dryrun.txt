@@ -1,0 +1,45 @@
+# gzip -9n -c <file> | wc -c over every file over 1 MiB (not already .gz/.zip/.xz/.nupkg/.tgz) under w1/s01..s09, w1/rehearsal, ev/base, ev/after (dry run, 2026-12-02 15:39:51 local = before the move; nothing written): <original bytes> <gzip bytes> <path>
+  5449835 2445938 ev/after/compare/bytes-after-redo.files.sha256
+  5449835 2445938 ev/after/compare/bytes-after.files.sha256
+  5449649 2446017 ev/after/compare/bytes-base.files.sha256
+  11128601 4871954 ev/after/compare/identity-base-after-rerun.txt
+  11128601 4871954 ev/after/compare/identity-base-after.txt
+  1421426 154754 ev/after/compare/keys-base-after-rerun.tsv
+  1421426 154754 ev/after/compare/keys-base-after.tsv
+  1164034 83326 ev/after/rules/rule-messages/J.txt
+  1173324 83805 ev/base/rules/rule-messages/J.txt
+  1421426 154754 rehearsal/compare/differing-keys.txt
+  10684774 2820680 rehearsal/verify/compare/tools/corpus.manifest
+  40905116 3139005 s01/c1/parse-corpus.journal
+  11109876 4865526 s02/c3/compare-vs-c2.txt
+  11128376 4871898 s03/c-bd/compare-vs-base.txt
+  11125770 4871221 s03/c-facts/compare-vs-base.txt
+  11109833 4865492 s03/c-facts/compare-vs-prev.txt
+  11127097 4871385 s03/c-h18/compare-vs-base.txt
+  11125766 4871221 s03/c-h20/compare-vs-base.txt
+  11128380 4871901 s03/c-head/compare-vs-base.txt
+  11125766 4871221 s03/c-ne1/compare-vs-base.txt
+  11127097 4871386 s03/c-pn1/compare-vs-base.txt
+  11127095 4871385 s03/c-rs/compare-vs-base.txt
+  11128374 4871898 s03/fx1/compare-vs-base.txt
+  2447604 173334 s03/fx1/out/assurance.manifest.json
+  11128374 4871898 s03/fx2/compare-vs-base.txt
+  2447360 173294 s03/fx2/out/assurance.manifest.json
+  11128376 4871898 s03/fx2b/compare-vs-base.txt
+  2447360 173296 s03/fx2b/out/assurance.manifest.json
+  11128376 4871899 s03/fx2c/compare-vs-base.txt
+  2978793 445837 s03/spec/spec-0248456c.html
+  11128195 4871897 s04/c1/compare-vs-base.txt
+  11530643 4911963 s04/c1/vdiff-vs-base.tsv
+  2450179 173494 s04/d1/gen-out/assurance.manifest.json
+  2450705 173533 s04/fix/d2/gen-out/assurance.manifest.json
+  2454686 173846 s06/fx/runs/c1a/gen-out/assurance.manifest.json
+  2452018 173641 s06/runs/a2/gen-out/assurance.manifest.json
+  2454353 173810 s06/runs/b1/gen-out/assurance.manifest.json
+  13116417 552088 s08/runs/c1/t262/bytecode/test262.report
+  13120980 553657 s08/runs/c1/t262/native/test262.report
+  2454686 173844 s08/runs/d1/gen-out/assurance.manifest.json
+# 40 files, original 311.4 MiB, gzip 99.9 MiB, saved 211.4 MiB
+# 2026-12-02T15:50:52Z note (fixer, after review): the dry run above was taken at 2026-12-02T15:39:51Z, before the move of 2026-12-02T15:43:37Z.
+# Its paths ev/base/... and ev/after/... now read ev/base-first/... and ev/after-first/...; with that substitution the 40 sizes and
+# paths equal a fresh dry run (scripts/gzip-dryrun.sh -> disk-gzip-dryrun-2.txt, 40 files, 311.4 -> 99.9 MiB, 211.4 MiB saved).

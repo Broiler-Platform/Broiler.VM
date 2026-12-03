@@ -1,0 +1,7 @@
+# hash lists as they stand, 2026-12-02T18:48:55Z (before hashes-post-2.txt is written)
+base/hashes.txt: entries 61, OK 61; not OK: 
+base/bytes-run/hashes.txt: entries 13, OK 13; not OK: 
+after/hashes.txt: entries 119, OK 118; not OK: status.txt: FAILED;
+base/hashes-post.txt: entries 134, OK 134; not OK: 
+after/hashes-post.txt: entries 231, OK 231; not OK: 
+notes-r/hashes-post.txt: entries 114, OK 111; not OK: hash-check.txt: FAILED;notes.txt: FAILED;scripts-hashed-at.txt: FAILED;

@@ -1,0 +1,16 @@
+scripts/gzip-dryrun.sh hashed 2026-12-02T15:49:33Z, before its first run
+scripts/dup-count.sh hashed 2026-12-02T15:49:33Z, before its first run
+scripts/disk-sizing.sh hashed 2026-12-02T15:49:33Z, before its first run
+scripts/verify-lists.sh hashed 2026-12-02T15:44:22Z, AFTER its runs at 15:43:11Z and 15:43:37Z (review finding; content verifies)
+scripts/state.sh hashed 2026-12-02T16:12:19Z, before its first run (second attempt)
+scripts/wrap.sh hashed 2026-12-02T16:13:34Z, before its first run and before W1-6R's start (second attempt); made read-only
+scripts/w17r-after.sh hashed 2026-12-02T16:13:34Z, before its first run and before W1-6R's start (second attempt); made read-only
+scripts/wbb-base-bytes.sh hashed 2026-12-02T16:13:34Z, before its first run and before W1-6R's start (second attempt); made read-only
+scripts/wj.sh hashed 2026-12-02T16:13:34Z, before its first run and before W1-6R's start (second attempt); made read-only
+reused unchanged from ev/notes/scripts/ (hashes in ev/notes/scripts-fix.sha256, checked 2026-12-02T16:13:34Z: all OK): lib.sh 26e683f3..., w16-base.sh 19376343..., w17-j.sh 4183abb2..., pubroot.py df92da7f..., tar-members-sha256.py; rehearsal/scripts/twins.py 73433db5926f3b30...; gate s2/ev2/scripts run.sh 56c81ca4..., gate.sh 9061c28c..., machine.sh f405ecf8..., timed.py d83c3d96...
+scripts/compare-first.py hashed 2026-12-02T18:31:39Z, after every run had ended (written after the runs, outside any lock) and before its first run; made read-only
+scripts/order-check.py hashed 2026-12-02T18:34:12Z, after every run had ended and before its first run; made read-only
+scripts/post-hash.sh hashed 2026-12-02T18:35:30Z, after every run had ended and before its first run; made read-only
+scripts/fix-review-1.py and scripts/post-hash-2.sh hashed 2026-12-02T18:47:15Z (fixer, after review; after every run had ended) into scripts-fix-review.sha256, before their first runs; made read-only
+scripts/fix-review-2.py hashed 2026-12-02T18:47:47Z (fixer; after fix-review-1.py's run at 18:47:19Z, whose item 3 left out the masks) into scripts-fix-review.sha256, before its first run; made read-only
+2026-12-02T18:48:55Z (fixer, after review) the short hashes above for twins.py and the gate scripts run.sh, gate.sh, machine.sh, timed.py: full values in base/state-2.txt:28 (recorded 2026-12-02T16:12:19Z, before W1-6R) and rehearsal/scripts.sha256 line 4 (twins.py 73433db5926f3b309735acc7489f642f79dca886ae203e876c3a9672529c7f38); wrap.sh did not check these five inside each run; checked after the runs in reused-check-2.txt
