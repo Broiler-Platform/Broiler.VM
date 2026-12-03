@@ -1,0 +1,4 @@
+2026-12-02T18:23:25Z start base-bytes 61a9c37fd0369d14ee30bb95bc5633cc365f01de pid 19655; keys 7977832760127cd56f010b8f36398129a4b349c296b632596a455280c82da831 (57558 lines)
+2026-12-02T18:23:36Z start bytes-base (11764 MiB free)
+2026-12-02T18:27:07Z end bytes-base rc=0
+2026-12-02T18:28:19Z tree /home/user/w1-base-build deleted; 12779 MiB free

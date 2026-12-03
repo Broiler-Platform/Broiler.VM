@@ -1,0 +1,9 @@
+commit 61a9c37fd0369d14ee30bb95bc5633cc365f01de
+tree 165757af9a47254f6d209d62b7a140b642ad230e
+mode full (git archive of the whole commit, docs/ included; PR-5)
+made 2026-12-02T18:23:33Z
+command git -C /home/user/vm-w1 archive --format=tar 61a9c37fd0369d14ee30bb95bc5633cc365f01de | tar -xf - -C /home/user/w1-base-build/tree
+files 18054
+extracted-files 18054
+blob-size-mib 1171; du-mib 1225
+content-sha256 3f2bda33f9d9aa1f3172bcd05f95eb226bcb16b400d5c8ff2c7fba126570d388 (sha256 of sha256sum over every file, C-sorted, bin/ and obj/ excluded)
