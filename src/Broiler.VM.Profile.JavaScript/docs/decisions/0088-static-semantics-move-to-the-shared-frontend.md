@@ -238,6 +238,22 @@ owner's answer's, for the session or the owner to confirm before the merge. It d
 (Broiler-Platform/Broiler.VM#235), the commit that carries all five rule files, and from the tools commit `0ef50e22`
 (Broiler-Platform/Broiler.VM#237); window 1's base is not taken by it. If SJL-15.4 needs a later published version than
 SJL-15.3, a second pin commit of the same kind precedes its base, as the rule says. The decision text is not changed.
+*(Note of 2026-12-03, at the vectors pin's move to corpus revision 45, on the branch `vm-pin45` before it merges; the
+decision and the note above are not edited.)* The note above reads "It moves the vectors pin from corpus revision 39, at
+Broiler.JS `e4b6b49e`, to corpus revision 44, at `cc69a455`, whose `conformance/vectors` is the tree of revision 44's
+merge `8b1fa311`." Corpus revision 45 merged in Broiler.JS as Broiler-Platform/Broiler.JS#1156,
+`783e57592d09ac4410a169de6300fb8b7c9e7400`, after window 1 (Broiler-Platform/Broiler.VM#240, `7661ae1e`) and its
+evidence (Broiler-Platform/Broiler.VM#241, `82990052`): it retires this family's `divergence.broiler-vm` fields of the
+semantics area, of rows AB1 and LB1, which window 1 corrects and bundle `sjl-15-001`'s part E lists in its class C1 (the
+rule's "a divergence field that no longer holds is retired by the next corpus revision (decision D61, the route the
+syntax vectors took)"), and moves no `out`, `per-engine` field, script or id. The branch `vm-pin45` moves the vectors pin
+from revision 44 to `783e5759`, whose `conformance/vectors` is the tree of revision 45's branch head `5849a425`, in the
+form of the pin commit's move; it admits no package and is no pin commit as the rule names it, the stream staying at
+`0.1.0-preview.13`, and its runs and their comparison are filed in the bundle's `pin-45/`. It lands before window 2's
+branch is cut, so window 2's base and after commit hold the same revision; part E, the one part whose population names
+the vectors pin, is judged at window 1 alone. This decision's pin commit is `61a9c37f` as before, and if SJL-15.4 needs
+a later published version, the second pin commit the rule names still precedes window 2's base. The decision text is not
+changed.
 
 **Decision D-slicetree - the slice path's tree.** **At SJL-15.4 the slice static semantics and the slice lowering read
 the shared tree**, and `SliceSyntax.cs`'s records go with `SliceParser`; the census reads its construct kinds
