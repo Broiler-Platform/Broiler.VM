@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   62
-// Annotated:        62/62
-// Exempt:           25
-// Human-reviewed:   0/62
+// Relevant units:   64
+// Annotated:        64/64
+// Exempt:           27
+// Human-reviewed:   0/64
 // IP risk:          None
 // Security risk:    High
 // Criteria:         23/23
 // Resource impact:  2/10 max
-// Unverified:       62
+// Unverified:       64
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -886,19 +886,30 @@ public sealed class SliceStaticSemantics
 /// the library's, which refused the unit before this walk runs.
 /// </para>
 /// <para>
-/// <b>Not yet the slice path's only static semantics</b> (2026-12-04, after review). Until the lowering reads the
-/// shared tree, <c>SliceSourceCompiler</c> runs every unit this walk admits through the old slice path as well: the
-/// slice tokenizer, the slice parser and the old <c>Validate(SliceProgram)</c> above, the scope analysis JSD-0088
-/// deletes, whose resolutions feed the lowering's slot lookup and whose first refusal (2201, 2202, 2205 and its RS3
-/// among them) stays the unit's answer. That interim is an open decision for the owner, recorded in JSD-0088's
-/// cut-over record of window 2; this class itself analyses no scope.
+/// <b>The slice path's only static semantics</b> (revised 2026-12-04, at the window's fourth code commit, which ends
+/// the interim; the paragraph read: "<b>Not yet the slice path's only static semantics</b> (2026-12-04, after review).
+/// Until the lowering reads the shared tree, <c>SliceSourceCompiler</c> runs every unit this walk admits through the
+/// old slice path as well: the slice tokenizer, the slice parser and the old <c>Validate(SliceProgram)</c> above, the
+/// scope analysis JSD-0088 deletes, whose resolutions feed the lowering's slot lookup and whose first refusal (2201,
+/// 2202, 2205 and its RS3 among them) stays the unit's answer. That interim is an open decision for the owner, recorded
+/// in JSD-0088's cut-over record of window 2; this class itself analyses no scope."). From the fourth code commit no
+/// unit runs through the old slice path: the lowering reads the shared tree, the model and the one allocation
+/// <c>Allocate</c> makes (answer 47b of 2026-12-04, reading (b), JSD-0088's cut-over record of window 2), and the old
+/// <c>Validate(SliceProgram)</c> above is called from nowhere in the slice path until the window's deletion commit
+/// removes it. This class itself analyses no scope.
 /// </para>
 /// <para>
-/// <b>The chain walk is not the spike's measured code.</b> The <c>anchors</c> option W2-1a measured rotated only the
-/// innermost <c>new</c> of a chain; <c>Chain</c> places every <c>new</c> on the chain first, outermost first,
-/// then the links from the last in the source to the first. That is the implementer's reading of answer 43b's
-/// "token-anchored placement", not the owner's own choice; its only measured effect is T052945, whose after list it
-/// makes equal to the dated files' order-corrected list (JSD-0088's cut-over record of window 2).
+/// <b>The chain walk, confirmed by the owner</b> (revised 2026-12-04, at the window's fourth code commit, after answer
+/// 47d of 2026-12-04; the paragraph read: "<b>The chain walk is not the spike's measured code.</b> The <c>anchors</c>
+/// option W2-1a measured rotated only the innermost <c>new</c> of a chain; <c>Chain</c> places every <c>new</c> on the
+/// chain first, outermost first, then the links from the last in the source to the first. That is the implementer's
+/// reading of answer 43b's "token-anchored placement", not the owner's own choice; its only measured effect is T052945,
+/// whose after list it makes equal to the dated files' order-corrected list (JSD-0088's cut-over record of window
+/// 2)."). <c>Chain</c> places every <c>new</c> on the chain first, outermost first, then the links from the last in the
+/// source to the first. The <c>anchors</c> option W2-1a measured rotated only the innermost <c>new</c>; the owner kept
+/// this walk after the runs were seen (answer 47d, "Keep the committed walk"), recorded in the dated file of
+/// 2026-12-04c: its only measured effect is T052945, whose after list it makes equal to the order-corrected row of
+/// 2026-12-04b.
 /// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=D3AA7D
@@ -936,20 +947,23 @@ internal sealed class SliceModelSemantics
     /// (reading PR-W2-4): the program scope's <c>var</c> names first, first occurrence by name, then each Script,
     /// Module, Block or For scope's lexical declarations in the scopes' source order.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=7AB640
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=D8E741
     // Broiler-Falsified-If: an input accepted at the base gets a slot order other than the base's
     // Broiler-Human:        PENDING
-    internal static (string Name, string Kind, int Slot)[] Allocate(Sem.SemanticModel model)
+    internal static SliceAllocation Allocate(Sem.SemanticModel model)
     {
         var table = new System.Collections.Generic.List<(string Name, string Kind, int Slot)>();
-        var seen = new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal);
+        var seen = new System.Collections.Generic.Dictionary<string, int>(System.StringComparer.Ordinal);
+        var lexical = new System.Collections.Generic.Dictionary<Sem.Declaration, int>(
+            System.Collections.Generic.ReferenceEqualityComparer.Instance);
 
         if (model.Scopes.Count != 0)
         {
             foreach (var declaration in model.Scopes[0].Declarations)
             {
-                if (!declaration.IsLexical && declaration.Kind == Sem.BindingKind.Var && seen.Add(declaration.Name))
+                if (!declaration.IsLexical && declaration.Kind == Sem.BindingKind.Var && !seen.ContainsKey(declaration.Name))
                 {
+                    seen.Add(declaration.Name, table.Count);
                     table.Add((declaration.Name, "var", table.Count));
                 }
             }
@@ -966,12 +980,13 @@ internal sealed class SliceModelSemantics
             {
                 if (declaration.Kind is Sem.BindingKind.Let or Sem.BindingKind.Const)
                 {
+                    lexical.Add(declaration, table.Count);
                     table.Add((declaration.Name, declaration.Kind == Sem.BindingKind.Let ? "let" : "const", table.Count));
                 }
             }
         }
 
-        return [.. table];
+        return new SliceAllocation([.. table], seen, lexical);
     }
 
     // ---- the program ------------------------------------------------------------------------------------------
@@ -2120,4 +2135,39 @@ internal sealed class SliceModelSemantics
     // Broiler-Human:        PENDING
     private void Refuse(SliceSourceDiagnosticCode code, string message, SourceSpan span) =>
         diagnostics.Add(new SliceSourceDiagnostic(code, message, span.Line, span.Column));
+}
+
+/// <summary>
+/// The slots of one admitted unit, allocated once from the model (reading PR-W2-4): the binding table
+/// <see cref="SliceCompilation.Bindings"/> answers, and the slot the lowering reads and writes for each declaration.
+/// </summary>
+/// <remarks>
+/// A <c>var</c> is the program scope's binding of its name, one slot however many declarations name it; a <c>let</c>
+/// or a <c>const</c> is its own declaration's slot.
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=4C9C68
+// Broiler-Human:        PENDING
+internal sealed class SliceAllocation(
+    (string Name, string Kind, int Slot)[] table,
+    System.Collections.Generic.IReadOnlyDictionary<string, int> vars,
+    System.Collections.Generic.IReadOnlyDictionary<Sem.Declaration, int> lexical)
+{
+    /// <summary>No slot at all: the allocation of a unit not yet lowered.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=9F52AC
+    // Broiler-Human:        PENDING
+    internal static SliceAllocation Empty { get; } = new([], new System.Collections.Generic.Dictionary<string, int>(),
+        new System.Collections.Generic.Dictionary<Sem.Declaration, int>());
+
+    /// <summary>The binding table, in slot order.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=7B568E
+    // Broiler-Human:        PENDING
+    internal (string Name, string Kind, int Slot)[] Table { get; } = table;
+
+    /// <summary>The slot of a declaration the model answers, or null where the allocation gave it none.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=95E926
+    // Broiler-Human:        PENDING
+    internal int? SlotOf(Sem.Declaration declaration) =>
+        declaration.Kind == Sem.BindingKind.Var
+            ? vars.TryGetValue(declaration.Name, out var slot) ? slot : null
+            : lexical.TryGetValue(declaration, out var lexicalSlot) ? lexicalSlot : null;
 }

@@ -3,19 +3,22 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   28
-// Annotated:        28/28
-// Exempt:           10
-// Human-reviewed:   0/28
+// Relevant units:   33
+// Annotated:        33/33
+// Exempt:           12
+// Human-reviewed:   0/33
 // IP risk:          None
 // Security risk:    High
-// Criteria:         20/20
+// Criteria:         20/19
 // Resource impact:  2/10 max
-// Unverified:       28
+// Unverified:       33
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
+using Broiler.ECMAScript.Syntax;
 using Broiler.VM.Profile.JavaScript.Format;
+using Sem = Broiler.ECMAScript.Semantics;
+using NumericLiteral = Broiler.ECMAScript.Syntax.NumericLiteral;
 
 namespace Broiler.VM.Profile.JavaScript.Compiler;
 
@@ -177,11 +180,15 @@ public sealed class SliceSourceCompiler
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=33EDE7
     // Broiler-Human:        PENDING
     private readonly System.Collections.Generic.HashSet<int> initialised = [];
-    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=6C3C87
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=9B60DA
     // Broiler-Human:        PENDING
-    private System.Collections.Generic.IReadOnlyDictionary<SliceNode, SliceBinding> resolutions =
-        new System.Collections.Generic.Dictionary<SliceNode, SliceBinding>(
-            System.Collections.Generic.ReferenceEqualityComparer.Instance);
+    private Sem.SemanticModel? model;
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=78A8FF
+    // Broiler-Human:        PENDING
+    private System.Collections.Generic.IReadOnlyList<Token> retained = [];
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=3F13F3
+    // Broiler-Human:        PENDING
+    private SliceAllocation allocation = SliceAllocation.Empty;
     // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=93A008
     // Broiler-Human:        PENDING
     private int completionSlot;
@@ -218,7 +225,7 @@ public sealed class SliceSourceCompiler
     /// compilation and not once per stage: every stage below walks the same tree, and each of them
     /// recurses over it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=FF651D
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=A5C2B4
     // Broiler-Falsified-If: a stage below runs on the caller's stack rather than the declared one
     // Broiler-Human:        PENDING
     private static SliceCompilation CompileOnTheDeclaredStack(
@@ -228,23 +235,32 @@ public sealed class SliceSourceCompiler
         // the model (reading PR-W2-26a): the library's first refusal is the unit's answer; otherwise the static
         // semantics over the shared tree and the model refuse or admit (rows SC1, DE1-DE3, RS1, RS3, RS4, SL3), the
         // unit's strictness is the model's (row FF1), and an admitted unit's binding table is allocated once, from the
-        // model, in row SL1's base order (reading PR-W2-4).
+        // model, in row SL1's base order (reading PR-W2-4). The lowering reads the shared tree, the model and that one
+        // allocation, which also answers the binding table (decision D-tables); no part of the old slice path runs for
+        // any unit.
         //
-        // The interim, stated exactly (corrected 2026-12-04, after review of the commit that wrote this comment; it
-        // read: "Until the lowering reads the shared tree (the window's next commit), an admitted unit is lowered from
-        // the slice parser's tree as before; where the slice tokenizer or parser refuses a unit the library and the
-        // admission accept, its refusal stays the answer until then."). Until the lowering reads the shared tree, every
-        // unit the library accepts and the admission admits is run again through the OLD slice path in
+        // (Revised 2026-12-04, at the window's fourth code commit, which ends the interim; the paragraph it replaces
+        // read: "The interim, stated exactly (corrected 2026-12-04, after review of the commit that wrote this comment;
+        // it read: "Until the lowering reads the shared tree (the window's next commit), an admitted unit is lowered
+        // from the slice parser's tree as before; where the slice tokenizer or parser refuses a unit the library and
+        // the admission accept, its refusal stays the answer until then."). Until the lowering reads the shared tree,
+        // every unit the library accepts and the admission admits is run again through the OLD slice path in
         // LowerFromTheSliceParsersTree: the slice tokenizer, the slice parser and the old SliceStaticSemantics
         // .Validate(SliceProgram), which is the scope analysis JSD-0088 deletes. Its resolutions feed the lowering's
         // slot lookup, and the first refusal of any of the three (the old analysis's own checks among them: 2201, 2202,
-        // 2205 and its RS3) stays the unit's answer, with that path's strictness; only an accepted unit, or a refusal of
-        // the lowering itself (2301-2399), is answered with the model's strictness and the model's binding table. The
-        // plan allows the old path beside the new only in scratch (J88:140, X1: never two producers in a committed
+        // 2205 and its RS3) stays the unit's answer, with that path's strictness; only an accepted unit, or a refusal
+        // of the lowering itself (2301-2399), is answered with the model's strictness and the model's binding table.
+        // The plan allows the old path beside the new only in scratch (J88:140, X1: never two producers in a committed
         // product path), so this interim is an open decision for the owner, recorded in JSD-0088's cut-over record of
         // window 2 (note of 2026-12-04, after review); nothing here decides it. A unit the library refuses has no tree
-        // (W2-0's M4), so its strictness below is the goal's, not the source's: a refused script that begins with
-        // "use strict" answers IsStrict false where the base answered true, also named there for the owner.
+        // (W2-0's M4), so its strictness below is the goal's, not the source's: a refused script that begins with "use
+        // strict" answers IsStrict false where the base answered true, also named there for the owner.") The old slice
+        // path, the slice tokenizer, the slice parser and the old SliceStaticSemantics.Validate(SliceProgram), is
+        // called from nowhere in the slice path from this commit (answer 47b of 2026-12-04, reading (b): one local
+        // interim commit carried it, this commit removes it, and the rule judges the after commit); its files go at the
+        // window's deletion commit. A unit the library refuses has no tree (W2-0's M4), so its strictness below is the
+        // goal's, not the source's; the two SliceSourcePrograms rows whose refused result's strictness moves for it are
+        // admitted by row, by answer 47c, in the dated file of 2026-12-04c.
         var parsed = JsFrontend.ParseSlice(source, options, model: true);
 
         if (parsed.Refusal is not null || parsed.Tree is null || parsed.Model is null)
@@ -260,88 +276,12 @@ public sealed class SliceSourceCompiler
             return new SliceCompilation(null, [.. refusals], strict);
         }
 
-        var lowered = LowerFromTheSliceParsersTree(source, options);
+        var allocation = SliceModelSemantics.Allocate(parsed.Model);
 
-        return lowered.Succeeded || lowered.Diagnostics.Count == 0 || (int)lowered.Diagnostics[0].Code is >= 2301 and <= 2399
-            ? lowered with { IsStrict = strict, Bindings = SliceModelSemantics.Allocate(parsed.Model) }
-            : lowered;
-    }
-
-    /// <summary>
-    /// The lowering's input until the window's next commit: the slice parser's tree, and the slice static semantics'
-    /// resolutions over it, which the lowering's slot lookup reads.
-    /// </summary>
-    /// <remarks>
-    /// (2026-12-04, after review.) This is the old slice path whole: the slice tokenizer, the slice parser and the old
-    /// <c>SliceStaticSemantics.Validate(SliceProgram)</c>, the scope analysis JSD-0088 deletes, run over every
-    /// unit the library accepts and the admission admits. The first refusal of any of them is returned as it is, and
-    /// the caller lets it stand as the unit's answer; that interim is an open decision for the owner (JSD-0088's
-    /// cut-over record of window 2).
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=EB927E
-    // Broiler-Falsified-If: an admitted unit is lowered from a tree other than the one its slots were resolved over
-    // Broiler-Human:        PENDING
-    private static SliceCompilation LowerFromTheSliceParsersTree(
-        string source, SliceParseOptions options)
-    {
-        var tokenizer = new SliceTokenizer(source);
-        var tokens = tokenizer.Tokenize();
-
-        if (tokenizer.Diagnostics.Count > 0)
+        return new SliceSourceCompiler().Lower(source, parsed.Tree, parsed.Model, parsed.Tokens, allocation, strict, options) with
         {
-            return new SliceCompilation(null, [.. tokenizer.Diagnostics], options.GoalIsStrict);
-        }
-
-        var parser = new SliceParser(tokens, options);
-        var program = parser.ParseProgram();
-
-        if (parser.Diagnostics.Count > 0)
-        {
-            return new SliceCompilation(null, [.. parser.Diagnostics], options.GoalIsStrict);
-        }
-
-        var semantics = new SliceStaticSemantics(options);
-        var bindings = semantics.Validate(program);
-
-        if (semantics.Diagnostics.Count > 0)
-        {
-            return new SliceCompilation(null, [.. semantics.Diagnostics], bindings.IsStrict);
-        }
-
-        return new SliceSourceCompiler().Lower(program, bindings, options) with
-        {
-            Bindings = Table(bindings),
+            Bindings = allocation.Table,
         };
-    }
-
-    /// <summary>
-    /// The binding table as <see cref="SliceCompilation.Bindings"/> answers it: one entry per slot,
-    /// in slot order, each slot's binding as its name, its declaring keyword and its slot.
-    /// </summary>
-    /// <remarks>
-    /// Every slot the static semantics allocates is given to a declarator it resolves, so each slot
-    /// below the count has its binding, and a <c>var</c> declared twice is one binding in one slot.
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=7E8A08
-    // Broiler-Human:        PENDING
-    private static (string Name, string Kind, int Slot)[] Table(SliceBindingTable bindings)
-    {
-        var table = new (string Name, string Kind, int Slot)[bindings.SlotCount];
-
-        foreach (var binding in bindings.Resolutions.Values)
-        {
-            var kind = binding.Kind switch
-            {
-                SliceDeclarationKind.Var => "var",
-                SliceDeclarationKind.Let => "let",
-                SliceDeclarationKind.Const => "const",
-                _ => throw new System.Diagnostics.UnreachableException(),
-            };
-
-            table[binding.Slot] = (binding.Name, kind, binding.Slot);
-        }
-
-        return table;
     }
 
     /// <summary>Compiles <paramref name="source"/> as a script.</summary>
@@ -358,16 +298,44 @@ public sealed class SliceSourceCompiler
     /// every statement begins and ends at height zero, so the verifier's join check has nothing to
     /// reconcile and a lowering bug shows up as a stack error at the statement that caused it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=C7F469
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=5A8737
     // Broiler-Falsified-If: the operand stack is not empty at any statement boundary
     // Broiler-Human:        PENDING
     private SliceCompilation Lower(
-        SliceProgram program, SliceBindingTable bindings, SliceParseOptions options)
+        string source,
+        ProgramNode tree,
+        Sem.SemanticModel semantics,
+        System.Collections.Generic.IReadOnlyList<Token> tokens,
+        SliceAllocation allocated,
+        bool isStrict,
+        SliceParseOptions options)
     {
-        resolutions = bindings.Resolutions;
+        model = semantics;
+        allocation = allocated;
+
+        // The program's place is its first token's, as the slice parser placed its program node (a program with no token
+        // is placed where its source ends, as the slice tokenizer placed its end), and the body is the program's
+        // statements after its directive prologue, which the slice parser kept apart.
+        retained = tokens;
+        var programSpan = tokens.Count != 0 && tokens[0].Kind != TokenKind.EndOfInput
+            ? AsSpan(tokens[0])
+            : EndOfSource(source);
+        var body = new System.Collections.Generic.List<Statement>();
+        var prologue = true;
+
+        foreach (var statement in tree.Body)
+        {
+            if (prologue && statement is ExpressionStatement { Directive: not null })
+            {
+                continue;
+            }
+
+            prologue = false;
+            body.Add(statement);
+        }
 
         // One slot beyond the bindings, for the completion value.
-        var slots = (long)bindings.SlotCount + 1;
+        var slots = (long)allocation.Table.Length + 1;
 
         if (slots > JavaScriptFormat.CeilingLocals)
         {
@@ -375,9 +343,9 @@ public sealed class SliceSourceCompiler
                 SliceSourceDiagnosticCode.TooManyLocals,
                 $"the program needs {slots} local slots and the format admits " +
                 $"{JavaScriptFormat.CeilingLocals}",
-                program.Span);
+                programSpan);
 
-            return new SliceCompilation(null, diagnostics, bindings.IsStrict);
+            return new SliceCompilation(null, diagnostics, isStrict);
         }
 
         for (var slot = 0; slot < slots; slot++)
@@ -385,13 +353,13 @@ public sealed class SliceSourceCompiler
             _ = builder.DeclareLocal();
         }
 
-        completionSlot = bindings.SlotCount;
+        completionSlot = allocation.Table.Length;
 
         builder.Entry(MainEntry);
 
         // The completion value of a program with no statement is `undefined`, and the format
         // supplies no implicit one.
-        Position(program.Span);
+        Position(programSpan);
         builder.LoadUndefined();
         Push(1);
         builder.StoreLocal(completionSlot);
@@ -399,7 +367,7 @@ public sealed class SliceSourceCompiler
 
         var reachable = true;
 
-        foreach (var statement in program.Body)
+        foreach (var statement in body)
         {
             LowerStatement(statement, options);
 
@@ -432,7 +400,7 @@ public sealed class SliceSourceCompiler
 
         if (diagnostics.Count > 0)
         {
-            return new SliceCompilation(null, diagnostics, bindings.IsStrict);
+            return new SliceCompilation(null, diagnostics, isStrict);
         }
 
         if (builder.ConstantEntries().Length > JavaScriptFormat.CeilingConstants)
@@ -440,9 +408,9 @@ public sealed class SliceSourceCompiler
             Refuse(
                 SliceSourceDiagnosticCode.TooManyConstants,
                 "the program mentions more distinct constants than the format admits",
-                program.Span);
+                programSpan);
 
-            return new SliceCompilation(null, diagnostics, bindings.IsStrict);
+            return new SliceCompilation(null, diagnostics, isStrict);
         }
 
         if (maximumHeight > JavaScriptFormat.CeilingOperandStack)
@@ -451,34 +419,34 @@ public sealed class SliceSourceCompiler
                 SliceSourceDiagnosticCode.OperandStackTooDeep,
                 $"the program needs an operand stack of {maximumHeight} and the format admits " +
                 $"{JavaScriptFormat.CeilingOperandStack}",
-                program.Span);
+                programSpan);
 
-            return new SliceCompilation(null, diagnostics, bindings.IsStrict);
+            return new SliceCompilation(null, diagnostics, isStrict);
         }
 
         var bytes = builder.ToArtifact(
             SliceLowering.SliceManifestId, (uint)System.Math.Max(maximumHeight, 1));
 
-        return new SliceCompilation(bytes, diagnostics, bindings.IsStrict);
+        return new SliceCompilation(bytes, diagnostics, isStrict);
     }
 
     /// <summary>Lowers one statement, beginning and ending at operand-stack height zero.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=2D304B
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=E41166
     // Broiler-Falsified-If: any statement lowering leaves the operand stack at a different height than it entered with
     // Broiler-Human:        PENDING
-    private void LowerStatement(SliceStatement statement, SliceParseOptions options)
+    private void LowerStatement(Statement statement, SliceParseOptions options)
     {
         switch (statement)
         {
-            case SliceEmptyStatement:
+            case EmptyStatement:
                 break;
 
-            case SliceVariableStatement declaration:
-                foreach (var declarator in declaration.Declarators)
+            case VariableDeclaration declaration:
+                foreach (var declarator in declaration.Declarations)
                 {
                     Position(declarator.Span);
 
-                    if (declarator.Initialiser is null)
+                    if (declarator.Initializer is null)
                     {
                         // A declaration with no initialiser still writes its slot, and the reason
                         // is no longer the one recorded here. It used to be that a slot the
@@ -492,17 +460,18 @@ public sealed class SliceSourceCompiler
                     }
                     else
                     {
-                        LowerExpression(declarator.Initialiser);
+                        LowerExpression(declarator.Initializer);
                     }
 
-                    var slot = SlotOf(declarator, declarator.Name, declarator.Span);
+                    var name = (BindingIdentifier)declarator.Target;
+                    var slot = SlotOf(Declared(name), name.Name, declarator.Span);
                     builder.StoreLocal(slot);
                     Pop(1);
 
                     // From here the binding is initialised, so a reference after this point reads
                     // it. A `var` is never in the set and never needed to be: it holds `undefined`
                     // from the moment its scope is entered.
-                    if (declaration.Kind != SliceDeclarationKind.Var)
+                    if (declaration.DeclarationKind != DeclarationKind.Var)
                     {
                         initialised.Add(slot);
                     }
@@ -510,14 +479,14 @@ public sealed class SliceSourceCompiler
 
                 break;
 
-            case SliceExpressionStatement expression:
+            case ExpressionStatement expression:
                 Position(expression.Span);
                 LowerExpression(expression.Expression);
                 builder.StoreLocal(completionSlot);
                 Pop(1);
                 break;
 
-            case SliceBlockStatement block:
+            case BlockStatement block:
                 foreach (var inner in block.Body)
                 {
                     LowerStatement(inner, options);
@@ -546,23 +515,23 @@ public sealed class SliceSourceCompiler
 
                 break;
 
-            case SliceIfStatement branch:
+            case IfStatement branch:
                 LowerIf(branch, options);
                 break;
 
-            case SliceWhileStatement loop:
+            case WhileStatement loop:
                 LowerWhile(loop, options);
                 break;
 
-            case SliceDoWhileStatement loop:
+            case DoWhileStatement loop:
                 LowerDoWhile(loop, options);
                 break;
 
-            case SliceForStatement loop:
+            case ForStatement loop:
                 LowerFor(loop, options);
                 break;
 
-            case SliceBreakStatement:
+            case BreakStatement:
                 if (loops.Count == 0)
                 {
                     Refuse(
@@ -578,7 +547,7 @@ public sealed class SliceSourceCompiler
                 builder.Branch(JavaScriptOpcode.Jump, loops[^1].Break);
                 break;
 
-            case SliceContinueStatement:
+            case ContinueStatement:
                 if (loops.Count == 0)
                 {
                     Refuse(
@@ -604,10 +573,10 @@ public sealed class SliceSourceCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=7A389E
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=541C79
     // Broiler-Falsified-If: the two arms of a branch reach the join at different operand-stack heights
     // Broiler-Human:        PENDING
-    private void LowerIf(SliceIfStatement branch, SliceParseOptions options)
+    private void LowerIf(IfStatement branch, SliceParseOptions options)
     {
         Position(branch.Span);
         LowerExpression(branch.Test);
@@ -631,10 +600,10 @@ public sealed class SliceSourceCompiler
         builder.MarkLabel(done);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=82D7DF
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=94FFB2
     // Broiler-Falsified-If: the body is reachable with the test false, or a `break` does not leave the loop
     // Broiler-Human:        PENDING
-    private void LowerWhile(SliceWhileStatement loop, SliceParseOptions options)
+    private void LowerWhile(WhileStatement loop, SliceParseOptions options)
     {
         var top = builder.DefineLabel();
         var exit = builder.DefineLabel();
@@ -671,10 +640,10 @@ public sealed class SliceSourceCompiler
         builder.MarkLabel(exit);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=60245D
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=BB5E5B
     // Broiler-Falsified-If: the body runs zero times, or a `continue` reaches the loop top rather than the test
     // Broiler-Human:        PENDING
-    private void LowerDoWhile(SliceDoWhileStatement loop, SliceParseOptions options)
+    private void LowerDoWhile(DoWhileStatement loop, SliceParseOptions options)
     {
         var top = builder.DefineLabel();
         var test = builder.DefineLabel();
@@ -705,7 +674,7 @@ public sealed class SliceSourceCompiler
             }
             else
             {
-                Position(loop.Test.Span);
+                Position(PlaceOf(loop.Test));
                 LowerExpression(loop.Test);
                 builder.Branch(JavaScriptOpcode.JumpIfTrue, top);
                 Pop(1);
@@ -715,14 +684,25 @@ public sealed class SliceSourceCompiler
         builder.MarkLabel(exit);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=3F4366
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=248985
     // Broiler-Falsified-If: a `continue` skips the update expression, which turns a counting loop into an endless one
     // Broiler-Human:        PENDING
-    private void LowerFor(SliceForStatement loop, SliceParseOptions options)
+    private void LowerFor(ForStatement loop, SliceParseOptions options)
     {
-        if (loop.Initialiser is not null)
+        switch (loop.Init)
         {
-            LowerStatement(loop.Initialiser, options);
+            case VariableDeclaration declaration:
+                LowerStatement(declaration, options);
+                break;
+
+            // The slice parser read an expression head as an expression statement, and the lowering lowered it as
+            // one: its value goes to the completion slot.
+            case Expression head:
+                Position(head.Span);
+                LowerExpression(head);
+                builder.StoreLocal(completionSlot);
+                Pop(1);
+                break;
         }
 
         var top = builder.DefineLabel();
@@ -735,7 +715,7 @@ public sealed class SliceSourceCompiler
         // test that can never be false becomes a branch.
         if (loop.Test is not null && !SliceControlFlow.IsAlwaysTrue(loop.Test))
         {
-            Position(loop.Test.Span);
+            Position(PlaceOf(loop.Test));
             LowerExpression(loop.Test);
             builder.Branch(JavaScriptOpcode.JumpIfFalse, exit);
             Pop(1);
@@ -761,7 +741,7 @@ public sealed class SliceSourceCompiler
         {
             if (loop.Update is not null)
             {
-                Position(loop.Update.Span);
+                Position(PlaceOf(loop.Update));
                 LowerExpression(loop.Update);
                 builder.Emit(JavaScriptOpcode.Pop);
                 Pop(1);
@@ -774,33 +754,38 @@ public sealed class SliceSourceCompiler
     }
 
     /// <summary>Lowers an expression, leaving exactly one value on the stack.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=C1D2C2
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=3204A3
     // Broiler-Falsified-If: any expression lowering leaves other than exactly one value on the stack
     // Broiler-Human:        PENDING
-    private void LowerExpression(SliceExpression expression)
+    private void LowerExpression(Expression expression)
     {
         switch (expression)
         {
-            case SliceNumericLiteral literal:
+            // A parenthesis is no node of the slice parser's tree, and lowers to its contents.
+            case ParenthesizedExpression parenthesised:
+                LowerExpression(parenthesised.Expression);
+                break;
+
+            case NumericLiteral literal:
                 builder.LoadNumber(literal.Value);
                 Push(1);
                 break;
 
-            case SliceBooleanLiteral literal:
+            case BooleanLiteral literal:
                 builder.LoadBoolean(literal.Value);
                 Push(1);
                 break;
 
-            case SliceIdentifierReference reference:
+            case Identifier reference:
                 LowerIdentifierReference(reference);
                 break;
 
-            case SliceUnaryExpression unary:
+            case UnaryExpression unary:
                 LowerExpression(unary.Operand);
                 builder.Emit(unary.Operator switch
                 {
-                    SliceTokenKind.Minus => JavaScriptOpcode.Negate,
-                    SliceTokenKind.Bang => JavaScriptOpcode.Not,
+                    UnaryOperator.Minus => JavaScriptOpcode.Negate,
+                    UnaryOperator.LogicalNot => JavaScriptOpcode.Not,
 
                     // Unary plus is `ToNumber` and is not a no-op: `+true` is 1. Lowering it away
                     // would be correct only for a manifest whose every value is already a number,
@@ -810,19 +795,19 @@ public sealed class SliceSourceCompiler
 
                 break;
 
-            case SliceBinaryExpression binary:
+            case BinaryExpression binary:
                 LowerBinary(binary);
                 break;
 
-            case SliceLogicalExpression logical:
+            case LogicalExpression logical:
                 LowerLogical(logical);
                 break;
 
-            case SliceConditionalExpression conditional:
+            case ConditionalExpression conditional:
                 LowerConditional(conditional);
                 break;
 
-            case SliceAssignmentExpression assignment:
+            case AssignmentExpression assignment:
                 LowerAssignment(assignment);
                 break;
 
@@ -838,14 +823,14 @@ public sealed class SliceSourceCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=D9C53B
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=B52372
     // Broiler-Falsified-If: operands are evaluated out of order, or an unhandled binary operator is emitted
     // Broiler-Human:        PENDING
-    private void LowerBinary(SliceBinaryExpression binary)
+    private void LowerBinary(BinaryExpression binary)
     {
-        var chain = new System.Collections.Generic.List<SliceBinaryExpression>();
-        SliceExpression current = binary;
-        while (current is SliceBinaryExpression b)
+        var chain = new System.Collections.Generic.List<BinaryExpression>();
+        Expression current = binary;
+        while (Unparenthesised(current) is BinaryExpression b)
         {
             chain.Add(b);
             current = b.Left;
@@ -856,7 +841,7 @@ public sealed class SliceSourceCompiler
         {
             var node = chain[i];
             LowerExpression(node.Right);
-            builder.Emit(OpcodeFor(node.Operator, node.Span));
+            builder.Emit(OpcodeFor(node.Operator, PlaceOf(node)));
             Pop(1);
         }
     }
@@ -869,14 +854,14 @@ public sealed class SliceSourceCompiler
     /// left value is duplicated for the test and kept when the branch is taken. An implementation
     /// that emitted a comparison here would answer <c>0 || 5</c> with <c>true</c>.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=FEA3D4
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=ADBBC3
     // Broiler-Falsified-If: the value of either operator is coerced to Boolean, or the right operand is evaluated when the left short-circuits
     // Broiler-Human:        PENDING
-    private void LowerLogical(SliceLogicalExpression logical)
+    private void LowerLogical(LogicalExpression logical)
     {
-        var chain = new System.Collections.Generic.List<SliceLogicalExpression>();
-        SliceExpression current = logical;
-        while (current is SliceLogicalExpression l)
+        var chain = new System.Collections.Generic.List<LogicalExpression>();
+        Expression current = logical;
+        while (Unparenthesised(current) is LogicalExpression l)
         {
             chain.Add(l);
             current = l.Left;
@@ -892,7 +877,7 @@ public sealed class SliceSourceCompiler
             Push(1);
 
             builder.Branch(
-                node.Operator == SliceTokenKind.AmpersandAmpersand
+                node.Operator == LogicalOperator.And
                     ? JavaScriptOpcode.JumpIfFalse
                     : JavaScriptOpcode.JumpIfTrue,
                 done);
@@ -908,10 +893,10 @@ public sealed class SliceSourceCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=6BD8B0
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=94CA8E
     // Broiler-Falsified-If: both arms are evaluated, or the two arms leave different heights at the join
     // Broiler-Human:        PENDING
-    private void LowerConditional(SliceConditionalExpression conditional)
+    private void LowerConditional(ConditionalExpression conditional)
     {
         var otherwise = builder.DefineLabel();
         var done = builder.DefineLabel();
@@ -921,14 +906,14 @@ public sealed class SliceSourceCompiler
         Pop(1);
 
         var atBranch = height;
-        LowerExpression(conditional.WhenTrue);
+        LowerExpression(conditional.Consequent);
         builder.Branch(JavaScriptOpcode.Jump, done);
 
         // The second arm is walked at the height the first one started from, because the two are
         // alternatives and not a sequence.
         height = atBranch;
         builder.MarkLabel(otherwise);
-        LowerExpression(conditional.WhenFalse);
+        LowerExpression(conditional.Alternate);
         builder.MarkLabel(done);
     }
 
@@ -940,16 +925,16 @@ public sealed class SliceSourceCompiler
     /// than re-read from the slot afterwards. Re-reading would be one instruction longer and would
     /// also be wrong the day a binding has an observable write barrier.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=302785
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=7D12E0
     // Broiler-Falsified-If: an assignment expression's value is not the value assigned
     // Broiler-Human:        PENDING
-    private void LowerAssignment(SliceAssignmentExpression assignment)
+    private void LowerAssignment(AssignmentExpression assignment)
     {
         LowerExpression(assignment.Value);
         builder.Emit(JavaScriptOpcode.Duplicate);
         Push(1);
 
-        if (assignment.Target is not SliceIdentifierReference reference)
+        if (Unparenthesised(assignment.Target) is not Identifier reference)
         {
             Refuse(
                 SliceSourceDiagnosticCode.InvalidAssignmentTarget,
@@ -973,7 +958,7 @@ public sealed class SliceSourceCompiler
             builder.Emit(JavaScriptOpcode.ThrowUninitializedBinding);
         }
 
-        builder.StoreLocal(SlotOf(reference, reference.Name, reference.Span));
+        builder.StoreLocal(SlotOf(Resolved(reference), reference.Name, reference.Span));
         Pop(1);
     }
 
@@ -984,36 +969,36 @@ public sealed class SliceSourceCompiler
     /// not - and lowering one onto the other would make this profile answer a conformance case
     /// wrongly rather than decline it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=40B5FC
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=3BC8F2
     // Broiler-Falsified-If: a loose equality is lowered onto a strict one
     // Broiler-Human:        PENDING
-    private JavaScriptOpcode OpcodeFor(SliceTokenKind op, SliceSourceSpan span)
+    private JavaScriptOpcode OpcodeFor(BinaryOperator op, SourceSpan span)
     {
         switch (op)
         {
-            case SliceTokenKind.Plus: return JavaScriptOpcode.Add;
-            case SliceTokenKind.Minus: return JavaScriptOpcode.Subtract;
-            case SliceTokenKind.Star: return JavaScriptOpcode.Multiply;
-            case SliceTokenKind.Slash: return JavaScriptOpcode.Divide;
-            case SliceTokenKind.Percent: return JavaScriptOpcode.Rem;
-            case SliceTokenKind.LessThan: return JavaScriptOpcode.LessThan;
-            case SliceTokenKind.LessThanEquals: return JavaScriptOpcode.LessThanOrEqual;
-            case SliceTokenKind.GreaterThan: return JavaScriptOpcode.GreaterThan;
-            case SliceTokenKind.GreaterThanEquals: return JavaScriptOpcode.GreaterThanOrEqual;
-            case SliceTokenKind.EqualsEqualsEquals: return JavaScriptOpcode.StrictEquals;
-            case SliceTokenKind.BangEqualsEquals: return JavaScriptOpcode.StrictNotEquals;
-            case SliceTokenKind.Bar: return JavaScriptOpcode.BitwiseOr;
-            case SliceTokenKind.Ampersand: return JavaScriptOpcode.BitwiseAnd;
-            case SliceTokenKind.Caret: return JavaScriptOpcode.BitwiseXor;
-            case SliceTokenKind.LessThanLessThan: return JavaScriptOpcode.ShiftLeft;
-            case SliceTokenKind.GreaterThanGreaterThan: return JavaScriptOpcode.ShiftRight;
-            case SliceTokenKind.GreaterThanGreaterThanGreaterThan:
+            case BinaryOperator.Add: return JavaScriptOpcode.Add;
+            case BinaryOperator.Subtract: return JavaScriptOpcode.Subtract;
+            case BinaryOperator.Multiply: return JavaScriptOpcode.Multiply;
+            case BinaryOperator.Divide: return JavaScriptOpcode.Divide;
+            case BinaryOperator.Remainder: return JavaScriptOpcode.Rem;
+            case BinaryOperator.LessThan: return JavaScriptOpcode.LessThan;
+            case BinaryOperator.LessThanOrEqual: return JavaScriptOpcode.LessThanOrEqual;
+            case BinaryOperator.GreaterThan: return JavaScriptOpcode.GreaterThan;
+            case BinaryOperator.GreaterThanOrEqual: return JavaScriptOpcode.GreaterThanOrEqual;
+            case BinaryOperator.StrictEqual: return JavaScriptOpcode.StrictEquals;
+            case BinaryOperator.StrictNotEqual: return JavaScriptOpcode.StrictNotEquals;
+            case BinaryOperator.BitwiseOr: return JavaScriptOpcode.BitwiseOr;
+            case BinaryOperator.BitwiseAnd: return JavaScriptOpcode.BitwiseAnd;
+            case BinaryOperator.BitwiseXor: return JavaScriptOpcode.BitwiseXor;
+            case BinaryOperator.LeftShift: return JavaScriptOpcode.ShiftLeft;
+            case BinaryOperator.SignedRightShift: return JavaScriptOpcode.ShiftRight;
+            case BinaryOperator.UnsignedRightShift:
                 return JavaScriptOpcode.ShiftRightUnsigned;
 
             default:
                 Refuse(
                     SliceSourceDiagnosticCode.ConstructOutsideManifest,
-                    op is SliceTokenKind.EqualsEquals or SliceTokenKind.BangEquals
+                    op is BinaryOperator.Equal or BinaryOperator.NotEqual
                         ? "loose equality is not admitted by the declared feature manifest, and is " +
                           "not the strict comparison with a different spelling"
                         : "this operator is not admitted by the declared feature manifest",
@@ -1033,10 +1018,10 @@ public sealed class SliceSourceCompiler
     /// declares the push a `LoadLocal` would have made and never reaches it, so every join and
     /// every bound in the surrounding program is the one it would have had.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=07B781
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=A8F0F9
     // Broiler-Falsified-If: a reference whose binding is already initialised lowers to the fault, or one in the dead zone lowers to a read
     // Broiler-Human:        PENDING
-    private void LowerIdentifierReference(SliceIdentifierReference reference)
+    private void LowerIdentifierReference(Identifier reference)
     {
         // A POSITION ROW HERE AND ON NO OTHER READ. The guard is the only instruction a reference
         // can lower to that a program can observe failing, so it is the only one whose line a
@@ -1048,7 +1033,7 @@ public sealed class SliceSourceCompiler
             builder.Emit(JavaScriptOpcode.ThrowUninitializedBinding);
         }
 
-        builder.LoadLocal(SlotOf(reference, reference.Name, reference.Span));
+        builder.LoadLocal(SlotOf(Resolved(reference), reference.Name, reference.Span));
         Push(1);
     }
 
@@ -1060,21 +1045,141 @@ public sealed class SliceSourceCompiler
     /// <c>x; let x;</c> and <c>x = 1; let x;</c> are each a <c>ReferenceError</c>, and they are one
     /// question about the binding rather than two about the operation.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=5A4FA1
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=A7B64A
     // Broiler-Falsified-If: a `var` is reported in the dead zone, or a lexical binding is not reported before its initialiser is lowered
     // Broiler-Human:        PENDING
-    private bool InDeadZone(SliceIdentifierReference reference) =>
-        resolutions.TryGetValue(reference, out var binding) &&
-        binding.Kind != SliceDeclarationKind.Var &&
-        !initialised.Contains(binding.Slot);
+    private bool InDeadZone(Identifier reference) =>
+        Resolved(reference) is { } declaration &&
+        declaration.Kind != Sem.BindingKind.Var &&
+        allocation.SlotOf(declaration) is { } slot &&
+        !initialised.Contains(slot);
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=EA3668
+    /// <summary>The declaration the model resolves a reference to, where it resolves it to one of the unit's.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=AD860F
     // Broiler-Human:        PENDING
-    private int SlotOf(SliceNode node, string name, SliceSourceSpan span)
+    private Sem.Declaration? Resolved(Identifier reference) =>
+        model!.Resolve(reference) is { Kind: Sem.ResolutionKind.Static, Declaration: { } declaration } ? declaration : null;
+
+    /// <summary>The declaration a declarator's name declares, as the model answers it.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=0C2745
+    // Broiler-Human:        PENDING
+    private Sem.Declaration? Declared(BindingIdentifier name) => model!.Resolve(name).Declaration;
+
+    /// <summary>A node with the parentheses around it taken away, which the slice parser's tree never held.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=2EF55A
+    // Broiler-Human:        PENDING
+    private static SyntaxNode Unparenthesised(SyntaxNode node)
     {
-        if (resolutions.TryGetValue(node, out var binding))
+        while (node is ParenthesizedExpression parenthesised)
         {
-            return binding.Slot;
+            node = parenthesised.Expression;
+        }
+
+        return node;
+    }
+
+    /// <summary>A retained token's place, as a span.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=380B18
+    // Broiler-Human:        PENDING
+    private static SourceSpan AsSpan(Token token) => new(token.Start, token.Length, token.Line, token.Column);
+
+    /// <summary>
+    /// Where the slice parser placed an expression's node, which the position rows record: a binary or logical
+    /// expression at its operator, any other at its start, a parenthesis being no node of its tree.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=E93B83
+    // Broiler-Falsified-If: a position row records a place other than the one the slice parser's node carried
+    // Broiler-Human:        PENDING
+    private SourceSpan PlaceOf(Expression expression)
+    {
+        var node = Unparenthesised(expression);
+
+        return node switch
+        {
+            BinaryExpression binary => TokenAt(binary.Left.Span.Offset + binary.Left.Span.Length) ?? binary.Span,
+            LogicalExpression logical => TokenAt(logical.Left.Span.Offset + logical.Left.Span.Length) ?? logical.Span,
+            _ => node.Span,
+        };
+    }
+
+    /// <summary>The first retained token starting at or after <paramref name="offset"/>, as a span.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=ED31D0
+    // Broiler-Human:        PENDING
+    private SourceSpan? TokenAt(int offset)
+    {
+        int low = 0, high = retained.Count - 1, found = -1;
+
+        while (low <= high)
+        {
+            var middle = (low + high) >> 1;
+            if (retained[middle].Start >= offset)
+            {
+                found = middle;
+                high = middle - 1;
+            }
+            else
+            {
+                low = middle + 1;
+            }
+        }
+
+        return found < 0 || retained[found].Kind == TokenKind.EndOfInput ? null : AsSpan(retained[found]);
+    }
+
+    /// <summary>
+    /// Where the source ends, as the slice tokenizer placed its end: the line after every line terminator (a carriage
+    /// return and a line feed together being one), and the column after the last line's last code unit.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=83F780
+    // Broiler-Human:        PENDING
+    private static SourceSpan EndOfSource(string source)
+    {
+        var line = 1;
+        var lineStart = 0;
+
+        for (var index = 0; index < source.Length; index++)
+        {
+            var c = source[index];
+
+            if (c == '\r' && index + 1 < source.Length && source[index + 1] == '\n')
+            {
+                index++;
+            }
+
+            if (c is '\n' or '\r' or '\u2028' or '\u2029')
+            {
+                line++;
+                lineStart = index + 1;
+            }
+        }
+
+        return new SourceSpan(source.Length, 0, line, source.Length - lineStart + 1);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=F40D11
+    // Broiler-Human:        PENDING
+    private int SlotOf(Sem.Declaration? declaration, string name, SourceSpan span)
+    {
+        if (declaration is not null && allocation.SlotOf(declaration) is { } slot)
+        {
+            return slot;
+        }
+
+        // A `using` declaration is outside the slice (answer 47a of 2026-12-04): the admission admits the declaration,
+        // the model binds its name with BindingKind.Using, the allocation gives that kind no slot, and the slice has no
+        // lowering of its disposal. Each place that would read or write such a binding is refused with the code whose
+        // meaning that is, a construct the front end admitted and the lowering has no arm for, and not with the
+        // assertion below, whose "no resolution" text would be untrue of it. The library gives `await using` its own
+        // binding kind (AwaitUsing), which this does not name.
+        if (declaration is { Kind: Sem.BindingKind.Using })
+        {
+            Refuse(
+                SliceSourceDiagnosticCode.ConstructTheLoweringHasNoArmFor,
+                $"`{name}` is declared by a `using` declaration, which is outside the slice: the lowering has no arm " +
+                "for its disposal",
+                span);
+
+            return completionSlot;
         }
 
         // Unreachable while the validator refuses every unresolvable name, which is what makes it
@@ -1103,10 +1208,10 @@ public sealed class SliceSourceCompiler
     /// lowering's own output an artifact it cannot itself run.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=804A28
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=BA61A3
     // Broiler-Falsified-If: this writes a row at an offset not greater than the previous row's, or a row with a zero coordinate
     // Broiler-Human:        PENDING
-    private void Position(SliceSourceSpan span)
+    private void Position(SourceSpan span)
     {
         if (span.Line <= 0 || span.Column <= 0 || builder.Offset <= lastPositionOffset)
         {
@@ -1133,8 +1238,8 @@ public sealed class SliceSourceCompiler
     // Broiler-Human:        PENDING
     private void Pop(int count) => height -= count;
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=FA3241
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=1A7659
     // Broiler-Human:        PENDING
-    private void Refuse(SliceSourceDiagnosticCode code, string message, SliceSourceSpan span) =>
+    private void Refuse(SliceSourceDiagnosticCode code, string message, SourceSpan span) =>
         diagnostics.Add(new SliceSourceDiagnostic(code, message, span.Line, span.Column));
 }
