@@ -492,6 +492,30 @@ checks, the assignment-target check), each member of a type that stays registere
 name, or, where it is lines of a member that stays, named by row in SJL-15.4's records. **Kept**: `SliceStaticSemantics` itself, rebuilt over the model, with its admission
 refusals (the manifest's constructs, unresolvable identifiers and assignment to a constant, rows RS3 and RS4) and the
 slice lowering's slot allocation; `SliceConstructs.cs` and the census; rule N16's slice manifest on its own path.
+*(Added 2026-12-04, at SJL-15.4's window-2 branch `vm-w2-2026-12-04`, in its records commit before any code; the
+paragraph above is left as written.)* **The deletion list at window 2, added to by name.** The paragraph above names
+"`SliceParser.cs` and `SliceTokenizer.cs` whole (decision D60), and `SliceSyntax.cs`'s records (decision D-slicetree)"
+and, in `SliceStaticSemantics`, its own scope analysis and its checks of rows the library makes. Rule I5 registers
+"every type and member the verdict's deletion list gives the window that the after commit no longer declares" (bundle
+`sjl-15-001`'s revision of 2026-11-16), so a type window 2 deletes is registered only if this list names it. It names,
+in addition, these types, which window 2 deletes with the ones above and registers in rule I5 by type:
+- `SliceToken` and `SliceTokenKind`, which `SliceTokenizer.cs` declares (`SliceTokenizer.cs:377` and `:32`), and go with
+  the file; the wide path reads the shared library's operator enumerations in their place (reading PR-W2-1 of bundle
+  `sjl-15-001`'s README);
+- `SliceConstructExpression` and `SliceConstructStatement` (`SliceConstructs.cs:239`, `:248`), which derive from
+  `SliceSyntax.cs`'s `SliceExpression` and `SliceStatement` and cannot stay without them; `SliceConstructKind`,
+  `SliceManifest` and the census stay in `SliceConstructs.cs` (reading PR-W2-5);
+- `SliceNodeIdentityComparer` (`SliceStaticSemantics.cs:44`, internal), keyed on `SliceNode`;
+- `SliceBinding` and `SliceBindingTable` (`SliceStaticSemantics.cs:28`, `:66`), public, the table keyed on `SliceNode`,
+  which goes, and the binding its value; the rebuilt static semantics answers an internal table, and
+  `SliceCompilation.Bindings` keeps its tuples (reading PR-W2-3; decision D-tables).
+
+`SliceSourceSpan` and `SliceDeclarationKind`, which `SliceSyntax.cs` also declares (`:28`, `:136`) and the wide path
+reads, are not added: they move to a kept file, stay declared, and are made internal once no public type names them
+(reading PR-W2-2, which reads "`SliceSyntax.cs`'s records" as the slice tree's records and says that this narrows the
+letter of "each type SliceSyntax.cs declares directly in a namespace"). `SliceStaticSemantics.Validate` is a member that
+stays, rebuilt and internal, and is not added (reading PR-W2-7). Nothing on the list above is removed, and nothing
+here is deleted yet: the deletion is window 2's code.
 
 **Broiler.JS, at SJL-15.5**: the milestone's list - the compiler's `FastFunctionScope`, `FreeNameScan`, the scope half of
 `FastScope`, `SyntaxValidation`, `FastCompiler.EarlyErrors`, and the early-error checks in `Visit*` methods and
@@ -1961,6 +1985,120 @@ answers left to window 1's evidence are its README's dated notes: answer 35d's n
 V030, which show no defect of this family and move no row AB1 input; answer 36a's byte move, kept; and answer 36b's two
 leftovers, on the SJL-15.4 list. The falsifier below is read on these runs: no artifact of window 1 moves for a reason
 classes P, F, T and S7, as the rule's revisions give them, do not name. Nothing here is met or accepted.
+
+### SJL-15.4's cut-over record, window 2
+
+*(Added 2026-12-04, on the branch `vm-w2-2026-12-04` from the default branch at `2e41affb` (Broiler-Platform/Broiler.VM#242),
+in its records commit before any of window 2's code; the sections above are left as written.)* This section is SJL-15.4's
+part of SJL-15's cut-over record (reading PR-30, "SJL-15.4's completes it"). It is begun here, before any code, with the
+owner's answers that window 2's code and rule depend on, and with one correction of this record; the code's record
+(what is deleted, moved and kept, rule I5's kinds by type and member, the API's removals and each leftover's
+disposition) is added by the commits that make the code, and the reading of window 2's runs after its merge (reading
+PR-W2-23). Nothing here is a run of bundle `sjl-15-001`'s rule, and nothing here is declared met or accepted.
+
+**The owner's answers of 2026-12-03 to the window-2 plan's questions, quoted verbatim; each is the owner's own.** They
+were asked after the window-2 planning run (Broiler.VM `2e41affb`, Broiler.JS `783e5759`) and before any window-2 code.
+Q-W2-1 and Q-W2-2 were reserved to the owner in this record's words ("recorded for SJL-15.4 (window 2), or for a class
+the owner may give"; "it is the owner's"; "a question for the owner"), and Q-W2-6 by precedent, a reading taken after
+part S's window-1 runs were seen.
+- **40a (Q-W2-1).** Q: "Window 1 left three `with` cases (probes v05, v06, v07) giving the base's answer rather than
+  the edition's. They are not regressions. Fixing them changes the compiled bytes of `with` code, but window 2's rule
+  says "the wide path does not change". How should they be handled?" Chosen: "Own merge after window 2
+  (Recommended)" - "Window 2 leaves the wide path alone. After window 2's evidence merges, a separate change fixes them.
+  It is compared in scratch over the corpus, test262 and the probes, and committed only if every move is toward the
+  edition. JSD-0088 records it as outside every bundle's rule." Not taken: "Window-2 class by row"; "Record only".
+- **40b (Q-W2-2).** Q: "Two `""` cases from your answer 36b are on window 2's list. First, `export {} from ""` still
+  runs where the edition fails its load (m14). Second, a load from `""` fails at the verifier (1614/1615) rather than at
+  the host (m01–m06, m14i, m15, m16). No corpus input, vector or test262 test has `from ""`, so no judged run sees it.
+  How should window 2 treat them?" Chosen: "Fix both in window 2 (Recommended)" - "One commit makes the module-requests
+  answer tell a written "" from no request and judges re-exports by their syntax. It also fixes the request order,
+  m15's attribute, and the two notions of a re-export. The public API only gains lines. It is committed only if parts A,
+  B, H and S and every --checks row are unchanged in scratch; otherwise it comes back to you." Not taken: "Keep window
+  1's behaviour"; "Fix export {} from "" only".
+- **40c (Q-W2-6).** Q: "Part S's rule asks for the --checks row "the shared and slice tokenizers agree on the slice
+  path's inputs" to be listed with its replacement "before any run of this part". Window 2 deletes that row along
+  with SliceTokenizer. Part S already ran at window 1, where the row passed at both commits, and the listing was not
+  made then. How should it be listed?" Chosen: "List it now, none (Recommended)" - "Window 2's first commit lists the row
+  as deleted, replacement "none": its subject is deleted, and the slice path's tokens are now the library's. The
+  listing says it was written after window 1's part S runs were seen. Nothing judged changes." Not taken: "Record as
+  owed at window 1".
+
+By answer 40a, the probes v05 to v07 leave SJL-15.4's list, on which the addition of 2026-12-01 on `5979c08f` above put
+them "for SJL-15.4 (window 2), or for a class the owner may give": the separate change after window 2's evidence merges
+is outside SJL-15.4's window and outside every bundle's rule, so it is no second merge carrying window 2 and does not
+move where window 2's after runs are taken. By answer 40b, the module-requests change is one of window 2's commits,
+under the conditions quoted. By answer 40c, bundle `sjl-15-001`'s README lists the tokenizer row in this branch's first
+commit, as the answer gives it.
+
+**The owner's answers of 2026-12-03 to Q-W2-3 and its three companions, quoted verbatim; each is the owner's own.**
+They were asked after W2-1a's scratch spike (workflow run `wf_8f7b7c02-8bd`, the scratch branch `spike-w2-1a` at
+`d6ac95d0`, never pushed), after window 1's runs of part S were seen, and before any window-2 code or run.
+- **43a (Q-W2-3).** Q: "Q-W2-3 (window 2): the trial build shows code cannot bring every refusal list back unchanged.
+  With the code options I recommend below, about 29,400 B4 inputs move outside classes H, R and C. The main causes are:
+  about 20,000 where RS3/RS4 now read the shared model's scope resolution (the old slice analysis refused parameters,
+  catch bindings and locals the model binds); 8,735 from the 2205 assignment-target check that JSD-0088 deletes; about
+  200 old tokenizer refusals the library accepts; about 90 await/yield used as names; about 80 library refusals with no
+  tree. Also outside: 4 SliceSourcePrograms programs (pins 2402, 2403, 2105, 2218), about 76 census lines and one
+  --checks row. R16b reads every one as a regression. This was measured after window 1's part S runs were seen, before
+  any window-2 run. How should window 2 treat them?" Chosen: "Admit by row (Recommended)" - "Before any window-2 run, a
+  dated rule file on the window-2 branch (rule commit kept at 8b4e7d62) lists every input with the base's list, the
+  after list and the cause. It is checked again against the window-2 base run's reports, and anything not listed stays
+  a regression. The file says it was written after window 1's part S runs and the trial build were seen." Not taken:
+  "Hold for a redesign"; "Accepted regression".
+- **43b (window 2's code set).** Q: "Window 2's code options: some trial-build options shrink Q-W2-3's list by making
+  the new slice path imitate the old one. 'kinds' refuses names the old analysis never bound (parameters, catch
+  bindings, functions). 'names' reads await/yield as the old parser did. 'html' turns off HTML-like comments on the
+  slice entry. 'regex' skips the regular-expression validator on it. 'proposals' turns on import defer/source. Keeping
+  the 2205 and 2201/2202 checks would need JSD-0088's deletion list changed. Which may window 2's product code take?"
+  Chosen: "Faithful only (Recommended)" - "Only token-anchored placement, RS3 following a Dynamic resolution's fallback
+  to Global, and 2207/2208 (not on JSD-0088's deletion list). About 29,400 listed under Q-W2-3 (anchors alone measured
+  29,468; the exact count comes at W2-1's comparison)." Not taken: "Add the imitations"; "All, J88 list revised".
+- **43c (R16b:51's third limb).** Q: "R16b:51's third limb: 3,370 moved B4 lists consist only of the manifest's
+  admission codes (3,249 are 2104 with 2204/2206; 121 are all 2104, which W2-0 counted as 122). Read by the letter, they
+  are class R wherever the after list is the library's first refusal. How should they be read?" Chosen: "Read with
+  R16b:113-116 (Recommended)" - "An admission-only list is the manifest's admission at any length, not class R. These
+  3,370 go on Q-W2-3's list with the rest." Not taken: "Read by the letter".
+- **43d (the template --checks row).** Q: "The --checks row 'the slice front end scans a template nested 100,000 deep
+  to its end' fails in every trial set. The library's nesting limit refuses first (2103 at 1:198) and gives no tree, so
+  the manifest's template refusal (2104 at 1:9) never comes. How should window 2 treat this row?" Chosen: "Revise the
+  row, listed (Recommended)" - "The row's expected answer becomes the library's nesting refusal, recorded in Q-W2-3's
+  dated file and as a revised check with its diff." Not taken: "Hold for a library change".
+
+Answer 43a is carried by bundle `sjl-15-001`'s dated rule file
+[`decision-rule-area-revised-2026-12-04.md`](../../../../docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04.md),
+filed in this branch's records commit with its companion list, together with answers 43c and 43d. Answer 43b binds
+window 2's code: the slice path's walk of the shared tree places a link or an operator at its token, RS3 follows a
+Dynamic resolution's fallback to `Global`, and the loop checks 2207 and 2208 are kept over the tree; no product code
+imitates the deleted slice analysis or turns off a library check on the slice entry. The row of answer 43d is revised,
+with a dated comment quoting what it replaces, in the commit where its answer moves.
+
+**p9's edition answer, corrected** *(the session's reading PR-W2-9, under the owner's direction of 2026-10-18; flagged to
+the owner as information with the window-2 plan's questions).* This record says, in the addition of 2026-12-01 on
+`e26f1a5d` (lines 923-926 at `2e41affb`): "`class C { f = eval("var arguments = 1; 2"); } new C().f;` (p9), whose
+answer the edition makes `2` (PerformEval step 11.h is about a reference to `arguments`, and `var arguments` is a
+binding identifier), is a `SyntaxError` the run-time eval refuses at the base, at `3877caba` and at `e26f1a5d` alike";
+and, in its list of what stays for window 2 (lines 1177-1180 at `2e41affb`): "**p9, for window 2** (reading (d)):
+`class C { f = eval("var arguments = 1; 2"); } new C().f;`, whose answer the edition makes `2` (PerformEval step 11.h is
+about a reference to `arguments`; `var arguments` is a binding identifier), is a run-time `SyntaxError` at the base and at
+every commit since". **The pinned edition's answer is `SyntaxError`, not `2`.** The archived edition the profile pins,
+`src/Broiler.VM.Profile.JavaScript/docs/specification/ecma-262-es2026-spec.html` (blob `22dc069f` at `2e41affb`), says:
+- line 16349: "All parts of a |ClassDeclaration| or a |ClassExpression| are strict mode code.";
+- line 16352: "Eval code is strict mode code if it begins with a Directive Prologue that contains a Use Strict
+  Directive or if the call to `eval` is a direct eval that is contained in strict mode code.";
+- line 18175, an early error of `BindingIdentifier : Identifier`: "It is a Syntax Error if IsStrict(this production) is
+  *true* and the StringValue of |Identifier| is either *"arguments"* or *"eval"*.";
+- line 29840, PerformEval: "If _strictCaller_ is *true*, let _strictEval_ be *true*."
+
+A field initialiser is part of a class body, so the direct eval is contained in strict code, the eval code is strict,
+and `var arguments` there is an early `SyntaxError`, which is the answer the base and every commit since give. Step
+11.h's reading of the earlier text stands: ContainsArguments (lines 24930 and 24933) reaches only an
+IdentifierReference, so p9's answer comes from the strict binding rule, not from step 11.h. p9 therefore needs no code;
+it leaves SJL-15.4's list as a records correction, and window 2's rehearsal probes it against this answer. **It leaves
+the owner's answer 31 and the revision of 2026-11-30c untouched**: the parse corpus's eval-in-field-initialiser
+variant is `("E6", 22)` (`SC/ParseCorpus.cs:158`), and 22 is `InFunction` (2), `InMethod` (4) and
+`InClassFieldInitializer` (16) without `Strict` (1) (`JsFormat.cs:598-619`): sloppy eval code, which no real class body
+gives, so those nine inputs' `var arguments` is no strict binding, and their row stands as filed. The lines quoted are
+left as written.
 
 ## What this record does not decide
 
