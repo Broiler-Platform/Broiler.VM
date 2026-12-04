@@ -2066,11 +2066,15 @@ They were asked after W2-1a's scratch spike (workflow run `wf_8f7b7c02-8bd`, the
 
 Answer 43a is carried by bundle `sjl-15-001`'s dated rule file
 [`decision-rule-area-revised-2026-12-04.md`](../../../../docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04.md),
-filed in this branch's records commit with its companion list, together with answers 43c and 43d. Answer 43b binds
-window 2's code: the slice path's walk of the shared tree places a link or an operator at its token, RS3 follows a
-Dynamic resolution's fallback to `Global`, and the loop checks 2207 and 2208 are kept over the tree; no product code
-imitates the deleted slice analysis or turns off a library check on the slice entry. The row of answer 43d is revised,
-with a dated comment quoting what it replaces, in the commit where its answer moves.
+filed in this branch's records commit with its companion list, together with answers 43c and 43d. *(Note of
+2026-12-04, later the same day, before any run of window 2.)* 85 rows of that list, whose cause the question of answer
+43a did not name (the slice parser's misparses, which the library's parse corrects; inputs refused at the base whose
+after answer, accepted, was not measured; and the library's model refusal with a tree), are taken off it in a later
+records commit and stay regressions; the dated file names them, and whether any of them is admitted is left to the
+owner. Answer 43b binds window 2's code: the slice path's walk of the shared tree places a link or an operator at its
+token, RS3 follows a Dynamic resolution's fallback to `Global`, and the loop checks 2207 and 2208 are kept over the
+tree; no product code imitates the deleted slice analysis or turns off a library check on the slice entry. The row of
+answer 43d is revised, with a dated comment quoting what it replaces, in the commit where its answer moves.
 
 **p9's edition answer, corrected** *(the session's reading PR-W2-9, under the owner's direction of 2026-10-18; flagged to
 the owner as information with the window-2 plan's questions).* This record says, in the addition of 2026-12-01 on

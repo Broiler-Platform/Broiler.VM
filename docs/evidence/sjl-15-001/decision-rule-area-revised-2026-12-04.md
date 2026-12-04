@@ -18,10 +18,19 @@ archive of the same spike head with only the options "anchors", "dynamic" and "c
 against the same reference. Both were taken in scratch only, outside this bundle; none is a run of this rule, and each
 decides nothing ("No run is taken before the base it names exists. A run at any other commit ... is not a run of this
 rule and decides nothing."). No run of any part of this rule for window 2 has been taken. The rule's section
-"Revisions" makes a revision filed after "any run it judges has been seen" weaker evidence; this file judges window 2's
-runs only, none of which exists, and was written after window 1's runs of the part it revises and the two
-measurements above were seen. **Whether its decision is weaker evidence is left to the owner.** This file states when
-it was written so that its reader can weigh it.
+"Revisions" makes a revision filed after "any run it judges has been seen" weaker evidence. No run of window 2 exists;
+window 1's runs of the part this file revises, and the two measurements above, were seen before it was written.
+**Whether its decision is weaker evidence is left to the owner.** This file states when it was written so that its
+reader can weigh it.
+
+**Edited on 2026-12-04, before any run of window 2.** This file was first filed in the branch's records commit
+`a1287638`, with a list of 32,733 rows. A review of that commit, on the same day, found rows of the list whose cause the
+owner's question of answer 43a did not name. In a later records commit of the same day, before any run of window 2 and
+before any of window 2's code beyond its first two commits (which move nothing), those 85 rows were taken off the list
+and this file's text was changed to match; they are named in the section "What this file does not list" below. No row
+was added, and no row kept changed, but for the wording of one cause ("came", below). The rows taken off are not
+admitted by this file and stay regressions, as anything the list does not hold does; whether any of them is admitted is
+left to the owner.
 
 This file adds to the seven earlier revisions, which stand as written and are not edited:
 [`decision-rule-area-revised-2026-11-16.md`](decision-rule-area-revised-2026-11-16.md) at blob
@@ -42,8 +51,8 @@ section "Revisions" requires: it is a new dated file, it says when it was writte
 and that file is not edited. Its companion list,
 [`decision-rule-area-revised-2026-12-04-admitted.tsv.gz`](decision-rule-area-revised-2026-12-04-admitted.tsv.gz), is
 part of this file: its bytes have the SHA-256
-`2f6fce555e17bf81dc64dc89719c39e4638ce2958c5d575938d0013855ce0810`, and its content, uncompressed, the SHA-256
-`0b6cd6612b018374c1149ad3525118ffb791b14c5e4c9fd03204b02840328d8a`; a list whose bytes differ is not this file's list.
+`462e18a6ae92118db52b42f1d9a9a434281a48deef56fddf83fd1f3d489237dd`, and its content, uncompressed, the SHA-256
+`ad09809e9b73bdeb7ce876ab85c81a6328bb1d10b8888e12b9e991cf066d6120`; a list whose bytes differ is not this file's list.
 
 **The rule commit, as the rule names it, stays the commit that carries all five files, `8b4e7d62`.** As the revisions of
 2026-11-30 read, the tools commit exists, and its first condition reads "it descends from the rule commit;", so a rule
@@ -113,16 +122,17 @@ the slice entry was on. The reference is window 1's after-run reports, which are
 2026-11-16b gives them (645 refused at the base under a static-semantics code of class R, 755 refused at the base with
 one diagnostic of the slice tokenizer or parser, and J000262 and J001009 in class H); they are listed by the listing
 that revision asks for, from the window-2 base's reports, and not here. The other 32,472 are outside classes H, R and C
-under answer 43c, and each is a row of the list: 29,102 outside them by the letter, and 3,370 whose base list is made
-only of the admission's codes (3,249 of 2104 with 2204 or 2206, 121 of 2104 alone), whose after list is the library's
-first refusal. By cause, with the W2-0 join's shape (`a`: refused at the base only by `ConstructOutsideManifest`, the
+under answer 43c: 29,102 outside them by the letter, and 3,370 whose base list is made only of the admission's codes
+(3,249 of 2104 with 2204 or 2206, 121 of 2104 alone), whose after list is the library's first refusal. 32,449 of them
+are rows of the list; the other 23 are not, and are named in the section "What this file does not list". By cause, the
+rows of the list, with the W2-0 join's shape (`a`: refused at the base only by `ConstructOutsideManifest`, the
 wide pair a library refusal; `c`: a slice tokenizer or parser refusal whose wide pair has no library refusal; `d`:
 admission-only codes with no library refusal behind them; `e`: the same with 2205 among them; `lib-paired`: in no
 W2-0 list) and three samples:
 
 | Inputs | Shape | Cause | Samples |
 |---:|---|---|---|
-| 19,713 | d | RS3 and RS4 over the model's resolution | T000033, T000037, T000045 |
+| 19,704 | d | RS3 and RS4 over the model's resolution | T000033, T000037, T000045 |
 | 64 | e | the same | T004557, T007272, T007305 |
 | 48 | lib-paired | the same | T028069, T029524, T029526 |
 | 8,734 | e | 2205 on a valid assignment target, the check JSD-0088's deletion list deletes | T000001, T000034, T000050 |
@@ -131,16 +141,21 @@ W2-0 list) and three samples:
 | 118 | e | 2201 and 2202 on the empty name, the checks JSD-0088's deletion list deletes | T017448, T017449, T017450 |
 | 205 | c | a slice tokenizer or parser refusal the library accepts, the manifest then refusing (row SL2) | T001073, T030356, T031139 |
 | 5 | lib-paired | the same | T001074, T048895, T048897 |
-| 8 | c | the same, the manifest refusing nothing: refused at the base, accepted after | T030354, T040469, T051350 |
 | 8 | c | HTML-like comments, which the slice tokenizer did not read and the library reads | T000242, T000243, T000244 |
 | 54 | d | `await` or `yield` used as a name, which the library reads as an identifier | T029484, T030982, T030983 |
 | 34 | lib-paired | the same | T029485, T036345, T037399 |
 | 77 | a | the library refuses with no tree, so the manifest's admission cannot be reported | T036287, T040985, T040993 |
 | 1 | lib-paired | the same | J001733 |
-| 2 | a | the library's model refusal, with a tree; the manifest's refusal not reported before it | V000040, V000049 |
-| 4 | d | the slice parser's misparse, which the library's parse corrects (three with RS3 and RS4) | J000012, T041741, T046891 |
 | 3,249 | lib-paired | answer 43c: 2104 with 2204 or 2206 at the base, the library's first refusal after | T001070, T013838, T013839 |
 | 121 | a | answer 43c: 2104 alone at the base, the library's first refusal after | T035085, T036774, T036775 |
+
+The first row's cause holds three ways, as the list's cause column gives them: "gone" (the base refused a name the
+model binds or resolves), "came" (the model refuses a name or an assignment the base did not) and both. Answer 43b's
+question gave "anchors alone measured 29,468"; W2-1a's run of that option alone, of the spike commit `a23ef805`, not
+this measurement's `d6ac95d0`, had 32,838 inputs outside classes H, R and C under answer 43c. 366 of them are not
+outside here and none is newly outside; by the comparison's cause labels the 366 are 330 of RS3 and RS4 over the
+model's resolution ("gone") and 36 of 2207. That they are what the options "dynamic" and "checks-loops" bring back is
+read from those labels, not from a controlled run: no run of "anchors" alone was taken at `d6ac95d0`.
 
 **What moved, `SliceSourcePrograms`.** Every program was compiled through the slice path and the wide path. 33 programs'
 slice answers moved: 18 in class R, and 15 rows of the list. Of the 15, 5 were refused at the base with one
@@ -149,13 +164,20 @@ slice answers moved: 18 in class R, and 15 rows of the list. Of the 15, 5 were r
 read under answer 43c (2401, 2404, 2212, 2213, 2214, 2216, 2217, 2219, 2407). All 15 are of `RefusedModules`, whose
 `--checks` rows pin the wide path's answers; no program's wide-path answer moved. The two programs whose pinned answer is
 the lowering's own refusal (2301, 2302) and the 26 programs accepted at both were answered in the scratch build by the
-old lowering, so their slice answers were not measured.
+old lowering, so their slice answers were not measured. Answer 43a's question named four programs (pins 2402, 2403,
+2105, 2218); the list also holds 2215, of the same cause, and 2405, by RS3 and RS4, which that question did not count,
+and the nine programs above are read under answer 43c as that answer reads B4 lists, though its question spoke of B4
+lists only. These eleven are named here for the owner.
 
 **What moved, the census.** Over the pinned suite's `test/`, 148 census lines moved: 72 in class C and 76 outside it,
 each of the 76 moving only with files parsed at both commits whose construct counts differ (137 files: 126 by `await`
-or `yield` used as a name, 11 by the slice parser's misparses the library corrects); over `src/tests/corpus/parse-1/inputs/`,
-105 moved: 76 in class C and 29 outside it, moving only with 3 files by `yield` used as a name. Each line outside class C,
-and each file that moves it, is a row of the list.
+or `yield` used as a name, 11 by the slice parser's misparses the library corrects). 25 of the 76 lines are unchanged
+when the 11 misparsed files are given their base counts, so they move with none of them; those 25 lines and the 126
+files are rows of the list. The other 51 lines, and the 11 files, are not (section "What this file does not list").
+Over `src/tests/corpus/parse-1/inputs/`, 105 moved: 76 in class C and 29 outside it, moving only with 3 files by `yield`
+used as a name; the 29 lines and the 3 files are rows of the list. A census file is listed by its construct counts at
+both commits. Answer 43a's question spoke of "about 76 census lines" and counted neither the 29 lines over parse-1's
+inputs nor the files; they are named here for the owner.
 
 **What moved, `--checks`.** Of 763 rows, one changes its verdict: "template: the slice front end scans a template nested
 100,000 deep to its end", from `ok` (refused `2104@1:9`, the manifest's template refusal) to a failure (refused
@@ -169,19 +191,42 @@ commits 3 and 5, and its lowering is the old path's.
   scratch walk placed each outer `new`'s argument call (`2104` at 27:56 and 30:63) before the inner `new` (27:34,
   30:34), where the base places it after. Window 2's code keeps the base's order there, so the list gives T052945's
   after list in the base's order for those two entries, and as measured otherwise; it still moves by 2205 and by RS3
-  and RS4. A search of every moved input for an entry present in both lists outside their common order found no other.
+  and RS4. A search of the moved inputs for an entry identical in code, line, column and message in both lists and
+  outside their longest common subsequence found no other. It searched 33,871 of the 33,874 moved inputs: two have an
+  empty list at one commit, and J001613, whose base list has 40,005 entries, was left out by the search's bound of
+  20,000 entries; an entry whose message moved with its place is not seen by it.
   The inputs W2-1a's notes named as possible walk defects are, under this code set, not the walk's: T036327 and T037873
-  move by `await` read as a name (`await(...)` is a call of a function named `await`); T041741 by the slice parser's
-  misreading of an import attribute clause split by line separators, and by RS3 and RS4; T046891 and T046892 by its
-  misreading of a class field named `get` or `set` before a generator method on the next line, and by RS3 and RS4; and
-  J000012 by its skip over `export async function f() {}`, which swallowed the next statement. Window 2's code cannot
-  give these back without imitating the deleted parser, which answer 43b did not choose.
+  move by `await` read as a name (`await(...)` is a call of a function named `await`), and are rows of the list;
+  T041741, T046891, T046892 and J000012 move by the slice parser's misparses, and are not (below).
 - **The lowering.** Eight inputs (T030354, T040469, T051350, J000919, J000966, J001298, J001679 and J001986) were
   refused at the base by the slice tokenizer or parser, the library parses them, and the manifest's admission refuses
-  nothing in them. The scratch build's old lowering could not lower them; window 2's lowering, over the shared tree,
-  is to accept them. The list gives their after answer as `accepted` with no diagnostic: a move from refused to
-  accepted, which no class of the revision of 2026-11-16b admits; it is admitted here by row only. Their artifacts and
-  binding tables were not measured, and this file admits no claim about them.
+  nothing in them. The scratch build's old lowering could not lower them, so their after answer was not measured. They
+  are not rows of the list (below).
+
+## What this file does not list
+
+85 rows of the measurement are not rows of the list. Each has a cause the owner's question of answer 43a did not name,
+and was found after that answer. None is admitted by this file; each stays a regression, as anything the list does not
+hold does. Whether any of them is admitted, and how, is left to the owner. They are:
+- **The slice parser's misparses, which the library's parse corrects: 13 B4 inputs.** J000012 (its skip over
+  `export async function f() {}` swallowed the next statement, `export { f as g };`); T041741 (an import attribute
+  clause split by line separators read as a label and a string value; also RS3 and RS4); T046891 and T046892 (a class
+  field named `get` or `set` followed by a line break and a generator method read as an accessor; also RS3 and RS4);
+  T048781, T048880, T049601, T050025, T050819, T050835, T051625 and T051789 (`let` then a line break then `{` read as a
+  `let` destructuring declaration, where the library reads `let` as an identifier, which the model resolves to no
+  binding, 2206, and `{` as a block); and T042533 (`async` then a line break then `function` read as an async function
+  declaration, where the library reads `async` as an identifier, 2206, and a function declaration).
+- **The same cause in the census: 11 files of the pinned suite's `test/`** (the eight `let-block-with-newline.js` files
+  of `for-await-of`, `for-in`, `for-of`, `for`, `if`, `labeled`, `while` and `with`,
+  `syntax-declaration-no-line-terminator.js` of `async-function`, and
+  `grammar-field-named-get-followed-by-generator-asi.js` and `grammar-field-named-set-followed-by-generator-asi.js`),
+  **and the 51 census lines outside class C that one of them moves**: the parsed-files line, eight construct lines (ObjectLiteral, Function, Destructuring, Class, Generator,
+  Getter, AsyncFunction, Setter), six lines of how many constructs a file needs (0, 1, 4, 5, 6, 7) and 36 rank lines.
+- **Refused at the base, accepted after: 8 B4 inputs** (T030354, T040469, T051350, J000919, J000966, J001298, J001679
+  and J001986), whose after answer was not measured (above), a move from refused to accepted, which no class of the
+  revision of 2026-11-16b admits.
+- **The library's model refusal with a tree, reported where the manifest's refusal was: 2 B4 inputs** (V000040,
+  V000049); the question of answer 43a named library refusals with no tree only.
 
 ## What changed
 
@@ -189,7 +234,7 @@ commits 3 and 5, and its lowering is the old path's.
    keep every word, and a line is added after them:
 
    ```rule
-     (W2) the owner's answer 43a of 2026-12-03, by row: an input of sub-population B4, a program of SliceSourcePrograms, a census line or a --checks row listed in decision-rule-area-revised-2026-12-04-admitted.tsv.gz (its bytes' SHA-256 2f6fce555e17bf81dc64dc89719c39e4638ce2958c5d575938d0013855ce0810), whose answer at the window-2 base is the list's base answer and whose answer at the after commit is the list's after answer: for an input or a program its outcome and its ordered diagnostics (code, message, line, column); for a census line the line; for a census file its construct counts; for the --checks row its row as answer 43d revises it; each for the cause the list names; the list is checked again against the window-2 base run's reports after the base run and before any after run of window 2 is taken, with the listing of classes H, R and C, and a row whose answer at the window-2 base is not the list's base answer admits nothing; an input listed with an after outcome of accepted is admitted that move by row alone, with no claim on its artifact or binding table
+     (W2) the owner's answer 43a of 2026-12-03, by row: an input of sub-population B4, a program of SliceSourcePrograms, a census line or a --checks row listed in decision-rule-area-revised-2026-12-04-admitted.tsv.gz (its bytes' SHA-256 462e18a6ae92118db52b42f1d9a9a434281a48deef56fddf83fd1f3d489237dd), whose answer at the window-2 base is the list's base answer and whose answer at the after commit is the list's after answer: for an input or a program its outcome and its ordered diagnostics (code, message, line, column); for a census line the line; for a census file its construct counts; for the --checks row its row as answer 43d revises it; each for the cause the list names; the list is checked again against the window-2 base run's reports after the base run and before any after run of window 2 is taken, with the listing of classes H, R and C, and a row whose answer at the window-2 base is not the list's base answer admits nothing
    ```
 
 2. **Part S, its class R, read under answer 43c.** The class R line as the revision of 2026-11-16b gives it keeps every
@@ -241,8 +286,9 @@ for answer 43a, "Hold for a redesign" and "Accepted regression"; for answer 43b,
 revised"; for answer 43c, "Read by the letter"; for answer 43d, "Hold for a library change". **Not taken by this
 file:** renaming the rule commit to a commit after the tools commit, which would fail the tools commit's first condition
 and void every part; editing any earlier revision; listing classes H, R and C now, which the revision of 2026-11-16b
-takes from the window-2 base run's reports; and listing T052945's after list as the scratch walk measured it, which
-would admit an order the code keeps out.
+takes from the window-2 base run's reports; listing T052945's after list as the scratch walk measured it, which
+would admit an order the code keeps out; and listing the 85 rows of the section "What this file does not list", whose
+causes the question of answer 43a did not name.
 
 ## The rule it revises, quoted whole
 

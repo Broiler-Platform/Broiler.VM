@@ -1993,15 +1993,22 @@ stop. It says that it was written after window 1's runs of part S were seen, aft
 branch's own scratch measurement of the chosen code set were seen, and before any run of window 2; and, in its words,
 that "the rule commit, as the rule names it, stays the commit that carries all five files, `8b4e7d62`". Whether its
 decision is weaker evidence, when it judges window-2 runs only, is left to the owner.
+*(Note of 2026-12-04, later the same day, in a records commit after the branch's first two code commits and before any
+run of window 2.)* A review of the records commit found 85 rows of the list whose cause the owner's question of answer
+43a did not name: the slice parser's misparses, which the library's parse corrects (13 B4 inputs, 11 census files and
+the 51 census lines one of those files moves), 8 B4 inputs refused at the base whose after answer, accepted, was not
+measured, and V000040 and V000049, refused after by the library's model with a tree. They are taken off the list and
+stay regressions; the dated file, edited to match, names them in its section "What this file does not list", and
+whether any of them is admitted is left to the owner.
 
 **The owner's answers of 2026-12-03** to the window-2 plan's questions (40a to 40c) and to Q-W2-3 and its three
 companions (43a to 43d) are quoted verbatim in JSD-0088's section "SJL-15.4's cut-over record, window 2", which this
 branch begins. In short: v05 to v07 leave SJL-15.4's list for a change after window 2's evidence merges (40a); the `""`
 loads are fixed in window 2 under the conditions quoted (40b); the tokenizer row is listed below (40c); window 2's
 product code takes only token-anchored placement, RS3 following a Dynamic resolution's fallback to `Global`, and the
-loop checks 2207 and 2208 (43b); what that code cannot give back is admitted by row in the dated file (43a), an
-admission-only list being the manifest's admission at any length and not class R (43c); and the template `--checks` row
-is revised to the library's nesting refusal (43d).
+loop checks 2207 and 2208 (43b); what that code cannot give back, of the causes the question named, is admitted by row
+in the dated file (43a), an admission-only list being the manifest's admission at any length and not class R (43c); and
+the template `--checks` row is revised to the library's nesting refusal (43d).
 
 **The tokenizer row, listed (R16b's "a --checks row outside the population that the window's merge deletes or rewrites
 because it reads a type the window deletes", under answer 40c).** The row "the shared and slice tokenizers agree on the
