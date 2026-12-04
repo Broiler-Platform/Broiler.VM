@@ -2,7 +2,7 @@
   "bundle": "sjl-15-001",
   "milestone": "SJL-15",
   "window": "window 1, SJL-15.3 (the lowering reads the shared semantic model; the binder pass deleted); window 2, SJL-15.4, is not taken",
-  "collected-at": "79fde71283f8bb9d82f57d70d98d0285876b0653",
+  "collected-at": "57855d488e727416b8d5acb8bd397d9af8745b73",
   "describes": "the tree of collected-at under docs/evidence/sjl-15-001/: every file there but this manifest, which is committed on top of it; each file listed by its path in the bundle and the SHA-256 of the bytes git stores for it at collected-at",
   "worktree-clean": true,
   "hash-method": "sources and rule files: the git blob id of each path at source-revision, the window-1 after commit (rule files at collected-at, equal to the after commit's); the bundle's files: sha256 of each blob as git stores it at collected-at",
@@ -32,7 +32,8 @@
     "decision-rule-area-revised-2026-11-30b.md": "7a35664a2a26bb0c8e63ad581fc7022ebe2a3355",
     "decision-rule-area-revised-2026-11-30c.md": "7bf0fca08b9d4bd4032d3e467454b07b39005784",
     "decision-rule-area-revised-2026-12-04.md": "d031b3fe2ea9553f136daf4eef793d8856966ead",
-    "decision-rule-area-revised-2026-12-04b.md": "743fe6894653dbf3bfdc2f667fc736bff8150b5f"
+    "decision-rule-area-revised-2026-12-04b.md": "743fe6894653dbf3bfdc2f667fc736bff8150b5f",
+    "decision-rule-area-revised-2026-12-04c.md": "365477595424b9835236d394d240affeb84f7f05"
   },
   "readings": {
     "A": "read MET on the retained runs of window 1, limited to them; waits for window 2 (reading PR-1) (README section of 2026-12-03, part A)",
@@ -1102,6 +1103,8 @@
     "decision-rule-area-revised-2026-12-04.md": "b624ca687c15b7ac7e21e71203d5a3b4ba1112809921584247b61b0ce553ba88",
     "decision-rule-area-revised-2026-12-04b-admitted.tsv.gz": "1fe5870137cb8501cbf3d093015b811ba79d8fbc1cc11fed38bf45f932bf4e41",
     "decision-rule-area-revised-2026-12-04b.md": "6e65bd61263d70d9d4c2c176e215ba784dec89f28e4c4bd263fb22e130492f3f",
+    "decision-rule-area-revised-2026-12-04c-admitted.tsv.gz": "e9904a4d9da48a8c165954950b5892a7dc225e48a07bfdc1651b66c8816f8468",
+    "decision-rule-area-revised-2026-12-04c.md": "be040b9e6ed9b700de420d48367f2f977dabac899aee2e6b166050b30d416922",
     "decision-rule-area.md": "ff6b6793068ef66324e01606b5c98fe8e35e4e910ef09f0ec388c0ec5b809ae6",
     "first-takings/after/DONE": "8221ac66be71558c921fb44cfb66f7997699aea754d917763882d6d9eddc836e",
     "first-takings/after/J-DONE": "8221ac66be71558c921fb44cfb66f7997699aea754d917763882d6d9eddc836e",
