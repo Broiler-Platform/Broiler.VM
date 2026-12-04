@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   27
-// Annotated:        27/27
+// Relevant units:   28
+// Annotated:        28/28
 // Exempt:           10
-// Human-reviewed:   0/27
+// Human-reviewed:   0/28
 // IP risk:          None
 // Security risk:    High
-// Criteria:         19/19
+// Criteria:         20/20
 // Resource impact:  2/10 max
-// Unverified:       27
+// Unverified:       28
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -218,10 +218,49 @@ public sealed class SliceSourceCompiler
     /// compilation and not once per stage: every stage below walks the same tree, and each of them
     /// recurses over it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=29FC47
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=FF651D
     // Broiler-Falsified-If: a stage below runs on the caller's stack rather than the declared one
     // Broiler-Human:        PENDING
     private static SliceCompilation CompileOnTheDeclaredStack(
+        string source, SliceParseOptions options)
+    {
+        // (2026-12-04, SJL-15.4's window 2, its third code commit.) The slice path parses with the shared library and
+        // the model (reading PR-W2-26a): the library's first refusal is the unit's answer; otherwise the static
+        // semantics over the shared tree and the model refuse or admit (rows SC1, DE1-DE3, RS1, RS3, RS4, SL3), the
+        // unit's strictness is the model's (row FF1), and an admitted unit's binding table is allocated once, from the
+        // model, in row SL1's base order (reading PR-W2-4). Until the lowering reads the shared tree (the window's next
+        // commit), an admitted unit is lowered from the slice parser's tree as before; where the slice tokenizer or
+        // parser refuses a unit the library and the admission accept, its refusal stays the answer until then.
+        var parsed = JsFrontend.ParseSlice(source, options, model: true);
+
+        if (parsed.Refusal is not null || parsed.Tree is null || parsed.Model is null)
+        {
+            return new SliceCompilation(null, [parsed.Refusal!], options.GoalIsStrict);
+        }
+
+        var strict = parsed.Model.FactsOf(parsed.Tree).IsStrict;
+        var refusals = SliceStaticSemantics.Validate(parsed.Tree, parsed.Model, parsed.Tokens);
+
+        if (refusals.Count > 0)
+        {
+            return new SliceCompilation(null, [.. refusals], strict);
+        }
+
+        var lowered = LowerFromTheSliceParsersTree(source, options);
+
+        return lowered.Succeeded || lowered.Diagnostics.Count == 0 || (int)lowered.Diagnostics[0].Code is >= 2301 and <= 2399
+            ? lowered with { IsStrict = strict, Bindings = SliceModelSemantics.Allocate(parsed.Model) }
+            : lowered;
+    }
+
+    /// <summary>
+    /// The lowering's input until the window's next commit: the slice parser's tree, and the slice static semantics'
+    /// resolutions over it, which the lowering's slot lookup reads.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=EB927E
+    // Broiler-Falsified-If: an admitted unit is lowered from a tree other than the one its slots were resolved over
+    // Broiler-Human:        PENDING
+    private static SliceCompilation LowerFromTheSliceParsersTree(
         string source, SliceParseOptions options)
     {
         var tokenizer = new SliceTokenizer(source);

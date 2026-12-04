@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   6
-// Annotated:        6/6
+// Relevant units:   9
+// Annotated:        9/9
 // Exempt:           6
-// Human-reviewed:   0/6
+// Human-reviewed:   0/9
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         5/5
 // Resource impact:  2/10 max
-// Unverified:       6
+// Unverified:       9
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -266,6 +266,71 @@ internal static class JsFrontend
 
         return [];
     }
+
+    /// <summary>
+    /// The slice path's parse of one unit (SJL-15.4, reading PR-W2-26a): the shared tree, the semantic model, the
+    /// retained tokens; or the library's first refusal mapped onto this family's registry, with no tree.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=1ED0F1
+    // Broiler-Human:        PENDING
+    internal sealed record SliceParsed(
+        ProgramNode? Tree,
+        Broiler.ECMAScript.Semantics.SemanticModel? Model,
+        System.Collections.Generic.IReadOnlyList<Token> Tokens,
+        SliceSourceDiagnostic? Refusal);
+
+    /// <summary>
+    /// The slice path's own parse entry (SJL-15.4, reading PR-W2-26a): the library's parse with the semantic model
+    /// asked for where <paramref name="model"/> says so and the tokens retained for every goal, and no admission walk.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// <b>It shares only <see cref="Request"/> with <see cref="Parse"/>, and <see cref="Parse"/> is unchanged</b>: the
+    /// wide path keeps its admission walk and its model-off second parse, and the slice path keeps the model of every
+    /// unit the library accepts, which its static semantics reads (rows RS3 and RS4, FF1, SL1). A unit the library
+    /// refuses has no tree, and its first refusal, mapped by <see cref="JsFrontendDiagnostics"/>, is the unit's answer.
+    /// </para>
+    /// <para>
+    /// <b>The tokens are retained for scripts as well as modules</b>, because the slice path's admission places a link
+    /// or an operator at its token, as the slice parser placed it (decision D15; the owner's answer 43b of 2026-12-03,
+    /// "token-anchored placement"). The request is otherwise <see cref="Request"/>'s, forced strictness off.
+    /// </para>
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=8114DA
+    // Broiler-Human:        PENDING
+    internal static SliceParsed ParseSlice(string text, SliceParseOptions options, bool model)
+    {
+        var result = SyntaxParser.Parse(WithTokens(Request(text, options, forceStrict: false, model, null)));
+
+        if (result.Diagnostics.Count == 0 && result.Tree is not null)
+        {
+            return new SliceParsed(result.Tree, result.Model, result.Tokens, null);
+        }
+
+        if (result.Diagnostics.Count == 0)
+        {
+            throw new System.Diagnostics.UnreachableException("the library answered neither a tree nor a refusal");
+        }
+
+        return new SliceParsed(null, null, [], JsFrontendDiagnostics.Map(result.Diagnostics[0], text));
+    }
+
+    /// <summary><see cref="Request"/>'s request with its tokens retained, every other member as it built them.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=9EBD60
+    // Broiler-Human:        PENDING
+    private static ParseRequest WithTokens(ParseRequest request) =>
+        new(request.Source, request.Goal, request.UnicodeTables, request.RegularExpressions)
+        {
+            Switches = request.Switches,
+            Limits = request.Limits,
+            BuildSemanticModel = request.BuildSemanticModel,
+            Context = request.Context,
+            Extensions = request.Extensions,
+            Proposals = request.Proposals,
+            FunctionKind = request.FunctionKind,
+            Meter = request.Meter,
+            RetainTokens = true,
+        };
 
     /// <summary>Whether every diagnostic of a refused parse is one of the model's own, a <c>semantics</c> row.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=3FF6B5
