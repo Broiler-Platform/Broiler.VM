@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   53
-// Annotated:        53/53
+// Relevant units:   50
+// Annotated:        50/50
 // Exempt:           3
-// Human-reviewed:   0/53
+// Human-reviewed:   0/50
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         14/13
 // Resource impact:  2/10 max
-// Unverified:       53
+// Unverified:       50
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -485,89 +485,49 @@ internal static class JsTreeFacts
         _ => (SliceDeclarationKind.Const, JsDisposal.Async),
     };
 
-    /// <summary>An update operator, as its token.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=B312A0
+    /// <summary>
+    /// The binary operator a compound assignment applies, or <see langword="null"/> for <c>=</c> and the logical
+    /// assignments (<c>&amp;&amp;=</c>, <c>||=</c>, <c>??=</c>).
+    /// </summary>
+    /// <remarks>
+    /// (Added 2026-12-04, at SJL-15.4's window 2, reading PR-W2-1: the wide path reads the shared library's operator
+    /// enumerations, and the slice tokenizer's token kinds go with the slice tokenizer. Before, this file mapped each
+    /// shared operator onto its <c>SliceTokenKind</c> - <c>Update</c>, <c>Compound</c>, <c>Unary</c>, <c>Binary</c> and
+    /// <c>Logical</c> - and the lowering and the numeric admission read the token kind; "An assignment operator, as the
+    /// token of its compound form" was <c>Compound</c>'s summary. That map is deleted; this member and
+    /// <see cref="CompoundLogical"/> are what <c>Compound</c> answered, split by kind.)
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=76536F
     // Broiler-Human:        PENDING
-    internal static SliceTokenKind Update(UpdateOperator op) =>
-        op == UpdateOperator.Increment ? SliceTokenKind.PlusPlus : SliceTokenKind.MinusMinus;
-
-    /// <summary>An assignment operator, as the token of its compound form.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=BC8AC9
-    // Broiler-Human:        PENDING
-    internal static SliceTokenKind Compound(AssignmentOperator op) => op switch
+    internal static BinaryOperator? CompoundBinary(AssignmentOperator op) => op switch
     {
-        AssignmentOperator.Assign => SliceTokenKind.Equals,
-        AssignmentOperator.AddAssign => SliceTokenKind.Plus,
-        AssignmentOperator.SubtractAssign => SliceTokenKind.Minus,
-        AssignmentOperator.MultiplyAssign => SliceTokenKind.Star,
-        AssignmentOperator.DivideAssign => SliceTokenKind.Slash,
-        AssignmentOperator.RemainderAssign => SliceTokenKind.Percent,
-        AssignmentOperator.LeftShiftAssign => SliceTokenKind.LessThanLessThan,
-        AssignmentOperator.SignedRightShiftAssign => SliceTokenKind.GreaterThanGreaterThan,
-        AssignmentOperator.UnsignedRightShiftAssign => SliceTokenKind.GreaterThanGreaterThanGreaterThan,
-        AssignmentOperator.BitwiseAndAssign => SliceTokenKind.Ampersand,
-        AssignmentOperator.BitwiseOrAssign => SliceTokenKind.Bar,
-        AssignmentOperator.BitwiseXorAssign => SliceTokenKind.Caret,
-        AssignmentOperator.ExponentAssign => SliceTokenKind.StarStar,
-        AssignmentOperator.AndAssign => SliceTokenKind.AmpersandAmpersand,
-        AssignmentOperator.OrAssign => SliceTokenKind.BarBar,
-        AssignmentOperator.CoalesceAssign => SliceTokenKind.QuestionQuestion,
-        _ => throw new System.ArgumentOutOfRangeException(nameof(op), op, "an assignment operator"),
+        AssignmentOperator.AddAssign => BinaryOperator.Add,
+        AssignmentOperator.SubtractAssign => BinaryOperator.Subtract,
+        AssignmentOperator.MultiplyAssign => BinaryOperator.Multiply,
+        AssignmentOperator.DivideAssign => BinaryOperator.Divide,
+        AssignmentOperator.RemainderAssign => BinaryOperator.Remainder,
+        AssignmentOperator.LeftShiftAssign => BinaryOperator.LeftShift,
+        AssignmentOperator.SignedRightShiftAssign => BinaryOperator.SignedRightShift,
+        AssignmentOperator.UnsignedRightShiftAssign => BinaryOperator.UnsignedRightShift,
+        AssignmentOperator.BitwiseAndAssign => BinaryOperator.BitwiseAnd,
+        AssignmentOperator.BitwiseOrAssign => BinaryOperator.BitwiseOr,
+        AssignmentOperator.BitwiseXorAssign => BinaryOperator.BitwiseXor,
+        AssignmentOperator.ExponentAssign => BinaryOperator.Exponent,
+        _ => null,
     };
 
-    /// <summary>A unary operator, as its token.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=E53F88
+    /// <summary>
+    /// The logical operator a logical assignment applies (<c>&amp;&amp;=</c>, <c>||=</c>, <c>??=</c>), or
+    /// <see langword="null"/> for every other assignment.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=019C35
     // Broiler-Human:        PENDING
-    internal static SliceTokenKind Unary(UnaryOperator op) => op switch
+    internal static LogicalOperator? CompoundLogical(AssignmentOperator op) => op switch
     {
-        UnaryOperator.Delete => SliceTokenKind.Delete,
-        UnaryOperator.Void => SliceTokenKind.Void,
-        UnaryOperator.Typeof => SliceTokenKind.Typeof,
-        UnaryOperator.Plus => SliceTokenKind.Plus,
-        UnaryOperator.Minus => SliceTokenKind.Minus,
-        UnaryOperator.BitwiseNot => SliceTokenKind.Tilde,
-        UnaryOperator.LogicalNot => SliceTokenKind.Bang,
-        _ => throw new System.ArgumentOutOfRangeException(nameof(op), op, "a unary operator"),
-    };
-
-    /// <summary>A binary operator, as its token.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=97D6D8
-    // Broiler-Human:        PENDING
-    internal static SliceTokenKind Binary(BinaryOperator op) => op switch
-    {
-        BinaryOperator.Exponent => SliceTokenKind.StarStar,
-        BinaryOperator.Multiply => SliceTokenKind.Star,
-        BinaryOperator.Divide => SliceTokenKind.Slash,
-        BinaryOperator.Remainder => SliceTokenKind.Percent,
-        BinaryOperator.Add => SliceTokenKind.Plus,
-        BinaryOperator.Subtract => SliceTokenKind.Minus,
-        BinaryOperator.LeftShift => SliceTokenKind.LessThanLessThan,
-        BinaryOperator.SignedRightShift => SliceTokenKind.GreaterThanGreaterThan,
-        BinaryOperator.UnsignedRightShift => SliceTokenKind.GreaterThanGreaterThanGreaterThan,
-        BinaryOperator.LessThan => SliceTokenKind.LessThan,
-        BinaryOperator.GreaterThan => SliceTokenKind.GreaterThan,
-        BinaryOperator.LessThanOrEqual => SliceTokenKind.LessThanEquals,
-        BinaryOperator.GreaterThanOrEqual => SliceTokenKind.GreaterThanEquals,
-        BinaryOperator.Instanceof => SliceTokenKind.Instanceof,
-        BinaryOperator.In => SliceTokenKind.In,
-        BinaryOperator.Equal => SliceTokenKind.EqualsEquals,
-        BinaryOperator.NotEqual => SliceTokenKind.BangEquals,
-        BinaryOperator.StrictEqual => SliceTokenKind.EqualsEqualsEquals,
-        BinaryOperator.StrictNotEqual => SliceTokenKind.BangEqualsEquals,
-        BinaryOperator.BitwiseAnd => SliceTokenKind.Ampersand,
-        BinaryOperator.BitwiseXor => SliceTokenKind.Caret,
-        BinaryOperator.BitwiseOr => SliceTokenKind.Bar,
-        _ => throw new System.ArgumentOutOfRangeException(nameof(op), op, "a binary operator"),
-    };
-
-    /// <summary>A logical operator, as its token.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=9ECCBF
-    // Broiler-Human:        PENDING
-    internal static SliceTokenKind Logical(LogicalOperator op) => op switch
-    {
-        LogicalOperator.And => SliceTokenKind.AmpersandAmpersand,
-        LogicalOperator.Or => SliceTokenKind.BarBar,
-        _ => SliceTokenKind.QuestionQuestion,
+        AssignmentOperator.AndAssign => LogicalOperator.And,
+        AssignmentOperator.OrAssign => LogicalOperator.Or,
+        AssignmentOperator.CoalesceAssign => LogicalOperator.Coalesce,
+        _ => null,
     };
 
     // ---- members, assignments and patterns ---------------------------------------------------------

@@ -161,12 +161,12 @@ public sealed partial class JsCompiler
     // Broiler-Human:        PENDING
     private bool GatedHere(string name) => TryResolveGated(name, 0, out _, out _, out _, out var made) && made >= 0;
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=48DE52
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=7DF2D3
     // Broiler-Human:        PENDING
     private void CompileUnary(UnaryExpression unary)
     {
         var operand = JsTreeFacts.Unwrap(unary.Operand);
-        var op = JsTreeFacts.Unary(unary.Operator);
+        var op = unary.Operator;
 
         switch (op)
         {
@@ -177,7 +177,7 @@ public sealed partial class JsCompiler
             // would have hidden exactly the case a cyclic import produces.
             // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: `typeof` OF AN `arguments` BINDING A
             // BLOCK FUNCTION'S EVALUATION CREATES reads past it, while it is not made, as `typeof` reads an absent name.)
-            case SliceTokenKind.Typeof when operand is Identifier gated && GatedHere(gated.Name):
+            case UnaryOperator.Typeof when operand is Identifier gated && GatedHere(gated.Name):
                 if (Shadowable(gated.Name, gated, out var searched))
                 {
                     EmitDynamicName(gated.Name, gated, searched, wantsBase: false, orUndefined: true);
@@ -190,7 +190,7 @@ public sealed partial class JsCompiler
                 Emit(JsOpcode.TypeOf);
                 return;
 
-            case SliceTokenKind.Typeof when operand is Identifier name &&
+            case UnaryOperator.Typeof when operand is Identifier name &&
                 !Resolvable(name.Name) &&
                 (module is null || !module.Imports.ContainsKey(name.Name)):
                 if (Shadowable(name.Name, name, out var absent))
@@ -218,7 +218,7 @@ public sealed partial class JsCompiler
             // a slot binding is not configurable and the language answers `false`, which is what the
             // fall-back arm pushes. The operand is NOT evaluated on either path, because `delete` of
             // a reference never evaluates it.
-            case SliceTokenKind.Delete when operand is Identifier bare &&
+            case UnaryOperator.Delete when operand is Identifier bare &&
                 Shadowable(bare.Name, bare, out _):
             {
                 // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the static half is
@@ -232,7 +232,7 @@ public sealed partial class JsCompiler
                 return;
             }
 
-            case SliceTokenKind.Delete when operand is MemberExpression { Object: not SuperExpression, Property: not PrivateIdentifier } member:
+            case UnaryOperator.Delete when operand is MemberExpression { Object: not SuperExpression, Property: not PrivateIdentifier } member:
                 CompileExpression(member.Object);
 
                 if (JsTreeFacts.Computed(member) is null)
@@ -252,7 +252,7 @@ public sealed partial class JsCompiler
             // for a reason the language does not give. It is the same chain lowering with the
             // deletion as its last link and `true` as what its short circuit produces, which is
             // exactly what the specification says a short-circuited `delete` completes with.
-            case SliceTokenKind.Delete when operand is ChainExpression chain &&
+            case UnaryOperator.Delete when operand is ChainExpression chain &&
                 JsTreeFacts.Unwrap(chain.Expression) is MemberExpression { Object: not SuperExpression, Property: not PrivateIdentifier } optional:
             {
                 var end = NewLabel();
@@ -282,7 +282,7 @@ public sealed partial class JsCompiler
             // refuses the spelling rather than giving it a reading. Falling through to the arm
             // below would have evaluated the access - throwing on a foreign object - and then
             // answered `true` for a deletion that never happened.
-            case SliceTokenKind.Delete when operand is MemberExpression { Property: PrivateIdentifier }:
+            case UnaryOperator.Delete when operand is MemberExpression { Property: PrivateIdentifier }:
                 throw BinderAdmitted(JsTreeFacts.At(unary), "the deletion of a private element");
 
             // `delete x` FOR A BARE NAME NEVER EVALUATES `x`. The operator takes a reference and
@@ -293,7 +293,7 @@ public sealed partial class JsCompiler
             // deletable and the compiler already knows which names those are.
             // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 32: the arm is EmitStaticDelete, whose
             // body is the arm as it stood with an `arguments` binding's gate read first; the comments below moved there.)
-            case SliceTokenKind.Delete when operand is Identifier plain:
+            case UnaryOperator.Delete when operand is Identifier plain:
                 EmitStaticDelete(plain, 0);
                 return;
 
@@ -301,7 +301,7 @@ public sealed partial class JsCompiler
             // and the key expression are evaluated and before the key is converted (13.5.1.2 step
             // 5, with the key's conversion deferred since ES2024). Until 2026-10-03 the property
             // was read and `true` answered (JSC-254).
-            case SliceTokenKind.Delete when operand is MemberExpression { Object: SuperExpression } inherited:
+            case UnaryOperator.Delete when operand is MemberExpression { Object: SuperExpression } inherited:
                 if (!insideMethod)
                 {
                     throw BinderAdmitted(JsTreeFacts.At(inherited), "a `super` property outside a method");
@@ -319,7 +319,7 @@ public sealed partial class JsCompiler
                 Emit(JsOpcode.ThrowReferenceError);
                 return;
 
-            case SliceTokenKind.Delete:
+            case UnaryOperator.Delete:
                 CompileExpression(unary.Operand);
                 Emit(JsOpcode.Pop);
                 Emit(JsOpcode.LoadTrue);
@@ -333,11 +333,11 @@ public sealed partial class JsCompiler
 
         Emit(op switch
         {
-            SliceTokenKind.Minus => JsOpcode.Negate,
-            SliceTokenKind.Plus => JsOpcode.ToNumber,
-            SliceTokenKind.Bang => JsOpcode.Not,
-            SliceTokenKind.Tilde => JsOpcode.BitwiseNot,
-            SliceTokenKind.Typeof => JsOpcode.TypeOf,
+            UnaryOperator.Minus => JsOpcode.Negate,
+            UnaryOperator.Plus => JsOpcode.ToNumber,
+            UnaryOperator.LogicalNot => JsOpcode.Not,
+            UnaryOperator.BitwiseNot => JsOpcode.BitwiseNot,
+            UnaryOperator.Typeof => JsOpcode.TypeOf,
             _ => JsOpcode.Void,
         });
     }
@@ -581,7 +581,7 @@ public sealed partial class JsCompiler
         EmitScoped(JsOpcode.LoadScoped, (byte)blockDepth, temporary);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=74DF64
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=4C0426
     // Broiler-Human:        PENDING
     private void CompileBinary(BinaryExpression binary)
     {
@@ -598,7 +598,7 @@ public sealed partial class JsCompiler
         {
             var node = chain[i];
             CompileExpression(node.Right);
-            Emit(BinaryOpcode(JsTreeFacts.Binary(node.Operator)));
+            Emit(BinaryOpcode(node.Operator));
         }
     }
 
@@ -632,7 +632,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=229EB0
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=D26EBA
     // Broiler-Human:        PENDING
     private void CompileLogical(LogicalExpression logical)
     {
@@ -651,13 +651,13 @@ public sealed partial class JsCompiler
             var end = NewLabel();
             Emit(JsOpcode.Duplicate);
 
-            switch (JsTreeFacts.Logical(node.Operator))
+            switch (node.Operator)
             {
-                case SliceTokenKind.AmpersandAmpersand:
+                case LogicalOperator.And:
                     Branch(JsOpcode.JumpIfFalse, end);
                     break;
 
-                case SliceTokenKind.BarBar:
+                case LogicalOperator.Or:
                     Branch(JsOpcode.JumpIfTrue, end);
                     break;
 
@@ -674,15 +674,14 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=13DEFA
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=79CE20
     // Broiler-Human:        PENDING
     private void CompileAssignment(AssignmentExpression assignment)
     {
         var target = JsTreeFacts.AssignedTarget(assignment);
-        var op = JsTreeFacts.Compound(assignment.Operator);
         var span = JsTreeFacts.At(assignment);
 
-        if (op == SliceTokenKind.Equals)
+        if (assignment.Operator == AssignmentOperator.Assign)
         {
             if (target is Identifier name)
             {
@@ -740,14 +739,13 @@ public sealed partial class JsCompiler
             throw BinderAdmitted(span, "an assignment to a target that is not a reference");
         }
 
-        if (op is SliceTokenKind.AmpersandAmpersand or SliceTokenKind.BarBar or
-            SliceTokenKind.QuestionQuestion)
+        if (JsTreeFacts.CompoundLogical(assignment.Operator) is not null)
         {
             CompileLogicalAssignment(assignment);
             return;
         }
 
-        var opcode = BinaryOpcode(op);
+        var opcode = BinaryOpcode(JsTreeFacts.CompoundBinary(assignment.Operator)!.Value);
 
         if (target is Identifier identifier)
         {
@@ -848,7 +846,7 @@ public sealed partial class JsCompiler
         Emit(JsOpcode.ThrowReferenceError);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=D3C4BA
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=078CE9
     // Broiler-Human:        PENDING
     private void CompileLogicalAssignment(AssignmentExpression assignment)
     {
@@ -885,13 +883,13 @@ public sealed partial class JsCompiler
         var end = NewLabel();
         Emit(JsOpcode.Duplicate);
 
-        switch (JsTreeFacts.Compound(assignment.Operator))
+        switch (JsTreeFacts.CompoundLogical(assignment.Operator))
         {
-            case SliceTokenKind.AmpersandAmpersand:
+            case LogicalOperator.And:
                 Branch(JsOpcode.JumpIfFalse, end);
                 break;
 
-            case SliceTokenKind.BarBar:
+            case LogicalOperator.Or:
                 Branch(JsOpcode.JumpIfTrue, end);
                 break;
 
@@ -923,7 +921,7 @@ public sealed partial class JsCompiler
     /// path unwinds the base - and the key, when there is one - from underneath the value it read.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=D37AD2
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=1E69E9
     // Broiler-Human:        PENDING
     private void CompileLogicalMemberAssignment(
         AssignmentExpression assignment, MemberExpression member)
@@ -947,13 +945,13 @@ public sealed partial class JsCompiler
 
         Emit(JsOpcode.Duplicate);
 
-        switch (JsTreeFacts.Compound(assignment.Operator))
+        switch (JsTreeFacts.CompoundLogical(assignment.Operator))
         {
-            case SliceTokenKind.AmpersandAmpersand:
+            case LogicalOperator.And:
                 Branch(JsOpcode.JumpIfFalse, kept);
                 break;
 
-            case SliceTokenKind.BarBar:
+            case LogicalOperator.Or:
                 Branch(JsOpcode.JumpIfTrue, kept);
                 break;
 
@@ -1002,7 +1000,7 @@ public sealed partial class JsCompiler
     /// no base on the stack — the home object and the receiver are the frame's — so this is the
     /// narrowest of the four shapes and the only one whose short circuit drops a single value.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=F7F3D8
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=5B2BCA
     // Broiler-Human:        PENDING
     private void CompileLogicalSuperAssignment(
         AssignmentExpression assignment, MemberExpression member)
@@ -1014,13 +1012,13 @@ public sealed partial class JsCompiler
         EmitSuperReadKeepingKey(member);
         Emit(JsOpcode.Duplicate);
 
-        switch (JsTreeFacts.Compound(assignment.Operator))
+        switch (JsTreeFacts.CompoundLogical(assignment.Operator))
         {
-            case SliceTokenKind.AmpersandAmpersand:
+            case LogicalOperator.And:
                 Branch(JsOpcode.JumpIfFalse, kept);
                 break;
 
-            case SliceTokenKind.BarBar:
+            case LogicalOperator.Or:
                 Branch(JsOpcode.JumpIfTrue, kept);
                 break;
 
@@ -1051,7 +1049,7 @@ public sealed partial class JsCompiler
     /// <c>#m</c> is a private METHOD is a program when <c>#m</c> is not nullish, because the store
     /// that would refuse never runs — so the assigning path must be the only one that stores.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=314944
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=7DAB3E
     // Broiler-Human:        PENDING
     private void CompileLogicalPrivateAssignment(
         AssignmentExpression assignment, MemberExpression member)
@@ -1065,13 +1063,13 @@ public sealed partial class JsCompiler
         Emit(JsOpcode.LoadPrivate);
         Emit(JsOpcode.Duplicate);
 
-        switch (JsTreeFacts.Compound(assignment.Operator))
+        switch (JsTreeFacts.CompoundLogical(assignment.Operator))
         {
-            case SliceTokenKind.AmpersandAmpersand:
+            case LogicalOperator.And:
                 Branch(JsOpcode.JumpIfFalse, kept);
                 break;
 
-            case SliceTokenKind.BarBar:
+            case LogicalOperator.Or:
                 Branch(JsOpcode.JumpIfTrue, kept);
                 break;
 

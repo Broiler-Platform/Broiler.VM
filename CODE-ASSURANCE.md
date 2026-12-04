@@ -15,12 +15,12 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 319 |
 | Files carrying an annotation | 319 |
-| Code units | 10967 |
-| Relevant | 6195 |
+| Code units | 10966 |
+| Relevant | 6194 |
 | Exempt by predicate | 4772 |
-| Annotated | 6195 of 6195 (100%) |
-| Human reviewed | 0 of 6195 (0%) |
-| Unverified | 6195 |
+| Annotated | 6194 of 6194 (100%) |
+| Human reviewed | 0 of 6194 (0%) |
+| Unverified | 6194 |
 
 ## Review states
 
@@ -28,7 +28,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6195 |
+| HUMAN_PENDING | 6194 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
@@ -38,7 +38,7 @@ figures below are the measurement of how far from that claim the component is.
 
 | Value | Units |
 |---|---:|
-| None | 1529 |
+| None | 1528 |
 | Low | 6040 |
 | Medium | 90 |
 | High | 0 |
@@ -50,7 +50,7 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1379 |
+| Low | 1378 |
 | Medium | 4329 |
 | High | 1689 |
 | Critical | 253 |
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.7 / 10 |
-| Units scored | 6195 |
+| Units scored | 6194 |
 
 ## High-security review areas
 
@@ -2130,7 +2130,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-10967 of them, exempt and relevant alike - with the fingerprint of its declaration.
+10966 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in
