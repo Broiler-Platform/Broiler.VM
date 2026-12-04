@@ -2198,6 +2198,82 @@ the code's comments.
   Its only effect on that commit's gated answers is T052945, whose after list it makes equal to the dated files'
   order-corrected list.
 
+**The owner's answers of 2026-12-04, 47a to 47d, quoted verbatim, and what each settled** *(Note of 2026-12-04,
+W2-1 part 3, in a records commit after this branch's commits `79fde712` to `c9661dee` and before its fourth code commit
+and any run of window 2; it stands under the note above, which is not rewritten.)* They were asked after W2-1 part 2's
+gated checks (r2, c3b, fx1b, vg1) and commit 4's scratch measurement (d4c, of the candidate `ed951d26`) had been seen,
+and before any window-2 run. Each is the owner's own, not taken under the owner's direction of 2026-10-18. They are
+carried in
+[`decision-rule-area-revised-2026-12-04c.md`](../../../../docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04c.md)
+with its companion list, written after the step-1 scratch measurement of commit 4's draft (d4u, of the candidate
+`b7f7682f`) was seen too.
+- **47a** (2026-12-04, after W2-1 part 2's gated checks and commit 4's scratch measurement were seen; Q-W2-11, T051350
+  and `using`): Asked: "Window 2 stopped at commit 4. Your answer 45a predicted that 8 inputs the base refused would
+  become accepted. One of them, T051350 (`{ using x = x + 1; }`, a test262 `using` test), is instead refused by the new
+  lowering (2206: "x reached the lowering with no resolution"). The cause: the library binds x as a `using` binding, and
+  the slice gives that kind no slot. Accepting it properly needs disposal semantics, which the slice has never had. How
+  should window 2 treat `using`?" Chosen: "Refuse it, admit by row (Recommended)" — "Commit 4 refuses a `using` binding
+  with a lowering refusal that names it as outside the slice, instead of the misleading 'no resolution' text. A new
+  dated file, 12-04c, admits T051350 by row with that answer and says 45a's prediction was wrong for it. Any other
+  `using` input that moves is listed by row before the run, or it is a stop." Not taken: "Lower `using` fully"; "Lower
+  it as const"; "Leave it a regression".
+- **47b** (2026-12-04, same time; Q-W2-12, the old path at commit 3): Asked: "Commit 3 (0ddb267a, local and not pushed)
+  still runs the old slice parser and the old static semantics beside the new model for every admitted unit. That breaks
+  the plan's rule "never two producers in a committed product path" (J88:140). As measured, only the 8 inputs from 45a
+  get an old-path answer (each a parser refusal), and no old static-semantics refusal stands anywhere. Commit 4 removes
+  the old path. What should happen to the interim?" Chosen: "Keep it as an interim (Recommended)" — "A dated text
+  records reading (b): one local interim commit may carry the old path, since commit 4 removes it and the rule judges
+  only the after commit. Commit 4's gated check must show no old-path code left and no old-path answer. History stays as
+  committed (never amend)." Not taken: "Rebuild 3 and 4 as one".
+- **47c** (2026-12-04, same time; Q-W2-13, a refused unit's strictness): Asked: "Since commit 3, when the library
+  refuses a unit it returns no tree, so the slice reports the goal's strictness, not the source's. Two
+  SliceSourcePrograms texts that start with "use strict" (refuse-a-legacy-octal-in-strict-code, pin 2210;
+  refuse-a-strict-reserved-name-as-a-binding, pin 2209) now report IsStrict false where the base reported true. Their
+  outcome and diagnostics are unchanged. Neither dated file lists this, and class R names only outcome and diagnostics.
+  How should these two be treated?" Chosen: "Admit the two by row (Recommended)" — "12-04c (the same new dated file)
+  admits exactly these two rows' IsStrict move by row, with the cause, and says nothing else widens." Not taken: "Read
+  class R as covering it"; "Report the source's strictness".
+- **47d** (2026-12-04, same time; Q-W2-14, the chain walk): Asked: "Commit 3 places nested `new` expressions on a chain
+  like this: every `new` first, outermost first, then the links from last to first. This is the implementer's reading of
+  your answer 43b ("token-anchored placement"). The spike's measured `anchors` code, whose figures 43b was chosen from,
+  rotated only the innermost `new`. The only input it changes is T052945, which this walk makes equal to 12-04b's
+  order-corrected row. Which walk stays?" Chosen: "Keep the committed walk (Recommended)" — "Record it as confirmed by
+  you after the runs were seen. T052945 matches 12-04b's row exactly, and nothing else moves." Not taken: "Use the
+  spike's walk exactly".
+
+What each settled, of the note above:
+- **47a, the decision point at T051350.** The fourth code commit refuses a name the model binds by a `using` declaration
+  (binding kind `Using`) in the slice lowering, at each place the lowering would read or write it. The code is the
+  existing 2304 `ConstructTheLoweringHasNoArmFor`, whose meaning ("a construct the front end admitted and the lowering
+  has no arm for") is the refusal's, and the message names the declaration as outside the slice. It replaces the "no
+  resolution" assertion (2206) for these bindings only. T051350 answers refused, 2304 at 16:13 and at 16:9; the dated
+  file of 2026-12-04c admits it by row with that answer and says answer 45a's prediction was wrong for it. The step-1
+  measurement moved no other `using` input. The library gives `await using` a binding kind of its own (`AwaitUsing`),
+  which the refusal does not name. **For the owner, not decided here:** registry row 2304 (revision 19) reads
+  `defensive`, "no source reaches it: only the lowering's default arms answer it, for a construct the front end admitted
+  and no arm compiles", and `SliceSourceDiagnosticCode`'s remark on it reads "only the lowering's default arms answer
+  it". From the fourth code commit a source of parse-1's corpus, T051350, reaches it through the slice lowering's
+  `using` refusal, which is no default arm. No entry of the retained source corpus (`source.manifest`) does, so rule N7's
+  reading of the row is unchanged, and neither the row nor the remark is revised here.
+- **47b, the interim (options (a) to (c) of the note above).** Reading (b) is the owner's: one local interim commit,
+  `0ddb267a` with `c9661dee`, which only states it, carried the old slice path. The fourth code commit removes it, the
+  rule judges the after commit, and the history stays as committed. From the fourth code commit `SliceSourceCompiler`
+  calls neither the slice tokenizer, the slice parser nor the old `SliceStaticSemantics.Validate(SliceProgram)`. Their
+  files go at the window's deletion commit. Until the fifth code commit the census still builds the slice tokenizer and
+  parser, as the plan orders its commits, and the `--checks` row of answer 40c reads the slice tokenizer until the
+  deletion commit; neither runs the old static semantics.
+- **47c, a library refusal's strictness.** The two programs' `IsStrict` move from true to false
+  (`refuse-a-legacy-octal-in-strict-code`, pin 2210; `refuse-a-strict-reserved-name-as-a-binding`, pin 2209) is admitted
+  by row in the dated file of 2026-12-04c, with its cause, and nothing else widens. Class R is not read as covering
+  strictness. The refusal branch keeps answering the goal's strictness.
+- **47d, the chain walk.** The committed walk is confirmed by the owner after the runs were seen, in place of the spike's
+  innermost-only rotation. T052945's row stands as the dated file of 2026-12-04b lists it.
+- **Named for the owner, admitting nothing.** At the step-1 measurement, the `--checks` row of answer 40c (the shared and
+  slice tokenizers' agreement, deleted with its subject at the window's deletion commit, replacement "none") keeps its
+  verdict `ok`. Its printed detail moves: 295 inputs where it read 291, and three it lists as "accepted by the slice path
+  and refused by the library ... for which neither the rule nor this row gives a reason". The three are J000919, J001298
+  and J001986, three of answer 45a's eight, each a script whose HTML-like comment the row's own library parse refuses.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its
