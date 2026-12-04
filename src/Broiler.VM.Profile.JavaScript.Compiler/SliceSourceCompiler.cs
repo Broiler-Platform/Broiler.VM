@@ -228,9 +228,23 @@ public sealed class SliceSourceCompiler
         // the model (reading PR-W2-26a): the library's first refusal is the unit's answer; otherwise the static
         // semantics over the shared tree and the model refuse or admit (rows SC1, DE1-DE3, RS1, RS3, RS4, SL3), the
         // unit's strictness is the model's (row FF1), and an admitted unit's binding table is allocated once, from the
-        // model, in row SL1's base order (reading PR-W2-4). Until the lowering reads the shared tree (the window's next
-        // commit), an admitted unit is lowered from the slice parser's tree as before; where the slice tokenizer or
-        // parser refuses a unit the library and the admission accept, its refusal stays the answer until then.
+        // model, in row SL1's base order (reading PR-W2-4).
+        //
+        // The interim, stated exactly (corrected 2026-12-04, after review of the commit that wrote this comment; it
+        // read: "Until the lowering reads the shared tree (the window's next commit), an admitted unit is lowered from
+        // the slice parser's tree as before; where the slice tokenizer or parser refuses a unit the library and the
+        // admission accept, its refusal stays the answer until then."). Until the lowering reads the shared tree, every
+        // unit the library accepts and the admission admits is run again through the OLD slice path in
+        // LowerFromTheSliceParsersTree: the slice tokenizer, the slice parser and the old SliceStaticSemantics
+        // .Validate(SliceProgram), which is the scope analysis JSD-0088 deletes. Its resolutions feed the lowering's
+        // slot lookup, and the first refusal of any of the three (the old analysis's own checks among them: 2201, 2202,
+        // 2205 and its RS3) stays the unit's answer, with that path's strictness; only an accepted unit, or a refusal of
+        // the lowering itself (2301-2399), is answered with the model's strictness and the model's binding table. The
+        // plan allows the old path beside the new only in scratch (J88:140, X1: never two producers in a committed
+        // product path), so this interim is an open decision for the owner, recorded in JSD-0088's cut-over record of
+        // window 2 (note of 2026-12-04, after review); nothing here decides it. A unit the library refuses has no tree
+        // (W2-0's M4), so its strictness below is the goal's, not the source's: a refused script that begins with
+        // "use strict" answers IsStrict false where the base answered true, also named there for the owner.
         var parsed = JsFrontend.ParseSlice(source, options, model: true);
 
         if (parsed.Refusal is not null || parsed.Tree is null || parsed.Model is null)
@@ -257,6 +271,13 @@ public sealed class SliceSourceCompiler
     /// The lowering's input until the window's next commit: the slice parser's tree, and the slice static semantics'
     /// resolutions over it, which the lowering's slot lookup reads.
     /// </summary>
+    /// <remarks>
+    /// (2026-12-04, after review.) This is the old slice path whole: the slice tokenizer, the slice parser and the old
+    /// <c>SliceStaticSemantics.Validate(SliceProgram)</c>, the scope analysis JSD-0088 deletes, run over every
+    /// unit the library accepts and the admission admits. The first refusal of any of them is returned as it is, and
+    /// the caller lets it stand as the unit's answer; that interim is an open decision for the owner (JSD-0088's
+    /// cut-over record of window 2).
+    /// </remarks>
     // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=EB927E
     // Broiler-Falsified-If: an admitted unit is lowered from a tree other than the one its slots were resolved over
     // Broiler-Human:        PENDING

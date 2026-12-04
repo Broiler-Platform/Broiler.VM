@@ -2152,6 +2152,52 @@ variant is `("E6", 22)` (`SC/ParseCorpus.cs:158`), and 22 is `InFunction` (2), `
 gives, so those nine inputs' `var arguments` is no strict binding, and their row stands as filed. The lines quoted are
 left as written.
 
+**The slice path's interim at window 2's third code commit, stated exactly, and what it leaves open for the owner**
+*(Note of 2026-12-04, after a review of that commit, `0ddb267a`, on the local branch `vm-w2-2026-12-04`; nothing pushed,
+no run of the rule; nothing here is decided.)* That commit's message says "Nothing here analyses scope" and "where the
+slice tokenizer or parser refuses a unit the library and the admission accept, that refusal stays its answer", and its
+comment in `SliceSourceCompiler` said the same. Both understate the interim. Exactly: for every unit the library accepts
+and the slice semantics over the shared tree admit, `SliceSourceCompiler.LowerFromTheSliceParsersTree` runs the old
+slice path whole, the slice tokenizer, the slice parser and the old `SliceStaticSemantics.Validate(SliceProgram)`, which
+is the scope analysis this record's deletion list removes. Its resolutions feed the lowering's slot lookup, and the first
+refusal of any of the three, the old analysis's own checks (2201, 2202, 2205 and its RS3) among them, stays the unit's
+answer, with that path's strictness; only an accepted unit, or a refusal of the lowering itself (2301 to 2399), is
+answered with the model's strictness and the model's binding table. The commit that adds this note states the same in
+the code's comments.
+- **Why it is open.** The window-2 plan's commit 3 says: "In scratch only, the old path may run beside it to compare
+  binding tables. There are never two producers in a committed product path" (J88:140, X1). W2-1a's spike ran the old
+  path only in scratch, marked "SPIKE ONLY, SCRATCH, NEVER PRODUCT CODE", and answered any refusal of it with a marked
+  2104 at 0:0 rather than passing the refusal through. At `0ddb267a` the old path is in a committed product path, as a
+  second scope-analysis producer, until the lowering reads the shared tree. That lowering's commit (the plan's commit 4)
+  was not made: its scratch measurement answers T051350 with a lowering refusal (2206 at 16:13 and at 16:9) where the
+  dated file of 2026-12-04b predicts `accepted`, which is a decision point of the stage.
+- **What it moves, measured at that commit's gated check.** In sub-population B4 the eight inputs answer 45a names as
+  becoming accepted (T030354, T040469, T051350, J000919, J000966, J001298, J001679 and J001986) keep their base answers,
+  each a slice parser refusal (2101 or 2102). No other B4 input and no `SliceSourcePrograms` text is answered by a
+  refusal of the old path: W2-1 part 1's step 1, whose spike marked every such refusal, marked exactly these eight. So on
+  the corpus and the programs at that check no refusal of the old static semantics stands as an answer; the code path is
+  committed all the same.
+- **Not chosen; for the lead or the owner.** (a) The plan's commits 3 and 4 land as one commit, once T051350 is answered;
+  (b) a recorded reading that the old path may stay in one local interim commit, with no refusal of the old static
+  semantics ever standing as an answer (only the lowering's 2301 to 2399 pass through, and a refusal from the old path is
+  otherwise not taken as the slice answer); (c) another shape the owner names. Whatever is chosen is recorded here.
+- **A library refusal's strictness, for the owner.** The library gives no tree for a refusal (W2-0's M4), so since
+  `0ddb267a` a refused unit's strictness is the goal's, not the source's. Two `SliceSourcePrograms` texts that begin with
+  "use strict" move: `refuse-a-legacy-octal-in-strict-code` (pin 2210) and `refuse-a-strict-reserved-name-as-a-binding`
+  (pin 2209) answer `IsStrict` false where the base answered true; their outcome and diagnostic list (2210 at 1:15, 2209
+  at 1:19) are unchanged. W2-1 part 1's step 1 and the comparison scripts count both under class R's code limb, but
+  R16b's class R speaks of a moved outcome and ordered diagnostic list, not of a refused result's strictness. Whether the
+  move is read as part of class R (a reading after runs, the owner's) or the refusal branch should report the
+  strictness the source declares is not decided here.
+- **The chain walk is the implementer's reading, not the spike's measured code.** The commit's message credits its walk
+  to the owner: "every `new` on a chain of links takes the links after it inside it ... (the owner's answer 43b,
+  token-anchored placement)". The committed walk (`SliceModelSemantics.Chain`, `News` and `Links`) places every `new` on
+  a chain first, outermost first, then the links from the last in the source to the first. The `anchors` option W2-1a
+  measured (spike commit `456a06d8`), whose figures answer 43b chose from, rotated only the innermost `new` of a chain.
+  The difference is the implementer's reading of answer 43b's "token-anchored placement", not the owner's own choice.
+  Its only effect on that commit's gated answers is T052945, whose after list it makes equal to the dated files'
+  order-corrected list.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its

@@ -885,6 +885,21 @@ public sealed class SliceStaticSemantics
 /// tree by the slice semantics' depth rule (answer 43b; not on JSD-0088's deletion list). Every other early error is
 /// the library's, which refused the unit before this walk runs.
 /// </para>
+/// <para>
+/// <b>Not yet the slice path's only static semantics</b> (2026-12-04, after review). Until the lowering reads the
+/// shared tree, <c>SliceSourceCompiler</c> runs every unit this walk admits through the old slice path as well: the
+/// slice tokenizer, the slice parser and the old <c>Validate(SliceProgram)</c> above, the scope analysis JSD-0088
+/// deletes, whose resolutions feed the lowering's slot lookup and whose first refusal (2201, 2202, 2205 and its RS3
+/// among them) stays the unit's answer. That interim is an open decision for the owner, recorded in JSD-0088's
+/// cut-over record of window 2; this class itself analyses no scope.
+/// </para>
+/// <para>
+/// <b>The chain walk is not the spike's measured code.</b> The <c>anchors</c> option W2-1a measured rotated only the
+/// innermost <c>new</c> of a chain; <c>Chain</c> places every <c>new</c> on the chain first, outermost first,
+/// then the links from the last in the source to the first. That is the implementer's reading of answer 43b's
+/// "token-anchored placement", not the owner's own choice; its only measured effect is T052945, whose after list it
+/// makes equal to the dated files' order-corrected list (JSD-0088's cut-over record of window 2).
+/// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=D3AA7D
 // Broiler-Falsified-If: an admitted unit's refusal list differs from the slice parser's walk order over the same constructs, or a name the model binds is refused by RS3
