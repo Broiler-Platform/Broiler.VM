@@ -3,29 +3,19 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   26
-// Annotated:        26/26
-// Exempt:           3
-// Human-reviewed:   0/26
+// Relevant units:   24
+// Annotated:        24/24
+// Exempt:           0
+// Human-reviewed:   0/24
 // IP risk:          None
 // Security risk:    Medium
 // Criteria:         1/0
 // Resource impact:  0/10 max
-// Unverified:       26
+// Unverified:       24
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 namespace Broiler.VM.Profile.JavaScript.Compiler;
-
-/// <summary>Where a node begins in the source text, one-based.</summary>
-/// <remarks>
-/// Every node carries one. A refusal from the validator names a position the reader can find, and
-/// the lowering writes the artifact's canonical position table from these, which is what makes the
-/// table mean something once there is a source to point back at.
-/// </remarks>
-// Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=0E1495
-// Broiler-Human:        PENDING
-public readonly record struct SliceSourceSpan(int Line, int Column);
 
 /// <summary>The base of every node in the validated tree.</summary>
 /// <remarks>
@@ -129,21 +119,6 @@ public sealed record SliceConditionalExpression(
 // Broiler-Human:        PENDING
 public sealed record SliceAssignmentExpression(
     SliceSourceSpan Span, SliceExpression Target, SliceExpression Value) : SliceExpression(Span);
-
-/// <summary>How a binding was introduced.</summary>
-// Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=B9C307
-// Broiler-Human:        PENDING
-public enum SliceDeclarationKind
-{
-    /// <summary><c>var</c>: a member of the enclosing hoisting scope's <c>VarDeclaredNames</c>.</summary>
-    Var = 0,
-
-    /// <summary><c>let</c>: a member of the enclosing scope's <c>LexicallyDeclaredNames</c>.</summary>
-    Let = 1,
-
-    /// <summary><c>const</c>: lexical and immutable.</summary>
-    Const = 2,
-}
 
 /// <summary>One declarator of a variable statement.</summary>
 // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=D3D830

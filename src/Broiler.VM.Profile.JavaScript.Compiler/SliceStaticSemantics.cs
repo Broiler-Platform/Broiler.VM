@@ -3,19 +3,36 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   24
-// Annotated:        24/24
-// Exempt:           16
-// Human-reviewed:   0/24
+// Relevant units:   25
+// Annotated:        25/25
+// Exempt:           19
+// Human-reviewed:   0/25
 // IP risk:          None
 // Security risk:    High
 // Criteria:         14/14
 // Resource impact:  2/10 max
-// Unverified:       24
+// Unverified:       25
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 namespace Broiler.VM.Profile.JavaScript.Compiler;
+
+// (Moved here on 2026-12-04, at SJL-15.4's window 2, from SliceSyntax.cs, whose records window 2 deletes; reading
+// PR-W2-2 of bundle sjl-15-001: the wide path reads this type, so it stays, public until no public type names it.)
+/// <summary>How a binding was introduced.</summary>
+// Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=B9C307
+// Broiler-Human:        PENDING
+public enum SliceDeclarationKind
+{
+    /// <summary><c>var</c>: a member of the enclosing hoisting scope's <c>VarDeclaredNames</c>.</summary>
+    Var = 0,
+
+    /// <summary><c>let</c>: a member of the enclosing scope's <c>LexicallyDeclaredNames</c>.</summary>
+    Let = 1,
+
+    /// <summary><c>const</c>: lexical and immutable.</summary>
+    Const = 2,
+}
 
 /// <summary>One binding: its name, how it was declared, and the frame slot it was given.</summary>
 /// <remarks>

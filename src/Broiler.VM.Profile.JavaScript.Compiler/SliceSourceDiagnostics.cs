@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   5
-// Annotated:        5/5
+// Relevant units:   6
+// Annotated:        6/6
 // Exempt:           47
-// Human-reviewed:   0/5
+// Human-reviewed:   0/6
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  0/10 max
-// Unverified:       5
+// Unverified:       6
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -421,3 +421,15 @@ public sealed record SliceSourceDiagnostic(
                 System.Globalization.CultureInfo.InvariantCulture,
                 $"{(int)Code}:{Code} at {sourceName}:{Line}:{Column}: {Message}");
 }
+
+// (Moved here on 2026-12-04, at SJL-15.4's window 2, from SliceSyntax.cs, whose records window 2 deletes; reading
+// PR-W2-2 of bundle sjl-15-001: the wide path reads this type, so it stays, public until no public type names it.)
+/// <summary>Where a node begins in the source text, one-based.</summary>
+/// <remarks>
+/// Every node carries one. A refusal from the validator names a position the reader can find, and
+/// the lowering writes the artifact's canonical position table from these, which is what makes the
+/// table mean something once there is a source to point back at.
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=0E1495
+// Broiler-Human:        PENDING
+public readonly record struct SliceSourceSpan(int Line, int Column);
