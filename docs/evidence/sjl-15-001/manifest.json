@@ -2,7 +2,7 @@
   "bundle": "sjl-15-001",
   "milestone": "SJL-15",
   "window": "window 1, SJL-15.3 (the lowering reads the shared semantic model; the binder pass deleted); window 2, SJL-15.4, is not taken",
-  "collected-at": "86a5fb746f48711210526e3b50ab65ffb84718e3",
+  "collected-at": "79fde71283f8bb9d82f57d70d98d0285876b0653",
   "describes": "the tree of collected-at under docs/evidence/sjl-15-001/: every file there but this manifest, which is committed on top of it; each file listed by its path in the bundle and the SHA-256 of the bytes git stores for it at collected-at",
   "worktree-clean": true,
   "hash-method": "sources and rule files: the git blob id of each path at source-revision, the window-1 after commit (rule files at collected-at, equal to the after commit's); the bundle's files: sha256 of each blob as git stores it at collected-at",
@@ -31,7 +31,8 @@
     "decision-rule-area-revised-2026-11-30.md": "4bcdd4c4187535cc8286ab95961f129f5a772407",
     "decision-rule-area-revised-2026-11-30b.md": "7a35664a2a26bb0c8e63ad581fc7022ebe2a3355",
     "decision-rule-area-revised-2026-11-30c.md": "7bf0fca08b9d4bd4032d3e467454b07b39005784",
-    "decision-rule-area-revised-2026-12-04.md": "ebfcfef6e15e96e5450bf9a11fa14537bf31a0e4"
+    "decision-rule-area-revised-2026-12-04.md": "d031b3fe2ea9553f136daf4eef793d8856966ead",
+    "decision-rule-area-revised-2026-12-04b.md": "743fe6894653dbf3bfdc2f667fc736bff8150b5f"
   },
   "readings": {
     "A": "read MET on the retained runs of window 1, limited to them; waits for window 2 (reading PR-1) (README section of 2026-12-03, part A)",
@@ -67,7 +68,7 @@
     "docs/evidence/sjl-13-001/inputs/fuzz-seeds.txt": "abf34043f630816fbdf488e1d228685cfcb8756d"
   },
   "files": {
-    "README.md": "12b21452dbc6251c9e048a9c17a574d974b5723ec8bbbfd989babcdae93ce35c",
+    "README.md": "3017504a5774842525667ee288e2e8386658afe34a222566b8ca59476a87aa31",
     "after/DONE": "8221ac66be71558c921fb44cfb66f7997699aea754d917763882d6d9eddc836e",
     "after/J-DONE": "8221ac66be71558c921fb44cfb66f7997699aea754d917763882d6d9eddc836e",
     "after/archive.txt": "276bc895ac37138e643dbca7475790756b86becd07039489739348cbcfb5bfb2",
@@ -1097,8 +1098,10 @@
     "decision-rule-area-revised-2026-11-30.md": "63647edf7aea8615ae6e9739494bf895e14d73dc48e0d2863d07bcf3c422ae78",
     "decision-rule-area-revised-2026-11-30b.md": "f5c5f4894b65fc9b7d195bc7b1bd2b163754429d76691c9075d8feb2469295a7",
     "decision-rule-area-revised-2026-11-30c.md": "03490bde576a6d04b7e1292138363e21cf45dec9429f99d331089c3162be3ad2",
-    "decision-rule-area-revised-2026-12-04-admitted.tsv.gz": "462e18a6ae92118db52b42f1d9a9a434281a48deef56fddf83fd1f3d489237dd",
-    "decision-rule-area-revised-2026-12-04.md": "5e57dc2d2ef5aff4b076d38cfe50c097bdbee5d34cb2f177316f537e6603bb9a",
+    "decision-rule-area-revised-2026-12-04-admitted.tsv.gz": "2f6fce555e17bf81dc64dc89719c39e4638ce2958c5d575938d0013855ce0810",
+    "decision-rule-area-revised-2026-12-04.md": "b624ca687c15b7ac7e21e71203d5a3b4ba1112809921584247b61b0ce553ba88",
+    "decision-rule-area-revised-2026-12-04b-admitted.tsv.gz": "1fe5870137cb8501cbf3d093015b811ba79d8fbc1cc11fed38bf45f932bf4e41",
+    "decision-rule-area-revised-2026-12-04b.md": "6e65bd61263d70d9d4c2c176e215ba784dec89f28e4c4bd263fb22e130492f3f",
     "decision-rule-area.md": "ff6b6793068ef66324e01606b5c98fe8e35e4e910ef09f0ec388c0ec5b809ae6",
     "first-takings/after/DONE": "8221ac66be71558c921fb44cfb66f7997699aea754d917763882d6d9eddc836e",
     "first-takings/after/J-DONE": "8221ac66be71558c921fb44cfb66f7997699aea754d917763882d6d9eddc836e",
