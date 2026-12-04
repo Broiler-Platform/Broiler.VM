@@ -2067,14 +2067,62 @@ They were asked after W2-1a's scratch spike (workflow run `wf_8f7b7c02-8bd`, the
 Answer 43a is carried by bundle `sjl-15-001`'s dated rule file
 [`decision-rule-area-revised-2026-12-04.md`](../../../../docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04.md),
 filed in this branch's records commit with its companion list, together with answers 43c and 43d. *(Note of
-2026-12-04, later the same day, before any run of window 2.)* 85 rows of that list, whose cause the question of answer
-43a did not name (the slice parser's misparses, which the library's parse corrects; inputs refused at the base whose
-after answer, accepted, was not measured; and the library's model refusal with a tree), are taken off it in a later
-records commit and stay regressions; the dated file names them, and whether any of them is admitted is left to the
-owner. Answer 43b binds window 2's code: the slice path's walk of the shared tree places a link or an operator at its
+2026-12-04, third, after the owner's answers 45a to 45d below and before any run of window 2.)* A note of the same day,
+filed here in the records commit `86a5fb74`, read: "*(Note of 2026-12-04, later the same day, before any run of window
+2.)* 85 rows of that list, whose cause the question of answer 43a did not name (the slice parser's misparses, which the
+library's parse corrects; inputs refused at the base whose after answer, accepted, was not measured; and the library's
+model refusal with a tree), are taken off it in a later records commit and stay regressions; the dated file names them,
+and whether any of them is admitted is left to the owner." It is removed, because it is no longer true: by answer 45c
+the dated file and its list are put back to the text and bytes `a1287638` filed, and by answer 45a the 85 rows are
+admitted by row in the dated file of 2026-12-04b, both below. Answer 43b binds window 2's code: the slice path's walk of the shared tree places a link or an operator at its
 token, RS3 follows a Dynamic resolution's fallback to `Global`, and the loop checks 2207 and 2208 are kept over the
 tree; no product code imitates the deleted slice analysis or turns off a library check on the slice entry. The row of
 answer 43d is revised, with a dated comment quoting what it replaces, in the commit where its answer moves.
+
+**The owner's answers of 2026-12-04, 45a to 45d, quoted verbatim; each is the owner's own.** *(Added 2026-12-04, in a
+records commit after this branch's commits `a1287638` to `8eae627d` and before any run of window 2.)* They were asked
+after W2-1 part 1's step 1 (the gated scratch measurement of answer 43b's code set, 07:22:05Z to 07:31:11Z), its commits
+and their gated checks, and a review of them, had been seen, and before any window-2 run.
+- **45a** (2026-12-04, after W2-1 part 1's step 1 and commits 0-2 were seen; Q-W2-7, the 85 held rows): Asked: "Window
+  2's measured list (W2-1 part 1, run on your 43b code set) holds 85 rows whose causes your 43a question did not name.
+  They are now held off the dated file, so they count as regressions. 13 inputs (plus 11 census files and 51 census
+  lines) are where the base slice parser misread the text and the library reads it correctly. 8 inputs refused at the
+  base become accepted. V000040 and V000049 are refused by the library's model with a tree, so the manifest is not
+  reported first. Product code can bring none of them back without the imitations you declined in 43b. How should they
+  be read?" Chosen: "Admit by row, new file (Recommended)" — "A second dated file of 2026-12-04, written after step 1
+  was seen and before any window-2 run, admits the 85 by row with their causes. It says the 8 become accepted. Nothing
+  else widens." Not taken: "Admit all but the 8"; "Keep them regressions".
+- **45b** (2026-12-04; Q-W2-8, the branch past the decision point): Asked: "The W2-1 brief said: if step 1's list held a
+  cause you were not told of, make commit 0 without the dated file and stop before commit 1. The stage made commits 1
+  and 2 anyway (local branch vm-w2-2026-12-04, nothing pushed). Both were gated and verified: nothing moved in B1-B5,
+  the census, --checks, programs or test262. Keep them, or rebuild the branch?" Chosen: "Keep commits 1 and 2
+  (Recommended)" — "They move nothing and were gated alone, as the plan asks. The departure is recorded in the
+  records." Not taken: "Rebuild the branch".
+- **45c** (2026-12-04; Q-W2-9, the edited dated file): Asked: "The dated rule file
+  decision-rule-area-revised-2026-12-04.md, filed in commit a1287638, was then edited in a new commit (86a5fb74) to take
+  the 85 rows off its list. This was before any window-2 run, the edit is disclosed in the file, and the branch is
+  local. The rule's convention is that a filed dated file is never edited: a change is a new dated file. What should
+  stand?" Chosen: "New file, restore text (Recommended)" — "A new commit puts the 2026-12-04 file back to a1287638's
+  text. Its correction (and the 85 rows, per your other answer) goes in a new dated file 2026-12-04b. The convention
+  holds; the history shows both." Not taken: "Keep the edit, disclosed".
+- **45d** (2026-12-04; Q-W2-10, 2201/2202 on the empty name and HTML-like comments): Asked: "Window 2's dated file also
+  admits 118 inputs where the base gave 2201/2202 on an empty destructuring name (checks JSD-0088 deletes; e.g.
+  T017448), and 8 with HTML-like comments. Your 43a question did not name these causes. Only 43b's companion question
+  named 'checks-empty' as an imitation not taken. Do they stay admitted?" Chosen: "Keep them admitted (Recommended)" —
+  "Admitted by row as listed. Not keeping the deleted checks (43b) implies these lists move. The dated file names them
+  'for the owner' with this answer quoted." Not taken: "Hold them off the list".
+
+By answer 45c, the records commit that adds this paragraph puts
+[`decision-rule-area-revised-2026-12-04.md`](../../../../docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04.md)
+and its companion list back to the blobs `a1287638` filed (`d031b3fe`, and `2f0f9f3b`, whose bytes' SHA-256 is
+`2f6fce55…`), and files
+[`decision-rule-area-revised-2026-12-04b.md`](../../../../docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04b.md)
+with its companion list: it carries the corrections found after the revision of 2026-12-04 was filed, admits the 85
+rows by row with their causes under answer 45a (the 8 inputs refused at the base become accepted, their after answer
+predicted until the slice lowering's and census's commits measure it), names for the owner the 118 rows of 2201 and
+2202 on the empty name and the 8 of HTML-like comments under answer 45d, and records answer 45b; its list is the list
+of record, and the list of 2026-12-04 stands where the two agree. By answer 45b, the code commits `d48dd69d` and
+`8fa73faa`, made past W2-1 part 1's decision point, stay on the branch.
 
 **p9's edition answer, corrected** *(the session's reading PR-W2-9, under the owner's direction of 2026-10-18; flagged to
 the owner as information with the window-2 plan's questions).* This record says, in the addition of 2026-12-01 on
