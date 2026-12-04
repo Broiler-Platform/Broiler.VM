@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   64
-// Annotated:        64/64
-// Exempt:           27
-// Human-reviewed:   0/64
+// Relevant units:   66
+// Annotated:        66/66
+// Exempt:           28
+// Human-reviewed:   0/66
 // IP risk:          None
 // Security risk:    High
 // Criteria:         23/23
 // Resource impact:  2/10 max
-// Unverified:       64
+// Unverified:       66
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -918,28 +918,53 @@ public sealed class SliceStaticSemantics
 internal sealed class SliceModelSemantics
 {
     private readonly ProgramNode tree;
-    private readonly Sem.SemanticModel model;
+    private readonly Sem.SemanticModel? model;
     private readonly System.Collections.Generic.IReadOnlyList<Token> tokens;
     private readonly System.Collections.Generic.List<SliceSourceDiagnostic> diagnostics = [];
+    private readonly System.Collections.Generic.Dictionary<SliceConstructKind, int>? occurrences;
+    private readonly System.Collections.Generic.HashSet<SliceConstructKind>? here;
     private int iterationDepth;
 
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=723A9B
+    // Broiler-Human:        PENDING
     private SliceModelSemantics(
-        ProgramNode tree, Sem.SemanticModel model, System.Collections.Generic.IReadOnlyList<Token> tokens)
+        ProgramNode tree, Sem.SemanticModel? model, System.Collections.Generic.IReadOnlyList<Token> tokens, bool census)
     {
         this.tree = tree;
         this.model = model;
         this.tokens = tokens;
+
+        if (census)
+        {
+            occurrences = [];
+            here = [];
+        }
     }
 
     /// <summary>The admission's refusals in the slice path's walk order, over an accepted unit's tree and model.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=9BD3E7
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=3B0A75
     // Broiler-Human:        PENDING
     internal static System.Collections.Generic.IReadOnlyList<SliceSourceDiagnostic> Validate(
         ProgramNode tree, Sem.SemanticModel model, System.Collections.Generic.IReadOnlyList<Token> tokens)
     {
-        var walk = new SliceModelSemantics(tree, model, tokens);
+        var walk = new SliceModelSemantics(tree, model, tokens, census: false);
         walk.Program();
         return walk.diagnostics;
+    }
+
+    /// <summary>
+    /// The census's counts over a parsed unit's tree (SJL-15.4, row SL5): each construct node's kind, and the kinds the
+    /// unit holds, by the same walk and the same fixed map as the admission, refusing nothing.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=F06BD7
+    // Broiler-Human:        PENDING
+    internal static (System.Collections.Generic.IReadOnlyDictionary<SliceConstructKind, int> Occurrences,
+        System.Collections.Generic.IReadOnlyCollection<SliceConstructKind> Kinds) Census(
+        ProgramNode tree, System.Collections.Generic.IReadOnlyList<Token> tokens)
+    {
+        var walk = new SliceModelSemantics(tree, null, tokens, census: true);
+        walk.Program();
+        return (walk.occurrences!, walk.here!);
     }
 
     /// <summary>
@@ -1025,7 +1050,7 @@ internal sealed class SliceModelSemantics
     }
 
     /// <summary>One statement, as the slice parser read it: a construct node with the children it kept, or a walk.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=BF39B7
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=F16352
     // Broiler-Falsified-If: a statement kind the slice parser read as a construct is walked without its construct node
     // Broiler-Human:        PENDING
     private void Statement(Statement statement)
@@ -1106,7 +1131,7 @@ internal sealed class SliceModelSemantics
                 {
                     Construct(SliceConstructKind.Label, exit.Span, null);
                 }
-                else if (iterationDepth == 0)
+                else if (here is null && iterationDepth == 0)
                 {
                     Refuse(SliceSourceDiagnosticCode.IllegalBreak, "`break` has no enclosing breakable statement", exit.Span);
                 }
@@ -1118,7 +1143,7 @@ internal sealed class SliceModelSemantics
                 {
                     Construct(SliceConstructKind.Label, exit.Span, null);
                 }
-                else if (iterationDepth == 0)
+                else if (here is null && iterationDepth == 0)
                 {
                     Refuse(SliceSourceDiagnosticCode.IllegalContinue, "`continue` has no enclosing iteration statement", exit.Span);
                 }
@@ -2008,11 +2033,16 @@ internal sealed class SliceModelSemantics
     // ---- names: rows RS3 and RS4 --------------------------------------------------------------------------------
 
     /// <summary>A plain assignment to a name: RS3 over the model's resolution, then RS4 over its declaration's mutability.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=A6F06B
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=76F239
     // Broiler-Falsified-If: an assignment to a constant the model binds is admitted, or one to a mutable binding is refused
     // Broiler-Human:        PENDING
     private void Assigned(Identifier name, SourceSpan assignment)
     {
+        if (model is null)
+        {
+            return;
+        }
+
         var resolution = model.Resolve(name);
 
         if (Unresolvable(resolution))
@@ -2035,12 +2065,12 @@ internal sealed class SliceModelSemantics
     }
 
     /// <summary>A reference: RS3 over the model's resolution.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=1F2466
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=347B72
     // Broiler-Falsified-If: a reference the model resolves to a binding of the unit is refused, or one it resolves as Global is admitted
     // Broiler-Human:        PENDING
     private void Reference(Identifier reference)
     {
-        if (Unresolvable(model.Resolve(reference)))
+        if (model is not null && Unresolvable(model.Resolve(reference)))
         {
             Refuse(
                 SliceSourceDiagnosticCode.UnresolvableIdentifier,
@@ -2114,13 +2144,21 @@ internal sealed class SliceModelSemantics
 
     // ---- recording ----------------------------------------------------------------------------------------------
 
-    /// <summary>A construct node: refused by the manifest where it does not admit the kind, then its children walked.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=86C49A
+    /// <summary>
+    /// A construct node: counted by the census, or refused by the manifest where it does not admit the kind; then its
+    /// children walked.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=8C5C2B
     // Broiler-Falsified-If: a construct the manifest does not admit is not refused, or its children are not walked
     // Broiler-Human:        PENDING
     private void Construct(SliceConstructKind kind, SourceSpan span, System.Action? children)
     {
-        if (!SliceManifest.Admits(kind))
+        if (occurrences is not null && here is not null)
+        {
+            occurrences[kind] = occurrences.TryGetValue(kind, out var count) ? count + 1 : 1;
+            here.Add(kind);
+        }
+        else if (!SliceManifest.Admits(kind))
         {
             Refuse(
                 SliceSourceDiagnosticCode.ConstructOutsideManifest,

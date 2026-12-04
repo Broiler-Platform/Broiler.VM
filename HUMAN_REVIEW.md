@@ -79,9 +79,9 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 319 |
-| Code units | 11024 |
+| Code units | 11025 |
 | Relevant | 6242 |
-| Exempt | 4782 |
+| Exempt | 4783 |
 | Assessed | 6242 of 6242 (100%) |
 | Human reviewed | 0 of 6242 (0%) |
 | Unverified | 6242 |
@@ -100,7 +100,7 @@ annotations and the current fingerprints; nothing stores them.
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 4782 |
+| EXEMPT | 4783 |
 
 ## 5. Aliases In The Tree
 
@@ -185,7 +185,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64BaselineEmitter.cs` | 4 | 4 | 0 | 4 | None | Critical | 3/3 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64ValueEmitter.cs` | 9 | 9 | 0 | 9 | Low | Critical | 4/4 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Walk.cs` | 28 | 16 | 12 | 16 | Low | High | 5/5 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/SliceConstructCensus.cs` | 8 | 8 | 0 | 8 | None | High | 4/4 |
+| `src/Broiler.VM.Profile.JavaScript.Compiler/SliceConstructCensus.cs` | 6 | 6 | 0 | 6 | None | High | 3/3 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/SliceConstructs.cs` | 61 | 6 | 55 | 6 | None | High | 4/4 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/SliceControlFlow.cs` | 8 | 8 | 0 | 8 | None | Medium | 4/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/SliceLowering.cs` | 22 | 22 | 0 | 22 | None | Medium | 0/0 |
@@ -195,7 +195,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript.Compiler/SliceSourceCompiler.cs` | 45 | 33 | 12 | 33 | None | High | 20/19 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/SliceSourceDiagnostics.cs` | 53 | 6 | 47 | 6 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/SliceSourcePrograms.cs` | 12 | 10 | 2 | 10 | None | High | 6/4 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs` | 91 | 64 | 27 | 64 | None | High | 23/23 |
+| `src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs` | 94 | 66 | 28 | 66 | None | High | 23/23 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/SliceSyntax.cs` | 24 | 24 | 0 | 24 | None | Medium | 1/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/SliceTokenizer.cs` | 172 | 50 | 122 | 50 | Low | High | 25/20 |
 | `src/Broiler.VM.Profile.JavaScript.Format/AssemblyMarker.cs` | 1 | 1 | 0 | 1 | None | None | 0/0 |
@@ -905,10 +905,8 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a construct present in a source is not counted, or a count includes a construct the source does not contain
 - `Broiler.VM.Profile.JavaScript.Compiler.SliceConstructCensus.Take(System.Collections.Generic.IEnumerable<string>)` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceConstructCensus.cs` - Security=High, Spec=none cited, `D6A3DE`, PENDING
   - Falsified if: a source that parses contributes no counts, or a source that does not parse is counted as containing nothing
-- `Broiler.VM.Profile.JavaScript.Compiler.SliceConstructCensus.TakeOnTheDeclaredStack(System.Collections.Generic.IEnumerable<string>)` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceConstructCensus.cs` - Security=High, Spec=none cited, `56CB7D`, PENDING
+- `Broiler.VM.Profile.JavaScript.Compiler.SliceConstructCensus.TakeOnTheDeclaredStack(System.Collections.Generic.IEnumerable<string>)` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceConstructCensus.cs` - Security=High, Spec=none cited, `2F2224`, PENDING
   - Falsified if: a source is tokenized, parsed or walked on the caller's stack rather than the declared one
-- `Broiler.VM.Profile.JavaScript.Compiler.SliceConstructCensus.Walk(SliceNode, System.Collections.Generic.Dictionary<SliceConstructKind, int>, System.Collections.Generic.HashSet<SliceConstructKind>)` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceConstructCensus.cs` - Security=High, Spec=none cited, `3B0990`, PENDING
-  - Falsified if: a node reachable in the tree is not visited
 - `Broiler.VM.Profile.JavaScript.Compiler.SliceConstructExpression` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceConstructs.cs` - Security=High, Spec=none cited, `53E46E`, PENDING
   - Falsified if: a construct node drops a child the parser read, so a walk under it counts nothing
 - `Broiler.VM.Profile.JavaScript.Compiler.SliceConstructStatement` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceConstructs.cs` - Security=High, Spec=none cited, `44C22E`, PENDING
@@ -1043,19 +1041,19 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an admitted unit's refusal list differs from the slice parser's walk order over the same constructs, or a name the model binds is refused by RS3
 - `Broiler.VM.Profile.JavaScript.Compiler.SliceModelSemantics.Allocate(Sem.SemanticModel)` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs` - Security=High, Spec=none cited, `D8E741`, PENDING
   - Falsified if: an input accepted at the base gets a slot order other than the base's
-- `Broiler.VM.Profile.JavaScript.Compiler.SliceModelSemantics.Statement(Statement)` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs` - Security=High, Spec=none cited, `BF39B7`, PENDING
+- `Broiler.VM.Profile.JavaScript.Compiler.SliceModelSemantics.Statement(Statement)` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs` - Security=High, Spec=none cited, `F16352`, PENDING
   - Falsified if: a statement kind the slice parser read as a construct is walked without its construct node
 - `Broiler.VM.Profile.JavaScript.Compiler.SliceModelSemantics.Expression(Expression)` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs` - Security=High, Spec=none cited, `7308B2`, PENDING
   - Falsified if: an expression kind the slice parser read as a construct is walked without its construct node, or a link is placed anywhere but its token
 - `Broiler.VM.Profile.JavaScript.Compiler.SliceModelSemantics.Chain(Expression)` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs` - Security=High, Spec=none cited, `D2C3DF`, PENDING
   - Falsified if: a chain's constructs come out in an order other than the slice parser's pre-order over the same source
-- `Broiler.VM.Profile.JavaScript.Compiler.SliceModelSemantics.Assigned(Identifier, SourceSpan)` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs` - Security=High, Spec=none cited, `A6F06B`, PENDING
+- `Broiler.VM.Profile.JavaScript.Compiler.SliceModelSemantics.Assigned(Identifier, SourceSpan)` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs` - Security=High, Spec=none cited, `76F239`, PENDING
   - Falsified if: an assignment to a constant the model binds is admitted, or one to a mutable binding is refused
-- `Broiler.VM.Profile.JavaScript.Compiler.SliceModelSemantics.Reference(Identifier)` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs` - Security=High, Spec=none cited, `1F2466`, PENDING
+- `Broiler.VM.Profile.JavaScript.Compiler.SliceModelSemantics.Reference(Identifier)` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs` - Security=High, Spec=none cited, `347B72`, PENDING
   - Falsified if: a reference the model resolves to a binding of the unit is refused, or one it resolves as Global is admitted
 - `Broiler.VM.Profile.JavaScript.Compiler.SliceModelSemantics.Unresolvable(Sem.Resolution)` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs` - Security=High, Spec=none cited, `A8400B`, PENDING
   - Falsified if: a Dynamic resolution whose fallback is a binding of the unit is refused
-- `Broiler.VM.Profile.JavaScript.Compiler.SliceModelSemantics.Construct(SliceConstructKind, SourceSpan, System.Action?)` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs` - Security=High, Spec=none cited, `86C49A`, PENDING
+- `Broiler.VM.Profile.JavaScript.Compiler.SliceModelSemantics.Construct(SliceConstructKind, SourceSpan, System.Action?)` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs` - Security=High, Spec=none cited, `8C5C2B`, PENDING
   - Falsified if: a construct the manifest does not admit is not refused, or its children are not walked
 - `Broiler.VM.Profile.JavaScript.Compiler.SliceTokenizer` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceTokenizer.cs` - Security=High, Spec=none cited, `5006C2`, PENDING
   - Falsified if: a second call site for this type appears, or a consumer re-reads the source text
