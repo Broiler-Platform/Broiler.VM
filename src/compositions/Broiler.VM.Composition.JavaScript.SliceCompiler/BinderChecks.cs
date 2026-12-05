@@ -58,6 +58,10 @@ namespace Broiler.VM.Composition.JavaScript.SliceCompiler;
 /// label set, accepted from hand-off H20 (class F, row LB1), with its own dated comment; and three Annex B rows are added
 /// for a block function named <c>arguments</c> that the model resolves dynamically, which the commit taking the model's
 /// resolution, <c>82de2bd9</c>, refused with the lowering's defect. "Five rows move" is left as written.)</i>
+/// <i>(Noted 2026-12-05, at SJL-15.4's window 2, reading PR-W2-10; a comment only, no row revised: "three Annex B rows
+/// are added" counts the first of five groups. Window 1 added 32 rows named "annex b:", each group under its own dated
+/// comment: 3 after review on 2026-11-30, 9 under the owner's answer 32, 7 after review of that fix, 7 under the
+/// owner's answer 34, and 6 after review of that stage. The words above are left as written.)</i>
 /// </para>
 /// <para>
 /// <i>Revised 2026-11-09, at SJL-13.3's step 1: the wide path parses through the shared syntax library,
@@ -689,8 +693,11 @@ internal static class BinderChecks
             expected);
 
     /// <summary>
-    /// One row as a script's <see cref="Accepted"/> is, for a module importing a library: it compiles to bytes with
-    /// no diagnostic at all, and without throwing.
+    /// One row as a script's <see cref="Accepted"/> is, for a module compiled beside a library: it compiles to bytes
+    /// with no diagnostic at all, and without throwing.
+    /// <i>(Revised 2026-12-05, at SJL-15.4's window 2, reading PR-W2-10; a comment only: it read "for a module
+    /// importing a library". The four rows that use it request <c>""</c> alone and import nothing; the library unit
+    /// and its resolved request are compiled beside each, unused.)</i>
     /// </summary>
     private static (string, bool, string) AcceptedModule(string name, string source)
     {

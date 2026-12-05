@@ -76,7 +76,8 @@ public sealed partial class JsCompiler
         var outerDepth = blockDepth;
         var outerModule = module;
 
-        // A MODULE IS STRICT WHATEVER IT SAYS, and the binder bound it so.
+        // A MODULE IS STRICT WHATEVER IT SAYS, and the shared model reads it so (revised 2026-12-05, at SJL-15.4's
+        // window 2, reading PR-W2-10: it read "and the binder bound it so"; the binder went at 53eaf9b1).
         strict = view.Program.Strict;
         module = build;
         scope = build.Scope;
@@ -135,8 +136,10 @@ public sealed partial class JsCompiler
                     foreach (var specifier in JsTreeFacts.ImportBindings(import, unitParse.Tokens))
                     {
                         // An import binds a name in strict code, where `arguments` and `eval` are
-                        // not binding names (13.1.1), and binds it once; the binder refused a module
-                        // that does either before any of it was lowered (SJL-12.6 item 2).
+                        // not binding names (13.1.1), and binds it once; the library refuses a module
+                        // that does either before any of it is lowered (revised 2026-12-05, at SJL-15.4's
+                        // window 2, reading PR-W2-10: it read "the binder refused a module that does either
+                        // before any of it was lowered (SJL-12.6 item 2)"; the binder went at 53eaf9b1).
                         if (specifier.Local is "arguments" or "eval" ||
                             build.Imports.ContainsKey(specifier.Local))
                         {
@@ -361,7 +364,10 @@ public sealed partial class JsCompiler
     /// <summary>
     /// Declares every slot the module's own environment holds, before any code is emitted.
     /// </summary>
-    /// <param name="unit">What the binder found the module's top level declares.</param>
+    /// <param name="unit">
+    /// What the shared model found the module's top level declares, read through JsModelView (revised 2026-12-05, at
+    /// SJL-15.4's window 2, reading PR-W2-10: it read "What the binder found the module's top level declares.").
+    /// </param>
     /// <param name="body">The module's statements, whose default export binds a slot of its own.</param>
     /// <param name="build">The module being built.</param>
     /// <remarks>
@@ -376,8 +382,9 @@ public sealed partial class JsCompiler
         System.Collections.Generic.IReadOnlyList<Statement> body,
         ModuleBuild build)
     {
-        // THE MODULE'S `var` NAMES AND FUNCTION DECLARATIONS ARE THE BINDER'S (SJL-12.6 item 1), read
-        // from its top level with each exported declaration in the export's place.
+        // THE MODULE'S `var` NAMES AND FUNCTION DECLARATIONS ARE THE SHARED MODEL'S, read through JsModelView
+        // from its top level with each exported declaration in the export's place (revised 2026-12-05, at
+        // SJL-15.4's window 2, reading PR-W2-10: it read "ARE THE BINDER'S (SJL-12.6 item 1)").
         var names = unit.VarNames;
         var functions = unit.Functions;
 
@@ -387,9 +394,11 @@ public sealed partial class JsCompiler
         }
 
         // A FUNCTION, A CLASS, A `let` AND A `const` OF THIS MODULE ARE ITS LEXICAL DECLARATIONS
-        // (16.2.1.1), where a script's top level would let the later declaration win. The binder
-        // checked, with the import collisions below, before any of the module was lowered (SJL-12.6
-        // item 2), what the lowering checked here before: a function or lexical name declared twice,
+        // (16.2.1.1), where a script's top level would let the later declaration win. The library
+        // refuses, with the import collisions below, before any of the module is lowered, what the
+        // lowering checked here before (revised 2026-12-05, at SJL-15.4's window 2, reading PR-W2-10: it
+        // read "The binder checked, with the import collisions below, before any of the module was lowered
+        // (SJL-12.6 item 2), what the lowering checked here before"): a function or lexical name declared twice,
         // and a function, `let` or `const` that is also a `var` - a class of a `var`'s name is not
         // checked, as it never was. What is left here declares the slots, in the order they always
         // had.
@@ -403,7 +412,9 @@ public sealed partial class JsCompiler
         // the body runs for the same reason a `let` does: an importer may hold a live binding to
         // it, and the slot it reads through has to exist and be uninitialised until the class is
         // evaluated. A DESTRUCTURING DECLARATOR DECLARES EVERY NAME IN ITS PATTERN, each where the
-        // binder's reading of the module's declarations lists it.
+        // shared model's reading of the module's declarations lists it (revised 2026-12-05, at SJL-15.4's
+        // window 2, reading PR-W2-10: it read "each where the binder's reading of the module's declarations
+        // lists it").
         foreach (var declaration in view.ModuleDeclarations)
         {
             Declared(build, declaration.Name, declaration.Constant);
@@ -442,8 +453,10 @@ public sealed partial class JsCompiler
     /// <summary>Records what the module publishes.</summary>
     /// <remarks>
     /// A name published twice, and a local export no declaration or import binds, are early errors
-    /// the binder refuses before any of the module is lowered (SJL-12.6 item 2); the lowering only
-    /// asserts them (<see cref="BinderAdmitted"/>).
+    /// the library refuses before any of the module is lowered; the lowering only asserts them
+    /// (<see cref="BinderAdmitted"/>). <i>(Revised 2026-12-05, at SJL-15.4's window 2, reading PR-W2-10: it read
+    /// "are early errors the binder refuses before any of the module is lowered (SJL-12.6 item 2)"; the binder went
+    /// at 53eaf9b1, and the library has refused them since.)</i>
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=A5AB2C
     // Broiler-Human:        PENDING
