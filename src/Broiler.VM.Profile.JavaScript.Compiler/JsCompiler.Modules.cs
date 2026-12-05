@@ -445,14 +445,17 @@ public sealed partial class JsCompiler
     /// the binder refuses before any of the module is lowered (SJL-12.6 item 2); the lowering only
     /// asserts them (<see cref="BinderAdmitted"/>).
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=9E5CB7
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=A5AB2C
     // Broiler-Human:        PENDING
     private void DeclareExports(
         System.Collections.Generic.IReadOnlyList<Statement> body, ModuleBuild build)
     {
         foreach (var exported in body)
         {
-            if (JsTreeFacts.Exports(exported, unitParse.Tokens, out _) is not { } specifiers)
+            // (Revised 2026-12-05, at SJL-15.4's window 2, the leftover L5: JsTreeFacts.Exports answers no specifier
+            // now, so this call passes none; it read "JsTreeFacts.Exports(exported, unitParse.Tokens, out _)", whose
+            // "out _" the remark below quotes as "out var from".)
+            if (JsTreeFacts.Exports(exported, unitParse.Tokens) is not { } specifiers)
             {
                 continue;
             }

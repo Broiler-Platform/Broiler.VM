@@ -866,25 +866,31 @@ internal static class JsTreeFacts
     };
 
     /// <summary>
-    /// The names an <c>export</c> publishes, each with the place the wide parser gave it, and the module
-    /// specifier it re-exports from, through <see cref="SourceOrNone"/>; <see langword="null"/> for a
-    /// statement that exports nothing. A default export of a class or a function publishes its binding,
-    /// <c>default</c> where it has no name, and of an expression the binding no source can write.
+    /// The names an <c>export</c> publishes, each with the place the wide parser gave it;
+    /// <see langword="null"/> for a statement that exports nothing. A default export of a class or a function
+    /// publishes its binding, <c>default</c> where it has no name, and of an expression the binding no source can
+    /// write.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=EC1F7E
-    // Broiler-Falsified-If: an export's names, their order, spans or local names, or its specifier, differ from the wide parser's
+    /// <remarks>
+    /// <i>(Revised 2026-12-05, at SJL-15.4's window 2, reading PR-W2-8 of bundle sjl-15-001, the leftover L5: the
+    /// output no caller read since <c>a894fd54</c> goes, with its words, a criterion change under rule J10. The
+    /// summary read "The names an <c>export</c> publishes, each with the place the wide parser gave it, and the module
+    /// specifier it re-exports from, through <see cref="SourceOrNone"/>; ...", the criterion "an export's names, their
+    /// order, spans or local names, or its specifier, differ from the wide parser's", and the member took a third
+    /// parameter, "out string from", set to the empty string first and to <c>SourceOrNone(export.Source)</c> for a
+    /// named export and for an <c>export *</c>. A re-export's specifier is <c>JsCompiler.ReExport</c>'s answer.)</i>
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=A157BD
+    // Broiler-Falsified-If: an export's names, their order, spans or local names differ from the wide parser's
     // Broiler-Human:        PENDING
     internal static System.Collections.Generic.List<(SliceSourceSpan Span, string Local, string Exported)>? Exports(
-        Statement statement, System.Collections.Generic.IReadOnlyList<Token> tokens, out string from)
+        Statement statement, System.Collections.Generic.IReadOnlyList<Token> tokens)
     {
-        from = string.Empty;
-
         switch (statement)
         {
             case ExportNamedDeclaration { Declaration: { } declared }:
                 return DeclarationExports(declared);
             case ExportNamedDeclaration export:
-                from = SourceOrNone(export.Source);
                 return ClauseExports(export.Specifiers);
             case ExportDefaultDeclaration export:
             {
@@ -899,7 +905,6 @@ internal static class JsTreeFacts
             }
 
             case ExportAllDeclaration export:
-                from = SourceOrNone(export.Source);
                 return export.Exported is { } exported
                     ? [(TokenBefore(tokens, exported, Word.As), JsCompiler.StarName, ExportName(exported))]
                     : [];
