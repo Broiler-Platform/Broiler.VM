@@ -221,9 +221,22 @@
 2217|UndeclaredPrivateName|embedder-seam|-|semantics|source|refuse-a-private-name-no-class-declares|19
 2218|ReturnOutsideFunction|embedder-seam|-|semantics|source|refuse-a-return-outside-a-function|19
 2219|ReturnInStaticBlock|embedder-seam|-|semantics|source|refuse-a-return-in-a-static-block|19
-2304|ConstructTheLoweringHasNoArmFor|embedder-seam|-|lowering|defensive|no source reaches it: only the lowering's default arms answer it, for a construct the front end admitted and no arm compiles|19
+2304|ConstructTheLoweringHasNoArmFor|embedder-seam|-|lowering|defensive|no entry of the retained source corpus reaches it: the lowering's default arms answer it, for a construct the front end admitted and no arm compiles, and the slice lowering answers it for a using binding, which the parse corpus's T051350 reaches (see the note of 2026-12-05 below)|19
 2305|TemplateTooManyStrings|embedder-seam|-|lowering|defensive|no source reaches it: nothing produces it, because a template literal of 2^32 strings is past every source length this build reads, in both engines|19
 2306|EvalScopeTooDeep|embedder-seam|-|lowering|defensive|no source reaches it: eval code reaches it only past the eval nesting bound no public request can raise|19
 2307|CompileRequestNotServed|embedder-seam|-|lowering|source|refuse-the-value-form-under-the-numeric-manifest|19
 2407|DuplicateImportAttributeKey|embedder-seam|-|parser|source|refuse-an-import-attribute-given-twice|19
 2408|DuplicateModuleKey|embedder-seam|-|lowering|source|refuse-two-modules-under-one-key|19
+#
+# (Noted 2026-12-05, at SJL-15.4's window 2, by the session's reading (j) of 2026-12-04, recorded in JSD-0088's
+# cut-over record of window 2.) Row 2304's case read "no source reaches it: only the lowering's default arms answer
+# it, for a construct the front end admitted and no arm compiles". From the window's fourth code commit (789dc0f7)
+# the slice lowering refuses a binding the shared model gives the kind `using` with this code, by the owner's answer
+# 47a of 2026-12-04 (a refusal that names the declaration as outside the slice), and the parse corpus's input
+# T051350 (test262's using/global-use-before-initialization-in-declaration-statement.js) reaches it so; no entry of
+# the retained source corpus (src/tests/corpus/js-1/source/source.manifest) does. The row stays `defensive`: that
+# kind, and rule N7's count of the rows that hold it, are read against the retained corpora, which no entry of
+# reaches the code, and the case states the reason, which the row now gives. No registry revision is minted: the
+# code's number, name, meaning, half, stage and reachability kind are unchanged, and this file's rule is that a
+# revision dates a code's meaning, never a change in what reaches it. The bundle sjl-15-001's dated file of
+# 2026-12-04c lists T051350's after answer, refused with 2304 at 16:13 and 16:9.

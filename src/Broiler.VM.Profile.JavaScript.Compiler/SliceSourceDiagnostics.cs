@@ -240,8 +240,13 @@ public enum SliceSourceDiagnosticCode
 
     /// <summary>A construct the front end admitted and the lowering has no arm for.</summary>
     /// <remarks>
-    /// Defensive: only the lowering's default arms answer it. Left
+    /// Defensive: no entry of the retained source corpus reaches it. The lowering's default arms answer it, and the
+    /// slice lowering answers it for a binding the shared model gives the kind <c>using</c>, outside the slice (the
+    /// owner's answer 47a of 2026-12-04), which the parse corpus's T051350 reaches. Left
     /// <see cref="ConstructOutsideManifest"/> at registry revision 19, and graded as it was.
+    /// <i>(Revised 2026-12-05, at SJL-15.4's window 2, the session's reading (j) of 2026-12-04: it read "Defensive:
+    /// only the lowering's default arms answer it.", which stopped being true at the window's fourth code
+    /// commit.)</i>
     /// </remarks>
     ConstructTheLoweringHasNoArmFor = 2304,
 
