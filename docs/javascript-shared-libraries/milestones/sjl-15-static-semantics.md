@@ -561,7 +561,7 @@ written.)* The package's code is on the window's branch: the wide path reads the
 (`d48dd69d`); the slice static semantics reads the shared tree and model (`0ddb267a`), the slice lowering and its control
 flow read the shared tree and one allocation (`789dc0f7`), and the census reads the library's parse (`f7734870`);
 `SliceParser`, `SliceTokenizer` and the slice tree are deleted (`94904b5e`); the slice lowering and its slot allocation
-stay, and rule N16 is not revised. The leftovers the records gave window 2 follow, each its own commit: `94904b5e` (the deletion), `02928bcb` (leftovers L3 and L4, the `""` loads), `2a3422bf` (L5), `bd42b29f` (L6's comments) and `42ad4968` (reading (j), code 2304).
+stay, and rule N16 is not revised. The leftovers the records gave window 2 follow, each its own commit: `02928bcb` (leftovers L3 and L4, the `""` loads), `2a3422bf` (L5), `bd42b29f` (L6's comments) and `42ad4968` (reading (j), code 2304).
 The profile's JSD records the decision:
 [JSD-0089](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0089-the-slice-path-is-rebuilt-on-the-shared-tree-and-model.md),
 with [JSC-332](../../../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-332). Nothing here is a run of

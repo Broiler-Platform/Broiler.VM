@@ -2389,15 +2389,31 @@ at `94904b5e`. The history stays as committed. No rule file carries answer 49a: 
   deletion commit with its subject under answer 40c (alternative: a dated note then). Taken: the row is gone at `94904b5e`,
   and no other row changed its text there.
 - **(l)** The native test262 limit-kind change of `dst-offset-caching-{4,5,8}-of-8.js` (fuel to wall clock, verdicts
-  unmoved) is recorded only, R0:134 counting verdicts (alternative: a re-run). The window's later gated checks show the
+  unmoved) is recorded only, R0:134 counting verdicts (alternative: a re-run). Taken for those three files as part 3's
+  check of the fifth code commit showed them: recorded only.
+  *(Note of 2026-12-05, later, at the review of W2-1 part 4: this item went on "The window's later gated checks show the
   same kind on other variants of the native form, in both directions and with no verdict moving, between two checks of
-  one commit as between commits; it is recorded the same way.
+  one commit as between commits; it is recorded the same way." That applied reading (l) beyond the variants it names,
+  after the runs were seen, which is the owner's to decide; it is withdrawn. What the window's gated checks show is
+  named for the owner and not read. In the native form, with every key, verdict and total line identical, the limit
+  kind of an `Exhausted` variant differs between checks on variants reading (l) does not name, and in both directions.
+  Step 0's check g0 of `f7734870` against part 3's c5b, whose candidate `bf4fed2e` built the same files (its gated tree
+  is `f7734870`'s archive file for file), differs on 7 variants: `dst-offset-caching-1-of-8.js` sloppy, `-2-of-8.js`
+  strict, `-4-of-8.js` strict and `TypedArray/sort_large_countingsort.js` sloppy from fuel to wall clock, and
+  `-4-of-8.js`, `-5-of-8.js` and `-8-of-8.js` sloppy from wall clock to fuel. The checks of the commits that follow,
+  each against the check before it, differ on 15 variants (`94904b5e`'s), 8 (`02928bcb`'s), 12 (`2a3422bf`'s), 2
+  (`bd42b29f`'s) and 2 (`42ad4968`'s), in both directions, which add `dst-offset-caching-3-of-8.js`, `-6-of-8.js` and
+  `-7-of-8.js` and `built-ins/decodeURIComponent/S15.1.3.2_A2.5_T1.js`. No check of the window ran native test262 twice
+  on one commit's own archive; g0 and c5b are the nearest pair. Whether these are recorded only, as reading (l)
+  records its three, or re-run, its alternative, is left to the owner.)*
 - **(m)** W2-1 part 3's verifier could not take fresh gated rebuilds of `789dc0f7` and `f7734870`; part 4 starts with a
   fresh gated dev-form check of `f7734870` as its base, compared with part 3's c5b (alternative: a separate
   verification run then). Taken: that check (2026-12-05) agrees with c5b in the parse corpus's every line, both census
   outputs, the programs, `--checks` in both forms, the test outcomes, the twins, the workloads and test262's verdicts
-  in both forms; it differs only in the native limit kind of (l)'s sort and in the per-file census, which c5b did not
-  write.
+  in both forms; it differs only in the native limit kind of seven `Exhausted` variants, verdicts unmoved, and in the
+  per-file census, which c5b did not write. *(Note of 2026-12-05, later, at the review of W2-1 part 4: this item read
+  "the native limit kind of (l)'s sort"; the seven variants fall outside the three that reading (l) names, and (l)'s
+  note of this date names them for the owner, not read.)*
 
 ## What this record does not decide
 

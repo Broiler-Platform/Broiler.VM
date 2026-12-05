@@ -913,7 +913,10 @@ cells name `SliceParser` and the old `SliceStaticSemantics`, deleted at the wind
 is H23 and H25, taken by the same commit (JSD-0083's note of this date); SL5's census reads the library's parse from the
 fifth code commit `f7734870`, its shape unchanged. What the rebuilt path answers differently is admitted by row in the
 bundle's dated rule files of 2026-12-04, 2026-12-04b and 2026-12-04c, or falls in classes H, R and C; window 2's runs
-read it. Row MR1's last cell is not taken by this family: the wide path still computes the module record's requests,
-imports and exports itself, and the window's module-requests change (the owner's answer 40b, commit `02928bcb`)
-keeps that computation; SJL-15.4's cut-over record names it as an observation for the owner. Each is listed in SJL-15.4's
-cut-over record, window 2 (JSD-0088).
+read it. The wide path still computes the module record's requests, imports and exports itself, and the window's
+module-requests change (the owner's answer 40b, commit `02928bcb`) keeps that computation; whether that bears on row
+MR1's last cell is not settled here: SJL-15.4's cut-over record puts it to the owner as information (the MR1
+observation, flag only, no reading taken). Each is listed in SJL-15.4's cut-over record, window 2 (JSD-0088).
+*(Corrected 2026-12-05, later, at the review of W2-1 part 4: the sentence on MR1 read "Row MR1's last cell is not taken by
+this family", which settled the observation that the plan and the cut-over record leave open; it now has the record's
+neutral form. Row MR1 is not among the rows the plan gives this note.)*
