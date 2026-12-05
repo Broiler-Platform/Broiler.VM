@@ -556,6 +556,17 @@ The profile's JSD records the decision, with JSC entries for the plan sentences 
 revised. The slice path's parser and semantics are deleted.", and ended "**Keeping a separate slice
 parser is admissible only as a recorded refusal.**")*
 
+*(Noted 2026-12-05, at SJL-15.4's window 2, on the branch `vm-w2-2026-12-04` before it merges; the package is left as
+written.)* The package's code is on the window's branch: the wide path reads the shared operator enumerations
+(`d48dd69d`); the slice static semantics reads the shared tree and model (`0ddb267a`), the slice lowering and its control
+flow read the shared tree and one allocation (`789dc0f7`), and the census reads the library's parse (`f7734870`);
+`SliceParser`, `SliceTokenizer` and the slice tree are deleted (`94904b5e`); the slice lowering and its slot allocation
+stay, and rule N16 is not revised. The leftovers the records gave window 2 follow, each its own commit: `94904b5e` (the deletion), `02928bcb` (leftovers L3 and L4, the `""` loads), `2a3422bf` (L5), `bd42b29f` (L6's comments) and `42ad4968` (reading (j), code 2304).
+The profile's JSD records the decision:
+[JSD-0089](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0089-the-slice-path-is-rebuilt-on-the-shared-tree-and-model.md),
+with [JSC-332](../../../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-332). Nothing here is a run of
+bundle `sjl-15-001`'s rule for window 2, and nothing is met or accepted.
+
 ### SJL-15.5 — Broiler.JS's compiler consumes it
 
 The following go:
@@ -638,6 +649,12 @@ as written.
    show, from the window-2 base run's reports, the listing committed or retained with the time it was written before
    any after run of window 2 is taken. This is the owner's own decision, not one taken under the owner's direction of
    2026-10-18. No evidence of SJL-15 existed to re-evaluate.)*
+   *(Noted 2026-12-05, at SJL-15.4's window 2, on the branch `vm-w2-2026-12-04` before it merges; the clause is left as
+   written.)* `SliceParser` is gone at the window's deletion commit `94904b5e`, with `SliceTokenizer` and the slice
+   tree. What the slice corpus answers differently is admitted by row in bundle `sjl-15-001`'s dated rule files of
+   2026-12-04, 2026-12-04b and 2026-12-04c, on the owner's answers 43a to 43d, 45a to 45d and 47a to 47d, each written
+   before any run of window 2, or falls in the classes H, R and C; part S reads it at window 2's runs. The clause is not
+   met here.
 6. Artifacts are byte-identical, or every difference is classified.
 7. test262 in both forms meets the rule.
 8. Rules N5 to N9, N12, N16 and N19 hold.

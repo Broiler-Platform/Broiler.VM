@@ -709,6 +709,17 @@ lowering reads the loop a `continue` continues from the model's `TargetOf`, the 
 deleted, and `BinderChecks.cs`'s row revised with a dated comment. Each is a correction of this family by part B's class
 F of bundle `sjl-15-001`, whose runs are window 1's, after its merge.
 
+*(Noted 2026-12-05, at SJL-15.4's window 2, on the branch `vm-w2-2026-12-04`; the rows above are left as written.)*
+H23 and H25 (row SL4 of bundle `sjl-15-001`'s correspondence) are taken by window 2: its deletion commit `94904b5e`
+deletes `SliceTokenizer`, whose `HexNumber` parses admitted white space and `_` in an escape's digits (H23) and whose scan
+of a regular-expression literal and of a `\8` or `\08` escape in strict code H25 names; the slice path's tokens and
+refusals are the shared library's from the window's fourth code commit. The slice halves of H2 and H3 (the three
+`SliceTokenizer` `HexNumber` reads; the tokenizer's code-point read and escape readers on the slice path) and of H13 (the
+slice lexer's white space) go with the same file; their wide halves were closed as these rows record. The inputs H23 and
+H25 reach are class H of bundle `sjl-15-001`'s rule (its revision of 2026-11-16b), read at window 2's runs, not here; the
+window's development comparisons found exactly the two the rule names, `J000262` and `J001009`, in class H. Recorded in
+SJL-15.4's cut-over record, window 2 (JSD-0088's dated section).
+
 ## The owner's decisions of 2026-10-26
 
 Each decision below was taken on 2026-10-26 by the owner, under the direction quoted above, but decision D1, which is

@@ -494,6 +494,12 @@ alternative not taken; none is the owner's own dated answer, asked and answered,
    nodes have internal constructors, and nothing wraps them. Not taken: "a thin internal view over the shared tree".
 3. **Operators.** The shared tree's operators map onto this family's `SliceTokenKind` in `JsTreeFacts`, and the
    lowering compiles them as before. Not taken: "the shared operator enumerations now", which is SJL-15's.
+   *(Noted 2026-12-05, at SJL-15.4's window 2, reading PR-W2-1 of bundle `sjl-15-001`'s README; the item is left as
+   written.)* "The shared operator enumerations now", "which is SJL-15's", is taken: the window's first code commit,
+   `d48dd69d`, makes the wide path's lowering and numeric admission read the shared `BinaryOperator`, `UnaryOperator`,
+   `AssignmentOperator`, `LogicalOperator` and `UpdateOperator` and drops `JsTreeFacts`' token maps, with no wide-path
+   byte, outcome or message moving at its gated check; `SliceTokenKind` goes with `SliceTokenizer.cs` at the window's
+   deletion commit, `94904b5e`, registered by type in rule I5.
 4. **Side tables.** Strictness and the BigInt values are tables keyed by a node's identity, handed on beside the tree.
    Not taken: "a fact carried by a wrapper of each node", which is the view layer not taken.
 5. **One core `CompileFunction`.** Not taken: "a compile method per kind of function node".

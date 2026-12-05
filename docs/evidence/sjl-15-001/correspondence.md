@@ -901,3 +901,19 @@ them (the owner's answer 35d of 2026-12-01, the README's note "Reading PR-26's V
 corrects its row at corpus revision 45 (Broiler-Platform/Broiler.JS#1156, `783e5759`), as the README's note of this
 date, "Answer 35d's correction is made in Broiler.JS", quotes; the cell is read with it, V028 staying as recorded. No
 row's class changes.
+
+*(Noted 2026-12-05, at SJL-15.4's window 2, on the branch `vm-w2-2026-12-04`; every row above is left as written.)*
+Window 2's code commits take the slice path's rows: SC1, DE1 to DE3, FF1, RS1, RS3, RS4 and SL1 are read from the shared
+model by the rebuilt `SliceStaticSemantics` (its one entry over the model, `SliceModelSemantics`) and the one slot
+allocation (`SliceAllocation`), from the window's third code commit `0ddb267a` and its fourth `789dc0f7`; RS3 refuses a
+name the model resolves as global, following a dynamic resolution's fallback, and RS4 a plain assignment to a
+declaration the model answers immutable, as the owner's answer 43b chose; EE1 and EE2 on the slice path are the
+library's first refusal, its tree and model given only for a parse it accepts (W2-0's finding M4); SL2 and SL3's slice
+cells name `SliceParser` and the old `SliceStaticSemantics`, deleted at the window's deletion commit `94904b5e`; SL4
+is H23 and H25, taken by the same commit (JSD-0083's note of this date); SL5's census reads the library's parse from the
+fifth code commit `f7734870`, its shape unchanged. What the rebuilt path answers differently is admitted by row in the
+bundle's dated rule files of 2026-12-04, 2026-12-04b and 2026-12-04c, or falls in classes H, R and C; window 2's runs
+read it. Row MR1's last cell is not taken by this family: the wide path still computes the module record's requests,
+imports and exports itself, and the window's module-requests change (the owner's answer 40b, commit `02928bcb`)
+keeps that computation; SJL-15.4's cut-over record names it as an observation for the owner. Each is listed in SJL-15.4's
+cut-over record, window 2 (JSD-0088).

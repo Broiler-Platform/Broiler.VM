@@ -2274,6 +2274,131 @@ What each settled, of the note above:
   and refused by the library ... for which neither the rule nor this row gives a reason". The three are J000919, J001298
   and J001986, three of answer 45a's eight, each a script whose HTML-like comment the row's own library parse refuses.
 
+**SJL-15.4's cut-over record, window 2: the code** *(Added 2026-12-05, W2-1 part 4, in the records commit after the
+window's deletion commit and its leftover commits, on the local branch `vm-w2-2026-12-04`, nothing pushed, before the
+branch's rehearsal, review and merge and before any run of bundle `sjl-15-001`'s rule for window 2; the notes above are
+left as written.)* This is the code's part of SJL-15.4's cut-over record (reading PR-W2-23); the reading of window 2's
+runs is added at W2-9. Nothing here is a run of the rule, and nothing is declared met or accepted.
+
+- **The window's code commits**, each gated alone from its own `git archive` before the next was made (none is a run of
+  the rule): `d48dd69d` (the wide path reads the shared operator enumerations, reading PR-W2-1); `8fa73faa`
+  (`SliceSourceSpan` and `SliceDeclarationKind` moved out of `SliceSyntax.cs`, reading PR-W2-2); `0ddb267a` (the slice
+  static semantics over the shared tree and model) with `c9661dee` (its interim stated); `789dc0f7` (the slice lowering
+  and control flow on the shared tree, and answer 47a's refusal of a `using` binding); `f7734870` (the census over the
+  library's parse); `94904b5e` (the deletion); `02928bcb`, `2a3422bf`, `bd42b29f` and `42ad4968` (the leftovers, below). The records
+  commits between them are named in the notes above.
+- **Deleted** (JSD-0088's deletion list at window 2, decisions D60 and D-slicetree, with its addition of 2026-12-04), at
+  `94904b5e`: `SliceTokenizer.cs` whole (`SliceTokenizer`, `SliceToken`, `SliceTokenKind`); `SliceParser.cs` whole
+  (`SliceParser`); `SliceSyntax.cs` whole, every record it declared (`SliceNode`, `SliceExpression`, `SliceStatement` and
+  the records deriving from them, `SliceProgram` among them); `SliceConstructExpression` and `SliceConstructStatement`
+  from `SliceConstructs.cs` (reading PR-W2-5); `SliceNodeIdentityComparer`, `SliceBinding` and `SliceBindingTable` from
+  `SliceStaticSemantics.cs` (reading PR-W2-3); and the old slice static semantics' members: its own scope analysis
+  (`Scope`, `HoistVarBindings`, `VarDeclaratorsWithin`, `DeclareVar`, `DeclareLexicalNames`, `DeclareLexical`,
+  `CheckVarLexicalIntersection`, `EnterScope`, `LeaveScope`, `HoistingScope`, `Resolve`'s scope walk), its checks of
+  rows the library makes (`CheckBindingName`; the duplicate-declaration and constant-initialiser checks in
+  `DeclareLexical`; the collision check in `CheckVarLexicalIntersection`; the legacy-octal check in `VisitExpression`;
+  the assignment-target check `VisitAssignmentTarget`), and the members that served only them (its constructor, its
+  `Diagnostics`, `Validate(SliceProgram)`, `VisitStatement`, `VisitConstruct`, `Refuse` and its fields). The
+  `--checks` row "the shared and slice tokenizers agree on the slice path's inputs" goes with
+  `TokenizerAgreementChecks.cs` and its call in `SourceFrontEndChecks.cs`, replacement "none", as the bundle README
+  lists it under answer 40c.
+- **Moved**: `SliceSourceSpan` to `SliceSourceDiagnostics.cs` and `SliceDeclarationKind` to `SliceStaticSemantics.cs`, at
+  `8fa73faa`, public until `94904b5e` made both internal (reading PR-W2-2).
+- **Kept**: `SliceStaticSemantics`, internal and static, holding one entry, `Validate` over the shared tree, its tokens
+  and the model (reading PR-W2-7), which calls `SliceModelSemantics` (the manifest's admission by a fixed map, rows RS3
+  and RS4, the loop checks, and the census walk); `SliceAllocation`, the one slot allocation, read by the lowering and
+  by `SliceCompilation.Bindings` (decision D-tables, reading PR-W2-4); `SliceConstructKind`, `SliceManifest` and the
+  census, its shape unchanged; the slice lowering and `SliceControlFlow`; `SliceSourceCompiler.Compile`'s signature;
+  rule N16's slice manifest on its own path, unrevised.
+- **Rule I5's kinds** (bundle `sjl-15-001`'s revision of 2026-11-16, part D's MET line), at `94904b5e`, in the register's
+  paragraph for SJL-15.4: each type deleted whole by type (the tokenizer's three, `SliceParser`, every record of
+  `SliceSyntax.cs`, and the five types this record's addition of 2026-12-04 names); `SliceStaticSemantics`' deleted
+  members on this record's list by member, one row per distinct name (the scope-analysis members above, `Resolve`,
+  `CheckBindingName`, `VisitAssignmentTarget`, and `VisitExpression`, which held the legacy-octal check). Named by kind
+  and not registered: record parameters, constructors and enumeration members of the types deleted whole;
+  `SliceStaticSemantics.Scope`'s own members; the old stage's members that held none of the listed checks and are not
+  on this record's list; and `Validate(SliceProgram)`, whose name the entry over the model keeps. The register's notes
+  where it said `SliceTokenizer` stays and where a replacedBy named `SliceTokenizer.TryLiteralValue` are dated; I5's
+  scanned list drops `SliceTokenizer.cs`.
+- **The API's removals** (rule N10), at `94904b5e`, all removals and no addition: every public type deleted whole and
+  every member of each; `SliceStaticSemantics`' public type line, constructor, `Diagnostics` and
+  `Validate(SliceProgram)`; and `SliceSourceSpan`'s and `SliceDeclarationKind`'s lines, made internal. The leftovers
+  change no public line.
+- **The registry.** Rows 2001 to 2007 and 2101 to 2103 are not revised at `94904b5e` (reading PR-W2-25's "where the after
+  commit no longer produces their codes"): the after commit still produces each, through the library's refusals mapped
+  onto them, and each witness program still answers its code. Row 2304 is revised at `42ad4968` (reading (j), below).
+- **The tests and registers revised at `94904b5e`, each with a dated comment quoting what it replaces**: I5's register and
+  scanned list; rule N12's count of the lowering assembly's files and the review record's count of covered files, each
+  naming the three deleted files; I3's row, re-read as reading PR-28 read it; rule N19's stage endings, re-read. N16 is
+  unrevised.
+- **Each leftover's disposition** (each its own commit, each gated against the commit before it, its probes' expected
+  answers written from the pinned edition and hashed before its first gated run):
+  - *L3 and L4, the `""` loads* (answer 40b, "Fix both in window 2"), at `02928bcb`: `ReExport` judges a re-export by its
+    syntax, so the two notions of a re-export agree; `DeclareImports` records a re-export's request from `""` in source
+    order and refuses an unsupported attribute on it as on an import (m15 as m15i); `JsCompiler.Requests` tells a
+    written `""` from no request and hands it to the host, whose resolution fails as the edition's host load does
+    (m01 to m06, m14i, m16 and the re-exports of answer 36a: from the verifier's 1614 or 1615 to the host's failure;
+    m14, `export {} from ""`, from running to that failure); a `""` with an attribute no composition honours is not
+    handed on, so its compilation refuses it (2405), and a module that writes `""` is parsed with the model before any
+    host load, so its early errors come first (m10 keeps 2402). A module that writes no `""` keeps every answer it had;
+    `JsModuleRequests` keeps its type and shape, and the public API does not change. Every probe of the set either
+    moves to the edition's answer or keeps it; the four `BinderChecks` rows of re-exports from `""` keep their pins.
+    One limit is recorded, not changed: for a specifier other than `""`, the CLI host resolves a request before the
+    compilation refuses an unsupported attribute on it, as before.
+  - *L5* (reading PR-W2-8), at `2a3422bf`: `JsTreeFacts.Exports`' unread `out string from` and its words go, a criterion
+    change under rule J10.
+  - *L6's comments* (reading PR-W2-10), at `bd42b29f`: `JsAdmissionWalk.cs`'s summaries, `JsCompiler.Modules.cs`'s
+    remarks on the binder, and `BinderChecks.cs`'s remark and `AcceptedModule`'s summary, comment lines only. Reading
+    PR-W2-10 put them in the first code commit touching each file; they are one commit of their own, as each leftover is.
+  - *Code 2304* (the session's reading (j), below), at `42ad4968`.
+  - *v05 to v07*: not in window 2 (answer 40a): a separate change after window 2's evidence merges.
+  - *p9*: corrected in this record at commit 0 (reading PR-W2-9), with no code change.
+- **Comments named, not edited** (readings PR-W2-24 and PR-W2-10): `SC/Program.cs:105` ("The slice session above
+  reaches SliceTokenizer and the slice front end, and never the wide parser.") and `SC/WideFuzzing.cs:24` ("the slice
+  session reaches `SliceTokenizer`, which was the wide path's tokenizer too until step 1 takes the wide path onto the
+  shared syntax library") stay byte-identical: `Program.cs` holds the frozen dispatch and `WideFuzzing.cs` is part F's
+  session as the tools commit holds it. Both name a type window 2 deletes.
+- **The MR1 observation** (flag only, no reading taken). The wide path still computes the module record's requests,
+  imports and exports itself (`JsCompiler.Modules.cs`, `JsCompiler.cs`'s `Requests`), and reads the model's module
+  record only for top-level `await`. The correspondence's row MR1 reads "SJL-15.2 adds the module record; SJL-15.3 reads
+  it", and this record's falsifier names "a fact it names that the lowering still computes for itself after window 1".
+  No record settles whether MR1's entries are such a fact; answer 40b's change keeps this family's computation, so it
+  does not answer the observation either way. It is put before the owner as information.
+
+**The owner's answer 49a of 2026-12-04, quoted verbatim; it is the owner's own.** It was asked after W2-1 part 3's
+commits `57855d48`, `cc971c65`, `789dc0f7` and `f7734870` and their gated checks (r3, c4, c5b, and test262 at the fifth
+code commit) were seen, and before any run of window 2.
+- **49a** (2026-12-04, after W2-1 part 3's commits 57855d48, cc971c65, 789dc0f7, f7734870 and their gated checks (r3, c4, c5b, test262 at commit 5) were seen; Q-W2-15, 47b's condition at commit 4): Asked: "Your answer 47b required commit 4's gated check to show "no old-path code left and no old-path answer". At commit 4 (789dc0f7), the slice compiler calls nothing of the old path, and no old-path answer stands anywhere. But the census (SliceConstructCensus.Take) still builds the old slice tokenizer and parser until commit 5 (f7734870), which is the commit where the plan moves the census. No answer comes from it. How should 47b's condition be read?" Chosen: "Met: compile path at 4 (Recommended)" — "A dated note reads 47b's "old path" as the old producer in the slice compile, which commit 4 removes. The census's own use, which gives no answer, goes at commit 5 as the plan orders. History stays as committed." Not taken: "Interim through commit 4".
+
+*(Note of 2026-12-05, on answer 49a.)* Answer 47b's "old path" is read, by the owner's answer, as the old producer in
+the slice path's compilation, which `789dc0f7` removes: from that commit `SliceSourceCompiler` calls neither the slice
+tokenizer, the slice parser nor the old `Validate(SliceProgram)`, and no old-path answer stands anywhere. The census's
+own use of the slice tokenizer and parser, which gave no answer, went at `f7734870`, as the plan orders, and the files
+at `94904b5e`. The history stays as committed. No rule file carries answer 49a: it changes no class.
+
+**The session's readings (j) to (m) of 2026-12-04**, taken under the owner's direction of 2026-10-18 at the time of answer 49a; each is the session's, not the owner's. Quoted verbatim as the session recorded them: "(j) code 2304's registry row and enum remark ("no source reaches it") are revised in W2-1 part 4's leftovers commit 7 with a dated note, T051350 named as reaching it (alternative: a new code for the using refusal, which moves 12-04c's listed answer); (k) the --checks tokenizer row's printed detail (J000919, J001298, J001986) needs nothing: the row goes at commit 6 with its subject under 40c (alternative: a dated note now); (l) the native test262 limit-kind change of dst-offset-caching-{4,5,8}-of-8.js (fuel to wall clock, verdicts unmoved) is recorded only, R0:134 counting verdicts (alternative: a re-run); (m) part 3's verifier could not take fresh gated rebuilds of 789dc0f7 and f7734870 (disk held by review copies, since removed); part 4 starts with a fresh gated dev-form check of f7734870 as its base, compared with c5b (alternative: a separate verification run now)." What each became:
+- **(j)** Code 2304's registry row and its enum remark ("no source reaches it") are revised in the leftovers' commit
+  with a dated note, T051350 named as reaching it (alternative: a new code for the `using` refusal, which moves the
+  dated file of 2026-12-04c's listed answer). Taken at `42ad4968`: the row stays `defensive`, since no entry of the
+  retained source corpus reaches the code and rule N7 and the mapping check read the kind against that corpus; its case
+  and the remark say what reaches it; the registry gains a dated note; and no registry revision is minted, since the
+  code's number, name, meaning, half, stage and kind do not change and the registry's own rule is that a revision dates
+  a code's meaning, never a change in what reaches it (the plan's rule, PR-W2-25, asks one where a stage or witness
+  changes, and neither does). That last point is the session's reading of the plan's registry rule, named for the owner.
+- **(k)** The `--checks` tokenizer row's printed detail (J000919, J001298, J001986) needs nothing: the row goes at the
+  deletion commit with its subject under answer 40c (alternative: a dated note then). Taken: the row is gone at `94904b5e`,
+  and no other row changed its text there.
+- **(l)** The native test262 limit-kind change of `dst-offset-caching-{4,5,8}-of-8.js` (fuel to wall clock, verdicts
+  unmoved) is recorded only, R0:134 counting verdicts (alternative: a re-run). The window's later gated checks show the
+  same kind on other variants of the native form, in both directions and with no verdict moving, between two checks of
+  one commit as between commits; it is recorded the same way.
+- **(m)** W2-1 part 3's verifier could not take fresh gated rebuilds of `789dc0f7` and `f7734870`; part 4 starts with a
+  fresh gated dev-form check of `f7734870` as its base, compared with part 3's c5b (alternative: a separate
+  verification run then). Taken: that check (2026-12-05) agrees with c5b in the parse corpus's every line, both census
+  outputs, the programs, `--checks` in both forms, the test outcomes, the twins, the workloads and test262's verdicts
+  in both forms; it differs only in the native limit kind of (l)'s sort and in the per-file census, which c5b did not
+  write.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its
