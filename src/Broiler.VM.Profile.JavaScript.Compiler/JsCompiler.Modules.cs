@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   15
-// Annotated:        15/15
+// Relevant units:   16
+// Annotated:        16/16
 // Exempt:           0
-// Human-reviewed:   0/15
+// Human-reviewed:   0/16
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         1/1
 // Resource impact:  3/10 max
-// Unverified:       15
+// Unverified:       16
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -158,6 +158,12 @@ public sealed partial class JsCompiler
                     break;
                 }
 
+                // A RE-EXPORT'S REQUEST IS RECORDED HERE, IN SOURCE ORDER WITH THE IMPORTS', AND ITS ATTRIBUTES ARE
+                // CHECKED AS AN IMPORT'S ARE, whatever specifier it names (revised 2026-12-05, at SJL-15.4's window 2,
+                // by the owner's answer 40b: ReExport judges a re-export by its syntax, so a re-export from `""` is
+                // recorded here too; it was not, since ReExport answered false for `""`, so its request was added when
+                // the exports were declared, after the imports' requests, and an attribute on it was not refused, and
+                // `export {} from ""` recorded no request at all).
                 case ExportNamedDeclaration or ExportAllDeclaration when ReExport(statement, out var from, out var attributes):
                     RequestIndex(
                         build,
@@ -241,11 +247,22 @@ public sealed partial class JsCompiler
     }
 
     /// <summary>
-    /// Whether an <c>export</c> re-exports from a module, its specifier through
-    /// <see cref="JsTreeFacts.SourceOrNone"/>, and its attributes, which a re-export always has, if none.
+    /// Whether an <c>export</c> re-exports from a module, by its syntax: an <c>export *</c> or an
+    /// <c>export { ... }</c> written with a <c>from</c> clause, whatever specifier the clause names, the empty one
+    /// included; its specifier through <see cref="JsTreeFacts.SourceOrNone"/>, and its attributes, which a re-export
+    /// always has, if none.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F84107
-    // Broiler-Falsified-If: an export with a non-empty specifier is not a re-export, one written from the empty string or with no specifier is, or its attributes differ from the wide parser's
+    /// <remarks>
+    /// <i>(Revised 2026-12-05, at SJL-15.4's window 2, by the owner's answer 40b of 2026-12-03, "Fix both in window
+    /// 2": a re-export is judged by its syntax, as <c>DeclareExports</c> has judged it since <c>a894fd54</c>, so the
+    /// two notions of a re-export agree. The summary read "Whether an <c>export</c> re-exports from a module, its
+    /// specifier through ...", the criterion "an export with a non-empty specifier is not a re-export, one written
+    /// from the empty string or with no specifier is, or its attributes differ from the wide parser's", and the answer
+    /// was "return from.Length != 0;", false for a re-export from <c>""</c>, whose request <c>DeclareImports</c> and
+    /// <see cref="Requests"/> therefore left out.)</i>
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=5BE60F
+    // Broiler-Falsified-If: an export written with a from clause is not a re-export, whatever its specifier, the empty one included, one with no from clause is, or its attributes differ from the wide parser's
     // Broiler-Human:        PENDING
     private static bool ReExport(
         Statement statement,
@@ -254,21 +271,45 @@ public sealed partial class JsCompiler
     {
         switch (statement)
         {
-            case ExportNamedDeclaration { Declaration: null } export:
+            case ExportNamedDeclaration { Declaration: null, Source: not null } export:
                 from = JsTreeFacts.SourceOrNone(export.Source);
-                attributes = export.Source is null ? null : JsTreeFacts.Attributes(export.Attributes);
-                break;
+                attributes = JsTreeFacts.Attributes(export.Attributes);
+                return true;
             case ExportAllDeclaration export:
                 from = JsTreeFacts.SourceOrNone(export.Source);
                 attributes = JsTreeFacts.Attributes(export.Attributes);
-                break;
+                return true;
             default:
                 from = string.Empty;
                 attributes = null;
-                break;
+                return false;
+        }
+    }
+
+    /// <summary>
+    /// Whether every attribute of a request's clause is one a composition of this profile can honour: none, or
+    /// <c>type: "json"</c> (<see cref="AttributeType"/>'s rule, which refuses every other one).
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=5C2918
+    // Broiler-Human:        PENDING
+    private static bool HonoursEvery(
+        System.Collections.Generic.IReadOnlyList<(SliceSourceSpan Span, string Key, string Value)>? attributes)
+    {
+        if (attributes is null)
+        {
+            return true;
         }
 
-        return from.Length != 0;
+        foreach (var attribute in attributes)
+        {
+            if (!string.Equals(attribute.Key, "type", System.StringComparison.Ordinal) ||
+                !string.Equals(attribute.Value, JsFormat.JsonModuleType, System.StringComparison.Ordinal))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C59449

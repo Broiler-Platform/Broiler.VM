@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6080 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6081 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 316 |
-| Code units | 10718 |
-| Relevant | 6080 |
+| Code units | 10719 |
+| Relevant | 6081 |
 | Exempt | 4638 |
-| Assessed | 6080 of 6080 (100%) |
-| Human reviewed | 0 of 6080 (0%) |
-| Unverified | 6080 |
+| Assessed | 6081 of 6081 (100%) |
+| Human reviewed | 0 of 6081 (0%) |
+| Unverified | 6081 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,7 +96,7 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6080 |
+| HUMAN_PENDING | 6081 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
@@ -160,7 +160,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Functions.cs` | 11 | 11 | 0 | 11 | Low | High | 1/1 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Hoisting.cs` | 12 | 10 | 2 | 10 | None | Medium | 1/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Literals.cs` | 15 | 15 | 0 | 15 | Low | High | 3/3 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Modules.cs` | 15 | 15 | 0 | 15 | Low | High | 1/1 |
+| `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Modules.cs` | 16 | 16 | 0 | 16 | Low | High | 1/1 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs` | 32 | 32 | 0 | 32 | Low | High | 11/11 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Operators.cs` | 18 | 18 | 0 | 18 | None | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Patterns.cs` | 16 | 13 | 3 | 13 | None | Medium | 1/0 |
@@ -672,8 +672,8 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: the two paths reach the call at different operand-stack heights
 - `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.EmitTemplateStrings(TemplateLiteral)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Literals.cs` - Security=High, Spec=none cited, `C00925`, PENDING
   - Falsified if: two evaluations of one call site produce two strings objects, or the cache is reachable from guest code
-- `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.ReExport(Statement, out string, out System.Collections.Generic.IReadOnlyList<(SliceSourceSpan Span, string Key, string Value)>?)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Modules.cs` - Security=High, Spec=none cited, `F84107`, PENDING
-  - Falsified if: an export with a non-empty specifier is not a re-export, one written from the empty string or with no specifier is, or its attributes differ from the wide parser's
+- `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.ReExport(Statement, out string, out System.Collections.Generic.IReadOnlyList<(SliceSourceSpan Span, string Key, string Value)>?)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Modules.cs` - Security=High, Spec=none cited, `5BE60F`, PENDING
+  - Falsified if: an export written with a from clause is not a re-export, whatever its specifier, the empty one included, one with no from clause is, or its attributes differ from the wide parser's
 - `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.EmitGatedResolve(string, SyntaxNode, ushort, int, System.Collections.Generic.List<int>)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs` - Security=High, Spec=none cited, `1BAF7A`, PENDING
   - Falsified if: a with object or eval variable is asked more than once, a record past a made arguments binding is asked, the records past a binding not made are not asked, or a gate read is not kept for the write
 - `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.EmitGatedStore(SliceSourceSpan, string, SyntaxNode, int, System.Collections.Generic.List<int>)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs` - Security=High, Spec=none cited, `F92F15`, PENDING
@@ -4256,7 +4256,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 5941 of the 6080 assessed units declare
+That is not a figure of speech. 5942 of the 6081 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

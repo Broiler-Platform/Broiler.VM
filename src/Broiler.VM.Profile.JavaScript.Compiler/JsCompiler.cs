@@ -782,7 +782,7 @@ public sealed partial class JsCompiler
     /// raises reaches the caller as it would have on the caller's own thread.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=43913A
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=66F07E
     // Broiler-Falsified-If: the parse of a module's requests runs on the calling thread
     // Broiler-Human:        PENDING
     public static JsModuleRequests Requests(string text, SliceParseOptions options) =>
@@ -796,22 +796,73 @@ public sealed partial class JsCompiler
             }
 
             var specifiers = new System.Collections.Generic.List<string>();
+            var empty = false;
 
+            // A WRITTEN `""` IS A REQUEST, AND A STATEMENT THAT REQUESTS NOTHING ANSWERS NONE (revised 2026-12-05, at
+            // SJL-15.4's window 2, by the owner's answer 40b of 2026-12-03, "Fix both in window 2"). The answer for a
+            // statement with no request is null, not the empty string, so `""` is told from it and handed to the host,
+            // whose resolution fails as the edition's HostLoadImportedModule does; a re-export is judged by its syntax
+            // (ReExport). A `""` whose clause holds an attribute no composition honours is not handed on: the
+            // compilation refuses that attribute (2405), as the edition fails the load with a SyntaxError before any
+            // host load (InnerModuleLoading); and a module that writes `""` is parsed with the model first, so its
+            // early errors are answered before any host load, as ParseModule answers them. A module that writes no
+            // `""` keeps every answer it had. The loop read: "var specifier = statement switch { ImportDeclaration
+            // import => JsFormat.TypedSpecifier(import.Source.Value, compiler.AttributeType(...)), ExportNamedDeclaration
+            // or ExportAllDeclaration when ReExport(statement, out _, out _) => compiler.TypedFrom(statement), _ =>
+            // string.Empty, }; if (specifier.Length != 0 && !specifiers.Contains(specifier)) { specifiers.Add(specifier); }",
+            // which left out every request for `""` that asked for no type, and every re-export from `""`.
             foreach (var statement in program.Body)
             {
-                var specifier = statement switch
-                {
-                    Broiler.ECMAScript.Syntax.ImportDeclaration import => JsFormat.TypedSpecifier(
-                        import.Source.Value,
-                        compiler.AttributeType(JsTreeFacts.At(import), JsTreeFacts.Attributes(import.Attributes), refuse: false)),
-                    Broiler.ECMAScript.Syntax.ExportNamedDeclaration or Broiler.ECMAScript.Syntax.ExportAllDeclaration
-                        when ReExport(statement, out _, out _) => compiler.TypedFrom(statement),
-                    _ => string.Empty,
-                };
+                string? specifier = null;
 
-                if (specifier.Length != 0 && !specifiers.Contains(specifier))
+                switch (statement)
+                {
+                    case Broiler.ECMAScript.Syntax.ImportDeclaration import:
+                    {
+                        var attributes = JsTreeFacts.Attributes(import.Attributes);
+
+                        if (import.Source.Value.Length != 0 || HonoursEvery(attributes))
+                        {
+                            specifier = JsFormat.TypedSpecifier(
+                                import.Source.Value,
+                                compiler.AttributeType(JsTreeFacts.At(import), attributes, refuse: false));
+                            empty |= import.Source.Value.Length == 0;
+                        }
+
+                        break;
+                    }
+
+                    case Broiler.ECMAScript.Syntax.ExportNamedDeclaration or Broiler.ECMAScript.Syntax.ExportAllDeclaration
+                        when ReExport(statement, out var from, out var attributes):
+                        if (from.Length != 0 || HonoursEvery(attributes))
+                        {
+                            specifier = compiler.TypedFrom(statement);
+                            empty |= from.Length == 0;
+                        }
+
+                        break;
+                }
+
+                if (specifier is not null && !specifiers.Contains(specifier))
                 {
                     specifiers.Add(specifier);
+                }
+            }
+
+            if (empty)
+            {
+                var checker = new JsCompiler();
+
+                if (!checker.TryParse(text, options, forceStrict: true, model: true, out _))
+                {
+                    return new JsModuleRequests(false, [], checker.diagnostics);
+                }
+
+                // A unit only the model refuses parses with a tree and hands the model's refusals on, as the module
+                // compile reads them.
+                if (checker.unitParse.SemanticRefusals.Count != 0)
+                {
+                    return new JsModuleRequests(false, [], checker.unitParse.SemanticRefusals);
                 }
             }
 
