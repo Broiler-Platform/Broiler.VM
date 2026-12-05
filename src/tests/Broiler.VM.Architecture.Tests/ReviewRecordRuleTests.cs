@@ -1412,7 +1412,11 @@ public sealed class ReviewRecordRuleTests
         // AND THE BINDER'S DELETION (SJL-15.3's window 1, 2026-11-30, JSD-0088) TOOK FOUR AWAY: the compiler's
         // JsBinder.cs, JsBinder.Walks.cs and JsBinder.EarlyErrors.cs, whose facts and early errors the shared model
         // answers, and JsCompiler.Walk.cs, the searches the binder computed its facts with. The count read 323 before.
-        Assert.Equal(319, AssuranceSources.Files.Count);
+        //
+        // AND THE SLICE PATH'S OWN FRONT END'S DELETION (SJL-15.4's window 2, 2026-12-05, JSD-0088) TOOK THREE AWAY: the
+        // compiler's SliceTokenizer.cs, SliceParser.cs and SliceSyntax.cs, the slice path's tokenizer, parser and tree,
+        // whose place the shared library's parse and its tree take. The count read 319 before.
+        Assert.Equal(316, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

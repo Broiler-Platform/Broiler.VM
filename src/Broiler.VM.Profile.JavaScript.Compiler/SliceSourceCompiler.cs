@@ -257,8 +257,9 @@ public sealed class SliceSourceCompiler
         // strict" answers IsStrict false where the base answered true, also named there for the owner.") The old slice
         // path, the slice tokenizer, the slice parser and the old SliceStaticSemantics.Validate(SliceProgram), is
         // called from nowhere in the slice path from this commit (answer 47b of 2026-12-04, reading (b): one local
-        // interim commit carried it, this commit removes it, and the rule judges the after commit); its files go at the
-        // window's deletion commit. A unit the library refuses has no tree (W2-0's M4), so its strictness below is the
+        // interim commit carried it, this commit removes it, and the rule judges the after commit); its files went at
+        // the window's deletion commit (revised 2026-12-05, at that commit; it read "its files go at the window's
+        // deletion commit"). A unit the library refuses has no tree (W2-0's M4), so its strictness below is the
         // goal's, not the source's; the two SliceSourcePrograms rows whose refused result's strictness moves for it are
         // admitted by row, by answer 47c, in the dated file of 2026-12-04c.
         var parsed = JsFrontend.ParseSlice(source, options, model: true);

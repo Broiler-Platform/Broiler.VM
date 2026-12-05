@@ -84,11 +84,14 @@ public sealed class I5RetiredDuplicatesRuleTests
         // since SJL-13's step 1, are deleted whole with the binder (JSD-0088's deletion); the members the register retires
         // from them are searched for in every file the list names, JsTreeFacts.cs among them, where DeclaratorNames and
         // Where live now.)
+        // (Revised 2026-12-05, at SJL-15.4's window 2: SliceTokenizer.cs, which the list named since SJL-13's step 1, is
+        // deleted whole with the slice tokenizer (JSD-0088's deletion list at window 2, decision D60); the members the
+        // register retires from it, and SliceTokenizer itself by type, are searched for in every file the list names.
+        // The line read: "src/Broiler.VM.Profile.JavaScript.Compiler/SliceTokenizer.cs",.)
         Assert.Equal(FamilyAssemblies.Order(StringComparer.Ordinal), covered.Select(static f => f.Assembly).Distinct().Order(StringComparer.Ordinal));
         foreach (var file in (string[])["src/Broiler.VM.Profile.JavaScript/JsNumberFormat.cs", "src/Broiler.VM.Profile.JavaScript/JsRealm.Number.cs",
                                          "src/Broiler.VM.Profile.JavaScript.Compiler/JsTreeFacts.cs", "src/Broiler.VM.Profile.JavaScript.Compiler/JsAdmissionWalk.cs",
                                          "src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Modules.cs",
-                                         "src/Broiler.VM.Profile.JavaScript.Compiler/SliceTokenizer.cs",
                                          "src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs", "src/Broiler.VM.Profile.JavaScript.Compiler/JsRegularExpressionValidator.cs",
                                          "src/Broiler.VM.Profile.JavaScript/JsValue.cs", "src/Broiler.VM.Profile.JavaScript/JsBinary.cs",
                                          "src/Broiler.VM.Profile.JavaScript/JsRealm.Math.cs", "src/Broiler.VM.Profile.JavaScript/JsTemporal.Conversions.cs",

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   6
-// Annotated:        6/6
+// Relevant units:   4
+// Annotated:        4/4
 // Exempt:           55
-// Human-reviewed:   0/6
+// Human-reviewed:   0/4
 // IP risk:          None
 // Security risk:    High
-// Criteria:         4/4
-// Resource impact:  1/10 max
-// Unverified:       6
+// Criteria:         2/2
+// Resource impact:  0/10 max
+// Unverified:       4
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -215,40 +215,12 @@ public enum SliceConstructKind
     ReservedWord,
 }
 
-/// <summary>
-/// A construct the grammar recognises and this manifest does not admit, with its children.
-/// </summary>
-/// <remarks>
-/// <para>
-/// <b>One node type for everything outside the manifest, and precise types for everything inside
-/// it.</b> The slice's own constructs each have a record of their own because the lowering is
-/// total over them and a lowering that switched on a string would not be; everything else needs
-/// to be walked and counted rather than lowered, and forty records nothing consumes would be forty
-/// records to keep in step with a grammar for no gain.
-/// </para>
-/// <para>
-/// <b>The children matter.</b> A census that stopped at the outermost construct would report that
-/// Octane contains functions, which is not news; walking into them reports what is inside the
-/// functions, which is the question. So a construct node carries its parsed children and the walk
-/// descends through it.
-/// </para>
-/// </remarks>
-// Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=53E46E
-// Broiler-Falsified-If: a construct node drops a child the parser read, so a walk under it counts nothing
-// Broiler-Human:        PENDING
-public sealed record SliceConstructExpression(
-    SliceSourceSpan Span,
-    SliceConstructKind Kind,
-    System.Collections.Generic.IReadOnlyList<SliceNode> Children) : SliceExpression(Span);
-
-/// <summary>The statement form of <see cref="SliceConstructExpression"/>.</summary>
-// Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=44C22E
-// Broiler-Falsified-If: a construct node drops a child the parser read, so a walk under it counts nothing
-// Broiler-Human:        PENDING
-public sealed record SliceConstructStatement(
-    SliceSourceSpan Span,
-    SliceConstructKind Kind,
-    System.Collections.Generic.IReadOnlyList<SliceNode> Children) : SliceStatement(Span);
+// (Removed 2026-12-05, at SJL-15.4's window-2 deletion commit, reading PR-W2-5 and JSD-0088's addition of 2026-12-04
+// to its deletion list: the records SliceConstructExpression(SliceSourceSpan Span, SliceConstructKind Kind,
+// IReadOnlyList<SliceNode> Children) : SliceExpression(Span) and SliceConstructStatement, its statement form, the slice
+// parser's nodes for a construct the manifest does not admit, stood here. They derived from SliceSyntax.cs's
+// SliceExpression and SliceStatement, which go with the slice parser; the census and the admission read the construct
+// kinds from the shared tree by a fixed map (SliceModelSemantics), and SliceConstructKind and SliceManifest stay.)
 
 /// <summary>What the declared feature manifest admits, and the one place that knows.</summary>
 /// <remarks>
