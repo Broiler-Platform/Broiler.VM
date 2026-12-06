@@ -2320,6 +2320,10 @@ runs is added at W2-9. Nothing here is a run of the rule, and nothing is declare
   on this record's list; and `Validate(SliceProgram)`, whose name the entry over the model keeps. The register's notes
   where it said `SliceTokenizer` stays and where a replacedBy named `SliceTokenizer.TryLiteralValue` are dated; I5's
   scanned list drops `SliceTokenizer.cs`.
+  *(Note of 2026-12-06, W2-2, on the owner's answer 51c, quoted below.)* Answer 51c keeps the register as committed:
+  `VisitStatement` held no check of its own on the plan's list, so it stays named by kind with the old stage's other
+  members and is not registered by member, `retired-members.json` does not change, and the reviewer's wording point on
+  that paragraph is left as is.
 - **The API's removals** (rule N10), at `94904b5e`, all removals and no addition: every public type deleted whole and
   every member of each; `SliceStaticSemantics`' public type line, constructor, `Diagnostics` and
   `Validate(SliceProgram)`; and `SliceSourceSpan`'s and `SliceDeclarationKind`'s lines, made internal. The leftovers
@@ -2385,6 +2389,10 @@ at `94904b5e`. The history stays as committed. No rule file carries answer 49a: 
   code's number, name, meaning, half, stage and kind do not change and the registry's own rule is that a revision dates
   a code's meaning, never a change in what reaches it (the plan's rule, PR-W2-25, asks one where a stage or witness
   changes, and neither does). That last point is the session's reading of the plan's registry rule, named for the owner.
+  *(Note of 2026-12-06, W2-2, on the owner's answer 51b, quoted below.)* Answer 51b settles the point named for the
+  owner: no registry revision is minted for code 2304. A registry revision marks a change in what a code means, and
+  2304 still means what it meant; only a new input, T051350, now reaches it, and the registry's dated note at
+  `42ad4968` is enough. The row, its kind `defensive`, its remark and that note stay as committed.
 - **(k)** The `--checks` tokenizer row's printed detail (J000919, J001298, J001986) needs nothing: the row goes at the
   deletion commit with its subject under answer 40c (alternative: a dated note then). Taken: the row is gone at `94904b5e`,
   and no other row changed its text there.
@@ -2406,6 +2414,20 @@ at `94904b5e`. The history stays as committed. No rule file carries answer 49a: 
   `-7-of-8.js` and `built-ins/decodeURIComponent/S15.1.3.2_A2.5_T1.js`. No check of the window ran native test262 twice
   on one commit's own archive; g0 and c5b are the nearest pair. Whether these are recorded only, as reading (l)
   records its three, or re-run, its alternative, is left to the owner.)*
+  *(Note of 2026-12-06, W2-2, on the owner's answer 51a, quoted below.)* Answer 51a settles what this item and its note
+  of 2026-12-05 left to the owner, in both forms: which limit an `Exhausted` test262 variant reports when its allowance
+  runs out (fuel, wall clock or nested loads) is timing noise, recorded only and not re-run, and a test counts as moved
+  only if its verdict moves. It covers reading (l)'s three files, the variants the note of 2026-12-05 names, and those
+  the verifier's check of `afd492d5` (ver5) showed against step 0's check of `f7734870` (g0), with every key, verdict
+  and total line identical. In the bytecode form: `built-ins/decodeURI/S15.1.3.1_A2.5_T1.js` and
+  `built-ins/decodeURIComponent/S15.1.3.2_A2.5_T1.js`, sloppy and strict, and `staging/sm/Date/dst-offset-caching-1-of-8.js`
+  sloppy, `-2-of-8.js` strict, `-3-of-8.js` sloppy and `-7-of-8.js` sloppy, each from fuel to wall clock. In the native
+  form: the same `decodeURI` and `decodeURIComponent` variants, `dst-offset-caching-1-of-8.js` strict, `-2-of-8.js` and
+  `-4-of-8.js` sloppy, `-3-of-8.js`, `-5-of-8.js`, `-6-of-8.js`, `-7-of-8.js` and `-8-of-8.js` sloppy and strict, and
+  `staging/sm/TypedArray/sort_large_countingsort.js` strict, each from fuel to wall clock, and
+  `annexB/built-ins/RegExp/RegExp-leading-escape-BMP.js` strict from nested loads (`NestedLoadFanOut`) to wall clock.
+  The same kind showed between the checks of `42ad4968` (c7d) and `afd492d5` (ver5), which compile the same sources.
+  Nothing is re-run; this item and its note of 2026-12-05 stand as written.
 - **(m)** W2-1 part 3's verifier could not take fresh gated rebuilds of `789dc0f7` and `f7734870`; part 4 starts with a
   fresh gated dev-form check of `f7734870` as its base, compared with part 3's c5b (alternative: a separate
   verification run then). Taken: that check (2026-12-05) agrees with c5b in the parse corpus's every line, both census
@@ -2414,6 +2436,18 @@ at `94904b5e`. The history stays as committed. No rule file carries answer 49a: 
   per-file census, which c5b did not write. *(Note of 2026-12-05, later, at the review of W2-1 part 4: this item read
   "the native limit kind of (l)'s sort"; the seven variants fall outside the three that reading (l) names, and (l)'s
   note of this date names them for the owner, not read.)*
+
+**The owner's answers 51a to 51c of 2026-12-06, quoted verbatim; each is the owner's own.** *(Added 2026-12-06, W2-2,
+in a records commit on the local branch `vm-w2-2026-12-04` after `afd492d5`, before the branch's rehearsal and before
+any run of bundle `sjl-15-001`'s rule for window 2; the notes above are left as written.)* They were asked after W2-1
+part 4's commits `94904b5e`, `02928bcb`, `2a3422bf`, `bd42b29f`, `42ad4968`, `326fa18a`, `e3e00e12`, `7bfc6789` and
+`afd492d5` and their gated checks (g0, c6a, c7a2, c7b, c7c2, c7d, r8b, f9, and the verifier's ver5 at `afd492d5`) were
+seen, and before any run of window 2. What each settled is a dated note at its place above: answer 51a under reading
+(l) and the note of 2026-12-05 on it, answer 51b at reading (j), code 2304's registry entry, and answer 51c at rule
+I5's kinds. No rule file carries them: none changes a class of the rule.
+- **51a** (2026-12-06, after W2-1 part 4's commits 94904b5e, 02928bcb, 2a3422bf, bd42b29f, 42ad4968, 326fa18a, e3e00e12, 7bfc6789, afd492d5 and their gated checks (g0, c6a, c7a2, c7b, c7c2, c7d, r8b, f9, and the verifier's ver5 at afd492d5) were seen; Q-W2-16, limit kinds outside reading (l)): Asked: "Window 2, SJL-15.4 (Q-W2-16): in the final check of head afd492d5, some test262 tests that run out of their limit report a different limit (step count, time or memory) from one run to the next. 8 tests do it in bytecode and 19 in native code. Their results (pass, fail or out of limit) never change. The same thing happens between two builds of the same code, so it comes from timing, not from the commits. Your earlier reading (l) covered this only for native code and three test files. How should the other cases be handled?" Chosen: "Record only (Recommended)" — "A dated note in the window-2 record says that, in both forms, which limit a test reports when it runs out is timing noise. A test counts as moved only if its result changes. Nothing is re-run." Not taken: "Re-run to confirm".
+- **51b** (2026-12-06, same time; Q-W2-17, registry 2304): Asked: "Window 2 (Q-W2-17): error code 2304 ("the lowering has no arm for this construct") is now also what a `using` declaration gets, such as test T051350, after your answer 47a. Its registry entry now says so in a dated note, and the code stays marked `defensive`. The stage did not create a new registry revision, because the code's meaning did not change; only a new input now reaches it. Is that right?" Chosen: "No revision (Recommended)" — "Keep it as committed. A registry revision marks a change in what a code means, and 2304 still means the same thing. The dated note is enough." Not taken: "Create revision 20".
+- **51c** (2026-12-06, same time; Q-W2-18, the I5 register): Asked: "Window 2 (Q-W2-18): the list of deleted code (`retired-members.json`) names `VisitExpression` from the old slice checks individually, because it held the legacy-octal check. `VisitStatement` and the other deleted parts are only described by kind. Should `VisitStatement` also be named individually?" Chosen: "Keep as committed (Recommended)" — "`VisitStatement` held no check of its own on the plan's list, so describing it by kind is enough. No change; the reviewer's wording nit is left as is." Not taken: "Register it by member".
 
 ## What this record does not decide
 
