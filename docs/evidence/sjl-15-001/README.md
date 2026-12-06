@@ -2154,3 +2154,23 @@ outside the classes as filed and outside this list stops it:
   function-local names and imports the model binds), for 2205 on a valid target and 2201 and 2202 on the empty name
   (checks JSD-0088 deletes), or where the library refuses on syntax and gives no tree. The scratch spike W2-1a and this
   branch's scratch measurement sized these; the dated file of 2026-12-04 lists what the chosen code set leaves.
+
+**The branch's state after its rehearsal, and the session's readings (q) and (r).** *(Added 2026-12-06, W2-3, after
+review, on the local branch `vm-w2-2026-12-04` before its push; the sections above are left as written.)*
+- **Window 2's code is committed**, each code commit gated alone from its own `git archive` before the next was made, as
+  JSD-0088's cut-over record of window 2 names them. No run of this rule is taken.
+- **The rehearsal (W2-2) is taken, in scratch only**, from clean archives of `2e41affb` and `77068bb3`, after the
+  predeclared list above was hashed and before its first run; a verifier took the head side again at `605b15e8`. It
+  decides nothing ("A run at any other commit ... is not a run of this rule and decides nothing."). Nothing differed
+  outside the predeclared list, so no stop went to the owner.
+- **The owner's answers after it**: 51a to 51c (recorded at `77068bb3`, the notes corrected at `605b15e8`) and 52a
+  (`64e3162d`: `SliceStaticSemantics.VisitStatement` registered by member in rule I5's register, revising 51c), each
+  quoted verbatim in JSD-0088's cut-over record of window 2.
+- **The session's readings (q) and (r) of 2026-12-06**, taken under the owner's direction of 2026-10-18 at the time of
+  answer 52a; each is the session's, not the owner's. Quoted verbatim as the session recorded them: "(q) window 2's disk floor "8192 MiB plus the tree" is read as every W2 stage's scripts applied it, 8192 plus the archive's size (about 8,368 MiB); free space never fell below 8,722 MiB in W2-2 (alternative: 8192 plus the built tree with suite, about 8,940-8,980 MiB, under which W2-2's probe builds were 35-75 MiB short; nothing re-run); (r) W2-2's verifier's independent head side at 605b15e8 (records-only over the rehearsal's 77068bb3, no move but three native limit kinds under 51a) meets 51's consequence "the rehearsal's head is the branch head to be pushed" for 605b15e8; 52a's commit changes a test input only, so W2-3 retakes a gated check of it, not the rehearsal's head side (alternative: retake the head side after 52a's commit, about 70 min locked)." What
+  each became: (q) is the floor this branch's gated checks applied; under (r), the commit carrying answer 52a, `64e3162d`,
+  was checked by one gated check from its own archive, read against W2-2's gated check of `605b15e8`, and the
+  rehearsal's head side was not taken again.
+- **Next, W2-3:** the review of the whole branch and its pre-merge check, then the push, which waits until SJL-15.5's
+  scratch trees and builds are deleted (reading PR-W2-15); the hold (reading PR-W2-7h) starts at the push. Nothing is
+  met or accepted here.

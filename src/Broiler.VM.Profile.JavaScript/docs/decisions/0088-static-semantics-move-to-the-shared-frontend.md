@@ -2473,6 +2473,12 @@ commit on the local branch `vm-w2-2026-12-04` after `605b15e8`, before any run o
 revises answer 51c; what it settled is a dated note at rule I5's kinds above. No rule file carries it.
 - **52a** (2026-12-06, after W2-2's commits 77068bb3 and 605b15e8, its rehearsal of 2e41affb against 77068bb3 and the verifier's head side at 605b15e8 were seen; Q-W2-19, correcting the premise of Q-W2-18): Asked: "Window 2 (Q-W2-19, correcting Q-W2-18): for 51c I told you `VisitStatement` "held no check of its own on the plan's list". The rehearsal's review found that is wrong. In the old slice checks (`SliceStaticSemantics.cs:550` and `:561` at 2e41affb), `VisitStatement` itself refused `IllegalBreak` and `IllegalContinue`. Window 2's record lists those two among the checks the deletion removes, now done by `SliceModelSemantics`. The deleted-code list (`retired-members.json`) names individually each old member that held a listed check, such as `VisitExpression` for the legacy-octal check. Should `VisitStatement` be named individually too?" Chosen: "Register it by member (Recommended)" — "Revise 51c. `VisitStatement` is named individually, pointing to where its checks went (`SliceModelSemantics`' loop checks), like the other members that held checks. This is one small commit to a test input, with a gated check, before the push. The dated note quotes 51c and this correction." Not taken: "Keep 51c as answered".
 
+*(Added 2026-12-06, W2-3, after review.)* The session's readings (q) and (r) of the same day, taken with answer 52a
+under the owner's direction of 2026-10-18, are quoted verbatim in bundle `sjl-15-001`'s README, in its note on the
+branch's state after its rehearsal; each is the session's, not the owner's: (q) reads window 2's disk floor as every
+window-2 stage's scripts applied it, and (r) takes one gated check of this answer's commit, `64e3162d`, and does not
+take the rehearsal's head side again, each with its alternative there.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its
