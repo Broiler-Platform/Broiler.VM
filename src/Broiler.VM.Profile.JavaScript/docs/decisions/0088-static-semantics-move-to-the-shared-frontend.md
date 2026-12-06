@@ -2302,6 +2302,12 @@ runs is added at W2-9. Nothing here is a run of the rule, and nothing is declare
   `--checks` row "the shared and slice tokenizers agree on the slice path's inputs" goes with
   `TokenizerAgreementChecks.cs` and its call in `SourceFrontEndChecks.cs`, replacement "none", as the bundle README
   lists it under answer 40c.
+  *(Note of 2026-12-06, W2-3, after the branch's second review, on the owner's answer 52a; this item is left as
+  written.)* This item names `VisitStatement` among the members that "served only" the checks of rows the library
+  makes. It did not serve only them: at the base `2e41affb` it also refused `IllegalBreak` and `IllegalContinue`
+  (`SliceStaticSemantics.cs:550` and `:561`), checks that `SliceModelSemantics`' loop checks now hold, as the "Kept"
+  item below names. The note on answer 52a at rule I5's kinds, below, records this and `VisitStatement`'s registration
+  by member.
 - **Moved**: `SliceSourceSpan` to `SliceSourceDiagnostics.cs` and `SliceDeclarationKind` to `SliceStaticSemantics.cs`, at
   `8fa73faa`, public until `94904b5e` made both internal (reading PR-W2-2).
 - **Kept**: `SliceStaticSemantics`, internal and static, holding one entry, `Validate` over the shared tree, its tokens

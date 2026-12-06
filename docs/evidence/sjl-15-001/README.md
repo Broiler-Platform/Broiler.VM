@@ -2174,3 +2174,13 @@ review, on the local branch `vm-w2-2026-12-04` before its push; the sections abo
 - **Next, W2-3:** the review of the whole branch and its pre-merge check, then the push, which waits until SJL-15.5's
   scratch trees and builds are deleted (reading PR-W2-15); the hold (reading PR-W2-7h) starts at the push. Nothing is
   met or accepted here.
+
+*(Note of 2026-12-06, W2-3, after the branch's second review; the note above is left as written.)* Two of its
+sentences are corrected here. It reads: "**The owner's answers after it**: 51a to 51c (recorded at `77068bb3`, the
+notes corrected at `605b15e8`) and 52a ...", where "it" is the rehearsal. Answers 51a to 51c came before the
+rehearsal: they were asked after W2-1 part 4's commits, their gated checks and the verifier's check of `afd492d5` were
+seen, and were recorded at `77068bb3`, in W2-2's first step, so the rehearsal's head side is the commit that records
+them. Only answer 52a came after the rehearsal: it was asked after W2-2's commits `77068bb3` and `605b15e8`, its
+rehearsal and the verifier's head side at `605b15e8` were seen. It also reads: "Nothing differed outside the
+predeclared list, so no stop went to the owner." That holds for the runs: no difference in them stopped the
+rehearsal. The rehearsal's review did raise a question for the owner, Q-W2-19, which answer 52a answers.
