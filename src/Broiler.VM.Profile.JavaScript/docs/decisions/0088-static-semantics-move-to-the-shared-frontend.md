@@ -2321,9 +2321,14 @@ runs is added at W2-9. Nothing here is a run of the rule, and nothing is declare
   where it said `SliceTokenizer` stays and where a replacedBy named `SliceTokenizer.TryLiteralValue` are dated; I5's
   scanned list drops `SliceTokenizer.cs`.
   *(Note of 2026-12-06, W2-2, on the owner's answer 51c, quoted below.)* Answer 51c keeps the register as committed:
-  `VisitStatement` held no check of its own on the plan's list, so it stays named by kind with the old stage's other
-  members and is not registered by member, `retired-members.json` does not change, and the reviewer's wording point on
-  that paragraph is left as is.
+  `VisitStatement` stays named by kind with the old stage's other members and is not registered by member,
+  `retired-members.json` does not change, and the reviewer's wording point on that paragraph is left as is. The reason
+  is the owner's, as quoted: "`VisitStatement` held no check of its own on the plan's list". Named for the owner as
+  information, not decided here: at the base `2e41affb`, the old `SliceStaticSemantics.VisitStatement` itself refused
+  `IllegalBreak` and `IllegalContinue` (`SliceStaticSemantics.cs:550` and `:561`), and this record's class R names
+  "`IllegalBreak` and `IllegalContinue` once the model reports jumps" among the slice path's checks the window-2
+  deletion list removes, while this record's "Kept" item above names the loop checks among what `SliceModelSemantics`
+  holds.
 - **The API's removals** (rule N10), at `94904b5e`, all removals and no addition: every public type deleted whole and
   every member of each; `SliceStaticSemantics`' public type line, constructor, `Diagnostics` and
   `Validate(SliceProgram)`; and `SliceSourceSpan`'s and `SliceDeclarationKind`'s lines, made internal. The leftovers
@@ -2417,9 +2422,9 @@ at `94904b5e`. The history stays as committed. No rule file carries answer 49a: 
   *(Note of 2026-12-06, W2-2, on the owner's answer 51a, quoted below.)* Answer 51a settles what this item and its note
   of 2026-12-05 left to the owner, in both forms: which limit an `Exhausted` test262 variant reports when its allowance
   runs out (fuel, wall clock or nested loads) is timing noise, recorded only and not re-run, and a test counts as moved
-  only if its verdict moves. It covers reading (l)'s three files, the variants the note of 2026-12-05 names, and those
-  the verifier's check of `afd492d5` (ver5) showed against step 0's check of `f7734870` (g0), with every key, verdict
-  and total line identical. In the bytecode form: `built-ins/decodeURI/S15.1.3.1_A2.5_T1.js` and
+  only if its verdict moves. Among the variants it covers are reading (l)'s three files, those the note of 2026-12-05
+  names, and those the verifier's check of `afd492d5` (ver5) showed against step 0's check of `f7734870` (g0), with
+  every key, verdict and total line identical. In the bytecode form: `built-ins/decodeURI/S15.1.3.1_A2.5_T1.js` and
   `built-ins/decodeURIComponent/S15.1.3.2_A2.5_T1.js`, sloppy and strict, and `staging/sm/Date/dst-offset-caching-1-of-8.js`
   sloppy, `-2-of-8.js` strict, `-3-of-8.js` sloppy and `-7-of-8.js` sloppy, each from fuel to wall clock. In the native
   form: the same `decodeURI` and `decodeURIComponent` variants, `dst-offset-caching-1-of-8.js` strict, `-2-of-8.js` and
@@ -2444,7 +2449,8 @@ part 4's commits `94904b5e`, `02928bcb`, `2a3422bf`, `bd42b29f`, `42ad4968`, `32
 `afd492d5` and their gated checks (g0, c6a, c7a2, c7b, c7c2, c7d, r8b, f9, and the verifier's ver5 at `afd492d5`) were
 seen, and before any run of window 2. What each settled is a dated note at its place above: answer 51a under reading
 (l) and the note of 2026-12-05 on it, answer 51b at reading (j), code 2304's registry entry, and answer 51c at rule
-I5's kinds. No rule file carries them: none changes a class of the rule.
+I5's kinds. No rule file carries them. That none of them changes a class of the rule is the session's reading, named
+for the owner: each limit flip named under (l) involves a wall-clock exhaustion on one side, part A's class C4 (c').
 - **51a** (2026-12-06, after W2-1 part 4's commits 94904b5e, 02928bcb, 2a3422bf, bd42b29f, 42ad4968, 326fa18a, e3e00e12, 7bfc6789, afd492d5 and their gated checks (g0, c6a, c7a2, c7b, c7c2, c7d, r8b, f9, and the verifier's ver5 at afd492d5) were seen; Q-W2-16, limit kinds outside reading (l)): Asked: "Window 2, SJL-15.4 (Q-W2-16): in the final check of head afd492d5, some test262 tests that run out of their limit report a different limit (step count, time or memory) from one run to the next. 8 tests do it in bytecode and 19 in native code. Their results (pass, fail or out of limit) never change. The same thing happens between two builds of the same code, so it comes from timing, not from the commits. Your earlier reading (l) covered this only for native code and three test files. How should the other cases be handled?" Chosen: "Record only (Recommended)" — "A dated note in the window-2 record says that, in both forms, which limit a test reports when it runs out is timing noise. A test counts as moved only if its result changes. Nothing is re-run." Not taken: "Re-run to confirm".
 - **51b** (2026-12-06, same time; Q-W2-17, registry 2304): Asked: "Window 2 (Q-W2-17): error code 2304 ("the lowering has no arm for this construct") is now also what a `using` declaration gets, such as test T051350, after your answer 47a. Its registry entry now says so in a dated note, and the code stays marked `defensive`. The stage did not create a new registry revision, because the code's meaning did not change; only a new input now reaches it. Is that right?" Chosen: "No revision (Recommended)" — "Keep it as committed. A registry revision marks a change in what a code means, and 2304 still means the same thing. The dated note is enough." Not taken: "Create revision 20".
 - **51c** (2026-12-06, same time; Q-W2-18, the I5 register): Asked: "Window 2 (Q-W2-18): the list of deleted code (`retired-members.json`) names `VisitExpression` from the old slice checks individually, because it held the legacy-octal check. `VisitStatement` and the other deleted parts are only described by kind. Should `VisitStatement` also be named individually?" Chosen: "Keep as committed (Recommended)" — "`VisitStatement` held no check of its own on the plan's list, so describing it by kind is enough. No change; the reviewer's wording nit is left as is." Not taken: "Register it by member".
