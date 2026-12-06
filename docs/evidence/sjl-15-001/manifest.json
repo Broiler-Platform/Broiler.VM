@@ -2,7 +2,7 @@
   "bundle": "sjl-15-001",
   "milestone": "SJL-15",
   "window": "window 1, SJL-15.3 (the lowering reads the shared semantic model; the binder pass deleted); window 2, SJL-15.4, is not taken",
-  "collected-at": "acb9df6aab5cdc712b53865e439999f78f9f9886",
+  "collected-at": "1d12a63557a18e8f8240f8e8775d5fd5bc2d2976",
   "describes": "the tree of collected-at under docs/evidence/sjl-15-001/: every file there but this manifest, which is committed on top of it; each file listed by its path in the bundle and the SHA-256 of the bytes git stores for it at collected-at",
   "worktree-clean": true,
   "hash-method": "sources and rule files: the git blob id of each path at source-revision, the window-1 after commit (rule files at collected-at, equal to the after commit's); the bundle's files: sha256 of each blob as git stores it at collected-at",
@@ -69,7 +69,7 @@
     "docs/evidence/sjl-13-001/inputs/fuzz-seeds.txt": "abf34043f630816fbdf488e1d228685cfcb8756d"
   },
   "files": {
-    "README.md": "393f8f88e44f0e39dbcc002b3fc8af04104f83b94665197f88f23a45877a74f4",
+    "README.md": "e851d77469a5680bc9af2dbc6a603a72d8324854295b23cafa857cec054352c7",
     "after/DONE": "8221ac66be71558c921fb44cfb66f7997699aea754d917763882d6d9eddc836e",
     "after/J-DONE": "8221ac66be71558c921fb44cfb66f7997699aea754d917763882d6d9eddc836e",
     "after/archive.txt": "276bc895ac37138e643dbca7475790756b86becd07039489739348cbcfb5bfb2",
