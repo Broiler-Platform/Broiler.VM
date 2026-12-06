@@ -205,11 +205,16 @@
     "constructors and the members of its enumerations (SliceTokenKind's), covered by its row; SliceStaticSemantics.Scope's",
     "own members, covered by its row; the old stage's members that held none of the listed checks and that this reader",
     "reads, which are deleted with it but are not on JSD-0088's list: its constructor, its Diagnostics, its walk",
-    "VisitStatement and VisitConstruct, its Refuse and its fields; and its Validate(SliceProgram), whose name the entry",
+    "VisitConstruct, its Refuse and its fields; and its Validate(SliceProgram), whose name the entry",
     "over the model keeps (reading PR-W2-7), so a row for it would refuse the member that stays. What stays is not here:",
     "SliceSourceSpan and SliceDeclarationKind, which the wide path reads and which are made internal (reading PR-W2-2);",
     "SliceConstructKind, SliceManifest and the census; the slice lowering and its allocation, SliceAllocation; and",
-    "SliceModelSemantics, the walk over the shared tree and model that the entry calls."
+    "SliceModelSemantics, the walk over the shared tree and model that the entry calls.",
+    "(Noted 2026-12-06, at SJL-15.4's window 2, by the owner's answer 52a, which revises answer 51c: VisitStatement",
+    "itself refused IllegalBreak and IllegalContinue, which JSD-0088's class R names among the checks the window-2",
+    "deletion list removes, so it is registered by member like VisitExpression, its replacedBy naming where they went,",
+    "SliceModelSemantics' loop checks. The old stage's members named by kind above read \"its walk VisitStatement and",
+    "VisitConstruct\".)"
   ],
   "retired": [
     {
@@ -3661,6 +3666,11 @@
       "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.VisitExpression",
       "milestone": "SJL-15.4",
       "replacedBy": "the library's early error for a legacy octal literal in strict code (row EE1), and SliceModelSemantics' walk over the shared tree"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.VisitStatement",
+      "milestone": "SJL-15.4",
+      "replacedBy": "SliceModelSemantics' loop checks over the shared tree: its Statement refuses an unlabelled break or continue outside every while, do and for loop (the depth its Loop counts) with IllegalBreak and IllegalContinue, as VisitStatement refused them (the owner's answer 52a)"
     }
   ]
 }

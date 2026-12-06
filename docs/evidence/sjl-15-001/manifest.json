@@ -2,7 +2,7 @@
   "bundle": "sjl-15-001",
   "milestone": "SJL-15",
   "window": "window 1, SJL-15.3 (the lowering reads the shared semantic model; the binder pass deleted); window 2, SJL-15.4, is not taken",
-  "collected-at": "77068bb3791cbe0f0cc529d2ca4f39d1e8c6866b",
+  "collected-at": "605b15e8e617ad5243addb6539420b23fc9de8a1",
   "describes": "the tree of collected-at under docs/evidence/sjl-15-001/: every file there but this manifest, which is committed on top of it; each file listed by its path in the bundle and the SHA-256 of the bytes git stores for it at collected-at",
   "worktree-clean": true,
   "hash-method": "sources and rule files: the git blob id of each path at source-revision, the window-1 after commit (rule files at collected-at, equal to the after commit's); the bundle's files: sha256 of each blob as git stores it at collected-at",

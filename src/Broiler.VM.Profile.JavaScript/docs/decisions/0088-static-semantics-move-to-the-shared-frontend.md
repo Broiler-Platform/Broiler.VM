@@ -2329,6 +2329,17 @@ runs is added at W2-9. Nothing here is a run of the rule, and nothing is declare
   "`IllegalBreak` and `IllegalContinue` once the model reports jumps" among the slice path's checks the window-2
   deletion list removes, while this record's "Kept" item above names the loop checks among what `SliceModelSemantics`
   holds.
+  *(Note of 2026-12-06, W2-3, on the owner's answer 52a, quoted below, which revises answer 51c.)* Answer 51c had
+  chosen "Keep as committed (Recommended)": "`VisitStatement` held no check of its own on the plan's list, so describing
+  it by kind is enough. No change; the reviewer's wording nit is left as is." Its premise was wrong, as the note above
+  names, and answer 52a chose "Register it by member (Recommended)": "Revise 51c. `VisitStatement` is named
+  individually, pointing to where its checks went (`SliceModelSemantics`' loop checks), like the other members that held
+  checks." So `retired-members.json` registers `VisitStatement` by member, like `VisitExpression`, its `replacedBy`
+  naming where its refusals of `IllegalBreak` and `IllegalContinue` went: `SliceModelSemantics`' loop checks, in its
+  `Statement`'s arms for an unlabelled `break` and `continue` outside every `while`, `do` and `for` loop (the depth its
+  `Loop` counts). `SliceStaticSemantics`' deleted members registered by member are then those named above and
+  `VisitStatement`, and the old stage's members named by kind no longer include it; the register's paragraph for
+  SJL-15.4 drops it from that list, with a dated note quoting what it read. The notes above stand as written.
 - **The API's removals** (rule N10), at `94904b5e`, all removals and no addition: every public type deleted whole and
   every member of each; `SliceStaticSemantics`' public type line, constructor, `Diagnostics` and
   `Validate(SliceProgram)`; and `SliceSourceSpan`'s and `SliceDeclarationKind`'s lines, made internal. The leftovers
@@ -2454,6 +2465,13 @@ for the owner: each limit flip named under (l) involves a wall-clock exhaustion 
 - **51a** (2026-12-06, after W2-1 part 4's commits 94904b5e, 02928bcb, 2a3422bf, bd42b29f, 42ad4968, 326fa18a, e3e00e12, 7bfc6789, afd492d5 and their gated checks (g0, c6a, c7a2, c7b, c7c2, c7d, r8b, f9, and the verifier's ver5 at afd492d5) were seen; Q-W2-16, limit kinds outside reading (l)): Asked: "Window 2, SJL-15.4 (Q-W2-16): in the final check of head afd492d5, some test262 tests that run out of their limit report a different limit (step count, time or memory) from one run to the next. 8 tests do it in bytecode and 19 in native code. Their results (pass, fail or out of limit) never change. The same thing happens between two builds of the same code, so it comes from timing, not from the commits. Your earlier reading (l) covered this only for native code and three test files. How should the other cases be handled?" Chosen: "Record only (Recommended)" — "A dated note in the window-2 record says that, in both forms, which limit a test reports when it runs out is timing noise. A test counts as moved only if its result changes. Nothing is re-run." Not taken: "Re-run to confirm".
 - **51b** (2026-12-06, same time; Q-W2-17, registry 2304): Asked: "Window 2 (Q-W2-17): error code 2304 ("the lowering has no arm for this construct") is now also what a `using` declaration gets, such as test T051350, after your answer 47a. Its registry entry now says so in a dated note, and the code stays marked `defensive`. The stage did not create a new registry revision, because the code's meaning did not change; only a new input now reaches it. Is that right?" Chosen: "No revision (Recommended)" — "Keep it as committed. A registry revision marks a change in what a code means, and 2304 still means the same thing. The dated note is enough." Not taken: "Create revision 20".
 - **51c** (2026-12-06, same time; Q-W2-18, the I5 register): Asked: "Window 2 (Q-W2-18): the list of deleted code (`retired-members.json`) names `VisitExpression` from the old slice checks individually, because it held the legacy-octal check. `VisitStatement` and the other deleted parts are only described by kind. Should `VisitStatement` also be named individually?" Chosen: "Keep as committed (Recommended)" — "`VisitStatement` held no check of its own on the plan's list, so describing it by kind is enough. No change; the reviewer's wording nit is left as is." Not taken: "Register it by member".
+
+**The owner's answer 52a of 2026-12-06, quoted verbatim; it is the owner's own.** *(Added 2026-12-06, W2-3, in a
+commit on the local branch `vm-w2-2026-12-04` after `605b15e8`, before any run of bundle `sjl-15-001`'s rule for window
+2; the notes above are left as written.)* It was asked after W2-2's commits `77068bb3` and `605b15e8`, its rehearsal of
+`2e41affb` against `77068bb3` and the verifier's head side at `605b15e8` were seen, and before any run of window 2. It
+revises answer 51c; what it settled is a dated note at rule I5's kinds above. No rule file carries it.
+- **52a** (2026-12-06, after W2-2's commits 77068bb3 and 605b15e8, its rehearsal of 2e41affb against 77068bb3 and the verifier's head side at 605b15e8 were seen; Q-W2-19, correcting the premise of Q-W2-18): Asked: "Window 2 (Q-W2-19, correcting Q-W2-18): for 51c I told you `VisitStatement` "held no check of its own on the plan's list". The rehearsal's review found that is wrong. In the old slice checks (`SliceStaticSemantics.cs:550` and `:561` at 2e41affb), `VisitStatement` itself refused `IllegalBreak` and `IllegalContinue`. Window 2's record lists those two among the checks the deletion removes, now done by `SliceModelSemantics`. The deleted-code list (`retired-members.json`) names individually each old member that held a listed check, such as `VisitExpression` for the legacy-octal check. Should `VisitStatement` be named individually too?" Chosen: "Register it by member (Recommended)" — "Revise 51c. `VisitStatement` is named individually, pointing to where its checks went (`SliceModelSemantics`' loop checks), like the other members that held checks. This is one small commit to a test input, with a gated check, before the push. The dated note quotes 51c and this correction." Not taken: "Keep 51c as answered".
 
 ## What this record does not decide
 
