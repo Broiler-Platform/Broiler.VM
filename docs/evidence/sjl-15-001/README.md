@@ -2241,3 +2241,16 @@ the notes above are left as written.)*
   harness for this component's own dialect before any suite-shaped file was read, and the conformance README describes
   the floors, not the self-check's fixtures.
 - Nothing here is a run of this rule, and nothing is met or accepted.
+
+*(Note of 2026-12-07, W2-3d, after that stage's review; the note above is left as written.)* Two sentences of what the
+session's reading (x) became are corrected here; the reading and the gap it records do not change.
+- It reads: "The dev-form archives every gated check of this branch was built from, the rehearsal's included, leave out
+  `docs/evidence/` but for `docs/evidence/sjl-13-001/inputs/`". In every gate script but the first, the mapping check,
+  run last, after the build, the tests and the generators, also has the folders `docs/evidence/sjl-12-001/corpus/` and
+  `docs/evidence/sjl-13-001/corpus/` added to its tree, for that check alone. Neither folder is a bundle's top level, so
+  neither holds a README that rule H3 reads, and H3 had run before they were added: it still read no bundle README.
+- It reads: "From W2-3c on, each candidate is also taken through CI's jobs on a whole-tree archive of it, as this note's
+  commit was, with the manifest commit that follows it." It states what was done, and sets no practice beyond what
+  reading (x) records: W2-3c's candidate (the tree of `beca5e98`), W2-3d's (the tree of `9cf9ba19`) and the candidate of
+  this correction, with the manifest commit that follows it, were each taken through CI's jobs on a whole-tree archive.
+- Nothing here is a run of this rule, and nothing is met or accepted.

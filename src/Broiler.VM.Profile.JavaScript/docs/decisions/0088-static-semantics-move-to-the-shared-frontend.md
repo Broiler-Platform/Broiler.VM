@@ -2519,6 +2519,12 @@ the session's, not the owner's: (v) names window 2's own range citations of sour
 note on the self-check fixture where the fixture is described, and (x) records the gap in the gates' coverage that the
 CI run showed, each with its alternative there.
 
+*(Note of 2026-12-07, W2-3d, after that stage's review; the notes above are left as written.)* The note above on
+`beca5e98`'s commit message reads "W2-3c's review withdrew it". W2-3c's reviews found the move not admitted, since the
+hashed predeclared list admits an admission-only list only by a listed row and the fixture is in no list; the reading
+was withdrawn after those reviews by that stage's fixer, in its dated corrections to the stage's notes, and the question
+then went to the owner. Nothing else in that note changes.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its
