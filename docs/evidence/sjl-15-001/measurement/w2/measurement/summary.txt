@@ -1,0 +1,14 @@
+# part J of docs/evidence/sjl-13-001/decision-rule-area.md, collected by collect-measurement.py
+# Q is the median of the retained repetitions' compile wall time, in ms; N = |Q(A) - Q(A-again)|; D = Q(A) - Q(B); E(arm) = Q(workload, arm) - Q(control, arm), retained beside D and deciding nothing
+# no verdict is written here: part J's reading is the bundle README's
+# workload | Q(B) | Q(A) | Q(A-again) | N | D | Q(control, B) | Q(control, A) | Q(control, A-again) | E(B) | E(A) | E(A-again)
+classes | 220.095 | 210.441 | 207.907 | 2.534 | -9.654 | 0.752 | 0.724 | 0.721 | 219.343 | 209.717 | 207.186
+declarations | 300.807 | 280.518 | 297.150 | 16.632 | -20.289 | 0.817 | 0.754 | 0.803 | 299.990 | 279.764 | 296.347
+expressions | 157.870 | 160.561 | 159.073 | 1.488 | 2.691 | 0.697 | 0.756 | 0.987 | 157.173 | 159.805 | 158.086
+literals | 68.141 | 70.725 | 70.304 | 0.421 | 2.584 | 0.709 | 0.653 | 0.670 | 67.432 | 70.072 | 69.634
+module | 144.795 | 162.294 | 141.763 | 20.531 | 17.499 | 0.735 | 0.745 | 0.720 | 144.060 | 161.549 | 141.043
+statements | 90.255 | 77.518 | 88.153 | 10.635 | -12.737 | 0.667 | 0.727 | 0.730 | 89.588 | 76.791 | 87.423
+# condition lines (conditions.tsv) that differ from arm B's: 0; timed compilations whose condition does: 0
+# children that exited other than 0: 0
+# effective-configuration lines seen: 1 (runs.tsv names each by its number)
+#   1: runtime-identifier=linux-x64 process-architecture=X64 gc-server=False gc-latency=Interactive tiered-compilation-env=unset tiered-compilation-config=unset tiered-pgo-env=unset tiered-pgo-config=unset dynamic-code=True native-arming=installed

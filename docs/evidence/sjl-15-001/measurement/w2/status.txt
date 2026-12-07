@@ -1,0 +1,3 @@
+2026-12-07T14:16:58Z part J start; build trees on disk: none; arms: /home/user/w2-armA/net10.0 /home/user/w2-armB/net10.0 ; before: arm B ok, arm A ok against their lists
+2026-12-07T14:18:31Z part J collector rc=0, children exiting other than 0: 0
+2026-12-07T14:18:32Z part J done; arm B (ok against base/armB-binaries-in-tree.sha256) and arm A (ok against after/armA-binaries-in-tree.sha256) deleted; 11126 MiB free
