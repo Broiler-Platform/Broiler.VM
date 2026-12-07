@@ -2485,6 +2485,40 @@ branch's state after its rehearsal; each is the session's, not the owner's: (q) 
 window-2 stage's scripts applied it, and (r) takes one gated check of this answer's commit, `64e3162d`, and does not
 take the rehearsal's head side again, each with its alternative there.
 
+**The owner's answer 54a of 2026-12-07, quoted verbatim; it is the owner's own.** *(Added 2026-12-07, W2-3d, in a
+records commit on the branch `vm-w2-2026-12-04` after `beca5e98`, before any run of bundle `sjl-15-001`'s rule for window
+2; the notes above are left as written.)* It was asked after Broiler-Platform/Broiler.VM#243's first CI run, on
+`ae796dfd`, and stage W2-3c's local reproduction of that run, its reviews and its candidate `beca5e98` were seen, and
+before any run of window 2. No rule file carries it; this record and bundle `sjl-15-001`'s README do.
+- **54a** (2026-12-07, after Broiler.VM#243's first CI run at ae796dfd and stage W2-3c's local reproduction, reviews and candidate beca5e98 were seen; Q-W2-20, window 2): Asked: "Broiler.VM#243 (window 2) CI: since commit 0ddb267a the slice path returns the shared library's early error before its manifest's admission refusal. In the conformance harness (ingested dialect, which no gate or rehearsal ran) that moves two things outside the hashed predeclared list, which admits this kind only by listed row: (1) the ingest-shape self-check fixture (strict `delete x;`: base Skipped as ConstructOutsideManifest 2104+2206, head refused 2101/JSE1326 so scored Passed; this is what fails CI); (2) the test262 floor step: 6,481 negative-parse case readings (3,505 files, all `negative: phase: parse, SyntaxError`) Skipped→Passed, 315 change skip reason (197 UndeclaredPrivateName, 118 ArgumentsInClassInitialiser), none fall, failed 0 at both. A ready local candidate beca5e98 revises the fixture to `delete 1;` (the language accepts it, the manifest still refuses it, so the self-check keeps its purpose) and re-bases suite.pin and floor-ingest-shape.txt by hand. How should these moves be treated?" Chosen: "Admit by kind, keep beca5e98 (Recommended)" — "Admit both moves by kind (the library's first refusal now precedes the manifest's, so negative-parse tests the manifest refused are earned and scored), recorded with your answer quoted and a dated note labelling beca5e98's message as the session's reading; keep the fixture revision and the hand re-base; floor-test262.txt not raised; push and drive CI." Not taken: "Admit the fixture only"; "Not admitted: revert".
+
+*(Note of 2026-12-07, W2-3d, on answer 54a: what it settles.)* Since `0ddb267a`, window 2's third code commit, the slice
+path returns the shared library's first refusal, mapped to this family's code, before the manifest's admission refusal
+(reading PR-W2-26a in bundle `sjl-15-001`'s README). The slice path's conformance readings in the ingested dialect,
+which no gate or rehearsal of this window ran, that move because the library's first refusal now precedes the
+manifest's are admitted by kind, by the owner, after the CI run was seen: the ingest-shape self-check fixture
+`a-refusal-the-manifest-made-and-not-the-language.js`, strict `delete x;`, skipped at the base as
+`ConstructOutsideManifest` (2104 with 2206) and at `ae796dfd` refused by the language's early error (2101, the library's
+JSE1326) and so scored as passed; and the quick lane's test262 floor step, whose case readings move as the question
+counts them, from skipped as `ConstructOutsideManifest` to passed or to another skip reason (`UndeclaredPrivateName`,
+`ArgumentsInClassInitialiser`), none falling and none failing at either commit. The fixture's revision in `beca5e98`
+(`delete 1;`, which the language accepts in strict code and the manifest refuses), with the suite's `suite.pin` and
+`floor-ingest-shape.txt` re-based by hand there, is kept; `floor-test262.txt` is not raised. JSD-0016 gains a dated note
+on what the fixture now shows. No code, test input, rule file or retained output changes for this answer.
+
+*(Note of 2026-12-07, W2-3d, on `beca5e98`'s commit message; the commit is left as committed.)* That message reads:
+"That move is the kind answer 43c reads and the dated file of 2026-12-04 admits by row (J001213, the same source in a
+function, with J001170 parenthesised)." Its admission wording was the session's reading, taken after the CI run was
+seen, not the owner's. W2-3c's review withdrew it, since the hashed predeclared list admits an admission-only list only
+by a listed row and the fixture is in no list, and the question went to the owner; answer 54a has since answered it,
+admitting the move by kind. The history is not rewritten.
+
+*(Added 2026-12-07, W2-3d.)* The session's readings (v), (w) and (x) of the same day, taken with answer 54a under the
+owner's direction of 2026-10-18, are quoted verbatim in bundle `sjl-15-001`'s README, in its note of 2026-12-07; each is
+the session's, not the owner's: (v) names window 2's own range citations of source lines by member, (w) puts a dated
+note on the self-check fixture where the fixture is described, and (x) records the gap in the gates' coverage that the
+CI run showed, each with its alternative there.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its

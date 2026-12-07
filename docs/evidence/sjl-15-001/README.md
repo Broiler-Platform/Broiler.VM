@@ -2080,7 +2080,7 @@ The new readings for window 2. Line numbers are at `2e41affb`; `R16`, `R16b` nam
 | PR-W2-7h | The window-2 hold | From the push of this branch for its pre-merge check to the merge of window 2's evidence, as PR-7 | Until part A's dispatches only; none |
 | PR-W2-8 | Window 2 and the wide-path leftovers | Window 2's merge moves no wide-path corpus byte, outcome, diagnostic or B5 list (R0:71-72, :152). `JsTreeFacts.Exports`' unread `out string from` and its words (`VC/JsTreeFacts.cs`'s `Exports`, :915, :917-928) go, recorded. The `""` loads go in under answer 40b. v05 to v07 do not (answer 40a). **This is the reading of R0:71-72's "the wide path does not change"**: wide-path code may change where no artifact, outcome, diagnostic or B5 list moves; PR-W2-1, PR-W2-2, the `Exports` change and PR-W2-10 rest on it | Fix v05 to v07 in window 2 without a class: a part B and part A regression |
 | PR-W2-9 | p9's edition answer | The pinned edition's text makes it `SyntaxError` (JSD-0088's cut-over record for window 2 quotes the four lines); a records correction with no code change, flagged to the owner; the rehearsal probes it. The corpus's E6 flag set (22) is not strict, so answer 31's nine inputs and the revision of 2026-11-30c stand as filed | Change code to answer `2`: a move away from the edition |
-| PR-W2-10 | The stale comments | Corrected in window 2's merge with dated notes quoting what they replace: `VC/JsAdmissionWalk.cs` (at :26, :28, :172-173, :324, :380, :471-472, :534 as JSD-0088 lists them, line numbers re-found at the commit), `SC/BinderChecks.cs`'s class comment of `BinderChecks` (and :679, :692 if stale), `VC/JsCompiler.Modules.cs` (:79, :138, :323, :349, :365, :404, :414), and the stale cap comment at `VC/SliceSourceDiagnostics.cs:396-397`; each in the first code commit touching its file, or a comments-only commit. `BinderChecks.cs` is a part H suite (R0:255): its edits are comment lines only, revise no row and move no pin. **`SC/WideFuzzing.cs`'s class comment of `WideFuzzing` is left byte-identical** and named in the cut-over record, as `SC/Program.cs`'s comment in `Main` is (PR-W2-24) | Leave them until a later change touches the files: JSD-0088 assigned them to SJL-15.4 |
+| PR-W2-10 | The stale comments | Corrected in window 2's merge with dated notes quoting what they replace: `VC/JsAdmissionWalk.cs` (at :26, :28, :172-173, :324, :380, :471-472, :534 as JSD-0088 lists them, line numbers re-found at the commit), `SC/BinderChecks.cs`'s class comment of `BinderChecks` (and :679, :692 if stale), `VC/JsCompiler.Modules.cs` (:79, :138, :323, :349, :365, :404, :414), and the stale cap comment of `VC/SliceSourceDiagnostics.cs`'s `SliceSourceDiagnostic.MaximumPerStage`; each in the first code commit touching its file, or a comments-only commit. `BinderChecks.cs` is a part H suite (R0:255): its edits are comment lines only, revise no row and move no pin. **`SC/WideFuzzing.cs`'s class comment of `WideFuzzing` is left byte-identical** and named in the cut-over record, as `SC/Program.cs`'s comment in `Main` is (PR-W2-24) | Leave them until a later change touches the files: JSD-0088 assigned them to SJL-15.4 |
 | PR-W2-11 | R16b's tokenizer row | Put to the owner (answer 40c) and listed above | Taken as the session's: not taken, because answers 35a to 39d put readings after runs to the owner |
 | PR-W2-12 | The listing's order and form | Classes R, C and H's further inputs listed from the window-2 base run's reports, committed on the evidence branch and pushed with its time and SHA-256, before part A's after dispatch and before the local after runs. "any after run of window 2" read as every part's after run. The dated file of 2026-12-04's list is checked again at the same stop | (a) Part S's after runs only: weaker against R16b's "any after run of window 2". (b) Retained in scratch with its time and imported later: R16b's "retained in it" means in this bundle, before the after run |
 | PR-W2-13 | Part B's control at window 2 | Taken again on the window-2 base report (no build; a scratch copy), so "the control is reported as stated" holds for window 2's half | Window 1's control stands for the part |
@@ -2098,14 +2098,14 @@ The new readings for window 2. Line numbers are at `2e41affb`; `R16`, `R16b` nam
 | PR-W2-24 | Comments in frozen tool files | `SC/Program.cs`'s "reaches SliceTokenizer" in `Main` and `SC/WideFuzzing.cs`'s remark in the class comment of `WideFuzzing` are left byte-identical and named in the cut-over record | A dated comment correction in a file holding the frozen dispatch or a fuzz session |
 | PR-W2-25 | Where the slice codes are pinned outside the slice path | `src/tests/corpus/parse-1/` stays byte-identical (its manifest's digest is a completeness line of parts B and S; 33 of its lines copy a slice-path answer). `src/tests/corpus/js-1/source/source.manifest` and the diagnostics registry (`src/Broiler.VM.Profile.JavaScript/docs/diagnostics/registry.txt:172-194`, 23 rows with a slice-path witness) are revised only in the commit that moves an answer, with dated notes, and with a registry revision where a stage or witness changes; codes 2001-2007 and 2101-2103 are revised at the deletion commit if the after commit no longer produces them. N7, check E13 and the parse-1 digest are per-commit checks | Revise the parse-1 manifest's copied codes: parts B and S would be incomplete (R0:144, :171) |
 | PR-W2-26 | Inputs whose base list the library's refusal would replace outside class R | **The code options answer 43b names** (token-anchored placement, RS3 following a Dynamic resolution's fallback to `Global`, and the loop checks 2207 and 2208 over the tree); **the manifest reported first, before the library's early errors where a tree exists, is not taken: in the scratch spike it moved class R inputs off the library's first refusal.** What that code cannot give back is admitted by row by the dated file of 2026-12-04 (answer 43a) | The imitations answer 43b did not choose ("kinds", "names", "html", "regex", "proposals", and keeping the 2205 and 2201/2202 checks, which would need JSD-0088's deletion list changed) |
-| PR-W2-26a | The slice path's parse entry | A separate internal entry, a member of `JsFrontend` sharing its private `Request` (`VC/JsFrontend.cs:315-371`), with the model asked for and tokens retained for scripts as for modules; no `JsAdmissionWalk`; `ParseResult.Model` kept; `JsFrontend.Parse` byte-identical. The library gives a tree only for an accepted parse or one only the model refuses, so the manifest cannot be reported for a syntax refusal | Parse through `JsFrontend.Parse`: the slice path inherits the wide manifest's refusals and loses the model when only the model refuses (`VC/JsFrontend.cs:161-176`, :195, :219); changing it moves the wide path |
+| PR-W2-26a | The slice path's parse entry | A separate internal entry, a member of `JsFrontend` sharing its private `Request` (`VC/JsFrontend.cs`'s `Request`), with the model asked for and tokens retained for scripts as for modules; no `JsAdmissionWalk`; `ParseResult.Model` kept; `JsFrontend.Parse` byte-identical. The library gives a tree only for an accepted parse or one only the model refuses, so the manifest cannot be reported for a syntax refusal | Parse through `JsFrontend.Parse`: the slice path inherits the wide manifest's refusals and loses the model when only the model refuses (`VC/JsFrontend.cs`'s `Parse`, its parse again with the model off, :195, :219); changing it moves the wide path |
 | PR-W2-27 | Part F's configuration names a deleted type | R0:235 takes bundle `sjl-13-001`'s part G configuration, whose slice session runs "as SourceFuzzing runs it, through SliceTokenizer". Read "as SourceFuzzing runs it" as the configuration: at window 2's after commit the session runs through `SliceSourceCompiler.Compile` (`SC/SourceFuzzing.cs`'s `Observe`), a kept entry, over the library. Its reading line "a refusal whose code the registry does not hold" binds PR-W2-25's registry rows. Flagged to the owner | Read the phrase as a condition the after commit cannot meet: part F's slice sessions void at window 2 |
 | PR-W2-28 | Generated artefacts | Every commit that touches a source file regenerates with `BROILER_API_WRITE=1` and `BROILER_ASSURANCE_WRITE=1` in its gated check and commits what they write, witnesses included, so that the committed content is the gated content; J5's equality test per commit; at the pre-merge check `review.yml` finds nothing to push, or its commit's tree is gated | Leave regeneration to `review.yml`: ungated content in the after commit, and reading (j)'s two failing commits again |
 | PR-W2-29 | The listing's sources | Base side only: the window-2 base's own B1-B3 reports for the same input and goal, then a code-to-row map fixed before the base run; text predicates for class H; no development, spike or rehearsal output read for classes R, C and H; the listing names what was seen before it. The dated file of 2026-12-04's list, which is no listing of classes R, C or H, is checked against the base's reports at the same stop | The development comparison's mapping: in effect an after-side source, against R16b's "so that no listing is written after any after report exists" |
 | PR-W2-30 | Verifiers | Each judged stage (the local base and after runs, the controls, part A's import and the final check) has an independent verifier that retakes its locked runs, as window 1's did, budgeted | No verifier: window 1's verifiers reproduced every judged answer independently |
 
 **The MR1 observation (flag only, no reading taken).** The wide path still computes the module record's requests,
-imports and exports itself (`VC/JsCompiler.Modules.cs`'s `DeclareImports`, :250-271, :409-; `VC/JsCompiler.cs:788-818`) and reads the
+imports and exports itself (`VC/JsCompiler.Modules.cs`'s `DeclareImports`, :250-271, :409-; `VC/JsCompiler.cs`'s `Requests`) and reads the
 model's record only for top-level await (`VC/JsCompiler.cs`'s `TryParse`). The correspondence's MR1 reads "SJL-15.2 adds the
 module record; SJL-15.3 reads it", and JSD-0088's falsifier names "a fact it names that the lowering still computes for
 itself after window 1". No record settles whether MR1's entries are such a fact. It is named in the cut-over record and
@@ -2123,7 +2123,7 @@ outside the classes as filed and outside this list stops it:
   100,000 deep to its end", revised to the library's nesting refusal (`2103@1:198`) under answer 43d; the re-pins the
   commit that moves an answer makes (`SliceSourcePrograms`, `source.manifest`, the registry; PR-W2-25); and no other
   `--checks`, part H or part S row moving its pin or verdict. The four `BinderChecks` rows on modules from `""`
-  (`SC/BinderChecks.cs:572-583`) keep their pins under answer 40b's change; `BinderChecks.cs`'s comment edits move no pin.
+  (in `SC/BinderChecks.cs`'s `EarlyErrors`) keep their pins under answer 40b's change; `BinderChecks.cs`'s comment edits move no pin.
 - No binding table, slot order or RS3/RS4 refusal of an input accepted at both commits moves; no twin or workload moves.
 - Each probe's expected answer from the edition: p9 `SyntaxError` (PR-W2-9); v05 to v07 at the base's answer (answer
   40a); the m-probes at the edition's answer under answer 40b.
@@ -2131,7 +2131,7 @@ outside the classes as filed and outside this list stops it:
   between the wall clock and fuel or nested loads.
 
 **W2-0's listings, read-only at `2e41affb`.**
-- **Where the slice codes are pinned (PR-W2-25).** `SliceSourcePrograms.Refused` (`VC/SliceSourcePrograms.cs:280-430`)
+- **Where the slice codes are pinned (PR-W2-25).** `SliceSourcePrograms.Refused` (`VC/SliceSourcePrograms.cs`'s `Refused`)
   pins 33 slice-path refusals: eight `ConstructOutsideManifest` (`:327-332`, `:339`, `:389`), the two lowering pins
   `TooManyLocals` and `TooManyConstants` (`:413-419`), and one each of the tokenizer's, the parser's and the static
   semantics' codes but `MalformedNumericLiteral`, `ExpectedToken` and `VarAndLexicalCollision`, which have two each.
@@ -2199,3 +2199,45 @@ named file) are left as written, since the rule reads only a source file's name 
 edited rather than quoted in a note below them, against this record's practice of dated notes over rewrites, because
 the rule under test forbids the old form wherever it stands: a note keeping the old lines would leave H3 failing. Nothing
 else in this file changes, and no reading changes.
+
+*(Note of 2026-12-07, W2-3d, after Broiler.VM#243's first CI run on `ae796dfd` and stage W2-3c's local reproduction of
+that run, its reviews and its candidate `beca5e98` were seen; on the local branch `vm-w2-2026-12-04` before its next push;
+the notes above are left as written.)*
+- **The owner's answer 54a of 2026-12-07** (Q-W2-20) is quoted verbatim in JSD-0088's cut-over record of window 2, as
+  the owner's own. It chose "Admit by kind, keep beca5e98 (Recommended)". What it settles: since `0ddb267a` the slice
+  path returns the library's first refusal before the manifest's admission refusal (reading PR-W2-26a), and the slice
+  path's conformance readings in the ingested dialect that move for that reason are admitted by kind. They are two. The
+  ingest-shape self-check fixture `a-refusal-the-manifest-made-and-not-the-language.js`, strict `delete x;`, was skipped
+  at the base as `ConstructOutsideManifest` and at `ae796dfd` was refused by the language's early error and scored as
+  passed; that is what failed CI. The quick lane's test262 floor step moves 6,481 case readings from skipped as
+  `ConstructOutsideManifest` to passed and 315 to another skip reason (197 `UndeclaredPrivateName`, 118
+  `ArgumentsInClassInitialiser`); none falls, and none fails at either commit. The fixture's revision in `beca5e98`
+  (`delete 1;`, which the language accepts in strict code and the manifest refuses), with the suite's pin and
+  `floor-ingest-shape.txt` re-based by hand there, is kept, and `floor-test262.txt` is not raised. JSD-0088 also labels
+  `beca5e98`'s message's admission wording as the session's reading, which this answer has since answered.
+- **The session's reading (x)**, taken under the owner's direction of 2026-10-18 at the time of answer 54a; it is the
+  session's, not the owner's. Quoted verbatim as the session recorded it: "(x) the conformance harness's ingested runs (the self-check, ingest-shape and the test262 floor step) are added to window 2's record as a gate-coverage gap found at W2-3c, with the dev form's missing docs/evidence for H3 (alternative: record in scratch only)". What it became: the gap in the gates'
+  coverage that W2-3c found is recorded here. The dev-form archives every gated check of this branch was built from,
+  the rehearsal's included, leave out `docs/evidence/` but for `docs/evidence/sjl-13-001/inputs/`, so rule H3 read no
+  bundle README in them and passed while CI's whole tree failed it; and no gate or rehearsal script ran the Conformance
+  composition's ingested suites, its self-check or the quick lane's test262 floor step (the rehearsal ran that
+  composition for its vectors only), so the moves answer 54a admits were first seen in CI. From W2-3c on, each
+  candidate is also taken through CI's jobs on a whole-tree archive of it, as this note's commit was, with the
+  manifest commit that follows it.
+- **The session's reading (v)**, of the same time and the session's. Quoted verbatim: "(v) the six `.cs:N-M` range citations in window 2's own README rows that H3's pattern does not match (PR-W2-10 line 2083, PR-W2-26a two at 2101, 2108, 2126, 2134 as of beca5e98) are changed to member names in the records commit carrying 54a, as the 13 were; the two older ones at line 1624 (window 1's text, merged) are named in the dated note and left (alternative: leave all eight and name them only)". What it became: on
+  2026-12-07 those six citations, each a line range written after a colon inside one code span, which rule H3's
+  pattern does not read, were changed in place to member names, as the thirteen of the note above were, each naming the
+  member the cited lines belong to at `2e41affb`, where this file's readings of window 2 say their line numbers are
+  read, and each sentence's meaning kept: in PR-W2-10, the stale cap comment is the comment of
+  `SliceSourceDiagnostic.MaximumPerStage`; in PR-W2-26a, the private `Request`, and the base's `JsFrontend.Parse` where
+  it parses again with the model off; in the MR1 observation, the method `JsCompiler.Requests`; in the predeclared
+  list, the four `BinderChecks` rows of its `EarlyErrors`; and in W2-0's listings, `SliceSourcePrograms.Refused`.
+  `Request` and `Parse` keep their names at the head. Bare line numbers after a named file are left. The two range
+  citations in window 1's text, in part A's row C1 on the request mark `FunctionRequestMark` (one range in
+  `JsCompiler.cs`, one in `JsFrontend.cs`, at window 1's after commit), are left as written, that text being merged.
+- **The session's reading (w)**, of the same time and the session's. Quoted verbatim: "(w) a dated note in JSD-0015 (or the conformance README if JSD-0015 does not describe the fixture) says the fixture now shows a manifest refusal of a source the language accepts (alternative: no note)". What it became: the
+  dated note is in JSD-0016, the record that reads the self-check in the suite's dialect and makes a refusal the
+  manifest made unscorable, which is what the fixture shows. JSD-0015 does not describe the fixture: it built the
+  harness for this component's own dialect before any suite-shaped file was read, and the conformance README describes
+  the floors, not the self-check's fixtures.
+- Nothing here is a run of this rule, and nothing is met or accepted.

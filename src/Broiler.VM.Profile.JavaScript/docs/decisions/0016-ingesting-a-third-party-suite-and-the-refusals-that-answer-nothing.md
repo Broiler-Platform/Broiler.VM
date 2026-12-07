@@ -133,6 +133,21 @@ it at each site is how one of the two suites eventually acquires the other one's
 that refused without saying why is a defect in this component, and filing it under "out of scope"
 would hide a growing count of real defects inside a count of things the manifest does not admit.
 
+*(Note of 2026-12-07, at SJL-15.4's window 2, on the branch `vm-w2-2026-12-04` before it merges; the section is left as
+written.)* One self-check fixture of the ingested dialect,
+[`a-refusal-the-manifest-made-and-not-the-language.js`](../../../../src/tests/conformance/ingest-shape/selfcheck/a-refusal-the-manifest-made-and-not-the-language.js),
+is this section's rule seen from the harness's side: a refusal the manifest made and not the language, which the
+harness must report unscorable and not as a pass. It read `delete x;` in strict code, described as "Deleting an
+unqualified name is a syntax error in strict code. This profile has no delete at all, so it refuses the source for a
+reason the test did not ask about." Since SJL-15.4's window 2 the slice path parses with the shared syntax library
+first, so for that source the language's own early error comes before the manifest's refusal and earns it, and the
+fixture no longer showed an unearned refusal. It now reads `delete 1;`: the fixture shows a refusal by the manifest of a
+source the language accepts, in strict code too, where it evaluates to true, while this profile, which has no `delete`,
+refuses it as `ConstructOutsideManifest`. Its verdict as the harness reads it is unchanged: its strict reading
+is reported unscorable. The owner's answer 54a of 2026-12-07, recorded in
+[JSD-0088](0088-static-semantics-move-to-the-shared-frontend.md)'s cut-over record of window 2, keeps that revision. The
+rule above is unchanged.
+
 ---
 
 ## 4. The suite's `raw` flag is source, and this harness's raw mode is bytes
