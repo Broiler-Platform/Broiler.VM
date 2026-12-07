@@ -77,6 +77,14 @@ decision records (W2-0's listing, the bundle README's reading PR-W2-22), and are
 - Any reading of window 2's runs, or any part of bundle `sjl-15-001`'s rule: its after runs' and its judgement's.
 - Anything JSD-0088 decides.
 
+*(Note of 2026-12-07, at bundle `sjl-15-001`'s window-2 evidence, before it merges; the items above are left as
+written.)* The reading of window 2's runs this record leaves to the bundle is in the bundle README's section of
+2026-12-07 ([`sjl-15-001`](../../../../docs/evidence/sjl-15-001/README.md)), and JSD-0088's paragraph "SJL-15.4's runs,
+read" summarises it. Part S, the acceptance check of SJL-D-13 (a) ("keeping its census counts, slot order and refusals
+byte for byte"), is not read there yet: every difference of the slice corpus's sub-population B4 is in class H or R or
+in a row of the list of record of 2026-12-04c, and whether the census lines that move outside that list's rows are
+class C under the owner's answer 55c is put to the owner. This record decides none of it.
+
 ## Falsified if
 
 - A product path of the slice compiler parses with anything but the shared syntax library, or analyses scope itself.
