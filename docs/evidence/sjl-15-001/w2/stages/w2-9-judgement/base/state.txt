@@ -1,0 +1,138 @@
+taken 2026-12-07T21:59:06Z
+uptime:  21:59:06 up 1 min,  0 user,  load average: 0.30, 0.12, 0.04
+/home/user/vm-w2ev: branch sjl-15-001-w2-evidence head 3f50a08d446c4ae9c85d2954b37ef3a2d16c0e92 status entries 0
+/home/user/vm-w2: branch vm-w2-2026-12-04 head d48bc72bc3fa002f57fc0b08b82335f37790df55 status entries 0
+/home/user/Broiler.VM: branch claude/busy-lamport-m3yprr head b8b4b3733ccf8337340a5652e6e9a5ec56f61233 status entries 0
+/home/user/broiler.js: branch main head bc858d1a6154f8cd26ffda33a972c400dade148a status entries 0
+vm-w2ev worktree list:
+  /home/user/Broiler.VM  b8b4b373 [claude/busy-lamport-m3yprr]
+  /home/user/vm-w2       d48bc72b [vm-w2-2026-12-04]
+  /home/user/vm-w2ev     3f50a08d [sjl-15-001-w2-evidence]
+vm-w2ev log -3:
+  3f50a08d446c4ae9c85d2954b37ef3a2d16c0e92 2026-12-07T12:31:18+00:00 SJL-15: records: dated note on part S's window-2 listing after review
+  4eeafd3f1f21b3f0e38eba5cbf132c0551c2f348 2026-12-07T12:18:20+00:00 SJL-15: part S's listing of classes R and C and of class H's further inputs from window 2's base run
+  4e86bdb4a11eee0899967b8c73d12bd502d8df5c 2026-12-07T11:55:00+01:00 Merge pull request #243 from Broiler-Platform/claude/busy-lamport-m3yprr
+vm-w2ev bin/obj dirs: 0
+local origin/main c95834e9273c3e484a43c24a4ca54cc1267fdaa5 (no fetch)
+remote main (ls-remote, read-only): c95834e9273c3e484a43c24a4ca54cc1267fdaa5	refs/heads/main
+remote claude/busy-lamport-m3yprr: 3f50a08d446c4ae9c85d2954b37ef3a2d16c0e92	refs/heads/claude/busy-lamport-m3yprr
+remote sjl-15-001-w2-evidence: 
+after 4e86bdb4a11eee0899967b8c73d12bd502d8df5c parents 2e41affbd2bcb20e09823f260764af64671596b1 d48bc72bc3fa002f57fc0b08b82335f37790df55
+base 2e41affbd2bcb20e09823f260764af64671596b1
+c95834e9 c95834e9273c3e484a43c24a4ca54cc1267fdaa5 parents 4e86bdb4a11eee0899967b8c73d12bd502d8df5c 2026-12-07T14:56:27+01:00; c95834e9^ = 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+R0 at 2e41affb: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+R0 at 4e86bdb4: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+R0 at 3f50a08d: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+blob eng/compare-test262-forms.py: base 48e3091a872921849bab1f903b46698be0c69e33 after 48e3091a872921849bab1f903b46698be0c69e33
+blob eng/test262-evidence.py: base 55f71ee3da6844dd3e3aeb23ea98d24143222a88 after 55f71ee3da6844dd3e3aeb23ea98d24143222a88
+blob .github/workflows/test262-evidence.yml: base 740a70f8d919ced6cd4bdf31f8bb2408f12fdcf7 after 740a70f8d919ced6cd4bdf31f8bb2408f12fdcf7
+blob eng/run-test262.py: base 695674a86701368e4ee19536198c446c77cbeee1 after 695674a86701368e4ee19536198c446c77cbeee1
+blob eng/collect-js-release-candidate.py: base cd5d8c0a797ea018d04a51382b5693347952fdb7 after cd5d8c0a797ea018d04a51382b5693347952fdb7
+blob src/tests/conformance/pins/test262.pin: base f8678de1ad261b1774f68cb46ec43b66f3a4d539 after f8678de1ad261b1774f68cb46ec43b66f3a4d539
+tree blob-size MiB (ls-tree -r -l, +1): base 2549 after 2574
+disk: 10973 MiB free on /; /dev/shm 16088 MiB free
+machine: nproc 4, sdk 10.0.404, Ubuntu 24.04.5 LTS, Linux 6.18.44-fc-v1300 x86_64
+loadavg: 0.95 0.34 0.12 1/140 440
+/home/user: Broiler.VM broiler-platform broiler.js broiler.regex broiler.unicode js-ci-teststep-build js-s115 js-w2jbase-build js-w2perf-build sjl155-backup vm-w1-build vm-w2 vm-w2-build vm-w2ev 
+w2 build dirs: (none means empty)
+gate lock: -rw-r--r-- 1 root root 0 Dec  7 21:57 /dev/shm/s2-gate.lock
+/dev/shm: rclone-vfscache s2-gate.lock 
+/proc/locks:
+  1: FLOCK  ADVISORY  WRITE 126 fe:00:679940 0 EOF
+dotnet-like processes: 
+ev/ entries: after base base-bytes base-bytes-stop1 controls hosted-dl hosted-import listing listing-in measurement notes notes-a notes-c notes-j part-a-local 
+brief sha256: b921e513e94b58f2a6cb9e34795f35356da347743959b053ba4111593c339988
+common rules sha256: b317940c0209909241b67d5afad0f14455bf0568535faff8cb2987369c5df4c8
+gate scripts: 56c81ca44a7c7a580b9175f4763d16166cc4d517d2b5cf002a84caa88a7f55aa  sjl-rest/s2/ev2/scripts/run.sh;9061c28c15b706a90c44cada2e1d5ae1335f3f7d3c53d894fff4b2f06c7a819b  sjl-rest/s2/ev2/scripts/gate.sh;f405ecf873173e8742cbfe3798b810e8d2abcf6f31a155cdcc5c8c08f468c344  sjl-rest/s2/ev2/scripts/machine.sh;d83c3d96eafaf96e7e9e3ce96a4c53f6d07ee6ba1219e28d2b626d2602845f41  sjl-rest/s2/ev2/scripts/timed.py;
+import draft sha256: 0bf8008fe2c1664070a6c7effcf4ef79472e60df1eeb6c56358d3052accc20e1; layout.md bc11ee20fc0efce800933ac65deb7de6b183b2ad8fc8b6c2d74545cf48b6d2c9
+# folder content digests (sha256 over sha256sum of every file, C-sorted by path) and file counts
+folder base files 117 digest 621f1acf5d224d26023566abd13e77bd8ad79b8ba00d75d5f64a718b6ebda78a
+folder after files 221 digest f4448adb77504a67267089fc21f0573e8eddbed8d43c096ccd95f87b465a36e2
+folder base-bytes files 20 digest f303b4b0e3b050df41b42246f3baa87cfea9f24167539f750efa71d128e71604
+folder base-bytes-stop1 files 7 digest b94467ca6c56af48abe58a6728651971e3df18fc40d88cde440739bd0da0e181
+folder measurement files 17 digest 4fcc4f102f24c7d8618ca141e1a8396728d520891b676ec1fa0a416e785f3fc7
+folder listing files 2 digest de02dd3cd7c12cc520ed15b5c548077c95f5c58848a3dabc007d67f4af743371
+folder listing-in files 5 digest 57a1727a869c30c0f15d84ab927a935383e31fe6f6d9b00704ad9f743574cf52
+folder notes files 616 digest 9b4fec5e8c9cdd4b88545791e0db87bcbb739cd4bc57b8e8bb38defebbddc8d6
+folder notes-c files 812 digest 42259abc05c8944f6dbad139c296b3976a7354e53df76cdb007c8be645ed35b2
+folder notes-a files 344 digest 495b7fbaf4ce1772c8de511be29a6618a71dd01c78834415c81f0dc7f892c2a3
+folder controls files 301 digest ab452075365fa47f714e0cb0a8abbca38632f704480e458664906c4cb2ebefc7
+folder hosted-dl files 12 digest 5f959fbcf34c3fc261a25fe8c0f8740271e8c172c52f4aa1ca8358fb1f0d9e53
+folder hosted-import files 127 digest 5e2bb650424c3e5d774e61604bfd12f9c4f2c51c4c1ce9efb8b94c73c3476919
+folder part-a-local files 190 digest 70a43ef731df284d166c85d90e98cfd10b9e4e87753378054bf5760b684f5bf5
+# hash lists, checked in place (sha256sum -c from the list's folder)
+list base/hashes-post.sha256: sha256 9b849f85bfc2932f1ee6e969ae84bde1214d1ffc2822ecdc505de8c43ba08a76 entries 116 OK 116; not OK: 
+list after/hashes-post.sha256: sha256 696212f3b2c2e90625b074ec7060a2b40d513c9fabde8f989a69312d1ab8624b entries 220 OK 220; not OK: 
+list base-bytes/hashes-post.sha256: sha256 c565918d264ac06a36add70ba802472ad531db593575ea2ab9f023727357f841 entries 19 OK 19; not OK: 
+list measurement/hashes-post.sha256: sha256 f406f7e024376d632177eeed527a0cc9c4e442552f7cee5c320b82d47293e4fb entries 16 OK 16; not OK: 
+list base/hashes.txt: sha256 c0859da4c1c032478824cfa827fc69265705daac9d9bbcbca69073c2b311168a entries 66 OK 66; not OK: 
+list after/hashes.txt: sha256 5809d52b1dff2713fb90c7427612bdec771c72e1f19e647cee542dc28b6ee391 entries 122 OK 122; not OK: 
+list base-bytes/hashes.txt: sha256 f640d6d802614c9e24ccab2d84d72098a8617e9528617afd5857ffab146868fe entries 13 OK 13; not OK: 
+list measurement/hashes.txt: sha256 6e8971d0e554bb9783667363afcd4d441689efd04244c5a04fd0f6b228b39a0c entries 14 OK 14; not OK: 
+list controls/b/hashes.txt: sha256 548c247f95ba72009016f30d9df55faf8423c322bcdf69f002985661bfdb31fc entries 25 OK 25; not OK: 
+list controls/b/hashes-post.sha256: sha256 0a769440a07c86af5648d250bc2283653261def9cd39a9445d5629c13125dfee entries 27 OK 27; not OK: 
+list controls/s/hashes.txt: sha256 8ab0732c2190c845edd34a7fe034af89226354ff2b73ea7067a874f1f1aaf460 entries 23 OK 23; not OK: 
+list controls/s/hashes-post.sha256: sha256 2cf88fdef81a7d0aca24095ca1e29620ea6423c7b403bd12dc3ce4cfc9753fe2 entries 25 OK 25; not OK: 
+list controls/k2/hashes.txt: sha256 8e523eec71fcef147d690ab8c8efb8221c7aed3becf4ff60823f70b673d222ea entries 82 OK 82; not OK: 
+list controls/k2/hashes-post.sha256: sha256 af0ed716f3e54c26f95e2db6a1b4ad0175e2ab777ebee9827fdfcc6e865ba1cf entries 84 OK 84; not OK: 
+list controls/d1/hashes.txt: sha256 23f1b3de301ae4f3b52db4fc27149b2c1e46962fbdbf011d99b2d78e7dca4788 entries 39 OK 39; not OK: 
+list controls/d1/hashes-post.sha256: sha256 17c3dac26c1b9532bb5b6a50eedbd337eb03571ef49e842696371bd5e0c4372e entries 41 OK 41; not OK: 
+list controls/d2/hashes.txt: sha256 72c8cf077efa39f3a4a52d84a7fd38db3966606d2df72299b5302350120b7009 entries 39 OK 39; not OK: 
+list controls/d2/hashes-post.sha256: sha256 f0a18f6ed2266ecec9d56108c1303079a4591f2a22ff1042b747d333e253db60 entries 41 OK 41; not OK: 
+list controls/f/hashes.txt: sha256 066b03c2cd606c0cfd260ce2a5117b4c359428cd07831fc1d42b0c3154730256 entries 75 OK 75; not OK: 
+list controls/f/hashes-post.sha256: sha256 593b0cf0460a8238e97f312e7f891ef103c41e1c7116eefa522b4a2a0d575bd3 entries 77 OK 77; not OK: 
+list listing/listing-r-c-h.sha256: sha256 aeac9af220c2b828c1c2ccfd3c9c3ee3c13acd2f57418191821b6c1e45a4182e entries 2 OK 1; not OK: sha256sum: WARNING: 1 line is improperly formatted;
+notes/armA-binaries.sha256: 0 OK of 71; sha256sum: Broiler.ECMAScript.Algorithms.dll: No such file or directory ; Broiler.ECMAScript.Algorithms.dll: FAILED open or read ; sha256sum: Broiler.ECMAScript.Frontend.dll: No such file or directory 
+notes/armB-binaries.sha256: 0 OK of 71; sha256sum: Broiler.ECMAScript.Algorithms.dll: No such file or directory ; Broiler.ECMAScript.Algorithms.dll: FAILED open or read ; sha256sum: Broiler.ECMAScript.Frontend.dll: No such file or directory 
+notes/hashes-w27-fixes.sha256: 8 OK of 8
+notes/predeclared-w27.sha256: 1 OK of 2; sha256sum: WARNING: 1 line is improperly formatted 
+notes/predeclared.sha256: 1 OK of 2; sha256sum: WARNING: 1 line is improperly formatted 
+notes/scripts-w27-fixes.sha256: 1 OK of 1
+notes/scripts-w27-models.sha256: 2 OK of 19; sha256sum: '82990052:docs/evidence/sjl-15-001/stages/w1-6-w1-7-first/scripts/w17-j.sh (blob d7b4808ed160b09aebac767e98e82acf5bf4b477)': No such file or directory ; 82990052:docs/evidence/sjl-15-001/stages/w1-6-w1-7-first/scripts/w17-j.sh (blob d7b4808ed160b09aebac767e98e82acf5bf4b477): FAILED open or read ; sha256sum: '82990052:docs/evidence/sjl-15-001/stages/w1-6r-w1-7r/scripts/wj.sh (blob 169a797bcc44f7b9519974cd0157183fb987d324)': No such file or directory 
+notes/scripts-w27.sha256: 17 OK of 17
+notes/scripts-w27b.sha256: 1 OK of 2; sha256sum: WARNING: 1 line is improperly formatted 
+notes/scripts.sha256: 14 OK of 14
+notes/stop-w27-base-bytes-1.files.sha256: 0 OK of 15; sha256sum: ./archive.txt: No such file or directory ; ./archive.txt: FAILED open or read ; sha256sum: ./armB-check.txt: No such file or directory 
+notes/stop-w27-base-bytes-1.records.sha256: 15 OK of 15
+notes-c/free-gzip-w28.sha256: 1 OK of 1
+notes-c/hashes-post.sha256: 285 OK of 285
+notes-c/hashes-w28-fixes.sha256: 1 OK of 1
+notes-c/scripts.sha256: 26 OK of 26
+# REST reads (gh api, read-only)
+run 47811371431: status completed conclusion success event workflow_dispatch head_branch main head_sha 4e86bdb4a11eee0899967b8c73d12bd502d8df5c created 2026-12-07T11:34:01Z updated 2026-12-07T11:44:26Z path .github/workflows/test262-evidence.yml attempt 1
+  artifact 16057195354 slice-bytecode-0 size 433180 digest sha256:73828fd41654dd743317eb12f908dceedd7ca29dcd522aa76a90b43f3b0657dd expired false created 2026-12-07T11:39:34Z expires 2026-12-21T11:39:33Z
+  artifact 16056985359 slice-native-2 size 437301 digest sha256:f003c48574ae1ceba9df8bcff86782727223e2d5f5d991606d4d7d811622b390 expired false created 2026-12-07T11:39:30Z expires 2026-12-21T11:39:28Z
+  artifact 16056617178 slice-bytecode-1 size 428636 digest sha256:635ba0a78d5317d0df3a7b5026ffcb8deae1ca02bcc89508f16e9dd8bd42a7e1 expired false created 2026-12-07T11:39:37Z expires 2026-12-21T11:39:35Z
+  artifact 16056378071 slice-native-0 size 434686 digest sha256:678990ec123d455e66bc8c5e2a716089b4122e89116df97835d1ca107cf6c9b8 expired false created 2026-12-07T11:40:11Z expires 2026-12-21T11:40:09Z
+  artifact 16056276670 slice-native-3 size 433850 digest sha256:a6c6cd0f38a474bba0ebc80151bb0999adc4360afdac530fab58b28aa6515b0a expired false created 2026-12-07T11:40:57Z expires 2026-12-21T11:40:55Z
+  artifact 16056022438 test262-evidence size 2625514 digest sha256:c20e1a39f724d9b86e9f36b491fa060004fd83a3dc7b75877f68b1d0bffa187a expired false created 2026-12-07T11:44:21Z expires 2027-03-07T11:34:02Z
+  artifact 16055864213 slice-native-1 size 430174 digest sha256:0b17bc6ab451c6528b629f3e1347fb8a54183f72dc8407f0f5ee995a6a7a8851 expired false created 2026-12-07T11:39:25Z expires 2026-12-21T11:39:24Z
+  artifact 16055462418 slice-bytecode-2 size 436027 digest sha256:c2cedbf383cfe6a86f78520ac9b9fc1477dfb9589058287cdcc6e9523b055f17 expired false created 2026-12-07T11:38:49Z expires 2026-12-21T11:38:48Z
+  artifact 16055083587 slice-bytecode-3 size 432412 digest sha256:6e5bbe1d523bb3800a695ebd848b1870a6f01dc18727a95458b26509af0a4050 expired false created 2026-12-07T11:39:03Z expires 2026-12-21T11:39:02Z
+run 47824911442: status completed conclusion success event workflow_dispatch head_branch main head_sha 4e86bdb4a11eee0899967b8c73d12bd502d8df5c created 2026-12-07T12:54:37Z updated 2026-12-07T13:03:30Z path .github/workflows/test262-evidence.yml attempt 1
+  artifact 16063040013 slice-bytecode-0 size 433177 digest sha256:3329dc8559a2330604f1b21ff620be7c1416c5215228b0b24c0574c2d877fb21 expired false created 2026-12-07T12:59:42Z expires 2026-12-21T12:59:41Z
+  artifact 16062925835 test262-evidence size 2625596 digest sha256:8bcad6b0a823a9373c44dee64cb4fa8730f1721f6e6285ab975ebedf61882cab expired false created 2026-12-07T13:03:25Z expires 2027-03-07T12:54:39Z
+  artifact 16062274191 slice-bytecode-1 size 428691 digest sha256:c8087e307a547bddbec02c744b4714cc2d3f7dd48f519fc1fc0c21d85b1f5dfa expired false created 2026-12-07T13:00:51Z expires 2026-12-21T13:00:51Z
+  artifact 16061999859 slice-native-3 size 433828 digest sha256:0647b36f0b95c88cc93b6c643c26887194181b2c0d3f14fba57bcf7ecc8aea94 expired false created 2026-12-07T12:59:58Z expires 2026-12-21T12:59:57Z
+  artifact 16061727595 slice-bytecode-3 size 432413 digest sha256:9134e6caf679bb78b1b11a3f925c713f9235095db4f939ada3e3efe2a4310b27 expired false created 2026-12-07T13:00:32Z expires 2026-12-21T13:00:30Z
+  artifact 16060858563 slice-native-0 size 434767 digest sha256:8c5601fecd41b7179109ad33c1fa9218b0951fdfbc4c5340caf0743424b5c9c8 expired false created 2026-12-07T13:00:20Z expires 2026-12-21T13:00:19Z
+  artifact 16060799905 slice-native-1 size 430148 digest sha256:4180ce7b58b3a9211f7c545fded1aa4e7fa4656365f25c2dba3cfe1f76b813d1 expired false created 2026-12-07T13:00:26Z expires 2026-12-21T13:00:25Z
+  artifact 16060718775 slice-native-2 size 437309 digest sha256:77265fd621a3cab7f5c7b0eb52ba7702cefd833acb56cbde52ab8089a36efd4e expired false created 2026-12-07T13:00:41Z expires 2026-12-21T13:00:40Z
+  artifact 16060259863 slice-bytecode-2 size 435984 digest sha256:4784dfef4482c9ecba3db5ad47ebb81825198e8db11ae19ede34f5ef7799110e expired false created 2026-12-07T13:00:48Z expires 2026-12-21T13:00:47Z
+# W2-8b's lists
+notes-a/post-hash.txt: OK;notes-a/end-state.txt: OK;notes-a/fixer-notes-w28b.txt: OK;
+notes-a hashes-post (less post-hash.txt) not OK lines: 0
+list hosted-import/w2/compare/hashes.txt: 12 OK of 12
+list part-a-local/hashes.txt: 5 OK of 5
+list part-a-local/base/hashes.txt: 91 OK of 91
+list part-a-local/after/hashes.txt: 91 OK of 91
+c4-rows.txt sha256 7ccbb17bbcb503cafb3b8dfd965af457bf17ece70b31adefd75ca80983a76947
+# evidence branch
+vm-w2ev sparse: fatal: --worktree cannot be used with multiple working trees unless the config
+extension worktreeConfig is enabled. Please read "CONFIGURATION FILE"
+section in "git help worktree" for details cone fatal: --worktree cannot be used with multiple working trees unless the config
+extension worktreeConfig is enabled. Please read "CONFIGURATION FILE"
+section in "git help worktree" for details
+  sparse: fatal: this worktree is not sparse
+  3f50a08d446c4ae9c85d2954b37ef3a2d16c0e92 4eeafd3f1f21b3f0e38eba5cbf132c0551c2f348 SJL-15: records: dated note on part S's window-2 listing after review
+  4eeafd3f1f21b3f0e38eba5cbf132c0551c2f348 4e86bdb4a11eee0899967b8c73d12bd502d8df5c SJL-15: part S's listing of classes R and C and of class H's further inputs from window 2's base run

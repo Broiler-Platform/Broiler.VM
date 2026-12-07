@@ -1,0 +1,12 @@
+# part J at window 2 (reading J1), W2-9's read 2026-12-07T22:19:11Z, from measurement/w2/measurement/summary.txt (the collector's own table); MET line (decision-rule-area.md:292): every lane's condition passes, every effective-configuration line is identical, and for every workload D <= N
+# condition lines (conditions.tsv) that differ from arm B's: 0; timed compilations whose condition does: 0
+# children that exited other than 0: 0
+# effective-configuration lines seen: 1 (runs.tsv names each by its number)
+workload | N | D | D <= N
+classes | 2.534 | -9.654 | yes
+declarations | 16.632 | -20.289 | yes
+expressions | 1.488 | 2.691 | NO
+literals | 0.421 | 2.584 | NO
+module | 20.531 | 17.499 | yes
+statements | 10.635 | -12.737 | yes
+no window-2 exception (R30 change 5 names window 1 only); the lane is not controlled (PR-14): no speed claim

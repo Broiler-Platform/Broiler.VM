@@ -1,0 +1,5 @@
+# part C at window 2 (reading C2): B4 compilations accepted in W2-7 run 1, each compared across run 1, run 2 and run 3's two compilations (outcome, sha256, length, binding table); partc-w2.py
+B4 rows: run 1 55751, run 2 55751, run 3 55751
+population (accepted in run 1): 273
+compilations whose four results are not one hash and one binding table: 0
+the determinism tool (B1 and B3, data beside C2): # compilations of the population report crashed or not compiled outside reading 2, in any sub-population 0 (part B's completeness, which part C does not read) | # compilations in the population 363549 | # compilations whose four results are not one accepted hash 0

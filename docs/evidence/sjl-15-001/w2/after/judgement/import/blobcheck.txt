@@ -1,0 +1,5 @@
+blobcheck 2026-12-07T22:10:26Z: 194 files under docs/evidence/sjl-15-001/w2/base; 0 differ
+blobcheck 2026-12-07T22:10:50Z: 481 files under docs/evidence/sjl-15-001/w2/after; 0 differ
+blobcheck 2026-12-07T22:10:58Z: 301 files under docs/evidence/sjl-15-001/w2/controls; 0 differ
+blobcheck 2026-12-07T22:10:58Z: 17 files under docs/evidence/sjl-15-001/measurement/w2; 0 differ
+blobcheck 2026-12-07T22:11:02Z: 620 files under docs/evidence/sjl-15-001/w2/first-takings docs/evidence/sjl-15-001/w2/stages; 0 differ

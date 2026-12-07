@@ -1,0 +1,11 @@
+# part S at window 2, the census: every line of each census output only at the base or only after (parts-census-w2.py; readings S1, S3, S6, S7)
+census-inputs: lines base 140, after 147; keys whose line moves 105 (# 2, construct 32, needs 8, rank 52, refusal 11); held by a row of the list of record, base and after line as given: 29; not held: 76 (# 2, construct 31, needs 4, rank 28, refusal 11)
+  ConstructOutsideManifest lines: base []; after []
+  pool (listing): 395 files (parse failure at the base 218, parsed at the base (B4 refused), paired wide row a library refusal 175, parsed at the base (B4 accepted), paired wide row a library refusal 2)
+  B4-moved files of this census: 1609; in the pool 339; outside it 1270 (by what differs: diagnostics,note 1270; by what admits the B4 move: W2 1269, W2b 1; outcome moves outside the pool: 0)
+  census-file rows of the list of record: 3
+census-test: lines base 149, after 162; keys whose line moves 148 (# 2, construct 52, needs 22, rank 54, refusal 18); held by a row of the list of record, base and after line as given: 76; not held: 72 (# 1, construct 37, needs 10, rank 6, refusal 18)
+  ConstructOutsideManifest lines: base ['ConstructOutsideManifest|20']; after ['ConstructOutsideManifest|20']
+  pool (listing): 5123 files (parsed at the base (B4 refused), paired wide row a library refusal 4240, parse failure at the base 883)
+  B4-moved files of this census: 32242; in the pool 4825; outside it 27417 (by what differs: diagnostics,note 27417; by what admits the B4 move: W2 27398, W2b 19; outcome moves outside the pool: 0)
+  census-file rows of the list of record: 137

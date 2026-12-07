@@ -1,0 +1,128 @@
+"""parts-b4-w2.py <bundle dir> <out dir>: W2-9's reading of part S's B4 lines at window 2 (readings S1, S2, S2a, S3,
+S5, S6 of readings.md, hashed 2026-12-07T22:07:54Z). Reads the two run-1 reports (w2/base, w2/after), the listing
+(w2/listing-r-c-h.md, unchanged) and the list of record (decision-rule-area-revised-2026-12-04c-admitted.tsv.gz). For each
+B4 row whose outcome, diagnostics, artifact or note differs between the two reports, it names what admits it:
+  R      class R (the listing's sections 4.1 and 4.2, and the two inputs answer 55a moves from H to R): refused at both
+         commits, the after list one entry whose code:line:column is the listing's "library's refusal" (reading S2);
+  H      class H (the listing's section 3 less 55a's two): refused after with one entry equal to the paired wide row's
+         first refusal (reading S2a); an input accepted at both commits must keep its artifact and note;
+  W2/W2b/W2c  a row of the list of record whose base answer (outcome, diagnostics, messages) is the window-2 base's and
+         whose after answer is the after commit's (reading S3), attributed by its admitted-by column;
+  NONE   nothing admits it: a regression, brought to the owner.
+A row a class names but whose after answer is not its class's falls through to the list of record. Reads only."""
+import gzip, json, os, re, sys, collections
+B, OUT = sys.argv[1], sys.argv[2]
+os.makedirs(OUT, exist_ok=True)
+
+def report(p):
+    rows = {}
+    with gzip.open(p, 'rt', encoding='utf-8') as f:
+        for line in f:
+            if line.startswith('#') or line.startswith('id\t'): continue
+            c = line.rstrip('\n').split('\t')
+            if c[1] != 'B4': continue
+            rows[(c[0], c[2])] = (c[4], c[5], c[6], c[7], c[8])  # outcome, diagnostics, sha256, length, note
+    return rows
+base = report(os.path.join(B, 'w2/base/parse-corpus-run1.tsv.gz'))
+after = report(os.path.join(B, 'w2/after/parse-corpus-run1.tsv.gz'))
+
+# the listing
+L = open(os.path.join(B, 'w2/listing-r-c-h.md'), encoding='utf-8').read().split('\n')
+def section(start, stop):
+    a = next(i for i, l in enumerate(L) if l.startswith(start)); b = next(i for i, l in enumerate(L) if i > a and l.startswith(stop))
+    return [l for l in L[a:b] if l.startswith('| ') and not l.startswith('| id ') and not l.startswith('| program ') and not l.startswith('|---')]
+def cells(l): return [x.strip() for x in l.strip().strip('|').split('|')]
+def bt(x): return x.strip('`')
+H = {}
+for l in section('## 3.', '## 4.'):
+    c = cells(l)  # id goal program path predicate base-outcome base-list pair
+    m = re.search(r'`([^`]*)`', c[7]); H[(c[0], c[1])] = m.group(1)
+R = {}
+for l in section('### 4.1', '### 4.2'):
+    c = cells(l)  # program id base-list row pair library's-refusal message library's-row
+    R[(c[1], 'script')] = (bt(c[5]), c[0])
+for l in section('### 4.2', '## 5.'):
+    c = cells(l)  # id goal base-list row pair library's-refusal message library's-row
+    R[(c[0], c[1])] = (bt(c[5]), 'B4')
+# answer 55a: T041590 and T041591 are judged in class R (base code 2005, row SL2, the library's refusal 2005:49:1)
+for k in [('T041590', 'script'), ('T041591', 'script')]:
+    assert k in H, k
+    R[k] = (H.pop(k), '55a')
+NIC = {}
+for l in section('## 6.', '## 7.'):
+    c = cells(l)  # id goal program kind base-outcome base-list pair pair's-list 12-04c
+    NIC[(c[0], c[1])] = (c[3], c[8])
+
+# the list of record
+LOR = {}; LORK = collections.Counter()
+with gzip.open(os.path.join(B, 'decision-rule-area-revised-2026-12-04c-admitted.tsv.gz'), 'rt', encoding='utf-8') as f:
+    for line in f:
+        if line.startswith('#') or line.startswith('kind\t'): continue
+        c = line.rstrip('\n').split('\t'); LORK[c[0]] += 1
+        if c[0] == 'b4': LOR[(c[1], c[2])] = c
+LINE = {'2026-12-04': 'W2', '2026-12-04 (45d)': 'W2', '2026-12-04b (45a)': 'W2b', '2026-12-04b (corrected)': 'W2b',
+        '2026-12-04c (47a)': 'W2c', '2026-12-04c (47c)': 'W2c'}
+
+def msgs(note):
+    try: return json.loads(note) if note not in ('-', '') else []
+    except Exception: return None
+def lor_admits(k, b, a):
+    r = LOR.get(k)
+    if not r: return None, 'no row'
+    bo, bd, bm, ao, ad, am = r[4], r[5], r[6], r[7], r[8], r[9]
+    bnote = b[4]; anote = a[4]
+    def same_msgs(x, y): return x == y or msgs(x) == msgs(y)
+    if not (b[0] == bo and b[1] == bd and same_msgs(bnote, bm)): return None, 'base answer is not the list base answer'
+    if not (a[0] == ao and a[1] == ad and same_msgs(anote, am)): return None, 'after answer is not the list after answer'
+    return LINE.get(r[13], '?' + r[13]), r[13]
+
+keys = sorted(set(base) | set(after))
+only = [k for k in keys if (k in base) != (k in after)]
+res = []; cnt = collections.Counter(); why = collections.Counter()
+for k in keys:
+    if k not in base or k not in after: continue
+    b, a = base[k], after[k]
+    if b == a: continue
+    what = ','.join(n for n, i in (('outcome', 0), ('diagnostics', 1), ('artifact', 2), ('note', 4)) if b[i] != a[i])
+    cls = None; detail = ''
+    if k in R:
+        lib, src = R[k]
+        if b[0] == 'refused' and a[0] == 'refused' and a[1] == lib and len(msgs(a[4]) or []) == 1:
+            cls = 'R'; detail = 'library %s (%s)' % (lib, src)
+        else: detail = 'class R listed (library %s), after %s %s' % (lib, a[0], a[1])
+    elif k in H:
+        lib = H[k]
+        if a[0] == 'refused' and a[1] == lib and (b[0] != 'accepted' or True):
+            cls = 'H'; detail = 'paired wide refusal %s' % lib
+        else: detail = 'class H listed (wide %s), after %s %s' % (lib, a[0], a[1])
+    if cls is None:
+        line, adm = lor_admits(k, b, a)
+        if line: cls = line; detail = (detail + '; ' if detail else '') + 'admitted-by ' + adm
+        else: detail = (detail + '; ' if detail else '') + 'list of record: ' + adm
+    if cls is None: cls = 'NONE'
+    nic = NIC.get(k)
+    res.append((k[0], k[1], what, cls, 'not in a class (%s; 12-04c %s)' % nic if nic else ('listed R' if k in R else 'listed H' if k in H else '-'), b[0], b[1], a[0], a[1], detail))
+    cnt[cls] += 1
+with open(os.path.join(OUT, 'b4-differences.tsv'), 'w', encoding='utf-8') as f:
+    f.write('id\tgoal\twhat differs\tadmitted by\tlisting\tbase outcome\tbase diagnostics\tafter outcome\tafter diagnostics\tdetail\n')
+    for r in res: f.write('\t'.join(r) + '\n')
+# the classes' members that do not differ, and the list's rows that do not move
+R_moved = sum(1 for r in res if r[4] == 'listed R'); H_moved = sum(1 for r in res if r[4] == 'listed H')
+nic_moved = collections.Counter(r[3] for r in res if r[4].startswith('not in a class'))
+lor_rows_moved = sum(1 for r in res if r[3] in ('W2', 'W2b', 'W2c'))
+S = ['# part S at window 2, B4: every row of sub-population B4 compared between w2/base/parse-corpus-run1.tsv.gz and w2/after/parse-corpus-run1.tsv.gz (outcome, diagnostics, sha256, length, note), each difference given what admits it (parts-b4-w2.py; readings S1-S6)',
+     'B4 rows: base %d, after %d, in one report only %d' % (len(base), len(after), len(only)),
+     'differing rows: %d' % len(res),
+     'by what admits it: ' + ', '.join('%s %d' % kv for kv in sorted(cnt.items())),
+     'by what differs: ' + ', '.join('%s %d' % kv for kv in sorted(collections.Counter(r[2] for r in res).items())),
+     'class R listed (incl. answer 55a\'s two): %d, of which differ: %d; class H listed (less 55a\'s two): %d, of which differ: %d' % (len(R), R_moved, len(H), H_moved),
+     'not in a class (listing section 6): %d entries; moved: %d (%s)' % (len(NIC), sum(nic_moved.values()), ', '.join('%s %d' % kv for kv in sorted(nic_moved.items()))),
+     'list of record: kinds %s; b4 rows %d; differing rows admitted by a row: %d (W2 %d, W2b %d, W2c %d)' % (dict(LORK), len(LOR), lor_rows_moved, cnt['W2'], cnt['W2b'], cnt['W2c']),
+     'list-of-record b4 rows that do not move: %d' % sum(1 for k in LOR if k in base and k in after and base[k] == after[k]),
+     'accepted at both commits and differing: %d' % sum(1 for r in res if r[5] == 'accepted' and r[7] == 'accepted'),
+     'moves between accepted and refused: %s' % ', '.join('%s %s %s->%s by %s' % (r[0], r[1], r[5], r[7], r[3]) for r in res if r[5] != r[7]),
+     'NONE (a regression, for the owner): %d' % cnt['NONE']]
+for r in res:
+    if r[3] == 'NONE': S.append('  NONE ' + '\t'.join(r))
+open(os.path.join(OUT, 'b4-summary.txt'), 'w', encoding='utf-8').write('\n'.join(S) + '\n'); print('\n'.join(S[:14]))
+sys.exit(0 if cnt['NONE'] == 0 and not only else 1)

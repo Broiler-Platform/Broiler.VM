@@ -1,0 +1,129 @@
+"""hashcheck-w2.py disk <bundle dir> <out> | git <repo> <commit> <out>: W2-9's check of every hash list of bundle
+sjl-15-001, reads only. In git mode it reads every file as the blob the commit stores (one `git cat-file --batch`
+process, nothing extracted), as reading I-check asks; in disk mode it reads the worktree.
+- Window 1's lists, as W1-9's hashcheck-2.py read them (every hashes.txt outside w2/ and measurement/w2/, base/ and
+  after/'s hashes-post.txt, its known status.txt exceptions, after/parta-comparisons/hashes.txt through the import
+  layout, a split archive by reassembly, and its other retained lists with the failing entries their stages recorded).
+- Window 2's lists: every hashes.txt and hashes-*.sha256 under w2/ and measurement/w2/, each read from its own folder;
+  the two hosted folders' imported.txt (their "files" section); W2-8b's hashes-post.sha256 and
+  hashes-post-corrections.sha256, whose paths read from the scratch folder ev/, through the import layout
+  (moves.tsv), the stale notes-a/post-hash.txt entry taken by the corrections list (answer 61c (v)); W2-7's
+  stop-w27-base-bytes-1.files.sha256 from w2/first-takings/base-bytes-stop1/ and its .records.sha256 from its folder.
+Any entry failing with no recorded exception is counted; the exit is 0 only if none is."""
+import hashlib, os, re, subprocess, sys
+mode = sys.argv[1]
+if mode == 'disk':
+    ROOT, out = sys.argv[2], sys.argv[3]
+    files = {}
+    for r, ds, fs in os.walk(ROOT):
+        for f in fs:
+            p = os.path.join(r, f); files[os.path.relpath(p, ROOT)] = p
+    def read(rel): return open(files[rel], 'rb').read()
+    where = 'the worktree at %s' % ROOT
+else:
+    repo, commit, out = sys.argv[2], sys.argv[3], sys.argv[4]
+    commit = subprocess.run(['git', '-C', repo, 'rev-parse', commit], capture_output=True, text=True, check=True).stdout.strip()
+    P = 'docs/evidence/sjl-15-001/'
+    files = {}
+    for line in subprocess.run(['git', '-C', repo, 'ls-tree', '-r', commit, P], capture_output=True, text=True, check=True).stdout.splitlines():
+        meta, path = line.split('\t', 1); files[path[len(P):]] = meta.split()[2]
+    cat = subprocess.Popen(['git', '-C', repo, 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    def read(rel):
+        cat.stdin.write((files[rel] + '\n').encode()); cat.stdin.flush()
+        hdr = cat.stdout.readline().split(); n = int(hdr[2]); data = cat.stdout.read(n); cat.stdout.read(1); return data
+    where = 'the blobs of commit %s (git cat-file --batch)' % commit
+def exists(rel): return rel in files
+def sha(rel): return hashlib.sha256(read(rel)).hexdigest()
+def norm(p): return os.path.normpath(p).replace('\\', '/')
+def reassembled(rel):
+    parts = sorted(k for k in files if k.startswith(rel + '.part-'))
+    if not parts: return None
+    h = hashlib.sha256()
+    for k in parts: h.update(read(k))
+    return h.hexdigest()
+def entries(rel):
+    for l in read(rel).decode('utf-8', 'replace').split('\n'):
+        m = re.match(r'^([0-9a-f]{64})  (.+)$', l)
+        if m: yield m.group(1), m.group(2)
+def prefix_lines(rel, want):
+    data = read(rel); lines = data.split(b'\n'); n = len(lines) - (1 if data.endswith(b'\n') else 0)
+    for k in range(n, 0, -1):
+        if hashlib.sha256(b'\n'.join(lines[:k]) + b'\n').hexdigest() == want: return k, n
+    return None, n
+L = ['# hash lists of bundle sjl-15-001, read from %s; hashcheck-w2.py, reads only' % where]
+total_bad = 0
+def check(rel, base, mapper=None, recorded=None, status_ok=None, note=''):
+    global total_bad
+    ok = 0; exc = []; bad = []
+    for want, path in entries(rel):
+        p = mapper(path) if mapper else norm(os.path.join(base, path))
+        if p is None: exc.append('%s: %s' % (path, recorded.get(path, 'outside the bundle'))); continue
+        if exists(p) and sha(p) == want: ok += 1; continue
+        if not exists(p) and reassembled(p) == want: exc.append('%s: split, reassembled to the listed digest' % path); continue
+        if recorded and path in recorded: exc.append('%s: %s' % (path, recorded[path])); continue
+        if status_ok and os.path.basename(path) == 'status.txt' and exists(p):
+            k, n = prefix_lines(p, want)
+            if k: exc.append('status.txt: the listed digest is its first %d of %d lines; %s' % (k, n, status_ok)); continue
+        bad.append(path)
+    total_bad += len(bad)
+    L.append('%s: %d OK%s; %d by recorded exception%s; %d failing%s' % (rel, ok, note, len(exc), (': ' + '; '.join(exc[:12]) + (' ...' if len(exc) > 12 else '')) if exc else '', len(bad), (': ' + ', '.join(bad[:10])) if bad else ''))
+# window 1, as hashcheck-2.py
+KNOWN_STATUS = {'after/hashes.txt': 'part J appended its notes to after/status.txt after W1-7R wrote this list (stages/w1-6r-w1-7r/notes.txt, second attempt; after/hashes-post.txt covers it)',
+                'after/parta-rerun/base/hashes.txt': "a-run.sh wrote the list before its last status line (stages/w1-8b-part-a/addendum-2026-12-03-review.txt item 2; answer 38a's own-script kind)",
+                'after/parta-rerun/after/hashes.txt': 'the same, at the after commit'}
+OTHER = {'first-takings/after/hashes-hand.txt': ('first-takings/after', {'compare/bytes.sha256', 'compare/bytes.txt', 'disk.txt', 'failures.txt'}, 'the fix stage appended dated notes to the four files'),
+         'first-takings/base/hashes-inrun.txt': ('first-takings/base', {'gate/gate.log', 'gate/w16-base.machine.txt'}, 'the gate records written after the in-run list'),
+         'first-takings/after/compare/bytes.sha256': ('first-takings/after/compare', {'bytes-after-partial.tar.gz'}, 'the raced partial archive, deleted'),
+         'stages/w1-6r-w1-7r/hashes-post.txt': ('stages/w1-6r-w1-7r', {'hash-check.txt', 'notes.txt', 'scripts-hashed-at.txt'}, 'superseded by hashes-post-2.txt'),
+         'after/judgement/partb/decode-archives.sha256': ('.', set(), 'split archives'),
+         'after/judgement/import/i7-records.sha256': ('.', set(), 'the I7 records W1-9 added')}
+L.append('## window 1 (as W1-9\'s hashcheck-2.py)')
+for rel in sorted(files):
+    if rel.startswith('w2/') or rel.startswith('measurement/w2/'): continue
+    fn = os.path.basename(rel)
+    if not (fn == 'hashes.txt' or rel in ('base/hashes-post.txt', 'after/hashes-post.txt')): continue
+    d = os.path.dirname(rel)
+    if rel == 'after/parta-comparisons/hashes.txt':
+        def mp(path):
+            if path.startswith('base/'): return 'base/hosted/' + path[5:]
+            if path.startswith('after/'): return 'after/hosted/' + path[6:]
+            return norm(os.path.join(d, path))
+        check(rel, d, mapper=mp, note=' (paths read through the import layout)')
+    else:
+        check(rel, d, status_ok=KNOWN_STATUS.get(rel))
+for rel in sorted(OTHER):
+    folder, rec, why = OTHER[rel]
+    if not exists(rel): L.append('%s: MISSING' % rel); total_bad += 1; continue
+    check(rel, folder, recorded={x: 'recorded (%s)' % why for x in rec})
+# window 2
+L.append('## window 2')
+LAYOUT = [('part-a-local/', 'w2/after/parta-rerun/'), ('notes-a/', 'w2/stages/w2-8b-part-a/'), ('hosted-import/w2/base/hosted/', 'w2/base/hosted/'),
+          ('hosted-import/w2/after/hosted/', 'w2/after/hosted/'), ('hosted-import/w2/compare/', 'w2/after/parta-comparisons/'), ('hosted-dl/', 'w2/stages/w2-8b-part-a/hosted-dl/')]
+def via_layout(path):
+    if '/verify-' in '/' + path: return None
+    for a, b in LAYOUT:
+        if path.startswith(a): return b + path[len(a):]
+    return None
+for rel in sorted(files):
+    if not (rel.startswith('w2/') or rel.startswith('measurement/w2/')): continue
+    fn = os.path.basename(rel); d = os.path.dirname(rel)
+    if rel == 'w2/stages/w2-8b-part-a/hashes-post.sha256':
+        check(rel, d, mapper=via_layout, recorded={'notes-a/post-hash.txt': 'stale; post-hash.sh hashed its own output before it finished (answer 61c (v)); hashes-post-corrections.sha256 lists it'}, note=' (paths read from ev/, through moves.tsv)')
+    elif rel == 'w2/stages/w2-8b-part-a/hashes-post-corrections.sha256':
+        check(rel, d, mapper=via_layout, note=' (paths read from ev/, through moves.tsv)')
+    elif rel == 'w2/stages/w2-6-w2-7/stop-w27-base-bytes-1.files.sha256':
+        check(rel, 'w2/first-takings/base-bytes-stop1', note=' (paths read from the stopped attempt\'s folder)')
+    elif fn == 'hashes.txt' or (fn.startswith('hashes-') and fn.endswith('.sha256')) or fn == 'stop-w27-base-bytes-1.records.sha256':
+        check(rel, d)
+    elif fn == 'imported.txt' and rel in ('w2/base/hosted/imported.txt', 'w2/after/hosted/imported.txt'):
+        ok = 0; bad = []
+        txt = read(rel).decode('utf-8'); sec = txt.split('files (sha256  size  path, relative to this folder; imported.txt not listed):', 1)[1]
+        for m in re.finditer(r'^([0-9a-f]{64})  (\d+)  (.+)$', sec, re.M):
+            p = norm(os.path.join(d, m.group(3)))
+            if exists(p) and sha(p) == m.group(1) and len(read(p)) == int(m.group(2)): ok += 1
+            else: bad.append(m.group(3))
+        total_bad += len(bad)
+        L.append('%s (its files section): %d OK; %d failing%s' % (rel, ok, len(bad), (': ' + ', '.join(bad[:10])) if bad else ''))
+L.append('# entries failing with no recorded exception: %d' % total_bad)
+open(out, 'w').write('\n'.join(L) + '\n'); print('\n'.join(L[-6:]))
+sys.exit(0 if total_bad == 0 else 1)

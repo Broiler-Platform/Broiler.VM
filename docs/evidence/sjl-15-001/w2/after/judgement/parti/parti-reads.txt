@@ -1,0 +1,14 @@
+# part I at window 2 (reading I1), W2-9's read 2026-12-07T22:21:37Z
+identity of part I's publication
+commit 4e86bdb4a11eee0899967b8c73d12bd502d8df5c (a clean git archive, docs/ included; PR-5)
+content-sha256 content-sha256 f4d7d738075fb0179725a3236a863a2da195023d55f4daa8bc5d92a6099c8461 (sha256 of sha256sum over every file, C-sorted, bin/ and obj/ excluded)
+sdk 10.0.404
+machine Linux 6.18.44-fc-v1300 x86_64 cpus=4 Ubuntu 24.04.5 LTS
+NuGetAudit=false (as bundle sjl-13-002's after/publication/ set it)
+cli: cli: every mode published and run: True; exit 0; [cli] catalog tables identical across modes: True; aot closure: [aot] 0 non-framework assemblies; Broiler.ECMAScript.Frontend in its closure listing: 2
+conformance: conformance: every mode published and run: True; exit 0; [conformance] catalog tables identical across modes: True; aot closure: [aot] 0 non-framework assemblies; Broiler.ECMAScript.Frontend in its closure listing: 2
+executiononly: executiononly: every mode published and run: True; exit 0; [executiononly] catalog tables identical across modes: True; aot closure: [aot] 0 non-framework assemblies; Broiler.ECMAScript.Frontend in its closure listing: 0
+polyglotcli: polyglotcli: every mode published and run: True; exit 0; [polyglotcli] catalog tables identical across modes: True; aot closure: [aot] 0 non-framework assemblies; Broiler.ECMAScript.Frontend in its closure listing: 2
+slicecompiler: slicecompiler: every mode published and run: True; exit 0; [slicecompiler] catalog tables identical across modes: True; aot closure: [aot] 0 non-framework assemblies; Broiler.ECMAScript.Frontend in its closure listing: 2
+I7 union record: 5 packages from 5 per-root records; entries differing from a per-root record: 0
+rule I3 is read from the closures listed (the compiler-free root ExecutionOnly carries no Broiler.ECMAScript.Frontend) and from part D's run, where the I3 tests pass

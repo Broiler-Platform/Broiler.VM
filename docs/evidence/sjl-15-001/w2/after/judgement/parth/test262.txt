@@ -1,0 +1,16 @@
+# part H's test262 files at window 2 (reading H2), W2-9's read 2026-12-07T22:21:37Z: part A's changed variants (w2/after/judgement/parta/parta-reads.txt) against the named directories
+test/annexB/built-ins/RegExp/RegExp-trailing-escape-BMP.js: in a named directory: no
+test/staging/sm/Date/dst-offset-caching-3-of-8.js: in a named directory: no
+test/staging/sm/Date/dst-offset-caching-3-of-8.js: in a named directory: no
+test/staging/sm/Date/dst-offset-caching-7-of-8.js: in a named directory: no
+test/staging/sm/Date/dst-offset-caching-7-of-8.js: in a named directory: no
+test/annexB/built-ins/RegExp/RegExp-leading-escape-BMP.js: in a named directory: no
+test/annexB/built-ins/RegExp/RegExp-trailing-escape-BMP.js: in a named directory: no
+test/built-ins/decodeURIComponent/S15.1.3.2_A2.5_T1.js: in a named directory: no
+test/staging/sm/Date/dst-offset-caching-2-of-8.js: in a named directory: no
+test/staging/sm/Date/dst-offset-caching-3-of-8.js: in a named directory: no
+test/staging/sm/Date/dst-offset-caching-3-of-8.js: in a named directory: no
+test/staging/sm/Date/dst-offset-caching-4-of-8.js: in a named directory: no
+test/staging/sm/Date/dst-offset-caching-4-of-8.js: in a named directory: no
+test/staging/sm/TypedArray/sort_large_countingsort.js: in a named directory: no
+test/staging/sm/TypedArray/sort_large_countingsort.js: in a named directory: no

@@ -1,0 +1,57 @@
+# --checks rows at window 2 paired by name (readings S4, H1, C1), W2-9; base w2/base/checks.txt, after w2/after/checks-rerun.txt (answer 57a); the first after run w2/after/checks.txt read as data
+row names: base 675, after 674; verdicts base {'ok': 760, 'FAIL': 0, 'SKIP': 3}; after (rerun) {'ok': 759, 'FAIL': 0, 'SKIP': 3}; after (first run) {'ok': 755, 'FAIL': 4, 'SKIP': 3}
+only at the base: ["the shared and slice tokenizers agree on the slice path's inputs"]
+only after: []
+verdict changes (base vs rerun): []
+first after run, rows not ok (answer 57a, the 35c flake): ['value/differential/binary', 'value-flat/differential/binary', 'value/differential/bindings-and-the-stack', 'value-flat/differential/bindings-and-the-stack']
+rows whose printed detail moves with the same verdict (timings, addresses and the template row revised under answer 43d):
+  template
+  native/abi/stack-pointer-unchanged
+  native/abi/frame-pointer-register
+  native/abi/stack-aligned-at-the-call
+  native/baseline/two-forms-agree-over-the-wide-manifest/an object literal and a property read
+  native/baseline/two-forms-agree-over-the-wide-manifest/a closure counter
+  native/baseline/two-forms-agree-over-the-wide-manifest/a class with super and private members
+  native/baseline/two-forms-agree-over-the-wide-manifest/try, catch and finally with a break through the finally
+  native/baseline/two-forms-agree-over-the-wide-manifest/a generator resumed by return() and throw() past a leaf of the tree
+  native/baseline/two-forms-agree-over-the-wide-manifest/yield* over a generator and over an array
+  native/baseline/two-forms-agree-over-the-wide-manifest/async and await with a rejected await
+  native/baseline/two-forms-agree-over-the-wide-manifest/an async generator with for await and yield* into an async iterator
+  native/baseline/two-forms-agree-over-the-wide-manifest/for-in
+  native/baseline/two-forms-agree-over-the-wide-manifest/for-of with an early exit
+  native/baseline/two-forms-agree-over-the-wide-manifest/destructuring parameters with defaults
+  native/baseline/two-forms-agree-over-the-wide-manifest/a module with an import
+  native/baseline/two-forms-agree-over-the-wide-manifest/a switch, a labelled continue and with
+  native/baseline/two-forms-agree-over-the-wide-manifest/a long linear run with a call in its middle
+  native/baseline/two-forms-agree-over-the-wide-manifest/a loop head inside a linear run
+  native/baseline/two-forms-agree-over-the-wide-manifest/getter and valueOf re-entry from the middle of a run
+  native/baseline/two-forms-agree-over-the-wide-manifest/a throw from the middle of a run caught in the same unit
+  native/baseline/two-forms-agree-over-the-wide-manifest/a generator resumed into the middle of a run
+  native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError at the engine's maximum call depth
+  native/baseline/two-forms-agree-over-the-wide-manifest/a throw from depth 5000 caught at the top
+  native/baseline/two-forms-agree-over-the-wide-manifest/a 100000-iteration throw and catch across a call
+  native/baseline/two-forms-agree-over-the-wide-manifest/an uncaught TypeError
+  native/baseline/two-forms-agree-over-the-wide-manifest/an eval of a function that is called later
+  native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through a getter
+  native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through valueOf
+  native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through a Proxy get trap
+  native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through yield*
+  native/baseline/two-forms-agree-over-the-wide-manifest/a throw from a getter caught in the same run
+  native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through a thrown object's rendered message
+  native/baseline/two-forms-agree-over-the-wide-manifest/recursion to RangeError through an indexed getter
+  native/baseline/two-forms-agree-over-the-wide-manifest/a direct eval against its caller's bindings, through a with and nested
+  native/baseline/two-forms-agree-over-the-wide-manifest/a direct eval spelled with a spread
+  native/baseline/two-forms-agree-over-the-wide-manifest/a direct eval introducing its caller's var and functions
+  native/baseline/entry-points-survive/x86-64-sysv
+  native/baseline/a-misaligned-reservation-is-caught/x86-64-sysv
+  native/baseline/frequent-collections/printing at every level of a 3000-deep recursion
+  native/baseline/frequent-collections/printing from a generator between yields and in its finally
+  native/baseline/frequent-collections/printing from awaited continuations drained as jobs
+  native/baseline/frequent-collections/printing from catches of throws across a call
+  native/baseline/frequent-collections/printing from a function an eval defined
+  native/baseline/frequent-collections/printing while closures and strings accumulate
+  native/baseline/frequent-collections/printing from a getter at every level of a 1500-deep getter recursion
+skipped (not run on this machine and claimed by nothing) at both: ['not-run/native/baseline/entry-points-survive/x86-64-win64', 'not-run/native/baseline/a-misaligned-reservation-is-caught/x86-64-win64', 'not-run/native/baseline/a-short-reservation-loses-a-saved-register/x86-64-win64']
+## part H's six suites' sources, git diff 2e41affb 4e86bdb4 (reading H1):  1 file changed, 9 insertions(+), 2 deletions(-)
+lines changed in BinderChecks.cs that are not comment lines: 0
+so the window's merge revises and deletes no row of the six suites (the comment edits of reading PR-W2-10 move no pin), and every row of them is read at both commits from the paired rows above

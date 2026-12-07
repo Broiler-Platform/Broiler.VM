@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# git-reads-w2.sh: W2-9's git reads of the commits and the conditions of the rule's header (reads only; one git fetch first)
+cd /home/user/vm-w2ev || exit 2
+B=docs/evidence/sjl-15-001
+echo "# W2-9 git reads, $(date -u +%FT%TZ), in /home/user/vm-w2ev (branch $(git branch --show-current), HEAD $(git rev-parse HEAD))"
+git fetch -q origin && echo "fetch: $(date -u +%FT%TZ), remote refs: $(git for-each-ref refs/remotes | wc -l)"
+echo "origin/main $(git rev-parse origin/main); ls-remote main $(git ls-remote origin refs/heads/main | cut -f1); push ref $(git ls-remote origin refs/heads/claude/busy-lamport-m3yprr | cut -f1)"
+for c in 8b4e7d62 2e41affb 4e86bdb4 HEAD; do echo "R0 blob at $c ($(git rev-parse --short=12 $c)): $(git rev-parse $c:$B/decision-rule-area.md)"; done
+echo "git diff --stat 4e86bdb4 HEAD -- '$B/decision-rule-area*': [$(git diff --stat 4e86bdb4 HEAD -- "$B/decision-rule-area*")]"
+echo "git diff --stat 3f50a08d HEAD -- the listing, its script, the dated note: [$(git diff --stat 3f50a08d HEAD -- $B/w2/listing-r-c-h.md $B/w2/listing-r-c-h.py $B/w2/listing-r-c-h-note-2026-12-07.md)]"
+for a in 8b4e7d62 0ef50e22 61a9c37f 467ad7c395234b335c816b8f49ae5b505740e32c 7661ae1e; do git merge-base --is-ancestor $a 2e41affb && r=yes || r=no; echo "is-ancestor $a 2e41affb: $r"; done
+git merge-base --is-ancestor 8b4e7d62 0ef50e22 && echo "is-ancestor 8b4e7d62 0ef50e22: yes" || echo "is-ancestor 8b4e7d62 0ef50e22: no"
+echo "after 4e86bdb4: $(git log -1 --format='%H parents %P' 4e86bdb4)"
+echo "4e86bdb4^1 = $(git rev-parse 4e86bdb4^1); 4e86bdb4^2 = $(git rev-parse 4e86bdb4^2)"
+echo "rev-list --first-parent 2e41affb..4e86bdb4: $(git rev-list --first-parent 2e41affb..4e86bdb4 | tr '\n' ' ')"
+echo "main c95834e9: $(git log -1 --format='%H parents %P committed %cI' c95834e9); files: $(git diff --name-only 4e86bdb4 c95834e9 | wc -l), all under: $(git diff --name-only 4e86bdb4 c95834e9 | awk -F/ '{print $1"/"$2}' | sort -u | tr '\n' ' ')"
+echo "evidence branch from 4e86bdb4: $(git rev-list --count 4e86bdb4..HEAD) commits; merge-base with origin/main $(git merge-base HEAD origin/main)"
+echo "vectors.pin at 2e41affb: $(git show 2e41affb:src/tests/vectors/pins/vectors.pin | grep -iE 'revision|commit' | head -3 | tr '\n' ' ')"
+for f in .github/workflows/test262-evidence.yml eng/test262-evidence.py eng/compare-parse-corpus.py eng/compare-test262-forms.py src/compositions/Broiler.VM.Composition.JavaScript.SliceCompiler/ParseCorpus.cs src/tests/corpus/parse-1/corpus.manifest; do echo "blob $f: base $(git rev-parse 2e41affb:$f) after $(git rev-parse 4e86bdb4:$f)"; done
+echo "SJL-11.4: remote refs carrying regexp-duplicate-named-groups in a SuiteFeatures.cs:"
+n=0; for r in $(git for-each-ref --format='%(refname)' refs/remotes); do m=$(git grep -l 'regexp-duplicate-named-groups' $r -- '*SuiteFeatures.cs' 2>/dev/null | head -1); [ -n "$m" ] && { echo "  $m"; n=$((n+1)); }; done; echo "  matches: $n over $(git for-each-ref refs/remotes | wc -l) remote refs"
+echo "git diff --name-status 2e41affb 4e86bdb4 -- src/Broiler.VM.Profile.JavaScript.Compiler (deleted and added):"; git diff --name-status 2e41affb 4e86bdb4 -- src/Broiler.VM.Profile.JavaScript.Compiler | grep -E '^(D|A|R)' | sed 's/^/  /'

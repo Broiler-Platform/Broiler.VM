@@ -1,0 +1,254 @@
+census	key	base line	after line	list of record
+census-inputs	#:# N of N parsed files are admissible once all N ranked const	# 2032 of 2032 parsed files are admissible once all 52 ranked constructs are admitted	# 1887 of 1887 parsed files are admissible once all 51 ranked constructs are admitted	-
+census-inputs	#:# N parsed, N did not, and N contain nothing outside the dec	# 2032 parsed, 207 did not, and 152 contain nothing outside the declared manifest	# 1887 parsed, 352 did not, and 144 contain nothing outside the declared manifest	-
+census-inputs	construct:ArrayLiteral	ArrayLiteral|431|529	ArrayLiteral|422|517	-
+census-inputs	construct:ArrowFunction	ArrowFunction|69|82	ArrowFunction|54|67	-
+census-inputs	construct:AsyncFunction	AsyncFunction|25|27	AsyncFunction|24|26	-
+census-inputs	construct:Await	Await|12|16	Await|10|14	-
+census-inputs	construct:Call	Call|1315|3242	Call|1311|3238	-
+census-inputs	construct:Class	Class|69|123	Class|62|110	-
+census-inputs	construct:Delete	Delete|35|38	Delete|33|36	-
+census-inputs	construct:Destructuring	Destructuring|67|73	Destructuring|51|57	-
+census-inputs	construct:Export	Export|7|7	-	-
+census-inputs	construct:ForIn	ForIn|18|18	ForIn|16|16	-
+census-inputs	construct:ForOf	ForOf|32|32	ForOf|29|29	-
+census-inputs	construct:Function	Function|1265|5640	Function|1238|5605	-
+census-inputs	construct:Generator	Generator|27|38	Generator|25|36	-
+census-inputs	construct:Getter	Getter|43|71	Getter|39|67	-
+census-inputs	construct:Import	Import|13|15	Import|8|10	-
+census-inputs	construct:Label	Label|19|28	Label|11|20	-
+census-inputs	construct:MemberAccess	MemberAccess|681|2412	MemberAccess|680|2411	-
+census-inputs	construct:New	New|102|125	New|101|124	-
+census-inputs	construct:ObjectLiteral	ObjectLiteral|453|1294	ObjectLiteral|430|1251	-
+census-inputs	construct:RegularExpression	RegularExpression|115|116	RegularExpression|62|63	-
+census-inputs	construct:RestParameter	RestParameter|18|18	RestParameter|11|11	-
+census-inputs	construct:Return	Return|1154|5628	Return|1153|5627	-
+census-inputs	construct:Sequence	Sequence|51|56	Sequence|52|57	-
+census-inputs	construct:Setter	Setter|19|27	Setter|14|22	-
+census-inputs	construct:ShorthandProperty	ShorthandProperty|25|44	ShorthandProperty|18|36	-
+census-inputs	construct:Spread	Spread|24|25	Spread|22|23	-
+census-inputs	construct:StringValue	StringValue|798|1494	StringValue|785|1481	-
+census-inputs	construct:Switch	Switch|16|19	Switch|15|18	-
+census-inputs	construct:Try	Try|171|188	Try|168|185	-
+census-inputs	construct:Update	Update|524|681	Update|518|675	-
+census-inputs	construct:With	With|23|26	With|22|25	-
+census-inputs	construct:Yield	Yield|21|32	Yield|17|27	2026-12-04
+census-inputs	needs:0	0|152	0|144	-
+census-inputs	needs:1	1|218	1|142	-
+census-inputs	needs:10	10|32	10|31	2026-12-04
+census-inputs	needs:2	2|206	2|179	-
+census-inputs	needs:3	3|307	3|279	-
+census-inputs	needs:4	4|325	4|320	2026-12-04
+census-inputs	needs:6	6|176	6|175	2026-12-04
+census-inputs	needs:9	9|60	9|61	2026-12-04
+census-inputs	rank:ArrayLiteral	8|ArrayLiteral|79|822	8|ArrayLiteral|78|800	2026-12-04
+census-inputs	rank:ArrowFunction	15|ArrowFunction|27|1438	18|ArrowFunction|23|1446	2026-12-04
+census-inputs	rank:AsyncFunction	26|AsyncFunction|12|1710	26|AsyncFunction|15|1611	2026-12-04
+census-inputs	rank:Await	42|Await|12|1973	42|Await|9|1838	-
+census-inputs	rank:BigInt	38|BigInt|14|1923	35|BigInt|14|1761	-
+census-inputs	rank:BitwiseNot	49|BitwiseNot|4|2025	48|BitwiseNot|4|1880	-
+census-inputs	rank:Call	1|Call|13|165	1|Call|13|157	-
+census-inputs	rank:Class	16|Class|24|1462	14|Class|20|1296	2026-12-04
+census-inputs	rank:CompoundAssignment	10|CompoundAssignment|158|1131	10|CompoundAssignment|158|1109	2026-12-04
+census-inputs	rank:ComputedMemberAccess	9|ComputedMemberAccess|151|973	9|ComputedMemberAccess|151|951	2026-12-04
+census-inputs	rank:ComputedProperty	39|ComputedProperty|13|1936	37|ComputedProperty|13|1784	-
+census-inputs	rank:Debugger	51|Debugger|2|2031	50|Debugger|2|1886	-
+census-inputs	rank:DefaultParameter	30|DefaultParameter|16|1791	29|DefaultParameter|17|1667	2026-12-04
+census-inputs	rank:Delete	22|Delete|30|1648	23|Delete|28|1571	2026-12-04
+census-inputs	rank:Destructuring	17|Destructuring|26|1488	20|Destructuring|21|1505	2026-12-04
+census-inputs	rank:Exponentiation	47|Exponentiation|5|2016	46|Exponentiation|5|1871	-
+census-inputs	rank:Export	46|Export|7|2011	-	-
+census-inputs	rank:ForIn	34|ForIn|18|1860	32|ForIn|16|1716	-
+census-inputs	rank:ForOf	24|ForOf|22|1692	24|ForOf|19|1590	2026-12-04
+census-inputs	rank:Function	2|Function|12|177	2|Function|7|164	-
+census-inputs	rank:Generator	25|Generator|6|1698	25|Generator|6|1596	2026-12-04
+census-inputs	rank:Getter	21|Getter|20|1618	21|Getter|16|1521	2026-12-04
+census-inputs	rank:Import	40|Import|12|1948	45|Import|8|1866	-
+census-inputs	rank:In	36|In|16|1894	33|In|16|1732	-
+census-inputs	rank:Instanceof	41|Instanceof|13|1961	38|Instanceof|13|1797	-
+census-inputs	rank:Label	32|Label|17|1828	39|Label|10|1807	-
+census-inputs	rank:LooseEquality	44|LooseEquality|10|1994	43|LooseEquality|10|1848	-
+census-inputs	rank:MemberAccess	5|MemberAccess|27|516	5|MemberAccess|27|504	-
+census-inputs	rank:New	13|New|32|1353	12|New|31|1218	2026-12-04
+census-inputs	rank:Null	18|Null|31|1519	16|Null|31|1385	2026-12-04
+census-inputs	rank:ObjectLiteral	7|ObjectLiteral|93|743	7|ObjectLiteral|90|722	-
+census-inputs	rank:OptionalChain	48|OptionalChain|5|2021	47|OptionalChain|5|1876	-
+census-inputs	rank:RegularExpression	12|RegularExpression|111|1321	15|RegularExpression|58|1354	2026-12-04
+census-inputs	rank:RestParameter	35|RestParameter|18|1878	40|RestParameter|11|1818	-
+census-inputs	rank:Return	3|Return|188|365	3|Return|192|356	-
+census-inputs	rank:Sequence	20|Sequence|40|1598	19|Sequence|38|1484	2026-12-04
+census-inputs	rank:Setter	33|Setter|14|1842	36|Setter|10|1771	-
+census-inputs	rank:ShorthandProperty	27|ShorthandProperty|22|1732	30|ShorthandProperty|16|1683	2026-12-04
+census-inputs	rank:Spread	28|Spread|21|1753	27|Spread|18|1629	2026-12-04
+census-inputs	rank:StringValue	4|StringValue|124|489	4|StringValue|121|477	-
+census-inputs	rank:Super	45|Super|10|2004	44|Super|10|1858	-
+census-inputs	rank:Switch	37|Switch|15|1909	34|Switch|15|1747	-
+census-inputs	rank:TaggedTemplate	50|TaggedTemplate|4|2029	49|TaggedTemplate|4|1884	-
+census-inputs	rank:Template	43|Template|11|1984	41|Template|11|1829	-
+census-inputs	rank:This	19|This|39|1558	17|This|38|1423	2026-12-04
+census-inputs	rank:Throw	23|Throw|22|1670	22|Throw|22|1543	2026-12-04
+census-inputs	rank:Try	11|Try|79|1210	11|Try|78|1187	2026-12-04
+census-inputs	rank:TypeOf	14|TypeOf|58|1411	13|TypeOf|58|1276	2026-12-04
+census-inputs	rank:Update	6|Update|134|650	6|Update|128|632	-
+census-inputs	rank:Void	52|Void|1|2032	51|Void|1|1887	-
+census-inputs	rank:With	29|With|22|1775	28|With|21|1650	2026-12-04
+census-inputs	rank:Yield	31|Yield|20|1811	31|Yield|17|1700	2026-12-04
+census-inputs	refusal:ConstWithoutInitialiser	-	ConstWithoutInitialiser|1	-
+census-inputs	refusal:DuplicateLexicalDeclaration	-	DuplicateLexicalDeclaration|11	-
+census-inputs	refusal:ExpectedToken	ExpectedToken|81	ExpectedToken|80	-
+census-inputs	refusal:ImportMetaOutsideModuleGoal	-	ImportMetaOutsideModuleGoal|1	-
+census-inputs	refusal:InvalidAssignmentTarget	-	InvalidAssignmentTarget|11	-
+census-inputs	refusal:InvalidRegularExpression	-	InvalidRegularExpression|53	-
+census-inputs	refusal:LegacyOctalInStrictCode	-	LegacyOctalInStrictCode|4	-
+census-inputs	refusal:ModuleDeclarationOutsideModuleGoal	-	ModuleDeclarationOutsideModuleGoal|11	-
+census-inputs	refusal:ReservedWordAsBinding	-	ReservedWordAsBinding|14	-
+census-inputs	refusal:UnexpectedToken	UnexpectedToken|73	UnexpectedToken|111	-
+census-inputs	refusal:VarAndLexicalCollision	-	VarAndLexicalCollision|2	-
+census-test	#:# N of N parsed files are admissible once all N ranked const	# 52568 of 52568 parsed files are admissible once all 54 ranked constructs are admitted	# 48557 of 48557 parsed files are admissible once all 53 ranked constructs are admitted	-
+census-test	#:# N parsed, N did not, and N contain nothing outside the dec	# 52568 parsed, 901 did not, and 178 contain nothing outside the declared manifest	# 48557 parsed, 4912 did not, and 186 contain nothing outside the declared manifest	2026-12-04b (45a)
+census-test	construct:ArrayLiteral	ArrayLiteral|17826|174441	ArrayLiteral|17000|172565	-
+census-test	construct:ArrowFunction	ArrowFunction|10473|20685	ArrowFunction|10046|20238	-
+census-test	construct:AsyncFunction	AsyncFunction|1577|1777	AsyncFunction|1395|1658	2026-12-04b (45a)
+census-test	construct:Await	Await|983|3477	Await|632|1994	2026-12-04
+census-test	construct:BitwiseNot	BitwiseNot|28|176	BitwiseNot|21|169	-
+census-test	construct:Call	Call|51719|458294	Call|48012|451163	2026-12-04
+census-test	construct:Class	Class|9432|122351	Class|8386|120591	2026-12-04b (45a)
+census-test	construct:CompoundAssignment	CompoundAssignment|5359|8691	CompoundAssignment|5164|8512	-
+census-test	construct:ComputedMemberAccess	ComputedMemberAccess|7128|23294	ComputedMemberAccess|7070|23084	-
+census-test	construct:ComputedProperty	ComputedProperty|2079|4021	ComputedProperty|2154|4128	-
+census-test	construct:DefaultParameter	DefaultParameter|3649|4016	DefaultParameter|3376|3743	-
+census-test	construct:Delete	Delete|1077|1456	Delete|878|1262	-
+census-test	construct:Destructuring	Destructuring|10394|11555	Destructuring|9689|10875	2026-12-04b (45a)
+census-test	construct:Exponentiation	Exponentiation|136|1030	Exponentiation|123|1017	-
+census-test	construct:Export	Export|414|735	-	-
+census-test	construct:ForIn	ForIn|564|663	ForIn|513|593	-
+census-test	construct:ForOf	ForOf|4463|6170	ForOf|4299|5974	-
+census-test	construct:Function	Function|23705|60547	Function|22879|59663	2026-12-04b (45a)
+census-test	construct:Generator	Generator|8569|10672	Generator|7737|9843	2026-12-04b (45a)
+census-test	construct:Getter	Getter|3673|6021	Getter|3488|5829	2026-12-04b (45a)
+census-test	construct:Import	Import|1372|1713	Import|467|584	-
+census-test	construct:In	In|401|839	In|361|717	-
+census-test	construct:Instanceof	Instanceof|1445|1902	Instanceof|1436|1887	-
+census-test	construct:Label	Label|234|428	Label|132|306	-
+census-test	construct:LooseEquality	LooseEquality|398|1153	LooseEquality|380|1135	-
+census-test	construct:MemberAccess	MemberAccess|45795|470916	MemberAccess|44432|466457	2026-12-04
+census-test	construct:New	New|23018|64540	New|22732|64493	-
+census-test	construct:Null	Null|5536|9287	Null|5433|9098	-
+census-test	construct:NullishCoalescing	NullishCoalescing|44|339	NullishCoalescing|34|329	-
+census-test	construct:ObjectLiteral	ObjectLiteral|26499|265444	ObjectLiteral|25934|265077	2026-12-04b (45a)
+census-test	construct:OptionalChain	OptionalChain|66|321	OptionalChain|40|288	-
+census-test	construct:PrivateName	PrivateName|18|19	PrivateName|13|13	-
+census-test	construct:RegularExpression	RegularExpression|1996|6877	RegularExpression|1597|6249	2026-12-04
+census-test	construct:RestParameter	RestParameter|191|276	RestParameter|121|206	-
+census-test	construct:Return	Return|12782|30552	Return|12378|30173	-
+census-test	construct:Sequence	Sequence|870|1077	Sequence|763|963	-
+census-test	construct:Setter	Setter|584|1175	Setter|548|1123	2026-12-04b (45a)
+census-test	construct:ShorthandProperty	ShorthandProperty|5081|25186	ShorthandProperty|4758|24868	-
+census-test	construct:Spread	Spread|3382|4052	Spread|2725|3392	-
+census-test	construct:StringValue	StringValue|42865|488203	StringValue|41541|485802	-
+census-test	construct:Super	Super|434|676	Super|416|648	-
+census-test	construct:Switch	Switch|220|230	Switch|148|158	-
+census-test	construct:TaggedTemplate	TaggedTemplate|59|125	TaggedTemplate|62|153	2026-12-04
+census-test	construct:Template	Template|2841|6524	Template|2804|6417	2026-12-04
+census-test	construct:This	This|5682|16320	This|5345|15830	-
+census-test	construct:Throw	Throw|8069|27123	Throw|8014|27128	-
+census-test	construct:Try	Try|1876|4691	Try|1806|4581	-
+census-test	construct:TypeOf	TypeOf|3199|5014	TypeOf|3090|4891	-
+census-test	construct:Update	Update|3210|5028	Update|3167|4988	-
+census-test	construct:Void	Void|277|377	Void|177|270	-
+census-test	construct:With	With|371|447	With|322|398	-
+census-test	construct:Yield	Yield|2365|4020	Yield|2219|3897	2026-12-04
+census-test	needs:0	0|178	0|186	2026-12-04b (45a)
+census-test	needs:1	1|660	1|281	2026-12-04b (45a)
+census-test	needs:10	10|3648	10|3533	2026-12-04
+census-test	needs:11	11|2354	11|2277	2026-12-04
+census-test	needs:12	12|1482	12|1404	2026-12-04
+census-test	needs:13	13|1127	13|1082	-
+census-test	needs:14	14|729	14|686	-
+census-test	needs:15	15|383	15|367	-
+census-test	needs:16	16|262	16|258	-
+census-test	needs:18	18|172	18|175	-
+census-test	needs:19	19|59	19|61	-
+census-test	needs:2	2|1608	2|662	2026-12-04
+census-test	needs:20	20|34	20|35	-
+census-test	needs:24	-	24|2	-
+census-test	needs:25	-	25|1	-
+census-test	needs:3	3|3341	3|2772	2026-12-04
+census-test	needs:4	4|6348	4|5841	2026-12-04b (45a)
+census-test	needs:5	5|7330	5|6882	2026-12-04b (45a)
+census-test	needs:6	6|6128	6|5852	2026-12-04b (45a)
+census-test	needs:7	7|6599	7|6319	2026-12-04b (45a)
+census-test	needs:8	8|5257	8|5122	-
+census-test	needs:9	9|4627	9|4517	2026-12-04
+census-test	rank:ArrayLiteral	7|ArrayLiteral|1031|9326	7|ArrayLiteral|1034|8986	2026-12-04b (45a)
+census-test	rank:ArrowFunction	9|ArrowFunction|1501|12293	9|ArrowFunction|1483|11927	2026-12-04b (45a)
+census-test	rank:AsyncFunction	31|AsyncFunction|890|43816	32|AsyncFunction|861|43147	2026-12-04b (45a)
+census-test	rank:Await	35|Await|860|47612	35|Await|441|44916	2026-12-04b (45a)
+census-test	rank:BigInt	27|BigInt|1942|38728	27|BigInt|1942|37199	2026-12-04b (45a)
+census-test	rank:BitwiseNot	52|BitwiseNot|28|52549	51|BitwiseNot|21|48543	-
+census-test	rank:Call	1|Call|358|536	1|Call|80|266	2026-12-04b (45a)
+census-test	rank:Class	11|Class|822|13331	11|Class|676|12808	2026-12-04b (45a)
+census-test	rank:CompoundAssignment	17|CompoundAssignment|1161|22500	17|CompoundAssignment|1120|21771	2026-12-04b (45a)
+census-test	rank:ComputedMemberAccess	14|ComputedMemberAccess|1877|17911	14|ComputedMemberAccess|1884|17227	2026-12-04b (45a)
+census-test	rank:ComputedProperty	28|ComputedProperty|1557|40285	28|ComputedProperty|1578|38777	2026-12-04b (45a)
+census-test	rank:Debugger	54|Debugger|1|52568	53|Debugger|1|48557	-
+census-test	rank:DefaultParameter	21|DefaultParameter|2229|27937	21|DefaultParameter|2215|27051	2026-12-04b (45a)
+census-test	rank:Delete	34|Delete|845|46752	33|Delete|646|43793	2026-12-04b (45a)
+census-test	rank:Destructuring	10|Destructuring|216|12509	10|Destructuring|205|12132	2026-12-04b (45a)
+census-test	rank:Exponentiation	48|Exponentiation|133|52359	46|Exponentiation|121|48268	2026-12-04
+census-test	rank:Export	40|Export|401|50226	-	-
+census-test	rank:ForIn	38|ForIn|520|49422	37|ForIn|481|45900	2026-12-04
+census-test	rank:ForOf	19|ForOf|1041|24780	19|ForOf|1035|23934	2026-12-04b (45a)
+census-test	rank:Function	5|Function|1188|6180	5|Function|1130|5846	2026-12-04b (45a)
+census-test	rank:Generator	12|Generator|935|14266	13|Generator|857|15343	2026-12-04b (45a)
+census-test	rank:Getter	20|Getter|928|25708	20|Getter|902|24836	2026-12-04b (45a)
+census-test	rank:Import	33|Import|782|45907	38|Import|426|46326	2026-12-04
+census-test	rank:In	41|In|352|50578	41|In|321|47386	2026-12-04
+census-test	rank:Instanceof	32|Instanceof|1309|45125	31|Instanceof|1261|42286	2026-12-04b (45a)
+census-test	rank:Label	45|Label|234|51820	45|Label|132|48147	2026-12-04
+census-test	rank:LooseEquality	42|LooseEquality|375|50953	40|LooseEquality|352|47065	2026-12-04
+census-test	rank:MemberAccess	2|MemberAccess|283|819	2|MemberAccess|282|548	2026-12-04b (45a)
+census-test	rank:New	6|New|2115|8295	6|New|2106|7952	2026-12-04b (45a)
+census-test	rank:Null	16|Null|1958|21339	15|Null|1902|19129	2026-12-04b (45a)
+census-test	rank:NullishCoalescing	51|NullishCoalescing|44|52521	50|NullishCoalescing|34|48522	-
+census-test	rank:ObjectLiteral	4|ObjectLiteral|2426|4992	4|ObjectLiteral|2427|4716	2026-12-04b (45a)
+census-test	rank:OptionalChain	49|OptionalChain|59|52418	49|OptionalChain|39|48488	-
+census-test	rank:PrivateName	53|PrivateName|18|52567	52|PrivateName|13|48556	-
+census-test	rank:RegularExpression	29|RegularExpression|1898|42183	30|RegularExpression|1526|41025	2026-12-04b (45a)
+census-test	rank:RestParameter	47|RestParameter|191|52226	47|RestParameter|121|48389	2026-12-04
+census-test	rank:Return	8|Return|1466|10792	8|Return|1458|10444	2026-12-04b (45a)
+census-test	rank:Sequence	36|Sequence|762|48374	34|Sequence|682|44475	2026-12-04b (45a)
+census-test	rank:Setter	37|Setter|528|48902	36|Setter|503|45419	2026-12-04b (45a)
+census-test	rank:ShorthandProperty	18|ShorthandProperty|1239|23739	18|ShorthandProperty|1128|22899	2026-12-04b (45a)
+census-test	rank:Spread	22|Spread|2182|30119	25|Spread|1949|34235	2026-12-04b (45a)
+census-test	rank:StringValue	3|StringValue|1747|2566	3|StringValue|1741|2289	2026-12-04b (45a)
+census-test	rank:Super	39|Super|403|49825	39|Super|387|46713	2026-12-04
+census-test	rank:Switch	46|Switch|215|52035	44|Switch|143|48015	2026-12-04
+census-test	rank:TaggedTemplate	50|TaggedTemplate|59|52477	48|TaggedTemplate|60|48449	2026-12-04
+census-test	rank:Template	25|Template|1921|35678	24|Template|1737|32286	2026-12-04b (45a)
+census-test	rank:This	15|This|1470|19381	16|This|1522|20651	2026-12-04b (45a)
+census-test	rank:Throw	13|Throw|1768|16034	12|Throw|1678|14486	2026-12-04b (45a)
+census-test	rank:Try	30|Try|743|42926	29|Try|722|39499	2026-12-04b (45a)
+census-test	rank:TypeOf	24|TypeOf|2111|33757	23|TypeOf|2102|30549	2026-12-04b (45a)
+census-test	rank:Update	23|Update|1527|31646	22|Update|1396|28447	2026-12-04b (45a)
+census-test	rank:Void	44|Void|264|51586	43|Void|165|47872	2026-12-04
+census-test	rank:With	43|With|369|51322	42|With|321|47707	2026-12-04
+census-test	rank:Yield	26|Yield|1108|36786	26|Yield|1022|35257	2026-12-04b (45a)
+census-test	refusal:ConstWithoutInitialiser	-	ConstWithoutInitialiser|11	-
+census-test	refusal:CoverInitialiserOutsidePattern	-	CoverInitialiserOutsidePattern|1	-
+census-test	refusal:DuplicateLexicalDeclaration	-	DuplicateLexicalDeclaration|240	-
+census-test	refusal:ExpectedToken	ExpectedToken|504	ExpectedToken|427	-
+census-test	refusal:ImportMetaOutsideModuleGoal	-	ImportMetaOutsideModuleGoal|10	-
+census-test	refusal:InvalidAssignmentTarget	-	InvalidAssignmentTarget|431	-
+census-test	refusal:InvalidRegularExpression	-	InvalidRegularExpression|379	-
+census-test	refusal:LegacyOctalInStrictCode	-	LegacyOctalInStrictCode|10	-
+census-test	refusal:ModuleDeclarationOutsideModuleGoal	-	ModuleDeclarationOutsideModuleGoal|725	-
+census-test	refusal:NewTargetOutsideFunction	-	NewTargetOutsideFunction|3	-
+census-test	refusal:ReservedWordAsBinding	-	ReservedWordAsBinding|483	-
+census-test	refusal:ReturnInStaticBlock	-	ReturnInStaticBlock|1	-
+census-test	refusal:ReturnOutsideFunction	-	ReturnOutsideFunction|13	-
+census-test	refusal:UnexpectedCharacter	UnexpectedCharacter|62	UnexpectedCharacter|110	-
+census-test	refusal:UnexpectedToken	UnexpectedToken|183	UnexpectedToken|1832	-
+census-test	refusal:UnknownEscapeSequence	UnknownEscapeSequence|12	UnknownEscapeSequence|28	-
+census-test	refusal:UnterminatedRegularExpression	UnterminatedRegularExpression|23	UnterminatedRegularExpression|21	-
+census-test	refusal:VarAndLexicalCollision	-	VarAndLexicalCollision|70	-

@@ -1,0 +1,5 @@
+# the twins' artifact hashes at window 2 (answer 39a; reading T1), W2-9's read 2026-12-07T22:18:56Z
+base: w2/base/twins/twin-hashes.tsv sha256 b087c003fd030af4fb9b1c64c062cebdb80ffbe05a3c57ea41351838d19e29c5, 20 rows
+after: w2/after/twins/twin-hashes.tsv sha256 b087c003fd030af4fb9b1c64c062cebdb80ffbe05a3c57ea41351838d19e29c5, 20 rows
+the two files are byte-identical: no twin's outcome, diagnostics, sha256 or length moves between window 2's base and after commit
+a record: no verdict reads it; window 1's listing clause stays unread (answer 39a)

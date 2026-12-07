@@ -1,0 +1,32 @@
+2026-12-07T22:09:39Z pre: verifying every list in scratch before any move
+2026-12-07T22:09:40Z pre: done (/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-j/logs/pre-verify.txt)
+2026-12-07T22:09:51Z park: notes/verify-w26 -> verifiers-kept/notes/verify-w26 (142 files; stays in scratch)
+2026-12-07T22:09:51Z park: notes/verify-w27 -> verifiers-kept/notes/verify-w27 (314 files; stays in scratch)
+2026-12-07T22:09:51Z park: notes-c/verify-c -> verifiers-kept/notes-c/verify-c (524 files; stays in scratch)
+2026-12-07T22:09:51Z park: notes-a/verify-w28b -> verifiers-kept/notes-a/verify-w28b (198 files; stays in scratch)
+2026-12-07T22:09:51Z moved ev/base -> w2/base (117 files, 39324126 bytes); lists verify as before
+2026-12-07T22:09:51Z moved ev/base-bytes -> w2/base/bytes-run (20 files, 793253 bytes); lists verify as before
+2026-12-07T22:09:51Z moved ev/hosted-import/w2/base/hosted -> w2/base/hosted (57 files, 5535298 bytes); lists verify as before
+2026-12-07T22:09:51Z move REFUSED: /home/user/vm-w2ev/docs/evidence/sjl-15-001/w2/after exists
+2026-12-07T22:10:02Z import-w2.sh v1 refused the move of ev/after (its own moves.tsv under w2/after/); moves.tsv moved to notes-j/logs/, the empty w2/after/judgement/import folders removed; v2 resumes
+2026-12-07T22:10:02Z move: ev/base already moved (moves.tsv)
+2026-12-07T22:10:02Z move: ev/base-bytes already moved (moves.tsv)
+2026-12-07T22:10:02Z move: ev/hosted-import/w2/base/hosted already moved (moves.tsv)
+2026-12-07T22:10:03Z moved ev/after -> w2/after (221 files, 154318865 bytes); lists verify as before
+2026-12-07T22:10:03Z moved ev/hosted-import/w2/after/hosted -> w2/after/hosted (57 files, 5535440 bytes); lists verify as before
+2026-12-07T22:10:03Z moved ev/hosted-import/w2/compare -> w2/after/parta-comparisons (13 files, 25530 bytes); lists verify as before
+2026-12-07T22:10:03Z moved ev/part-a-local -> w2/after/parta-rerun (190 files, 1769753 bytes); lists verify as before
+2026-12-07T22:10:03Z moved ev/controls/b -> w2/controls/b (28 files, 70569402 bytes); lists verify as before
+2026-12-07T22:10:03Z moved ev/controls/s -> w2/controls/s (26 files, 49179853 bytes); lists verify as before
+2026-12-07T22:10:04Z moved ev/controls/k2 -> w2/controls/k2 (85 files, 116660672 bytes); lists verify as before
+2026-12-07T22:10:04Z moved ev/controls/d1 -> w2/controls/d1 (42 files, 1972670 bytes); lists verify as before
+2026-12-07T22:10:04Z moved ev/controls/d2 -> w2/controls/d2 (42 files, 1972772 bytes); lists verify as before
+2026-12-07T22:10:04Z moved ev/controls/f -> w2/controls/f (78 files, 1990572 bytes); lists verify as before
+2026-12-07T22:10:04Z moved ev/measurement -> measurement/w2 (17 files, 170143 bytes); lists verify as before
+2026-12-07T22:10:04Z moved ev/base-bytes-stop1 -> w2/first-takings/base-bytes-stop1 (7 files, 787298 bytes); lists verify as before
+2026-12-07T22:10:04Z moved ev/notes -> w2/stages/w2-6-w2-7 (160 files, 9490499 bytes); lists verify as before
+2026-12-07T22:10:04Z moved ev/listing -> w2/stages/w2-6b-listing/listing (2 files, 8898471 bytes); lists verify as before
+2026-12-07T22:10:04Z moved ev/listing-in -> w2/stages/w2-6b-listing/listing-in (5 files, 25704595 bytes); lists verify as before
+2026-12-07T22:10:05Z moved ev/notes-c -> w2/stages/w2-8-controls (288 files, 702814 bytes); lists verify as before
+2026-12-07T22:10:05Z moved ev/notes-a -> w2/stages/w2-8b-part-a (146 files, 257125 bytes); lists verify as before
+2026-12-07T22:10:05Z moved ev/hosted-dl -> w2/stages/w2-8b-part-a/hosted-dl (12 files, 5293227 bytes); lists verify as before

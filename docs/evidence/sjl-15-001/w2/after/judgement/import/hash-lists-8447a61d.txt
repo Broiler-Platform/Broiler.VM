@@ -1,0 +1,69 @@
+# hash lists of bundle sjl-15-001, read from the blobs of commit 8447a61d8644fad8a56d53be7510aecb06b62471 (git cat-file --batch); hashcheck-w2.py, reads only
+## window 1 (as W1-9's hashcheck-2.py)
+after/hashes-post.txt: 230 OK; 1 by recorded exception: compare/bytes-after.tar.gz: split, reassembled to the listed digest; 0 failing
+after/hashes.txt: 117 OK; 2 by recorded exception: compare/bytes-after.tar.gz: split, reassembled to the listed digest; status.txt: the listed digest is its first 56 of 59 lines; part J appended its notes to after/status.txt after W1-7R wrote this list (stages/w1-6r-w1-7r/notes.txt, second attempt; after/hashes-post.txt covers it); 0 failing
+after/judgement/hashes.txt: 46 OK; 0 by recorded exception; 0 failing
+after/measurement/hashes.txt: 8 OK; 0 by recorded exception; 0 failing
+after/parta-comparisons/hashes.txt: 124 OK (paths read through the import layout); 0 by recorded exception; 0 failing
+after/parta-rerun/after/hashes.txt: 100 OK; 1 by recorded exception: status.txt: the listed digest is its first 41 of 42 lines; the same, at the after commit; 0 failing
+after/parta-rerun/base/hashes.txt: 100 OK; 1 by recorded exception: status.txt: the listed digest is its first 41 of 42 lines; a-run.sh wrote the list before its last status line (stages/w1-8b-part-a/addendum-2026-12-03-review.txt item 2; answer 38a's own-script kind); 0 failing
+after/parta-rerun/hashes.txt: 7 OK; 0 by recorded exception; 0 failing
+base/bytes-run/hashes.txt: 12 OK; 1 by recorded exception: bytes-base.tar.gz: split, reassembled to the listed digest; 0 failing
+base/hashes-post.txt: 133 OK; 1 by recorded exception: bytes-run/bytes-base.tar.gz: split, reassembled to the listed digest; 0 failing
+base/hashes.txt: 61 OK; 0 by recorded exception; 0 failing
+controls/b/hashes.txt: 31 OK; 0 by recorded exception; 0 failing
+controls/d/hashes.txt: 37 OK; 0 by recorded exception; 0 failing
+controls/e/hashes.txt: 33 OK; 0 by recorded exception; 0 failing
+controls/f/hashes.txt: 92 OK; 0 by recorded exception; 0 failing
+controls/k1/hashes.txt: 56 OK; 0 by recorded exception; 0 failing
+first-takings/after/hashes.txt: 136 OK; 2 by recorded exception: compare/bytes-after.tar.gz: split, reassembled to the listed digest; compare/bytes-base.tar.gz: split, reassembled to the listed digest; 0 failing
+first-takings/after/measurement/hashes.txt: 8 OK; 0 by recorded exception; 0 failing
+first-takings/base/hashes.txt: 62 OK; 0 by recorded exception; 0 failing
+measurement/hashes.txt: 8 OK; 0 by recorded exception; 0 failing
+pin-13/hashes.txt: 37 OK; 0 by recorded exception; 0 failing
+pin-45/hashes.txt: 9 OK; 0 by recorded exception; 0 failing
+after/judgement/import/i7-records.sha256: 2 OK; 0 by recorded exception; 0 failing
+after/judgement/partb/decode-archives.sha256: 0 OK; 2 by recorded exception: base/bytes-run/bytes-base.tar.gz: split, reassembled to the listed digest; after/compare/bytes-after.tar.gz: split, reassembled to the listed digest; 0 failing
+first-takings/after/compare/bytes.sha256: 5 OK; 3 by recorded exception: bytes-after-partial.tar.gz: recorded (the raced partial archive, deleted); bytes-after.tar.gz: split, reassembled to the listed digest; bytes-base.tar.gz: split, reassembled to the listed digest; 0 failing
+first-takings/after/hashes-hand.txt: 131 OK; 6 by recorded exception: compare/bytes-after.tar.gz: split, reassembled to the listed digest; compare/bytes-base.tar.gz: split, reassembled to the listed digest; compare/bytes.sha256: recorded (the fix stage appended dated notes to the four files); compare/bytes.txt: recorded (the fix stage appended dated notes to the four files); disk.txt: recorded (the fix stage appended dated notes to the four files); failures.txt: recorded (the fix stage appended dated notes to the four files); 0 failing
+first-takings/base/hashes-inrun.txt: 65 OK; 2 by recorded exception: gate/gate.log: recorded (the gate records written after the in-run list); gate/w16-base.machine.txt: recorded (the gate records written after the in-run list); 0 failing
+stages/w1-6r-w1-7r/hashes-post.txt: 111 OK; 3 by recorded exception: hash-check.txt: recorded (superseded by hashes-post-2.txt); notes.txt: recorded (superseded by hashes-post-2.txt); scripts-hashed-at.txt: recorded (superseded by hashes-post-2.txt); 0 failing
+## window 2
+measurement/w2/hashes-post.sha256: 16 OK; 0 by recorded exception; 0 failing
+measurement/w2/hashes.txt: 14 OK; 0 by recorded exception; 0 failing
+measurement/w2/measurement/hashes.txt: 8 OK; 0 by recorded exception; 0 failing
+w2/after/hashes-post.sha256: 220 OK; 0 by recorded exception; 0 failing
+w2/after/hashes.txt: 122 OK; 0 by recorded exception; 0 failing
+w2/after/hosted/imported.txt (its files section): 56 OK; 0 failing
+w2/after/parta-comparisons/hashes.txt: 12 OK; 0 by recorded exception; 0 failing
+w2/after/parta-rerun/after/hashes.txt: 91 OK; 0 by recorded exception; 0 failing
+w2/after/parta-rerun/base/hashes.txt: 91 OK; 0 by recorded exception; 0 failing
+w2/after/parta-rerun/hashes.txt: 5 OK; 0 by recorded exception; 0 failing
+w2/base/bytes-run/hashes-post.sha256: 19 OK; 0 by recorded exception; 0 failing
+w2/base/bytes-run/hashes.txt: 13 OK; 0 by recorded exception; 0 failing
+w2/base/hashes-post.sha256: 116 OK; 0 by recorded exception; 0 failing
+w2/base/hashes.txt: 66 OK; 0 by recorded exception; 0 failing
+w2/base/hosted/imported.txt (its files section): 56 OK; 0 failing
+w2/controls/b/hashes-post.sha256: 27 OK; 0 by recorded exception; 0 failing
+w2/controls/b/hashes.txt: 25 OK; 0 by recorded exception; 0 failing
+w2/controls/d1/hashes-post.sha256: 41 OK; 0 by recorded exception; 0 failing
+w2/controls/d1/hashes.txt: 39 OK; 0 by recorded exception; 0 failing
+w2/controls/d2/hashes-post.sha256: 41 OK; 0 by recorded exception; 0 failing
+w2/controls/d2/hashes.txt: 39 OK; 0 by recorded exception; 0 failing
+w2/controls/f/hashes-post.sha256: 77 OK; 0 by recorded exception; 0 failing
+w2/controls/f/hashes.txt: 75 OK; 0 by recorded exception; 0 failing
+w2/controls/k2/hashes-post.sha256: 84 OK; 0 by recorded exception; 0 failing
+w2/controls/k2/hashes.txt: 82 OK; 0 by recorded exception; 0 failing
+w2/controls/s/hashes-post.sha256: 25 OK; 0 by recorded exception; 0 failing
+w2/controls/s/hashes.txt: 23 OK; 0 by recorded exception; 0 failing
+w2/stages/w2-6-w2-7/hashes-w27-fixes.sha256: 8 OK; 0 by recorded exception; 0 failing
+w2/stages/w2-6-w2-7/stop-w27-base-bytes-1.files.sha256: 7 OK (paths read from the stopped attempt's folder); 0 by recorded exception; 0 failing
+w2/stages/w2-6-w2-7/stop-w27-base-bytes-1.records.sha256: 15 OK; 0 by recorded exception; 0 failing
+w2/stages/w2-8-controls/flowtest-out-w28/scratch/sjl-rest/w2/ev/controls/t5/hashes.txt: 10 OK; 0 by recorded exception; 0 failing
+w2/stages/w2-8-controls/flowtest-out-w28/scratch/sjl-rest/w2/ev/controls/t6/hashes.txt: 10 OK; 0 by recorded exception; 0 failing
+w2/stages/w2-8-controls/flowtest-out-w28/scratch/sjl-rest/w2/ev/controls/t7/hashes.txt: 4 OK; 0 by recorded exception; 0 failing
+w2/stages/w2-8-controls/hashes-post.sha256: 285 OK; 0 by recorded exception; 0 failing
+w2/stages/w2-8-controls/hashes-w28-fixes.sha256: 1 OK; 0 by recorded exception; 0 failing
+w2/stages/w2-8b-part-a/hashes-post-corrections.sha256: 3 OK (paths read from ev/, through moves.tsv); 0 by recorded exception; 0 failing
+w2/stages/w2-8b-part-a/hashes-post.sha256: 470 OK (paths read from ev/, through moves.tsv); 1 by recorded exception: notes-a/post-hash.txt: stale; post-hash.sh hashed its own output before it finished (answer 61c (v)); hashes-post-corrections.sha256 lists it; 0 failing
+# entries failing with no recorded exception: 0
