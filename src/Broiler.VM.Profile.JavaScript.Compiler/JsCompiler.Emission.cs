@@ -214,32 +214,32 @@ public sealed partial class JsCompiler
         return index;
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=8A5C9D
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C8FCC0
     // Broiler-Human:        PENDING
-    private static JsOpcode BinaryOpcode(SliceTokenKind kind) => kind switch
+    private static JsOpcode BinaryOpcode(BinaryOperator op) => op switch
     {
-        SliceTokenKind.Plus => JsOpcode.Add,
-        SliceTokenKind.Minus => JsOpcode.Subtract,
-        SliceTokenKind.Star => JsOpcode.Multiply,
-        SliceTokenKind.Slash => JsOpcode.Divide,
-        SliceTokenKind.Percent => JsOpcode.Remainder,
-        SliceTokenKind.StarStar => JsOpcode.Exponent,
-        SliceTokenKind.LessThan => JsOpcode.LessThan,
-        SliceTokenKind.LessThanEquals => JsOpcode.LessThanOrEqual,
-        SliceTokenKind.GreaterThan => JsOpcode.GreaterThan,
-        SliceTokenKind.GreaterThanEquals => JsOpcode.GreaterThanOrEqual,
-        SliceTokenKind.EqualsEqualsEquals => JsOpcode.StrictEquals,
-        SliceTokenKind.BangEqualsEquals => JsOpcode.StrictNotEquals,
-        SliceTokenKind.EqualsEquals => JsOpcode.LooseEquals,
-        SliceTokenKind.BangEquals => JsOpcode.LooseNotEquals,
-        SliceTokenKind.Bar => JsOpcode.BitwiseOr,
-        SliceTokenKind.Ampersand => JsOpcode.BitwiseAnd,
-        SliceTokenKind.Caret => JsOpcode.BitwiseXor,
-        SliceTokenKind.LessThanLessThan => JsOpcode.ShiftLeft,
-        SliceTokenKind.GreaterThanGreaterThan => JsOpcode.ShiftRight,
-        SliceTokenKind.GreaterThanGreaterThanGreaterThan => JsOpcode.ShiftRightUnsigned,
-        SliceTokenKind.Instanceof => JsOpcode.InstanceOf,
-        SliceTokenKind.In => JsOpcode.In,
+        BinaryOperator.Add => JsOpcode.Add,
+        BinaryOperator.Subtract => JsOpcode.Subtract,
+        BinaryOperator.Multiply => JsOpcode.Multiply,
+        BinaryOperator.Divide => JsOpcode.Divide,
+        BinaryOperator.Remainder => JsOpcode.Remainder,
+        BinaryOperator.Exponent => JsOpcode.Exponent,
+        BinaryOperator.LessThan => JsOpcode.LessThan,
+        BinaryOperator.LessThanOrEqual => JsOpcode.LessThanOrEqual,
+        BinaryOperator.GreaterThan => JsOpcode.GreaterThan,
+        BinaryOperator.GreaterThanOrEqual => JsOpcode.GreaterThanOrEqual,
+        BinaryOperator.StrictEqual => JsOpcode.StrictEquals,
+        BinaryOperator.StrictNotEqual => JsOpcode.StrictNotEquals,
+        BinaryOperator.Equal => JsOpcode.LooseEquals,
+        BinaryOperator.NotEqual => JsOpcode.LooseNotEquals,
+        BinaryOperator.BitwiseOr => JsOpcode.BitwiseOr,
+        BinaryOperator.BitwiseAnd => JsOpcode.BitwiseAnd,
+        BinaryOperator.BitwiseXor => JsOpcode.BitwiseXor,
+        BinaryOperator.LeftShift => JsOpcode.ShiftLeft,
+        BinaryOperator.SignedRightShift => JsOpcode.ShiftRight,
+        BinaryOperator.UnsignedRightShift => JsOpcode.ShiftRightUnsigned,
+        BinaryOperator.Instanceof => JsOpcode.InstanceOf,
+        BinaryOperator.In => JsOpcode.In,
         _ => JsOpcode.Add,
     };
 

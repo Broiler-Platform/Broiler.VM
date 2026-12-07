@@ -1,5 +1,5 @@
 # broiler-js-conformance suite pin
 # revision is the digest over every path and content this suite holds, the pin excepted
 suite broiler.javascript.slice.ingest-shape
-revision 56c9c2dd92ac87be4bb31fec670c886e31b7e5483b4a4db71b65fd04275ecc61
+revision 1ff5439f20a1a09d41ba7d273b4fe626de3ce39074717adf3b020845090c35c7
 files 24

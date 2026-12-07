@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   12
-// Annotated:        12/12
+// Relevant units:   14
+// Annotated:        14/14
 // Exempt:           2
-// Human-reviewed:   0/12
+// Human-reviewed:   0/14
 // IP risk:          None
 // Security risk:    High
 // Criteria:         5/5
 // Resource impact:  2/10 max
-// Unverified:       12
+// Unverified:       14
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -409,7 +409,7 @@ internal sealed class JsNumericAdmission
     /// <b>The default arm refuses, for the reason the statement walk's does.</b> An expression kind
     /// nobody decided on is not admitted by a manifest that has not decided on it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=742965
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=E6FB09
     // Broiler-Falsified-If: an expression kind this pass does not recognise reaches the lowering
     // Broiler-Human:        PENDING
     private void Expression(Expression written)
@@ -429,7 +429,7 @@ internal sealed class JsNumericAdmission
 
             case UnaryExpression unary:
             {
-                var op = JsTreeFacts.Unary(unary.Operator);
+                var op = unary.Operator;
 
                 if (!AdmitsUnary(op))
                 {
@@ -455,7 +455,7 @@ internal sealed class JsNumericAdmission
                 Expression current = binary;
                 while (JsTreeFacts.Unwrap(current) is BinaryExpression b)
                 {
-                    var op = JsTreeFacts.Binary(b.Operator);
+                    var op = b.Operator;
 
                     if (!AdmitsBinary(op))
                     {
@@ -482,14 +482,16 @@ internal sealed class JsNumericAdmission
                     return;
                 }
 
-                var op = JsTreeFacts.Compound(assignment.Operator);
+                var op = assignment.Operator;
+                var binary = JsTreeFacts.CompoundBinary(op);
 
-                if (op != SliceTokenKind.Equals &&
-                    !AdmitsBinary(op))
+                if (op != AssignmentOperator.Assign &&
+                    (binary is not { } applied || !AdmitsBinary(applied)))
                 {
                     Refuse(
                         span,
-                        "the `" + Spelling(op) + "=` compound assignment");
+                        "the `" + (binary is { } named ? Spelling(named) : Spelling(JsTreeFacts.CompoundLogical(op)!.Value)) +
+                        "=` compound assignment");
 
                     return;
                 }
@@ -587,7 +589,7 @@ internal sealed class JsNumericAdmission
                 return;
 
             case LogicalExpression logical:
-                Refuse(span, "the `" + Spelling(JsTreeFacts.Logical(logical.Operator)) + "` operator");
+                Refuse(span, "the `" + Spelling(logical.Operator) + "` operator");
                 return;
 
             case ConditionalExpression:
@@ -652,62 +654,83 @@ internal sealed class JsNumericAdmission
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=9D52C3
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=748C1C
     // Broiler-Human:        PENDING
-    private static bool AdmitsUnary(SliceTokenKind op) => op switch
+    private static bool AdmitsUnary(UnaryOperator op) => op switch
     {
-        SliceTokenKind.Plus => true,
-        SliceTokenKind.Minus => true,
-        SliceTokenKind.Bang => true,
-        SliceTokenKind.Tilde => true,
+        UnaryOperator.Plus => true,
+        UnaryOperator.Minus => true,
+        UnaryOperator.LogicalNot => true,
+        UnaryOperator.BitwiseNot => true,
         _ => false,
     };
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=1EAB26
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=04C43A
     // Broiler-Human:        PENDING
-    private static bool AdmitsBinary(SliceTokenKind op) => op switch
+    private static bool AdmitsBinary(BinaryOperator op) => op switch
     {
-        SliceTokenKind.Plus => true,
-        SliceTokenKind.Minus => true,
-        SliceTokenKind.Star => true,
-        SliceTokenKind.Slash => true,
-        SliceTokenKind.Percent => true,
-        SliceTokenKind.StarStar => true,
-        SliceTokenKind.LessThan => true,
-        SliceTokenKind.LessThanEquals => true,
-        SliceTokenKind.GreaterThan => true,
-        SliceTokenKind.GreaterThanEquals => true,
-        SliceTokenKind.EqualsEqualsEquals => true,
-        SliceTokenKind.BangEqualsEquals => true,
-        SliceTokenKind.EqualsEquals => true,
-        SliceTokenKind.BangEquals => true,
-        SliceTokenKind.Bar => true,
-        SliceTokenKind.Ampersand => true,
-        SliceTokenKind.Caret => true,
-        SliceTokenKind.LessThanLessThan => true,
-        SliceTokenKind.GreaterThanGreaterThan => true,
-        SliceTokenKind.GreaterThanGreaterThanGreaterThan => true,
+        BinaryOperator.Add => true,
+        BinaryOperator.Subtract => true,
+        BinaryOperator.Multiply => true,
+        BinaryOperator.Divide => true,
+        BinaryOperator.Remainder => true,
+        BinaryOperator.Exponent => true,
+        BinaryOperator.LessThan => true,
+        BinaryOperator.LessThanOrEqual => true,
+        BinaryOperator.GreaterThan => true,
+        BinaryOperator.GreaterThanOrEqual => true,
+        BinaryOperator.StrictEqual => true,
+        BinaryOperator.StrictNotEqual => true,
+        BinaryOperator.Equal => true,
+        BinaryOperator.NotEqual => true,
+        BinaryOperator.BitwiseOr => true,
+        BinaryOperator.BitwiseAnd => true,
+        BinaryOperator.BitwiseXor => true,
+        BinaryOperator.LeftShift => true,
+        BinaryOperator.SignedRightShift => true,
+        BinaryOperator.UnsignedRightShift => true,
         _ => false,
     };
 
-    /// <summary>How an operator token is written, for a message that names it.</summary>
+    /// <summary>How an operator is written, for a message that names it.</summary>
     /// <remarks>
-    /// <b>The map is only over the operators this manifest can refuse</b>, and a token it has no
-    /// spelling for answers with the token's own name rather than with an empty string - a message
-    /// that named nothing would be worse than one that named a token kind.
+    /// <b>The map is only over the operators this manifest can refuse</b>, and an operator it has no
+    /// spelling for answers with the operator's own name rather than with an empty string - a message
+    /// that named nothing would be worse than one that named an operator kind.
+    /// (Revised 2026-12-04, at SJL-15.4's window 2, reading PR-W2-1: one map per shared operator enumeration in place of
+    /// one over the slice tokenizer's token kinds, whose summary read "How an operator token is written, for a message
+    /// that names it." Every operator the manifest refuses - <c>typeof</c>, <c>void</c>, <c>delete</c>,
+    /// <c>instanceof</c>, <c>in</c>, <c>&amp;&amp;</c>, <c>||</c>, <c>??</c> - is spelled as before, so no message moves;
+    /// the fallback to a kind's name is reached by no operator the manifest refuses, before as after.)
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=48C7CF
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=CE3A24
     // Broiler-Human:        PENDING
-    private static string Spelling(SliceTokenKind op) => op switch
+    private static string Spelling(UnaryOperator op) => op switch
     {
-        SliceTokenKind.Typeof => "typeof",
-        SliceTokenKind.Void => "void",
-        SliceTokenKind.Delete => "delete",
-        SliceTokenKind.Instanceof => "instanceof",
-        SliceTokenKind.In => "in",
-        SliceTokenKind.AmpersandAmpersand => "&&",
-        SliceTokenKind.BarBar => "||",
-        SliceTokenKind.QuestionQuestion => "??",
+        UnaryOperator.Typeof => "typeof",
+        UnaryOperator.Void => "void",
+        UnaryOperator.Delete => "delete",
+        _ => op.ToString(),
+    };
+
+    /// <summary>How a binary operator is written, for a message that names it (see the unary map's remarks).</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=937EDF
+    // Broiler-Human:        PENDING
+    private static string Spelling(BinaryOperator op) => op switch
+    {
+        BinaryOperator.Instanceof => "instanceof",
+        BinaryOperator.In => "in",
+        _ => op.ToString(),
+    };
+
+    /// <summary>How a logical operator is written, for a message that names it (see the unary map's remarks).</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=924F9D
+    // Broiler-Human:        PENDING
+    private static string Spelling(LogicalOperator op) => op switch
+    {
+        LogicalOperator.And => "&&",
+        LogicalOperator.Or => "||",
+        LogicalOperator.Coalesce => "??",
         _ => op.ToString(),
     };
 }

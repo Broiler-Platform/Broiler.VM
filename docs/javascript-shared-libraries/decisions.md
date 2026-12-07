@@ -51,7 +51,7 @@ before the milestone that first needs the decision meets its gate.
 | [SJL-D-10](#sjl-d-10) | Shape of the metering contract | (a) the `WorkCharge` delegate | JavaScript profile owner, Broiler.JS maintainer | SJL-2.10, SJL-3.1 | (none) |
 | [SJL-D-11](#sjl-d-11) | Diagnostic codes and message text | Codes and message identifiers; each engine renders its own text | JavaScript profile owner, Broiler.JS maintainer | SJL-12.2 | (none) |
 | [SJL-D-12](#sjl-d-12) | Canonical syntax tree, and the compatibility of Broiler.JS's public `Ast` and `Parser` | (a) a new immutable tree, with (i) adapter packages | Broiler.JS maintainer, JavaScript profile owner | SJL-12.2, SJL-14.4 | (none) |
-| [SJL-D-13](#sjl-d-13) | Broiler.VM's slice front-end path: migrate or retire | (a) rebuilt on the shared tree and model | JavaScript profile owner | SJL-15.4 | (none) |
+| [SJL-D-13](#sjl-d-13) | Broiler.VM's slice front-end path: migrate or retire | (a) rebuilt on the shared tree and model | JavaScript profile owner | SJL-15.4 | [JSD-0089](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0089-the-slice-path-is-rebuilt-on-the-shared-tree-and-model.md) (2026-12-05; the cell read "(none)") |
 | [SJL-D-14](#sjl-d-14) | Implementation base of the shared regular-expression engine, and duplicate named groups | (a) Broiler.Regex is fixed, then both engines move onto it; (i) duplicate named groups in it | Broiler.RegEx maintainer, JavaScript profile owner, Broiler.JS maintainer | SJL-0.6, SJL-11.1 | (none) |
 | [SJL-D-15](#sjl-d-15) | BigInt width policy for Broiler.JS | (a) unbounded | Broiler.JS maintainer | SJL-4.1 | (none) |
 | [SJL-D-16](#sjl-d-16) | Observable corrections at cut-over | (a) corrections are fixes; (c) only with a known dependent consumer | Broiler.JS maintainer, JavaScript profile owner | SJL-0.5, SJL-3.1, each area | (none) |
@@ -1154,4 +1154,7 @@ revision now, before any evidence, admits those three classes, each listed by ro
 fails part S."), as the owner's own decision. Choice (a) stands; the slot order, the binding tables, the accepted
 inputs' bytes and every other refusal are still kept byte for byte.
 
-**Recorded by** the profile JSD of SJL-15 (SJL-15.4).
+**Recorded by** the profile JSD of SJL-15 (SJL-15.4):
+[JSD-0089](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0089-the-slice-path-is-rebuilt-on-the-shared-tree-and-model.md),
+on 2026-12-05, at SJL-15.4's window-2 branch `vm-w2-2026-12-04`, after the window's code commits and before its merge.
+*(Dated 2026-12-05: the line read "**Recorded by** the profile JSD of SJL-15 (SJL-15.4).")*

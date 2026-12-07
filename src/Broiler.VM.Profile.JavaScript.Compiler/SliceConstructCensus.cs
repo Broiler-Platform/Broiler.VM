@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   8
-// Annotated:        8/8
+// Relevant units:   6
+// Annotated:        6/6
 // Exempt:           0
-// Human-reviewed:   0/8
+// Human-reviewed:   0/6
 // IP risk:          None
 // Security risk:    High
-// Criteria:         4/4
+// Criteria:         3/3
 // Resource impact:  2/10 max
-// Unverified:       8
+// Unverified:       6
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -100,7 +100,7 @@ public static class SliceConstructCensus
     /// compilation is, so one thread serves the whole census: every source below is tokenized, parsed
     /// and walked on it, each from the same frame.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=56CB7D
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=2F2224
     // Broiler-Falsified-If: a source is tokenized, parsed or walked on the caller's stack rather than the declared one
     // Broiler-Human:        PENDING
     private static SliceCensus TakeOnTheDeclaredStack(System.Collections.Generic.IEnumerable<string> sources)
@@ -119,28 +119,27 @@ public static class SliceConstructCensus
 
             try
             {
-                var tokenizer = new SliceTokenizer(source);
-                var tokens = tokenizer.Tokenize();
+                // (Revised 2026-12-04, at SJL-15.4's window 2, row SL5: the census reads the library's parse, model off,
+                // through the slice path's parse entry, on the stack CompilationStack declared (rule N19); a refused file
+                // is counted under the library's first refusal as this family's registry maps it, and a parsed file's
+                // constructs by the slice static semantics' fixed map over the shared tree. It read the slice
+                // tokenizer's and the slice parser's answers and walked the slice parser's tree, which window 2 deletes.)
+                var unit = JsFrontend.ParseSlice(source, Options, model: false);
 
-                if (tokenizer.Diagnostics.Count > 0)
+                if (unit.Refusal is not null || unit.Tree is null)
                 {
-                    Bump(failures, tokenizer.Diagnostics[0].Code);
-                    continue;
-                }
-
-                var parser = new SliceParser(tokens, Options);
-                var program = parser.ParseProgram();
-
-                if (parser.Diagnostics.Count > 0)
-                {
-                    Bump(failures, parser.Diagnostics[0].Code);
+                    Bump(failures, unit.Refusal!.Code);
                     continue;
                 }
 
                 parsed++;
 
-                var here = new System.Collections.Generic.HashSet<SliceConstructKind>();
-                Walk(program, occurrences, here);
+                var (counted, here) = SliceModelSemantics.Census(unit.Tree, unit.Tokens);
+
+                foreach (var (kind, count) in counted)
+                {
+                    occurrences[kind] = occurrences.TryGetValue(kind, out var total) ? total + count : count;
+                }
 
                 foreach (var kind in here)
                 {
@@ -168,176 +167,6 @@ public static class SliceConstructCensus
         }
 
         return new SliceCensus(read, parsed, compiled, faulted, occurrences, files, failures);
-    }
-
-    /// <summary>Walks a whole tree, counting every construct node it meets.</summary>
-    /// <remarks>
-    /// The walk is over the tree rather than over the validator's diagnostics, deliberately. The
-    /// validator stops reporting after the first tokenizing or parse failure and its subject is
-    /// one program's admissibility; a census wants every occurrence in a file that parsed, which
-    /// is a different question over the same nodes.
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=3B0990
-    // Broiler-Falsified-If: a node reachable in the tree is not visited
-    // Broiler-Human:        PENDING
-    private static void Walk(
-        SliceNode node,
-        System.Collections.Generic.Dictionary<SliceConstructKind, int> occurrences,
-        System.Collections.Generic.HashSet<SliceConstructKind> here)
-    {
-        switch (node)
-        {
-            case SliceProgram program:
-                foreach (var statement in program.Body)
-                {
-                    Walk(statement, occurrences, here);
-                }
-
-                break;
-
-            case SliceConstructStatement construct:
-                Record(construct.Kind, occurrences, here);
-
-                foreach (var child in construct.Children)
-                {
-                    Walk(child, occurrences, here);
-                }
-
-                break;
-
-            case SliceConstructExpression construct:
-                Record(construct.Kind, occurrences, here);
-
-                foreach (var child in construct.Children)
-                {
-                    Walk(child, occurrences, here);
-                }
-
-                break;
-
-            case SliceVariableStatement declaration:
-                foreach (var declarator in declaration.Declarators)
-                {
-                    Walk(declarator, occurrences, here);
-                }
-
-                break;
-
-            case SliceDeclarator declarator:
-                if (declarator.Initialiser is not null)
-                {
-                    Walk(declarator.Initialiser, occurrences, here);
-                }
-
-                break;
-
-            case SliceExpressionStatement statement:
-                Walk(statement.Expression, occurrences, here);
-                break;
-
-            case SliceBlockStatement block:
-                foreach (var statement in block.Body)
-                {
-                    Walk(statement, occurrences, here);
-                }
-
-                break;
-
-            case SliceIfStatement branch:
-                Walk(branch.Test, occurrences, here);
-                Walk(branch.Consequent, occurrences, here);
-
-                if (branch.Alternate is not null)
-                {
-                    Walk(branch.Alternate, occurrences, here);
-                }
-
-                break;
-
-            case SliceWhileStatement loop:
-                Walk(loop.Test, occurrences, here);
-                Walk(loop.Body, occurrences, here);
-                break;
-
-            case SliceDoWhileStatement loop:
-                Walk(loop.Body, occurrences, here);
-                Walk(loop.Test, occurrences, here);
-                break;
-
-            case SliceForStatement loop:
-                if (loop.Initialiser is not null)
-                {
-                    Walk(loop.Initialiser, occurrences, here);
-                }
-
-                if (loop.Test is not null)
-                {
-                    Walk(loop.Test, occurrences, here);
-                }
-
-                if (loop.Update is not null)
-                {
-                    Walk(loop.Update, occurrences, here);
-                }
-
-                Walk(loop.Body, occurrences, here);
-                break;
-
-            case SliceUnaryExpression unary:
-                Walk(unary.Operand, occurrences, here);
-                break;
-
-            case SliceBinaryExpression binary:
-            {
-                SliceExpression current = binary;
-                while (current is SliceBinaryExpression b)
-                {
-                    Walk(b.Right, occurrences, here);
-                    current = b.Left;
-                }
-
-                Walk(current, occurrences, here);
-                break;
-            }
-
-            case SliceLogicalExpression logical:
-            {
-                SliceExpression current = logical;
-                while (current is SliceLogicalExpression l)
-                {
-                    Walk(l.Right, occurrences, here);
-                    current = l.Left;
-                }
-
-                Walk(current, occurrences, here);
-                break;
-            }
-
-            case SliceConditionalExpression conditional:
-                Walk(conditional.Test, occurrences, here);
-                Walk(conditional.WhenTrue, occurrences, here);
-                Walk(conditional.WhenFalse, occurrences, here);
-                break;
-
-            case SliceAssignmentExpression assignment:
-                Walk(assignment.Target, occurrences, here);
-                Walk(assignment.Value, occurrences, here);
-                break;
-
-            default:
-                break;
-        }
-    }
-
-    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=BF56B4
-    // Broiler-Human:        PENDING
-    private static void Record(
-        SliceConstructKind kind,
-        System.Collections.Generic.Dictionary<SliceConstructKind, int> occurrences,
-        System.Collections.Generic.HashSet<SliceConstructKind> here)
-    {
-        Bump(occurrences, kind);
-        here.Add(kind);
     }
 
     // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=4F09C6

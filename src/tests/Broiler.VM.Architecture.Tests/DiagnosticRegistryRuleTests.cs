@@ -882,7 +882,14 @@ public sealed class DiagnosticRegistryRuleTests
         // JsBinder.Walks.cs and JsBinder.EarlyErrors.cs, the binder pass the paragraphs above added, whose facts and early
         // errors are the shared model's, and JsCompiler.Walk.cs, the searches the binder computed its facts with. The
         // count read 59 before.
-        Assert.Equal(55, lowering.Length);
+        //
+        // AND THREE MORE ARE GONE, deleted 2026-12-05 by SJL-15.4's window 2 (JSD-0088's deletion list at window 2,
+        // decisions D60 and D-slicetree): SliceTokenizer.cs, SliceParser.cs and SliceSyntax.cs, the slice path's own
+        // tokenizer, parser and tree, whose place the shared library's parse and its tree take. The punctuator table the
+        // remark above names went with SliceTokenizer.cs, and the reserved-name list with the old slice static
+        // semantics; the scan still finds the static declarations of the files that stay, which it correctly does not
+        // report. The count read 55 before.
+        Assert.Equal(52, lowering.Length);
         Assert.Contains(
             ArchitectureRules.N12([], filesScanned: 0),
             violation => violation.Contains(

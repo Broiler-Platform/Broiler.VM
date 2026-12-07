@@ -15,6 +15,9 @@
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
+using Broiler.ECMAScript.Syntax;
+using NumericLiteral = Broiler.ECMAScript.Syntax.NumericLiteral;
+
 namespace Broiler.VM.Profile.JavaScript.Compiler;
 
 /// <summary>
@@ -69,22 +72,22 @@ internal static class SliceControlFlow
     /// false and the branch not taken - whatever the consequent does.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=D4423C
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=80C8B4
     // Broiler-Falsified-If: a statement control can reach past is reported as terminating, which would suppress reachable code
     // Broiler-Human:        PENDING
-    internal static bool Terminates(SliceStatement statement) => statement switch
+    internal static bool Terminates(Statement statement) => statement switch
     {
         // The two transfers this manifest has. Neither falls through.
-        SliceBreakStatement => true,
-        SliceContinueStatement => true,
+        BreakStatement => true,
+        ContinueStatement => true,
 
         // A block cannot be fallen out of once one of its statements cannot be fallen out of.
         // Every statement after that one is dead, which is a separate shape this does not repair -
         // see the remark on `SliceSourceCompiler`.
-        SliceBlockStatement block => AnyTerminates(block.Body),
+        BlockStatement block => AnyTerminates(block.Body),
 
         // Both arms, or neither. A missing alternate is a path around the whole statement.
-        SliceIfStatement branch =>
+        IfStatement branch =>
             branch.Alternate is not null &&
             Terminates(branch.Consequent) &&
             Terminates(branch.Alternate),
@@ -94,14 +97,14 @@ internal static class SliceControlFlow
         // targets it, so a loop whose test can never be false and which nothing breaks out of
         // runs forever - and everything after it, up to and including the program's own tail, is
         // unreachable.
-        SliceWhileStatement loop =>
+        WhileStatement loop =>
             IsAlwaysTrue(loop.Test) && !BreaksThisLoop(loop.Body),
-        SliceDoWhileStatement loop =>
+        DoWhileStatement loop =>
             IsAlwaysTrue(loop.Test) && !BreaksThisLoop(loop.Body),
 
         // A `for` with no test has nothing that can be false, so it is the `while (true)` case
         // written differently.
-        SliceForStatement loop =>
+        ForStatement loop =>
             (loop.Test is null || IsAlwaysTrue(loop.Test)) && !BreaksThisLoop(loop.Body),
 
         // A declaration, an expression statement, an empty statement, and anything a later
@@ -121,16 +124,19 @@ internal static class SliceControlFlow
     /// suppress a program's tail because a condition LOOKED constant, and a function with no
     /// terminator is a worse artifact than one with an unreachable instruction.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=83FA86
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=8B1F97
     // Broiler-Falsified-If: an expression that can evaluate to a falsy value is reported as always true
     // Broiler-Human:        PENDING
-    internal static bool IsAlwaysTrue(SliceExpression test) => test switch
+    internal static bool IsAlwaysTrue(Expression test) => test switch
     {
-        SliceBooleanLiteral literal => literal.Value,
+        // A parenthesis is no node of the slice parser's tree: `while ((true))` is `while (true)`.
+        ParenthesizedExpression parenthesised => IsAlwaysTrue(parenthesised.Expression),
+
+        BooleanLiteral literal => literal.Value,
 
         // A numeric literal is truthy unless it is zero or NaN, and `while (1)` is common enough
         // in generated code to be worth the arm.
-        SliceNumericLiteral literal => literal.Value != 0 && !double.IsNaN(literal.Value),
+        NumericLiteral literal => literal.Value != 0 && !double.IsNaN(literal.Value),
         _ => false,
     };
 
@@ -144,27 +150,27 @@ internal static class SliceControlFlow
     /// inner loop and says nothing about whether the outer one can be left. This manifest admits
     /// no <c>switch</c>, so a loop is the only thing a <c>break</c> can target.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=421801
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=85581C
     // Broiler-Falsified-If: a `break` targeting an inner loop is counted for an outer one, or one targeting this loop is missed
     // Broiler-Human:        PENDING
-    internal static bool BreaksThisLoop(SliceStatement body) => body switch
+    internal static bool BreaksThisLoop(Statement body) => body switch
     {
-        SliceBreakStatement => true,
-        SliceBlockStatement block => AnyBreaksThisLoop(block.Body),
-        SliceIfStatement branch =>
+        BreakStatement => true,
+        BlockStatement block => AnyBreaksThisLoop(block.Body),
+        IfStatement branch =>
             BreaksThisLoop(branch.Consequent) ||
             (branch.Alternate is not null && BreaksThisLoop(branch.Alternate)),
-        SliceWhileStatement => false,
-        SliceDoWhileStatement => false,
-        SliceForStatement => false,
+        WhileStatement => false,
+        DoWhileStatement => false,
+        ForStatement => false,
         _ => false,
     };
 
     /// <summary>Whether any statement in a block breaks the loop the block is the body of.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=A8DF05
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=029149
     // Broiler-Human:        PENDING
     private static bool AnyBreaksThisLoop(
-        System.Collections.Generic.IReadOnlyList<SliceStatement> body)
+        System.Collections.Generic.IReadOnlyList<Statement> body)
     {
         foreach (var statement in body)
         {
@@ -178,10 +184,10 @@ internal static class SliceControlFlow
     }
 
     /// <summary>Whether any statement in a block cannot be fallen out of.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=F0A7CA
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=FC6FD1
     // Broiler-Human:        PENDING
     private static bool AnyTerminates(
-        System.Collections.Generic.IReadOnlyList<SliceStatement> body)
+        System.Collections.Generic.IReadOnlyList<Statement> body)
     {
         foreach (var statement in body)
         {
@@ -206,21 +212,21 @@ internal static class SliceControlFlow
     /// update something does reach, which is worse. So the recursion descends through blocks and
     /// <c>if</c> arms and refuses to enter a loop.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=1116FB
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=5D1198
     // Broiler-Falsified-If: a `continue` targeting an inner loop is counted for an outer one, or one targeting this loop is missed
     // Broiler-Human:        PENDING
-    internal static bool ContinuesThisLoop(SliceStatement body) => body switch
+    internal static bool ContinuesThisLoop(Statement body) => body switch
     {
-        SliceContinueStatement => true,
-        SliceBlockStatement block => AnyContinuesThisLoop(block.Body),
-        SliceIfStatement branch =>
+        ContinueStatement => true,
+        BlockStatement block => AnyContinuesThisLoop(block.Body),
+        IfStatement branch =>
             ContinuesThisLoop(branch.Consequent) ||
             (branch.Alternate is not null && ContinuesThisLoop(branch.Alternate)),
 
         // A nested loop owns every `continue` inside it. The walk stops here.
-        SliceWhileStatement => false,
-        SliceDoWhileStatement => false,
-        SliceForStatement => false,
+        WhileStatement => false,
+        DoWhileStatement => false,
+        ForStatement => false,
 
         _ => false,
     };
@@ -230,10 +236,10 @@ internal static class SliceControlFlow
     /// Written as a loop rather than with a query, because this assembly names its types in full
     /// and takes no implicit usings; a query here would be the only one in it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=C51208
+    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=A6FAC3
     // Broiler-Human:        PENDING
     private static bool AnyContinuesThisLoop(
-        System.Collections.Generic.IReadOnlyList<SliceStatement> body)
+        System.Collections.Generic.IReadOnlyList<Statement> body)
     {
         foreach (var statement in body)
         {

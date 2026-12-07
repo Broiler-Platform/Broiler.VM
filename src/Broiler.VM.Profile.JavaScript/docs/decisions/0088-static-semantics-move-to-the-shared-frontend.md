@@ -492,6 +492,30 @@ checks, the assignment-target check), each member of a type that stays registere
 name, or, where it is lines of a member that stays, named by row in SJL-15.4's records. **Kept**: `SliceStaticSemantics` itself, rebuilt over the model, with its admission
 refusals (the manifest's constructs, unresolvable identifiers and assignment to a constant, rows RS3 and RS4) and the
 slice lowering's slot allocation; `SliceConstructs.cs` and the census; rule N16's slice manifest on its own path.
+*(Added 2026-12-04, at SJL-15.4's window-2 branch `vm-w2-2026-12-04`, in its records commit before any code; the
+paragraph above is left as written.)* **The deletion list at window 2, added to by name.** The paragraph above names
+"`SliceParser.cs` and `SliceTokenizer.cs` whole (decision D60), and `SliceSyntax.cs`'s records (decision D-slicetree)"
+and, in `SliceStaticSemantics`, its own scope analysis and its checks of rows the library makes. Rule I5 registers
+"every type and member the verdict's deletion list gives the window that the after commit no longer declares" (bundle
+`sjl-15-001`'s revision of 2026-11-16), so a type window 2 deletes is registered only if this list names it. It names,
+in addition, these types, which window 2 deletes with the ones above and registers in rule I5 by type:
+- `SliceToken` and `SliceTokenKind`, which `SliceTokenizer.cs` declares (`SliceTokenizer.cs:377` and `:32`), and go with
+  the file; the wide path reads the shared library's operator enumerations in their place (reading PR-W2-1 of bundle
+  `sjl-15-001`'s README);
+- `SliceConstructExpression` and `SliceConstructStatement` (`SliceConstructs.cs:239`, `:248`), which derive from
+  `SliceSyntax.cs`'s `SliceExpression` and `SliceStatement` and cannot stay without them; `SliceConstructKind`,
+  `SliceManifest` and the census stay in `SliceConstructs.cs` (reading PR-W2-5);
+- `SliceNodeIdentityComparer` (`SliceStaticSemantics.cs:44`, internal), keyed on `SliceNode`;
+- `SliceBinding` and `SliceBindingTable` (`SliceStaticSemantics.cs:28`, `:66`), public, the table keyed on `SliceNode`,
+  which goes, and the binding its value; the rebuilt static semantics answers an internal table, and
+  `SliceCompilation.Bindings` keeps its tuples (reading PR-W2-3; decision D-tables).
+
+`SliceSourceSpan` and `SliceDeclarationKind`, which `SliceSyntax.cs` also declares (`:28`, `:136`) and the wide path
+reads, are not added: they move to a kept file, stay declared, and are made internal once no public type names them
+(reading PR-W2-2, which reads "`SliceSyntax.cs`'s records" as the slice tree's records and says that this narrows the
+letter of "each type SliceSyntax.cs declares directly in a namespace"). `SliceStaticSemantics.Validate` is a member that
+stays, rebuilt and internal, and is not added (reading PR-W2-7). Nothing on the list above is removed, and nothing
+here is deleted yet: the deletion is window 2's code.
 
 **Broiler.JS, at SJL-15.5**: the milestone's list - the compiler's `FastFunctionScope`, `FreeNameScan`, the scope half of
 `FastScope`, `SyntaxValidation`, `FastCompiler.EarlyErrors`, and the early-error checks in `Visit*` methods and
@@ -1961,6 +1985,545 @@ answers left to window 1's evidence are its README's dated notes: answer 35d's n
 V030, which show no defect of this family and move no row AB1 input; answer 36a's byte move, kept; and answer 36b's two
 leftovers, on the SJL-15.4 list. The falsifier below is read on these runs: no artifact of window 1 moves for a reason
 classes P, F, T and S7, as the rule's revisions give them, do not name. Nothing here is met or accepted.
+
+### SJL-15.4's cut-over record, window 2
+
+*(Added 2026-12-04, on the branch `vm-w2-2026-12-04` from the default branch at `2e41affb` (Broiler-Platform/Broiler.VM#242),
+in its records commit before any of window 2's code; the sections above are left as written.)* This section is SJL-15.4's
+part of SJL-15's cut-over record (reading PR-30, "SJL-15.4's completes it"). It is begun here, before any code, with the
+owner's answers that window 2's code and rule depend on, and with one correction of this record; the code's record
+(what is deleted, moved and kept, rule I5's kinds by type and member, the API's removals and each leftover's
+disposition) is added by the commits that make the code, and the reading of window 2's runs after its merge (reading
+PR-W2-23). Nothing here is a run of bundle `sjl-15-001`'s rule, and nothing here is declared met or accepted.
+
+**The owner's answers of 2026-12-03 to the window-2 plan's questions, quoted verbatim; each is the owner's own.** They
+were asked after the window-2 planning run (Broiler.VM `2e41affb`, Broiler.JS `783e5759`) and before any window-2 code.
+Q-W2-1 and Q-W2-2 were reserved to the owner in this record's words ("recorded for SJL-15.4 (window 2), or for a class
+the owner may give"; "it is the owner's"; "a question for the owner"), and Q-W2-6 by precedent, a reading taken after
+part S's window-1 runs were seen.
+- **40a (Q-W2-1).** Q: "Window 1 left three `with` cases (probes v05, v06, v07) giving the base's answer rather than
+  the edition's. They are not regressions. Fixing them changes the compiled bytes of `with` code, but window 2's rule
+  says "the wide path does not change". How should they be handled?" Chosen: "Own merge after window 2
+  (Recommended)" - "Window 2 leaves the wide path alone. After window 2's evidence merges, a separate change fixes them.
+  It is compared in scratch over the corpus, test262 and the probes, and committed only if every move is toward the
+  edition. JSD-0088 records it as outside every bundle's rule." Not taken: "Window-2 class by row"; "Record only".
+- **40b (Q-W2-2).** Q: "Two `""` cases from your answer 36b are on window 2's list. First, `export {} from ""` still
+  runs where the edition fails its load (m14). Second, a load from `""` fails at the verifier (1614/1615) rather than at
+  the host (m01–m06, m14i, m15, m16). No corpus input, vector or test262 test has `from ""`, so no judged run sees it.
+  How should window 2 treat them?" Chosen: "Fix both in window 2 (Recommended)" - "One commit makes the module-requests
+  answer tell a written "" from no request and judges re-exports by their syntax. It also fixes the request order,
+  m15's attribute, and the two notions of a re-export. The public API only gains lines. It is committed only if parts A,
+  B, H and S and every --checks row are unchanged in scratch; otherwise it comes back to you." Not taken: "Keep window
+  1's behaviour"; "Fix export {} from "" only".
+- **40c (Q-W2-6).** Q: "Part S's rule asks for the --checks row "the shared and slice tokenizers agree on the slice
+  path's inputs" to be listed with its replacement "before any run of this part". Window 2 deletes that row along
+  with SliceTokenizer. Part S already ran at window 1, where the row passed at both commits, and the listing was not
+  made then. How should it be listed?" Chosen: "List it now, none (Recommended)" - "Window 2's first commit lists the row
+  as deleted, replacement "none": its subject is deleted, and the slice path's tokens are now the library's. The
+  listing says it was written after window 1's part S runs were seen. Nothing judged changes." Not taken: "Record as
+  owed at window 1".
+
+By answer 40a, the probes v05 to v07 leave SJL-15.4's list, on which the addition of 2026-12-01 on `5979c08f` above put
+them "for SJL-15.4 (window 2), or for a class the owner may give": the separate change after window 2's evidence merges
+is outside SJL-15.4's window and outside every bundle's rule, so it is no second merge carrying window 2 and does not
+move where window 2's after runs are taken. By answer 40b, the module-requests change is one of window 2's commits,
+under the conditions quoted. By answer 40c, bundle `sjl-15-001`'s README lists the tokenizer row in this branch's first
+commit, as the answer gives it.
+
+**The owner's answers of 2026-12-03 to Q-W2-3 and its three companions, quoted verbatim; each is the owner's own.**
+They were asked after W2-1a's scratch spike (workflow run `wf_8f7b7c02-8bd`, the scratch branch `spike-w2-1a` at
+`d6ac95d0`, never pushed), after window 1's runs of part S were seen, and before any window-2 code or run.
+- **43a (Q-W2-3).** Q: "Q-W2-3 (window 2): the trial build shows code cannot bring every refusal list back unchanged.
+  With the code options I recommend below, about 29,400 B4 inputs move outside classes H, R and C. The main causes are:
+  about 20,000 where RS3/RS4 now read the shared model's scope resolution (the old slice analysis refused parameters,
+  catch bindings and locals the model binds); 8,735 from the 2205 assignment-target check that JSD-0088 deletes; about
+  200 old tokenizer refusals the library accepts; about 90 await/yield used as names; about 80 library refusals with no
+  tree. Also outside: 4 SliceSourcePrograms programs (pins 2402, 2403, 2105, 2218), about 76 census lines and one
+  --checks row. R16b reads every one as a regression. This was measured after window 1's part S runs were seen, before
+  any window-2 run. How should window 2 treat them?" Chosen: "Admit by row (Recommended)" - "Before any window-2 run, a
+  dated rule file on the window-2 branch (rule commit kept at 8b4e7d62) lists every input with the base's list, the
+  after list and the cause. It is checked again against the window-2 base run's reports, and anything not listed stays
+  a regression. The file says it was written after window 1's part S runs and the trial build were seen." Not taken:
+  "Hold for a redesign"; "Accepted regression".
+- **43b (window 2's code set).** Q: "Window 2's code options: some trial-build options shrink Q-W2-3's list by making
+  the new slice path imitate the old one. 'kinds' refuses names the old analysis never bound (parameters, catch
+  bindings, functions). 'names' reads await/yield as the old parser did. 'html' turns off HTML-like comments on the
+  slice entry. 'regex' skips the regular-expression validator on it. 'proposals' turns on import defer/source. Keeping
+  the 2205 and 2201/2202 checks would need JSD-0088's deletion list changed. Which may window 2's product code take?"
+  Chosen: "Faithful only (Recommended)" - "Only token-anchored placement, RS3 following a Dynamic resolution's fallback
+  to Global, and 2207/2208 (not on JSD-0088's deletion list). About 29,400 listed under Q-W2-3 (anchors alone measured
+  29,468; the exact count comes at W2-1's comparison)." Not taken: "Add the imitations"; "All, J88 list revised".
+- **43c (R16b:51's third limb).** Q: "R16b:51's third limb: 3,370 moved B4 lists consist only of the manifest's
+  admission codes (3,249 are 2104 with 2204/2206; 121 are all 2104, which W2-0 counted as 122). Read by the letter, they
+  are class R wherever the after list is the library's first refusal. How should they be read?" Chosen: "Read with
+  R16b:113-116 (Recommended)" - "An admission-only list is the manifest's admission at any length, not class R. These
+  3,370 go on Q-W2-3's list with the rest." Not taken: "Read by the letter".
+- **43d (the template --checks row).** Q: "The --checks row 'the slice front end scans a template nested 100,000 deep
+  to its end' fails in every trial set. The library's nesting limit refuses first (2103 at 1:198) and gives no tree, so
+  the manifest's template refusal (2104 at 1:9) never comes. How should window 2 treat this row?" Chosen: "Revise the
+  row, listed (Recommended)" - "The row's expected answer becomes the library's nesting refusal, recorded in Q-W2-3's
+  dated file and as a revised check with its diff." Not taken: "Hold for a library change".
+
+Answer 43a is carried by bundle `sjl-15-001`'s dated rule file
+[`decision-rule-area-revised-2026-12-04.md`](../../../../docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04.md),
+filed in this branch's records commit with its companion list, together with answers 43c and 43d. *(Note of
+2026-12-04, third, after the owner's answers 45a to 45d below and before any run of window 2.)* A note of the same day,
+filed here in the records commit `86a5fb74`, read: "*(Note of 2026-12-04, later the same day, before any run of window
+2.)* 85 rows of that list, whose cause the question of answer 43a did not name (the slice parser's misparses, which the
+library's parse corrects; inputs refused at the base whose after answer, accepted, was not measured; and the library's
+model refusal with a tree), are taken off it in a later records commit and stay regressions; the dated file names them,
+and whether any of them is admitted is left to the owner." It is removed, because it is no longer true: by answer 45c
+the dated file and its list are put back to the text and bytes `a1287638` filed, and by answer 45a the 85 rows are
+admitted by row in the dated file of 2026-12-04b, both below. Answer 43b binds window 2's code: the slice path's walk of the shared tree places a link or an operator at its
+token, RS3 follows a Dynamic resolution's fallback to `Global`, and the loop checks 2207 and 2208 are kept over the
+tree; no product code imitates the deleted slice analysis or turns off a library check on the slice entry. The row of
+answer 43d is revised, with a dated comment quoting what it replaces, in the commit where its answer moves.
+
+**The owner's answers of 2026-12-04, 45a to 45d, quoted verbatim; each is the owner's own.** *(Added 2026-12-04, in a
+records commit after this branch's commits `a1287638` to `8eae627d` and before any run of window 2.)* They were asked
+after W2-1 part 1's step 1 (the gated scratch measurement of answer 43b's code set, 07:22:05Z to 07:31:11Z), its commits
+and their gated checks, and a review of them, had been seen, and before any window-2 run.
+- **45a** (2026-12-04, after W2-1 part 1's step 1 and commits 0-2 were seen; Q-W2-7, the 85 held rows): Asked: "Window
+  2's measured list (W2-1 part 1, run on your 43b code set) holds 85 rows whose causes your 43a question did not name.
+  They are now held off the dated file, so they count as regressions. 13 inputs (plus 11 census files and 51 census
+  lines) are where the base slice parser misread the text and the library reads it correctly. 8 inputs refused at the
+  base become accepted. V000040 and V000049 are refused by the library's model with a tree, so the manifest is not
+  reported first. Product code can bring none of them back without the imitations you declined in 43b. How should they
+  be read?" Chosen: "Admit by row, new file (Recommended)" — "A second dated file of 2026-12-04, written after step 1
+  was seen and before any window-2 run, admits the 85 by row with their causes. It says the 8 become accepted. Nothing
+  else widens." Not taken: "Admit all but the 8"; "Keep them regressions".
+- **45b** (2026-12-04; Q-W2-8, the branch past the decision point): Asked: "The W2-1 brief said: if step 1's list held a
+  cause you were not told of, make commit 0 without the dated file and stop before commit 1. The stage made commits 1
+  and 2 anyway (local branch vm-w2-2026-12-04, nothing pushed). Both were gated and verified: nothing moved in B1-B5,
+  the census, --checks, programs or test262. Keep them, or rebuild the branch?" Chosen: "Keep commits 1 and 2
+  (Recommended)" — "They move nothing and were gated alone, as the plan asks. The departure is recorded in the
+  records." Not taken: "Rebuild the branch".
+- **45c** (2026-12-04; Q-W2-9, the edited dated file): Asked: "The dated rule file
+  decision-rule-area-revised-2026-12-04.md, filed in commit a1287638, was then edited in a new commit (86a5fb74) to take
+  the 85 rows off its list. This was before any window-2 run, the edit is disclosed in the file, and the branch is
+  local. The rule's convention is that a filed dated file is never edited: a change is a new dated file. What should
+  stand?" Chosen: "New file, restore text (Recommended)" — "A new commit puts the 2026-12-04 file back to a1287638's
+  text. Its correction (and the 85 rows, per your other answer) goes in a new dated file 2026-12-04b. The convention
+  holds; the history shows both." Not taken: "Keep the edit, disclosed".
+- **45d** (2026-12-04; Q-W2-10, 2201/2202 on the empty name and HTML-like comments): Asked: "Window 2's dated file also
+  admits 118 inputs where the base gave 2201/2202 on an empty destructuring name (checks JSD-0088 deletes; e.g.
+  T017448), and 8 with HTML-like comments. Your 43a question did not name these causes. Only 43b's companion question
+  named 'checks-empty' as an imitation not taken. Do they stay admitted?" Chosen: "Keep them admitted (Recommended)" —
+  "Admitted by row as listed. Not keeping the deleted checks (43b) implies these lists move. The dated file names them
+  'for the owner' with this answer quoted." Not taken: "Hold them off the list".
+
+By answer 45c, the records commit that adds this paragraph puts
+[`decision-rule-area-revised-2026-12-04.md`](../../../../docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04.md)
+and its companion list back to the blobs `a1287638` filed (`d031b3fe`, and `2f0f9f3b`, whose bytes' SHA-256 is
+`2f6fce55…`), and files
+[`decision-rule-area-revised-2026-12-04b.md`](../../../../docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04b.md)
+with its companion list: it carries the corrections found after the revision of 2026-12-04 was filed, admits the 85
+rows by row with their causes under answer 45a (the 8 inputs refused at the base become accepted, their after answer
+predicted until the slice lowering's and census's commits measure it), names for the owner the 118 rows of 2201 and
+2202 on the empty name and the 8 of HTML-like comments under answer 45d, and records answer 45b; its list is the list
+of record, and the list of 2026-12-04 stands where the two agree. By answer 45b, the code commits `d48dd69d` and
+`8fa73faa`, made past W2-1 part 1's decision point, stay on the branch.
+
+**p9's edition answer, corrected** *(the session's reading PR-W2-9, under the owner's direction of 2026-10-18; flagged to
+the owner as information with the window-2 plan's questions).* This record says, in the addition of 2026-12-01 on
+`e26f1a5d` (lines 923-926 at `2e41affb`): "`class C { f = eval("var arguments = 1; 2"); } new C().f;` (p9), whose
+answer the edition makes `2` (PerformEval step 11.h is about a reference to `arguments`, and `var arguments` is a
+binding identifier), is a `SyntaxError` the run-time eval refuses at the base, at `3877caba` and at `e26f1a5d` alike";
+and, in its list of what stays for window 2 (lines 1177-1180 at `2e41affb`): "**p9, for window 2** (reading (d)):
+`class C { f = eval("var arguments = 1; 2"); } new C().f;`, whose answer the edition makes `2` (PerformEval step 11.h is
+about a reference to `arguments`; `var arguments` is a binding identifier), is a run-time `SyntaxError` at the base and at
+every commit since". **The pinned edition's answer is `SyntaxError`, not `2`.** The archived edition the profile pins,
+`src/Broiler.VM.Profile.JavaScript/docs/specification/ecma-262-es2026-spec.html` (blob `22dc069f` at `2e41affb`), says:
+- line 16349: "All parts of a |ClassDeclaration| or a |ClassExpression| are strict mode code.";
+- line 16352: "Eval code is strict mode code if it begins with a Directive Prologue that contains a Use Strict
+  Directive or if the call to `eval` is a direct eval that is contained in strict mode code.";
+- line 18175, an early error of `BindingIdentifier : Identifier`: "It is a Syntax Error if IsStrict(this production) is
+  *true* and the StringValue of |Identifier| is either *"arguments"* or *"eval"*.";
+- line 29840, PerformEval: "If _strictCaller_ is *true*, let _strictEval_ be *true*."
+
+A field initialiser is part of a class body, so the direct eval is contained in strict code, the eval code is strict,
+and `var arguments` there is an early `SyntaxError`, which is the answer the base and every commit since give. Step
+11.h's reading of the earlier text stands: ContainsArguments (lines 24930 and 24933) reaches only an
+IdentifierReference, so p9's answer comes from the strict binding rule, not from step 11.h. p9 therefore needs no code;
+it leaves SJL-15.4's list as a records correction, and window 2's rehearsal probes it against this answer. **It leaves
+the owner's answer 31 and the revision of 2026-11-30c untouched**: the parse corpus's eval-in-field-initialiser
+variant is `("E6", 22)` (`SC/ParseCorpus.cs:158`), and 22 is `InFunction` (2), `InMethod` (4) and
+`InClassFieldInitializer` (16) without `Strict` (1) (`JsFormat.cs:598-619`): sloppy eval code, which no real class body
+gives, so those nine inputs' `var arguments` is no strict binding, and their row stands as filed. The lines quoted are
+left as written.
+
+**The slice path's interim at window 2's third code commit, stated exactly, and what it leaves open for the owner**
+*(Note of 2026-12-04, after a review of that commit, `0ddb267a`, on the local branch `vm-w2-2026-12-04`; nothing pushed,
+no run of the rule; nothing here is decided.)* That commit's message says "Nothing here analyses scope" and "where the
+slice tokenizer or parser refuses a unit the library and the admission accept, that refusal stays its answer", and its
+comment in `SliceSourceCompiler` said the same. Both understate the interim. Exactly: for every unit the library accepts
+and the slice semantics over the shared tree admit, `SliceSourceCompiler.LowerFromTheSliceParsersTree` runs the old
+slice path whole, the slice tokenizer, the slice parser and the old `SliceStaticSemantics.Validate(SliceProgram)`, which
+is the scope analysis this record's deletion list removes. Its resolutions feed the lowering's slot lookup, and the first
+refusal of any of the three, the old analysis's own checks (2201, 2202, 2205 and its RS3) among them, stays the unit's
+answer, with that path's strictness; only an accepted unit, or a refusal of the lowering itself (2301 to 2399), is
+answered with the model's strictness and the model's binding table. The commit that adds this note states the same in
+the code's comments.
+- **Why it is open.** The window-2 plan's commit 3 says: "In scratch only, the old path may run beside it to compare
+  binding tables. There are never two producers in a committed product path" (J88:140, X1). W2-1a's spike ran the old
+  path only in scratch, marked "SPIKE ONLY, SCRATCH, NEVER PRODUCT CODE", and answered any refusal of it with a marked
+  2104 at 0:0 rather than passing the refusal through. At `0ddb267a` the old path is in a committed product path, as a
+  second scope-analysis producer, until the lowering reads the shared tree. That lowering's commit (the plan's commit 4)
+  was not made: its scratch measurement answers T051350 with a lowering refusal (2206 at 16:13 and at 16:9) where the
+  dated file of 2026-12-04b predicts `accepted`, which is a decision point of the stage.
+- **What it moves, measured at that commit's gated check.** In sub-population B4 the eight inputs answer 45a names as
+  becoming accepted (T030354, T040469, T051350, J000919, J000966, J001298, J001679 and J001986) keep their base answers,
+  each a slice parser refusal (2101 or 2102). No other B4 input and no `SliceSourcePrograms` text is answered by a
+  refusal of the old path: W2-1 part 1's step 1, whose spike marked every such refusal, marked exactly these eight. So on
+  the corpus and the programs at that check no refusal of the old static semantics stands as an answer; the code path is
+  committed all the same.
+- **Not chosen; for the lead or the owner.** (a) The plan's commits 3 and 4 land as one commit, once T051350 is answered;
+  (b) a recorded reading that the old path may stay in one local interim commit, with no refusal of the old static
+  semantics ever standing as an answer (only the lowering's 2301 to 2399 pass through, and a refusal from the old path is
+  otherwise not taken as the slice answer); (c) another shape the owner names. Whatever is chosen is recorded here.
+- **A library refusal's strictness, for the owner.** The library gives no tree for a refusal (W2-0's M4), so since
+  `0ddb267a` a refused unit's strictness is the goal's, not the source's. Two `SliceSourcePrograms` texts that begin with
+  "use strict" move: `refuse-a-legacy-octal-in-strict-code` (pin 2210) and `refuse-a-strict-reserved-name-as-a-binding`
+  (pin 2209) answer `IsStrict` false where the base answered true; their outcome and diagnostic list (2210 at 1:15, 2209
+  at 1:19) are unchanged. W2-1 part 1's step 1 and the comparison scripts count both under class R's code limb, but
+  R16b's class R speaks of a moved outcome and ordered diagnostic list, not of a refused result's strictness. Whether the
+  move is read as part of class R (a reading after runs, the owner's) or the refusal branch should report the
+  strictness the source declares is not decided here.
+- **The chain walk is the implementer's reading, not the spike's measured code.** The commit's message credits its walk
+  to the owner: "every `new` on a chain of links takes the links after it inside it ... (the owner's answer 43b,
+  token-anchored placement)". The committed walk (`SliceModelSemantics.Chain`, `News` and `Links`) places every `new` on
+  a chain first, outermost first, then the links from the last in the source to the first. The `anchors` option W2-1a
+  measured (spike commit `456a06d8`), whose figures answer 43b chose from, rotated only the innermost `new` of a chain.
+  The difference is the implementer's reading of answer 43b's "token-anchored placement", not the owner's own choice.
+  Its only effect on that commit's gated answers is T052945, whose after list it makes equal to the dated files'
+  order-corrected list.
+
+**The owner's answers of 2026-12-04, 47a to 47d, quoted verbatim, and what each settled** *(Note of 2026-12-04,
+W2-1 part 3, in a records commit after this branch's commits `79fde712` to `c9661dee` and before its fourth code commit
+and any run of window 2; it stands under the note above, which is not rewritten.)* They were asked after W2-1 part 2's
+gated checks (r2, c3b, fx1b, vg1) and commit 4's scratch measurement (d4c, of the candidate `ed951d26`) had been seen,
+and before any window-2 run. Each is the owner's own, not taken under the owner's direction of 2026-10-18. They are
+carried in
+[`decision-rule-area-revised-2026-12-04c.md`](../../../../docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04c.md)
+with its companion list, written after the step-1 scratch measurement of commit 4's draft (d4u, of the candidate
+`b7f7682f`) was seen too.
+- **47a** (2026-12-04, after W2-1 part 2's gated checks and commit 4's scratch measurement were seen; Q-W2-11, T051350
+  and `using`): Asked: "Window 2 stopped at commit 4. Your answer 45a predicted that 8 inputs the base refused would
+  become accepted. One of them, T051350 (`{ using x = x + 1; }`, a test262 `using` test), is instead refused by the new
+  lowering (2206: "x reached the lowering with no resolution"). The cause: the library binds x as a `using` binding, and
+  the slice gives that kind no slot. Accepting it properly needs disposal semantics, which the slice has never had. How
+  should window 2 treat `using`?" Chosen: "Refuse it, admit by row (Recommended)" — "Commit 4 refuses a `using` binding
+  with a lowering refusal that names it as outside the slice, instead of the misleading 'no resolution' text. A new
+  dated file, 12-04c, admits T051350 by row with that answer and says 45a's prediction was wrong for it. Any other
+  `using` input that moves is listed by row before the run, or it is a stop." Not taken: "Lower `using` fully"; "Lower
+  it as const"; "Leave it a regression".
+- **47b** (2026-12-04, same time; Q-W2-12, the old path at commit 3): Asked: "Commit 3 (0ddb267a, local and not pushed)
+  still runs the old slice parser and the old static semantics beside the new model for every admitted unit. That breaks
+  the plan's rule "never two producers in a committed product path" (J88:140). As measured, only the 8 inputs from 45a
+  get an old-path answer (each a parser refusal), and no old static-semantics refusal stands anywhere. Commit 4 removes
+  the old path. What should happen to the interim?" Chosen: "Keep it as an interim (Recommended)" — "A dated text
+  records reading (b): one local interim commit may carry the old path, since commit 4 removes it and the rule judges
+  only the after commit. Commit 4's gated check must show no old-path code left and no old-path answer. History stays as
+  committed (never amend)." Not taken: "Rebuild 3 and 4 as one".
+- **47c** (2026-12-04, same time; Q-W2-13, a refused unit's strictness): Asked: "Since commit 3, when the library
+  refuses a unit it returns no tree, so the slice reports the goal's strictness, not the source's. Two
+  SliceSourcePrograms texts that start with "use strict" (refuse-a-legacy-octal-in-strict-code, pin 2210;
+  refuse-a-strict-reserved-name-as-a-binding, pin 2209) now report IsStrict false where the base reported true. Their
+  outcome and diagnostics are unchanged. Neither dated file lists this, and class R names only outcome and diagnostics.
+  How should these two be treated?" Chosen: "Admit the two by row (Recommended)" — "12-04c (the same new dated file)
+  admits exactly these two rows' IsStrict move by row, with the cause, and says nothing else widens." Not taken: "Read
+  class R as covering it"; "Report the source's strictness".
+- **47d** (2026-12-04, same time; Q-W2-14, the chain walk): Asked: "Commit 3 places nested `new` expressions on a chain
+  like this: every `new` first, outermost first, then the links from last to first. This is the implementer's reading of
+  your answer 43b ("token-anchored placement"). The spike's measured `anchors` code, whose figures 43b was chosen from,
+  rotated only the innermost `new`. The only input it changes is T052945, which this walk makes equal to 12-04b's
+  order-corrected row. Which walk stays?" Chosen: "Keep the committed walk (Recommended)" — "Record it as confirmed by
+  you after the runs were seen. T052945 matches 12-04b's row exactly, and nothing else moves." Not taken: "Use the
+  spike's walk exactly".
+
+What each settled, of the note above:
+- **47a, the decision point at T051350.** The fourth code commit refuses a name the model binds by a `using` declaration
+  (binding kind `Using`) in the slice lowering, at each place the lowering would read or write it. The code is the
+  existing 2304 `ConstructTheLoweringHasNoArmFor`, whose meaning ("a construct the front end admitted and the lowering
+  has no arm for") is the refusal's, and the message names the declaration as outside the slice. It replaces the "no
+  resolution" assertion (2206) for these bindings only. T051350 answers refused, 2304 at 16:13 and at 16:9; the dated
+  file of 2026-12-04c admits it by row with that answer and says answer 45a's prediction was wrong for it. The step-1
+  measurement moved no other `using` input. The library gives `await using` a binding kind of its own (`AwaitUsing`),
+  which the refusal does not name. **For the owner, not decided here:** registry row 2304 (revision 19) reads
+  `defensive`, "no source reaches it: only the lowering's default arms answer it, for a construct the front end admitted
+  and no arm compiles", and `SliceSourceDiagnosticCode`'s remark on it reads "only the lowering's default arms answer
+  it". From the fourth code commit a source of parse-1's corpus, T051350, reaches it through the slice lowering's
+  `using` refusal, which is no default arm. No entry of the retained source corpus (`source.manifest`) does, so rule N7's
+  reading of the row is unchanged, and neither the row nor the remark is revised here.
+- **47b, the interim (options (a) to (c) of the note above).** Reading (b) is the owner's: one local interim commit,
+  `0ddb267a` with `c9661dee`, which only states it, carried the old slice path. The fourth code commit removes it, the
+  rule judges the after commit, and the history stays as committed. From the fourth code commit `SliceSourceCompiler`
+  calls neither the slice tokenizer, the slice parser nor the old `SliceStaticSemantics.Validate(SliceProgram)`. Their
+  files go at the window's deletion commit. Until the fifth code commit the census still builds the slice tokenizer and
+  parser, as the plan orders its commits, and the `--checks` row of answer 40c reads the slice tokenizer until the
+  deletion commit; neither runs the old static semantics.
+- **47c, a library refusal's strictness.** The two programs' `IsStrict` move from true to false
+  (`refuse-a-legacy-octal-in-strict-code`, pin 2210; `refuse-a-strict-reserved-name-as-a-binding`, pin 2209) is admitted
+  by row in the dated file of 2026-12-04c, with its cause, and nothing else widens. Class R is not read as covering
+  strictness. The refusal branch keeps answering the goal's strictness.
+- **47d, the chain walk.** The committed walk is confirmed by the owner after the runs were seen, in place of the spike's
+  innermost-only rotation. T052945's row stands as the dated file of 2026-12-04b lists it.
+- **Named for the owner, admitting nothing.** At the step-1 measurement, the `--checks` row of answer 40c (the shared and
+  slice tokenizers' agreement, deleted with its subject at the window's deletion commit, replacement "none") keeps its
+  verdict `ok`. Its printed detail moves: 295 inputs where it read 291, and three it lists as "accepted by the slice path
+  and refused by the library ... for which neither the rule nor this row gives a reason". The three are J000919, J001298
+  and J001986, three of answer 45a's eight, each a script whose HTML-like comment the row's own library parse refuses.
+
+**SJL-15.4's cut-over record, window 2: the code** *(Added 2026-12-05, W2-1 part 4, in the records commit after the
+window's deletion commit and its leftover commits, on the local branch `vm-w2-2026-12-04`, nothing pushed, before the
+branch's rehearsal, review and merge and before any run of bundle `sjl-15-001`'s rule for window 2; the notes above are
+left as written.)* This is the code's part of SJL-15.4's cut-over record (reading PR-W2-23); the reading of window 2's
+runs is added at W2-9. Nothing here is a run of the rule, and nothing is declared met or accepted.
+
+- **The window's code commits**, each gated alone from its own `git archive` before the next was made (none is a run of
+  the rule): `d48dd69d` (the wide path reads the shared operator enumerations, reading PR-W2-1); `8fa73faa`
+  (`SliceSourceSpan` and `SliceDeclarationKind` moved out of `SliceSyntax.cs`, reading PR-W2-2); `0ddb267a` (the slice
+  static semantics over the shared tree and model) with `c9661dee` (its interim stated); `789dc0f7` (the slice lowering
+  and control flow on the shared tree, and answer 47a's refusal of a `using` binding); `f7734870` (the census over the
+  library's parse); `94904b5e` (the deletion); `02928bcb`, `2a3422bf`, `bd42b29f` and `42ad4968` (the leftovers, below). The records
+  commits between them are named in the notes above.
+- **Deleted** (JSD-0088's deletion list at window 2, decisions D60 and D-slicetree, with its addition of 2026-12-04), at
+  `94904b5e`: `SliceTokenizer.cs` whole (`SliceTokenizer`, `SliceToken`, `SliceTokenKind`); `SliceParser.cs` whole
+  (`SliceParser`); `SliceSyntax.cs` whole, every record it declared (`SliceNode`, `SliceExpression`, `SliceStatement` and
+  the records deriving from them, `SliceProgram` among them); `SliceConstructExpression` and `SliceConstructStatement`
+  from `SliceConstructs.cs` (reading PR-W2-5); `SliceNodeIdentityComparer`, `SliceBinding` and `SliceBindingTable` from
+  `SliceStaticSemantics.cs` (reading PR-W2-3); and the old slice static semantics' members: its own scope analysis
+  (`Scope`, `HoistVarBindings`, `VarDeclaratorsWithin`, `DeclareVar`, `DeclareLexicalNames`, `DeclareLexical`,
+  `CheckVarLexicalIntersection`, `EnterScope`, `LeaveScope`, `HoistingScope`, `Resolve`'s scope walk), its checks of
+  rows the library makes (`CheckBindingName`; the duplicate-declaration and constant-initialiser checks in
+  `DeclareLexical`; the collision check in `CheckVarLexicalIntersection`; the legacy-octal check in `VisitExpression`;
+  the assignment-target check `VisitAssignmentTarget`), and the members that served only them (its constructor, its
+  `Diagnostics`, `Validate(SliceProgram)`, `VisitStatement`, `VisitConstruct`, `Refuse` and its fields). The
+  `--checks` row "the shared and slice tokenizers agree on the slice path's inputs" goes with
+  `TokenizerAgreementChecks.cs` and its call in `SourceFrontEndChecks.cs`, replacement "none", as the bundle README
+  lists it under answer 40c.
+  *(Note of 2026-12-06, W2-3, after the branch's second review, on the owner's answer 52a; this item is left as
+  written.)* This item names `VisitStatement` among the members that "served only" the checks of rows the library
+  makes. It did not serve only them: at the base `2e41affb` it also refused `IllegalBreak` and `IllegalContinue`
+  (`SliceStaticSemantics.cs:550` and `:561`), checks that `SliceModelSemantics`' loop checks now hold, as the "Kept"
+  item below names. The note on answer 52a at rule I5's kinds, below, records this and `VisitStatement`'s registration
+  by member.
+- **Moved**: `SliceSourceSpan` to `SliceSourceDiagnostics.cs` and `SliceDeclarationKind` to `SliceStaticSemantics.cs`, at
+  `8fa73faa`, public until `94904b5e` made both internal (reading PR-W2-2).
+- **Kept**: `SliceStaticSemantics`, internal and static, holding one entry, `Validate` over the shared tree, its tokens
+  and the model (reading PR-W2-7), which calls `SliceModelSemantics` (the manifest's admission by a fixed map, rows RS3
+  and RS4, the loop checks, and the census walk); `SliceAllocation`, the one slot allocation, read by the lowering and
+  by `SliceCompilation.Bindings` (decision D-tables, reading PR-W2-4); `SliceConstructKind`, `SliceManifest` and the
+  census, its shape unchanged; the slice lowering and `SliceControlFlow`; `SliceSourceCompiler.Compile`'s signature;
+  rule N16's slice manifest on its own path, unrevised.
+- **Rule I5's kinds** (bundle `sjl-15-001`'s revision of 2026-11-16, part D's MET line), at `94904b5e`, in the register's
+  paragraph for SJL-15.4: each type deleted whole by type (the tokenizer's three, `SliceParser`, every record of
+  `SliceSyntax.cs`, and the five types this record's addition of 2026-12-04 names); `SliceStaticSemantics`' deleted
+  members on this record's list by member, one row per distinct name (the scope-analysis members above, `Resolve`,
+  `CheckBindingName`, `VisitAssignmentTarget`, and `VisitExpression`, which held the legacy-octal check). Named by kind
+  and not registered: record parameters, constructors and enumeration members of the types deleted whole;
+  `SliceStaticSemantics.Scope`'s own members; the old stage's members that held none of the listed checks and are not
+  on this record's list; and `Validate(SliceProgram)`, whose name the entry over the model keeps. The register's notes
+  where it said `SliceTokenizer` stays and where a replacedBy named `SliceTokenizer.TryLiteralValue` are dated; I5's
+  scanned list drops `SliceTokenizer.cs`.
+  *(Note of 2026-12-06, W2-2, on the owner's answer 51c, quoted below.)* Answer 51c keeps the register as committed:
+  `VisitStatement` stays named by kind with the old stage's other members and is not registered by member,
+  `retired-members.json` does not change, and the reviewer's wording point on that paragraph is left as is. The reason
+  is the owner's, as quoted: "`VisitStatement` held no check of its own on the plan's list". Named for the owner as
+  information, not decided here: at the base `2e41affb`, the old `SliceStaticSemantics.VisitStatement` itself refused
+  `IllegalBreak` and `IllegalContinue` (`SliceStaticSemantics.cs:550` and `:561`), and this record's class R names
+  "`IllegalBreak` and `IllegalContinue` once the model reports jumps" among the slice path's checks the window-2
+  deletion list removes, while this record's "Kept" item above names the loop checks among what `SliceModelSemantics`
+  holds.
+  *(Note of 2026-12-06, W2-3, on the owner's answer 52a, quoted below, which revises answer 51c.)* Answer 51c had
+  chosen "Keep as committed (Recommended)": "`VisitStatement` held no check of its own on the plan's list, so describing
+  it by kind is enough. No change; the reviewer's wording nit is left as is." Its premise was wrong, as the note above
+  names, and answer 52a chose "Register it by member (Recommended)": "Revise 51c. `VisitStatement` is named
+  individually, pointing to where its checks went (`SliceModelSemantics`' loop checks), like the other members that held
+  checks." So `retired-members.json` registers `VisitStatement` by member, like `VisitExpression`, its `replacedBy`
+  naming where its refusals of `IllegalBreak` and `IllegalContinue` went: `SliceModelSemantics`' loop checks, in its
+  `Statement`'s arms for an unlabelled `break` and `continue` outside every `while`, `do` and `for` loop (the depth its
+  `Loop` counts). `SliceStaticSemantics`' deleted members registered by member are then those named above and
+  `VisitStatement`, and the old stage's members named by kind no longer include it; the register's paragraph for
+  SJL-15.4 drops it from that list, with a dated note quoting what it read. The notes above stand as written.
+- **The API's removals** (rule N10), at `94904b5e`, all removals and no addition: every public type deleted whole and
+  every member of each; `SliceStaticSemantics`' public type line, constructor, `Diagnostics` and
+  `Validate(SliceProgram)`; and `SliceSourceSpan`'s and `SliceDeclarationKind`'s lines, made internal. The leftovers
+  change no public line.
+- **The registry.** Rows 2001 to 2007 and 2101 to 2103 are not revised at `94904b5e` (reading PR-W2-25's "where the after
+  commit no longer produces their codes"): the after commit still produces each, through the library's refusals mapped
+  onto them, and each witness program still answers its code. Row 2304 is revised at `42ad4968` (reading (j), below).
+- **The tests and registers revised at `94904b5e`, each with a dated comment quoting what it replaces**: I5's register and
+  scanned list; rule N12's count of the lowering assembly's files and the review record's count of covered files, each
+  naming the three deleted files; I3's row, re-read as reading PR-28 read it; rule N19's stage endings, re-read. N16 is
+  unrevised.
+- **Each leftover's disposition** (each its own commit, each gated against the commit before it, its probes' expected
+  answers written from the pinned edition and hashed before its first gated run):
+  - *L3 and L4, the `""` loads* (answer 40b, "Fix both in window 2"), at `02928bcb`: `ReExport` judges a re-export by its
+    syntax, so the two notions of a re-export agree; `DeclareImports` records a re-export's request from `""` in source
+    order and refuses an unsupported attribute on it as on an import (m15 as m15i); `JsCompiler.Requests` tells a
+    written `""` from no request and hands it to the host, whose resolution fails as the edition's host load does
+    (m01 to m06, m14i, m16 and the re-exports of answer 36a: from the verifier's 1614 or 1615 to the host's failure;
+    m14, `export {} from ""`, from running to that failure); a `""` with an attribute no composition honours is not
+    handed on, so its compilation refuses it (2405), and a module that writes `""` is parsed with the model before any
+    host load, so its early errors come first (m10 keeps 2402). A module that writes no `""` keeps every answer it had;
+    `JsModuleRequests` keeps its type and shape, and the public API does not change. Every probe of the set either
+    moves to the edition's answer or keeps it; the four `BinderChecks` rows of re-exports from `""` keep their pins.
+    One limit is recorded, not changed: for a specifier other than `""`, the CLI host resolves a request before the
+    compilation refuses an unsupported attribute on it, as before.
+  - *L5* (reading PR-W2-8), at `2a3422bf`: `JsTreeFacts.Exports`' unread `out string from` and its words go, a criterion
+    change under rule J10.
+  - *L6's comments* (reading PR-W2-10), at `bd42b29f`: `JsAdmissionWalk.cs`'s summaries, `JsCompiler.Modules.cs`'s
+    remarks on the binder, and `BinderChecks.cs`'s remark and `AcceptedModule`'s summary, comment lines only. Reading
+    PR-W2-10 put them in the first code commit touching each file; they are one commit of their own, as each leftover is.
+  - *Code 2304* (the session's reading (j), below), at `42ad4968`.
+  - *v05 to v07*: not in window 2 (answer 40a): a separate change after window 2's evidence merges.
+  - *p9*: corrected in this record at commit 0 (reading PR-W2-9), with no code change.
+- **Comments named, not edited** (readings PR-W2-24 and PR-W2-10): `SC/Program.cs:105` ("The slice session above
+  reaches SliceTokenizer and the slice front end, and never the wide parser.") and `SC/WideFuzzing.cs:24` ("the slice
+  session reaches `SliceTokenizer`, which was the wide path's tokenizer too until step 1 takes the wide path onto the
+  shared syntax library") stay byte-identical: `Program.cs` holds the frozen dispatch and `WideFuzzing.cs` is part F's
+  session as the tools commit holds it. Both name a type window 2 deletes.
+- **The MR1 observation** (flag only, no reading taken). The wide path still computes the module record's requests,
+  imports and exports itself (`JsCompiler.Modules.cs`, `JsCompiler.cs`'s `Requests`), and reads the model's module
+  record only for top-level `await`. The correspondence's row MR1 reads "SJL-15.2 adds the module record; SJL-15.3 reads
+  it", and this record's falsifier names "a fact it names that the lowering still computes for itself after window 1".
+  No record settles whether MR1's entries are such a fact; answer 40b's change keeps this family's computation, so it
+  does not answer the observation either way. It is put before the owner as information.
+
+**The owner's answer 49a of 2026-12-04, quoted verbatim; it is the owner's own.** It was asked after W2-1 part 3's
+commits `57855d48`, `cc971c65`, `789dc0f7` and `f7734870` and their gated checks (r3, c4, c5b, and test262 at the fifth
+code commit) were seen, and before any run of window 2.
+- **49a** (2026-12-04, after W2-1 part 3's commits 57855d48, cc971c65, 789dc0f7, f7734870 and their gated checks (r3, c4, c5b, test262 at commit 5) were seen; Q-W2-15, 47b's condition at commit 4): Asked: "Your answer 47b required commit 4's gated check to show "no old-path code left and no old-path answer". At commit 4 (789dc0f7), the slice compiler calls nothing of the old path, and no old-path answer stands anywhere. But the census (SliceConstructCensus.Take) still builds the old slice tokenizer and parser until commit 5 (f7734870), which is the commit where the plan moves the census. No answer comes from it. How should 47b's condition be read?" Chosen: "Met: compile path at 4 (Recommended)" — "A dated note reads 47b's "old path" as the old producer in the slice compile, which commit 4 removes. The census's own use, which gives no answer, goes at commit 5 as the plan orders. History stays as committed." Not taken: "Interim through commit 4".
+
+*(Note of 2026-12-05, on answer 49a.)* Answer 47b's "old path" is read, by the owner's answer, as the old producer in
+the slice path's compilation, which `789dc0f7` removes: from that commit `SliceSourceCompiler` calls neither the slice
+tokenizer, the slice parser nor the old `Validate(SliceProgram)`, and no old-path answer stands anywhere. The census's
+own use of the slice tokenizer and parser, which gave no answer, went at `f7734870`, as the plan orders, and the files
+at `94904b5e`. The history stays as committed. No rule file carries answer 49a: it changes no class.
+
+**The session's readings (j) to (m) of 2026-12-04**, taken under the owner's direction of 2026-10-18 at the time of answer 49a; each is the session's, not the owner's. Quoted verbatim as the session recorded them: "(j) code 2304's registry row and enum remark ("no source reaches it") are revised in W2-1 part 4's leftovers commit 7 with a dated note, T051350 named as reaching it (alternative: a new code for the using refusal, which moves 12-04c's listed answer); (k) the --checks tokenizer row's printed detail (J000919, J001298, J001986) needs nothing: the row goes at commit 6 with its subject under 40c (alternative: a dated note now); (l) the native test262 limit-kind change of dst-offset-caching-{4,5,8}-of-8.js (fuel to wall clock, verdicts unmoved) is recorded only, R0:134 counting verdicts (alternative: a re-run); (m) part 3's verifier could not take fresh gated rebuilds of 789dc0f7 and f7734870 (disk held by review copies, since removed); part 4 starts with a fresh gated dev-form check of f7734870 as its base, compared with c5b (alternative: a separate verification run now)." What each became:
+- **(j)** Code 2304's registry row and its enum remark ("no source reaches it") are revised in the leftovers' commit
+  with a dated note, T051350 named as reaching it (alternative: a new code for the `using` refusal, which moves the
+  dated file of 2026-12-04c's listed answer). Taken at `42ad4968`: the row stays `defensive`, since no entry of the
+  retained source corpus reaches the code and rule N7 and the mapping check read the kind against that corpus; its case
+  and the remark say what reaches it; the registry gains a dated note; and no registry revision is minted, since the
+  code's number, name, meaning, half, stage and kind do not change and the registry's own rule is that a revision dates
+  a code's meaning, never a change in what reaches it (the plan's rule, PR-W2-25, asks one where a stage or witness
+  changes, and neither does). That last point is the session's reading of the plan's registry rule, named for the owner.
+  *(Note of 2026-12-06, W2-2, on the owner's answer 51b, quoted below.)* Answer 51b settles the point named for the
+  owner: no registry revision is minted for code 2304. A registry revision marks a change in what a code means, and
+  2304 still means what it meant; only a new input, T051350, now reaches it, and the registry's dated note at
+  `42ad4968` is enough. The row, its kind `defensive`, its remark and that note stay as committed.
+- **(k)** The `--checks` tokenizer row's printed detail (J000919, J001298, J001986) needs nothing: the row goes at the
+  deletion commit with its subject under answer 40c (alternative: a dated note then). Taken: the row is gone at `94904b5e`,
+  and no other row changed its text there.
+- **(l)** The native test262 limit-kind change of `dst-offset-caching-{4,5,8}-of-8.js` (fuel to wall clock, verdicts
+  unmoved) is recorded only, R0:134 counting verdicts (alternative: a re-run). Taken for those three files as part 3's
+  check of the fifth code commit showed them: recorded only.
+  *(Note of 2026-12-05, later, at the review of W2-1 part 4: this item went on "The window's later gated checks show the
+  same kind on other variants of the native form, in both directions and with no verdict moving, between two checks of
+  one commit as between commits; it is recorded the same way." That applied reading (l) beyond the variants it names,
+  after the runs were seen, which is the owner's to decide; it is withdrawn. What the window's gated checks show is
+  named for the owner and not read. In the native form, with every key, verdict and total line identical, the limit
+  kind of an `Exhausted` variant differs between checks on variants reading (l) does not name, and in both directions.
+  Step 0's check g0 of `f7734870` against part 3's c5b, whose candidate `bf4fed2e` built the same files (its gated tree
+  is `f7734870`'s archive file for file), differs on 7 variants: `dst-offset-caching-1-of-8.js` sloppy, `-2-of-8.js`
+  strict, `-4-of-8.js` strict and `TypedArray/sort_large_countingsort.js` sloppy from fuel to wall clock, and
+  `-4-of-8.js`, `-5-of-8.js` and `-8-of-8.js` sloppy from wall clock to fuel. The checks of the commits that follow,
+  each against the check before it, differ on 15 variants (`94904b5e`'s), 8 (`02928bcb`'s), 12 (`2a3422bf`'s), 2
+  (`bd42b29f`'s) and 2 (`42ad4968`'s), in both directions, which add `dst-offset-caching-3-of-8.js`, `-6-of-8.js` and
+  `-7-of-8.js` and `built-ins/decodeURIComponent/S15.1.3.2_A2.5_T1.js`. No check of the window ran native test262 twice
+  on one commit's own archive; g0 and c5b are the nearest pair. Whether these are recorded only, as reading (l)
+  records its three, or re-run, its alternative, is left to the owner.)*
+  *(Note of 2026-12-06, W2-2, on the owner's answer 51a, quoted below.)* Answer 51a settles what this item and its note
+  of 2026-12-05 left to the owner, in both forms: which limit an `Exhausted` test262 variant reports when its allowance
+  runs out (fuel, wall clock or nested loads) is timing noise, recorded only and not re-run, and a test counts as moved
+  only if its verdict moves. Among the variants it covers are reading (l)'s three files, those the note of 2026-12-05
+  names, and those the verifier's check of `afd492d5` (ver5) showed against step 0's check of `f7734870` (g0), with
+  every key, verdict and total line identical. In the bytecode form: `built-ins/decodeURI/S15.1.3.1_A2.5_T1.js` and
+  `built-ins/decodeURIComponent/S15.1.3.2_A2.5_T1.js`, sloppy and strict, and `staging/sm/Date/dst-offset-caching-1-of-8.js`
+  sloppy, `-2-of-8.js` strict, `-3-of-8.js` sloppy and `-7-of-8.js` sloppy, each from fuel to wall clock. In the native
+  form: the same `decodeURI` and `decodeURIComponent` variants, `dst-offset-caching-1-of-8.js` strict, `-2-of-8.js` and
+  `-4-of-8.js` sloppy, `-3-of-8.js`, `-5-of-8.js`, `-6-of-8.js`, `-7-of-8.js` and `-8-of-8.js` sloppy and strict, and
+  `staging/sm/TypedArray/sort_large_countingsort.js` strict, each from fuel to wall clock, and
+  `annexB/built-ins/RegExp/RegExp-leading-escape-BMP.js` strict from nested loads (`NestedLoadFanOut`) to wall clock.
+  The same kind showed between the checks of `42ad4968` (c7d) and `afd492d5` (ver5), which compile the same sources.
+  Nothing is re-run; this item and its note of 2026-12-05 stand as written.
+- **(m)** W2-1 part 3's verifier could not take fresh gated rebuilds of `789dc0f7` and `f7734870`; part 4 starts with a
+  fresh gated dev-form check of `f7734870` as its base, compared with part 3's c5b (alternative: a separate
+  verification run then). Taken: that check (2026-12-05) agrees with c5b in the parse corpus's every line, both census
+  outputs, the programs, `--checks` in both forms, the test outcomes, the twins, the workloads and test262's verdicts
+  in both forms; it differs only in the native limit kind of seven `Exhausted` variants, verdicts unmoved, and in the
+  per-file census, which c5b did not write. *(Note of 2026-12-05, later, at the review of W2-1 part 4: this item read
+  "the native limit kind of (l)'s sort"; the seven variants fall outside the three that reading (l) names, and (l)'s
+  note of this date names them for the owner, not read.)*
+
+**The owner's answers 51a to 51c of 2026-12-06, quoted verbatim; each is the owner's own.** *(Added 2026-12-06, W2-2,
+in a records commit on the local branch `vm-w2-2026-12-04` after `afd492d5`, before the branch's rehearsal and before
+any run of bundle `sjl-15-001`'s rule for window 2; the notes above are left as written.)* They were asked after W2-1
+part 4's commits `94904b5e`, `02928bcb`, `2a3422bf`, `bd42b29f`, `42ad4968`, `326fa18a`, `e3e00e12`, `7bfc6789` and
+`afd492d5` and their gated checks (g0, c6a, c7a2, c7b, c7c2, c7d, r8b, f9, and the verifier's ver5 at `afd492d5`) were
+seen, and before any run of window 2. What each settled is a dated note at its place above: answer 51a under reading
+(l) and the note of 2026-12-05 on it, answer 51b at reading (j), code 2304's registry entry, and answer 51c at rule
+I5's kinds. No rule file carries them. That none of them changes a class of the rule is the session's reading, named
+for the owner: each limit flip named under (l) involves a wall-clock exhaustion on one side, part A's class C4 (c').
+- **51a** (2026-12-06, after W2-1 part 4's commits 94904b5e, 02928bcb, 2a3422bf, bd42b29f, 42ad4968, 326fa18a, e3e00e12, 7bfc6789, afd492d5 and their gated checks (g0, c6a, c7a2, c7b, c7c2, c7d, r8b, f9, and the verifier's ver5 at afd492d5) were seen; Q-W2-16, limit kinds outside reading (l)): Asked: "Window 2, SJL-15.4 (Q-W2-16): in the final check of head afd492d5, some test262 tests that run out of their limit report a different limit (step count, time or memory) from one run to the next. 8 tests do it in bytecode and 19 in native code. Their results (pass, fail or out of limit) never change. The same thing happens between two builds of the same code, so it comes from timing, not from the commits. Your earlier reading (l) covered this only for native code and three test files. How should the other cases be handled?" Chosen: "Record only (Recommended)" — "A dated note in the window-2 record says that, in both forms, which limit a test reports when it runs out is timing noise. A test counts as moved only if its result changes. Nothing is re-run." Not taken: "Re-run to confirm".
+- **51b** (2026-12-06, same time; Q-W2-17, registry 2304): Asked: "Window 2 (Q-W2-17): error code 2304 ("the lowering has no arm for this construct") is now also what a `using` declaration gets, such as test T051350, after your answer 47a. Its registry entry now says so in a dated note, and the code stays marked `defensive`. The stage did not create a new registry revision, because the code's meaning did not change; only a new input now reaches it. Is that right?" Chosen: "No revision (Recommended)" — "Keep it as committed. A registry revision marks a change in what a code means, and 2304 still means the same thing. The dated note is enough." Not taken: "Create revision 20".
+- **51c** (2026-12-06, same time; Q-W2-18, the I5 register): Asked: "Window 2 (Q-W2-18): the list of deleted code (`retired-members.json`) names `VisitExpression` from the old slice checks individually, because it held the legacy-octal check. `VisitStatement` and the other deleted parts are only described by kind. Should `VisitStatement` also be named individually?" Chosen: "Keep as committed (Recommended)" — "`VisitStatement` held no check of its own on the plan's list, so describing it by kind is enough. No change; the reviewer's wording nit is left as is." Not taken: "Register it by member".
+
+**The owner's answer 52a of 2026-12-06, quoted verbatim; it is the owner's own.** *(Added 2026-12-06, W2-3, in a
+commit on the local branch `vm-w2-2026-12-04` after `605b15e8`, before any run of bundle `sjl-15-001`'s rule for window
+2; the notes above are left as written.)* It was asked after W2-2's commits `77068bb3` and `605b15e8`, its rehearsal of
+`2e41affb` against `77068bb3` and the verifier's head side at `605b15e8` were seen, and before any run of window 2. It
+revises answer 51c; what it settled is a dated note at rule I5's kinds above. No rule file carries it.
+- **52a** (2026-12-06, after W2-2's commits 77068bb3 and 605b15e8, its rehearsal of 2e41affb against 77068bb3 and the verifier's head side at 605b15e8 were seen; Q-W2-19, correcting the premise of Q-W2-18): Asked: "Window 2 (Q-W2-19, correcting Q-W2-18): for 51c I told you `VisitStatement` "held no check of its own on the plan's list". The rehearsal's review found that is wrong. In the old slice checks (`SliceStaticSemantics.cs:550` and `:561` at 2e41affb), `VisitStatement` itself refused `IllegalBreak` and `IllegalContinue`. Window 2's record lists those two among the checks the deletion removes, now done by `SliceModelSemantics`. The deleted-code list (`retired-members.json`) names individually each old member that held a listed check, such as `VisitExpression` for the legacy-octal check. Should `VisitStatement` be named individually too?" Chosen: "Register it by member (Recommended)" — "Revise 51c. `VisitStatement` is named individually, pointing to where its checks went (`SliceModelSemantics`' loop checks), like the other members that held checks. This is one small commit to a test input, with a gated check, before the push. The dated note quotes 51c and this correction." Not taken: "Keep 51c as answered".
+
+*(Added 2026-12-06, W2-3, after review.)* The session's readings (q) and (r) of the same day, taken with answer 52a
+under the owner's direction of 2026-10-18, are quoted verbatim in bundle `sjl-15-001`'s README, in its note on the
+branch's state after its rehearsal; each is the session's, not the owner's: (q) reads window 2's disk floor as every
+window-2 stage's scripts applied it, and (r) takes one gated check of this answer's commit, `64e3162d`, and does not
+take the rehearsal's head side again, each with its alternative there.
+
+**The owner's answer 54a of 2026-12-07, quoted verbatim; it is the owner's own.** *(Added 2026-12-07, W2-3d, in a
+records commit on the branch `vm-w2-2026-12-04` after `beca5e98`, before any run of bundle `sjl-15-001`'s rule for window
+2; the notes above are left as written.)* It was asked after Broiler-Platform/Broiler.VM#243's first CI run, on
+`ae796dfd`, and stage W2-3c's local reproduction of that run, its reviews and its candidate `beca5e98` were seen, and
+before any run of window 2. No rule file carries it; this record and bundle `sjl-15-001`'s README do.
+- **54a** (2026-12-07, after Broiler.VM#243's first CI run at ae796dfd and stage W2-3c's local reproduction, reviews and candidate beca5e98 were seen; Q-W2-20, window 2): Asked: "Broiler.VM#243 (window 2) CI: since commit 0ddb267a the slice path returns the shared library's early error before its manifest's admission refusal. In the conformance harness (ingested dialect, which no gate or rehearsal ran) that moves two things outside the hashed predeclared list, which admits this kind only by listed row: (1) the ingest-shape self-check fixture (strict `delete x;`: base Skipped as ConstructOutsideManifest 2104+2206, head refused 2101/JSE1326 so scored Passed; this is what fails CI); (2) the test262 floor step: 6,481 negative-parse case readings (3,505 files, all `negative: phase: parse, SyntaxError`) Skipped→Passed, 315 change skip reason (197 UndeclaredPrivateName, 118 ArgumentsInClassInitialiser), none fall, failed 0 at both. A ready local candidate beca5e98 revises the fixture to `delete 1;` (the language accepts it, the manifest still refuses it, so the self-check keeps its purpose) and re-bases suite.pin and floor-ingest-shape.txt by hand. How should these moves be treated?" Chosen: "Admit by kind, keep beca5e98 (Recommended)" — "Admit both moves by kind (the library's first refusal now precedes the manifest's, so negative-parse tests the manifest refused are earned and scored), recorded with your answer quoted and a dated note labelling beca5e98's message as the session's reading; keep the fixture revision and the hand re-base; floor-test262.txt not raised; push and drive CI." Not taken: "Admit the fixture only"; "Not admitted: revert".
+
+*(Note of 2026-12-07, W2-3d, on answer 54a: what it settles.)* Since `0ddb267a`, window 2's third code commit, the slice
+path returns the shared library's first refusal, mapped to this family's code, before the manifest's admission refusal
+(reading PR-W2-26a in bundle `sjl-15-001`'s README). The slice path's conformance readings in the ingested dialect,
+which no gate or rehearsal of this window ran, that move because the library's first refusal now precedes the
+manifest's are admitted by kind, by the owner, after the CI run was seen: the ingest-shape self-check fixture
+`a-refusal-the-manifest-made-and-not-the-language.js`, strict `delete x;`, skipped at the base as
+`ConstructOutsideManifest` (2104 with 2206) and at `ae796dfd` refused by the language's early error (2101, the library's
+JSE1326) and so scored as passed; and the quick lane's test262 floor step, whose case readings move as the question
+counts them, from skipped as `ConstructOutsideManifest` to passed or to another skip reason (`UndeclaredPrivateName`,
+`ArgumentsInClassInitialiser`), none falling and none failing at either commit. The fixture's revision in `beca5e98`
+(`delete 1;`, which the language accepts in strict code and the manifest refuses), with the suite's `suite.pin` and
+`floor-ingest-shape.txt` re-based by hand there, is kept; `floor-test262.txt` is not raised. JSD-0016 gains a dated note
+on what the fixture now shows. No code, test input, rule file or retained output changes for this answer.
+
+*(Note of 2026-12-07, W2-3d, on `beca5e98`'s commit message; the commit is left as committed.)* That message reads:
+"That move is the kind answer 43c reads and the dated file of 2026-12-04 admits by row (J001213, the same source in a
+function, with J001170 parenthesised)." Its admission wording was the session's reading, taken after the CI run was
+seen, not the owner's. W2-3c's review withdrew it, since the hashed predeclared list admits an admission-only list only
+by a listed row and the fixture is in no list, and the question went to the owner; answer 54a has since answered it,
+admitting the move by kind. The history is not rewritten.
+
+*(Added 2026-12-07, W2-3d.)* The session's readings (v), (w) and (x) of the same day, taken with answer 54a under the
+owner's direction of 2026-10-18, are quoted verbatim in bundle `sjl-15-001`'s README, in its note of 2026-12-07; each is
+the session's, not the owner's: (v) names window 2's own range citations of source lines by member, (w) puts a dated
+note on the self-check fixture where the fixture is described, and (x) records the gap in the gates' coverage that the
+CI run showed, each with its alternative there.
+
+*(Note of 2026-12-07, W2-3d, after that stage's review; the notes above are left as written.)* The note above on
+`beca5e98`'s commit message reads "W2-3c's review withdrew it". W2-3c's reviews found the move not admitted, since the
+hashed predeclared list admits an admission-only list only by a listed row and the fixture is in no list; the reading
+was withdrawn after those reviews by that stage's fixer, in its dated corrections to the stage's notes, and the question
+then went to the owner. Nothing else in that note changes.
 
 ## What this record does not decide
 

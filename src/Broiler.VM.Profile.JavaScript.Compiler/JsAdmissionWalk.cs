@@ -23,10 +23,13 @@ namespace Broiler.VM.Profile.JavaScript.Compiler;
 
 /// <summary>
 /// The admission walk: the policy and limit refusals the wide parser made during the parse, made over
-/// the shared tree after a parse that reported nothing, and before the numeric admission and the binder
-/// (JSD-0083, decision D18; milestone SJL-13.3, step 1), with the facts the wide parser recorded beside
-/// the tree: each admitted BigInt's value and whether the unit awaits at its top level (decision D20, as
+/// the shared tree after a parse that reported nothing, and before the numeric admission
+/// (JSD-0083, decision D18; milestone SJL-13.3, step 1), with the fact the wide parser recorded beside
+/// the tree that the lowering still reads: each admitted BigInt's value (decision D20, as
 /// JSD-0083's notes of 2026-11-13 on X6, D15 and D20 read "the lowering's at step 2").
+/// <i>(Revised 2026-12-05, at SJL-15.4's window 2, reading PR-W2-10: SJL-15.3's window 1 deleted the binder, the walk's top-level-await answer and the depth it kept for it, 53eaf9b1; the summary read "and before the numeric admission and the binder" and "the facts the wide parser
+/// recorded beside the tree: each admitted BigInt's value and whether the unit awaits at its top level"; whether a
+/// module awaits at its top level is the shared model's module record's, row MR2.)</i>
 /// </summary>
 /// <remarks>
 /// <para>
@@ -169,8 +172,9 @@ internal sealed class JsAdmissionWalk
 
     /// <summary>
     /// One statement, its children in the adapter's order: a <c>for … in</c> head, then its Annex B
-    /// initialiser, then the object, then the body; an <c>await using</c> or a <c>for await</c> is a
-    /// top-level await outside every function.
+    /// initialiser, then the object, then the body.
+    /// <i>(Revised 2026-12-05, at SJL-15.4's window 2, reading PR-W2-10: SJL-15.3's window 1 deleted the binder, the walk's top-level-await answer and the depth it kept for it, 53eaf9b1; it ended "; an <c>await using</c> or a <c>for await</c> is a top-level await outside every
+    /// function".)</i>
     /// </summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=BF9FF8
     // Broiler-Falsified-If: a statement's child that the walk visited at SJL-13.3 step 2's base is not visited, is visited in another order, or a child it did not visit there is visited
@@ -321,8 +325,9 @@ internal sealed class JsAdmissionWalk
     }
 
     /// <summary>
-    /// A variable declaration: an <c>await using</c> outside every function is a top-level await, and each
-    /// declarator's pattern, when it is not a name, comes before its initialiser.
+    /// A variable declaration: each declarator's pattern, when it is not a name, comes before its initialiser.
+    /// <i>(Revised 2026-12-05, at SJL-15.4's window 2, reading PR-W2-10: SJL-15.3's window 1 deleted the binder, the walk's top-level-await answer and the depth it kept for it, 53eaf9b1; it read "A variable declaration: an <c>await using</c> outside every function is a top-level
+    /// await, and each declarator's pattern, ...".)</i>
     /// </summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=AC4FED
     // Broiler-Human:        PENDING
@@ -377,7 +382,10 @@ internal sealed class JsAdmissionWalk
         Statements(function.Body);
     }
 
-    /// <summary>An arrow, at the depth it stands at: its parameters, then its body or its expression.</summary>
+    /// <summary>
+    /// An arrow: its parameters, then its body or its expression.
+    /// <i>(Revised 2026-12-05, at SJL-15.4's window 2, reading PR-W2-10: SJL-15.3's window 1 deleted the binder, the walk's top-level-await answer and the depth it kept for it, 53eaf9b1; it read "An arrow, at the depth it stands at: ...".)</i>
+    /// </summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=72322A
     // Broiler-Human:        PENDING
     private void Arrow(FunctionNode function)
@@ -468,8 +476,10 @@ internal sealed class JsAdmissionWalk
     }
 
     /// <summary>
-    /// A class: its heritage, then each member in source order, a member's key before its function; a
-    /// method and a static block one function deeper, and a field's initialiser at the class's depth.
+    /// A class: its heritage, then each member in source order, a member's key before its function.
+    /// <i>(Revised 2026-12-05, at SJL-15.4's window 2, reading PR-W2-10: SJL-15.3's window 1 deleted the binder, the walk's top-level-await answer and the depth it kept for it, 53eaf9b1; it ended "; a method and a static block one function deeper, and a field's initialiser at the
+    /// class's depth". The criterion's last clause, on a field's initialiser read one function deeper, is left as
+    /// written.)</i>
     /// </summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D0B532
     // Broiler-Falsified-If: a class's heritage, key or member function that the walk visited at SJL-13.3 step 2's base is not visited or is visited in another order, a decorator is visited, or a field's initialiser is read one function deeper
@@ -530,8 +540,10 @@ internal sealed class JsAdmissionWalk
     }
 
     /// <summary>
-    /// One expression, its children in the adapter's order; a parenthesis is the expression it holds, a
-    /// shorthand's value is not visited, and an <c>await</c> outside every function is a top-level await.
+    /// One expression, its children in the adapter's order; a parenthesis is the expression it holds, and a
+    /// shorthand's value is not visited.
+    /// <i>(Revised 2026-12-05, at SJL-15.4's window 2, reading PR-W2-10: SJL-15.3's window 1 deleted the binder, the walk's top-level-await answer and the depth it kept for it, 53eaf9b1; it ended ", a shorthand's value is not visited, and an <c>await</c> outside every function is
+    /// a top-level await".)</i>
     /// </summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=A38956
     // Broiler-Falsified-If: an expression's child that the walk visited at SJL-13.3 step 2's base is not visited, is visited in another order, or a child it did not visit there is visited

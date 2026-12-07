@@ -14372,3 +14372,23 @@ publish, wait for the nuget-package-availability and continue";
 [JSD-0083](decisions/0083-the-shared-syntax-library-and-the-wide-path.md)'s decision D30, read on the owner's answer of
 2026-11-29; the admission procedure this repository's main has used since `9d0f80e`, as `eng/packages/README.md` states
 it since 2026-11-01. 2026-11-29.
+
+### JSC-332
+
+**Where:** [`roadmap.parity.md`](roadmap.parity.md)'s paragraph on the BigInt literal's refusal, its sentence "reading
+the `n` the tokenizer already consumes and leaves on the token's raw text — `SliceTokenizer.FinishNumeric` says in its
+own comment that it does so *so that a parser can notice it*, and until this date only the slice parser did." The
+paragraph is left as written, with a dated note.
+
+**What the plan said.** The sentence names `SliceTokenizer.FinishNumeric` and "the slice parser", which the slice path
+kept after SJL-13's step 1 deleted the wide parser it also names ([JSC-326](#jsc-326)).
+
+**What replaced it.** SJL-15.4's window 2 deletes `SliceTokenizer.cs` and `SliceParser.cs` whole
+([JSD-0089](decisions/0089-the-slice-path-is-rebuilt-on-the-shared-tree-and-model.md), applying decision SJL-D-13 (a);
+[JSD-0088](decisions/0088-static-semantics-move-to-the-shared-frontend.md)'s deletion list at window 2): both paths
+parse with the shared syntax library, whose tokenizer reads a BigInt literal's `n` and whose tree carries the literal's
+kind, and the admission walk makes this family's BigInt refusals over that tree. The sentence is a record of what was
+true on its date.
+
+**Authority and date.** Decision SJL-D-13 (a), taken by the owner on 2026-10-11; JSD-0089; the window-2 branch
+`vm-w2-2026-12-04`'s deletion commit `94904b5e`. 2026-12-05.

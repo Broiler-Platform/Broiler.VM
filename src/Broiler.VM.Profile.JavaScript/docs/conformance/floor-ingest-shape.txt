@@ -12,8 +12,16 @@
 # was re-based rather than compared - which is what a floor does with an added test. Script rose by
 # the one added fixture that is scored; the two added fixtures that claim a proposal are excluded
 # before selection and are in no mode's total, which is the whole of what they are there to show.
+#
+# (Note of 2026-12-07, SJL-15.4's window 2.) Re-based by hand onto the suite's next revision with both rows unchanged.
+# The revision moved because one self-check fixture, a-refusal-the-manifest-made-and-not-the-language.js, was revised:
+# the slice path now meets the language's early error for its old source before the manifest's refusal, so the fixture
+# took a source the language accepts. No scored test changed, so neither host mode's figures move. The retired line
+# last below is the one the harness's own re-base writes, its reason in the harness's words; the comments above it are
+# kept, which the harness's re-base would have dropped.
 suite broiler.javascript.slice.ingest-shape
-revision 56c9c2dd92ac87be4bb31fec670c886e31b7e5483b4a4db71b65fd04275ecc61
+revision 1ff5439f20a1a09d41ba7d273b4fe626de3ce39074717adf3b020845090c35c7
 mode Script 4 4
 mode Module 1 1
 retired broiler.javascript.slice.ingest-shape@262902538401be83804f252624a6152c349b53e2d8da27ed4f10fcfb1a09c8f1 Script 3 3; Module 1 1 :: the suite revision moved
+retired broiler.javascript.slice.ingest-shape@56c9c2dd92ac87be4bb31fec670c886e31b7e5483b4a4db71b65fd04275ecc61 Script 4 4; Module 1 1 :: the suite revision moved

@@ -219,11 +219,17 @@ internal static class TemplateChecks
         var census = SliceConstructCensus.Take([source]);
         var answer = string.Join(" ", compiled.Diagnostics.Select(d => (int)d.Code + "@" + d.Line + ":" + d.Column));
 
+        // (Revised 2026-12-04, at SJL-15.4's window 2, by the owner's answer 43d of 2026-12-03, recorded in bundle
+        // sjl-15-001's dated rule file decision-rule-area-revised-2026-12-04.md: the slice path parses with the shared
+        // library, whose nesting bound refuses first, with no tree, so the manifest's template refusal never comes.
+        // The row read `!compiled.Succeeded && answer == "2104@1:9" && ...` and its detail "(expected 2104@1:9, a
+        // template outside the manifest)"; it now expects the library's nesting refusal, 2103 at 1:198. The census
+        // half is unchanged.)
         return (
             "template: the slice front end scans a template nested 100,000 deep to its end",
-            !compiled.Succeeded && answer == "2104@1:9" && census.FilesRead == 1 && census.FilesThatFaulted == 0,
-            $"refused `{answer}` (expected 2104@1:9, a template outside the manifest); census read " +
-                $"{census.FilesRead} file, {census.FilesThatFaulted} faulted");
+            !compiled.Succeeded && answer == "2103@1:198" && census.FilesRead == 1 && census.FilesThatFaulted == 0,
+            $"refused `{answer}` (expected 2103@1:198, the library's nesting bound, reached before the template is " +
+                $"refused); census read {census.FilesRead} file, {census.FilesThatFaulted} faulted");
     }
 
     /// <summary>

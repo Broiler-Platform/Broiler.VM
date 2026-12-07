@@ -79,6 +79,14 @@ public sealed class CompilationStackRuleTests
     /// <see cref="SharedSyntaxNamespace"/>. A library type named neither way, and imported by a
     /// <c>using</c> directive rather than named through its namespace, would still not be seen; step 1
     /// checks its parse entry against this test.
+    /// <i>(Re-read 2026-12-05, at SJL-15.4's window 2, with rule N19, JSD-0088's deletion list at window 2: the window
+    /// deletes <c>SliceParser</c> and <c>SliceTokenizer</c>, the last two of the three types the endings matched in
+    /// this assembly, so they match no type it declares now. The slice path parses through the shared library's
+    /// <c>SyntaxParser</c>, whose name the ending <c>Parser</c> matches, in <c>JsFrontend.ParseSlice</c>, which the
+    /// slice compiler and the census's <c>Take</c> reach on the declared compilation stack, as this rule reads it; the
+    /// endings stay, so that a stage of either name written again is seen. The remark
+    /// above is not edited: it read, and reads, "in this assembly the endings match those three types and nothing
+    /// else", which was true when it was written.)</i>
     /// </remarks>
     private static readonly string[] FrontEndStageSuffixes = ["Parser", "Tokenizer"];
 

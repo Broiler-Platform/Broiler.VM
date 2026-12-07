@@ -127,6 +127,10 @@
     "them and registers them by type with JsSyntax's types, in the paragraph that follows); JsFrontendDiagnostics and",
     "its texts, which map each shared code onto the registry and render it; and JsAdmissionWalk, which makes this",
     "family's BigInt and module-specifier refusals after the parse.",
+    "(Noted 2026-12-05, at SJL-15.4's window 2: \"SliceTokenizer stays for the slice path until SJL-15.4\" no longer",
+    "holds; window 2 deletes SliceTokenizer.cs whole and registers SliceTokenizer, SliceToken and SliceTokenKind by type,",
+    "in the paragraph of SJL-15.4 below. The rows above for SliceTokenizer's members, its wide-only members and the",
+    "fields of its nested TemplateScan, stay as written: an entry is never removed, and each is still refused.)",
     "",
     "SJL-13.3, step 2 (JSD-0087, applying JSD-0083's decisions D15 and D20, the latter as its note of 2026-11-13 reads",
     "it): the wide path's adapted tree and its adapter. The lowering, the binder, the numeric admission and the",
@@ -181,6 +185,36 @@
     "(Added 2026-11-30, after review, at SJL-15.3's window 1.) JsTreeFacts.ParenthesisedTarget, the lowering's own rule",
     "that a parenthesised name target infers no function name, is registered by member: its callers went with row NE1,",
     "the model's NamedEvaluationName answering instead, and the helper was left with none until review found it."
+ ,
+    "",
+    "SJL-15.4, window 2 (JSD-0088, 2026-12-05): the slice path's own front end. The slice path parses with",
+    "Broiler.ECMAScript.Frontend and reads its tree, its tokens and its semantic model, so SliceTokenizer.cs, SliceParser.cs",
+    "and SliceSyntax.cs are deleted whole (JSD-0088's decisions D60 and D-slicetree). Each type they declared directly in",
+    "a namespace is registered by type, which refuses its nested types and every member with it: SliceTokenizer,",
+    "SliceToken and SliceTokenKind; SliceParser; and SliceSyntax.cs's twenty-four tree records, SliceNode, SliceExpression",
+    "and SliceStatement and the records that derive from them, SliceProgram among them. JSD-0088's addition of 2026-12-04",
+    "to its deletion list adds, each registered by type: SliceConstructExpression and SliceConstructStatement, which",
+    "derived from the tree's records (reading PR-W2-5); SliceNodeIdentityComparer, keyed on SliceNode; and SliceBinding and",
+    "SliceBindingTable, the old stage's answer (reading PR-W2-3). SliceStaticSemantics stays, internal and static, with",
+    "its one entry over the model (reading PR-W2-7); its own scope analysis and its checks of rows the library makes are",
+    "registered by member, one row per distinct name: Scope, HoistVarBindings, VarDeclaratorsWithin, DeclareVar,",
+    "DeclareLexicalNames, DeclareLexical (which held the duplicate-declaration and constant-initialiser checks),",
+    "CheckVarLexicalIntersection (the collision check), EnterScope, LeaveScope, HoistingScope, Resolve (its scope walk),",
+    "CheckBindingName, VisitAssignmentTarget (the assignment-target check) and VisitExpression (which held the",
+    "legacy-octal check). Not registered, and named here by kind: the record parameters of every type deleted whole, its",
+    "constructors and the members of its enumerations (SliceTokenKind's), covered by its row; SliceStaticSemantics.Scope's",
+    "own members, covered by its row; the old stage's members that held none of the listed checks and that this reader",
+    "reads, which are deleted with it but are not on JSD-0088's list: its constructor, its Diagnostics, its walk",
+    "VisitConstruct, its Refuse and its fields; and its Validate(SliceProgram), whose name the entry",
+    "over the model keeps (reading PR-W2-7), so a row for it would refuse the member that stays. What stays is not here:",
+    "SliceSourceSpan and SliceDeclarationKind, which the wide path reads and which are made internal (reading PR-W2-2);",
+    "SliceConstructKind, SliceManifest and the census; the slice lowering and its allocation, SliceAllocation; and",
+    "SliceModelSemantics, the walk over the shared tree and model that the entry calls.",
+    "(Noted 2026-12-06, at SJL-15.4's window 2, by the owner's answer 52a, which revises answer 51c: VisitStatement",
+    "itself refused IllegalBreak and IllegalContinue, which JSD-0088's class R names among the checks the window-2",
+    "deletion list removes, so it is registered by member like VisitExpression, its replacedBy naming where they went,",
+    "SliceModelSemantics' loop checks. The old stage's members named by kind above read \"its walk VisitStatement and",
+    "VisitConstruct\".)"
   ],
   "retired": [
     {
@@ -351,7 +385,7 @@
     {
       "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceTokenizer.DigitValue",
       "milestone": "SJL-3.4",
-      "replacedBy": "Broiler.ECMAScript.Numbers.NumericLiterals.Evaluate, behind SliceTokenizer.TryLiteralValue (the value loops of ReadNumericLiteral)"
+      "replacedBy": "Broiler.ECMAScript.Numbers.NumericLiterals.Evaluate, behind the shared syntax library's numeric literals, which the slice path reads from the library's tree (revised 2026-12-05 at SJL-15.4's window 2, which deletes SliceTokenizer: it read \"behind SliceTokenizer.TryLiteralValue (the value loops of ReadNumericLiteral)\")"
     },
     {
       "member": "Broiler.VM.Profile.JavaScript.JsValue.ToInt32",
@@ -3397,6 +3431,246 @@
       "member": "Broiler.VM.Profile.JavaScript.Compiler.JsTreeFacts.ParenthesisedTarget",
       "milestone": "SJL-15.3",
       "replacedBy": "Broiler.ECMAScript.Semantics.SemanticModel.NamedEvaluationName, read by the lowering through JsModelView (row NE1)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceTokenizer",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Frontend's SyntaxParser's tokenizer, whose tokens the slice path's parse retains and its admission reads (JSD-0088's decision D60)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceToken",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax.Token, the shared tokenizer's token, retained by the slice path's parse"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceTokenKind",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's token kinds and the shared operator enumerations (BinaryOperator, UnaryOperator, AssignmentOperator, LogicalOperator, UpdateOperator), which the wide path reads (reading PR-W2-1)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceParser",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Frontend's SyntaxParser, called by the slice path through JsFrontend.ParseSlice with the semantic model on (JSD-0088's decision D60)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceNode",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceExpression",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStatement",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceNumericLiteral",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceBooleanLiteral",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStringLiteral",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceIdentifierReference",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceUnaryExpression",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceBinaryExpression",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceLogicalExpression",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceConditionalExpression",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceAssignmentExpression",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceDeclarator",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceVariableStatement",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceExpressionStatement",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceBlockStatement",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceIfStatement",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceWhileStatement",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceDoWhileStatement",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceForStatement",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceBreakStatement",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceContinueStatement",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceEmptyStatement",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceProgram",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Syntax's tree, which the slice static semantics, the slice lowering and the census read (JSD-0088's decision D-slicetree)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceConstructExpression",
+      "milestone": "SJL-15.4",
+      "replacedBy": "the shared tree's nodes, read onto SliceConstructKind by SliceModelSemantics' fixed map (reading PR-W2-5)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceConstructStatement",
+      "milestone": "SJL-15.4",
+      "replacedBy": "the shared tree's nodes, read onto SliceConstructKind by SliceModelSemantics' fixed map (reading PR-W2-5)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceNodeIdentityComparer",
+      "milestone": "SJL-15.4",
+      "replacedBy": "none needed: the shared semantic model keys its facts by the shared tree's nodes (reading PR-W2-3)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceBinding",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Semantics.Declaration, read into the slice path's one allocation, SliceAllocation, whose rows SliceCompilation.Bindings answers (reading PR-W2-3, decision D-tables)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceBindingTable",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Semantics.SemanticModel's declarations and resolutions, allocated once by SliceAllocation (reading PR-W2-3, decision D-tables)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.Scope",
+      "milestone": "SJL-15.4",
+      "replacedBy": "the shared semantic model's scopes and declarations (rows DE1-DE3, SL1), which SliceModelSemantics reads and does not compute"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.HoistVarBindings",
+      "milestone": "SJL-15.4",
+      "replacedBy": "the shared semantic model's scopes and declarations (rows DE1-DE3, SL1), which SliceModelSemantics reads and does not compute"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.VarDeclaratorsWithin",
+      "milestone": "SJL-15.4",
+      "replacedBy": "the shared semantic model's scopes and declarations (rows DE1-DE3, SL1), which SliceModelSemantics reads and does not compute"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.DeclareVar",
+      "milestone": "SJL-15.4",
+      "replacedBy": "the shared semantic model's scopes and declarations (rows DE1-DE3, SL1), which SliceModelSemantics reads and does not compute"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.DeclareLexicalNames",
+      "milestone": "SJL-15.4",
+      "replacedBy": "the shared semantic model's scopes and declarations (rows DE1-DE3, SL1), which SliceModelSemantics reads and does not compute"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.EnterScope",
+      "milestone": "SJL-15.4",
+      "replacedBy": "the shared semantic model's scopes and declarations (rows DE1-DE3, SL1), which SliceModelSemantics reads and does not compute"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.LeaveScope",
+      "milestone": "SJL-15.4",
+      "replacedBy": "the shared semantic model's scopes and declarations (rows DE1-DE3, SL1), which SliceModelSemantics reads and does not compute"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.HoistingScope",
+      "milestone": "SJL-15.4",
+      "replacedBy": "the shared semantic model's scopes and declarations (rows DE1-DE3, SL1), which SliceModelSemantics reads and does not compute"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.DeclareLexical",
+      "milestone": "SJL-15.4",
+      "replacedBy": "the shared semantic model's scopes and declarations (rows DE1-DE3, SL1), which SliceModelSemantics reads and does not compute; its duplicate-declaration and constant-initialiser checks are the library's early errors (rows DE3, EE1)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.CheckVarLexicalIntersection",
+      "milestone": "SJL-15.4",
+      "replacedBy": "the library's early error for a name both var- and lexically declared in one scope (row DE3)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.Resolve",
+      "milestone": "SJL-15.4",
+      "replacedBy": "Broiler.ECMAScript.Semantics.SemanticModel's resolutions (row RS1), which SliceModelSemantics reads for rows RS3 and RS4"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.CheckBindingName",
+      "milestone": "SJL-15.4",
+      "replacedBy": "the library's early error for a reserved word bound in strict code (row EE1)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.VisitAssignmentTarget",
+      "milestone": "SJL-15.4",
+      "replacedBy": "the library's early error for an invalid assignment target (row EE1); row RS4's refusal is SliceModelSemantics'"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.VisitExpression",
+      "milestone": "SJL-15.4",
+      "replacedBy": "the library's early error for a legacy octal literal in strict code (row EE1), and SliceModelSemantics' walk over the shared tree"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.VisitStatement",
+      "milestone": "SJL-15.4",
+      "replacedBy": "SliceModelSemantics' loop checks over the shared tree: its Statement refuses an unlabelled break or continue outside every while, do and for loop (the depth its Loop counts) with IllegalBreak and IllegalContinue, as VisitStatement refused them (the owner's answer 52a)"
     }
   ]
 }

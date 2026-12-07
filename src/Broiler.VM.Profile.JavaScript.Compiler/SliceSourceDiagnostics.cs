@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   5
-// Annotated:        5/5
+// Relevant units:   6
+// Annotated:        6/6
 // Exempt:           47
-// Human-reviewed:   0/5
+// Human-reviewed:   0/6
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  0/10 max
-// Unverified:       5
+// Unverified:       6
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -240,8 +240,13 @@ public enum SliceSourceDiagnosticCode
 
     /// <summary>A construct the front end admitted and the lowering has no arm for.</summary>
     /// <remarks>
-    /// Defensive: only the lowering's default arms answer it. Left
+    /// Defensive: no entry of the retained source corpus reaches it. The lowering's default arms answer it, and the
+    /// slice lowering answers it for a binding the shared model gives the kind <c>using</c>, outside the slice (the
+    /// owner's answer 47a of 2026-12-04), which the parse corpus's T051350 reaches. Left
     /// <see cref="ConstructOutsideManifest"/> at registry revision 19, and graded as it was.
+    /// <i>(Revised 2026-12-05, at SJL-15.4's window 2, the session's reading (j) of 2026-12-04: it read "Defensive:
+    /// only the lowering's default arms answer it.", which stopped being true at the window's fourth code
+    /// commit.)</i>
     /// </remarks>
     ConstructTheLoweringHasNoArmFor = 2304,
 
@@ -421,3 +426,17 @@ public sealed record SliceSourceDiagnostic(
                 System.Globalization.CultureInfo.InvariantCulture,
                 $"{(int)Code}:{Code} at {sourceName}:{Line}:{Column}: {Message}");
 }
+
+// (Moved here on 2026-12-04, at SJL-15.4's window 2, from SliceSyntax.cs, whose records window 2 deletes; reading
+// PR-W2-2 of bundle sjl-15-001: the wide path reads this type, so it stays, public until no public type names it.)
+// (Revised 2026-12-05, at the window's deletion commit, which deletes the public tree records that named it: made
+// internal, as reading PR-W2-2 orders. It read "public readonly record struct SliceSourceSpan(int Line, int Column);".)
+/// <summary>Where a node begins in the source text, one-based.</summary>
+/// <remarks>
+/// Every node carries one. A refusal from the validator names a position the reader can find, and
+/// the lowering writes the artifact's canonical position table from these, which is what makes the
+/// table mean something once there is a source to point back at.
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=616957
+// Broiler-Human:        PENDING
+internal readonly record struct SliceSourceSpan(int Line, int Column);
