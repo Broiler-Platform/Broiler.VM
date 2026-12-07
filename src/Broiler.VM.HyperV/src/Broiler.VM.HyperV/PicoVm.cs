@@ -8,7 +8,7 @@ using System.Runtime.Versioning;
 using System.Threading;
 using Broiler.VM.HyperV.Boot;
 using Broiler.VM.HyperV.Devices;
-using Broiler.VM.HyperV.Interop;
+using Broiler.Native.Windows.HyperV;
 
 namespace Broiler.VM.HyperV;
 

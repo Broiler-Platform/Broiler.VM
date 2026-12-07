@@ -14,4 +14,8 @@
     <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Broiler.Native.Windows" />
+  </ItemGroup>
+
 </Project>

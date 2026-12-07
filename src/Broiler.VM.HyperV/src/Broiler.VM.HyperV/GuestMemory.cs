@@ -7,7 +7,8 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
-using Broiler.VM.HyperV.Interop;
+using Broiler.Native.Windows.HyperV;
+using Broiler.Native.Windows.Memory;
 
 namespace Broiler.VM.HyperV;
 
@@ -156,11 +157,11 @@ public sealed unsafe class GuestMemory : IDisposable
             }
         }
 
-        void* host = Kernel32.VirtualAlloc(
+        void* host = VirtualMemoryNative.VirtualAlloc(
             null,
             (nuint)size,
-            Kernel32.MemCommit | Kernel32.MemReserve,
-            Kernel32.PageReadWrite);
+            VirtualMemoryNative.MemCommit | VirtualMemoryNative.MemReserve,
+            VirtualMemoryNative.PageReadWrite);
 
         if (host is null)
         {
@@ -174,7 +175,7 @@ public sealed unsafe class GuestMemory : IDisposable
         int hr = WhvNative.WHvMapGpaRange(partition, host, guestAddress, size, ToMapFlags(access));
         if (hr < 0)
         {
-            _ = Kernel32.VirtualFree(host, 0, Kernel32.MemRelease);
+            _ = VirtualMemoryNative.VirtualFree(host, 0, VirtualMemoryNative.MemRelease);
             throw HyperVException.Create(hr, "WHvMapGpaRange");
         }
 
@@ -323,7 +324,7 @@ public sealed unsafe class GuestMemory : IDisposable
             // A best effort: the partition may already be gone, and there is nothing useful to
             // do about a failure here beyond still releasing the host pages.
             _ = WhvNative.WHvUnmapGpaRange(partition, region.GuestAddress, region.Size);
-            _ = Kernel32.VirtualFree(region.HostPointer, 0, Kernel32.MemRelease);
+            _ = VirtualMemoryNative.VirtualFree(region.HostPointer, 0, VirtualMemoryNative.MemRelease);
         }
 
         regions.Clear();

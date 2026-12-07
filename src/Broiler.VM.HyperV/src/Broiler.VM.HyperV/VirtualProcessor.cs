@@ -5,7 +5,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
-using Broiler.VM.HyperV.Interop;
+using Broiler.Native.Windows.HyperV;
 
 namespace Broiler.VM.HyperV;
 
