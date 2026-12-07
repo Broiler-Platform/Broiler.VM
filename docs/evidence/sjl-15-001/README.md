@@ -2725,3 +2725,67 @@ and `hashes-post-corrections.sha256` is kept beside `hashes-post.sha256` there.
 The owner's answers to items 1 and 2 above, and parts S and J read on them; then this evidence's merge, which ends the
 hold of reading PR-W2-7h; v05 to v07's own change after it (answer 40a); SJL-15.5 in Broiler.JS; SJL-15.6 and SJL-15's
 exit reading; Broiler.JS's records note on Broiler.VM's merges (plan W2-10). Nothing here is declared met or accepted.
+
+### Notes after the review of the evidence head `2ed2642a` (2026-12-07)
+
+*(Added 2026-12-07 by W2-9's fixer, after the evidence head `2ed2642a` was pushed and reviewed; every text above is
+left as written, and each note quotes what it corrects. No note takes a reading, moves a verdict or changes a rule's
+words. What review found after the judgement is in a second hashed addendum,
+[`w2/stages/w2-9-judgement/readings-addendum-2-2026-12-07.md`](w2/stages/w2-9-judgement/readings-addendum-2-2026-12-07.md),
+SHA-256 `1428630d21ed45fc744dd4f8e6065cfcb0f053377f30c61b85fae96bd9c06e9c`, hashed at 2026-12-07T22:54:42Z.)*
+
+1. **Part S, answer 55a's two inputs.** The part S section above reads "class R for the rows whose after list is the
+   library's refusal the listing names (answer 55a's two inputs, T041590 and T041591, read in class R, show no
+   difference)". That is wrong: both differ at window 2, in their message alone. Each is refused at both commits with
+   one diagnostic whose code and place are the library's refusal 2005 at 49:1, the one answer 55a names, and its message
+   moves from the slice path's to the library's; reading S2 reads class R's message as the after report gives it, so
+   both are admitted in class R, and `w2/after/judgement/parts/b4-differences.tsv` counts them there (admitted by `R`,
+   "library 2005:49:1 (55a)"). No admission and no count moves (the addendum's item 1).
+2. **The answers this bundle records.** The paragraph under "The readings W2-9 took" cites "answers 40a to 61c and
+   readings (q) to (z)". Those ranges take in answers that are not this bundle's: 42a to 42c, 44a and 44b, 48a to 48d,
+   50a to 50c and 53a and 53b, SJL-15.5's, and 59a to 60d, SJL-15.5's and the v05 to v07 change's, which this bundle
+   does not record; and readings (s) to (u), SJL-15.5's. Read it as `readings.md` names them: answers 40a to 40c, 43a to
+   43d, 45a to 45d, 47a to 47d, 49a, 51a to 51c, 52a and 54a (before any run of window 2), 55a to 58b and 61a to 61c, and
+   readings (q), (r) and (v) to (z).
+3. **The MET lines, by line.** The part sections above cite the latest revision's change by file and change number;
+   their lines are: part A, `decision-rule-area-revised-2026-11-23.md:95-97` (change 3); part S,
+   `decision-rule-area-revised-2026-11-16b.md:56` (change 1), `decision-rule-area-revised-2026-12-04.md:212-214`
+   (change 4) and `decision-rule-area-revised-2026-12-04c.md:221-222` (change 2); part D,
+   `decision-rule-area-revised-2026-11-16.md:152-163` (change 7, its MET line; change 6, its controls, at `:146-151`);
+   part H, `decision-rule-area-revised-2026-11-16.md:170-171` (change 8); part J's exception,
+   `decision-rule-area-revised-2026-11-30.md:108` (change 5). Parts B, C, F, I and J give R0's line above.
+4. **Readings with no alternative.** Rows A4, B4, B5, S1, S-control, C1, D1, D2, F1, T1, H1, H2, I1 and J1 of the hashed
+   `readings.md`, and its row on the walk of `hashcheck-2.py`'s form, give no alternative not taken. The readings table
+   above shows "counting rows the window added" for H1 and H2 and "a speed claim" for J1 in its "Not taken" column; both
+   were written after the hash, with this section, are in no hashed file, and are read as "none". Each of these rows is
+   the owner's to confirm or overturn ("Left to the owner", item 3).
+5. **Part A's read script.** `parta-reads-w2.py` was changed at 22:12:27Z, after part A's read began at 22:11:59Z
+   ([`judgement-times.txt`](w2/stages/w2-9-judgement/judgement-times.txt)), in how it reads the binaries log ("one line
+   per list"); its first version and that version's output were not kept, unlike answer 38a's form, and the change was
+   recorded only in the script-hash log ([`scripts.sha256`](w2/stages/w2-9-judgement/scripts.sha256)). Whether the first
+   version read A1 complete is not known. Part A's reading does not rest on the second version alone: each binaries log
+   states its own count of lists and distinct lists, and W2-8b's `w2/after/parta-comparisons/completeness.txt`, written
+   before W2-9, reads one distinct list in each form at each commit, as the second version does (the addendum's item 2).
+6. **The final check.** Its scripts (`final-w2.sh`, `final-w2-steps.sh` and its first version, `manifest-check-w2.py`),
+   with the correction note on its first taking, are now kept in
+   [`w2/after/judgement/scripts/`](w2/after/judgement/scripts/), as W1-9 kept its own; W2-9's script-hash log and
+   [`judgement-times.txt`](w2/stages/w2-9-judgement/judgement-times.txt) are in `w2/stages/w2-9-judgement/`. It was taken
+   twice where the brief asks for one locked run (the note above of 2026-12-07, after the first final check), and reading
+   I-check's archive grew between the takings; the measured disk figures of both takings are in the addendum's item 4.
+   With these files added, the check is taken again, whole, in its own lock, at the evidence head that carries them and
+   the regenerated `manifest.json`. W2-9's `manifest-w2.py` now writes each part's reading over both windows without
+   saying its scope twice; its first version is kept beside it.
+7. **The import's lists.** [`w2/after/judgement/import/moves-note-2026-12-07.md`](w2/after/judgement/import/moves-note-2026-12-07.md)
+   says what `moves.tsv`'s `lists-sha256` column holds and which list covers each of the six moves whose before-and-after
+   check found no list; `w2/stages/w2-6b-listing/listing-in/sources.txt` is named by no hash list, and is covered by the
+   import's blob check and `manifest.json` alone. The final check reads window 1's hash lists as W1-9's `hashcheck-2.py`
+   read them, so window 1's coverage is W1-9's and is unchanged (the addendum's item 4).
+8. **"Left to the owner", item 2, part J.** Option (a), part J read NOT MET with no speed claim, is what the rule's own
+   reading prescribes: R0's part J adopts bundle `sjl-13-001`'s part J readings, which say "with several workloads, a
+   NOT MET under no change is likely, and the bundle reads it so". W2-9 held the part as a difference in no class, as
+   the brief's decision point asks; the hold is caution, not a gap in the rule.
+9. **"Left to the owner", a sixth item: the hosted `run.json` files.** The four window-2 `run.json` files
+   (`w2/base/hosted/`, `w2/after/hosted/`, and `w2/stages/w2-8b-part-a/hosted-dl/base/` and `after/`) are GitHub's full
+   REST records as downloaded and carry the repository owner's account name; window 1's were trimmed. They are
+   retained outputs, imported unchanged and already pushed on the evidence branch. Whether to keep them, or trim them
+   with a recorded departure before the merge, is the owner's.
