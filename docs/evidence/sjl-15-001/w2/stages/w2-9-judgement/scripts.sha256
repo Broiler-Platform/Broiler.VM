@@ -1,0 +1,29 @@
+1f912828cd5b52339e95c3a4f039e65a3906cf810771e9d3fbcc50fe4e2004c8  scripts/import-w2.sh
+# v2 of import-w2.sh, after v1 refused the move of ev/after at 2026-12-07T22:09:51Z because v1's moves.tsv sat under w2/after/ (v1 kept as scripts/import-w2-v1.sh.txt); hashed 2026-12-07T22:10:02Z
+72db0442e1a0ae2899231abf94ed32b349986614af410b7550549a4d9a9dda16  scripts/import-w2.sh
+1f912828cd5b52339e95c3a4f039e65a3906cf810771e9d3fbcc50fe4e2004c8  scripts/import-w2-v1.sh.txt
+255b73ced764cb19006ddb4b64aad47fa7a46e267670f9a46dcc2e5e0f39792e  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-j/scripts/blobcheck-w2.sh
+# blobcheck-w2.sh hashed 2026-12-07T22:10:25Z
+6b9899f60c5305b502cd41928bd14753ac879fc328e975f391a2dcd1cf1cb0b4  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-j/scripts/git-reads-w2.sh
+b004b7c2cb9202496b377c90704e50020deef2bf2eef05a890e30fb0d0d64f83  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-j/scripts/parta-reads-w2.py
+# parta-reads-w2.py v2 (the binaries log read one line per list), 2026-12-07T22:12:27Z
+74a604641697e9bcdd4babf6ce3f9900b048e6ff952ff2dc7a918201b63b127b  parta-reads-w2.py
+0b16f7c98c67803691afeebc12857ed174a4c113e90079042b573d614026ed16  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-j/scripts/parts-b4-w2.py
+# parts-b4-w2.py v2 (an accepted row's note is its binding table, not messages; v1 kept as parts-b4-w2-v1.py.txt), 2026-12-07T22:14:07Z
+b67ddd9c47fecd4f0bfcb94aa66fbc2b9338486ec6da3e829bb49ca49d19d008  parts-b4-w2.py
+0b16f7c98c67803691afeebc12857ed174a4c113e90079042b573d614026ed16  parts-b4-w2-v1.py.txt
+bce0834b89a1d5111a7775aa97dfec55068f6351ae40cf0a9d700c466f1a4577  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-j/scripts/parts-census-w2.py
+b5f36e241b747fde3b2320aad3fcfbcd263d86139dbefa5dbf691fb7c65451fd  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-j/scripts/partc-w2.py
+607d933bdd5bf111ebec2365b2360c503ca201af36060474d2de3f26a33a9f44  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-j/scripts/hashcheck-w2.py
+02aa572ca78c5f01de96e8d3e17eb8d8cb1d244d5656b73f42239989f0b05039  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-j/scripts/manifest-w2.py
+# final-check scripts hashed 2026-12-07T22:29:14Z, before their first run
+cbc081f00b3c4a4598cb08cc2a919a01a7e12022ab1a3315bc897f0f3fed5a9e  scripts/final-w2.sh
+8cf385969d5a060177222fe3af7b60098f58e3cc3addac42e8b095c000459bd1  scripts/final-w2-steps.sh
+d27521db5f7a52f9ac10be067799400af219269639fdf7a109fd015119a75e6e  scripts/manifest-check-w2.py
+607d933bdd5bf111ebec2365b2360c503ca201af36060474d2de3f26a33a9f44  scripts/hashcheck-w2.py
+# final-w2-steps.sh v2 (the composition register's evidence folders added), 2026-12-07T22:32:58Z
+7e4a5f3d662ba09c5e44f6cc92c667fc8163a838eac0e4bacfb2aa1db23ba058  scripts/final-w2-steps.sh
+8cf385969d5a060177222fe3af7b60098f58e3cc3addac42e8b095c000459bd1  scripts/final-w2-steps-v1.sh.txt
+# manifest-w2.py v2 (the readings' scope no longer said twice; v1 kept as scripts/manifest-w2-v1.py.txt), W2-9's fixer, 2026-12-07T22:54:35Z
+3d5c241e8969d4b323259581450f601f4611959ab93edc35fcadaa96f376ae59  scripts/manifest-w2.py
+02aa572ca78c5f01de96e8d3e17eb8d8cb1d244d5656b73f42239989f0b05039  scripts/manifest-w2-v1.py.txt

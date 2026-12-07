@@ -1,0 +1,73 @@
+"""manifest-w2.py (W2-9): W1-9's manifest.py with window 2 added; its form unchanged. Writes docs/evidence/sjl-15-001/manifest.json in bundles sjl-13-001's and sjl-13-002's form, describing the tree of
+<commit> under the bundle: every file there but the manifest, by the SHA-256 of its blob as git stores it.
+After SCRATCH/sjl-rest/s2/ev2/scripts/manifest.py (bundle sjl-13-002's). usage: manifest.py <repo> <commit>"""
+import hashlib, json, subprocess, sys
+repo, commit = sys.argv[1], sys.argv[2]
+B = 'docs/evidence/sjl-15-001/'
+def git(*a, text=True): return subprocess.run(['git', '-C', repo] + list(a), capture_output=True, text=text, check=True).stdout
+commit = git('rev-parse', commit).strip()
+AFTER = '7661ae1e6af332e4c722496b685d379f3adb5930'
+AFTER2 = '4e86bdb4a11eee0899967b8c73d12bd502d8df5c'; BASE2 = '2e41affbd2bcb20e09823f260764af64671596b1'
+names = [n for n in git('ls-tree', '-r', '--name-only', commit, B).splitlines() if n != B + 'manifest.json']
+files = {}
+for n in sorted(names, key=lambda s: s.encode('utf-8')):
+    files[n[len(B):]] = hashlib.sha256(git('cat-file', 'blob', '%s:%s' % (commit, n), text=False)).hexdigest()
+rules = {f: git('rev-parse', '%s:%s%s' % (commit, B, f)).strip() for f in
+         ['decision-rule-area.md'] + ['decision-rule-area-revised-2026-11-%s.md' % s for s in ('16', '16b', '23', '28', '30', '30b', '30c')] + ['decision-rule-area-revised-2026-12-%s.md' % s for s in ('04', '04b', '04c')] + ['decision-rule-area-revised-2026-12-%s-admitted.tsv.gz' % s for s in ('04', '04b', '04c')]}
+srcs = ['.github/workflows/test262-evidence.yml', 'eng/test262-evidence.py', 'eng/compare-test262-forms.py',
+        'eng/compare-parse-corpus.py', 'eng/collect-js-evidence.py', 'eng/admitted_packages.py',
+        'src/tests/conformance/pins/test262.pin', 'src/tests/vectors/pins/vectors.pin',
+        'src/tests/corpus/parse-1/corpus.manifest', 'src/tests/Broiler.VM.Architecture.Tests/rules.register.json',
+        'src/tests/Broiler.VM.Architecture.Tests/retired-members.json',
+        'src/compositions/Broiler.VM.Composition.JavaScript.SliceCompiler/ParseCorpus.cs',
+        'src/Broiler.VM.Profile.JavaScript/docs/api/public-api.txt', 'Directory.Packages.props',
+        'docs/evidence/sjl-13-001/collect-measurement.py', 'docs/evidence/sjl-13-001/inputs/fuzz-seeds.txt']
+B2W = ' over both windows (reading V1; README section of 2026-12-07)'
+HELD = 'window 1: read MET on its retained runs, limited to them; window 2: not read, held for the owner (README section of 2026-12-07, "Left to the owner")'
+m = {
+    'bundle': 'sjl-15-001',
+    'milestone': 'SJL-15',
+    'window': 'window 1, SJL-15.3 (the lowering reads the shared semantic model; the binder pass deleted), and window 2, SJL-15.4 (the slice path parses with the shared library and reads its tree and model; SliceParser, SliceTokenizer and the slice tree deleted)',
+    'collected-at': commit,
+    'describes': 'the tree of collected-at under docs/evidence/sjl-15-001/: every file there but this manifest, which is committed on top of it; each file listed by its path in the bundle and the SHA-256 of the bytes git stores for it at collected-at',
+    'worktree-clean': git('status', '--porcelain', '--', B).strip() == '',
+    'hash-method': 'sources and rule files: the git blob id of each path at source-revision, the window-1 after commit, and at source-revision-window-2, the window-2 after commit (rule files at collected-at, equal to the window-2 after commit\'s); the bundle\'s files: sha256 of each blob as git stores it at collected-at',
+    'commits': {
+        'rule': git('rev-parse', '8b4e7d62').strip(),
+        'tools': '0ef50e22280e871f62b63f87dafbbde6d6d947ab',
+        'pin': '61a9c37fd0369d14ee30bb95bc5633cc365f01de',
+        'sjl-13-002-after': '467ad7c395234b335c816b8f49ae5b505740e32c',
+        'window-1-base': '61a9c37fd0369d14ee30bb95bc5633cc365f01de',
+        'window-1-after': AFTER,
+        'window-1-merges': [AFTER],
+        'window-2-base': BASE2,
+        'window-2-after': AFTER2,
+        'window-2-merges': [AFTER2],
+        'window-2-listing': '4eeafd3f1f21b3f0e38eba5cbf132c0551c2f348',
+        'window-2-listing-note': '3f50a08d446c4ae9c85d2954b37ef3a2d16c0e92',
+        'default-branch-at-collection': 'c95834e9273c3e484a43c24a4ca54cc1267fdaa5 (the owner\'s direct push of 2026-12-07, one parent 4e86bdb4, read by no run; reading (z))',
+        'rule-revisions-2026-11-30-filed-by': {'30': '2fac4e858110c987ab77f6f99134cf286a30a25b', '30b': '1995e0e9c3f24d7d695a45f9e3c3b3b70bff53d5', '30c': 'db9a1fa2e6727cdb3aa189e56595951f3350fa62'},
+    },
+    'rule-files': rules,
+    'readings': {
+        'A': 'read MET on the retained runs of both windows' + B2W,
+        'B': 'read MET on the retained runs of both windows' + B2W,
+        'S': 'window 1: no difference in B4 or the census; window 2: not read, held for the owner (the census lines outside the list of record\'s rows, answer 55c; README section of 2026-12-07, "Left to the owner")',
+        'C': 'read MET on the retained runs of both windows' + B2W,
+        'D': 'read MET on the retained runs of both windows' + B2W,
+        'E': 'MET (judged at window 1 alone)',
+        'F': 'read MET on the retained runs of both windows' + B2W,
+        'G': 'MET (judged at window 1 alone); window 2 records the twins\' artifact hashes (answer 39a)',
+        'H': 'read MET on the retained runs of both windows' + B2W,
+        'I': 'read MET on the retained runs of both windows' + B2W,
+        'J': HELD + '; no speed claim (reading PR-14)',
+    },
+    'note': 'Broiler.VM bundle sjl-15-001 for SJL-15: the area rule (decision-rule-area.md, unchanged since the rule commit) and its ten dated revisions with the three admitted lists, the correspondence, the pin commit\'s listing (pin-13/), and window 1\'s evidence: the judged local runs at the base (base/) and the after commit (after/), part J\'s measurement (measurement/), part A\'s hosted runs (base/hosted/, after/hosted/), comparisons and local re-runs (after/parta-comparisons/, after/parta-rerun/), the controls (controls/), the first takings as records (first-takings/), the stages\' notes (stages/) and W1-9\'s reads (after/judgement/); and window 2\'s evidence under w2/: the listing of part S\'s classes R, C and H\'s further inputs with its script and dated note, the judged local runs at the base (w2/base/, with bytes-run/) and the after commit (w2/after/), part A\'s hosted runs (w2/base/hosted/, w2/after/hosted/), comparisons and local re-runs (w2/after/parta-comparisons/, w2/after/parta-rerun/), the controls (w2/controls/), the stopped base-bytes attempt (w2/first-takings/), the stages\' notes (w2/stages/) and W2-9\'s reads (w2/after/judgement/), with part J\'s measurement at window 2 under measurement/w2/. Window 1\'s bytes archives over GitHub\'s file limit are split byte-exact (each <name>.split.txt gives the whole archive\'s digest and the reassembly check). Each run folder\'s hashes.txt also hashes its own files, with the exceptions after/judgement/import/hash-lists.txt records; this manifest lists every file of the bundle once.',
+    'source-revision': AFTER,
+    'sources': {p: git('rev-parse', '%s:%s' % (AFTER, p)).strip() for p in srcs},
+    'source-revision-window-2': AFTER2,
+    'sources-window-2': {p: git('rev-parse', '%s:%s' % (AFTER2, p)).strip() for p in srcs},
+    'files': files,
+}
+open(repo + '/' + B + 'manifest.json', 'w', newline='\n').write(json.dumps(m, indent=2, ensure_ascii=False) + '\n')
+print(len(files), 'files')

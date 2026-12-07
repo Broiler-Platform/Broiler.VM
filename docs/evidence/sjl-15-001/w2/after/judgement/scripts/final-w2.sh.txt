@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# final-w2.sh <commit> <outdir>: W2-9's final check in answer 39d's form as the primary path (reading I-check), run
+# whole inside ONE run.sh lock by final-w2-steps.sh: the disk floor (8192 MiB plus the archive's size, reading (q)); a
+# dev-form archive of <commit> (no docs/evidence/ but docs/evidence/sjl-13-001/inputs/) plus every bundle's top-level
+# files under docs/evidence/ and the current milestone's bundle docs/evidence/vm-6/ whole; a Release build of
+# Broiler.VM.slnx with --disable-build-servers; the architecture tests and the contract tests; every hash list of the
+# bundle checked from git's blobs (hashcheck-w2.py git); manifest.json matched against the tree and every split
+# archive reassembled as a stream of its parts' blobs (manifest-check-w2.py); the tree deleted.
+E2=/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2
+NJ=/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-j
+c=$1; out=$2; w=/home/user/w2-final-build
+mkdir -p "$out"
+[ -e "$w" ] && { echo "REFUSED: $w exists" | tee -a "$out/status.txt"; exit 3; }
+mkdir -p "$w"
+bash $E2/scripts/run.sh final "$out" "$w" -- bash $NJ/scripts/final-w2-steps.sh "$c" "$out" "$w"
+rc=$?; echo "run rc=$rc $(date -u +%FT%TZ)" >> "$out/status.txt"
+rm -rf "$w"; echo "free-MiB-after-delete $(df -m / | awk 'NR==2{print $4}')" >> "$out/status.txt"
+echo DONE > "$out/DONE"; exit $rc

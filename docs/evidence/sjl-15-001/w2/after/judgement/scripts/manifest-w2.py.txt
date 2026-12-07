@@ -22,7 +22,7 @@ srcs = ['.github/workflows/test262-evidence.yml', 'eng/test262-evidence.py', 'en
         'src/compositions/Broiler.VM.Composition.JavaScript.SliceCompiler/ParseCorpus.cs',
         'src/Broiler.VM.Profile.JavaScript/docs/api/public-api.txt', 'Directory.Packages.props',
         'docs/evidence/sjl-13-001/collect-measurement.py', 'docs/evidence/sjl-13-001/inputs/fuzz-seeds.txt']
-B2W = ' over both windows (reading V1; README section of 2026-12-07)'
+B2W = ' (reading V1; README section of 2026-12-07)'  # v2, 2026-12-07: the scope was said twice
 HELD = 'window 1: read MET on its retained runs, limited to them; window 2: not read, held for the owner (README section of 2026-12-07, "Left to the owner")'
 m = {
     'bundle': 'sjl-15-001',
