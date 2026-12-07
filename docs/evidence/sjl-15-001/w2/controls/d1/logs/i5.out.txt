@@ -1,0 +1,29 @@
+Test run for /home/user/w2-ctl-build/d1/src/tests/Broiler.VM.Architecture.Tests/bin/Release/net10.0/Broiler.VM.Architecture.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v4.0.1+0f7d528729 (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.19]   Discovering: Broiler.VM.Architecture.Tests
+[xUnit.net 00:00:00.50]   Discovered:  Broiler.VM.Architecture.Tests
+[xUnit.net 00:00:00.66]   Starting:    Broiler.VM.Architecture.Tests
+[xUnit.net 00:00:02.93]       Assert.Empty() Failure: Collection was not empty
+[xUnit.net 00:00:02.93]       Collection: ["src/Broiler.VM.Profile.JavaScript.Compiler/Control"···]
+[xUnit.net 00:00:02.93]       Stack Trace:
+[xUnit.net 00:00:02.93]         /home/user/w2-ctl-build/d1/src/tests/Broiler.VM.Architecture.Tests/I5RetiredDuplicatesRuleTests.cs(114,0): at Broiler.VM.Architecture.Tests.I5RetiredDuplicatesRuleTests.I5_No_Retired_Member_Is_Declared_Again()
+[xUnit.net 00:00:02.93]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:02.93]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Broiler.VM.Architecture.Tests.I5RetiredDuplicatesRuleTests.I5_No_Retired_Member_Is_Declared_Again [2 s]
+  Error Message:
+   Assert.Empty() Failure: Collection was not empty
+Collection: ["src/Broiler.VM.Profile.JavaScript.Compiler/Control"···]
+  Stack Trace:
+     at Broiler.VM.Architecture.Tests.I5RetiredDuplicatesRuleTests.I5_No_Retired_Member_Is_Declared_Again() in /home/user/w2-ctl-build/d1/src/tests/Broiler.VM.Architecture.Tests/I5RetiredDuplicatesRuleTests.cs:line 114
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Broiler.VM.Architecture.Tests.I5RetiredDuplicatesRuleTests.I5_A_Retired_Member_Declared_Again_Is_Reported [7 ms]
+[xUnit.net 00:00:02.97]   Finished:    Broiler.VM.Architecture.Tests (ID = '8e8207c254514e9d892457b830bdd75dc0f379a8b944ff3636bec86ec7ca8639')
+
+Total tests: 2
+     Passed: 1
+     Failed: 1
+ Total time: 3.3123 Seconds
+Results File: /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/controls/d1/results/i5-control.trx
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

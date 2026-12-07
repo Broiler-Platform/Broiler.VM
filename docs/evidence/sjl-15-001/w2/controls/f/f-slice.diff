@@ -1,0 +1,25 @@
+--- a/src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs
++++ b/src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs
+@@ -86,8 +86,20 @@
+     internal static System.Collections.Generic.IReadOnlyList<SliceSourceDiagnostic> Validate(
+         ProgramNode tree,
+         Sem.SemanticModel model,
+-        System.Collections.Generic.IReadOnlyList<Token> tokens) =>
+-        SliceModelSemantics.Validate(tree, model, tokens);
++        System.Collections.Generic.IReadOnlyList<Token> tokens)
++    {
++        // CONTROL OF BUNDLE sjl-15-001, PART F, WINDOW 2 (R0:236; answer 38b; reading PR-W2-18). A scratch copy of the
++        // window-2 after commit only, never committed: the slice static semantics throws on one model fact the slice
++        // seeds reach, the unit's strictness as the model answers it (row FF1; every module-goal unit the library
++        // accepts has it), as window 1's control threw on the same fact in the wide lowering.
++        if (model.FactsOf(tree).IsStrict)
++        {
++            throw new System.InvalidOperationException(
++                "control of part F (window 2): the slice static semantics throws on a unit the model answers strict");
++        }
++
++        return SliceModelSemantics.Validate(tree, model, tokens);
++    }
+ }
+ 
+ /// <summary>

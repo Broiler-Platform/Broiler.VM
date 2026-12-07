@@ -1,0 +1,9 @@
+PASS K2-1 b4-join determinism exits 1: a B4 compilation of the population has four results that are not one hash and one table
+PASS K2-2 run 1 against run 2, or run 3's two compilations, differ (R0:195's 'or')
+PASS K2-4 part S's comparison (base against the patched after build) reports a binding-table difference among B4 inputs accepted on both sides (b4-join tables)
+PASS K2-5 [S] the same against W2-7's unpatched after run 1, so the difference is K2's (R16:180-183)
+PASS K2-6 the patched build compiled (exit 0, no error CS) and run 1 completed
+PASS R-1 the reverted tree's file list equals the clean archive's
+PASS R-2 the reverted build's slice compiler binaries equal W2-7's arm A list
+PASS R-3a part C's row passes on the reverted build: the wide lowering is deterministic
+PASS R-3b part C's row passes on the reverted build: the wide lowering declares lexical names in source order

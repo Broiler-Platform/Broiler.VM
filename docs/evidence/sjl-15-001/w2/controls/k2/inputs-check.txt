@@ -1,0 +1,5 @@
+ok W26_BASE_RUN1 /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/base/parse-corpus-run1.tsv.gz 70455a0589c1df341f420cfeac3a180c78cf228a53db0c81dc92604665235088
+ok W26_CENSUS_INPUTS /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/base/census-inputs.txt 03f98bcfd23a38aaef5923478dc5144744f01a04ed409eeac807280003b68823
+ok W26_CENSUS_TEST /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/base/census-test.txt 277c15a4877affc299b8e3a3efdf0e5a5dee29f0eece18c19a679fe3e38589e0
+ok W27_AFTER_RUN1 /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/after/parse-corpus-run1.tsv.gz 050198a56d69376772ec27f38d99681da0f7694243bb5437ab1f657ba185efbc
+ok W27_ARMA_LIST /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/after/armA-binaries-in-tree.sha256 c4760d5e18a1fb50cc8562aaa5c2e2124be6ca2ed24d26008a2a98040c1c465f

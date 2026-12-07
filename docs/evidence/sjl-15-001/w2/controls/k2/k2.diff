@@ -1,0 +1,38 @@
+--- a/src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs
++++ b/src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs
+@@ -240,7 +240,34 @@
+             }
+         }
+ 
+-        return new SliceAllocation([.. table], seen, lexical);
++        // CONTROL K2 OF BUNDLE sjl-15-001, PART C, WINDOW 2 (R0:195; R16:180-183; readings PR-W2-4 and PR-W2-17). A
++        // scratch copy of the window-2 after commit only, never committed: the slots of this one allocation are permuted
++        // by an unseeded shuffle (System.Random.Shared), so the lowering's slots (SlotOf) and the binding table
++        // (Table, which SliceCompilation.Bindings answers) move together, and two compilations of one input may differ.
++        var order = new int[table.Count];
++        for (var at = 0; at < order.Length; at++)
++        {
++            order[at] = at;
++        }
++
++        System.Random.Shared.Shuffle(order);
++        var shuffled = new (string Name, string Kind, int Slot)[table.Count];
++        foreach (var (name, kind, slot) in table)
++        {
++            shuffled[order[slot]] = (name, kind, order[slot]);
++        }
++
++        foreach (var name in new System.Collections.Generic.List<string>(seen.Keys))
++        {
++            seen[name] = order[seen[name]];
++        }
++
++        foreach (var declaration in new System.Collections.Generic.List<Sem.Declaration>(lexical.Keys))
++        {
++            lexical[declaration] = order[lexical[declaration]];
++        }
++
++        return new SliceAllocation(shuffled, seen, lexical);
+     }
+ 
+     // ---- the program ------------------------------------------------------------------------------------------

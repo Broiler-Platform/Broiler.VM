@@ -1,0 +1,19 @@
+# control D1 (SliceParser), 2026-12-07T17:44:11Z
+build exit 0; dotnet test exit 1 (its answer: the control makes a test fail; answer 37b)
+Broiler.VM.Architecture.Tests.I5RetiredDuplicatesRuleTests.I5_A_Retired_Member_Declared_Again_Is_Reported	Passed	
+Broiler.VM.Architecture.Tests.I5RetiredDuplicatesRuleTests.I5_No_Retired_Member_Is_Declared_Again	Failed	Assert.Empty() Failure: Collection was not empty Collection: ["src/Broiler.VM.Profile.JavaScript.Compiler/Control"···]
+[xUnit.net 00:00:02.93]       Assert.Empty() Failure: Collection was not empty
+[xUnit.net 00:00:02.93]       Collection: ["src/Broiler.VM.Profile.JavaScript.Compiler/Control"···]
+Assert.Empty() Failure: Collection was not empty
+Collection: ["src/Broiler.VM.Profile.JavaScript.Compiler/Control"···]
+Total tests: 2
+Passed: 1
+Failed: 1
+data: elements xUnit printed in the collection: 1
+PASS D-1 the copy with the control file built: the solution build exited 0 with no error CS
+PASS D-2 I5_No_Retired_Member_Is_Declared_Again failed at its Assert.Empty (I5 refused a declaration)
+PASS D-3 the refused declaration is in the control file (its path, as far as xUnit prints it)
+PASS D-4 I5_A_Retired_Member_Declared_Again_Is_Reported passed
+PASS D-5 two I5 tests ran
+SHOWN yes
+exit 0 (0 shown and reverted; 5 an answer-35c rerun; 6 not shown or revert check failed)

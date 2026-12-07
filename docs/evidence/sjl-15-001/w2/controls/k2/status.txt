@@ -1,0 +1,30 @@
+2026-12-07T17:00:16Z start control k2 pid 8136; 11147 MiB free
+2026-12-07T17:00:19Z start build (10961 MiB free)
+2026-12-07T17:01:38Z end build rc=0
+2026-12-07T17:01:38Z start checks (answer step: its exit is read, not rerun)
+2026-12-07T17:05:32Z end checks rc=1
+2026-12-07T17:05:32Z start k2-run1 (10816 MiB free)
+2026-12-07T17:14:38Z end k2-run1 rc=0
+2026-12-07T17:14:38Z start k2-run2 (10788 MiB free)
+2026-12-07T17:23:43Z end k2-run2 rc=0
+2026-12-07T17:23:43Z start k2-run3 (10760 MiB free)
+2026-12-07T17:36:47Z end k2-run3 rc=0
+2026-12-07T17:36:47Z start k2-determinism-b4 (answer step: its exit is read, not rerun)
+2026-12-07T17:37:04Z end k2-determinism-b4 rc=1
+2026-12-07T17:37:04Z start k2-determinism-b1b3 (answer step: its exit is read, not rerun)
+2026-12-07T17:37:22Z end k2-determinism-b1b3 rc=0
+2026-12-07T17:37:22Z start k2-identity-base (answer step: its exit is read, not rerun)
+2026-12-07T17:37:32Z end k2-identity-base rc=1
+2026-12-07T17:37:32Z start k2-identity-after (answer step: its exit is read, not rerun)
+2026-12-07T17:37:41Z end k2-identity-after rc=1
+2026-12-07T17:37:41Z start k2-tables-base (answer step: its exit is read, not rerun)
+2026-12-07T17:37:48Z end k2-tables-base rc=1
+2026-12-07T17:37:48Z start k2-tables-after (answer step: its exit is read, not rerun)
+2026-12-07T17:37:56Z end k2-tables-after rc=1
+2026-12-07T17:37:56Z made /home/user/w2-after-build for the reverted build (marker /home/user/w2-after-build/.w2-8-made)
+2026-12-07T17:37:57Z k2 reverted tree moved to /home/user/w2-after-build/tree, bin/ obj/ removed; content-sha256 cb89f0e0a72d1022347a07f98003a0bc6ef8d1e48d9e4424e1d611d848f1d7de
+2026-12-07T17:37:57Z start k2-reverted-build (10811 MiB free)
+2026-12-07T17:38:59Z end k2-reverted-build rc=0
+2026-12-07T17:38:59Z start reverted-checks (10667 MiB free)
+2026-12-07T17:42:59Z end reverted-checks rc=0
+2026-12-07T17:43:08Z build trees deleted (/home/user/w2-ctl-build, /home/user/w2-after-build/tree, /home/user/w2-after-build); 11035 MiB free

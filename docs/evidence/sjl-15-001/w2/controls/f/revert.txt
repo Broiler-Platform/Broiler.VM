@@ -1,0 +1,12 @@
+# F's revert, 2026-12-07T17:57:02Z
+# f: the reverted tree's file list (bin/ and obj/ excluded) against the clean archive's, 2026-12-07T17:53:56Z
+equal (6430 files)
+list sha256 c4760d5e18a1fb50cc8562aaa5c2e2124be6ca2ed24d26008a2a98040c1c465f, W2-7 arm A list sha256 c4760d5e18a1fb50cc8562aaa5c2e2124be6ca2ed24d26008a2a98040c1c465f
+equal to W2-7's arm A list (35 files)
+slice seed 1 reverted: exit 0; broiler-js-source-fuzz: no finding
+slice seed 2 reverted: exit 0; broiler-js-source-fuzz: no finding
+slice seed 3 reverted: exit 0; broiler-js-source-fuzz: no finding
+slice seed 4 reverted: exit 0; broiler-js-source-fuzz: no finding
+PASS R-1 the reverted tree's file list equals the clean archive's
+PASS R-2 the reverted build's slice compiler binaries equal W2-7's arm A list
+PASS R-3 each slice session on the reverted build reports no finding

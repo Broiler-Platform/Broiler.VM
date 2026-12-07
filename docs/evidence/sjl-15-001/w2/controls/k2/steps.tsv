@@ -1,0 +1,13 @@
+build	rc=0	started=2026-12-07T17:00:19Z	ended=2026-12-07T17:01:38Z	free-after=10816 MiB	load=4.24 1.74 0.73
+checks	rc=1	started=2026-12-07T17:01:38Z	ended=2026-12-07T17:05:32Z	free-after=10816 MiB	load=0.98 1.31 0.79
+k2-run1	rc=0	started=2026-12-07T17:05:33Z	ended=2026-12-07T17:14:38Z	free-after=10788 MiB	load=1.23 1.23 1.00
+k2-run2	rc=0	started=2026-12-07T17:14:38Z	ended=2026-12-07T17:23:43Z	free-after=10760 MiB	load=1.10 1.12 1.02
+k2-run3	rc=0	started=2026-12-07T17:23:43Z	ended=2026-12-07T17:36:47Z	free-after=10724 MiB	load=1.86 1.83 1.50
+k2-determinism-b4	rc=1	started=2026-12-07T17:36:47Z	ended=2026-12-07T17:37:04Z	free-after=10713 MiB	load=1.62 1.77 1.49
+k2-determinism-b1b3	rc=0	started=2026-12-07T17:37:04Z	ended=2026-12-07T17:37:22Z	free-after=10713 MiB	load=1.44 1.72 1.48
+k2-identity-base	rc=1	started=2026-12-07T17:37:23Z	ended=2026-12-07T17:37:32Z	free-after=10679 MiB	load=1.41 1.71 1.48
+k2-identity-after	rc=1	started=2026-12-07T17:37:32Z	ended=2026-12-07T17:37:41Z	free-after=10679 MiB	load=1.42 1.70 1.48
+k2-tables-base	rc=1	started=2026-12-07T17:37:41Z	ended=2026-12-07T17:37:48Z	free-after=10673 MiB	load=1.35 1.68 1.47
+k2-tables-after	rc=1	started=2026-12-07T17:37:49Z	ended=2026-12-07T17:37:56Z	free-after=10668 MiB	load=1.32 1.67 1.47
+k2-reverted-build	rc=0	started=2026-12-07T17:37:57Z	ended=2026-12-07T17:38:59Z	free-after=10667 MiB	load=4.13 2.51 1.78
+reverted-checks	rc=0	started=2026-12-07T17:38:59Z	ended=2026-12-07T17:42:59Z	free-after=10667 MiB	load=0.82 1.59 1.56

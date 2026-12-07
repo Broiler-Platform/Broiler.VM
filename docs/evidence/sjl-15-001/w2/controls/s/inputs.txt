@@ -1,0 +1,5 @@
+70455a0589c1df341f420cfeac3a180c78cf228a53db0c81dc92604665235088 /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/base/parse-corpus-run1.tsv.gz
+03f98bcfd23a38aaef5923478dc5144744f01a04ed409eeac807280003b68823 /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/base/census-inputs.txt
+277c15a4877affc299b8e3a3efdf0e5a5dee29f0eece18c19a679fe3e38589e0 /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/base/census-test.txt
+ffeb014c89c5ac366db6c385faf9b443fa9381ff72ae4e5b115206ac3e5324e9  eng/compare-parse-corpus.py
+1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc  src/tests/corpus/parse-1/corpus.manifest

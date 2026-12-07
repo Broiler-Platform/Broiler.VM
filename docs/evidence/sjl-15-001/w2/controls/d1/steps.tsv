@@ -1,0 +1,4 @@
+build	rc=0	started=2026-12-07T17:43:12Z	ended=2026-12-07T17:44:06Z	free-after=10715 MiB	load=8.15 3.53 2.23
+i5	rc=1	started=2026-12-07T17:44:07Z	ended=2026-12-07T17:44:11Z	free-after=10715 MiB	load=7.57 3.48 2.22
+d1-reverted-build	rc=0	started=2026-12-07T17:44:12Z	ended=2026-12-07T17:45:26Z	free-after=10714 MiB	load=6.40 4.04 2.52
+i5-reverted	rc=0	started=2026-12-07T17:45:27Z	ended=2026-12-07T17:45:31Z	free-after=10714 MiB	load=5.97 3.99 2.51

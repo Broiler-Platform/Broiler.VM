@@ -1,0 +1,7 @@
+PASS B-1 identity exits 1 (its answer that something differs; answer 37b)
+PASS B-2 no incomplete row
+PASS B-3 three differences
+PASS B-4 all three in B1
+PASS B-5 one outcome, one artifact, one diagnostics
+PASS B-6 three data rows, each unclassified
+PASS B-7 the rows are the compilations the notes name

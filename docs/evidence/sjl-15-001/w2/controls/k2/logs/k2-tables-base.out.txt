@@ -1,0 +1,7 @@
+# b4-join tables (W2-8; bundle sjl-15-001 parts S and C at window 2); it decides no class
+# base /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/base/parse-corpus-run1.tsv.gz
+# after /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/controls/k2/k2-run1.tsv.gz
+# manifest-sha256 1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc (both reports checked against /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/controls/k2/tools/corpus.manifest)
+# B4 compilations accepted on both sides 266
+# B4 compilations accepted on both sides whose binding table differs 52
+#   of which the artifact's hash or length also differs 52

@@ -1,0 +1,2 @@
+Broiler.VM.Architecture.Tests.I5RetiredDuplicatesRuleTests.I5_A_Retired_Member_Declared_Again_Is_Reported	Passed	
+Broiler.VM.Architecture.Tests.I5RetiredDuplicatesRuleTests.I5_No_Retired_Member_Is_Declared_Again	Failed	Assert.Empty() Failure: Collection was not empty Collection: ["src/Broiler.VM.Profile.JavaScript.Compiler/Control"···]
