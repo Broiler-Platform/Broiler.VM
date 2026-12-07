@@ -666,9 +666,9 @@ as written.
    merges; the clause and the notes above are left as written.)* Window 2's runs are taken, and the listing of classes
    R and C and of class H's further inputs was committed and pushed in the bundle before any after run. Part S is not
    read there yet: every difference of the slice corpus's sub-population B4 is in class H or R or in a row of the dated
-   files' list of record, and the slice path's binding tables and slot order do not move, but whether the census lines
-   that move outside that list's rows are class C under the owner's answer 55c is put to the owner. The clause is not
-   met here: its reading is SJL-15's exit reading's (SJL-15.6), and nothing is accepted.
+   files' list of record, and no input accepted at both commits differs in its artifact or binding table, but whether
+   the census lines that move outside that list's rows are class C under the owner's answer 55c is put to the owner.
+   The clause is not met here: its reading is SJL-15's exit reading's (SJL-15.6), and nothing is accepted.
 6. Artifacts are byte-identical, or every difference is classified.
 7. test262 in both forms meets the rule.
 8. Rules N5 to N9, N12, N16 and N19 hold.

@@ -12903,9 +12903,9 @@ read by no run, is recorded in the bundle as the session's reading (z). Window 2
 - **The runs.** Part A's hosted runs were dispatched at the base and, after the listing of part S's classes R and C was
   committed and pushed in the bundle, at the after commit, and imported as downloaded. The other parts' runs were taken
   locally from clean archives of both commits behind the gate, the base's before the listing and every after run after
-  it; then the controls and part A's local re-runs. Each judged stage had a verifier. The owner's answers 55a to 61c, of
-  2026-12-07, rule on the listing's items and on how each run and each read inside a lock stands; the bundle quotes
-  them verbatim. Every run, control and record is retained in the bundle, with its hash lists.
+  it; then the controls and part A's local re-runs. Each judged stage had a verifier. The owner's answers 55a to 58b
+  and 61a to 61c, of 2026-12-07, rule on the listing's items and on how each run and each read inside a lock stands;
+  the bundle quotes them verbatim. Every run, control and record is retained in the bundle, with its hash lists.
 - **The readings, per part, over both windows.** Parts A, B, C, D, F, H and I are read met on the retained runs of both
   windows; parts E and G stand met as judged at window 1. Parts S and J are not read: in part S, the census lines that
   move outside the rows of the dated rule files' list of record turn on how the owner's answer 55c is read, and in part

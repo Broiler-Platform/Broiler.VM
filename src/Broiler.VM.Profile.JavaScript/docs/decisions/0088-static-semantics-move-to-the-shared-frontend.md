@@ -2572,7 +2572,7 @@ Nothing here is met or accepted.
 - **Each leftover's disposition, at the after commit, read on window 2's runs** (the code's record above gives each
   commit):
   - *L3 and L4, the `""` loads* (answers 36b and 40b), at `02928bcb`: fixed in window 2; no corpus input, vector or
-    test262 test has the shape, and the four `BinderChecks` rows on modules from `""` keep their pins, as part H reads.
+    test262 test has the shape, and the `BinderChecks` rows on modules from `""` keep their pins, as part H reads.
   - *L5, `JsTreeFacts.Exports`' unread output* (reading PR-W2-8), at `2a3422bf`: a criterion change under rule J10; part
     B reports no difference in B1, B2, B3 or B5.
   - *L6, the stale comments* (reading PR-W2-10), at `bd42b29f`: comment lines only; part H reads no row revised.
@@ -2589,7 +2589,8 @@ Nothing here is met or accepted.
   - *Answer 35d's correction*: made in Broiler.JS at corpus revision 45 (Broiler-Platform/Broiler.JS#1156), as the
     bundle's README records.
   - *The gate-coverage gap of reading (x)*: recorded in the bundle's README; the evidence branch's final check builds
-    from a dev-form archive with every bundle's top-level files beside it, so rule H3 reads every bundle README there.
+    from a dev-form archive with every bundle's top-level files and the composition register's evidence folders beside
+    it, so rule H3 reads every bundle README there.
   - *The MR1 observation* (flag only, no reading taken): still information for the owner; no run reads it.
 - **SJL-D-13's record**: [JSD-0089](0089-the-slice-path-is-rebuilt-on-the-shared-tree-and-model.md) gains a dated note
   pointing to the bundle's reading of part S, which waits as above.
