@@ -1,0 +1,27 @@
+2026-12-07T11:58:46Z start base 2e41affbd2bcb20e09823f260764af64671596b1 pid 3646
+2026-12-07T11:59:06Z start build (8582 MiB free)
+2026-12-07T12:00:22Z end build rc=0
+2026-12-07T12:00:22Z start parse-corpus-run1 (8436 MiB free)
+2026-12-07T12:08:53Z end parse-corpus-run1 rc=0
+2026-12-07T12:08:53Z start census-inputs (8368 MiB free)
+2026-12-07T12:08:55Z end census-inputs rc=0
+2026-12-07T12:08:56Z start census-test (8121 MiB free)
+2026-12-07T12:09:12Z end census-test rc=0
+2026-12-07T12:09:13Z start checks (8368 MiB free)
+2026-12-07T12:13:50Z end checks rc=0
+2026-12-07T12:13:50Z start partd (8368 MiB free)
+2026-12-07T12:14:26Z end partd rc=0
+2026-12-07T12:14:26Z start fuzz-wide (8366 MiB free)
+2026-12-07T12:14:38Z end fuzz-wide rc=0
+2026-12-07T12:14:38Z start fuzz-slice-1 (8366 MiB free)
+2026-12-07T12:15:11Z end fuzz-slice-1 rc=0
+2026-12-07T12:15:11Z start fuzz-slice-2 (8366 MiB free)
+2026-12-07T12:15:41Z end fuzz-slice-2 rc=0
+2026-12-07T12:15:41Z start fuzz-slice-3 (8366 MiB free)
+2026-12-07T12:16:12Z end fuzz-slice-3 rc=0
+2026-12-07T12:16:12Z start fuzz-slice-4 (8366 MiB free)
+2026-12-07T12:16:42Z end fuzz-slice-4 rc=0
+2026-12-07T12:16:42Z start twins-hash (8366 MiB free)
+2026-12-07T12:16:43Z end twins-hash rc=0
+2026-12-07T12:16:43Z arm B moved to /home/user/w2-armB/net10.0, every file's sha256 unchanged (35 files, 10 MiB)
+2026-12-07T12:16:52Z tree /home/user/w2-base-build deleted; 11142 MiB free

@@ -1,0 +1,12 @@
+build	rc=0	started=2026-12-07T11:59:07Z	ended=2026-12-07T12:00:22Z	free-after=8436 MiB	load=3.34 1.22 0.63
+parse-corpus-run1	rc=0	started=2026-12-07T12:00:22Z	ended=2026-12-07T12:08:53Z	free-after=8368 MiB	load=1.21 1.18 0.87
+census-inputs	rc=0	started=2026-12-07T12:08:53Z	ended=2026-12-07T12:08:55Z	free-after=8368 MiB	load=1.21 1.18 0.87
+census-test	rc=0	started=2026-12-07T12:08:56Z	ended=2026-12-07T12:09:12Z	free-after=8121 MiB	load=1.23 1.18 0.88
+checks	rc=0	started=2026-12-07T12:09:13Z	ended=2026-12-07T12:13:50Z	free-after=8368 MiB	load=1.00 1.10 0.93
+partd	rc=0	started=2026-12-07T12:13:50Z	ended=2026-12-07T12:14:26Z	free-after=8366 MiB	load=2.19 1.39 1.03
+fuzz-wide	rc=0	started=2026-12-07T12:14:27Z	ended=2026-12-07T12:14:38Z	free-after=8366 MiB	load=2.01 1.38 1.04
+fuzz-slice-1	rc=0	started=2026-12-07T12:14:39Z	ended=2026-12-07T12:15:11Z	free-after=8366 MiB	load=1.61 1.35 1.04
+fuzz-slice-2	rc=0	started=2026-12-07T12:15:11Z	ended=2026-12-07T12:15:41Z	free-after=8366 MiB	load=1.42 1.33 1.04
+fuzz-slice-3	rc=0	started=2026-12-07T12:15:41Z	ended=2026-12-07T12:16:12Z	free-after=8366 MiB	load=1.23 1.29 1.04
+fuzz-slice-4	rc=0	started=2026-12-07T12:16:12Z	ended=2026-12-07T12:16:42Z	free-after=8366 MiB	load=1.14 1.26 1.03
+twins-hash	rc=0	started=2026-12-07T12:16:43Z	ended=2026-12-07T12:16:43Z	free-after=8366 MiB	load=1.14 1.26 1.03

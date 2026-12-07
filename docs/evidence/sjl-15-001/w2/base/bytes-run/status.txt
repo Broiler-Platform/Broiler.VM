@@ -1,0 +1,4 @@
+2026-12-07T14:16:22Z start base-bytes 2e41affbd2bcb20e09823f260764af64671596b1 pid 21148; keys 8b05836fa1808ba5cac594e2bbaba9a91b37a0e66000f4521af45310026eacc0 (9 lines)
+2026-12-07T14:16:41Z start bytes-base (8500 MiB free)
+2026-12-07T14:16:43Z end bytes-base rc=0
+2026-12-07T14:16:47Z tree /home/user/w2-base-build deleted; 11107 MiB free
