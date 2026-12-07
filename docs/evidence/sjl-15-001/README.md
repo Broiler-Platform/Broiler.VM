@@ -2346,6 +2346,14 @@ as becoming accepted (answer 45a) as not admitted; line W2 admits such an input 
 on its artifact or binding table", and the second version reads it so. Both versions are kept in
 [`w2/after/judgement/scripts/`](w2/after/judgement/scripts/).
 
+*(Added 2026-12-07, after W2-9's first final check at `7bf6e201`; the table above is left as written.)* Reading
+I-check's row names the `docs/evidence/` files the architecture tests read as "every bundle's top-level files and the
+current milestone's bundle". Rules K3 and K4 also read the folders the composition register names in its evidence
+column (`docs/evidence/sjl-9-001/cutover/closures` and `docs/evidence/sjl-13-001/after/publication/closures` among them),
+and failed on the archive that left them out; the build, the contract tests, the hash lists and the manifest check
+passed there. The final check is taken again, whole, in its own lock, with those folders in its archive; the first
+taking is kept in the session's notes. No part reads the final check.
+
 ### The commits, and the conditions the rule's header sets
 
 [`w2/after/judgement/commits/commit-conditions.txt`](w2/after/judgement/commits/commit-conditions.txt) and
