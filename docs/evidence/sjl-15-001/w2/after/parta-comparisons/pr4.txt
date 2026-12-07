@@ -1,0 +1,149 @@
+# PR-4: the hosted machine of each W2-5 run, as its own files say it (file:line: quoted line); read as configured, no reading taken here
+## base (run 47811371431)
+run.json: "id": 47811371431
+run.json: "head_sha": "4e86bdb4a11eee0899967b8c73d12bd502d8df5c"
+run.json: "head_branch": "main"
+run.json: "path": ".github/workflows/test262-evidence.yml"
+run.json: "event": "workflow_dispatch"
+run.json: "status": "completed"
+run.json: "conclusion": "success"
+run.json: "created_at": "2026-12-07T11:34:01Z"
+run.json: "run_started_at": "2026-12-07T11:34:01Z"
+run.json: "updated_at": "2026-12-07T11:44:26Z"
+run.json: "run_attempt": 1
+extracted/run.txt:2:workflow run: https://github.com/Broiler-Platform/Broiler.VM/actions/runs/47811371431 (attempt 1)
+extracted/run.txt:3:dispatched ref: refs/heads/main at 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+extracted/run.txt:4:tested commit: 2e41affbd2bcb20e09823f260764af64671596b1
+extracted/run.txt:5:tested tree: clean
+extracted/run.txt:6:inputs: {"commit": "2e41affbd2bcb20e09823f260764af64671596b1", "forms": "both"}
+extracted/run.txt:7:forms: bytecode native
+extracted/run.txt:8:partition: 4 runners of 4 shards per form, 16 shards
+extracted/run.txt:9:allowance: fuel=100000000 wallClockMs=5000
+extracted/run.txt:10:suite pin: src/tests/conformance/pins/test262.pin sha256=794eea961c9a912f28034312f5b044135111494d23deb83474d29ad6f03ee7b6
+extracted/run.txt:11:merging job: image ubuntu24 20261129.29.1; Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 x86_64 cpus=4; sdk 11.0.100
+extracted/run.txt:12:runners: each form's <run>.runners.txt
+extracted/wide-bytecode.runners.txt:1:# slice-bytecode-0
+extracted/wide-bytecode.runners.txt:2:image ubuntu24 20261129.29.1
+extracted/wide-bytecode.runners.txt:3:runner GitHub Actions 1000028668 Linux X64
+extracted/wide-bytecode.runners.txt:4:machine Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 x86_64 cpus=4
+extracted/wide-bytecode.runners.txt:5:sdk 11.0.100
+extracted/wide-bytecode.runners.txt:6:native backend, as the harness reports it: form native (x86-64-sysv)
+extracted/wide-bytecode.runners.txt:7:# slice-bytecode-1
+extracted/wide-bytecode.runners.txt:8:image ubuntu24 20261129.29.1
+extracted/wide-bytecode.runners.txt:9:runner GitHub Actions 1000028667 Linux X64
+extracted/wide-bytecode.runners.txt:10:machine Linux-7.0.0-1018-aws-x86_64-with-glibc2.39 x86_64 cpus=4
+extracted/wide-bytecode.runners.txt:11:sdk 11.0.100
+extracted/wide-bytecode.runners.txt:12:native backend, as the harness reports it: form native (x86-64-sysv)
+extracted/wide-bytecode.runners.txt:13:# slice-bytecode-2
+extracted/wide-bytecode.runners.txt:14:image ubuntu24 20261129.29.1
+extracted/wide-bytecode.runners.txt:15:runner GitHub Actions 1000028669 Linux X64
+extracted/wide-bytecode.runners.txt:16:machine Linux-7.0.0-1018-aws-x86_64-with-glibc2.39 x86_64 cpus=4
+extracted/wide-bytecode.runners.txt:17:sdk 11.0.100
+extracted/wide-bytecode.runners.txt:18:native backend, as the harness reports it: form native (x86-64-sysv)
+extracted/wide-bytecode.runners.txt:19:# slice-bytecode-3
+extracted/wide-bytecode.runners.txt:20:image ubuntu24 20261129.29.1
+extracted/wide-bytecode.runners.txt:21:runner GitHub Actions 1000028670 Linux X64
+extracted/wide-bytecode.runners.txt:22:machine Linux-7.0.0-1018-aws-x86_64-with-glibc2.39 x86_64 cpus=4
+extracted/wide-bytecode.runners.txt:23:sdk 11.0.100
+extracted/wide-bytecode.runners.txt:24:native backend, as the harness reports it: form native (x86-64-sysv)
+extracted/wide-bytecode.runners.txt: distinct images: 4 image ubuntu24 20261129.29.1;; distinct sdk: 4 sdk 11.0.100;
+extracted/wide-native.runners.txt:1:# slice-native-0
+extracted/wide-native.runners.txt:2:image ubuntu24 20261129.29.1
+extracted/wide-native.runners.txt:3:runner GitHub Actions 1000028671 Linux X64
+extracted/wide-native.runners.txt:4:machine Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 x86_64 cpus=4
+extracted/wide-native.runners.txt:5:sdk 11.0.100
+extracted/wide-native.runners.txt:6:native backend, as the harness reports it: form native (x86-64-sysv)
+extracted/wide-native.runners.txt:7:# slice-native-1
+extracted/wide-native.runners.txt:8:image ubuntu24 20261129.29.1
+extracted/wide-native.runners.txt:9:runner GitHub Actions 1000028665 Linux X64
+extracted/wide-native.runners.txt:10:machine Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 x86_64 cpus=4
+extracted/wide-native.runners.txt:11:sdk 11.0.100
+extracted/wide-native.runners.txt:12:native backend, as the harness reports it: form native (x86-64-sysv)
+extracted/wide-native.runners.txt:13:# slice-native-2
+extracted/wide-native.runners.txt:14:image ubuntu24 20261129.29.1
+extracted/wide-native.runners.txt:15:runner GitHub Actions 1000028664 Linux X64
+extracted/wide-native.runners.txt:16:machine Linux-7.0.0-1018-aws-x86_64-with-glibc2.39 x86_64 cpus=4
+extracted/wide-native.runners.txt:17:sdk 11.0.100
+extracted/wide-native.runners.txt:18:native backend, as the harness reports it: form native (x86-64-sysv)
+extracted/wide-native.runners.txt:19:# slice-native-3
+extracted/wide-native.runners.txt:20:image ubuntu24 20261129.29.1
+extracted/wide-native.runners.txt:21:runner GitHub Actions 1000028666 Linux X64
+extracted/wide-native.runners.txt:22:machine Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 x86_64 cpus=4
+extracted/wide-native.runners.txt:23:sdk 11.0.100
+extracted/wide-native.runners.txt:24:native backend, as the harness reports it: form native (x86-64-sysv)
+extracted/wide-native.runners.txt: distinct images: 4 image ubuntu24 20261129.29.1;; distinct sdk: 4 sdk 11.0.100;
+extracted/test262-binary.txt: Broiler.VM.Composition.JavaScript.Conformance.dll sha256=8cb6ac20b76bb358cc0cc3058c7eb9590073f5eab6f1fe82b6c394a16d5af899
+## after (run 47824911442)
+run.json: "id": 47824911442
+run.json: "head_sha": "4e86bdb4a11eee0899967b8c73d12bd502d8df5c"
+run.json: "head_branch": "main"
+run.json: "path": ".github/workflows/test262-evidence.yml"
+run.json: "event": "workflow_dispatch"
+run.json: "status": "completed"
+run.json: "conclusion": "success"
+run.json: "created_at": "2026-12-07T12:54:37Z"
+run.json: "run_started_at": "2026-12-07T12:54:37Z"
+run.json: "updated_at": "2026-12-07T13:03:30Z"
+run.json: "run_attempt": 1
+extracted/run.txt:2:workflow run: https://github.com/Broiler-Platform/Broiler.VM/actions/runs/47824911442 (attempt 1)
+extracted/run.txt:3:dispatched ref: refs/heads/main at 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+extracted/run.txt:4:tested commit: 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+extracted/run.txt:5:tested tree: clean
+extracted/run.txt:6:inputs: {"commit": "4e86bdb4a11eee0899967b8c73d12bd502d8df5c", "forms": "both"}
+extracted/run.txt:7:forms: bytecode native
+extracted/run.txt:8:partition: 4 runners of 4 shards per form, 16 shards
+extracted/run.txt:9:allowance: fuel=100000000 wallClockMs=5000
+extracted/run.txt:10:suite pin: src/tests/conformance/pins/test262.pin sha256=794eea961c9a912f28034312f5b044135111494d23deb83474d29ad6f03ee7b6
+extracted/run.txt:11:merging job: image ubuntu24 20261129.29.1; Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 x86_64 cpus=4; sdk 11.0.100
+extracted/run.txt:12:runners: each form's <run>.runners.txt
+extracted/wide-bytecode.runners.txt:1:# slice-bytecode-0
+extracted/wide-bytecode.runners.txt:2:image ubuntu24 20261129.29.1
+extracted/wide-bytecode.runners.txt:3:runner GitHub Actions 1000028678 Linux X64
+extracted/wide-bytecode.runners.txt:4:machine Linux-7.0.0-1018-aws-x86_64-with-glibc2.39 x86_64 cpus=4
+extracted/wide-bytecode.runners.txt:5:sdk 11.0.100
+extracted/wide-bytecode.runners.txt:6:native backend, as the harness reports it: form native (x86-64-sysv)
+extracted/wide-bytecode.runners.txt:7:# slice-bytecode-1
+extracted/wide-bytecode.runners.txt:8:image ubuntu24 20261129.29.1
+extracted/wide-bytecode.runners.txt:9:runner GitHub Actions 1000028680 Linux X64
+extracted/wide-bytecode.runners.txt:10:machine Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 x86_64 cpus=4
+extracted/wide-bytecode.runners.txt:11:sdk 11.0.100
+extracted/wide-bytecode.runners.txt:12:native backend, as the harness reports it: form native (x86-64-sysv)
+extracted/wide-bytecode.runners.txt:13:# slice-bytecode-2
+extracted/wide-bytecode.runners.txt:14:image ubuntu24 20261129.29.1
+extracted/wide-bytecode.runners.txt:15:runner GitHub Actions 1000028677 Linux X64
+extracted/wide-bytecode.runners.txt:16:machine Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 x86_64 cpus=4
+extracted/wide-bytecode.runners.txt:17:sdk 11.0.100
+extracted/wide-bytecode.runners.txt:18:native backend, as the harness reports it: form native (x86-64-sysv)
+extracted/wide-bytecode.runners.txt:19:# slice-bytecode-3
+extracted/wide-bytecode.runners.txt:20:image ubuntu24 20261129.29.1
+extracted/wide-bytecode.runners.txt:21:runner GitHub Actions 1000028676 Linux X64
+extracted/wide-bytecode.runners.txt:22:machine Linux-7.0.0-1018-aws-x86_64-with-glibc2.39 x86_64 cpus=4
+extracted/wide-bytecode.runners.txt:23:sdk 11.0.100
+extracted/wide-bytecode.runners.txt:24:native backend, as the harness reports it: form native (x86-64-sysv)
+extracted/wide-bytecode.runners.txt: distinct images: 4 image ubuntu24 20261129.29.1;; distinct sdk: 4 sdk 11.0.100;
+extracted/wide-native.runners.txt:1:# slice-native-0
+extracted/wide-native.runners.txt:2:image ubuntu24 20261129.29.1
+extracted/wide-native.runners.txt:3:runner GitHub Actions 1000028675 Linux X64
+extracted/wide-native.runners.txt:4:machine Linux-7.0.0-1018-aws-x86_64-with-glibc2.39 x86_64 cpus=4
+extracted/wide-native.runners.txt:5:sdk 11.0.100
+extracted/wide-native.runners.txt:6:native backend, as the harness reports it: form native (x86-64-sysv)
+extracted/wide-native.runners.txt:7:# slice-native-1
+extracted/wide-native.runners.txt:8:image ubuntu24 20261129.29.1
+extracted/wide-native.runners.txt:9:runner GitHub Actions 1000028682 Linux X64
+extracted/wide-native.runners.txt:10:machine Linux-7.0.0-1018-aws-x86_64-with-glibc2.39 x86_64 cpus=4
+extracted/wide-native.runners.txt:11:sdk 11.0.100
+extracted/wide-native.runners.txt:12:native backend, as the harness reports it: form native (x86-64-sysv)
+extracted/wide-native.runners.txt:13:# slice-native-2
+extracted/wide-native.runners.txt:14:image ubuntu24 20261129.29.1
+extracted/wide-native.runners.txt:15:runner GitHub Actions 1000028679 Linux X64
+extracted/wide-native.runners.txt:16:machine Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 x86_64 cpus=4
+extracted/wide-native.runners.txt:17:sdk 11.0.100
+extracted/wide-native.runners.txt:18:native backend, as the harness reports it: form native (x86-64-sysv)
+extracted/wide-native.runners.txt:19:# slice-native-3
+extracted/wide-native.runners.txt:20:image ubuntu24 20261129.29.1
+extracted/wide-native.runners.txt:21:runner GitHub Actions 1000028681 Linux X64
+extracted/wide-native.runners.txt:22:machine Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 x86_64 cpus=4
+extracted/wide-native.runners.txt:23:sdk 11.0.100
+extracted/wide-native.runners.txt:24:native backend, as the harness reports it: form native (x86-64-sysv)
+extracted/wide-native.runners.txt: distinct images: 4 image ubuntu24 20261129.29.1;; distinct sdk: 4 sdk 11.0.100;
+extracted/test262-binary.txt: Broiler.VM.Composition.JavaScript.Conformance.dll sha256=45815308e349e3a75648d4bbf4ddedf06efe390c8649462eb1d439ac882530eb

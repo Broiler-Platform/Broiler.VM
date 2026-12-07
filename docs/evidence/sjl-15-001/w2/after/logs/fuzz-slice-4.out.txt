@@ -1,0 +1,25 @@
+broiler-js-source-fuzz: seed 4, 2000 iterations, 58 seed sources of which 56 are drawn from, surface: the source tokenizer, parser and lowering
+broiler-js-source-fuzz: 2000 mutants, 24 distinct answers (24 reached by the seed corpus alone), 0 kept as further seeds
+       391  compiled-and-verified
+       297  refused:ExpectedToken
+       249  refused:UnexpectedToken
+       187  refused:ConstructOutsideManifest
+       186  refused:NestingTooDeep
+       120  refused:UnresolvableIdentifier
+        92  refused:MalformedNumericLiteral
+        51  refused:UnterminatedStringLiteral
+        44  refused:UnknownEscapeSequence
+        44  refused:UnterminatedRegularExpression
+        43  refused:VarAndLexicalCollision
+        36  refused:UnterminatedComment
+        35  refused:InvalidAssignmentTarget
+        31  refused:UnexpectedCharacter
+        29  refused:IllegalContinue
+        29  refused:DuplicateLexicalDeclaration
+        26  refused:UnterminatedTemplateLiteral
+        26  refused:ConstWithoutInitialiser
+        24  refused:LegacyOctalInStrictCode
+        21  refused:IllegalBreak
+        21  refused:ReservedWordAsBinding
+        18  refused:AssignmentToConstant
+broiler-js-source-fuzz: no finding

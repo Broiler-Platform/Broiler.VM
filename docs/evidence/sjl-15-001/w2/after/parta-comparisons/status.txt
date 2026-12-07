@@ -1,0 +1,10 @@
+2026-12-07T20:36:47Z start cmp-w28b.sh pid 1940; gate lock (read-only, /proc/locks): absent (not held); 10984 MiB free
+2026-12-07T20:36:47Z pr4.txt written
+2026-12-07T20:36:47Z completeness.txt written
+2026-12-07T20:36:50Z start same-form-bytecode: python3 -I /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/w28b-cmp-work/tool/eng/compare-test262-forms.py /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/w28b-cmp-work/reports/base-wide-bytecode.report /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/w28b-cmp-work/reports/after-wide-bytecode.report --same-form --suite /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/w28b-cmp-work/suite/test262-ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e
+2026-12-07T20:36:50Z end same-form-bytecode rc=0
+2026-12-07T20:36:50Z start same-form-native: python3 -I /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/w28b-cmp-work/tool/eng/compare-test262-forms.py /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/w28b-cmp-work/reports/base-wide-native.report /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/w28b-cmp-work/reports/after-wide-native.report --same-form --exempt-guest-loads --suite /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/w28b-cmp-work/suite/test262-ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e
+2026-12-07T20:36:50Z end same-form-native rc=0
+2026-12-07T20:36:51Z work folder /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/w28b-cmp-work deleted (suite extract, tool archive, decompressed reports); 10984 MiB free
+2026-12-07T20:36:51Z gate lock at the end (read-only, /proc/locks): absent (not held)
+2026-12-07T20:36:51Z done

@@ -1,0 +1,16 @@
+id	form	variant	label	rc	wall	result row
+c1	bytecode	strict	c1-bytecode	1	5000	result|test/annexB/built-ins/RegExp/RegExp-trailing-escape-BMP.js|strict|Exhausted||NestedLoadFanOut|||the allowance was spent running the test
+c2	bytecode	sloppy	c2-bytecode	1	5000	result|test/staging/sm/Date/dst-offset-caching-3-of-8.js|sloppy|Exhausted||Fuel|||the allowance was spent running the test
+c3	bytecode	strict	c3-bytecode	1	5000	result|test/staging/sm/Date/dst-offset-caching-3-of-8.js|strict|Exhausted||Fuel|||the allowance was spent running the test
+c4	bytecode	sloppy	c4-bytecode	1	5000	result|test/staging/sm/Date/dst-offset-caching-7-of-8.js|sloppy|Exhausted||Fuel|||the allowance was spent running the test
+c5	bytecode	strict	c5-bytecode	1	5000	result|test/staging/sm/Date/dst-offset-caching-7-of-8.js|strict|Exhausted||Fuel|||the allowance was spent running the test
+c6	native	strict	c6-native	1	5000	result|test/annexB/built-ins/RegExp/RegExp-leading-escape-BMP.js|strict|Exhausted||NestedLoadFanOut|||the allowance was spent running the test
+c7	native	strict	c7-native	1	5000	result|test/annexB/built-ins/RegExp/RegExp-trailing-escape-BMP.js|strict|Exhausted||NestedLoadFanOut|||the allowance was spent running the test
+c8	native	strict	c8-native	1	5000	result|test/built-ins/decodeURIComponent/S15.1.3.2_A2.5_T1.js|strict|Exhausted||Fuel|||the allowance was spent running the test
+c9	native	sloppy	c9-native	1	5000	result|test/staging/sm/Date/dst-offset-caching-2-of-8.js|sloppy|Exhausted||Fuel|||the allowance was spent running the test
+c10	native	sloppy	c10-native	1	5000	result|test/staging/sm/Date/dst-offset-caching-3-of-8.js|sloppy|Exhausted||Fuel|||the allowance was spent running the test
+c11	native	strict	c11-native	1	5000	result|test/staging/sm/Date/dst-offset-caching-3-of-8.js|strict|Exhausted||Fuel|||the allowance was spent running the test
+c12	native	sloppy	c12-native	1	5000	result|test/staging/sm/Date/dst-offset-caching-4-of-8.js|sloppy|Exhausted||Fuel|||the allowance was spent running the test
+c13	native	strict	c13-native	1	5000	result|test/staging/sm/Date/dst-offset-caching-4-of-8.js|strict|Exhausted||Fuel|||the allowance was spent running the test
+c14	native	sloppy	c14-native	1	5000	result|test/staging/sm/TypedArray/sort_large_countingsort.js|sloppy|Exhausted||Fuel|||the allowance was spent running the test
+c15	native	strict	c15-native	1	5000	result|test/staging/sm/TypedArray/sort_large_countingsort.js|strict|Exhausted||Fuel|||the allowance was spent running the test

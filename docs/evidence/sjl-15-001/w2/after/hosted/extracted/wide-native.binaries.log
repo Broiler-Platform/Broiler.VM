@@ -1,0 +1,7 @@
+# the SHA-256 of each list of the conformance root's assemblies, wide-native; one distinct list is one build
+967d9b0c68724d4aeac10816850480cf54c3e2a3099a7c94d4e13c63eba935d0  merge
+967d9b0c68724d4aeac10816850480cf54c3e2a3099a7c94d4e13c63eba935d0  slice-native-0
+967d9b0c68724d4aeac10816850480cf54c3e2a3099a7c94d4e13c63eba935d0  slice-native-1
+967d9b0c68724d4aeac10816850480cf54c3e2a3099a7c94d4e13c63eba935d0  slice-native-2
+967d9b0c68724d4aeac10816850480cf54c3e2a3099a7c94d4e13c63eba935d0  slice-native-3
+runners: 4; lists: 5; distinct lists: 1

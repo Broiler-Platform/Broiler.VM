@@ -1,0 +1,162 @@
+# after
+source run id 47824911442 (run.json id 47824911442), artifact id 16062925835, artifact test262-evidence
+zip sha256 8bcad6b0a823a9373c44dee64cb4fa8730f1721f6e6285ab975ebedf61882cab (GitHub's digest: sha256:8bcad6b0a823a9373c44dee64cb4fa8730f1721f6e6285ab975ebedf61882cab; equal), 2625596 bytes, copied from /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/hosted-dl/after/test262-evidence.zip (the download)
+run.json sha256 a416ea621d33b8e5922fbfbc404ce0ad0dec47ef4ab9f230ca8fed3ecc9a3752
+imported 2026-12-07T20:36:43Z; extracted into after/hosted/extracted (new empty directory), 54 files
+## the fields above are window 1's (blob f8f340d7 at 82990052); window 2's further fields follow
+import of one test262-evidence artifact (bundle sjl-15-001, window 2, side after)
+bundle-path: docs/evidence/sjl-15-001/w2/after/hosted/
+form: per-side imported.txt, a session reading [S]; window 1's combined three-copy form not taken
+repository: Broiler-Platform/Broiler.VM
+workflow: .github/workflows/test262-evidence.yml
+run-id: 47824911442
+run-attempt: 1
+run-event: workflow_dispatch
+run-head-branch: main
+run-head-sha (the dispatched ref's commit): 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+run-created-at: 2026-12-07T12:54:37Z
+run-updated-at: 2026-12-07T13:03:30Z
+run-status: completed
+run-conclusion (recorded, not judged): success
+artifact-id: 16062925835
+artifact-name: test262-evidence
+artifact-size-in-bytes: 2625596
+artifact-digest (GitHub's): sha256:8bcad6b0a823a9373c44dee64cb4fa8730f1721f6e6285ab975ebedf61882cab
+artifact-created-at: 2026-12-07T13:03:25Z
+artifact-expires-at: 2027-03-07T12:54:39Z
+artifact-workflow-run-head-sha: 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+downloaded-at: 2026-12-07T20:36:43Z
+import-started-at: 2026-12-07T20:36:43Z
+zip-sha256: 8bcad6b0a823a9373c44dee64cb4fa8730f1721f6e6285ab975ebedf61882cab
+zip-size: 2625596
+zip-sha256-equals-github-digest: yes (checked before any write, and again on the copy)
+zip-members (files): 54
+expected-tested-commit: 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+expected-dispatched-ref: refs/heads/main at 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+run.txt-checked (each prefix exactly once, each equal to what is expected; checked before any write):
+  repository: Broiler-Platform/Broiler.VM
+  workflow run: https://github.com/Broiler-Platform/Broiler.VM/actions/runs/47824911442 (attempt 1)
+  dispatched ref: refs/heads/main at 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+  tested commit: 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+  tested tree: clean
+  inputs: {"commit": "4e86bdb4a11eee0899967b8c73d12bd502d8df5c", "forms": "both"}
+  forms: bytecode native
+gate-lock-check (at start, 2026-12-07T20:36:43Z): not held (/dev/shm/s2-gate.lock, /proc/locks, read only)
+gate-lock-check (before the first write, 2026-12-07T20:36:43Z): not held (/dev/shm/s2-gate.lock, /proc/locks, read only)
+gate-lock-check (after extraction, 2026-12-07T20:36:43Z): not held (/dev/shm/s2-gate.lock, /proc/locks, read only)
+import-tool: import-hosted.py sha256 1aeae4bb89742e7f687849d5aa9801841ae7bde49bfd41c1318441e460210728
+python: 3.13.18
+reading: none (no report is read; W2-9 judges)
+## files (path below extracted/, sha256), window 1's section
+binaries.sha256  967d9b0c68724d4aeac10816850480cf54c3e2a3099a7c94d4e13c63eba935d0
+build-conformance.log  2951037874e01f6abeaf97b6807597cae5d37c6350d7d2cde647de5601a8b5ca
+limits-wide-bytecode.log  c2d89fa1e48f6e1d6518eb4ddbe49deba7257ea6434344f881b5a2c22f347691
+limits-wide-native.log  2c06e6bb5d8760fb7315cb1a2a2f5b91326dbb61c30606cd7d913bef7aac7bad
+run.txt  377131a3307d216238097e4a5b5f6e2d8eae5460b8643e553047d2aa7f34088f
+shards/wide-bytecode/shard-0000.log.gz  e81c9901f42e09a39284751a892726b7d409760df9ea4eefdab604b7df24f7f8
+shards/wide-bytecode/shard-0001.log.gz  beec68a66a6133fb831bd0b63de991113021b591aa566163d9cfa7900f109922
+shards/wide-bytecode/shard-0002.log.gz  59e036289539c7aa10457f88167ac4ce9d7651fbbb861fce331b2578bca8b479
+shards/wide-bytecode/shard-0003.log.gz  f830ddb1b48489ce9bafe55a40c5a0c06a7f9e9461d495989ecfaafce18890ea
+shards/wide-bytecode/shard-0004.log.gz  075cf99940b180d87f34af8382e99282ec2397229424217da5b4208e201a8bdc
+shards/wide-bytecode/shard-0005.log.gz  a529ecf8e86576c7a003e7fca3c4ccddff2d1ebb2a22caea1ab9fa6dd567ff64
+shards/wide-bytecode/shard-0006.log.gz  303d89c6e9ed4d9cd3224712d607fc85430d77ee6c33e0c6ff5204bd5262090f
+shards/wide-bytecode/shard-0007.log.gz  6f08e0005133b575f20827f53b27e9924647af0c8a0aae3e455f5ee3b375d38a
+shards/wide-bytecode/shard-0008.log.gz  81455cb85781677a691d9afa3a17aecb93c4afefd4f5c4ef1a9af7034d9a446d
+shards/wide-bytecode/shard-0009.log.gz  0458c9ce5d73a53be408e02bd1e6ad28015f0dff72aaff07fc857a32636f1f5b
+shards/wide-bytecode/shard-0010.log.gz  c9d4672aa9a856172b3d76d9fb0c1a2b24f097eaed1a12031b6a790215e8d7c6
+shards/wide-bytecode/shard-0011.log.gz  2bb7a71ecb9d410db22de0d96172dc2fa57f3c7cd22db366ae5d1565c143b1a8
+shards/wide-bytecode/shard-0012.log.gz  5f0823e45aa04cef8f98f85ea017d2ab582adca6cf989c494eb56233b05a25b4
+shards/wide-bytecode/shard-0013.log.gz  fafe6d30f0120274e226ad831ab81e5c38da3c1e4144cdd77dfa565c8bd3a038
+shards/wide-bytecode/shard-0014.log.gz  15243b4e1fca1fb21f423b2db76807835ea0b12be54628c6bebe87c66ef9ab46
+shards/wide-bytecode/shard-0015.log.gz  95d171d3b4180c58151c78bb63da10468fc33f1a9ac0e1bd96a6639243681248
+shards/wide-native/shard-0000.log.gz  e8f437a8a322df633032be81736b966d8357fc085394e75fdd2a12d9e8e8727f
+shards/wide-native/shard-0001.log.gz  26736affb195d5b1ff1ddae9a2a13a743b502b28294f7403aad6f1a5d6eb0295
+shards/wide-native/shard-0002.log.gz  b67a501385e0935117bbe1c217e710485e7651f938a3e1f6ff90469547833326
+shards/wide-native/shard-0003.log.gz  bf56fcde9388bfa2ffc0626465335d76d1e6fc16d7c1debcfb6d866fe0aae94a
+shards/wide-native/shard-0004.log.gz  96bca255ac64aedece8f60f5c340dc7578c88bf046720c02791df54824f9c32f
+shards/wide-native/shard-0005.log.gz  3cb49e193f7559c1e054c890f4772f836548d8ff15fe2fb8a7ce867cb33aa413
+shards/wide-native/shard-0006.log.gz  6c9112890c78d9280f9337474fbe680b1642ebcdedc7450664f6c93cc945303a
+shards/wide-native/shard-0007.log.gz  d23e5e7504e7830c7710bf60e809cca1d6bde753ad7d18640352c285affe316d
+shards/wide-native/shard-0008.log.gz  6ae99f6875260d1057154e45a3873d0021fb1a2da2ca05034b41cb6b2609bc29
+shards/wide-native/shard-0009.log.gz  eb9f3e2301b541aa3569e52a72bd89666782a2557dc3a7106f3619f497aaf4e8
+shards/wide-native/shard-0010.log.gz  56f5be71c724a581c5fb757ff6277dbe30cb19d78873f1c215280b7a992a4a7e
+shards/wide-native/shard-0011.log.gz  63f04677164d8d374c8ae4a2bb082b5458084092f3433552b87d5cbbc8cea5b8
+shards/wide-native/shard-0012.log.gz  c1efcf1c48d88f8f38aeed0023aeb764428c5af928e86fda3c1af23fded7bd4d
+shards/wide-native/shard-0013.log.gz  af5f291a4684ae2cf74f3d42d5cd2d0a6d0f1760756f9e2211e84d1deb9345fa
+shards/wide-native/shard-0014.log.gz  2d4635a906efcf7d8262e1d830b7cda57dd69df9c25a9d3d3033bf539a8c2bd5
+shards/wide-native/shard-0015.log.gz  372dd210a96437ff5427f31db4d6f5a653ef63192b8788674e83a3e6cd128119
+test262-binary.txt  c617182aadd5ea97f52a92bdeb77c493b1b19b97cc2d5888548c50fcd32a1035
+wide-bytecode.binaries.log  523b027ab1b33ffacbe58af12a5f8b1a9ed3cca57b8ebacb4098c33834b8bb39
+wide-bytecode.failures.txt  368ec808becd470c3c1f3b54a54d718681d9a9a375243540f8e5fae6b3a58325
+wide-bytecode.floor.log  0abbafddfbb6403eef2e41a227956ce89b1f3338362c7d6abd06441ec9c19613
+wide-bytecode.merge.log  50bc342af90af735b02ce3634907121ea78d3b090c926e890a8a12b46a583adb
+wide-bytecode.report.gz  508be50c38c54f9c37083533d4fc594b2c042279637900983179b2fe94b3def6
+wide-bytecode.run.log  0f6b96d0328d8e5eca6b27aa1af2019c07dce55baa9c014939daa433e3a3f429
+wide-bytecode.runners.txt  8be657722a2b98f1214a10610dc860f280f6f15d0d6ae4cf884a6ddec258a1e5
+wide-bytecode.test262.json  da8965525c73378195ec58001ef99f0cbb08fc57826908a1f750523e242b864e
+wide-native.binaries.log  30d2f8861f8710baab6c05a443a8e6315c507b1ee3e6d0663cae7a8363e85d36
+wide-native.failures.txt  f9847d89e7b08b391c5678506374c400449ef5ff9747b40c61fbef3560636b44
+wide-native.floor.log  c98cbff970e9d4a485a7ae3c2c8d35807d5c5133b5a2ccfbd8f36a6059c47172
+wide-native.merge.log  0fa638a7911becc7ab39d48f1d1d2459262099fc05897cd7f3031f7c18e41ca5
+wide-native.report.gz  9030c9f146a7e0b4d5c286c096e00e9c9de823d5cfa35e00646e245bd3d6b7ac
+wide-native.run.log  cf952279c4eb38bf26777980f238fbbc95260c4cc2892b8f9b46413815c17913
+wide-native.runners.txt  de8140665c16c44e811a638220ccfbabeb6d9f36b1c01942c244369b17ea99cd
+wide-native.test262.json  0f4a39a75b867b448eb09a9f31da6f4203f0a2ba964c2fce802678c4db34ac87
+files (sha256  size  path, relative to this folder; imported.txt not listed):
+967d9b0c68724d4aeac10816850480cf54c3e2a3099a7c94d4e13c63eba935d0  1397  extracted/binaries.sha256
+2951037874e01f6abeaf97b6807597cae5d37c6350d7d2cde647de5601a8b5ca  2270  extracted/build-conformance.log
+c2d89fa1e48f6e1d6518eb4ddbe49deba7257ea6434344f881b5a2c22f347691  950  extracted/limits-wide-bytecode.log
+2c06e6bb5d8760fb7315cb1a2a2f5b91326dbb61c30606cd7d913bef7aac7bad  977  extracted/limits-wide-native.log
+377131a3307d216238097e4a5b5f6e2d8eae5460b8643e553047d2aa7f34088f  765  extracted/run.txt
+e81c9901f42e09a39284751a892726b7d409760df9ea4eefdab604b7df24f7f8  47592  extracted/shards/wide-bytecode/shard-0000.log.gz
+beec68a66a6133fb831bd0b63de991113021b591aa566163d9cfa7900f109922  46973  extracted/shards/wide-bytecode/shard-0001.log.gz
+59e036289539c7aa10457f88167ac4ce9d7651fbbb861fce331b2578bca8b479  47195  extracted/shards/wide-bytecode/shard-0002.log.gz
+f830ddb1b48489ce9bafe55a40c5a0c06a7f9e9461d495989ecfaafce18890ea  46380  extracted/shards/wide-bytecode/shard-0003.log.gz
+075cf99940b180d87f34af8382e99282ec2397229424217da5b4208e201a8bdc  46401  extracted/shards/wide-bytecode/shard-0004.log.gz
+a529ecf8e86576c7a003e7fca3c4ccddff2d1ebb2a22caea1ab9fa6dd567ff64  46847  extracted/shards/wide-bytecode/shard-0005.log.gz
+303d89c6e9ed4d9cd3224712d607fc85430d77ee6c33e0c6ff5204bd5262090f  46798  extracted/shards/wide-bytecode/shard-0006.log.gz
+6f08e0005133b575f20827f53b27e9924647af0c8a0aae3e455f5ee3b375d38a  46585  extracted/shards/wide-bytecode/shard-0007.log.gz
+81455cb85781677a691d9afa3a17aecb93c4afefd4f5c4ef1a9af7034d9a446d  47223  extracted/shards/wide-bytecode/shard-0008.log.gz
+0458c9ce5d73a53be408e02bd1e6ad28015f0dff72aaff07fc857a32636f1f5b  46893  extracted/shards/wide-bytecode/shard-0009.log.gz
+c9d4672aa9a856172b3d76d9fb0c1a2b24f097eaed1a12031b6a790215e8d7c6  47473  extracted/shards/wide-bytecode/shard-0010.log.gz
+2bb7a71ecb9d410db22de0d96172dc2fa57f3c7cd22db366ae5d1565c143b1a8  47540  extracted/shards/wide-bytecode/shard-0011.log.gz
+5f0823e45aa04cef8f98f85ea017d2ab582adca6cf989c494eb56233b05a25b4  47214  extracted/shards/wide-bytecode/shard-0012.log.gz
+fafe6d30f0120274e226ad831ab81e5c38da3c1e4144cdd77dfa565c8bd3a038  46573  extracted/shards/wide-bytecode/shard-0013.log.gz
+15243b4e1fca1fb21f423b2db76807835ea0b12be54628c6bebe87c66ef9ab46  46952  extracted/shards/wide-bytecode/shard-0014.log.gz
+95d171d3b4180c58151c78bb63da10468fc33f1a9ac0e1bd96a6639243681248  47158  extracted/shards/wide-bytecode/shard-0015.log.gz
+e8f437a8a322df633032be81736b966d8357fc085394e75fdd2a12d9e8e8727f  47631  extracted/shards/wide-native/shard-0000.log.gz
+26736affb195d5b1ff1ddae9a2a13a743b502b28294f7403aad6f1a5d6eb0295  47267  extracted/shards/wide-native/shard-0001.log.gz
+b67a501385e0935117bbe1c217e710485e7651f938a3e1f6ff90469547833326  47410  extracted/shards/wide-native/shard-0002.log.gz
+bf56fcde9388bfa2ffc0626465335d76d1e6fc16d7c1debcfb6d866fe0aae94a  46622  extracted/shards/wide-native/shard-0003.log.gz
+96bca255ac64aedece8f60f5c340dc7578c88bf046720c02791df54824f9c32f  46509  extracted/shards/wide-native/shard-0004.log.gz
+3cb49e193f7559c1e054c890f4772f836548d8ff15fe2fb8a7ce867cb33aa413  47108  extracted/shards/wide-native/shard-0005.log.gz
+6c9112890c78d9280f9337474fbe680b1642ebcdedc7450664f6c93cc945303a  46932  extracted/shards/wide-native/shard-0006.log.gz
+d23e5e7504e7830c7710bf60e809cca1d6bde753ad7d18640352c285affe316d  46778  extracted/shards/wide-native/shard-0007.log.gz
+6ae99f6875260d1057154e45a3873d0021fb1a2da2ca05034b41cb6b2609bc29  47477  extracted/shards/wide-native/shard-0008.log.gz
+eb9f3e2301b541aa3569e52a72bd89666782a2557dc3a7106f3619f497aaf4e8  46912  extracted/shards/wide-native/shard-0009.log.gz
+56f5be71c724a581c5fb757ff6277dbe30cb19d78873f1c215280b7a992a4a7e  47686  extracted/shards/wide-native/shard-0010.log.gz
+63f04677164d8d374c8ae4a2bb082b5458084092f3433552b87d5cbbc8cea5b8  47681  extracted/shards/wide-native/shard-0011.log.gz
+c1efcf1c48d88f8f38aeed0023aeb764428c5af928e86fda3c1af23fded7bd4d  47307  extracted/shards/wide-native/shard-0012.log.gz
+af5f291a4684ae2cf74f3d42d5cd2d0a6d0f1760756f9e2211e84d1deb9345fa  46695  extracted/shards/wide-native/shard-0013.log.gz
+2d4635a906efcf7d8262e1d830b7cda57dd69df9c25a9d3d3033bf539a8c2bd5  47144  extracted/shards/wide-native/shard-0014.log.gz
+372dd210a96437ff5427f31db4d6f5a653ef63192b8788674e83a3e6cd128119  47418  extracted/shards/wide-native/shard-0015.log.gz
+c617182aadd5ea97f52a92bdeb77c493b1b19b97cc2d5888548c50fcd32a1035  122  extracted/test262-binary.txt
+523b027ab1b33ffacbe58af12a5f8b1a9ed3cca57b8ebacb4098c33834b8bb39  555  extracted/wide-bytecode.binaries.log
+368ec808becd470c3c1f3b54a54d718681d9a9a375243540f8e5fae6b3a58325  36814  extracted/wide-bytecode.failures.txt
+0abbafddfbb6403eef2e41a227956ce89b1f3338362c7d6abd06441ec9c19613  258  extracted/wide-bytecode.floor.log
+50bc342af90af735b02ce3634907121ea78d3b090c926e890a8a12b46a583adb  11015  extracted/wide-bytecode.merge.log
+508be50c38c54f9c37083533d4fc594b2c042279637900983179b2fe94b3def6  550293  extracted/wide-bytecode.report.gz
+0f6b96d0328d8e5eca6b27aa1af2019c07dce55baa9c014939daa433e3a3f429  12952  extracted/wide-bytecode.run.log
+8be657722a2b98f1214a10610dc860f280f6f15d0d6ae4cf884a6ddec258a1e5  956  extracted/wide-bytecode.runners.txt
+da8965525c73378195ec58001ef99f0cbb08fc57826908a1f750523e242b864e  61865  extracted/wide-bytecode.test262.json
+30d2f8861f8710baab6c05a443a8e6315c507b1ee3e6d0663cae7a8363e85d36  545  extracted/wide-native.binaries.log
+f9847d89e7b08b391c5678506374c400449ef5ff9747b40c61fbef3560636b44  42706  extracted/wide-native.failures.txt
+c98cbff970e9d4a485a7ae3c2c8d35807d5c5133b5a2ccfbd8f36a6059c47172  302  extracted/wide-native.floor.log
+0fa638a7911becc7ab39d48f1d1d2459262099fc05897cd7f3031f7c18e41ca5  11364  extracted/wide-native.merge.log
+9030c9f146a7e0b4d5c286c096e00e9c9de823d5cfa35e00646e245bd3d6b7ac  551344  extracted/wide-native.report.gz
+cf952279c4eb38bf26777980f238fbbc95260c4cc2892b8f9b46413815c17913  13305  extracted/wide-native.run.log
+de8140665c16c44e811a638220ccfbabeb6d9f36b1c01942c244369b17ea99cd  948  extracted/wide-native.runners.txt
+0f4a39a75b867b448eb09a9f31da6f4203f0a2ba964c2fce802678c4db34ac87  73748  extracted/wide-native.test262.json
+a416ea621d33b8e5922fbfbc404ce0ad0dec47ef4ab9f230ca8fed3ecc9a3752  13040  run.json
+8bcad6b0a823a9373c44dee64cb4fa8730f1721f6e6285ab975ebedf61882cab  2625596  test262-evidence.zip
+import-finished-at: 2026-12-07T20:36:43Z

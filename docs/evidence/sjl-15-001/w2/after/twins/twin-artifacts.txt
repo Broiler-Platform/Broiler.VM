@@ -1,0 +1,107 @@
+#% format	broiler-vm-measure-compile	1
+#% arm	A
+#% workloads	10
+# surface: JsCompiler.Compile, the wide manifest, the bytecode form, on the stack the compiler declares; a script is one unit named test whose referrer is /workloads/<file>, a module one unit keyed /workloads/<file>
+# before and after <file> <goal> <outcome> <diagnostics> <artifact sha256> <artifact length>, untimed, every file before the timed pass and again after it; source <file> <goal> <sha256> <bytes>; condition <file> <goal> <outcome> <diagnostics> <artifact sha256> <artifact length>; time <arm> <file> <compile milliseconds>
+runtime-identifier=linux-x64 process-architecture=X64 gc-server=False gc-latency=Interactive tiered-compilation-env=unset tiered-compilation-config=unset tiered-pgo-env=unset tiered-pgo-config=unset dynamic-code=True native-arming=installed
+before	array-loop-small.js	script	accepted	-	b75222bd0e32ff53acbd78e2847e95f10e5132eee686ef41156f59f1f42069fd	497
+before	array-loop-small.control.js	script	accepted	-	34f1ef5b0f662384779961bd5bf3b22acc87e0ab328ee253392d80ef0d390751	118
+before	call-loop-small.js	script	accepted	-	1b5224b5cf37d0219537bcbc42b7869ff3b18e314e24e9507b4faac532977255	864
+before	call-loop-small.control.js	script	accepted	-	bda95c63795cc509eaf638c81a6df7158838fcca7aa29e9299300958dafb292e	117
+before	closure-loop-small.js	script	accepted	-	f6b4d2d59f2102d70da4d9f3069056306aa32620ed6620fb8b6863d83dd2cb7b	1044
+before	closure-loop-small.control.js	script	accepted	-	f0daa2cf2b41bd74c1c04107fb716555d12fea12ba9a8ac3476015933f49b14e	120
+before	fib-small.js	script	accepted	-	6eb2785851b79e7548168ae79690d9b493198745d38eed1ca40ec8570325893d	783
+before	fib-small.control.js	script	accepted	-	6eafdad0d498a9bd66299bcbdbbf26ac57ab1e16f63f0be7b6770cab8d4037ec	111
+before	generator-loop-small.js	script	accepted	-	db4fd7fa31a2570ff118e416477a4d15a1dc7d6ee0db99e872aeb188313dae85	1041
+before	generator-loop-small.control.js	script	accepted	-	ed664cee63f55777e2799c0bc5e0c3249e9872135155fee1a4f37c8cfd11c38d	122
+before	numeric-loop-small.js	script	accepted	-	c420077ee1de585c380e34d74b64c6ce54e98d3b263fc1bccc9ab224c4720eb0	291
+before	numeric-loop-small.control.js	script	accepted	-	3a8724f9e515dd25aa47b74589cd5898a923605c7d7d1f025ac8f23ad1a25c3f	120
+before	property-loop-small.js	script	accepted	-	a1bbc33868757008e3be753bcd3b859703ddb31949e0d36e3e9041868421693c	373
+before	property-loop-small.control.js	script	accepted	-	e6d05727f00e470fc23139424f5a5a5d928b4707ca51f5152cab329e9683cb8d	121
+before	string-loop-small.js	script	accepted	-	b452d1ca7fa92c698e44943eb95e77121da5281c227f7f36d30fb25b165aba84	335
+before	string-loop-small.control.js	script	accepted	-	ca580241eaad1113fabc2a31989dbefea5bcaeddaefa64dc99ec5d15a9312313	119
+before	throw-loop-small.js	script	accepted	-	bfb95b5104ed82b65a7653a312e4a807e14a8fe4aa18cfd1aa241ebab2a7139f	961
+before	throw-loop-small.control.js	script	accepted	-	70f383a0cb02dbfa1b406dd622a7029031f8584e0308f6f8b6eac629074cceb5	118
+before	try-loop-small.js	script	accepted	-	06aaaf922715122fce0781b22850845e48d75b2d2dd3c937d465ddfb7d9717bc	375
+before	try-loop-small.control.js	script	accepted	-	7feb529c269a325002737b6396161989b0184a30ee30959be6de73a14e1f1f79	116
+source	array-loop-small.js	script	75e57988fc93010bac60f2273dc08598962d9d9ae21b6ed5d584b88587f75a96	635
+condition	array-loop-small.js	script	accepted	-	b75222bd0e32ff53acbd78e2847e95f10e5132eee686ef41156f59f1f42069fd	497
+time	A	array-loop-small.js	1.054
+source	array-loop-small.control.js	script	b34b4af56398156e69a40953686a06d4c65f87a32e507a3dccd766e281f85e90	640
+condition	array-loop-small.control.js	script	accepted	-	34f1ef5b0f662384779961bd5bf3b22acc87e0ab328ee253392d80ef0d390751	118
+time	A	array-loop-small.control.js	0.395
+source	call-loop-small.js	script	bfb148101029efdf3ff12c7b680c7cc1c4c664cb9e2c8bed3193c9d0c29aa881	543
+condition	call-loop-small.js	script	accepted	-	1b5224b5cf37d0219537bcbc42b7869ff3b18e314e24e9507b4faac532977255	864
+time	A	call-loop-small.js	1.109
+source	call-loop-small.control.js	script	3e32a481150278aa45f912ee382fd9025954c236f5200d607123ee332a9de3f5	548
+condition	call-loop-small.control.js	script	accepted	-	bda95c63795cc509eaf638c81a6df7158838fcca7aa29e9299300958dafb292e	117
+time	A	call-loop-small.control.js	0.509
+source	closure-loop-small.js	script	dfd1bbdbc5cb914d89d73a5746d314a1e35ff87e300c9839821e43ff0b1f6b7a	639
+condition	closure-loop-small.js	script	accepted	-	f6b4d2d59f2102d70da4d9f3069056306aa32620ed6620fb8b6863d83dd2cb7b	1044
+time	A	closure-loop-small.js	0.525
+source	closure-loop-small.control.js	script	b3b19727aaa22ead577d01cd173de94303ff2e2bb6a93f2ad891af8b9023b4cc	644
+condition	closure-loop-small.control.js	script	accepted	-	f0daa2cf2b41bd74c1c04107fb716555d12fea12ba9a8ac3476015933f49b14e	120
+time	A	closure-loop-small.control.js	0.441
+source	fib-small.js	script	f00ea039db49d84fa4ea077c8116aba543f859badb14725f0ff1c6fe42870729	497
+condition	fib-small.js	script	accepted	-	6eb2785851b79e7548168ae79690d9b493198745d38eed1ca40ec8570325893d	783
+time	A	fib-small.js	0.581
+source	fib-small.control.js	script	cbb3dd121937286a5f848d3132273ac8049c2c78f9e3a3252f3c187d8b7e7301	502
+condition	fib-small.control.js	script	accepted	-	6eafdad0d498a9bd66299bcbdbbf26ac57ab1e16f63f0be7b6770cab8d4037ec	111
+time	A	fib-small.control.js	0.688
+source	generator-loop-small.js	script	15cf7578ebe6e2d4dfa697cd99d810087ec9179c6e17abbd9ce95cfcf6398169	612
+condition	generator-loop-small.js	script	accepted	-	db4fd7fa31a2570ff118e416477a4d15a1dc7d6ee0db99e872aeb188313dae85	1041
+time	A	generator-loop-small.js	0.946
+source	generator-loop-small.control.js	script	ba6cb0f2375c8997942f7d9b29313f92c983b79ebbd88234f3ae2cfa9b563c83	617
+condition	generator-loop-small.control.js	script	accepted	-	ed664cee63f55777e2799c0bc5e0c3249e9872135155fee1a4f37c8cfd11c38d	122
+time	A	generator-loop-small.control.js	0.481
+source	numeric-loop-small.js	script	ddca2b877b3057eef8c89abe31ed1f9aaedbc66dd6253cd42183e6b78fbfb2c5	547
+condition	numeric-loop-small.js	script	accepted	-	c420077ee1de585c380e34d74b64c6ce54e98d3b263fc1bccc9ab224c4720eb0	291
+time	A	numeric-loop-small.js	0.447
+source	numeric-loop-small.control.js	script	f8348ec5392f4cb2b264e5d017c2029a830eb8f1286f46505936470852658935	552
+condition	numeric-loop-small.control.js	script	accepted	-	3a8724f9e515dd25aa47b74589cd5898a923605c7d7d1f025ac8f23ad1a25c3f	120
+time	A	numeric-loop-small.control.js	0.757
+source	property-loop-small.js	script	40b2e5a730e6916e8554fbf16230c41a07be668403d944ee2735b619f055cfd2	573
+condition	property-loop-small.js	script	accepted	-	a1bbc33868757008e3be753bcd3b859703ddb31949e0d36e3e9041868421693c	373
+time	A	property-loop-small.js	1.145
+source	property-loop-small.control.js	script	89d4a18b91d334ae4803e37b05a161c611c6a977d67750706658172ae55d6ff2	578
+condition	property-loop-small.control.js	script	accepted	-	e6d05727f00e470fc23139424f5a5a5d928b4707ca51f5152cab329e9683cb8d	121
+time	A	property-loop-small.control.js	0.675
+source	string-loop-small.js	script	92394c8684ebb95ab409901821626ce8f8637bb0ab89ec7b346531a4745bdef6	573
+condition	string-loop-small.js	script	accepted	-	b452d1ca7fa92c698e44943eb95e77121da5281c227f7f36d30fb25b165aba84	335
+time	A	string-loop-small.js	0.686
+source	string-loop-small.control.js	script	c8756c1e2eb742b77d846d8ab0d7598b9459eec930deaa0742bc23f30c81ab82	578
+condition	string-loop-small.control.js	script	accepted	-	ca580241eaad1113fabc2a31989dbefea5bcaeddaefa64dc99ec5d15a9312313	119
+time	A	string-loop-small.control.js	0.338
+source	throw-loop-small.js	script	c84aaf931c2ba3af2d1ac5530375a55988c52246a108d5703c39ed4a972826b0	591
+condition	throw-loop-small.js	script	accepted	-	bfb95b5104ed82b65a7653a312e4a807e14a8fe4aa18cfd1aa241ebab2a7139f	961
+time	A	throw-loop-small.js	0.754
+source	throw-loop-small.control.js	script	09f2b6464832e021195c39083c59cc862d29d7ca5c00d1a9b4456bbfc7cfd84e	596
+condition	throw-loop-small.control.js	script	accepted	-	70f383a0cb02dbfa1b406dd622a7029031f8584e0308f6f8b6eac629074cceb5	118
+time	A	throw-loop-small.control.js	0.432
+source	try-loop-small.js	script	e54f3bb7b4b175b2ffc801f584a1fa128d04ab2424ac7c2ca88565f6d0ee1f0a	575
+condition	try-loop-small.js	script	accepted	-	06aaaf922715122fce0781b22850845e48d75b2d2dd3c937d465ddfb7d9717bc	375
+time	A	try-loop-small.js	0.594
+source	try-loop-small.control.js	script	a72abb5371278f2d96ba83b7cd7cf3187954b91d47e332fa24d426a79ed11fef	580
+condition	try-loop-small.control.js	script	accepted	-	7feb529c269a325002737b6396161989b0184a30ee30959be6de73a14e1f1f79	116
+time	A	try-loop-small.control.js	0.364
+after	array-loop-small.js	script	accepted	-	b75222bd0e32ff53acbd78e2847e95f10e5132eee686ef41156f59f1f42069fd	497
+after	array-loop-small.control.js	script	accepted	-	34f1ef5b0f662384779961bd5bf3b22acc87e0ab328ee253392d80ef0d390751	118
+after	call-loop-small.js	script	accepted	-	1b5224b5cf37d0219537bcbc42b7869ff3b18e314e24e9507b4faac532977255	864
+after	call-loop-small.control.js	script	accepted	-	bda95c63795cc509eaf638c81a6df7158838fcca7aa29e9299300958dafb292e	117
+after	closure-loop-small.js	script	accepted	-	f6b4d2d59f2102d70da4d9f3069056306aa32620ed6620fb8b6863d83dd2cb7b	1044
+after	closure-loop-small.control.js	script	accepted	-	f0daa2cf2b41bd74c1c04107fb716555d12fea12ba9a8ac3476015933f49b14e	120
+after	fib-small.js	script	accepted	-	6eb2785851b79e7548168ae79690d9b493198745d38eed1ca40ec8570325893d	783
+after	fib-small.control.js	script	accepted	-	6eafdad0d498a9bd66299bcbdbbf26ac57ab1e16f63f0be7b6770cab8d4037ec	111
+after	generator-loop-small.js	script	accepted	-	db4fd7fa31a2570ff118e416477a4d15a1dc7d6ee0db99e872aeb188313dae85	1041
+after	generator-loop-small.control.js	script	accepted	-	ed664cee63f55777e2799c0bc5e0c3249e9872135155fee1a4f37c8cfd11c38d	122
+after	numeric-loop-small.js	script	accepted	-	c420077ee1de585c380e34d74b64c6ce54e98d3b263fc1bccc9ab224c4720eb0	291
+after	numeric-loop-small.control.js	script	accepted	-	3a8724f9e515dd25aa47b74589cd5898a923605c7d7d1f025ac8f23ad1a25c3f	120
+after	property-loop-small.js	script	accepted	-	a1bbc33868757008e3be753bcd3b859703ddb31949e0d36e3e9041868421693c	373
+after	property-loop-small.control.js	script	accepted	-	e6d05727f00e470fc23139424f5a5a5d928b4707ca51f5152cab329e9683cb8d	121
+after	string-loop-small.js	script	accepted	-	b452d1ca7fa92c698e44943eb95e77121da5281c227f7f36d30fb25b165aba84	335
+after	string-loop-small.control.js	script	accepted	-	ca580241eaad1113fabc2a31989dbefea5bcaeddaefa64dc99ec5d15a9312313	119
+after	throw-loop-small.js	script	accepted	-	bfb95b5104ed82b65a7653a312e4a807e14a8fe4aa18cfd1aa241ebab2a7139f	961
+after	throw-loop-small.control.js	script	accepted	-	70f383a0cb02dbfa1b406dd622a7029031f8584e0308f6f8b6eac629074cceb5	118
+after	try-loop-small.js	script	accepted	-	06aaaf922715122fce0781b22850845e48d75b2d2dd3c937d465ddfb7d9717bc	375
+after	try-loop-small.control.js	script	accepted	-	7feb529c269a325002737b6396161989b0184a30ee30959be6de73a14e1f1f79	116
+# 20 compilations timed, 0 not accepted; 0 files whose condition before, timed and after is not one
