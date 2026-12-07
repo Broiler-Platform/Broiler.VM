@@ -1,0 +1,5 @@
+#% format	broiler-parse-corpus	1
+id	origin	path	sha	goal	variants	x	eval	y
+X000001	parse	a.js	-	script	strict,sloppy	-	no	-
+X000002	parse	b.js	-	script	strict	-	no	-
+X000003	parse	c.mjs	-	module	module	-	no	-

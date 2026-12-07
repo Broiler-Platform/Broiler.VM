@@ -1,0 +1,6 @@
+2026-12-07T16:53:24Z start control t5 pid 1284; 11064 MiB free
+2026-12-07T16:53:24Z made /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/flowtest-out-w28/w2-after-build for the reverted build (marker /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/flowtest-out-w28/w2-after-build/.w2-8-made)
+2026-12-07T16:53:24Z t5 reverted tree moved to /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/flowtest-out-w28/w2-after-build/tree, bin/ obj/ removed; content-sha256 e5ab760d82f6aa1f888c81aa0e891d21000eb09d1ad4889fe155b78705af9921
+2026-12-07T16:53:24Z start t5-reverted-build (11064 MiB free)
+2026-12-07T16:53:24Z end t5-reverted-build rc=0
+2026-12-07T16:53:24Z build trees deleted (/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/flowtest-out-w28/w2-ctl-build, /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/flowtest-out-w28/w2-after-build/tree, /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/flowtest-out-w28/w2-after-build); 11064 MiB free

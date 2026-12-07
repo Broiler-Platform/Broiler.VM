@@ -1,0 +1,4 @@
+# GitHub activity rows of Broiler-Platform/Broiler.VM from 2026-12-07T12:00:00Z, read 2026-12-07T14:30:40Z by gh api repos/Broiler-Platform/Broiler.VM/activity (REST, read only), outside every lock; a W2-7 review fix beside main-moved-w27.txt. Columns: timestamp, ref, activity type, before, after (actor: the repository owner's account in both rows; login not copied). git ls-remote origin at 2026-12-07T14:30:40Z: main = c95834e9273c3e484a43c24a4ca54cc1267fdaa5, claude/busy-lamport-m3yprr = 3f50a08d446c4ae9c85d2954b37ef3a2d16c0e92.
+timestamp	ref	activity_type	before	after
+2026-12-07T13:56:30Z	refs/heads/main	push	4e86bdb4a11eee0899967b8c73d12bd502d8df5c	c95834e9273c3e484a43c24a4ca54cc1267fdaa5
+2026-12-07T12:54:21Z	refs/heads/claude/busy-lamport-m3yprr	push	d48bc72bc3fa002f57fc0b08b82335f37790df55	3f50a08d446c4ae9c85d2954b37ef3a2d16c0e92

@@ -1,0 +1,102 @@
+=== c-b before
+time: 2026-12-07T16:59:22Z
+loadavg: 0.81 0.46 0.23 2/141 3646
+nproc: 4
+sdk: 10.0.404
+os: Ubuntu 24.04.5 LTS
+disk: 11262 MiB free
+procs-matching:
+kernel: Linux 6.18.44-fc-v1300 x86_64
+processes:
+      1       10:27 process_api     /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsoc
+      2       10:27 kthreadd        [kthreadd]
+      3       10:27 pool_workqueue_ [pool_workqueue_release]
+      4       10:27 kworker/R-rcu_g [kworker/R-rcu_gp]
+      5       10:27 kworker/R-sync_ [kworker/R-sync_wq]
+      6       10:27 kworker/R-kvfre [kworker/R-kvfree_rcu_reclaim]
+      7       10:27 kworker/R-slub_ [kworker/R-slub_flushwq]
+      8       10:27 kworker/R-netns [kworker/R-netns]
+      9       10:27 kworker/0:0-eve [kworker/0:0-events]
+     10       10:27 kworker/0:0H-ev [kworker/0:0H-events_highpri]
+     11       10:27 kworker/0:1-eve [kworker/0:1-events]
+     12       10:27 kworker/u16:0-k [kworker/u16:0-kvfree_rcu_reclaim]
+     13       10:27 kworker/R-mm_pe [kworker/R-mm_percpu_wq]
+     14       10:27 ksoftirqd/0     [ksoftirqd/0]
+     15       10:27 rcu_preempt     [rcu_preempt]
+     16       10:27 rcu_exp_par_gp_ [rcu_exp_par_gp_kthread_worker/0]
+     17       10:27 rcu_exp_gp_kthr [rcu_exp_gp_kthread_worker]
+     18       10:27 migration/0     [migration/0]
+     19       10:27 kworker/R-vmap_ [kworker/R-vmap_drain]
+     20       10:27 kworker/R-vmap_ [kworker/R-vmap_drain_helpers]
+     21       10:27 cpuhp/0         [cpuhp/0]
+     22       10:27 cpuhp/1         [cpuhp/1]
+     23       10:27 migration/1     [migration/1]
+     24       10:27 ksoftirqd/1     [ksoftirqd/1]
+     25       10:27 kworker/1:0-slu [kworker/1:0-slub_flushwq]
+     26       10:27 kworker/1:0H-ev [kworker/1:0H-events_highpri]
+     27       10:27 cpuhp/2         [cpuhp/2]
+     28       10:27 migration/2     [migration/2]
+     29       10:27 ksoftirqd/2     [ksoftirqd/2]
+     30       10:27 kworker/2:0-slu [kworker/2:0-slub_flushwq]
+     31       10:27 kworker/2:0H-kb [kworker/2:0H-kblockd]
+     32       10:27 cpuhp/3         [cpuhp/3]
+     33       10:27 migration/3     [migration/3]
+     34       10:27 ksoftirqd/3     [ksoftirqd/3]
+     35       10:27 kworker/3:0-eve [kworker/3:0-events]
+     36       10:27 kworker/3:0H-ev [kworker/3:0H-events_highpri]
+     37       10:27 kdevtmpfs       [kdevtmpfs]
+     38       10:27 kworker/R-inet_ [kworker/R-inet_frag_wq]
+     39       10:27 rcu_tasks_kthre [rcu_tasks_kthread]
+     40       10:27 rcu_tasks_rude_ [rcu_tasks_rude_kthread]
+     41       10:27 rcu_tasks_trace [rcu_tasks_trace_kthread]
+     42       10:27 kworker/R-cgrou [kworker/R-cgroup_pidlist_destroy]
+     43       10:27 kauditd         [kauditd]
+     44       10:27 khungtaskd      [khungtaskd]
+     45       10:27 oom_reaper      [oom_reaper]
+     46       10:27 kworker/u16:1-e [kworker/u16:1-ext4-rsv-conversion]
+     47       10:27 kworker/u16:2-e [kworker/u16:2-events_unbound]
+     48       10:27 kworker/R-write [kworker/R-writeback]
+     49       10:27 kcompactd0      [kcompactd0]
+     50       10:27 ksmd            [ksmd]
+     51       10:27 khugepaged      [khugepaged]
+     52       10:27 kworker/R-kbloc [kworker/R-kblockd]
+     53       10:27 kworker/R-blkcg [kworker/R-blkcg_punt_bio]
+     54       10:27 kworker/3:1     [kworker/3:1]
+     55       10:27 kworker/1:1-eve [kworker/1:1-events]
+     56       10:27 kworker/2:1-eve [kworker/2:1-events]
+     57       10:27 watchdogd       [watchdogd]
+     58       10:27 kworker/R-quota [kworker/R-quota_events_unbound]
+     59       10:27 kworker/3:1H-kb [kworker/3:1H-kblockd]
+     60       10:27 kswapd0         [kswapd0]
+     61       10:27 kworker/R-xfsal [kworker/R-xfsalloc]
+     62       10:27 kworker/R-xfs_m [kworker/R-xfs_mru_cache]
+     63       10:27 kworker/u17:0   [kworker/u17:0]
+     64       10:27 kworker/R-kthro [kworker/R-kthrotld]
+     65       10:27 irq/24-ACPI:Ged [irq/24-ACPI:Ged]
+     66       10:27 irq/25-ACPI:Ged [irq/25-ACPI:Ged]
+     67       10:27 hwrng           [hwrng]
+     68       10:27 kworker/0:1H-kb [kworker/0:1H-kblockd]
+     69       10:27 kworker/R-kstrp [kworker/R-kstrp]
+     70       10:27 kworker/R-virti [kworker/R-virtio_vsock]
+     73       10:27 kworker/1:1H-kb [kworker/1:1H-kblockd]
+    115       10:27 kworker/R-ext4- [kworker/R-ext4-rsv-conversion]
+    118       10:26 kworker/R-ext4- [kworker/R-ext4-rsv-conversion]
+    119       10:26 kworker/R-ext4- [kworker/R-ext4-rsv-conversion]
+    121       10:26 17              sbx-telemetry-collector
+    123       10:26 sh              /bin/sh -c if ! { [ ! -L /var/lib/ccr-ca-store ] && { [ ! -e /var/lib/ccr-ca-store ] || { [ -d /var/lib/ccr-ca-store ] && [ -O /var/lib/ccr-ca-store ] ; } ; } ; } ; t
+    124       10:26 kworker/2:1H-kb [kworker/2:1H-kblockd]
+    127       10:26 environment-man /usr/local/bin/environment-manager task-run --stdin --session cse_01EvynDJNoDfZb8zqpgEWykW --session-mode resume --upgrade-claude-code=False
+    135       10:26 claude          /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   3264       00:02 bash            bash /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/scripts/run-all.sh
+   3266       00:02 bash            bash /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/run.sh c-b /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-8800
+   3827       00:00 ps              ps -eo pid=,etime=,comm=,args=
+   3828       00:00 cut             cut -c1-200
+   3829       00:00 sed             sed s/^/  /
+=== c-b after (rc=0 started=2026-12-07T16:59:22Z)
+time: 2026-12-07T16:59:53Z
+loadavg: 0.96 0.53 0.27 1/147 4957
+nproc: 4
+sdk: 10.0.404
+os: Ubuntu 24.04.5 LTS
+disk: 11194 MiB free
+procs-matching:

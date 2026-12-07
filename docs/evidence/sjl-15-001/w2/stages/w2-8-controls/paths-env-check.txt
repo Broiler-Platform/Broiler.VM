@@ -1,0 +1,8 @@
+W27_TREE matches the pattern
+W27_TREE and its parent do not exist
+ok W26_BASE_RUN1
+ok W26_CENSUS_INPUTS
+ok W26_CENSUS_TEST
+ok W27_AFTER_RUN1
+ok W27_ARMA_LIST
+REPO holds both commits

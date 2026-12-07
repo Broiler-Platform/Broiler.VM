@@ -1,0 +1,1 @@
+imported base side into /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/hosted-import/w2/base/hosted (56 files; zip sha256 c20e1a39f724d9b86e9f36b491fa060004fd83a3dc7b75877f68b1d0bffa187a = GitHub's digest)

@@ -1,0 +1,16 @@
+# w26-base 2026-12-07T11:58:46Z
+scripts/go-w26.sh: OK
+scripts/wrap-w2.sh: OK
+scripts/w26-base.sh: OK
+scripts/lib-w2.sh: OK
+scripts/twins-hash.sh: OK
+scripts/listing-r-c-h.py: OK
+scripts/listing-inputs.sh: OK
+scripts/post-hash.sh: OK
+scripts/free-gzip.sh: OK
+/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/run.sh: OK
+/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/gate.sh: OK
+/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/machine.sh: OK
+/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/timed.py: OK
+/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/rehearsal/twin-workloads.sha256: OK
+rc 0

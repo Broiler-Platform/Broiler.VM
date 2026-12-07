@@ -1,0 +1,50 @@
+2026-12-07T12:31:22Z fixer's record of the W2-6/W2-6b review findings. Earlier note files are not edited; this record adds to them.
+
+In the bundle (commit 3f50a08d446c4ae9c85d2954b37ef3a2d16c0e92, parent 4eeafd3f, tree c1e4f60a): w2/listing-r-c-h-note-2026-12-07.md
+  records the following and decides none of them: H23's column mismatch for T041590 and T041591; class R's condition on the
+  paired wide row (9,174 inputs, with the alternative named); class C's pools for each census and the census-test
+  ConstructOutsideManifest|20 line; the correction to the listing's line 8; and the layout (pin-13's precedent).
+
+Departures and records added (not in the bundle):
+- Hash order. The listing script's synthetic self-test ran at 2026-12-07T11:56:50Z (selftest/listing.md). scripts.sha256 was written
+  later, at 11:58:33Z, which departs from brief part 0 item 4. The script's mtime is 11:56:24, it has been read-only since, and the
+  self-test listing's own Sources row records the script's sha256 at the time of the self-test:
+  ae3a82344a5ec6db26819d0639f890877260ab62a767b6c376e97d3f3394a257. That is the hash in scripts.sha256, the committed hash and the
+  hash in the real listing, so the same bytes were tested and hashed and no rerun is needed. The generator of the synthetic inputs
+  (selftest/{report.tsv.gz, census-*.txt, checks.txt, texts, dated, manifest.tsv.gz, mapping.tsv}) was not kept or hashed; only its
+  outputs are kept. For W2-7: hash a script before any self-test of it.
+- Two things the session did by hand inside the w26-base lock (11:58:39Z to 12:16:53Z), neither a build, test or run. It wrote
+  commit-msg-draft.txt (mtime 11:58:57Z; boilerplate with a LISTING_FACTS placeholder and no results). It also ran a background
+  poll, task output b5307bggh, from 11:59:04Z to 12:09:19Z, which read the run's steps.tsv, disk.txt and status.txt and wrote
+  nothing else. Answer 37c and the brief's polling instruction allow the reading. For W2-7: write drafts before the lock is taken.
+- CI caveat corrected. The earlier report warned of a possible CI failure after the push because manifest.json lacks the w2/
+  entries. That warning is withdrawn. At 4e86bdb4 no workflow runs on a push to claude/busy-lamport-m3yprr: ci.yml and
+  broiler-vm.yml run on push to main and on pull_request into main; broiler-vm-full.yml and publish.yml run on tags v*, schedule
+  or dispatch; review.yml runs on pull_request; the others run on dispatch or call. No PR is open from that branch, and the
+  architecture tests leave out /docs/evidence/. The manifest stays with W2-9, to be checked when a PR is opened.
+- The sparse worktree. /home/user/vm-w2ev was made from 4e86bdb4 with --no-checkout, and update-index --skip-worktree was set on
+  every path except docs/evidence/sjl-15-001's top-level files and w2/. git config was not edited, so no sparse pattern is
+  recorded: no core.sparseCheckout and no info/sparse-checkout. The skip bits live only in the worktree's index (now 20 H,
+  19794 S). A later writer must not run read-tree, reset, checkout of another commit or any other command that rebuilds the index
+  there without first checking df, because a full checkout writes about 2.5 GB of blobs (state.txt: base tree 2549 MiB).
+- Sidecar time. listing/listing-r-c-h.sha256 says "hashed 12:18:44Z". The hash (07a6ca40...458b) was first taken before
+  12:18:20Z, since the commit made at 12:18:20Z already carries it in its message. 12:18:44Z is when the sidecar was written.
+  The hash is correct.
+- Trailing blank line. The committed listing ends with an extra blank line (git diff --check: listing-r-c-h.md:20371). It is not
+  changed, because the listing is frozen and nothing is amended. W2-9 may trim it if a whitespace check ever applies to
+  docs/evidence.
+- Disk step. freed.txt read the brief's range "s00..s07" as including s01a (98 of the 158 files gzipped) and s02rev (no file over
+  1 MiB). The fixer accepts this reading on the record: both are completed window-2 stage-note folders that sit inside s00..s07 by
+  name. Each step can be undone with gunzip, and the reviewer re-checked zcat | sha256sum for all 158. The session may reject the
+  reading; no file change follows either way.
+- Layout. The listing script sits beside its listing in w2/, as the brief's "beside it" allows and following pin-13's precedent,
+  not under window 1's stages/<stage>/scripts/. The stage's other scripts (w26-base.sh, twins-hash.sh, lib-w2.sh and the rest)
+  are not committed; W2-9 places them.
+
+Pre-push checks for the new head, 2026-12-07T12:31:22Z (read-only; nothing pushed):
+  ls-remote: claude/busy-lamport-m3yprr = d48bc72bc3fa002f57fc0b08b82335f37790df55, main = 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+  d48bc72b is an ancestor of 3f50a08d, so the push is a fast-forward; 4e86bdb4 -> 4eeafd3f -> 3f50a08d, each commit with one parent
+  diff names vs 4e86bdb4: w2/listing-r-c-h-note-2026-12-07.md, w2/listing-r-c-h.md, w2/listing-r-c-h.py
+  both commits carry the exact trailers
+  push command (NOT run): git -C /home/user/vm-w2ev push origin 3f50a08d446c4ae9c85d2954b37ef3a2d16c0e92:refs/heads/claude/busy-lamport-m3yprr
+  (this replaces prepush.txt's command, which named 4eeafd3f)

@@ -1,0 +1,14 @@
+195c3353e99c47562427d734721a1c8a2d7503dacb0c701d79778709a5fa5d20  scripts/go-w26.sh
+f01163f8674e1371c547ffa8606399b4cc1b10b2b6ba72716d7f89c432786240  scripts/wrap-w2.sh
+575f6fd3d52eac98c2af0026a4ff81d24dcad59763c7b9f87829f84eb88470d0  scripts/w26-base.sh
+9b20640d57e4b38377e56167f4a91e196a0470bb303918b3b0c8c679298857f8  scripts/lib-w2.sh
+735dff2f74a24611ec2fca13387b9b55472cab0d7c055a82d95ca7fd2e9374f7  scripts/twins-hash.sh
+ae3a82344a5ec6db26819d0639f890877260ab62a767b6c376e97d3f3394a257  scripts/listing-r-c-h.py
+decdef1ff066331393b97e7cdbc047f2455fea09a1e856065261e4df33813e20  scripts/listing-inputs.sh
+2755c3340d71c8daba849a8fb19970026718923419c71b2390fa8c526a550b3d  scripts/post-hash.sh
+492ea077f6e6edcd1b4e2006669c66ec545731bf6e57e8942f964db90e0792f4  scripts/free-gzip.sh
+56c81ca44a7c7a580b9175f4763d16166cc4d517d2b5cf002a84caa88a7f55aa  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/run.sh
+9061c28c15b706a90c44cada2e1d5ae1335f3f7d3c53d894fff4b2f06c7a819b  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/gate.sh
+f405ecf873173e8742cbfe3798b810e8d2abcf6f31a155cdcc5c8c08f468c344  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/machine.sh
+d83c3d96eafaf96e7e9e3ce96a4c53f6d07ee6ba1219e28d2b626d2602845f41  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/timed.py
+86888ea36cc988ac0b1294558537fbafec074fad0fdfcff0a4c4a6bbcac8b01f  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/rehearsal/twin-workloads.sha256

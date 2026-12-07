@@ -1,0 +1,2 @@
+ok   every source the manifest admits compiles: 1 sources compiled
+ok   every source the manifest excludes is refused by name: 1 sources refused with the recorded code

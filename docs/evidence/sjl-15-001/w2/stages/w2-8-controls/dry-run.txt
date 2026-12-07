@@ -1,0 +1,25 @@
+# dry-run.txt: part 0 step 5, 2026-12-07T16:56:15Z; nothing built
+
+== k2.diff against git show 4e86bdb4:src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs (blob 83406a2b56d1552972a8642c6e3a9726e70dee91, sha256 c0bfe00aad165938f543f8085443a41ccc4343b670016c0130ea037c022ce4ec) in /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/dry-run/k2.diff
+$ patch --dry-run -p1 < scripts/patches/k2.diff
+checking file src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs
+exit 0
+
+== f-slice.diff against git show 4e86bdb4:src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs (blob 83406a2b56d1552972a8642c6e3a9726e70dee91, sha256 c0bfe00aad165938f543f8085443a41ccc4343b670016c0130ea037c022ce4ec) in /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/dry-run/f-slice.diff
+$ patch --dry-run -p1 < scripts/patches/f-slice.diff
+checking file src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs
+exit 0
+
+== d1-ControlI5SliceParser.diff: a new file at the after commit (predeclared section 7: diffs against the after tree /home/user/vm-w2); src/Broiler.VM.Profile.JavaScript.Compiler/ControlI5SliceParser.cs at 4e86bdb4: absent; dry run in /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/dry-run/d1-ControlI5SliceParser.diff (an empty src/Broiler.VM.Profile.JavaScript.Compiler/)
+$ patch --dry-run -p1 < scripts/patches/d1-ControlI5SliceParser.diff
+checking file src/Broiler.VM.Profile.JavaScript.Compiler/ControlI5SliceParser.cs
+exit 0
+applied in the scratch folder, the result equals scripts/patches/ControlI5SliceParser.cs byte for byte (the file c-d.sh copies)
+
+== d2-ControlI5SliceIdentifierReference.diff: a new file at the after commit (predeclared section 7: diffs against the after tree /home/user/vm-w2); src/Broiler.VM.Profile.JavaScript.Compiler/ControlI5SliceIdentifierReference.cs at 4e86bdb4: absent; dry run in /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/dry-run/d2-ControlI5SliceIdentifierReference.diff (an empty src/Broiler.VM.Profile.JavaScript.Compiler/)
+$ patch --dry-run -p1 < scripts/patches/d2-ControlI5SliceIdentifierReference.diff
+checking file src/Broiler.VM.Profile.JavaScript.Compiler/ControlI5SliceIdentifierReference.cs
+exit 0
+applied in the scratch folder, the result equals scripts/patches/ControlI5SliceIdentifierReference.cs byte for byte (the file c-d.sh copies)
+
+dry-run folder deleted 2026-12-07T16:56:15Z: ls: cannot access '/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/dry-run': No such file or directory

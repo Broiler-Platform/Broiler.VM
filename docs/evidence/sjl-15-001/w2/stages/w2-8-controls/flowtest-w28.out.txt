@@ -1,0 +1,20 @@
+PASS lib copy rewritten
+PASS T1 step returns 1 after a rerun, R35C=1, X restored
+PASS T1 first taking failed, -r35c rerun passed
+PASS T1 failures.txt has one line
+PASS T2 RC 5 and exit 5
+PASS T2 no later step, no retaking, no check
+PASS T2 shown.txt says STOPPED
+PASS T3 RC 6 and exit 6
+PASS T3 retaken under -again, each label once
+PASS T3 both check files
+PASS T4 RC 0, exit 0, no retaking
+PASS T5 built, moved, marker made
+PASS T5 binaries equal the arm A list
+PASS T5 tree and parent removed
+PASS T6 built, no marker
+PASS T6 tree removed, parent and its file kept
+PASS T7 refused, nothing moved
+PASS T7 the existing tree left as it was
+PASS T8 begin refuses a W27_TREE outside the pattern
+flowtest: 0 failure(s); work folder /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/flowtest-out-w28

@@ -1,0 +1,20 @@
+--- a/src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs
++++ b/src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs
+@@ -526,7 +526,16 @@
+ 
+         if (scopes.TryGetValue(node, out var scope))
+         {
+-            foreach (var declaration in scope.Declarations)
++            // CONTROL K1 OF BUNDLE sjl-15-001 PART C (a scratch copy of the window-1 after commit, never merged): the
++            // lowering reads the model's declarations of the global scope in reverse.
++            var controlOrder = new System.Collections.Generic.List<Broiler.ECMAScript.Semantics.Declaration>(scope.Declarations);
++
++            if (scope.Kind == ScopeKind.Script)
++            {
++                controlOrder.Reverse();
++            }
++
++            foreach (var declaration in controlOrder)
+             {
+                 switch (declaration.Kind)
+                 {

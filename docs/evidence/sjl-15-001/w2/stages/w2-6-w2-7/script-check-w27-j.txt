@@ -1,0 +1,19 @@
+# w27-j 2026-12-07T14:16:58Z
+scripts/go-w27.sh: OK
+scripts/wrap-w27.sh: OK
+scripts/w27-after.sh: OK
+scripts/w27-base-bytes.sh: OK
+scripts/w27-j.sh: OK
+scripts/i7-union-w27.py: OK
+scripts/post-hash-w27.sh: OK
+scripts/counts-w27.py: OK
+scripts/lib-w2.sh: OK
+scripts/twins-hash.sh: OK
+scripts/pubroot.py: OK
+scripts/tar-members-sha256.py: OK
+/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/run.sh: OK
+/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/gate.sh: OK
+/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/machine.sh: OK
+/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/timed.py: OK
+/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/rehearsal/twin-workloads.sha256: OK
+rc 0

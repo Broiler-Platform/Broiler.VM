@@ -1,0 +1,6 @@
+2026-12-07T17:45:32Z lock c-d2 WAIT
+2026-12-07T17:45:32Z lock c-d2 HELD
+2026-12-07T17:45:32Z gate c-d2 WAIT load1=5.97 procs=none
+2026-12-07T17:46:33Z gate c-d2 WAIT load1=2.05 procs=none
+2026-12-07T17:47:24Z gate c-d2 PASS load1=0.89 procs=none checks=11
+2026-12-07T17:49:47Z stop-servers: done, remaining:

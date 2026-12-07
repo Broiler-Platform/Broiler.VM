@@ -1,0 +1,12 @@
+# pre-push checks 2026-12-07T12:18:28Z (read-only; nothing pushed)
+d48bc72bc3fa002f57fc0b08b82335f37790df55	refs/heads/claude/busy-lamport-m3yprr
+4e86bdb4a11eee0899967b8c73d12bd502d8df5c	refs/heads/main
+HEAD 4eeafd3f1f21b3f0e38eba5cbf132c0551c2f348 parents 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+d48bc72b (remote claude/busy-lamport-m3yprr) is an ancestor of HEAD: fast-forward
+4e86bdb4 (origin/main) is HEAD's parent
+diff names vs parent: docs/evidence/sjl-15-001/w2/listing-r-c-h.md docs/evidence/sjl-15-001/w2/listing-r-c-h.py 
+trailers:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EvynDJNoDfZb8zqpgEWykW
+
+push command (NOT run): git -C /home/user/vm-w2ev push origin 4eeafd3f1f21b3f0e38eba5cbf132c0551c2f348:refs/heads/claude/busy-lamport-m3yprr

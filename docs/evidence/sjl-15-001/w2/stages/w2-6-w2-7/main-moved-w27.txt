@@ -1,0 +1,5 @@
+# 2026-12-07T14:19:22Z, outside every lock, after W2-7's three runs: origin/main moved during W2-7
+GitHub activity: 2026-12-07T13:56:30Z refs/heads/main push 4e86bdb4 -> c95834e9273c3e484a43c24a4ca54cc1267fdaa5 (a direct push, not a PR merge; commit 'Consolidation of native methods across the whole Broiler projects ...', one parent 4e86bdb4, 10 files, +16 -525, under src/.../Broiler.VM.HyperV/ and similar).
+At 13:03:14Z (state-w27.txt) origin/main was 4e86bdb4, as the brief said. The push came while w27-after's lock was held (13:09:17Z-14:12:37Z); it is on GitHub, not on this machine, and every W2-7 run archived 4e86bdb4 and 2e41affb by full commit id from the local object store, so no run read it.
+It bears on the window-2 hold (PR-W2-7h: nothing merges to main from W2-3's push to W2-9's merge) and on W2-9's records merge, which will no longer be a fast-forward from 4e86bdb4. The stage decides nothing about it: for the owner.
+claude/busy-lamport-m3yprr is still 3f50a08d (ls-remote).

@@ -1,0 +1,28 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+[gc]
+	auto = 0
+[remote "origin"]
+	url = https://github.com/Broiler-Platform/Broiler.VM
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main
+[branch "sjl-records-2026-11-15"]
+	remote = origin
+	merge = refs/heads/main
+[branch "sjl-13-exit"]
+	remote = origin
+	merge = refs/heads/main
+[branch "sjl-d23-trigger-a"]
+	remote = origin
+	merge = refs/heads/main
+[branch "sjl-3-c13-exe"]
+	remote = origin
+	merge = refs/heads/main
+[branch "sjl-records-2026-11-18"]
+	remote = origin
+	merge = refs/heads/main

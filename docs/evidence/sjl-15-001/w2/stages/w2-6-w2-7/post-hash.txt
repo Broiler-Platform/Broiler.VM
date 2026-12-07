@@ -1,0 +1,4 @@
+post-hash 2026-12-07T12:17:08Z
+ev/base: 116 files in hashes-post.sha256 (every file under ev/base but the list itself), 38 MiB
+in-run hashes.txt verifies: yes
+arm B: 35 files, 10 MiB; equal to the in-tree list: yes

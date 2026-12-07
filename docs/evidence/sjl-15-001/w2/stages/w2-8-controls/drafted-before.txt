@@ -1,0 +1,12 @@
+# drafted-before.txt, written 2026-12-07T16:53:14Z by W2-8 (part 0, step 0)
+The predeclared text of W2-8's controls (predeclared-controls.md, REVIEW-RESPONSE.md, scripts/, tools/) was fixed at
+2026-12-07T13:25:11Z: MANIFEST.txt, written then by the drafting stage, lists every file with its sha256, and the copy
+in this folder matches it line for line (copy-check.txt: 42 of 42 copied files OK; brief-w2-8-draft.md, the 43rd line,
+was not copied because the brief does not name it). The session had checked the drafts against the manifest at 15:45Z
+and all matched.
+That time is before W2-7's after run produced any output that anyone read: the after run's lock was held
+2026-12-07T13:09:17Z-14:12:37Z, and its outputs were first read after 14:12:37Z.
+The hash list scripts.sha256 is taken later, at the time scripts-hashed-at.txt gives (W2-8, after the self-tests).
+That is the plan's "before any after output was seen" in this form: the text fixed by the manifest at 13:25:11Z and
+hashed later, unchanged except where pre-hash-changes.txt says. The alternative not taken was to hash at 13:25Z,
+which nobody did.

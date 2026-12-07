@@ -1,0 +1,1084 @@
+# unified diffs, window 1's recovered scripts (w1-recovered/, from 82990052) against W2-8's hashed scripts (scripts/), 2026-12-07T16:54:21Z
+
+======== w1-recovered/ctl-lib.sh  vs  scripts/ctl-lib-w2.sh
+--- w1-recovered/ctl-lib.sh	2026-12-07 16:53:41.506488604 +0000
++++ scripts/ctl-lib-w2.sh	2026-12-07 13:17:26.852693792 +0000
+@@ -1,88 +1,241 @@
+ #!/usr/bin/env bash
+-# ctl-lib.sh: shared definitions of W1-8, the controls of bundle sjl-15-001 at window 1 (brief-w1-13-controls.md).
+-# Sourced inside a run that SCRATCH/sjl-rest/s2/ev2/scripts/run.sh holds (lock, hard idle gate, machine record), via
+-# wrapc.sh. It sources the judged runs' ev/notes/scripts/lib.sh UNCHANGED for its environment (PATH, DOTNET_ROOT,
+-# no build servers), its paths and its step()/one() (answer 35c: a step that should succeed and fails is run once more on
+-# the same binaries, both kept, failures.txt). A control step whose failure is the control's point is run once by
+-# once() below, with no automatic rerun; whether the control showed what its rule line requires is checked by a
+-# scripted test after it, and only if it did not is it rerun once on the same binaries (answer 35c; brief, Decision
+-# points), both kept.
+-source /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes/scripts/lib.sh
+-NC=$EV/notes-c; NCS=$NC/scripts; CO=$EV/controls; CB=/home/user/w1-ctl-build; AB=/home/user/w1-after-build; AP=$AB/tree
+-ARMALIST=$EV/after/armA-binaries-in-tree.sha256
+-once() { # once <label> <function>: one run of a step whose nonzero exit may be the control's answer; no rerun here
+-  local lab=$1 fn=$2 rc
+-  note "start $lab ($(free_mib) MiB free)"
+-  one "$lab" "$fn"; rc=$?  # $SUF as the caller set it (fix 1, after control B: v1 reset it here, so a rerun's outputs named with $SUF overwrote the first's)
+-  note "end $lab rc=$rc (run once; a nonzero exit here is not read as a failure by itself)"
++# ctl-lib-w2.sh: shared definitions of W2-8, bundle sjl-15-001's window-2 controls (B, S, K2, D1, D2, F).
++# DRAFT of 2026-12-07, revised after review (paper only; nothing here has run). The session copies this folder to
++# SCRATCH/sjl-rest/w2/ev/notes-c/scripts/ and hashes every file before any window-2 after output is seen; W2-8 then
++# writes nothing in it but paths.env.
++#
++# Built from window 1's control scripts as their verifier ran them (w1/ev/notes-c/verify-c/scripts/v-lib.sh, vwrap.sh,
++# v-b.sh, v-k1.sh, v-d.sh, v-f.sh; W1-8's own ctl-lib.sh, c-*.sh and diagcode.py are pruned in scratch and recoverable
++# only from 82990052 by git, which W2-8's part 0 does between locked runs and diffs against these drafts) and from the
++# judged runs' lib.sh (w1/ev/notes/scripts/lib.sh). What differs from window 1, and why:
++#   - THE RERUN SUFFIX IS NEVER RESET BY A HELPER (answer 38a; W1-8's fix 1): every output name carries $X, which only
++#     this file's step() and measure() set, and one() refuses a label whose exit file exists, so a rerun writes to a
++#     new path and never over a first run (plan W2-8; RN-ledger L3). TWO DISTINCT SUFFIXES: "-r35c" for answer 35c's
++#     one same-binary rerun of a failed step, "-again" for the retaking of a control that was not shown. A label can
++#     carry both ("...-again-r35c"), never the same one twice.
++#   - TWO KINDS OF STEP. step() is answer 35c's: a step whose non-zero exit is a FAILURE (a build, a parse-corpus run,
++#     a copy-making script) runs once more on the same binaries as <label>-r35c, both kept and listed in failures.txt
++#     for the owner before judgement, and step() then returns 1 WHETHER OR NOT THE RERUN PASSED: the control stops at
++#     that point (no later step reads either output, no comparison is read, no not-shown retaking), the revert and its
++#     check are still made, and the control exits 5 (predeclared-controls.md section 3, [S]). ans() is answer 37b's: a
++#     step whose non-zero exit is its ANSWER (a comparison tool's exit 1, a test run a control makes fail, a fuzz
++#     session that reports its finding) runs once and is read by the control's predeclared checks, never rerun
++#     automatically (W1-8's B and D took an unneeded 35c rerun because a wrong text was expected; answer 38a).
++#   - THE SHOWN CHECKS are predeclared exact texts (predeclared-controls.md), each a check() line in shown-checks$X.txt;
++#     measure() runs a control's steps and checks; a control whose checks do not all pass is NOT SHOWN: its run steps
++#     are taken once more on the same binaries to "-again" paths (35c's form), both are kept, and the control exits 6
++#     so that run-all.sh stops before the next control and the stage reports to the owner (plan W2-8: "[O] on a
++#     control that does not show"). A failed revert check also gives 6.
++#   - THE REVERTED TREE is built at W2-7's own path (W27_TREE, w27-after.sh:46, /home/user/w2-after-build/tree), as
++#     W2-7 built (lib-w2.sh:76, the same f_build). finish() removes W27_TREE only when this run moved its tree there,
++#     and removes W27_TREE's parent only when this run made it (marker .w2-8-made, written only then) and it holds
++#     nothing else; begin() refuses a W27_TREE outside /home/user/w2-<name>-build[/<name>] or under $CB.
++#   - paths.env (written after W2-7, paths and SHA-256 digests only) names W2-6's and W2-7's outputs; every file it
++#     names is checked against its digest before use.
++set -u
++export PATH=/root/.dotnet:$PATH DOTNET_ROOT=/root/.dotnet DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 MSBUILDDISABLENODEREUSE=1 DOTNET_CLI_USE_MSBUILD_SERVER=0 UseSharedCompilation=false
++SCRATCH=/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad
++EV2=$SCRATCH/sjl-rest/w2/ev
++NC=$EV2/notes-c; NCS=$NC/scripts; CO=$EV2/controls
++E2=$SCRATCH/sjl-rest/s2/ev2/scripts
++CB=/home/user/w2-ctl-build
++BASE=2e41affbd2bcb20e09823f260764af64671596b1
++AFTER=4e86bdb4a11eee0899967b8c73d12bd502d8df5c
++TOOL_BLOB=46ecf36475e2b57286245cf83f46d389620e66a4   # eng/compare-parse-corpus.py at the tools commit, base and after
++SCP=src/compositions/Broiler.VM.Composition.JavaScript.SliceCompiler
++SC=$SCP/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.SliceCompiler.dll
++ADMITTED=docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04c-admitted.tsv.gz
++W27_TREE_RE='^/home/user/w2-[A-Za-z0-9._-]+-build(/[A-Za-z0-9._-]+)?$'
++source $NCS/paths.env
++X=""; R35C=0; RC=0; MOVED=0
++
++free_mib() { df -m / | awk 'NR==2{print $4}'; }
++note() { echo "$(date -u +%FT%TZ) $*" >> "$ST"; }
++treedigest() { ( cd $1 && find . -type f -not -path '*/bin/*' -not -path '*/obj/*' | LC_ALL=C sort | xargs -d '\n' sha256sum | sha256sum | cut -d' ' -f1 ); }
++filelist() { ( cd $1 && find . -type f -not -path '*/bin/*' -not -path '*/obj/*' | LC_ALL=C sort | xargs -d '\n' sha256sum ); }
++
++check_inputs() { # every file paths.env names, against its digest (paths.env's NAME and NAME_SHA256 pairs)
++  local v f want got bad=0
++  for v in $(grep -oE '^[A-Z0-9_]+_SHA256=' $NCS/paths.env | sed 's/_SHA256=$//'); do
++    f=${!v}; want=$(eval echo \${${v}_SHA256})
++    got=$(sha256sum < "$f" | cut -d' ' -f1)
++    if [ "$got" = "$want" ]; then echo "ok $v $f $got"; else echo "MISMATCH $v $f $got (paths.env $want)"; bad=1; fi
++  done > $O/inputs-check.txt
++  return $bad
++}
++
++w27_tree_ok() { # W27_TREE is /home/user/w2-<name>-build or one level below it, and not $CB or under it
++  [[ "$W27_TREE" =~ $W27_TREE_RE ]] || return 1
++  case "$W27_TREE" in "$CB"|"$CB"/*) return 1;; esac
++  return 0
++}
++
++begin() { # begin <control>: its own output folder, refused if anything is there already (38a: never over a first run)
++  C=$1; O=$CO/$C; L=$O/logs; ST=$O/status.txt
++  [ ! -e $O ] || { echo "REFUSED: $O exists; a control's first run is never written over (answer 38a)" >&2; exit 3; }
++  mkdir -p $O $L; : > $O/steps.tsv
++  note "start control $C pid $$; $(free_mib) MiB free"
++  w27_tree_ok || { note "REFUSED: W27_TREE '$W27_TREE' is not /home/user/w2-<name>-build[/<name>] (or lies under $CB); finish() could remove more than this run made"; exit 3; }
++  bash $E2/machine.sh > $O/machine.txt 2>&1
++  check_inputs || { note "STOP: an input named in paths.env differs from its digest"; exit 3; }
++}
++
++one() { # one <label> <function>: one run of a step, in $T; its outputs under logs/; never over an earlier run
++  local lab=$1 fn=$2 s e rc
++  [ ! -e "$L/$lab.exit.txt" ] || { note "REFUSED: $lab already ran"; return 97; }
++  bash $E2/machine.sh > "$L/$lab.machine-sh.txt" 2>&1
++  s=$(date -u +%FT%TZ)
++  ( cd "$T" && "$fn" ) > "$L/$lab.out.txt" 2> "$L/$lab.err.txt"; rc=$?
++  e=$(date -u +%FT%TZ)
++  echo "$rc" > "$L/$lab.exit.txt"
++  printf '%s\trc=%s\tstarted=%s\tended=%s\tfree-after=%s MiB\tload=%s\n' "$lab" "$rc" "$s" "$e" "$(free_mib)" "$(cut -d' ' -f1-3 /proc/loadavg)" >> "$O/steps.tsv"
+   return $rc
+ }
+-fullsize() { git -C $REPO ls-tree -r -l $1 | awk '{s+=$4} END{printf "%d", s/1048576+1}'; }
+-filelist() { ( cd $1 && find . -type f -not -path '*/bin/*' -not -path '*/obj/*' -print0 | LC_ALL=C sort -z | xargs -0 sha256sum ); }
+-archive_ctl() { # archive_ctl <commit> <tree> <out>: a git archive of the commit without docs/evidence/ but
+-  # docs/evidence/sjl-13-001/inputs/ (plan W1-8; PR-5's development-tree shape), with lib.sh's floor unchanged:
+-  # 8192 MiB plus the tree's size free before the archive (the WHOLE commit's blob size, lib.sh's figure, which is
+-  # larger than this partial tree's), and 8192 after it.
++
++step() { # step <label> <function>: answer 35c, for a step whose non-zero exit is a failure. Returns 0 only when the
++         # first taking passed; after a failure it takes the one same-binary rerun (<label>-r35c, outputs under the
++         # suffix $X-r35c), records both, sets R35C=1 and returns 1 whatever the rerun gave: the caller stops there.
++  local lab=$1 fn=$2 rc rc2 keep=$X
++  note "start $lab ($(free_mib) MiB free)"
++  one "$lab" "$fn"; rc=$?
++  note "end $lab rc=$rc"
++  [ $rc -eq 0 ] && return 0
++  note "FAILED $lab rc=$rc: answer 35c, the same function once more on the same binaries ($lab-r35c)"
++  X="$keep-r35c"; one "$lab-r35c" "$fn"; rc2=$?; X=$keep
++  note "end $lab-r35c rc=$rc2; the control stops here (no later step, no comparison, no retaking); for the owner before judgement"
++  printf '%s\t%s\trc=%s\trerun rc=%s\tlogs %s/{%s,%s-r35c}.*\n' "$(date -u +%FT%TZ)" "$lab" "$rc" "$rc2" "$L" "$lab" "$lab" >> "$O/failures.txt"
++  R35C=1
++  return 1
++}
++
++ans() { # ans <label> <function>: answer 37b, for a step whose exit is its answer; once, read by the checks
++  local lab=$1 fn=$2 rc
++  note "start $lab (answer step: its exit is read, not rerun)"
++  one "$lab" "$fn"; rc=$?
++  note "end $lab rc=$rc$( [ $rc -eq 97 ] && echo ' (REFUSED: the label had already run; nothing was run)')"
++  return 0
++}
++
++check() { # check <id> <what> <command...>: one predeclared shown check, PASS or FAIL, in shown-checks$X.txt
++  local id=$1 what=$2; shift 2
++  if "$@" > /dev/null 2>&1; then echo "PASS $id $what" >> $O/shown-checks$X.txt
++  else echo "FAIL $id $what" >> $O/shown-checks$X.txt; fi
++}
++shown() { [ -s $O/shown-checks$X.txt ] && ! grep -q '^FAIL' $O/shown-checks$X.txt; }
++has_line() { grep -qxF -- "$2" "$1"; }            # has_line <file> <exact line>
++exit_is() { [ "$(cat $L/$1.exit.txt 2>/dev/null)" = "$2" ]; }  # exit_is <label> <code>
++
++measure() { # measure <run function> <evaluate function>: section 3's flow, the same for every control; sets RC
++  local run=$1 ev=$2 r
++  X=""
++  if ! $run; then
++    note "STOP (answer 35c): a step of control $C needed its rerun (failures.txt); no comparison is read, no check is evaluated, the control is not retaken; for the owner before judgement"
++    echo "STOPPED at an answer-35c rerun (failures.txt): not evaluated; for the owner before judgement" >> $O/shown.txt; RC=5; return
++  fi
++  $ev
++  if shown; then echo "SHOWN yes" >> $O/shown.txt; RC=0; return; fi
++  note "NOT SHOWN: the run steps once more on the same binaries to new paths (suffix -again; answer 35c's form), both kept; the stage stops for the owner"
++  X="-again"
++  if $run; then $ev; if shown; then r=shown; else r="not shown"; fi
++  else r="stopped at an answer-35c rerun (failures.txt), not evaluated"; fi
++  X=""
++  echo "SHOWN no (first run); retaking (-again): $r; for the owner before judgement" >> $O/shown.txt; RC=6
++}
++
++stopped_before_measure() { # stopped_before_measure <what>: a build before measure() needed its 35c rerun
++  note "STOP (answer 35c): $1 needed its rerun (failures.txt); the control is not measured; the revert and its check are still made; for the owner before judgement"
++  echo "STOPPED at an answer-35c rerun of $1 (failures.txt): not measured; for the owner before judgement" >> $O/shown.txt; RC=5
++}
++
++final_rc() { # the control's exit: 6 = not shown or a revert check failed; 5 = an answer-35c rerun was taken; 0 = shown
++  local r=$RC
++  if grep -qE '^FAIL R-' $O/shown-checks.txt 2>/dev/null; then echo "REVERT CHECK FAILED: for the owner" >> $O/shown.txt; [ $r -eq 0 ] && r=6; fi
++  if [ $R35C -eq 1 ] && [ $r -eq 0 ]; then r=5; fi
++  echo "exit $r (0 shown and reverted; 5 an answer-35c rerun; 6 not shown or revert check failed)" >> $O/shown.txt
++  return $r
++}
++
++fetch_tool() { # fetch_tool <commit>: only the comparison tool and the corpus manifest, by git archive, into $O/tools
++               # (controls B and S read reports only and need no tree; review nit 10)
++  local c=$1
++  mkdir -p $O/tools
++  git -C $REPO archive --format=tar $c eng/compare-parse-corpus.py src/tests/corpus/parse-1/corpus.manifest | tar -xf - -C $O/tools || return 4
++  { echo "commit $(git -C $REPO rev-parse $c)"
++    echo "tool blob $(git -C $REPO rev-parse $c:eng/compare-parse-corpus.py) (predeclared $TOOL_BLOB)"
++    echo "manifest blob $(git -C $REPO rev-parse $c:src/tests/corpus/parse-1/corpus.manifest)"
++    echo "made $(date -u +%FT%TZ) by: git archive $c eng/compare-parse-corpus.py src/tests/corpus/parse-1/corpus.manifest"; } > $O/tool-$C.txt
++  [ "$(git -C $REPO rev-parse $c:eng/compare-parse-corpus.py)" = "$TOOL_BLOB" ] || { note "STOP: the comparison tool is not blob $TOOL_BLOB"; return 5; }
++  return 0
++}
++
++archive_ctl() { # archive_ctl <commit> <tree> <out>: the dev form (plan.md:544; bundle README PR-5): the commit without
++                # docs/evidence/, and docs/evidence/sjl-13-001/inputs/ (part F's wide seeds); the floor 8192 MiB plus the
++                # tree before it. W2-7 builds from the full form (lib-w2.sh:54-62); no project, props or targets file of
++                # the after tree names docs/evidence/ (checked at drafting), so the reverted build's slice compiler
++                # binaries do not depend on the form; R-2 is the check (predeclared-controls.md section 1, [S]).
+   local c=$1 t=$2 o=$3 need sz f
+-  sz=$(fullsize $c); need=$((8192 + sz)); f=$(free_mib)
+-  echo "$(date -u +%FT%TZ) before the archive of $t: $f MiB free; the floor is 8192 MiB plus the tree's size ($sz MiB, the whole commit's, lib.sh's figure) = $need" >> $o/disk.txt
++  sz=$(git -C $REPO ls-tree -r -l $c | awk '{s+=$4} END{printf "%d", s/1048576+1}')
++  need=$((8192 + sz)); f=$(free_mib)
++  echo "$(date -u +%FT%TZ) before the archive: $f MiB free; the floor is 8192 MiB plus the tree ($sz MiB) = $need" >> $o/disk.txt
+   [ "$f" -ge "$need" ] || { note "STOP: $f MiB free, under $need before the archive"; return 3; }
+   [ ! -e $t ] || { note "REFUSED: $t exists"; return 3; }
+   mkdir -p $t
+   git -C $REPO archive --format=tar $c -- . ':(exclude)docs/evidence' | tar -xf - -C $t || return 4
+-  git -C $REPO archive --format=tar $c -- docs/evidence/sjl-13-001/inputs | tar -xf - -C $t || return 4
+-  local base=$(basename $t)
++  git -C $REPO archive --format=tar $c docs/evidence/sjl-13-001/inputs | tar -xf - -C $t || return 4
+   {
+     echo "commit $(git -C $REPO rev-parse $c)"; echo "tree $(git -C $REPO rev-parse $c^{tree})"
+-    echo "mode partial: git archive of the commit without docs/evidence/ but docs/evidence/sjl-13-001/inputs/ (plan W1-8)"
++    echo "mode dev form: git archive of the commit without docs/evidence/, and docs/evidence/sjl-13-001/inputs/ (plan.md:544, :780)"
+     echo "made $(date -u +%FT%TZ)"
+-    echo "command git -C $REPO archive --format=tar $c -- . ':(exclude)docs/evidence' | tar -xf - -C $t; and the same for docs/evidence/sjl-13-001/inputs"
+-    echo "files-owed $( { git -C $REPO ls-tree -r --name-only $c | grep -v '^docs/evidence/'; git -C $REPO ls-tree -r --name-only $c docs/evidence/sjl-13-001/inputs; } | wc -l)"
+-    echo "extracted-files $(cd $t && find . -type f -o -type l | wc -l)"
+-    echo "du-mib $(du -sm $t | cut -f1)"
+-    echo "content-sha256 $(treedigest $t) (lib.sh's treedigest: sha256 of sha256sum over every file, C-sorted, bin/ and obj/ excluded)"
+-  } > $o/archive-$base.txt
+-  filelist $t > $o/clean-$base.files.sha256
+-  f=$(free_mib); echo "$(date -u +%FT%TZ) after the archive of $t, before the build: $f MiB free" >> $o/disk.txt
+-  [ "$f" -ge 8192 ] || { note "STOP: $f MiB free after the archive, under 8192 before the build"; return 3; }
++    echo "extracted-files $(cd $t && find . -type f -o -type l | wc -l); du-mib $(du -sm $t | cut -f1)"
++    echo "content-sha256 $(treedigest $t) (sha256 of sha256sum over every file, C-sorted, bin/ and obj/ excluded)"
++    echo "tool blob $(git -C $REPO rev-parse $c:eng/compare-parse-corpus.py) (predeclared $TOOL_BLOB)"
++  } > $o/archive-$C.txt
++  filelist $t > $o/clean-$C.files.sha256
++  [ "$(git -C $REPO rev-parse $c:eng/compare-parse-corpus.py)" = "$TOOL_BLOB" ] || { note "STOP: the comparison tool is not blob $TOOL_BLOB"; return 5; }
+   return 0
+ }
+-revert_files() { # revert_files <tree> <clean-list> <label>: the reverted tree's file list (bin/ and obj/ excluded)
+-  # against the clean archive's, written to $O/<label>-revert-files.txt, last line "equal" or "DIFFERS"
+-  local t=$1 clean=$2 lab=$3
+-  filelist $t > $O/$lab-reverted.files.sha256
+-  { echo "# $lab: the reverted tree's file list (bin/ and obj/ excluded) against the clean archive's ($(basename $clean)), $(date -u +%FT%TZ)"
+-    diff $clean $O/$lab-reverted.files.sha256 && echo "equal ($(wc -l < $clean) files)" || echo "DIFFERS"; } > $O/$lab-revert-files.txt
+-  tail -1 $O/$lab-revert-files.txt
+-}
+-revert_build() { # revert_build <tree> <label>: the reverted tree moved to W1-7R's build path (so the embedded pdb path is
+-  # W1-7R's), bin/ and obj/ removed, the solution built as W1-7R built it (lib.sh's f_build), the slice compiler's binaries
+-  # listed in W1-7R's arm A format and compared with ev/after/armA-binaries-in-tree.sha256 (08926095...). T is then the
+-  # moved tree, for the control's own reverted checks; the caller deletes $AB.
+-  local t=$1 lab=$2 rc
+-  [ ! -e $AB ] || { note "REFUSED: $AB exists"; return 3; }
+-  mkdir -p $AB && mv $t $AP || return 4
+-  find $AP -type d \( -name bin -o -name obj \) -prune -exec rm -rf {} +
+-  echo "$(date -u +%FT%TZ) $lab reverted tree moved to $AP, bin/ obj/ removed; content-sha256 $(treedigest $AP)" >> $O/$lab-revert-build.txt
+-  T=$AP
+-  local sz=$(fullsize $AFTER) f=$(free_mib)
+-  echo "$(date -u +%FT%TZ) before the reverted build: $f MiB free; the floor is 8192 MiB plus the tree's size ($sz MiB) = $((8192 + sz))" >> $O/disk.txt
+-  [ "$f" -ge $((8192 + sz)) ] || { note "STOP: $f MiB free, under $((8192 + sz)) before the reverted build"; return 3; }
+-  step $lab-reverted-build f_build; rc=$?
++
++fetch_admitted() { # the dated file 2026-12-04c's admitted list, from the commit, beside the outputs (part S's pick)
++  mkdir -p $O/tools
++  git -C $REPO archive --format=tar $AFTER $ADMITTED | tar -xf - -C $O/tools || return 4
++  echo "$(sha256sum < $O/tools/$ADMITTED | cut -d' ' -f1) $ADMITTED (the file names e9904a4d... as the list's bytes' SHA-256 at R12-04c:218; compared there)" > $O/tools/admitted.txt
++}
++
++revert_files() { # revert_files <tree> <label>: the reverted tree's file list against the clean archive's
++  filelist $1 > $O/$2-reverted.files.sha256
++  { echo "# $2: the reverted tree's file list (bin/ and obj/ excluded) against the clean archive's, $(date -u +%FT%TZ)"
++    if cmp -s $O/$2-reverted.files.sha256 $O/clean-$C.files.sha256; then echo "equal ($(wc -l < $O/clean-$C.files.sha256) files)"; else echo DIFFERS; fi; } > $O/$2-revert-files.txt
++}
++
++revert_build() { # revert_build <tree> <label>: the reverted tree moved to W2-7's build path, built as W2-7 built it,
++                 # and the slice compiler's binaries listed and compared with W2-7's arm A list (answer 38d's form)
++  local t=$1 lab=$2 p
++  p=$(dirname $W27_TREE)
++  [ ! -e $W27_TREE ] || { note "REFUSED: $W27_TREE exists (W2-7 deletes its tree); the revert's build is not taken"; return 3; }
++  if [ ! -e $p ]; then mkdir $p && touch $p/.w2-8-made && note "made $p for the reverted build (marker $p/.w2-8-made)"; fi
++  mv $t $W27_TREE && MOVED=1; T=$W27_TREE
++  find $T -type d \( -name bin -o -name obj \) -prune -exec rm -rf {} +
++  note "$lab reverted tree moved to $W27_TREE, bin/ obj/ removed; content-sha256 $(treedigest $T)"
++  step $lab-reverted-build f_build || { note "STOP: the reverted build needed its 35c rerun; its binaries are not compared"; return 5; }
+   ( cd $T/$SCP/bin/Release/net10.0 && find . -type f | sed 's|^\./||' | LC_ALL=C sort | xargs -d '\n' sha256sum ) > $O/$lab-reverted-binaries-SliceCompiler.sha256
+-  { echo "list sha256 $(sha256sum < $O/$lab-reverted-binaries-SliceCompiler.sha256 | cut -d' ' -f1), W1-7R arm A list sha256 $(sha256sum < $ARMALIST | cut -d' ' -f1)"
+-    diff $ARMALIST $O/$lab-reverted-binaries-SliceCompiler.sha256 && echo "equal to W1-7R's arm A list ($(wc -l < $ARMALIST) files)" || echo "DIFFERS from W1-7R's arm A list"; } >> $O/$lab-revert-build.txt
+-  tail -1 $O/$lab-revert-build.txt
+-  return $rc
++  { echo "list sha256 $(sha256sum < $O/$lab-reverted-binaries-SliceCompiler.sha256 | cut -d' ' -f1), W2-7 arm A list sha256 $(sha256sum < $W27_ARMA_LIST | cut -d' ' -f1)"
++    if cmp -s $O/$lab-reverted-binaries-SliceCompiler.sha256 $W27_ARMA_LIST; then echo "equal to W2-7's arm A list ($(wc -l < $W27_ARMA_LIST) files)"; else echo "DIFFERS from W2-7's arm A list"; fi; } > $O/$lab-revert-build.txt
+ }
+-begin() { # begin <control>: the control's output folder, status and steps files
+-  O=$CO/$1; L=$O/logs; ST=$O/status.txt; mkdir -p $O $L; : > $O/steps.tsv
+-  note "start control $1 pid $$; $(free_mib) MiB free"
+-  { echo "machine: nproc $(nproc), sdk $(dotnet --version), $(. /etc/os-release; echo $PRETTY_NAME), $(uname -srm)"; } > $O/machine.txt
+-}
+-finish() { # finish: every build tree of this stage deleted; the output folder's hash list
+-  rm -rf $CB $AB
+-  note "build trees deleted ($CB, $AB): $(ls -d $CB $AB 2>/dev/null | wc -l) remain; $(free_mib) MiB free"
++
++f_build() { dotnet build Broiler.VM.slnx -c Release --disable-build-servers -nologo; }   # = W2-6/W2-7's (lib-w2.sh:76)
++f_checks() { dotnet $T/$SC --checks --verbose; }
++warnings() { grep -E 'warning [A-Z]+[0-9]+' "$1" | sed "s|$T/||g; s/^ *//" | LC_ALL=C sort -u; }
++
++finish() { # the trees this run made deleted, and nothing else; hash list; DONE
++  local p kept=""
++  rm -rf $CB
++  if [ "$MOVED" = 1 ]; then rm -rf $W27_TREE; fi
++  p=$(dirname $W27_TREE)
++  if [ -e $p/.w2-8-made ]; then
++    if [ -z "$(ls -A $p | grep -vxF .w2-8-made)" ]; then rm -f $p/.w2-8-made && rmdir $p
++    else kept="; KEPT $p (made by this run, but it holds more than the marker)"; fi
++  fi
++  note "build trees deleted ($CB$( [ "$MOVED" = 1 ] && echo ", $W27_TREE")$( [ -e $p ] || echo ", $p")$kept); $(free_mib) MiB free"
+   ( cd $O && find . -type f ! -name hashes.txt | sed 's|^\./||' | LC_ALL=C sort | xargs -d '\n' sha256sum ) > $O/hashes.txt
+   echo DONE > $O/DONE
+ }
+(diff exit 1)
+
+======== w1-recovered/c-b.sh  vs  scripts/c-b.sh
+--- w1-recovered/c-b.sh	2026-12-07 16:53:41.522488605 +0000
++++ scripts/c-b.sh	2026-12-07 13:17:38.712694216 +0000
+@@ -1,33 +1,42 @@
+ #!/usr/bin/env bash
+-# c-b.sh: W1-8, part B's control (R0:145): "a copy of the base report with one artifact hash changed, one outcome
+-# flipped and one diagnostic's code changed, which the comparison must report as three unclassified differences;
+-# retained with its output". The base report is W1-6R's run 1 (ev/base/parse-corpus-run1.tsv.gz). The tool and the
+-# manifest come from a scratch git archive (plan W1-8's shape) of the base commit: eng/compare-parse-corpus.py is blob
+-# 46ecf364 at the tools commit, the base and the after commit (R0:146 "as the tools commit holds it"); the manifest
+-# "as the base commit holds" it (R0:142). The mode's control (one hash, one outcome flip) and diagcode.py's scripted
+-# code change (as bundle sjl-13-001's control made its third change by hand) make the copy; identity --no-census
+-# (as bundles sjl-13-001 and sjl-13-002 took their part B controls) compares the base report with it. If identity does
+-# not report exactly three differences (artifact 1, outcome 1, diagnostics 1), it is run once more (answer 35c).
++# c-b.sh: W2-8, control B at window 2 (R0:145; reading PR-W2-13: retaken on the window-2 base report). DRAFT of
++# 2026-12-07, revised after review (from window 1's c-b.sh as v-b.sh reran it). One locked run (run.sh, wrapc-w2.sh).
++# No build, no tree, no code change, nothing to revert: the comparison tool and the corpus manifest come from the base
++# by a two-file git archive. Predeclared shown text: predeclared-controls.md, control B (checks B-1 to B-7).
+ set -u
+-source /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-c/scripts/ctl-lib.sh
++source /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/scripts/ctl-lib-w2.sh
+ begin b
+-T=$CB/b; archive_ctl $BASE $T $O || exit 3
+-CMP=$T/eng/compare-parse-corpus.py; M=$T/src/tests/corpus/parse-1/corpus.manifest; BR=$EV/base/parse-corpus-run1.tsv.gz
+-{ echo "base report $BR sha256 $(sha256sum < $BR | cut -d' ' -f1) (W1-6R, run 1)"; ( cd $T && sha256sum eng/compare-parse-corpus.py src/tests/corpus/parse-1/corpus.manifest ); echo "compare-parse-corpus.py blob at the base $(git -C $REPO rev-parse $BASE:eng/compare-parse-corpus.py), the tools commit $(git -C $REPO rev-parse 0ef50e22:eng/compare-parse-corpus.py), the after commit $(git -C $REPO rev-parse $AFTER:eng/compare-parse-corpus.py)"; } > $O/inputs.txt
+-f_make() { python3 -I $CMP control $BR $O/control-mode.tsv.gz; }
+-step control-make f_make
+-f_code() { python3 -I $NCS/diagcode.py $O/control-mode.tsv.gz $O/part-b-control.tsv.gz; }
+-step control-code f_code
+-{ echo "mode's own comment line, then diagcode.py's:"; zcat $O/part-b-control.tsv.gz | grep '^# control'; } > $O/changes.txt
+-f_identity() { python3 -I $CMP identity $BR $O/part-b-control.tsv.gz --manifest $M --no-census --out $O/part-b-control-identity$SUF.tsv; }
+-once control-identity f_identity
+-shown() { grep -q '^# differences 3,' $O/part-b-control-identity$1.tsv && grep -q '^# by what differs outcome 1, artifact 1, diagnostics 1, note 0, specifiers 0' $O/part-b-control-identity$1.tsv; }
+-if shown ""; then echo "shown: identity reports 3 differences (outcome 1, artifact 1, diagnostics 1)" > $O/shown.txt
+-else
+-  echo "NOT shown as stated on the first run; answer 35c: identity once more on the same inputs" > $O/shown.txt
+-  SUF=-rerun; once control-identity-rerun f_identity; SUF=""
+-  shown -rerun && echo "rerun: shown" >> $O/shown.txt || echo "rerun: NOT shown" >> $O/shown.txt
+-fi
+-grep '^#' $O/part-b-control-identity.tsv > $O/part-b-control-identity-header.txt
+-rm -rf $T
++T=$O; fetch_tool $BASE || { note "STOP: the tool could not be fetched as predeclared"; finish; exit 3; }
++CMP=$O/tools/eng/compare-parse-corpus.py; M=$O/tools/src/tests/corpus/parse-1/corpus.manifest
++{ echo "copy made from W2-6's base run 1: $W26_BASE_RUN1 sha256 $(sha256sum < $W26_BASE_RUN1 | cut -d' ' -f1)"
++  ( cd $O/tools && sha256sum eng/compare-parse-corpus.py src/tests/corpus/parse-1/corpus.manifest ); } > $O/inputs.txt
++
++f_make() { python3 -I $CMP control $W26_BASE_RUN1 $O/control-mode$X.tsv.gz; }
++f_code() { python3 -I $NCS/diagcode-w2.py $O/control-mode$X.tsv.gz $O/part-b-control$X.tsv.gz; }
++f_identity() { python3 -I $CMP identity $W26_BASE_RUN1 $O/part-b-control$X.tsv.gz --manifest $M --no-census --out $O/part-b-control-identity$X.tsv; }
++
++run_b() { step control-make$X f_make && step control-code$X f_code && ans control-identity$X f_identity; }
++
++evaluate_b() {
++  local I=$O/part-b-control-identity$X.tsv keys
++  check B-1 "identity exits 1 (its answer that something differs; answer 37b)" exit_is control-identity$X 1
++  check B-2 "no incomplete row" has_line $I "# incomplete 0 (crashed, or not compiled outside reading 2, on either side)"
++  check B-3 "three differences" has_line $I "# differences 3, every one unclassified until the bundle lists it with a class"
++  check B-4 "all three in B1" has_line $I "# by sub-population B1 3, B2 0, B3 0, B4 0, B5 0"
++  check B-5 "one outcome, one artifact, one diagnostics" has_line $I "# by what differs outcome 1, artifact 1, diagnostics 1, note 0, bindings 0, messages 0, specifiers 0"
++  check B-6 "three data rows, each unclassified" test "$(grep -v '^#' $I | tail -n +2 | awk -F'\t' '$8 == "unclassified"' | wc -l)" = 3 -a "$(grep -v '^#' $I | tail -n +2 | wc -l)" = 3
++  # B-7: the three rows are the three compilations the two notes name (control mode's hash and flip, diagcode's code)
++  keys=$( { zcat $O/part-b-control$X.tsv.gz | grep '^# control' ; } | grep -oE '[A-Z][0-9]+ B1 [a-z0-9-]+ bytecode' | LC_ALL=C sort -u)
++  check B-7 "the rows are the compilations the notes name" test "$keys" = "$(grep -v '^#' $I | tail -n +2 | awk -F'\t' '{print $1" "$2" "$3" "$4}' | LC_ALL=C sort -u)"
++  { echo "# control B, $(date -u +%FT%TZ)$( [ -n "$X" ] && echo " ($X)")"
++    echo "identity exit $(cat $L/control-identity$X.exit.txt 2>/dev/null)"
++    grep -E '^# (incomplete|differences|by sub-population|by what differs|B4 differences|census)' $I
++    grep -v '^#' $I; zcat $O/part-b-control$X.tsv.gz | grep '^# control'
++    cat $O/shown-checks$X.txt; } > $O/shown$X.txt
++}
++
++measure run_b evaluate_b
++for f in $O/part-b-control-identity*.tsv; do [ -e "$f" ] && gzip -9n "$f"; done
++final_rc; rc=$?
+ finish
++exit $rc
+(diff exit 1)
+
+======== w1-recovered/c-k1.sh  vs  scripts/c-k2.sh
+--- w1-recovered/c-k1.sh	2026-12-07 16:53:41.534488605 +0000
++++ scripts/c-k2.sh	2026-12-07 13:18:45.668696610 +0000
+@@ -1,60 +1,88 @@
+ #!/usr/bin/env bash
+-# c-k1.sh: W1-8, part C's control K1 (R0:195): "K1, a scratch copy of the window-1 after commit in which the lowering
+-# reads the model's declarations of the global scope in reverse - the source-order row must fail, and part B's
+-# comparison over the patched build must report a byte difference; ... each reverted, and the revert checked"; and
+-# R0:198 "both controls fail as stated and pass after their revert". A scratch copy (plan W1-8's shape) of the after
+-# commit, patches/k1.patch applied (JsModelView.Hoisted enumerates a Script scope's declarations, the global scope's,
+-# in reverse); built as W1-7R built (lib.sh's f_build); --checks --verbose; --parse-corpus B1 to B5 with one worker;
+-# part B's comparison (eng/compare-parse-corpus.py identity, --no-census, as bundle sjl-13-002's K1 took it) against
+-# W1-7R's after run 1 and W1-6R's base run 1. Then patch -R, the reverted tree's file list against the clean archive's,
+-# the reverted tree built at W1-7R's path and its slice compiler binaries against W1-7R's arm A list, and the
+-# reverted build's --checks --verbose (the source-order row after the revert).
++# c-k2.sh: W2-8, part C's control K2 (R0:195, :198; R16:180-183; readings PR-W2-4, PR-W2-17). DRAFT of 2026-12-07,
++# revised after review (from window 1's c-k1.sh as v-k1.sh reran it). One locked run. A dev-form archive of the after
++# commit at /home/user/w2-ctl-build/k2; patches/k2.diff (SliceModelSemantics.Allocate: an unseeded shuffle of the one
++# allocation); build; --checks --verbose (data); --parse-corpus B1-B5 runs 1 and 2 (one worker) and 3 (two workers,
++# every input twice), as part C's configuration takes them; the shown comparisons; then patch -R, the file list against
++# the clean archive's, the reverted tree built at W2-7's path, its slice compiler binaries against W2-7's arm A list,
++# and part C's two --checks rows on the reverted build (answer 38d's form, PR-W2-17). An answer-35c rerun anywhere
++# stops the measuring (no comparison read, no retaking) but not the revert and its check, and the run exits 5.
++# Predeclared shown text: predeclared-controls.md, control K2 (checks K2-1, K2-2, K2-4 to K2-6, R-1 to R-3b; K2-3 data).
+ set -u
+-source /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-c/scripts/ctl-lib.sh
+-begin k1
+-T=$CB/k1; archive_ctl $AFTER $T $O || exit 3
+-CLEAN=$O/clean-k1.files.sha256; PATCH=$NCS/patches/k1.patch; cp $PATCH $O/k1.patch
++source /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/scripts/ctl-lib-w2.sh
++begin k2
++T=$CB/k2; archive_ctl $AFTER $T $O || { finish; exit 3; }
++PATCH=$NCS/patches/k2.diff; cp $PATCH $O/k2.diff
+ CMP=$T/eng/compare-parse-corpus.py; M=$T/src/tests/corpus/parse-1/corpus.manifest
+ mkdir -p $O/tools; cp $CMP $M $O/tools/; CMPX=$O/tools/compare-parse-corpus.py; MX=$O/tools/corpus.manifest
+-( cd $T && patch -p1 < $PATCH ) > $O/patch-apply.txt 2>&1 || { note "STOP: the patch did not apply"; exit 4; }
+-echo "patched content-sha256 $(treedigest $T)" >> $O/patch-apply.txt
+-ROW='the wide lowering declares lexical names in source order'
+-named() { grep -E "^(ok|FAIL|SKIP) +(the wide lowering is deterministic|$ROW)|^FAIL" $1 > $2; }
+-step build f_build
+-grep -E 'warning [A-Z]+[0-9]+' $L/build.out.txt | sed "s|$T/||g; s/^ *//" | LC_ALL=C sort -u > $O/build-warnings.txt
+-gzip -9n -c $L/build.out.txt > $O/build.log.gz
+-once checks f_checks
+-sed "s|$T/||g" $L/checks.out.txt | gzip -9n > $O/checks.log.gz; named $L/checks.out.txt $O/checks-named-rows.txt; tail -1 $L/checks.out.txt > $O/checks-summary.txt
+-f_pck1() { dotnet $T/$SC --parse-corpus $M $O/k1-parse-corpus$SUF.tsv.gz --populations B1,B2,B3,B4,B5 --workers 1; }
+-step k1-parse-corpus f_pck1
+-f_id_after() { python3 -I $CMPX identity $EV/after/parse-corpus-run1.tsv.gz $O/k1-parse-corpus$SUF.tsv.gz --manifest $MX --no-census --out $O/k1-identity-after$SUF.tsv; }
+-f_id_base() { python3 -I $CMPX identity $EV/base/parse-corpus-run1.tsv.gz $O/k1-parse-corpus.tsv.gz --manifest $MX --no-census --out $O/k1-identity-base$SUF.tsv; }
+-once k1-identity-after f_id_after
+-once k1-identity-base f_id_base
+-for f in $O/k1-identity-after.tsv $O/k1-identity-base.tsv; do grep '^#' $f > ${f%.tsv}-header.txt; done
+-rowfail() { grep -q "^FAIL *$ROW" $1; }
+-bytes() { awk '/^# by what differs/ { for (i = 1; i <= NF; i++) if ($i == "artifact") { gsub(",", "", $(i+1)); print $(i+1) } }' $1 | head -1; }
+-{ echo "checks: the source-order row $(rowfail $L/checks.out.txt && echo FAILS || echo 'does NOT fail')"
+-  echo "identity against W1-7R's after run 1: artifact differences $(bytes $O/k1-identity-after.tsv)"
+-  echo "identity against W1-6R's base run 1: artifact differences $(bytes $O/k1-identity-base.tsv)"; } > $O/shown.txt
+-if ! rowfail $L/checks.out.txt; then
+-  echo "NOT shown (row): answer 35c, --checks once more on the same binaries" >> $O/shown.txt
+-  SUF=-rerun; once checks-rerun f_checks; SUF=""
+-  named $L/checks-rerun.out.txt $O/checks-rerun-named-rows.txt
+-  echo "rerun: the source-order row $(rowfail $L/checks-rerun.out.txt && echo FAILS || echo 'does NOT fail')" >> $O/shown.txt
++( cd $T && patch -p1 < $PATCH ) > $O/patch-apply.txt 2>&1 || { note "STOP: the patch did not apply"; finish; exit 4; }
++ROW_DET='the wide lowering is deterministic'; ROW_ORD='the wide lowering declares lexical names in source order'
++
++pc() { dotnet $T/$SC --parse-corpus $M $O/k2-run$1$X.tsv.gz --populations B1,B2,B3,B4,B5 "${@:2}"; }
++f_pc1() { pc 1 --workers 1; }
++f_pc2() { pc 2 --workers 1; }
++f_pc3() { pc 3 --twice-concurrent; }
++f_id_base() { python3 -I $CMPX identity $W26_BASE_RUN1 $O/k2-run1$X.tsv.gz --manifest $MX --no-census --out $O/k2-identity-base$X.tsv; }
++f_id_after() { python3 -I $CMPX identity $W27_AFTER_RUN1 $O/k2-run1$X.tsv.gz --manifest $MX --no-census --out $O/k2-identity-after$X.tsv; }
++f_tab_base() { python3 -I $NCS/b4-join.py --tool $CMPX tables $W26_BASE_RUN1 $O/k2-run1$X.tsv.gz --manifest $MX --out $O/k2-tables-base$X.tsv; }
++f_tab_after() { python3 -I $NCS/b4-join.py --tool $CMPX tables $W27_AFTER_RUN1 $O/k2-run1$X.tsv.gz --manifest $MX --out $O/k2-tables-after$X.tsv; }
++f_det_b4() { python3 -I $NCS/b4-join.py --tool $CMPX determinism $O/k2-run1$X.tsv.gz $O/k2-run2$X.tsv.gz $O/k2-run3$X.tsv.gz --population $W27_AFTER_RUN1 --manifest $MX --out $O/k2-determinism-b4$X.tsv; }
++f_det_wide() { python3 -I $CMPX determinism $O/k2-run1$X.tsv.gz $O/k2-run2$X.tsv.gz $O/k2-run3$X.tsv.gz --population $W27_AFTER_RUN1 --manifest $MX --out $O/k2-determinism-b1b3$X.tsv; }
++
++run_k2() { # the three runs (answer 35c's steps: the first failure stops here, step() returns 1), then the comparisons
++  step k2-run1$X f_pc1 && step k2-run2$X f_pc2 && step k2-run3$X f_pc3 || return 1
++  ans k2-determinism-b4$X f_det_b4; ans k2-determinism-b1b3$X f_det_wide
++  ans k2-identity-base$X f_id_base; ans k2-identity-after$X f_id_after
++  ans k2-tables-base$X f_tab_base; ans k2-tables-after$X f_tab_after
++}
++count() { grep -oE "^$2 [0-9]+" $1 2>/dev/null | head -1 | grep -oE '[0-9]+$'; }   # count <file> <text before the count>
++atleast1() { [ -n "$1" ] && [ "$1" -ge 1 ]; }
++TABLES='# B4 compilations accepted on both sides whose binding table differs'
++k2_2() { atleast1 "$(count $O/k2-determinism-b4$X.tsv '#   of which run 1 and run 2 differ')" || atleast1 "$(count $O/k2-determinism-b4$X.tsv "#   of which run 3's two compilations differ")"; }
++k2_4() { exit_is k2-tables-base$X 1 && atleast1 "$(count $O/k2-tables-base$X.tsv "$TABLES")"; }
++k2_5() { exit_is k2-tables-after$X 1 && atleast1 "$(count $O/k2-tables-after$X.tsv "$TABLES")"; }
++k2_6() { exit_is build 0 && [ "$(grep -c 'error CS' $L/build.out.txt)" = 0 ] && exit_is k2-run1$X 0; }
++
++evaluate_k2() {
++  check K2-1 "b4-join determinism exits 1: a B4 compilation of the population has four results that are not one hash and one table" exit_is k2-determinism-b4$X 1
++  check K2-2 "run 1 against run 2, or run 3's two compilations, differ (R0:195's 'or')" k2_2
++  # K2-3 is data, not a check (review nit 6): the base against any after build already differs in B4 by the listed
++  # classes and the dated files' rows, so a B4 count there cannot fail because of K2; K2-5 isolates K2.
++  check K2-4 "part S's comparison (base against the patched after build) reports a binding-table difference among B4 inputs accepted on both sides (b4-join tables)" k2_4
++  check K2-5 "[S] the same against W2-7's unpatched after run 1, so the difference is K2's (R16:180-183)" k2_5
++  check K2-6 "the patched build compiled (exit 0, no error CS) and run 1 completed" k2_6
++  { echo "# control K2, $(date -u +%FT%TZ)$( [ -n "$X" ] && echo " ($X)")"
++    echo "build exit $(cat $L/build.exit.txt); checks exit $(cat $L/checks.exit.txt); $(tail -1 $L/checks.out.txt)"
++    echo "data K2-3 (not a check): identity of the base against K2's run 1: exit $(cat $L/k2-identity-base$X.exit.txt 2>/dev/null); $(grep -E '^# B4 differences' $O/k2-identity-base$X.tsv 2>/dev/null)"
++    for s in determinism-b4 determinism-b1b3 identity-base identity-after tables-base tables-after; do
++      echo "--- k2-$s$X: exit $(cat $L/k2-$s$X.exit.txt 2>/dev/null)"; grep '^#' $O/k2-$s$X.tsv | grep -vE '^# (base|after|run [123]|population) '; done
++    cat $O/shown-checks$X.txt; } > $O/shown$X.txt
++}
++
++if step build f_build; then
++  warnings $L/build.out.txt > $O/build-warnings.txt
++  ans checks f_checks
++  sed "s|$T/||g" $L/checks.out.txt | gzip -9n > $O/checks.log.gz
++  measure run_k2 evaluate_k2
++else
++  stopped_before_measure "the patched build"
+ fi
+-if [ "$(bytes $O/k1-identity-after.tsv)" = 0 ] || [ -z "$(bytes $O/k1-identity-after.tsv)" ]; then
+-  echo "NOT shown (bytes): answer 35c, the patched parse corpus and identity once more on the same binaries" >> $O/shown.txt
+-  SUF=-rerun; once k1-parse-corpus-rerun f_pck1; once k1-identity-after-rerun f_id_after; SUF=""
+-  echo "rerun: artifact differences against after run 1 $(bytes $O/k1-identity-after-rerun.tsv)" >> $O/shown.txt
+-fi
+-gzip -9n $O/k1-identity-*.tsv
+-# ---- the revert
++
++# ---- the revert, and its check (PR-W2-17; answer 38d's form); made whatever the measuring gave ----
++X=""
+ ( cd $T && patch -R -p1 < $PATCH ) >> $O/patch-apply.txt 2>&1
+-echo "reverted content-sha256 $(treedigest $T)" >> $O/patch-apply.txt
+-revert_files $T $CLEAN k1
+-revert_build $T k1
+-once reverted-checks f_checks
+-sed "s|$T/||g" $L/reverted-checks.out.txt | gzip -9n > $O/reverted-checks.log.gz; named $L/reverted-checks.out.txt $O/reverted-checks-named-rows.txt; tail -1 $L/reverted-checks.out.txt > $O/reverted-checks-summary.txt
+-echo "reverted build: the source-order row $(grep -q "^ok *$ROW" $L/reverted-checks.out.txt && echo passes || echo 'does NOT pass'); $(cat $O/reverted-checks-summary.txt)" >> $O/shown.txt
++revert_files $T k2
++if revert_build $T k2; then
++  step reverted-checks f_checks && sed "s|$T/||g" $L/reverted-checks.out.txt | gzip -9n > $O/reverted-checks.log.gz
++fi
++check R-1 "the reverted tree's file list equals the clean archive's" grep -qE '^equal \(' $O/k2-revert-files.txt
++check R-2 "the reverted build's slice compiler binaries equal W2-7's arm A list" grep -qE "^equal to W2-7's arm A list" $O/k2-revert-build.txt
++check R-3a "part C's row passes on the reverted build: $ROW_DET" grep -qE "^ok +$ROW_DET(:|$)" $L/reverted-checks.out.txt
++check R-3b "part C's row passes on the reverted build: $ROW_ORD" grep -qE "^ok +$ROW_ORD(:|$)" $L/reverted-checks.out.txt
++{ echo "# K2's revert, $(date -u +%FT%TZ)"; cat $O/k2-revert-files.txt $O/k2-revert-build.txt 2>/dev/null
++  grep -E "^(ok|FAIL|SKIP) +($ROW_DET|$ROW_ORD)" $L/reverted-checks.out.txt 2>/dev/null | cut -c1-300; tail -1 $L/reverted-checks.out.txt 2>/dev/null
++  grep -E '^(PASS|FAIL) R-' $O/shown-checks.txt; } > $O/revert.txt
++for f in $O/k2-identity-*.tsv $O/k2-tables-*.tsv $O/k2-determinism-*.tsv; do [ -e "$f" ] && gzip -9n "$f"; done
++final_rc; rc=$?
+ finish
++exit $rc
+(diff exit 1)
+
+======== w1-recovered/c-d.sh  vs  scripts/c-d.sh
+--- w1-recovered/c-d.sh	2026-12-07 16:53:41.550488606 +0000
++++ scripts/c-d.sh	2026-12-07 13:19:10.452697497 +0000
+@@ -1,41 +1,84 @@
+ #!/usr/bin/env bash
+-# c-d.sh: W1-8, part D's control at window 1 (R16:146-148, the rule's revision of 2026-11-16, item 6: "the type JsBinder
+-# declared again, with one of its deleted members, in a scratch copy of the window-1 after commit"; item 7: "every
+-# control is refused"). A scratch copy (plan W1-8's shape) of the after commit; patches/ControlI5.cs placed at
+-# src/Broiler.VM.Profile.JavaScript.Compiler/ControlI5.cs (JsBinder declared again, internal sealed, with its member
+-# AdmitsAnnexB, which the base's JsBinder.cs:269 declared); the I5 rule's tests run as bundle sjl-13-002's I5 control ran
+-# them (SCRATCH/sjl-rest/s2/ev1/scripts/partd.sh: dotnet test of the architecture tests, which builds them, filter
+-# I5RetiredDuplicatesRuleTests, BROILER_RULE_MESSAGES to a folder of its own). Then the file removed, the tree's file list
+-# against the clean archive's, the reverted tree built at W1-7R's path and its slice compiler binaries against W1-7R's
+-# arm A list, and the I5 tests on the reverted build (--no-build: the solution build built them).
++# c-d.sh <1|2>: W2-8, part D's two window-2 controls (R0:207 as R16:146-151 revised it; R16:163-164 "every control
++# is refused"; reading PR-W2-19, "each built and its architecture tests run once"), each its own locked run on its own
++# dev-form archive of the after commit (DRAFT of 2026-12-07, revised after review; from window 1's c-d.sh as v-d.sh
++# reran it):
++#   1: patches/ControlI5SliceParser.cs (the type SliceParser declared again, with its deleted member Diagnostics);
++#   2: patches/ControlI5SliceIdentifierReference.cs (the positional record SliceIdentifierReference declared again).
++# The file is placed in the compiler project and THE SOLUTION IS BUILT (Broiler.VM.slnx, Release, as W2-7 built): the
++# architecture test project references no profile assembly (its csproj :73-76; rule A11, :40-42), so `dotnet test` of
++# it alone would never compile the control file (review finding 2; window 1's c-d.sh had the same form, v-d.sh:3).
++# Then the I5 tests run once with --no-build and a trx; then the file is removed, the file list compared with the clean
++# archive's, the reverted tree built at W2-7's path, its slice compiler binaries compared with W2-7's arm A list, and
++# the I5 tests run again with --no-build. Predeclared shown text: predeclared-controls.md, controls D1 and D2 (checks
++# D-1 to D-5, R-1 to R-3).
+ set -u
+-source /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-c/scripts/ctl-lib.sh
+-begin d
+-T=$CB/d; archive_ctl $AFTER $T $O || exit 3
+-CLEAN=$O/clean-d.files.sha256; CF5=src/Broiler.VM.Profile.JavaScript.Compiler/ControlI5.cs
+-cp $NCS/patches/ControlI5.cs $O/ControlI5.cs
+-[ ! -e $T/$CF5 ] || { note "STOP: $CF5 exists in the clean archive"; exit 4; }
+-cp $NCS/patches/ControlI5.cs $T/$CF5
+-echo "$(date -u +%FT%TZ) control placed at $CF5; content-sha256 $(treedigest $T)" > $O/digests.txt
+-f_i5() { mkdir -p $O/rule-messages$SUF; env BROILER_RULE_MESSAGES=$O/rule-messages$SUF dotnet test src/tests/Broiler.VM.Architecture.Tests -c Release --nologo --disable-build-servers --filter "FullyQualifiedName~I5RetiredDuplicatesRuleTests" --logger "console;verbosity=normal"; }
+-once i5-control f_i5
+-lines() { sed "s|$T/||g" $1 | grep -n -E 'JsBinder|AdmitsAnnexB|Passed!|Failed!|Total tests|error CS|Build FAILED|^ +(Passed|Failed) ' > $2; }
+-shown() { [ "$(cat $L/i5-control$1.exit.txt)" != 0 ] && grep -q 'Failed!' $L/i5-control$1.out.txt && grep -q 'JsBinder' $L/i5-control$1.out.txt && ! grep -q 'error CS' $L/i5-control$1.out.txt; }
+-sed "s|$T/||g" $L/i5-control.out.txt | gzip -9n > $O/i5-control.log.gz; lines $L/i5-control.out.txt $O/i5-control-lines.txt
+-if shown ""; then echo "shown: the I5 tests fail (exit $(cat $L/i5-control.exit.txt)) and name JsBinder; no compile error" > $O/shown.txt
++source /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/scripts/ctl-lib-w2.sh
++case "${1:-}" in
++  1) CTL=ControlI5SliceParser.cs; TYPE=SliceParser ;;
++  2) CTL=ControlI5SliceIdentifierReference.cs; TYPE=SliceIdentifierReference ;;
++  *) echo "usage: c-d.sh 1|2" >&2; exit 2 ;;
++esac
++DN=$1
++begin d$DN
++T=$CB/d$DN; archive_ctl $AFTER $T $O || { finish; exit 3; }
++CF=src/Broiler.VM.Profile.JavaScript.Compiler/$CTL
++[ ! -e $T/$CF ] || { note "STOP: $CF exists in the archive"; finish; exit 4; }
++grep -q "\"member\": \"Broiler.VM.Profile.JavaScript.Compiler.$TYPE\"" $T/src/tests/Broiler.VM.Architecture.Tests/retired-members.json \
++  && echo "register row present: Broiler.VM.Profile.JavaScript.Compiler.$TYPE" > $O/register-row.txt \
++  || { note "STOP: no register row for $TYPE"; finish; exit 4; }
++cp $NCS/patches/$CTL $T/$CF; cp $NCS/patches/$CTL $O/
++FILTER="FullyQualifiedName~I5RetiredDuplicatesRuleTests"
++f_i5() { mkdir -p $O/rule-messages$X; env BROILER_RULE_MESSAGES=$O/rule-messages$X dotnet test src/tests/Broiler.VM.Architecture.Tests -c Release --no-build --nologo --disable-build-servers --filter "$FILTER" --results-directory $O/results$X --logger "console;verbosity=normal" --logger "trx;LogFileName=i5-control$X.trx"; }
++f_i5r() { mkdir -p $O/rule-messages-reverted; env BROILER_RULE_MESSAGES=$O/rule-messages-reverted dotnet test src/tests/Broiler.VM.Architecture.Tests -c Release --no-build --nologo --disable-build-servers --filter "$FILTER" --results-directory $O/results-reverted --logger "console;verbosity=normal" --logger "trx;LogFileName=i5-reverted.trx"; }
++
++TNO='I5RetiredDuplicatesRuleTests.I5_No_Retired_Member_Is_Declared_Again'
++TYES='I5RetiredDuplicatesRuleTests.I5_A_Retired_Member_Declared_Again_Is_Reported'
++PREFIX='src/Broiler.VM.Profile.JavaScript.Compiler/Control'   # 50 characters: xUnit shows a string that far (window 1)
++row() { awk -F'\t' -v t="$2" 'index($1, t) == length($1) - length(t) + 1' "$1"; }   # row <trx lines> <test name suffix>
++d_1() { exit_is build 0 && [ "$(grep -c 'error CS' $L/build.out.txt)" = 0 ]; }
++d_2() { row $O/i5-control$X.trx.txt $TNO | awk -F'\t' '$2 == "Failed"' | grep -qF 'Assert.Empty() Failure'; }
++d_3() { row $O/i5-control$X.trx.txt $TNO | grep -qF "\"$PREFIX"; }
++d_4() { row $O/i5-control$X.trx.txt $TYES | awk -F'\t' '$2 == "Passed"' | grep -q .; }
++d_5() { [ "$(wc -l < $O/i5-control$X.trx.txt)" = 2 ]; }
++r_3() { [ "$(awk -F'\t' '$2 == "Passed"' $O/i5-reverted.trx.txt | wc -l)" = 2 ] && [ "$(wc -l < $O/i5-reverted.trx.txt)" = 2 ]; }
++
++run_d() { ans i5$X f_i5; }
++evaluate_d() {
++  python3 -I $NCS/trx.py $(ls $O/results$X/i5-control$X.trx 2>/dev/null || echo /dev/null) > $O/i5-control$X.trx.txt 2> $O/i5-control$X.trx.err
++  check D-1 "the copy with the control file built: the solution build exited 0 with no error CS" d_1
++  check D-2 "I5_No_Retired_Member_Is_Declared_Again failed at its Assert.Empty (I5 refused a declaration)" d_2
++  check D-3 "the refused declaration is in the control file (its path, as far as xUnit prints it)" d_3
++  check D-4 "I5_A_Retired_Member_Declared_Again_Is_Reported passed" d_4
++  check D-5 "two I5 tests ran" d_5
++  { echo "# control D$DN ($TYPE), $(date -u +%FT%TZ)$( [ -n "$X" ] && echo " ($X)")"
++    echo "build exit $(cat $L/build.exit.txt); dotnet test exit $(cat $L/i5$X.exit.txt) (its answer: the control makes a test fail; answer 37b)"
++    cat $O/i5-control$X.trx.txt
++    grep -E 'Assert\.|Collection|Total tests|Passed:|Failed:|Test Run' $L/i5$X.out.txt | sed 's/^ *//' | cut -c1-300
++    echo "data: elements xUnit printed in the collection: $(row $O/i5-control$X.trx.txt $TNO | grep -oF "\"$PREFIX" | wc -l)"
++    cat $O/shown-checks$X.txt; } > $O/shown$X.txt
++}
++
++if step build f_build; then
++  warnings $L/build.out.txt > $O/build-warnings.txt
++  measure run_d evaluate_d
+ else
+-  echo "NOT shown as stated on the first run (exit $(cat $L/i5-control.exit.txt)); answer 35c: the I5 tests once more on the same tree" > $O/shown.txt
+-  SUF=-rerun; once i5-control-rerun f_i5; SUF=""
+-  sed "s|$T/||g" $L/i5-control-rerun.out.txt | gzip -9n > $O/i5-control-rerun.log.gz; lines $L/i5-control-rerun.out.txt $O/i5-control-rerun-lines.txt
+-  shown -rerun && echo "rerun: shown" >> $O/shown.txt || echo "rerun: NOT shown (exit $(cat $L/i5-control-rerun.exit.txt))" >> $O/shown.txt
++  stopped_before_measure "the build of the copy with the control file"
+ fi
+-# ---- the revert
+-rm -f $T/$CF5
+-echo "$(date -u +%FT%TZ) control removed; content-sha256 $(treedigest $T)" >> $O/digests.txt
+-revert_files $T $CLEAN d
+-revert_build $T d
+-f_i5r() { mkdir -p $O/rule-messages-reverted; env BROILER_RULE_MESSAGES=$O/rule-messages-reverted dotnet test src/tests/Broiler.VM.Architecture.Tests -c Release --no-build --nologo --disable-build-servers --filter "FullyQualifiedName~I5RetiredDuplicatesRuleTests" --logger "console;verbosity=normal"; }
+-once i5-reverted f_i5r
+-sed "s|$T/||g" $L/i5-reverted.out.txt | gzip -9n > $O/i5-reverted.log.gz; lines $L/i5-reverted.out.txt $O/i5-reverted-lines.txt
+-echo "reverted build: the I5 tests exit $(cat $L/i5-reverted.exit.txt); $(grep -m1 -E 'Passed!|Failed!' $L/i5-reverted.out.txt | sed 's/^ *//')" >> $O/shown.txt
++
++# ---- the revert, and its check (window 1's form); made whatever the measuring gave ----
++X=""
++rm -f $T/$CF
++revert_files $T d$DN
++if revert_build $T d$DN; then
++  step i5-reverted f_i5r
++  python3 -I $NCS/trx.py $O/results-reverted/i5-reverted.trx > $O/i5-reverted.trx.txt 2> $O/i5-reverted.trx.err
++fi
++check R-1 "the reverted tree's file list equals the clean archive's" grep -qE '^equal \(' $O/d$DN-revert-files.txt
++check R-2 "the reverted build's slice compiler binaries equal W2-7's arm A list" grep -qE "^equal to W2-7's arm A list" $O/d$DN-revert-build.txt
++check R-3 "both I5 tests pass on the reverted build" r_3
++{ echo "# D$DN's revert, $(date -u +%FT%TZ)"; cat $O/d$DN-revert-files.txt $O/d$DN-revert-build.txt $O/i5-reverted.trx.txt 2>/dev/null
++  grep -E '^(PASS|FAIL) R-' $O/shown-checks.txt; } > $O/revert.txt
++final_rc; rc=$?
+ finish
++exit $rc
+(diff exit 1)
+
+======== w1-recovered/c-f.sh  vs  scripts/c-f.sh
+--- w1-recovered/c-f.sh	2026-12-07 16:53:41.566488607 +0000
++++ scripts/c-f.sh	2026-12-07 13:19:34.128698343 +0000
+@@ -1,53 +1,71 @@
+ #!/usr/bin/env bash
+-# c-f.sh: W1-8, part F's control at window 1 (R0:236): "a scratch copy of the window-1 after commit in which the lowering
+-# throws on one model fact the wide seeds reach, and one of the window-2 after commit in which the slice static
+-# semantics throws on one model fact the slice seeds reach; each session must report a finding under its control;
+-# reverted, and each revert checked". Window 1's half: a scratch copy (plan W1-8's shape) of the after commit with
+-# patches/partf-control-wide.patch (JsModelView's constructor, the lowering's view of the model, throws when the model
+-# gives the program as strict: FactsOf(program).IsStrict). The wide session as W1-7R ran it (lib.sh's f_fuzz_wide, bundle
+-# sjl-13-001's part G seeds), findings to this control's folder. The four slice sessions (seeds 1-4) are also run under
+-# this control, as data only: the rule pairs the slice session with the window-2 control. In-tree findings are copied
+-# out and removed before the revert. Then patch -R, the file list against the clean archive's, the reverted tree built
+-# at W1-7R's path and its slice compiler binaries against W1-7R's arm A list, and the wide session on the reverted build.
++# c-f.sh: W2-8, part F's window-2 control (R0:236-237; answer 38b; reading PR-W2-18). DRAFT of 2026-12-07, revised
++# after review (from window 1's c-f.sh as v-f.sh reran it, the sessions swapped: window 1's control was the wide
++# lowering's and judged on the wide session; this one is the slice static semantics' and is judged on the slice
++# sessions, the wide session data). One locked run: a dev-form archive of the after commit at
++# /home/user/w2-ctl-build/f; patches/f-slice.diff; build; the four slice sessions (seeds 1 to 4, 2000 iterations each,
++# as part F's configuration runs them) and the wide session (data); the in-tree findings copied out and removed; then
++# patch -R, the file list against the clean archive's, the reverted tree built at W2-7's path, binaries against W2-7's
++# arm A list, and the four slice sessions on the reverted build. An answer-35c rerun stops the measuring but not the
++# revert and its check, and the run exits 5. Predeclared shown text: predeclared-controls.md, control F (checks F-1 to
++# F-4, R-1 to R-3).
+ set -u
+-source /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-c/scripts/ctl-lib.sh
++source /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/scripts/ctl-lib-w2.sh
+ begin f
+-T=$CB/f; archive_ctl $AFTER $T $O || exit 3
+-CLEAN=$O/clean-f.files.sha256; PATCH=$NCS/patches/partf-control-wide.patch; cp $PATCH $O/
+-( cd $T && patch -p1 < $PATCH ) > $O/patch-apply.txt 2>&1 || { note "STOP: the patch did not apply"; exit 4; }
+-echo "patched content-sha256 $(treedigest $T)" >> $O/patch-apply.txt
+-step build f_build
+-grep -E 'warning [A-Z]+[0-9]+' $L/build.out.txt | sed "s|$T/||g; s/^ *//" | LC_ALL=C sort -u > $O/build-warnings.txt
+-gzip -9n -c $L/build.out.txt > $O/build.log.gz
+-f_fw() { dotnet $T/$SC --fuzz-wide src/tests/corpus/parse-1 --seeds docs/evidence/sjl-13-001/inputs/fuzz-seeds.txt --findings $O/wide-findings$SUF; }
+-f_fs() { dotnet $T/$SC --fuzz src/tests/corpus/js-1/source --seed $FSEED --iterations 2000; }
+-once fuzz-wide-control f_fw
+-sed "s|$T/||g" $L/fuzz-wide-control.out.txt | gzip -9n > $O/fuzz-wide-control.log.gz
+-summ() { { echo "# $1: exit $(cat $L/$1.exit.txt); FINDING lines $(grep -c 'FINDING at' $L/$1.out.txt)"; grep -E 'finding\(s\)|no finding' $L/$1.out.txt; grep -m3 'FINDING at' $L/$1.out.txt | cut -c1-400; } > $O/$1-lines.txt; }
+-summ fuzz-wide-control
+-for FSEED in 1 2 3 4; do
+-  once fuzz-slice-$FSEED-control f_fs
+-  cp $L/fuzz-slice-$FSEED-control.out.txt $O/fuzz-slice-$FSEED-control.log; summ fuzz-slice-$FSEED-control
+-done
+-shown() { grep -q 'FINDING at' $L/fuzz-wide-control$1.out.txt && ! grep -q 'broiler-js-wide-fuzz: no finding' $L/fuzz-wide-control$1.out.txt; }
+-if shown ""; then echo "shown: the wide session reports $(grep -c 'FINDING at' $L/fuzz-wide-control.out.txt) FINDING line(s); $(grep -E 'finding\(s\)' $L/fuzz-wide-control.out.txt | head -1)" > $O/shown.txt
++T=$CB/f; archive_ctl $AFTER $T $O || { finish; exit 3; }
++PATCH=$NCS/patches/f-slice.diff; cp $PATCH $O/f-slice.diff
++( cd $T && patch -p1 < $PATCH ) > $O/patch-apply.txt 2>&1 || { note "STOP: the patch did not apply"; finish; exit 4; }
++
++FIND=src/tests/corpus/js-1/js-1-source-fuzz-findings    # where SourceFuzzing.Report writes (SourceFuzzing.cs:578)
++f_slice() { dotnet $T/$SC --fuzz src/tests/corpus/js-1/source --seed $FSEED --iterations 2000; }
++f_wide() { dotnet $T/$SC --fuzz-wide src/tests/corpus/parse-1 --seeds docs/evidence/sjl-13-001/inputs/fuzz-seeds.txt --findings $O/wide-findings$X; }
++move_findings() { # move_findings <label>: the session's in-tree findings out of the tree, so the revert's file list holds
++  if [ -d $T/$FIND ]; then mkdir -p $O/slice-findings/$1; mv $T/$FIND/* $O/slice-findings/$1/ 2>/dev/null; rmdir $T/$FIND; fi
++  echo "$1: $(find $O/slice-findings/$1 -type f 2>/dev/null | wc -l) retained finding file(s)" >> $O/in-tree-findings.txt; }
++
++run_f() {
++  for FSEED in 1 2 3 4; do ans fuzz-slice-$FSEED-control$X f_slice; move_findings fuzz-slice-$FSEED-control$X; done
++  [ -n "$X" ] || ans fuzz-wide-control f_wide
++}
++FLINE() { echo "broiler-js-source-fuzz: FINDING at iteration [0-9]+ of seed $1: the front end threw InvalidOperationException instead of answering"; }
++f_1() { for s in 1 2 3 4; do exit_is fuzz-slice-$s-control$X 1 || return 1; done; }
++f_2() { for s in 1 2 3 4; do [ "$(grep -cE "^$(FLINE $s)$" $L/fuzz-slice-$s-control$X.out.txt)" = 1 ] || return 1; done; }
++f_3() { for s in 1 2 3 4; do [ "$(find $O/slice-findings/fuzz-slice-$s-control$X -type f -name "source-fuzz-seed$s-iteration*.js" | wc -l)" = 1 ] || return 1; done; }
++f_4() { exit_is build 0 && [ "$(grep -c 'error CS' $L/build.out.txt)" = 0 ]; }
++
++evaluate_f() {
++  check F-1 "each of the four slice sessions exits 1 (its answer: a finding; answer 37b)" f_1
++  check F-2 "each reports exactly one finding, the front end throwing InvalidOperationException (the control's throw)" f_2
++  check F-3 "each retained its mutant" f_3
++  check F-4 "the patched build compiled (exit 0, no error CS)" f_4
++  { echo "# control F (window 2), $(date -u +%FT%TZ)$( [ -n "$X" ] && echo " ($X)")"
++    for s in 1 2 3 4; do echo "slice seed $s: exit $(cat $L/fuzz-slice-$s-control$X.exit.txt); $(grep -E 'FINDING at|no finding' $L/fuzz-slice-$s-control$X.out.txt | head -1 | cut -c1-200)"; done
++    [ -n "$X" ] || echo "wide session (data, answer 38b): exit $(cat $L/fuzz-wide-control.exit.txt); $(grep -E 'finding' $L/fuzz-wide-control.out.txt | tail -1 | cut -c1-200)"
++    cat $O/in-tree-findings.txt; cat $O/shown-checks$X.txt; } > $O/shown$X.txt
++}
++
++if step build f_build; then
++  warnings $L/build.out.txt > $O/build-warnings.txt
++  measure run_f evaluate_f
+ else
+-  echo "NOT shown as stated on the first run; answer 35c: the wide session once more on the same binaries" > $O/shown.txt
+-  SUF=-rerun; once fuzz-wide-control-rerun f_fw; SUF=""
+-  sed "s|$T/||g" $L/fuzz-wide-control-rerun.out.txt | gzip -9n > $O/fuzz-wide-control-rerun.log.gz; summ fuzz-wide-control-rerun
+-  shown -rerun && echo "rerun: shown" >> $O/shown.txt || echo "rerun: NOT shown" >> $O/shown.txt
++  stopped_before_measure "the patched build"
+ fi
+-echo "slice sessions under the window-1 control (data only): $(for s in 1 2 3 4; do echo -n "seed $s: $(grep -E 'finding' $L/fuzz-slice-$s-control.out.txt | tail -1 | sed 's/^ *//'); "; done)" >> $O/shown.txt
+-# in-tree findings out of the tree before the revert
+-{ echo "# in-tree findings after the sessions, $(date -u +%FT%TZ)"; ( cd $T && find . -maxdepth 6 -name '*fuzz-findings*' -newer $O/patch-apply.txt | while read d; do echo "$d $(find "$d" -type f | wc -l) files"; done ); echo "end of list"; } > $O/in-tree-findings.txt
+-( cd $T && find . -maxdepth 6 -type d -name '*fuzz-findings*' -newer $O/patch-apply.txt | while read d; do mkdir -p $O/in-tree-findings; cp -r "$d" $O/in-tree-findings/; rm -rf "$d"; done )
+-# ---- the revert
++
++# ---- the revert, and its check (window 1's form, R0:236 "each revert checked"); made whatever the measuring gave ----
++X=""
+ ( cd $T && patch -R -p1 < $PATCH ) >> $O/patch-apply.txt 2>&1
+-echo "reverted content-sha256 $(treedigest $T)" >> $O/patch-apply.txt
+-revert_files $T $CLEAN f
+-revert_build $T f
+-SUF=""; f_fwr() { dotnet $T/$SC --fuzz-wide src/tests/corpus/parse-1 --seeds docs/evidence/sjl-13-001/inputs/fuzz-seeds.txt --findings $O/wide-findings-reverted; }
+-once fuzz-wide-reverted f_fwr
+-sed "s|$T/||g" $L/fuzz-wide-reverted.out.txt | gzip -9n > $O/fuzz-wide-reverted.log.gz; summ fuzz-wide-reverted
+-echo "reverted build: the wide session exit $(cat $L/fuzz-wide-reverted.exit.txt); $(grep -E 'finding' $L/fuzz-wide-reverted.out.txt | tail -1)" >> $O/shown.txt
++revert_files $T f
++if revert_build $T f; then
++  for FSEED in 1 2 3 4; do ans fuzz-slice-$FSEED-reverted f_slice; move_findings fuzz-slice-$FSEED-reverted; done
++fi
++r_3() { for s in 1 2 3 4; do exit_is fuzz-slice-$s-reverted 0 && [ "$(tail -1 $L/fuzz-slice-$s-reverted.out.txt)" = "broiler-js-source-fuzz: no finding" ] || return 1; done; }
++check R-1 "the reverted tree's file list equals the clean archive's" grep -qE '^equal \(' $O/f-revert-files.txt
++check R-2 "the reverted build's slice compiler binaries equal W2-7's arm A list" grep -qE "^equal to W2-7's arm A list" $O/f-revert-build.txt
++check R-3 "each slice session on the reverted build reports no finding" r_3
++{ echo "# F's revert, $(date -u +%FT%TZ)"; cat $O/f-revert-files.txt $O/f-revert-build.txt 2>/dev/null
++  for s in 1 2 3 4; do echo "slice seed $s reverted: exit $(cat $L/fuzz-slice-$s-reverted.exit.txt 2>/dev/null); $(tail -1 $L/fuzz-slice-$s-reverted.out.txt 2>/dev/null)"; done
++  grep -E '^(PASS|FAIL) R-' $O/shown-checks.txt; } > $O/revert.txt
++for f in $L/fuzz-*.out.txt; do [ -e "$f" ] && gzip -9n -c $f > $O/$(basename $f .out.txt).log.gz; done
++final_rc; rc=$?
+ finish
++exit $rc
+(diff exit 1)
+
+======== w1-recovered/wrapc.sh  vs  scripts/wrapc-w2.sh
+--- w1-recovered/wrapc.sh	2026-12-07 16:53:41.578488607 +0000
++++ scripts/wrapc-w2.sh	2026-12-07 12:29:15.004590371 +0000
+@@ -1,20 +1,19 @@
+ #!/usr/bin/env bash
+-# wrapc.sh <label> <command...>: the one command a W1-8 control's run.sh invocation runs, inside the gate's lock
+-# (notes-r/scripts/wrap.sh's shape, for this stage's lists). Scripted steps only: (1) every script of this stage
+-# (notes-c/scripts.sha256) and the reused lib.sh and its siblings (ev/notes/scripts-fix.sha256) checked against the
+-# hashes recorded before, else exit 7 and nothing is run; (2) a disk sampler (df -m / every 5 s) for the whole run, into
+-# notes-c/disk-samples-<label>.txt, its lowest sample appended to notes-c/disk-low.txt; (3) the command; the sampler
+-# stopped (its own pid) and the command's exit code returned.
+-NC=/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w1/ev/notes-c
++# wrapc-w2.sh <label> <command...>: the one command each W2-8 run.sh invocation runs inside the gate's lock (DRAFT of
++# 2026-12-07, from window 1's vwrap.sh). (1) W2-8's scripts, the predeclared text and paths.env checked against
++# notes-c/scripts.sha256 (written, with scripts-hashed-at.txt, before the first run), else exit 7; (2) df -m / sampled
++# every 5 s into notes-c/disk-samples-<label>.txt, the lowest appended to notes-c/disk-low.txt (a scripted step of the
++# run itself, answer 37c); (3) the command, its exit code passed on (6 = a control not shown, which stops run-all.sh).
++NC=/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c
+ lab=$1; shift
+-{ echo "# $lab $(date -u +%FT%TZ)"; ( cd $NC && sha256sum -c scripts.sha256 ); r1=$?; ( cd $NC/../notes && sha256sum -c scripts-fix.sha256 ); r2=$?; echo "rc $r1 $r2"; } > $NC/script-check-$lab.txt 2>&1
+-grep -q '^rc 0 0$' $NC/script-check-$lab.txt || exit 7
++{ echo "# $lab $(date -u +%FT%TZ)"; ( cd $NC && sha256sum -c scripts.sha256 ); echo "rc $?"; } > $NC/script-check-$lab.txt 2>&1
++grep -q '^rc 0$' $NC/script-check-$lab.txt || exit 7
+ DS=$NC/disk-samples-$lab.txt
+-echo "# $lab: df -m / available MiB, every 5 s, from $(date -u +%FT%TZ)" > $DS
++echo "# $lab: df -m / available MiB, every 5 s" > $DS
+ ( while :; do echo "$(date -u +%FT%TZ) $(df -m / | awk 'NR==2{print $4}')"; sleep 5; done ) >> $DS &
+ sp=$!
+ "$@"; rc=$?
+ kill $sp 2>/dev/null; wait $sp 2>/dev/null
+ echo "$(date -u +%FT%TZ) $(df -m / | awk 'NR==2{print $4}')" >> $DS
+-echo "$lab: rc=$rc; lowest free sample (time MiB): $(grep -v '^#' $DS | sort -k2,2n | head -1); samples $(grep -vc '^#' $DS); ended $(date -u +%FT%TZ)" >> $NC/disk-low.txt
++echo "$lab: rc=$rc; lowest sample $(grep -v '^#' $DS | sort -k2,2n | head -1); ended $(date -u +%FT%TZ)" >> $NC/disk-low.txt
+ exit $rc
+(diff exit 1)
+
+======== w1-recovered/diagcode.py  vs  scripts/diagcode-w2.py
+--- w1-recovered/diagcode.py	2026-12-07 16:53:41.590488607 +0000
++++ scripts/diagcode-w2.py	2026-12-07 13:19:55.984699125 +0000
+@@ -1,41 +1,61 @@
+ #!/usr/bin/env python3
+-# diagcode.py IN OUT: the third change of bundle sjl-15-001's part B control (R0:145, "one diagnostic's code changed"),
+-# which eng/compare-parse-corpus.py's control mode does not make (its options are the hash, the outcome flip, a
+-# column and a B5 specifier). As bundle sjl-13-001's part B control did by hand (controls/partb/hand-change.txt), and
+-# scripted here: in IN (the control mode's output, a copy of the base report with one hash changed and one outcome
+-# flipped), the first refused B1 bytecode compilation with a diagnostic, other than the two the mode changed, has the
+-# code of its first diagnostic replaced by the code that refused B1 bytecode compilations give most often as their
+-# first code, other than its own (ties: the smaller code). Place and every other entry unchanged. One comment line,
+-# saying what changed, is added after the mode's own comment line. OUT is written gzip'd with mtime 0.
+-import collections, gzip, sys
++# diagcode-w2.py IN OUT: part B's third change (R0:145, "one diagnostic's code changed"), on the copy that
++# `compare-parse-corpus.py control IN` made of the window-2 base report (W2-8, PR-W2-13). DRAFT of 2026-12-07.
++#
++# It changes the code of the first diagnostic of the first refused B1 bytecode compilation (report order) that has
++# one: to 2101, or to 2102 where it was 2101. The compilation's place, its other entries and every other byte of
++# the report are unchanged; one comment line saying what changed is put before the column line, where the tool's
++# own control mode puts its note (the reader skips comment lines there). Window 1's diagcode.py (pruned in scratch;
++# blob in 82990052's docs/evidence/sjl-15-001/stages/w1-8-controls/scripts/) made the change W1-8 recorded in bundle
++# sjl-15-001's window-1 record (README, part B, "The control", and controls/b/); this file restates the rule that
++# record shows, not its values. W2-8's part 0 recovers it and, where it does what this file says, records so; the
++# hashed draft stays the one run (predeclared-controls.md, control B).
++#
++# Exit 0 with the note on stdout; 2 when no such compilation exists or the input is not a report of format 1.
++import gzip
++import pathlib
++import sys
+ 
+-src, out = sys.argv[1], sys.argv[2]
+-text = gzip.decompress(open(src, 'rb').read()).decode('utf-8')
+-lines = text[:-1].split('\n')
+-mode_note = next(i for i, l in enumerate(lines) if l.startswith('# control'))
+-rows = [(i, l.split('\t')) for i, l in enumerate(lines) if not l.startswith('#')]
+-# the two keys the mode changed are named in its comment line
+-note = lines[mode_note]
+-first = None
+-counts = collections.Counter()
+-for i, c in rows:
+-    if c[1] == 'B1' and c[3] == 'bytecode' and c[4] == 'refused' and c[5] != '-':
+-        counts[c[5].split(';')[0].split(':')[0]] += 1
+-for i, c in rows:
+-    key = ' '.join(c[:4])
+-    if c[1] == 'B1' and c[3] == 'bytecode' and c[4] == 'refused' and c[5] != '-' and key not in note:
+-        first = (i, c); break
+-if first is None:
+-    sys.exit('no refused B1 bytecode compilation with a diagnostic outside the mode\'s two')
+-i, c = first
+-entry, _, rest = c[5].partition(';')
+-code, line, column = entry.split(':')
+-new = min((-n, k) for k, n in counts.items() if k != code)[1]
+-c[5] = f'{new}:{line}:{column}' + (';' + rest if rest else '')
+-lines[i] = '\t'.join(c)
+-added = (f'# control (scripted, bundle sjl-15-001 part B, notes-c/scripts/diagcode.py): {" ".join(c[:4])}, its first '
+-         f'diagnostic\'s code {code} at {line}:{column} changed to {new} (the most frequent first code of refused B1 '
+-         f'bytecode compilations other than {code}); nothing else differs from the control mode\'s output')
+-lines.insert(mode_note + 1, added)
+-open(out, 'wb').write(gzip.compress(('\n'.join(lines) + '\n').encode('utf-8'), mtime=0))
+-print(added)
++FORMAT = "#% format\tbroiler-vm-parse-corpus-report\t1"
++
++
++def main(source, target):
++    data = pathlib.Path(source).read_bytes()
++    text = (gzip.decompress(data) if data[:2] == b"\x1f\x8b" else data).decode("utf-8")
++    if "\r" in text or not text.endswith("\n"):
++        print("diagcode-w2: refused: lines do not all end in LF", file=sys.stderr)
++        return 2
++    lines = text[:-1].split("\n")
++    if FORMAT not in lines:
++        print("diagcode-w2: refused: not a parse-corpus report of format 1", file=sys.stderr)
++        return 2
++    column = next(index for index, line in enumerate(lines) if not line.startswith("#"))
++    changed = None
++    for index in range(column + 1, len(lines)):
++        cells = lines[index].split("\t")
++        if cells[1] == "B1" and cells[3] == "bytecode" and cells[4] == "refused" and cells[5] != "-":
++            first, _, rest = cells[5].partition(";")
++            code, line_number, place = first.split(":")
++            new = "2102" if code == "2101" else "2101"
++            cells[5] = f"{new}:{line_number}:{place}" + (";" + rest if rest else "")
++            lines[index] = "\t".join(cells)
++            changed = (" ".join(cells[:4]), code, new, f"{line_number}:{place}")
++            break
++    if changed is None:
++        print("diagcode-w2: refused: no refused B1 bytecode compilation with a diagnostic", file=sys.stderr)
++        return 2
++    key, old, new, at = changed
++    note = (f"# control (W2-8, bundle sjl-15-001 part B, window 2): {key} has the code of its first diagnostic "
++            f"changed from {old} to {new} at {at}; nothing else differs from {pathlib.Path(source).name}")
++    lines.insert(column, note)
++    out = ("\n".join(lines) + "\n").encode("utf-8")
++    pathlib.Path(target).write_bytes(gzip.compress(out, mtime=0) if target.endswith(".gz") else out)
++    print(note)
++    return 0
++
++
++if __name__ == "__main__":
++    if len(sys.argv) != 3:
++        print("usage: diagcode-w2.py IN OUT", file=sys.stderr)
++        sys.exit(2)
++    sys.exit(main(sys.argv[1], sys.argv[2]))
+(diff exit 1)
+
+======== w1-recovered/patches/ControlI5.cs  vs  scripts/patches/ControlI5SliceParser.cs
+--- w1-recovered/patches/ControlI5.cs	2026-12-07 16:53:41.602488608 +0000
++++ scripts/patches/ControlI5SliceParser.cs	2026-12-07 12:28:13.752596182 +0000
+@@ -1,11 +1,10 @@
+-// CONTROL OF BUNDLE sjl-15-001 PART D, RULE I5 (a scratch copy of the window-1 after commit, never merged): the type
+-// JsBinder declared again, with one of its deleted members, AdmitsAnnexB, as the rule's revision of 2026-11-16 (item 6)
+-// reads the control.
+-using Broiler.ECMAScript.Syntax;
+-
++// CONTROL OF BUNDLE sjl-15-001, PART D, WINDOW 2, THE FIRST COPY (R16:146-151; reading PR-W2-19). A scratch copy of
++// the window-2 after commit only, never committed: the type SliceParser declared again, with one of its deleted
++// members, Diagnostics (public at the window-2 base, SliceParser.cs; its line is confirmed at 2e41affb by W2-8's
++// step 0). Rule I5 must refuse it.
+ namespace Broiler.VM.Profile.JavaScript.Compiler;
+ 
+-internal sealed class JsBinder
++internal sealed class SliceParser
+ {
+-    internal bool AdmitsAnnexB(FunctionDeclaration declaration) => declaration is null;
++    internal System.Collections.Generic.IReadOnlyList<SliceSourceDiagnostic> Diagnostics => [];
+ }
+(diff exit 1)
+
+======== w1-recovered/patches/ControlI5.cs  vs  scripts/patches/ControlI5SliceIdentifierReference.cs
+--- w1-recovered/patches/ControlI5.cs	2026-12-07 16:53:41.602488608 +0000
++++ scripts/patches/ControlI5SliceIdentifierReference.cs	2026-12-07 12:28:13.752627881 +0000
+@@ -1,11 +1,8 @@
+-// CONTROL OF BUNDLE sjl-15-001 PART D, RULE I5 (a scratch copy of the window-1 after commit, never merged): the type
+-// JsBinder declared again, with one of its deleted members, AdmitsAnnexB, as the rule's revision of 2026-11-16 (item 6)
+-// reads the control.
+-using Broiler.ECMAScript.Syntax;
+-
++// CONTROL OF BUNDLE sjl-15-001, PART D, WINDOW 2, THE SECOND COPY (R16:149-151; reading PR-W2-19). A scratch copy of
++// the window-2 after commit only, never committed: the positional record SliceIdentifierReference declared again,
++// with its parameters as the window-2 base declared them (SliceSyntax.cs; its base type SliceExpression is deleted with
++// the tree, so it is declared here without one; its line is confirmed at 2e41affb by W2-8's step 0). Rule I5 must
++// refuse it.
+ namespace Broiler.VM.Profile.JavaScript.Compiler;
+ 
+-internal sealed class JsBinder
+-{
+-    internal bool AdmitsAnnexB(FunctionDeclaration declaration) => declaration is null;
+-}
++internal sealed record SliceIdentifierReference(SliceSourceSpan Span, string Name);
+(diff exit 1)
+
+======== w1-recovered/patches/k1.patch  vs  scripts/patches/k2.diff
+--- w1-recovered/patches/k1.patch	2026-12-07 16:53:41.618488608 +0000
++++ scripts/patches/k2.diff	2026-12-07 12:28:13.751245136 +0000
+@@ -1,20 +1,38 @@
+---- a/src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs
+-+++ b/src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs
+-@@ -526,7 +526,16 @@
++--- a/src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs
+++++ b/src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs
++@@ -240,7 +240,34 @@
++             }
++         }
+  
+-         if (scopes.TryGetValue(node, out var scope))
+-         {
+--            foreach (var declaration in scope.Declarations)
+-+            // CONTROL K1 OF BUNDLE sjl-15-001 PART C (a scratch copy of the window-1 after commit, never merged): the
+-+            // lowering reads the model's declarations of the global scope in reverse.
+-+            var controlOrder = new System.Collections.Generic.List<Broiler.ECMAScript.Semantics.Declaration>(scope.Declarations);
++-        return new SliceAllocation([.. table], seen, lexical);
+++        // CONTROL K2 OF BUNDLE sjl-15-001, PART C, WINDOW 2 (R0:195; R16:180-183; readings PR-W2-4 and PR-W2-17). A
+++        // scratch copy of the window-2 after commit only, never committed: the slots of this one allocation are permuted
+++        // by an unseeded shuffle (System.Random.Shared), so the lowering's slots (SlotOf) and the binding table
+++        // (Table, which SliceCompilation.Bindings answers) move together, and two compilations of one input may differ.
+++        var order = new int[table.Count];
+++        for (var at = 0; at < order.Length; at++)
+++        {
+++            order[at] = at;
+++        }
+ +
+-+            if (scope.Kind == ScopeKind.Script)
+-+            {
+-+                controlOrder.Reverse();
+-+            }
+++        System.Random.Shared.Shuffle(order);
+++        var shuffled = new (string Name, string Kind, int Slot)[table.Count];
+++        foreach (var (name, kind, slot) in table)
+++        {
+++            shuffled[order[slot]] = (name, kind, order[slot]);
+++        }
+ +
+-+            foreach (var declaration in controlOrder)
+-             {
+-                 switch (declaration.Kind)
+-                 {
+++        foreach (var name in new System.Collections.Generic.List<string>(seen.Keys))
+++        {
+++            seen[name] = order[seen[name]];
+++        }
+++
+++        foreach (var declaration in new System.Collections.Generic.List<Sem.Declaration>(lexical.Keys))
+++        {
+++            lexical[declaration] = order[lexical[declaration]];
+++        }
+++
+++        return new SliceAllocation(shuffled, seen, lexical);
++     }
++ 
++     // ---- the program ------------------------------------------------------------------------------------------
+(diff exit 1)
+
+======== w1-recovered/patches/partf-control-wide.patch  vs  scripts/patches/f-slice.diff
+--- w1-recovered/patches/partf-control-wide.patch	2026-12-07 16:53:41.630488609 +0000
++++ scripts/patches/f-slice.diff	2026-12-07 12:28:13.752337379 +0000
+@@ -1,16 +1,25 @@
+---- a/src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs
+-+++ b/src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs
+-@@ -170,6 +170,13 @@
+-             }
+-         }
+- 
+-+        // CONTROL OF BUNDLE sjl-15-001 PART F (a scratch copy of the window-1 after commit, never merged): the lowering
+-+        // throws on one model fact the wide seeds reach, the program's strictness as the model gives it.
+-+        if (FactsOf(program).IsStrict)
++--- a/src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs
+++++ b/src/Broiler.VM.Profile.JavaScript.Compiler/SliceStaticSemantics.cs
++@@ -86,8 +86,20 @@
++     internal static System.Collections.Generic.IReadOnlyList<SliceSourceDiagnostic> Validate(
++         ProgramNode tree,
++         Sem.SemanticModel model,
++-        System.Collections.Generic.IReadOnlyList<Token> tokens) =>
++-        SliceModelSemantics.Validate(tree, model, tokens);
+++        System.Collections.Generic.IReadOnlyList<Token> tokens)
+++    {
+++        // CONTROL OF BUNDLE sjl-15-001, PART F, WINDOW 2 (R0:236; answer 38b; reading PR-W2-18). A scratch copy of the
+++        // window-2 after commit only, never committed: the slice static semantics throws on one model fact the slice
+++        // seeds reach, the unit's strictness as the model answers it (row FF1; every module-goal unit the library
+++        // accepts has it), as window 1's control threw on the same fact in the wide lowering.
+++        if (model.FactsOf(tree).IsStrict)
+ +        {
+-+            throw new System.InvalidOperationException("control of part F: the lowering throws on a strict program's model fact");
+++            throw new System.InvalidOperationException(
+++                "control of part F (window 2): the slice static semantics throws on a unit the model answers strict");
+ +        }
+ +
+-         Program = Hoisted(program, FactsOf(program).IsStrict);
+-         ModuleDeclarations = ModuleDeclarationsOf(program);
+-     }
+++        return SliceModelSemantics.Validate(tree, model, tokens);
+++    }
++ }
++ 
++ /// <summary>
+(diff exit 1)

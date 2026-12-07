@@ -1,0 +1,24 @@
+imported base side into /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-a/selftest-out/good/out/base/hosted (4 files; zip sha256 faeb896c2a3baf4bed532d0248cd0427e381185311ffc43c7f3d9d5e795fe87a = GitHub's digest)
+imported after side into /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-a/selftest-out/good-after/out/after/hosted (3 files; zip sha256 38e781e6fbdbaa2eba2eb5d683911b58718199c2123f2dedb806f870b2f4e7e3 = GitHub's digest)
+ok: good base zip imports, three lock checks recorded
+ok: good after zip imports (tested commit = dispatched commit)
+ok: wrong digest refused, nothing written
+ok: size_in_bytes mismatch refused, nothing written
+ok: '..' member refused, nothing written
+ok: absolute member refused, nothing written
+ok: symbolic-link member refused, nothing written
+ok: duplicate member refused, nothing written
+ok: wrong run head_sha refused, nothing written
+ok: wrong run event refused, nothing written
+ok: dispatched ref alone does not pass for the tested commit, nothing written
+ok: inputs' forms not 'both' refused, nothing written
+ok: tested tree not clean refused, nothing written
+ok: two tested-commit lines refused, nothing written
+ok: run.txt missing refused, nothing written
+ok: dest not matching side refused, nothing written
+ok: dest not empty refused
+ok: gate_lock_held sees a held flock
+ok: held gate lock refused at start, nothing written
+ok: gate_lock_held sees a released flock as free
+ok: lock taken during the import: exit 8, recorded
+ok: the overlap is recorded in imported.txt

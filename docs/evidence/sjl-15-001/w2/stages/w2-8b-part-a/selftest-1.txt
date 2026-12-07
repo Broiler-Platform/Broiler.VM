@@ -1,0 +1,7 @@
+# self-test of import-hosted.py (sha256 2569d3c4372bbfa38b96c28fdcf8693c0607d1b1a732b3cc4eda7e94320014c2), outside every lock
+gate lock before: ls: cannot access '/dev/shm/s2-gate.lock': No such file or directory
+/dev/shm fs: tmpfs /dev/shm; stat -f type tmpfs
+started 2026-12-07T20:30:34Z
+ended 2026-12-07T20:30:34Z rc=4
+lock dir contents before removal: drwxr-xr-x 2 root root 40 Dec  7 20:30 .;drwxrwxrwt 4 root root 80 Dec  7 20:30 ..;
+lock dir removed: yes; ok lines 0, FAIL lines 0, stderr bytes 61

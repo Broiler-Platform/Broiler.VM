@@ -1,0 +1,5 @@
+2026-12-07T16:53:24Z start control t4 pid 1284; 11065 MiB free
+2026-12-07T16:53:24Z start a (11065 MiB free)
+2026-12-07T16:53:24Z end a rc=0
+2026-12-07T16:53:24Z start b (answer step: its exit is read, not rerun)
+2026-12-07T16:53:24Z end b rc=0

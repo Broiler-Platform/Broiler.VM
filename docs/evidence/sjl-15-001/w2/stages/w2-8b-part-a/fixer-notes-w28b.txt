@@ -1,0 +1,82 @@
+# W2-8b fixer's dated notes (after review), 2026-12-07T21:00:38Z. Outside every lock (/dev/shm/s2-gate.lock not in /proc/locks); nothing re-run.
+# This file and hashes-post-corrections.sha256 are new files. No retained file was edited. session.log is listed in
+# hashes-post.sha256 (line 281, 48585b07...), so these notes are kept here instead of appended there. Appending would have
+# made a second entry in that list fail.
+# EV = SCRATCH/sjl-rest/w2/ev. "Transcript" = the implementer's tool-call record,
+# /root/.claude/projects/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/subagents/workflows/wf_1efc20aa-180/agent-a5883a121fb1601db.jsonl
+# (sha256 dc00e36595e67f4b8bec06f374a1e8e46bbe688debf314dc51433abe1c213d0c, mtime 2026-12-07T20:46:02Z). It was read read-only, and its Bash commands are quoted from it below.
+
+## 1. hashes-post.sha256, entry 180 (notes-a/post-hash.txt) is a stale self-reference (own-script fault, answer 38a's form)
+- notes-a/hashes-post.sha256 (sha256 7f54c2be21aec7165a67f12bb556232b85684e44241c0dd592210416541e3054, 471 entries) DOES list
+  notes-a/post-hash.txt, at line 180, as 39c5b8ab659c8df53c8e68cd90ba34d353db5bdd775066ce2b285ee1ead5b478. That is the hash of a half-written file.
+  Cause: scripts/post-hash.sh (sha256 35a3926d...) runs its `find notes-a ... ! -path 'notes-a/hashes-post.sha256'` while its own stdout
+  is being redirected into notes-a/post-hash.txt. The final echo is appended after the list is made: the list's mtime is 20:45:04.279862296Z,
+  and post-hash.txt's is 20:45:04.283862296Z.
+- The report's sentence saying the list "does not cover post-hash.txt" is wrong. The list covers it, with a stale hash. The only file
+  outside the list is end-state.txt (mtime 20:45:09Z). Besides the list itself, no file under notes-a, hosted-dl, hosted-import or
+  part-a-local is newer than the list except post-hash.txt and end-state.txt (find -newer, 2026-12-07T20:5xZ).
+- Checked now: `cd EV && sha256sum -c notes-a/hashes-post.sha256` gives `notes-a/post-hash.txt: FAILED`, with 470 of 471 OK. With that line
+  excluded, `grep -v '  notes-a/post-hash.txt$' notes-a/hashes-post.sha256 | sha256sum -c --quiet` gives rc 0, so all 470 verify.
+- The list was not regenerated: post-hash.sh is hashed and has already run. The current hashes of the two files the list does not
+  verify are in notes-a/hashes-post-corrections.sha256 (post-hash.txt fd3dd2f6..., end-state.txt 5f552725...), together with this file's hash.
+- For the verifier (PR-W2-30): check the list with line 180 excluded, then check `sha256sum -c notes-a/hashes-post-corrections.sha256`.
+  A FAILED result on line 180 is expected and is not tampering.
+
+## 2. The self-test's exact command lines (recovered from the transcript)
+- First attempt, transcript 2026-12-07T20:30:34.805Z, script sha256 2569d3c4... (selftest-1.*):
+  cd /tmp; mkdir /dev/shm/w28b-selftest-locks; python3 -I $NA/scripts/import-hosted.py --self-test --self-test-dir $NA/selftest-out --self-test-lock-dir /dev/shm/w28b-selftest-locks
+  (NA = EV/notes-a. Afterwards its selftest.* files were renamed to selftest-1.*, and selftest-out was renamed to selftest-1-out, by `mv` in
+  the transcript's next command. It ended rc 4 at the first case, so none of the held-lock cases ran.)
+- Second attempt, transcript 2026-12-07T20:30:56.881Z, script sha256 1aeae4bb... (selftest.*):
+  cd /tmp; mkdir /dev/shm/w28b-selftest-locks; python3 -I $NA/scripts/import-hosted.py --self-test --self-test-dir $NA/selftest-out --self-test-lock-dir /dev/shm/w28b-selftest-locks
+  rc 0, 22 ok. Afterwards it ran `rm -f .../held.lock .../mid.lock; rmdir /dev/shm/w28b-selftest-locks`.
+- The retained data agree. notes-a/selftest-out/mid/out/base/hosted/imported.txt lines 44-46 name /dev/shm/w28b-selftest-locks/mid.lock
+  (not held, not held, HELD). selftest.txt's listing shows that folder's parent `..` as drwxrwxrwt (mode 1777), which is /dev/shm.
+- The lock folder's own filesystem was not recorded by `stat -f`. Only /dev/shm's was (tmpfs). The folder was a direct child of /dev/shm,
+  and nothing is mounted below /dev/shm now. The reviewer independently re-ran the hashed script (1aeae4bb...) with a lock folder on /dev/shm
+  (stat -f: tmpfs), and all 22 cases were ok, rc 0. The verifier's own re-run is the confirmation.
+- Departure: the brief says to run --self-test once. It ran twice, on two script hashes. The first run was on the draft's faulty type check
+  (`if mode and not stat.S_ISREG(mode)`), changed to `if stat.S_IFMT(mode) and not stat.S_ISREG(mode)`. Every real member has mode
+  0o100644, so the relaxation was never exercised on the real artifacts. This is listed among the departures for W2-9.
+
+## 3. Command lines for the import, rows.py and table.py (recovered from the transcript; all run with cd /tmp, python3 -I, paths as arguments)
+- 20:36:34.251Z  python3 -I $NA/scripts/import-hosted.py --side base --zip $DL/test262-evidence.zip --artifact-json $DL/artifact.json --run-json $DL/run.json --run-id 47811371431 --artifact-id 16056022438 --tested-commit 2e41affbd2bcb20e09823f260764af64671596b1 --dispatch-commit 4e86bdb4a11eee0899967b8c73d12bd502d8df5c --downloaded-at $(cat $DL/downloaded-at.txt) --dest $EV/hosted-import/w2/base/hosted
+  (DL = EV/hosted-dl/base; downloaded-at.txt = 2026-12-07T20:36:25Z)
+- 20:36:40.933Z  python3 -I $NA/scripts/import-hosted.py --side after --zip $DL/test262-evidence.zip --artifact-json $DL/artifact.json --run-json $DL/run.json --run-id 47824911442 --artifact-id 16062925835 --tested-commit 4e86bdb4a11eee0899967b8c73d12bd502d8df5c --dispatch-commit 4e86bdb4a11eee0899967b8c73d12bd502d8df5c --downloaded-at $(cat $DL/downloaded-at.txt) --dest $EV/hosted-import/w2/after/hosted
+  (DL = EV/hosted-dl/after; downloaded-at.txt = 2026-12-07T20:36:43Z)
+- 20:36:55.845Z  python3 -I $NA/scripts/rows.py $C $NA/rows.tsv $NA/c4-rows.txt   (C = EV/hosted-import/w2/compare)
+- 20:44:34.420Z  python3 -I $NA/scripts/table.py c $P $NA/rows.tsv   (P = EV/part-a-local)
+- Window 1's after/hosted/imported.txt (82990052, blob f8f340d7) was read with `git show` at 2026-12-07T20:28:54.850Z and again at
+  20:28:59.610Z. That is before import-hosted.py's field list was fixed (script mtime 20:30:49Z).
+
+## 4. imported.txt against window 1's form (accepted as recorded; imported.txt not edited)
+- The files heading is `## files (path below extracted/, sha256), window 1's section` (import-hosted.py:438). Window 1's is
+  `## files (path below extracted/, sha256)`.
+- The digest field is `(GitHub's digest: sha256:<hex>; equal)`. Window 1's is `(brief: <hex>; equal)`. This change is declared in predeclared.md:53-55.
+- Line 3, `copied from`, gives an absolute scratch path (EV/hosted-dl/<side>/test262-evidence.zip). Window 1's gives a relative ev/... path.
+  W2-9 notes these beside the import.
+
+## 5. Further departures and records, for W2-9 and the owner (none settled here)
+- The C4 row listing is notes-a/c4-rows.txt (sha256 7ccbb17bbcb503cafb3b8dfd965af457bf17ece70b31adefd75ca80983a76947), not
+  compare/c4-rows.txt as predeclared item 2 says. This is a path departure only, and session.log records it at 20:37:11Z.
+- Answer 51a: no retained re-run output carries it. cprime-reruns.tsv has no 51a note. It appears only in predeclared.md section 3. W2-9's
+  re-run record places it beside the (c') table, quoted and not applied.
+- Part 2's transient work folder SCRATCH/sjl-rest/w2/w28b-cmp-work (suite extract, tool archive, decompressed reports) lay outside the
+  brief's named folders. It was created and deleted outside every lock (compare/status.txt, 20:36:51Z), and its digests are kept in
+  compare/decompressed-reports.sha256 and compare/suite-and-tool.txt. It does not exist now.
+- Each run's DONE marker is written after that run's hashes.txt (scripts/a-run-w2.sh, last line). part-a-local/{base,after} each hold 92
+  files and their hashes.txt lists 91. DONE is covered only by notes-a/hashes-post.sha256, and both entries verify.
+- Earlier hash lists under EV/notes that never verify in place (their results are unchanged between base/state.txt and end-state.txt; they
+  point to build trees, blobs or stop folders, or carry a non-hash line):
+  notes/armA-binaries.sha256 and armB-binaries.sha256, 0 OK of 71; notes/scripts-w27-models.sha256, 2 OK of 19;
+  notes/stop-w27-base-bytes-1.files.sha256, 0 OK of 15; notes/predeclared.sha256, predeclared-w27.sha256 and scripts-w27b.sha256, 1 OK of 2
+  (one line improperly formatted); listing/listing-r-c-h.sha256, 1 OK of 2. Every other listed list verifies in full.
+  "Still verifies" therefore means "equals its base answer", not "all pass".
+- Owner items, each still open, with alternatives:
+  (i) base/state.sh ran at 20:27:10Z before it was hashed (Part 0.3). Its mtime precedes the run. Alternatives: accept as recorded, or re-take
+      the base answers with a hashed state.sh (the frozen folders' digests are unchanged, per end-state.txt).
+  (ii) The self-test ran twice where the brief says once (section 2). Alternatives: accept as recorded, or have the verifier's single re-run stand as the record.
+  (iii) An un-predeclared read of the manifest|, form| and allowance| lines in part-a-local/{base,after}/reports/c8-native.report.gz
+      (session.log 20:44:56Z). Alternatives: accept as recorded (a read only, no table changed), or retake a-base and a-after without the extra read.
+  (iv) The c4-rows.txt path departure (above). Alternatives: accept with the hash above, or move it under the layout in W2-9 with that hash.
+  (v) The stale entry 180 in hashes-post.sha256 (section 1). Alternatives: accept, with the correction list, or have W2-9 write a fresh list over the bundle.

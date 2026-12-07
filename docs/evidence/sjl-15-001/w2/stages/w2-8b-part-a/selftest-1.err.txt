@@ -1,0 +1,1 @@
+refused (4): member 'run.txt': not a regular file (mode 600)

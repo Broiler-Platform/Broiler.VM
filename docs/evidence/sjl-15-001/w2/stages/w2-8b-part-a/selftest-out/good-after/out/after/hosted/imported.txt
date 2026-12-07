@@ -1,0 +1,56 @@
+# after
+source run id 9 (run.json id 9), artifact id 7, artifact test262-evidence
+zip sha256 38e781e6fbdbaa2eba2eb5d683911b58718199c2123f2dedb806f870b2f4e7e3 (GitHub's digest: sha256:38e781e6fbdbaa2eba2eb5d683911b58718199c2123f2dedb806f870b2f4e7e3; equal), 301 bytes, copied from /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-a/selftest-out/good-after/test262-evidence.zip (the download)
+run.json sha256 da596ecb9b99ae189df9b7b2eb8b030587e300eb474a30df6436cb81f5a0f6a4
+imported 2026-12-07T20:30:56Z; extracted into after/hosted/extracted (new empty directory), 1 files
+## the fields above are window 1's (blob f8f340d7 at 82990052); window 2's further fields follow
+import of one test262-evidence artifact (bundle sjl-15-001, window 2, side after)
+bundle-path: docs/evidence/sjl-15-001/w2/after/hosted/
+form: per-side imported.txt, a session reading [S]; window 1's combined three-copy form not taken
+repository: Broiler-Platform/Broiler.VM
+workflow: .github/workflows/test262-evidence.yml
+run-id: 9
+run-attempt: 1
+run-event: workflow_dispatch
+run-head-branch: None
+run-head-sha (the dispatched ref's commit): 4444444444444444444444444444444444444444
+run-created-at: None
+run-updated-at: None
+run-status: completed
+run-conclusion (recorded, not judged): success
+artifact-id: 7
+artifact-name: test262-evidence
+artifact-size-in-bytes: 301
+artifact-digest (GitHub's): sha256:38e781e6fbdbaa2eba2eb5d683911b58718199c2123f2dedb806f870b2f4e7e3
+artifact-created-at: x
+artifact-expires-at: y
+artifact-workflow-run-head-sha: 4444444444444444444444444444444444444444
+downloaded-at: 2000-01-01T00:00:00Z
+import-started-at: 2026-12-07T20:30:56Z
+zip-sha256: 38e781e6fbdbaa2eba2eb5d683911b58718199c2123f2dedb806f870b2f4e7e3
+zip-size: 301
+zip-sha256-equals-github-digest: yes (checked before any write, and again on the copy)
+zip-members (files): 1
+expected-tested-commit: 4444444444444444444444444444444444444444
+expected-dispatched-ref: refs/heads/main at 4444444444444444444444444444444444444444
+run.txt-checked (each prefix exactly once, each equal to what is expected; checked before any write):
+  repository: Broiler-Platform/Broiler.VM
+  workflow run: https://github.com/Broiler-Platform/Broiler.VM/actions/runs/9 (attempt 1)
+  dispatched ref: refs/heads/main at 4444444444444444444444444444444444444444
+  tested commit: 4444444444444444444444444444444444444444
+  tested tree: clean
+  inputs: {"commit": "4444444444444444444444444444444444444444", "forms": "both"}
+  forms: bytecode native
+gate-lock-check (at start, 2026-12-07T20:30:56Z): not held (/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-a/selftest-out/good-after/no-such-lock, /proc/locks, read only)
+gate-lock-check (before the first write, 2026-12-07T20:30:56Z): not held (/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-a/selftest-out/good-after/no-such-lock, /proc/locks, read only)
+gate-lock-check (after extraction, 2026-12-07T20:30:56Z): not held (/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-a/selftest-out/good-after/no-such-lock, /proc/locks, read only)
+import-tool: import-hosted.py sha256 1aeae4bb89742e7f687849d5aa9801841ae7bde49bfd41c1318441e460210728
+python: 3.13.18
+reading: none (no report is read; W2-9 judges)
+## files (path below extracted/, sha256), window 1's section
+run.txt  5b82bff02c331503460d198321059cd00381d396663518aaee697114f96a301b
+files (sha256  size  path, relative to this folder; imported.txt not listed):
+5b82bff02c331503460d198321059cd00381d396663518aaee697114f96a301b  382  extracted/run.txt
+da596ecb9b99ae189df9b7b2eb8b030587e300eb474a30df6436cb81f5a0f6a4  271  run.json
+38e781e6fbdbaa2eba2eb5d683911b58718199c2123f2dedb806f870b2f4e7e3  301  test262-evidence.zip
+import-finished-at: 2026-12-07T20:30:56Z

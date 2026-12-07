@@ -1,0 +1,6 @@
+2026-12-07T16:53:24Z start control t2 pid 1284; 11065 MiB free
+2026-12-07T16:53:24Z start a (11065 MiB free)
+2026-12-07T16:53:24Z end a rc=1
+2026-12-07T16:53:24Z FAILED a rc=1: answer 35c, the same function once more on the same binaries (a-r35c)
+2026-12-07T16:53:24Z end a-r35c rc=1; the control stops here (no later step, no comparison, no retaking); for the owner before judgement
+2026-12-07T16:53:24Z STOP (answer 35c): a step of control t2 needed its rerun (failures.txt); no comparison is read, no check is evaluated, the control is not retaken; for the owner before judgement

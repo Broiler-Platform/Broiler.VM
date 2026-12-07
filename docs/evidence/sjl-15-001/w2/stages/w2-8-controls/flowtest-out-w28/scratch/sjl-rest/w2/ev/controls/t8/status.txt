@@ -1,0 +1,2 @@
+2026-12-07T16:53:25Z start control t8 pid 1284; 11064 MiB free
+2026-12-07T16:53:25Z REFUSED: W27_TREE '/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/flowtest-out-w28/elsewhere/tree' is not /home/user/w2-<name>-build[/<name>] (or lies under /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/flowtest-out-w28/w2-ctl-build); finish() could remove more than this run made

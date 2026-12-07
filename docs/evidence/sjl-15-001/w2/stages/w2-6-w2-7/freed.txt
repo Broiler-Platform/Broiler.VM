@@ -1,0 +1,348 @@
+# freed.txt: W2-6 disk step, started 2026-12-07T11:46:49Z; df -m / available 9736 MiB
+# hash lists under these folders name the uncompressed files; for each line below, zcat <path>.gz | sha256sum gives the sha256 recorded
+# columns: path (relative to SCRATCH/sjl-rest/w2), size bytes, sha256 of the original, then a check line
+rehearsal/base/programs.tsv	1510568	dac5c565be7758a79c20db5683718e26c75d9caec371a88b2f2b3703afc9a466
+ok	rehearsal/base/programs.tsv.gz	342919	zcat-sha256 equal
+rehearsal/head/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	rehearsal/head/programs.tsv.gz	342498	zcat-sha256 equal
+rehearsal/s0/gates/fx51g/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	rehearsal/s0/gates/fx51g/programs.tsv.gz	342498	zcat-sha256 equal
+rehearsal/s0/gates/s0g/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	rehearsal/s0/gates/s0g/programs.tsv.gz	342498	zcat-sha256 equal
+rehearsal/vrf/head/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	rehearsal/vrf/head/programs.tsv.gz	342498	zcat-sha256 equal
+s00/join/out/list-d.tsv	33520502	e2a6f831547d55bf86d4bb06b5008c1d952b47e2cb7586b00e5a4457b769b755
+ok	s00/join/out/list-d.tsv.gz	3993752	zcat-sha256 equal
+s00/join/out/list-e.tsv	6571296	74af292a0cead5a90899b9eb9fa1322b46980b722e85d8e0e380990103ffe6fd
+ok	s00/join/out/list-e.tsv.gz	689825	zcat-sha256 equal
+s00/verify/join/input/corpus.manifest	10684774	1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc
+ok	s00/verify/join/input/corpus.manifest.gz	2820680	zcat-sha256 equal
+s00/verify/join/out/ids-d.txt	8633218	2350e0205b545380acd0685f7a1e3fb61100b6db39ca1b6c9ab1b774f66bf7f4
+ok	s00/verify/join/out/ids-d.txt.gz	835215	zcat-sha256 equal
+s00/verify/join/out/ids-e.txt	2030862	b4594d4760eac9a59534d94bd8f9394e8a22fb63967c534a1a71c51a9837b779
+ok	s00/verify/join/out/ids-e.txt.gz	207012	zcat-sha256 equal
+s01/base/programs.tsv	1510568	dac5c565be7758a79c20db5683718e26c75d9caec371a88b2f2b3703afc9a466
+SKIPPED	s01/base/programs.tsv	gzip refused
+s01/gates/c0/programs.tsv	1510568	dac5c565be7758a79c20db5683718e26c75d9caec371a88b2f2b3703afc9a466
+SKIPPED	s01/gates/c0/programs.tsv	gzip refused
+s01/gates/c1/gen-out/assurance.manifest.json	2454511	90112d60745a3654f021ebc550a82e9cbf4a72b783958877ea40d058add947d4
+ok	s01/gates/c1/gen-out/assurance.manifest.json.gz	173812	zcat-sha256 equal
+s01/gates/c1/programs.tsv	1510568	dac5c565be7758a79c20db5683718e26c75d9caec371a88b2f2b3703afc9a466
+ok	s01/gates/c1/programs.tsv.gz	342919	zcat-sha256 equal
+s01/gates/c2/gen-out/assurance.manifest.json	2454558	303d7de97ea85dbab7b321ff8da08bf150bdd782144b1061e0689426defe01be
+ok	s01/gates/c2/gen-out/assurance.manifest.json.gz	173806	zcat-sha256 equal
+s01/gates/c2/programs.tsv	1510568	dac5c565be7758a79c20db5683718e26c75d9caec371a88b2f2b3703afc9a466
+ok	s01/gates/c2/programs.tsv.gz	342919	zcat-sha256 equal
+s01/gates/r1/programs.tsv	1510568	dac5c565be7758a79c20db5683718e26c75d9caec371a88b2f2b3703afc9a466
+ok	s01/gates/r1/programs.tsv.gz	342919	zcat-sha256 equal
+s01/runs/step1/anchors,dynamic,checks-loops/compare/identity.txt	35904532	5f22f828bf4d81c05525b01d7dbf4d5d8fc7dec7ac7a5308bd5e7671a6477b15
+ok	s01/runs/step1/anchors,dynamic,checks-loops/compare/identity.txt.gz	3207978	zcat-sha256 equal
+s01/runs/step1/anchors,dynamic,checks-loops/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s01/runs/step1/anchors,dynamic,checks-loops/programs.tsv.gz	342498	zcat-sha256 equal
+s01/verify/gates/v1/programs.tsv	1510568	dac5c565be7758a79c20db5683718e26c75d9caec371a88b2f2b3703afc9a466
+ok	s01/verify/gates/v1/programs.tsv.gz	342919	zcat-sha256 equal
+s01/verify/runs/vstep1/anchors,dynamic,checks-loops/compare/identity.txt	35904556	02597f9f9e1269d4a14c01104ddda18bde18efc96466d6a70b7dd374ffe9b66d
+ok	s01/verify/runs/vstep1/anchors,dynamic,checks-loops/compare/identity.txt.gz	3207987	zcat-sha256 equal
+s01/verify/runs/vstep1/anchors,dynamic,checks-loops/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s01/verify/runs/vstep1/anchors,dynamic,checks-loops/programs.tsv.gz	342498	zcat-sha256 equal
+s01/verify/tools/corpus.manifest	10684774	1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc
+ok	s01/verify/tools/corpus.manifest.gz	2820680	zcat-sha256 equal
+s01a/base/b4-run1.journal	3902851	b28e7b3d2df824e99304a9aad0cb9c1700169099e00abc00e2a9675b254f36a3
+ok	s01a/base/b4-run1.journal.gz	288714	zcat-sha256 equal
+s01a/base/censusfiles-test.tsv	8712006	7cf21f6dda8455c0bae7a386f79ea257a248cc246f9488f52205027838f63e36
+ok	s01a/base/censusfiles-test.tsv.gz	559612	zcat-sha256 equal
+s01a/base/libfirst.tsv	2518080	c16a5fbf96c091ebc21c55bb2c76e56f41e2d908856c40d8053dc2cf5f91a06b
+ok	s01a/base/libfirst.tsv.gz	178096	zcat-sha256 equal
+s01a/base/programs.tsv	1510568	dac5c565be7758a79c20db5683718e26c75d9caec371a88b2f2b3703afc9a466
+ok	s01a/base/programs.tsv.gz	342919	zcat-sha256 equal
+s01a/review-options/paths.tsv	4519268	fab289fbf8ecd5249d4bf0e08b1727d00e836c2a5ad0563bb6e72a4c8ea5e9ea
+ok	s01a/review-options/paths.tsv.gz	487795	zcat-sha256 equal
+s01a/runs/c1-baseline/none/compare-v3/census-test.txt	1993514	ac381170a3aef3aea5a7351a282f4e85e0a07ee0a64f20f35c22e2ae6598659a
+ok	s01a/runs/c1-baseline/none/compare-v3/census-test.txt.gz	147248	zcat-sha256 equal
+s01a/runs/c1-baseline/none/compare/census-test-files.tsv	2904775	570fb3571648930d07d722157d54b096ab59f952c1e1afc7e0c2c4a4d5226a91
+ok	s01a/runs/c1-baseline/none/compare/census-test-files.tsv.gz	175173	zcat-sha256 equal
+s01a/runs/combo/checks,anchors,dynamic,names,manifest-first/programs.tsv	1509696	36f5651d39c284776f85a159e352e0f292d5a8900556712633e74dd54fd9be41
+ok	s01a/runs/combo/checks,anchors,dynamic,names,manifest-first/programs.tsv.gz	342610	zcat-sha256 equal
+s01a/runs/combo/checks,anchors,dynamic,names/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s01a/runs/combo/checks,anchors,dynamic,names/programs.tsv.gz	342498	zcat-sha256 equal
+s01a/runs/fix1/anchors,dynamic,kinds,html,regex,proposals,checks-loops,names/compare/identity.txt	13641885	d10ab790e80ff507ac2a98068c9055d1f3869a467cf345d93680416395b2545c
+ok	s01a/runs/fix1/anchors,dynamic,kinds,html,regex,proposals,checks-loops,names/compare/identity.txt.gz	1140098	zcat-sha256 equal
+s01a/runs/fix1/anchors,dynamic,kinds,html,regex,proposals,checks-loops,names/compare/moved.tsv	14953267	6c874d302c7f045e0b997b500c2cb3194aa322acc37dd19ede22bafa80bc7cc5
+ok	s01a/runs/fix1/anchors,dynamic,kinds,html,regex,proposals,checks-loops,names/compare/moved.tsv.gz	1175478	zcat-sha256 equal
+s01a/runs/fix1/anchors,dynamic,kinds,html,regex,proposals,checks-loops,names/programs.tsv	1509043	f1e569959e883717e5b3143d9d4837afef9fafae51af22b41acacc3a030910c3
+ok	s01a/runs/fix1/anchors,dynamic,kinds,html,regex,proposals,checks-loops,names/programs.tsv.gz	342572	zcat-sha256 equal
+s01a/runs/fix1/anchors,dynamic,kinds,html,regex,proposals,checks-loops/compare/identity.txt	13695338	61739e9a78cabef582f56a2672439c93a0117bfd7d9240c767f955c668940fac
+ok	s01a/runs/fix1/anchors,dynamic,kinds,html,regex,proposals,checks-loops/compare/identity.txt.gz	1144774	zcat-sha256 equal
+s01a/runs/fix1/anchors,dynamic,kinds,html,regex,proposals,checks-loops/compare/moved.tsv	15012099	27036b0ae4dba6140591f3c6ea5bed9fdcd65e6a856b8f1bc68eb053a9de2827
+ok	s01a/runs/fix1/anchors,dynamic,kinds,html,regex,proposals,checks-loops/compare/moved.tsv.gz	1180086	zcat-sha256 equal
+s01a/runs/fix1/anchors,dynamic,kinds,html,regex,proposals,checks-loops/programs.tsv	1509043	f1e569959e883717e5b3143d9d4837afef9fafae51af22b41acacc3a030910c3
+ok	s01a/runs/fix1/anchors,dynamic,kinds,html,regex,proposals,checks-loops/programs.tsv.gz	342572	zcat-sha256 equal
+s01a/runs/fix1/anchors,dynamic,names/compare/identity.txt	35911877	f07edcca9d98dd9c32171a2e2d55051eb9e1047e8d60e6def03297f6db4baf7c
+ok	s01a/runs/fix1/anchors,dynamic,names/compare/identity.txt.gz	3208278	zcat-sha256 equal
+s01a/runs/fix1/anchors,dynamic,names/compare/moved.tsv	38296137	bb240e3bb4ace5d4f6f9b8d645475ee1b94ea711e2a09056ad1a8cc4ea25c541
+ok	s01a/runs/fix1/anchors,dynamic,names/compare/moved.tsv.gz	3302470	zcat-sha256 equal
+s01a/runs/fix1/anchors,dynamic,names/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s01a/runs/fix1/anchors,dynamic,names/programs.tsv.gz	342498	zcat-sha256 equal
+s01a/runs/fix1/checks,anchors,dynamic,names,kinds,html,regex,proposals/compare/identity.txt	3514729	742d41ddc9c8c6a755821ec8b1e15cadf6e17106966c7df6e86c648305fcb4a7
+ok	s01a/runs/fix1/checks,anchors,dynamic,names,kinds,html,regex,proposals/compare/identity.txt.gz	305863	zcat-sha256 equal
+s01a/runs/fix1/checks,anchors,dynamic,names,kinds,html,regex,proposals/compare/moved.tsv	3963154	fa651e3e4a93b40e04c20419918c13851ab468c4814c1d68926cb7a1f1a534d7
+ok	s01a/runs/fix1/checks,anchors,dynamic,names,kinds,html,regex,proposals/compare/moved.tsv.gz	312719	zcat-sha256 equal
+s01a/runs/fix1/checks,anchors,dynamic,names,kinds,html,regex,proposals/programs.tsv	1509043	f1e569959e883717e5b3143d9d4837afef9fafae51af22b41acacc3a030910c3
+ok	s01a/runs/fix1/checks,anchors,dynamic,names,kinds,html,regex,proposals/programs.tsv.gz	342572	zcat-sha256 equal
+s01a/runs/fix1/checks,anchors,names/compare/identity.txt	33901310	ee551f29d3be1306c7313e37ad826c47e03e1752a7b15248e32c95c8afa4716b
+ok	s01a/runs/fix1/checks,anchors,names/compare/identity.txt.gz	3012489	zcat-sha256 equal
+s01a/runs/fix1/checks,anchors,names/compare/moved.tsv	35567834	28e74ab08538f55046de873877b9d5b394b381447abf34672973bbbbe642ee1b
+ok	s01a/runs/fix1/checks,anchors,names/compare/moved.tsv.gz	3063330	zcat-sha256 equal
+s01a/runs/fix1/checks,anchors,names/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s01a/runs/fix1/checks,anchors,names/programs.tsv.gz	342498	zcat-sha256 equal
+s01a/runs/fix1/checks-loops/compare-v3/census-test.txt	1993514	ac381170a3aef3aea5a7351a282f4e85e0a07ee0a64f20f35c22e2ae6598659a
+ok	s01a/runs/fix1/checks-loops/compare-v3/census-test.txt.gz	147248	zcat-sha256 equal
+s01a/runs/fix1/checks-loops/compare/census-test-files.tsv	2904775	570fb3571648930d07d722157d54b096ab59f952c1e1afc7e0c2c4a4d5226a91
+ok	s01a/runs/fix1/checks-loops/compare/census-test-files.tsv.gz	175173	zcat-sha256 equal
+s01a/runs/fix1/checks-loops/compare/identity.txt	63194176	788825749f1809d67bb9c5e1a01b5c81010658a9c5f870fdcc64838f19569e9d
+ok	s01a/runs/fix1/checks-loops/compare/identity.txt.gz	6860632	zcat-sha256 equal
+s01a/runs/fix1/checks-loops/compare/moved.tsv	67911080	72de50ac322963369e91d29833ab2bd8d54e2870019e4ada056d7447eacd274f
+ok	s01a/runs/fix1/checks-loops/compare/moved.tsv.gz	7049527	zcat-sha256 equal
+s01a/runs/fix1/checks-loops/programs.tsv	1508872	7e9d281b75707bee2e91b458693d90c9123a301b2dab44572aec0fafbefd0f22
+ok	s01a/runs/fix1/checks-loops/programs.tsv.gz	342496	zcat-sha256 equal
+s01a/runs/fix1/html/compare-v3/census-test.txt	1993514	0aede6e0ead6a87b90cc7d247045743b4ff4448fe41662366ba89f935723fdb6
+ok	s01a/runs/fix1/html/compare-v3/census-test.txt.gz	147251	zcat-sha256 equal
+s01a/runs/fix1/html/compare/census-test-files.tsv	2903660	9b4fa4a167581fd848441a0c014085f5f761b080093a166dd9f9f79544b87b82
+ok	s01a/runs/fix1/html/compare/census-test-files.tsv.gz	175070	zcat-sha256 equal
+s01a/runs/fix1/html/compare/identity.txt	63213550	623bfaefec1069ec6241c10663aa344289e007622f9f3edbecb4227f487c7daf
+ok	s01a/runs/fix1/html/compare/identity.txt.gz	6862009	zcat-sha256 equal
+s01a/runs/fix1/html/compare/moved.tsv	67927584	0ec43ba6fcb0daec34c55b57bded18362369c2293990b2e9e5ccedd31847cc58
+ok	s01a/runs/fix1/html/compare/moved.tsv.gz	7050592	zcat-sha256 equal
+s01a/runs/fix1/html/programs.tsv	1508872	7e9d281b75707bee2e91b458693d90c9123a301b2dab44572aec0fafbefd0f22
+ok	s01a/runs/fix1/html/programs.tsv.gz	342496	zcat-sha256 equal
+s01a/runs/fix1/kinds/compare-v3/census-test.txt	1993514	ac381170a3aef3aea5a7351a282f4e85e0a07ee0a64f20f35c22e2ae6598659a
+ok	s01a/runs/fix1/kinds/compare-v3/census-test.txt.gz	147248	zcat-sha256 equal
+s01a/runs/fix1/kinds/compare/census-test-files.tsv	2904775	570fb3571648930d07d722157d54b096ab59f952c1e1afc7e0c2c4a4d5226a91
+ok	s01a/runs/fix1/kinds/compare/census-test-files.tsv.gz	175173	zcat-sha256 equal
+s01a/runs/fix1/kinds/compare/identity.txt	65598981	1b14ba88612ebdc7f38ddffba0d0c9d85faa763ecb8fe24624a9e37d07ac61df
+ok	s01a/runs/fix1/kinds/compare/identity.txt.gz	7048243	zcat-sha256 equal
+s01a/runs/fix1/kinds/compare/moved.tsv	69817761	fec48f042c6c640c836d8b9cea10f96d664c96520e8745d8c997a99c69701e8f
+ok	s01a/runs/fix1/kinds/compare/moved.tsv.gz	7220609	zcat-sha256 equal
+s01a/runs/fix1/kinds/programs.tsv	1508994	d7ade8b097a8ec72c8c50d08ce9392bbf179ab651d6252f222b60a8294107ae9
+ok	s01a/runs/fix1/kinds/programs.tsv.gz	342556	zcat-sha256 equal
+s01a/runs/fix1/proposals/compare-v3/census-test.txt	2013949	c782564ea939e2b2c940b56f8f8768d76e1eb41acaf3e5119173409da7a39784
+ok	s01a/runs/fix1/proposals/compare-v3/census-test.txt.gz	148119	zcat-sha256 equal
+s01a/runs/fix1/proposals/compare/census-test-files.tsv	2904095	9aed3ce1d8c19d747e51103f56931c924b0ec5c274846fea0f8533da859d67c6
+ok	s01a/runs/fix1/proposals/compare/census-test-files.tsv.gz	175346	zcat-sha256 equal
+s01a/runs/fix1/proposals/compare/identity.txt	63249415	37468e51b90a231a79c50148e73728b412258dc365860c8279c6494247e7e5d7
+ok	s01a/runs/fix1/proposals/compare/identity.txt.gz	6863875	zcat-sha256 equal
+s01a/runs/fix1/proposals/compare/moved.tsv	67980768	bb1b818b5d2e6f1fb54028a779403ab749b584d71ed2233a2e5ea5f2a55f6c25
+ok	s01a/runs/fix1/proposals/compare/moved.tsv.gz	7054117	zcat-sha256 equal
+s01a/runs/fix1/proposals/programs.tsv	1508872	7e9d281b75707bee2e91b458693d90c9123a301b2dab44572aec0fafbefd0f22
+ok	s01a/runs/fix1/proposals/programs.tsv.gz	342496	zcat-sha256 equal
+s01a/runs/fix1/regex/compare-v3/census-test.txt	1993623	4907356fe2ad3879d5ec00d7d19825398353c5d6247e74294d3606230ab7214e
+ok	s01a/runs/fix1/regex/compare-v3/census-test.txt.gz	147268	zcat-sha256 equal
+s01a/runs/fix1/regex/compare/census-test-files.tsv	2856093	37b7ed13e4c855097bc214c55051833b14d996d07830b077df5fcb46fe44dafb
+ok	s01a/runs/fix1/regex/compare/census-test-files.tsv.gz	172934	zcat-sha256 equal
+s01a/runs/fix1/regex/compare/identity.txt	63247599	91bae81a3dde762ed0dad812c9563198594b53921fe64e37d896f012d7f84b94
+ok	s01a/runs/fix1/regex/compare/identity.txt.gz	6864395	zcat-sha256 equal
+s01a/runs/fix1/regex/compare/moved.tsv	67951695	c13cef1059be5ecae26b67689917b4fa80e95ea15877b15ff55f6d28facddb2f
+ok	s01a/runs/fix1/regex/compare/moved.tsv.gz	7053118	zcat-sha256 equal
+s01a/runs/fix1/regex/programs.tsv	1508921	c460416300f249a15320d3bc1611b09036568ddd7eb448df377a3faf52b50ac2
+ok	s01a/runs/fix1/regex/programs.tsv.gz	342508	zcat-sha256 equal
+s01a/runs/fix2/anchors,dynamic,kinds,html,regex,proposals,checks-loops/compare/identity.txt	13644611	9ab894228a3cef4dcfffed5012be689b737585561c1eafb13b37c645ebba954b
+ok	s01a/runs/fix2/anchors,dynamic,kinds,html,regex,proposals,checks-loops/compare/identity.txt.gz	1141302	zcat-sha256 equal
+s01a/runs/fix2/anchors,dynamic,kinds,html,regex,proposals,checks-loops/compare/moved.tsv	14947462	a518b390bb49de96d3de024a49520bccb8f17b7e1649e061412819fb12a48d99
+ok	s01a/runs/fix2/anchors,dynamic,kinds,html,regex,proposals,checks-loops/compare/moved.tsv.gz	1176820	zcat-sha256 equal
+s01a/runs/fix2/anchors,dynamic,kinds,html,regex,proposals,checks-loops/programs.tsv	1509043	f1e569959e883717e5b3143d9d4837afef9fafae51af22b41acacc3a030910c3
+ok	s01a/runs/fix2/anchors,dynamic,kinds,html,regex,proposals,checks-loops/programs.tsv.gz	342572	zcat-sha256 equal
+s01a/runs/fix2/checks,anchors,dynamic,names,kinds,html,regex,proposals/compare/identity.txt	3462850	418cae62ea537dcbcece0f5117890a977566898270e2838378e4139397935857
+ok	s01a/runs/fix2/checks,anchors,dynamic,names,kinds,html,regex,proposals/compare/identity.txt.gz	302403	zcat-sha256 equal
+s01a/runs/fix2/checks,anchors,dynamic,names,kinds,html,regex,proposals/compare/moved.tsv	3897291	9f7976055352728a081fe950ea28a920a864d504d0214c62b69b46c37e08a48c
+ok	s01a/runs/fix2/checks,anchors,dynamic,names,kinds,html,regex,proposals/compare/moved.tsv.gz	309004	zcat-sha256 equal
+s01a/runs/fix2/checks,anchors,dynamic,names,kinds,html,regex,proposals/programs.tsv	1509043	f1e569959e883717e5b3143d9d4837afef9fafae51af22b41acacc3a030910c3
+ok	s01a/runs/fix2/checks,anchors,dynamic,names,kinds,html,regex,proposals/programs.tsv.gz	342572	zcat-sha256 equal
+s01a/runs/fix2/checks,anchors,dynamic,names,kinds,html,regex/compare/identity.txt	3520666	0000816aa6569ca3474c7c9ce7a3dcdbb79b8602dabc0f578309aff57a84338e
+ok	s01a/runs/fix2/checks,anchors,dynamic,names,kinds,html,regex/compare/identity.txt.gz	307625	zcat-sha256 equal
+s01a/runs/fix2/checks,anchors,dynamic,names,kinds,html,regex/compare/moved.tsv	3962452	544d3bcb989e430241b7a1346d5c63a9cd60cc30e0235654516a1006eebf81bc
+ok	s01a/runs/fix2/checks,anchors,dynamic,names,kinds,html,regex/compare/moved.tsv.gz	314000	zcat-sha256 equal
+s01a/runs/fix2/checks,anchors,dynamic,names,kinds,html,regex/programs.tsv	1509043	f1e569959e883717e5b3143d9d4837afef9fafae51af22b41acacc3a030910c3
+ok	s01a/runs/fix2/checks,anchors,dynamic,names,kinds,html,regex/programs.tsv.gz	342572	zcat-sha256 equal
+s01a/runs/fix2/proposals/compare-v3/census-test.txt	1993514	878fca8b33a021c71cd78daeb45b3b40e184defbda440838d9f4b3e8307e21a8
+ok	s01a/runs/fix2/proposals/compare-v3/census-test.txt.gz	147247	zcat-sha256 equal
+s01a/runs/fix2/proposals/compare/census-test-files.tsv	2881574	fb0f51e195f3ec815e7aabe635ed92f4c18f43eaec5c0181f58484e33b3bb4bc
+ok	s01a/runs/fix2/proposals/compare/census-test-files.tsv.gz	174481	zcat-sha256 equal
+s01a/runs/fix2/proposals/compare/identity.txt	63250999	dc74fe12a26987ee0e7ba4f3bb25f63397d6e1aba330f501397ecf95705d55a9
+ok	s01a/runs/fix2/proposals/compare/identity.txt.gz	6863889	zcat-sha256 equal
+s01a/runs/fix2/proposals/compare/moved.tsv	67978195	b9375c1a433d77f607dfb7572941357cf360fdea4bf01ef0fb0e4021c2d32752
+ok	s01a/runs/fix2/proposals/compare/moved.tsv.gz	7054230	zcat-sha256 equal
+s01a/runs/fix2/proposals/programs.tsv	1508872	7e9d281b75707bee2e91b458693d90c9123a301b2dab44572aec0fafbefd0f22
+ok	s01a/runs/fix2/proposals/programs.tsv.gz	342496	zcat-sha256 equal
+s01a/runs/o-anchors/anchors/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s01a/runs/o-anchors/anchors/programs.tsv.gz	342498	zcat-sha256 equal
+s01a/runs/o-checks/checks/compare-v3/census-test.txt	1993514	ac381170a3aef3aea5a7351a282f4e85e0a07ee0a64f20f35c22e2ae6598659a
+ok	s01a/runs/o-checks/checks/compare-v3/census-test.txt.gz	147248	zcat-sha256 equal
+s01a/runs/o-checks/checks/compare/census-test-files.tsv	2904775	570fb3571648930d07d722157d54b096ab59f952c1e1afc7e0c2c4a4d5226a91
+ok	s01a/runs/o-checks/checks/compare/census-test-files.tsv.gz	175173	zcat-sha256 equal
+s01a/runs/o-checks/checks/programs.tsv	1508872	7e9d281b75707bee2e91b458693d90c9123a301b2dab44572aec0fafbefd0f22
+ok	s01a/runs/o-checks/checks/programs.tsv.gz	342496	zcat-sha256 equal
+s01a/runs/o-dynamic/dynamic/compare-v3/census-test.txt	1993514	ac381170a3aef3aea5a7351a282f4e85e0a07ee0a64f20f35c22e2ae6598659a
+ok	s01a/runs/o-dynamic/dynamic/compare-v3/census-test.txt.gz	147248	zcat-sha256 equal
+s01a/runs/o-dynamic/dynamic/compare/census-test-files.tsv	2904775	570fb3571648930d07d722157d54b096ab59f952c1e1afc7e0c2c4a4d5226a91
+ok	s01a/runs/o-dynamic/dynamic/compare/census-test-files.tsv.gz	175173	zcat-sha256 equal
+s01a/runs/o-dynamic/dynamic/programs.tsv	1508872	7e9d281b75707bee2e91b458693d90c9123a301b2dab44572aec0fafbefd0f22
+ok	s01a/runs/o-dynamic/dynamic/programs.tsv.gz	342496	zcat-sha256 equal
+s01a/runs/o-manifest-first/manifest-first/compare-v3/census-test.txt	1993514	ac381170a3aef3aea5a7351a282f4e85e0a07ee0a64f20f35c22e2ae6598659a
+ok	s01a/runs/o-manifest-first/manifest-first/compare-v3/census-test.txt.gz	147248	zcat-sha256 equal
+s01a/runs/o-manifest-first/manifest-first/compare/census-test-files.tsv	2904775	570fb3571648930d07d722157d54b096ab59f952c1e1afc7e0c2c4a4d5226a91
+ok	s01a/runs/o-manifest-first/manifest-first/compare/census-test-files.tsv.gz	175173	zcat-sha256 equal
+s01a/runs/o-manifest-first/manifest-first/programs.tsv	1509701	818d0d3d513188de8e3aeccf7b1ca8447a7b83132baac26da0ae5ac5d2a3ce02
+ok	s01a/runs/o-manifest-first/manifest-first/programs.tsv.gz	342581	zcat-sha256 equal
+s01a/runs/o-names/names/compare-v3/census-test.txt	1982605	9ae0c2adebe408e5cbbbf693bca3a399dbc9d9b3f9a6f11f45f4a1d4ea718cf4
+ok	s01a/runs/o-names/names/compare-v3/census-test.txt.gz	146491	zcat-sha256 equal
+s01a/runs/o-names/names/compare/census-test-files.tsv	2892445	6085b7165aef20dca9447899135f2a3c02b272c6c275ef405565489340d723c7
+ok	s01a/runs/o-names/names/compare/census-test-files.tsv.gz	174503	zcat-sha256 equal
+s01a/runs/o-names/names/programs.tsv	1508872	7e9d281b75707bee2e91b458693d90c9123a301b2dab44572aec0fafbefd0f22
+ok	s01a/runs/o-names/names/programs.tsv.gz	342496	zcat-sha256 equal
+s01a/runs/o-none/none/compare-v3/census-test.txt	1993514	ac381170a3aef3aea5a7351a282f4e85e0a07ee0a64f20f35c22e2ae6598659a
+ok	s01a/runs/o-none/none/compare-v3/census-test.txt.gz	147248	zcat-sha256 equal
+s01a/runs/o-none/none/compare/census-test-files.tsv	2904775	570fb3571648930d07d722157d54b096ab59f952c1e1afc7e0c2c4a4d5226a91
+ok	s01a/runs/o-none/none/compare/census-test-files.tsv.gz	175173	zcat-sha256 equal
+s01a/runs/o-none/none/programs.tsv	1508872	7e9d281b75707bee2e91b458693d90c9123a301b2dab44572aec0fafbefd0f22
+ok	s01a/runs/o-none/none/programs.tsv.gz	342496	zcat-sha256 equal
+s01a/tools/corpus.manifest	10684774	1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc
+ok	s01a/tools/corpus.manifest.gz	2820680	zcat-sha256 equal
+s01a/verify/analysis/none/census-test.txt	1993514	ac381170a3aef3aea5a7351a282f4e85e0a07ee0a64f20f35c22e2ae6598659a
+ok	s01a/verify/analysis/none/census-test.txt.gz	147248	zcat-sha256 equal
+s01a/verify/base/b4-run1.journal	3902851	b28e7b3d2df824e99304a9aad0cb9c1700169099e00abc00e2a9675b254f36a3
+ok	s01a/verify/base/b4-run1.journal.gz	288714	zcat-sha256 equal
+s01a/verify/base/censusfiles-test.tsv	8712006	7cf21f6dda8455c0bae7a386f79ea257a248cc246f9488f52205027838f63e36
+ok	s01a/verify/base/censusfiles-test.tsv.gz	559612	zcat-sha256 equal
+s01a/verify/base/libfirst.tsv	2518080	c16a5fbf96c091ebc21c55bb2c76e56f41e2d908856c40d8053dc2cf5f91a06b
+ok	s01a/verify/base/libfirst.tsv.gz	178096	zcat-sha256 equal
+s01a/verify/base/programs.tsv	1510568	dac5c565be7758a79c20db5683718e26c75d9caec371a88b2f2b3703afc9a466
+ok	s01a/verify/base/programs.tsv.gz	342919	zcat-sha256 equal
+s01a/verify/head/anchors,dynamic,kinds,html,regex,proposals,checks-loops/b4-run1.journal	3902849	9b1137cb3bab9b4d627c844c9f63e680402f02d2ff55eea54194c135ce73d2e0
+ok	s01a/verify/head/anchors,dynamic,kinds,html,regex,proposals,checks-loops/b4-run1.journal.gz	288713	zcat-sha256 equal
+s01a/verify/head/anchors,dynamic,kinds,html,regex,proposals,checks-loops/censusfiles-test.tsv	8618002	db0be1d542fe52fd24e5f8e98174b412539ba076902dc2c0ebdc18f25db0c474
+ok	s01a/verify/head/anchors,dynamic,kinds,html,regex,proposals,checks-loops/censusfiles-test.tsv.gz	554765	zcat-sha256 equal
+s01a/verify/head/anchors,dynamic,kinds,html,regex,proposals,checks-loops/programs.tsv	1509043	f1e569959e883717e5b3143d9d4837afef9fafae51af22b41acacc3a030910c3
+ok	s01a/verify/head/anchors,dynamic,kinds,html,regex,proposals,checks-loops/programs.tsv.gz	342572	zcat-sha256 equal
+s01a/verify/head/checks,anchors,dynamic,names,kinds,html,regex,proposals/b4-run1.journal	3902849	9b1137cb3bab9b4d627c844c9f63e680402f02d2ff55eea54194c135ce73d2e0
+ok	s01a/verify/head/checks,anchors,dynamic,names,kinds,html,regex,proposals/b4-run1.journal.gz	288713	zcat-sha256 equal
+s01a/verify/head/checks,anchors,dynamic,names,kinds,html,regex,proposals/censusfiles-test.tsv	8619043	8029db5e1cc4e3c188f10b33a4b581fd388d9bf92d5d5b04271125e62f43b4b0
+ok	s01a/verify/head/checks,anchors,dynamic,names,kinds,html,regex,proposals/censusfiles-test.tsv.gz	554892	zcat-sha256 equal
+s01a/verify/head/checks,anchors,dynamic,names,kinds,html,regex,proposals/programs.tsv	1509043	f1e569959e883717e5b3143d9d4837afef9fafae51af22b41acacc3a030910c3
+ok	s01a/verify/head/checks,anchors,dynamic,names,kinds,html,regex,proposals/programs.tsv.gz	342572	zcat-sha256 equal
+s01a/verify/head/checks,anchors,dynamic,names/b4-run1.journal	3902849	9b1137cb3bab9b4d627c844c9f63e680402f02d2ff55eea54194c135ce73d2e0
+ok	s01a/verify/head/checks,anchors,dynamic,names/b4-run1.journal.gz	288713	zcat-sha256 equal
+s01a/verify/head/checks,anchors,dynamic,names/censusfiles-test.tsv	8609523	8c19d1484b04b503d0d90395de439cb4a232f3a83e09a9a980e4dbb3d3769fec
+ok	s01a/verify/head/checks,anchors,dynamic,names/censusfiles-test.tsv.gz	554535	zcat-sha256 equal
+s01a/verify/head/checks,anchors,dynamic,names/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s01a/verify/head/checks,anchors,dynamic,names/programs.tsv.gz	342498	zcat-sha256 equal
+s01a/verify/head/full/run1.journal	40905123	7cdc204a4f12988a6d8d871454965c954e2623416a1b56165b78c2bbb74fd720
+ok	s01a/verify/head/full/run1.journal.gz	3138992	zcat-sha256 equal
+s01a/verify/head/none/b4-run1.journal	3902849	9b1137cb3bab9b4d627c844c9f63e680402f02d2ff55eea54194c135ce73d2e0
+ok	s01a/verify/head/none/b4-run1.journal.gz	288713	zcat-sha256 equal
+s01a/verify/head/none/censusfiles-test.tsv	8596913	221821e394afa5b7424376f45c5c663826a0a147bf937f1f0dcedf2527118b13
+ok	s01a/verify/head/none/censusfiles-test.tsv.gz	551035	zcat-sha256 equal
+s01a/verify/head/none/programs.tsv	1508872	7e9d281b75707bee2e91b458693d90c9123a301b2dab44572aec0fafbefd0f22
+ok	s01a/verify/head/none/programs.tsv.gz	342496	zcat-sha256 equal
+s02/base/programs.tsv	1510568	dac5c565be7758a79c20db5683718e26c75d9caec371a88b2f2b3703afc9a466
+ok	s02/base/programs.tsv.gz	342919	zcat-sha256 equal
+s02/dev/d3a/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s02/dev/d3a/programs.tsv.gz	342498	zcat-sha256 equal
+s02/dev/d4b/programs.tsv	1508872	b86a2a033e877dda95a745a13c62d9b644466656ae26e00728dd32663f6235ed
+ok	s02/dev/d4b/programs.tsv.gz	342502	zcat-sha256 equal
+s02/dev/d4c/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s02/dev/d4c/programs.tsv.gz	342498	zcat-sha256 equal
+s02/dev/d5b/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s02/dev/d5b/programs.tsv.gz	342498	zcat-sha256 equal
+s02/gates/c3b/gen-out/assurance.manifest.json	2466574	caa740cd0f0d5ba30fdf2a40ef4ae471b6ca49808a021204c0f9e39e610ddef3
+ok	s02/gates/c3b/gen-out/assurance.manifest.json.gz	174645	zcat-sha256 equal
+s02/gates/c3b/identity-vs-reference.txt	35903868	8e8a769a3aebdf57a5357c0947f58026a23a3995382b6bb4ca61f68f05d85b23
+ok	s02/gates/c3b/identity-vs-reference.txt.gz	3207820	zcat-sha256 equal
+s02/gates/c3b/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s02/gates/c3b/programs.tsv.gz	342498	zcat-sha256 equal
+s02/gates/fx1/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s02/gates/fx1/programs.tsv.gz	342498	zcat-sha256 equal
+s02/gates/fx1b/identity-vs-reference.txt	35903850	53eec5cb1ea6b266738fe365e701e8a3017e555937a9bccf327c57149e79f7d7
+ok	s02/gates/fx1b/identity-vs-reference.txt.gz	3207818	zcat-sha256 equal
+s02/gates/fx1b/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s02/gates/fx1b/programs.tsv.gz	342498	zcat-sha256 equal
+s02/gates/r2/programs.tsv	1510568	dac5c565be7758a79c20db5683718e26c75d9caec371a88b2f2b3703afc9a466
+ok	s02/gates/r2/programs.tsv.gz	342919	zcat-sha256 equal
+s02/verify/gates/vg1/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s02/verify/gates/vg1/programs.tsv.gz	342498	zcat-sha256 equal
+s03/base/programs.tsv	1510568	dac5c565be7758a79c20db5683718e26c75d9caec371a88b2f2b3703afc9a466
+SKIPPED	s03/base/programs.tsv	gzip refused
+s03/dev/d4u/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s03/dev/d4u/programs.tsv.gz	342498	zcat-sha256 equal
+s03/dev/d5/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s03/dev/d5/programs.tsv.gz	342498	zcat-sha256 equal
+s03/gates/c4/gen-out/assurance.manifest.json	2469098	183486db016cebc6599b48d648d25858b67b8863b8713f343821131bc9472cba
+ok	s03/gates/c4/gen-out/assurance.manifest.json.gz	174757	zcat-sha256 equal
+s03/gates/c4/identity-vs-reference.txt	35904929	7d614f72d0476ae49e4a7f61ecb85c184902990804a836f76a22ad7ee5454124
+ok	s03/gates/c4/identity-vs-reference.txt.gz	3208414	zcat-sha256 equal
+s03/gates/c4/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s03/gates/c4/programs.tsv.gz	342498	zcat-sha256 equal
+s03/gates/c5/parse-corpus.journal	17041743	2526ea62114263710c5a8995d8666a8bf543b3d0c5d63c3238047509c7c72bd1
+ok	s03/gates/c5/parse-corpus.journal.gz	1335894	zcat-sha256 equal
+s03/gates/c5b/gen-out/assurance.manifest.json	2469133	d8b1ec471a4a526a3d69819101814bb8bd3f0315710c84ee236b90c1fc9e7aae
+ok	s03/gates/c5b/gen-out/assurance.manifest.json.gz	174747	zcat-sha256 equal
+s03/gates/c5b/identity-vs-reference.txt	35904996	a7d69b5260f3e75a88f0193825435402419f58c552d904c1d99a3ee489e9ff0c
+ok	s03/gates/c5b/identity-vs-reference.txt.gz	3208434	zcat-sha256 equal
+s03/gates/c5b/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s03/gates/c5b/programs.tsv.gz	342498	zcat-sha256 equal
+s03/gates/r3/identity-vs-reference.txt	35903844	d1d6d024a6aef0e6ca363cbbf824a28cc81780c6fcf27c2f215942a1bececc91
+ok	s03/gates/r3/identity-vs-reference.txt.gz	3207816	zcat-sha256 equal
+s03/gates/r3/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s03/gates/r3/programs.tsv.gz	342498	zcat-sha256 equal
+s04/base/g0/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+SKIPPED	s04/base/g0/programs.tsv	gzip refused
+s04/base/s03-base/programs.tsv	1510568	dac5c565be7758a79c20db5683718e26c75d9caec371a88b2f2b3703afc9a466
+SKIPPED	s04/base/s03-base/programs.tsv	gzip refused
+s04/gates/c6a/gen-out/assurance.manifest.json	2396231	109e0faaf37e5360bda053acb87799044fc64a22f9e64e1b9211263e8c259386
+ok	s04/gates/c6a/gen-out/assurance.manifest.json.gz	170232	zcat-sha256 equal
+s04/gates/c6a/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+SKIPPED	s04/gates/c6a/programs.tsv	gzip refused
+s04/gates/c7a/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+SKIPPED	s04/gates/c7a/programs.tsv	gzip refused
+s04/gates/c7a2/gen-out/assurance.manifest.json	2396545	0bad741421c7013d42ff98f82adf542b4e8b1e7b3fbda82228a32f09ca6172cd
+ok	s04/gates/c7a2/gen-out/assurance.manifest.json.gz	170255	zcat-sha256 equal
+s04/gates/c7a2/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+SKIPPED	s04/gates/c7a2/programs.tsv	gzip refused
+s04/gates/c7b/gen-out/assurance.manifest.json	2396533	43085e8aa299ab61360fc9765e4ac46d841aec1e244b3bb317aa2e9629aa248a
+ok	s04/gates/c7b/gen-out/assurance.manifest.json.gz	170255	zcat-sha256 equal
+s04/gates/c7b/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+SKIPPED	s04/gates/c7b/programs.tsv	gzip refused
+s04/gates/c7c2/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+SKIPPED	s04/gates/c7c2/programs.tsv	gzip refused
+s04/gates/c7d/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+SKIPPED	s04/gates/c7d/programs.tsv	gzip refused
+s04/gates/f9/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s04/gates/f9/programs.tsv.gz	342498	zcat-sha256 equal
+s04/gates/r8b/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s04/gates/r8b/programs.tsv.gz	342498	zcat-sha256 equal
+s04/ver/gates/ver4/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s04/ver/gates/ver4/programs.tsv.gz	342498	zcat-sha256 equal
+s04/ver/gates/ver5/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s04/ver/gates/ver5/programs.tsv.gz	342498	zcat-sha256 equal
+s05/gates/f2g/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s05/gates/f2g/programs.tsv.gz	342498	zcat-sha256 equal
+s05/gates/f3g/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s05/gates/f3g/programs.tsv.gz	342498	zcat-sha256 equal
+s05/gates/s52g/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s05/gates/s52g/programs.tsv.gz	342498	zcat-sha256 equal
+s05/verify/gates/vh/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s05/verify/gates/vh/programs.tsv.gz	342498	zcat-sha256 equal
+s06-review/base-checks.log	2462356	c986c080bf4f99a952ceaa15d9d2c8f3159cff3c8b417bc32519ddfd8c329dff
+ok	s06-review/base-checks.log.gz	80404	zcat-sha256 equal
+s06-review/base-checks.txt	2246159	12722c54ad5b1b36136a5f44cc127d522afe41517dd2ee38503845a942c97657
+ok	s06-review/base-checks.txt.gz	45707	zcat-sha256 equal
+s06/gates/fg/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+SKIPPED	s06/gates/fg/programs.tsv	gzip refused
+s06/notes/admonly-rows.tsv	4452543	edc2ba071cf57dda15083eb5d4046ec85ec4d39ed77099b91675c2940daa8608
+ok	s06/notes/admonly-rows.tsv.gz	146181	zcat-sha256 equal
+s07/gates/dg/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+SKIPPED	s07/gates/dg/programs.tsv	gzip refused
+s07/gates/xg/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+SKIPPED	s07/gates/xg/programs.tsv	gzip refused
+s07/verifier/gates/vg/programs.tsv	1508872	d2a863eec26ff7d96615d121abef35815eb84bc76b2909b8f7c3841b68e727ac
+ok	s07/verifier/gates/vg/programs.tsv.gz	342498	zcat-sha256 equal
+# ended 2026-12-07T11:50:45Z; df -m / available 11191 MiB

@@ -1,0 +1,9 @@
+# b4-join tables (W2-8; bundle sjl-15-001 parts S and C at window 2); it decides no class
+# base /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/drafts/w2-8-controls/tools/selftest-out/base.tsv.gz
+# after /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/drafts/w2-8-controls/tools/selftest-out/k2-run1.tsv.gz
+# manifest-sha256 b27287beaee9856768cc16a9314f03010ac5fe3abd16481258bb58f4e674afaf (both reports checked against /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/drafts/w2-8-controls/tools/selftest-out/corpus.manifest)
+# B4 compilations accepted on both sides 2
+# B4 compilations accepted on both sides whose binding table differs 1
+#   of which the artifact's hash or length also differs 1
+id	population	variant	form	base-table	after-table	artifact-also-differs
+X000001	B4	script	slice	[["a","var",0],["b","let",1]]	[["b","let",0],["a","var",1]]	yes

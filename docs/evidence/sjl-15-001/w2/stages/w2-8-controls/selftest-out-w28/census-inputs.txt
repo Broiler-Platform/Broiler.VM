@@ -1,0 +1,4 @@
+# broiler.javascript.slice construct census over 3 files
+# 2 parsed, 1 did not, and 1 contain nothing outside the declared manifest
+# construct|files|occurrences
+Var|1|1

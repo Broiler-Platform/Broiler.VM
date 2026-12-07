@@ -1,0 +1,1 @@
+predeclared.md sha256 2913413159b542798b7dcf96f4f191ce8b91afd52633a266a4e495ad1a2474e7 hashed 2026-12-07T20:36:18Z, before any download, import, comparison or locked run of W2-8b

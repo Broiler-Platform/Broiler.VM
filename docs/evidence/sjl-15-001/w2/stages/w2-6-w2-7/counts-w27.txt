@@ -1,0 +1,106 @@
+## after
+identity header # compare-parse-corpus identity (bundle sjl-12-001 part B); the script decides no class
+identity header # manifest-sha256 1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc (both reports checked against /home/user/w2-after-build/tree/src/tests/corpus/parse-1/corpus.manifest: its digest, and every owed compilation present and no other)
+identity header # compilations 562100
+identity header # base outcomes B1 accepted 194200, refused 19726; B2 accepted 93134, refused 9033, not-compiled 287; B3 accepted 169349, refused 19483; B4 accepted 268, refused 55470, not-compiled 13; B5 accepted 832, refused 305
+identity header # after outcomes B1 accepted 194200, refused 19726; B2 accepted 93134, refused 9033, not-compiled 287; B3 accepted 169349, refused 19483; B4 accepted 273, refused 55465, not-compiled 13; B5 accepted 832, refused 305
+identity header # incomplete 0 (crashed, or not compiled outside reading 2, on either side)
+identity header # differences 33874, every one unclassified until the bundle lists it with a class
+identity header # by sub-population B1 0, B2 0, B3 0, B4 33874, B5 0
+identity header # by what differs outcome 9, artifact 0, diagnostics 33316, note 0, bindings 0, messages 549, specifiers 0
+identity header # B4 differences 33874 (no class admits one)
+identity header # census 1 DIFFERS from line 2 (/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/base/census-inputs.txt, /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/after/census-inputs.txt); no class admits a census difference
+identity header # census 2 DIFFERS from line 2 (/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/base/census-test.txt, /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/after/census-test.txt); no class admits a census difference
+identity data rows (differences and incomplete rows): 33874
+identity rows by sub-population: {'B4': 33874}
+identity rows by what: {'diagnostics': 33316, 'messages': 549, 'outcome': 9}
+differing keys lines: 9
+after bytes.txt: bytes-after: 7 files, 1 MiB uncompressed; the archive's members against bytes-after.files.sha256: equal
+determinism header # run 1 /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/after/parse-corpus-run1.tsv.gz (one worker)
+determinism header # run 2 /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/after/parse-corpus-run2.tsv.gz (one worker)
+determinism header # run 3 /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/after/parse-corpus-run3.tsv.gz (two workers, every compilation twice concurrently)
+determinism header # B1 and B3 compilations of the population report outside the population (refused, not compiled or crashed) 39209
+determinism header # compilations of the population report crashed or not compiled outside reading 2, in any sub-population 0 (part B's completeness, which part C does not read)
+determinism header # run 1 outcomes B1 accepted 194200, refused 19726; B2 accepted 93134, refused 9033, not-compiled 287; B3 accepted 169349, refused 19483; B4 accepted 273, refused 55465, not-compiled 13; B5 accepted 832, refused 305
+determinism header # run 2 outcomes B1 accepted 194200, refused 19726; B2 accepted 93134, refused 9033, not-compiled 287; B3 accepted 169349, refused 19483; B4 accepted 273, refused 55465, not-compiled 13; B5 accepted 832, refused 305
+determinism header # run 3 outcomes, both compilations B1 accepted 388400, refused 39452; B2 accepted 186268, refused 18066, not-compiled 574; B3 accepted 338698, refused 38966; B4 accepted 546, refused 110930, not-compiled 26; B5 accepted 1664, refused 610
+determinism header # compilations in the population 363549
+determinism header # compilations whose four results are not one accepted hash 0
+determinism data rows: 0
+part C window 2: B4 rows after run 1 accepted: 273
+part C window 2: of them, not one (outcome, sha256, length, binding-table note) in all four compilations: 0
+run headers workers/twice: run1 1/no run2 1/no run3 2/yes
+census census-inputs.txt: lines only in base / only in after: 96 / 103 (base 141 lines, after 148 lines)
+census census-test.txt: lines only in base / only in after: 133 / 146 (base 150 lines, after 163 lines)
+checks base rows by first word: {'SKIP': 3, 'ok': 760}
+checks base summary: broiler-js-slice-compiler: 760 checks passed, 3 not run on this machine and claimed by nothing
+checks after rows by first word: {'FAIL': 4, 'SKIP': 3, 'ok': 755}
+checks after summary: broiler-js-slice-compiler: 4 of 759 checks FAILED, 3 not run on this machine and claimed by nothing
+checks row lines (elapsed lines left out) only in base / only in after: 48 / 47
+D test-summary: Total tests: 393
+D test-summary: Passed: 393
+D failed-tests lines: 0
+F fuzz-wide.log last line: broiler-js-wide-fuzz: no finding
+F fuzz-slice-1.log last line: broiler-js-source-fuzz: no finding
+F fuzz-slice-2.log last line: broiler-js-source-fuzz: no finding
+F fuzz-slice-3.log last line: broiler-js-source-fuzz: no finding
+F fuzz-slice-4.log last line: broiler-js-source-fuzz: no finding
+I executiononly: rc 0; executiononly: every mode published and run: True
+I slicecompiler: rc 0; slicecompiler: every mode published and run: True
+I conformance: rc 0; conformance: every mode published and run: True
+I cli: rc 0; cli: every mode published and run: True
+I polyglotcli: rc 0; polyglotcli: every mode published and run: True
+I7 union: EV/after/publication/closures: 5 packages from 5 per-root records; entries differing from a per-root record: 0
+twin condition lines base / after: 20 / 20
+twins whose (sha256, length) equals the base's: 20
+base failures.txt lines: 0
+after failures.txt lines: 1
+## base-bytes
+base-bytes keys.txt: keys EV/after/compare/keys-base-after.tsv sha256 8b05836fa1808ba5cac594e2bbaba9a91b37a0e66000f4521af45310026eacc0, 9 lines
+base-bytes armB-check.txt: arm B at /home/user/w2-armB/net10.0: every file's sha256 equals ev/base/armB-binaries-in-tree.sha256 (35 files listed, 35 on disk)
+base-bytes bytes.txt: bytes-base: 2 files, 1 MiB uncompressed; the archive's members against bytes-base.files.sha256: equal
+base-bytes failures.txt: (none)
+## measurement
+J summary: # part J of docs/evidence/sjl-13-001/decision-rule-area.md, collected by collect-measurement.py
+J summary: # Q is the median of the retained repetitions' compile wall time, in ms; N = |Q(A) - Q(A-again)|; D = Q(A) - Q(B); E(arm) = Q(workload, arm) - Q(control, arm), retained beside D and deciding nothing
+J summary: # no verdict is written here: part J's reading is the bundle README's
+J summary: # workload | Q(B) | Q(A) | Q(A-again) | N | D | Q(control, B) | Q(control, A) | Q(control, A-again) | E(B) | E(A) | E(A-again)
+J summary: # condition lines (conditions.tsv) that differ from arm B's: 0; timed compilations whose condition does: 0
+J summary: # children that exited other than 0: 0
+J summary: # effective-configuration lines seen: 1 (runs.tsv names each by its number)
+J summary: #   1: runtime-identifier=linux-x64 process-architecture=X64 gc-server=False gc-latency=Interactive tiered-compilation-env=unset tiered-compilation-config=unset tiered-pgo-env=unset tiered-pgo-config=unset dynamic-code=True native-arming=installed
+J manifest: sub-bundle sjl-13-001/measurement
+J manifest: evidence-class measurement
+J manifest: decision docs/evidence/sjl-13-001/decision-rule-area.md part J, unchanged by its revisions of 2026-11-02, -04, -08, -09, -09b and -10
+J manifest: collector docs/evidence/sjl-13-001/collect-measurement.py sha256=65037c12bf3e80ee00b7e42d880f6ce9dc0bd625681e14e4776eee8573deec21
+J manifest: collected 2026-12-07T14:16:58Z
+J manifest: arm-B-commit 2e41affbd2bcb20e09823f260764af64671596b1 (the base commit)
+J manifest: arm-A-commit 4e86bdb4a11eee0899967b8c73d12bd502d8df5c (the after commit)
+J manifest: arm-A-again the arm A binaries, measured a second time under another lane name
+J manifest: binary arm B Broiler.VM.Composition.JavaScript.SliceCompiler.dll sha256=8fb6d7a4ca6964e4cb4004c24487d09622652fb691144c0527c612bbb0019e5e; every file of its output, binaries-b.sha256 sha256=f6e768a6e99c17a9fdd3cf814ac7cec024b18c763b4f43a2f4426d1b7fd8eb5b
+J manifest: binary arm A Broiler.VM.Composition.JavaScript.SliceCompiler.dll sha256=8e74fb41d857f9f03cd4fa04139bef5a9e6a9fa9caa8d8a2f1ac53c224f5c51a; every file of its output, binaries-a.sha256 sha256=c4760d5e18a1fb50cc8562aaa5c2e2124be6ca2ed24d26008a2a98040c1c465f
+J manifest: root src/compositions/Broiler.VM.Composition.JavaScript.SliceCompiler, Release, under the JIT
+J manifest: mode --measure-compile <workloads> --arm <lane> --runtime (the tools commit's)
+J manifest: rid linux-x64
+J manifest: sdk 10.0.404
+J manifest: machine Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39 x86_64 cpus=4
+J manifest: repetitions 7 retained per lane (docs/baselines.md rule 4), 3 warm-up excluded from Q (eng/compare-forms.py's default)
+J manifest: order in each repetition r (from 0): the arms rotated by r from B, A, A-again; each arm one child, which compiles every workload and then its control, in the README's order
+J manifest: form bytecode
+J manifest: configuration-check every child is run with --runtime; its line starting runtime-identifier= is kept
+J manifest: workload README.md sha256=61fe4579f278c639a97047925cbc1464d7a46a9cbde548fc51bae0659ee0f5e7
+J manifest: workload classes.control.js sha256=0bac65e1ee577430a47f5193d06c43c27dbad090582ae66da74b79de9983e8c2
+J manifest: workload classes.js sha256=69748bedfabac57dc3daf179d5b6ddc83acf23e463b85f45b198f8c090695e4e
+J manifest: workload declarations.control.js sha256=30eb11e5b7c6c06778af17d2b1dd77abef80fde22ea93717bcba35040c67c3d9
+J manifest: workload declarations.js sha256=97072a755a3b2862735f6ea2912b3af9ac5e8a3931e87372bb4332498db09b96
+J manifest: workload expressions.control.js sha256=5fe31bf5c4359726756387b6c9785fd8f796c1347ec79268fb39b38ae4e5332c
+J manifest: workload expressions.js sha256=6adf9165988ba2577ba338c66cae1bc2d003b555ff329970eef56409fab742e1
+J manifest: workload literals.control.js sha256=6aadc858405e1dd35daff0cb98c419dd53ce364734af3171d7ec58ab21acea36
+J manifest: workload literals.js sha256=1ac59f9aeb02bd13f4d71b5f0c914ab5cb98194bca5746ea9f2c2c9f9daefb0e
+J manifest: workload module.control.js sha256=4d61875115bb26a7246e9365eb9523ca3f26423e33897267af433702c61e8f68
+J manifest: workload module.js sha256=3ebd1dedbd4b22904911aecdf25ba9a6298228b046faa3ddd5ef49d83a0cf19b
+J manifest: workload statements.control.js sha256=4db4f7f12cebd594fcd58a117a37ebb349b61ec18707f6b18b59b33723dbeb6c
+J manifest: workload statements.js sha256=d8cba862db4b6dccf3b30ea6424d07441310dedda0ad5ca688b39287f9a4278e
+J measurement/binaries-b.sha256: sha256 of the list f6e768a6e99c17a9fdd3cf814ac7cec024b18c763b4f43a2f4426d1b7fd8eb5b, 35 lines
+J measurement/binaries-a.sha256: sha256 of the list c4760d5e18a1fb50cc8562aaa5c2e2124be6ca2ed24d26008a2a98040c1c465f, 35 lines
+J failures.txt lines: 0

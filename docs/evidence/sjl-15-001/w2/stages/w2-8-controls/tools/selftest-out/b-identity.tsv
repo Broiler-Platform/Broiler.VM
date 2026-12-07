@@ -1,0 +1,17 @@
+# compare-parse-corpus identity (bundle sjl-12-001 part B); the script decides no class
+# base /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/drafts/w2-8-controls/tools/selftest-out/base.tsv.gz
+# after /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/drafts/w2-8-controls/tools/selftest-out/part-b-control.tsv.gz
+# manifest-sha256 b27287beaee9856768cc16a9314f03010ac5fe3abd16481258bb58f4e674afaf (both reports checked against /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/drafts/w2-8-controls/tools/selftest-out/corpus.manifest: its digest, and every owed compilation present and no other)
+# compilations 12
+# base outcomes B1 accepted 6, refused 2; B2 none; B3 none; B4 accepted 2, refused 1; B5 accepted 1
+# after outcomes B1 accepted 5, refused 3; B2 none; B3 none; B4 accepted 2, refused 1; B5 accepted 1
+# incomplete 0 (crashed, or not compiled outside reading 2, on either side)
+# differences 3, every one unclassified until the bundle lists it with a class
+# by sub-population B1 3, B2 0, B3 0, B4 0, B5 0
+# by what differs outcome 1, artifact 1, diagnostics 1, note 0, bindings 0, messages 0, specifiers 0
+# B4 differences 0 (no class admits one)
+# census not compared (--no-census): part B compares it only between the corpus commit and the after commit, and this comparison was named as another
+id	population	variant	form	what	base	after	status	shape
+X000001	B1	strict	bytecode	artifact	1351d85b6c28aa622d21d7713d3dcc852ed2bafa23f1fbf59a834064bcc99c95 100	1351d85b6c28aa622d21d7713d3dcc852ed2bafa23f1fbf59a834064bcc99c94 100	unclassified	bytes
+X000001	B1	sloppy	bytecode	outcome	accepted be10d7a75f298acaf8b2071b4984d09bd44fbf51b75d1a33210d7198fd035b2c 100	refused -	unclassified	-
+X000002	B1	strict	bytecode	diagnostics	2210:1:5	2101:1:5	unclassified	-

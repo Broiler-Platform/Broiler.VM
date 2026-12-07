@@ -1,0 +1,38 @@
+# W2-7 state before anything changes, 2026-12-07T13:03:14Z (git read-only; git fetch of origin first)
+fetch rc=0
+origin/main 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+origin/claude/busy-lamport-m3yprr 3f50a08d446c4ae9c85d2954b37ef3a2d16c0e92
+after parents: 4e86bdb4a11eee0899967b8c73d12bd502d8df5c 2e41affbd2bcb20e09823f260764af64671596b1 d48bc72bc3fa002f57fc0b08b82335f37790df55
+ls-remote:
+3f50a08d446c4ae9c85d2954b37ef3a2d16c0e92	refs/heads/claude/busy-lamport-m3yprr
+4e86bdb4a11eee0899967b8c73d12bd502d8df5c	refs/heads/main
+evidence worktree /home/user/vm-w2ev: HEAD 3f50a08d446c4ae9c85d2954b37ef3a2d16c0e92 branch sjl-15-001-w2-evidence; status lines: 0
+log:
+  3f50a08d446c4ae9c85d2954b37ef3a2d16c0e92 4eeafd3f1f21b3f0e38eba5cbf132c0551c2f348 2026-12-07T12:31:18+00:00 SJL-15: records: dated note on part S's window-2 listing after review
+  4eeafd3f1f21b3f0e38eba5cbf132c0551c2f348 4e86bdb4a11eee0899967b8c73d12bd502d8df5c 2026-12-07T12:18:20+00:00 SJL-15: part S's listing of classes R and C and of class H's further inputs from window 2's base run
+  4e86bdb4a11eee0899967b8c73d12bd502d8df5c 2e41affbd2bcb20e09823f260764af64671596b1 d48bc72bc3fa002f57fc0b08b82335f37790df55 2026-12-07T11:55:00+01:00 Merge pull request #243 from Broiler-Platform/claude/busy-lamport-m3yprr
+  d48bc72bc3fa002f57fc0b08b82335f37790df55 89a4c010295527dff0e41f0a516f634df6089bfe 2026-12-07T10:05:34+00:00 SJL-15: records: bundle sjl-15-001's manifest regenerated after the README's corrected note on reading (x)
+3f50a08d ancestry: parent chain 3f50a08d446c4ae9c85d2954b37ef3a2d16c0e92 4eeafd3f1f21b3f0e38eba5cbf132c0551c2f348 ; 4eeafd3f1f21b3f0e38eba5cbf132c0551c2f348 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+listing blob sha256 at 3f50a08d: 07a6ca40b852ceed63b5354452a0637bd8aaa8f7912e8cd90651020b4623458b
+R0 blob at after: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+R0 blob at base:  2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+R0 blob at 3f50a08d: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+tree blob MiB: base 2549 after 2574
+collector blob after/base: 7b4e059b7d8a8ef357f97ea2579e6a9c54d3aa84 / 7b4e059b7d8a8ef357f97ea2579e6a9c54d3aa84; workloads tree after/base: 5a25a9175f77333ac398d8d28ee098f628fc2236 / 5a25a9175f77333ac398d8d28ee098f628fc2236
+worktrees:
+/home/user/Broiler.VM  b8b4b373 [claude/busy-lamport-m3yprr]
+/home/user/vm-w2       d48bc72b [vm-w2-2026-12-04]
+/home/user/vm-w2ev     3f50a08d [sjl-15-001-w2-evidence]
+build dirs: /home/user/w2-armB 
+arm B: 35 files; check against ev/notes/armB-binaries.sha256: OK; against ev/base/armB-binaries-in-tree.sha256: OK; lists equal: yes
+ev/base hashes-post verify: OK
+ev/ folders: base
+listing
+listing-in
+notes
+/dev/shm: rclone-vfscache s2-gate.lock 
+processes (dotnet/run.sh/flock/python3):
+loadavg 0.12 0.16 0.58 1/143 9509
+df -m /:
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/vda          258020 28404     10968  73% /

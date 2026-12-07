@@ -1,0 +1,13 @@
+# broiler.javascript.slice construct census over 2 files
+# 1 parsed, 1 did not, and 0 contain nothing outside the declared manifest
+# construct|files|occurrences
+Call|1|1
+# the sources that did not parse, by the first refusal each got
+ExpectedToken|1
+# how many constructs a file needs, and how many files need that many
+# constructs-needed|files
+1|1
+# admitting the ranked constructs in order, and what each one buys
+# rank|construct|files-newly-admissible|files-admissible-in-total
+1|Call|1|1
+# 1 of 1 parsed files are admissible once all 1 ranked constructs are admitted

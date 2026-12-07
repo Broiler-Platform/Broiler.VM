@@ -1,0 +1,17 @@
+2026-12-07T20:36:22Z Part 1 start: gate lock ls: cannot access '/dev/shm/s2-gate.lock': No such file or directory ; /proc/locks: 1: FLOCK  ADVISORY  WRITE 127 fe:00:679940 0 EOF;; df -m /: 11000 MiB free; dotnet-like processes: 0
+2026-12-07T20:36:34Z import base: python3 -I /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-a/scripts/import-hosted.py --side base ... (sha256 1aeae4bb89742e7f687849d5aa9801841ae7bde49bfd41c1318441e460210728)
+2026-12-07T20:36:34Z import base rc=0
+2026-12-07T20:36:40Z download after: gate lock ls: cannot access '/dev/shm/s2-gate.lock': No such file or directory 
+2026-12-07T20:36:43Z import after
+2026-12-07T20:36:43Z import after rc=0
+2026-12-07T20:36:47Z cmp-w28b.sh start
+2026-12-07T20:36:51Z cmp-w28b.sh rc=0
+2026-12-07T20:36:55Z rows.py run; rows.tsv sha256 64547b51341006bc24381bf1eb4885f1591f481b1f694f9be1eee88a9c9036b8
+2026-12-07T20:37:11Z note: rows.py wrote its listing to notes-a/c4-rows.txt, not compare/c4-rows.txt as predeclared.md item 2 names (compare/ was already closed by its hashes.txt); content as predeclared; a path departure of this stage's own invocation, recorded (38a's form)
+2026-12-07T20:37:11Z before launching a-base: gate lock ls: cannot access '/dev/shm/s2-gate.lock': No such file or directory ; /proc/locks: 1: FLOCK  ADVISORY  WRITE 127 fe:00:679940 0 EOF;; dotnet-like: 0; df -m / 10984; load 0.00 0.10 0.12 1/143 2130; /home/user/w2-*: 0; scripts check: 15 OK of 15
+2026-12-07T20:41:05Z a-base pid 2144 ended (waited with tail --pid only)
+2026-12-07T20:41:13Z before launching a-after: gate lock -rw-r--r-- 1 root root 0 Dec  7 20:37 /dev/shm/s2-gate.lock ; /proc/locks: 1: FLOCK  ADVISORY  WRITE 127 fe:00:679940 0 EOF;; dotnet-like: 0; df -m / 10983; load 1.08 0.96 0.50 1/147 685; /home/user/w2-*: 0; scripts check: 15 OK of 15
+2026-12-07T20:44:30Z a-after pid 698 ended (waited with tail --pid only)
+2026-12-07T20:44:34Z table.py c run
+2026-12-07T20:44:56Z departure recorded: after both locks ended, outside any lock, I read the manifest|, form| and allowance| lines of part-a-local/{base,after}/reports/c8-native.report.gz (fuel 100000000, wall 5000, native x86-64-sysv at both) to confirm the re-runs' allowances; predeclared item 3 names the hosted reports' headers and the re-run's result| row, not these lines. A read only; it changes no table.
+2026-12-07T20:45:04Z post-hash.sh and end state
