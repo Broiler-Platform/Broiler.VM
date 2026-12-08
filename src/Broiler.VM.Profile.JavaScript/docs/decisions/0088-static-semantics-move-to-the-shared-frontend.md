@@ -2662,6 +2662,159 @@ answers.**
 
 Nothing here is met or accepted.
 
+### The change for v05 to v07, outside every bundle's rule
+
+*(Added 2026-12-08, on the branch `v05-v07-with-writes` from the default branch at
+`e781732b8535e9a94ce62de82ce5de11a1816be8`, after bundle `sjl-15-001`'s window-2 evidence merged as
+`e781732b8535e9a94ce62de82ce5de11a1816be8` (Broiler-Platform/Broiler.VM#244), under the owner's answer 40a; the sections
+above are left as written, and where this one qualifies one it quotes it.)* This is the "separate change" answer 40a
+orders. It is no part of SJL-15.4's window and no run of any bundle's rule: no part of bundle `sjl-15-001` or of any
+other bundle judges it, window 2's after runs were taken at its after commit `4e86bdb4a11eee0899967b8c73d12bd502d8df5c`
+and do not move, and it lands outside SJL-11.4's window (bundle `sjl-11-001`'s admission commit does not yet exist).
+Nothing here is met or accepted.
+
+**The owner's answer 40a of 2026-12-03, quoted verbatim; it is the owner's own** (quoted again from this record's
+window-2 section). Q: "Window 1 left three `with` cases (probes v05, v06, v07) giving the base's answer rather than the
+edition's. They are not regressions. Fixing them changes the compiled bytes of `with` code, but window 2's rule says
+"the wide path does not change". How should they be handled?" Chosen: "Own merge after window 2 (Recommended)" -
+"Window 2 leaves the wide path alone. After window 2's evidence merges, a separate change fixes them. It is compared in
+scratch over the corpus, test262 and the probes, and committed only if every move is toward the edition. JSD-0088
+records it as outside every bundle's rule." Not taken: "Window-2 class by row"; "Record only".
+
+**The owner's answers 60a to 60d of 2026-12-07 on this change, quoted verbatim; each is the owner's own.** They were
+asked before the comparison's rule was hashed and before any run of it.
+- 60a (v05-v07 owner item 1; asked 2026-12-07 ~20:47Z, before the change's rule is hashed and before any comparison run). Q: what "every move is toward the edition" counts as a move.
+  Chosen: "A change in an answer (Recommended)" - a move is a change in an answer: a suite verdict, a test262 verdict, an engine-level vector's answer, a probe's output, a --checks row's verdict (rows matched by text), a fuzz finding, or a parse outcome or diagnostic. Not moves by themselves: an artifact byte, census or --checks pin difference allowed only where its decode shows nothing but K1, K2 or K3, listed by input; a count a passing --checks row prints that moves only by the three added rows, listed with the rows that move it; the fuel figures passing rows print (JSD-0088's fuel-figure sentence, answer 35b). Anything else stops the change.
+  Not taken: "Every byte difference is a move"; "Byte differences admitted without a decode".
+- 60b (v05-v07 item 2). The order of a destructuring target's reference (probe u04): "Not in this change (Recommended)" - JSD-0088's note records it as a known difference from the edition, unmoved, for a later change. Not taken: fix in this change (BindLeaf resolves a searched leaf before its value is read).
+- 60c (v05-v07 item 3). Eval code's writes through its caller's `with` (WriteEvalName; probe u10): "Not in this change (Recommended)" - u10's answer is recorded; if away from the edition, JSD-0088's note lists it as known. Not taken: examine and fix in this change.
+- 60d (v05-v07 item 4). K3 (Annex B for-in initialiser resolved before the initialiser): "Include K3 (Recommended)" - fix-draft-k3.diff is in the change. Not taken: "K1 and K2 only, admit u01's sideways move"; "K1 and K2 only, stop on u01".
+
+**What it replaces.** The addition of 2026-12-01 on `5979c08f`, "Not fixed, found in review", recorded both kinds as
+"(1) a loop head's or a declaration's write (`StoreNameAfterTheValue`, `EmitStoreSearch`) writes a `with` object with
+`SetProperty`, so an object record's SetMutableBinding, "Let _stillExists_ be ? HasProperty(_bindingObject_, _N_)", does
+not ask it again, and a `var` initialiser's reference is resolved at the write ..." and "(2) A logical assignment
+(`||=`, `&&=`, `??=`) to a name resolves it twice (`CompileLogicalAssignment`: `LoadName`, then `StoreName`) ...",
+ending "both are recorded for SJL-15.4 (window 2), or for a class the owner may give". Window 2's leftovers list reads
+"*v05 to v07*: not in window 2 (answer 40a): a separate change after window 2's evidence merges." Both stand as written;
+this section is that change. The session's reading of "a `var` initialiser's reference is resolved at the write", taken
+when the change was designed: an ordinary `var` initialiser in a `with` body is resolved first already
+(`CompileVariable`, through `TryEmitShadowedReference`, since JSC-254), so the clause is read as Annex B's
+`for (var x = init in o)` initialiser, which `CompileForIn` lowered as the value and then `StoreName`. Whether this
+change fixes that initialiser was the owner's (item 4 above). It is fixed here (the third item below).
+
+**What the code commit `099dfb13dbe20d35013dc8991573aa245b03dc32` changes** (members, not lines):
+- `EmitStoreSearch` writes the object a search answered with `JsOpcode.SetObjectBinding`, which asks the property again
+  before the write as an object environment record's SetMutableBinding does ("Let _stillExists_ be ?
+  HasProperty(_bindingObject_, _N_)"; strict code whose binding is gone meets a ReferenceError), where it wrote with
+  `SetProperty`. It serves every searched write without a right-hand side to order against: `for-in` and `for-of`
+  heads, destructuring leaves, and Annex B's for-in initialiser's static write (v05, v06).
+- `TryEmitShadowedReference` takes an optional logical operator, and `CompileLogicalAssignment` lowers a name a `with`
+  object, a function's eval variables or an `arguments` gate can answer through it: the reference is resolved once
+  (with the gates read once, `EmitGatedResolve`), the old value read through it, tested, and written through the same
+  reference only when the test wants it, as the edition's "Let _lref_ be ? Evaluation of _LeftHandSideExpression_" is
+  evaluated once (v07). Every other logical assignment, and every other caller, is lowered as before; the member
+  refuses a logical operator without a read of the old value.
+- `CompileForIn` lowers Annex B's for-in initialiser through `TryEmitShadowedReference`, so its name is resolved before
+  the initialiser runs ("Let _lhs_ be ? ResolveBinding(_bindingId_)", then the initialiser, then "Perform ?
+  PutValue(_lhs_, _value_)"). The edition names these steps in the augmented ForInOfLoopEvaluation of Annex B's
+  "Initializers in ForIn Statement Heads", where owner item 4 was asked under the heading "ForInOfStatement
+  evaluation"; the quoted steps are the same (the session's reading (v5), on which nothing turns).
+- `BinderChecks` gains three rows, one each for v05, v06 and v07, whose programs are the probes' own text and whose
+  expected answers are the edition's; at the parent those programs give the base's answers, so each row fails there.
+  The generated assurance artefacts are regenerated (the generated list: `HUMAN_REVIEW.md`, `assurance.manifest.json`
+  and the headers of `JsCompiler.ControlFlow.cs`, `JsCompiler.Names.cs` and `JsCompiler.Operators.cs`, as the
+  generator rewrote them). No opcode is added (reading (e)'s two count rows keep their opcode counts), no public member
+  changes, and no diagnostic code is added or changes meaning.
+
+**The comparison** (scratch, `SCRATCH/sjl-rest/v0507/`; stages V-a to V-c of 2026-12-08). Its rule was written and
+hashed before any build or run of either arm (`predeclared.md`, SHA-256
+`c3d82f71b3ac39ca2f741a0edb051318916dba7e5156fe341e4247d52648858c`, 2026-12-08T08:47:04Z; read through the dated files
+`predeclared-v3.md`, `f645ec68861e19be72df2666e6b7b8f28261833d822b0ee9da51e71ae5233ea9`, 2026-12-08T09:15:24Z, and
+`predeclared-v4.md`, `00fc0c6a8cb9e9e2c3a2c7929e5144673f895e2a511ead6b6422c4e98a608d6f`, 2026-12-08T09:38:07Z, both
+before any build or run), with the probes' expected answers from these sources, each hashed before any run:
+`EXPECTED-u.txt` (this change's probes, `2a9b7248c3b6f306f9e7f0bc1de87a77f46fcc9af0c02a37e8061160a25ba4c5`,
+2026-12-08T08:26:05Z); window 1's `EXPECTED-v.txt`, `EXPECTED-f.txt` and `EXPECTED-w.txt` as filed with their hash
+files; `EXPECTED-r.txt` (window 1's rehearsal probes) and `EXPECTED-k.txt` (`s07/rv-corr`), hashed at the change's first
+stage since no hash file was filed with them; and `EXPECTED-s05.txt`, the edition column of this record's own probe
+tables for window 1's p, q, r, x, y and z probes, extracted by table heading at that stage, a probe two tables answer
+differently read as having no edition answer. The candidate `099dfb13dbe20d35013dc8991573aa245b03dc32` was made on a
+scratch branch and the change's branch created at it only after the admissions file `compare-vc/admitted-v0507.txt`
+(below) read "stops: none"; the comparison's verdict file `compare/verdict-v0507.txt` (below) reads "stops: 10".
+Arm A was a clean archive of
+`e781732b8535e9a94ce62de82ce5de11a1816be8`, arm B of `099dfb13dbe20d35013dc8991573aa245b03dc32`, each in answer 39d's
+archive form and each built and run through the gate alone, the same steps at both: the repository's suite as CI's Test
+step runs it, `--checks --verbose` from the JIT build and from the Native AOT image, CI's `--fuzz-wide` step in JIT and
+AOT and the slice fuzz session from the AOT image on CI's seeds, the parse corpus B1 to B5 with the census, the
+engine-level vectors at revision 45, test262 on the wide manifest in both forms, and the probes in both forms.
+
+The comparison's verdict file, `compare/verdict-v0507.txt` (SHA-256
+`89d8315e4df5bd0478260ad071a5b0cfcecdbbff2668e0c7ab12d0a94e32e5cb`), named stops: input T053046's artifacts in B1
+(sloppy, bytecode and native), B2 (sloppy, bytecode) and B3 (eval variants E0, E2, E4, E5, E6 and E7, bytecode), whose
+`EvalScopes` section differs, and the `--checks` row "a baseline layout is bounded by the code it lays out" in the JIT
+form, whose printed allocation figure differs. Its decode classes, which the verdict labels "classifier version 3",
+were printed by `scripts/vclassify-v5.py` (SHA-256 `3b8ef120149ebcc74e9c6767b38cb286ee49939eaac7a2182acdec8c1e4a0e42`),
+a version that corrects only the decodes' file names. The owner answered the stops on 2026-12-08, after the verdict and
+an independent retake of both arms had been seen; the answers 69a to 69c, quoted verbatim, are the owner's own:
+- **69a (vclassify v5 retake):** "Confirm v5 retake (Recommended)": the fix is a file lookup with no rule meaning; the 66 K1 admissions stand. Cite the verdict's 'classifier version 3' label as printed by vclassify-v5.py (3b8ef120). Not taken: "New dated rule file first" (predeclared-v5 recording v5, classification retaken under it); "Not admitted" (v3's 75 'other', 76 stops).
+- **69b (stop group 1, T053046 EvalScopes, 9 keys):** "Decode, then admit (b) (Recommended)": one locked scripted run decodes EvalScopes for the 9 keys at both arms. Admit by dated answer only if the sole difference is offsets shifted by the K2 units' growth; anything else is a stop again. Then retake the comparison. Not taken: "Admit now (b)" on the inference without a decode; "Narrower candidate (a)" (drop K2, new dated rule file, new arms); "Record only (c)".
+- **69c (stop group 2, --checks JIT allocation 3880168 at arm A vs 3876712):** "Admit as non-reproducing (Recommended)": admit this one figure by dated answer as one-run noise, not a move: it did not recur in the verifier's arm A or any other run. Recorded with the figures. Not taken: "Retake arm A --checks first" (one more locked --checks at P); "Narrower candidate / drop" (section 5's (a) or (c)).
+
+The owner then answered the reading of answer 69b's test named below, on 2026-12-08, after the admissions file below and
+the reviews and verification of stage V-c, which took it, had been seen; the answers 70a and 70b, quoted verbatim, are
+the owner's own:
+- **70a (predeclared-v5 A3 T4):** "Admit on 69b's words (Recommended)": 69b asked only that the difference be offsets shifted by K2 growth, and it is. The extra clause ("no offset lies inside a unit whose code differs after its own start") was the session's own wording in the V-c brief, narrower than 69b. The stage's reading stands: stops: none, so V-3 goes on with corrected records. Not taken: "Literal clause: stops: 9" (all 9 T053046 keys remain stops; no push; R and the branch set aside; section 5's options back to the owner).
+- **70b (records):** "New records commit on C (Recommended)": a fresh records commit R2 on C replaces R (2b2d0358): one correct JSD-0088 note quoting 69a-70a, naming T4 as a reading with its alternative. R kept locally on a renamed branch for the record. Then the gated check and pre-push checks again, push, PR, merge. Not taken: "Second commit on top of R" (keep R, add a correcting records commit; the PR carries C, R and the correction).
+
+The owner then answered two wording faults that the reviews of stage V-d found in this section as committed under
+answer 70b, on 2026-12-08, after those reviews had been seen; the answer 71a, quoted verbatim, is the owner's own (R
+in it is the records commit `2b2d0358`, R2 the records commit `954e45ad`, and R3 the records commit that carries this
+text):
+- **71a (R2's two wording faults):** "R3 on C, then push (Recommended)": a new records commit R3 on C with exactly these two fixes: name "stops: 10" beside the admissions file's "stops: none", and make the sentence say plainly that R was never pushed. R2 is kept locally on a renamed branch. Then the gated check and pre-push checks again, push, PR and merge. Not taken: "Accept R2, push now" (R2 stands; the two faults disclosed in the PR body and corrected at Broiler.VM's next records change).
+
+A dated file written after the answers 69a to 69c and before any further run, `predeclared-v5.md` (SHA-256
+`c3d27889cf9c9e493dc7b82e4ad8951e483ebb9ddcc77946ccd9401b3c50fde9`, 2026-12-08T15:56:39Z), fixed the test of answer 69b
+from the format's source (`JsArtifactWriter.EvalScopes`; the only code offset in the section is an eval site's
+`Offset`, written by the assembly as the site's place in its unit plus the unit's start): the same entries at both
+commits, every field equal but the sites' offsets, each offset moved by exactly the code-length growth of the units
+before it, no offset inside a unit whose code differs before it (the session's reading below), and every grown unit one
+the decode placed as K2. It also fixed answer 69c's admission to that one row and that one pair of figures, and recorded
+answer 69a. One locked run then decoded the section at both commits, and the comparison was taken again over the
+retained outputs: its verdict is byte for byte the verdict above, and the admissions file
+`compare-vc/admitted-v0507.txt` (SHA-256 `90ef69b4ddda9e3189c9cc4e15c6a684caacdeeceebfe28e4504b5a79d160284`) admits each
+named stop under its answer and ends "stops: none". The eval sites lie before their units' K2 sites, so each offset
+moves only by the growth of the K2 units before it.
+
+The clause on the unit's code is clause A3 T4 of `predeclared-v5.md`. It is the session's reading of the words of stage
+V-c's brief, "no offset lies inside a unit whose code differs after its own start", and it was taken after the
+comparison's decodes (stage V-b's) had been seen: the code of an eval site's unit is equal at both commits from the
+unit's start up to and including the site. The alternative is the literal reading, any difference in the unit after its
+own start: each T053046 eval site's unit differs after the site, where its K2 site lies, so every T053046 key stays a
+stop and the admissions end "stops: 9". The owner's answer 70a keeps the session's reading, on answer 69b's words.
+
+The moves, every one toward the edition and each in both forms: the probes v05, v06 and v07 (window 1's) and u01, u03,
+u05, u09, u11, u12 and u13 (this change's). No suite test, test262 verdict, vector, `--checks` verdict, fuzz finding,
+parse outcome, diagnostic, binding table or census moves. The byte-only differences are K1 in the artifacts of inputs
+T028681, T051700, T051701, T051702, T051753, T051754, T051755 and T053389, and K2 in those of T053046 with its
+`EvalScopes` offsets as answer 69b admits them, listed by input with their decodes in
+`compare/decode/classes/hunks.txt`. No printed `--checks` count moved by the three added rows. The noise: test262
+variants whose verdict is equal and only the limit they report differs (answer 51a: `S15.1.3.1_A2.5_T1.js` and
+`S15.1.3.2_A2.5_T1.js` in both modes, `dst-offset-caching-1-of-8.js` sloppy and `dst-offset-caching-6-of-8.js` strict,
+bytecode), the comparison tools' by-design exits (answer 37b), and answer 69c's figure; no step was rerun under answer
+35c.
+The order of a destructuring target's reference is not changed here and is recorded as known: probe u04 (the value is
+read before the reference is resolved) gives `undefined:number:h` at both commits, where the edition gives
+`5:undefined:h,h`.
+A logical assignment in eval code through its caller's `with` (probe u10, `WriteEvalName`) is not changed here and is
+recorded as known: u10 gives `5:h,h` at both commits, where the edition gives `5:h,h,h`.
+
+**Records.** No rule file is added or touched, and bundle `sjl-15-001`'s README is not changed: answer 40a gives this
+change to this record alone. The merge commit's id is recorded under this section at Broiler.VM's next records change.
+This section was first committed as the records commit `2b2d0358e9b43b8b1d748950f4547c1b05c48b9b`, and then as the
+records commit `954e45ad0bfe14d80646085350dd672fda29d6e1`, each made over the same candidate. Neither of those two
+records commits was ever pushed. By the owner's answers 70b and 71a the records commit that carries this text, also
+made over the candidate, replaces both; `2b2d0358` and `954e45ad` are kept only locally, each on a renamed branch.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its
