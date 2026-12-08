@@ -345,6 +345,35 @@ internal static class BinderChecks
             "nts; })(); return r + ':' + typeof arguments; } f();",
             "function:number:object");
 
+        // (Added 2026-12-08, after SJL-15.4's window-2 evidence merged, under the owner's answer 40a, outside every bundle's
+        // rule: a searched write asks the object environment record that answered again before it writes, as SetMutableBinding's
+        // "Let stillExists be ? HasProperty(bindingObject, N)" asks it, and a logical assignment resolves its name once (the
+        // evaluation of `||=`: "Let lRef be ? Evaluation of LeftHandSideExpression", then GetValue and, when the test wants
+        // the write, PutValue through the same reference). These are the review's scratch probes v05, v06 and v07 of
+        // SJL-15.3's window 1, each program byte for byte its probe file's text, the closing line break included; each expects
+        // the pinned edition's answer, which the base did not give: `5:h`, `5:o2,o1` and `5:o2,o1,o1,o2,o1` there.)
+        yield return Language(
+            "with: a for-of head writing through a with object asks it again before the write",
+            "var log = []; var t = { x: 0 }; var p = new Proxy(t, { has: function (o, k) { if (k === \"x\") { log" +
+            ".push(\"h\"); } return k in o; } }); with (p) { for (x of [5]) ; } t.x + \":\" + log.join(\",\");\n",
+            "5:h,h");
+
+        yield return Language(
+            "annex b: a for-of head inside a with object inside an arrow, before its block function, asks the object that answered again before the write",
+            "var log = []; function P(n, t) { return new Proxy(t, { has: function (x, k) { if (k === \"arguments" +
+            "\") { log.push(n); } return k in x; } }); } var t1 = { arguments: 0 }; var o1 = P(\"o1\", t1); with " +
+            "(o1) { (() => { var o2 = P(\"o2\", {}); with (o2) { for (arguments of [5]) ; } { function arguments(" +
+            ") {} } })(); } t1.arguments + \":\" + log.join(\",\");\n",
+            "5:o2,o1,o1");
+
+        yield return Language(
+            "annex b: a logical assignment inside a with object inside an arrow, before its block function, resolves its name once",
+            "var log = []; function P(n, t) { return new Proxy(t, { has: function (x, k) { if (k === \"arguments" +
+            "\") { log.push(n); } return k in x; } }); } var t1 = { arguments: 0 }; var o1 = P(\"o1\", t1); with " +
+            "(o1) { (() => { var o2 = P(\"o2\", {}); with (o2) { arguments ||= 5; } { function arguments() {} } }" +
+            ")(); } t1.arguments + \":\" + log.join(\",\");\n",
+            "5:o2,o1,o1,o1");
+
         foreach (var row in EarlyErrors())
         {
             yield return row;

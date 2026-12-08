@@ -680,7 +680,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: the write goes to a binding other than the one the kept gate answers select, a binding made when resolved and deleted since is not made again, or a made binding's slot is overwritten by a write past its gate
 - `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.EmitResolveBefore(string, SyntaxNode, ushort, int)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs` - Security=High, Spec=none cited, `CA2782`, PENDING
   - Falsified if: the search reaches a record at or past the binding past the gates, or a record the model's resolution searches past the gates is not asked
-- `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.EmitStoreSearch(SliceSourceSpan, string, SyntaxNode, int, int)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs` - Security=High, Spec=none cited, `CA6312`, PENDING
+- `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.EmitStoreSearch(SliceSourceSpan, string, SyntaxNode, int, int)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs` - Security=High, Spec=none cited, `B8B993`, PENDING
   - Falsified if: a record outside limit is asked, or the static binding is written when a with object or eval variable within it answered
 - `Broiler.VM.Profile.JavaScript.Compiler.JsCompiler.Shadowable(string, SyntaxNode, out int)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Names.cs` - Security=High, Spec=none cited, `21154A`, PENDING
   - Falsified if: the bound reaches a record at or beyond the binding this name resolves to

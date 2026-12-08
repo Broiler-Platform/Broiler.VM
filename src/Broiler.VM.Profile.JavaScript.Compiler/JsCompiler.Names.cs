@@ -196,6 +196,11 @@ public sealed partial class JsCompiler
     /// or an update reads it.</param>
     /// <param name="produce">Emits the new value, with the old one on top when
     /// <paramref name="read"/>; it is emitted once, between the read and the write.</param>
+    /// <param name="logical">For a logical assignment (<c>&amp;&amp;=</c>, <c>||=</c>, <c>??=</c>), its operator: the old
+    /// value read is tested, and when the test does not want the write, it is the answer and neither
+    /// <paramref name="produce"/> nor the write runs; when it does, the old value is dropped and
+    /// <paramref name="produce"/> emits the new value alone. <paramref name="read"/> must be true (the lowering throws
+    /// otherwise). Null for every other assignment, which emits exactly what it emitted before.</param>
     /// <returns>False when no <c>with</c> can shadow the name and its search falls back to no <c>arguments</c> binding a
     /// block function's evaluation creates, and nothing was emitted.</returns>
     /// <remarks>
@@ -208,7 +213,7 @@ public sealed partial class JsCompiler
     /// writes it as an object environment record does, which is a ReferenceError in strict code
     /// when the property is gone.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=4AE5F9
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=D93AE3
     // Broiler-Human:        PENDING
     // (Revised 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: WHERE THE SEARCH FALLS BACK TO AN `arguments`
     // BINDING A BLOCK FUNCTION'S EVALUATION CREATES, the reference is resolved by the gates first (EmitGatedResolve), one
@@ -225,8 +230,26 @@ public sealed partial class JsCompiler
     // return false; }", such a name was lowered as the value and then StoreName, and the static write read
     // "EmitStaticStore(span, name, reference, searched: gated);", which read each gate again after the right-hand side; the
     // returns read "False when no <c>with</c> can shadow the name, and nothing was emitted.")
-    private bool TryEmitShadowedReference(SliceSourceSpan span, string name, SyntaxNode reference, bool read, System.Action produce)
+    // (Revised 2026-12-08, after SJL-15.4's window-2 evidence merged, under the owner's answer 40a, outside every bundle's
+    // rule: A LOGICAL ASSIGNMENT TO SUCH A NAME IS LOWERED HERE TOO (logical), so its reference is resolved once, its value
+    // read through the reference, and the write, when the test wants it, made through the same reference
+    // (ECMA-262 at the pinned edition, the evaluation of AssignmentExpression : LeftHandSideExpression ||=
+    // AssignmentExpression and its `&&=` and `??=` siblings: "Let lRef be ? Evaluation of LeftHandSideExpression", "Let
+    // lVal be ? GetValue(lRef)", and, when the test wants the write, "Perform ? PutValue(lRef, rVal)"), where
+    // CompileLogicalAssignment resolved it again at the write (probe v07). The signature read
+    // "TryEmitShadowedReference(SliceSourceSpan span, string name, SyntaxNode reference, bool read, System.Action
+    // produce)"; with logical null the bytes emitted are unchanged.)
+    private bool TryEmitShadowedReference(
+        SliceSourceSpan span, string name, SyntaxNode reference, bool read, System.Action produce, LogicalOperator? logical = null)
     {
+        // A logical assignment tests the old value, so it must have been read: without it the test would consume the
+        // reference and the sequence below would be malformed.
+        if (logical.HasValue && !read)
+        {
+            throw new System.InvalidOperationException(
+                "a logical assignment to `" + name + "` was lowered without reading its old value");
+        }
+
         var shadowed = Shadowable(name, reference, out var limit);
         var gated = GatedHere(name);
 
@@ -269,6 +292,34 @@ public sealed partial class JsCompiler
             buffer.Rejoin(live + 2);
         }
 
+        // [reference, old]: a copy of the old value is tested, and the test that wants no write goes to keptOld with the
+        // reference under the old value.
+        var keptOld = logical.HasValue ? NewLabel() : null;
+
+        if (logical.HasValue)
+        {
+            Emit(JsOpcode.Duplicate);
+
+            switch (logical.Value)
+            {
+                case LogicalOperator.And:
+                    Branch(JsOpcode.JumpIfFalse, keptOld!);
+                    break;
+
+                case LogicalOperator.Or:
+                    Branch(JsOpcode.JumpIfTrue, keptOld!);
+                    break;
+
+                default:
+                    EmitIsNullish();
+                    Emit(JsOpcode.Not);
+                    Branch(JsOpcode.JumpIfTrue, keptOld!);
+                    break;
+            }
+
+            Emit(JsOpcode.Pop);
+        }
+
         produce();
 
         // [reference, value]: the value goes under the reference so the test can consume a copy.
@@ -290,6 +341,19 @@ public sealed partial class JsCompiler
         else
         {
             EmitStaticStore(span, name, reference);
+        }
+
+        // THE OLD VALUE IS THE ANSWER WHEN THE TEST WANTS NO WRITE (each form's early "return lVal": `&&=` when
+        // ToBoolean(lVal) is false, `||=` when it is true, `??=` when lVal is neither undefined nor null), and the
+        // reference under it is this lowering's own working, dropped here; no PutValue runs, so no object is asked again.
+        if (keptOld is not null)
+        {
+            Branch(JsOpcode.Jump, done);
+
+            Mark(keptOld);
+            buffer.Rejoin(live + 2);
+            Emit(JsOpcode.Swap);
+            Emit(JsOpcode.Pop);
         }
 
         Mark(done);
@@ -478,9 +542,15 @@ public sealed partial class JsCompiler
     /// Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: the searched branch
     /// <see cref="StoreNameAfterTheValue"/> had until then, byte for byte.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=CA6312
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=B8B993
     // Broiler-Falsified-If: a record outside limit is asked, or the static binding is written when a with object or eval variable within it answered
     // Broiler-Human:        PENDING
+    // (Revised 2026-12-08, after SJL-15.4's window-2 evidence merged, under the owner's answer 40a, outside every bundle's
+    // rule: THE OBJECT THE SEARCH ANSWERED IS WRITTEN AS AN OBJECT ENVIRONMENT RECORD WRITES ITS BINDING
+    // (JsOpcode.SetObjectBinding), so the property is asked for again before the write, as SetMutableBinding's "Let
+    // stillExists be ? HasProperty(bindingObject, N)" asks it (probes v05 and v06), and strict code whose binding is gone
+    // meets a ReferenceError. The write read "Emit(JsOpcode.SetProperty, key);", which set the property without asking.
+    // The instruction has the same length, so no offset moves.)
     private void EmitStoreSearch(SliceSourceSpan span, string name, SyntaxNode reference, int limit, int gates)
     {
         // The value is already on the stack and both branches give it back, so the height at
@@ -495,10 +565,10 @@ public sealed partial class JsCompiler
         Emit(JsOpcode.Duplicate);
         Branch(JsOpcode.JumpIfFalse, enclosing);
 
-        // The value is under the base and `SetProperty` wants it above, so one exchange turns
+        // The value is under the base and `SetObjectBinding` wants it above, so one exchange turns
         // [value, base] into [base, value] and the instruction gives the value back.
         Emit(JsOpcode.Swap);
-        Emit(JsOpcode.SetProperty, key);
+        Emit(JsOpcode.SetObjectBinding, key);
         Branch(JsOpcode.Jump, done);
 
         Mark(enclosing);
