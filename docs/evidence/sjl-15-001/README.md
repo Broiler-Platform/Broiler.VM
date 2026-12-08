@@ -2961,3 +2961,85 @@ The MET line is the one the part sections of 2026-12-07 quote: R0's `decision-ru
 The owner's answer to item 1 above and part S read on it; then this evidence's merge, which ends the hold of reading
 PR-W2-7h; v05 to v07's own change after it (answer 40a); SJL-15.5 in Broiler.JS; SJL-15.6 and SJL-15's exit reading;
 Broiler.JS's records note on Broiler.VM's merges (plan W2-10). Nothing here is declared met or accepted.
+
+### Notes after the review of the evidence head `29f53dda` (2026-12-08)
+
+*(Added 2026-12-08 by W2-9b's fixer, after the evidence head `29f53dda` was pushed and reviewed. Every text above is
+left as written, and each note quotes what it corrects. No note takes a reading, marks or unmarks a census line, moves
+a verdict or changes a rule's words. What review found in answer 62a's application is in a second hashed addendum,
+[`w2/stages/w2-9b-judgement/addendum-2-2026-12-08.md`](w2/stages/w2-9b-judgement/addendum-2-2026-12-08.md), SHA-256
+`bdc93684d932455f3ebb1027760fc31aad9a2f0549ddc653a23244f150f8b0ba`, hashed at 2026-12-08T06:15:18Z. Its counts come
+from [`census-62a-review-checks-w2.py.txt`](w2/after/judgement/scripts/census-62a-review-checks-w2.py.txt), hashed
+before it ran ([`fixer-scripts.sha256`](w2/stages/w2-9b-judgement/fixer-scripts.sha256)), whose output is
+[`w2/after/judgement/parts/census-62a-review-checks.txt`](w2/after/judgement/parts/census-62a-review-checks.txt).
+`census-62a.txt`, `.tsv` and `-files.tsv` stay as `census-62a-w2.py` wrote them.)*
+
+1. **Part S, `census-inputs`' 76 lines.** The part S section above reads "in `census-inputs`, two generated programs
+   refused at both commits by the lowering alone (2301 and 2302), whose after parse the hashed method's terms do not
+   show", and "Left to the owner", item 1, reads "in `census-inputs` two lowering-refused programs' after parse is not
+   shown by the hashed terms" and "With it, whether reading P1-e stands for `census-inputs`." Those words leave out where
+   the mark comes from. `census-inputs`' 76 lines are [O] only because of two choices of the hashed method, taken
+   together.
+   - The first is reading P1-c, which checks every file outside the pool. Its alternative not taken is the brief's own
+     wording of P1, "every B4-moved file outside the census's pool". Under that wording, `census-inputs`' premise holds:
+     its 1,269 B4-moved files outside the pool are 3 census-file rows and 1,266 files shown to parse at both commits.
+     `V000001` and `V000002` are not B4-moved.
+   - The second is the hashed method's standard at the after commit, which leaves out the lowering codes (2301-2303).
+     The method takes those codes as showing the parse at the base (P1-d), and gives no reason for the difference.
+   Under either alternative, the 76 lines are admitted under answer 62a. The retained reports in aggregate fit both
+   programs parsing at the after commit, but they do not show it file by file (the second addendum, item 1). So for
+   `census-inputs` the owner has two questions beside the brief's options (a) to (c), and neither is decided here:
+   (i) whether P1-c's alternative, the brief's B4-moved wording, stands; (ii) whether reading P1-e stands. Either answer
+   is a reading taken after the data were seen, and so is weaker evidence.
+2. **Part S, `census-test`'s 72 lines.** These do not rest on reading P1-c. Of the 327 module-goal files outside the pool
+   whose base B4 list names the construct Export, 148 are B4-moved. They are shown not to parse at the after commit in
+   the census:
+   - the files whose base B4 list names Export are the 327, 85 module-goal pool files and 2 script-goal pool files, 414
+     in all, which equals the base line `Export|414|735`;
+   - the after output has no `Export` line;
+   - the library refuses a module declaration under the Script goal (reading P1-b).
+   So P1 fails for `census-test` under the brief's own B4-moved wording too, and reading P1-e does not touch it (the
+   second addendum, item 2). The 148 are files; the number equals the count of census lines only by chance.
+3. **Reading P1-a's exception.** P1-a reads 2104 as an admission code that shows a parse. A 2104 whose message is a
+   decorator's ("a decorator is not admitted by the declared feature manifest") is not one. It is the tokenizer's
+   refusal at the base, and the library's refusal at the after commit, and it shows no parse (both outputs hold
+   `ConstructOutsideManifest|20`). The 20 such files are `census-test` pool files with 2104 alone at both commits, not
+   B4-moved. So no count, line or verdict changes, and `applying-62a.md` stays as hashed (the second addendum, item 3).
+4. **W2-9's two files.** The part S section above names `T040857` and `T041835`. Add: they were found by
+   `census-62a-w2.py` v3, written after v2's output was seen. v2, the version the hashed method names, sought them at the
+   script goal only and found none (the second addendum, item 4).
+5. **62a's 28,687.** Answer 62a's question counts 28,687 moved files outside the pools. `census-62a.txt` counts 1,269 and
+   27,417 census `.js` files, 28,686. The difference is one `.mjs` input that W2-9 counted under `census-inputs` (its
+   1,270) and that the census does not read. No line moves (the second addendum, item 5).
+6. **"Left to the owner", item 3.** It reads "**W2-9's readings that answer 62d does not name** (V1, S2, S2a, S3, S4 and
+   C2, each with its alternative) and W2-9b's (P1-a to P1-d, P2-a)". That reads as the whole list, and it is not:
+   W2-9's hashed `readings.md` holds other readings with an alternative outside answer 62d's list, A1, A3, B1 and S7
+   among them. Read it, in the form of item 3 of 2026-12-07, as: each other reading of W2-9 and W2-9b is the owner's to
+   confirm or overturn; the ones a part turns on are V1, S2, S2a, S3, S4 and C2 (W2-9), and P1-a to P1-d and P2-a
+   (W2-9b).
+7. **The held lines of 2026-12-07, two more.** The note above, "The held lines of 2026-12-07, as they now read", also
+   covers these two:
+   - "two questions for the owner, which hold parts S and J (below)", under "The readings W2-9 took". Part J's question
+     is answered by answer 62b. Part S's is answered by answer 62a, and its application puts part S back to the owner.
+   - Note 8 of the notes after the review of `2ed2642a`, "'Left to the owner', item 2, part J. Option (a), part J read
+     NOT MET with no speed claim, is what the rule's own reading prescribes". Answer 62b took that option.
+8. **The final check and the head.** "Answer 62d's items, as recorded" above reads "W2-9b's own final check is a fourth
+   taking, in one locked run at the head that carries this section". That taking was at `29f53dda`. These notes'
+   commits come after it, and no taking covers them. The fixer ran the architecture tests and the manifest's match
+   against the tree at the head that carries these notes, in one locked run. That run is not a taking of the final
+   check. The head that carries part S's answer needs its own taking in the same form, which would be the fifth under
+   answer 62d.
+
+### Left to the owner (as the notes of the review leave it)
+
+1. **Part S's census lines under answer 62a's application** [O]. For `census-test`'s 72 lines, P1 fails under any
+   reading (note 2). The brief's options stand, none taken: (a) part S read NOT MET on those lines; (b) a dated rule file
+   admitting them by row, as weaker evidence; (c) hold. For `census-inputs`' 76 lines there are the same options, and
+   beside them questions (i) and (ii) of note 1, either of which would admit the lines under answer 62a.
+2. **The hosted `run.json` files**: as restated above, decided by answer 62c.
+3. **Each other reading of W2-9 and W2-9b** (note 6), the owner's to confirm or overturn.
+4. **The flags put before the owner as information**: as restated above.
+5. **The evidence branch was pushed while part S was [O]**. It was pushed at `29f53dda`, and again at the head that
+   carries these notes. Nothing pushed carries a part S verdict: the README and `manifest.json` read part S "not read
+   here". A push cannot be taken back without a force push, which the rules forbid, so any answer on part S lands as
+   new commits on top. If the owner would rather nothing more went out before that answer, it is theirs to say.

@@ -1,0 +1,218 @@
+"""census-62a-review-checks-w2.py <repo> <commit> <out file>: W2-9b's fixer's checks of five review findings on part S's
+census under answer 62a, written after census-62a-w2.py's output and the review were seen. Information only: it takes
+no reading, marks no line, and moves no verdict; census-62a.txt, .tsv and -files.tsv stay as census-62a-w2.py v3 wrote
+them. Reads only git blobs of <commit> (the evidence head) and of the base tree 2e41affb (the parse-1 manifest and the
+code enumeration), the same inputs census-62a-w2.py reads, with the same pool, census-file and shown() definitions.
+
+(1) census-inputs under the brief's P1 wording (B4-moved files outside the pool only) and under a symmetric standard
+    (a lowering code 2301-2303 shows the parse at the after commit as P1-d lets it at the base); the after
+    first-refusal lines of census-inputs against the B4 after lists' parse refusals, by pool status.
+(2) census-test: the files whose base B4 list names the construct Export, by pool, census-file row, goal and B4-moved.
+(3) the files whose B4 messages name a decorator at either commit, by census, pool, goal, B4-moved and codes.
+(4) the out-of-pool B4-moved counts of both censuses, by extension, against 62a's question's 28,687.
+"""
+import collections, gzip, json, re, subprocess, sys
+
+REPO, COMMIT, OUTF = sys.argv[1], sys.argv[2], sys.argv[3]
+B = 'docs/evidence/sjl-15-001'
+BASE_TREE = '2e41affbd2bcb20e09823f260764af64671596b1'
+
+
+def text(rev, path):
+    data = subprocess.run(['git', '-C', REPO, 'show', '%s:%s' % (rev, path)], check=True, capture_output=True).stdout
+    return (gzip.decompress(data) if path.endswith('.gz') else data).decode('utf-8')
+
+
+ADM = {'2104', '2204', '2206'}
+LOW = {'2301', '2302', '2303'}
+BASE_PARSED_CODES = ({'2203', '2209', '2210', '2201', '2202', '2205', '2207', '2208'} | {'2401', '2402', '2403', '2404', '2405'}
+                     | LOW)
+
+src = text(BASE_TREE, 'src/Broiler.VM.Profile.JavaScript.Compiler/SliceSourceDiagnostics.cs')
+NAME = {m.group(2): m.group(1) for m in re.finditer(r'^\s*(\w+) = (\d{4}),', src, re.M)}
+
+
+def b4rows(which):
+    rows = {}
+    for line in text(COMMIT, '%s/w2/%s/parse-corpus-run1.tsv.gz' % (B, which)).split('\n'):
+        c = line.split('\t')
+        if len(c) == 9 and c[1] == 'B4':
+            rows[c[0]] = c
+    return rows
+
+
+base, after = b4rows('base'), b4rows('after')
+manifest = {}
+for line in text(BASE_TREE, 'src/tests/corpus/parse-1/corpus.manifest').split('\n'):
+    if not line or line.startswith('#') or line.startswith('id\t'):
+        continue
+    c = line.split('\t')
+    manifest[c[0]] = (c[2], c[4])
+listing = text(COMMIT, '%s/w2/listing-r-c-h.md' % B).split('\n')
+
+
+def pool(head):
+    i = next(i for i, l in enumerate(listing) if l.startswith(head))
+    j = next(k for k in range(i + 1, len(listing)) if listing[k].startswith('Files ('))
+    out = {}
+    for l in listing[j + 1:]:
+        if l.startswith('#'):
+            break
+        if l.startswith('| ') and not l.startswith('| id') and not l.startswith('|---'):
+            c = [x.strip() for x in l.strip().strip('|').split('|')]
+            out[c[0]] = c[1].strip('`')
+    return out
+
+
+pools = {'census-inputs': pool('### 5.1'), 'census-test': pool('### 5.2')}
+cfiles = collections.defaultdict(set)
+for line in text(COMMIT, '%s/decision-rule-area-revised-2026-12-04c-admitted.tsv.gz' % B).split('\n'):
+    c = line.split('\t')
+    if c[0] in ('census-file-inputs', 'census-file-test'):
+        cfiles['census-' + c[0][12:]].add(c[1])
+
+
+def codes(row):
+    return [d.split(':')[0] for d in row[5].split(';')] if row[5] not in ('-', '') else []
+
+
+def msgs(row):
+    if row[4] != 'refused' or not row[8].startswith('['):
+        return []
+    return json.loads(row[8])
+
+
+def shown(row, goal, at_base, symmetric=False):
+    if goal != 'script':
+        return False
+    if row[4] == 'accepted':
+        return True
+    cs = set(codes(row))
+    if cs & ADM:
+        return True
+    if at_base and cs & BASE_PARSED_CODES:
+        return True
+    if symmetric and not at_base and cs & LOW:
+        return True
+    return False
+
+
+O = ['# census-62a-review-checks-w2.py (W2-9b fixer; information only, written after the output and the review were seen)',
+     '# evidence head %s; base tree %s' % (COMMIT, BASE_TREE)]
+moved_out = {}
+for name, prefix in (('census-inputs', 'inputs/'), ('census-test', 'test/')):
+    ids = [i for i, (p, g) in manifest.items() if p.startswith(prefix)]
+    js = sorted(i for i in ids if manifest[i][0].endswith('.js'))
+    pl, cf = pools[name], {i for i in js if manifest[i][0] in cfiles[name]}
+    ext = collections.Counter()
+    for i in ids:
+        if i in pl or i not in base:
+            continue
+        if base[i][4:] != after[i][4:]:
+            ext[manifest[i][0].rsplit('.', 1)[-1]] += 1
+    moved_out[name] = ext
+    O.append('')
+    O.append('## %s' % name)
+    O.append('(4) B4-moved files outside the pool, every manifest path under %s, by extension: %s (total %d; .js %d)' % (
+        prefix, ', '.join('%s %d' % kv for kv in sorted(ext.items())), sum(ext.values()), ext['js']))
+    # (1) P1 under the brief's words and under the symmetric standard
+    brief_unshown, all_unshown, sym_unshown = [], [], []
+    for i in js:
+        if i in pl or i in cf:
+            continue
+        p, goal = manifest[i]
+        b, a = base[i], after[i]
+        moved = b[4:] != a[4:]
+        ok = shown(b, goal, True) and shown(a, goal, False)
+        oks = shown(b, goal, True) and shown(a, goal, False, symmetric=True)
+        if not ok:
+            all_unshown.append(i)
+            if moved:
+                brief_unshown.append(i)
+        if not oks:
+            sym_unshown.append(i)
+    nmoved = sum(1 for i in js if i not in pl and base[i][4:] != after[i][4:])
+    ncf_moved = sum(1 for i in js if i not in pl and i in cf and base[i][4:] != after[i][4:])
+    O.append('(1) .js files outside the pool, B4-moved: %d (census-file rows among them %d); not census-file rows and not'
+             ' shown to parse at both under the hashed terms: B4-moved %d, any %d; under the hashed terms with a lowering'
+             ' code shown at the after commit as at the base: any %d' % (
+                 nmoved, ncf_moved, len(brief_unshown), len(all_unshown), len(sym_unshown)))
+    for i in all_unshown[:5]:
+        O.append('    unshown: %s %s goal %s moved %s base %s after %s' % (
+            i, manifest[i][0], manifest[i][1], 'yes' if base[i][4:] != after[i][4:] else 'no', base[i][5], after[i][5]))
+    # (1) after first refusals: census line against the B4 after lists' parse codes (script goal; first code of the list
+    # that is no admission, static-semantic of SL3 after the parse, lowering or module code is not taken: the parse code)
+    cl = {}
+    for x in text(COMMIT, '%s/w2/after/%s.txt' % (B, name)).split('\n'):
+        m = re.match(r'^([A-Za-z]+)\|(\d+)$', x)
+        if m:
+            cl[m.group(1)] = int(m.group(2))
+    byp = {'pool': collections.Counter(), 'outside': collections.Counter()}
+    nonparse_out = []
+    for i in js:
+        p, goal = manifest[i]
+        a = after[i]
+        if a[4] != 'refused':
+            continue
+        if set(codes(a)) & ADM:
+            continue
+        where = 'pool' if i in pl else 'outside'
+        key = NAME.get(codes(a)[0], '?' + codes(a)[0]) if goal == 'script' else 'goal-' + goal
+        byp[where][key] += 1
+        if where == 'outside':
+            nonparse_out.append((i, manifest[i][0], goal, a[5]))
+    keys = sorted(set(cl) | set(byp['pool']) | set(byp['outside']))
+    O.append('(1) after first-refusal lines against the after B4 lists refused with no admission code, first code by name'
+             ' (script goal), by pool status: name | census line | pool | outside')
+    for k in keys:
+        O.append('    %s | %s | %d | %d%s' % (k, cl.get(k, '-'), byp['pool'][k], byp['outside'][k],
+                                            '' if cl.get(k, 0) == byp['pool'][k] else '   (differs)'))
+    O.append('    outside the pool, refused at the after commit with no admission code: %d%s' % (
+        len(nonparse_out), ''.join('; %s %s goal %s %s' % t for t in nonparse_out[:10])))
+    # (2) Export at the base
+    exp = collections.Counter()
+    exp_moved_kinds = collections.Counter()
+    for i in js:
+        p, goal = manifest[i]
+        ms = msgs(base[i])
+        if 'the construct Export is not admitted by the declared feature manifest' not in ms:
+            continue
+        where = 'pool' if i in pl else ('census-file row' if i in cf else 'outside, not a census-file row')
+        moved = base[i][4:] != after[i][4:]
+        exp[(where, goal, 'B4-moved' if moved else 'not moved')] += 1
+        if where.startswith('outside') and moved:
+            imp = 'the construct Import is not admitted by the declared feature manifest' in ms
+            exp_moved_kinds['Export,Import' if imp else 'Export'] += 1
+    if exp:
+        bl = [x for x in text(COMMIT, '%s/w2/base/%s.txt' % (B, name)).split('\n') if x.startswith('Export|')]
+        al = [x for x in text(COMMIT, '%s/w2/after/%s.txt' % (B, name)).split('\n') if x.startswith('Export|')]
+        O.append('(2) files whose base B4 list names the construct Export: %d; base census %s; after census %s' % (
+            sum(exp.values()), bl or '-', al or 'no Export line'))
+        for k, n in sorted(exp.items()):
+            O.append('    %s, goal %s, %s: %d' % (k[0], k[1], k[2], n))
+        O.append('    outside, not a census-file row, B4-moved, by the kinds Export and Import named at the base: %s' % (
+            ', '.join('%s %d' % kv for kv in sorted(exp_moved_kinds.items()))))
+    # (3) decorators
+    dec = collections.Counter()
+    for i in js:
+        p, goal = manifest[i]
+        nb = any(m.startswith('a decorator') for m in msgs(base[i]))
+        na = any(m.startswith('a decorator') for m in msgs(after[i]))
+        if not (nb or na):
+            continue
+        where = 'pool' if i in pl else ('census-file row' if i in cf else 'outside, not a census-file row')
+        dec[(where, goal, 'base' if nb else '-', 'after' if na else '-', 'B4-moved' if base[i][4:] != after[i][4:] else 'not moved',
+             ','.join(sorted(set(codes(base[i])))), ','.join(sorted(set(codes(after[i])))))] += 1
+    cd = [x for x in text(COMMIT, '%s/w2/base/%s.txt' % (B, name)).split('\n') if x.startswith('ConstructOutsideManifest|')]
+    ca = [x for x in text(COMMIT, '%s/w2/after/%s.txt' % (B, name)).split('\n') if x.startswith('ConstructOutsideManifest|')]
+    O.append('(3) files whose B4 messages name a decorator: %d; census base %s, after %s' % (
+        sum(dec.values()), cd or '-', ca or '-'))
+    for k, n in sorted(dec.items()):
+        O.append('    %s, goal %s, named at %s/%s, %s, base codes %s, after codes %s: %d' % (k + (n,)))
+O.append('')
+tot = sum(sum(v.values()) for v in moved_out.values())
+tot_js = sum(v['js'] for v in moved_out.values())
+O.append('(4) B4-moved files outside the pools, both censuses: every extension %d; .js (the files the census reads) %d;'
+         ' 62a\'s question: 28687' % (tot, tot_js))
+open(OUTF, 'w', encoding='utf-8').write('\n'.join(O) + '\n')
+print('\n'.join(O))
