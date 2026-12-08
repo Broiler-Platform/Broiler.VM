@@ -298,7 +298,7 @@ public sealed partial class JsCompiler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=37E45E
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=4F4175
     // Broiler-Human:        PENDING
     private void CompileForIn(ForInStatement loop, int completion, string label)
     {
@@ -315,10 +315,24 @@ public sealed partial class JsCompiler
         // ANNEX B'S INITIALISER IS EVALUATED AND STORED ONCE, BEFORE THE OBJECT IS (JSP-7, JSC-239):
         // `for (var a = 0 in stored = a, o)` reads `a` as 0, and an anonymous function takes the
         // name. The parser admitted the form and this lowering dropped the value.
+        // (Revised 2026-12-08, after SJL-15.4's window-2 evidence merged, under the owner's answer 40a, outside every bundle's
+        // rule: IN A `with` BODY THE NAME IS RESOLVED BEFORE ITS INITIALISER RUNS, as a `var` declaration's is, and written
+        // through that reference (ECMA-262 at the pinned edition, Annex B's Initializers in ForIn Statement Heads, the
+        // ForInOfLoopEvaluation of `for ( var BindingIdentifier Initializer in Expression ) Statement`: "Let lhs be ?
+        // ResolveBinding(bindingId)", then the initialiser, then "Perform ? PutValue(lhs, value)"). The block read
+        // "CompileNamedValue(initialiser); StoreName(...); Emit(JsOpcode.Pop);", which resolved the name at the write; a
+        // name no with object, eval variables or gate can answer is lowered as before, byte for byte.)
         if (each.Initialiser is { } initialiser)
         {
-            CompileNamedValue(initialiser);
-            StoreName(JsTreeFacts.At(loop), each.Name, ((VariableDeclaration)loop.Left).Declarations[0].Target);
+            var initialised = ((VariableDeclaration)loop.Left).Declarations[0].Target;
+
+            if (!TryEmitShadowedReference(
+                JsTreeFacts.At(loop), each.Name, initialised, read: false, () => CompileNamedValue(initialiser)))
+            {
+                CompileNamedValue(initialiser);
+                StoreName(JsTreeFacts.At(loop), each.Name, initialised);
+            }
+
             Emit(JsOpcode.Pop);
         }
 

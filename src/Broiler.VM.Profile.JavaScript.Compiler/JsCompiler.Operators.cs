@@ -846,7 +846,7 @@ public sealed partial class JsCompiler
         Emit(JsOpcode.ThrowReferenceError);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=078CE9
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=FB9410
     // Broiler-Human:        PENDING
     private void CompileLogicalAssignment(AssignmentExpression assignment)
     {
@@ -877,6 +877,23 @@ public sealed partial class JsCompiler
         {
             throw BinderAdmitted(
                 span, "a logical assignment to a target that is neither a name nor a property");
+        }
+
+        // (Added 2026-12-08, after SJL-15.4's window-2 evidence merged, under the owner's answer 40a, outside every bundle's
+        // rule: A NAME A `with` OBJECT, A FUNCTION'S EVAL VARIABLES OR AN `arguments` GATE CAN ANSWER IS RESOLVED ONCE
+        // (TryEmitShadowedReference with its logical operator): the old value is read through the reference, and the write,
+        // when the test wants it, goes through the same reference, as the edition's lRef is evaluated once (probe v07). Such
+        // a name was lowered as LoadName and then StoreName, which searched again after the right-hand side; every other name
+        // is lowered below as before, byte for byte.)
+        if (TryEmitShadowedReference(
+            span,
+            name.Name,
+            name,
+            read: true,
+            () => CompileNamedValue(assignment.Value),
+            JsTreeFacts.CompoundLogical(assignment.Operator)))
+        {
+            return;
         }
 
         LoadName(span, name.Name, name);
