@@ -88,8 +88,9 @@ class C under the owner's answer 55c is put to the owner. This record decides no
 *(Note of 2026-12-08, at the same evidence; the note above is left as written.)* The owner answered that question on
 2026-12-08 (answer 62a, quoted in the bundle README's section of 2026-12-08). Applied with its method hashed first, its
 premise, that a census file outside its pool parses at both commits, is not shown for files the census reads under
-another goal than the slice path's, so part S is still not read and its census lines are put to the owner again. This
-record decides none of it.
+another goal than the slice path's, and the after parse of some lowering-refused programs of the other census is not
+shown by its hashed terms, so part S is still not read and its census lines are put to the owner again. This record
+decides none of it.
 
 ## Falsified if
 

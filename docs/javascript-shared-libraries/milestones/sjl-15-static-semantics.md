@@ -676,7 +676,8 @@ as written.
    *(Noted 2026-12-08, at the same evidence, on the owner's answers of 2026-12-08; the clause and the notes above are
    left as written.)* The owner's answer 62a, a reading taken after the data were seen and recorded as weaker evidence,
    reads those census lines as moved only by the pool's files and the list's census files. Applied with its method
-   hashed first, its premise is not shown for census files read under another goal than the slice path's, so part S is
+   hashed first, its premise is not shown for census files read under another goal than the slice path's, and the
+   after parse of some lowering-refused programs of the other census is not shown by its hashed terms, so part S is
    still not read and its census lines are put to the owner again; the dated rule files of 2026-12-04, -04b and -04c are
    named weaker evidence for part S (answer 62d). The clause is not met here: its reading is SJL-15's exit reading's
    (SJL-15.6), and nothing is accepted.
