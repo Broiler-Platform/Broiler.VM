@@ -2,7 +2,7 @@
   "bundle": "sjl-15-001",
   "milestone": "SJL-15",
   "window": "window 1, SJL-15.3 (the lowering reads the shared semantic model; the binder pass deleted), and window 2, SJL-15.4 (the slice path parses with the shared library and reads its tree and model; SliceParser, SliceTokenizer and the slice tree deleted)",
-  "collected-at": "86d657b20ca9775af66b2d12cd2eafb3adc96e48",
+  "collected-at": "ab809c9d81a510c50418cb849ec79e3975098110",
   "describes": "the tree of collected-at under docs/evidence/sjl-15-001/: every file there but this manifest, which is committed on top of it; each file listed by its path in the bundle and the SHA-256 of the bytes git stores for it at collected-at",
   "worktree-clean": true,
   "hash-method": "sources and rule files: the git blob id of each path at source-revision, the window-1 after commit, and at source-revision-window-2, the window-2 after commit (rule files at collected-at, equal to the window-2 after commit's); the bundle's files: sha256 of each blob as git stores it at collected-at",
@@ -49,7 +49,7 @@
   "readings": {
     "A": "read MET on the retained runs of both windows (reading V1; README section of 2026-12-07)",
     "B": "read MET on the retained runs of both windows (reading V1; README section of 2026-12-07)",
-    "S": "window 1: no difference in B4 or the census; window 2: not read, held for the owner (answer 62a applied to the census lines outside the list of record's rows, its premise not shown: w2/after/judgement/parts/census-62a.txt; README section of 2026-12-08, \"Left to the owner\", item 1)",
+    "S": "read NOT MET on the retained runs of both windows (answers 63a and 63b, reading V1; README section of 2026-12-08, W2-9c): window 1, no difference in B4 or the census; window 2, every B4 difference admitted, census-test's census lines outside the list of record's rows not admitted (answer 63a; the mechanism, class C's, recorded as an explanation, not an admission), census-inputs' admitted under answer 62a as answer 63b reads its premise, weaker evidence (w2/after/judgement/parts/census-62a.txt, census-62a-review-checks.txt)",
     "C": "read MET on the retained runs of both windows (reading V1; README section of 2026-12-07)",
     "D": "read MET on the retained runs of both windows (reading V1; README section of 2026-12-07)",
     "E": "MET (judged at window 1 alone)",
@@ -59,7 +59,7 @@
     "I": "read MET on the retained runs of both windows (reading V1; README section of 2026-12-07)",
     "J": "read NOT MET on the retained runs of both windows (answer 62b, reading V1; README section of 2026-12-08); no speed claim (reading PR-14)"
   },
-  "note": "Broiler.VM bundle sjl-15-001 for SJL-15: the area rule (decision-rule-area.md, unchanged since the rule commit) and its ten dated revisions with the three admitted lists, the correspondence, the pin commit's listing (pin-13/), and window 1's evidence: the judged local runs at the base (base/) and the after commit (after/), part J's measurement (measurement/), part A's hosted runs (base/hosted/, after/hosted/), comparisons and local re-runs (after/parta-comparisons/, after/parta-rerun/), the controls (controls/), the first takings as records (first-takings/), the stages' notes (stages/) and W1-9's reads (after/judgement/); and window 2's evidence under w2/: the listing of part S's classes R, C and H's further inputs with its script and dated note, the judged local runs at the base (w2/base/, with bytes-run/) and the after commit (w2/after/), part A's hosted runs (w2/base/hosted/, w2/after/hosted/), comparisons and local re-runs (w2/after/parta-comparisons/, w2/after/parta-rerun/), the controls (w2/controls/), the stopped base-bytes attempt (w2/first-takings/), the stages' notes (w2/stages/) and W2-9's and W2-9b's reads (w2/after/judgement/), with part J's measurement at window 2 under measurement/w2/. Window 1's bytes archives over GitHub's file limit are split byte-exact (each <name>.split.txt gives the whole archive's digest and the reassembly check). Each run folder's hashes.txt also hashes its own files, with the exceptions after/judgement/import/hash-lists.txt records; this manifest lists every file of the bundle once.",
+  "note": "Broiler.VM bundle sjl-15-001 for SJL-15: the area rule (decision-rule-area.md, unchanged since the rule commit) and its ten dated revisions with the three admitted lists, the correspondence, the pin commit's listing (pin-13/), and window 1's evidence: the judged local runs at the base (base/) and the after commit (after/), part J's measurement (measurement/), part A's hosted runs (base/hosted/, after/hosted/), comparisons and local re-runs (after/parta-comparisons/, after/parta-rerun/), the controls (controls/), the first takings as records (first-takings/), the stages' notes (stages/) and W1-9's reads (after/judgement/); and window 2's evidence under w2/: the listing of part S's classes R, C and H's further inputs with its script and dated note, the judged local runs at the base (w2/base/, with bytes-run/) and the after commit (w2/after/), part A's hosted runs (w2/base/hosted/, w2/after/hosted/), comparisons and local re-runs (w2/after/parta-comparisons/, w2/after/parta-rerun/), the controls (w2/controls/), the stopped base-bytes attempt (w2/first-takings/), the stages' notes (w2/stages/) and W2-9's and W2-9b's reads (w2/after/judgement/), with part J's measurement at window 2 under measurement/w2/. W2-9c's reading of part S on the owner's answers 63a and 63b reads W2-9b's census outputs and addenda as committed and adds only this manifest's script, manifest-w2-v4.py.txt. Window 1's bytes archives over GitHub's file limit are split byte-exact (each <name>.split.txt gives the whole archive's digest and the reassembly check). Each run folder's hashes.txt also hashes its own files, with the exceptions after/judgement/import/hash-lists.txt records; this manifest lists every file of the bundle once.",
   "source-revision": "7661ae1e6af332e4c722496b685d379f3adb5930",
   "sources": {
     ".github/workflows/test262-evidence.yml": "740a70f8d919ced6cd4bdf31f8bb2408f12fdcf7",
@@ -99,7 +99,7 @@
     "docs/evidence/sjl-13-001/inputs/fuzz-seeds.txt": "abf34043f630816fbdf488e1d228685cfcb8756d"
   },
   "files": {
-    "README.md": "2f3273d9ca9bd93f1e7ebc6e0e4f36140cee86d40ef02d6489f29fb5cc1ae1ce",
+    "README.md": "0606a67d3b866c0bb761da01ed89405d9f01cb2cccbcb474fccfe79b12260d29",
     "after/DONE": "8221ac66be71558c921fb44cfb66f7997699aea754d917763882d6d9eddc836e",
     "after/J-DONE": "8221ac66be71558c921fb44cfb66f7997699aea754d917763882d6d9eddc836e",
     "after/archive.txt": "276bc895ac37138e643dbca7475790756b86becd07039489739348cbcfb5bfb2",
@@ -2065,6 +2065,7 @@
     "w2/after/judgement/scripts/manifest-check-w2.py.txt": "d27521db5f7a52f9ac10be067799400af219269639fdf7a109fd015119a75e6e",
     "w2/after/judgement/scripts/manifest-w2-v1.py.txt": "02aa572ca78c5f01de96e8d3e17eb8d8cb1d244d5656b73f42239989f0b05039",
     "w2/after/judgement/scripts/manifest-w2-v3.py.txt": "5cc3cd6a97acac5dff66173fa8fcc68e71edd7c069417afb8dd8bcb5feb6e65d",
+    "w2/after/judgement/scripts/manifest-w2-v4.py.txt": "37dd0d66dfda351ab186ff0f8d288935ca42bb79fae06d6d70285e63e217646a",
     "w2/after/judgement/scripts/manifest-w2.py.txt": "3d5c241e8969d4b323259581450f601f4611959ab93edc35fcadaa96f376ae59",
     "w2/after/judgement/scripts/parta-reads-w2.py.txt": "74a604641697e9bcdd4babf6ce3f9900b048e6ff952ff2dc7a918201b63b127b",
     "w2/after/judgement/scripts/partc-w2.py.txt": "b5f36e241b747fde3b2320aad3fcfbcd263d86139dbefa5dbf691fb7c65451fd",
