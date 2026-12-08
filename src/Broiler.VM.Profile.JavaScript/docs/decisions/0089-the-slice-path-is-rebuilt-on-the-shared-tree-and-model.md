@@ -92,6 +92,15 @@ another goal than the slice path's, and the after parse of some lowering-refused
 shown by its hashed terms, so part S is still not read and its census lines are put to the owner again. This record
 decides none of it.
 
+*(Note of 2026-12-08, later, at the same evidence; the notes above are left as written.)* The owner answered again on
+2026-12-08 (answers 63a and 63b, quoted in the bundle README's section of 2026-12-08 by stage W2-9c), and part S is read
+NOT MET on the retained runs of both windows. The reason is the census of the suite's tests: files the census reads under
+the script goal that hold module declarations were parsed by the slice parser at the base and are refused by the library
+at the after commit, so census lines move by files that no class's listing names. That mechanism, a file the slice
+parser parsed that the library refuses, is recorded as an explanation of the difference and not as an admission. The
+other census's lines are admitted under the owner's earlier answer as the owner's later answer reads its premise, which
+is weaker evidence. This record decides none of it.
+
 ## Falsified if
 
 - A product path of the slice compiler parses with anything but the shared syntax library, or analyses scope itself.

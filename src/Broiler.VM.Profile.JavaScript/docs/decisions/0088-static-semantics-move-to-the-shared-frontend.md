@@ -2639,6 +2639,29 @@ runs, read: parts J and S on the owner's answers.**
 
 Nothing here is met or accepted.
 
+*(Added 2026-12-08, later, at the same evidence, after the owner's answers 63a to 63c of 2026-12-08, which the bundle
+README's section of 2026-12-08 by stage W2-9c quotes verbatim with the options not taken; the paragraphs above, the note
+of 2026-12-08 on parts J and S among them, are left as written.)* **SJL-15.4's runs, read: part S on the owner's
+answers.**
+- **Part S** is read NOT MET on the retained runs of both windows. The owner's answer 63a's chosen text reads:
+  "Part S reads NOT MET on these lines. That follows 62a's own terms, and since part S fails as a whole, the census-inputs answer only decides how those 76 lines are recorded. The mechanism (R16b class C: a file SliceParser parsed that the library refuses) is recorded as an explanation, not as an admission."
+  The owner's answer 63b's chosen text reads:
+  "P1 covers only B4-moved files outside the pool, as the brief and 62a's question worded it. Under that reading the premise holds: 1,266 of them are shown to parse and 3 are census-file rows. The 76 lines are admitted under 62a."
+  The census lines of the suite's tests that move outside the list of record's rows are not admitted: module-goal test
+  files, which the census reads under the script goal, move from parsed to refused at the after commit, and the
+  mechanism, the one the rule's class C names, is recorded as an explanation and not as an admission. The census lines
+  of the generated inputs that move outside those rows are admitted under answer 62a as answer 63b reads its premise, a
+  reading taken after the data were seen and so weaker evidence. Window 1's reading of part S stands, and reading V1
+  combines the two windows. Every difference of sub-population B4 stays as read above. Every part of the bundle is now
+  read over both windows, parts J and S not met.
+- **The falsifier's item on the slice corpus**, which the note above leaves unread with part S, now meets census lines
+  that differ at window 2 outside what the owner's answer to decision D-census admits. What follows for this record is
+  not decided here; it is left to the owner, with SJL-15's exit reading (SJL-15.6).
+- **The owner's answer 63c** records four of W2-9b's process items as departures, and the bundle's final check is taken
+  a fifth time, at the head that carries this note; the bundle's README records each.
+
+Nothing here is met or accepted.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its

@@ -681,6 +681,14 @@ as written.
    still not read and its census lines are put to the owner again; the dated rule files of 2026-12-04, -04b and -04c are
    named weaker evidence for part S (answer 62d). The clause is not met here: its reading is SJL-15's exit reading's
    (SJL-15.6), and nothing is accepted.
+   *(Noted 2026-12-08, later, at the same evidence, on the owner's answers 63a to 63c of 2026-12-08; the clause and the
+   notes above are left as written.)* Part S is read not met on the retained runs of both windows, on the owner's answer
+   63a: the census lines of the suite's tests that move outside the list of record's rows are not admitted, since
+   module-goal test files the census reads under the script goal move from parsed to refused at the after commit; the
+   mechanism, the one the rule's class C names, is recorded as an explanation and not as an admission. The census lines
+   of the generated inputs that move outside those rows are admitted under the owner's answer 62a as answer 63b reads
+   its premise, a reading taken after the data were seen and so weaker evidence. The clause is not met here: its
+   reading is SJL-15's exit reading's (SJL-15.6), and nothing is accepted.
 6. Artifacts are byte-identical, or every difference is classified.
 7. test262 in both forms meets the rule.
 8. Rules N5 to N9, N12, N16 and N19 hold.
