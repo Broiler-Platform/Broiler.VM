@@ -1,0 +1,97 @@
+taken 2026-12-08T05:35:12Z
+uptime:  05:35:12 up 1 min,  0 user,  load average: 0.49, 0.24, 0.09
+/home/user/vm-w2ev: branch sjl-15-001-w2-evidence head 70d30326783a4d8951b6eec5bfa3a84c1c7fcf85 status entries 0
+/home/user/vm-w2: branch vm-w2-2026-12-04 head d48bc72bc3fa002f57fc0b08b82335f37790df55 status entries 0
+/home/user/Broiler.VM: branch claude/busy-lamport-m3yprr head b8b4b3733ccf8337340a5652e6e9a5ec56f61233 status entries 0
+/home/user/broiler.js: branch main head bc858d1a6154f8cd26ffda33a972c400dade148a status entries 0
+vm-w2ev worktree list:
+  /home/user/Broiler.VM  b8b4b373 [claude/busy-lamport-m3yprr]
+  /home/user/vm-w2       d48bc72b [vm-w2-2026-12-04]
+  /home/user/vm-w2ev     70d30326 [sjl-15-001-w2-evidence]
+vm-w2ev log -5:
+  70d30326783a4d8951b6eec5bfa3a84c1c7fcf85 2026-12-07T22:56:50+00:00 SJL-15: manifest.json regenerated after the fixer's commits
+  5b2985539435231a949f1705ad8c2d41ca8d2a03 2026-12-07T22:56:23+00:00 SJL-15: records, the answer ranges and two texts narrowed
+  b5698c676948a1c2935151293918ff507ef9b6b5 2026-12-07T22:56:23+00:00 SJL-15: README, dated notes after the review of the evidence head
+  0aa82ae4523716e289f19c44c1ffa7d3d31ed68f 2026-12-07T22:56:23+00:00 SJL-15: W2-9's second addendum, its final-check scripts and notes kept
+  2ed2642a219b321bb51eaeb0b022953d3db9fb5a 2026-12-07T22:33:30+00:00 SJL-15: manifest.json regenerated after the README's note
+vm-w2ev reflog -3:
+  70d30326 HEAD@{0}: commit: SJL-15: manifest.json regenerated after the fixer's commits
+  5b298553 HEAD@{1}: commit: SJL-15: records, the answer ranges and two texts narrowed
+  b5698c67 HEAD@{2}: commit: SJL-15: README, dated notes after the review of the evidence head
+vm-w2ev bin/obj dirs: 0
+vm-w2ev skip-worktree entries: 19790  checked-out (H) entries: 1691
+local origin/main c95834e9273c3e484a43c24a4ca54cc1267fdaa5
+remote main (ls-remote): c95834e9273c3e484a43c24a4ca54cc1267fdaa5	refs/heads/main
+remote claude/busy-lamport-m3yprr: 70d30326783a4d8951b6eec5bfa3a84c1c7fcf85	refs/heads/claude/busy-lamport-m3yprr
+c95834e9 c95834e9273c3e484a43c24a4ca54cc1267fdaa5 parents 4e86bdb4a11eee0899967b8c73d12bd502d8df5c 2026-12-07T14:56:27+01:00
+R0 at 2e41affb: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+R0 at 4e86bdb4: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+R0 at 3f50a08d: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+R0 at 70d30326: 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+listing w2/listing-r-c-h.md: 3f50a08d fb9ac94647ae20cb4aec3be1ff84efcd8d176543 head fb9ac94647ae20cb4aec3be1ff84efcd8d176543
+listing w2/listing-r-c-h.py: 3f50a08d 2fd70927462b6cbf7078aed9d324ec8d850bbbdd head 2fd70927462b6cbf7078aed9d324ec8d850bbbdd
+listing w2/listing-r-c-h-note-2026-12-07.md: 3f50a08d aed4d1e88ce26e9893cc506a6fb8377e5b56eb7c head aed4d1e88ce26e9893cc506a6fb8377e5b56eb7c
+rule files at head:
+  100644 blob 6fac0ec7d68b647b94b36415b4b6ee3df8547952	docs/evidence/sjl-15-001/decision-rule-area-revised-2026-11-16.md
+  100644 blob b8da705a25a7226aecb4bd4063c61ceea293b303	docs/evidence/sjl-15-001/decision-rule-area-revised-2026-11-16b.md
+  100644 blob 28a1b22a4b6b406bfa7b3b5d0474d0482cb36425	docs/evidence/sjl-15-001/decision-rule-area-revised-2026-11-23.md
+  100644 blob 220c055e31a50451f03d08cabe4b200e5d6c1c43	docs/evidence/sjl-15-001/decision-rule-area-revised-2026-11-28.md
+  100644 blob 4bcdd4c4187535cc8286ab95961f129f5a772407	docs/evidence/sjl-15-001/decision-rule-area-revised-2026-11-30.md
+  100644 blob 7a35664a2a26bb0c8e63ad581fc7022ebe2a3355	docs/evidence/sjl-15-001/decision-rule-area-revised-2026-11-30b.md
+  100644 blob 7bf0fca08b9d4bd4032d3e467454b07b39005784	docs/evidence/sjl-15-001/decision-rule-area-revised-2026-11-30c.md
+  100644 blob 2f0f9f3bc5680a87f84c8c2f627046206b873430	docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04-admitted.tsv.gz
+  100644 blob d031b3fe2ea9553f136daf4eef793d8856966ead	docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04.md
+  100644 blob 0fb5be7d7f8a382c85fdf43f18eb31f007ae9944	docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04b-admitted.tsv.gz
+  100644 blob 743fe6894653dbf3bfdc2f667fc736bff8150b5f	docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04b.md
+  100644 blob 565f8936597fda2d281b6b3a543148c32cc93bec	docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04c-admitted.tsv.gz
+  100644 blob 365477595424b9835236d394d240affeb84f7f05	docs/evidence/sjl-15-001/decision-rule-area-revised-2026-12-04c.md
+  100644 blob 2ddc5203f61bf0a470e51f53fc7917990c1f3f26	docs/evidence/sjl-15-001/decision-rule-area.md
+blob README.md: e9aab24d7821c90d1fb141938a60a6aaae9404cd
+blob manifest.json: cdf7ac7b5bd7d332d6d70e9cd57c33751a80be20
+blob w2/after/judgement/parts/census-summary.txt: 04efa71341dad4deeafd55f941a3cb947fca4e38
+blob w2/after/judgement/parts/census-moves.tsv: b30e9963f70b4f1ecc37415810746ae8ef700f0e
+blob w2/after/judgement/parts/b4-differences.tsv: 539f400d8cc4a94b251eef9cff346c5e6ae4348c
+blob w2/after/judgement/parts/b4-summary.txt: cdc71340797e05408fc403ba40bd23323790eb8a
+blob w2/after/judgement/partj/partj-reads.txt: eb21939fb48da539286cf1759ae320606621d13f
+blob src/Broiler.VM.Profile.JavaScript/docs/decisions/0088-static-semantics-move-to-the-shared-frontend.md: 2760a14c45daa852a4452d32888d4b1dbd4af72b
+blob docs/javascript-shared-libraries/status.md: 7705005db4dac721a19bacb20dbe40d81b5beb3a
+blob docs/javascript-shared-libraries/milestones/sjl-15-static-semantics.md: f68e3ac8012f451ec86144bbff78d3da1fc58af8
+blob eng/compare-parse-corpus.py: 46ecf36475e2b57286245cf83f46d389620e66a4
+JSD-0089: 100644 blob a43758173536aa45fc77f1828db78dd0e2b74224	src/Broiler.VM.Profile.JavaScript/docs/decisions/0089-the-slice-path-is-rebuilt-on-the-shared-tree-and-model.md
+bundle files at head: 3478
+disk: 10543 MiB free on /; /dev/shm 16088 MiB free
+loadavg: 0.53 0.25 0.10 1/143 437
+/home/user: Broiler.VM broiler-platform broiler.js broiler.regex broiler.unicode js-ci-teststep-build js-s115 js-w2jbase-build js-w2perf-build sjl155-backup vm-w1-build vm-w2 vm-w2-build vm-w2ev 
+w2 build dirs: (none means empty)
+gate lock: -rw-r--r-- 1 root root 0 Dec  8 05:34 /dev/shm/s2-gate.lock
+/dev/shm: rclone-vfscache s2-gate.lock 
+/proc/locks:
+  1: FLOCK  ADVISORY  WRITE 128 fe:00:679940 0 EOF
+dotnet-like processes: 
+ev/ entries: cr-lines-review.txt notes-j notes-k verifiers-kept 
+brief sha256: d34c7c5ebda1aa4551060b33021339dc15d74c1b7ab45030c14597b8d20d5e16
+W2-9 brief sha256: b921e513e94b58f2a6cb9e34795f35356da347743959b053ba4111593c339988
+common rules sha256: 1baf50abe2cf10145779216a7447769e3d232d7429a602ca053d4e6296add836
+gate scripts: 56c81ca44a7c7a580b9175f4763d16166cc4d517d2b5cf002a84caa88a7f55aa  sjl-rest/s2/ev2/scripts/run.sh;9061c28c15b706a90c44cada2e1d5ae1335f3f7d3c53d894fff4b2f06c7a819b  sjl-rest/s2/ev2/scripts/gate.sh;f405ecf873173e8742cbfe3798b810e8d2abcf6f31a155cdcc5c8c08f468c344  sjl-rest/s2/ev2/scripts/machine.sh;d83c3d96eafaf96e7e9e3ce96a4c53f6d07ee6ba1219e28d2b626d2602845f41  sjl-rest/s2/ev2/scripts/timed.py;
+notes-j hashes:
+  60fd78ae3d242933cb1a1cd3afa834a4ad3fa70d43a8889c368b15182fbc5a83  readings.md
+  f6f4c286522235313d73908288dc1d2089989449a358dee2a096885676187301  readings-addendum-2026-12-07.md
+  1428630d21ed45fc744dd4f8e6065cfcb0f053377f30c61b85fae96bd9c06e9c  readings-addendum-2-2026-12-07.md
+  e795cd8c00dd1a08167364f3e4f70a089be05ad7ea9f2367202c8b29dad1dc9b  pr-body.md
+  255b73ced764cb19006ddb4b64aad47fa7a46e267670f9a46dcc2e5e0f39792e  scripts/blobcheck-w2.sh
+  8cf385969d5a060177222fe3af7b60098f58e3cc3addac42e8b095c000459bd1  scripts/final-w2-steps-v1.sh.txt
+  7e4a5f3d662ba09c5e44f6cc92c667fc8163a838eac0e4bacfb2aa1db23ba058  scripts/final-w2-steps.sh
+  cbc081f00b3c4a4598cb08cc2a919a01a7e12022ab1a3315bc897f0f3fed5a9e  scripts/final-w2.sh
+  6b9899f60c5305b502cd41928bd14753ac879fc328e975f391a2dcd1cf1cb0b4  scripts/git-reads-w2.sh
+  607d933bdd5bf111ebec2365b2360c503ca201af36060474d2de3f26a33a9f44  scripts/hashcheck-w2.py
+  1f912828cd5b52339e95c3a4f039e65a3906cf810771e9d3fbcc50fe4e2004c8  scripts/import-w2-v1.sh.txt
+  72db0442e1a0ae2899231abf94ed32b349986614af410b7550549a4d9a9dda16  scripts/import-w2.sh
+  d27521db5f7a52f9ac10be067799400af219269639fdf7a109fd015119a75e6e  scripts/manifest-check-w2.py
+  67acb397fea7b27d806cb2dc191224d5a67e115592a5f37beca8ab8fa8a4ee61  scripts/manifest-w1.py.txt
+  02aa572ca78c5f01de96e8d3e17eb8d8cb1d244d5656b73f42239989f0b05039  scripts/manifest-w2-v1.py.txt
+  3d5c241e8969d4b323259581450f601f4611959ab93edc35fcadaa96f376ae59  scripts/manifest-w2.py
+  74a604641697e9bcdd4babf6ce3f9900b048e6ff952ff2dc7a918201b63b127b  scripts/parta-reads-w2.py
+  b5f36e241b747fde3b2320aad3fcfbcd263d86139dbefa5dbf691fb7c65451fd  scripts/partc-w2.py
+  0b16f7c98c67803691afeebc12857ed174a4c113e90079042b573d614026ed16  scripts/parts-b4-w2-v1.py.txt
+  b67ddd9c47fecd4f0bfcb94aa66fbc2b9338486ec6da3e829bb49ca49d19d008  scripts/parts-b4-w2.py
+  bce0834b89a1d5111a7775aa97dfec55068f6351ae40cf0a9d700c466f1a4577  scripts/parts-census-w2.py
