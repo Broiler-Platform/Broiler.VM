@@ -1,0 +1,33 @@
+# W2-9 git reads, 2026-12-07T22:11:27Z, in /home/user/vm-w2ev (branch sjl-15-001-w2-evidence, HEAD 8447a61d8644fad8a56d53be7510aecb06b62471)
+fetch: 2026-12-07T22:11:27Z, remote refs: 86
+origin/main c95834e9273c3e484a43c24a4ca54cc1267fdaa5; ls-remote main c95834e9273c3e484a43c24a4ca54cc1267fdaa5; push ref 3f50a08d446c4ae9c85d2954b37ef3a2d16c0e92
+R0 blob at 8b4e7d62 (8b4e7d621476): 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+R0 blob at 2e41affb (2e41affbd2bc): 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+R0 blob at 4e86bdb4 (4e86bdb4a11e): 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+R0 blob at HEAD (8447a61d8644): 2ddc5203f61bf0a470e51f53fc7917990c1f3f26
+git diff --stat 4e86bdb4 HEAD -- 'docs/evidence/sjl-15-001/decision-rule-area*': []
+git diff --stat 3f50a08d HEAD -- the listing, its script, the dated note: []
+is-ancestor 8b4e7d62 2e41affb: yes
+is-ancestor 0ef50e22 2e41affb: yes
+is-ancestor 61a9c37f 2e41affb: yes
+is-ancestor 467ad7c395234b335c816b8f49ae5b505740e32c 2e41affb: yes
+is-ancestor 7661ae1e 2e41affb: yes
+is-ancestor 8b4e7d62 0ef50e22: yes
+after 4e86bdb4: 4e86bdb4a11eee0899967b8c73d12bd502d8df5c parents 2e41affbd2bcb20e09823f260764af64671596b1 d48bc72bc3fa002f57fc0b08b82335f37790df55
+4e86bdb4^1 = 2e41affbd2bcb20e09823f260764af64671596b1; 4e86bdb4^2 = d48bc72bc3fa002f57fc0b08b82335f37790df55
+rev-list --first-parent 2e41affb..4e86bdb4: 4e86bdb4a11eee0899967b8c73d12bd502d8df5c 
+main c95834e9: c95834e9273c3e484a43c24a4ca54cc1267fdaa5 parents 4e86bdb4a11eee0899967b8c73d12bd502d8df5c committed 2026-12-07T14:56:27+01:00; files: 10, all under: src/Broiler.VM.HyperV 
+evidence branch from 4e86bdb4: 7 commits; merge-base with origin/main 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+vectors.pin at 2e41affb: # revision. `revision` is the Broiler.JS commit that carries it, an immutable commit and never a # branch name, and the corpus at that commit is at corpus revision 45 (its REVISIONS.md). # HOW IT WAS TAKEN. On 2026-12-03, with `git archive` of that commit, twice, into two files: the two 
+blob .github/workflows/test262-evidence.yml: base 740a70f8d919ced6cd4bdf31f8bb2408f12fdcf7 after 740a70f8d919ced6cd4bdf31f8bb2408f12fdcf7
+blob eng/test262-evidence.py: base 55f71ee3da6844dd3e3aeb23ea98d24143222a88 after 55f71ee3da6844dd3e3aeb23ea98d24143222a88
+blob eng/compare-parse-corpus.py: base 46ecf36475e2b57286245cf83f46d389620e66a4 after 46ecf36475e2b57286245cf83f46d389620e66a4
+blob eng/compare-test262-forms.py: base 48e3091a872921849bab1f903b46698be0c69e33 after 48e3091a872921849bab1f903b46698be0c69e33
+blob src/compositions/Broiler.VM.Composition.JavaScript.SliceCompiler/ParseCorpus.cs: base 3983edd2e44442e16ce8e3a19f589b7a4fa39794 after 3983edd2e44442e16ce8e3a19f589b7a4fa39794
+blob src/tests/corpus/parse-1/corpus.manifest: base 2419aa2aabda30a9d3ca9aa703d38c6455859441 after 2419aa2aabda30a9d3ca9aa703d38c6455859441
+SJL-11.4: remote refs carrying regexp-duplicate-named-groups in a SuiteFeatures.cs:
+  matches: 0 over 86 remote refs
+git diff --name-status 2e41affb 4e86bdb4 -- src/Broiler.VM.Profile.JavaScript.Compiler (deleted and added):
+  D	src/Broiler.VM.Profile.JavaScript.Compiler/SliceParser.cs
+  D	src/Broiler.VM.Profile.JavaScript.Compiler/SliceSyntax.cs
+  D	src/Broiler.VM.Profile.JavaScript.Compiler/SliceTokenizer.cs

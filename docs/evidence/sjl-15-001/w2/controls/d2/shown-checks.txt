@@ -1,0 +1,8 @@
+PASS D-1 the copy with the control file built: the solution build exited 0 with no error CS
+PASS D-2 I5_No_Retired_Member_Is_Declared_Again failed at its Assert.Empty (I5 refused a declaration)
+PASS D-3 the refused declaration is in the control file (its path, as far as xUnit prints it)
+PASS D-4 I5_A_Retired_Member_Declared_Again_Is_Reported passed
+PASS D-5 two I5 tests ran
+PASS R-1 the reverted tree's file list equals the clean archive's
+PASS R-2 the reverted build's slice compiler binaries equal W2-7's arm A list
+PASS R-3 both I5 tests pass on the reverted build

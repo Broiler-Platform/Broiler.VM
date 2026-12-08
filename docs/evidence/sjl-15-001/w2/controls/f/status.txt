@@ -1,0 +1,26 @@
+2026-12-07T17:51:39Z start control f pid 10486; 11031 MiB free
+2026-12-07T17:51:41Z start build (10855 MiB free)
+2026-12-07T17:52:44Z end build rc=0
+2026-12-07T17:52:44Z start fuzz-slice-1-control (answer step: its exit is read, not rerun)
+2026-12-07T17:53:00Z end fuzz-slice-1-control rc=1
+2026-12-07T17:53:00Z start fuzz-slice-2-control (answer step: its exit is read, not rerun)
+2026-12-07T17:53:15Z end fuzz-slice-2-control rc=1
+2026-12-07T17:53:15Z start fuzz-slice-3-control (answer step: its exit is read, not rerun)
+2026-12-07T17:53:28Z end fuzz-slice-3-control rc=1
+2026-12-07T17:53:28Z start fuzz-slice-4-control (answer step: its exit is read, not rerun)
+2026-12-07T17:53:44Z end fuzz-slice-4-control rc=1
+2026-12-07T17:53:44Z start fuzz-wide-control (answer step: its exit is read, not rerun)
+2026-12-07T17:53:56Z end fuzz-wide-control rc=0
+2026-12-07T17:53:56Z made /home/user/w2-after-build for the reverted build (marker /home/user/w2-after-build/.w2-8-made)
+2026-12-07T17:53:57Z f reverted tree moved to /home/user/w2-after-build/tree, bin/ obj/ removed; content-sha256 cb89f0e0a72d1022347a07f98003a0bc6ef8d1e48d9e4424e1d611d848f1d7de
+2026-12-07T17:53:57Z start f-reverted-build (10854 MiB free)
+2026-12-07T17:54:59Z end f-reverted-build rc=0
+2026-12-07T17:54:59Z start fuzz-slice-1-reverted (answer step: its exit is read, not rerun)
+2026-12-07T17:55:27Z end fuzz-slice-1-reverted rc=0
+2026-12-07T17:55:27Z start fuzz-slice-2-reverted (answer step: its exit is read, not rerun)
+2026-12-07T17:56:01Z end fuzz-slice-2-reverted rc=0
+2026-12-07T17:56:01Z start fuzz-slice-3-reverted (answer step: its exit is read, not rerun)
+2026-12-07T17:56:33Z end fuzz-slice-3-reverted rc=0
+2026-12-07T17:56:33Z start fuzz-slice-4-reverted (answer step: its exit is read, not rerun)
+2026-12-07T17:57:02Z end fuzz-slice-4-reverted rc=0
+2026-12-07T17:57:03Z build trees deleted (/home/user/w2-ctl-build, /home/user/w2-after-build/tree, /home/user/w2-after-build); 11028 MiB free

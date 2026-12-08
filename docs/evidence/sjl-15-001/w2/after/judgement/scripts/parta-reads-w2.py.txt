@@ -1,0 +1,32 @@
+"""parta-reads-w2.py <bundle w2 dir> <out>: W2-9's read of part A's completeness at window 2 from the imported artifacts
+(reading A1) and of the two same-form comparisons' rows (reading A3). Reads only."""
+import gzip, json, os, re, sys
+W, out = sys.argv[1], sys.argv[2]
+L = []
+for side in ('base', 'after'):
+    x = os.path.join(W, side, 'hosted', 'extracted')
+    run = open(os.path.join(x, 'run.txt')).read()
+    tc = re.search(r'^tested commit: (\S+)', run, re.M).group(1); tt = re.search(r'^tested tree: (\S+)', run, re.M).group(1)
+    dr = re.search(r'^dispatched ref: (.+)$', run, re.M).group(1)
+    L.append('%s: tested commit %s, tested tree %s, dispatched ref %s' % (side, tc, tt, dr))
+    for form in ('bytecode', 'native'):
+        shards = sorted(os.listdir(os.path.join(x, 'shards', 'wide-' + form)))
+        rl = open(os.path.join(x, 'wide-%s.run.log' % form)).read()
+        codes = re.findall(r'^exit code: (\d+)$', rl, re.M)
+        j = json.load(open(os.path.join(x, 'wide-%s.test262.json' % form)))
+        bl = open(os.path.join(x, 'wide-%s.binaries.log' % form)).read()
+        hexes = re.findall(r'^[0-9a-f]{64}  (\S+)$', bl, re.M)
+        # the log gives one line per list: the SHA-256 of that list and the job that built it
+        lists = re.findall(r'^([0-9a-f]{64})  (\S+)$', bl, re.M); blocks = lists
+        distinct = len({h for h, _ in lists})
+        ok = len(shards) == 16 and codes and codes[-1] in ('0', '1', '4') and j['retention']['retainable'] and j['coverage']['whole'] and distinct == 1
+        L.append('  %s %s: shard logs %d (%s..%s); run log exit code %s; retention retainable=%s; coverage whole=%s; binaries log %d lists, %d distinct; complete=%s'
+                 % (side, form, len(shards), shards[0], shards[-1], codes[-1] if codes else '-', j['retention']['retainable'], j['coverage']['whole'], len(blocks), distinct, ok))
+for pair in ('bytecode', 'native'):
+    t = open(os.path.join(W, 'after', 'parta-comparisons', 'same-form-%s.txt' % pair)).read()
+    m = re.search(r'# (\d+) variants in both reports, (\d+) differ; (\d+) variant\(s\) present in only one report', t)
+    ex = open(os.path.join(W, 'after', 'parta-comparisons', 'same-form-%s.exit.txt' % pair)).read().strip()
+    L.append('comparison %s: exit %s; variants in both %s, differing %s, present in only one report %s' % (pair, ex, m.group(1), m.group(2), m.group(3)))
+    for line in t.splitlines():
+        if line and not line.startswith('#'): L.append('  row: ' + line)
+open(out, 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))

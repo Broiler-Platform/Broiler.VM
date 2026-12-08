@@ -1,0 +1,7 @@
+cli/jit publish exit 0
+cli/jit/runs run exit 0
+cli/trimmed publish exit 0
+cli/trimmed/runs run exit 0
+cli/aot publish exit 0
+cli/aot/runs run exit 0
+cli: every mode published and run: True

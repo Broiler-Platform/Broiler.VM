@@ -1,0 +1,29 @@
+"""partc-w2.py <bundle w2 dir> <out>: W2-9's reading C2 at window 2: every B4 compilation accepted in W2-7's run 1, its
+sha256, length and binding table (the note of an accepted row) compared across run 1, run 2 and run 3's two
+compilations; and, as data beside it, the determinism tool's own B1/B3 summary. Reads only."""
+import gzip, os, sys
+W, out = sys.argv[1], sys.argv[2]
+def rows(p, two=False):
+    d = {}
+    for l in gzip.open(p, 'rt', encoding='utf-8'):
+        if l.startswith('#') or l.startswith('id\t'): continue
+        c = l.rstrip('\n').split('\t')
+        if c[1] != 'B4': continue
+        k = (c[0], c[2], c[3])
+        d[k] = [(c[4], c[6], c[7], c[8])] + ([(c[9], c[11], c[12], c[13])] if two else [])
+    return d
+r1 = rows(os.path.join(W, 'after/parse-corpus-run1.tsv.gz')); r2 = rows(os.path.join(W, 'after/parse-corpus-run2.tsv.gz'))
+r3 = rows(os.path.join(W, 'after/parse-corpus-run3.tsv.gz'), two=True)
+pop = [k for k, v in r1.items() if v[0][0] == 'accepted']
+bad = []
+for k in pop:
+    four = [r1[k][0], r2.get(k, [None])[0]] + r3.get(k, [None, None])
+    if any(x is None or x != four[0] for x in four): bad.append((k, four))
+L = ['# part C at window 2 (reading C2): B4 compilations accepted in W2-7 run 1, each compared across run 1, run 2 and run 3\'s two compilations (outcome, sha256, length, binding table); partc-w2.py',
+     'B4 rows: run 1 %d, run 2 %d, run 3 %d' % (len(r1), len(r2), len(r3)),
+     'population (accepted in run 1): %d' % len(pop),
+     'compilations whose four results are not one hash and one binding table: %d' % len(bad)]
+for k, f in bad[:20]: L.append('  ' + repr((k, f)))
+t = open(os.path.join(W, 'after/compare/determinism-runs-1-2-3.tsv'), encoding='utf-8').read().split('\n')
+L.append('the determinism tool (B1 and B3, data beside C2): ' + ' | '.join(x for x in t if x.startswith('# compilations')))
+open(out, 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))

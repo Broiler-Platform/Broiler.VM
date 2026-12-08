@@ -1,0 +1,34 @@
+SJL-15: records: dated note on part S's window-2 listing after review
+
+Review of w2/listing-r-c-h.md found three readings in it that W2-9 and
+the owner must read, and one inaccurate line. The listing and its script
+are frozen. Neither is edited, and the script was not run again. A dated
+note beside them, w2/listing-r-c-h-note-2026-12-07.md, records:
+
+- T041590 and T041591 are listed in class H (H23 at 49:2). Each was
+  refused at the base with the single diagnostic 2005:49:1. The H23
+  guard compares the backslash's place, but the base reports 2005 where
+  the string token starts, so the guard never matched. The two inputs
+  have class R's shape. Both readings are written down; neither is
+  chosen.
+- Class R's condition on the paired wide row is a predeclared reading
+  that R16b and the plan do not have. Under it, 9,174 base refusals of
+  class R shape are "not in a class", each paired with an accepted
+  wide row. The alternative not taken is named.
+- Class C names one pool of files for each census rather than files
+  for each line. The census-test line ConstructOutsideManifest|20 names
+  no file under its code. This is an item for the owner before W2-9
+  judges census moves.
+- The listing's line 8 says the script reads none of the outputs seen
+  before it was written. The script does read the three dated files'
+  lists, for section 7's check and section 6's 12-04c column, though
+  for no class.
+
+The note also names the layout followed: the script sits beside its
+listing, as in pin-13, not under stages/<stage>/scripts/.
+manifest.json is not collected again here; that stays with W2-9. No
+source file, test input, rule file or retained output changes. No
+clause is met and nothing is accepted.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EvynDJNoDfZb8zqpgEWykW

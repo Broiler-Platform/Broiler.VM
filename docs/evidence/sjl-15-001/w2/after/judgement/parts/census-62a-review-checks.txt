@@ -1,0 +1,92 @@
+# census-62a-review-checks-w2.py (W2-9b fixer; information only, written after the output and the review were seen)
+# evidence head 29f53ddad582574ee92673df3d19edcb7d657ee1; base tree 2e41affbd2bcb20e09823f260764af64671596b1
+
+## census-inputs
+(4) B4-moved files outside the pool, every manifest path under inputs/, by extension: js 1269, mjs 2 (total 1271; .js 1269)
+(1) .js files outside the pool, B4-moved: 1269 (census-file rows among them 3); not census-file rows and not shown to parse at both under the hashed terms: B4-moved 0, any 2; under the hashed terms with a lowering code shown at the after commit as at the base: any 0
+    unshown: V000001 inputs/broiler-vm/generated/refuse-more-constants-than-the-pool-admits.js goal script moved no base 2302:1:1 after 2302:1:1
+    unshown: V000002 inputs/broiler-vm/generated/refuse-more-locals-than-the-frame-admits.js goal script moved no base 2301:1:1 after 2301:1:1
+(1) after first-refusal lines against the after B4 lists refused with no admission code, first code by name (script goal), by pool status: name | census line | pool | outside
+    ConstWithoutInitialiser | 1 | 1 | 0
+    DuplicateLexicalDeclaration | 11 | 11 | 0
+    ExpectedToken | 80 | 80 | 0
+    IllegalBreak | - | 1 | 0   (differs)
+    IllegalContinue | - | 2 | 0   (differs)
+    ImportMetaOutsideModuleGoal | 1 | 1 | 0
+    InvalidAssignmentTarget | 11 | 11 | 0
+    InvalidRegularExpression | 53 | 53 | 0
+    LegacyOctalInStrictCode | 4 | 4 | 0
+    MalformedNumericLiteral | 12 | 12 | 0
+    MisplacedSuper | - | 4 | 0   (differs)
+    ModuleDeclarationOutsideModuleGoal | 11 | 11 | 0
+    NestingTooDeep | 4 | 5 | 0   (differs)
+    ReservedWordAsBinding | 14 | 14 | 0
+    TooManyConstants | - | 0 | 1
+    TooManyLocals | - | 0 | 1
+    UndeclaredPrivateName | - | 1 | 0   (differs)
+    UnexpectedCharacter | 18 | 18 | 0
+    UnexpectedToken | 111 | 111 | 0
+    UnknownEscapeSequence | 1 | 1 | 0
+    UnterminatedComment | 5 | 5 | 0
+    UnterminatedRegularExpression | 2 | 2 | 0
+    UnterminatedStringLiteral | 7 | 7 | 0
+    UnterminatedTemplateLiteral | 4 | 4 | 0
+    VarAndLexicalCollision | 2 | 2 | 0
+    outside the pool, refused at the after commit with no admission code: 2; V000001 inputs/broiler-vm/generated/refuse-more-constants-than-the-pool-admits.js goal script 2302:1:1; V000002 inputs/broiler-vm/generated/refuse-more-locals-than-the-frame-admits.js goal script 2301:1:1
+(2) files whose base B4 list names the construct Export: 7; base census ['Export|7|7']; after census no Export line
+    pool, goal script, B4-moved: 7
+    outside, not a census-file row, B4-moved, by the kinds Export and Import named at the base: 
+(3) files whose B4 messages name a decorator: 0; census base -, after -
+
+## census-test
+(4) B4-moved files outside the pool, every manifest path under test/, by extension: js 27417 (total 27417; .js 27417)
+(1) .js files outside the pool, B4-moved: 27417 (census-file rows among them 79); not census-file rows and not shown to parse at both under the hashed terms: B4-moved 321, any 743; under the hashed terms with a lowering code shown at the after commit as at the base: any 743
+    unshown: T001087 test/built-ins/AbstractModuleSource/length.js goal module moved no base 2104:15:17;2104:15:7;2206:15:1;2104:15:18;2104:15:29;2206:15:25;2104:15:52;2104:16:15;2206:16:1;2104:16:20;2206:16:16;2104:16:43;2104:16:53;2104:17:3;2104:18:3;2104:19:3;2104:20:3 after 2104:15:17;2104:15:7;2206:15:1;2104:15:18;2104:15:29;2206:15:25;2104:15:52;2104:16:15;2206:16:1;2104:16:20;2206:16:16;2104:16:43;2104:16:53;2104:17:3;2104:18:3;2104:19:3;2104:20:3
+    unshown: T001088 test/built-ins/AbstractModuleSource/name.js goal module moved no base 2104:18:17;2104:18:7;2206:18:1;2104:18:18;2104:18:29;2206:18:25;2104:18:52;2104:19:15;2206:19:1;2104:19:20;2206:19:16;2104:19:43;2104:19:51;2104:20:3;2104:20:10;2104:21:3;2104:22:3;2104:23:3 after 2104:18:17;2104:18:7;2206:18:1;2104:18:18;2104:18:29;2206:18:25;2104:18:52;2104:19:15;2206:19:1;2104:19:20;2206:19:16;2104:19:43;2104:19:51;2104:20:3;2104:20:10;2104:21:3;2104:22:3;2104:23:3
+    unshown: T001089 test/built-ins/AbstractModuleSource/proto.js goal module moved no base 2104:14:17;2104:14:7;2206:14:1;2104:14:18;2104:14:29;2206:14:25;2104:14:52;2104:15:17;2104:15:7;2206:15:1;2104:16:24;2104:16:9;2206:16:3;2104:16:29;2206:16:25;2104:17:11;2206:17:3;2104:18:3 after 2104:14:17;2104:14:7;2206:14:1;2104:14:18;2104:14:29;2206:14:25;2104:14:52;2104:15:17;2104:15:7;2206:15:1;2104:16:24;2104:16:9;2206:16:3;2104:16:29;2206:16:25;2104:17:11;2206:17:3;2104:18:3
+    unshown: T001090 test/built-ins/AbstractModuleSource/prototype.js goal module moved no base 2104:17:17;2104:17:7;2206:17:1;2104:17:18;2104:17:29;2206:17:25;2104:17:52;2104:18:15;2206:18:1;2104:18:20;2206:18:16;2104:18:43;2104:18:56;2104:19:3;2104:19:35;2104:19:14;2206:19:10;2104:20:3;2104:21:3;2104:22:3 after 2104:17:17;2104:17:7;2206:17:1;2104:17:18;2104:17:29;2206:17:25;2104:17:52;2104:18:15;2206:18:1;2104:18:20;2206:18:16;2104:18:43;2104:18:56;2104:19:3;2104:19:35;2104:19:14;2206:19:10;2104:20:3;2104:21:3;2104:22:3
+    unshown: T001091 test/built-ins/AbstractModuleSource/prototype/Symbol.toStringTag.js goal module moved no base 2104:23:17;2104:23:7;2206:23:1;2104:23:18;2104:23:29;2206:23:25;2104:23:52;2104:24:15;2206:24:1;2104:24:41;2104:24:20;2206:24:16;2104:24:59;2206:24:53;2104:24:73;2104:25:3;2104:26:3;2104:27:3;2206:27:8;2104:28:3;2206:28:10;2104:29:4;2104:30:3;2104:34:109;2104:34:52;2104:34:27;2206:34:21;2104:34:78;2104:34:57;2206:34:53;2104:34:96;2206:34:90;2104:35:17;2104:35:7;2206:35:1;2104:35:18;2104:35:38;2104:36:17;2104:36:7;2206:36:1;2104:36:34;2104:36:29;2206:36:41;2104:37:17;2104:37:7;2206:37:1;2104:37:34;2104:37:29;2104:37:60;2104:37:39;2206:37:35;2206:37:73 after 2104:23:17;2104:23:7;2206:23:1;2104:23:18;2104:23:29;2206:23:25;2104:23:52;2104:24:15;2206:24:1;2104:24:41;2104:24:20;2206:24:16;2104:24:59;2206:24:53;2104:24:73;2104:25:3;2104:26:3;2104:27:3;2206:27:8;2104:28:3;2206:28:10;2104:29:4;2104:30:3;2104:34:109;2104:34:52;2104:34:27;2206:34:21;2104:34:78;2104:34:57;2206:34:53;2104:34:96;2206:34:90;2104:35:17;2104:35:7;2206:35:1;2104:35:18;2104:35:38;2104:36:17;2104:36:7;2206:36:1;2104:36:34;2104:36:29;2206:36:41;2104:37:17;2104:37:7;2206:37:1;2104:37:34;2104:37:29;2104:37:60;2104:37:39;2206:37:35;2206:37:73
+(1) after first-refusal lines against the after B4 lists refused with no admission code, first code by name (script goal), by pool status: name | census line | pool | outside
+    ArgumentsInClassInitialiser | - | 59 | 0   (differs)
+    ConstWithoutInitialiser | 11 | 11 | 0
+    ConstructOutsideManifest | 20 | 0 | 0   (differs)
+    ConstructTheLoweringHasNoArmFor | - | 1 | 0   (differs)
+    CoverInitialiserOutsidePattern | 1 | 1 | 0
+    DuplicateLexicalDeclaration | 240 | 238 | 0   (differs)
+    DuplicateProtoProperty | - | 1 | 0   (differs)
+    ExpectedToken | 427 | 261 | 0   (differs)
+    IllegalBreak | - | 14 | 0   (differs)
+    IllegalContinue | - | 17 | 0   (differs)
+    ImportMetaOutsideModuleGoal | 10 | 1 | 0   (differs)
+    InvalidAssignmentTarget | 431 | 423 | 0   (differs)
+    InvalidRegularExpression | 379 | 379 | 0
+    LegacyOctalInStrictCode | 10 | 10 | 0
+    MalformedNumericLiteral | 79 | 79 | 0
+    MisplacedSuper | - | 138 | 0   (differs)
+    ModuleDeclarationOutsideModuleGoal | 725 | 8 | 0   (differs)
+    NestingTooDeep | - | 1 | 0   (differs)
+    NewTargetOutsideFunction | 3 | 2 | 0   (differs)
+    ReservedWordAsBinding | 483 | 482 | 0   (differs)
+    ReturnInStaticBlock | 1 | 1 | 0
+    ReturnOutsideFunction | 13 | 12 | 0   (differs)
+    UndeclaredPrivateName | - | 92 | 0   (differs)
+    UnexpectedCharacter | 110 | 110 | 0
+    UnexpectedToken | 1832 | 1798 | 0   (differs)
+    UnknownEscapeSequence | 28 | 28 | 0
+    UnterminatedComment | 2 | 2 | 0
+    UnterminatedRegularExpression | 21 | 21 | 0
+    UnterminatedStringLiteral | 16 | 16 | 0
+    VarAndLexicalCollision | 70 | 69 | 0   (differs)
+    goal-module | - | 324 | 0   (differs)
+    outside the pool, refused at the after commit with no admission code: 0
+(2) files whose base B4 list names the construct Export: 414; base census ['Export|414|735']; after census no Export line
+    outside, not a census-file row, goal module, B4-moved: 148
+    outside, not a census-file row, goal module, not moved: 179
+    pool, goal module, B4-moved: 84
+    pool, goal module, not moved: 1
+    pool, goal script, B4-moved: 2
+    outside, not a census-file row, B4-moved, by the kinds Export and Import named at the base: Export 54, Export,Import 94
+(3) files whose B4 messages name a decorator: 20; census base ['ConstructOutsideManifest|20'], after ['ConstructOutsideManifest|20']
+    pool, goal script, named at base/after, not moved, base codes 2104, after codes 2104: 20
+
+(4) B4-moved files outside the pools, both censuses: every extension 28688; .js (the files the census reads) 28686; 62a's question: 28687

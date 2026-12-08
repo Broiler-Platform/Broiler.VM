@@ -1,0 +1,1 @@
+scripts-w27.sha256 and scripts-w27-models.sha256 written 2026-12-07T13:09:13Z, before any W2-7 run or self-test (no run of W2-7 started; ev/after, ev/base-bytes, ev/measurement absent: 0 of 3 exist); scripts made read-only

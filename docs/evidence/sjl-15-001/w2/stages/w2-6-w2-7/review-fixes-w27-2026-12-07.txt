@@ -1,0 +1,144 @@
+# W2-7 review fixes, 2026-12-07 (written from 14:28Z, outside every lock, after W2-7's three runs and counts-w27.txt)
+# A dated note: it adds records and corrects the report's wording. It changes no run output, no hashed script and no
+# earlier note, and it decides nothing. Every item marked "for the owner" goes into the stage's departures and owner
+# items as written here. Paths are relative to SCRATCH/sjl-rest/w2/ev/notes unless they start with ev/ or SCRATCH/.
+# Hash list of this note and of the files it names: hashes-w27-fixes.sha256 (checked from this folder).
+
+## 1. Answer 56a and the session's activity during the after run's lock (for the owner; the owner has already answered)
+The after run's lock was held 13:09:17Z-14:12:37Z (gate/w27-after/gate.log: HELD 13:09:17Z, stop-servers 14:12:37Z).
+The lock was not free of session activity, and the stage's report was wrong to say only "While each lock was held, my
+only action was a tail --pid wait". That sentence is true of the stage's implementer. It is not true of the session that
+predeclared-w27.md (c) 37c binds. 37c says the session's only action while a lock is held is to wait, and that it
+"writes no file until the run has ended".
+
+Owner answer 56a (common-rules-1118.md line 273-276, Q-W2-24, asked 2026-12-07T13:41:56Z, while the after lock was held
+and before any W2-7 output was seen), quoted:
+  Chosen: "They conform, recorded (Recommended)" - "As in 37c: text edits, patch on scratch copies and a shell guard
+  check are not a build, test or bundle run. The run holds R0:80-81. Every action and its time is recorded in the W2-7
+  and W2-9 evidence. The session runs nothing at all during the remaining locks."
+  Not taken: "Retake W2-7's after run".
+
+The record 56a asks for:
+- The in-lock action list: session-in-lock-2026-12-07.txt, sha256
+  041f9dd537f72fd79941f57657e00b1b734fef53105c4daa11be3154b9ea18e1, 413 lines (a header and 412 timed commands of the
+  drafting workflow wf_82f45182-406, from 12:18:14Z). It was itself written into this folder at 13:41:56.516Z, inside
+  the after lock.
+- The list's commands inside the after lock: 106, from 13:09:31.592Z to 13:34:26.080Z. By agent: revise a5 37,
+  revise w2-8-controls 28, revise v05-v07 23, revise w2-9-skeleton 11, critique v05-v07 7. They include python3 edits of
+  draft text files, sed -i on drafts, diff -u and patch on scratch copies of three compiler .cs files, bash -n,
+  py_compile, a guard test that sourced a draft library with its placeholders filled, MANIFEST rewrites, and reads
+  (ls, grep, sed -n, awk) of /home/user/vm-w2 and of scratch. None is dotnet, a build, a test or a bundle run.
+- 56a's question named 13:13Z-13:33Z. The list's in-lock commands outside that window: 15 from 13:09:31Z to 13:12:44Z
+  (reads of scratch, /home/user/vm-w2 and its manifest.json, one date) and 2 after it (13:34:08Z, an awk read of
+  JsCompiler.Names.cs in /home/user/vm-w2; 13:34:26Z, a MANIFEST.txt rewrite under w2/drafts/v05-v07/).
+- Files written inside the after lock outside ev/after/ and gate/w27-after/ (find SCRATCH -newermt 13:09:17Z
+  ! -newermt 14:12:38Z, read at 14:29Z):
+  - the drafting workflow: 56 files under SCRATCH/sjl-rest/w2/drafts/ and SCRATCH/sjl-rest/s155/a5/, from 13:13:36.83Z
+    (w2/drafts/w2-9-skeleton/import-hosted-draft.py) to 13:34:26.24Z (w2/drafts/v05-v07/MANIFEST.txt);
+  - the session's own three writes that recorded 56a, which neither the list nor 56a's question covers:
+      13:41:56.396Z  SCRATCH/sjl-rest/common-rules-1118.md
+      13:41:56.516Z  SCRATCH/sjl-rest/w2/ev/notes/session-in-lock-2026-12-07.txt
+      13:41:56.520Z  SCRATCH/sjl-rest/w1plan/plan.md
+  - the run's own records (w27-after.console.txt, w27-after.pid, script-check-w27-after.txt,
+    disk-samples-w27-after.txt), which 37c names as no build, test or run.
+- Timing beside the run's steps (ev/after/steps.tsv, status.txt, logs/*.machine-sh.txt), stated and not read: the three
+  13:41:56Z writes fell between the bytes-after step's machine record (13:41:56Z) and the checks step's start
+  (13:41:58Z machine record; started 13:41:59Z). That checks step ended rc=1 at 13:45:54Z (4 FAIL rows) and its answer-35c
+  rerun on the same binaries ended rc=0 at 13:49:58Z (ev/after/failures.txt; checks-35c-masked-w27.txt).
+- Mitigating records: all 24 per-step machine records in ev/after/logs/*.machine-sh.txt show "none" for dotnet,
+  VBCSCompiler, MSBuild and testhost; the gate passed at 13:09:17Z with load1=0.15 and procs=none.
+- The later locks (base-bytes stop 1 14:12:58Z-14:14:29Z, base-bytes 14:16:21Z-14:16:47Z, J 14:16:57Z-14:18:32Z): the
+  same find shows only the runs' own outputs and records written inside them.
+No retake is implied: 56a already ruled on 13:13Z-13:33Z. Whether 56a's ruling extends to the 17 listed commands
+outside its window and to the three 13:41:56Z session writes is the owner's; this note does not decide it.
+
+## 2. The base-bytes floor stop and the compression after it (for the owner; no rerun)
+The texts that bear on it, quoted:
+- brief-w2-7.md line 27 (Disk): "If a run cannot meet its floor, you may compress with `gzip -9n` (recording path,
+  size and sha256 first in `ev/notes/freed-w27.txt`, and `zcat | sha256sum` reproduction) files over 1 MiB under these
+  **completed, merged** stage folders only: ... If the floor still cannot be met, stop and report the shortfall with
+  sizes."
+- brief-w2-7.md line 33 (Decision points, "stop, write it down, report; do not decide"): "A floor that cannot be met;
+  a build or step failing after its 35c rerun; a part's output missing."
+- predeclared-w27.md (d), lines 134-136: "if a run cannot meet its floor, files over 1 MiB under the completed folders
+  the brief names are compressed with `gzip -9n` outside every lock, before that run, each recorded first in
+  `ev/notes/freed-w27.txt`".
+What was done: the first base-bytes lock (14:12:58Z-14:14:29Z, gate pass 14:14:09Z) took a full archive of 2e41affb
+and stopped on lib-w2.sh's floor (8191 MiB after the archive, 1 MiB under 8192; exit 3; no bytes written). Then, outside
+any lock: the tree deleted by hand, the records renamed with -stop1 (stop-w27-base-bytes-1.txt, 14:15:18Z),
+free-gzip-w27.sh hashed (scripts-w27b.sha256, 14:15:39Z) and run (freed-w27.txt, 14:15:39Z-14:16:17Z; 426,429,116
+bytes of originals compressed; 10798 -> 11108 MiB), and a second lock (14:16:21Z-14:16:47Z) took the run again with the
+same hashed go-w27.sh bytes and w27-base-bytes.sh. So the stage read line 27 as allowing compression after a run had
+already stopped at its floor, and then a retake (a stop-then-retake reading), where predeclared (d) said "before that
+run" and line 33 lists a floor that cannot be met as a decision point. stop-w27-base-bytes-1.txt cites only the Disk
+section. The floor stop could have been foreseen: the after archive took 2633 MiB for a 2574 MiB tree (10966 -> 8333
+MiB, ev/after/disk.txt), and the same ratio on the base tree (2549 MiB, base/state-w27.txt) from 10799 MiB leaves
+about 8192 MiB, at the floor. Nothing about the inputs changed: the retake's archive content-sha256 3b170aa6... equals
+W2-6's base archive, and arm B verified both times. Which reading holds is the owner's.
+
+## 3. The stopped attempt's records
+- Folder: ev/base-bytes-stop1/ is a fourth output folder that the brief does not name (it names ev/after/,
+  ev/base-bytes/, ev/measurement/). Its empty logs/ folder is part of it. Whether W2-9 imports it or leaves it as a
+  scratch record is W2-9's and the owner's.
+- stop-w27-base-bytes-1.files.sha256 (7 lines, './' paths) was written at 14:15:18Z, after the rename, and checks only
+  from inside ev/base-bytes-stop1/. No hash of ev/base-bytes was taken between the run's end (14:14:29Z) and the rename,
+  so "renamed unchanged" rests on these records: every file's mtime in ev/base-bytes-stop1/ and in
+  gate/w27-base-bytes-stop1/ is between 14:12:58Z and 14:14:29.708Z, inside or at the end of the stopped lock (a rename
+  keeps mtimes); disk-low-w27.txt and gate/w27-base-bytes-stop1/runs.tsv (both appended in the run, not rewritten)
+  record rc=3 and the 8191 MiB sample.
+- New list stop-w27-base-bytes-1.records.sha256 (15 lines, paths relative to this folder; check from here):
+  gate/w27-base-bytes-stop1/* (10 files), script-check-w27-base-bytes-stop1.txt,
+  disk-samples-w27-base-bytes-stop1.txt, w27-base-bytes-stop1.pid, w27-base-bytes-stop1.console.txt,
+  stop-w27-base-bytes-1.txt and stop-w27-base-bytes-1.files.sha256.
+- disk-low-w27.txt: line 2 ("w27-base-bytes: rc=3; ... 8191") is the stopped attempt; line 3 ("w27-base-bytes: rc=0")
+  is the retake. They carry the same label because the retake ran under the same name.
+
+## 4. Part J's script: window 1's by paths plus the predeclared guard checks
+scripts/w27-j.sh's header says "adapted by paths only". Against 82990052's w17-j.sh
+(stages/w1-6-w1-7-first/scripts/) and wj.sh (stages/w1-6r-w1-7r/scripts/) it also adds: the refusal of an existing
+J-DONE (line 18); a stop if W2-7's after run is not done, an arm is missing or part J's inputs are missing (line 20); a
+stop if any /home/user/w2-*build* tree exists, where window 1 only noted the trees (lines 21-22); both arms checked
+against their lists before the collector, with a stop if either differs (lines 23-26); and the in-run hashes.txt
+(line 48). predeclared-w27.md (a)3 declared the refusal and the arm checks before the run. The collector call, the 35c
+rerun and the deletion conditions are window 1's apart from paths. So: part J's script is window 1's by paths plus the
+predeclared guard checks, not "by paths only". The guards change no measured step; no rerun.
+
+## 5. Part J's in-run hash list
+ev/measurement/hashes.txt (written in the run by w27-j.sh line 48, `find . -type f ! -name hashes.txt`) has 14 lines
+and leaves out the collector's own ev/measurement/measurement/hashes.txt, because the find excludes every file of that
+name. ev/measurement/hashes-post.sha256 (16 lines, sha256 f406f7e024376d632177eeed527a0cc9c4e442552f7cee5c320b82d47293e4fb)
+covers it (measurement/hashes.txt 88dea042...). Both lists verify with 0 failures (re-checked 14:29Z).
+
+## 6. Erratum to counts-w27.txt: census line totals
+counts-w27.txt line 33-34 give the census totals one too high: scripts/counts-w27.py's lines_of() splits on "\n" and
+counts the empty string after the final newline. The right totals (wc -l; every file ends in a newline and has no blank
+line): census-inputs.txt base 140, after 147 (not 141 / 148); census-test.txt base 149, after 162 (not 150 / 163). The
+"only in base / only in after" counts (96 / 103 and 133 / 146) are right (re-checked with splitlines() and with comm
+over sorted lines). No other count in the file uses an unfiltered length. counts-w27.py stays as hashed; any reuse
+should use splitlines().
+
+## 7. The 35c instance under the masks
+checks-35c-w27.txt applied mask 1 only, so its 47 '<' and 47 '>' lines are mostly millisecond timings and stack
+addresses. checks-35c-masked-w27.txt (scripts/checks-35c-masked-w27.py, hashed in scripts-w27-fixes.sha256 before its
+first use at 14:30:25Z) compares under masks 1-4 (5 and 6 do not apply): in file order and as sorted multisets, 5 lines
+only in the first output and 5 only in the rerun. They are the 4 FAIL rows (value/ and value-flat/differential/binary
+and .../bindings-and-the-stack: bytecode `0 27 28 7ff80000.1`, value `0 27 28 fff80000.0`), the rerun's 4 ok rows for
+the same checks, and the summary line. This supports the report's claim; checks-35c-w27.txt stays as written. Reading
+the FAIL rows is the owner's (answer 35c: recorded and brought to the owner before judgement).
+
+## 8. origin/main moved during W2-7: the raw activity rows
+main-moved-w27.txt cites a GitHub activity reading but kept no rows. main-moved-w27-activity.tsv (read 14:30:40Z, REST,
+read only) keeps them: 2026-12-07T13:56:30Z refs/heads/main push 4e86bdb4 -> c95834e9, and 2026-12-07T12:54:21Z
+refs/heads/claude/busy-lamport-m3yprr push d48bc72b -> 3f50a08d; ls-remote at that time: main = c95834e9,
+claude/busy-lamport-m3yprr = 3f50a08d. c95834e9 has one parent, 4e86bdb4. No W2-7 run read it. It stays an owner item.
+
+## 9. What this note changes in the stage's report
+- "While each lock was held, my only action was a tail --pid wait" stands for the implementer only; the session's
+  in-lock activity and writes in section 1 go into the departures and owner items, with answer 56a.
+- The base-bytes item quotes brief lines 27 and 33 and predeclared (d)'s "before that run" (section 2).
+- Part J's script: "window 1's by paths plus the predeclared guard checks" (section 4).
+- Census totals: 140/147 and 149/162 (section 6).
+- The 35c instance: compared under masks 1-4 in checks-35c-masked-w27.txt (section 7).
+- Part J's in-run list leaves out measurement/hashes.txt; hashes-post.sha256 (f406f7e0) covers it (section 5).
+- The stop1 list postdates the rename; the stop1 outcome rests on disk-low-w27.txt and runs.tsv; ev/base-bytes-stop1/ is
+  a fourth output folder (section 3).

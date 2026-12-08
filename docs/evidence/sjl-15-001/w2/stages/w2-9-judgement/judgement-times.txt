@@ -1,0 +1,5 @@
+2026-12-07T22:11:59Z first part read (part A) begins, after readings.md was hashed at 2026-12-07T22:07:54Z
+2026-12-07T22:19:48Z addendum hashed; parts S and J held for the owner ([O] items 1 and 2)
+2026-12-07T22:29:38Z final check started at 7bf6e201de6f0bc4bbad4b77e751616c425fca55; origin/main c95834e9273c3e484a43c24a4ca54cc1267fdaa5
+2026-12-07T22:33:35Z final check (second taking, v2 archive) started at 2ed2642a219b321bb51eaeb0b022953d3db9fb5a; origin/main c95834e9273c3e484a43c24a4ca54cc1267fdaa5
+2026-12-07T22:54:42Z W2-9's fixer: readings-addendum-2-2026-12-07.md hashed, on the review of 2ed2642a; no part re-read

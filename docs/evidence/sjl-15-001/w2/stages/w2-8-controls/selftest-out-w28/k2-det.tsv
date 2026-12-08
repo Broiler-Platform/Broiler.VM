@@ -1,0 +1,12 @@
+# b4-join determinism (W2-8; bundle sjl-15-001 part C at window 2, R0:193-198); no class is admitted
+# run 1 selftest-out-w28/k2-run1.tsv.gz (one worker)
+# run 2 selftest-out-w28/k2-run2.tsv.gz (one worker)
+# run 3 selftest-out-w28/k2-run3.tsv.gz (two workers, every compilation twice concurrently)
+# population selftest-out-w28/base.tsv.gz: the B4 compilations it accepted
+# manifest-sha256 b27287beaee9856768cc16a9314f03010ac5fe3abd16481258bb58f4e674afaf (every report checked against selftest-out-w28/corpus.manifest)
+# B4 compilations in the population 2
+# B4 compilations whose four results are not one accepted hash and one binding table 1
+#   of which run 1 and run 2 differ 1
+#   of which run 3's two compilations differ 0
+id	population	variant	form	run-1	run-2	run-3a	run-3b
+X000001	B4	script	slice	accepted 091ffec5632560da13f2a77cf1cf544128424b8c9b1e7331fd7bf4ee73d3c9ee 100 [["b","let",0],["a","var",1]]	accepted 015f7e6bc5aeaf483724089e9252cc13b50951a6b69412522765cff4d780306e 100 [["a","var",0],["b","let",1]]	accepted 091ffec5632560da13f2a77cf1cf544128424b8c9b1e7331fd7bf4ee73d3c9ee 100 [["b","let",0],["a","var",1]]	accepted 091ffec5632560da13f2a77cf1cf544128424b8c9b1e7331fd7bf4ee73d3c9ee 100 [["b","let",0],["a","var",1]]

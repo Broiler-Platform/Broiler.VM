@@ -1,0 +1,63 @@
+== base
+hashes-post.sha256: list 9b849f85bfc2932f OK 116 not-OK 0
+hashes.txt: list c0859da4c1c03247 OK 66 not-OK 0
+== base-bytes
+hashes-post.sha256: list c565918d264ac06a OK 19 not-OK 0
+hashes.txt: list f640d6d802614c9e OK 13 not-OK 0
+== hosted-import/w2/base/hosted
+== after
+hashes-post.sha256: list 696212f3b2c2e906 OK 220 not-OK 0
+hashes.txt: list 5809d52b1dff2713 OK 122 not-OK 0
+== hosted-import/w2/after/hosted
+== hosted-import/w2/compare
+hashes.txt: list bfe15d4c5bdefa7b OK 12 not-OK 0
+== part-a-local
+after/hashes.txt: list 62afe4610a00a83f OK 91 not-OK 0
+base/hashes.txt: list c08b668edaca7017 OK 91 not-OK 0
+hashes.txt: list d95617fa2e7d860e OK 5 not-OK 0
+== controls/b
+hashes-post.sha256: list 0a769440a07c86af OK 27 not-OK 0
+hashes.txt: list 548c247f95ba7200 OK 25 not-OK 0
+== controls/s
+hashes-post.sha256: list 2cf88fdef81a7d0a OK 25 not-OK 0
+hashes.txt: list 8ab0732c2190c845 OK 23 not-OK 0
+== controls/k2
+hashes-post.sha256: list af0ed716f3e54c26 OK 84 not-OK 0
+hashes.txt: list 8e523eec71fcef14 OK 82 not-OK 0
+== controls/d1
+hashes-post.sha256: list 17c3dac26c1b9532 OK 41 not-OK 0
+hashes.txt: list 23f1b3de301ae4f3 OK 39 not-OK 0
+== controls/d2
+hashes-post.sha256: list f0a18f6ed2266ece OK 41 not-OK 0
+hashes.txt: list 72c8cf077efa39f3 OK 39 not-OK 0
+== controls/f
+hashes-post.sha256: list 593b0cf0460a8238 OK 77 not-OK 0
+hashes.txt: list 066b03c2cd606c0c OK 75 not-OK 0
+== measurement
+hashes-post.sha256: list f406f7e024376d63 OK 16 not-OK 0
+hashes.txt: list 6e8971d0e554bb97 OK 14 not-OK 0
+measurement/hashes.txt: list 88dea042dd2ff64b OK 8 not-OK 0
+== base-bytes-stop1
+== notes
+hashes-w27-fixes.sha256: list 69c5bb8ee9565d05 OK 8 not-OK 0
+== listing
+== listing-in
+== notes-c
+flowtest-out-w28/scratch/sjl-rest/w2/ev/controls/t5/hashes.txt: list cf222d4655b3e6b2 OK 10 not-OK 0
+flowtest-out-w28/scratch/sjl-rest/w2/ev/controls/t6/hashes.txt: list 40c04b78c834e2bb OK 10 not-OK 0
+flowtest-out-w28/scratch/sjl-rest/w2/ev/controls/t7/hashes.txt: list 94af9f1242a00853 OK 4 not-OK 0
+hashes-post.sha256: list fc894693dc0d3289 OK 285 not-OK 0
+hashes-w28-fixes.sha256: list 33c7b406005b9f7e OK 1 not-OK 0
+== notes-a
+hashes-post-corrections.sha256: reads its paths from EV; checked from EV before the moves and through the layout after them
+hashes-post.sha256: reads its paths from EV; checked from EV before the moves and through the layout after them
+== hosted-dl
+== notes-a/hashes-post.sha256 from EV, its stale notes-a/post-hash.txt line left out (answer 61c (v))
+OK 470
+not-OK 0
+whole list, not OK: notes-a/post-hash.txt: FAILED
+whole list, not OK: sha256sum: WARNING: 1 computed checksum did NOT match
+== notes-a/hashes-post-corrections.sha256 from EV
+notes-a/post-hash.txt: OK
+notes-a/end-state.txt: OK
+notes-a/fixer-notes-w28b.txt: OK

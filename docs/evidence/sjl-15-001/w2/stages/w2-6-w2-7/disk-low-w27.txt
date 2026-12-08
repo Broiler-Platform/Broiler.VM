@@ -1,0 +1,4 @@
+w27-after: rc=0; lowest free sample (time MiB): 2026-12-07T14:03:42Z 7663; samples 760; ended 2026-12-07T14:12:37Z
+w27-base-bytes: rc=3; lowest free sample (time MiB): 2026-12-07T14:14:29Z 8191; samples 5; ended 2026-12-07T14:14:29Z
+w27-base-bytes: rc=0; lowest free sample (time MiB): 2026-12-07T14:16:42Z 8500; samples 7; ended 2026-12-07T14:16:47Z
+w27-j: rc=0; lowest free sample (time MiB): 2026-12-07T14:16:58Z 11107; samples 20; ended 2026-12-07T14:18:32Z

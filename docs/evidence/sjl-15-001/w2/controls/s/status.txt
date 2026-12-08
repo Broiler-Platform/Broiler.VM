@@ -1,0 +1,6 @@
+2026-12-07T16:59:54Z start control s pid 6096; 11194 MiB free
+2026-12-07T16:59:55Z start control-make (11175 MiB free)
+2026-12-07T17:00:03Z end control-make rc=0
+2026-12-07T17:00:03Z start control-identity (answer step: its exit is read, not rerun)
+2026-12-07T17:00:12Z end control-identity rc=1
+2026-12-07T17:00:15Z build trees deleted (/home/user/w2-ctl-build, /home/user/w2-after-build); 11147 MiB free

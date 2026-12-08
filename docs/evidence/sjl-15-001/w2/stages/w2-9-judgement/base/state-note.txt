@@ -1,0 +1,1 @@
+flock in /proc/locks at state time: inode 679940 on fe:00 (the root fs), held by pid 126 = /usr/local/bin/environment-manager (the harness); the gate lock /dev/shm/s2-gate.lock is inode 3 on tmpfs and not locked. Read 2026-12-07T22:00:37Z

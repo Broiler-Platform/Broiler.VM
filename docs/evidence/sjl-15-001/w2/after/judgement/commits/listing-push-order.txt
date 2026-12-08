@@ -1,0 +1,19 @@
+# The listing's push against part A's after dispatch and the start of every local after run; read 2026-12-07T22:11:47Z (gh api, read-only; actor logins not copied)
+# the push ref's latest activity row (timestamp, ref, type, before..after); older rows are left out (an earlier jq read printed null for the sha fields)
+2026-12-07T12:54:21Z	refs/heads/claude/busy-lamport-m3yprr	push	d48bc72bc3fa002f57fc0b08b82335f37790df55..3f50a08d446c4ae9c85d2954b37ef3a2d16c0e92
+part A after run 47824911442: created 2026-12-07T12:54:37Z, run_started 2026-12-07T12:54:37Z, head 4e86bdb4a11eee0899967b8c73d12bd502d8df5c, event workflow_dispatch
+part A base run 47811371431: created 2026-12-07T11:34:01Z, head 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+# the first line of each locked run's gate log (lock WAIT, then HELD), from the stages' records
+2026-12-07T11:58:39Z lock w26-base HELD  (w2-6-w2-7/gate/w26-base/gate.log)
+2026-12-07T13:09:17Z lock w27-after HELD  (w2-6-w2-7/gate/w27-after/gate.log)
+2026-12-07T14:12:58Z lock w27-base-bytes HELD  (w2-6-w2-7/gate/w27-base-bytes-stop1/gate.log)
+2026-12-07T14:16:21Z lock w27-base-bytes HELD  (w2-6-w2-7/gate/w27-base-bytes/gate.log)
+2026-12-07T14:16:57Z lock w27-j HELD  (w2-6-w2-7/gate/w27-j/gate.log)
+2026-12-07T16:59:20Z lock c-b HELD  (w2-8-controls/gate/c-b/gate.log)
+2026-12-07T17:43:09Z lock c-d1 HELD  (w2-8-controls/gate/c-d1/gate.log)
+2026-12-07T17:45:32Z lock c-d2 HELD  (w2-8-controls/gate/c-d2/gate.log)
+2026-12-07T17:49:47Z lock c-f HELD  (w2-8-controls/gate/c-f/gate.log)
+2026-12-07T17:00:16Z lock c-k2 HELD  (w2-8-controls/gate/c-k2/gate.log)
+2026-12-07T16:59:53Z lock c-s HELD  (w2-8-controls/gate/c-s/gate.log)
+2026-12-07T20:41:13Z lock a-after HELD  (w2-8b-part-a/gate/a-after/gate.log)
+2026-12-07T20:37:11Z lock a-base HELD  (w2-8b-part-a/gate/a-base/gate.log)

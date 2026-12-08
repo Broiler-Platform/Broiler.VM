@@ -1,0 +1,38 @@
+SJL-15: part S's listing of classes R and C and of class H's further inputs from window 2's base run
+
+Bundle sjl-15-001's revision of 2026-11-16b asks that classes R and C,
+and the inputs of class H that only a run can show, be listed by input
+and by line from the window-2 base run's reports, after the base run and
+before any after run of window 2, and that the listing be committed in
+this bundle before the after run is taken. This commit files it as
+w2/listing-r-c-h.md, written by w2/listing-r-c-h.py run unchanged over
+the reports of the judged local base run at 2e41affb (stage W2-6).
+
+The script was written, hashed and self-tested on synthetic input
+before the base run, and reads only that run's reports, the base
+commit's corpus manifest and texts and its frontend mapping, and, for
+one check, the three dated rule files' lists. Its header says what was
+seen before it was written: the W2-0 join, the spike W2-1a, the
+branch's development comparisons, the rehearsal and its kinds, and the
+dated files of 2026-12-04, 12-04b and 12-04c. Inputs the library's
+parse may move that no class holds are written "not in a class", as
+the plan recommends, for the judgement stage to read. The listing
+checks the dated files' lists against the base's reports, as readings
+PR-W2-12 and PR-W2-29 say.
+
+The script is kept beside the listing, as window 1 kept its stage
+scripts in this bundle. Nothing is judged; no rule file, retained
+output or manifest changes here.
+
+The listing was written at 2026-12-07T12:17:19Z; its SHA-256 is
+07a6ca40b852ceed63b5354452a0637bd8aaa8f7912e8cd90651020b4623458b and
+the script's ae3a82344a5ec6db26819d0639f890877260ab62a767b6c376e97d3f3394a257.
+It lists 7 inputs in class H (the two the correspondence names and five
+the predicates find), 1,549 in class R (21 of them programs of
+SliceSourcePrograms), 275 census lines of class C's kinds with the files
+the base's reports show they may count, and 12,915 inputs not in a
+class, 12,667 of which the dated files' list of record holds by row.
+Every checkable row of the three dated lists equals the base's reports.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EvynDJNoDfZb8zqpgEWykW

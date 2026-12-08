@@ -1,0 +1,17 @@
+# part F at window 2 (reading F1), W2-9's read 2026-12-07T22:21:37Z
+## after (judged)
+fuzz-slice-1: last line "broiler-js-source-fuzz: no finding"; exit 0; stderr bytes 0
+fuzz-slice-2: last line "broiler-js-source-fuzz: no finding"; exit 0; stderr bytes 0
+fuzz-slice-3: last line "broiler-js-source-fuzz: no finding"; exit 0; stderr bytes 0
+fuzz-slice-4: last line "broiler-js-source-fuzz: no finding"; exit 0; stderr bytes 0
+fuzz-wide: last line "broiler-js-wide-fuzz: no finding"; exit 0; stderr bytes 0
+fuzz-findings.txt: wide --findings /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/after/fuzz/wide-findings: absent files;in-tree: ./docs/evidence/sjl-13-002/base/local/fuzz-findings.txt, 1 files;in-tree: ./docs/evidence/sjl-13-002/after/local/fuzz-findings.txt, 1 files;in-tree: ./docs/evidence/sjl-15-001/base/fuzz/fuzz-findings.txt, 1 files;in-tree: ./docs/evidence/sjl-15-001/after/fuzz/fuzz-findings.txt, 1 files;end of list;
+## base (read, not judged)
+fuzz-slice-1: last line "broiler-js-source-fuzz: no finding"; exit 0; stderr bytes 0
+fuzz-slice-2: last line "broiler-js-source-fuzz: no finding"; exit 0; stderr bytes 0
+fuzz-slice-3: last line "broiler-js-source-fuzz: no finding"; exit 0; stderr bytes 0
+fuzz-slice-4: last line "broiler-js-source-fuzz: no finding"; exit 0; stderr bytes 0
+fuzz-wide: last line "broiler-js-wide-fuzz: no finding"; exit 0; stderr bytes 0
+fuzz-findings.txt: wide --findings /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/base/fuzz/wide-findings: absent files;in-tree: ./docs/evidence/sjl-13-002/base/local/fuzz-findings.txt, 1 files;in-tree: ./docs/evidence/sjl-13-002/after/local/fuzz-findings.txt, 1 files;in-tree: ./docs/evidence/sjl-15-001/base/fuzz/fuzz-findings.txt, 1 files;in-tree: ./docs/evidence/sjl-15-001/after/fuzz/fuzz-findings.txt, 1 files;end of list;
+## the window-2 control (w2/controls/f/; answer 38b): slice seed 1: exit 1; broiler-js-source-fuzz: FINDING at iteration 3 of seed 1: the front end threw InvalidOperationException instead of answering;slice seed 2: exit 1; broiler-js-source-fuzz: FINDING at iteration 1 of seed 2: the front end threw InvalidOperationException instead of answering;slice seed 3: exit 1; broiler-js-source-fuzz: FINDING at iteration 3 of seed 3: the front end threw InvalidOperationException instead of answering;slice seed 4: exit 1; broiler-js-source-fuzz: FINDING at iteration 1 of seed 4: the front end threw InvalidOperationException instead of answering;wide session (data, answer 38b): exit 0; broiler-js-wide-fuzz: no finding;SHOWN yes;slice seed 1 reverted: exit 0; broiler-js-source-fuzz: no finding;slice seed 2 reverted: exit 0; broiler-js-source-fuzz: no finding;slice seed 3 reverted: exit 0; broiler-js-source-fuzz: no finding;slice seed 4 reverted: exit 0; broiler-js-source-fuzz: no finding;PASS R-1 the reverted tree's file list equals the clean archive's;PASS R-2 the reverted build's slice compiler binaries equal W2-7's arm A list;PASS R-3 each slice session on the reverted build reports no finding;
+the in-tree findings file named is bundle sjl-13-002's retained base/local/fuzz-findings.txt, in the archive at both commits; no session wrote a findings file

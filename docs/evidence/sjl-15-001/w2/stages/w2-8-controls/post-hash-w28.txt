@@ -1,0 +1,11 @@
+post-hash W2-8 2026-12-07T17:58:07Z (outside every lock)
+ev/controls/b: in-run hashes.txt verifies: yes, 25 entries; hashes-post.sha256 27 files (every file but the list itself), sha256 0a769440a07c86af5648d250bc2283653261def9cd39a9445d5629c13125dfee, 68 MiB
+ev/controls/s: in-run hashes.txt verifies: yes, 23 entries; hashes-post.sha256 25 files (every file but the list itself), sha256 2cf88fdef81a7d0aca24095ca1e29620ea6423c7b403bd12dc3ce4cfc9753fe2, 48 MiB
+ev/controls/k2: in-run hashes.txt verifies: yes, 82 entries; hashes-post.sha256 84 files (every file but the list itself), sha256 af0ed716f3e54c26f95e2db6a1b4ad0175e2ab777ebee9827fdfcc6e865ba1cf, 112 MiB
+ev/controls/d1: in-run hashes.txt verifies: yes, 39 entries; hashes-post.sha256 41 files (every file but the list itself), sha256 17c3dac26c1b9532bb5b6a50eedbd337eb03571ef49e842696371bd5e0c4372e, 3 MiB
+ev/controls/d2: in-run hashes.txt verifies: yes, 39 entries; hashes-post.sha256 41 files (every file but the list itself), sha256 f0a18f6ed2266ecec9d56108c1303079a4591f2a22ff1042b747d333e253db60, 3 MiB
+ev/controls/f: in-run hashes.txt verifies: yes, 75 entries; hashes-post.sha256 77 files (every file but the list itself), sha256 593b0cf0460a8238e97f312e7f891ef103c41e1c7116eefa522b4a2a0d575bd3, 3 MiB
+retained hash lists at 2026-12-07T17:58:40Z (end-state.txt against base/state.txt): ev/base/hashes-post.sha256 116/116 OK (sha256 9b849f85...), ev/after/hashes-post.sha256 220/220 OK (696212f3...), ev/base-bytes/hashes-post.sha256 19/19 OK, ev/measurement/hashes-post.sha256 16/16 OK, ev/base/hashes.txt 66/66, ev/after/hashes.txt 122/122; ev/notes/*.sha256 lists give the same results as at the start (base/state.txt); folders base, after, base-bytes, base-bytes-stop1, measurement, listing, listing-in: digests unchanged.
+ev/notes: folder digest changed only by W2-8's compression of verify-w26/listing-verify.md and verify-w26/base/rules/rule-messages/J.txt (freed-w28.txt); with those two read through zcat, the digest is 46e73f6e..., equal to base/state.txt's. verify-w26/base/hashes.txt names J.txt, now J.txt.gz (zcat | sha256sum gives its listed sha256).
+worktrees: vm-w2ev 3f50a08d status entries 0; vm-w2 d48bc72b status entries 0; Broiler.VM status entries 0; broiler.js status entries 0
+build trees: /home/user/w2-ctl-build absent; /home/user/w2-after-build absent; bin/obj under ev/: 0

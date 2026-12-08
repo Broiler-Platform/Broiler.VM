@@ -1,0 +1,4 @@
+commit 2e41affbd2bcb20e09823f260764af64671596b1
+tool blob 46ecf36475e2b57286245cf83f46d389620e66a4 (predeclared 46ecf36475e2b57286245cf83f46d389620e66a4)
+manifest blob 2419aa2aabda30a9d3ca9aa703d38c6455859441
+made 2026-12-07T16:59:55Z by: git archive 2e41affbd2bcb20e09823f260764af64671596b1 eng/compare-parse-corpus.py src/tests/corpus/parse-1/corpus.manifest

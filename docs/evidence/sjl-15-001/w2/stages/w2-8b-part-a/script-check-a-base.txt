@@ -1,0 +1,18 @@
+# a-base 2026-12-07T20:37:14Z
+scripts/a-run-w2.sh: OK
+scripts/cmp-w28b.sh: OK
+scripts/dl.sh: OK
+scripts/go-w28b.sh: OK
+scripts/import-hosted.py: OK
+scripts/post-hash.sh: OK
+scripts/rows.py: OK
+scripts/table.py: OK
+scripts/wrap-w28b.sh: OK
+base/state.sh: OK
+/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes/scripts/lib-w2.sh: OK
+/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/run.sh: OK
+/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/gate.sh: OK
+/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/machine.sh: OK
+/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/timed.py: OK
+rows.tsv: OK
+rc 0

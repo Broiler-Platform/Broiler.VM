@@ -1,0 +1,1 @@
+# pre-hash-changes.txt, 2026-12-07T16:53:34Z: none. Both self-tests passed on their one run (selftest-w28.txt: selftest.py 0 failures, flowtest.sh 0 failures), so no script was changed before hashing; every hashed file equals its MANIFEST.txt line (copy-check.txt).

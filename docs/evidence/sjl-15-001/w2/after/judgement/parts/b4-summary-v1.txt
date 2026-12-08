@@ -1,0 +1,16 @@
+# part S at window 2, B4: every row of sub-population B4 compared between w2/base/parse-corpus-run1.tsv.gz and w2/after/parse-corpus-run1.tsv.gz (outcome, diagnostics, sha256, length, note), each difference given what admits it (parts-b4-w2.py; readings S1-S6)
+B4 rows: base 55751, after 55751, in one report only 0
+differing rows: 33874
+by what admits it: H 5, NONE 4, R 1400, W2 32439, W2b 25, W2c 1
+by what differs: diagnostics 6, diagnostics,note 33310, note 549, outcome,diagnostics,artifact,note 9
+class R listed (incl. answer 55a's two): 1551, of which differ: 1431; class H listed (less 55a's two): 5, of which differ: 5
+not in a class (listing section 6): 12915 entries; moved: 12667 (NONE 4, W2 12657, W2b 5, W2c 1)
+list of record: kinds {'b4': 32472, 'program': 17, 'census-test': 76, 'census-file-test': 137, 'census-inputs': 29, 'census-file-inputs': 3, 'checks': 1}; b4 rows 32472; differing rows admitted by a row: 32465 (W2 32439, W2b 25, W2c 1)
+list-of-record b4 rows that do not move: 0
+accepted at both commits and differing: 0
+moves between accepted and refused: J000262 script accepted->refused by H, J000919 script refused->accepted by W2b, J000966 script refused->accepted by NONE, J001009 script accepted->refused by H, J001298 script refused->accepted by W2b, J001679 script refused->accepted by NONE, J001986 script refused->accepted by W2b, T030354 script refused->accepted by NONE, T040469 script refused->accepted by NONE
+NONE (a regression, for the owner): 4
+  NONE J000966	script	outcome,diagnostics,artifact,note	NONE	not in a class ((i) class R shape, paired wide row accepted; 12-04c 2026-12-04b (45a))	refused	2101:1:22	accepted	-	list of record: after answer is not the list after answer
+  NONE J001679	script	outcome,diagnostics,artifact,note	NONE	not in a class ((i) class R shape, paired wide row accepted; 12-04c 2026-12-04b (45a))	refused	2101:1:22	accepted	-	list of record: after answer is not the list after answer
+  NONE T030354	script	outcome,diagnostics,artifact,note	NONE	not in a class ((i) class R shape, paired wide row accepted; 12-04c 2026-12-04b (45a))	refused	2101:11:7	accepted	-	list of record: after answer is not the list after answer
+  NONE T040469	script	outcome,diagnostics,artifact,note	NONE	not in a class ((i) class R shape, paired wide row accepted; 12-04c 2026-12-04b (45a))	refused	2102:15:7	accepted	-	list of record: after answer is not the list after answer

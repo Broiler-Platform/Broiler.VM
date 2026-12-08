@@ -1,0 +1,24 @@
+# 35c instance comparison under predeclared-w27.md (b)'s masks, 2026-12-07T14:30:31Z, outside every lock, a W2-7 review fix (counts only, no reading): ev/after/checks.txt (first, rc=1, 13:41:59Z-13:45:54Z) against ev/after/checks-rerun.txt (same binaries, rc=0, 13:45:55Z-13:49:58Z), by scripts/checks-35c-masked-w27.py (sha256 a0d92232..., scripts-w27-fixes.sha256). Masks 1 (elapsed lines out, '<n> ms' masked), 2 (0x addresses masked), 3 (load-average lines out; none present), 4 (absolute paths masked); 5 and 6 do not apply. Supplements checks-35c-w27.txt (mask 1 only), which stays as written.
+# masked lines: first 763, rerun 763
+# in file order (ndiff): only in first 5, only in rerun 5
+< FAIL value/differential/binary: bytecode `0 27 28 7ff80000.1`, value `0 27 28 fff80000.0`
+< FAIL value-flat/differential/binary: bytecode `0 27 28 7ff80000.1`, value `0 27 28 fff80000.0`
+> ok   value/differential/binary: 58725 results agree bit for bit; fuel 7402168
+> ok   value-flat/differential/binary: 58725 results agree bit for bit; fuel 7402168
+< FAIL value/differential/bindings-and-the-stack: bytecode `0 27 28 7ff80000.1`, value `0 27 28 fff80000.0`
+< FAIL value-flat/differential/bindings-and-the-stack: bytecode `0 27 28 7ff80000.1`, value `0 27 28 fff80000.0`
+> ok   value/differential/bindings-and-the-stack: 54675 results agree bit for bit; fuel 12682035
+> ok   value-flat/differential/bindings-and-the-stack: 54675 results agree bit for bit; fuel 12682035
+< broiler-js-slice-compiler: 4 of 759 checks FAILED, 3 not run on this machine and claimed by nothing
+> broiler-js-slice-compiler: 759 checks passed, 3 not run on this machine and claimed by nothing
+# as sorted multisets: only in first 5, only in rerun 5
+< FAIL value-flat/differential/binary: bytecode `0 27 28 7ff80000.1`, value `0 27 28 fff80000.0`
+< FAIL value-flat/differential/bindings-and-the-stack: bytecode `0 27 28 7ff80000.1`, value `0 27 28 fff80000.0`
+< FAIL value/differential/binary: bytecode `0 27 28 7ff80000.1`, value `0 27 28 fff80000.0`
+< FAIL value/differential/bindings-and-the-stack: bytecode `0 27 28 7ff80000.1`, value `0 27 28 fff80000.0`
+< broiler-js-slice-compiler: 4 of 759 checks FAILED, 3 not run on this machine and claimed by nothing
+> broiler-js-slice-compiler: 759 checks passed, 3 not run on this machine and claimed by nothing
+> ok   value-flat/differential/binary: 58725 results agree bit for bit; fuel 7402168
+> ok   value-flat/differential/bindings-and-the-stack: 54675 results agree bit for bit; fuel 12682035
+> ok   value/differential/binary: 58725 results agree bit for bit; fuel 7402168
+> ok   value/differential/bindings-and-the-stack: 54675 results agree bit for bit; fuel 12682035

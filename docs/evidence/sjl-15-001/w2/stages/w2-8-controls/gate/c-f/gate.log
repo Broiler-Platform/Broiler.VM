@@ -1,0 +1,6 @@
+2026-12-07T17:49:47Z lock c-f WAIT
+2026-12-07T17:49:47Z lock c-f HELD
+2026-12-07T17:49:47Z gate c-f WAIT load1=5.59 procs=none
+2026-12-07T17:50:48Z gate c-f WAIT load1=2.02 procs=none
+2026-12-07T17:51:39Z gate c-f PASS load1=0.88 procs=none checks=11
+2026-12-07T17:57:03Z stop-servers: done, remaining:

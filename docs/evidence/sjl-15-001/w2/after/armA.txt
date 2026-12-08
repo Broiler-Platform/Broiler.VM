@@ -1,0 +1,1 @@
+arm A moved to /home/user/w2-armA/net10.0, every file's sha256 unchanged (35 files, 10 MiB); the in-tree list is equal to the list taken right after the build (binaries-SliceCompiler.sha256)

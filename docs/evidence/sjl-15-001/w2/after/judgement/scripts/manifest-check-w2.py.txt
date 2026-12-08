@@ -1,0 +1,32 @@
+"""manifest-check-w2.py <repo> <commit>: W2-9's final check, reads only. (1) docs/evidence/sjl-15-001/manifest.json at the
+commit lists exactly the bundle's files at the commit but the manifest, each with the SHA-256 of its blob (read with
+one git cat-file --batch process); (2) every split archive (a <name>.split.txt beside <name>.part-NN blobs) reassembles,
+as a stream of its parts' blobs, to the whole-archive digest its split.txt records."""
+import hashlib, json, re, subprocess, sys
+repo, commit = sys.argv[1], sys.argv[2]
+commit = subprocess.run(['git', '-C', repo, 'rev-parse', commit], capture_output=True, text=True, check=True).stdout.strip()
+P = 'docs/evidence/sjl-15-001/'
+blobs = {}
+for line in subprocess.run(['git', '-C', repo, 'ls-tree', '-r', commit, P], capture_output=True, text=True, check=True).stdout.splitlines():
+    meta, path = line.split('\t', 1); blobs[path[len(P):]] = meta.split()[2]
+cat = subprocess.Popen(['git', '-C', repo, 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+def read(rel):
+    cat.stdin.write((blobs[rel] + '\n').encode()); cat.stdin.flush()
+    n = int(cat.stdout.readline().split()[2]); d = cat.stdout.read(n); cat.stdout.read(1); return d
+m = json.loads(read('manifest.json'))
+listed = m['files']; tree = {k for k in blobs if k != 'manifest.json'}
+missing = sorted(set(listed) - tree); extra = sorted(tree - set(listed))
+bad = sorted(k for k in set(listed) & tree if hashlib.sha256(read(k)).hexdigest() != listed[k])
+print('manifest at %s (collected-at %s): %d listed, %d files in the tree; missing %d, unlisted %d, differing %d' % (commit, m['collected-at'], len(listed), len(tree), len(missing), len(extra), len(bad)))
+for x in missing[:5] + extra[:5] + bad[:5]: print('  ', x)
+sbad = 0; n = 0
+for rel in sorted(k for k in blobs if k.endswith('.split.txt')):
+    base = rel[:-len('.split.txt')]; t = read(rel).decode()
+    want = re.search(r'whole archive: sha256 ([0-9a-f]{64})', t).group(1)
+    parts = sorted(k for k in blobs if k.startswith(base + '.part-'))
+    h = hashlib.sha256()
+    for k in parts: h.update(read(k))
+    ok = h.hexdigest() == want; n += 1; sbad += (not ok)
+    print('split %s: %d parts reassembled as a stream: %s %s' % (base, len(parts), h.hexdigest(), 'equal to its split.txt' if ok else 'DIFFERS from ' + want))
+print('split archives: %d, differing %d' % (n, sbad))
+sys.exit(0 if not (missing or extra or bad or sbad) else 1)

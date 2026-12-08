@@ -1,0 +1,26 @@
+# control S, 2026-12-07T17:00:14Z
+identity exit 1
+# incomplete 0 (crashed, or not compiled outside reading 2, on either side)
+# differences 2, every one unclassified until the bundle lists it with a class
+# by sub-population B1 0, B2 0, B3 0, B4 2, B5 0
+# by what differs outcome 0, artifact 0, diagnostics 0, note 0, bindings 1, messages 1, specifiers 0
+# B4 differences 2 (no class admits one)
+# census 1 DIFFERS from line 1 (/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/base/census-inputs.txt, /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/controls/s/census-inputs-control.txt); no class admits a census difference
+# census 2 identical, byte for byte (/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/base/census-test.txt, /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/base/census-test.txt)
+T000002	B4	script	slice	messages	["a call is not admitted by the declared feature manifest","`verifyProperty` resolves to no binding, and this feature manifest declares no global object for it to be a property of","a property access is not admitted by the declared feature manifest","`Date` resolves to no binding, and this feature manifest declares no global object for it to be a property of","a string value is not admitted by the declared feature manifest","an object literal is not admitted by the declared feature manifest","an object literal is not admitted by the declared feature manifest","an object literal is not admitted by the declared feature manifest","an object literal is not admitted by the declared feature manifest"]	["x call is not admitted by the declared feature manifest","`verifyProperty` resolves to no binding, and this feature manifest declares no global object for it to be a property of","a property access is not admitted by the declared feature manifest","`Date` resolves to no binding, and this feature manifest declares no global object for it to be a property of","a string value is not admitted by the declared feature manifest","an object literal is not admitted by the declared feature manifest","an object literal is not admitted by the declared feature manifest","an object literal is not admitted by the declared feature manifest","an object literal is not admitted by the declared feature manifest"]	unclassified	B4
+T028416	B4	script	slice	bindings	[["x","var",0],["y","var",1]]	[["y","var",0],["x","var",1]]	unclassified	B4
+# control (W2-8, bundle sjl-15-001 part S, window 2): T028416 B4 script slice has two bindings swapped (x var and y var exchange slots 0 and 1); T000002 B4 script slice (2104:12:15;2206:12:1;2104:12:20;2206:12:16;2104:12:32;2104:12:43;2104:13:3;2104:14:3;2104:15:3) has its first message's letter 'a' changed to 'x'; the census's first line reads 2240 files where the base's reads 2239; nothing else differs from parse-corpus-run1.tsv.gz and census-inputs.txt; excluded 32472 input ids, the admitted list's b4 rows
+1c1
+< # broiler.javascript.slice construct census over 2239 files
+---
+> # broiler.javascript.slice construct census over 2240 files
+PASS S-1 identity exits 1 (its answer; answer 37b)
+PASS S-2 no incomplete row
+PASS S-3 two B4 rows
+PASS S-4 both in B4
+PASS S-5 one bindings, one messages
+PASS S-6 the third difference: census 1 (parse-1's inputs) differs from line 1
+PASS S-7 census 2 (the suite's test/) identical
+PASS S-8 the two rows are the compilations sctl's note names, each unclassified, shape B4
+SHOWN yes
+exit 0 (0 shown and reverted; 5 an answer-35c rerun; 6 not shown or revert check failed)

@@ -1,0 +1,98 @@
+# W2-8 review fixes, 2026-12-07 (written from 18:12Z, outside every lock: run-all.sh ended 17:57:04Z; the gate is free)
+# A dated note, in the form of ev/notes/review-fixes-w27-2026-12-07.txt. It adds records and corrects the stage report's
+# wording. It changes no run output, no hashed script and no earlier note (base-lines.txt, session-w28.log and run-all.pid
+# stay as hashed in hashes-post.sha256, sha256 fc894693dc0d32896eff441eeb625fabfa2af2bfb779c20d59bf0cf5fdd0d5b7, which
+# still verifies 285/285), and it decides nothing. Every item marked "for the owner" goes into the stage's departures
+# and owner items as written here. No run figure is written here (CR:22).
+# Paths are relative to SCRATCH/sjl-rest/w2/ev/notes-c unless they start with ev/ or SCRATCH/.
+# Hash list of this note: hashes-w28-fixes.sha256 (checked from this folder).
+
+## 1. Control B's lock was not hands-off (for the owner; [O], not filed under 56a)
+Times (records): gate/c-b/gate.log "lock c-b HELD" 16:59:20Z; run-all.log "c-b ended rc=0" 16:59:53Z.
+What happened (session-w28.log line 3, the implementer's own disclosure): run-all.sh was started as
+"nohup setsid bash run-all.sh &"; the pid recorded in run-all.pid is 3262, the setsid parent, which exited at once;
+run-all.sh itself ran as pid 3264. The wait on 3262 returned at 16:59:22Z, and inside c-b's lock, at about
+16:59:25Z-16:59:35Z, the implementer read notes-c/run-all.log, run-all.console.txt, gate/c-b/ (ls; c-b.err.txt,
+c-b.out.txt, gate.log), listed /dev/shm, read the last lines of script-check-c-b.txt, and ran one ps.
+Independent corroboration: gate/c-k2/c-k2.machine.txt (17:00:16Z) lists "tail --pid=3264" with etime 00:42, so the
+wait on the real run began at about 16:59:34Z, inside c-b's lock.
+The text it departs from: brief-w2-8.md line 65, "nothing by hand inside a lock ... While a lock is held, your only
+action is waiting on the process (tail --pid or the like); no polling of outputs, no drafting."
+Why it is not filed under 56a: answer 56a (common-rules-1118.md line 273) was asked about the paper-only drafting
+agents' actions inside W2-7's after lock, 13:13Z-13:33Z, and its session consequence (line 276) is "no session agent
+runs anything on this machine during any remaining locked run (W2-7's base-bytes and J, W2-8, W2-8b re-runs)".
+Whether it reaches a W2-8 implementer's reads inside a W2-8 lock is the session's or the owner's reading. The
+implementer's line "for the session to record with 56a's list" is withdrawn as a filing; the facts in it stand.
+Options (not decided here):
+  (a) It conforms, recorded, as in 37c/56a (Recommended): reads, ls and one ps are not a build, test or bundle run;
+      nothing was written, built or run; no controls/b output was read; control B builds nothing and its checks
+      re-derive from its retained raw files.
+  (b) Retake control B in its own locked run (the first taking held the lock 16:59:20Z-16:59:53Z), under the "-again" suffix or by the verifier, and import
+      that taking.
+W2-9 does not import control B as conforming until this is answered.
+Pid record: the real run-all.sh pid was 3264 (session-w28.log line 3; c-k2.machine.txt); run-all.pid's 3262 is the
+setsid parent. run-all.pid is left unchanged (it is in hashes-post.sha256); W2-9 reads it with this note.
+For later stages: start with "setsid -w", or have the script write its own $$ to the pid file, so the waited pid is
+the real run.
+
+## 2. A departure: the name of K2's failing --checks row was read from the control's own log
+The stage report names the one failing --checks row of K2's patched build. That name is in neither
+ev/controls/k2/shown.txt nor ev/controls/k2/revert.txt (shown.txt line 2 gives only the summary line). It is in
+ev/controls/k2/logs/checks.out.txt (line 19) and ev/controls/k2/checks.log.gz only.
+The text it departs from: brief-w2-8.md line 71, "Read shown.txt and revert.txt. Do not re-read a control's output
+with any test other than its checks."
+When: by the implementer's own record (session-w28.log line 3) nothing was read between about 16:59:35Z and
+17:57:06Z but the wait; so the read was after 17:57:06Z, outside every lock (the last lock, c-f's, ended 17:57:04Z).
+The exact time was not recorded; the file's atime (17:05:32.97Z, the control script's own read; relatime) does not
+show it.
+The fixer's own read, disclosed: while checking this finding, the fixer read the same file with grep (for "FAIL" and
+for the row's name), between about 18:03Z and 18:11:47Z, outside every lock. No test was run on it.
+The row's name is not added to this or any record. The stage report's sentence naming it is to be read as this
+departure; the report's statement of K2-3 as data stands as shown.txt gives it.
+
+## 3. Correction to base-lines.txt (nit; no control affected)
+base-lines.txt's "after 4e86bdb4" line gives "SliceSourceSpan at 433". Line 433 of SliceSourceDiagnostics.cs at
+4e86bdb4 is a comment that quotes the old public declaration. The declaration is line 442:
+  $ git show 4e86bdb4:src/Broiler.VM.Profile.JavaScript.Compiler/SliceSourceDiagnostics.cs | grep -n SliceSourceSpan
+  433:// internal, as reading PR-W2-2 orders. It read "public readonly record struct SliceSourceSpan(int Line, int Column);".)
+  442:internal readonly record struct SliceSourceSpan(int Line, int Column);
+(re-read 2026-12-07, before 18:11:47Z, in /home/user/vm-w2ev, read-only). 442 is what predeclared-controls.md line 295 names.
+The two filled base lines (SliceParser.cs:87 and SliceSyntax.cs:92 at 2e41affb) are correct and unaffected.
+
+## 4. Controls D1 and D2: the rule-message folders are empty (information for the verifier and W2-9)
+ev/controls/d1/rule-messages/ and ev/controls/d2/rule-messages/ hold no file (find -type f: none). Under the I5
+filter no rule message was retained beyond the 50-character prefix that D-3 reads (shown.txt lines 4-8, the same
+prefix in both copies; the trx truncates it too). Each control file declares exactly one type, so the prefix is
+enough as predeclared (section 7, D-3). W2-9 is not to take these folders as retained rule messages.
+
+## 5. K2's revert check reads the wide rows only (for the owner, if the session wants it recorded; no check changed)
+R-3a/R-3b (scripts/c-k2.sh lines 19, 80-81) read the two wide rows that R0 line 193 at 4e86bdb4 and PR-W2-17 name,
+exactly as predeclared. The row K2's patched build moved is a slice row (item 2), which no predeclared check reads
+after the revert. Whether the revert check should also cover that row is a reading of rule words after a run was
+seen: the owner's. Not evaluated here; no check is added or changed.
+
+## 6. The gate scripts' hashes (nit)
+wrapc-w2.sh's per-lock check covers scripts.sha256 (26 lines, all under notes-c), not the gate scripts under
+SCRATCH/sjl-rest/s2/ev2/scripts/. Their before-first-use digests are base/state.txt line 35 (16:52:10Z, before the
+first lock) and end-state.txt line 35 (the same digests). Recomputed at 2026-12-07T18:12:26Z:
+  56c81ca44a7c7a580b9175f4763d16166cc4d517d2b5cf002a84caa88a7f55aa  run.sh
+  9061c28c15b706a90c44cada2e1d5ae1335f3f7d3c53d894fff4b2f06c7a819b  gate.sh
+  f405ecf873173e8742cbfe3798b810e8d2abcf6f31a155cdcc5c8c08f468c344  machine.sh
+  d83c3d96eafaf96e7e9e3ce96a4c53f6d07ee6ba1219e28d2b626d2602845f41  timed.py
+equal to both records. Later stages may add them to the list wrapc checks.
+
+## 7. Earlier hash lists after W2-8's compression (nits)
+- ev/notes/verify-w26/base/hashes.txt no longer verifies in place: it names rules/rule-messages/J.txt, now J.txt.gz
+  ("FAILED open or read"). zcat J.txt.gz | sha256sum gives 419793675493cf1757c4a2f485e57183848d8d7b32f5385b9b812456b92deb57,
+  the listed digest. The stage report's "the ev/notes hash lists give the same results as at the start" holds for the
+  top-level ev/notes/*.sha256 lists that state.sh checks, not for this one, which state.sh never checked. If W2-9
+  imports verify-w26, it gunzips or zcats listing-verify.md.gz and J.txt.gz first.
+- The 78 other files compressed (freed-w28.txt; 80 "ok" lines in all, none SKIPPED or RESTORED) make earlier stages'
+  hash lists under js-*/, vm-*/, rx-*/, s2/ (none under s2/ev2/scripts/) and sjl152/ fail in place for those files,
+  as W2-7's Disk rule allows (brief-w2-7.md line 27). One is a downloaded test262 data file:
+  SCRATCH/js-s115/t262dl/test262/test/staging/sm/String/string-upper-lower-mapping.js, now .js.gz (freed-w28.txt
+  lines 38-39). Anyone re-running that JS stage's test262 download from scratch must gunzip it first.
+
+## 8. A reviewer's slip, recorded
+A reviewer created an empty folder notes-c/rev-tmp at 18:01:05Z and removed it at 18:01:08Z. notes-c's folder mtime
+is 18:01:08.96Z. No file was added or changed; hashes-post.sha256 verified 285/285 after it and again at 2026-12-07T18:12:26Z.

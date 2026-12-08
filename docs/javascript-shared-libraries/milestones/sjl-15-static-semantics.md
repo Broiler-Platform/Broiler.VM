@@ -626,6 +626,17 @@ as written.
    H, I and J are read met on the retained runs of window 1, limited to them, and parts E and G are met. The clause is
    not met here: the parts' verdicts wait for window 2's runs, the gate waits on the milestones the ledger names, and
    nothing is accepted.
+   *(Noted 2026-12-07, at bundle `sjl-15-001`'s window-2 evidence, on the branch `sjl-15-001-w2-evidence` before it
+   merges; the clause and the note above are left as written.)* Window 2, SJL-15.4, merged as `4e86bdb4`
+   (Broiler-Platform/Broiler.VM#243), and its runs are taken. The bundle reads the parts that bear on the clause over
+   both windows: parts A, B, C, D, F, H and I are read met on the retained runs of both windows, and parts E and G are
+   met as judged at window 1; part J is not read, its window-2 reading put to the owner. The clause is not met here: its
+   reading is SJL-15's exit reading's (SJL-15.6), the gate waits on the milestones the ledger names, and nothing is
+   accepted.
+   *(Noted 2026-12-08, at the same evidence, on the owner's answers of 2026-12-08; the clause and the notes above are
+   left as written.)* Part J is read not met on the retained runs of both windows, on the owner's answer 62b, which
+   takes the reading the rule adopts from bundle `sjl-13-001`'s part J; no speed claim is made. The clause is not met
+   here: its reading is SJL-15's exit reading's (SJL-15.6), and nothing is accepted.
 5. The slice path is rebuilt on the shared model: `SliceParser` is gone, and the slice corpus's
    census counts, slot order and refusals are byte-identical before and after, but for the corrections the
    correspondence lists by row before any run (hand-offs H23 and H25), the refusals the library makes in place of the
@@ -655,6 +666,29 @@ as written.
    2026-12-04, 2026-12-04b and 2026-12-04c, on the owner's answers 43a to 43d, 45a to 45d and 47a to 47d, each written
    before any run of window 2, or falls in the classes H, R and C; part S reads it at window 2's runs. The clause is not
    met here.
+   *(Noted 2026-12-07, at bundle `sjl-15-001`'s window-2 evidence, on the branch `sjl-15-001-w2-evidence` before it
+   merges; the clause and the notes above are left as written.)* Window 2's runs are taken, and the listing of classes
+   R and C and of class H's further inputs was committed and pushed in the bundle before any after run. Part S is not
+   read there yet: every difference of the slice corpus's sub-population B4 is in class H or R or in a row of the dated
+   files' list of record, and no input accepted at both commits differs in its artifact or binding table, but whether
+   the census lines that move outside that list's rows are class C under the owner's answer 55c is put to the owner.
+   The clause is not met here: its reading is SJL-15's exit reading's (SJL-15.6), and nothing is accepted.
+   *(Noted 2026-12-08, at the same evidence, on the owner's answers of 2026-12-08; the clause and the notes above are
+   left as written.)* The owner's answer 62a, a reading taken after the data were seen and recorded as weaker evidence,
+   reads those census lines as moved only by the pool's files and the list's census files. Applied with its method
+   hashed first, its premise is not shown for census files read under another goal than the slice path's, and the
+   after parse of some lowering-refused programs of the other census is not shown by its hashed terms, so part S is
+   still not read and its census lines are put to the owner again; the dated rule files of 2026-12-04, -04b and -04c are
+   named weaker evidence for part S (answer 62d). The clause is not met here: its reading is SJL-15's exit reading's
+   (SJL-15.6), and nothing is accepted.
+   *(Noted 2026-12-08, later, at the same evidence, on the owner's answers 63a to 63c of 2026-12-08; the clause and the
+   notes above are left as written.)* Part S is read not met on the retained runs of both windows, on the owner's answer
+   63a: the census lines of the suite's tests that move outside the list of record's rows are not admitted, since
+   module-goal test files the census reads under the script goal move from parsed to refused at the after commit; the
+   mechanism, the one the rule's class C names, is recorded as an explanation and not as an admission. The census lines
+   of the generated inputs that move outside those rows are admitted under the owner's answer 62a as answer 63b reads
+   its premise, a reading taken after the data were seen and so weaker evidence. The clause is not met here: its
+   reading is SJL-15's exit reading's (SJL-15.6), and nothing is accepted.
 6. Artifacts are byte-identical, or every difference is classified.
 7. test262 in both forms meets the rule.
 8. Rules N5 to N9, N12, N16 and N19 hold.

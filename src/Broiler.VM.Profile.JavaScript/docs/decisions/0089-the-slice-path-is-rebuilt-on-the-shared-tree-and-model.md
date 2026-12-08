@@ -77,6 +77,30 @@ decision records (W2-0's listing, the bundle README's reading PR-W2-22), and are
 - Any reading of window 2's runs, or any part of bundle `sjl-15-001`'s rule: its after runs' and its judgement's.
 - Anything JSD-0088 decides.
 
+*(Note of 2026-12-07, at bundle `sjl-15-001`'s window-2 evidence, before it merges; the items above are left as
+written.)* The reading of window 2's runs this record leaves to the bundle is in the bundle README's section of
+2026-12-07 ([`sjl-15-001`](../../../../docs/evidence/sjl-15-001/README.md)), and JSD-0088's paragraph "SJL-15.4's runs,
+read" summarises it. Part S, the acceptance check of SJL-D-13 (a) ("keeping its census counts, slot order and refusals
+byte for byte"), is not read there yet: every difference of the slice corpus's sub-population B4 is in class H or R or
+in a row of the list of record of 2026-12-04c, and whether the census lines that move outside that list's rows are
+class C under the owner's answer 55c is put to the owner. This record decides none of it.
+
+*(Note of 2026-12-08, at the same evidence; the note above is left as written.)* The owner answered that question on
+2026-12-08 (answer 62a, quoted in the bundle README's section of 2026-12-08). Applied with its method hashed first, its
+premise, that a census file outside its pool parses at both commits, is not shown for files the census reads under
+another goal than the slice path's, and the after parse of some lowering-refused programs of the other census is not
+shown by its hashed terms, so part S is still not read and its census lines are put to the owner again. This record
+decides none of it.
+
+*(Note of 2026-12-08, later, at the same evidence; the notes above are left as written.)* The owner answered again on
+2026-12-08 (answers 63a and 63b, quoted in the bundle README's section of 2026-12-08 by stage W2-9c), and part S is read
+NOT MET on the retained runs of both windows. The reason is the census of the suite's tests: files the census reads under
+the script goal that hold module declarations were parsed by the slice parser at the base and are refused by the library
+at the after commit, so census lines move by files that no class's listing names. That mechanism, a file the slice
+parser parsed that the library refuses, is recorded as an explanation of the difference and not as an admission. The
+other census's lines are admitted under the owner's earlier answer as the owner's later answer reads its premise, which
+is weaker evidence. This record decides none of it.
+
 ## Falsified if
 
 - A product path of the slice compiler parses with anything but the shared syntax library, or analyses scope itself.

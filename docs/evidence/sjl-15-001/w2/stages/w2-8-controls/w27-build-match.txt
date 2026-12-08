@@ -1,0 +1,42 @@
+# w27-build-match.txt, 2026-12-07T16:55:38Z: W2-7's build as its scripts ran, against W2-8's predeclared build (part 0 step 3)
+W2-7's scripts checked against ev/notes/scripts-w27.sha256 (sha256 4f4cb50b9785eb241f6f1bd1ad26ff74f54bdd27b65f1a10221911dbdc05123b): 17 of 17 OK
+
+1. The build command.
+   W2-7  lib-w2.sh:76  f_build() { dotnet build Broiler.VM.slnx -c Release --disable-build-servers -nologo; }
+   W2-8  ctl-lib-w2.sh:225  f_build() { dotnet build Broiler.VM.slnx -c Release --disable-build-servers -nologo; }   # = W2-6/W2-7's (lib-w2.sh:76)
+   environment: lib-w2.sh:15  export PATH=/root/.dotnet:$PATH DOTNET_ROOT=/root/.dotnet DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 MSBUILDDISABLENODEREUSE=1 DOTNET_CLI_USE_MSBUILD_SERVER=0 UseSharedCompilation=false
+                ctl-lib-w2.sh:36  export PATH=/root/.dotnet:$PATH DOTNET_ROOT=/root/.dotnet DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 MSBUILDDISABLENODEREUSE=1 DOTNET_CLI_USE_MSBUILD_SERVER=0 UseSharedCompilation=false
+   slice compiler path: lib-w2.sh:21-22  SCP=src/compositions/Broiler.VM.Composition.JavaScript.SliceCompiler SC=$SCP/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.SliceCompiler.dll 
+                        ctl-lib-w2.sh:45-46  SCP=src/compositions/Broiler.VM.Composition.JavaScript.SliceCompiler SC=$SCP/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.SliceCompiler.dll 
+   Both run from the tree's root (lib-w2.sh:35 and ctl-lib-w2.sh:88: ( cd "$T" && "$fn" )). SAME.
+
+2. The archive form.
+   W2-7  lib-w2.sh:54  archive() { # archive <commit> <tree> <out>: a clean git archive of the whole commit, docs/ included (PR-5)
+         lib-w2.sh:62    git -C $REPO archive --format=tar $c | tar -xf - -C $t || return 4
+   W2-8  ctl-lib-w2.sh:183    git -C $REPO archive --format=tar $c -- . ':(exclude)docs/evidence' | tar -xf - -C $t || return 4
+         ctl-lib-w2.sh:184    git -C $REPO archive --format=tar $c docs/evidence/sjl-13-001/inputs | tar -xf - -C $t || return 4
+   DIFFERS AS PREDECLARED (section 1, [S]): W2-7 the full form (docs/ included, PR-5), the controls the dev form
+   (without docs/evidence/ but with docs/evidence/sjl-13-001/inputs/). Can it move the slice compiler's binaries?
+   git grep at 4e86bdb4 over *.csproj, *.props, *.targets, *.slnx, Directory.*: 'evidence' appears only in XML
+   comments (Calculator, Android, SliceCompiler, Fixtures.Host, FeedConsumer csproj); the only docs item a project
+   includes is src/Broiler.VM.Profile.JavaScript.Compiler/Broiler.VM.Profile.JavaScript.Compiler.csproj:64
+   (EmbeddedResource ..\Broiler.VM.Profile.JavaScript\docs\diagnostics\frontend-mapping.tsv), which lies under src/
+   and is in both forms. No build input lies under docs/evidence/, so the form cannot move the binaries; window 1's
+   controls built the same dev form and their R-2 lists equalled W1-7R's arm A list (w1-13-impl.md). R-2 is the check.
+   Not a stop.
+
+3. The tree path.
+   W2-7  w27-after.sh:46  SIDE=after; COMMIT=$AFTER; B=/home/user/w2-after-build; T=$B/tree; O=$EV/after; L=$O/logs; ST=$O/status.txt
+   W2-8  paths.env W27_TREE=/home/user/w2-after-build/tree (revert_build moves the reverted tree there; ctl-lib-w2.sh:213-216). SAME
+   (the path is embedded in pdbs and deterministic-build path maps, which is why the reverted build is taken there).
+
+4. The arm A list: form and path.
+   W2-7  w27-after.sh:127  ( cd $T/$SCP/bin/Release/net10.0 && find . -type f | sed 's|^\./||' | LC_ALL=C sort | xargs -d '\n' sha256sum ) > $O/armA-binaries-in-tree.sha256
+   W2-8  ctl-lib-w2.sh:220    ( cd $T/$SCP/bin/Release/net10.0 && find . -type f | sed 's|^\./||' | LC_ALL=C sort | xargs -d '\n' sha256sum ) > $O/$lab-reverted-binaries-SliceCompiler.sha256
+   SAME form (find . -type f | sed | LC_ALL=C sort | xargs -d '\n' sha256sum, in $T/$SCP/bin/Release/net10.0).
+   W2-7's list: ev/after/armA-binaries-in-tree.sha256, sha256 c4760d5e18a1fb50cc8562aaa5c2e2124be6ca2ed24d26008a2a98040c1c465f, 35 files;
+   ev/after/armA.txt: arm A moved to /home/user/w2-armA/net10.0, every file's sha256 unchanged (35 files, 10 MiB); the in-tree list is equal to the list taken right after the build (binaries-SliceCompiler.sha256)
+   W2-7 took the list after part I's publications (w27-after.sh:113-127), and it equals the list taken right after the
+   build (binaries-SliceCompiler.sha256: cmp equal), so a build alone, as the controls take, is comparable.
+
+Result: no difference that could move the slice compiler's binaries. W2-8 may start its first control.

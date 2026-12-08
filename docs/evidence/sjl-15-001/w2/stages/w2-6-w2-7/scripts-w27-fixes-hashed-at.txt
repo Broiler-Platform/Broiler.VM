@@ -1,0 +1,1 @@
+scripts-w27-fixes.sha256 written 2026-12-07T14:30:25Z, before the script's first use (review fixes, outside every lock)

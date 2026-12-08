@@ -1,0 +1,11 @@
+# W2-9b scripts, each hashed before it runs
+# census-62a-w2.py v1, 2026-12-08T05:45:21Z
+0c13ccb10caab4122c674c2dce8fb1a293f06bcaeac92aef2da26995de674342  census-62a-w2.py
+# census-62a-w2.py v2 (an accepted row's note is a binding table; v1 raised on it before writing any output, kept as census-62a-w2-v1.py.txt), 2026-12-08T05:45:40Z
+3220640d998559aebdab33c6fa17b98f1110f14aac1515ff40186fdf297f50e9  census-62a-w2.py
+0c13ccb10caab4122c674c2dce8fb1a293f06bcaeac92aef2da26995de674342  census-62a-w2-v1.py.txt
+# census-62a-w2.py v3 (information only, after v2's output was seen: W2-9's two sought at any goal; P1-e marked, not applied; v2 kept as census-62a-w2-v2.py.txt), 2026-12-08T05:46:55Z
+48d683b5d7ef411d42bee86656ac5f4b5ccb829d43f98c306e025bd2ac421309  census-62a-w2.py
+3220640d998559aebdab33c6fa17b98f1110f14aac1515ff40186fdf297f50e9  census-62a-w2-v2.py.txt
+# manifest-w2-v3.py (v3 of W2-9's manifest-w2.py; S and J readings, the note), 2026-12-08T05:52:42Z
+5cc3cd6a97acac5dff66173fa8fcc68e71edd7c069417afb8dd8bcb5feb6e65d  manifest-w2-v3.py

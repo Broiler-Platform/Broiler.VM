@@ -1,0 +1,61 @@
+# self-tests of W2-8, outside any lock (gate lock absent: ls: cannot access '/dev/shm/s2-gate.lock': No such file or directory); predeclared section 11 item 6
+before: /home/user/vm-w2/eng mtime 2026-12-07 12:34:40.740602020 +0000; __pycache__ under vm-w2/eng: ls: cannot access '/home/user/vm-w2/eng/__pycache__': No such file or directory
+command 1: cd /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c && PYTHONDONTWRITEBYTECODE=1 python3 -I tools/selftest.py selftest-out-w28/
+start 2026-12-07T16:53:23Z
+end 2026-12-07T16:53:24Z rc=0
+--- stdout
+ok   B: control mode exit 0 ()
+ok   B: diagcode-w2 exit 0 ()
+ok   B-1 identity exit 1 (got 1; )
+ok   B: # incomplete 0 (crashed, or not compiled outside reading 2, on either side)
+ok   B: # differences 3, every one unclassified until the bundle lists it with a class
+ok   B: # by sub-population B1 3, B2 0, B3 0, B4 0, B5 0
+ok   B: # by what differs outcome 1, artifact 1, diagnostics 1, note 0, bindings 0, messages 0, specifiers 0
+ok   B-6 three unclassified rows (got 3)
+ok   S: sctl exit 0 () # control (W2-8, bundle sjl-15-001 part S, window 2): X000001 B4 script slice has two bindings swapped (a var and b let exchange slots 0 and 1); X000002 B4 script slice (2104:1:1) has its first message's letter 't' changed to 'x'; the census's first line reads 4 files where the base's reads 3; nothing else differs from base.tsv.gz and census-inputs.txt; excluded 1 input ids, the admitted list's b4 rows
+ok   S-1 identity exit 1 (got 1; )
+ok   S: # incomplete 0 (crashed, or not compiled outside reading 2, on either side)
+ok   S: # differences 2, every one unclassified until the bundle lists it with a class
+ok   S: # by sub-population B1 0, B2 0, B3 0, B4 2, B5 0
+ok   S: # by what differs outcome 0, artifact 0, diagnostics 0, note 0, bindings 1, messages 1, specifiers 0
+ok   S: # B4 differences 2 (no class admits one)
+ok   S: census 1 DIFFERS from line 1
+ok   S: census 2 identical
+ok   S: rows are one bindings and one messages, B4, unclassified
+ok   K2 tables exit 1 (got 1; )
+ok   K2 tables: one table differs
+ok   K2 identity reports the shuffled input as artifact, not bindings (why b4-join tables exists)
+ok   K2 determinism exit 1 (got 1; )
+ok   K2 determinism: one compilation differs, run 1 against run 2
+ok   the tool's own determinism reads no B4 (exit 0 here, why b4-join determinism exists)
+0 failure(s)
+--- stderr
+
+command 2: cd /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c && bash tools/flowtest.sh flowtest-out-w28
+start 2026-12-07T16:53:24Z
+end 2026-12-07T16:53:25Z rc=0
+--- stdout
+PASS lib copy rewritten
+PASS T1 step returns 1 after a rerun, R35C=1, X restored
+PASS T1 first taking failed, -r35c rerun passed
+PASS T1 failures.txt has one line
+PASS T2 RC 5 and exit 5
+PASS T2 no later step, no retaking, no check
+PASS T2 shown.txt says STOPPED
+PASS T3 RC 6 and exit 6
+PASS T3 retaken under -again, each label once
+PASS T3 both check files
+PASS T4 RC 0, exit 0, no retaking
+PASS T5 built, moved, marker made
+PASS T5 binaries equal the arm A list
+PASS T5 tree and parent removed
+PASS T6 built, no marker
+PASS T6 tree removed, parent and its file kept
+PASS T7 refused, nothing moved
+PASS T7 the existing tree left as it was
+PASS T8 begin refuses a W27_TREE outside the pattern
+flowtest: 0 failure(s); work folder /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/flowtest-out-w28
+--- stderr
+after: /home/user/vm-w2/eng mtime 2026-12-07 12:34:40.740602020 +0000; __pycache__ under vm-w2: ls: cannot access '/home/user/vm-w2/eng/__pycache__': No such file or directory
+pycache in notes-c: 
+vm-w2 status entries 0

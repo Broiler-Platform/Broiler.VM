@@ -1,0 +1,60 @@
+"""parts-census-w2.py <bundle dir> <out dir>: W2-9's reading of part S's census at window 2 (readings S1, S3, S6, S7).
+For each census output, every line only at the base or only after, by key (a construct line by its construct, a refusal
+line by its code name, a constructs-needed line by its count, a rank line by its construct, a header line by its text
+with digits as N); whether the list of record holds it (base line and after line as its row gives them); and, for
+reading S7, the B4-moved files of that census inside and outside its pool (the listing's file tables, sections 5.1 and
+5.2) and the list of record's census-file rows. Reads only; decides nothing it cannot show."""
+import gzip, os, re, sys, collections
+B, OUT = sys.argv[1], sys.argv[2]
+rows = collections.defaultdict(dict); cfiles = collections.defaultdict(dict)
+with gzip.open(os.path.join(B, 'decision-rule-area-revised-2026-12-04c-admitted.tsv.gz'), 'rt', encoding='utf-8') as f:
+    for l in f:
+        c = l.rstrip('\n').split('\t')
+        if c[0] in ('census-inputs', 'census-test'): rows[c[0]][c[1]] = (c[5], c[8], c[13])
+        if c[0] in ('census-file-inputs', 'census-file-test'): cfiles[c[0][12:]][c[1]] = (c[5], c[8], c[13])
+L = open(os.path.join(B, 'w2/listing-r-c-h.md'), encoding='utf-8').read().split('\n')
+def pool(head):
+    i = next(i for i, l in enumerate(L) if l.startswith(head)); j = next(k for k in range(i + 1, len(L)) if L[k].startswith('Files ('))
+    out = {}
+    for l in L[j + 1:]:
+        if l.startswith('#'): break
+        if l.startswith('| ') and not l.startswith('| id') and not l.startswith('|---'):
+            c = [x.strip() for x in l.strip().strip('|').split('|')]; out[c[0]] = (c[1].strip('`'), c[2])
+    return out
+pools = {'inputs': pool('### 5.1'), 'test': pool('### 5.2')}
+moved = [r.split('\t') for r in open(os.path.join(B, 'w2/after/judgement/parts/b4-differences.tsv'), encoding='utf-8').read().split('\n')[1:] if r]
+def key(line):
+    if line.startswith('#'): return '#:' + re.sub(r'\d+', 'N', line)[:60]
+    p = line.split('|')
+    if len(p) == 4 and p[0].isdigit(): return 'rank:' + p[1]
+    if len(p) == 2 and p[0].isdigit(): return 'needs:' + p[0]
+    if len(p) == 3: return 'construct:' + p[0]
+    if len(p) == 2: return 'refusal:' + p[0]
+    return 'other:' + line
+S = ['# part S at window 2, the census: every line of each census output only at the base or only after (parts-census-w2.py; readings S1, S3, S6, S7)']
+T = ['census\tkey\tbase line\tafter line\tlist of record']
+for name, short in (('census-inputs', 'inputs'), ('census-test', 'test')):
+    b = [x for x in open(os.path.join(B, 'w2/base/%s.txt' % name), encoding='utf-8').read().split('\n') if x]
+    a = [x for x in open(os.path.join(B, 'w2/after/%s.txt' % name), encoding='utf-8').read().split('\n') if x]
+    kb = {key(x): x for x in b}; ka = {key(x): x for x in a}
+    keys = sorted(k for k in set(kb) | set(ka) if kb.get(k) != ka.get(k))
+    held = 0; kinds = collections.Counter(); unheld = collections.Counter()
+    for k in keys:
+        r = rows[name].get(k); bl = kb.get(k, '-'); al = ka.get(k, '-')
+        ok = r is not None and r[0] == bl and r[1] == al
+        held += ok; kinds[k.split(':')[0]] += 1
+        if not ok: unheld[k.split(':')[0]] += 1
+        T.append('\t'.join([name, k, bl, al, r[2] if ok else ('row differs' if r else '-')]))
+    ids = [m for m in moved if (m[0].startswith('J') if short == 'inputs' else m[0].startswith('T'))]
+    inpool = [m for m in ids if m[0] in pools[short]]; outpool = [m for m in ids if m[0] not in pools[short]]
+    S.append('%s: lines base %d, after %d; keys whose line moves %d (%s); held by a row of the list of record, base and after line as given: %d; not held: %d (%s)'
+             % (name, len(b), len(a), len(keys), ', '.join('%s %d' % kv for kv in sorted(kinds.items())), held, len(keys) - held, ', '.join('%s %d' % kv for kv in sorted(unheld.items()))))
+    S.append('  ConstructOutsideManifest lines: base %s; after %s' % ([x for x in b if 'ConstructOutsideManifest' in x], [x for x in a if 'ConstructOutsideManifest' in x]))
+    S.append('  pool (listing): %d files (%s)' % (len(pools[short]), ', '.join('%s %d' % kv for kv in collections.Counter(v[1].split(' under ')[0] for v in pools[short].values()).most_common())))
+    S.append('  B4-moved files of this census: %d; in the pool %d; outside it %d (by what differs: %s; by what admits the B4 move: %s; outcome moves outside the pool: %d)'
+             % (len(ids), len(inpool), len(outpool), ', '.join('%s %d' % kv for kv in collections.Counter(m[2] for m in outpool).most_common()),
+                ', '.join('%s %d' % kv for kv in collections.Counter(m[3] for m in outpool).most_common()), sum(1 for m in outpool if m[5] != m[7])))
+    S.append('  census-file rows of the list of record: %d' % len(cfiles[short]))
+os.makedirs(OUT, exist_ok=True)
+open(os.path.join(OUT, 'census-moves.tsv'), 'w', encoding='utf-8').write('\n'.join(T) + '\n')
+open(os.path.join(OUT, 'census-summary.txt'), 'w', encoding='utf-8').write('\n'.join(S) + '\n'); print('\n'.join(S))

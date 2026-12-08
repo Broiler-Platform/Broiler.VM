@@ -1,0 +1,11 @@
+commit 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+tree 12cb6cfa8cc3315cea6c74f3a59fbe305168b7df
+mode full (git archive of the whole commit, docs/ included; PR-5)
+made 2026-12-07T13:09:32Z
+command git -C /home/user/Broiler.VM archive --format=tar 4e86bdb4a11eee0899967b8c73d12bd502d8df5c | tar -xf - -C /home/user/w2-after-build/tree
+files 19811
+extracted-files 19811
+blob-size-mib 2574; du-mib 2632
+content-sha256 f4d7d738075fb0179725a3236a863a2da195023d55f4daa8bc5d92a6099c8461 (sha256 of sha256sum over every file, C-sorted, bin/ and obj/ excluded)
+suite archive sha256 f58ce79141529c9fa33592e22ff3ff0d83b83830ac8e372ecd32e1623db1c040, test262.pin archive-sha256 f58ce79141529c9fa33592e22ff3ff0d83b83830ac8e372ecd32e1623db1c040
+suite extracted: 56560 files at /home/user/w2-after-build/suite/test262-ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e

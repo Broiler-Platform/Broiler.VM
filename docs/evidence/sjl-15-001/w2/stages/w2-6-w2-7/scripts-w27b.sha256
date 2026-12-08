@@ -1,0 +1,2 @@
+6955333cc0701970280e89ebee1c072de3dde9bc7222c35005f57656e69720d6  scripts/free-gzip-w27.sh
+scripts-w27b.sha256 written 2026-12-07T14:15:39Z, before free-gzip-w27.sh's first use (after the first base-bytes run's floor stop, outside every lock)

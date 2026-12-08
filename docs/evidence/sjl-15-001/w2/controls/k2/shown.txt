@@ -1,0 +1,56 @@
+# control K2, 2026-12-07T17:37:56Z
+build exit 0; checks exit 1; broiler-js-slice-compiler: 1 of 759 checks FAILED, 3 not run on this machine and claimed by nothing
+data K2-3 (not a check): identity of the base against K2's run 1: exit 1; # B4 differences 33927 (no class admits one)
+--- k2-determinism-b4: exit 1
+# b4-join determinism (W2-8; bundle sjl-15-001 part C at window 2, R0:193-198); no class is admitted
+# manifest-sha256 1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc (every report checked against /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/controls/k2/tools/corpus.manifest)
+# B4 compilations in the population 273
+# B4 compilations whose four results are not one accepted hash and one binding table 58
+#   of which run 1 and run 2 differ 54
+#   of which run 3's two compilations differ 48
+--- k2-determinism-b1b3: exit 0
+# compare-parse-corpus determinism (bundle sjl-12-001 part C); no class is admitted
+# B1 and B3 compilations of the population report outside the population (refused, not compiled or crashed) 39209
+# compilations of the population report crashed or not compiled outside reading 2, in any sub-population 0 (part B's completeness, which part C does not read)
+# manifest-sha256 1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc (every report checked against /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/controls/k2/tools/corpus.manifest)
+# compilations in the population 363549
+# compilations whose four results are not one accepted hash 0
+--- k2-identity-base: exit 1
+# compare-parse-corpus identity (bundle sjl-12-001 part B); the script decides no class
+# manifest-sha256 1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc (both reports checked against /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/controls/k2/tools/corpus.manifest: its digest, and every owed compilation present and no other)
+# compilations 562100
+# incomplete 0 (crashed, or not compiled outside reading 2, on either side)
+# differences 33927, every one unclassified until the bundle lists it with a class
+# by sub-population B1 0, B2 0, B3 0, B4 33927, B5 0
+# by what differs outcome 9, artifact 53, diagnostics 33316, note 0, bindings 0, messages 549, specifiers 0
+# B4 differences 33927 (no class admits one)
+# census not compared (--no-census): part B compares it only between the corpus commit and the after commit, and this comparison was named as another
+--- k2-identity-after: exit 1
+# compare-parse-corpus identity (bundle sjl-12-001 part B); the script decides no class
+# manifest-sha256 1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc (both reports checked against /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/controls/k2/tools/corpus.manifest: its digest, and every owed compilation present and no other)
+# compilations 562100
+# incomplete 0 (crashed, or not compiled outside reading 2, on either side)
+# differences 54, every one unclassified until the bundle lists it with a class
+# by sub-population B1 0, B2 0, B3 0, B4 54, B5 0
+# by what differs outcome 0, artifact 54, diagnostics 0, note 0, bindings 0, messages 0, specifiers 0
+# B4 differences 54 (no class admits one)
+# census not compared (--no-census): part B compares it only between the corpus commit and the after commit, and this comparison was named as another
+--- k2-tables-base: exit 1
+# b4-join tables (W2-8; bundle sjl-15-001 parts S and C at window 2); it decides no class
+# manifest-sha256 1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc (both reports checked against /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/controls/k2/tools/corpus.manifest)
+# B4 compilations accepted on both sides 266
+# B4 compilations accepted on both sides whose binding table differs 52
+#   of which the artifact's hash or length also differs 52
+--- k2-tables-after: exit 1
+# b4-join tables (W2-8; bundle sjl-15-001 parts S and C at window 2); it decides no class
+# manifest-sha256 1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc (both reports checked against /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/controls/k2/tools/corpus.manifest)
+# B4 compilations accepted on both sides 273
+# B4 compilations accepted on both sides whose binding table differs 53
+#   of which the artifact's hash or length also differs 53
+PASS K2-1 b4-join determinism exits 1: a B4 compilation of the population has four results that are not one hash and one table
+PASS K2-2 run 1 against run 2, or run 3's two compilations, differ (R0:195's 'or')
+PASS K2-4 part S's comparison (base against the patched after build) reports a binding-table difference among B4 inputs accepted on both sides (b4-join tables)
+PASS K2-5 [S] the same against W2-7's unpatched after run 1, so the difference is K2's (R16:180-183)
+PASS K2-6 the patched build compiled (exit 0, no error CS) and run 1 completed
+SHOWN yes
+exit 0 (0 shown and reverted; 5 an answer-35c rerun; 6 not shown or revert check failed)

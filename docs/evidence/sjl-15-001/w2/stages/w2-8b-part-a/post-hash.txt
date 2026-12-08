@@ -1,0 +1,8 @@
+# post-hash 2026-12-07T20:45:04Z
+hosted-import/w2/base/hosted/imported.txt: lists 56 files, 56 verify by sha256sum; the folder holds 56 files besides imported.txt; imported.txt sha256 a8065e79fbeb50b6df5b4bb72bda0ed6b5ec6bc00cf96ace8eb2beeb8a7d68da
+hosted-import/w2/after/hosted/imported.txt: lists 56 files, 56 verify by sha256sum; the folder holds 56 files besides imported.txt; imported.txt sha256 9e15a32b2913b35a0cf883fc8bc1ab75c34a295adfe94fafe967db66e2316d6b
+compare/hashes.txt: 12 OK of 12; sha256 bfe15d4c5bdefa7be8ecb8ddf70d669d5bb44757804d19b632fa700be9d0bd05
+part-a-local/base/hashes.txt: 91 OK of 91; sha256 c08b668edaca70176a64bb1b41cfccaa94991d525ec596fcd391c08e31485383
+part-a-local/after/hashes.txt: 91 OK of 91; sha256 62afe4610a00a83f7aa0f109714719f591104fa9e76cdb475af2bc423e70bfaa
+part-a-local/hashes.txt written: 5 entries, sha256 d95617fa2e7d860eebb69fc6e2bf50faa743a5197b6c3074d2cae18fc6f75e68
+notes-a/hashes-post.sha256: 471 entries, sha256 7f54c2be21aec7165a67f12bb556232b85684e44241c0dd592210416541e3054

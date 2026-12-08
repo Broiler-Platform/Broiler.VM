@@ -1,0 +1,11 @@
+# W2-9's final check, a correction of its own script (answer 38a's form), 2026-12-07T22:32:58Z
+The first final check at 7bf6e201 (one locked run, 2026-12-07T22:29:38Z to 22:32:11Z; its records kept as
+logs/final-7bf6e201-attempt1/) built with 0 warnings, its contract tests passed, every hash list and the manifest
+checked, and two architecture tests failed: rules K3 and K4 (CompositionRegisterTests), for the ExecutionOnly row.
+Cause: the archive left out the folders the composition register (docs/compositions.md, its evidence column) names
+under docs/evidence/ below a bundle's top level (sjl-9-001/cutover/closures, sjl-13-001/after/publication/closures),
+which K3 and K4 read; readings.md's I-check named "every bundle's top-level files and the current milestone's bundle"
+as the files the architecture tests read, and that list missed these. The brief's form is "the B/ files the
+architecture tests read"; final-w2-steps.sh v2 adds the register's evidence folders (whole; with vm-6 and ubc-4-002,
+which are top-level bundles), and the check is taken again, whole, in its own lock. v1 is kept as
+scripts/final-w2-steps-v1.sh.txt. No part reads the final check; nothing in the bundle changes.

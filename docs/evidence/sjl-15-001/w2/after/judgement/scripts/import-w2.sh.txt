@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# import-w2.sh <step>: W2-9's import of bundle sjl-15-001's retained window-2 runs from scratch into the evidence
+# worktree, by mv within one filesystem (not copied), after each folder's hash lists verify in scratch, and verified
+# again in place. Each move is a line of w2/after/judgement/import/moves.tsv. Steps:
+#   pre      verify every hash list of every folder to be moved, in scratch (and notes-a's lists from EV), before any move
+#   park     move the verifiers' own re-runs aside within scratch (they stay in scratch, not imported)
+#   move     move every folder, in the order below, each verified before and after
+# Reads and renames only; no retained file is edited.
+set -u
+SCR=/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad
+EV=$SCR/sjl-rest/w2/ev
+NJ=$EV/notes-j
+B=/home/user/vm-w2ev/docs/evidence/sjl-15-001
+LOG=$NJ/logs/import.log
+MV=$NJ/logs/moves.tsv   # v2: kept in scratch during the moves (v1 wrote it under w2/after/, which then blocked the move of ev/after); copied into w2/after/judgement/import/ after the last move
+note() { echo "$(date -u +%FT%TZ) $*" | tee -a "$LOG"; }
+# the folders, in move order: scratch path (under EV) -> bundle path (under B)
+MAP="base w2/base
+base-bytes w2/base/bytes-run
+hosted-import/w2/base/hosted w2/base/hosted
+after w2/after
+hosted-import/w2/after/hosted w2/after/hosted
+hosted-import/w2/compare w2/after/parta-comparisons
+part-a-local w2/after/parta-rerun
+controls/b w2/controls/b
+controls/s w2/controls/s
+controls/k2 w2/controls/k2
+controls/d1 w2/controls/d1
+controls/d2 w2/controls/d2
+controls/f w2/controls/f
+measurement measurement/w2
+base-bytes-stop1 w2/first-takings/base-bytes-stop1
+notes w2/stages/w2-6-w2-7
+listing w2/stages/w2-6b-listing/listing
+listing-in w2/stages/w2-6b-listing/listing-in
+notes-c w2/stages/w2-8-controls
+notes-a w2/stages/w2-8b-part-a
+hosted-dl w2/stages/w2-8b-part-a/hosted-dl"
+# lists of a folder: every hashes.txt and hashes-*.sha256 under it, the verifiers'
+# folders left out; notes-a's two lists read their paths from EV and are checked from EV (pre) and through the layout
+# (after all moves, by hashcheck-w2.py), so they are left out of the per-folder check.
+lists() { find "$1" -path '*/verify-*' -prune -o -type f \( -name hashes.txt -o -name 'hashes-*.sha256' \) -print | LC_ALL=C sort; }
+check_folder() { # check_folder <root> <label>: prints one line per list: path rel to root, sha256 of list, OK, not OK, the not OK names
+  local root=$1 l rel out ok bad
+  for l in $(lists "$root"); do
+    rel=${l#$root/}
+    case "$rel" in notes-a/hashes-post*|hashes-post.sha256|hashes-post-corrections.sha256) if grep -q '  notes-a/' "$l"; then echo "$rel: reads its paths from EV; checked from EV before the moves and through the layout after them"; continue; fi;; esac
+    out=$(cd "$(dirname "$l")" && sha256sum -c "$(basename "$l")" 2>&1)
+    ok=$(echo "$out" | grep -c ': OK$'); bad=$(echo "$out" | grep -v ': OK$' | grep -c .)
+    echo "$rel: list $(sha256sum < "$l" | cut -c1-16) OK $ok not-OK $bad$( [ "$bad" -gt 0 ] && echo " :: $(echo "$out" | grep -v ': OK$' | head -5 | tr '\n' ';')")"
+  done
+}
+case ${1:-} in
+pre)
+  note "pre: verifying every list in scratch before any move"
+  echo "$MAP" | while read s d; do echo "== $s"; check_folder "$EV/$s"; done > $NJ/logs/pre-verify.txt 2>&1
+  { echo "== notes-a/hashes-post.sha256 from EV, its stale notes-a/post-hash.txt line left out (answer 61c (v))";
+    (cd $EV && grep -v '  notes-a/post-hash.txt$' notes-a/hashes-post.sha256 | sha256sum -c 2>&1 | grep -c ': OK$' | sed 's/^/OK /');
+    (cd $EV && grep -v '  notes-a/post-hash.txt$' notes-a/hashes-post.sha256 | sha256sum -c 2>&1 | grep -v ': OK$' | grep -c . | sed 's/^/not-OK /');
+    (cd $EV && sha256sum -c notes-a/hashes-post.sha256 2>&1 | grep -v ': OK$' | sed 's/^/whole list, not OK: /');
+    echo "== notes-a/hashes-post-corrections.sha256 from EV"; (cd $EV && sha256sum -c notes-a/hashes-post-corrections.sha256 2>&1); } >> $NJ/logs/pre-verify.txt
+  grep -c 'not-OK [1-9]' $NJ/logs/pre-verify.txt; note "pre: done ($NJ/logs/pre-verify.txt)";;
+park)
+  mkdir -p $EV/verifiers-kept
+  for v in notes/verify-w26 notes/verify-w27 notes-c/verify-c notes-a/verify-w28b; do
+    [ -d $EV/$v ] || { note "park: $v absent"; continue; }
+    d=$EV/verifiers-kept/$(dirname $v); mkdir -p $d
+    [ -e $d/$(basename $v) ] && { note "park REFUSED: $d/$(basename $v) exists"; exit 3; }
+    n=$(find $EV/$v -type f | wc -l); mv $EV/$v $d/; note "park: $v -> verifiers-kept/$v ($n files; stays in scratch)"
+  done;;
+move)
+  mkdir -p "$(dirname $MV)"
+  [ -s $MV ] || printf 'scratch\tbundle\tfiles\tbytes\tlists-sha256\tmoved-at\n' > $MV
+  echo "$MAP" | while read s d; do
+    src=$EV/$s; dst=$B/$d
+    if [ ! -d "$src" ] && [ -d "$dst" ] && grep -q "^ev/$s	" $MV; then note "move: ev/$s already moved (moves.tsv)"; continue; fi
+    [ -d "$src" ] || { note "move REFUSED: $src absent"; exit 3; }
+    [ -e "$dst" ] && { note "move REFUSED: $dst exists"; exit 3; }
+    before=$(check_folder "$src"); n=$(find "$src" -type f | wc -l); by=$(find "$src" -type f -printf '%s\n' | awk '{s+=$1} END{print s+0}')
+    if echo "$before" | grep -q 'not-OK [1-9]'; then
+      echo "$before" | grep 'not-OK [1-9]' >> $NJ/logs/move-notok.txt; note "move: $s has lists not verifying in scratch (recorded in move-notok.txt; compared after the move)"
+    fi
+    mkdir -p "$(dirname "$dst")"; mv "$src" "$dst" || { note "move FAILED $s"; exit 4; }
+    after=$(check_folder "$dst")
+    if [ "$(echo "$before" | sed 's/ list [0-9a-f]*//')" != "$(echo "$after" | sed 's/ list [0-9a-f]*//')" ]; then note "move: lists of $s DIFFER after the move"; echo "$before" > $NJ/logs/diff-$(echo $s | tr / _).before; echo "$after" > $NJ/logs/diff-$(echo $s | tr / _).after; exit 5; fi
+    ls_sha=$(lists "$dst" | while read l; do echo "${l#$dst/} $(sha256sum < $l | cut -d' ' -f1)"; done | sha256sum | cut -c1-16)
+    printf '%s\t%s\t%s\t%s\t%s\t%s\n' "ev/$s" "$d" "$n" "$by" "$ls_sha" "$(date -u +%FT%TZ)" >> $MV
+    { echo "== $s -> $d"; echo "$after"; } >> $NJ/logs/post-verify.txt
+    note "moved ev/$s -> $d ($n files, $by bytes); lists verify as before"
+  done;;
+*) echo "usage: import-w2.sh pre|park|move"; exit 2;;
+esac

@@ -1,0 +1,1 @@
+2026-12-07T16:53:24Z	lab	rc=1	rerun rc=0	logs /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/flowtest-out-w28/scratch/sjl-rest/w2/ev/controls/t1/logs/{lab,lab-r35c}.*

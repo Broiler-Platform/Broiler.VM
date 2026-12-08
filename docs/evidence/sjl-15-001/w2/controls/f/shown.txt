@@ -1,0 +1,16 @@
+# control F (window 2), 2026-12-07T17:53:56Z
+slice seed 1: exit 1; broiler-js-source-fuzz: FINDING at iteration 3 of seed 1: the front end threw InvalidOperationException instead of answering
+slice seed 2: exit 1; broiler-js-source-fuzz: FINDING at iteration 1 of seed 2: the front end threw InvalidOperationException instead of answering
+slice seed 3: exit 1; broiler-js-source-fuzz: FINDING at iteration 3 of seed 3: the front end threw InvalidOperationException instead of answering
+slice seed 4: exit 1; broiler-js-source-fuzz: FINDING at iteration 1 of seed 4: the front end threw InvalidOperationException instead of answering
+wide session (data, answer 38b): exit 0; broiler-js-wide-fuzz: no finding
+fuzz-slice-1-control: 1 retained finding file(s)
+fuzz-slice-2-control: 1 retained finding file(s)
+fuzz-slice-3-control: 1 retained finding file(s)
+fuzz-slice-4-control: 1 retained finding file(s)
+PASS F-1 each of the four slice sessions exits 1 (its answer: a finding; answer 37b)
+PASS F-2 each reports exactly one finding, the front end throwing InvalidOperationException (the control's throw)
+PASS F-3 each retained its mutant
+PASS F-4 the patched build compiled (exit 0, no error CS)
+SHOWN yes
+exit 0 (0 shown and reverted; 5 an answer-35c rerun; 6 not shown or revert check failed)

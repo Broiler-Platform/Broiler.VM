@@ -1,0 +1,7 @@
+commit 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+tree 12cb6cfa8cc3315cea6c74f3a59fbe305168b7df
+mode dev form: git archive of the commit without docs/evidence/, and docs/evidence/sjl-13-001/inputs/ (plan.md:544, :780)
+made 2026-12-07T17:43:11Z
+extracted-files 6430; du-mib 176
+content-sha256 cb89f0e0a72d1022347a07f98003a0bc6ef8d1e48d9e4424e1d611d848f1d7de (sha256 of sha256sum over every file, C-sorted, bin/ and obj/ excluded)
+tool blob 46ecf36475e2b57286245cf83f46d389620e66a4 (predeclared 46ecf36475e2b57286245cf83f46d389620e66a4)

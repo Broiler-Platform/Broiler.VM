@@ -1,0 +1,15 @@
+8e62b3656e4f1515f1d443786298b5dfeda2d6495d9fcc136341e4bcff6f4261  scripts/a-run-w2.sh
+4318880ab2411bd054e799a2cac9e518394b9bf945f711258e861784ed86f019  scripts/cmp-w28b.sh
+4a2810c82742202a42a75044d51dd6eb54968faaa10dd10691c259ee6385dd0d  scripts/dl.sh
+a5a5d493957cc03ade092d202df699e16ab50224f78711b2b4b8d9806c3f3220  scripts/go-w28b.sh
+1aeae4bb89742e7f687849d5aa9801841ae7bde49bfd41c1318441e460210728  scripts/import-hosted.py
+35a3926ddbdade4db9c58832f33d7ca4d58463b1af5b0a04df6a0790dfa2dff5  scripts/post-hash.sh
+131317f743f39a790131631b7529cda6ba75959ad27c24be49cf6d3f16567832  scripts/rows.py
+c4f59ce1072284ba55b05aa806647209dbedcd262ba83317c0ca8a26251174b3  scripts/table.py
+83b5075c4d7c34479fd91f260fb5c708a374608ab826183eaffbc5fbf4b0021f  scripts/wrap-w28b.sh
+9be2ab5aeecd55709a747734fde2069a94d35d655b4234597c480299aa610f14  base/state.sh
+9b20640d57e4b38377e56167f4a91e196a0470bb303918b3b0c8c679298857f8  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes/scripts/lib-w2.sh
+56c81ca44a7c7a580b9175f4763d16166cc4d517d2b5cf002a84caa88a7f55aa  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/run.sh
+9061c28c15b706a90c44cada2e1d5ae1335f3f7d3c53d894fff4b2f06c7a819b  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/gate.sh
+f405ecf873173e8742cbfe3798b810e8d2abcf6f31a155cdcc5c8c08f468c344  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/machine.sh
+d83c3d96eafaf96e7e9e3ce96a4c53f6d07ee6ba1219e28d2b626d2602845f41  /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/timed.py

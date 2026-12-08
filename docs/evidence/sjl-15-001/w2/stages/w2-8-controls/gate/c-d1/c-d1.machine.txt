@@ -1,0 +1,107 @@
+=== c-d1 before
+time: 2026-12-07T17:43:09Z
+loadavg: 0.85 1.57 1.56 1/146 29935
+nproc: 4
+sdk: 10.0.404
+os: Ubuntu 24.04.5 LTS
+disk: 11035 MiB free
+procs-matching:
+kernel: Linux 6.18.44-fc-v1300 x86_64
+processes:
+      1       54:14 process_api     /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsoc
+      2       54:14 kthreadd        [kthreadd]
+      3       54:14 pool_workqueue_ [pool_workqueue_release]
+      4       54:14 kworker/R-rcu_g [kworker/R-rcu_gp]
+      5       54:14 kworker/R-sync_ [kworker/R-sync_wq]
+      6       54:14 kworker/R-kvfre [kworker/R-kvfree_rcu_reclaim]
+      7       54:14 kworker/R-slub_ [kworker/R-slub_flushwq]
+      8       54:14 kworker/R-netns [kworker/R-netns]
+     10       54:14 kworker/0:0H-ev [kworker/0:0H-events_highpri]
+     13       54:14 kworker/R-mm_pe [kworker/R-mm_percpu_wq]
+     14       54:14 ksoftirqd/0     [ksoftirqd/0]
+     15       54:14 rcu_preempt     [rcu_preempt]
+     16       54:14 rcu_exp_par_gp_ [rcu_exp_par_gp_kthread_worker/0]
+     17       54:14 rcu_exp_gp_kthr [rcu_exp_gp_kthread_worker]
+     18       54:14 migration/0     [migration/0]
+     19       54:14 kworker/R-vmap_ [kworker/R-vmap_drain]
+     20       54:14 kworker/R-vmap_ [kworker/R-vmap_drain_helpers]
+     21       54:14 cpuhp/0         [cpuhp/0]
+     22       54:14 cpuhp/1         [cpuhp/1]
+     23       54:14 migration/1     [migration/1]
+     24       54:14 ksoftirqd/1     [ksoftirqd/1]
+     26       54:14 kworker/1:0H-ev [kworker/1:0H-events_highpri]
+     27       54:14 cpuhp/2         [cpuhp/2]
+     28       54:14 migration/2     [migration/2]
+     29       54:14 ksoftirqd/2     [ksoftirqd/2]
+     31       54:14 kworker/2:0H-kb [kworker/2:0H-kblockd]
+     32       54:14 cpuhp/3         [cpuhp/3]
+     33       54:14 migration/3     [migration/3]
+     34       54:14 ksoftirqd/3     [ksoftirqd/3]
+     36       54:14 kworker/3:0H-ev [kworker/3:0H-events_highpri]
+     37       54:14 kdevtmpfs       [kdevtmpfs]
+     38       54:14 kworker/R-inet_ [kworker/R-inet_frag_wq]
+     39       54:14 rcu_tasks_kthre [rcu_tasks_kthread]
+     40       54:14 rcu_tasks_rude_ [rcu_tasks_rude_kthread]
+     41       54:14 rcu_tasks_trace [rcu_tasks_trace_kthread]
+     42       54:14 kworker/R-cgrou [kworker/R-cgroup_pidlist_destroy]
+     43       54:14 kauditd         [kauditd]
+     44       54:14 khungtaskd      [khungtaskd]
+     45       54:14 oom_reaper      [oom_reaper]
+     46       54:14 kworker/u16:1-k [kworker/u16:1-kvfree_rcu_reclaim]
+     47       54:14 kworker/u16:2-f [kworker/u16:2-flush-254:0]
+     48       54:14 kworker/R-write [kworker/R-writeback]
+     49       54:14 kcompactd0      [kcompactd0]
+     50       54:14 ksmd            [ksmd]
+     51       54:14 khugepaged      [khugepaged]
+     52       54:14 kworker/R-kbloc [kworker/R-kblockd]
+     53       54:14 kworker/R-blkcg [kworker/R-blkcg_punt_bio]
+     55       54:14 kworker/1:1-eve [kworker/1:1-events]
+     56       54:14 kworker/2:1-mm_ [kworker/2:1-mm_percpu_wq]
+     57       54:14 watchdogd       [watchdogd]
+     58       54:14 kworker/R-quota [kworker/R-quota_events_unbound]
+     59       54:14 kworker/3:1H-kb [kworker/3:1H-kblockd]
+     60       54:14 kswapd0         [kswapd0]
+     61       54:14 kworker/R-xfsal [kworker/R-xfsalloc]
+     62       54:14 kworker/R-xfs_m [kworker/R-xfs_mru_cache]
+     63       54:14 kworker/u17:0   [kworker/u17:0]
+     64       54:14 kworker/R-kthro [kworker/R-kthrotld]
+     65       54:14 irq/24-ACPI:Ged [irq/24-ACPI:Ged]
+     66       54:14 irq/25-ACPI:Ged [irq/25-ACPI:Ged]
+     67       54:14 hwrng           [hwrng]
+     68       54:14 kworker/0:1H-kb [kworker/0:1H-kblockd]
+     69       54:14 kworker/R-kstrp [kworker/R-kstrp]
+     70       54:14 kworker/R-virti [kworker/R-virtio_vsock]
+     73       54:14 kworker/1:1H-kb [kworker/1:1H-kblockd]
+    115       54:14 kworker/R-ext4- [kworker/R-ext4-rsv-conversion]
+    118       54:14 kworker/R-ext4- [kworker/R-ext4-rsv-conversion]
+    119       54:14 kworker/R-ext4- [kworker/R-ext4-rsv-conversion]
+    121       54:14 17              sbx-telemetry-collector
+    123       54:14 sh              /bin/sh -c if ! { [ ! -L /var/lib/ccr-ca-store ] && { [ ! -e /var/lib/ccr-ca-store ] || { [ -d /var/lib/ccr-ca-store ] && [ -O /var/lib/ccr-ca-store ] ; } ; } ; } ; t
+    124       54:14 kworker/2:1H-kb [kworker/2:1H-kblockd]
+    127       54:14 environment-man /usr/local/bin/environment-manager task-run --stdin --session cse_01EvynDJNoDfZb8zqpgEWykW --session-mode resume --upgrade-claude-code=False
+    135       54:14 claude          /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   2533       04:03 bash            /bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-1796662147654-vluy8i.sh 2>/dev/null || true && \builtin export BUN_OPTIONS="--smol${BUN_OPTIONS:+ $BUN
+   2534       04:03 timeout         timeout 590 tail --pid=3264 -f /dev/null
+   2535       04:03 tail            tail --pid=3264 -f /dev/null
+   3264       43:49 bash            bash /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-c/scripts/run-all.sh
+   5803       18:08 kworker/2:2-eve [kworker/2:2-events]
+   8833       42:38 kworker/3:2-eve [kworker/3:2-events]
+  15996       02:45 kworker/1:2     [kworker/1:2]
+  21832       16:37 kworker/1:0-mm_ [kworker/1:0-mm_percpu_wq]
+  23241       07:56 kworker/u16:3-e [kworker/u16:3-events_unbound]
+  25029       06:35 kworker/0:0-eve [kworker/0:0-events]
+  27881       35:56 kworker/3:1-eve [kworker/3:1-events]
+  28180       39:24 kworker/0:2-eve [kworker/0:2-events]
+  28948       00:05 sleep           [sleep] <defunct>
+  29530       00:00 bash            bash /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/s2/ev2/scripts/run.sh c-d1 /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-880
+  30126       00:00 ps              ps -eo pid=,etime=,comm=,args=
+  30127       00:00 cut             cut -c1-200
+  30128       00:00 sed             sed s/^/  /
+=== c-d1 after (rc=0 started=2026-12-07T17:43:10Z)
+time: 2026-12-07T17:45:32Z
+loadavg: 5.97 3.99 2.51 1/148 1008
+nproc: 4
+sdk: 10.0.404
+os: Ubuntu 24.04.5 LTS
+disk: 11033 MiB free
+procs-matching:

@@ -1,0 +1,11 @@
+# base-lines.txt, 2026-12-07T16:54:59Z, read-only git show in /home/user/vm-w2ev (predeclared section 7's two {{...}}; the predeclared text itself is not edited)
+$ git show 2e41affb:src/Broiler.VM.Profile.JavaScript.Compiler/SliceParser.cs | grep -n 'Diagnostics =>'
+87:    public System.Collections.Generic.IReadOnlyList<SliceSourceDiagnostic> Diagnostics => diagnostics;
+$ git show 2e41affb:src/Broiler.VM.Profile.JavaScript.Compiler/SliceSyntax.cs | grep -n 'record SliceIdentifierReference'
+92:public sealed record SliceIdentifierReference(SliceSourceSpan Span, string Name) : SliceExpression(Span);
+after 4e86bdb4: SliceParser.cs fatal: path 'src/Broiler.VM.Profile.JavaScript.Compiler/SliceParser.cs' does not exist in '4e86bdb4'
+absent; SliceSyntax.cs fatal: path 'src/Broiler.VM.Profile.JavaScript.Compiler/SliceSyntax.cs' does not exist in '4e86bdb4'
+absent
+after 4e86bdb4: SliceSourceDiagnostic declared at 374:public sealed record SliceSourceDiagnostic( ; SliceSourceSpan at 433:// internal, as reading PR-W2-2 orders. It read "public readonly record struct SliceSourceSpan(int Line, int Column);".)
+fill: section 7, D1 {{SliceParser.cs line at 2e41affb}} = the line above for 'Diagnostics =>'; D2 {{SliceSyntax.cs line at 2e41affb}} = the line above for 'record SliceIdentifierReference'
+filled: D1 SliceParser.cs:87 at 2e41affb (public ... Diagnostics => diagnostics); D2 SliceSyntax.cs:92 at 2e41affb (public sealed record SliceIdentifierReference(SliceSourceSpan Span, string Name) : SliceExpression(Span)); both equal the older checkout's lines the draft named (section 11 item 3). Both files absent at 4e86bdb4, as the controls require.

@@ -1,0 +1,1 @@
+2026-12-07T17:51:40Z before the archive: 11031 MiB free; the floor is 8192 MiB plus the tree (2574 MiB) = 10766

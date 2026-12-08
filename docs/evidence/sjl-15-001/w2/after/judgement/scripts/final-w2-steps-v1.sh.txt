@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -u
+c=$1; out=$2; w=$3; R=/home/user/vm-w2ev
+NJ=/tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/notes-j
+st() { echo "$(date -u +%FT%TZ) $*" >> "$out/status.txt"; }
+c=$(git -C $R rev-parse $c); st "commit $c tree $(git -C $R rev-parse $c^{tree})"
+( while true; do echo "$(date -u +%FT%TZ) $(df -m / | awk 'NR==2{print $4}')" >> "$out/disk-samples.txt"; sleep 5; done ) & smp=$!
+# the archive's paths: every bundle's top-level files and the current milestone's bundle
+git -C $R ls-tree --name-only $c docs/evidence/ | while read b; do git -C $R ls-tree $c "$b/" | awk '$2=="blob"{print $4}'; done > "$out/evidence-top-files.txt"
+ms=$(git -C $R show $c:src/tests/Broiler.VM.Architecture.Tests/rules.register.json | python3 -c 'import json,sys; print(json.load(sys.stdin)["milestone"].lower())')
+echo "docs/evidence/$ms" > "$out/evidence-current.txt"
+size=$( { git -C $R ls-tree -r -l $c | awk '$4 ~ /^[0-9]+$/ && $5 !~ /^docs\/evidence\// {print $4}'; git -C $R ls-tree -r -l $c docs/evidence/sjl-13-001/inputs docs/evidence/$ms | awk '{print $4}'; xargs -a "$out/evidence-top-files.txt" -d '\n' git -C $R ls-tree -l $c -- | awk '{print $4}'; } | awk '{s+=$1} END{printf "%d", s/1048576+1}')
+free=$(df -m / | awk 'NR==2{print $4}'); floor=$((8192 + size))
+st "archive size ${size} MiB (blob sizes); free ${free} MiB; floor ${floor} MiB (8192 plus the archive, reading (q))"
+[ "$free" -ge "$floor" ] || { st "STOP: below the floor"; kill $smp; exit 3; }
+mkdir -p "$w/tree"
+{ git -C $R archive --format=tar $c -- . ':(exclude)docs/evidence'; } | tar -x -C "$w/tree"
+git -C $R archive --format=tar $c docs/evidence/sjl-13-001/inputs "docs/evidence/$ms" | tar -x -C "$w/tree"
+xargs -a "$out/evidence-top-files.txt" -d '\n' git -C $R archive --format=tar $c -- | tar -x -C "$w/tree"
+st "extracted: $(find $w/tree -type f | wc -l) files, $(du -sm $w/tree | cut -f1) MiB; bundle READMEs present: $(ls $w/tree/docs/evidence/*/README.md | wc -l); free $(df -m / | awk 'NR==2{print $4}') MiB"
+cd "$w/tree"
+dotnet build Broiler.VM.slnx -c Release --disable-build-servers -nologo > "$out/build.log" 2>&1; st "build rc=$?"
+dotnet test src/tests/Broiler.VM.Architecture.Tests -c Release --no-build --nologo --disable-build-servers --logger "console;verbosity=normal" > "$out/arch-tests.log" 2>&1; st "arch rc=$?"
+dotnet test src/tests/Broiler.VM.Contract.Tests -c Release --no-build --nologo --disable-build-servers --logger "console;verbosity=normal" > "$out/contract-tests.log" 2>&1; st "contract rc=$?"
+cd /
+python3 -I $NJ/scripts/hashcheck-w2.py git $R $c "$out/hash-lists.txt" > /dev/null 2>&1; st "hashcheck rc=$?"
+python3 -I $NJ/scripts/manifest-check-w2.py $R $c > "$out/manifest-check.txt" 2>&1; st "manifest-check rc=$?"
+kill $smp; st "lowest free MiB $(awk '{print $2}' $out/disk-samples.txt | sort -n | head -1)"

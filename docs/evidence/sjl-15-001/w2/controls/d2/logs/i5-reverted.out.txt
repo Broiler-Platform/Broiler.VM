@@ -1,0 +1,16 @@
+Test run for /home/user/w2-after-build/tree/src/tests/Broiler.VM.Architecture.Tests/bin/Release/net10.0/Broiler.VM.Architecture.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v4.0.1+0f7d528729 (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.20]   Discovering: Broiler.VM.Architecture.Tests
+[xUnit.net 00:00:00.48]   Discovered:  Broiler.VM.Architecture.Tests
+[xUnit.net 00:00:00.65]   Starting:    Broiler.VM.Architecture.Tests
+[xUnit.net 00:00:02.95]   Finished:    Broiler.VM.Architecture.Tests (ID = '280a83264770ae9bc13bca58dececdbcbd75e62d02617544231e65722e64f144')
+  Passed Broiler.VM.Architecture.Tests.I5RetiredDuplicatesRuleTests.I5_A_Retired_Member_Declared_Again_Is_Reported [1 s]
+  Passed Broiler.VM.Architecture.Tests.I5RetiredDuplicatesRuleTests.I5_No_Retired_Member_Is_Declared_Again [682 ms]
+
+Test Run Successful.
+Total tests: 2
+     Passed: 2
+ Total time: 3.3207 Seconds
+Results File: /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/ev/controls/d2/results-reverted/i5-reverted.trx
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

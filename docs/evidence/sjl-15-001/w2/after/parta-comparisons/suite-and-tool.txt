@@ -1,0 +1,18 @@
+# the tool and the suite, from a clean git archive of the after commit 4e86bdb4a11eee0899967b8c73d12bd502d8df5c (2026-12-07T20:36:47Z)
+tool eng/compare-test262-forms.py blob at the after commit 48e3091a872921849bab1f903b46698be0c69e33, at the base 2e41affbd2bcb20e09823f260764af64671596b1: 48e3091a872921849bab1f903b46698be0c69e33; equal (git rev-parse, outside any lock); sha256 of the archived copy 261f0fa1e51b10574cf692e596a57d417a86db1c2e73e37e0995176f704a23e7; git hash-object of it 48e3091a872921849bab1f903b46698be0c69e33
+pin src/tests/conformance/pins/test262.pin blob f8678de1ad261b1774f68cb46ec43b66f3a4d539 (base: f8678de1ad261b1774f68cb46ec43b66f3a4d539), sha256 794eea961c9a912f28034312f5b044135111494d23deb83474d29ad6f03ee7b6; its lines:
+  suite test262
+  upstream tc39/test262
+  revision ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e
+  archive https://codeload.github.com/tc39/test262/tar.gz/ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e
+  archive-sha256 f58ce79141529c9fa33592e22ff3ff0d83b83830ac8e372ecd32e1623db1c040
+  content-sha256 46d54f57ae3a4803c6ebc5f4625dd4b417254ed65058836732f182801e1cfe93
+  files 56560
+  archived yes
+  archived-at src/tests/conformance/pins/test262-ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e.tar.gz
+suite archive src/tests/conformance/pins/test262-ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e.tar.gz (from the same archive) sha256 f58ce79141529c9fa33592e22ff3ff0d83b83830ac8e372ecd32e1623db1c040; the pin's archive-sha256 f58ce79141529c9fa33592e22ff3ff0d83b83830ac8e372ecd32e1623db1c040; equal
+suite extracted: 56560 files (the pin's files: 56560) under test262-ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e/, in /tmp/claude-0/-home-user/0a6f6b61-1da7-5ce6-9020-88003835d4eb/scratchpad/sjl-rest/w2/w28b-cmp-work (outside ev/), deleted after the comparisons
+content digest (path LF sha256 LF, C-sorted, window 1's computation): 46d54f57ae3a4803c6ebc5f4625dd4b417254ed65058836732f182801e1cfe93; the pin's content-sha256 46d54f57ae3a4803c6ebc5f4625dd4b417254ed65058836732f182801e1cfe93; equal
+base run.txt suite pin line: suite pin: src/tests/conformance/pins/test262.pin sha256=794eea961c9a912f28034312f5b044135111494d23deb83474d29ad6f03ee7b6
+after run.txt suite pin line: suite pin: src/tests/conformance/pins/test262.pin sha256=794eea961c9a912f28034312f5b044135111494d23deb83474d29ad6f03ee7b6
+the pin's sha256 with CRLF read as LF (the workflow's computation): 794eea961c9a912f28034312f5b044135111494d23deb83474d29ad6f03ee7b6

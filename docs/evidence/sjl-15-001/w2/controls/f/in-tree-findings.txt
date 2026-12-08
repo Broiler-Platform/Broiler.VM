@@ -1,0 +1,8 @@
+fuzz-slice-1-control: 1 retained finding file(s)
+fuzz-slice-2-control: 1 retained finding file(s)
+fuzz-slice-3-control: 1 retained finding file(s)
+fuzz-slice-4-control: 1 retained finding file(s)
+fuzz-slice-1-reverted: 0 retained finding file(s)
+fuzz-slice-2-reverted: 0 retained finding file(s)
+fuzz-slice-3-reverted: 0 retained finding file(s)
+fuzz-slice-4-reverted: 0 retained finding file(s)

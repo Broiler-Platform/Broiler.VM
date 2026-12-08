@@ -1,0 +1,3 @@
+2026-12-07T13:09:18Z before the archive: 10966 MiB free; the rule needs 8192 MiB plus the tree's size (2574 MiB) = 10766
+2026-12-07T13:09:36Z after the archive, before the build: 8333 MiB free
+2026-12-07T13:41:56Z before the after bytes: 7898 MiB free; needed 6144 + 1100 = 7244 (PR-15's 6 GiB floor)

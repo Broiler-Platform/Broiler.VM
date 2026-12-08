@@ -1,0 +1,71 @@
+# part D at window 2 (readings D1, D2), W2-9's reads, 2026-12-07T22:18:01Z
+## the after commit's architecture-test run (w2/after/rules/): Total tests: 393      Passed: 393 ; failed tests listed: 0
+## the base's run, read and not judged (w2/base/rules/): Total tests: 393      Passed: 393 
+## the named rules' tests in the after run's trx (outcome counts per class)
+  AssuranceAnnotationTests Passed 10
+  AssuranceFingerprintTests Passed 8
+  AssuranceGeneratorTests Passed 1
+  AssuranceRuleTests Passed 12
+  AssuranceScannerTests Passed 10
+  DiagnosticRegistryRuleTests Passed 8
+  I4DataAgreementRuleTests Passed 6
+  I5RetiredDuplicatesRuleTests Passed 2
+  N16WideSurfaceRuleTests Passed 4
+  ReviewRecordRuleTests Passed 6
+  all outcomes: {'Passed': 393}
+## git diff --name-status 2e41affb 4e86bdb4 over the compiler assembly (N12: files deleted and added)
+D	src/Broiler.VM.Profile.JavaScript.Compiler/SliceParser.cs
+D	src/Broiler.VM.Profile.JavaScript.Compiler/SliceSyntax.cs
+D	src/Broiler.VM.Profile.JavaScript.Compiler/SliceTokenizer.cs
+## rule I5's register (retired-members.json): rows at the base and after, rows added at window 2 (milestone SJL-15.4)
+  rows: base 643, after 691
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceTokenizer.DigitValue (SJL-3.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceTokenizer (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceToken (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceTokenKind (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceParser (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceNode (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceExpression (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStatement (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceNumericLiteral (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceBooleanLiteral (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStringLiteral (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceIdentifierReference (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceUnaryExpression (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceBinaryExpression (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceLogicalExpression (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceConditionalExpression (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceAssignmentExpression (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceDeclarator (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceVariableStatement (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceExpressionStatement (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceBlockStatement (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceIfStatement (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceWhileStatement (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceDoWhileStatement (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceForStatement (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceBreakStatement (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceContinueStatement (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceEmptyStatement (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceProgram (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceConstructExpression (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceConstructStatement (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceNodeIdentityComparer (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceBinding (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceBindingTable (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.Scope (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.HoistVarBindings (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.VarDeclaratorsWithin (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.DeclareVar (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.DeclareLexicalNames (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.EnterScope (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.LeaveScope (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.HoistingScope (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.DeclareLexical (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.CheckVarLexicalIntersection (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.Resolve (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.CheckBindingName (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.VisitAssignmentTarget (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.VisitExpression (SJL-15.4)
+  added/changed: Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.VisitStatement (SJL-15.4)
+## the controls (w2/controls/d1, d2): SHOWN yes;PASS R-3 both I5 tests pass on the reverted build;SHOWN yes;PASS R-3 both I5 tests pass on the reverted build;

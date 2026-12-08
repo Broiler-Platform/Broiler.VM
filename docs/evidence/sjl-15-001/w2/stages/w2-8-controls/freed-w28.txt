@@ -1,0 +1,164 @@
+# freed-w28.txt: W2-8 disk step, started 2026-12-07T16:58:36Z; df -m / available 11064 MiB
+# hash lists under these folders name the uncompressed files; for each line below, zcat <path>.gz | sha256sum gives the sha256 recorded
+# columns: path (relative to SCRATCH/sjl-rest), size bytes, sha256 of the original, then a check line
+js-s157/rehearsal/compare-2dad6084-26c6d6ec/corpus.manifest	10684774	1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc
+ok	js-s157/rehearsal/compare-2dad6084-26c6d6ec/corpus.manifest.gz	2820680	zcat-sha256 equal
+js-s157/rehearsal/compare-fdc0454f-26c6d6ec/corpus.manifest	10684774	1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc
+ok	js-s157/rehearsal/compare-fdc0454f-26c6d6ec/corpus.manifest.gz	2820680	zcat-sha256 equal
+js-s157/verify/compare-2dad6084-26c6d6ec/corpus.manifest	10684774	1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc
+ok	js-s157/verify/compare-2dad6084-26c6d6ec/corpus.manifest.gz	2820680	zcat-sha256 equal
+js-s158-pb-rev-runs/in/m	10684774	1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc
+ok	js-s158-pb-rev-runs/in/m.gz	2820680	zcat-sha256 equal
+js-s158-pb/compare/159fd811-b92ef028/corpus.manifest	10684774	1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc
+ok	js-s158-pb/compare/159fd811-b92ef028/corpus.manifest.gz	2820680	zcat-sha256 equal
+js-w2baseC/work/at-69a8a13b/conformance/parse/corpus.manifest	10684774	1c5342104766f14d0c17d950537e4ed078a0c438c3652f8c65bff8c6c347e9cc
+ok	js-w2baseC/work/at-69a8a13b/conformance/parse/corpus.manifest.gz	2820680	zcat-sha256 equal
+w2/ev/notes/verify-w26/listing-verify.md	8898201	316658c7b2fd64d1ff8f7832c2cbf324ac0d2d3bb490fdb0333afd04eb425cf2
+ok	w2/ev/notes/verify-w26/listing-verify.md.gz	826349	zcat-sha256 equal
+sjl152/stage2/vec/conformance/vectors/unicode/normalize.vectors	6866524	f4ec7c4252ca95f77010c2b404fbfed783d207eee80793066fbbb0c8a286b9cb
+ok	sjl152/stage2/vec/conformance/vectors/unicode/normalize.vectors.gz	199633	zcat-sha256 equal
+vm-s11d/base/c5.tsv	4827456	3ce92c063979d595b4fc8b2ad6e5252c18a331baf6f5c34b6f504825052a41fa
+ok	vm-s11d/base/c5.tsv.gz	134861	zcat-sha256 equal
+sjl152/stage2/vec/conformance/vectors/unicode/properties.vectors	4520166	fd4f67c203975a268e56ebec2e9573878dd8202b31df7d6eb6d835c935bae3cd
+ok	sjl152/stage2/vec/conformance/vectors/unicode/properties.vectors.gz	165447	zcat-sha256 equal
+sjl152/stage7/paths.txt	4072751	0125409b9016a33cabafa5fa592a7011af6a771de30a5fb142b0f6a40257cd5d
+ok	sjl152/stage7/paths.txt.gz	350715	zcat-sha256 equal
+sjl152/stage2/vec/conformance/vectors/unicode/segmenter.vectors	3721663	8839fe8f30fd9e55001fef2c3f7afde867dcc50cb2f9fa75b34f55e6a243b31c
+ok	sjl152/stage2/vec/conformance/vectors/unicode/segmenter.vectors.gz	82865	zcat-sha256 equal
+sjl152/stage2/vec/conformance/vectors/text/base64-hex.vectors	3596313	a2ec31efe401ceaf49b8f25806b8f90a0869303bb8f5523e90b474d0896ff9c6
+ok	sjl152/stage2/vec/conformance/vectors/text/base64-hex.vectors.gz	101861	zcat-sha256 equal
+js-w2after/after/html/htmlbridge/trx/htmlbridge.trx	3561057	f39bad841a1ebfee03273a37afadb27a7ac6795df9b4046848edff0beb3d7c42
+ok	js-w2after/after/html/htmlbridge/trx/htmlbridge.trx.gz	639588	zcat-sha256 equal
+js-w2after/base/docs/evidence/sjl-14-001/base/local/part-g/htmlbridge/trx/htmlbridge.trx	3556315	0ffa01cb166919951163075ec18b9c059907bf569c88dba902b89524c504ba31
+ok	js-w2after/base/docs/evidence/sjl-14-001/base/local/part-g/htmlbridge/trx/htmlbridge.trx.gz	640452	zcat-sha256 equal
+js-w2base/base/part-g/htmlbridge/trx/htmlbridge.trx	3556315	0ffa01cb166919951163075ec18b9c059907bf569c88dba902b89524c504ba31
+ok	js-w2base/base/part-g/htmlbridge/trx/htmlbridge.trx.gz	640452	zcat-sha256 equal
+vm-rec1125/review-ledger/js-src.txt	3415906	1f82ef7ee67bb02c5bfeeec9c2dbe9bef74a587bb5d6688134cb77bc10c8504f
+ok	vm-rec1125/review-ledger/js-src.txt.gz	998860	zcat-sha256 equal
+js-s115/t262dl/test262/test/staging/sm/String/string-upper-lower-mapping.js	3234014	9a4ddd91a0916bb7b02d96ae8368bf51047b835b8eb04a192f3714b598945ede
+ok	js-s115/t262dl/test262/test/staging/sm/String/string-upper-lower-mapping.js.gz	431144	zcat-sha256 equal
+sjl152/stage2/vec/conformance/vectors/temporal/rounding.vectors	3144127	b3b66bd957c8245772ad30885664cc422e90af5d54810facc92ab1e4077ecff3
+ok	sjl152/stage2/vec/conformance/vectors/temporal/rounding.vectors.gz	74387	zcat-sha256 equal
+rx-wit/runs/A-4.4-2/results/test.trx	3097648	92fb2165aa89f440a50cff6d4c508b66cca2c00d17ce3a1c8fa6810ab6acd853
+ok	rx-wit/runs/A-4.4-2/results/test.trx.gz	59701	zcat-sha256 equal
+js-rev44/base/ecma-262-es2026-spec.html	2978793	ce7bc30174061fd8d212270b81cf6511661180c1e174f6911d10ced0581527b0
+ok	js-rev44/base/ecma-262-es2026-spec.html.gz	445837	zcat-sha256 equal
+js-s156/notes/spec.html	2978793	ce7bc30174061fd8d212270b81cf6511661180c1e174f6911d10ced0581527b0
+ok	js-s156/notes/spec.html.gz	445837	zcat-sha256 equal
+sjl152/stage5a/es2026.html	2978793	ce7bc30174061fd8d212270b81cf6511661180c1e174f6911d10ced0581527b0
+ok	sjl152/stage5a/es2026.html.gz	445837	zcat-sha256 equal
+sjl152/stage5a/spec/es2026.html	2978793	ce7bc30174061fd8d212270b81cf6511661180c1e174f6911d10ced0581527b0
+ok	sjl152/stage5a/spec/es2026.html.gz	445837	zcat-sha256 equal
+sjl152/stage5b/spec-vm.html	2978793	ce7bc30174061fd8d212270b81cf6511661180c1e174f6911d10ced0581527b0
+ok	sjl152/stage5b/spec-vm.html.gz	445837	zcat-sha256 equal
+sjl152/stage5c/spec.html	2978793	ce7bc30174061fd8d212270b81cf6511661180c1e174f6911d10ced0581527b0
+ok	sjl152/stage5c/spec.html.gz	445837	zcat-sha256 equal
+sjl152/stage6/model/spec.html	2978793	ce7bc30174061fd8d212270b81cf6511661180c1e174f6911d10ced0581527b0
+ok	sjl152/stage6/model/spec.html.gz	445837	zcat-sha256 equal
+sjl152/stage6/spec/spec.html	2978793	ce7bc30174061fd8d212270b81cf6511661180c1e174f6911d10ced0581527b0
+ok	sjl152/stage6/spec/spec.html.gz	445837	zcat-sha256 equal
+sjl152/stage6/vm-spec.html	2978793	ce7bc30174061fd8d212270b81cf6511661180c1e174f6911d10ced0581527b0
+ok	sjl152/stage6/vm-spec.html.gz	445837	zcat-sha256 equal
+sjl152/stage7/spec.html	2978793	ce7bc30174061fd8d212270b81cf6511661180c1e174f6911d10ced0581527b0
+ok	sjl152/stage7/spec.html.gz	445837	zcat-sha256 equal
+sjl152/stage2/vec/conformance/vectors/temporal/calendars.vectors	2968254	b55a26000652ea778f32a508ad90ff0e9962c26885d0717a7b5140d074267505
+ok	sjl152/stage2/vec/conformance/vectors/temporal/calendars.vectors.gz	65713	zcat-sha256 equal
+js-w2code-verify/head-tests.tsv	2650221	f7780a2ff1d0f8e0d85c4dc1a1cdf676af376fd483dc6bb22a41611a6da279a4
+ok	js-w2code-verify/head-tests.tsv.gz	236816	zcat-sha256 equal
+js-w2code-verify/base-tests.tsv	2644541	ffd6350d698a64ace357a0d7f2aa0171d2e1560375fa0630164739ed5353e667
+ok	js-w2code-verify/base-tests.tsv.gz	236179	zcat-sha256 equal
+js-s157/rev-names/t262-stream.txt	2637670	3077539bf7d7eb97be18fd204c92fb4ac890f2fc5c41d29515ed0aac8dbedff9
+ok	js-s157/rev-names/t262-stream.txt.gz	61911	zcat-sha256 equal
+sjl152/stage2/vec/conformance/vectors/unicode/identifiers.vectors	2597119	e26d4be566283bfa845adaab0cdc914690395ec8796959f796c5eb5d2046d47e
+ok	sjl152/stage2/vec/conformance/vectors/unicode/identifiers.vectors.gz	69692	zcat-sha256 equal
+sjl152/stage2/vec/conformance/vectors/unicode/casing.vectors	2434630	5129c1e94ed147e9f44108fea26b5cb3dab76e357530f8029eb82b4a285945e1
+ok	sjl152/stage2/vec/conformance/vectors/unicode/casing.vectors.gz	106046	zcat-sha256 equal
+js-w2code-verify/base/trx/tests/tests_net10.0_20261119155835.trx	2429684	9b22dea9002a737c191779a3ec76e810562349bcbdaf6f2db487b888e577a4db
+ok	js-w2code-verify/base/trx/tests/tests_net10.0_20261119155835.trx.gz	408307	zcat-sha256 equal
+js-w2code-verify/head/trx/tests/tests_net10.0_20261119161829.trx	2429684	bd123d9c3836da3544cb3bd74d21d545f2345aec99f03e012986aa1b5ade3df4
+ok	js-w2code-verify/head/trx/tests/tests_net10.0_20261119161829.trx.gz	408098	zcat-sha256 equal
+js-w2base/base/tests-on/trx/Broiler.JavaScript.Compiler.Tests.trx	2426970	7955f90e66b8c71d9a660d74b3950a22f1827dba3f167547e06c4f28f12ab2d0
+ok	js-w2base/base/tests-on/trx/Broiler.JavaScript.Compiler.Tests.trx.gz	408846	zcat-sha256 equal
+js-w2base/base/tests-off/trx/Broiler.JavaScript.Compiler.Tests.trx	2421865	b0dd3536da048e70aea6f50baa95db58d0c975c36872eb4c0f179e6bb3dfb8e8
+ok	js-w2base/base/tests-off/trx/Broiler.JavaScript.Compiler.Tests.trx.gz	407069	zcat-sha256 equal
+js-w2base/w1/tests-on/trx/Broiler.JavaScript.Compiler.Tests.trx	2419162	72fdb68bd0ed1edf5ddda73f458c1fe0b584fa896378b2a4434278c9dfc4433c
+ok	js-w2base/w1/tests-on/trx/Broiler.JavaScript.Compiler.Tests.trx.gz	407693	zcat-sha256 equal
+js-w2base/w1/tests-off/trx/Broiler.JavaScript.Compiler.Tests.trx	2415932	8beba53219b72e7444b47200d6579a2b1571bad263f0d48f9623b9015d242d2a
+ok	js-w2base/w1/tests-off/trx/Broiler.JavaScript.Compiler.Tests.trx.gz	405974	zcat-sha256 equal
+js-w2code-verify/base/trx/slnf/slnf_net10.0_20261119160410.trx	2079363	15cf5fd2d71d9487d6910e67048e45b2954e4a8f9e9e706f53be3e9dabe7fef8
+ok	js-w2code-verify/base/trx/slnf/slnf_net10.0_20261119160410.trx.gz	319072	zcat-sha256 equal
+js-w2code-verify/head/trx/slnf/slnf_net10.0_20261119162449.trx	2079363	a2a5a73317135a4f9d84b99ea3d410e607fdcfcd2e7c0cff1aee5874d2da8ee3
+ok	js-w2code-verify/head/trx/slnf/slnf_net10.0_20261119162449.trx.gz	319576	zcat-sha256 equal
+js-w2after/after/fcontrol/session/mutants.tsv	2016096	c1d37e78c87ab2dc1a84524773e29fcfa98bc8249a73d8a77641eafeaadbefac
+ok	js-w2after/after/fcontrol/session/mutants.tsv.gz	786877	zcat-sha256 equal
+js-w2after/after/fuzz/session/mutants.tsv	2004228	e3b843adfb23befc845e71b86f9fcbda9ce8e9a159e533389c61a2674bf5f1c3
+ok	js-w2after/after/fuzz/session/mutants.tsv.gz	786290	zcat-sha256 equal
+s2/ev1/verify/controls/logs/partg-control-wide.out.txt	1899430	2a9d0da036b34010d1922b060162b1d59dfb7a0a97f373bef5b5a00b096b4ce0
+ok	s2/ev1/verify/controls/logs/partg-control-wide.out.txt.gz	34730	zcat-sha256 equal
+s2/ev1/controls/logs/partg-control-wide.out.txt	1899203	44b3e839f82b8baa33e3b89ff6f5ea26a4ba7d7e593668018450851b5928ffc5
+ok	s2/ev1/controls/logs/partg-control-wide.out.txt.gz	34712	zcat-sha256 equal
+s2/ev1/controls/partg-control-wide.log	1899203	44b3e839f82b8baa33e3b89ff6f5ea26a4ba7d7e593668018450851b5928ffc5
+ok	s2/ev1/controls/partg-control-wide.log.gz	34712	zcat-sha256 equal
+js-w2read3/base/ALL-tracked.sha256	1853814	2e49b6d339d39183e2b3548c1ea54a191d7cf4d22a23235edf98cd0be295bbd6
+ok	js-w2read3/base/ALL-tracked.sha256.gz	535091	zcat-sha256 equal
+js-c78b/base/partcd/invariant/base/datasets/calendar-formats.lines.tsv	1811812	bef0edd5678cd34a0485712bcfa9f1469638a4d4c16e460c7cc31052438bebad
+ok	js-c78b/base/partcd/invariant/base/datasets/calendar-formats.lines.tsv.gz	113645	zcat-sha256 equal
+js-c78b/head/partcd/invariant/after/datasets/calendar-formats.lines.tsv	1811812	bef0edd5678cd34a0485712bcfa9f1469638a4d4c16e460c7cc31052438bebad
+ok	js-c78b/head/partcd/invariant/after/datasets/calendar-formats.lines.tsv.gz	113645	zcat-sha256 equal
+js-c78b/verify/head/partcd/invariant/after/datasets/calendar-formats.lines.tsv	1811812	bef0edd5678cd34a0485712bcfa9f1469638a4d4c16e460c7cc31052438bebad
+ok	js-c78b/verify/head/partcd/invariant/after/datasets/calendar-formats.lines.tsv.gz	113645	zcat-sha256 equal
+js-c78b/base/partcd/datasets/base/calendar-formats.lines.tsv	1811145	388f580ca555bec5b2db2d72a6f88946802ce177a80f22d42c364c7e4f005aff
+ok	js-c78b/base/partcd/datasets/base/calendar-formats.lines.tsv.gz	105750	zcat-sha256 equal
+js-c78b/head/partcd/datasets/after/calendar-formats.lines.tsv	1811145	388f580ca555bec5b2db2d72a6f88946802ce177a80f22d42c364c7e4f005aff
+ok	js-c78b/head/partcd/datasets/after/calendar-formats.lines.tsv.gz	105750	zcat-sha256 equal
+js-c78b/verify/head/partcd/datasets/after/calendar-formats.lines.tsv	1811145	388f580ca555bec5b2db2d72a6f88946802ce177a80f22d42c364c7e4f005aff
+ok	js-c78b/verify/head/partcd/datasets/after/calendar-formats.lines.tsv.gz	105750	zcat-sha256 equal
+sjl152/stage2/vec/conformance/vectors/numerics/rounding.vectors	1806285	bd0fae95c50faa44afee763d86fdf5166a98e52ec487b9ee1dca9f037d5a2981
+ok	sjl152/stage2/vec/conformance/vectors/numerics/rounding.vectors.gz	49778	zcat-sha256 equal
+js-w2code-verify/base/trx/slnf/slnf_net10.0_20261119160456.trx	1762957	bea5cf07662bfafe1574caac45838e2214bdcdc8470f1ef20c1bd90f36cdaa9d
+ok	js-w2code-verify/base/trx/slnf/slnf_net10.0_20261119160456.trx.gz	257532	zcat-sha256 equal
+js-w2code-verify/head/trx/slnf/slnf_net10.0_20261119162535.trx	1762957	bce6031a5fb0eaae054030e1106b7577a98b47fa73d44554e8fc8f796295a7fb
+ok	js-w2code-verify/head/trx/slnf/slnf_net10.0_20261119162535.trx.gz	258573	zcat-sha256 equal
+sjl152/stage2/vec/conformance/vectors/numbers/number-to-string.vectors	1739315	b491b9b5c9f6bf6c889fcabd31117740207fbf84780c0e07033265ab4ef07392
+ok	sjl152/stage2/vec/conformance/vectors/numbers/number-to-string.vectors.gz	175149	zcat-sha256 equal
+js-c78d/answers/t262c-2509c343-tr_TR-NY.json	1681951	fae2c22032e7b663fadf5298fbeed720788bd46e1439eea126ce156f752eb11f
+ok	js-c78d/answers/t262c-2509c343-tr_TR-NY.json.gz	96990	zcat-sha256 equal
+js-c78d/answers/t262c-7581a2f6-tr_TR-NY.json	1681905	25b1242f66eb983015a6a26cef213f4b143048f1696ca7fc0fdd0814af665413
+ok	js-c78d/answers/t262c-7581a2f6-tr_TR-NY.json.gz	96489	zcat-sha256 equal
+js-c78d/answers/t262c-7581a2f6-de_DE-NY.json	1675968	9cdc58fc6a88d696c54e359ca4203fa1658d7f20f79866b748b85313705c1918
+ok	js-c78d/answers/t262c-7581a2f6-de_DE-NY.json.gz	96023	zcat-sha256 equal
+js-c78d/answers/t262c-2509c343-de_DE-NY.json	1675952	80810ed6c66921d1a9d2612bf3e22b3044148a429ea691e30d21a7da9287b946
+ok	js-c78d/answers/t262c-2509c343-de_DE-NY.json.gz	95995	zcat-sha256 equal
+js-w2baseC/review-classification/dumpcls.tsv	1455318	6c63e47c0c6383761095687a2f45664677999fec706575e61e90ea49fad8873a
+ok	js-w2baseC/review-classification/dumpcls.tsv.gz	216191	zcat-sha256 equal
+rx-wit/runs/A-4.4-2/test.log	1343380	f823cb91e029f06d9515029f98047f37a8765fe82879d531e1d04f85c2c8aea3
+ok	rx-wit/runs/A-4.4-2/test.log.gz	14121	zcat-sha256 equal
+sjl152/stage2/vec/conformance/vectors/collation/root.vectors	1191806	9a41dd4714b3af123c52155681766da778dcfb1ff89aee96dc3bdf218c2fb6e0
+ok	sjl152/stage2/vec/conformance/vectors/collation/root.vectors.gz	60367	zcat-sha256 equal
+s2/ev1/base/rule-messages-scratch/J.txt	1182181	cdf05314fd9b65a4ab292c10648e9f4e736af56e681c3bc59c1570b4fd633cd7
+ok	s2/ev1/base/rule-messages-scratch/J.txt.gz	84234	zcat-sha256 equal
+s2/ev1/base/rules/rule-messages/J.txt	1182181	cdf05314fd9b65a4ab292c10648e9f4e736af56e681c3bc59c1570b4fd633cd7
+ok	s2/ev1/base/rules/rule-messages/J.txt.gz	84234	zcat-sha256 equal
+s2/ref-686533fa-partial/rule-messages/J.txt	1182181	cdf05314fd9b65a4ab292c10648e9f4e736af56e681c3bc59c1570b4fd633cd7
+ok	s2/ref-686533fa-partial/rule-messages/J.txt.gz	84234	zcat-sha256 equal
+s2/ev1/after/rule-messages-scratch/J.txt	1173109	c5421e26eefc8ab65d3adcd585abbb4b3bbffc15853078303f5a70a24de92c04
+ok	s2/ev1/after/rule-messages-scratch/J.txt.gz	83787	zcat-sha256 equal
+s2/ev1/after/rules/rule-messages/J.txt	1173109	c5421e26eefc8ab65d3adcd585abbb4b3bbffc15853078303f5a70a24de92c04
+ok	s2/ev1/after/rules/rule-messages/J.txt.gz	83787	zcat-sha256 equal
+s2/ev1/fix/rule-messages/J.txt	1173109	c5421e26eefc8ab65d3adcd585abbb4b3bbffc15853078303f5a70a24de92c04
+ok	s2/ev1/fix/rule-messages/J.txt.gz	83787	zcat-sha256 equal
+s2/ev1/verify/partd/rule-messages/J.txt	1173109	c5421e26eefc8ab65d3adcd585abbb4b3bbffc15853078303f5a70a24de92c04
+ok	s2/ev1/verify/partd/rule-messages/J.txt.gz	83787	zcat-sha256 equal
+vm-rec1128b/base/status.md.base	1172337	518ec37c045a657be6f59376bee576d45874bc6a6529c281de1635365020173c
+ok	vm-rec1128b/base/status.md.base.gz	262899	zcat-sha256 equal
+w2/ev/notes/verify-w26/base/rules/rule-messages/J.txt	1164034	419793675493cf1757c4a2f485e57183848d8d7b32f5385b9b812456b92deb57
+ok	w2/ev/notes/verify-w26/base/rules/rule-messages/J.txt.gz	83326	zcat-sha256 equal
+sjl152/stage2/vec/conformance/vectors/numerics/float16.vectors	1155521	425004762bcde805020b3e5a81a0b9385deb88751249e4895cad51dccabf4a01
+ok	sjl152/stage2/vec/conformance/vectors/numerics/float16.vectors.gz	29394	zcat-sha256 equal
+sjl152/stage2/vec/conformance/vectors/temporal/grammar.vectors	1095871	d1afaaedc1f9807caf396410c5d1a344121724ce5162e84e528e5b9a6317e317
+ok	sjl152/stage2/vec/conformance/vectors/temporal/grammar.vectors.gz	30610	zcat-sha256 equal
+vm-rec1128a/base/status.md.base	1066636	6e8a132e9b30ded8fae9ef25f5e73eb3896753ec9d57e8631d52ce81c80fcb39
+ok	vm-rec1128a/base/status.md.base.gz	238108	zcat-sha256 equal
+sjl152/stage2/vec/conformance/vectors/date/local-time.vectors	1058076	9b844129d6f773a65c78d84e9c40698f6ff7d6a7849e786bf6ff68dc0e910138
+ok	sjl152/stage2/vec/conformance/vectors/date/local-time.vectors.gz	22434	zcat-sha256 equal
+# ended 2026-12-07T16:59:13Z; originals compressed 243769581 bytes; df -m / available 11262 MiB

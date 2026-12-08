@@ -1,0 +1,12 @@
+repository: Broiler-Platform/Broiler.VM
+workflow run: https://github.com/Broiler-Platform/Broiler.VM/actions/runs/47811371431 (attempt 1)
+dispatched ref: refs/heads/main at 4e86bdb4a11eee0899967b8c73d12bd502d8df5c
+tested commit: 2e41affbd2bcb20e09823f260764af64671596b1
+tested tree: clean
+inputs: {"commit": "2e41affbd2bcb20e09823f260764af64671596b1", "forms": "both"}
+forms: bytecode native
+partition: 4 runners of 4 shards per form, 16 shards
+allowance: fuel=100000000 wallClockMs=5000
+suite pin: src/tests/conformance/pins/test262.pin sha256=794eea961c9a912f28034312f5b044135111494d23deb83474d29ad6f03ee7b6
+merging job: image ubuntu24 20261129.29.1; Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 x86_64 cpus=4; sdk 11.0.100
+runners: each form's <run>.runners.txt

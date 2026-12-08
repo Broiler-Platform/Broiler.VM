@@ -1,0 +1,6 @@
+2026-12-07T14:12:58Z lock w27-base-bytes WAIT
+2026-12-07T14:12:58Z lock w27-base-bytes HELD
+2026-12-07T14:12:58Z gate w27-base-bytes WAIT load1=2.92 procs=none
+2026-12-07T14:13:59Z gate w27-base-bytes WAIT load1=1.07 procs=none
+2026-12-07T14:14:09Z gate w27-base-bytes PASS load1=0.91 procs=none checks=7
+2026-12-07T14:14:29Z stop-servers: done, remaining:

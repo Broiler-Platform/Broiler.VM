@@ -1,0 +1,8 @@
+PASS S-1 identity exits 1 (its answer; answer 37b)
+PASS S-2 no incomplete row
+PASS S-3 two B4 rows
+PASS S-4 both in B4
+PASS S-5 one bindings, one messages
+PASS S-6 the third difference: census 1 (parse-1's inputs) differs from line 1
+PASS S-7 census 2 (the suite's test/) identical
+PASS S-8 the two rows are the compilations sctl's note names, each unclassified, shape B4

@@ -1,0 +1,5 @@
+2026-12-07T16:53:24Z start control t1 pid 1284; 11065 MiB free
+2026-12-07T16:53:24Z start lab (11065 MiB free)
+2026-12-07T16:53:24Z end lab rc=1
+2026-12-07T16:53:24Z FAILED lab rc=1: answer 35c, the same function once more on the same binaries (lab-r35c)
+2026-12-07T16:53:24Z end lab-r35c rc=0; the control stops here (no later step, no comparison, no retaking); for the owner before judgement

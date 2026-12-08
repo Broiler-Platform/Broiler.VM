@@ -1,0 +1,4 @@
+scripts.sha256 (sha256 2a095e3ce745f09b3569a849cb12250e3e1fcaddc73d4d161c0a7c304b072ce8, 15 entries) written 2026-12-07T20:36:18Z, before the first use of every script it lists except two, recorded here:
+  base/state.sh was written and run once at 2026-12-07T20:27:10Z to take the base answers before anything changed, and hashed only now; its file mtime 2026-12-07 20:27:10.859153108 +0000 is before that run, so the hashed bytes are the bytes that ran
+  scripts/import-hosted.py ran its --self-test twice before this list (20:30:34Z, sha256 2569d3c4..., rc 4; 20:30:56Z, sha256 1aeae4bb..., rc 0, every case ok); each run's script hash is in selftest-1-script.sha256 and selftest-script.sha256; its hash here equals the second: yes
+lib-w2.sh is W2-6's (sha256 equal to its entry in ev/notes/scripts-w27.sha256: 1 match)

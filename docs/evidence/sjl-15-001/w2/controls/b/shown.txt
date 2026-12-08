@@ -1,0 +1,23 @@
+# control B, 2026-12-07T16:59:51Z
+identity exit 1
+# incomplete 0 (crashed, or not compiled outside reading 2, on either side)
+# differences 3, every one unclassified until the bundle lists it with a class
+# by sub-population B1 3, B2 0, B3 0, B4 0, B5 0
+# by what differs outcome 1, artifact 1, diagnostics 1, note 0, bindings 0, messages 0, specifiers 0
+# B4 differences 0 (no class admits one)
+# census not compared (--no-census): part B compares it only between the corpus commit and the after commit, and this comparison was named as another
+id	population	variant	form	what	base	after	status	shape
+T000001	B1	strict	bytecode	artifact	4cdd88289ea47863c9c749fd900ce4c8cc33e72b584eb00e09702f20d0dd7c0d 1185	4cdd88289ea47863c9c749fd900ce4c8cc33e72b584eb00e09702f20d0dd7c0c 1185	unclassified	bytes
+T000001	B1	sloppy	bytecode	outcome	accepted 888fb626ecbb91ac80af6ade3b467ae336e6840c82cf73d37be5120e3bc6838c 1185	refused -	unclassified	-
+T000741	B1	strict	bytecode	diagnostics	2210:18:4	2101:18:4	unclassified	-
+# control (bundle sjl-12-001 part B): T000001 B1 strict bytecode has its hash changed and T000001 B1 sloppy bytecode is flipped from accepted to refused; nothing else differs from parse-corpus-run1.tsv.gz
+# control (W2-8, bundle sjl-15-001 part B, window 2): T000741 B1 strict bytecode has the code of its first diagnostic changed from 2210 to 2101 at 18:4; nothing else differs from control-mode.tsv.gz
+PASS B-1 identity exits 1 (its answer that something differs; answer 37b)
+PASS B-2 no incomplete row
+PASS B-3 three differences
+PASS B-4 all three in B1
+PASS B-5 one outcome, one artifact, one diagnostics
+PASS B-6 three data rows, each unclassified
+PASS B-7 the rows are the compilations the notes name
+SHOWN yes
+exit 0 (0 shown and reverted; 5 an answer-35c rerun; 6 not shown or revert check failed)

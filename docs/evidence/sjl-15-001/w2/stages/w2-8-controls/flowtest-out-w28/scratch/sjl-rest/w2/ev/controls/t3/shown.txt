@@ -1,0 +1,2 @@
+SHOWN no (first run); retaking (-again): not shown; for the owner before judgement
+exit 6 (0 shown and reverted; 5 an answer-35c rerun; 6 not shown or revert check failed)

@@ -1,0 +1,2 @@
+list sha256 87b0750b3856f55ba9381f188fa234fb875ef096ca7e69d7f389c3a5b8ec0789, W2-7 arm A list sha256 87b0750b3856f55ba9381f188fa234fb875ef096ca7e69d7f389c3a5b8ec0789
+equal to W2-7's arm A list (1 files)

@@ -1,0 +1,12 @@
+2026-12-07T17:47:25Z start control d2 pid 4074; 11033 MiB free
+2026-12-07T17:47:26Z start build (10857 MiB free)
+2026-12-07T17:48:32Z end build rc=0
+2026-12-07T17:48:32Z start i5 (answer step: its exit is read, not rerun)
+2026-12-07T17:48:37Z end i5 rc=1
+2026-12-07T17:48:37Z made /home/user/w2-after-build for the reverted build (marker /home/user/w2-after-build/.w2-8-made)
+2026-12-07T17:48:38Z d2 reverted tree moved to /home/user/w2-after-build/tree, bin/ obj/ removed; content-sha256 cb89f0e0a72d1022347a07f98003a0bc6ef8d1e48d9e4424e1d611d848f1d7de
+2026-12-07T17:48:38Z start d2-reverted-build (10856 MiB free)
+2026-12-07T17:49:41Z end d2-reverted-build rc=0
+2026-12-07T17:49:41Z start i5-reverted (10711 MiB free)
+2026-12-07T17:49:45Z end i5-reverted rc=0
+2026-12-07T17:49:47Z build trees deleted (/home/user/w2-ctl-build, /home/user/w2-after-build/tree, /home/user/w2-after-build); 11031 MiB free

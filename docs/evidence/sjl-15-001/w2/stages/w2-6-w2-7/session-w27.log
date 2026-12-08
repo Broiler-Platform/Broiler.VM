@@ -1,0 +1,10 @@
+w27-after started by the session 2026-12-07T13:09:17Z; df 10966 MiB
+w27-after process ended (observed) 2026-12-07T14:12:43Z
+w27-base-bytes started by the session 2026-12-07T14:12:58Z; df 10799 MiB
+w27-base-bytes process ended (observed) 2026-12-07T14:14:34Z
+2026-12-07T14:15:21Z base-bytes stop 1 handled (stop-w27-base-bytes-1.txt); tree deleted; df 10798 MiB
+w27-base-bytes (retake after the floor stop) started by the session 2026-12-07T14:16:21Z; df 11108 MiB
+w27-base-bytes process ended (observed) 2026-12-07T14:16:53Z
+w27-j started by the session 2026-12-07T14:16:57Z; df 11107 MiB
+w27-j process ended (observed) 2026-12-07T14:18:38Z
+2026-12-07T14:19:07Z W2-7 runs done; counts-w27.txt written; no commit, no push; df 11126 MiB

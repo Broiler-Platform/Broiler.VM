@@ -1,0 +1,4 @@
+2026-12-07T13:09:17Z lock w27-after WAIT
+2026-12-07T13:09:17Z lock w27-after HELD
+2026-12-07T13:09:17Z gate w27-after PASS load1=0.15 procs=none checks=0
+2026-12-07T14:12:37Z stop-servers: done, remaining:

@@ -1,0 +1,257 @@
+"""census-62a-w2.py <repo> <commit> <out dir>: W2-9b's application of answer 62a to part S's census at window 2, as
+EV/notes-k/applying-62a.md (sha256 39d2a91a..., hashed 2026-12-08T05:44:15Z) fixes it. Reads only git blobs of <commit>
+(the evidence head) and of the base tree 2e41affb (the parse-1 manifest). Writes census-62a.txt, census-62a.tsv and
+census-62a-files.tsv into <out dir>. Decides no verdict: a line marked [O] stops part S's verdict (the brief's step 1).
+
+For each census and each of its files (the manifest's inputs/*.js or test/*.js), whether the file is in the census's
+pool (the listing's file table), a census-file row of the list of record, and shown to parse at both commits under
+readings P1-a to P1-d; then, for each census line that moves and is no row of the list of record, its kind, P1 and P2,
+and the files outside the pool, not census-file rows, not shown to parse at both commits, that could move it."""
+import collections, gzip, io, json, os, re, subprocess, sys
+
+REPO, COMMIT, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+B = 'docs/evidence/sjl-15-001'
+BASE_TREE = '2e41affbd2bcb20e09823f260764af64671596b1'
+
+
+def blob(rev, path):
+    return subprocess.run(['git', '-C', REPO, 'show', '%s:%s' % (rev, path)], check=True, capture_output=True).stdout
+
+
+def text(rev, path):
+    data = blob(rev, path)
+    if path.endswith('.gz'):
+        data = gzip.decompress(data)
+    return data.decode('utf-8')
+
+
+ADM = {'2104', '2204', '2206'}
+BASE_PARSED_CODES = ({'2203', '2209', '2210', '2201', '2202', '2205', '2207', '2208'} | {'2401', '2402', '2403', '2404', '2405'}
+                     | {'2301', '2302', '2303'})  # reading P1-d: codes the slice path reports at the base only over a parsed tree
+SL2 = {'2001', '2002', '2003', '2004', '2005', '2006', '2007', '2101', '2102', '2103'}
+
+
+def b4rows(which):
+    rows = {}
+    for line in text(COMMIT, '%s/w2/%s/parse-corpus-run1.tsv.gz' % (B, which)).split('\n'):
+        c = line.split('\t')
+        if len(c) == 9 and c[1] == 'B4':
+            if c[0] in rows:
+                sys.exit('STOP: B4 key %s repeats in %s' % (c[0], which))
+            rows[c[0]] = c
+    return rows
+
+
+base, after = b4rows('base'), b4rows('after')
+if set(base) != set(after):
+    sys.exit('STOP: the two reports hold different B4 inputs')
+
+manifest = {}
+for line in text(BASE_TREE, 'src/tests/corpus/parse-1/corpus.manifest').split('\n'):
+    if not line or line.startswith('#') or line.startswith('id\t'):
+        continue
+    c = line.split('\t')
+    manifest[c[0]] = (c[2], c[4])
+
+listing = text(COMMIT, '%s/w2/listing-r-c-h.md' % B).split('\n')
+
+
+def pool(head):
+    i = next(i for i, l in enumerate(listing) if l.startswith(head))
+    j = next(k for k in range(i + 1, len(listing)) if listing[k].startswith('Files ('))
+    out = {}
+    for l in listing[j + 1:]:
+        if l.startswith('#'):
+            break
+        if l.startswith('| ') and not l.startswith('| id') and not l.startswith('|---'):
+            c = [x.strip() for x in l.strip().strip('|').split('|')]
+            out[c[0]] = (c[1].strip('`'), c[2], c[3])
+    return out
+
+
+pools = {'census-inputs': pool('### 5.1'), 'census-test': pool('### 5.2')}
+
+lrows = collections.defaultdict(dict)
+cfiles = collections.defaultdict(dict)
+for line in text(COMMIT, '%s/decision-rule-area-revised-2026-12-04c-admitted.tsv.gz' % B).split('\n'):
+    c = line.split('\t')
+    if c[0] in ('census-inputs', 'census-test'):
+        lrows[c[0]][c[1]] = (c[5], c[8], c[13])
+    if c[0] in ('census-file-inputs', 'census-file-test'):
+        cfiles['census-' + c[0][12:]][c[1]] = (c[4], c[5], c[7], c[8], c[13])
+
+moves_w29 = {}
+for line in text(COMMIT, '%s/w2/after/judgement/parts/census-moves.tsv' % B).split('\n')[1:]:
+    if line:
+        c = line.split('\t')
+        moves_w29[(c[0], c[1])] = c
+
+
+def key(line):  # W2-9's parts-census-w2.py key, unchanged
+    if line.startswith('#'):
+        return '#:' + re.sub(r'\d+', 'N', line)[:60]
+    p = line.split('|')
+    if len(p) == 4 and p[0].isdigit():
+        return 'rank:' + p[1]
+    if len(p) == 2 and p[0].isdigit():
+        return 'needs:' + p[0]
+    if len(p) == 3:
+        return 'construct:' + p[0]
+    if len(p) == 2:
+        return 'refusal:' + p[0]
+    return 'other:' + line
+
+
+MSG = {'a string value': 'StringValue', 'a call': 'Call', 'a property access': 'MemberAccess',
+       'an object literal': 'ObjectLiteral', 'an array literal': 'ArrayLiteral', 'a function': 'Function',
+       'an arrow function': 'ArrowFunction', 'a computed property access': 'ComputedMemberAccess',
+       'a regular-expression literal': 'RegularExpression', 'a template literal': 'Template',
+       'loose equality, which is not the strict comparison with a different spelling': 'LooseEquality',
+       'the bitwise-not operator `~`': 'BitwiseNot', 'a decorator': 'Decorator'}
+
+
+def kinds_named(row):
+    if row[8] in ('-', '') or not row[8].startswith('['):
+        return set()
+    out = set()
+    for m in json.loads(row[8]):
+        s = ' is not admitted by the declared feature manifest'
+        if m.endswith(s):
+            h = m[:-len(s)]
+            out.add(h[len('the construct '):] if h.startswith('the construct ') else MSG.get(h, '?' + h))
+    return out
+
+
+def codes(row):
+    return [d.split(':')[0] for d in row[5].split(';')] if row[5] not in ('-', '') else []
+
+
+def shown(row, goal, at_base):
+    """Reading P1-a/P1-b/P1-d: the census's parse shown at one commit by the B4 row."""
+    if goal != 'script':
+        return False, 'goal %s (the census reads the Script goal; P1-b)' % goal
+    if row[4] == 'accepted':
+        return True, 'accepted'
+    cs = set(codes(row))
+    if cs & ADM:
+        return True, 'admission code'
+    if at_base and cs & BASE_PARSED_CODES:
+        return True, 'base code over a parsed tree (P1-d): ' + ','.join(sorted(cs & BASE_PARSED_CODES))
+    return False, 'no admission code (%s)' % (','.join(sorted(cs)) or row[4])
+
+
+S = ['# part S at window 2, the census under answer 62a (census-62a-w2.py; EV/notes-k/applying-62a.md, sha256 39d2a91a...)',
+     '# evidence head %s; base tree %s (the parse-1 manifest)' % (COMMIT, BASE_TREE)]
+T = ['census\tkey\tkind\tbase line\tafter line\tP1\tP2\tfiles outside the pool, not census-file rows, not shown to parse at both (count; of them B4-moved; module goal; module goal naming Export at the base; holding this construct at the base)\tverdict']
+F = ['census\tid\tpath\tB4 goal\tB4-moved\tbase outcome\tbase list\tafter outcome\tafter list\tbase shown\tafter shown\tbase construct kinds named (Export, Import)']
+oline = 0
+for name in ('census-inputs', 'census-test'):
+    prefix, ext = ('inputs/', '.js') if name == 'census-inputs' else ('test/', '.js')
+    files = sorted(i for i, (p, g) in manifest.items() if p.startswith(prefix) and p.endswith(ext))
+    blines = [x for x in text(COMMIT, '%s/w2/base/%s.txt' % (B, name)).split('\n') if x]
+    alines = [x for x in text(COMMIT, '%s/w2/after/%s.txt' % (B, name)).split('\n') if x]
+    nread = {int(re.search(r'over (\d+) files', l).group(1)) for l in (blines[0], alines[0])}
+    if nread != {len(files)}:
+        sys.exit('STOP: %s reads %s files, the manifest names %d' % (name, nread, len(files)))
+    missing = [i for i in files if i not in base]
+    if missing:
+        sys.exit('STOP: %d %s files have no B4 row' % (len(missing), name))
+    pl, cf = pools[name], cfiles[name]
+    path_to_id = {manifest[i][0]: i for i in files}
+    cf_ids = {}
+    for p in cf:
+        if p not in path_to_id:
+            sys.exit('STOP: census-file row %s is no file of %s' % (p, name))
+        cf_ids[path_to_id[p]] = p
+    stat = collections.Counter()
+    notshown = []
+    two = []
+    for i in files:
+        p, goal = manifest[i]
+        b, a = base[i], after[i]
+        moved = b[4:] != a[4:]
+        sb, wb = shown(b, goal, True)
+        sa, wa = shown(a, goal, False)
+        inpool, iscf = i in pl, i in cf_ids
+        stat['files'] += 1
+        stat['in the pool'] += inpool
+        stat['census-file rows'] += iscf
+        if inpool:
+            continue
+        stat['outside the pool'] += 1
+        stat['outside the pool, B4-moved'] += moved
+        if iscf:
+            stat['outside the pool, census-file rows'] += 1
+            stat['  of them shown to parse at both'] += sb and sa
+            continue
+        if sb and sa:
+            stat['outside the pool, shown to parse at both'] += 1
+            stat['  of them B4-moved'] += moved
+            stat['  of them shown at the base by P1-d alone'] += wb.startswith('base code')
+            if moved and goal == 'script' and b[4] != 'accepted' and not (set(codes(b)) & ADM):
+                two.append((i, p, b, a, wb))
+            continue
+        kb = kinds_named(b)
+        notshown.append((i, p, goal, moved, b, a, wb, wa, kb))
+        stat['outside the pool, NOT shown to parse at both'] += 1
+        stat['  of them B4-moved'] += moved
+        stat['  of them module goal'] += goal == 'module'
+        stat['  of them module goal, the base naming Export'] += goal == 'module' and 'Export' in kb
+        F.append('\t'.join([name, i, p, goal, 'yes' if moved else 'no', b[4], b[5], a[4], a[5], wb if sb else 'no: ' + wb,
+                            wa if sa else 'no: ' + wa, ','.join(k for k in ('Export', 'Import') if k in kb) or '-']))
+    # the lines that move and are no row of the list of record
+    kb_ = {key(x): x for x in blines}
+    ka_ = {key(x): x for x in alines}
+    keys = sorted(k for k in set(kb_) | set(ka_) if kb_.get(k) != ka_.get(k))
+    unheld = []
+    for k in keys:
+        r = lrows[name].get(k)
+        bl, al = kb_.get(k, '-'), ka_.get(k, '-')
+        if not (r is not None and r[0] == bl and r[1] == al):
+            unheld.append((k, bl, al))
+        w = moves_w29.get((name, k))
+        if w is None or w[2] != bl or w[3] != al:
+            sys.exit('STOP: %s %s differs from W2-9\'s census-moves.tsv' % (name, k))
+    nmov, nmod, nexp = sum(1 for x in notshown if x[3]), sum(1 for x in notshown if x[2] == 'module'), \
+        sum(1 for x in notshown if x[2] == 'module' and 'Export' in x[8])
+    kinds = collections.Counter()
+    okinds = collections.Counter()
+    for k, bl, al in unheld:
+        kind = k.split(':')[0]
+        if kind == 'other' or (kind == '#' and 'construct census over' in (bl + al)):
+            sys.exit('STOP: a line of another kind moves: %s' % k)
+        kinds[kind] += 1
+        p1 = 'holds' if not notshown else 'fails: %d file(s) outside the pool not shown to parse at both commits' % len(notshown)
+        p2 = ('holds by definition for files parsed at both (no first-refusal line moves by them)' if kind == 'refusal'
+              else 'holds by definition for files parsed at both (through construct counts only); the census-file rows by 62a\'s words')
+        hold = '-'
+        if kind == 'construct':
+            hold = str(sum(1 for x in notshown if k.split(':', 1)[1] in x[8]))
+        verdict = 'admitted under 62a (pool files and listed census files only)' if not notshown else '[O]'
+        if notshown:
+            okinds[kind] += 1
+            oline += 1
+        T.append('\t'.join([name, k, kind, bl, al, p1, p2, '%d; %d; %d; %d; %s' % (len(notshown), nmov, nmod, nexp, hold), verdict]))
+    S.append('')
+    S.append('## %s' % name)
+    S.append('files read by the census: %d (both outputs print "over %d files"); %s' % (
+        len(files), len(files), '; '.join('%s %d' % kv for kv in stat.items())))
+    S.append('lines that move: %d; no row of the list of record: %d (%s); of them [O]: %d (%s)' % (
+        len(keys), len(unheld), ', '.join('%s %d' % kv for kv in sorted(kinds.items())), sum(okinds.values()),
+        ', '.join('%s %d' % kv for kv in sorted(okinds.items())) or 'none'))
+    S.append('files outside the pool, not census-file rows, not shown to parse at both commits: %d (B4-moved %d; module goal %d, of which the base names Export %d; script goal %d)' % (
+        len(notshown), nmov, nmod, nexp, len(notshown) - nmod))
+    for reason, n in collections.Counter('base: ' + x[6] + ' | after: ' + x[7] for x in notshown).most_common():
+        S.append('  %6d  %s' % (n, reason))
+    S.append('the B4-moved files outside the pool of script goal whose base list holds no admission code (the brief\'s two): %d' % len(two))
+    for i, p, b, a, wb in two:
+        S.append('  %s %s: base %s %s; after %s %s; shown at the base by: %s' % (i, p, b[4], b[5], a[4], a[5], wb))
+    S.append('census-file rows: %d, every path a file of this census; shown to parse at both commits: %d' % (
+        len(cf_ids), sum(1 for i in cf_ids if shown(base[i], manifest[i][1], True)[0] and shown(after[i], manifest[i][1], False)[0])))
+S.insert(2, '# lines that move and are no row of the list of record: %d; of them [O] (P1 fails for their census): %d' % (
+    sum(1 for t in T[1:]), oline))
+os.makedirs(OUT, exist_ok=True)
+open(os.path.join(OUT, 'census-62a.txt'), 'w', encoding='utf-8').write('\n'.join(S) + '\n')
+open(os.path.join(OUT, 'census-62a.tsv'), 'w', encoding='utf-8').write('\n'.join(T) + '\n')
+open(os.path.join(OUT, 'census-62a-files.tsv'), 'w', encoding='utf-8').write('\n'.join(F) + '\n')
+print('\n'.join(S))

@@ -1,0 +1,38 @@
+2026-12-07T20:41:24Z start after mode c commit 4e86bdb4a11eee0899967b8c73d12bd502d8df5c pid 1497; 10982 MiB free
+2026-12-07T20:41:45Z archive made; 8350 MiB free
+2026-12-07T20:41:53Z suite extracted; 8103 MiB free
+2026-12-07T20:41:53Z start build (8103 MiB free)
+2026-12-07T20:42:20Z end build rc=0
+2026-12-07T20:42:20Z built; 8069 MiB free
+2026-12-07T20:42:20Z start c1-bytecode (test/annexB/built-ins/RegExp/RegExp-trailing-escape-BMP.js [strict], bytecode, wall 5000; 8069 MiB free)
+2026-12-07T20:42:24Z end c1-bytecode rc=1
+2026-12-07T20:42:24Z start c2-bytecode (test/staging/sm/Date/dst-offset-caching-3-of-8.js [sloppy], bytecode, wall 5000; 8069 MiB free)
+2026-12-07T20:42:30Z end c2-bytecode rc=1
+2026-12-07T20:42:30Z start c3-bytecode (test/staging/sm/Date/dst-offset-caching-3-of-8.js [strict], bytecode, wall 5000; 8069 MiB free)
+2026-12-07T20:42:36Z end c3-bytecode rc=1
+2026-12-07T20:42:36Z start c4-bytecode (test/staging/sm/Date/dst-offset-caching-7-of-8.js [sloppy], bytecode, wall 5000; 8069 MiB free)
+2026-12-07T20:42:43Z end c4-bytecode rc=1
+2026-12-07T20:42:43Z start c5-bytecode (test/staging/sm/Date/dst-offset-caching-7-of-8.js [strict], bytecode, wall 5000; 8069 MiB free)
+2026-12-07T20:42:49Z end c5-bytecode rc=1
+2026-12-07T20:42:49Z start c6-native (test/annexB/built-ins/RegExp/RegExp-leading-escape-BMP.js [strict], native, wall 5000; 8069 MiB free)
+2026-12-07T20:42:54Z end c6-native rc=1
+2026-12-07T20:42:54Z start c7-native (test/annexB/built-ins/RegExp/RegExp-trailing-escape-BMP.js [strict], native, wall 5000; 8069 MiB free)
+2026-12-07T20:42:58Z end c7-native rc=1
+2026-12-07T20:42:58Z start c8-native (test/built-ins/decodeURIComponent/S15.1.3.2_A2.5_T1.js [strict], native, wall 5000; 8069 MiB free)
+2026-12-07T20:43:07Z end c8-native rc=1
+2026-12-07T20:43:07Z start c9-native (test/staging/sm/Date/dst-offset-caching-2-of-8.js [sloppy], native, wall 5000; 8069 MiB free)
+2026-12-07T20:43:16Z end c9-native rc=1
+2026-12-07T20:43:16Z start c10-native (test/staging/sm/Date/dst-offset-caching-3-of-8.js [sloppy], native, wall 5000; 8069 MiB free)
+2026-12-07T20:43:25Z end c10-native rc=1
+2026-12-07T20:43:25Z start c11-native (test/staging/sm/Date/dst-offset-caching-3-of-8.js [strict], native, wall 5000; 8069 MiB free)
+2026-12-07T20:43:34Z end c11-native rc=1
+2026-12-07T20:43:34Z start c12-native (test/staging/sm/Date/dst-offset-caching-4-of-8.js [sloppy], native, wall 5000; 8069 MiB free)
+2026-12-07T20:43:44Z end c12-native rc=1
+2026-12-07T20:43:44Z start c13-native (test/staging/sm/Date/dst-offset-caching-4-of-8.js [strict], native, wall 5000; 8069 MiB free)
+2026-12-07T20:43:53Z end c13-native rc=1
+2026-12-07T20:43:53Z start c14-native (test/staging/sm/TypedArray/sort_large_countingsort.js [sloppy], native, wall 5000; 8069 MiB free)
+2026-12-07T20:44:03Z end c14-native rc=1
+2026-12-07T20:44:03Z start c15-native (test/staging/sm/TypedArray/sort_large_countingsort.js [strict], native, wall 5000; 8069 MiB free)
+2026-12-07T20:44:13Z end c15-native rc=1
+2026-12-07T20:44:22Z build folder /home/user/w2-a-build deleted (0 remain); 10981 MiB free
+2026-12-07T20:44:22Z done

@@ -1,0 +1,2 @@
+2026-12-07T14:14:10Z start base-bytes 2e41affbd2bcb20e09823f260764af64671596b1 pid 19361; keys 8b05836fa1808ba5cac594e2bbaba9a91b37a0e66000f4521af45310026eacc0 (9 lines)
+2026-12-07T14:14:29Z STOP: 8191 MiB free after the archive, under 8192 before the build

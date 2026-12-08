@@ -2525,6 +2525,143 @@ hashed predeclared list admits an admission-only list only by a listed row and t
 was withdrawn after those reviews by that stage's fixer, in its dated corrections to the stage's notes, and the question
 then went to the owner. Nothing else in that note changes.
 
+*(Added 2026-12-07, at bundle `sjl-15-001`'s window-2 evidence, on the branch `sjl-15-001-w2-evidence` from the default
+branch at window 2's after commit, before it merges; the paragraphs above are left as written.)* **SJL-15.4's runs,
+read.** This paragraph and the items below are the last part of SJL-15.4's cut-over record (reading PR-W2-23), and with
+them SJL-15's cut-over record is complete as a record of the runs: window 1's part above, "SJL-15.3's cut-over record,
+window 1" with its paragraph "Window 1's runs, read", and SJL-15.4's, begun in the window branch's records commit, its
+code recorded by the code's records commits, and its runs read here (reading PR-30, "SJL-15.4's completes it"). Window 2
+merged as `4e86bdb4` (Broiler-Platform/Broiler.VM#243), one true merge, the bundle's window-2 after commit; its first
+parent `2e41affb` is window 2's base. The bundle's parts S and J are not read yet; they wait for the owner, as below.
+Nothing here is met or accepted.
+
+- **The runs.** Part A's hosted runs were dispatched at the base and, after the listing below was pushed, at the after
+  commit, and imported as downloaded with GitHub's digests. The other parts' runs were taken locally from clean archives
+  of both commits behind the gate, the base's first; then classes R and C of part S, and class H's further inputs, were
+  listed from the base's reports alone and committed and pushed in the bundle before any after run of window 2 (the
+  revision of 2026-11-16b; reading PR-W2-12); then the after runs, the base's differing bytes and part J, the controls,
+  and part A's import with its local re-runs. Each judged stage had a verifier that retook its locked runs. One instance
+  of answer 35c arose (W2-7's first `--checks` run; the owner's answer 57a has the same-binary rerun read); the session's
+  own reads and actions inside locked runs are recorded under the owner's answers 56a, 58a and 61a; the base-bytes run
+  was stopped once at its disk floor and taken again (reading (y)); and the default branch moved during the hold by the
+  owner's own push, which no run read (reading (z)). The bundle's README records each, quoted verbatim. Bundle
+  [`sjl-15-001`](../../../../docs/evidence/sjl-15-001/README.md) retains every run, control and record of window 2 under
+  its folder `w2/` and part J's under `measurement/w2/`, beside window 1's, which are unchanged.
+- **The readings, per part, over both windows** (the bundle README's section of 2026-12-07): parts E and G stand as
+  judged at window 1; parts A, B, C, D, F, H and I are read met on the retained runs of both windows; parts S and J are
+  not read, each held for an owner's question the README's "Left to the owner" sets out with its options. Part A's
+  changed rows at window 2 are in class C4 alone, each listed with its local re-runs; part B admits no class in B1, B2,
+  B3 and B5 at window 2 and reports none there. In part S, every difference of sub-population B4 is in class H or R as
+  the listing holds them and the owner's answer 55a rules, or in a row of the list of record of 2026-12-04c (which
+  supersedes the lists of 2026-12-04 and -04b where they differ), each by row, and the listing's "not in a class"
+  entries that move are held by rows of that list, as answer 55b says; the census lines that move outside its rows are
+  the open question. Part J decides no speed claim.
+- **The falsifier, read on window 2's runs.** Its item "The slice corpus's binding table, refusals or census differing
+  at window 2 outside what the owner's answer to decision D-census admits", with its note of 2026-11-16 (classes H, R
+  and C, each listed by row) and the dated rule files of 2026-12-04, -04b and -04c that the owner's answers 43a, 45a,
+  45d, 47a and 47c admit by row: no binding table and no refusal of sub-population B4 differs outside them; whether the
+  census lines that move outside the list's rows are class C under answer 55c is the owner's open question, so this item
+  is not read yet. Its item "a fact it names that the lowering still computes for itself after window 1" is not read by
+  any run; the MR1 observation stays information. Whether the dated files' decisions are weaker evidence, when they judge
+  window-2 runs only, is the owner's, as the bundle's note of 2026-12-04 leaves it.
+- **The pin commit's listing** (answer 21 of 2026-11-29, reading PR-30): bundle `sjl-15-001`'s
+  [`pin-13/listing.md`](../../../../docs/evidence/sjl-15-001/pin-13/listing.md) is the listing of every Frontend change
+  from `0.1.0-preview.11` to `0.1.0-preview.13`, per commit and file, that "SJL-15's cut-over record" was to name; window
+  1's part named it, and window 2 read no later published version, so the record names no other listing (the vectors
+  pin's move to corpus revision 45 in #242 is no pin commit, as the note on that move reads it).
+- **Each leftover's disposition, at the after commit, read on window 2's runs** (the code's record above gives each
+  commit):
+  - *L3 and L4, the `""` loads* (answers 36b and 40b), at `02928bcb`: fixed in window 2; no corpus input, vector or
+    test262 test has the shape, and the `BinderChecks` rows on modules from `""` keep their pins, as part H reads.
+  - *L5, `JsTreeFacts.Exports`' unread output* (reading PR-W2-8), at `2a3422bf`: a criterion change under rule J10; part
+    B reports no difference in B1, B2, B3 or B5.
+  - *L6, the stale comments* (reading PR-W2-10), at `bd42b29f`: comment lines only; part H reads no row revised.
+  - *Code 2304* (reading (j), answer 51b), at `42ad4968`: its registry row stays `defensive`, with no registry revision;
+    T051350 reaches it, as the list of record's row of answer 47a gives it.
+  - *The comments named and not edited* (readings PR-W2-24 and PR-W2-10): the slice compiler's `Program` comment in
+    `Main` and the class comment of `WideFuzzing` stay byte-identical, each naming a type window 2 deletes.
+  - *p9* (reading PR-W2-9): corrected in this record at the window's first commit, with no code change; no run of the
+    rule reads it.
+  - *v05 to v07* (answer 40a): not in window 2; a separate change after this evidence merges, recorded in this record
+    as outside every bundle's rule; not yet made.
+  - *The tokenizer row* (answer 40c): deleted with its subject, replacement "none", listed in the bundle's README before
+    any run of window 2; part S does not judge it.
+  - *Answer 35d's correction*: made in Broiler.JS at corpus revision 45 (Broiler-Platform/Broiler.JS#1156), as the
+    bundle's README records.
+  - *The gate-coverage gap of reading (x)*: recorded in the bundle's README; the evidence branch's final check builds
+    from a dev-form archive with every bundle's top-level files and the composition register's evidence folders beside
+    it, so rule H3 reads every bundle README there.
+  - *The MR1 observation* (flag only, no reading taken): still information for the owner; no run reads it.
+- **SJL-D-13's record**: [JSD-0089](0089-the-slice-path-is-rebuilt-on-the-shared-tree-and-model.md) gains a dated note
+  pointing to the bundle's reading of part S, which waits as above.
+- **What the evidence branch changed**: records and the bundle's `w2/` and `measurement/w2/` folders, its README and
+  manifest only; no source file, `--checks` row, rule file, retained output or frozen path. No pin moved.
+
+*(Added 2026-12-07, at the same evidence, for the owner's answers 55a to 55c, as the session's consequence of them asks:
+"W2-9 quotes 55a-55c verbatim in the bundle README's window-2 record and JSD-0088, beside the listing's dated note of
+2026-12-07".)* **The owner's answers 55a to 55c of 2026-12-07, quoted verbatim; each is the owner's own.** Asked after
+window 2's base run and its listing and the listing's dated note of 2026-12-07 (bundle `sjl-15-001`'s
+[`w2/listing-r-c-h-note-2026-12-07.md`](../../../../docs/evidence/sjl-15-001/w2/listing-r-c-h-note-2026-12-07.md)) were
+seen, while the after runs were being taken and before any after output was seen. No rule file carries them; the
+listing and its script are unchanged.
+- 55a (Q-W2-21, window 2; asked 2026-12-07T13:08:22Z, after W2-6's base run and W2-6b's listing (3f50a08d, pushed 12:54:21Z) and its dated note were seen, while W2-7's after runs were being taken and before any after output was seen). Q: "Window 2's listing puts two test262 inputs, T041590 and T041591 (`\"\u{1F_639}\"` string escapes), in class H. The listing script's header says class H must exclude inputs the base already refused with code 2005 at that spot. The base did refuse both with 2005, but at the quote (column 1). The script compared the backslash (column 2), so the exclusion never fired. Which class should W2-9 judge them in?"
+  Chosen: "Class R, per the header (Recommended)" - "Follow the script's stated intent: both are class R (base code 2005, row SL2, the library's refusal 2005:49:1). Counts become H 5, R 1,551. The guard mismatch is recorded. T040033 and T041519 stay class H as listed."
+  Not taken: "Class H, as listed".
+- 55b (Q-W2-22, same time and state). Q: "The listing puts a base refusal in class R only when the paired wide-path row is also a library refusal. 9,174 base refusals have an accepted paired row (9,021 sloppy, 96 module, 54 strict fallback, 3 raw) and are listed 'not in a class'. The rule text (R16b) has no such condition; the script fixed it before the base run, but it was not declared as a departure. 12-04c already admits 12,667 of the 12,915 'not in a class' inputs by row. How should W2-9 read this?"
+  Chosen: "Keep the predeclared reading (Recommended)" - "Leave them 'not in a class' as the hashed script wrote them. W2-9 judges each move: rows of 12-04c admit most; any other move is read as a regression and brought to you."
+  Not taken: "Class R with library row 'none'".
+- 55c (Q-W2-23, same time and state). Q: "For class C, R16b:52 asks for each line to name its files. The listing names one pool per census instead (395 files inputs, 5,123 test262); its census-test line 'ConstructOutsideManifest|20' names no file and is likely to move under 54a. How should W2-9 judge census moves?"
+  Chosen: "Per pool; 54a covers ConstructOutsideManifest (Recommended)" - "A census line's move is admitted when every file moving it is in that census's pool. ConstructOutsideManifest lines moving because the library's refusal comes first are admitted by kind under 54a. Anything else is a regression brought to you."
+  Not taken: "Strict per-line rule".
+
+The owner's later answers of window 2's runs, 56a, 57a, 58a, 58b and 61a to 61c, each on how a run or a read inside a
+lock stands, are quoted verbatim in the bundle README's section of 2026-12-07, with the session's readings (y) and (z);
+none changes a class.
+
+*(Added 2026-12-08, at the same evidence, after the owner's answers 62a to 62d of 2026-12-08, which the bundle README's
+section of 2026-12-08 quotes verbatim with the options not taken; the paragraphs above are left as written.)* **SJL-15.4's
+runs, read: parts J and S on the owner's answers.**
+- **Part J** is read NOT MET on the retained runs of both windows, on the owner's answer 62b, whose chosen text reads:
+  "This is what the rule's adopted reading prescribes: part J reads NOT MET over both windows, and no speed claim is made
+  (PR-14), as in sjl-13-001." No speed claim is made.
+- **Part S** is not read yet. The owner's answer 62a's chosen text reads: "A reading taken after the data were seen,
+  recorded as weaker evidence. An out-of-pool file parses at both commits, so it can move a census line only through its
+  construct counts, and the list holds those files by row. A line moved by pool files and listed census files is admitted
+  under 55c. Part S is read on the same retained runs." The bundle applied it with its method hashed before any census
+  line was attributed, and found its premise unshown: the census reads the suite's module-goal test files under the
+  script goal, where the library refuses a module declaration at the after commit, so files outside the census's pool
+  move from parsed to not parsed; and the retained runs do not show the after parse of lowering-refused programs outside
+  the other census's pool. Part S's census lines go back to the owner, with the options the README sets out. Every
+  difference of sub-population B4 stays as read above. The falsifier's item on the slice corpus stays unread with part
+  S; the owner's answer 62d names the dated rule files of 2026-12-04, -04b and -04c as weaker evidence for part S.
+- **The owner's answers 62c and 62d** keep the hosted run records as imported, with their flag recorded, confirm the
+  session's readings that gave no alternative, and record two departures; the bundle's README records each.
+
+Nothing here is met or accepted.
+
+*(Added 2026-12-08, later, at the same evidence, after the owner's answers 63a to 63c of 2026-12-08, which the bundle
+README's section of 2026-12-08 by stage W2-9c quotes verbatim with the options not taken; the paragraphs above, the note
+of 2026-12-08 on parts J and S among them, are left as written.)* **SJL-15.4's runs, read: part S on the owner's
+answers.**
+- **Part S** is read NOT MET on the retained runs of both windows. The owner's answer 63a's chosen text reads:
+  "Part S reads NOT MET on these lines. That follows 62a's own terms, and since part S fails as a whole, the census-inputs answer only decides how those 76 lines are recorded. The mechanism (R16b class C: a file SliceParser parsed that the library refuses) is recorded as an explanation, not as an admission."
+  The owner's answer 63b's chosen text reads:
+  "P1 covers only B4-moved files outside the pool, as the brief and 62a's question worded it. Under that reading the premise holds: 1,266 of them are shown to parse and 3 are census-file rows. The 76 lines are admitted under 62a."
+  The census lines of the suite's tests that move outside the list of record's rows are not admitted: module-goal test
+  files, which the census reads under the script goal, move from parsed to refused at the after commit, and the
+  mechanism, the one the rule's class C names, is recorded as an explanation and not as an admission. The census lines
+  of the generated inputs that move outside those rows are admitted under answer 62a as answer 63b reads its premise, a
+  reading taken after the data were seen and so weaker evidence. Window 1's reading of part S stands, and reading V1
+  combines the two windows. Every difference of sub-population B4 stays as read above. Every part of the bundle is now
+  read over both windows, parts J and S not met.
+- **The falsifier's item on the slice corpus**, which the note above leaves unread with part S, now meets census lines
+  that differ at window 2 outside what the owner's answer to decision D-census admits. What follows for this record is
+  not decided here; it is left to the owner, with SJL-15's exit reading (SJL-15.6).
+- **The owner's answer 63c** records four of W2-9b's process items as departures, and the bundle's final check is taken
+  a fifth time, at the head that carries this note; the bundle's README records each.
+
+Nothing here is met or accepted.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its

@@ -1,0 +1,26 @@
+# part S at window 2, the census under answer 62a (census-62a-w2.py; EV/notes-k/applying-62a.md, sha256 39d2a91a...)
+# evidence head 70d30326783a4d8951b6eec5bfa3a84c1c7fcf85; base tree 2e41affbd2bcb20e09823f260764af64671596b1 (the parse-1 manifest)
+# lines that move and are no row of the list of record: 148; of them [O] (P1 fails for their census): 148
+
+## census-inputs
+files read by the census: 2239 (both outputs print "over 2239 files"); files 2239; in the pool 377; census-file rows 3; outside the pool 1862; outside the pool, B4-moved 1269; outside the pool, shown to parse at both 1857;   of them B4-moved 1266;   of them shown at the base by P1-d alone 0; outside the pool, census-file rows 3;   of them shown to parse at both 3; outside the pool, NOT shown to parse at both 2;   of them module goal 0;   of them module goal, the base naming Export 0
+lines that move: 105; no row of the list of record: 76 (# 2, construct 31, needs 4, rank 28, refusal 11); of them [O]: 76 (# 2, construct 31, needs 4, rank 28, refusal 11)
+files outside the pool, not census-file rows, not shown to parse at both commits: 2 (B4-moved 0; module goal 0, of which the base names Export 0; script goal 2)
+       1  base: base code over a parsed tree (P1-d): 2302 | after: no admission code (2302)
+       1  base: base code over a parsed tree (P1-d): 2301 | after: no admission code (2301)
+the B4-moved files outside the pool of script goal whose base list holds no admission code (the brief's two): 0
+v3, information: the B4-moved files outside the pool, at any goal, whose base list holds no admission code: 0
+v3, information: every file not shown to parse at both would be shown under reading P1-e (not applied): yes
+census-file rows: 3, every path a file of this census; shown to parse at both commits: 3
+
+## census-test
+files read by the census: 53469 (both outputs print "over 53469 files"); files 53469; in the pool 5123; census-file rows 137; outside the pool 48346; outside the pool, B4-moved 27417; outside the pool, shown to parse at both 47513;   of them B4-moved 27338;   of them shown at the base by P1-d alone 0; outside the pool, NOT shown to parse at both 743;   of them module goal 743;   of them module goal, the base naming Export 327; outside the pool, census-file rows 90;   of them shown to parse at both 78
+lines that move: 148; no row of the list of record: 72 (# 1, construct 37, needs 10, rank 6, refusal 18); of them [O]: 72 (# 1, construct 37, needs 10, rank 6, refusal 18)
+files outside the pool, not census-file rows, not shown to parse at both commits: 743 (B4-moved 321; module goal 743, of which the base names Export 327; script goal 0)
+     743  base: goal module (the census reads the Script goal; P1-b) | after: goal module (the census reads the Script goal; P1-b)
+the B4-moved files outside the pool of script goal whose base list holds no admission code (the brief's two): 0
+v3, information: the B4-moved files outside the pool, at any goal, whose base list holds no admission code: 2
+  T040857 test/language/import/import-defer/errors/get-other-while-dep-evaluating/dep-3_FIXTURE.js (goal module): base refused 2205:4:11; after refused 2104:4:11;2206:4:1; a base code the slice path reports only over a parsed tree, under the module goal: 2205
+  T041835 test/language/module-code/instn-same-global-set_FIXTURE.js (goal module): base refused 2205:4:1; after refused 2104:4:1;2104:4:31;2104:4:29;2104:4:13;2206:4:5;2104:4:14; a base code the slice path reports only over a parsed tree, under the module goal: 2205
+v3, information: every file not shown to parse at both would be shown under reading P1-e (not applied): no
+census-file rows: 137, every path a file of this census; shown to parse at both commits: 124
