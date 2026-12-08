@@ -3043,3 +3043,184 @@ before it ran ([`fixer-scripts.sha256`](w2/stages/w2-9b-judgement/fixer-scripts.
    carries these notes. Nothing pushed carries a part S verdict: the README and `manifest.json` read part S "not read
    here". A push cannot be taken back without a force push, which the rules forbid, so any answer on part S lands as
    new commits on top. If the owner would rather nothing more went out before that answer, it is theirs to say.
+
+## Window 2: the owner's answers 63a to 63c, part S read NOT MET over both windows (2026-12-08, W2-9c)
+
+*(Noted 2026-12-08, on the branch `sjl-15-001-w2-evidence` at its evidence head `ada1ba8d`, after the owner's answers
+63a to 63c of 2026-12-08 and before the evidence merges; every section above, W2-9b's section of 2026-12-08 with its
+notes after the review of `29f53dda` and its "Left to the owner (as the notes of the review leave it)" among them, is
+left as written.)* Stage W2-9c reads part S on answers 63a and 63b: **part S is read NOT MET on the retained runs of
+both windows**. With it, every part of the rule is read over both windows. Part S is read on the retained runs and on
+W2-9b's `census-62a.*` outputs, `census-62a-review-checks.txt` and both of W2-9b's addenda, all as committed: no run of
+the rule was taken, no census or B4 script was re-run, no new script was written, and no file under `w2/` or
+`measurement/w2/` that the branch held at `ada1ba8d` changed. Nothing is accepted.
+
+### The owner's answers 63a to 63c, quoted verbatim
+
+Asked after W2-9b's application of answer 62a, its review, its fixer's notes and its verifier were seen (evidence head
+`ada1ba8d`), and recorded at 2026-12-08T07:04:52Z, before the evidence merges. No rule file carries them; none changes
+a rule's words. Each is the owner's own:
+
+- 63a (Q-W2-35, window 2 part S, census-test; asked after W2-9b's application of 62a, its review, fixes and verifier were seen (head ada1ba8d), answer recorded 2026-12-08T07:04:52Z, before the evidence merge). Q: "Part S, census-test's 72 lines: your answer 62a admits a moved census line only if every moved file outside the pool parsed at both commits. That fails here. 743 module-goal files are read by the census under the Script goal. 148 of them contain an `export`, are moved in B4, and are refused at the after commit, where the library now refuses module declarations under the Script goal (ModuleDeclarationOutsideModuleGoal|725, no Export line). So 62a does not admit these lines. How should part S read them?"
+  Chosen: "(a) NOT MET (Recommended)" - "Part S reads NOT MET on these lines. That follows 62a's own terms, and since part S fails as a whole, the census-inputs answer only decides how those 76 lines are recorded. The mechanism (R16b class C: a file SliceParser parsed that the library refuses) is recorded as an explanation, not as an admission."
+  Not taken: "(b) Dated rule file by row" - "A new dated rule file admits these 72 lines by row under class C's mechanism. This would be a second reading taken after the data were seen, so it is weaker evidence."; "(c) Hold" - "Part S stays unread, and the evidence PR waits for a different way of reading it."
+- 63b (Q-W2-36, census-inputs; asked with 63a). Q: "Part S, census-inputs' 76 lines: only V000001 and V000002 stop these lines from being admitted. Both are refused at both commits by the lowering alone and are not moved in B4. They count against 62a only because W2-9b's method checked every file outside the pool (P1-c), not only the B4-moved ones, and did not take a lowering code at the after commit as showing a parse. Which reading stands? Both readings were taken after the data were seen, so either is weaker evidence."
+  Chosen: "(i) Brief's B4-moved wording (Recommended)" - "P1 covers only B4-moved files outside the pool, as the brief and 62a's question worded it. Under that reading the premise holds: 1,266 of them are shown to parse and 3 are census-file rows. The 76 lines are admitted under 62a."
+  Not taken: "(ii) P1-e" - "A lowering code at the after commit shows the library parsed the file there. This shows both files parsed and admits the 76 lines."; "Neither" - "Treat the 76 lines like census-test's lines, under your first answer."
+- 63c (Q-W2-37; asked with 63a). Q: "W2-9b's process items: the branch was pushed at 29f53dda while part S was still open, and pushed again at ada1ba8d before a full final check at that head. The verifier's full retake there passed afterwards. The stage also edited its own unmerged 2026-12-08 notes in place, adding text only. The verifier's first retake read files by hand inside the lock, and it took the check again cleanly. How should these be recorded?"
+  Chosen: "Accept as recorded (Recommended)" - "Record the four items as disclosed departures. A push cannot be undone without a force push, so the part S answer lands as new commits, with a fifth final check at that head."
+  Not taken: "Retake first" - "Take another clean final check at ada1ba8d before writing part S."
+
+The session's consequence, recorded with them (the session's words, not the owner's):
+
+>   Session consequence: a stage W2-9c writes part S read NOT MET over both windows (census-test's 72 lines NOT MET under 63a; census-inputs' 76 lines admitted under 62a with 63b's reading, weaker evidence), quotes 63a-63c in a new dated README section, updates manifest and records, takes the fifth final check at its head, pushes; then the session opens the PR and merges it.
+
+### Part S: read NOT MET on the retained runs of both windows (answers 63a and 63b)
+
+**The MET line.** R0's `decision-rule-area.md:177` reads "MET if and only if all runs of each window are complete, the
+control is reported as stated, no difference of any kind is reported, and every --checks row passes at both commits."
+`decision-rule-area-revised-2026-11-16b.md:56` (change 1) revises it to "MET if and only if all runs of each window are
+complete, the control is reported as stated, every difference reported is in class H, R or C, listed by row as above
+before any after run of window 2 was taken, and of its class, no other difference is reported, and every --checks row
+of the population passes at both commits."; `decision-rule-area-revised-2026-12-04.md:212-214` (change 4) makes it
+"every difference reported is in class H, R or C, listed by row as above before any after run of window 2 was taken, or
+a row of line W2's list, and of its class or row"; and `decision-rule-area-revised-2026-12-04c.md:221-222` (change 2)
+reads "the list of line W2" as the lists of lines W2, W2b and W2c together: "Anything none of them holds stays a
+regression." Class C is R16b's (`decision-rule-area-revised-2026-11-16b.md:52`): "the census lines the library's parse
+moves (row SL5)", each line "moving only by the files whose parse is the library's and not SliceParser's: a file
+SliceParser parsed that the library refuses, a file the library parses that SliceParser refused, or a parse failure
+counted under the library's first code in place of the first slice code, each such file named with its line".
+- **Window 1**: no difference in B4 or the census (the section of 2026-12-03). That reading stands.
+- **Window 2, B4, the `--checks` rows and the control**, as W2-9 read them (the section of 2026-12-07, with its note on
+  answer 55a's two inputs): every one of the 33,874 B4 differences is admitted, in class H, in class R or by a row of
+  the list of record of 2026-12-04c, none outside them
+  ([`w2/after/judgement/parts/b4-summary.txt`](w2/after/judgement/parts/b4-summary.txt), `b4-differences.tsv`); the
+  `--checks` rows of the population pass at both commits; the control is reported as stated.
+- **Window 2, the census** ([`census-summary.txt`](w2/after/judgement/parts/census-summary.txt),
+  [`census-62a.txt`](w2/after/judgement/parts/census-62a.txt), `census-62a.tsv`, `census-62a-files.tsv`,
+  [`census-62a-review-checks.txt`](w2/after/judgement/parts/census-62a-review-checks.txt), W2-9b's
+  [first addendum](w2/stages/w2-9b-judgement/addendum-2026-12-08.md) and
+  [second addendum](w2/stages/w2-9b-judgement/addendum-2-2026-12-08.md)). The moved lines that are rows of the list of
+  record (29 of `census-inputs`, 76 of `census-test`) are admitted by their rows. The 148 moved lines that are no row of
+  it are read on answers 63a and 63b:
+  - **`census-inputs`' 76 lines are admitted under answer 62a, as answer 63b reads its premise P1** ("(i) Brief's
+    B4-moved wording": "P1 covers only B4-moved files outside the pool, as the brief and 62a's question worded it.").
+    Under that reading the premise holds: of `census-inputs`' 1,269 B4-moved files outside its pool, 1,266 are shown to
+    parse at both commits and 3 are census-file rows of the list (`census-62a.txt`; `census-62a-review-checks.txt`, item
+    (1); the second addendum, item 1). `V000001` and `V000002`, refused at both commits by the lowering alone, are not
+    B4-moved, so P1 as answer 63b reads it does not reach them. The reading was taken after the data were seen, so it is
+    **weaker evidence**, as answer 63b's question says ("Both readings were taken after the data were seen, so either is
+    weaker evidence."). Reading P1-e is not taken, and nothing here records it as standing.
+  - **`census-test`'s 72 lines are not admitted** (answer 63a, "(a) NOT MET"). Answer 62a's own premise P1 fails for
+    them under any reading: module-goal test files, which the census reads under the Script goal, move from parsed to
+    refused at the after commit. The base census holds the line `Export|414|735`
+    ([`w2/base/census-test.txt`](w2/base/census-test.txt)); the after census holds
+    `ModuleDeclarationOutsideModuleGoal|725` and no `Export` line ([`w2/after/census-test.txt`](w2/after/census-test.txt)),
+    the library refusing a module declaration under the Script goal. Of the 414 files whose base B4 list names the
+    construct Export, 327 are module-goal files outside `census-test`'s pool and no census-file row, and 148 of those
+    are B4-moved (`census-62a-review-checks.txt`, item (2); the first addendum, item 1; the second addendum, item 2). So
+    these lines move other than through construct counts, by files the census's pool does not hold and no row of the
+    list names, and answer 55c, as answer 62a reads it, does not admit them.
+  - **The mechanism is recorded as an explanation of the difference, not as an admission** (answer 63a): it is the one
+    R16b's class C names, "a file SliceParser parsed that the library refuses". Class C admits a line only as listed by
+    row, each file named with its line, before any after run of window 2 was taken; the listing's pool did not name these
+    files, and answer 63a did not take "(b) Dated rule file by row". So the 72 lines stay outside every class and row.
+- **The reading.** Window 2's runs do not meet the MET line: `census-test`'s 72 lines are differences in no class and no
+  row of the list. By reading V1 a part whose window-2 runs do not meet its line reads NOT MET over both windows, window
+  1's reading of no difference standing; so part S is **read NOT MET on the retained runs of both windows**. As answer
+  63a's chosen text says, "since part S fails as a whole, the census-inputs answer only decides how those 76 lines are
+  recorded".
+- **Weaker evidence for part S**: the dated rule files of 2026-12-04, -04b and -04c, each written after window 1's part
+  S data were seen, as each says of itself (answer 62d, item 4); answer 62a's reading ("A reading taken after the data
+  were seen, recorded as weaker evidence"); and answer 63b's reading of P1. None of them turns the verdict, which rests
+  on `census-test`'s lines whichever way they are read.
+
+### Part S's held lines of 2026-12-08, as they now read
+
+*(Dated note of 2026-12-08, W2-9c. Each line quoted is left as written above; what follows it is how answer 63a or 63b
+answers it.)*
+- W2-9b's opening, "so **part S is not read here either**: its census lines go back to the owner". The owner answered
+  (63a, 63b), and part S is read NOT MET on the retained runs of both windows (above).
+- The heading "### Part S: answer 62a applied; not read here; held for the owner" and its item "**P1 is not shown in
+  either census**, so every one of the 148 lines is marked for the owner:". For `census-test`, answer 63a reads the 72
+  lines NOT MET. For `census-inputs`, answer 63b reads P1 in the brief's B4-moved wording, under which P1 holds and the
+  76 lines are admitted under 62a, weaker evidence.
+- In the same item, on `census-inputs`: "a reading found after the output, P1-e (a lowering code at the after commit
+  shows the library's parse there), would show it, and is the owner's." Answer 63b did not take P1-e.
+- The note "The held lines of 2026-12-07, as they now read": "part S is still not read, its question now answer 62a's
+  application.", "part S stays **not read here**, held for the owner on item 1 below." and "part S's still waits, on
+  item 1 below." Part S is now read NOT MET on the retained runs of both windows. The 2026-12-07 readings table's row
+  "| S, the slice corpus | **not read here**: held for the owner ("Left to the owner", item 1) |" now reads as the table
+  below gives it.
+- "Left to the owner (restated, 2026-12-08)", item 1, and "Left to the owner (as the notes of the review leave it)",
+  item 1, "**Part S's census lines under answer 62a's application** [O]." Answer 63a takes option (a) for
+  `census-test`'s 72 lines; answer 63b takes question (i) for `census-inputs`' 76 lines. Options (b) and (c) and question
+  (ii) are not taken.
+- "Left to the owner (as the notes of the review leave it)", item 5, "**The evidence branch was pushed while part S was
+  [O]**." Answer 63c, item (1): the pushes at `29f53dda` and `ada1ba8d` are recorded departures (below).
+- Note 1 of the notes after the review of `29f53dda`: "So for `census-inputs` the owner has two questions beside the
+  brief's options (a) to (c), and neither is decided here: (i) whether P1-c's alternative, the brief's B4-moved wording,
+  stands; (ii) whether reading P1-e stands." Answer 63b takes (i), not (ii).
+- Note 2: "So P1 fails for `census-test` under the brief's own B4-moved wording too, and reading P1-e does not touch
+  it". Answer 63a reads those 72 lines NOT MET, with the mechanism recorded as an explanation.
+- Note 8: "The head that carries part S's answer needs its own taking in the same form, which would be the fifth under
+  answer 62d." This stage's final check is that taking (below).
+- "What remains" of 2026-12-08: "The owner's answer to item 1 above and part S read on it". Given, and read; what
+  remains is below.
+
+### The readings, part by part, over both windows
+
+| Part | Reading over both windows | Where it is read |
+|---|---|---|
+| A, test262 in both forms | **read MET on the retained runs of both windows** | the section of 2026-12-07 |
+| B, artifact identity | **read MET on the retained runs of both windows** | the section of 2026-12-07 |
+| S, the slice corpus | **read NOT MET on the retained runs of both windows** (answers 63a and 63b) | above |
+| C, determinism | **read MET on the retained runs of both windows** | the section of 2026-12-07 |
+| D, the front end's rules | **read MET on the retained runs of both windows** | the section of 2026-12-07 |
+| E, the `semantics` vectors | **MET**, as judged at window 1 alone | the sections of 2026-12-03 and 2026-12-07 |
+| F, source fuzzing | **read MET on the retained runs of both windows** | the section of 2026-12-07 |
+| G, the fuel-parity twins | **MET**, as judged at window 1 alone; the twins' artifact hashes recorded at window 2 | the sections of 2026-12-03 and 2026-12-07 |
+| H, the closure-sensitive suites | **read MET on the retained runs of both windows** | the section of 2026-12-07 |
+| I, publication in three modes | **read MET on the retained runs of both windows** | the section of 2026-12-07 |
+| J, the measurement | **read NOT MET on the retained runs of both windows** (answer 62b); no speed claim | W2-9b's section of 2026-12-08 |
+
+### Answer 63c's items, as recorded
+
+Each is a recorded departure, as answer 63c's chosen text says ("Record the four items as disclosed departures."):
+1. W2-9b's pushes of the evidence branch at `29f53dda` and at `ada1ba8d` while part S was [O].
+2. The push of `ada1ba8d` before a full final check at it; the W2-9b verifier's full retake there passed afterwards.
+3. W2-9b's in-place additions to its own unmerged notes of 2026-12-08 in JSD-0089 and the milestone, text added only.
+4. The W2-9b verifier's first retake, with its hand reads inside the lock, retaken cleanly.
+
+**This stage's final check is the fifth taking** of the implementers' final check, recorded under answers 62d and 63c:
+W2-9 took it three times (at `7bf6e201`, `2ed2642a` and `70d30326`) and W2-9b once (at `29f53dda`); the W2-9b fixer's
+locked run at `ada1ba8d` was not a taking, and the verifiers' retakes are theirs. The fifth is one locked run in answer
+39d's form with W2-9's v2 archive scope, at the head that carries this section and the manifest regenerated after it.
+Its figures are in the PR's test plan and the stage's notes, since a committed figure would need a later head.
+
+### Left to the owner (restated, 2026-12-08, W2-9c)
+
+What the owner decided, recorded above and in the sections before it:
+1. **Part S**: answers 63a and 63b; read NOT MET on the retained runs of both windows (above). Reading P1-e is not
+   taken.
+2. **The hosted `run.json` files**: answer 62c, "Keep unchanged"; the four files stay as imported, the flag recorded in
+   W2-9b's section of 2026-12-08.
+3. **W2-9's record items**: answer 62d; its readings with no alternative confirmed as written, the three alternatives
+   written after the hash read "none", two recorded departures (`parta-reads-w2.py`'s second version, and the final
+   check taken three times), and the dated rule files of 2026-12-04, -04b and -04c named weaker evidence for part S.
+4. **W2-9b's process items**: answer 63c; four recorded departures (above), and this stage's final check as the fifth
+   taking.
+
+What remains the owner's to confirm or overturn, in the form of note 6 of 2026-12-08: each other reading of W2-9 and
+W2-9b. The ones a part turns on are V1, S2, S2a, S3, S4 and C2 (W2-9), and P1-a, P1-b, P1-d and P2-a (W2-9b); W2-9's
+`readings.md` holds others with an alternative, A1, A3, B1 and S7 among them. W2-9b's reading P1-c is not among them:
+answer 63b took its alternative, the brief's B4-moved wording.
+
+The flags put before the owner as information (PR-W2-2's narrowing, PR-W2-9's p9, PR-W2-16, PR-W2-27 and the MR1
+observation) stay information; no run reads them, and nothing is asked on them. Nothing else is open for this bundle.
+
+### What remains
+
+This evidence's merge, which ends the hold of reading PR-W2-7h; v05 to v07's own change after it (answer 40a);
+SJL-15.5 in Broiler.JS; SJL-15.6 and SJL-15's exit reading; Broiler.JS's records note on Broiler.VM's merges (plan
+W2-10). Nothing here is declared met or accepted.
