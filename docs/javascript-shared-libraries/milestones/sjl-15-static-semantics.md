@@ -633,6 +633,10 @@ as written.
    met as judged at window 1; part J is not read, its window-2 reading put to the owner. The clause is not met here: its
    reading is SJL-15's exit reading's (SJL-15.6), the gate waits on the milestones the ledger names, and nothing is
    accepted.
+   *(Noted 2026-12-08, at the same evidence, on the owner's answers of 2026-12-08; the clause and the notes above are
+   left as written.)* Part J is read not met on the retained runs of both windows, on the owner's answer 62b, which
+   takes the reading the rule adopts from bundle `sjl-13-001`'s part J; no speed claim is made. The clause is not met
+   here: its reading is SJL-15's exit reading's (SJL-15.6), and nothing is accepted.
 5. The slice path is rebuilt on the shared model: `SliceParser` is gone, and the slice corpus's
    census counts, slot order and refusals are byte-identical before and after, but for the corrections the
    correspondence lists by row before any run (hand-offs H23 and H25), the refusals the library makes in place of the
@@ -669,6 +673,13 @@ as written.
    files' list of record, and no input accepted at both commits differs in its artifact or binding table, but whether
    the census lines that move outside that list's rows are class C under the owner's answer 55c is put to the owner.
    The clause is not met here: its reading is SJL-15's exit reading's (SJL-15.6), and nothing is accepted.
+   *(Noted 2026-12-08, at the same evidence, on the owner's answers of 2026-12-08; the clause and the notes above are
+   left as written.)* The owner's answer 62a, a reading taken after the data were seen and recorded as weaker evidence,
+   reads those census lines as moved only by the pool's files and the list's census files. Applied with its method
+   hashed first, its premise is not shown for census files read under another goal than the slice path's, so part S is
+   still not read and its census lines are put to the owner again; the dated rule files of 2026-12-04, -04b and -04c are
+   named weaker evidence for part S (answer 62d). The clause is not met here: its reading is SJL-15's exit reading's
+   (SJL-15.6), and nothing is accepted.
 6. Artifacts are byte-identical, or every difference is classified.
 7. test262 in both forms meets the rule.
 8. Rules N5 to N9, N12, N16 and N19 hold.

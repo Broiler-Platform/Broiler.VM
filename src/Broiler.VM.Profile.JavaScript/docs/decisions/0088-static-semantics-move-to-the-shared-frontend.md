@@ -2618,6 +2618,27 @@ The owner's later answers of window 2's runs, 56a, 57a, 58a, 58b and 61a to 61c,
 lock stands, are quoted verbatim in the bundle README's section of 2026-12-07, with the session's readings (y) and (z);
 none changes a class.
 
+*(Added 2026-12-08, at the same evidence, after the owner's answers 62a to 62d of 2026-12-08, which the bundle README's
+section of 2026-12-08 quotes verbatim with the options not taken; the paragraphs above are left as written.)* **SJL-15.4's
+runs, read: parts J and S on the owner's answers.**
+- **Part J** is read NOT MET on the retained runs of both windows, on the owner's answer 62b, whose chosen text reads:
+  "This is what the rule's adopted reading prescribes: part J reads NOT MET over both windows, and no speed claim is made
+  (PR-14), as in sjl-13-001." No speed claim is made.
+- **Part S** is not read yet. The owner's answer 62a's chosen text reads: "A reading taken after the data were seen,
+  recorded as weaker evidence. An out-of-pool file parses at both commits, so it can move a census line only through its
+  construct counts, and the list holds those files by row. A line moved by pool files and listed census files is admitted
+  under 55c. Part S is read on the same retained runs." The bundle applied it with its method hashed before any census
+  line was attributed, and found its premise unshown: the census reads the suite's module-goal test files under the
+  script goal, where the library refuses a module declaration at the after commit, so files outside the census's pool
+  move from parsed to not parsed; and the retained runs do not show the after parse of lowering-refused programs outside
+  the other census's pool. Part S's census lines go back to the owner, with the options the README sets out. Every
+  difference of sub-population B4 stays as read above. The falsifier's item on the slice corpus stays unread with part
+  S; the owner's answer 62d names the dated rule files of 2026-12-04, -04b and -04c as weaker evidence for part S.
+- **The owner's answers 62c and 62d** keep the hosted run records as imported, with their flag recorded, confirm the
+  session's readings that gave no alternative, and record two departures; the bundle's README records each.
+
+Nothing here is met or accepted.
+
 ## What this record does not decide
 
 - **Broiler.JS's half**: its column of the correspondence, its deletion list and dispositions, its rule and its

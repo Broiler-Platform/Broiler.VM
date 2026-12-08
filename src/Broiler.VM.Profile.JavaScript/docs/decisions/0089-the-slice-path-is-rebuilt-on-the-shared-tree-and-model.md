@@ -85,6 +85,12 @@ byte for byte"), is not read there yet: every difference of the slice corpus's s
 in a row of the list of record of 2026-12-04c, and whether the census lines that move outside that list's rows are
 class C under the owner's answer 55c is put to the owner. This record decides none of it.
 
+*(Note of 2026-12-08, at the same evidence; the note above is left as written.)* The owner answered that question on
+2026-12-08 (answer 62a, quoted in the bundle README's section of 2026-12-08). Applied with its method hashed first, its
+premise, that a census file outside its pool parses at both commits, is not shown for files the census reads under
+another goal than the slice path's, so part S is still not read and its census lines are put to the owner again. This
+record decides none of it.
+
 ## Falsified if
 
 - A product path of the slice compiler parses with anything but the shared syntax library, or analyses scope itself.
