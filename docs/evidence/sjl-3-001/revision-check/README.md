@@ -34,7 +34,7 @@ every one of these checks again, before its lanes, and decides alone.
   ([`identity.txt`](identity.txt)).
 - **Builds.** The command-line composition root, in Release, in each tree, with node reuse and the shared compiler
   off. Both built with no warning. The main assembly's hash differs from the first run's arm B
-  ([`../measurement/manifest.txt`](../measurement/manifest.txt)) because each build embeds the path of its own
+  (`../measurement/manifest.txt`) because each build embeds the path of its own
   checkout; part C names each run's binaries in its own manifest and never compares them across runs.
 - **Answers.** Each of the six files of `src/tests/forms/numbers`, read from arm A's tree (the base commit predates
   them), once per arm and form, with `--runtime`, part C's allowances (fuel 100,000,000,000, wall 600,000 ms) and the
@@ -49,7 +49,7 @@ every one of these checks again, before its lanes, and decides alone.
 ## What it showed
 
 **Answers** ([`answers.tsv`](answers.tsv), beside bundle `sjl-0-001`'s base reading,
-[`../../sjl-0-001/measurement/conditions.tsv`](../../sjl-0-001/measurement/conditions.tsv)):
+`../../sjl-0-001/measurement/conditions.tsv`):
 
 | File | Base reading | Arm B, both forms | Arm A, both forms |
 |---|---|---|---|

@@ -53,10 +53,6 @@ current implementation on three things:
   large `v`-mode class expansions;
 - each engine's own candidate-versus-control measurement.
 
-*(Revised 2026-10-11, when SJL-D-14 was taken as (a). The work package was titled "Decision, verdict
-and comparison rules" and began "Decision SJL-D-14 is taken on a predeclared comparison of three
-things".)*
-
 *(Added 2026-10-25, at SJL-11.1, by
 [JSD-0081](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0081-regular-expressions-move-to-broiler-regex-under-its-owner-conditions.md).)*
 The area verdict is JSD-0081, decided on 2026-10-21: all six sub-areas accepted and placed with Broiler.RegEx under

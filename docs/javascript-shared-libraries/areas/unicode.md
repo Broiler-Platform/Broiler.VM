@@ -7,7 +7,7 @@ generator and the pins, and each engine embeds the tables (decision
 [SJL-D-6](../decisions.md#sjl-d-6) (c)). **Status:** design; its verdict is [JSD-0074](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0074-unicode-moves-to-broiler-unicode-under-the-owner-conditions.md), all six sub-areas
 accepted and placed with Broiler.Unicode under its owner conditions, and decision SJL-D-6 recorded, on
 2026-10-16. Data comparisons below were made by decoding the generated tables of both sides without executing
-either engine. *(Revised 2026-10-16: the status read "design.")*
+either engine.
 
 ---
 

@@ -1,22 +1,14 @@
 # Shared JavaScript libraries: programme documents
 
-**Date:** 2026-10-11. **Status:** planned, with milestone SJL-0 in progress. **Nothing here is
-accepted.** Every decision point was taken on 2026-10-11 ([decisions.md](decisions.md)); the records
-that formalise the decisions are deliverables of the milestones, and SJL-0 has filed Broiler.VM's
-share of them: [ADR 0014](../adr/0014-shared-javascript-libraries.md) and the JavaScript profile's
-decision JSD-0063 among them. These documents turn
-[the feasibility report](../javascript-shared-libraries-feasibility.md) into a programme. The
-programme's milestones are `SJL-0` to `SJL-17`, and their state is recorded in
-[the programme ledger](status.md). *(Revised 2026-10-11, when the decisions were taken. The status
-read "Nothing here is done, decided or accepted", and the milestones ran to `SJL-16`. Revised again
-the same day, at SJL-0's first records: the status read "planned. **Nothing here is done or
-accepted, and no record is filed.**", and the paragraph ended "Every row is `Not started` on this
-date.")*
+These documents turn [the feasibility report](../javascript-shared-libraries-feasibility.md) into a programme of
+milestones, `SJL-0` to `SJL-17`. Most of it is built: the areas are shared and live in both engines, but for this
+family's regular expressions (SJL-11.4) and Broiler.JS's compiler (SJL-15.5).
 
-*(Read 2026-10-26, at SJL-13.1, by [JSD-0083](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0083-the-shared-syntax-library-and-the-wide-path.md) decision D39.)* The status line
-above, "planned, with milestone SJL-0 in progress", is stale: the programme ledger records SJL-0 to SJL-13 `In
-progress` and every other milestone `Not started` on this date, and still nothing is accepted. The ledger is the
-authority for each milestone's state.
+- **What is left to do:** [the roadmap, section 4](roadmap.md#4-what-is-left).
+- **What has happened:** [the ledger](status.md). **Nothing is accepted**, because review is deferred.
+
+The documents were condensed on 2026-12-18. Their earlier text, with every superseded reading and dated note, is at
+commit `a6660b14`.
 
 **What the programme is for.** Broiler.VM's JavaScript profile family and Broiler.JS each
 implement the same JavaScript language algorithms, data and source front end separately. The
@@ -30,10 +22,8 @@ execution machinery.
 **What these documents are not.**
 
 - **They are not records.** Every record they name (an ADR, a profile decision, a correction, a
-  route row, a Broiler.JS record) is a deliverable of the milestone that files it, and is not
-  written here. Every choice that belonged to an owner is a *decision point* (`SJL-D-n`) with its
-  alternatives. All were taken on 2026-10-11, and each is formalised only when the record its
-  section names is filed.
+  route row, a Broiler.JS record) is filed by its milestone, in its own series. Every choice that
+  belonged to an owner is a *decision point* (`SJL-D-n`) with its alternatives.
 - **They contain no measurements.** They state no timing, no count of a suite or a corpus, no
   ratio and no size, under the rule every plan in Broiler.VM applies to itself. Version
   identifiers, commit identifiers and dates are identifiers, not figures. A measurement belongs
@@ -51,7 +41,7 @@ execution machinery.
 |---|---|---|
 | [Feasibility report](../javascript-shared-libraries-feasibility.md) | The original assessment and its reasoning, with dated corrections | Plans, state, decisions |
 | [review.md](review.md) | The verification of every claim the feasibility report makes, and what the review added | Plans |
-| [roadmap.md](roadmap.md) | Scope, delivery order, the critical path, standing obligations, and the summary of every milestone, rule and record | State; the full text of a milestone |
+| [roadmap.md](roadmap.md) | **What is left**, its order and its open decisions; principles and standing obligations; every milestone at a glance | State; the full text of a milestone |
 | [milestones/](milestones/) | Each milestone's work packages, deliverables, exit gate, evidence and exclusions | State |
 | [status.md](status.md) | **What has happened**: milestone states, decision states, evidence links | Plans |
 | [decisions.md](decisions.md) | The decision points: question, alternatives, recommendation, holder, the choice taken, and where its record is filed | The records themselves, which milestones file |
@@ -65,20 +55,17 @@ execution machinery.
 
 Where two documents disagree, **the milestone file wins over the roadmap summary, the ledger wins
 over any plan about state, and a filed record wins over any document here.** A sentence in these
-documents that a landed milestone makes false is corrected in place, with the superseded text
-quoted and dated, as Broiler.VM's core documents do.
+documents that a landed milestone makes false is corrected in place. Git keeps the text it replaces,
+so it is not quoted beside the correction; only a revised gate clause keeps its old wording.
 
 ---
 
 ## Reading order
 
-1. [review.md](review.md): what the feasibility report got right, what it got wrong, and what it
-   left out.
-2. [architecture.md](architecture.md): what the end state looks like.
-3. [roadmap.md](roadmap.md): how the programme gets there, and in which order.
-4. [decisions.md](decisions.md): what the owners decided, and where each decision is recorded.
-   **The record of decision `SJL-D-7` has an external deadline** (see below).
-5. The milestone files, the area files and the supporting documents, as needed.
+1. [roadmap.md, section 4](roadmap.md#4-what-is-left): what is left, and what it waits on.
+2. The [milestone file](milestones/) of the work you are picking up.
+3. [architecture.md](architecture.md) and the [area file](areas/), for the design.
+4. [review.md](review.md) and [decisions.md](decisions.md), for why it is so.
 
 ---
 
@@ -134,7 +121,7 @@ quoted and dated, as Broiler.VM's core documents do.
 | SJL-12: the frontend contract and in-place preparation | [milestones/sjl-12-frontend-contract.md](milestones/sjl-12-frontend-contract.md) |
 | SJL-13: the shared syntax library and the VM wide path | [milestones/sjl-13-shared-syntax-and-vm.md](milestones/sjl-13-shared-syntax-and-vm.md) |
 | SJL-14: Broiler.JS on the shared syntax library | [milestones/sjl-14-broiler-js-syntax.md](milestones/sjl-14-broiler-js-syntax.md) |
-| SJL-15: shared static semantics | [milestones/sjl-15-static-semantics.md](milestones/sjl-15-static-semantics.md) |
+| SJL-15: shared static semantics | [milestones/sjl-15-static-semantics.md](milestones/sjl-15-static-semantics.md), with [SJL-15.5's commit plan](milestones/sjl-15-5-commit-plan.md) |
 | SJL-16: close-out | [milestones/sjl-16-close-out.md](milestones/sjl-16-close-out.md) |
 | SJL-17: collation | [milestones/sjl-17-collation.md](milestones/sjl-17-collation.md) |
 
@@ -149,26 +136,6 @@ quoted and dated, as Broiler.VM's core documents do.
 
 ---
 
-## The one deadline that does not wait
-
-Broiler.VM's JavaScript profile planned to start from a **snapshot copy** of Broiler.JS (its
-milestone JS-2, ledger state `Blocked`). Profile decision JSD-0005 gives that snapshot a stop
-condition: it is taken as-is on **2026-11-30**, or earlier once a stated number of further commits
-has landed on the seed's default branch. JS-2 settles only when "either the core contract is
-accepted, or a record says the seed copy will not be taken and JS-2's gate is re-scoped". **A programme that
-shares the front end instead of copying it makes the copy pointless.** Decision `SJL-D-7` was taken
-on 2026-10-11: JS-2 is re-scoped, and the seed copy is not taken. **That does not disarm the stop
-condition; only a filed JSD does.** SJL-0.4 files that JSD before 2026-11-30, or, failing that, a
-JSD that revises the stop condition. See [decisions.md](decisions.md#sjl-d-7). **That JSD is filed**:
-[JSD-0063](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0063-shared-libraries-admission-and-the-seed-copy-withdrawn.md),
-on 2026-10-11, withdraws the seed copy and the stop condition with it *(added 2026-10-11, at SJL-0's
-first records)*. *(Revised
-2026-10-11, when the decision was taken. The paragraph ended "Decision `SJL-D-7` (the re-scope of
-JS-2) therefore has to be taken before that date, or explicitly deferred with the stop condition
-revised in the same record.")*
-
----
-
 ## Identifiers this programme uses
 
 | Identifier | Meaning | Where it is minted |
@@ -177,12 +144,9 @@ revised in the same record.")*
 | `SJL-n.m` | A work package of milestone `SJL-n` | The milestone file |
 | `SJL-D-n` | A decision point | [decisions.md](decisions.md) |
 | `sjl-n-nnn` | An evidence bundle of milestone `SJL-n`, in the repository that collects it | The milestone file names it; the bundle holds it |
-| Rule group `I` (proposed) | Broiler.VM architecture rules governing **imported** shared libraries (`I1` to `I7`) | Minted at SJL-2. `I` is one of the letters no register, ADR, roadmap or ledger uses. If the owner prefers the JavaScript family's `N` group, only the identifiers move. |
-| Rule group `SL` (proposed) | Architecture rules of the shared libraries themselves, in their home repository | Minted at SJL-2 |
-| ADR, JSD, JSC, MVP and EX numbers | Records in the existing Broiler.VM series | **Taken at filing time**, as the next free number. SJL-0's first records took ADR 0014, JSD-0063, JSC-291 to JSC-295, MVP-16 and register rows 24 to 41, so the next free numbers are ADR 0015, JSD-0064, JSC-296, MVP-17, EX-125 and register row 42 *(revised 2026-10-11: this read "On this document's date the next free numbers are ADR 0014, JSD-0063, JSC-291, MVP-16, EX-125 and roadmap-amendment register row 24.")*. These documents name records by subject, not by a number that another change may take first. |
-
-`SJL-`, `JSL-`, `SHL-` and `SL-` occur nowhere in either repository on this date. `JSH-` is already
-taken by the JavaScript profile's hosting stages.
+| Rule group `I` | Broiler.VM architecture rules governing **imported** shared libraries (`I1` to `I7`) | Minted at SJL-2 |
+| Rule group `SL` | Architecture rules of the shared libraries themselves, in their home repository | Minted at SJL-2 |
+| ADR, JSD, JSC, MVP and EX numbers | Records in the existing Broiler.VM series | **Taken at filing time**, as the next free number. These documents name records by subject where they can |
 
 ---
 
@@ -193,7 +157,7 @@ taken by the JavaScript profile's hosting stages.
 | [Broiler.VM roadmap](../roadmap.md) | Sections 5, 9, 12, 14, 15 and 16 state that Broiler.VM references no legacy Broiler component, that the JavaScript profile is a one-way fork of Broiler.JS, and that no evidence transfers. SJL-0 revises those sentences through the roadmap-amendment register; it does not edit them by implication. See [governance.md](governance.md#2-positions-this-programme-reverses-or-narrows). |
 | [The universal bytecode programme](../universal-bytecode.roadmap.md) | Its milestone UBC-3 cuts the JavaScript family over to the universal bytecode, and profile decision JSD-0036 says "the front end returns a validated tree; the lowering consumes it and emits universal bytecode". The frontend milestones (SJL-12 to SJL-15) must land on whichever lowering exists when they run, and must not be shaped by a lowering that does not exist yet. Neither programme waits on the other. |
 | JavaScript profile plans (`src/Broiler.VM.Profile.JavaScript/docs/`) | The profile's invariants 11 and 12, its JS-2 milestone, and decisions JSD-0005, JSD-0011, JSD-0014, JSD-0027 and JSD-0031 each take a position this programme revisits. Every change goes through a new profile decision and correction entries; see [governance.md](governance.md). |
-| Broiler.JS roadmaps (`D:\Broiler.JS\docs\roadmap\`) | Broiler.JS's own `FrontEnd/Semantics` boundary (its dependencies document and work package MOD-M2-5) is a hypothesis shared between Broiler.JS's IL and portable back ends, not started. SJL-12 to SJL-15 make that boundary the shared frontend. *(Read 2026-10-26, at SJL-13.1, by [JSD-0083](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0083-the-shared-syntax-library-and-the-wide-path.md) decision D39: "not started" is stale. MOD-M2-4, the parser's `Runtime` reference, closed on 2026-10-25 at SJL-12.5, and MOD-M2-5 is superseded in part since 2026-10-19 (JSD-0080 decision D28): its boundary specification by the frontend contract, its extraction plan by SJL-13 to SJL-15.)* Broiler.JS's documents say "No Broiler.VM integration is planned for this component". SJL-0 revises that statement in Broiler.JS's own records. |
+| Broiler.JS roadmaps (its `docs/roadmap/`) | Broiler.JS's half of this programme is its `SharedLibraries.md` and `SharedLibraries.status.md`. SJL-12 to SJL-15 make its planned `FrontEnd/Semantics` boundary the shared frontend, which supersedes most of its work package MOD-M2-5; its Modernization invariant 3 closes with SJL-15.5. |
 | Broiler.Unicode, Broiler.Regex, Broiler.DateTime | Existing published component libraries. Broiler.JS already consumes the first two. The programme weighed them as owners **before** creating anything new in their area (decision `SJL-D-1`): Broiler.Unicode owns the Unicode area under SJL-7.1's conditions, Broiler.Regex is fixed to Broiler.VM's requirements and owns regular expressions (decision `SJL-D-14`), and Broiler.DateTime was not chosen for time data. |
 | Broiler.JSeal | The host-facing engine abstraction layer *above* both engines. The shared libraries sit *below* them. JSeal is not changed. Its package gate constrains how shared packages may be named, and the neutral prefix decision `SJL-D-2` took passes it; see [decisions.md](decisions.md#sjl-d-2). |
 | [Component and .NET reuse investigation](../component-reuse-investigation.md) | A sibling report of the same date about the existing component libraries. Its findings are used here where they hold. [review.md](review.md) records where its findings do not hold, including its claim that Broiler.DateTime's civil-day primitives were made public: they are internal in every committed state. |

@@ -231,10 +231,7 @@ and each rule has a witness watched failing and then passing.
   Broiler.JS's `eng/pack.ps1` and `eng/resolve-preview-version.mjs` assume one version and one tag
   series for the whole repository today.
 - **No prefix reservation.** Nothing under the `Broiler.ECMAScript` prefix waits for a reservation on
-  nuget.org. *(Corrected 2026-10-12, when the owner withdrew the reservation and
-  [SJL-D-2](../decisions.md#sjl-d-2) was revised. The bullet read: "**The prefix reservation.** The
-  home's release owner applies to reserve the `Broiler.ECMAScript` prefix on nuget.org before any
-  package under it is published (SJL-D-2; governance.md).")*
+  nuget.org.
 - **The publish workflow** runs manually or on that tag. Its CI dry run packs and restores in an
   isolated cache, as Broiler.JS's `verify-feed.ps1` does.
 - **The probe pre-release** of the algorithms package, holding contract types only, is packed. It
@@ -289,8 +286,7 @@ chose a prefix inside the `Broiler.JavaScript.*` or `Broiler.VM.*` family".)*
 
 **Broiler.JS:** the shared folder, the conventions, the `SL` rules, the API baseline, the assurance
 gate, the version stream, the probe pre-release, the Native AOT probe, and the publishing and
-public-API documents. *(Corrected 2026-10-12, when the prefix reservation was withdrawn: the list
-named "the prefix reservation" between the version stream and the probe pre-release.)*
+public-API documents.
 
 ---
 
@@ -319,9 +315,7 @@ named "the prefix reservation" between the version stream and the probe pre-rele
 
 **Component clauses**
 
-None. *(Revised 2026-10-11, when SJL-D-2 was taken: the conditional clause 11 read "If needed,
-Broiler.JSeal's gate passes with the shared probe in both providers' graphs." The neutral prefix
-makes it unneeded.)*
+None.
 
 ---
 

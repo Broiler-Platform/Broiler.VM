@@ -5,7 +5,7 @@
 
 **One evidence class: a measurement.** It is part C of
 [`decision-rule-revised-2026-10-20.md`](../decision-rule-revised-2026-10-20.md). That rule was written after part
-C's first run, [`../measurement/`](../measurement/), had been seen and read NOT MET, so its decision is
+C's first run, `../measurement/`, had been seen and read NOT MET, so its decision is
 **weaker evidence** than one under the rule as written, [`decision-rule.md`](../decision-rule.md). It moves arm A to
 this family at `aaa39fb`'s product sources, gives `to-string.js` a condition of its own, held to the specification by
 a transcript, and makes this the second and last measurement of part C. `collect.py --only measure-revised` took it,
@@ -37,7 +37,7 @@ stands as the reading of arm A at `49ea00e`.
   - A-again: A's binaries, measured a second time under another lane name, the A/A lane.
 
   [`manifest.txt`](manifest.txt) names each arm's main assembly by hash, and
-  [`binaries-b.sha256`](binaries-b.sha256) and [`binaries-a.sha256`](binaries-a.sha256) every file of each arm's
+  `binaries-b.sha256` and `binaries-a.sha256` every file of each arm's
   build output. It also names the revised rule, the rule it revises, the collector, the transcript checker, the
   transcript program and the reference by digest; the root's closure; and every commit since the first run's arm A,
   `49ea00e`, with its files outside the documents. It was written and made read-only after both builds, before any
@@ -74,7 +74,7 @@ stands as the reading of arm A at `49ea00e`.
     builds, and 0.85 1.07 0.82 at the end.
   - The machine is the first run's kind, `linux-x64` with four logical processors, here with .NET SDK 10.0.401
     ([`manifest.txt`](manifest.txt)). It is not the first run's container: it was restarted since that run, and its
-    kernel build is `fc-v139` where the first run's [`../measurement/manifest.txt`](../measurement/manifest.txt)
+    kernel build is `fc-v139` where the first run's `../measurement/manifest.txt`
     names `fc-v114`. So absolute figures here are not comparable with the first run's. The rule compares arms within
     one run only, and this README compares no figure with the first run's but where it says so below, with this
     caveat.
@@ -159,8 +159,8 @@ control's, per arm.
 | File | What it is |
 |---|---|
 | [`manifest.txt`](manifest.txt) | the revised rule and the rule it revises, the collector, the checker, the program and the reference by digest, each arm's commit and main assembly, the files under the four paths, every commit since the first run's arm A, the workloads, the protocol, the machine and the load average at the start; written and made read-only before any check, transcript or lane |
-| [`binaries-b.sha256`](binaries-b.sha256), [`binaries-a.sha256`](binaries-a.sha256) | every file of each arm's build output |
-| [`build-cli-b.log`](build-cli-b.log), [`build-cli-a.log`](build-cli-a.log) | each arm's build |
+| `binaries-b.sha256`, `binaries-a.sha256` | every file of each arm's build output |
+| `build-cli-b.log`, `build-cli-a.log` | each arm's build |
 | `transcript-b-bytecode.txt.gz`, `transcript-b-native.txt.gz`, `transcript-a-bytecode.txt.gz`, `transcript-a-native.txt.gz` | each arm's transcript in each form, as the program printed it |
 | [`transcript-check.txt`](transcript-check.txt) | each transcript's digest and configuration line, and the check's items (i) to (iii) per form, with counts per conversion |
 | [`transcript-check.tsv`](transcript-check.tsv) | every line on which the arms' transcripts differ, with its form, value, conversion, both texts, and whether each is one the specification admits |

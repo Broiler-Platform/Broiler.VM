@@ -229,17 +229,6 @@ As in SJL-3.6, plus three items:
 13. N22's and N28's size budgets hold for the regenerated tables, and the bundle restates them by
     citation.
 
-*(Revised 2026-10-11, when SJL-D-6 was taken as (c). Clause 10 read "Rules N18, N22 and N23 are
-re-homed as the decision chose, each with witnesses." Clause 13 read "The size budget is restated
-by citation for the moved tables.")*
-
-*(Revised 2026-10-16, at SJL-7.1, before any evidence of SJL-7 existed, by [JSD-0074](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0074-unicode-moves-to-broiler-unicode-under-the-owner-conditions.md):
-the segmentation tables and Soft_Dotted are written by Broiler.VM's `CldrTableGenerator` and held by rule
-N28, not N22, so both clauses name both rules. Clause 10 read "Rule N22 regenerates the embedded tables with
-the owner's generator from Broiler.VM's pin, which rule `I4` holds equal to the owner's. Rules N18 and N23
-are re-pointed. Each has its witnesses." Clause 13 read "N22's size budget holds for the regenerated tables,
-and the bundle restates it by citation.")*
-
 **Records.**
 
 - **Broiler.VM:** the area-verdict JSD, which supersedes JSD-0031 §4(b)'s refusal or confirms it, and

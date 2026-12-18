@@ -24,21 +24,21 @@ for that case.
 
 | Clause | What the bundle holds |
 |---|---|
-| **4. A named corpus revision, pinned by hash, read only by a test-only root** | [`vectors.pin`](vectors.pin), a copy of [`src/tests/vectors/pins/vectors.pin`](../../../src/tests/vectors/pins/README.md): corpus revision 3 at Broiler.JS `593f2c5`, its archive digest and its content digest. The conformance root reads it with `--vectors`; the architecture test `SharedVectorsPinTests` recomputes both digests from the archive ([`n13-and-pin-tests.log`](n13-and-pin-tests.log)); [`refused-archive.log`](refused-archive.log) is the root refusing revision 2's archive under this pin before any vector runs |
-| **4. N13 passes with the new directory and fails on the witness** | [`n13-and-pin-tests.log`](n13-and-pin-tests.log): N13 with `tests/vectors` in its suite directories passes on the checkout, and `N13_Rejects_A_Product_Project_That_Carries_The_Shared_Vectors` holds it failing on the witness in which the profile's own project file carries the archive. [`architecture-tests.log`](architecture-tests.log) is the whole suite |
-| **5. The run, every difference classified** | [`run-revision-3.tsv`](run-revision-3.tsv) and [`run-revision-3.log`](run-revision-3.log): every vector of revision 3 has a result; every difference is a classified divergence with a `divergence.broiler-vm` field naming its reason and the plan that answers it, listed in [`classification.tsv`](classification.tsv); every `impl-defined` match is listed by identifier and class in the run |
+| **4. A named corpus revision, pinned by hash, read only by a test-only root** | `vectors.pin`, a copy of [`src/tests/vectors/pins/vectors.pin`](../../../src/tests/vectors/pins/README.md): corpus revision 3 at Broiler.JS `593f2c5`, its archive digest and its content digest. The conformance root reads it with `--vectors`; the architecture test `SharedVectorsPinTests` recomputes both digests from the archive (`n13-and-pin-tests.log`); `refused-archive.log` is the root refusing revision 2's archive under this pin before any vector runs |
+| **4. N13 passes with the new directory and fails on the witness** | `n13-and-pin-tests.log`: N13 with `tests/vectors` in its suite directories passes on the checkout, and `N13_Rejects_A_Product_Project_That_Carries_The_Shared_Vectors` holds it failing on the witness in which the profile's own project file carries the archive. `architecture-tests.log` is the whole suite |
+| **5. The run, every difference classified** | `run-revision-3.tsv` and `run-revision-3.log`: every vector of revision 3 has a result; every difference is a classified divergence with a `divergence.broiler-vm` field naming its reason and the plan that answers it, listed in `classification.tsv`; every `impl-defined` match is listed by identifier and class in the run |
 | **5. The validator accepted the revision and refused its negative control** | The home's validator, in Broiler.JS's bundle `docs/evidence/sjl-1-001/tests.log`, on the same revision and digest |
-| **6. The negative control is caught** | [`negative-control.log`](negative-control.log) and [`negative-control.tsv`](negative-control.tsv): `--mutate numbers/to-fixed/0001` changed that vector's expected value in the verified in-memory copy, and the run reported it as the one unclassified difference and exited with the failure code. Broiler.JS's runner caught the same mutation in its own bundle |
+| **6. The negative control is caught** | `negative-control.log` and `negative-control.tsv`: `--mutate numbers/to-fixed/0001` changed that vector's expected value in the verified in-memory copy, and the run reported it as the one unclassified difference and exited with the failure code. Broiler.JS's runner caught the same mutation in its own bundle |
 
 ## The runs
 
 | Run | Corpus | Classified | Unclassified |
 |---|---|---|---|
-| First, [`run-revision-2.tsv.gz`](run-revision-2.tsv.gz), [`run-revision-2.log`](run-revision-2.log), under [`run-revision-2.pin`](run-revision-2.pin) | Revision 2, Broiler.JS `9b0f2dd` | None | Every difference |
-| Judged, [`run-revision-3.tsv`](run-revision-3.tsv) | Revision 3, Broiler.JS `593f2c5` | Every difference | None |
+| First, `run-revision-2.tsv.gz`, `run-revision-2.log`, under `run-revision-2.pin` | Revision 2, Broiler.JS `9b0f2dd` | None | Every difference |
+| Judged, `run-revision-3.tsv` | Revision 3, Broiler.JS `593f2c5` | Every difference | None |
 
 The counts are in each run's header. Revision 3 changed no expected value: it added the classifications
-in [`classification.tsv`](classification.tsv), and every rendered outcome of the judged run is the
+in `classification.tsv`, and every rendered outcome of the judged run is the
 first run's.
 
 **What the differences are**, all engine defects of this profile:
@@ -79,11 +79,11 @@ first run's.
 |---|---|
 | [`decision-rule.md`](decision-rule.md) | The rule, committed at SJL-0 |
 | [`decision-rule-revised-2026-10-12.md`](decision-rule-revised-2026-10-12.md) | Its revision, written after the first run, quoting it whole |
-| [`identity.txt`](identity.txt) | The commits, the pins' digests, the configuration, the toolchain and the machine |
-| [`vectors.pin`](vectors.pin) | The pin the judged run read |
-| [`run-revision-3.tsv`](run-revision-3.tsv), [`run-revision-3.log`](run-revision-3.log) | The judged run: per vector, its identifier, class, expected outcome, rendered outcome and verdict |
-| [`run-revision-2.tsv.gz`](run-revision-2.tsv.gz), [`run-revision-2.log`](run-revision-2.log), [`run-revision-2.pin`](run-revision-2.pin) | The first run and the pin it read |
-| [`classification.tsv`](classification.tsv) | Every difference of the first run, its class and verdict at revision 3, and its reason |
-| [`negative-control.log`](negative-control.log), [`negative-control.tsv`](negative-control.tsv) | The negative control's run, its difference line kept |
-| [`refused-archive.log`](refused-archive.log) | The root refusing an archive its pin does not name |
-| [`n13-and-pin-tests.log`](n13-and-pin-tests.log), [`architecture-tests.log`](architecture-tests.log) | Rule N13, its witnesses and the pin test; the whole architecture suite |
+| `identity.txt` | The commits, the pins' digests, the configuration, the toolchain and the machine |
+| `vectors.pin` | The pin the judged run read |
+| `run-revision-3.tsv`, `run-revision-3.log` | The judged run: per vector, its identifier, class, expected outcome, rendered outcome and verdict |
+| `run-revision-2.tsv.gz`, `run-revision-2.log`, `run-revision-2.pin` | The first run and the pin it read |
+| `classification.tsv` | Every difference of the first run, its class and verdict at revision 3, and its reason |
+| `negative-control.log`, `negative-control.tsv` | The negative control's run, its difference line kept |
+| `refused-archive.log` | The root refusing an archive its pin does not name |
+| `n13-and-pin-tests.log`, `architecture-tests.log` | Rule N13, its witnesses and the pin test; the whole architecture suite |

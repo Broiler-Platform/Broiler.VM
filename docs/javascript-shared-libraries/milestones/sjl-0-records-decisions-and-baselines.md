@@ -81,12 +81,6 @@ Filed as `docs/adr/0014-shared-javascript-libraries.md` (the title is a working 
 10. **Consequences**: every record SJL-0.3 to SJL-0.6 moves, by name. Nothing is reviewed,
     accepted, advertised, packed or published by this record.
 
-*(Revised 2026-10-11, when every decision was taken. The old items 5 and 6, now 6 and 7, read:
-"**Versioning, co-hosting and the consumption source**, as decisions SJL-D-3 and SJL-D-4 stand when
-the record is filed. Each is either recorded as taken or named as open with its holder." and
-"**Assurance** (decision SJL-D-5), in the same way." The new items are 5 and 8; the old items 7 and
-8 are now 9 and 10.)*
-
 The ADR index gains the row. The sentence "All thirteen are `Proposed`" is corrected with the
 superseded text quoted. Rules E2 and E4 pass.
 
@@ -198,10 +192,6 @@ that each is recorded where its section says.
 *Done when* the ledger's decision rows say `recorded` for each decision of the first list, naming
 its records, and name the milestone for each of the second.
 
-*(Revised 2026-10-11, when every decision was taken. The work package recorded `SJL-D-7`, `SJL-D-8`,
-`SJL-D-9`, `SJL-D-17` and `SJL-D-18` at SJL-0, and read: "**Recorded here or scheduled for SJL-2**,
-each with its holder named: SJL-D-1 to SJL-D-5. *Done when* the ledger's decision rows say which.")*
-
 ### SJL-0.8 — The baselines
 
 Every comparison a cut-over is later judged by needs its base taken **before** any engine changes,
@@ -299,9 +289,7 @@ judges.
 4. The profile JSD is filed and indexed. JSC entries exist for profile items P1, P3, P4 and P5 of
    [governance.md](../governance.md#22-javascript-profile-documents-srcbroilervmprofilejavascriptdocs).
    [SJL-D-7](../decisions.md#sjl-d-7) is recorded before 2026-11-30, or a JSD revising JSD-0005's
-   stop condition to a programme milestone is filed before that date. *(Revised 2026-10-11, when
-   SJL-D-7 was taken: the sentence read "SJL-D-7 is recorded on a date no later than 2026-11-30, or
-   JSD-0005's stop condition is revised in the same record.")*
+   stop condition to a programme milestone is filed before that date.
 5. Bundle `sjl-0-001` retains every base of SJL-0.8's Broiler.VM half at a named commit.
 6. The Broiler.VM decision-rule files of SJL-0.9 exist, hold no figure, and name the six elements.
 7. The ledger rows say `In progress`, naming the unmet clauses, until every clause is met.
@@ -315,8 +303,7 @@ judges.
 10. The Broiler.JS decision-rule files exist, under the same conditions as clause 6.
 11. [SJL-D-17](../decisions.md#sjl-d-17) and [SJL-D-18](../decisions.md#sjl-d-18) are recorded, and
     the shared-libraries plan carries Broiler.JS's part of every decision SJL-0.7 lists as recorded
-    at SJL-0. *(Revised 2026-10-11, when every decision was taken: the clause read "SJL-D-17 and
-    SJL-D-18 are recorded.")*
+    at SJL-0.
 
 **Component clauses**
 

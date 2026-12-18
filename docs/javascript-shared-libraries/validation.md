@@ -226,9 +226,6 @@ conformance clause on its own.
 | SJL-16 | sweep | | | | | | | | | | | | |
 | SJL-17 | ● | ● | ● (collation) | ● | ● | | | ● | ● | ● | | ● | ● |
 
-*(Revised 2026-10-11, when decision `SJL-D-24` moved collation to SJL-17: SJL-9's L4 cell read
-"● (collation)".)*
-
 ---
 
 ## 6. Bundle shapes
@@ -248,8 +245,12 @@ Collection follows Broiler.VM's conventions:
 - every injected control is reverted, and the revert is checked;
 - the UI language is fixed.
 
-**A bundle is immutable once retained.** A test run never rewrites one. This is the lesson of
-Broiler.VM's `BROILER_EVIDENCE_WRITE` switch.
+**A bundle is immutable while its part is being judged.** A test run never rewrites one. This is the
+lesson of Broiler.VM's `BROILER_EVIDENCE_WRITE` switch.
+
+**Raw output is pruned once its part is read.** The README, the rules, the correspondence, the
+`manifest.json` and every file something still reads stay in the tree. Logs, reports and per-run
+output go, and git history keeps them. [The evidence index](../evidence/README.md) names the commit.
 
 ---
 

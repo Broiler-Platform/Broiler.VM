@@ -60,9 +60,7 @@ rules on:
 Three things it does not do, and one thing it does:
 
 - **identifiers and whitespace** come from the pinned Unicode tables, through the compiler's
-  `JsCompilerUnicode`, which reads Broiler.Unicode's lexical classes over the tables Format embeds *(revised
-  2026-10-19, at SJL-12.1, by JSD-0080 decision D42: so since SJL-7.4. The item read "come from the pinned Unicode
-  tables, through the Format assembly's `JsUnicodeLexical`;")*;
+  `JsCompilerUnicode`, which reads Broiler.Unicode's lexical classes over the tables Format embeds;
 - **regular-expression literals** are one opaque token, delimited but not validated;
 - **template literals** are one opaque token *(noted 2026-10-25, at SJL-12.6 item 4, `8ff3a58` and `964b460`: still
   so in the stream both paths read, and the tokenizer now scans a template in one loop with a stack of its own,
@@ -93,9 +91,7 @@ Three things it does not do, and one thing it does:
 - **How it parses.** The parser never rewinds; arrow functions are found by bracket scanning; cover
   grammars are resolved by conversion. **Template substitutions are read in place** by the same
   parser, from the runs the tokenizer's structured mode writes, so the nesting depth, the tree depth,
-  the parameter context, the labels and the offsets carry into them *(revised 2026-10-25, at SJL-12.6
-  item 4, `964b460`, JSD-0080 decision D15: the sentence read "**Template substitutions are
-  re-tokenised** by a fresh tokenizer and sub-parser.")*.
+  the parameter context, the labels and the offsets carry into them.
 
 *(Noted 2026-11-10, at SJL-13.3's step 1, by [JSD-0087](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0087-the-wide-path-parses-with-the-shared-syntax-library.md).)* "**The wide path** runs `JsParser` into
 `JsSyntax`, then the lowering in `JsCompiler`" describes the wide path before step 1. From step 1 it parses with the
@@ -119,8 +115,7 @@ it, keyed by the tree's nodes, for strictness and the BigInt values, and the adm
 - The wide parser's constructor takes forced strictness, the enclosing function depth, and whether
   `yield` and `await` are operators.
 - `JsFormat.EvalRequestFlags` carries six evaluation flags. **Only two reach the parser**; the
-  binder pass reads the rest for its early errors, and the lowering for emission *(revised
-  2026-10-25, at SJL-12.6 item 2, `daa92eb`: the item ended "the lowering consumes the rest")*.
+  binder pass reads the rest for its early errors, and the lowering for emission.
 
 **Limits.**
 
@@ -154,25 +149,13 @@ and then the binder pass**, which runs after the parse and before the lowering:
 - the lowering keeps the refusals that are not language early errors: format ceilings, manifest and
   form refusals, module-load policy and the eval scope-depth ceiling (JSD-0080 decision D12).
 
-*(Revised 2026-10-25, at SJL-12.6 item 2, `daa92eb`, JSD-0080 decisions D10 to D12. The paragraph read "In
-the wide path, **both the parser and the lowering**:", and its first item read "the lowering checks `super`
-validity, private-name resolution, `arguments` in field initialisers, `return` placement, `break`/`continue`
-targets, regular-expression literal syntax (through the matcher), duplicate `__proto__`, cover-grammar leftovers,
-`const` initialisers and module import/export rules;"; the third item is new.)*
-
 **Coupling.** The binder pass, `JsBinder`, collects the declarations and the per-function facts,
 and `HoistProgram`, `HoistFunction` and `HoistEval` read them and emit. Evaluation scope-map rows are
-recorded during emission. *(Revised 2026-10-25, at SJL-12.6 item 1, `3fa4b39`, JSD-0080 decision D11:
-the first sentence read "`HoistProgram`, `HoistFunction` and `HoistEval` collect declarations **and**
-emit instructions in the same methods.")*
+recorded during emission.
 
 **Determinism.** Required: the same source gives the same bytes. The wide hoisting order is the
 source's, and two checks rows compile the wide and module corpora twice and on two threads, and read
-the order back from the artifact; they are stage JSB-1's standing check. *(Revised 2026-10-25, at
-SJL-12.6 item 3, `066abef`, JSD-0080 decision D14, and
-[JSC-319](../../../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-319): the item read "But
-the wide hoisting order relies on dictionary insertion order. Backend stage JSB-1, not started, records
-this.")*
+the order back from the artifact; they are stage JSB-1's standing check.
 
 **Ambient state.** None: rule N12 forbids mutable statics, `[ThreadStatic]`, `AsyncLocal` and
 `ThreadLocal` in the compiler assembly.
@@ -197,14 +180,10 @@ supply the provider; ADR 0010 requires the compiler to stay a byte producer.
 - Templates are split into begin, part and end tokens with cooked text.
 - Numbers include BigInt and a non-standard `m` (`Decimal`) suffix.
 - Identifiers are classified with Broiler.Unicode's lexical classes, through `Runtime`'s `JSUnicode`
-  *(revised 2026-10-19, at SJL-12.1, by JSD-0080 decision D42: so since SJL-7.5. The item read "Identifiers are
-  classified with the runtime's Unicode categories plus hand-written patches.")*.
+.
 - **Regular-expression literals are validated by the literal's early checks** (group names, property names and,
   under `u` or `v`, the Unicode pattern), **then by compiling them with .NET; an invalid pattern still becomes
-  division.** *(Revised 2026-10-19, at SJL-12.1, by JSD-0080 decision D42. The Unicode-pattern check,
-  `RegExpUnicodeValidator`'s, was already made at `44a214dc`; the property-name check came with SJL-7.5, Broiler.JS
-  #1040, and the group-name check with Broiler.JS #1041, both of 2026-10-17. The item read "**Regular-expression
-  literals are validated by compiling them with .NET; an invalid pattern becomes division.**")*
+  division.**
 
 **The tree.**
 
@@ -229,14 +208,6 @@ supply the provider; ADR 0010 requires the compiler to stay a byte producer.
 - `JSUnicode`;
 - `JSUnicodePropertyNames`;
 - `RegExpGroupNames`.
-
-*(Revised 2026-10-19, at SJL-12.1, by
-[JSD-0080](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0080-the-shared-frontend-contract-and-the-in-place-preparation.md)
-decision D42, from the Parser assembly's metadata at Broiler.JS `24510b0e`. The first three are the three this
-section named. `JSUnicode` and `JSUnicodePropertyNames` came with SJL-7.5, Broiler.JS #1040, and `RegExpGroupNames`
-with the regular-expression literal's group-name check, Broiler.JS #1041. The sentence read "The parser uses
-exactly three `Runtime` types:", and the list ended at `RegExpUnicodeValidator`. Decision D20 disposes of all six at
-SJL-12.5.)*
 
 **Desugaring.** `for (let/const …)` is lowered in the parser into blocks with temporaries, copy-back
 and an injected `if (!test) break;`.
@@ -363,8 +334,8 @@ decorator parsing) and its cooked-template tokens inform the new tree.
 | Decorators | refused in the tokenizer | refused in the tokenizer | parsed and discarded |
 | Async functions, generators, async generators | refused | yes | yes |
 | Destructuring, spread, rest, optional chaining, `??=`/`&&=`/`\|\|=`, `**` | refused | yes | yes |
-| Templates (cooked and raw; invalid escapes in tagged templates) | opaque, refused | yes (substitutions read in place by the same parser) *(revised 2026-10-25, at SJL-12.6 item 4, `964b460`: the cell read "yes (re-tokenises substitutions)")* | yes (template tokens) |
-| Regular-expression literals | opaque, refused | validated in the binder pass by Broiler.VM's matcher *(revised 2026-10-25, at SJL-12.6 item 2, `daa92eb`: the cell read "validated in the lowering by Broiler.VM's matcher")* | early checks of group names, property names and the Unicode pattern, then validated by .NET; an invalid pattern still becomes division *(revised 2026-10-19, at SJL-12.1, by JSD-0080 decision D42: the Unicode-pattern check was already made at `44a214dc`, the property-name check came with SJL-7.5, Broiler.JS #1040, and the group-name check with Broiler.JS #1041. The cell read "validated by .NET; an invalid pattern becomes division")* |
+| Templates (cooked and raw; invalid escapes in tagged templates) | opaque, refused | yes (substitutions read in place by the same parser) | yes (template tokens) |
+| Regular-expression literals | opaque, refused | validated in the binder pass by Broiler.VM's matcher | early checks of group names, property names and the Unicode pattern, then validated by .NET; an invalid pattern still becomes division |
 | BigInt, separators | separators validated | exact BigInt value; width ceiling | yes |
 | `08`/`09` in strict code | refused | refused | accepted (no check found) |
 | `1m` | refused (2003) | refused (2003) | `Decimal` token (non-standard) |
@@ -375,7 +346,7 @@ decorator parsing) and its cooked-template tokens inform the new tree.
 | `using`, `await using` | not recognised | yes, with placement rules | yes, with placement rules |
 | HTML-like comments | off | script goal only | script goal only (ambient) |
 | Annex B.3.3 block functions, labelled functions | refused | yes | yes |
-| Unicode escapes in identifiers | pinned Unicode 17 | pinned Unicode 17, escaped keywords refused | Broiler.Unicode's lexical classes through `JSUnicode`, escaped keywords flagged *(revised 2026-10-19, at SJL-12.1, by JSD-0080 decision D42: so since SJL-7.5. The cell read "runtime Unicode, escaped keywords flagged")* |
+| Unicode escapes in identifiers | pinned Unicode 17 | pinned Unicode 17, escaped keywords refused | Broiler.Unicode's lexical classes through `JSUnicode`, escaped keywords flagged |
 
 The shared frontend supports the **union** of what both engines parse today, behind the proposal
 flags where the feature is a proposal. Each engine admits what its own manifest admits.
@@ -405,6 +376,6 @@ flags where the feature is a proposal. Each engine admits what its own manifest 
 | A diagnostic code shifts in Broiler.VM and regrades its conformance results | The mapping of SJL-12.3. A registry revision for every meaning change. Test262 compared per variant, including early-error verdicts. *(Read 2026-10-26, at SJL-13.1, by [JSD-0083](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0083-the-shared-syntax-library-and-the-wide-path.md) decision D12: the revision is 19, minted at SJL-13's step 1 by its first commit, which renumbers every site that serves one rule alone before the parse changes; the regrades bundle `sjl-13-001`'s part A admits are named before any run.)* |
 | Broiler.JS's parse speed or allocation worsens: Broiler.VM's tokenizer allocates a string per token | Broiler.JS's own measurement under a rule. The shared tokenizer may keep spans instead of strings, which the contract allows. |
 | Behaviour that depended on Broiler.JS's parse-time desugaring | The desugaring moves to a compiler pass at SJL-12, with test262 per path compared before the parser changes |
-| Deep-nesting policy: Broiler.VM refuses at a bound, Broiler.JS survives through stack segmentation | **Decided at SJL-12.1** (JSD-0080 decision D27). The tree depth is a library constant, derived as JSD-0022 derives Broiler.VM's, against the large thread the caller supplies; the nesting depth is a bounded parameter. In both engines, every input deeper than the bound is refused with the contract's nesting diagnostic. Broiler.JS's inputs it accepts today past the bound become listed refusals at SJL-14, as an implementation limit (class C3), enumerated from the parse corpus's baseline. SJL-13 derives the bound's value, and SJL-12 changes no Broiler.JS acceptance. *(Revised 2026-10-19. The cell read "A library constant, with the large thread supplied by the caller. Broiler.JS's inputs deeper than the bound become a listed refusal, decided at SJL-12.")* *(Read 2026-10-26, at SJL-13.1, by [JSD-0083](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0083-the-shared-syntax-library-and-the-wide-path.md) decision D14: the tree-depth constant is derived in SJL-13.2's limits stage, with the stack it requires, and the derivation must admit Broiler.VM's bound on `CompilationStack`'s stack, or the library is reworked; the nesting depth stays a parameter with each engine's default; the library charges a left operand's spine to the chain it begins, closing the gap bundle `sjl-12-001` carried in all four shapes the base compiles past the bound, an implementation limit.)* |
+| Deep-nesting policy: Broiler.VM refuses at a bound, Broiler.JS survives through stack segmentation | **Decided at SJL-12.1** (JSD-0080 decision D27). The tree depth is a library constant, derived as JSD-0022 derives Broiler.VM's, against the large thread the caller supplies; the nesting depth is a bounded parameter. In both engines, every input deeper than the bound is refused with the contract's nesting diagnostic. Broiler.JS's inputs it accepts today past the bound become listed refusals at SJL-14, as an implementation limit (class C3), enumerated from the parse corpus's baseline. SJL-13 derives the bound's value, and SJL-12 changes no Broiler.JS acceptance. *(Read 2026-10-26, at SJL-13.1, by [JSD-0083](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0083-the-shared-syntax-library-and-the-wide-path.md) decision D14: the tree-depth constant is derived in SJL-13.2's limits stage, with the stack it requires, and the derivation must admit Broiler.VM's bound on `CompilationStack`'s stack, or the library is reworked; the nesting depth stays a parameter with each engine's default; the library charges a left operand's spine to the chain it begins, closing the gap bundle `sjl-12-001` carried in all four shapes the base compiles past the bound, an implementation limit.)* |
 | The universal bytecode programme changes Broiler.VM's lowering in the same period | Neither programme waits on the other. The frontend's output is the "validated tree" JSD-0036 names. Each cut-over lands on whichever lowering exists then. |
 | Public API break for Broiler.JS's `Ast` and `Parser` consumers | Decision `SJL-D-12` (i): adapter packages, obsolete, and then removed in a major version |

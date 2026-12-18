@@ -31,7 +31,7 @@ explains would be a finding and a regression; no file at the pin is expected to 
 **Records:** [JSD-0081](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0081-regular-expressions-move-to-broiler-regex-under-its-owner-conditions.md),
 the area verdict, which records decision SJL-D-14 as this area applies it and the owner's decisions D1 to D41. Its
 input is [`correspondence.md`](correspondence.md), with every probe and each engine's answers in
-[`correspondence-runs/`](correspondence-runs/): `vm/` for this family and `js/` for Broiler.JS and for Broiler.Regex
+`correspondence-runs/`: `vm/` for this family and `js/` for Broiler.JS and for Broiler.Regex
 `0.1.0-preview.4` called directly, each with a `hashes.txt` that `sha256sum -c` verifies.
 
 **Inputs, committed with the rule:**
@@ -273,7 +273,7 @@ records in "The owner's decisions of 2026-11-01".
   `VectorsCommand` skips each one, gives it no report line, and counts and names it in its summary line, as the corpus's
   SCHEMA.md section 4 has an engine-level runner do. This change adds that skip, with harness checks run before every
   shard (`VectorsChecks`). The skip's first check failed with the skip disabled
-  ([`vectors/harness-checks-skip-disabled.log`](vectors/harness-checks-skip-disabled.log)), and every check passes
+  (`vectors/harness-checks-skip-disabled.log`), and every check passes
   with it.
 - **Broiler.JS's part D** is that engine's, and this bundle reads none of it. Its population leaves out the status
   vectors by the owner's decision D-partd, which JSD-0081 records. This bundle's own part D is its adversarial corpus.
@@ -287,11 +287,11 @@ Broiler-Platform/Broiler.VM#180 as `b43d0bb2ab2e827c754c97bce8024cb717e7ceef`, i
 the run names. The archive was written twice by `git archive`, byte for byte the same, and the second was extracted and
 hashed for a scratch pin. Neither archive nor pin is committed; the pins are kept here for the reader. The conformance
 root was built in Release with `--disable-build-servers` and `-warnaserror`
-([`vectors/build-conformance.log`](vectors/build-conformance.log)). Each run used `TZ=UTC`, no `LANG`, `LC_ALL` or
+(`vectors/build-conformance.log`). Each run used `TZ=UTC`, no `LANG`, `LC_ALL` or
 `LANGUAGE`, and a script that wrote each log whole: a header naming the commit, the build, the archive and its pin,
 the host and the command; then the runner's output; then the exit code and the end time. Each run's negative control
 is a second run with `--mutate regexp/text/t5-escape/0001`, a row T5 vector both engines match.
-[`vectors/hashes.txt`](vectors/hashes.txt) holds every file's SHA-256. The logs' headers name the pin and the archive
+`vectors/hashes.txt` holds every file's SHA-256. The logs' headers name the pin and the archive
 as the run's scratch folder named them, the names Broiler.JS's bundle `engine/` keeps: `broiler-vm-revision-31.pin`
 and `broiler-vm-revision-32.pin` are this bundle's `scratch-pin-revision-31.pin` and `scratch-pin-revision-32.pin`,
 byte for byte, and `archive-2.tar.gz` is the second of the two scratch archives written of each run's corpus commit,
@@ -299,10 +299,10 @@ the one extracted and hashed. The logs are kept as written, since their hashes a
 
 | Run | Corpus | Result | Files |
 |---|---|---|---|
-| Revision 31, the first run | `d8cb8406`, scratch pin [`scratch-pin-revision-31.pin`](vectors/scratch-pin-revision-31.pin) | 63 unclassified differences, all of the regular-expression area, rows S1 (33), S10 (14), M4 (7), M7 (5), T3 (2) and S9b (2); the other areas' classified divergences as at revision 30; the status vectors skipped and named | [`run-revision-31.log`](vectors/run-revision-31.log), [`run-revision-31.tsv.gz`](vectors/run-revision-31.tsv.gz) |
-| Its negative control | the same | the same, and the mutated vector one more unclassified difference | [`run-negative-control-revision-31.log`](vectors/run-negative-control-revision-31.log), [`run-negative-control-revision-31.tsv.gz`](vectors/run-negative-control-revision-31.tsv.gz) |
-| Revision 32 | `cfe32852`, scratch pin [`scratch-pin-revision-32.pin`](vectors/scratch-pin-revision-32.pin) | 0 unclassified differences: the 63 vectors above reported as classified divergences, beside the 63 of the syntax and Intl areas, and no divergence that no longer holds; the status vectors skipped and named | [`run-revision-32.log`](vectors/run-revision-32.log), [`run-revision-32.tsv.gz`](vectors/run-revision-32.tsv.gz) |
-| Its negative control | the same | the same, and the mutated vector the one unclassified difference | [`run-negative-control-revision-32.log`](vectors/run-negative-control-revision-32.log), [`run-negative-control-revision-32.tsv.gz`](vectors/run-negative-control-revision-32.tsv.gz) |
+| Revision 31, the first run | `d8cb8406`, scratch pin `scratch-pin-revision-31.pin` | 63 unclassified differences, all of the regular-expression area, rows S1 (33), S10 (14), M4 (7), M7 (5), T3 (2) and S9b (2); the other areas' classified divergences as at revision 30; the status vectors skipped and named | `run-revision-31.log`, `run-revision-31.tsv.gz` |
+| Its negative control | the same | the same, and the mutated vector one more unclassified difference | `run-negative-control-revision-31.log`, `run-negative-control-revision-31.tsv.gz` |
+| Revision 32 | `cfe32852`, scratch pin `scratch-pin-revision-32.pin` | 0 unclassified differences: the 63 vectors above reported as classified divergences, beside the 63 of the syntax and Intl areas, and no divergence that no longer holds; the status vectors skipped and named | `run-revision-32.log`, `run-revision-32.tsv.gz` |
+| Its negative control | the same | the same, and the mutated vector the one unclassified difference | `run-negative-control-revision-32.log`, `run-negative-control-revision-32.tsv.gz` |
 
 **The same runs are retained in Broiler.JS's bundle `sjl-11-001`**, in its `engine/`, as the basis of its fields, with
 Broiler.JS's own runs on both revisions.
@@ -318,12 +318,12 @@ changed.
 **The pin** is at revision 32 since `a4ce976`, and was at revision 30 from `6c6d9bf` (SJL-13). Its archive was taken
 twice, byte-identical, and its files hashed from an extracted copy; the same method, applied to revision 30's commit,
 `ed494b2e`, gives that pin's two digests and its count exactly, and applied to `cfe32852` it gives
-[`vectors/scratch-pin-revision-32.pin`](vectors/scratch-pin-revision-32.pin)'s. Against revision 30 the archive adds the
+`vectors/scratch-pin-revision-32.pin`'s. Against revision 30 the archive adds the
 regular-expression area's eight files and changes the corpus's README, revision log and schema; every other file is
 revision 30's byte for byte.
 
 **The run.** The conformance root was built in Release with `--disable-build-servers` in the clean tree of `a4ce976`
-([`vectors/build-conformance-pin.log`](vectors/build-conformance-pin.log)), whose product code is `b43d0bb`'s: the
+(`vectors/build-conformance-pin.log`), whose product code is `b43d0bb`'s: the
 change touches only the pin's folder and the notices. It was run there on the committed pin under `TZ=UTC`, with no
 `LANG`, `LANGUAGE` or `LC_ALL`, by a script that wrote each log whole: a header naming the commit, the build, the pin
 and its archive with their SHA-256, the host and the command; then the runner's output; then the exit code and the end
@@ -331,15 +331,15 @@ time. The report was written outside the tree, which stayed clean before and aft
 gzip-compressed; the logs name the reports by the names the run's scratch folder gave them, `run-revision-32.tsv` and
 `run-negative-control-revision-32.tsv`, which are here as `run-pin-revision-32.tsv.gz` and
 `run-negative-control-pin-revision-32.tsv.gz`. The negative control is the one above, `--mutate
-regexp/text/t5-escape/0001`. [`vectors/hashes.txt`](vectors/hashes.txt) holds every file's SHA-256 and `sha256sum -c`
+regexp/text/t5-escape/0001`. `vectors/hashes.txt` holds every file's SHA-256 and `sha256sum -c`
 verifies it.
 
 | Run | Taken | Result | Files |
 |---|---|---|---|
-| Revision 32 | At `a4ce976`, clean, on the committed pin, from 07:39Z on 2026-11-02 | 108,759 vectors: 108,633 match, 126 classified divergences and 0 unclassified differences, and no divergence that no longer holds; the 18 status vectors skipped and named in the summary line, and given no report line | [`run-pin-revision-32.log`](vectors/run-pin-revision-32.log), [`run-pin-revision-32.tsv.gz`](vectors/run-pin-revision-32.tsv.gz) |
-| Its negative control | The same, with `--mutate regexp/text/t5-escape/0001` | 108,632 match, the same 126 classified divergences, and 1 unclassified difference, the mutated vector; the same 18 skipped | [`run-negative-control-pin-revision-32.log`](vectors/run-negative-control-pin-revision-32.log), [`run-negative-control-pin-revision-32.tsv.gz`](vectors/run-negative-control-pin-revision-32.tsv.gz) |
+| Revision 32 | At `a4ce976`, clean, on the committed pin, from 07:39Z on 2026-11-02 | 108,759 vectors: 108,633 match, 126 classified divergences and 0 unclassified differences, and no divergence that no longer holds; the 18 status vectors skipped and named in the summary line, and given no report line | `run-pin-revision-32.log`, `run-pin-revision-32.tsv.gz` |
+| Its negative control | The same, with `--mutate regexp/text/t5-escape/0001` | 108,632 match, the same 126 classified divergences, and 1 unclassified difference, the mutated vector; the same 18 skipped | `run-negative-control-pin-revision-32.log`, `run-negative-control-pin-revision-32.tsv.gz` |
 
-**What it shows** ([`vectors/comparison-pin-revision-32.txt`](vectors/comparison-pin-revision-32.txt)):
+**What it shows** (`vectors/comparison-pin-revision-32.txt`):
 - **The 126 classified divergences are exactly the vectors that carry a `divergence.broiler-vm` field** in the pinned
   archive: the regular-expression area's 63, of rows S1 (33), S10 (14), M4 (7), M7 (5), T3 (2) and S9b (2), the syntax
   area's 22 and the Intl area's 41, as at revision 30. Every other vector matches.

@@ -111,12 +111,6 @@ specification asks for.
   `TemporalTableCalendar` over SJL-8's years; their dispatch, `TemporalCalendarMath`; the Gregorian family's
   identifiers, years and era tables in `JSTemporalCalendar.cs`; and the five per-type month-code copies.
 
-*(Revised 2026-10-18, at SJL-10.1, before any evidence of SJL-10 existed, by
-[JSD-0078](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0078-the-temporal-core-moves-to-the-shared-algorithms-library.md),
-decision D3: SJL-10 takes the formula calendars into the library, so the list reaches Broiler.JS's other calendar
-copies, two of which JSD-0076's X6 kept "for the formula calendars". The list's last item read "`TemporalNonIso`'s
-calendar parts.", and no item followed it.)*
-
 **Kept:** the public `JSTemporal*` types stay as shells
 ([SJL-D-25](../decisions.md#sjl-d-25)).
 
@@ -149,14 +143,6 @@ an ISO month-day's year past 2^31 (C12). Further corrections are listed with the
 Code no input reaches is deleted (G10, C3, C10, S8, and row D12's shift of years and months and fourth day
 correction). Row D12's day window and its zoned branch are reached, and decisions D11 and D12 answer a `RangeError`
 there.
-
-*(Revised 2026-10-19, at SJL-10.5, by
-[JSD-0078](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0078-the-temporal-core-moves-to-the-shared-algorithms-library.md),
-section "SJL-10.5's cut-over, read against this record". Row D12 is reached: a zone's skipped day reaches its day
-window, which the owner's decision D11 answers, and its zoned branch, the "inconsistent Instants" test of
-NudgeToZonedTime's day span, which the owner's decision D12 answers. And Broiler.JS's records say that much of the code
-no input reaches lived in files that still exist, and was deleted from them, not with its file. The sentence read
-"Code no input reaches is deleted with its file (D12, G10, C3, C10, S8).")*
 
 *(Note, 2026-10-19, later.)* Decision D12's `RangeError` holds in Broiler.VM from its move to the shared stream's
 `0.1.0-preview.7`, published that day from Broiler.JS `5ddee404`

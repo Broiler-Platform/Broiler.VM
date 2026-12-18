@@ -1,0 +1,145 @@
+# SJL-15.5 — The commits that are left
+
+[← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
+
+SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
+model. It is planned as commits 1 to 11. **Commits 1 to 3g are done; 4a to 11 are left.** All of them are
+changes to Broiler.JS.
+
+Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
+written when the work was stopped that day.
+
+---
+
+## Where the code is
+
+| Item | Value |
+|---|---|
+| Last code commit | `0d446088` (commit 3g) |
+| Last records commit | `4234139b` ("R4"), docs only |
+| On Broiler.JS `main` | Since 2026-12-18, by `fa298836` (Broiler-Platform/Broiler.JS#1158), whose first parent is `18345e2b` |
+| Commit 4a | Not started. A partial, unchecked source exists on the backup branch. Write it fresh |
+
+**`main` holds the cut-over half done.** The compiler parses with the shared library and reads the model, and
+it still lowers expressions, statements, functions, modules and eval from the bridged tree.
+
+## Decide before commit 4a
+
+**What is the rule's base commit now?** Bundle `sjl-15-001`'s rule (Broiler.JS) judges SJL-15.5 as *one merge
+whose first parent is the base commit*. Broiler-Platform/Broiler.JS#1158 merged commits 1 to 3g on their own, so
+that shape no longer exists. The choices are:
+
+- **(a)** a dated revision of the rule, filed before any judged run, that keeps `18345e2b` as the base and names
+  the merge that lands commit 11 as the after commit. This is the recommendation: nothing has been judged yet,
+  and no work is repeated;
+- **(b)** taking the rest as a second window, with its own base and after runs.
+
+This is the owner's choice. It does not block writing 4a, and it does block the base runs (step B-4 below).
+
+---
+
+## The commits
+
+Each commit lowers one family and leaves the rest on the bridge, so every commit builds and passes.
+
+| Commit | Family | Scope | State |
+|---|---|---|---|
+| 1, 1a, 2 | Parse with the library; delete the compiler's own early-error checks | | Done |
+| 3a to 3g | Facts read from the model: dynamic answers, scopes, declarations, `arguments`, Annex B, names | | Done |
+| **4a** | Expressions: the join between the trees, identifiers, `this`, literals, templates, `new.target` | 12 files | **Next** |
+| 4b | Expressions: unary, update, operators, assignment | 11 files | Designed |
+| 4c | Expressions: members, calls, `new`, optional chains, tagged templates | 9 files | Designed |
+| 4d | Expressions: array and object literals | 4 files | Designed |
+| 5 | Statements and `for`-loop lowering | May be split | To design |
+| 6 | Functions and classes | May be split | To design |
+| 7 | Modules, `import()`, `import.meta` | | To design |
+| 8 | Eval | | To design |
+| 9 | Deferral and tiering | | To design |
+| 10 | The bridge leaves the compiler | Deletes the bridged tree behind row FC1's facade | To design |
+| 11 | Tests and records | | To design |
+
+Records commits are docs only: one after 4d, then one after each of 5 to 9. None goes between 4a and 4d.
+
+### Carried into each commit
+
+- **Records after 4d.** The corrections to R4's README notes, the homes of the leftover items, and the template
+  raw-text divergence (a leading `}` is dropped), which is kept and recorded.
+- **5.** The loop pass's lists and scope pushes; the copy-out's blocking test; item 3d-06; the "No label found"
+  fallbacks; the `for`-head fallback on the bridge ("rule H"); `CreateAssignment`'s statement callers.
+- **6.** The class and `FunctionName` pushes; R-3e-9 and the arrow `var arguments` family; class-kind parameters;
+  row NE1's second half; `super` calls.
+- **7.** The module halves of rows MR1 and MR2.
+- **8.** `Execute`'s three lists; the eval-code test group; item 3e-09; the missing clear of a parenthesised
+  logical target.
+- **9.** The instruments' lookup by name; the counting blindness; a logical right side compiled twice; numeric
+  speculation.
+- **10.** The eval chain at `with` and holder entries; `arguments` under `with`; CI-14's limit; R-3a-4 and
+  R-3b-14; the free-name scan; the two unsafe instrument residuals; the parser bridge's lists.
+- **11.** The rest of the test migration, the admission files, and the comment-only cleanup.
+
+### How each commit is made
+
+1. **Design on paper**: the rows it implements, the files it touches, and a prediction for every check.
+2. **Build and compare**: the development check against the previous commit must show no difference that was not
+   predicted.
+3. **Run the gated checks** (a, b, c, d, e-eval-neg, e-annexb-neg, e-class-neg), one run on the machine at a time.
+4. **Commit**, fast-forward only.
+
+Anything not predicted stops the commit and goes to the owner.
+
+**For 4a to 4d the prediction is no move at all against 3g.** Each also takes one diagnostic run before the
+gated checks, with the join's `SharedJoin` switch set to `check`: the step-c tests pass, and the snippets,
+probes and forms answer the same with the switch off and on.
+
+---
+
+## After commit 11
+
+| Step | What |
+|---|---|
+| B-2 | A local test262 run that names every path that changed |
+| B-3 | The pull request |
+| B-4 to B-9 | Base and after runs of the rule's parts A to I, and the per-part judgement |
+| B-10 | Part J, the measurement, on the owner's lane `win-x64-r7-5800x`. It is a rule part and no gate clause |
+| SJL-15.6 | The exit reading over both repositories; Broiler.VM's records catch up on Broiler.JS's merges |
+
+---
+
+## Owner answers that still bind
+
+| Answer | Decision |
+|---|---|
+| 164a | Commits 4 to 11 go in the order above, one family each. B-2 to B-10 are planned in detail after commit 11 |
+| 165a | Commit 4 is split into 4a to 4d, with one records commit after 4d |
+| 166a | The leftover items go where this plan lists them |
+| 167a | One diagnostic run per part of commit 4, before its gated checks |
+| 168a | The template raw-text divergence is kept and recorded |
+| 169a | Commits 5 to 11 may each sit on one docs-only commit |
+| 170a | In 4a to 4d, a step-c test that fails on time and then passes may continue, with a filed record. Failing twice stops |
+| 163a | If `main` moves under the branch, how to merge is the owner's question |
+
+`main` has moved since 163a, by the merge of the branch itself. Commit 4a starts from `main`.
+
+---
+
+## Where the working material is
+
+The stopped session's working folder is on Broiler.JS's branch `claude/busy-lamport-m3yprr-sjl155-backup`. Each
+commit there holds a different part, so the commit matters:
+
+| What | Commit | Path under `sjl155-backup/` |
+|---|---|---|
+| Commit 4's design (4a to 4d) | `f6fbe29c` | `rb32/design-4.md` |
+| The check scripts ("v13"), inputs and partial 4a source | `c6580284` | `s155/` |
+| The check records of commits 3c to 3g | `5ce1b37f` | `s155/b1/` |
+| Every ruling and owner answer, in full | `3fb4c048` | `common-rules-1118-reconstructed.md` |
+| The original hand-over, with every hash | `3fb4c048` | `STATE-AND-ROADMAP-2026-12-18-final.md` |
+
+To read one:
+
+```sh
+git show f6fbe29c:sjl155-backup/rb32/design-4.md
+```
+
+The scripts name paths of the container they ran in (`/home/user/...`), so they need those paths adapted before
+they run elsewhere. **Do not delete the branch before SJL-15.5 is complete.**

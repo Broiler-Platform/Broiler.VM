@@ -29,13 +29,7 @@ Broiler.JS parser would be premature." Its reasons are confirmed by the review, 
   parsed earlier in the process.
 - It writes to a shared static end-of-file token on every parse.
 - It references `Broiler.JavaScript.Runtime` for six types: `CoreScript`, `CancellableDisposableAction`,
-  `RegExpUnicodeValidator`, `JSUnicode`, `JSUnicodePropertyNames` and `RegExpGroupNames`. *(Corrected
-  2026-10-19, at SJL-12.1, by
-  [JSD-0080](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0080-the-shared-frontend-contract-and-the-in-place-preparation.md),
-  from the Parser assembly's metadata at Broiler.JS `24510b0e`. The first three are the three the area design
-  named, read at `44a214dc`. `JSUnicode` and `JSUnicodePropertyNames` came with SJL-7.5, Broiler.JS #1040 of
-  2026-10-17, and `RegExpGroupNames` with the regular-expression literal's group-name check, Broiler.JS #1041 of
-  the same day. The bullet read "It references `Broiler.JavaScript.Runtime` for exactly three types.")*
+  `RegExpUnicodeValidator`, `JSUnicode`, `JSUnicodePropertyNames` and `RegExpGroupNames`.
 - It desugars `for` loops while parsing.
 - Its early errors are spread across the parser, a separate validation pass and the compiler.
 
@@ -165,12 +159,6 @@ A corpus retained for every later comparison, built from:
      to `Broiler.JavaScript.Ast`, the public validator keeping a forwarder in `Runtime`. The provider seam the
      options carry is typed by Broiler.Unicode's `IUnicodeTables`, and its default is the table `Ast` holds.
 
-   *(Revised 2026-10-19, at SJL-12.1, before any evidence of SJL-12 existed, by
-   [JSD-0080](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0080-the-shared-frontend-contract-and-the-in-place-preparation.md),
-   decision D20. The reference is to six types, not three. A seam with no default, or one that throws, would break
-   the portable compiler, which has no `Runtime` reference, and the parser's Unicode and regular-expression tests.
-   `CancellableDisposableAction` moves to `Ast` with a forwarder, and `UndoMark` is marked obsolete (SJL-D-25 (b)).
-   The third bullet read "`RegExpUnicodeValidator` is replaced by the provider seam.")*
 5. **`for`-loop desugaring moves** out of the parser into a preparation pass of the compiler, so the
    parser produces an undesugared tree.
 6. **An architecture test** in Broiler.JS: the parser assembly declares no mutable static and no
@@ -179,14 +167,6 @@ A corpus retained for every later comparison, built from:
 *Done when* every item has landed and Broiler.JS's test262, per path and with negative tests, shows no
 regression against a base taken at the commit that carries Broiler.JS's rule (bundle `sjl-12-001`), under the
 predeclared rule.
-
-*(Revised 2026-10-19, at SJL-12.1, before any evidence of SJL-12 existed, by
-[JSD-0080](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0080-the-shared-frontend-contract-and-the-in-place-preparation.md),
-decision D7. This is a work package's done-when, corrected in place under roadmap section 13, and not a gate
-revision: exit clause 2, "test262 per path meets the predeclared rule", names no base. SJL-0's base predates every
-cut-over since SJL-3, those of SJL-3 to SJL-8 and SJL-10, and excludes negative tests, and Broiler.JS's comparison
-script refuses two runs whose `includeNegative` differs. The sentence read "*Done when* every item has landed and
-Broiler.JS's test262, per path, shows no regression against SJL-0's base under the predeclared rule.")*
 
 ### SJL-12.6 — Broiler.VM: in-place preparation
 

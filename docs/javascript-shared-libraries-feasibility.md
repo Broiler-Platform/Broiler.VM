@@ -148,7 +148,7 @@ Evidence:
 
 - [Current Broiler.JS parser references](../../Broiler.JS/Broiler.JS/Broiler.JavaScript.Parser/Broiler.JavaScript.Parser.csproj).
 - [VM parse options](../src/Broiler.VM.Profile.JavaScript.Compiler/SliceParseOptions.cs).
-- [VM wide syntax tree](../src/Broiler.VM.Profile.JavaScript.Compiler/JsSyntax.cs).
+- VM wide syntax tree.
 - [VM hoisting implementation](../src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Hoisting.cs), where declaration analysis and instruction emission currently coexist.
 
 ## Responsibilities to keep engine-specific initially
@@ -205,7 +205,7 @@ Unicode normalization is a concrete example of apparent duplication requiring ca
 
 Evidence:
 
-- [VM normalization](../src/Broiler.VM.Profile.JavaScript/JsUnicodeNormalization.cs).
+- VM normalization.
 - [Broiler.JS string transformations](../../Broiler.JS/Broiler.JS/Broiler.JavaScript.BuiltIns/String/JSStringPrototype.Transform.cs).
 
 Time-zone and locale consolidation likewise requires agreement on data versions, aliases, supported ranges and update policy. Equivalence of the current time-zone datasets was not established in this assessment. Optional data must remain optional for compositions that do not enable the corresponding features.
@@ -323,7 +323,7 @@ Evidence:
 ## Recommended migration order
 
 *(Superseded 2026-10-11 as a plan by the roadmap's
-[delivery order](javascript-shared-libraries/roadmap.md#4-the-delivery-order-and-the-critical-path).)*
+[delivery order](javascript-shared-libraries/roadmap.md#4-what-is-left).)*
 The roadmap keeps these five steps and adds what the review found:
 
 - the records to revise, and the decisions to record, before anything else (SJL-0);

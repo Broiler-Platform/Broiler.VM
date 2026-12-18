@@ -3,8 +3,7 @@
 **Delivered by:** [SJL-6](../milestones/sjl-6-date.md). **Library:**
 `Broiler.ECMAScript.Algorithms`. **Status:** design; its verdict is [JSD-0072](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md), all four sub-areas accepted
 and decision SJL-D-19 recorded on 2026-10-15. Observations marked *(reading)* are to be confirmed by
-vectors. *(Revised 2026-10-15: the status read "design. Observations marked *(reading)* are to be
-confirmed by vectors.")*
+vectors.
 
 ---
 

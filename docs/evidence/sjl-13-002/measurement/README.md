@@ -8,8 +8,8 @@ rule's revision of 2026-11-13 does not change: bundle `sjl-13-001`'s part J's po
 condition, quantity, noise floor, comparison and readings, with B this rule's base commit's build and A its after
 commit's. It is collected by bundle `sjl-13-001`'s
 [`collect-measurement.py`](../../sjl-13-001/collect-measurement.py), unchanged, as the after commit holds it, on the
-local machine. The bundle's other folders do not list this one; [`manifest.txt`](manifest.txt) and
-[`hashes.txt`](hashes.txt) are its own. **Nothing here is a verdict**: part F is read under the rule in the bundle's
+local machine. The bundle's other folders do not list this one; `manifest.txt` and
+`hashes.txt` are its own. **Nothing here is a verdict**: part F is read under the rule in the bundle's
 README, and it is not a gate clause of SJL-13 (JSD-0083 decision D24).
 
 **Written before any lane ran.** This file was written, and made read-only, before the collector started; the
@@ -35,16 +35,16 @@ lane, as part J's arms line asks.
 - **When, and beside what.** The collector runs behind a gate that waits, without a time limit to fall back on, for
   a one-minute load of at most 1.0 and no dotnet, testhost, VBCSCompiler, MSBuild, ilc, crossgen or Broiler.* process,
   last of this bundle's local runs. `measurement-machine.txt` is the gate's machine record at the start and the end;
-  [`machine.tsv`](machine.tsv) holds every child's start, end and load average before and after it.
+  `machine.tsv` holds every child's start, end and load average before and after it.
 
 ## What it holds
 
 | Record | What it holds |
 |---|---|
-| [`manifest.txt`](manifest.txt) | The arms, their binaries by hash, the workloads by hash, the SDK, the machine and the protocol |
-| [`runs.tsv`](runs.tsv) | Every timed compilation: repetition, warm-up or retained, the arm's position, the arm, the file, the child's exit, whether its condition equals arm B's, its configuration line's number, and its compile time in milliseconds |
-| [`conditions.tsv`](conditions.tsv) | Every child's condition lines, before its lane, timed and after it, each compared with the first B child's |
-| [`machine.tsv`](machine.tsv) | Every child's times and the load average before and after it |
-| [`lanes.txt.gz`](lanes.txt.gz) | Every child's whole output, in the order they ran |
-| [`summary.txt`](summary.txt) | Q, N, D and E per workload, and the configuration lines seen; no verdict |
+| `manifest.txt` | The arms, their binaries by hash, the workloads by hash, the SDK, the machine and the protocol |
+| `runs.tsv` | Every timed compilation: repetition, warm-up or retained, the arm's position, the arm, the file, the child's exit, whether its condition equals arm B's, its configuration line's number, and its compile time in milliseconds |
+| `conditions.tsv` | Every child's condition lines, before its lane, timed and after it, each compared with the first B child's |
+| `machine.tsv` | Every child's times and the load average before and after it |
+| `lanes.txt.gz` | Every child's whole output, in the order they ran |
+| `summary.txt` | Q, N, D and E per workload, and the configuration lines seen; no verdict |
 | `measurement-inputs.txt`, `measurement-machine.txt`, `measurement-collector.log`, `measurement-collector.stderr.txt` | What the collector was given, the gate's machine records, and the collector's own output |

@@ -15,7 +15,7 @@ again at the after commit (SJL-9.6).
 
 ## Which commit
 
-[`identity.txt`](identity.txt) names `2b798a7`, the branch's commit that cuts sub-area (a) over, before this directory
+`identity.txt` names `2b798a7`, the branch's commit that cuts sub-area (a) over, before this directory
 and the register rows that name it were added. The register's rows and the closures they are held to land together,
 so the commit that carries them could not be the commit they were collected at. **Every path that differs between
 `2b798a7` and that commit is a documentation path**, under `docs/` or a `docs/` directory, and `identity.txt` records
@@ -29,7 +29,7 @@ git ls-tree -r HEAD | python3 -c "import sys,hashlib; l=[x for x in sys.stdin.re
 *(Revised 2026-11-04, at SJL-9.4's records.)* The closures were taken again, by the same step and the same method,
 from a clean checkout of `b3fd2ba`, the branch's change after its last change to a path outside the documents,
 `69f9e6a`, so that every product-source change of sub-areas (b) to (e) and of the records is under them.
-[`identity.txt`](identity.txt) names `b3fd2ba` and the product sources' digest, which `69f9e6a` gives too, and which the
+`identity.txt` names `b3fd2ba` and the product sources' digest, which `69f9e6a` gives too, and which the
 branch's later changes, documents only, keep. Every closure, catalog and identity of an admitted package is byte for
 byte the one the first collection retained; the transcripts differ in timings and in a heap plateau check's readings
 alone, and each Native AOT image record has a new digest. The paragraph above describes the first collection, which
@@ -49,7 +49,7 @@ closures were taken again by the same step from a clean checkout of `1fac124`, t
   matched the committed ones byte for byte.
 
 Neither is committed, since the first is incomplete and the second departs from the step's method; both are kept
-outside the tree. The collection from `b3fd2ba`, which [`identity.txt`](identity.txt) names, stays this directory's.
+outside the tree. The collection from `b3fd2ba`, which `identity.txt` names, stays this directory's.
 SJL-9.6 takes the closures again at the after commit, where the advisory has to be met first.
 
 The packages the closures carry are the ones the allow-list admits, restored from nuget.org;
@@ -74,7 +74,7 @@ it data, so the trimmer cannot see that a root never builds it.
 
 | Record | What it holds |
 |---|---|
-| [`identity.txt`](identity.txt) | The commit, its cleanliness, the product sources' digest, the SDK and the machine |
+| `identity.txt` | The commit, its cleanliness, the product sources' digest, the SDK and the machine |
 | `closures/closure-<root>.txt` | Each root's non-framework assemblies in each mode |
 | `closures/catalog-<root>.txt` | The catalog each root printed |
 | [`closures/admitted-packages.json`](closures/admitted-packages.json) | Rule I7's identity of each admitted package the closures carry |
