@@ -45,7 +45,7 @@ What RB-33 had **not** done:
 
 | Item | Value |
 |---|---|
-| Work branch | `sjl-15-5` in worktree `/home/user/js-sjl155` = **R4 `4234139bc75864900745949abe419917fef956fa`** (docs-only records commit; parent o3g `0d446088`). Clean. **Never pushed** (no push until B-3). |
+| Work branch | `sjl-15-5` in worktree `/home/user/js-sjl155` = **R4 `4234139bc75864900745949abe419917fef956fa`** (docs-only records commit; parent o3g `0d446088`). Clean. **Pushed to origin `sjl-15-5` on 2026-12-18T08:18:50Z at the owner's request** (it had been kept back for B-3 under 86a). |
 | Chain | … R3 `f711a2b0` → 3c `d34e5279` → 3d `34e40da4` → 3e `9c7a5dda` → 3f `f95342dc` → 3g `0d446088` → R4 `4234139b` |
 | Main checkout | `/home/user/broiler.js` main `18345e2b` (read only) |
 | Broiler.VM | `/home/user/Broiler.VM` `731c0afc` (read only) |
@@ -214,11 +214,13 @@ Each rides the next change to its file. If main moves before the cut-over, a mer
 
 ## 5. Where everything is saved (branches)
 
+**Update 2026-12-18T08:18:50Z:** at the owner's request `sjl-15-5` is pushed to broiler.js's origin (`4234139b`). The backup branch's tip is `3fb4c048` (backup 4, the closing records). This copy of the document replaces the one in commit `936fab6a`.
+
 Everything was saved at the owner's request of 2026-12-18, after the stop. The container is temporary, so only what is pushed lasts. The work is spread over three places:
 
 | Branch | Repository | What it holds | Pushed? |
 |---|---|---|---|
-| `sjl-15-5` | local branch in `/home/user/js-sjl155` (a worktree of `/home/user/broiler.js`) | The code chain R1 … 3g → R4 (`4234139b`). | **Not pushed itself** (86a: its first push is B-3). Every commit of it is reachable on origin as the second parent of the backup branch's commits: the backup tip's parents include R4. |
+| `sjl-15-5` | local branch in `/home/user/js-sjl155` (a worktree of `/home/user/broiler.js`) | The code chain R1 … 3g → R4 (`4234139b`). | **Pushed** as `refs/heads/sjl-15-5` on origin at the owner's request (2026-12-18T08:18:50Z; before that it was kept back for B-3 under 86a). Every commit of it is reachable on origin as the second parent of the backup branch's commits: the backup tip's parents include R4. |
 | `claude/busy-lamport-m3yprr-sjl155-backup` | `Broiler-Platform/broiler.js` (origin of `/home/user/broiler.js`) | Every backup commit of the redo; each tree holds only `sjl155-backup/`. Together they hold the records file, `plan.md`, v13 (scripts, docs, lists, MANIFEST), the designs and their packages, every stage's logs, reports and step records, and this document. The **final save** adds everything not yet saved that is needed to resume; it is listed in `sjl155-backup/FINAL-SAVE-MANIFEST.txt`, which also names what was left out and why. | Yes, fast-forward only, by `backup-v13.sh`. The tip before the final save was `d842636b`; the final tip is in section 5.1. |
 | `claude/busy-lamport-m3yprr` | `Broiler-Platform/Broiler.VM` (origin of `/home/user/Broiler.VM`; this session's own branch) | This document, as `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, in one commit over `731c0afc`, so it can be found without the backup branch. | Yes (the final save's last push). |
 
@@ -233,8 +235,8 @@ Everything was saved at the owner's request of 2026-12-18, after the stop. The c
 
 | Branch | Repository | Final tip | Pushed? |
 |---|---|---|---|
-| `claude/busy-lamport-m3yprr-sjl155-backup` | `Broiler-Platform/broiler.js` | **`f73801ded8f48c26709c63427c54af84971efcb7`** (final save, backup 3) | Yes, three fast-forwards from `d842636b` by `backup-v13.sh` |
-| `sjl-15-5` | local, `/home/user/js-sjl155` | **R4 `4234139bc75864900745949abe419917fef956fa`** (the code tip) | **No** (86a). Each backup commit has R4 as its second parent, so the whole chain is on origin. |
+| `claude/busy-lamport-m3yprr-sjl155-backup` | `Broiler-Platform/broiler.js` | **`3fb4c0480a0eddf21aa5d860d26ebce9df3e142b`** (final save, backup 4: the closing records over backup 3 `f73801de`) | Yes, four fast-forwards from `d842636b` by `backup-v13.sh` |
+| `sjl-15-5` | `Broiler-Platform/broiler.js` (pushed; local worktree `/home/user/js-sjl155`) | **R4 `4234139bc75864900745949abe419917fef956fa`** (the code tip) | **Yes**, pushed at the owner's request on 2026-12-18T08:18:50Z (a new branch, no force). Each backup commit has R4 as its second parent, so the whole chain is on origin. |
 | `claude/busy-lamport-m3yprr` | `Broiler-Platform/Broiler.VM` | **the commit that adds this file** as `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md` (one commit, parent `731c0afc53060139f3b9ed93d468e3d2427051d6`) | Yes, fast-forward from `731c0afc` |
 
 **The final save's three backup commits.** Each tree holds only `sjl155-backup/`; a file at `sjl-rest2/<p>` is at `sjl155-backup/<p>`, and a workflow script at `sjl155-backup/workflow-scripts/<name>`.
@@ -260,7 +262,7 @@ Everything was saved at the owner's request of 2026-12-18, after the stop. The c
 - two compressed step-b records, `b1/c3b-r` and `b1/c3e-g` `b/parse-corpus-d1.tsv.gz`. Their bytes match the e-mail pattern by chance, so a masked copy would be corrupt. Their sha256 values are listed.
 
 **Values that changed since sections 2 and 6 were written.**
-- The backup tip is now `f73801de` (sections 2 and 6 say `d842636b`). The resume check in section 6, step 2, should expect `f73801de`.
+- The backup tip is now `3fb4c048` (sections 2 and 6 say `d842636b`). The resume check in section 6, step 2, should expect `3fb4c048`.
 - The records file is `feb3b821`; its last entry is ruling (cix).
 - The cont list grew in the final save's batches; its final sum and count are in `s155/b1/final-save/FINAL-SAVE-report.md`.
 - The final save's log is `s155/b1/notes/FINAL-SAVE-actions.log`.
@@ -282,7 +284,7 @@ Everything was saved at the owner's request of 2026-12-18, after the stop. The c
 4. Launch RB-33 again for commit 4a, with its first cont batch updated as in section 2.
 
 **Standing rules** (all in the records):
-- never push `sjl-15-5` before B-3;
+- `sjl-15-5` is now on origin (owner's request of 2026-12-18); push later commits to it only as fast-forwards, and B-3 is now the PR, not the first push;
 - pushes only by `backup-v13.sh` fast-forward;
 - never read `config-v13.sh` by hand;
 - one gated run at a time;
