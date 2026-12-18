@@ -45,6 +45,8 @@ jobs:
   record:
     name: Produce the review record
     runs-on: ubuntu-24.04
+    outputs:
+      updated: ${{ steps.update.outputs.updated }}
 
     env:
       ASSURANCE_TESTS: src/tests/Broiler.VM.Architecture.Tests/Broiler.VM.Architecture.Tests.csproj
@@ -96,6 +98,7 @@ jobs:
           fi
 
       - name: Commit the record back to the branch
+        id: update
         if: >-
           steps.generated.outputs.changed == 'true' &&
           github.event.pull_request.head.repo.full_name == github.repository
@@ -105,6 +108,7 @@ jobs:
           git commit -m 'Regenerate the assurance record' \
                      -m 'Produced by the review lane from the annotations in the tree.'
           git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
+          echo 'updated=true' >> "$GITHUB_OUTPUT"
 
       - name: Fail when a fork's record is out of date
         # A pull request from a fork gives this job no write access to the fork's
@@ -134,3 +138,20 @@ jobs:
           dotnet test "$ASSURANCE_TESTS" -c Release --no-build
           --filter "$ASSURANCE_FILTER"
           -- RunConfiguration.TreatNoTestsAsError=true
+
+  recheck-identity:
+    name: Recheck the generated commit
+    needs: record
+    if: always() && !cancelled() && needs.record.outputs.updated == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      # Pushes made with GITHUB_TOKEN do not trigger the usual identity workflow.
+      - run: |
+          gh workflow run reviewer-identity.yml --repo "$GITHUB_REPOSITORY" \
+            --ref "$DEFAULT_BRANCH" --field "pull_request=$PR_NUMBER"
