@@ -138,7 +138,7 @@ shared corpus, which moves to revision 16 with this cut-over (Broiler.JS `6f29de
 (50,727 of 50,727), and each of the sixteen vectors that carried a `divergence.broiler-vm` field reports
 "divergence no longer holds". Revision 16's twelve vectors of strings outside the format, whose expectation
 for this profile is its dialect as the library ports it, match. The run and its negative control are
-retained in the bundle's [`vectors/`](../../../../docs/evidence/sjl-6-001/vectors/), at `31f405b`. A
+retained in the bundle's `vectors/`, at `31f405b`. A
 local run of test262's Date, Temporal and Intl date directories at `5bab3c0` and at `31f405b` gave the same
 verdict on every test, checked once at this change; part A's hosted runs are SJL-6.6's.
 

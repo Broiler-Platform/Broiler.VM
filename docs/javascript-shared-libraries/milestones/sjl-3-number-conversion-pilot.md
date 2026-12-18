@@ -51,8 +51,7 @@ using [areas/numbers.md](../areas/numbers.md)'s correspondence table re-derived 
 The verdict is filed as a JSD in the JavaScript profile's series and as a record in Broiler.JS's
 shared-libraries plan. The JSD also records decisions `SJL-D-10` and `SJL-D-16`. On refusal, this
 area ends like any other, with its pointers; the programme continues under
-[SJL-D-23](../decisions.md#sjl-d-23). *(Revised 2026-10-11: the last sentence read "On refusal, the
-programme stops at SJL-D-23's branch (c).")*
+[SJL-D-23](../decisions.md#sjl-d-23).
 
 *Done when* both records exist.
 
@@ -196,10 +195,6 @@ progress`. Reopening the decision on this evidence takes a new dated choice in d
 
 *Done when* the checks and the review are retained in both bundles.
 
-*(Revised 2026-10-11, when SJL-D-23 was taken before the pilot. The work package was titled "The
-simplification check, and decision SJL-D-23", and ended: "SJL-D-23 is then recorded: continue,
-continue with conditions, or stop. *Done when* the decision is in the ledger.")*
-
 ---
 
 ## Deliverables
@@ -249,10 +244,6 @@ Broiler.JS's public-API dispositions and changelog; both bundles, with the simpl
 
 14. The simplification check of SJL-3.7 is retained in both bundles: each adapter's review finds no
     algorithm in it, and no intra-engine duplicate of the area survives in either engine.
-
-*(Revised 2026-10-11, when SJL-D-23 was taken before the pilot. Clause 14 read "SJL-D-23 is
-recorded." The decision's record now belongs to SJL-0, and its other criteria are clauses 4, 5, 7,
-8, 9 and 13.)*
 
 ---
 

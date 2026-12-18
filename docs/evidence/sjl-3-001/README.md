@@ -21,7 +21,7 @@ and its (c') re-runs, the fuel-parity twins, the differential cross-check, the r
 vectors, the simplification check, and the measurement.
 
 *(Noted 2026-10-20. "The measurement" this paragraph names as taken is part C's first run, under the rule as written,
-[`measurement/`](measurement/), NOT MET at `49ea00e` (section 7). Part C was taken a second and last time on
+`measurement/`, NOT MET at `49ea00e` (section 7). Part C was taken a second and last time on
 2026-10-20, under [`decision-rule-revised-2026-10-20.md`](decision-rule-revised-2026-10-20.md), which was written
 after the first run was seen and so gives weaker evidence, into [`measurement-revised/`](measurement-revised/README.md),
 at arm A `ebf93cd`: NOT MET again, on its clause 3 alone (section 10). Clause 13 stays open, and neither rule
@@ -45,8 +45,8 @@ and clause 13 stays open.)*
 
 ## 2. Engine-level vectors
 
-**Every vector matches.** [`vectors/run-revision-3.log`](vectors/run-revision-3.log) and
-[`vectors/run-revision-3.tsv.gz`](vectors/run-revision-3.tsv.gz): the conformance root, built in
+**Every vector matches.** `vectors/run-revision-3.log` and
+`vectors/run-revision-3.tsv.gz`: the conformance root, built in
 Release at `141f7cd` (the product sources of `49ea00e`), over this family's pin of the shared corpus,
 revision 3: **10,132 vectors, 10,132 match, 0 classified divergences, 0 unclassified differences**.
 The report says of the 391 vectors that carry a `divergence.broiler-vm` field that the divergence no
@@ -72,8 +72,8 @@ the base's retained report through `eng/compare-test262-forms.py --same-form`, t
 
 | Run | Runner | Totals after | Totals at the base | Comparison |
 |---|---|---|---|---|
-| `wide-bytecode` | exit 1, the floor holds ([`wide-bytecode.run.log`](wide-bytecode.run.log)) | pass 99,791, fail 158, exhausted 621, skipped 1,153 | pass 100,368, fail 158, exhausted 44, skipped 1,153 | 616 variants differ, **every one class (c')** ([`compare-wide-bytecode.log`](compare-wide-bytecode.log)) |
-| `wide-native` | exit 4, a re-base, as at the base: the floor was set in the win64 native form | pass 99,591, fail 192, exhausted 787, skipped 1,153 | pass 100,334, fail 192, exhausted 44, skipped 1,153 | 776 variants differ, **every one class (c')** ([`compare-wide-native.log`](compare-wide-native.log)) |
+| `wide-bytecode` | exit 1, the floor holds (`wide-bytecode.run.log`) | pass 99,791, fail 158, exhausted 621, skipped 1,153 | pass 100,368, fail 158, exhausted 44, skipped 1,153 | 616 variants differ, **every one class (c')** (`compare-wide-bytecode.log`) |
+| `wide-native` | exit 4, a re-base, as at the base: the floor was set in the win64 native form | pass 99,591, fail 192, exhausted 787, skipped 1,153 | pass 100,334, fail 192, exhausted 44, skipped 1,153 | 776 variants differ, **every one class (c')** (`compare-wide-native.log`) |
 
 Both runs are retainable as whole runs (neither exit is 2 or 3). **No difference outside (c'):** no
 variant failing at the base passes after, so part A lists no C1 row, and none moves in any other
@@ -91,8 +91,8 @@ were compared with `compare-test262-forms.py --same-form`, the native pair with
 
 | Pair | (c') rows (paths) | Re-run, base and after alike | Re-runs that differ | Where |
 |---|---|---|---|---|
-| bytecode | 616 (345) | 577 pass; 22 exhaust fuel; 17 exhaust the nested-load fan-out | **0** | [`rerun-wide-bytecode.log`](rerun-wide-bytecode.log), [`.tsv`](rerun-wide-bytecode.tsv), both reports |
-| native | 776 (405) | 743 pass; 18 exhaust the nested-load fan-out; 15 exhaust the wall clock | **0** | [`rerun-wide-native.log`](rerun-wide-native.log), [`.tsv`](rerun-wide-native.tsv), both reports |
+| bytecode | 616 (345) | 577 pass; 22 exhaust fuel; 17 exhaust the nested-load fan-out | **0** | `rerun-wide-bytecode.log`, `.tsv`, both reports |
+| native | 776 (405) | 743 pass; 18 exhaust the nested-load fan-out; 15 exhaust the wall clock | **0** | `rerun-wide-native.log`, `.tsv`, both reports |
 
 Each base re-run gives the base's whole-run verdict back on every row but 15 native ones. Those 15
 exhausted fuel in sjl-0-001's run, and alone they exhaust the 5,000 ms wall clock first, at both
@@ -108,7 +108,7 @@ from 11:23 to 12:42 on 2026-10-13, is the one retained.
 
 ## 4. The fuel-parity twins (rule part B)
 
-**MET.** [`fuel-parity.log`](fuel-parity.log): every twin of `src/tests/forms/wide` that bundle
+**MET.** `fuel-parity.log`: every twin of `src/tests/forms/wide` that bundle
 sjl-0-001 bisected - ten, each in the bytecode form and in the native form under `x86-64-sysv` -
 completes at its base figure and refuses with `AllowanceExhausted on Fuel` at one less, after as at
 the base. No charge moved, so part B admits no C2 row, as JSD-0066 section 2 said it would not: the
@@ -117,7 +117,7 @@ adapters charge one unit and the library the text's length, the total the delete
 ## 5. Closures, the composition register and the packages
 
 **Every JavaScript root this machine can publish was published and run in three modes, and each
-closure declares the algorithms assembly.** [`closures/`](closures/) holds, for ExecutionOnly,
+closure declares the algorithms assembly.** `closures/` holds, for ExecutionOnly,
 SliceCompiler, Conformance, Cli and PolyglotCli, the closure under the JIT, trimming and Native AOT
 (`closure-<root>.txt`), the catalog table each mode printed, identical across the three
 (`catalog-<root>.txt`), and the transcripts of every publish and run (`publish-and-run.log`, and
@@ -127,10 +127,10 @@ AOT publish leaves no managed assembly beside the image. The Android root is exc
 
 | Record | What it holds |
 |---|---|
-| [`closures/admitted-packages.json`](closures/admitted-packages.json) | Rule I7's identity of the admitted package the closures carry: `Broiler.ECMAScript.Algorithms` `0.1.0-preview.1`, its NuGet content hash as the allow-list pins it and as the committed feed's copy has it, and the upstream commit its nuspec names, Broiler.JS `93df3fd` |
-| [`closures/mstat.sha256`](closures/mstat.sha256) | The SHA-256 of each root's Native AOT image record. The records are not committed (megabytes each); rule I3 read them in the rules run, which placed them in the tree for that run alone |
+| `closures/admitted-packages.json` | Rule I7's identity of the admitted package the closures carry: `Broiler.ECMAScript.Algorithms` `0.1.0-preview.1`, its NuGet content hash as the allow-list pins it and as the committed feed's copy has it, and the upstream commit its nuspec names, Broiler.JS `93df3fd` |
+| `closures/mstat.sha256` | The SHA-256 of each root's Native AOT image record. The records are not committed (megabytes each); rule I3 read them in the rules run, which placed them in the tree for that run alone |
 
-**The rules on the real closures.** [`rules.log`](rules.log) is the whole architecture suite, built
+**The rules on the real closures.** `rules.log` is the whole architecture suite, built
 and run as the lane runs it (the solution in Release, then the tests), at `141f7cd`, a clean checkout
 whose product sources are `49ea00e`'s: **381 tests, every one passed**. Among them rules I1, I2, I3,
 I5, I6 and I7, K4 and N37; I3 read the five image records of `closures/`, placed in the tree for that
@@ -154,20 +154,20 @@ the core's move of `VmProfileDescriptor` into `Broiler.VM.Abstractions`. JS-10-0
 
 ## 6. The differential cross-check
 
-**No new undeclared finding against the base.** [`differential/`](differential/) is the after tree's
+**No new undeclared finding against the base.** `differential/` is the after tree's
 `eng/run-differential.py` over every probe of `src/tests/differential`, with the after commit's
 command-line root, against the same Broiler.JS the base was compared with: `44a214dc`, built in
 Release from a clean checkout. It is a cross-check under template T8 and meets no conformance clause.
 
 - **Against the retained answers: no difference.** Every finding names Broiler.JS.
 - **Against Broiler.JS: the same findings as the base, line for line, but one**
-  ([`differential/run.log`](differential/run.log) against sjl-0-001's). In
+  (`differential/run.log` against sjl-0-001's). In
   `the-async-module-siblings.mjs`, the base's run listed an undeclared ordering divergence on case 11;
   here Broiler.JS did not finish the probe, `Uncaught TypeError: undefined is not a function` at its
   line 59, where `globalThis.siblingsRelease` is set by a module the probe imported dynamically ten
   turns earlier. Neither engine's code nor the probe moved for that line: run alone afterwards,
   Broiler.JS `44a214dc` failed the same way on every run from either tree's identical copy of the probe,
-  and aborted once ([`differential/the-async-module-siblings-alone.log`](differential/the-async-module-siblings-alone.log)).
+  and aborted once (`differential/the-async-module-siblings-alone.log`).
   It is Broiler.JS's own nondeterminism in when a dynamic import evaluates, not a change of Broiler.VM's
   answers, which the line does not compare.
 - **No declaration is corrected.** None of the declared divergences moved, so none needs a new
@@ -175,19 +175,19 @@ Release from a clean checkout. It is a cross-check under template T8 and meets n
 
 ## 7. The measurement sub-bundle (rule part C)
 
-**NOT MET, on clauses 1 and 3.** [`measurement/`](measurement/) holds the run, taken by
+**NOT MET, on clauses 1 and 3.** `measurement/` holds the run, taken by
 `collect.py --only measure` on 2026-10-13 from 12:44 to 12:52, on the idle machine, after the (c')
 re-runs of section 3:
 
-- [`manifest.txt`](measurement/manifest.txt) names the arms and the binaries by hash, and was written
+- `manifest.txt` names the arms and the binaries by hash, and was written
   and made read-only before any lane ran.
-- [`runs.tsv`](measurement/runs.tsv) holds every timed child, warm-up repetitions included and named.
-- [`conditions.tsv`](measurement/conditions.tsv) holds every answer check, before and after each
+- `runs.tsv` holds every timed child, warm-up repetitions included and named.
+- `conditions.tsv` holds every answer check, before and after each
   lane.
-- [`summary.txt`](measurement/summary.txt) holds Q, N, D and E, and every effective-configuration
+- `summary.txt` holds Q, N, D and E, and every effective-configuration
   line seen.
-- [`hashes.txt`](measurement/hashes.txt) covers those four files.
-- [`build-cli-b.log`](build-cli-b.log) and [`build-cli-a.log`](build-cli-a.log) are the two arms'
+- `hashes.txt` covers those four files.
+- `build-cli-b.log` and `build-cli-a.log` are the two arms'
   builds.
 
 Arm B was rebuilt from a clean checkout of `0087e8d`, and A is `49ea00e`. The run used seven
@@ -243,8 +243,8 @@ This section's reading of the run above is unchanged.)*
 
 **The deletion check.** Rule I5 holds the 34 members its register names
 (`src/tests/Broiler.VM.Architecture.Tests/retired-members.json`) to never being declared again in the
-JavaScript family's product sources, by fully qualified name; its run is in [`rules.log`](rules.log),
-`I5_No_Retired_Member_Is_Declared_Again` and its witness, both passed. [`simplification/deletion-check.log`](simplification/deletion-check.log) adds
+JavaScript family's product sources, by fully qualified name; its run is in `rules.log`,
+`I5_No_Retired_Member_Is_Declared_Again` and its witness, both passed. `simplification/deletion-check.log` adds
 a search a reader can repeat: each member's simple name as a declaration in the family's C# sources.
 **None is declared in the type it was removed from.** The lines it finds are same-named members of
 other types: `JsHostRealm.ToJsString`, BigInt's `ToRadixString` and `ToNumber`, the `ToNumber` of
@@ -266,7 +266,7 @@ algorithm).
 | `JsObject.IsArrayIndex`, `JsRealm.Object`'s and `JsBinary`'s canonical numeric test | nothing: each is one call | none |
 | `SliceTokenizer`'s literal values, `JsParser.BigIntValueOf`, `JsParser.NumberKey` | the scan, the diagnostics, strictness, the format's BigInt ceiling passed as the width limit | none: `NumericLiterals.Evaluate` and `NumberText.ToString` |
 
-**The duplicate search.** [`simplification/duplicate-search.log`](simplification/duplicate-search.log)
+**The duplicate search.** `simplification/duplicate-search.log`
 lists 128 hits in the component's C# product sources. **None is a surviving duplicate of the area**:
 
 | Class | Hits | Where | Reading |
@@ -325,7 +325,7 @@ python3 docs/evidence/sjl-3-001/collect.py --tree <a clean checkout of arm A> --
 ```
 
 [`measurement-revised/`](measurement-revised/README.md) holds its output: a sub-bundle of its own evidence class, as
-[`measurement/`](measurement/) is, with its own manifest and hashes, which [`manifest.json`](manifest.json) does not
+`measurement/` is, with its own manifest and hashes, which [`manifest.json`](manifest.json) does not
 hash, and with a README, which `measurement/` does not have. That README gives every figure and reads the two
 failures without deciding anything.
 
@@ -334,7 +334,7 @@ failures without deciding anything.
 | Arm B | `0087e8d73ae3833200fa263b68f71db15b059a9c`, bundle `sjl-0-001`'s base commit, rebuilt in Release from a clean checkout, as in section 7 |
 | Arm A | `ebf93cd3e8fba11002f3da563b13b32ca54afe32`, the merge of Broiler-Platform/Broiler.VM#160, which lands the revised rule on the default branch: its first parent, `865b69b`, does not carry the rule, and its second is `7e887a1`. Outside the documents it differs from `aaa39fb` only under the four paths the rule's header names, which the command-line root does not build |
 | A-again | arm A's binaries, measured a second time under another lane name, the A/A lane |
-| Machine | the programme's local machine, of section 7's run's kind: `linux-x64`, four logical processors, here with .NET SDK 10.0.401 ([`measurement-revised/manifest.txt`](measurement-revised/manifest.txt)). It is not section 7's container: it was restarted since that run, and its kernel build is `fc-v139` where [`measurement/manifest.txt`](measurement/manifest.txt) names `fc-v114`, so absolute figures are not comparable across the two runs |
+| Machine | the programme's local machine, of section 7's run's kind: `linux-x64`, four logical processors, here with .NET SDK 10.0.401 ([`measurement-revised/manifest.txt`](measurement-revised/manifest.txt)). It is not section 7's container: it was restarted since that run, and its kernel build is `fc-v139` where `measurement/manifest.txt` names `fc-v114`, so absolute figures are not comparable across the two runs |
 | Load average | 0.07 0.10 0.20 at the step's start, 4.67 1.49 0.67 when its manifest was written after both builds, and 0.85 1.07 0.82 at its end ([`manifest.txt`](measurement-revised/manifest.txt), [`summary.txt`](measurement-revised/summary.txt)) |
 | Protocol | section 7's: seven repetitions per lane and three warm-ups excluded from Q, the arms' order rotating by repetition, each arm running the workload and then its control, fuel 100,000,000,000 and a 600,000 ms wall allowance for every lane; but every arm's first check of every file, in each form, was taken before any lane, so that the transcript check is read before any lane runs |
 
@@ -396,7 +396,7 @@ every line they differ on.
   `measurement-win-x64-r7-5800x/`; the tolerance, the protocol and the MET line are unchanged. A NOT MET there leaves
   clause 13 open until SJL-D-23's trigger (b), as that decision's note of 2026-11-18 reads it, and no fourth
   measurement follows. The run is taken in a local session on the lane after that rule merges, and is not taken yet.
-  **Clause 13 stays open, and SJL-3 with it.** This section's readings, [`measurement/`](measurement/) and
+  **Clause 13 stays open, and SJL-3 with it.** This section's readings, `measurement/` and
   [`measurement-revised/`](measurement-revised/README.md) are unchanged, and "no third measurement under a further
   revision" above stays the record of what the revision of 2026-10-20 allowed.)*
   *(Noted 2026-11-18, later, before any run under that rule. On that date the owner was asked whether the rule should

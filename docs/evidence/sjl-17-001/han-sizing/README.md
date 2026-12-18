@@ -21,21 +21,21 @@ run of the bundle's rule.
 - The collation vectors of Broiler.JS's corpus revision 34, `conformance/vectors/collation/` at
   `60fc3a5b14098e53181a8422d62c159b1e6fb701`, written by
   `git archive 60fc3a5b14098e53181a8422d62c159b1e6fb701 -- conformance/vectors/collation` (the commit of the bundle's
-  [`vectors/scratch-pin-revision-34.pin`](../vectors/scratch-pin-revision-34.pin)).
+  `vectors/scratch-pin-revision-34.pin`).
 
 **Files.**
-- [`size_rs.py`](size_rs.py), the sizing script from SJL-17.3's scratch folder, kept as it was written, and
-  [`size_rs.txt`](size_rs.txt), its output. It reads `Unihan_IRGSources.txt` extracted from the zip, and gives the
+- `size_rs.py`, the sizing script from SJL-17.3's scratch folder, kept as it was written, and
+  `size_rs.txt`, its output. It reads `Unihan_IRGSources.txt` extracted from the zip, and gives the
   ideographs, the runs and the fixed run list, the rank table and the ideographs the vectors reach. It does not give
   the other two forms the decision weighed, the delta-coded run list and the compressed one, and no script that
   computed them was kept.
-- [`size-han.py`](size-han.py), written when the figures moved here, recomputes every figure in one run from the three
-  inputs, the zip read in place, and [`size-han.txt`](size-han.txt) is its output. Its docstring defines each form. The
+- `size-han.py`, written when the figures moved here, recomputes every figure in one run from the three
+  inputs, the zip read in place, and `size-han.txt` is its output. Its docstring defines each form. The
   delta-coded and compressed forms are defined so that they give the figures the session recorded, and they do; the
   other figures are those of `size_rs.py`. It reports one form more than the session weighed: the same run list
   big-endian, which compresses smaller. Rule N28's budget and use are bundle
   [`sjl-8-001`](../../sjl-8-001/README.md)'s, its section 12, written into the script as constants.
-- [`hashes.txt`](hashes.txt), which `sha256sum -c` verifies.
+- `hashes.txt`, which `sha256sum -c` verifies.
 
 **Commands**, each run from a scratch folder outside the repository, with Python 3.13.16 and its `lzma` over liblzma
 5.4.5 (`<unihan>`, `<vectors>` and `<repo>` name that machine's copies):

@@ -3,8 +3,6 @@
 **Delivered by:** [SJL-4](../milestones/sjl-4-numerics.md). **Library:**
 `Broiler.ECMAScript.Algorithms`. **Status:** design; its verdict is [JSD-0067](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0067-numerics-move-to-the-shared-algorithms-library.md),
 all four sub-areas accepted on 2026-10-13. Observations marked *(reading)* are to be confirmed by vectors.
-*(Revised 2026-10-13: the status read "design. Observations marked *(reading)* are to be
-confirmed by vectors.")*
 
 ---
 

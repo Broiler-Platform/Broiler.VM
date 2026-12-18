@@ -21,7 +21,7 @@ the closures, the rules and the simplification check are sections 6 to 8, and se
 Broiler.VM clauses. *(Revised 2026-10-14, at SJL-4.6. The paragraph read: "**State:** collection in
 progress. Nothing here is a verdict until its section says so. **Taken:** the base (section 1) and the
 engine-level vectors of SJL-4.2 (section 2). The after runs, their comparisons and the rest of SJL-4.6
-are added when SJL-4.4's cut-over has landed; [`collect.py`](collect.py) gains their steps then.")*
+are added when SJL-4.4's cut-over has landed; `collect.py` gains their steps then.")*
 *(Revised again 2026-10-14, later at SJL-4.6, when the revised rule's races step had run. Its first
 two sentences after the date read: "**Part A is NOT MET** in the native pair and met in the bytecode
 pair (section 4): two rows the rule admits as class C4 (c') still differ in their exhaustion dimension
@@ -32,38 +32,38 @@ between the same two allowances on them.")*
 
 | | |
 |---|---|
-| Commit | `d0e607e`, a clean checkout ([`base/identity.txt`](base/identity.txt)): the rule's commit `6ab3d47` and this bundle's collector, which is an evidence script. Outside the documents, it differs from the default branch after SJL-3's merge (`a04b2e5`) only by part B's ten probe files, which the identity lists |
-| Taken | 2026-10-13, 16:34Z to 17:04Z, by `collect.py --only base-identity --only base-test262 --only base-twins`, before any code of SJL-4 landed, on an otherwise idle machine ([`base/collect.log`](base/collect.log)) |
-| Part A | test262 at the pin in both forms, through bundle `sjl-0-001`'s procedure: [`base/wide-bytecode.report.gz`](base/wide-bytecode.report.gz) and [`base/wide-native.report.gz`](base/wide-native.report.gz), each with its run log, merge log, floor log, JSON report and failure manifest. Bytecode, of 101,723 variants: pass 100,368, fail 158, exhausted 44, skipped 1,153. Native: pass 100,334, fail 192, exhausted 44, skipped 1,153. The bytecode floor holds; the native run's exit code 4 is the floor's re-basing note, because the floor was set in the win64 native form and this run is sysv, as in SJL-3's runs |
-| Part B | [`base/fuel-parity.log`](base/fuel-parity.log): each of the ten wide twins and nine numerics probes, its smallest completing allowance bisected under the bytecode form, then each form at that figure (completes, with its answer) and at one less (refused on fuel). Both forms agree at every figure |
+| Commit | `d0e607e`, a clean checkout (`base/identity.txt`): the rule's commit `6ab3d47` and this bundle's collector, which is an evidence script. Outside the documents, it differs from the default branch after SJL-3's merge (`a04b2e5`) only by part B's ten probe files, which the identity lists |
+| Taken | 2026-10-13, 16:34Z to 17:04Z, by `collect.py --only base-identity --only base-test262 --only base-twins`, before any code of SJL-4 landed, on an otherwise idle machine (`base/collect.log`) |
+| Part A | test262 at the pin in both forms, through bundle `sjl-0-001`'s procedure: `base/wide-bytecode.report.gz` and `base/wide-native.report.gz`, each with its run log, merge log, floor log, JSON report and failure manifest. Bytecode, of 101,723 variants: pass 100,368, fail 158, exhausted 44, skipped 1,153. Native: pass 100,334, fail 192, exhausted 44, skipped 1,153. The bytecode floor holds; the native run's exit code 4 is the floor's re-basing note, because the floor was set in the win64 native form and this run is sysv, as in SJL-3's runs |
+| Part B | `base/fuel-parity.log`: each of the ten wide twins and nine numerics probes, its smallest completing allowance bisected under the bytecode form, then each form at that figure (completes, with its answer) and at one less (refused on fuel). Both forms agree at every figure |
 
 **The base was taken twice, and this bundle reads the second take.** The first take, from 16:01Z to
 16:33Z at the same commit and from the same checkout, ran while SJL-4.2's reference computations ran
 on the same four-CPU machine: short Python processes, one of them using about a minute of CPU and a
 large amount of memory near 16:26Z, during the native test262 run. The rule's header asks for an
 otherwise idle machine, so the three steps were taken again with nothing else running. The first take
-is retained whole in [`base/not-idle/`](base/not-idle/) and neither part reads it. The two takes
+is retained whole in `base/not-idle/` and neither part reads it. The two takes
 agree: the same conformance binary
-([`base/test262-binary.txt`](base/test262-binary.txt)), the same verdict on every row of both test262
+(`base/test262-binary.txt`), the same verdict on every row of both test262
 runs, and the same figure and answer for every twin and probe.
 
 ## 2. Engine-level vectors (SJL-4.2)
 
 **Every vector of corpus revision 7 has a classified result in this family.**
-[`vectors/run-revision-7.log`](vectors/run-revision-7.log) and
-[`vectors/run-revision-7.tsv.gz`](vectors/run-revision-7.tsv.gz): the conformance root, built in Release
+`vectors/run-revision-7.log` and
+`vectors/run-revision-7.tsv.gz`: the conformance root, built in Release
 from this change's sources, over this family's pin of the corpus, revision 7 (Broiler.JS `b725bb0`,
 [`src/tests/vectors/pins/vectors.pin`](../../../src/tests/vectors/pins/vectors.pin)): **22,634 vectors,
 22,534 match, 100 classified divergences, 0 unclassified differences.** The 100 are the
 `divergence.broiler-vm` fields revision 7 adds, all in the Math kernels: 70 `expm1` and `log1p` results,
 23 cube roots, 5 hypotenuses and 2 `sumPrecise` sums that flush a tiny term; each names SJL-4.4.
-The negative control ([`vectors/negative-control.log`](vectors/negative-control.log)) changes the
+The negative control (`vectors/negative-control.log`) changes the
 expected value of `numerics/toint32/0010` in memory, and the run reports that vector, and only it, as an
 unclassified difference.
 
-**The first run, on revision 6**, is [`vectors/run-revision-6.log`](vectors/run-revision-6.log) and
-[`vectors/run-revision-6.tsv.gz`](vectors/run-revision-6.tsv.gz), taken over the archive of Broiler.JS
-`e3892d6` under the scratch pin [`vectors/revision-6.pin`](vectors/revision-6.pin), which records its
+**The first run, on revision 6**, is `vectors/run-revision-6.log` and
+`vectors/run-revision-6.tsv.gz`, taken over the archive of Broiler.JS
+`e3892d6` under the scratch pin `vectors/revision-6.pin`, which records its
 digests (`git archive` of that commit reproduces it): 22,533 match and 101 differences. Revision 7
 classifies 100 of them, and the 101st was a vector defect it fixes: `numerics/tostring-long/0016` built a
 70,000-bit input as one literal, which this family's wide manifest refuses. Revision 6 also retired the
@@ -80,13 +80,13 @@ rounding vectors run through Temporal; until revision 6 its realms admitted ever
 
 | | |
 |---|---|
-| Commit | `f617962`, a clean checkout ([`after/identity.txt`](after/identity.txt)). Its product sources are the cut-over commit's, `6bd3009` (JSD-0069), and those of the correction it carries (section 7): the identity lists the nine files outside the documents that differ from `6bd3009`. Five are not read by a product - the notices, the assurance manifest, and this family's pin of the shared corpus, which section 6 moves to revision 9 - and three are the correction: `BigIntChecks.cs` of the slice compiler, and `JsRealm.Date.cs` and `JsTemporal.Options.cs`, whose two truncations call the library |
+| Commit | `f617962`, a clean checkout (`after/identity.txt`). Its product sources are the cut-over commit's, `6bd3009` (JSD-0069), and those of the correction it carries (section 7): the identity lists the nine files outside the documents that differ from `6bd3009`. Five are not read by a product - the notices, the assurance manifest, and this family's pin of the shared corpus, which section 6 moves to revision 9 - and three are the correction: `BigIntChecks.cs` of the slice compiler, and `JsRealm.Date.cs` and `JsTemporal.Options.cs`, whose two truncations call the library |
 | Rule | [`decision-rule.md`](decision-rule.md), byte-identical at the base and after (the same SHA-256 in both identities) |
-| Taken | 2026-10-14, 01:16Z to 02:11Z, by [`collect.py`](collect.py) step by step - `after-identity`, `after-test262`, `after-twins`, `compare`, `rerun`, `vectors`, `closures`, `rules`, `simplification` - on an otherwise idle machine, into [`after/`](after/) and [`vectors/`](vectors/) |
+| Taken | 2026-10-14, 01:16Z to 02:11Z, by `collect.py` step by step - `after-identity`, `after-test262`, `after-twins`, `compare`, `rerun`, `vectors`, `closures`, `rules`, `simplification` - on an otherwise idle machine, into `after/` and `vectors/` |
 | Machine | the base's: `linux-x64`, four logical processors, .NET SDK 10.0.401, four jobs, the native backend `x86-64-sysv` |
 
 **The first take.** The after arm was first taken at `b572321`, from 00:24Z to 01:09Z the same day,
-and is kept whole in [`first-take/`](first-take/). Its closures found the slice compiler's BigInt checks
+and is kept whole in `first-take/`. Its closures found the slice compiler's BigInt checks
 failing in every mode (section 7), and its duplicate search found two hand-written truncations
 (section 8). The commit that corrects both, `f617962`, changes product sources, so every step was
 taken again there. This bundle reads none of the first take. The two takes changed the same four
@@ -106,8 +106,8 @@ retained, and a row that still differs outside C1 and C3 is a regression".
 
 | Run | Runner | Totals after | Totals at the base | Comparison |
 |---|---|---|---|---|
-| `wide-bytecode` | exit 1, the floor holds ([`after/wide-bytecode.run.log`](after/wide-bytecode.run.log)) | pass 100,372, fail 154, exhausted 44, skipped 1,153 | pass 100,368, fail 158, exhausted 44, skipped 1,153 | 4 variants differ ([`after/compare-wide-bytecode.log`](after/compare-wide-bytecode.log)) |
-| `wide-native` | exit 4, a re-base, as at the base: the floor was set in the win64 native form | pass 100,338, fail 188, exhausted 44, skipped 1,153 | pass 100,334, fail 192, exhausted 44, skipped 1,153 | 9 variants differ ([`after/compare-wide-native.log`](after/compare-wide-native.log)) |
+| `wide-bytecode` | exit 1, the floor holds (`after/wide-bytecode.run.log`) | pass 100,372, fail 154, exhausted 44, skipped 1,153 | pass 100,368, fail 158, exhausted 44, skipped 1,153 | 4 variants differ (`after/compare-wide-bytecode.log`) |
+| `wide-native` | exit 4, a re-base, as at the base: the floor was set in the win64 native form | pass 100,338, fail 188, exhausted 44, skipped 1,153 | pass 100,334, fail 192, exhausted 44, skipped 1,153 | 9 variants differ (`after/compare-wide-native.log`) |
 
 Neither exit is 2 or 3, so all four runs are retainable. The comparison script admits only class C4's
 own rows. It lists the others as unclassified, and the rule leaves C1 and C3 to this table:
@@ -120,7 +120,7 @@ own rows. It lists the others as unclassified, and the rule leaves C1 and C3 to 
 | `test/built-ins/decodeURI/S15.1.3.1_A2.5_T1.js` [strict] | native | Exhausted/WallClock -> Exhausted/Fuel | **C4 (c'), and its re-runs differ**: the wall clock at the base, fuel after - **a regression as the rule reads it** |
 | `test/staging/sm/Date/dst-offset-caching-6-of-8.js` [strict] | native | Exhausted/WallClock -> Exhausted/Fuel | **C4 (c'), and its re-runs differ**: fuel at the base, the wall clock after - **a regression as the rule reads it** |
 
-The re-runs are [`after/rerun-wide-native.tsv`](after/rerun-wide-native.tsv), with their log and both
+The re-runs are `after/rerun-wide-native.tsv`, with their log and both
 reports: each side was one process of the conformance root over the five rows' paths, alone, at
 `d0e607e` (the base, rebuilt in a clean checkout) and at `f617962`. Their comparison, through the
 same script, admits all three of its differences as (c'). The rule, though, admits a (c') row only if
@@ -129,9 +129,9 @@ its re-runs agree, and on these two they do not.
 **What the two rows are.** Neither passes at either commit: each exhausts an allowance in every run,
 at both commits, and only which allowance is reached first changes. That is a race between part A's
 fuel allowance, 100,000,000, and its wall clock, 5,000 ms, on a row that needs about both.
-[`race-diagnostic.py`](race-diagnostic.py) is a diagnostic, not a step of the rule, and decides
+`race-diagnostic.py` is a diagnostic, not a step of the rule, and decides
 nothing. It ran the two paths alone ten times at each commit, alternating which commit went first, on
-the same idle machine ([`after/race-diagnostic.tsv`](after/race-diagnostic.tsv)):
+the same idle machine (`after/race-diagnostic.tsv`):
 
 | Row | Base: fuel, wall clock | After: fuel, wall clock |
 |---|---|---|
@@ -152,10 +152,10 @@ a (c') row whose re-runs differ is run alone ten more times at each commit, alte
 goes first, and is admitted only if it is exhausted in every run at both commits and each commit
 reaches both allowances at least once. The collector's `races` step took the twenty runs afresh, on the
 idle machine, from 05:18Z to 05:26Z on 2026-10-14, with the conformance roots of the re-runs
-([`after/races-wide-native.tsv`](after/races-wide-native.tsv), every report in
-[`after/races-wide-native/`](after/races-wide-native/)). Over each row's twelve runs at each commit -
+(`after/races-wide-native.tsv`, every report in
+`after/races-wide-native/`). Over each row's twelve runs at each commit -
 the whole run, the re-run and the ten repetitions
-([`after/races-wide-native-summary.tsv`](after/races-wide-native-summary.tsv)):
+(`after/races-wide-native-summary.tsv`):
 
 | Row | Base: fuel, wall clock | After: fuel, wall clock | Class (d) |
 |---|---|---|---|
@@ -200,8 +200,8 @@ re-runs did not settle it.
 
 ## 5. The fuel-parity twins and probes (rule part B)
 
-**MET.** [`after/fuel-parity.log`](after/fuel-parity.log): every twin of `src/tests/forms/wide` and
-every probe of `src/tests/forms/numerics` that [`base/fuel-parity.log`](base/fuel-parity.log)
+**MET.** `after/fuel-parity.log`: every twin of `src/tests/forms/wide` and
+every probe of `src/tests/forms/numerics` that `base/fuel-parity.log`
 bisected - ten twins and nine probes, each in the bytecode form and in the native form under
 `x86-64-sysv`, 38 rows - completes at its base figure and refuses with `AllowanceExhausted on Fuel`
 at one less, after as at the base, and completes with the base's answer. **No charge moved**,
@@ -215,15 +215,15 @@ decision 3 requires, and the adapters' charges are the deleted code's.
 quotes what it read for revision 7). Revision 9 retires every divergence field of the numerics area:
 this family's 100, which SJL-4.4's cut-over corrected, and Broiler.JS's 54. At `f617962` the conformance
 root over the pin gives **22,634 vectors, 22,634 match, 0 classified divergences, 0 unclassified
-differences** ([`vectors/run-revision-9.log`](vectors/run-revision-9.log),
-[`vectors/run-revision-9.tsv.gz`](vectors/run-revision-9.tsv.gz)). The negative control changes the
+differences** (`vectors/run-revision-9.log`,
+`vectors/run-revision-9.tsv.gz`). The negative control changes the
 expected value of `numerics/toint32/0010` in memory, and the run reports that vector, and only it, as
-an unclassified difference ([`vectors/negative-control-revision-9.log`](vectors/negative-control-revision-9.log)).
+an unclassified difference (`vectors/negative-control-revision-9.log`).
 
 ## 7. Closures, the rules and the packages
 
 **Every JavaScript root this machine can publish was published and run in three modes, and each
-closure declares the algorithms assembly.** [`after/closures/`](after/closures/) holds, for
+closure declares the algorithms assembly.** `after/closures/` holds, for
 ExecutionOnly, SliceCompiler, Conformance, Cli and PolyglotCli, the closure under the JIT, trimming
 and Native AOT (`closure-<root>.txt`), the catalog table each mode printed, identical across the three
 (`catalog-<root>.txt`), and the transcripts of every publish and run (`publish-and-run.log`, and
@@ -233,8 +233,8 @@ assembly beside the image. The Android root is still exclusion EX-126, whose rea
 
 | Record | What it holds |
 |---|---|
-| [`after/closures/admitted-packages.json`](after/closures/admitted-packages.json) | Rule I7's identity of the admitted package the closures carry: `Broiler.ECMAScript.Algorithms` `0.2.0-preview.1`, its NuGet content hash as the allow-list pins it and as the committed feed's copy has it, and the upstream commit its nuspec names, Broiler.JS `01209c4` |
-| [`after/closures/mstat.sha256`](after/closures/mstat.sha256) | The SHA-256 of each root's Native AOT image record. The records are not committed (megabytes each); rule I3 read them in the rules run, which placed them in the tree for that run alone |
+| `after/closures/admitted-packages.json` | Rule I7's identity of the admitted package the closures carry: `Broiler.ECMAScript.Algorithms` `0.2.0-preview.1`, its NuGet content hash as the allow-list pins it and as the committed feed's copy has it, and the upstream commit its nuspec names, Broiler.JS `01209c4` |
+| `after/closures/mstat.sha256` | The SHA-256 of each root's Native AOT image record. The records are not committed (megabytes each); rule I3 read them in the rules run, which placed them in the tree for that run alone |
 
 **A defect the closures found.** In the first take, the slice compiler's checks failed in every mode,
 with a `MissingMethodException` for `JsBigInt.AsIntN`. `BigIntChecks` reaches the internal `AsIntN`
@@ -243,9 +243,9 @@ replaced with the shared library's `WorkCharge`. An accessor binds only when it 
 calls these checks but this procedure, so neither the cut-over's tests nor the architecture suite saw
 it. `f617962` declares the accessors with `WorkCharge`, and at `f617962` all 646 of the slice
 compiler's checks pass in every mode. The first take's transcript is kept in
-[`first-take/after/closures/`](first-take/after/closures/).
+`first-take/after/closures/`.
 
-**The rules on the real closures.** [`after/rules.log`](after/rules.log) is the whole architecture
+**The rules on the real closures.** `after/rules.log` is the whole architecture
 suite, built and run as the lane runs it (the solution in Release, then the tests), at `f617962`:
 **381 tests, every one passed**. Among them are rules I1, I2, I3, I5, I6 and I7, K4 and N37; I3 read the
 five image records of the closures, which were placed in the tree for that run alone and are named with
@@ -270,7 +270,7 @@ architecture suite passes 381 of 381.)*
 
 ## 8. The simplification check
 
-**The deletion check.** [`after/simplification/deletion-check.log`](after/simplification/deletion-check.log)
+**The deletion check.** `after/simplification/deletion-check.log`
 searches the simple name of every member rule I5 registers - 78, SJL-3.4's and SJL-4.4's - as a
 declaration in the JavaScript family's sources. 62 are declared nowhere. The other 16 match other
 members of the same simple name, in other types (`JsTimeZones.Unsigned`, `JsDecimal.ParseDecimal`,
@@ -281,7 +281,7 @@ members of the same simple name, in other types (`JsTimeZones.Unsigned`, `JsDeci
 `IntegerConversions`, `BigIntMath`, `BigIntText` or `ExactRounding`. Rule I5 decides by the fully
 qualified name, and it passes (section 7).
 
-**The duplicate search.** [`after/simplification/duplicate-search.log`](after/simplification/duplicate-search.log)
+**The duplicate search.** `after/simplification/duplicate-search.log`
 searches the component's product sources for the constructs that would mean a surviving copy of the
 area: the platform's `Math.Pow`, `Cbrt`, `Round` and `Truncate`, `ExpM1` and `LogP1`, binary16 by the
 platform, a rounding mode spelled as a string or the platform's midpoint rule, `BigInteger`'s own
@@ -311,7 +311,7 @@ Temporal's `ToIntegerWithTruncation`, a truncation plus 0.0. `f617962` makes bot
 
 | Clause | What it asks | Where | State |
 |---|---|---|---|
-| 8 | Rules I1 to I7 hold, and rule I5 holds the deletion list | section 7, [`after/rules.log`](after/rules.log) | **Met** at `f617962`: 381 of 381, I5 among them |
+| 8 | Rules I1 to I7 hold, and rule I5 holds the deletion list | section 7, `after/rules.log` | **Met** at `f617962`: 381 of 381, I5 among them |
 | 9 | Whole-suite test262 in both forms meets the area rule | section 4 | **Not met**, under the rule and under its revision: the native pair's (c') row `decodeURI/S15.1.3.1_A2.5_T1.js` [strict], whose re-runs differ and which class (d) does not admit; the bytecode pair meets it *(revised 2026-10-14, later at SJL-4.6; read "**Not met**: the native pair's two (c') rows whose re-runs differ in dimension, a regression as the rule reads it; the bytecode pair meets it")* *(noted 2026-10-20: left unmet by the owner's decision of that date, with no further revision of part A; section 4's note of that date says why)* *(noted 2026-11-18: still unmet, by the owner's own choice of that date at SJL-D-23's trigger (a), "Leave unmet until (b)"; section 4's note of that date)* |
 | 10 | The fuel-parity twins and the exhaustion verdicts meet the area rule | sections 4 and 5 | **Met**: part B MET; the exhaustion verdicts hold, but for the dimension of the two rows of clause 9 |
 | 11 | Every root published and run in three modes, its closure declared | section 7 | **Met** for every root this machine can publish, at `f617962`; Android is EX-126 |

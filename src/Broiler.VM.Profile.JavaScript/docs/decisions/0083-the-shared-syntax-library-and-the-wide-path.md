@@ -222,7 +222,7 @@ command-line root; Broiler.JS through its shell and SJL-12's parse-corpus tool (
 `sjl-12-001`'s after baselines already held an answer, the row cites them instead.
 [`correspondence.md`](../../../../docs/evidence/sjl-13-001/correspondence.md), which this record's change retains in
 bundle `sjl-13-001` with every probe, both engines' answers and its analysis tables
-([`correspondence-runs/`](../../../../docs/evidence/sjl-13-001/correspondence-runs/)), names every member by file and
+(`correspondence-runs/`), names every member by file and
 line and every row with its class. Where a run disagreed with the reading, the code was read again and the row states
 what the run showed.
 

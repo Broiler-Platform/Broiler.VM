@@ -39,8 +39,7 @@ confirmed by vectors or by the reference dataset.
 
 - Both engines follow `tc39/proposal-temporal@e8cc03fc`: Broiler.VM since JSD-0053, and Broiler.JS by
   [JSD-0078](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0078-the-temporal-core-moves-to-the-shared-algorithms-library.md)'s
-  decision D1, which also has the area's rules run test262 `ccaac100` *(Revised 2026-10-18, at SJL-10.1, by JSD-0078;
-  read "Broiler.VM pins `tc39/proposal-temporal@e8cc03fc` (JSD-0053).")*.
+  decision D1, which also has the area's rules run test262 `ccaac100`.
 - It retains a host-function-free dataset produced by the reference polyfill at that revision, with
   no declared divergence: `src/tests/temporal/`.
 
@@ -77,8 +76,7 @@ the following:
 
 Errors come from static delegates that find the realm ambiently. No proposal revision was pinned until SJL-10.1,
 whose decision D1 has Broiler.JS follow `e8cc03fc`, as Broiler.VM does; its behaviour was that revision's on every
-marker probed but the era names and `Duration.prototype.add`'s `relativeTo` *(Revised 2026-10-18, at SJL-10.1, by
-JSD-0078; read "No proposal revision is pinned.")*.
+marker probed but the era names and `Duration.prototype.add`'s `relativeTo`.
 
 ---
 
@@ -88,7 +86,7 @@ JSD-0078; read "No proposal revision is pinned.")*.
 |---|---|---|
 | `PlainDate.from('2020-01-01[]')`, `PlainYearMonth.from('2020-02-30')`, `PlainTime.from('2021-13-45T12:00')` | `RangeError` (the grammar refuses them) | accepted |
 | Bracketed annotations in the wrong order or malformed | refused | partly checked |
-| Offset strings in `with()` | the grammar | accepts `"Z"`; `+25:00` is refused since SJL-8.7 put the shared `IsTimeZoneOffsetString` in front (G19) *(Revised 2026-10-18, at SJL-10.1, by JSD-0078's correspondence; read "accepts `"Z"` and `+25:00`")* |
+| Offset strings in `with()` | the grammar | accepts `"Z"`; `+25:00` is refused since SJL-8.7 put the shared `IsTimeZoneOffsetString` in front (G19) |
 | `PlainDateTime…add({years: 4294967295})` | `RangeError` | wraps through an unchecked `int` cast |
 | `Duration.prototype.add` with calendar units | ignores `relativeTo` per the current proposal, `RangeError` | reads `relativeTo`; throws a plain `Error`, "not yet implemented" |
 | Non-ISO `relativeTo` | supported | a plain `Error` |
@@ -180,13 +178,6 @@ public static class TemporalOptionRules { /* the allowed values, defaults, unit 
 public static class TemporalFormat { /* every string form, offsets, calendar annotations */ }
 public static class Calendars { /* formula calendars, month codes, eras, reference years; tables via SJL-8 */ }
 ```
-
-*(Revised 2026-10-18, at SJL-10.1, by
-[JSD-0078](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0078-the-temporal-core-moves-to-the-shared-algorithms-library.md),
-decision D8: one set of records serves the zones, the core and both engines, and SJL-8 already published it. The block
-declared three records of its own after the namespace: "`public readonly record struct IsoDate(long Year, int Month,
-int Day);`", "`public readonly record struct TimeOfDay(int Hour, int Minute, int Second, int Millisecond, int
-Microsecond, int Nanosecond);`" and "`public readonly record struct IsoDateTime(IsoDate Date, TimeOfDay Time);`".)*
 
 **Errors** are `TemporalParseError`, `CalendarStatus` and similar codes. Each engine maps them to its
 own `RangeError` and `TypeError`, at the specification's moments.

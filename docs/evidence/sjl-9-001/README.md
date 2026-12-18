@@ -19,12 +19,12 @@ data-home generator, no shared Intl member and no cut-over.
 **Records:** [JSD-0082](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0082-locale-data-and-the-intl-algorithms-move-to-the-shared-libraries.md),
 the area verdict, which records decisions SJL-D-22 and SJL-D-24 and the owner's decisions D1 to D35 of 2026-10-26. Its
 input is [`correspondence.md`](correspondence.md), with:
-- [`intl402-map.tsv`](intl402-map.tsv), every test262 `intl402` file of the base report it reads that exercises a
+- `intl402-map.tsv`, every test262 `intl402` file of the base report it reads that exercises a
   row, with its rows, the locale data it needs and each binary's verdict;
-- [`intl402-map-no-row.tsv.gz`](intl402-map-no-row.tsv.gz), every other `intl402` file of that report, with the
+- `intl402-map-no-row.tsv.gz`, every other `intl402` file of that report, with the
   milestone that owns it;
-- [`probes/`](probes/), every probe as written and as run;
-- [`runs/`](runs/), each engine's answers: `vm/` for this family, `js/` for Broiler.JS, and `witness/` for Node and
+- `probes/`, every probe as written and as run;
+- `runs/`, each engine's answers: `vm/` for this family, `js/` for Broiler.JS, and `witness/` for Node and
   the CLDR packages, which are witnesses and never the arbiter of a class.
 
 `probes/` and each folder of `runs/` carry a `hashes.txt` that `sha256sum -c` verifies. A large run file is kept
@@ -62,7 +62,7 @@ left as written.
   was taken without one. *(Revised 2026-10-27, at SJL-9.2. It read "A collector joins this bundle when there is a run
   to take.")* Section 5's runs are no run of the rule either, and were taken without one. *(Added 2026-11-11, at
   SJL-9.6.)* *(Noted 2026-11-11, at SJL-9.6's run of the rule.)* No collector joined: the run was taken, as bundle
-  `sjl-13-001`'s judgement was, by short scripts kept as written in [`after/scripts/`](after/scripts/), each named
+  `sjl-13-001`'s judgement was, by short scripts kept as written in `after/scripts/`, each named
   where its output is read; section 2 says how they ran. The sentence above is left as written.
 
 Broiler.JS's clauses, and the data home's and the home's, are judged in Broiler.JS's bundle of the same name. This
@@ -148,21 +148,21 @@ totals decide nothing.
 ### What the folders hold (2026-11-11, at SJL-9.6)
 
 *(Added 2026-11-11, at SJL-9.6.)* The folders the list above names now hold the run of the rule:
-- **[`base/`](base/)**: [`hosted/`](base/hosted/), part A's base dispatch, imported unchanged, with
-  [`imported.txt`](base/hosted/imported.txt) naming the digest of its zip; [`datasets/`](base/datasets/), part B's
+- **`base/`**: `hosted/`, part A's base dispatch, imported unchanged, with
+  `imported.txt` naming the digest of its zip; `datasets/`, part B's
   check run (`checks.log`, `named-checks.txt`, and `named-check-names.txt`, the names the base commit's `IntlChecks.cs`
-  spells) and the datasets' state (`files.sha256`); [`fuel-parity.log`](base/fuel-parity.log), part C's bisection;
-  and [`local/`](base/local/), every local step's record at the base: the archive, the builds, and each run's gate log,
+  spells) and the datasets' state (`files.sha256`); `fuel-parity.log`, part C's bisection;
+  and `local/`, every local step's record at the base: the archive, the builds, and each run's gate log,
   machine before and after, command, exit code and wall time.
-- **[`after/`](after/)**: [`hosted/`](after/hosted/), part A's after dispatch, imported the same way;
-  [`parta/`](after/parta/), the completeness of all four runs, both comparisons, every changed verdict with its class,
+- **`after/`**: `hosted/`, part A's after dispatch, imported the same way;
+  `parta/`, the completeness of all four runs, both comparisons, every changed verdict with its class,
   the table of C1 rows, the rows the rule's "How it is read" names, and the (c') re-runs and the (e) race with every
-  report and record; [`datasets/`](after/datasets/), part B's after run, its comparison with the base, and every
+  report and record; `datasets/`, part B's after run, its comparison with the base, and every
   changed line under `src/tests/cldr/` and `src/tests/temporal/` with its class, its line at both commits and the
-  retained answer's line; [`fuel-parity.log`](after/fuel-parity.log), part C at each ceiling tried;
-  [`commits/`](after/commits/), the git reads behind the commit conditions; [`local/`](after/local/), as at the base;
-  and [`scripts/`](after/scripts/), every script that took or read these files, as run, each named `.txt`.
-- [`base/hashes.txt`](base/hashes.txt) and [`after/hashes.txt`](after/hashes.txt) hold the SHA-256 of every file of
+  retained answer's line; `fuel-parity.log`, part C at each ceiling tried;
+  `commits/`, the git reads behind the commit conditions; `local/`, as at the base;
+  and `scripts/`, every script that took or read these files, as run, each named `.txt`.
+- `base/hashes.txt` and `after/hashes.txt` hold the SHA-256 of every file of
   their folder outside `hosted/`, and each `hosted/hashes.txt` every file of that folder; `sha256sum -c` verifies each.
   [`manifest.json`](manifest.json) lists every file of the bundle at `collected-at`, the commit its digests describe,
   which holds the evidence; this README and the manifest are committed on top of it.
@@ -171,18 +171,18 @@ No `controls/` folder is added: no part of the rule defines a control.
 
 *(Noted 2026-11-11, at SJL-9.6's close-out.)* [`after-closures/`](after-closures/README.md), the closures at the after
 commit (section 4), is added after the manifest's `collected-at`, so `manifest.json` does not list it, as it does not
-list this README; its own [`hashes.txt`](after-closures/hashes.txt) holds the SHA-256 of every other file of it, which
+list this README; its own `hashes.txt` holds the SHA-256 of every other file of it, which
 `sha256sum -c` verifies. The list above is left as written.
 
-*(Noted 2026-11-12, at SJL-9's exit reading.)* [`exit-reading/`](exit-reading/), the head's rule checks and the deletion
+*(Noted 2026-11-12, at SJL-9's exit reading.)* `exit-reading/`, the head's rule checks and the deletion
 search that section 10 reads, is added after `after-closures/`, so `manifest.json` does not list it either; its own
-[`hashes.txt`](exit-reading/hashes.txt) holds the SHA-256 of every other file of it, which `sha256sum -c` verifies. The
+`hashes.txt` holds the SHA-256 of every other file of it, which `sha256sum -c` verifies. The
 list above and the note before this one are left as written.
 
 ### The commits, and the conditions the rule's header sets
 
-[`after/commits/commit-conditions.txt`](after/commits/commit-conditions.txt) is the output of
-[`commit-conditions.sh.txt`](after/scripts/commit-conditions.sh.txt), git reads alone. Every condition holds on those
+`after/commits/commit-conditions.txt` is the output of
+`commit-conditions.sh.txt`, git reads alone. Every condition holds on those
 reads, on reading 1 below for the third of the base's conditions. So no part is void.
 
 | Commit | Condition (the rule's header) | The git read, and what it shows |
@@ -194,7 +194,7 @@ reads, on reading 1 below for the third of the base's conditions. So no part is 
 | | descends from bundle `sjl-12-001`'s after commit `1de3af6` | yes |
 | | the after commit is its only first-parent successor that changes a path under `src/Broiler.VM.Profile.JavaScript*/`, `src/compositions/`, `eng/packages/` or `Directory.Packages.props` | `git rev-list --first-parent 3b33530d..68cad8b` is `68cad8b` alone, which changes paths under all four; the cut-over landed in one merge (reading 1) |
 | Part A's runs | dispatched from the default branch with forms both and the tested commit's forty-digit identifier, the workflow and the driver at the dispatched ref byte-identical to the base commit's | each `imported.txt` and `run.txt` names its tested commit and inputs; `.github/workflows/test262-evidence.yml` is blob `740a70f8…` and `eng/test262-evidence.py` blob `55f71ee3…` at the base, at the after commit, at `0ffc037f` (the base run's dispatched ref, the merge of #198) and at `11c53897` (the after run's, the merge of #199); so are `eng/run-test262.py`, `eng/collect-js-release-candidate.py`, `eng/compare-test262-forms.py` and the suite pin at all four |
-| Parts B and C | taken locally from a clean checkout of each commit | each from a clean `git archive` of its commit on tmpfs ([`base/local/archive.txt`](base/local/archive.txt), [`after/local/archive.txt`](after/local/archive.txt)), built in Release there |
+| Parts B and C | taken locally from a clean checkout of each commit | each from a clean `git archive` of its commit on tmpfs (`base/local/archive.txt`, `after/local/archive.txt`), built in Release there |
 
 **The data and the admitted proposals** (the same file). `JsCldrTables.g.cs` and `src/tests/cldr/pins/cldr.pin` have
 the same blob at both commits (rule N28). `SuiteFeatures.cs` differs between them by the `canonical-tz` entry, naming
@@ -209,10 +209,10 @@ base commit's, which both are.
 The local steps were taken on 2026-11-11 on this family's local machine: `linux-x64`, four logical processors,
 Ubuntu 24.04.5 LTS, .NET SDK 10.0.404, the native backend `x86-64-sysv` (reading 9). Each tree is a clean
 `git archive` of its commit on a tmpfs, and each root was built there in Release with `--disable-build-servers`,
-`MSBUILDDISABLENODEREUSE=1` and shared compilation off ([`build-roots.sh.txt`](after/scripts/build-roots.sh.txt)): the
+`MSBUILDDISABLENODEREUSE=1` and shared compilation off (`build-roots.sh.txt`): the
 slice compiler, the command-line root and the conformance root, one build at a time, with no warning in any build
-log. Every build and every run ran behind a hard gate ([`gate.sh.txt`](after/scripts/gate.sh.txt), with
-[`run.sh.txt`](after/scripts/run.sh.txt)) that waits, with no time limit, for a one-minute load of at most 1.0 and no
+log. Every build and every run ran behind a hard gate (`gate.sh.txt`, with
+`run.sh.txt`) that waits, with no time limit, for a one-minute load of at most 1.0 and no
 process whose executable (read from `/proc/<pid>/exe`, not a shell's command line) is `dotnet`, `testhost`,
 `VBCSCompiler`, `MSBuild`, `ilc`, `crossgen` or a `Broiler.*` program. Its `stop_servers` kills only a process whose
 own environment carries the run's tag; no build left one, and every gate log's `stop-servers` lines name none. Every
@@ -242,9 +242,9 @@ Each part decides alone, on the rule as its revision of 2026-11-04 reads it, fro
 
 | Part | Verdict | What it reads |
 |---|---|---|
-| A, test262 in both forms (section 6) | **MET**, on readings 1 to 6 and 9 to 11 below, readings 1, 3, 6 and 11 as the owner ruled on 2026-11-11 | [`after/parta/`](after/parta/): `completeness.txt`, `compare-wide-bytecode.log`, `compare-wide-native.log`, `changed-verdicts.tsv`, `c1-table.tsv`, `rows-named.txt`, `rerun/`, `race/` |
-| B, the reference datasets and the Intl checks (section 7) | **MET**, on readings 1 to 3, 7, 8 and 12 below, readings 1, 3, 7, 8 and 12 as the owner ruled on 2026-11-11 | [`base/datasets/`](base/datasets/), [`after/datasets/`](after/datasets/): `checks.log`, `named-checks.txt`, `files.sha256`, `compare.txt`, `part-b-lines.tsv`, `part-b-summary.txt` |
-| C, the fuel-parity twins (section 8) | **MET**, on readings 1, 2, 9 and 10 below, reading 1 as the owner ruled on 2026-11-11 | [`base/fuel-parity.log`](base/fuel-parity.log), [`after/fuel-parity.log`](after/fuel-parity.log), each side's `local/partc/attempts.tsv` |
+| A, test262 in both forms (section 6) | **MET**, on readings 1 to 6 and 9 to 11 below, readings 1, 3, 6 and 11 as the owner ruled on 2026-11-11 | `after/parta/`: `completeness.txt`, `compare-wide-bytecode.log`, `compare-wide-native.log`, `changed-verdicts.tsv`, `c1-table.tsv`, `rows-named.txt`, `rerun/`, `race/` |
+| B, the reference datasets and the Intl checks (section 7) | **MET**, on readings 1 to 3, 7, 8 and 12 below, readings 1, 3, 7, 8 and 12 as the owner ruled on 2026-11-11 | `base/datasets/`, `after/datasets/`: `checks.log`, `named-checks.txt`, `files.sha256`, `compare.txt`, `part-b-lines.tsv`, `part-b-summary.txt` |
+| C, the fuel-parity twins (section 8) | **MET**, on readings 1, 2, 9 and 10 below, reading 1 as the owner ruled on 2026-11-11 | `base/fuel-parity.log`, `after/fuel-parity.log`, each side's `local/partc/attempts.tsv` |
 
 *(Noted 2026-11-11, at the owner's rulings of that day, which the end of this section records.)* Each row's verdict
 read "**MET**", without the readings it rests on. Each now names the readings below that the part's verdict rests on,
@@ -266,7 +266,7 @@ on. No reading changes a verdict as far as the files show, except where the item
    each is SJL-9.4's ... and the base is the first one's first parent"), asks that the cut-over be one merge whose
    first parent is the base; a condition read over every later commit would change its answer with each merge after
    the cut-over. *Alternative:* every first-parent descendant of the base on the default branch today. Eight of the
-   nine merges after `68cad8b` change such paths ([`commit-conditions.txt`](after/commits/commit-conditions.txt)), the
+   nine merges after `68cad8b` change such paths (`commit-conditions.txt`), the
    SJL-13 and record merges among them, so the condition would fail and **every part would be void**. This change
    would count too: it changes JSD-0082, under `src/Broiler.VM.Profile.JavaScript/docs/`, and so would every later
    records change to that file.
@@ -280,7 +280,7 @@ on. No reading changes a verdict as far as the files show, except where the item
 4. **Part A's rows in one report only.** The comparison joins on path and variant and ignores a row present in one
    report only, and says how many. A `canonical-tz` file is one row with no variant at the base, skipped, and two
    rows after. *Taken:* those rows read from the reports themselves and listed beside the comparison's rows, so that
-   class C1's first kind, which names exactly them, is listed ([`part-a-tables.py.txt`](after/scripts/part-a-tables.py.txt));
+   class C1's first kind, which names exactly them, is listed (`part-a-tables.py.txt`);
    any other row in one report only would have been a regression, and there is none. *Alternative:* the comparison's
    rows alone; the C1 rows would go unlisted, and "every changed verdict ... is listed" could not be met.
 5. **How many re-runs (C4 (c')).** *Taken:* three one-process runs at each commit per path, alternating the commits,
@@ -324,7 +324,7 @@ on. No reading changes a verdict as far as the files show, except where the item
 11. **A (c') row whose re-runs agree on a wall-clock exhaustion.** *(Added 2026-11-11, at SJL-9.6's review.)* Row 13
     of section 6's (c') table, `staging/sm/TypedArray/sort_large_countingsort.js` [strict] in the native pair, is
     exhausted on the wall clock in all six of its re-runs
-    ([`rerun-wide-native.tsv`](after/parta/rerun/rerun-wide-native.tsv)).
+    (`rerun-wide-native.tsv`).
     *Taken:* "a (c') row whose re-runs agree is admitted", whatever they agree on, so the row is admitted without (e),
     as bundle `sjl-10-001` admitted rows whose re-runs agree on the wall clock. *Why:* the clause names agreement
     alone, and sends to (e) only "a (c') row whose re-runs differ". *Alternative:* an agreement on a wall-clock
@@ -334,7 +334,7 @@ on. No reading changes a verdict as far as the files show, except where the item
 12. **Part B: how much of a header "rewritten" covers in class Z8.** *(Added 2026-11-11, at SJL-9.6's review.)* The
     time-zone divergences' group header is six comment lines at the base and fifteen after: eight that give decision
     D15's reason, and a seven-line dated note quoting the old header
-    ([`part-b-lines.tsv`](after/datasets/part-b-lines.tsv), the comment rows `base:4` to `base:9` and `after:4` to
+    (`part-b-lines.tsv`, the comment rows `base:4` to `base:9` and `after:4` to
     `after:18`). Class Z8 admits "the comment lines that head those lines, rewritten to give decision D15's reason";
     class L18 reads "rewritten or added". *Taken:* a header rewritten at greater length, with its dated quote of the old
     text, is "rewritten" under Z8; the dated quote is how this family rewrites any text it keeps a record of. *Why:*
@@ -343,7 +343,7 @@ on. No reading changes a verdict as far as the files show, except where the item
     Z8, unlike L18, does not say "added"; they would be differences outside Z8 and L18 and part B NOT MET.
 13. **Which figures section 2 quotes (rule H5).** *(Added 2026-11-11, at SJL-9.6's review.)* *Taken:* section 2
     reads the logs it quotes, the machine records and the allowances the runs' commands set, which sections 6 and 8 read
-    too; and an archive's file count, which section 6 quotes from [`commands.log`](after/parta/commands.log), is a
+    too; and an archive's file count, which section 6 quotes from `commands.log`, is a
     property of the pin, not a suite total, as bundle `vm-5-002` quotes the same count. *Alternative:* H5 read strictly,
     under which readings 9 and 10's figures move to sections 6 and 8 and the file count is dropped. No verdict turns on
     it.
@@ -421,19 +421,19 @@ five files and `sources/ecma402.pin`, and changes the corpus's README, revision 
 revision 26's byte for byte.
 
 **The run.** The conformance root was built in Release with `--disable-build-servers` in the clean tree of `da4c07c`
-([`vectors/build-conformance.log`](vectors/build-conformance.log)), whose code is the rule commit's, `4cf9ca4`'s: the
+(`vectors/build-conformance.log`), whose code is the rule commit's, `4cf9ca4`'s: the
 two differ in documents, the pin's folder and the notices only. It was run there on the committed pin under
 `TZ=UTC`, with no `LANG` and no `LANGUAGE`, by a script that wrote each log whole: a header naming the commit, the
 build, the pin and its archive with their SHA-256, the host and the command; then the runner's output; then the exit
 code and the end time. The command names the report by its file name: it was written outside the tree, which stayed
 clean, and is kept here gzip-compressed. This family's Intl reads no host's ICU: the root is built with invariant
-globalization and reads its own CLDR 48.2.0 tables. [`vectors/hashes.txt`](vectors/hashes.txt) holds every file's
+globalization and reads its own CLDR 48.2.0 tables. `vectors/hashes.txt` holds every file's
 SHA-256, which `sha256sum -c` verifies.
 
 | Run | Taken | Result | Files |
 |---|---|---|---|
-| Revision 28 | At `da4c07c`, clean, on the committed pin, from 05:57Z on 2026-10-27 | 106,808 vectors: 106,767 match, 41 classified divergences and 0 unclassified differences, and no divergence that no longer holds | [`run-revision-28.log`](vectors/run-revision-28.log), [`run-revision-28.tsv.gz`](vectors/run-revision-28.tsv.gz) |
-| Its negative control | The same, with `--mutate intl/numbers-and-text/decimal/0001` | 106,766 match, the same 41 classified divergences, and 1 unclassified difference, the mutated vector | [`run-negative-control-revision-28.log`](vectors/run-negative-control-revision-28.log), [`run-negative-control-revision-28.tsv.gz`](vectors/run-negative-control-revision-28.tsv.gz) |
+| Revision 28 | At `da4c07c`, clean, on the committed pin, from 05:57Z on 2026-10-27 | 106,808 vectors: 106,767 match, 41 classified divergences and 0 unclassified differences, and no divergence that no longer holds | `run-revision-28.log`, `run-revision-28.tsv.gz` |
+| Its negative control | The same, with `--mutate intl/numbers-and-text/decimal/0001` | 106,766 match, the same 41 classified divergences, and 1 unclassified difference, the mutated vector | `run-negative-control-revision-28.log`, `run-negative-control-revision-28.tsv.gz` |
 
 **This family matches every vector of revision 28 or differs exactly as its `divergence.broiler-vm` field says.** The
 41 classified divergences are the 41 vectors that carry such a field: 18 of row Z8 and 18 of row L9, `normative` at
@@ -445,7 +445,7 @@ does not classify, which JSD-0082 names as falsifying it.
 
 **The run agrees row for row with the one Broiler.JS's bundle retains** of this family on revision 28 at `4cf9ca4`,
 on the corpus at `2f240fec` (its `engine/broiler-vm-run-revision-28.tsv.gz`).
-[`vectors/comparison-revision-28.txt`](vectors/comparison-revision-28.txt) holds the comparison.
+`vectors/comparison-revision-28.txt` holds the comparison.
 - Every row has the same id, expected value, rendering and verdict in both, the Intl area's 3,496 and every other.
 - The rows of the other areas are the same byte for byte.
 - 11 rows of the Intl area differ, in their class alone: `normative` there, `divergence` here, and a match in both.
@@ -473,7 +473,7 @@ the after commit `68cad8b`, from a clean checkout of it, by the same step and me
 package's identity is `cutover/closures/`'s byte for byte; each Native AOT image record has a new digest, on a newer
 SDK and Native AOT compiler; and the transcripts differ in timings, the heap plateau check's readings, the addresses
 five checks print and the order of the build's per-project lines alone
-([`after-closures/compare.txt`](after-closures/compare.txt)). Rule I3, run there on the image records of the four
+(`after-closures/compare.txt`). Rule I3, run there on the image records of the four
 roots it reads, holds. This too is no run of the rule, and the composition register's rows do not move: the four
 compiling roots' rows name bundle `sjl-13-001`'s later closures since SJL-13.3's step 1, and the execution-only
 root's row names `cutover/closures/`, whose closure and catalog for that root `after-closures/` reproduces byte for
@@ -508,16 +508,16 @@ expectations move only where row Z8's `per-engine.broiler-vm` fields go.
 **The runs.** Each was taken by a script that wrote its log whole: a header naming the commit, the tree, the build, the
 pin and its archive with their SHA-256, the host and the command; then the runner's output; then the exit code and the
 end time. Each was run under `TZ=UTC`, with no `LANG`, `LANGUAGE` or `LC_ALL`, with the report written outside the tree
-and kept here gzip-compressed. This family's Intl reads no host's ICU. [`vectors/hashes.txt`](vectors/hashes.txt) holds
+and kept here gzip-compressed. This family's Intl reads no host's ICU. `vectors/hashes.txt` holds
 every file's SHA-256, which `sha256sum -c` verifies.
 - **The base** is `0ffc037f`, this repository's default branch (the merge of Broiler-Platform/Broiler.VM#198), on the
   pin it commits, revision 32. Its answers were taken first, before the pin moved, in a clean checkout of that commit,
   by a script whose log had no header. The run kept here was taken again afterwards, so that its log has one, in a tree
   that `git archive` wrote of that commit, `docs/evidence/` left out, where the conformance root was built in Release
-  with `--disable-build-servers` ([`vectors/build-conformance-base-revision-32.log`](vectors/build-conformance-base-revision-32.log));
+  with `--disable-build-servers` (`vectors/build-conformance-base-revision-32.log`);
   its report is the first one's byte for byte.
 - **The run on revision 38** was taken at `61394d0`, clean, on the committed pin, with the root built in Release with
-  `--disable-build-servers` in that tree ([`vectors/build-conformance-revision-38.log`](vectors/build-conformance-revision-38.log)).
+  `--disable-build-servers` in that tree (`vectors/build-conformance-revision-38.log`).
   `61394d0`'s code is `0ffc037f`'s: the two differ in the pin's folder and the notices alone.
   *(Added 2026-11-11, at review.)* The SHA-256 its log records for `vectors.pin` is that of the pin `61394d0` commits.
   The later commits of this change edit the pin's header comments alone, so the file at their head hashes otherwise; its
@@ -527,15 +527,15 @@ every file's SHA-256, which `sha256sum -c` verifies.
 
 | Run | Taken | Result | Files |
 |---|---|---|---|
-| Revision 32, the base | At `0ffc037f`, from its archive, on its pin, from 07:50Z on 2026-11-11 | 108,759 vectors: 108,541 match, 65 of them where a divergence no longer holds, 61 classified divergences and 157 unclassified differences; exit code 1 | [`run-base-revision-32.log`](vectors/run-base-revision-32.log), [`run-base-revision-32.tsv.gz`](vectors/run-base-revision-32.tsv.gz) |
-| Revision 38 | At `61394d0`, clean, on the committed pin, from 07:34Z on 2026-11-11 | 111,157 vectors: 111,096 match, 24 of them where a divergence no longer holds, 61 classified divergences and 0 unclassified differences | [`run-revision-38.log`](vectors/run-revision-38.log), [`run-revision-38.tsv.gz`](vectors/run-revision-38.tsv.gz) |
-| Its negative control | The same, with `--mutate time-zones/formatter-zone/0001` | 111,095 match, the same 61 classified divergences, and 1 unclassified difference, the mutated vector | [`run-negative-control-revision-38.log`](vectors/run-negative-control-revision-38.log), [`run-negative-control-revision-38.tsv.gz`](vectors/run-negative-control-revision-38.tsv.gz) |
+| Revision 32, the base | At `0ffc037f`, from its archive, on its pin, from 07:50Z on 2026-11-11 | 108,759 vectors: 108,541 match, 65 of them where a divergence no longer holds, 61 classified divergences and 157 unclassified differences; exit code 1 | `run-base-revision-32.log`, `run-base-revision-32.tsv.gz` |
+| Revision 38 | At `61394d0`, clean, on the committed pin, from 07:34Z on 2026-11-11 | 111,157 vectors: 111,096 match, 24 of them where a divergence no longer holds, 61 classified divergences and 0 unclassified differences | `run-revision-38.log`, `run-revision-38.tsv.gz` |
+| Its negative control | The same, with `--mutate time-zones/formatter-zone/0001` | 111,095 match, the same 61 classified divergences, and 1 unclassified difference, the mutated vector | `run-negative-control-revision-38.log`, `run-negative-control-revision-38.tsv.gz` |
 
 The 18 vectors whose `out` is a status are skipped in each run and named in its summary line.
 
 **This family matches every vector of revision 38 or differs exactly as its `divergence.broiler-vm` field says, and
-leaves none unclassified.** [`vectors/comparison-revision-38.txt`](vectors/comparison-revision-38.txt), written by
-[`vectors/compare-revision-38.py`](vectors/compare-revision-38.py), compares the two runs row by row and reads the two
+leaves none unclassified.** `vectors/comparison-revision-38.txt`, written by
+`vectors/compare-revision-38.py`, compares the two runs row by row and reads the two
 corpora record by record. Every verdict that moves is attributed there, and none is left unattributed:
 - **the 41 vectors of the retired fields**, 18 of row Z8 in `intl/date-times/zones/`, 18 of row L9 in
   `intl/locales/subdivision/` and 5 of row L18 in `intl/locales/collations/`, move from a match where the divergence no
@@ -569,21 +569,21 @@ falsifying it. This section is no part of the rule's parts A to C, and nothing i
 
 **MET.** "MET if and only if all four runs are complete as above, every changed verdict of the bytecode pair is in C1
 or C4 and is listed, and the native pair meets the same conditions."
-- **All four runs are complete** ([`after/parta/completeness.txt`](after/parta/completeness.txt), read off the
-  imported artifacts by [`part-a-tables.py.txt`](after/scripts/part-a-tables.py.txt)). In each form at each commit:
+- **All four runs are complete** (`after/parta/completeness.txt`, read off the
+  imported artifacts by `part-a-tables.py.txt`). In each form at each commit:
   sixteen shard logs of sixteen, and the merge took sixteen shard reports; the run log's exit code is 1 in the bytecode
   form and 4 in the native form, both of which completeness admits; the merged report's retention object says
   retainable, its coverage is whole and it accounts for every variant; the binaries log has one distinct list of
   assemblies. Every runner and the merging job ran image `ubuntu24` 20261101.360.1 with SDK 10.0.404 at both runs.
-- **The comparisons** ([`compare-wide-bytecode.log`](after/parta/compare-wide-bytecode.log),
-  [`compare-wide-native.log`](after/parta/compare-wide-native.log)) are `eng/compare-test262-forms.py --same-form` as the
+- **The comparisons** (`compare-wide-bytecode.log`,
+  `compare-wide-native.log`) are `eng/compare-test262-forms.py --same-form` as the
   base commit holds it (the same blob after), the base's report as control and the after's as candidate, the native
   pair with `--exempt-guest-loads` over the pin's archive extracted whole: its SHA-256 is the archive's, it holds the
-  pin's 56,560 files and `tar --compare` finds no difference ([`commands.log`](after/parta/commands.log)). Each exits 0:
+  pin's 56,560 files and `tar --compare` finds no difference (`commands.log`). Each exits 0:
   every row each lists is in class (c'). Each also ignores 57 rows present in one report only, which section 2's
   reading 4 reads.
-- [`changed-verdicts.tsv`](after/parta/changed-verdicts.tsv) lists every changed row of both pairs with its class, and
-  [`c1-table.tsv`](after/parta/c1-table.tsv) every C1 row with its path, variant, row and clause.
+- `changed-verdicts.tsv` lists every changed row of both pairs with its class, and
+  `c1-table.tsv` every C1 row with its path, variant, row and clause.
 
 **C1, row Z8, its first kind: 38 variants in each pair**, both variants of each of the 19 files below. Each claims
 `canonical-tz`, is one row at the base, skipped with "the test claims the proposed feature `canonical-tz`", and passes
@@ -619,14 +619,14 @@ kind ("a variant failing at the base that passes after because the formatter rep
 no row, and neither have rows L18 and L9, which the rule expects to reach no scored variant. **No C1 row is of a kind
 the rule does not name, so none is a finding against JSD-0082's correspondence.**
 
-**What the rule's "How it is read" names** ([`rows-named.txt`](after/parta/rows-named.txt), from
-[`part-a-rows.py.txt`](after/scripts/part-a-rows.py.txt)). Rows S7's and T8's four files pass in both variants at both
+**What the rule's "How it is read" names** (`rows-named.txt`, from
+`part-a-rows.py.txt`). Rows S7's and T8's four files pass in both variants at both
 commits, in both forms, so they keep their base verdicts. Every `getCollations` file claims `Intl.Locale-info` and is
 skipped at both commits. The `Intl.NumberFormat-v3` and `Intl.Locale-info` skips are the same rows at both commits.
 
 **C4 (c'): two rows in the bytecode pair and eleven in the native pair**, every one exhausted at both commits, on the
-wall clock at one side. Their re-runs ([`rerun/`](after/parta/rerun/), by
-[`part-a-rerun.sh.txt`](after/scripts/part-a-rerun.sh.txt)) are each one process of the conformance root over the
+wall clock at one side. Their re-runs (`rerun/`, by
+`part-a-rerun.sh.txt`) are each one process of the conformance root over the
 row's path, built in Release from a clean archive of its commit, under the wide manifest, the row's form, fuel
 100,000,000 and a wall clock of 5,000 ms, with `--expect` against the commit's retained pin, three at each commit,
 alternating the commits (section 2's reading 5). Every run's log reads the pin's content digest, and each exits 1, as
@@ -652,7 +652,7 @@ Every re-run is an exhaustion; the table gives its dimension. **Twelve rows' re-
 Row 13's agree on the wall clock: the rule admits a (c') row whose re-runs agree, whatever they agree on, as bundle
 `sjl-10-001` read it, so it is not raced (section 2's reading 11, which gives the alternative).
 
-**C4 (e)** ([`race/`](after/parta/race/)). Row 11, `staging/sm/Date/dst-offset-caching-4-of-8.js` [strict] in the
+**C4 (e)** (`race/`). Row 11, `staging/sm/Date/dst-offset-caching-4-of-8.js` [strict] in the
 native pair, ran alone once more at each commit with the part's fuel allowance and ten times its wall clock, 50,000
 ms, nothing else on the machine, from 10:30:37Z to 10:30:59Z. **It gives Exhausted/Fuel at both commits**: the same
 verdict, neither a wall-clock exhaustion nor an internal defect, so (e) admits it. The process ran the path, so its
@@ -671,20 +671,20 @@ clock and another allowance. The floor verdicts in the imported artifacts decide
 **MET.** "MET if and only if every check named passes at both commits, and every difference between the two commits
 under src/tests/cldr/ and src/tests/temporal/ is in Z8 or L18 and is listed."
 - **Every named check passes at both commits.** The slice compiler, built in Release at each commit, ran `--checks
-  --verbose` once ([`base/datasets/checks.log`](base/datasets/checks.log), [`after/datasets/checks.log`](after/datasets/checks.log),
-  each with the digest of its binary), and exited 0 at both. [`named-checks.txt`](after/datasets/named-checks.txt) at
+  --verbose` once (`base/datasets/checks.log`, `after/datasets/checks.log`,
+  each with the digest of its binary), and exited 0 at both. `named-checks.txt` at
   each commit holds the 34 lines of the checks the rule names, every check of `IntlChecks.cs` under `intl/i0/` to
   `intl/i4/`, `tzdb/` and `temporal/` as the base commit spells them
-  ([`named-check-names.txt`](base/datasets/named-check-names.txt); its two templates, `{kind}` and `{granularity}`,
+  (`named-check-names.txt`; its two templates, `{kind}` and `{granularity}`,
   stand for the two root-collation checks and the three break-test checks), the area's and the guards': every one is
-  `ok` at both, by [`datasets.py.txt`](after/scripts/datasets.py.txt). `IntlChecks.cs` names the same checks at both
+  `ok` at both, by `datasets.py.txt`. `IntlChecks.cs` names the same checks at both
   commits.
 - **Every difference under `src/tests/cldr/` and `src/tests/temporal/` is in Z8 or L18, and is listed**
-  ([`after/datasets/part-b-lines.tsv`](after/datasets/part-b-lines.tsv), each line with its class, its line at both
-  commits and the retained answer's line, and [`part-b-summary.txt`](after/datasets/part-b-summary.txt), by
-  [`part-b-classify.py.txt`](after/scripts/part-b-classify.py.txt), git reads alone). Two files differ, the two
+  (`after/datasets/part-b-lines.tsv`, each line with its class, its line at both
+  commits and the retained answer's line, and `part-b-summary.txt`, by
+  `part-b-classify.py.txt`, git reads alone). Two files differ, the two
   divergences files below; no program, no retained answer, no README and nothing under `src/tests/temporal/` changes
-  ([`compare.txt`](after/datasets/compare.txt), and `files.sha256` at both commits, 181 files each, two digests
+  (`compare.txt`, and `files.sha256` at both commits, 181 files each, two digests
   different).
 
 | File | Class | Lines | How |
@@ -708,7 +708,7 @@ passes at both commits; its output reads "the family's data answered `-04:00 3 A
 without the release `-04:00 3 Asia/Kolkata`" at the base and "`-04:00 3 Asia/Calcutta`" in both places after, and the
 literal it is compared with in `IntlChecks.cs` moves from `own == "-04:00 3 Asia/Kolkata"` to
 `own == "-04:00 3 Asia/Calcutta"`, with a comment, and nothing else in the file moves (the whole diff is in
-[`compare.txt`](after/datasets/compare.txt)). Every other guard prints the base's line word for word.
+`compare.txt`). Every other guard prints the base's line word for word.
 
 **Two area checks print another count, with their verdicts ok** (section 2's reading 7):
 `intl/i4/locales-match-icu` reads 158 lines as the divergences name them where the base read 132, the 26 L18 lines
@@ -721,15 +721,15 @@ removed. Every other named check prints the base's line word for word.
 
 **MET.** "MET if and only if every twin, in both forms, after gives the verdict it gave at the base at each ceiling
 tried, and completes with the base's answer where it completes."
-- **The base** ([`base/fuel-parity.log`](base/fuel-parity.log)): each of the ten `*.small.js` twins of
+- **The base** (`base/fuel-parity.log`): each of the ten `*.small.js` twins of
   `src/tests/forms/wide` had its smallest completing fuel allowance bisected under the bytecode form, with the
   command-line root built in Release at the base. Each completes at that figure and is refused with
   `AllowanceExhausted on Fuel` at one less, in both forms, with the same answer in both.
-- **After** ([`after/fuel-parity.log`](after/fuel-parity.log)): each twin, in the bytecode form and in the native form
+- **After** (`after/fuel-parity.log`): each twin, in the bytecode form and in the native form
   under `x86-64-sysv`, completes at its base figure with the base's answer and is refused on fuel at one less, as at
   the base, 20 rows of 20.
 - The wall allowance is 600,000 ms at both commits, and no row ran out of it. Every attempt's command, exit code and
-  last line is in each side's `local/partc/attempts.tsv`, by [`twins.py.txt`](after/scripts/twins.py.txt), which restates
+  last line is in each side's `local/partc/attempts.tsv`, by `twins.py.txt`, which restates
   bundles `sjl-5-001`'s and `sjl-4-001`'s twin steps.
 - Every figure and answer is bundle `sjl-13-001`'s base's and bundle `sjl-10-001`'s, so the cut-over moved no charge
   outside the area, as decision D18 requires.
@@ -786,36 +786,36 @@ when this reading was taken. The evidence is this bundle's:
 - the run of the rule at the base `3b33530d` and the after commit `68cad8b` (sections 2 and 6 to 8);
 - the closures at the after commit, [`after-closures/`](after-closures/README.md), with rule I3 run there on the image
   records and the whole architecture suite with it (its "Rule I3 on the image records");
-- **the head's rule checks**, [`exit-reading/`](exit-reading/), taken for this reading: a clean `git archive` of
-  `7461cf86` on a tmpfs ([`local/archive.txt`](exit-reading/local/archive.txt)), whose scratch folder and TRX folder
+- **the head's rule checks**, `exit-reading/`, taken for this reading: a clean `git archive` of
+  `7461cf86` on a tmpfs (`local/archive.txt`), whose scratch folder and TRX folder
   are named `base` in the retained records though they hold the head `7461cf86`, not the rule's base commit
   `3b33530d`, the solution built there in Release with `--disable-build-servers`, with no warning
-  ([`build-solution.out.txt`](exit-reading/local/build-solution.out.txt),
-  [`build-warnings.txt`](exit-reading/local/build-warnings.txt), empty), then the architecture suite and the contract
-  tests with `--no-build`, each passing ([`test-architecture.out.txt`](exit-reading/local/test-architecture.out.txt),
-  [`test-contract.out.txt`](exit-reading/local/test-contract.out.txt)). The architecture suite wrote a TRX of every
-  test, which is not retained ([`architecture-trx.sha256`](exit-reading/architecture-trx.sha256)); its rows for rules I1
-  to I7, N27 and N28 are [`rules.tsv`](exit-reading/rules.tsv), each `Passed`, by
-  [`rules-from-trx.py.txt`](exit-reading/scripts/rules-from-trx.py.txt). Each step ran behind the idle gate section 2
-  describes ([`gate.log`](exit-reading/local/gate.log), [`checks.sh.txt`](exit-reading/scripts/checks.sh.txt)), whose
+  (`build-solution.out.txt`,
+  `build-warnings.txt`, empty), then the architecture suite and the contract
+  tests with `--no-build`, each passing (`test-architecture.out.txt`,
+  `test-contract.out.txt`). The architecture suite wrote a TRX of every
+  test, which is not retained (`architecture-trx.sha256`); its rows for rules I1
+  to I7, N27 and N28 are `rules.tsv`, each `Passed`, by
+  `rules-from-trx.py.txt`. Each step ran behind the idle gate section 2
+  describes (`gate.log`, `checks.sh.txt`), whose
   `stop-servers` lines name no leftover process;
-- [`exit-reading/deletion-search.txt`](exit-reading/deletion-search.txt), git reads alone at `7461cf86`
-  ([`deletion-search.sh.txt`](exit-reading/scripts/deletion-search.sh.txt)): every file and type of this family's
+- `exit-reading/deletion-search.txt`, git reads alone at `7461cf86`
+  (`deletion-search.sh.txt`): every file and type of this family's
   deletion list, as the milestone's SJL-9.4 and JSD-0082's decision D24 give it, searched in the tree.
 
 The head carries the merges after the after commit, SJL-13's step 1 among them, and the commits that carry this section
 change documents and `exit-reading/` alone, so the code they hold is `7461cf86`'s. Between the after commit and the
-head, `JsCldrTables.g.cs` and `src/tests/cldr/pins/cldr.pin` keep their blobs. [`exit-reading/hashes.txt`](exit-reading/hashes.txt)
+head, `JsCldrTables.g.cs` and `src/tests/cldr/pins/cldr.pin` keep their blobs. `exit-reading/hashes.txt`
 holds the SHA-256 of every other file of that folder, which `sha256sum -c` verifies; `manifest.json` does not list it,
 as it does not list `after-closures/`.
 
 | Clause | Its words | Read from, at the commit | Reading, and what it rests on |
 |---|---|---|---|
-| 11 | "Rules `I1` to `I7` hold, and rule `I4` agrees with the CLDR pin." | [`rules.tsv`](exit-reading/rules.tsv) and the architecture suite at `7461cf86`; at the after commit `68cad8b`, the whole suite passing with the image records in place ([`after-closures/local/i3-architecture-2.out.txt`](after-closures/local/i3-architecture-2.out.txt)); [`deletion-search.txt`](exit-reading/deletion-search.txt) | **Read met** at `7461cf86`, and at `68cad8b`: every test of rules I1 to I7 passes, in a suite that passes whole. Rule I4's CLDR clause (`I4_The_Cldr_Pin_Equals_The_Homes_And_Every_Declared_Intl_Version_The_Pins`) holds this family's `cldr.pin` equal to the home's, header line by header line and entry by entry, at the Broiler.JS commit the rule records, `ff54e1d8`, and the generator's declared CLDR release to the pin, and its witness of a pin and a generator that differ is reported. Of SJL-9.4's deletion list, the files and types are read by the search, which finds no listed file and no declaration of a listed type in the tree, and the members, the `JsIntlTables` decoders and their lazies, the cores of the `JsRealm.*` Intl files and `SupportedValuesOf`'s core, through rule I5's register alone, which holds SJL-9.4's deleted types and members, none declared again; at the after commit the list is read through the register alone. Rule I3 holds on the project graph at the head and, at the after commit, on the image records of the four roots it reads. It rests on no revision and no ruling |
-| 12 | "N27 and N28 regenerate the `.Intl` table with the home's generator from Broiler.VM's pins, and hold it byte for byte under its budget." | [`rules.tsv`](exit-reading/rules.tsv) at `7461cf86`; section 2's "The data and the admitted proposals"; the blob reads above | **Read met** at `7461cf86`, on the clause as revised on 2026-10-11, before SJL-9 began, which the milestone records with the text it replaced ("N27 and N28 are re-homed."). Rule N27's tests hold the archive the pin describes, declared binary and recorded, and refuse a changed input byte and a file stating another release; rule N28's regenerate `JsCldrTables.g.cs` with the home's generator, the test-only package `Broiler.ECMAScript.Generation` that `Directory.Packages.props` pins, from this family's pins, byte for byte and alike twice, refuse a hand edit and a changed archive, carry the archived CLDR licence in the notices and hold the table data under rule N28's budget, which its register row states (JSC-321, SJL-9.2c). The table and the pin are the same blobs at the base, the after commit and the head. It rests on no ruling |
+| 11 | "Rules `I1` to `I7` hold, and rule `I4` agrees with the CLDR pin." | `rules.tsv` and the architecture suite at `7461cf86`; at the after commit `68cad8b`, the whole suite passing with the image records in place (`after-closures/local/i3-architecture-2.out.txt`); `deletion-search.txt` | **Read met** at `7461cf86`, and at `68cad8b`: every test of rules I1 to I7 passes, in a suite that passes whole. Rule I4's CLDR clause (`I4_The_Cldr_Pin_Equals_The_Homes_And_Every_Declared_Intl_Version_The_Pins`) holds this family's `cldr.pin` equal to the home's, header line by header line and entry by entry, at the Broiler.JS commit the rule records, `ff54e1d8`, and the generator's declared CLDR release to the pin, and its witness of a pin and a generator that differ is reported. Of SJL-9.4's deletion list, the files and types are read by the search, which finds no listed file and no declaration of a listed type in the tree, and the members, the `JsIntlTables` decoders and their lazies, the cores of the `JsRealm.*` Intl files and `SupportedValuesOf`'s core, through rule I5's register alone, which holds SJL-9.4's deleted types and members, none declared again; at the after commit the list is read through the register alone. Rule I3 holds on the project graph at the head and, at the after commit, on the image records of the four roots it reads. It rests on no revision and no ruling |
+| 12 | "N27 and N28 regenerate the `.Intl` table with the home's generator from Broiler.VM's pins, and hold it byte for byte under its budget." | `rules.tsv` at `7461cf86`; section 2's "The data and the admitted proposals"; the blob reads above | **Read met** at `7461cf86`, on the clause as revised on 2026-10-11, before SJL-9 began, which the milestone records with the text it replaced ("N27 and N28 are re-homed."). Rule N27's tests hold the archive the pin describes, declared binary and recorded, and refuse a changed input byte and a file stating another release; rule N28's regenerate `JsCldrTables.g.cs` with the home's generator, the test-only package `Broiler.ECMAScript.Generation` that `Directory.Packages.props` pins, from this family's pins, byte for byte and alike twice, refuse a hand edit and a changed archive, carry the archived CLDR licence in the notices and hold the table data under rule N28's budget, which its register row states (JSC-321, SJL-9.2c). The table and the pin are the same blobs at the base, the after commit and the head. It rests on no ruling |
 | 13 | "Whole-suite test262 in both forms, and the Intl reference datasets, meet the area rule." | parts A and B of [`decision-rule-area.md`](decision-rule-area.md), as [`decision-rule-area-revised-2026-11-04.md`](decision-rule-area-revised-2026-11-04.md) reads it, at `3b33530d` and `68cad8b` (sections 2, 6 and 7) | **Read met.** Part A is MET (section 6): all four hosted runs complete, every changed verdict in class C1, row Z8's `canonical-tz` variants, or C4. Part B is MET (section 7): every named check passes at both commits, and every difference under `src/tests/cldr/` and `src/tests/temporal/` is in class Z8 or L18 and is listed. Part C, the rule's third part, is MET too (section 8). It rests on a revision and on rulings: on the rule's revision of 2026-11-04, filed before any of its runs on the owner's decision of that day, for part B's class Z8, which the owner's ruling "Revised rule governs" (reading 3) makes the rule for every part; and on the owner's rulings of 2026-11-11 on readings 1 ("Up to after commit"), 6 and 11 ("Accept both", part A) and 7, 8 and 12 ("Accept all three", part B). Readings 2, 4, 5, 9, 10 and 13 stay as taken, unruled; two of their alternatives say more than that, reading 4's and reading 9's, as section 2 records, and neither was put to the owner |
 | 14 | "Every root is published and run in three modes." | [`after-closures/`](after-closures/README.md), at `68cad8b` | **Read met** at `68cad8b` for every JavaScript root this machine can publish (as the bundles of SJL-3, SJL-8 and SJL-10 read the clause), ExecutionOnly, SliceCompiler, Conformance, Cli and PolyglotCli, each published and run under the JIT, trimming and Native AOT, every publish and run exiting as it should; every closure, catalog and admitted package's identity is SJL-9.4's (`cutover/closures/`) byte for byte, and every other difference is attributed. It rests on no revision and no ruling, and on an exclusion: the Android root is EX-126 (bundle `sjl-3-001`), as at SJL-8's clause 16 |
-| 15 | "Optionality is unchanged, as rule `I3` shows." | [`after-closures/`](after-closures/README.md)'s rule I3 on the image records at `68cad8b`; rule I3 at `7461cf86` ([`rules.tsv`](exit-reading/rules.tsv)) | **Read met.** At the after commit rule I3 holds on the Native AOT images of ExecutionOnly, SliceCompiler, Conformance and Cli as on the project graph: no compiler-free root holds a shared frontend assembly, and no root carries optional data `docs/compositions.md` does not declare. At the head it holds on the graph, with its witnesses. The `.Intl` assembly keeps its table byte for byte (clause 12). It rests on no revision and no ruling |
+| 15 | "Optionality is unchanged, as rule `I3` shows." | [`after-closures/`](after-closures/README.md)'s rule I3 on the image records at `68cad8b`; rule I3 at `7461cf86` (`rules.tsv`) | **Read met.** At the after commit rule I3 holds on the Native AOT images of ExecutionOnly, SliceCompiler, Conformance and Cli as on the project graph: no compiler-free root holds a shared frontend assembly, and no root carries optional data `docs/compositions.md` does not declare. At the head it holds on the graph, with its witnesses. The `.Intl` assembly keeps its table byte for byte (clause 12). It rests on no revision and no ruling |
 
 **Clause 5, completed.** Clause 5 reads "Its vectors and reference datasets pass.", and JSD-0082's decision D22 reads
 it as "the vectors at library level, plus the differential check over the dataset inputs, plus both engines' dataset
@@ -825,10 +825,10 @@ Broiler-Platform/Broiler.JS#1113 as `6758d47e`). The last piece is this family's
 the slice compiler's checks over this family's Intl reference datasets under `src/tests/cldr/` and the Temporal Intl
 programs under `src/tests/temporal/`, every Intl, tzdb and Temporal check `IntlChecks.cs` names, run once at each
 commit from a clean archive. **At the after commit every named check passes**
-([`after/datasets/checks.log`](after/datasets/checks.log), [`named-checks.txt`](after/datasets/named-checks.txt)), as at
-the base ([`base/datasets/named-checks.txt`](base/datasets/named-checks.txt)), and the datasets' programs and retained
+(`after/datasets/checks.log`, `named-checks.txt`), as at
+the base (`base/datasets/named-checks.txt`), and the datasets' programs and retained
 answers are the base's byte for byte, the divergences files moving only by classes Z8 and L18, each line listed
-([`part-b-lines.tsv`](after/datasets/part-b-lines.tsv)). So this family's datasets pass after its cut-over, as part B
+(`part-b-lines.tsv`). So this family's datasets pass after its cut-over, as part B
 reads them, on the revision and the rulings clause 13 names for part B. **Clause 5 reads met over both repositories**:
 for Broiler.JS's share on its part C as revised on 2026-11-10, after its local pre-check runs had been seen, which is
 weaker evidence (the owner's ruling "Dated part C revision"), and for this family's on part B as clause 13 reads it.

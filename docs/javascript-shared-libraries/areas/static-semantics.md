@@ -37,16 +37,16 @@ Each lowering takes its **back-end** decisions from those facts.
 
 | Fact | Broiler.VM (wide) | Broiler.VM (slice) | Broiler.JS |
 |---|---|---|---|
-| Declarations and conflicts | Parser (`LexicallyDeclaredNames`, `VarDeclaredNames`, `ValidateDeclaredNames`); the binder pass's declarations in source order, which the lowering's `Scope.Declare` allocates *(revised 2026-10-25, at SJL-12.6 item 1, `3fa4b39`: the cell ended "the lowering's `Scope.Declare`")* | `SliceStaticSemantics` | Parser (`FastScope`), compiler (`FastFunctionScope`) |
+| Declarations and conflicts | Parser (`LexicallyDeclaredNames`, `VarDeclaredNames`, `ValidateDeclaredNames`); the binder pass's declarations in source order, which the lowering's `Scope.Declare` allocates | `SliceStaticSemantics` | Parser (`FastScope`), compiler (`FastFunctionScope`) |
 | Resolution | The lowering: static (hops, slot), dynamic for `with` and sloppy direct `eval` (`Shadowable`) | The binding table, refusing unresolvable names | The compiler, tied to its expression variables |
 | `arguments` | A syntactic over-approximation (`UsesArguments`) | (none) | The compiler |
 | Direct-`eval` contamination | `EvalVariables`, `SeparateBody`, `ParametersMakeClosures` | (none) | `DirectEvalSupport` |
-| Annex B.3.3 | `ScanAnnexB`, in the binder pass, whose aliases and admitted declarations the lowering reads *(revised 2026-10-25, at SJL-12.6 item 1, `3fa4b39`: the cell read "`ScanAnnexB`, in the lowering")* | refused | Parser names, compiler bindings |
-| Private names, `super`, `new.target`, `return`, labels | The binder pass: each class's private names and each jump's target as facts, and their early errors; the lowering keeps an exit stack of its own for emission *(revised 2026-10-25, at SJL-12.6 items 1 and 2, `3fa4b39` and `daa92eb`: the cell read "Lowering")* | refused | Compiler, `SyntaxValidation` |
+| Annex B.3.3 | `ScanAnnexB`, in the binder pass, whose aliases and admitted declarations the lowering reads | refused | Parser names, compiler bindings |
+| Private names, `super`, `new.target`, `return`, labels | The binder pass: each class's private names and each jump's target as facts, and their early errors; the lowering keeps an exit stack of its own for emission | refused | Compiler, `SyntaxValidation` |
 | Function names | Lowering (`CompileNamedValue`); `export default` naming in the parser | (none) | Settable `InferenceName` on the tree |
 | Free names and captures | None: every binding lives in an environment record | (none) | `FreeNameScan` |
-| Coupled with emission | The binder pass collects, and `HoistProgram`, `HoistFunction` and `HoistEval` read its facts and emit; evaluation scope-map rows are still recorded during emission *(revised 2026-10-25, at SJL-12.6 item 1, `3fa4b39`: the cell read "**Yes**: `HoistProgram`, `HoistFunction` and `HoistEval` collect **and** emit")* | **Yes**: the analysis allocates frame slots | **Yes**: scope objects tied to expression variables |
-| Deterministic order | Source order in the wide hoisting, by construction, with two checks rows that are stage JSB-1's standing check *(revised 2026-10-25, at SJL-12.6 item 3, `066abef`: the cell read "Dictionary insertion order in the wide hoisting (stage JSB-1)")* | Yes | Dictionary enumeration order |
+| Coupled with emission | The binder pass collects, and `HoistProgram`, `HoistFunction` and `HoistEval` read its facts and emit; evaluation scope-map rows are still recorded during emission | **Yes**: the analysis allocates frame slots | **Yes**: scope objects tied to expression variables |
+| Deterministic order | Source order in the wide hoisting, by construction, with two checks rows that are stage JSB-1's standing check | Yes | Dictionary enumeration order |
 
 SJL-12 separates Broiler.VM's wide binder from its emission and makes it deterministic. That
 separated binder is what SJL-15 replaces with the shared model.
@@ -72,8 +72,7 @@ that had not been taken when this note was written, and SJL-12 cannot meet its g
 A sketch of the shape. The design is filed in
 [JSD-0080](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0080-the-shared-frontend-contract-and-the-in-place-preparation.md),
 section "The semantic model's design", at SJL-12.1. The home's design document, `Broiler.ECMAScript/docs/frontend/design.md`
-in the Broiler.JS repository, restates it. Where the two differ, JSD-0080 and this design rule. *(Revised
-2026-10-19, at SJL-12.1, by JSD-0080 decisions D5 and D41. The sentence read "The design is filed at SJL-12.1.")*
+in the Broiler.JS repository, restates it. Where the two differ, JSD-0080 and this design rule.
 
 ```csharp
 namespace Broiler.ECMAScript.Semantics;

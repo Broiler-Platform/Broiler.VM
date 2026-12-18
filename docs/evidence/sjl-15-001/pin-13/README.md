@@ -18,7 +18,7 @@ tree of revision 44's merge `8b1fa311`.
 [`listing.md`](listing.md) lists every source change from `0.1.0-preview.11` (`e4b6b49e`) to `0.1.0-preview.13`
 (`cc69a455`): the three unchanged packages' empty diffs, the Frontend's changes per model commit and per file, and the
 build inputs outside the package folders as Broiler.JS's stage 9 labels them, with the raw `git` outputs beside it in
-[`raw/`](raw/). It is filed for JSD-0083's decision D30's check at SJL-15's re-pin, "to be named later by SJL-15's
+`raw/`. It is filed for JSD-0083's decision D30's check at SJL-15's re-pin, "to be named later by SJL-15's
 cut-over record", in the owner's words below; and the build inputs outside the package folders are read as no source
 diff, on the same answer. The other paths the range changes, which stage 9's listing does not label (among them
 Broiler.JS's `docs/`, by far the largest part of the range), are listed there and not read.
@@ -95,7 +95,7 @@ variant spends first, fuel or the five-second wall clock, the verdict being `Exh
 move to `0.1.0-preview.11`. A partial re-run of the head's build over the three directories that hold them moves one
 variant of the bytecode form and four of the native form between the two allowances against the head's own whole run,
 two of the native ones variants the two whole runs agree on, and gives no verdict otherwise
-([`test262-exhausted-dimension.txt`](test262-exhausted-dimension.txt)): it is which of two ceilings a busy machine
+(`test262-exhausted-dimension.txt`): it is which of two ceilings a busy machine
 reaches first, not an answer that moved. The one other row that differs,
 `test/language/import/import-attributes/json-invalid.js` in the module form, passes at both, and its detail names the
 suite's directory, which differs by name between the two sides.
@@ -139,17 +139,17 @@ revisions 40 and 41, and one `per-engine.broiler-js` field of `intl/locales/coll
 
 | Run | Taken | Result | Files |
 |---|---|---|---|
-| Revision 39, the base | At `0ef50e22`, from its archive, on its pin, 2026-11-29 from 17:57Z | 111,157 vectors: 111,096 match, 61 classified divergences, 0 unclassified differences; exit code 0 | [`run-base-revision-39.log`](run-base-revision-39.log), [`run-base-revision-39.tsv.gz`](run-base-revision-39.tsv.gz) |
-| Revision 44 | At `99213fc8`, from its archive, on the pin it commits, 2026-11-29 from 18:58Z | 111,377 vectors: 111,312 match, 65 classified divergences, 0 unclassified differences; exit code 0 | [`run-revision-44.log`](run-revision-44.log), [`run-revision-44.tsv.gz`](run-revision-44.tsv.gz) |
-| Its negative control | The same, with `--mutate semantics/named-evaluation/ne1/0001` | 111,311 match, 65 classified divergences, 1 unclassified difference, the mutated vector; exit code 1 | [`run-negative-control-revision-44.log`](run-negative-control-revision-44.log), [`run-negative-control-revision-44.tsv.gz`](run-negative-control-revision-44.tsv.gz) |
+| Revision 39, the base | At `0ef50e22`, from its archive, on its pin, 2026-11-29 from 17:57Z | 111,157 vectors: 111,096 match, 61 classified divergences, 0 unclassified differences; exit code 0 | `run-base-revision-39.log`, `run-base-revision-39.tsv.gz` |
+| Revision 44 | At `99213fc8`, from its archive, on the pin it commits, 2026-11-29 from 18:58Z | 111,377 vectors: 111,312 match, 65 classified divergences, 0 unclassified differences; exit code 0 | `run-revision-44.log`, `run-revision-44.tsv.gz` |
+| Its negative control | The same, with `--mutate semantics/named-evaluation/ne1/0001` | 111,311 match, 65 classified divergences, 1 unclassified difference, the mutated vector; exit code 1 | `run-negative-control-revision-44.log`, `run-negative-control-revision-44.tsv.gz` |
 
 The 18 vectors whose `out` is a status are skipped in each run and named in its summary line. Each run was taken under
 `TZ=UTC`, with no `LANG`, `LANGUAGE` or `LC_ALL`, its report written outside the tree; its log holds the commit, the
 tree, the conformance root's digest, the pin's and the archive's digests, the host, the command, the runner's output,
 the exit code and the wall time.
 
-**Every moved verdict is attributed**, by [`compare-revision-44.py`](compare-revision-44.py), whose output is
-[`comparison-revision-44.txt`](comparison-revision-44.txt):
+**Every moved verdict is attributed**, by `compare-revision-44.py`, whose output is
+`comparison-revision-44.txt`:
 
 - **No verdict of a vector both revisions hold moves**, and no expected value or rendering of one changes; 236 collation
   vectors move from class `divergence` to `normative`, their verdict a match at both, through the
@@ -170,9 +170,9 @@ so no other record's row moves for this family. Revision 41's retirement of Broi
 
 ## 4. Files
 
-- [`listing.md`](listing.md) and [`raw/`](raw/): the listing for JSD-0083's decision D30 and its `git` outputs, with
-  [`raw/commands.txt`](raw/commands.txt) and [`raw/SHA256SUMS`](raw/SHA256SUMS);
-- the three vectors runs, each a log and a report, [`compare-revision-44.py`](compare-revision-44.py) and
-  [`comparison-revision-44.txt`](comparison-revision-44.txt);
-- [`test262-exhausted-dimension.txt`](test262-exhausted-dimension.txt): the exhausted variants of section 2;
-- [`hashes.txt`](hashes.txt): the SHA-256 of every file here but itself, which `sha256sum -c` verifies.
+- [`listing.md`](listing.md) and `raw/`: the listing for JSD-0083's decision D30 and its `git` outputs, with
+  `raw/commands.txt` and `raw/SHA256SUMS`;
+- the three vectors runs, each a log and a report, `compare-revision-44.py` and
+  `comparison-revision-44.txt`;
+- `test262-exhausted-dimension.txt`: the exhausted variants of section 2;
+- `hashes.txt`: the SHA-256 of every file here but itself, which `sha256sum -c` verifies.

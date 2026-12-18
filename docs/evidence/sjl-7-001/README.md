@@ -76,21 +76,21 @@ Unicode probes. It judges nothing.
 
 | | |
 |---|---|
-| Commit | `7b44dc7`, the commit that carries the rule, from a clean checkout ([`base/identity.txt`](base/identity.txt)). Against the default branch after SJL-6's merges, `24632b1`, it adds 10 files outside the documents, all of them part B's probes and part C's workloads in `src/tests/forms/unicode`, which the rule commits. Its product sources are `24632b1`'s, as the rule says |
+| Commit | `7b44dc7`, the commit that carries the rule, from a clean checkout (`base/identity.txt`). Against the default branch after SJL-6's merges, `24632b1`, it adds 10 files outside the documents, all of them part B's probes and part C's workloads in `src/tests/forms/unicode`, which the rule commits. Its product sources are `24632b1`'s, as the rule says |
 | Rule | [`decision-rule-area.md`](decision-rule-area.md), `sha256=b4908773...` in the identity |
 | Taken | 2026-10-16: part A's base by the workflow from 15:22Z to 15:30Z; part B's base locally from 16:24Z, on the programme's local machine (`linux-x64`, four logical processors, .NET SDK 10.0.401, the native backend `x86-64-sysv`), while other work ran beside it. Nothing in part B is timed |
 
 **Part A's base.** [38923456434](https://github.com/Broiler-Platform/Broiler.VM/actions/runs/38923456434),
 attempt 1, was dispatched from `main` at `16a35b2` on 2026-10-16 at 15:22:53Z, with both forms and the commit
-`7b44dc7` named by all forty digits, and completed at 15:29:55Z ([`base/hosted/run.txt`](base/hosted/run.txt)).
+`7b44dc7` named by all forty digits, and completed at 15:29:55Z (`base/hosted/run.txt`).
 - The workflow and its driver at the dispatched ref are byte-identical to the rule commit's: `git diff 16a35b2
   7b44dc7` names neither.
-- The artifact `test262-evidence` is retained unchanged in [`base/hosted/`](base/hosted/).
-  [`base/hosted/imported.txt`](base/hosted/imported.txt) records the digest of the zip as downloaded, which is
+- The artifact `test262-evidence` is retained unchanged in `base/hosted/`.
+  `base/hosted/imported.txt` records the digest of the zip as downloaded, which is
   the digest GitHub records.
 - Every runner and the merging job ran image `ubuntu24` 20261012.334.1.
 
-| Run | Complete ([`base/completeness.log`](base/completeness.log)) | Totals |
+| Run | Complete (`base/completeness.log`) | Totals |
 |---|---|---|
 | `wide-bytecode` | exit 1, the floor holds; whole, retainable, no shard finding, one assembly list | pass 100,372, fail 154, exhausted 44, skipped 1,153, of 101,723 variants |
 | `wide-native` | exit 4, a re-base, as the rule admits; whole, retainable, no shard finding, one assembly list | pass 100,338, fail 188, exhausted 44, skipped 1,153, of 101,723 variants |
@@ -98,7 +98,7 @@ attempt 1, was dispatched from `main` at `16a35b2` on 2026-10-16 at 15:22:53Z, w
 The totals are bundle `sjl-6-001`'s after run's, figure for figure, as they should be for the same product
 sources.
 
-**Part B's base** ([`base/fuel-parity.log`](base/fuel-parity.log)).
+**Part B's base** (`base/fuel-parity.log`).
 - **The method:** each twin and probe's smallest completing fuel allowance was bisected under the bytecode
   form, then both forms were run at that figure and at one less.
 - **The result:** every one completes at its figure and is refused on fuel at one less, in both forms, and
@@ -121,7 +121,7 @@ sources.
 | `unicode/normalize` | 607,821 | 420519 |
 | `unicode/properties` | 14,348,623 | 35050 |
 
-[`area-manifest.json`](area-manifest.json) lists the digest of every file of the base and of the vector runs
+`area-manifest.json` lists the digest of every file of the base and of the vector runs
 (section 3), the collector, the rule and the correspondence.
 
 ## 3. Engine-level vectors on the Unicode area (SJL-7.3)
@@ -134,9 +134,9 @@ byte-identical, its 42 files hashed after extraction.
 
 | Run | Commit | Result | Files |
 |---|---|---|---|
-| Revision 18 | `286fd23`, whose product sources are `24632b1`'s, taken 2026-10-16 from 17:43Z with the pin [`vectors/revision-18.pin`](vectors/revision-18.pin) beside a scratch copy of its archive, which `git archive` of `b69eb709` makes again | 88,465 vectors: 88,465 match, 0 classified divergences, 0 unclassified differences | [`run-revision-18.log`](vectors/run-revision-18.log), [`run-revision-18.tsv.gz`](vectors/run-revision-18.tsv.gz) |
-| Revision 19 | `d81c0c1`, clean, from 18:35Z, on the committed pin | 88,465 vectors: 88,465 match | [`run-revision-19.log`](vectors/run-revision-19.log), [`run-revision-19.tsv.gz`](vectors/run-revision-19.tsv.gz) |
-| Its negative control | the same, with `--mutate unicode/casing-upper/0001` | 88,464 match, 1 unclassified difference, the mutated vector | [`run-negative-control-revision-19.log`](vectors/run-negative-control-revision-19.log), [`run-negative-control-revision-19.tsv.gz`](vectors/run-negative-control-revision-19.tsv.gz) |
+| Revision 18 | `286fd23`, whose product sources are `24632b1`'s, taken 2026-10-16 from 17:43Z with the pin `vectors/revision-18.pin` beside a scratch copy of its archive, which `git archive` of `b69eb709` makes again | 88,465 vectors: 88,465 match, 0 classified divergences, 0 unclassified differences | `run-revision-18.log`, `run-revision-18.tsv.gz` |
+| Revision 19 | `d81c0c1`, clean, from 18:35Z, on the committed pin | 88,465 vectors: 88,465 match | `run-revision-19.log`, `run-revision-19.tsv.gz` |
+| Its negative control | the same, with `--mutate unicode/casing-upper/0001` | 88,464 match, 1 unclassified difference, the mutated vector | `run-negative-control-revision-19.log`, `run-negative-control-revision-19.tsv.gz` |
 
 **What the vectors cannot show of this profile's corrections.** The area verdict names three: the casing
 ceiling, the normalization ceiling and the segmenter's charge, each on the whole result (rows C12, N6 and G5).
@@ -172,12 +172,12 @@ JSD-0075's section 6 lists each, with the cells it checked.
 **At `8e9e411`, from a clean tree, with the packages as published:**
 - **The shared vectors at corpus revision 19 match, every one:** 88,465 vectors, 88,465 match, 0 classified
   divergences, 0 unclassified differences
-  ([`vectors/cut-over-revision-19.log`](vectors/cut-over-revision-19.log),
-  [`vectors/cut-over-revision-19.tsv.gz`](vectors/cut-over-revision-19.tsv.gz)).
+  (`vectors/cut-over-revision-19.log`,
+  `vectors/cut-over-revision-19.tsv.gz`).
 - **Part B's twins and probes keep their base figures.** Each of the ten wide twins and the three Unicode probes
   completes at the figure section 2's table gives, with its answer, and is refused on fuel at one less, in both
-  forms. [`cutover/fuel-parity.log`](cutover/fuel-parity.log) is identical to the base's
-  [`base/fuel-parity.log`](base/fuel-parity.log) line for line. Part B's after run is SJL-7.6's, at the commit
+  forms. `cutover/fuel-parity.log` is identical to the base's
+  `base/fuel-parity.log` line for line. Part B's after run is SJL-7.6's, at the commit
   this bundle names then. This is the same check, taken at the cut-over.
 - **The tests pass:** 383 architecture tests and 473 contract tests, after a locked restore.
 
@@ -197,7 +197,7 @@ reads an exclusion's definition from a bundle's section 9 alone; sections 8 and 
 revision 20 and part C's measurement, which were added to this bundle later the same day.)*
 
 The after steps were added to [`collect-area.py`](collect-area.py) at SJL-7.6, when there was an after commit to
-run them at. They write into [`after/`](after/) and run bundle `sjl-6-001`'s code wherever that bundle has the
+run them at. They write into `after/` and run bundle `sjl-6-001`'s code wherever that bundle has the
 step:
 - the import of a hosted run and its completeness (that bundle's `collect.py`);
 - the twins at the base's figures, the comparison, the (c') re-runs and the (e) wall-clock race (bundles
@@ -207,11 +207,11 @@ step:
 Four steps are this bundle's own: `after-identity`, with this bundle's names; `closures`, which adds the digest
 of each Native AOT image record; `simplification`, the Unicode area's search; and `measure`, part C, which no
 bundle has had since `sjl-3-001`. `packages` is `sjl-6-001`'s with this bundle's name.
-[`area-manifest.json`](area-manifest.json) now also lists [`after/`](after/) and [`cutover/`](cutover/README.md).
+`area-manifest.json` now also lists `after/` and [`cutover/`](cutover/README.md).
 
 | | |
 |---|---|
-| Commit | `be0b610`, a clean checkout ([`after/identity.txt`](after/identity.txt)). It lands SJL-7.4's cut-over: its product sources are those of `8e9e411`, which carries the cut-over's code (`093feb8`, `0271008`, `b0ac6e2` and `8aa88db`, which JSD-0075 records in `d4f7d54`) with the committed feed re-pinned to Broiler.Unicode `0.1.0-preview.4` as published (JSC-310). Against `8e9e411` the identity lists 5 files outside the documents, all of them `be0b610`'s: this family's pin of the shared corpus at revision 20, with its two archives and its README, and the notices row that names the pin. `250d6b9`, between them, changes documents alone. None of the five is product code |
+| Commit | `be0b610`, a clean checkout (`after/identity.txt`). It lands SJL-7.4's cut-over: its product sources are those of `8e9e411`, which carries the cut-over's code (`093feb8`, `0271008`, `b0ac6e2` and `8aa88db`, which JSD-0075 records in `d4f7d54`) with the committed feed re-pinned to Broiler.Unicode `0.1.0-preview.4` as published (JSC-310). Against `8e9e411` the identity lists 5 files outside the documents, all of them `be0b610`'s: this family's pin of the shared corpus at revision 20, with its two archives and its README, and the notices row that names the pin. `250d6b9`, between them, changes documents alone. None of the five is product code |
 | Rule | [`decision-rule-area.md`](decision-rule-area.md), with the same SHA-256 at the base and after (both identities) |
 | Collector | [`collect-area.py`](collect-area.py) as this change commits it, run from this repository's checkout against clean checkouts of `be0b610` and, for the re-runs, `7b44dc7` |
 | Taken | Part A's after run by the workflow, 2026-10-16 23:57Z to 2026-10-17 00:04Z. Locally, on 2026-10-17: `after-identity` and `after-twins` at 00:07Z; `after-import`, `after-complete` and `compare` at 00:09Z; `closures`, `rules`, `simplification` and `packages` from 00:09Z to 00:38Z, while a Broiler.JS vector run shared the machine until 00:31Z (none of those steps is timed); `rerun` and `wall-race` from 00:39Z to 00:42Z, the machine otherwise idle |
@@ -227,19 +227,19 @@ in C1, C2 or C3, and the comparison classified every row it lists.
 **The after run.** [38984038036](https://github.com/Broiler-Platform/Broiler.VM/actions/runs/38984038036),
 attempt 1, was dispatched from `main` at `16a35b2` on 2026-10-16 at 23:57:02Z, with both forms and the commit
 `be0b610` named by all forty digits. It completed at 00:04:17Z on 2026-10-17
-([`after/hosted/run.txt`](after/hosted/run.txt)).
+(`after/hosted/run.txt`).
 - The workflow and its driver at the dispatched ref are byte-identical to the rule commit's and to `be0b610`'s:
   neither `git diff 16a35b2 7b44dc7` nor `git diff 7b44dc7 be0b610` names them.
-- The artifact `test262-evidence` is retained unchanged in [`after/hosted/`](after/hosted/).
-  [`after/hosted/imported.txt`](after/hosted/imported.txt) records the digest of the zip as downloaded,
+- The artifact `test262-evidence` is retained unchanged in `after/hosted/`.
+  `after/hosted/imported.txt` records the digest of the zip as downloaded,
   `88f26d0f...`, which is the digest GitHub records.
 - Every runner and the merging job ran image `ubuntu24` 20261012.334.1, as at the base (each form's
   `after/hosted/<run>.runners.txt`), and each form's runners built one assembly list.
 
-| Run | Complete ([`after/completeness.log`](after/completeness.log)) | Totals after | Totals at the base | Comparison |
+| Run | Complete (`after/completeness.log`) | Totals after | Totals at the base | Comparison |
 |---|---|---|---|---|
-| `wide-bytecode` | exit 1, the floor holds; whole, retainable, no shard finding, one assembly list | pass 100,372, fail 154, exhausted 44, skipped 1,153, of 101,723 variants | the same, figure for figure | 12 variants differ, all (c') ([`after/compare-wide-bytecode.log`](after/compare-wide-bytecode.log)) |
-| `wide-native` | exit 4, a re-base, as at the base: the floor was set in the win64 native form; whole, retainable, no shard finding, one assembly list | pass 100,338, fail 188, exhausted 44, skipped 1,153, of 101,723 variants | the same, figure for figure | 10 variants differ: 2 (b), 8 (c') ([`after/compare-wide-native.log`](after/compare-wide-native.log)) |
+| `wide-bytecode` | exit 1, the floor holds; whole, retainable, no shard finding, one assembly list | pass 100,372, fail 154, exhausted 44, skipped 1,153, of 101,723 variants | the same, figure for figure | 12 variants differ, all (c') (`after/compare-wide-bytecode.log`) |
+| `wide-native` | exit 4, a re-base, as at the base: the floor was set in the win64 native form; whole, retainable, no shard finding, one assembly list | pass 100,338, fail 188, exhausted 44, skipped 1,153, of 101,723 variants | the same, figure for figure | 10 variants differ: 2 (b), 8 (c') (`after/compare-wide-native.log`) |
 
 Both comparisons exit 0. **No variant moved between a pass, a failure, a refusal and an exhaustion**: in every
 changed row both runs gave no answer, and they differ only in which allowance ran out first.
@@ -257,8 +257,8 @@ at the base and on nested-load bytes after. It is a guest-load variant, which th
 `--exempt-guest-loads` without a re-run. Bundle `sjl-6-001` saw the same path race between the same two
 allowances.
 
-**Class (c') and its re-runs** ([`after/rerun-wide-bytecode.tsv`](after/rerun-wide-bytecode.tsv),
-[`after/rerun-wide-native.tsv`](after/rerun-wide-native.tsv), with their logs and every report). Each side was one
+**Class (c') and its re-runs** (`after/rerun-wide-bytecode.tsv`,
+`after/rerun-wide-native.tsv`, with their logs and every report). Each side was one
 process of the conformance root over the rows' paths, alone, at `7b44dc7` and at `be0b610`, under the part's
 manifest, form and allowances. The two re-runs of each pair, compared with `--same-form`, differ in no variant.
 
@@ -286,14 +286,14 @@ base completes after.
 
 ## 7. The fuel-parity twins and probes (rule part B)
 
-**MET.** [`after/fuel-parity.log`](after/fuel-parity.log) covers every twin of `src/tests/forms/wide` and every
-probe of `src/tests/forms/unicode` that [`base/fuel-parity.log`](base/fuel-parity.log) bisected: ten twins and
+**MET.** `after/fuel-parity.log` covers every twin of `src/tests/forms/wide` and every
+probe of `src/tests/forms/unicode` that `base/fuel-parity.log` bisected: ten twins and
 three probes, each in the bytecode form and in the native form under `x86-64-sysv`, 26 rows. Each completes at
 its base figure with the base's answer, and is refused with `AllowanceExhausted on Fuel` at one less.
 - **No charge moved**, inside the area or outside it, as JSD-0074 requires.
 - The probes complete at section 2's figures with section 2's answers: `unicode/casing` at 328,460 with
   179280, `unicode/normalize` at 607,821 with 420519, and `unicode/properties` at 14,348,623 with 35050.
-- The command-line root was built at `be0b610` for the step ([`after/build-cli.log`](after/build-cli.log)).
+- The command-line root was built at `be0b610` for the step (`after/build-cli.log`).
 
 ## 8. Engine-level vectors at corpus revision 20
 
@@ -306,8 +306,8 @@ on the same machine:
 
 | Run | Commit | Result | Files |
 |---|---|---|---|
-| Revision 20 | `be0b610`, clean, from 2026-10-16 23:56Z, on the committed pin | 88,465 vectors: 88,465 match, 0 classified divergences, 0 unclassified differences | [`run-revision-20.log`](vectors/run-revision-20.log), [`run-revision-20.tsv.gz`](vectors/run-revision-20.tsv.gz) |
-| Its negative control | the same, from 2026-10-17 00:01Z, with `--mutate unicode/casing-upper/0001` | 88,464 match, 1 unclassified difference, the mutated vector | [`run-negative-control-revision-20.log`](vectors/run-negative-control-revision-20.log), [`run-negative-control-revision-20.tsv.gz`](vectors/run-negative-control-revision-20.tsv.gz) |
+| Revision 20 | `be0b610`, clean, from 2026-10-16 23:56Z, on the committed pin | 88,465 vectors: 88,465 match, 0 classified divergences, 0 unclassified differences | `run-revision-20.log`, `run-revision-20.tsv.gz` |
+| Its negative control | the same, from 2026-10-17 00:01Z, with `--mutate unicode/casing-upper/0001` | 88,464 match, 1 unclassified difference, the mutated vector | `run-negative-control-revision-20.log`, `run-negative-control-revision-20.tsv.gz` |
 
 Every vector matches after the cut-over, at revision 19 (section 4) and at revision 20. Broiler.JS's run on the
 same revision, in its bundle of the same name, matches every vector but its number area's four classified
@@ -324,7 +324,7 @@ divergences.
 ## 10. Closures, the rules and the packages
 
 **Every JavaScript root this machine can publish was published and run in three modes, with the packages as
-published.** [`after/closures/`](after/closures/) holds, for ExecutionOnly, SliceCompiler, Conformance, Cli and
+published.** `after/closures/` holds, for ExecutionOnly, SliceCompiler, Conformance, Cli and
 PolyglotCli:
 - the closure under the JIT, trimming and Native AOT;
 - the catalog each mode printed;
@@ -353,10 +353,10 @@ Every JIT and trimmed closure also carries `Broiler.ECMAScript.Algorithms` `0.1.
 
 | Record | What it holds |
 |---|---|
-| [`after/closures/admitted-packages.json`](after/closures/admitted-packages.json) | Rule I7's identity of the three admitted packages the closures carry: `Broiler.ECMAScript.Algorithms` `0.1.0-preview.4` from Broiler.JS `d1e4b11`, and `Broiler.Unicode.Algorithms` and `.Segmentation` `0.1.0-preview.4` from Broiler.Unicode `6e14f93`. Each content hash is the allow-list's and the committed feed's: the packages as published (JSC-310). The two Unicode hashes differ from `cutover/closures/admitted-packages.json`'s, which records the copies packed locally, as section 4 and `cutover/README.md` say |
-| [`after/closures/mstat.sha256`](after/closures/mstat.sha256) | The SHA-256 of each root's Native AOT image record. The records are not committed, as in the bundles before this one; rule I3 read them in the rules run, which placed them in the tree for that run alone, and the log's first line names the same five digests |
+| `after/closures/admitted-packages.json` | Rule I7's identity of the three admitted packages the closures carry: `Broiler.ECMAScript.Algorithms` `0.1.0-preview.4` from Broiler.JS `d1e4b11`, and `Broiler.Unicode.Algorithms` and `.Segmentation` `0.1.0-preview.4` from Broiler.Unicode `6e14f93`. Each content hash is the allow-list's and the committed feed's: the packages as published (JSC-310). The two Unicode hashes differ from `cutover/closures/admitted-packages.json`'s, which records the copies packed locally, as section 4 and `cutover/README.md` say |
+| `after/closures/mstat.sha256` | The SHA-256 of each root's Native AOT image record. The records are not committed, as in the bundles before this one; rule I3 read them in the rules run, which placed them in the tree for that run alone, and the log's first line names the same five digests |
 
-**The rules on the real closures.** [`after/rules.log`](after/rules.log) is the whole architecture suite, built
+**The rules on the real closures.** `after/rules.log` is the whole architecture suite, built
 and run as the lane runs it, at `be0b610`: **383 tests, every one passed.**
 - **Clause 9's rules:** I1, I2, I3 (which read the five image records), I4, I5, I6 and I7. I4 has two tests:
   the Unicode pin equals the owner's and every admitted assembly's version equals the pin's, and its witnesses
@@ -377,11 +377,11 @@ section 3).
 
 JSD-0075 section 3 gives those figures, and this bundle counted them again at `be0b610` the way the two rules
 count. No generated file differs between `8aa88db` and `be0b610`. Both budget tests pass in
-[`after/rules.log`](after/rules.log).
+`after/rules.log`.
 
-**The packages.** [`after/packages/`](after/packages/) is `eng/collect-js-packages.py` at `be0b610`, under its
+**The packages.** `after/packages/` is `eng/collect-js-packages.py` at `be0b610`, under its
 own predeclared decision (`manifest.txt`), with the collector's transcript in
-[`after/packages.log`](after/packages.log). It holds:
+`after/packages.log`. It holds:
 - the candidate pack of the whole solution, with every package's metadata and file list;
 - a pristine JavaScript consumer that restores and runs, with upstream feeds unreachable, from a local feed
   holding the admitted shared packages;
@@ -397,7 +397,7 @@ bundle JS-10-007's baseline say. It does not replace that baseline, which rule N
 
 ## 11. The simplification check
 
-**The deletion check.** [`after/simplification/deletion-check.log`](after/simplification/deletion-check.log)
+**The deletion check.** `after/simplification/deletion-check.log`
 searches the simple name of every member rule I5 registers, 204 of them, as a declaration in the JavaScript
 family's sources. Since SJL-7.6 the search also takes a type's declaration that ends its line.
 - **Each of SJL-7.4's 29 is declared nowhere**: none of their simple names has a declaration in the family's
@@ -407,7 +407,7 @@ family's sources. Since SJL-7.6 the search also takes a type's declaration that 
   other types.
 - Rule I5 decides by the fully qualified name, and it passes (section 10).
 
-**The duplicate search.** [`after/simplification/duplicate-search.log`](after/simplification/duplicate-search.log)
+**The duplicate search.** `after/simplification/duplicate-search.log`
 searches the component's C# product sources (`src/`, every `tests/` excluded) in three parts, each with its
 pattern:
 - **host:** the platform's Unicode classification, casing, normalization and text elements: `char` and `Rune`'s
@@ -467,7 +467,7 @@ search.
 ## 12. The measurement (rule part C)
 
 **NOT MET, on clause 3.** [`measurement/`](measurement/README.md) holds the run, a sub-bundle of its own evidence
-class with its own README, manifest and hashes, which [`area-manifest.json`](area-manifest.json) does not list.
+class with its own README, manifest and hashes, which `area-manifest.json` does not list.
 `collect-area.py --only measure` took it on 2026-10-17, its lanes from 00:54:00Z to 00:58:31Z, on the base's
 machine with no other build, test or run beside it.
 
@@ -491,7 +491,7 @@ under a dated revision, on `0.1.0-preview.5`. It is MET (section 14). This run s
 
 | Clause | What it asks | Where | State |
 |---|---|---|---|
-| 9 | Rules I1 to I7 hold, and rule I4 agrees with the pin | section 10, [`after/rules.log`](after/rules.log) | **Met** at `be0b610`: 383 of 383, I1 to I7 among them; I4 holds the pin equal to the owner's and every admitted version to the pin's, with its witnesses; I5's register holds SJL-7.4's 29 |
+| 9 | Rules I1 to I7 hold, and rule I4 agrees with the pin | section 10, `after/rules.log` | **Met** at `be0b610`: 383 of 383, I1 to I7 among them; I4 holds the pin equal to the owner's and every admitted version to the pin's, with its witnesses; I5's register holds SJL-7.4's 29 |
 | 10 | Rules N22 and N28 regenerate the embedded tables with the owner's generator from Broiler.VM's pin, which rule I4 holds equal to the owner's; N18 and N23 are re-pointed; each has its witnesses | section 10 | **Met** at `be0b610`: N22's eight tests, N28's five, N18's two and N23's two pass, each with its witness |
 | 11 | test262 in both forms meets the area rule | sections 6 and 7 | **Met** on parts A and B: part A MET in both pairs, every change a (b) row or a (c') row whose re-runs agree; part B MET; the exhaustion verdicts hold. Part C, the rule's measurement, answers the evidence item and is NOT MET on clause 3 (section 12) |
 | 12 | Every root is published and run in three modes | section 10 | **Met** for every root this machine can publish, at `be0b610`, with the packages as published; Android is EX-126 |

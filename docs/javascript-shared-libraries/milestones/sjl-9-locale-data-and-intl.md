@@ -371,10 +371,6 @@ and 15's evidence and meets no clause; nothing is accepted. The text above is le
 14. Every root is published and run in three modes.
 15. Optionality is unchanged, as rule `I3` shows.
 
-*(Revised 2026-10-11, when SJL-D-6 and SJL-D-22 were taken. Clause 12 read "N27 and N28 are
-re-homed." The records listed "Broiler.Unicode's CLDR records (conditional)", which no longer
-apply.)*
-
 *(Noted 2026-11-12, at SJL-9's exit reading, over both repositories' bundles.)* Each clause above is read against the
 bundle of the repository whose group holds it, at the commit each piece of evidence was taken: clauses 1 to 10 in
 Broiler.JS's bundle `sjl-9-001` (observed, Broiler-Platform/Broiler.JS#1113 and #1114), clauses 11 to 15 in this

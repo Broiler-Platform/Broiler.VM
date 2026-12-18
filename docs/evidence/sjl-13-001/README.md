@@ -83,7 +83,7 @@ the correspondence and the answer of rows T24b and T24f where `;` or the end of 
 *(added 2026-11-09, later that day)* the owner's decisions of that day's second round, which add rows T33, P38 and P39.
 Its input
 is [`correspondence.md`](correspondence.md), with
-[`correspondence-runs/`](correspondence-runs/):
+`correspondence-runs/`:
 - `vm/` and `js/`: each engine's answer to every probe, its reports, logs and the programs a value probe ran;
 - `probes/`: every probe's input, the plan of the runs and the script that ran them *(added 2026-10-27: with the
   probes of that day, their plan `plan-p16b.tsv` and the script that ran them, `run_p16b.sh`)*;
@@ -91,7 +91,7 @@ is [`correspondence.md`](correspondence.md), with
   (`jsparser-anchors.tsv`, `binder-anchors.tsv`) and the corpus joins Broiler.JS's classifier pins by digest
   (`rows-P-baseline.tsv.gz`, `rows-P-agree.tsv.gz`).
 
-Each of those four folders carries a `hashes.txt` that `sha256sum -c` verifies. [`.gitattributes`](.gitattributes)
+Each of those four folders carries a `hashes.txt` that `sha256sum -c` verifies. `.gitattributes`
 keeps every byte under `correspondence-runs/` as hashed. **Some of its files are exceptions to the ledger's section 3**
 ("Text files are stored with LF line endings before they are hashed.") and keep the bytes they were hashed with:
 - on purpose, the probe inputs whose rows test line terminators, under `probes/N/inputs/`: `crlf-lines.js`,
@@ -154,7 +154,7 @@ named above, `df75f8cea79aa2452ca22892d47d8afa5a14c93f`, and the branch's first 
 `cbee7c46ece7c9d7cf8a0c3f9a5a68418266672d`. Part A's two runs were dispatched from the default branch at the after
 commit, with `forms both`: the base run, workflow run 42772882742, tested `df75f8c`, and the after run, workflow run
 42775067652, tested `a8d8398`. Each run's artifact `test262-evidence` is imported unchanged, with the digest of its zip
-as downloaded, into [`base/hosted/`](base/hosted/imported.txt) and [`after/hosted/`](after/hosted/imported.txt); each
+as downloaded, into `base/hosted/` and `after/hosted/`; each
 `imported.txt` names the run, the tested commit, the workflow's and the driver's blobs at the dispatched ref, which are
 the base commit's, and the image. Nothing here reads or judges them yet: part A's comparisons, and parts B to J, which
 are taken locally, are recorded when they are retained, and the verdicts are task 7.3's. *(Noted 2026-11-10, in a
@@ -216,7 +216,7 @@ found in the paragraph above, and the runs it took again.** Nothing here is a ve
 rewritten: the first outputs stay where they are, and what was taken again sits beside them.
 
 - **Where the publication is.** The list above names no folder for clause 8's publication. It is
-  [`after/publication/`](after/publication/README.md): every JavaScript root published and run under the JIT, trimming
+  `after/publication/`: every JavaScript root published and run under the JIT, trimming
   and Native AOT at the after commit, with its closures, catalogs, `admitted-packages.json` and `mstat.sha256` (rules
   I3, K4 and I7), collected by bundle sjl-7-001's `collect-area.py --only cutover-closures` with `NuGetAudit=false`.
   Commit `2c087c4`, a commit of its own, retained it and moved `docs/compositions.md`'s four rows (SliceCompiler,
@@ -333,10 +333,10 @@ The first outputs these replace stay where they are and are not read where a run
 reads the runs above in their place, and weighs the deviations this paragraph lists that were not taken again.
 
 *(Added 2026-11-10, at task 7.3 of step 1's evidence.)* **Every part is judged in section 4**, from the outputs above
-and the readings task 7.3 took, which [`after/judgement/`](after/judgement/) retains; section 5 names every reading the
+and the readings task 7.3 took, which `after/judgement/` retains; section 5 names every reading the
 rule does not settle, and the findings. Parts A to I are MET; part J, the measurement, which is no gate clause, is NOT
-MET. Part D's base run was taken again behind the hard gate ([`base/rules-idle/`](base/rules-idle/)), and part A's
-kind (F) rows were run again alone behind it ([`after/judgement/parta/kindF-gated/`](after/judgement/parta/kindF-gated/));
+MET. Part D's base run was taken again behind the hard gate (`base/rules-idle/`), and part A's
+kind (F) rows were run again alone behind it (`after/judgement/parta/kindF-gated/`);
 the paragraphs above are not rewritten. [`manifest.json`](manifest.json) lists every file of the bundle with its
 SHA-256.
 
@@ -511,7 +511,7 @@ twice, byte-identical, and its files hashed from an extracted copy; the same met
 area's six files and changes the corpus's README and revision log; every other file is revision 28's byte for byte.
 
 **The run.** The conformance root was built in Release with `--disable-build-servers` in the clean tree of `6c6d9bf`
-([`vectors/build-conformance.log`](vectors/build-conformance.log)). Its product code is `faa8af7`'s: between the two,
+(`vectors/build-conformance.log`). Its product code is `faa8af7`'s: between the two,
 only the slice compiler's root, the architecture tests, the tools and the lane workflow, the documents, the pin's
 folder and the notices change, and the conformance root references neither of the first two. It was run there on the
 committed pin under `TZ=UTC`, with no `LANG` and no `LANGUAGE`, by a script that wrote each log whole: a header naming
@@ -521,12 +521,12 @@ gzip-compressed. A first run and its control were taken before these and set asi
 were edited in the tree while they ran, so their logs could not say the tree stayed clean; this bundle keeps neither
 their logs nor their reports, and nothing here rests on them. The build's outputs were removed, and the build and both
 runs taken again on the clean tree, whose logs say so before and after each run.
-[`vectors/hashes.txt`](vectors/hashes.txt) holds every file's SHA-256, which `sha256sum -c` verifies.
+`vectors/hashes.txt` holds every file's SHA-256, which `sha256sum -c` verifies.
 
 | Run | Taken | Result | Files |
 |---|---|---|---|
-| Revision 30 | At `6c6d9bf`, clean, on the committed pin, from 13:34Z on 2026-11-01 | 107,357 vectors: 107,294 match, 63 classified divergences and 0 unclassified differences, and no divergence that no longer holds | [`run-revision-30.log`](vectors/run-revision-30.log), [`run-revision-30.tsv.gz`](vectors/run-revision-30.tsv.gz) |
-| Its negative control | The same, with `--mutate syntax/scripts/ex0008/0001` | 107,293 match, the same 63 classified divergences, and 1 unclassified difference, the mutated vector | [`run-negative-control-revision-30.log`](vectors/run-negative-control-revision-30.log), [`run-negative-control-revision-30.tsv.gz`](vectors/run-negative-control-revision-30.tsv.gz) |
+| Revision 30 | At `6c6d9bf`, clean, on the committed pin, from 13:34Z on 2026-11-01 | 107,357 vectors: 107,294 match, 63 classified divergences and 0 unclassified differences, and no divergence that no longer holds | `run-revision-30.log`, `run-revision-30.tsv.gz` |
+| Its negative control | The same, with `--mutate syntax/scripts/ex0008/0001` | 107,293 match, the same 63 classified divergences, and 1 unclassified difference, the mutated vector | `run-negative-control-revision-30.log`, `run-negative-control-revision-30.tsv.gz` |
 
 **This family matches every vector of revision 30 or differs exactly as its `divergence.broiler-vm` field says.** The
 63 classified divergences are the 63 vectors that carry such a field, and no other: 22 of the `syntax` area, rows T13
@@ -539,7 +539,7 @@ row in its provenance.
 
 **The run agrees with the one Broiler.JS's bundle retains** of this family on revision 30 at `faa8af7`, on the corpus
 at `dc9e09e5` (its `engine/broiler-vm-run-revision-30.tsv.gz`), row for row and byte for byte:
-[`vectors/comparison-revision-30.txt`](vectors/comparison-revision-30.txt) holds the comparison.
+`vectors/comparison-revision-30.txt` holds the comparison.
 - Every row is the same whole, its id, class, expected value, rendering and verdict, the `syntax` area's and every
   other.
 - The two reports' summary lines differ in the corpus commit alone, `dc9e09e5` there and `ed494b2e` here, with the
@@ -565,10 +565,10 @@ is decided per variant.
 
 ### The commits, and the conditions the rule's header sets
 
-[`after/judgement/commits/commit-conditions.txt`](after/judgement/commits/commit-conditions.txt) is the output of
-[`commit-conditions.sh.txt`](after/judgement/commits/commit-conditions.sh.txt), git reads alone, over this repository,
-and [`registry-diff-read.txt`](after/judgement/commits/registry-diff-read.txt) the output of
-[`registry-diff-read.py.txt`](after/judgement/commits/registry-diff-read.py.txt), taken at the review of task 7.3, a git
+`after/judgement/commits/commit-conditions.txt` is the output of
+`commit-conditions.sh.txt`, git reads alone, over this repository,
+and `registry-diff-read.txt` the output of
+`registry-diff-read.py.txt`, taken at the review of task 7.3, a git
 read of every line the registry commit's diff changes, path by path. Every condition holds on these reads but one half
 of one: that the registry commit changes "in each path only what the list says" is shown by them for its source files
 and for the data files the table names, and rests for the rest on JSD-0087's section 1, which section 5's reading 11
@@ -588,18 +588,18 @@ takes, with the alternative. On that reading no part is void.
 | | the after commit is the only first-parent commit that carries step 1 | `git rev-list --first-parent df75f8c..a8d8398` is `a8d8398` alone; at the base the registry states revision 18, `JsParser.cs` is present and `JsFrontendAdapter.cs` and `JsAdmissionWalk.cs` are not |
 | Registry commit `cbee7c46ece7c9d7cf8a0c3f9a5a68418266672d` | the first commit of the branch the after commit merges, its parent the base | the branch's first commit (`git rev-list --reverse --first-parent a8d8398^2 ^df75f8c`) is `cbee7c4`, whose one parent is `df75f8c` |
 | | `git diff --name-only` between the base and it names exactly the paths the revision of 2026-11-08 lists (item 1) | the same paths, no more and no fewer |
-| | "in each path only what the list says" (the same item: a registry commit that "changes a named path in a way the list does not say, fails the condition") | [`registry-diff-read.txt`](after/judgement/commits/registry-diff-read.txt): in every C# file each changed line is a fingerprint or a count of the generated header, a comment (each replaced one beside a dated note, or kept and extended), a swap of one diagnostic code for another on an otherwise unchanged line, or one of the lines the list names (`JsParser`'s `BigIntLiteral` and `BigIntKey` restated as `Refuse` with 2106, the suffix spelled out and `BigIntLiteral` returning the `JsNullLiteral`; `SliceSourceDiagnosticCode`'s new members; `SliceSourcePrograms`' new cases; `LanguageErrors`' and `Test262Run`'s grading of the new codes; `BigIntChecks`' new constant; the polyglot CLI's help line; the registry test's assertions). Read by hand from the same diff: `registry.txt` gains revision 19's header lines and its sixteen rows; the API listing gains `SliceSourceDiagnosticCode`'s sixteen members and loses nothing; the CLI table's three rows each change a code with a dated note; the corpus manifest gains the eleven new sources and restates its two requests' rows with their new code and digest; the two requests change their answer; the new sources are one construct each; the assurance artefacts change counts, fingerprints and the rows of changed members. **Not read here**: that each code swap stands at a site decision D12 names, and the lines of `frontend-mapping.tsv` and of the stage table's new copy; they rest on JSD-0087's section 1 (section 5's reading 11) |
+| | "in each path only what the list says" (the same item: a registry commit that "changes a named path in a way the list does not say, fails the condition") | `registry-diff-read.txt`: in every C# file each changed line is a fingerprint or a count of the generated header, a comment (each replaced one beside a dated note, or kept and extended), a swap of one diagnostic code for another on an otherwise unchanged line, or one of the lines the list names (`JsParser`'s `BigIntLiteral` and `BigIntKey` restated as `Refuse` with 2106, the suffix spelled out and `BigIntLiteral` returning the `JsNullLiteral`; `SliceSourceDiagnosticCode`'s new members; `SliceSourcePrograms`' new cases; `LanguageErrors`' and `Test262Run`'s grading of the new codes; `BigIntChecks`' new constant; the polyglot CLI's help line; the registry test's assertions). Read by hand from the same diff: `registry.txt` gains revision 19's header lines and its sixteen rows; the API listing gains `SliceSourceDiagnosticCode`'s sixteen members and loses nothing; the CLI table's three rows each change a code with a dated note; the corpus manifest gains the eleven new sources and restates its two requests' rows with their new code and digest; the two requests change their answer; the new sources are one construct each; the assurance artefacts change counts, fingerprints and the rows of changed members. **Not read here**: that each code swap stands at a site decision D12 names, and the lines of `frontend-mapping.tsv` and of the stage table's new copy; they rest on JSD-0087's section 1 (section 5's reading 11) |
 | After commit `a8d8398bd59e7f5600cb0aa9e733ff8948859cf4` (#196) | the default-branch merge that lands step 1, one merge | parents `df75f8c` and `e0caa78`; the registry states revision 19 and `JsParser.cs` is absent |
-| Part A's runs | dispatched at the base and the after commit, the workflow and driver at the dispatched ref the base's | each `imported.txt` names its tested commit; the workflow's blob `740a70f8…` and the driver's `55f71ee3…` are the same at the base and at the after commit, the ref both dispatches ran from ([`completeness.txt`](after/judgement/parta/completeness.txt)) |
+| Part A's runs | dispatched at the base and the after commit, the workflow and driver at the dispatched ref the base's | each `imported.txt` names its tested commit; the workflow's blob `740a70f8…` and the driver's `55f71ee3…` are the same at the base and at the after commit, the ref both dispatches ran from (`completeness.txt`) |
 | Parts B to J | taken locally from a clean checkout of each commit they name, after the merge | the 7.2 paragraphs above, with their deviations, and this section's runs |
 
-**What task 7.3 took itself.** Everything it read or wrote is in [`after/judgement/`](after/judgement/), each folder
-with a `hashes.txt`, and [`base/rules-idle/`](base/rules-idle/). Its local runs were taken on 2026-11-10 between 21:39Z
+**What task 7.3 took itself.** Everything it read or wrote is in `after/judgement/`, each folder
+with a `hashes.txt`, and `base/rules-idle/`. Its local runs were taken on 2026-11-10 between 21:39Z
 and 22:24Z on this family's local machine (four logical processors, Ubuntu 24.04.5 LTS), now with .NET SDK 10.0.404,
 installed again after the machine was replaced (task 7.2's runs used 10.0.401 and the hosted runs 10.0.403), from clean
 `git archive`s on a tmpfs, built in Release with `--disable-build-servers`, `MSBUILDDISABLENODEREUSE=1` and shared
-compilation off. Each ran behind a hard gate ([`after/judgement/gate.sh.txt`](after/judgement/gate.sh.txt), with
-[`run.sh.txt`](after/judgement/run.sh.txt)) that waits, with no time limit, for a one-minute load of at most 1.0 and no
+compilation off. Each ran behind a hard gate (`after/judgement/gate.sh.txt`, with
+`run.sh.txt`) that waits, with no time limit, for a one-minute load of at most 1.0 and no
 process whose executable (read from `/proc/<pid>/exe`, not a shell's command line) is `dotnet`, `testhost`,
 `VBCSCompiler`, `MSBuild` or a `Broiler.*` program; every run's folder keeps the gate's record, the machine before and
 after, the command, the exit and the wall time. No build left a compiler server or an MSBuild node (each gate log's
@@ -609,7 +609,7 @@ server or MSBuild node on the machine and checked neither its parent nor its sta
 under `after/judgement/` and `base/rules-idle/` reads "stop-servers: done, remaining:" with nothing before it, so no
 process was killed by it and no record changes. The retained copy is left as it ran; the gate used from the review on
 kills only a process whose environment carries the run's own tag, as
-[`classify-rerun.txt`](after/judgement/partb/classify-rerun.txt) records.)* The gate's first version waited by reading
+`classify-rerun.txt` records.)* The gate's first version waited by reading
 from `/dev/zero`, which spun a processor and held the load above 1.0; it was stopped, by its own process numbers,
 before any run behind it had started, and corrected.
 `<scratch>` and `<tmpfs>` in most of the records stand for the stage's scratch folder and its tmpfs work folder; some
@@ -621,16 +621,16 @@ own path, as the earlier records of this bundle and of `sjl-12-001` do.
 
 | Part | Verdict | What it reads |
 |---|---|---|
-| A, test262 in both forms | **MET** | [`after/judgement/parta/`](after/judgement/parta/): `completeness.txt`, `compare-wide-bytecode.log`, `compare-wide-native.log`, `changed-verdicts.tsv`, `kindF-gated/`; [`after/parta-rerun-pinned/`](after/parta-rerun-pinned/), [`after/parta-race-pinned/`](after/parta-race-pinned/) |
-| B, artifact identity | **MET**, on readings 3, 6 and 11 of section 5, as the owner ruled on 2026-11-11 | [`after/judgement/partb/`](after/judgement/partb/): `part-b-classes.tsv.gz`, `part-b-summary.txt`, `part-b-classify.py`, `stage-tags-*.tsv.gz`, `binder-sites.tsv`; part B's run 1 at each commit; [`controls/partb/`](controls/partb/) |
-| C, determinism and the front end's gates | **MET**, on reading 2 of section 5, as the owner ruled on 2026-11-11 | [`after/judgement/partc/`](after/judgement/partc/); `after/local/checks.log.gz`, `base/local-idle/checks.log.gz`; [`controls/`](controls/) K1 to K4 |
-| D, the front end's rules | **MET** | [`after/rules/`](after/rules/), [`controls/i5/`](controls/i5/), [`after/n37/`](after/n37/), [`controls/n37/`](controls/n37/); the base, read: [`base/rules-idle/`](base/rules-idle/) |
-| E, the registry and its mapping | **MET** | `after/local/parte-mapping*.log`, [`controls/parte/`](controls/parte/) |
-| F, the two tokenizers | **MET** | `after/local/checks.log.gz`, [`controls/retake/`](controls/retake/) |
-| G, source fuzzing | **MET** | `after/local/fuzz-*.log`, `controls/partg-control-wide.log`, [`controls/retake/partg-again/`](controls/retake/partg-again/) |
-| H, the syntax vectors | **MET**, on reading 7 of section 5, as the owner ruled on 2026-11-11 | [`after/judgement/parth/part-h-vectors.tsv`](after/judgement/parth/part-h-vectors.tsv); `base/local/vectors-run.tsv.gz`, `after/local/vectors-run.tsv.gz`, `after/local/vectors-control.log` |
-| I, the fuel-parity twins | **MET** | [`base/fuel-parity.log`](base/fuel-parity.log), [`after/fuel-parity.log`](after/fuel-parity.log), [`after/parti/`](after/parti/) |
-| J, the compile measurement (no gate clause, decision D24) | **NOT MET** | [`measurement/summary.txt`](measurement/summary.txt), `measurement/conditions.tsv`, `measurement/runs.tsv` |
+| A, test262 in both forms | **MET** | `after/judgement/parta/`: `completeness.txt`, `compare-wide-bytecode.log`, `compare-wide-native.log`, `changed-verdicts.tsv`, `kindF-gated/`; `after/parta-rerun-pinned/`, `after/parta-race-pinned/` |
+| B, artifact identity | **MET**, on readings 3, 6 and 11 of section 5, as the owner ruled on 2026-11-11 | `after/judgement/partb/`: `part-b-classes.tsv.gz`, `part-b-summary.txt`, `part-b-classify.py`, `stage-tags-*.tsv.gz`, `binder-sites.tsv`; part B's run 1 at each commit; `controls/partb/` |
+| C, determinism and the front end's gates | **MET**, on reading 2 of section 5, as the owner ruled on 2026-11-11 | `after/judgement/partc/`; `after/local/checks.log.gz`, `base/local-idle/checks.log.gz`; `controls/` K1 to K4 |
+| D, the front end's rules | **MET** | `after/rules/`, `controls/i5/`, `after/n37/`, `controls/n37/`; the base, read: `base/rules-idle/` |
+| E, the registry and its mapping | **MET** | `after/local/parte-mapping*.log`, `controls/parte/` |
+| F, the two tokenizers | **MET** | `after/local/checks.log.gz`, `controls/retake/` |
+| G, source fuzzing | **MET** | `after/local/fuzz-*.log`, `controls/partg-control-wide.log`, `controls/retake/partg-again/` |
+| H, the syntax vectors | **MET**, on reading 7 of section 5, as the owner ruled on 2026-11-11 | `after/judgement/parth/part-h-vectors.tsv`; `base/local/vectors-run.tsv.gz`, `after/local/vectors-run.tsv.gz`, `after/local/vectors-control.log` |
+| I, the fuel-parity twins | **MET** | `base/fuel-parity.log`, `after/fuel-parity.log`, `after/parti/` |
+| J, the compile measurement (no gate clause, decision D24) | **NOT MET** | `measurement/summary.txt`, `measurement/conditions.tsv`, `measurement/runs.tsv` |
 
 *(Noted 2026-11-11, at the owner's rulings of that day, which section 5 records.)* The owner ruled on readings 2, 3,
 6, 7 and 11 of section 5, each time taking the reading task 7.3 took there, so no verdict moves. The table's rows for
@@ -645,15 +645,15 @@ reading 2 of section 5, as the owner ruled on 2026-11-11", as the table does. Th
 "MET if and only if all four runs are complete as above, every changed verdict of the bytecode pair is in C1, C3, C4 or
 C6 and is listed, and the native pair meets the same conditions" (the MET line as the revision of 2026-11-02 reads it).
 
-- **All four runs are complete** ([`completeness.txt`](after/judgement/parta/completeness.txt)). In each form at each
+- **All four runs are complete** (`completeness.txt`). In each form at each
   commit: sixteen shard logs of sixteen, and the merge took sixteen shard reports; the run log's exit code is 1 in the
   bytecode form and 4 in the native form, both of which completeness admits; the merged report's retention object says
   retainable, its coverage is whole and it accounts for every variant; the binaries log has one distinct list of
   assemblies. Each comparison ignored no variant present in one report only.
 - **The comparisons**, taken again here with `eng/compare-test262-forms.py` as the base commit holds it (the same blob at
-  the after commit), give the same rows as task 7.2's ([`compared-with-retained.txt`](after/judgement/parta/compared-with-retained.txt)).
+  the after commit), give the same rows as task 7.2's (`compared-with-retained.txt`).
   The bytecode pair lists 17 changed variants, the native pair 22, with `--exempt-guest-loads` over the pin extracted
-  whole. Each exits 1, because the script admits no kind of C1; [`changed-verdicts.tsv`](after/judgement/parta/changed-verdicts.tsv)
+  whole. Each exits 1, because the script admits no kind of C1; `changed-verdicts.tsv`
   lists every row with the class this part gives it.
 - **C1 kind (F): ten variants in each form**, the five files the revision of 2026-11-09b names, both variants, each
   Failed at the base and Passed after: `test/staging/sm/RegExp/7.8.5-01.js` (row T33),
@@ -664,7 +664,7 @@ C6 and is listed, and the native pair meets the same conditions" (the MET line a
   arrow parameters through four constructors and two evals, a parenthesised nested pattern), and asserts the
   SyntaxError the after commit gives.
   - **Their first diagnostics** were read by one-process re-runs, taken again here behind the hard gate
-    ([`kindF-gated/`](after/judgement/parta/kindF-gated/), with .NET SDK 10.0.404, section 5's reading 10): the
+    (`kindF-gated/`, with .NET SDK 10.0.404, section 5's reading 10): the
     conformance root built in Release from a clean archive
     of each commit, one process per path at each commit in each form, under the wide manifest, fuel 100,000,000 and a
     wall clock of 5,000 ms, with `--expect` against each commit's retained pin (every log reads the pin's content
@@ -696,32 +696,32 @@ L, L2 or N and is listed, and B4 and the census show none but R" (as the revisio
   manifest digest, with none incomplete (`after/local/partb-keys/identity-*.log`), and each journal balances
   (`<side>/local/journal-check.txt`). The registry and after commits' run 1 were taken again idle, byte-identical
   (`<side>/local-idle/`).
-- **The control** ([`controls/partb/`](controls/partb/)), the base report with one hash changed, one outcome flipped and
+- **The control** (`controls/partb/`), the base report with one hash changed, one outcome flipped and
   one code changed to 2305, a code revision 19 does not give that input's rule, is reported as three unclassified
   differences by the comparison, and the classifier's R test admits none of them (`part-b-summary.txt`).
-- **The classifier**, [`part-b-classify.py`](after/judgement/partb/part-b-classify.py), reads part B's three run 1
+- **The classifier**, `part-b-classify.py`, reads part B's three run 1
   reports, the mapping at the registry commit (the same file at the after commit), the stage table copy, the binder's
-  sites and the stage-tagged rows below, and writes [`part-b-classes.tsv.gz`](after/judgement/partb/part-b-classes.tsv.gz),
+  sites and the stage-tagged rows below, and writes `part-b-classes.tsv.gz`,
   every difference with both lists, its class, its kinds and how it was read, and
-  [`part-b-summary.txt`](after/judgement/partb/part-b-summary.txt). It runs nothing.
+  `part-b-summary.txt`. It runs nothing.
 - **Where each diagnostic came from.** Class S names diagnostics by their stage at the registry commit, and class N
   names the library's message (its shared code and condition) for the after commit's one diagnostic; no report of the
   rule's runs holds either. Task 7.3 took both from scratch copies of the registry commit and the after commit in which
   every construction of a diagnostic prefixes its message with its stage (the tokenizer, `JsParser`, the numeric
   admission, the binder, the lowering, the admission walk, or the library with its shared code, condition and phase)
   and the parse-corpus mode appends it to each `code:line:column`; nothing else changed
-  ([`tagpatch.py.txt`](after/judgement/partb/tagpatch.py.txt), and each `tagged-*/tag-patch.diff.txt`). Each was built
+  (`tagpatch.py.txt`, and each `tagged-*/tag-patch.diff.txt`). Each was built
   and run as part B's run 1, one process, one worker, behind the gate, and each report, its tags removed, **equals that
   commit's run 1 byte for byte**, row for row (`tagged-*/stripped-compared.txt`); the rows of every key that differs
   between two of the three runs are retained (`stage-tags-registry.tsv.gz`, `stage-tags-after.tsv.gz`), and the
   classifier checks them against run 1 again. The two whole tagged reports are not retained: their equality with run 1
   can be checked from the bundle only against the digests `stripped-compared.txt` records for them. The binder's checks are named by their message
-  ([`binder-sites.tsv`](after/judgement/partb/binder-sites.tsv)), each with its correspondence row and the stage the
+  (`binder-sites.tsv`), each with its correspondence row and the stage the
   stage table assigns it. Section 5's readings 4 and 5. *(Corrected 2026-11-10, at the review of task 7.3: the
   classifier's docstring named the comparison file wrongly, and its count of regressions read class REGRESSION alone,
   so that a placeholder class it can give, `L?` or `L2?/F?`, would not have been counted; both are corrected, and the
   corrected classifier, run again, writes both outputs byte for byte as retained
-  ([`classify-rerun.txt`](after/judgement/partb/classify-rerun.txt)). No difference has a placeholder.)*
+  (`classify-rerun.txt`). No difference has a placeholder.)*
 - **Between the base and the registry commit: 9,761 differences, every one class R**, in B1, B2, B3 and B5: refused at
   both, the same places, codes differing only by the pairs the mapping's revision at the registry commit gives (2101 to
   2215, 2212, 2213, 2214, 2218 and 2105, 2206 to 2217 and 2216, 2205 to 2101, 2102 to 2101, 2402 to 2407 and 2207 to
@@ -757,7 +757,7 @@ both commits, the fifth passes at the after commit, and the four controls fail a
 - **One hash in all four compilations.** `eng/compare-parse-corpus.py determinism` (the base commit's) over the after
   commit's runs 1 to 3, with run 1 as the population report, puts 363,547 compilations of B1 and B3 in the population
   and finds none whose four results are not one accepted hash; it exits 0
-  ([`after/judgement/partc/`](after/judgement/partc/)).
+  (`after/judgement/partc/`).
 - **The first four rows pass at both commits** ("the wide lowering is deterministic", "… declares lexical names in
   source order", "two goals on the wide path in one process do not reach each other", "a deep-nesting corpus is refused
   on the wide path rather than survived": `base/local-idle/checks.log.gz`, `after/local/checks.log.gz`), and **the
@@ -802,9 +802,9 @@ that the after commit no longer declares … (the revision of 2026-11-10); and a
   restored without `Broiler.ECMAScript.Frontend` on its feed, fails with NU1101 naming that package and no other
   (`controls/n37/control.log`).
 - **The base, read and not judged.** Task 7.2's `partd-base` ran while a compiler server it had started was alive;
-  task 7.3 took it again behind the hard gate ([`base/rules-idle/`](base/rules-idle/)): every test passes, the same
+  task 7.3 took it again behind the hard gate (`base/rules-idle/`): every test passes, the same
   tests with the same verdicts, and the rule messages are identical, file for file
-  ([`compared.txt`](base/rules-idle/compared.txt)).
+  (`compared.txt`).
 
 ### Part E: MET
 
@@ -852,7 +852,7 @@ and the control is reported."
 
 - **The population**: the syntax area's 549 vectors at the pin both commits hold (revision 30's area). After, 527 read
   `match` and 22 `match (divergence no longer holds)`; none is a difference.
-- **22 changes, every one C1** ([`part-h-vectors.tsv`](after/judgement/parth/part-h-vectors.tsv)): a classified
+- **22 changes, every one C1** (`part-h-vectors.tsv`): a classified
   divergence at the base that matches after, each with the row its `divergence.broiler-vm` field names: T13 (4), T16
   (3), T6, T8, D32, P15b, P31 and T24e (2 each), T7, T24d and T24f (1 each), the 22 section 3 lists. Each field no
   longer holds and is retired by the corpus's next revision (decision D25). Reading a "match (divergence no longer
@@ -897,7 +897,7 @@ effective-configuration line is identical; for every workload, D <= N."
 ### Clause 8's publication, and the closures
 
 The rule leaves clause 8 to the collector's runs, closures and mstat files ("What this file does not decide"). They are
-read, not judged: [`after/publication/`](after/publication/README.md) shows every JavaScript root (ExecutionOnly,
+read, not judged: `after/publication/` shows every JavaScript root (ExecutionOnly,
 SliceCompiler, Conformance, Cli, PolyglotCli; Android under EX-126) published and run under the JIT, trimming and Native
 AOT at the after commit ("every root published and run in three modes: True"); the compiler-bearing roots' JIT and
 trimmed closures carry `Broiler.ECMAScript.Frontend` and ExecutionOnly's do not. The Native AOT images' mstat records

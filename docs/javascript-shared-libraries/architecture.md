@@ -3,9 +3,7 @@
 **Date:** 2026-10-11. **Status:** planned target. Nothing described here exists yet unless it is
 marked as existing today. The homes, the package names and their granularity follow decisions
 `SJL-D-1` and `SJL-D-2`, and the shape of the data follows `SJL-D-6`, all taken on 2026-10-11
-([decisions.md](decisions.md)). *(Revised 2026-10-11, when those decisions were taken. The status
-read "proposed target", the package names were "working names", and the decisions were ones that
-"nothing here takes".)*
+([decisions.md](decisions.md)).
 
 This document describes the end state the programme aims at:
 
@@ -160,8 +158,7 @@ things rule out the existing prefixes:
 - Broiler.VM's rule A2 tests the `Broiler.` prefix.
 
 `Broiler.ECMAScript.*` is the prefix decision `SJL-D-2` took. No reservation of it on nuget.org is
-required. *(Corrected 2026-10-12, when the owner withdrew the reservation and `SJL-D-2` was revised.
-It read: "It is reserved on nuget.org before anything under it is published (SJL-2.13).")*
+required.
 
 ---
 
@@ -172,7 +169,7 @@ It read: "It is reserved on nuget.org before anything under it is published (SJL
 | Project | References after the programme (beyond the core and its own siblings) | Why |
 |---|---|---|
 | `Broiler.VM.Profile.JavaScript` (runtime) | Algorithms, Intl, Unicode, Regex | Built-ins call the algorithms. The `Intl` constructors call the Intl library over the data the composition handed in. `normalize`, casing and `RegExp` call the component libraries. |
-| `Broiler.VM.Profile.JavaScript.Compiler` | Frontend, Algorithms *(Revised 2026-10-25, at SJL-11.1, by [JSD-0081](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0081-regular-expressions-move-to-broiler-regex-under-its-owner-conditions.md) decision D18: **and Regex, from SJL-11.4 until SJL-13**, for literal validation. The binder's `CheckRegExp` calls Broiler.Regex's validate entry, with the nesting limit and no meter, keeping this family's diagnostic code and the literal's span; that entry is the seam JSD-0080's decision D41 names, and from SJL-13 the frontend reaches Regex instead, as section 2's catalogue gives it. The cell read "Frontend, Algorithms".)* *(Read 2026-10-26, at SJL-13.1, by [JSD-0083](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0083-the-shared-syntax-library-and-the-wide-path.md) decision D7. From SJL-13's step 1 the binder's `CheckRegExp` leaves for the frontend's validator provider, which this project implements over the validator `CheckRegExp` called: this family's matcher, or Broiler.Regex's validate entry if SJL-11.4 has landed. The frontend has no edge to Regex, so "the frontend reaches Regex instead" does not hold from SJL-13: if SJL-11.4 has made this project's Regex reference, it stays, for the provider, until the frontend's own edge is decided.)* | The lowering consumes the frontend's validated tree and semantic facts; literal values come from the algorithms |
+| `Broiler.VM.Profile.JavaScript.Compiler` | Frontend, Algorithms *(Read 2026-10-26, at SJL-13.1, by [JSD-0083](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0083-the-shared-syntax-library-and-the-wide-path.md) decision D7. From SJL-13's step 1 the binder's `CheckRegExp` leaves for the frontend's validator provider, which this project implements over the validator `CheckRegExp` called: this family's matcher, or Broiler.Regex's validate entry if SJL-11.4 has landed. The frontend has no edge to Regex, so "the frontend reaches Regex instead" does not hold from SJL-13: if SJL-11.4 has made this project's Regex reference, it stays, for the provider, until the frontend's own edge is decided.)* | The lowering consumes the frontend's validated tree and semantic facts; literal values come from the algorithms |
 | `Broiler.VM.Profile.JavaScript.Format` | Nothing new | Today it holds the regular-expression matcher and the Unicode tables only because the compiler and the runtime may not reference each other and both need them. Once Broiler.Regex replaces the matcher (`SJL-D-14` (a)) and the Unicode lookups move to their owner, both projects reference the components directly. Format keeps the artifact format and the embedded Unicode tables both read, which the owner's generator produces (`SJL-D-6` (c)). |
 | `Broiler.VM.Profile.JavaScript.Intl` | Nothing new | It stays the optional data assembly. Its CLDR, time-zone and calendar tables are produced by the generators in the Broiler.JS repository, and it hands them to the shared libraries through the provider interface that replaces `IJsIntlData` or adapts it. |
 | Composition roots | Nothing directly | Rule A12 keeps roots free of package references; shared packages arrive transitively, and each root's register row in `docs/compositions.md` declares them |
@@ -342,10 +339,7 @@ review obligations named in each area's adapter definition.
     Broiler.VM's generators do today. A table is never an embedded resource, a mutable array or text
     parsed at run time, and it compiles into a Native AOT image as read-only data. Regenerating them
     reproduces them byte for byte, in the home and in each engine, which is the shape of
-    Broiler.VM's rules N22, N28, N30 and N32. *(Revised 2026-10-12, at SJL-3.4, when this family
-    took the algorithms library and its white-space table: the second sentence ended "and each
-    engine embeds them (decision `SJL-D-6` (c))." The home's conventions document records the same
-    revision at SJL-3.3.)*
+    Broiler.VM's rules N22, N28, N30 and N32.
 14. **Names that do not collide with engine scans.** Broiler.VM's rule N23 rejects the identifier
     tokens `Normalize`, `IsNormalized` and `NormalizationForm` anywhere in the profile's sources,
     so an adapter calling `UnicodeNormalizer.Normalize(...)` would fail it. Rule N18 rejects
@@ -504,10 +498,7 @@ version the resolution picks. Four requirements follow:
    that the shared generators produce from pins it holds, and a process hosting both runs each
    engine on its own tables. A later decision to publish data packages, (a) or (b) of `SJL-D-6`,
    would reopen this case. One cost follows: a Native AOT image, or any process, that hosts both
-   engines carries both engines' tables. *(Revised 2026-10-11, when `SJL-D-6` was taken. The item read: "**Data
-   versions are the sharp case.** If a host resolves a newer Unicode or tzdb package than the one
-   Broiler.VM pins, Broiler.VM's behaviour changes with no change to its pin. Decision `SJL-D-6`
-   chooses among:", followed by its four alternatives as a list.)*
+   engines carries both engines' tables.
 
 ---
 

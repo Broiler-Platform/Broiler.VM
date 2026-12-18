@@ -5,7 +5,7 @@
 
 **One evidence class: a measurement.** It is part C of [`decision-rule-area.md`](../decision-rule-area.md),
 taken on the local machine the rule's header names, by `collect-area.py --only measure` at SJL-7.6. The bundle's
-`area-manifest.json` does not list this directory; [`manifest.txt`](manifest.txt) and [`hashes.txt`](hashes.txt)
+`area-manifest.json` does not list this directory; `manifest.txt` and `hashes.txt`
 are its own.
 
 **Part C is NOT MET, on clause 3.** Clauses 1 and 2 hold. Clause 3 holds for four of the six workloads and forms,
@@ -17,15 +17,15 @@ reason, the owner's runtime cost, **stays open for this engine** for those two, 
 - **Arms.** B, the base: the command-line composition root built in Release from `7b44dc7`, the commit that
   carries the rule. A, the after commit `be0b610`, which lands SJL-7.4's cut-over on the packages as published.
   A-again: A's binaries, measured a second time under another lane name, the A/A lane. Each arm's binaries are
-  named by hash in [`manifest.txt`](manifest.txt) (`binaries-b.sha256`, `binaries-a.sha256`), which was written
+  named by hash in `manifest.txt` (`binaries-b.sha256`, `binaries-a.sha256`), which was written
   and made read-only before any lane ran.
 - **Workloads.** The three of `src/tests/forms/unicode` as the rule commits them, `normalize.js`, `casing.js`
   and `identifiers.js`, each with its control, in the bytecode form and in the native form under `x86-64-sysv`.
 - **Protocol.** In each repetition the arms ran in an order that rotated by repetition, each running the workload
-  and then its control. Three warm-up repetitions, retained in [`runs.tsv`](runs.tsv) and named, are excluded from
+  and then its control. Three warm-up repetitions, retained in `runs.tsv` and named, are excluded from
   Q; seven are retained per lane (docs/baselines.md rule 4). Every timed child ran with `--runtime`, with fuel
   100,000,000,000 and a wall allowance of 600,000 ms, the same for every lane. Every arm's answer was checked
-  before and after its repetitions ([`conditions.tsv`](conditions.tsv)).
+  before and after its repetitions (`conditions.tsv`).
 - **When, and beside what.** 2026-10-17, the lanes from 00:54:00Z to 00:58:31Z, after both arms' builds. No other
   build, test or run of this programme was running: the Broiler.JS collector beside it was asked to hold its
   builds until the step ended, and the machine's load average was 0.47 when the step started and 1.19, its own
@@ -40,7 +40,7 @@ reason, the owner's runtime cost, **stays open for this engine** for those two, 
 | 2. Every effective-configuration line identical across arms, lanes and repetitions | **Holds.** One line in every timed child and every check: `linux-x64`, X64, workstation GC, interactive latency, tiering and PGO unset, dynamic code on, native arming installed |
 | 3. For every workload and form, D <= N | **Fails for two of six**: native casing and native identifiers |
 
-[`summary.txt`](summary.txt), in milliseconds of wall time per process, the median of the seven retained
+`summary.txt`, in milliseconds of wall time per process, the median of the seven retained
 repetitions:
 
 | Form | Workload | Q(B) | Q(A) | Q(A-again) | N | D | D <= N |
@@ -77,10 +77,10 @@ one, or to leave JSD-0031's fifth reason open for those two in the native form.
 
 | File | What it is |
 |---|---|
-| [`manifest.txt`](manifest.txt) | the rule, the collector and the arms by digest, the protocol and the machine; written and made read-only before the first lane |
-| [`binaries-b.sha256`](binaries-b.sha256), [`binaries-a.sha256`](binaries-a.sha256) | every file of each arm's build output |
-| [`build-cli-b.log`](build-cli-b.log), [`build-cli-a.log`](build-cli-a.log) | each arm's build |
-| [`runs.tsv`](runs.tsv) | every timed child, 360 of them, warm-up repetitions named |
-| [`conditions.tsv`](conditions.tsv) | every answer check, 72 of them |
-| [`summary.txt`](summary.txt) | Q, N, D and E per workload and form, and every effective-configuration line |
-| [`hashes.txt`](hashes.txt) | the SHA-256 of every file above; this README was written after the step |
+| `manifest.txt` | the rule, the collector and the arms by digest, the protocol and the machine; written and made read-only before the first lane |
+| `binaries-b.sha256`, `binaries-a.sha256` | every file of each arm's build output |
+| `build-cli-b.log`, `build-cli-a.log` | each arm's build |
+| `runs.tsv` | every timed child, 360 of them, warm-up repetitions named |
+| `conditions.tsv` | every answer check, 72 of them |
+| `summary.txt` | Q, N, D and E per workload and form, and every effective-configuration line |
+| `hashes.txt` | the SHA-256 of every file above; this README was written after the step |

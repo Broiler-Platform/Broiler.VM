@@ -1,2 +1,0 @@
-# fuzz-wide-reverted: exit 0; FINDING lines 0
-broiler-js-wide-fuzz: no finding

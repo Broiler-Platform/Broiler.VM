@@ -187,9 +187,6 @@ restated, by citation, in the bundle.**
 16. Every root is published and run in three modes.
 17. Optionality is unchanged, as rule `I3` shows.
 
-*(Revised 2026-10-11, when SJL-D-6 was taken as (c). Clause 13 read "Rules N29 to N32 are re-homed
-and registered.")*
-
 **Records.** The area-verdict JSD, amending JSD-0053 and JSD-0056 where they move and recording
 decisions `SJL-D-20` and `SJL-D-21`, and Broiler.JS's record of the `tzdata.bin` retirement.
 

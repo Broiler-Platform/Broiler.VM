@@ -12,8 +12,8 @@ shared collation member and no cut-over.
 **Records:** [JSD-0084](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0084-collation-moves-to-the-shared-intl-library.md),
 the area verdict, which records the owner's decisions E1 to E14 of 2026-11-01 and amends JSD-0043 §5 to §7 where they
 move. Its input is [`correspondence.md`](correspondence.md), with:
-- [`probes/`](probes/), every probe as written and as run, the two generators, and the list of test262 files run;
-- [`runs/`](runs/), the harness scripts and each column's answers: `vm/` for this family, `js/` for Broiler.JS, and
+- `probes/`, every probe as written and as run, the two generators, and the list of test262 files run;
+- `runs/`, the harness scripts and each column's answers: `vm/` for this family, `js/` for Broiler.JS, and
   `witness/` for the reference Node.js release, which is a witness and never the arbiter of a class.
 
 `probes/` and each folder of `runs/` carry a `hashes.txt` that `sha256sum -c` verifies; `probes/generated.sha256`
@@ -38,7 +38,7 @@ were filed before any run was read; part A's hosted runs at the base and the aft
 and part A's re-runs are taken locally, and section 5 judges each part: **parts A, B and C are each MET**, on the
 readings section 5 names, none the owner's own answer. The closures at the after commit, with every root published and
 run in three modes and rules I1 to I7, I3 on the image records and N28 run there, are retained in
-[`after-closures/`](after-closures/README.md) and read in section 10, not judged; section 9 defines EX-136. **Nothing
+`after-closures/` and read in section 10, not judged; section 9 defines EX-136. **Nothing
 is accepted**: review is deferred, these verdicts are not SJL-17's exit reading, which follows Broiler.JS's SJL-17.5,
 and they meet no clause by themselves. The "State" line above reads "rule and correspondence only" and "**Nothing here
 is a verdict, and no run of the rule has been taken.**", and the bullet above "A collector joins this bundle when there
@@ -198,7 +198,7 @@ rule, and the rule file is not edited.
   `9775735a`)". That is loose. Of those merges, `9775735a` (#192) merged SJL-13's control C22, `a8d8398b` (#196) the
   review fixes to SJL-13 step 1's records, and `389b55c9` (#205) a records change of SJL-9, so they are not all SJL-13
   step 1's moves; and most first-parent merges after the after commit change named paths, as
-  [`after/commits/commit-conditions.txt`](after/commits/commit-conditions.txt) lists them, each with how many. What the
+  `after/commits/commit-conditions.txt` lists them, each with how many. What the
   alternative would do, every part void, stands.
 - **Reading 6** calls (c′) and (e) "the same words as bundle `sjl-9-001`'s rule". Clause (e) is word for word. The (c′)
   clause differs in two places: it names the machine as "the local machine bundle sjl-9-001's rule names" where that
@@ -224,12 +224,12 @@ The correspondence's `probes/` and `runs/` stay as committed.
 *(Noted 2026-11-15, at SJL-17.6.)* `base/` and `after/` hold what the list above names, and more, as section 5's "What
 the folders hold" says: part B's comparison is `after/datasets/`, part A's comparisons, re-runs and tables
 `after/parta/`, and the git reads and the scripts `after/commits/` and `after/scripts/`. The closures at the after
-commit and the rule checks there are [`after-closures/`](after-closures/README.md), which the list does not name.
+commit and the rule checks there are `after-closures/`, which the list does not name.
 [`manifest.json`](manifest.json) lists every file of the bundle with its SHA-256. The list is left as written.
 
-*(Noted 2026-11-16, at SJL-17's exit reading.)* [`exit-reading/`](exit-reading/) holds the head's rule checks, the
+*(Noted 2026-11-16, at SJL-17's exit reading.)* `exit-reading/` holds the head's rule checks, the
 deletion searches at the head and the verification of this bundle's hashes and manifest that section 11 reads, with the
-scripts that took them; its own [`hashes.txt`](exit-reading/hashes.txt) holds the SHA-256 of every other file of it,
+scripts that took them; its own `hashes.txt` holds the SHA-256 of every other file of it,
 which `sha256sum -c` verifies, and `manifest.json`, regenerated after it, lists it. The list and the note above are left
 as written.
 
@@ -284,11 +284,11 @@ Revision 34 classifies both engines' first runs, on Broiler.JS's branch `sjl-17-
 scratch archive of the Broiler.JS commit the run names. The archive was written twice by `git archive`, byte for byte
 the same, and the second was hashed for a scratch pin. Neither archive nor pin is committed to this repository's pins;
 the pins are kept here for the reader. The conformance root was built in Release, in a scratch tree written by `git archive` of `b43d0bb`, with `--disable-build-servers` and
-`-warnaserror` ([`vectors/build-conformance.log`](vectors/build-conformance.log)). Each run used `TZ=UTC`, no `LANG`,
+`-warnaserror` (`vectors/build-conformance.log`). Each run used `TZ=UTC`, no `LANG`,
 `LC_ALL` or `LANGUAGE`, and a script that wrote each log whole: a header naming the commit, the build, the archive and
 its pin, the host and the command; then the runner's output; then the exit code and the end time. Each run's negative
 control is a second run with `--mutate intl/collation/options/sensitivity/0001`, a row O6 vector both engines match.
-[`vectors/hashes.txt`](vectors/hashes.txt) holds every file's SHA-256. The logs' headers name the archive and the pin as
+`vectors/hashes.txt` holds every file's SHA-256. The logs' headers name the archive and the pin as
 the run's scratch folder named them: `broiler-vm-revision-33.pin` and `broiler-vm-revision-34.pin` are this bundle's
 `scratch-pin-revision-33.pin` and `scratch-pin-revision-34.pin`, byte for byte, and `corpus-r33.tar.gz` and
 `corpus-r34.tar.gz` are the second of the two archives of each run's corpus commit. The logs are kept as written,
@@ -296,10 +296,10 @@ since their hashes are recorded.
 
 | Run | Corpus | Result | Files |
 |---|---|---|---|
-| Revision 33, the first run | `d85da200`, scratch pin [`scratch-pin-revision-33.pin`](vectors/scratch-pin-revision-33.pin) | no difference in the collation vectors and no unclassified difference anywhere; the other areas' classified divergences as at revision 32; the status vectors skipped and named | [`run-revision-33.log`](vectors/run-revision-33.log), [`run-revision-33.tsv.gz`](vectors/run-revision-33.tsv.gz) |
-| Its negative control | the same | the same, and the mutated vector the one unclassified difference | [`run-negative-control-revision-33.log`](vectors/run-negative-control-revision-33.log), [`run-negative-control-revision-33.tsv.gz`](vectors/run-negative-control-revision-33.tsv.gz) |
-| Revision 34 | `60fc3a5b`, scratch pin [`scratch-pin-revision-34.pin`](vectors/scratch-pin-revision-34.pin) | 0 unclassified differences: no collation vector differs, so none is classified for this family, and the other areas' classified divergences are as at revision 33, none no longer holding; the status vectors skipped and named | [`run-revision-34.log`](vectors/run-revision-34.log), [`run-revision-34.tsv.gz`](vectors/run-revision-34.tsv.gz) |
-| Its negative control | the same | the same, and the mutated vector the one unclassified difference | [`run-negative-control-revision-34.log`](vectors/run-negative-control-revision-34.log), [`run-negative-control-revision-34.tsv.gz`](vectors/run-negative-control-revision-34.tsv.gz) |
+| Revision 33, the first run | `d85da200`, scratch pin `scratch-pin-revision-33.pin` | no difference in the collation vectors and no unclassified difference anywhere; the other areas' classified divergences as at revision 32; the status vectors skipped and named | `run-revision-33.log`, `run-revision-33.tsv.gz` |
+| Its negative control | the same | the same, and the mutated vector the one unclassified difference | `run-negative-control-revision-33.log`, `run-negative-control-revision-33.tsv.gz` |
+| Revision 34 | `60fc3a5b`, scratch pin `scratch-pin-revision-34.pin` | 0 unclassified differences: no collation vector differs, so none is classified for this family, and the other areas' classified divergences are as at revision 33, none no longer holding; the status vectors skipped and named | `run-revision-34.log`, `run-revision-34.tsv.gz` |
+| Its negative control | the same | the same, and the mutated vector the one unclassified difference | `run-negative-control-revision-34.log`, `run-negative-control-revision-34.tsv.gz` |
 
 **The same runs are retained in Broiler.JS's bundle `sjl-17-001`**, in its `engine/`, as the basis of its fields, with
 Broiler.JS's own runs on both revisions.
@@ -328,8 +328,8 @@ corpus commit and content hash its header names, since it would be run from anot
 **Han's radical-stroke order, sized (2026-11-02, at SJL-17.3).** The sizing that the owner's decision E-o3h in
 [JSD-0084](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0084-collation-moves-to-the-shared-intl-library.md)
 rests on is retained in [`han-sizing/`](han-sizing/README.md), whose README names its inputs and commands; every figure
-here is in [`han-sizing/size-han.txt`](han-sizing/size-han.txt), and those of the forms `size_rs.py` gives in
-[`han-sizing/size_rs.txt`](han-sizing/size_rs.txt) too. From Unicode 17.0.0's `Unihan.zip` (SHA-256
+here is in `han-sizing/size-han.txt`, and those of the forms `size_rs.py` gives in
+`han-sizing/size_rs.txt` too. From Unicode 17.0.0's `Unihan.zip` (SHA-256
 `f7a48b2b545acfaa77b2d607ae28747404ce02baefee16396c5d2d7a8ef34b5e`), every one of the 101,996 unified ideographs
 carries a `kRSUnicode` value. In radical-stroke order they form 20,494 runs of consecutive code points, which take
 102,470 bytes as a fixed-width run list, 73,953 bytes delta-coded and 42,800 bytes compressed with xz. A rank per code
@@ -368,28 +368,28 @@ test262 suite total is quoted: part A is decided per variant.
 
 ### What the folders hold
 
-- **[`base/`](base/)**: [`hosted/`](base/hosted/imported.txt), part A's base run, imported unchanged;
-  [`datasets/`](base/datasets/), part B's run (`checks.log`, the whole output with the binary's digest;
+- **`base/`**: `hosted/`, part A's base run, imported unchanged;
+  `datasets/`, part B's run (`checks.log`, the whole output with the binary's digest;
   `named-checks.txt`, the line of each check the rule names; `named-check-names.txt`, those names as the base's run
   prints them; `source-names.txt`, the same names read from the base's sources, section 1's reading 8;
-  `files.sha256`, every file under `src/tests/cldr/` and `src/tests/temporal/`); [`fuel-parity.log`](base/fuel-parity.log),
-  part C's bisection; and [`local/`](base/local/), the archive, the builds and each run's command, gate log, machine
+  `files.sha256`, every file under `src/tests/cldr/` and `src/tests/temporal/`); `fuel-parity.log`,
+  part C's bisection; and `local/`, the archive, the builds and each run's command, gate log, machine
   record before and after with the whole process list, exit code, wall time and peak memory.
-- **[`after/`](after/)**: [`hosted/`](after/hosted/imported.txt), part A's after run, imported the same way;
-  [`parta/`](after/parta/), the completeness of all four runs, both comparisons with `commands.log`, every changed
+- **`after/`**: `hosted/`, part A's after run, imported the same way;
+  `parta/`, the completeness of all four runs, both comparisons with `commands.log`, every changed
   verdict with its class (`changed-verdicts.tsv`), the named collation directories' rows (`rows-collation.txt`), the
   (c′) re-runs with every report and record (`rerun/`), and the note that no row is raced (`race-note.txt`);
-  [`datasets/`](after/datasets/), part B's after run and its comparison with the base (`compare.txt`);
-  [`fuel-parity.log`](after/fuel-parity.log), part C at each ceiling tried; [`commits/`](after/commits/), the git reads
-  behind the commit conditions; [`local/`](after/local/), as at the base; and [`scripts/`](after/scripts/), every
+  `datasets/`, part B's after run and its comparison with the base (`compare.txt`);
+  `fuel-parity.log`, part C at each ceiling tried; `commits/`, the git reads
+  behind the commit conditions; `local/`, as at the base; and `scripts/`, every
   script that took or read these files, as run, each named `.txt`.
-- [`base/hashes.txt`](base/hashes.txt) and [`after/hashes.txt`](after/hashes.txt) hold the SHA-256 of every file of
+- `base/hashes.txt` and `after/hashes.txt` hold the SHA-256 of every file of
   their folder outside `hosted/`, and each `hosted/hashes.txt` every file of that folder; `sha256sum -c` verifies each.
 
 ### The commits, and the conditions the rule's header sets
 
-[`after/commits/commit-conditions.txt`](after/commits/commit-conditions.txt) is the output of
-[`commit-conditions.sh.txt`](after/scripts/commit-conditions.sh.txt), git reads alone. Every condition holds on those
+`after/commits/commit-conditions.txt` is the output of
+`commit-conditions.sh.txt`, git reads alone. Every condition holds on those
 reads, on section 1's readings 3 and 4 for the base's second and third conditions, so no part is void.
 
 | Commit | Condition (the rule's "The commits") | The git read, and what it shows |
@@ -401,7 +401,7 @@ reads, on section 1's readings 3 and 4 for the base's second and third condition
 | | 2. descends from the after commit bundle `sjl-9-001` names, `68cad8b` | the base is that commit, and `git merge-base --is-ancestor` exits 0 (section 1's reading 3) |
 | | 3. the after commit is its only first-parent successor that changes a named path | `git rev-list --first-parent 68cad8b..983d690a` is `983d690a` alone (section 1's reading 4); the read lists every later first-parent merge to the default branch's `4f914a3f` with how many such paths each changes, most of them some |
 | Part A's runs | dispatched from the default branch with forms both and the tested commit's forty-digit identifier, the workflow and the driver at the dispatched ref byte-identical to the base's | each `imported.txt` and `run.txt` names its tested commit and inputs, both dispatched from the default branch at the after commit; `.github/workflows/test262-evidence.yml` is blob `740a70f8…` and `eng/test262-evidence.py` blob `55f71ee3…` at the base and the after commit, and so are `eng/run-test262.py`, `eng/collect-js-release-candidate.py`, `eng/compare-test262-forms.py` and the suite pin (section 1's reading 5) |
-| Parts B and C | built in Release from a clean checkout of each commit, on the local machine | each from a clean `git archive` of its commit on a tmpfs ([`base/local/archive.txt`](base/local/archive.txt), [`after/local/archive.txt`](after/local/archive.txt)), on section 1's reading 1 |
+| Parts B and C | built in Release from a clean checkout of each commit, on the local machine | each from a clean `git archive` of its commit on a tmpfs (`base/local/archive.txt`, `after/local/archive.txt`), on section 1's reading 1 |
 
 **The data and the pins** (the same file). `JsCldrTables.g.cs`, `src/tests/cldr/pins/cldr.pin`, the test262 pin, the
 vectors pin, `Directory.Packages.props` and `SuiteFeatures.cs` have the same blob at both commits, and `git diff`
@@ -414,17 +414,17 @@ names and four of the profile's documents.
 The local steps were taken on 2026-11-15 on the machine section 1's reading 1 takes as the rule's: `linux-x64`, four
 logical processors, Ubuntu 24.04.5 LTS, .NET SDK 10.0.404, the native backend `x86-64-sysv`. Each tree is a clean
 `git archive` of its commit on a tmpfs, and each root was built there in Release with `--disable-build-servers`,
-`MSBUILDDISABLENODEREUSE=1` and shared compilation off ([`build-roots.sh.txt`](after/scripts/build-roots.sh.txt)): the
+`MSBUILDDISABLENODEREUSE=1` and shared compilation off (`build-roots.sh.txt`): the
 slice compiler, the command-line root and the conformance root, one build at a time, with no warning in any build log
 (`<side>/local/builds/*.warnings.txt`, each empty). Every build and every run ran under an exclusive lock that the
 other stages working on this machine take too, so that one run is taken at a time, and behind a hard gate
-([`gate.sh.txt`](after/scripts/gate.sh.txt), with [`run.sh.txt`](after/scripts/run.sh.txt)) that waits, with no time
+(`gate.sh.txt`, with `run.sh.txt`) that waits, with no time
 limit, for a one-minute load of at most 1.0 and no process whose executable is `dotnet`, `testhost`,
 `VBCSCompiler`, `MSBuild`, `ilc`, `crossgen` or a `Broiler.*` program; every gate pass in these folders found none
 and a load of at most 1.0, and no `stop-servers` line names a leftover process. Other stages' runs took the lock
 between this bundle's steps, never during one. Part A's (c′) re-runs took the lock once for the whole batch, so that
 no other stage's run came between them, and each re-run still passed the gate first
-([`part-a-rerun.sh.txt`](after/scripts/part-a-rerun.sh.txt), [`run-inner.sh.txt`](after/scripts/run-inner.sh.txt), which
+(`part-a-rerun.sh.txt`, `run-inner.sh.txt`, which
 is `run.sh` without its own lock).
 
 | Step | Taken (UTC) | Records |
@@ -443,9 +443,9 @@ is `run.sh` without its own lock).
 
 | Part | Verdict | What it reads |
 |---|---|---|
-| A, test262 in both forms (section 6) | **MET**, on section 1's readings 1 to 6 | [`after/parta/`](after/parta/): `completeness.txt`, `compare-wide-bytecode.log`, `compare-wide-native.log`, `changed-verdicts.tsv`, `rows-collation.txt`, `rerun/`, `race-note.txt` |
-| B, the orderings dataset, the collation checks and the guards (section 7) | **MET**, on section 1's readings 1, 3, 4 and 8 | [`base/datasets/`](base/datasets/), [`after/datasets/`](after/datasets/): `checks.log`, `named-checks.txt`, `files.sha256`, `compare.txt` |
-| C, the fuel-parity twins (section 8) | **MET**, on section 1's readings 1, 3, 4 and 9 | [`base/fuel-parity.log`](base/fuel-parity.log), [`after/fuel-parity.log`](after/fuel-parity.log), each side's `local/partc/attempts.tsv` |
+| A, test262 in both forms (section 6) | **MET**, on section 1's readings 1 to 6 | `after/parta/`: `completeness.txt`, `compare-wide-bytecode.log`, `compare-wide-native.log`, `changed-verdicts.tsv`, `rows-collation.txt`, `rerun/`, `race-note.txt` |
+| B, the orderings dataset, the collation checks and the guards (section 7) | **MET**, on section 1's readings 1, 3, 4 and 8 | `base/datasets/`, `after/datasets/`: `checks.log`, `named-checks.txt`, `files.sha256`, `compare.txt` |
+| C, the fuel-parity twins (section 8) | **MET**, on section 1's readings 1, 3, 4 and 9 | `base/fuel-parity.log`, `after/fuel-parity.log`, each side's `local/partc/attempts.tsv` |
 
 **Which readings each verdict turns on.** Every reading is section 1's, taken before any run was read, under the
 owner's standing direction of 2026-10-18 and not the owner's own answer. Readings 3 and 4 would void every part if
@@ -463,30 +463,30 @@ whose two lists are the same. Reading 9 is the precedent's allowance. No verdict
 
 **MET.** "MET if and only if all four runs are complete as above, every changed verdict of the bytecode pair is in C1
 or C4 and is listed, and the native pair meets the same conditions."
-- **All four runs are complete** ([`after/parta/completeness.txt`](after/parta/completeness.txt), read off the imported
-  artifacts by [`part-a-tables.py.txt`](after/scripts/part-a-tables.py.txt)). In each form at each commit: sixteen
+- **All four runs are complete** (`after/parta/completeness.txt`, read off the imported
+  artifacts by `part-a-tables.py.txt`). In each form at each commit: sixteen
   shard logs of sixteen, and the merge took sixteen shard reports; the run log's exit code is 1 in the bytecode form
   and 4 in the native form, both of which completeness admits; the merged report's retention object says retainable,
   its coverage is whole and it accounts for every variant; the binaries log has one distinct list of assemblies. Every
   runner and the merging job of both runs report .NET SDK 10.0.403; the images are `ubuntu24` 20261026.354.1 but one
   runner of the base run and two of the after run on 20261101.360.1, as each `imported.txt` records (section 1's
   reading 2).
-- **The comparisons** ([`compare-wide-bytecode.log`](after/parta/compare-wide-bytecode.log),
-  [`compare-wide-native.log`](after/parta/compare-wide-native.log)) are `eng/compare-test262-forms.py --same-form` as
+- **The comparisons** (`compare-wide-bytecode.log`,
+  `compare-wide-native.log`) are `eng/compare-test262-forms.py --same-form` as
   the base commit holds it (the same blob after), the base's report as control and the after's as candidate, the native
   pair with `--exempt-guest-loads` over the pin's archive extracted whole: its SHA-256 is the archive's, it holds the
-  pin's 56,560 files and `tar --compare` finds no difference ([`commands.log`](after/parta/commands.log)). Each exits 0,
+  pin's 56,560 files and `tar --compare` finds no difference (`commands.log`). Each exits 0,
   every row each lists in class (c′), and neither ignores a row: no variant is in one report only (section 1's reading
   7). The bytecode pair lists 8 changed variants and the native pair 7.
 - **No C1 row**, and so no finding against JSD-0084's correspondence: no variant fails at the base and passes after,
   in either pair. **No C4 (a) or (b) row.**
-- **The named collation directories** ([`rows-collation.txt`](after/parta/rows-collation.txt)): in both forms, every
+- **The named collation directories** (`rows-collation.txt`): in both forms, every
   variant of `test/intl402/Collator/`, `test/built-ins/String/prototype/localeCompare/` and
   `test/intl402/String/prototype/localeCompare/` is in both reports and gives the same verdict at both commits. The
   four `Collator` variants that fail, both variants of `resolvedOptions/ignorePunctuation-default.js` (Thai's default)
   and of `resolvedOptions/resolved-collation-unicode-extensions-and-options.js` (`de` with the collation `eor`), fail
   alike at the base and after; this family carries neither Thai nor `eor` (JSD-0084's decision E3).
-- **C4 (c′): the fifteen rows** ([`changed-verdicts.tsv`](after/parta/changed-verdicts.tsv)): in the bytecode pair `annexB/built-ins/RegExp/RegExp-trailing-escape-BMP.js`
+- **C4 (c′): the fifteen rows** (`changed-verdicts.tsv`): in the bytecode pair `annexB/built-ins/RegExp/RegExp-trailing-escape-BMP.js`
   [strict], exhausted on `NestedLoadFanOut` at the base and on the wall clock after, and both variants of
   `staging/sm/Date/dst-offset-caching-3-of-8.js`, `-4-of-8.js` and `-7-of-8.js` with
   `staging/sm/TypedArray/sort_large_countingsort.js` [strict], each on fuel at the base and on the wall clock after; in
@@ -494,14 +494,14 @@ or C4 and is listed, and the native pair meets the same conditions."
   on the wall clock at the base and on fuel after, and `dst-offset-caching-6-of-8.js` [sloppy], on fuel at the base and
   on the wall clock after. Each row's three one-process re-runs at each commit, alternating the commits, with
   `--expect` against the tree's retained pin and every log naming the pin
-  ([`rerun/`](after/parta/rerun/)), give one verdict and one exhausted dimension in all six: exhausted on fuel, or on
+  (`rerun/`), give one verdict and one exhausted dimension in all six: exhausted on fuel, or on
   `NestedLoadFanOut` for the `RegExp` row, never on the wall clock
-  ([`rerun-wide-bytecode.tsv`](after/parta/rerun/rerun-wide-bytecode.tsv),
-  [`rerun-wide-native.tsv`](after/parta/rerun/rerun-wide-native.tsv)). The re-runs agree, which (c′) admits (section
+  (`rerun-wide-bytecode.tsv`,
+  `rerun-wide-native.tsv`). The re-runs agree, which (c′) admits (section
   1's reading 6). Each re-run exits 1, the conformance root's answer when its selection executes no test to
   completion (`NoExecutedTests`), and its report gives the verdict.
 - **C4 (e)** has no row: no row's re-runs differ, and the race runs only such rows
-  ([`race-note.txt`](after/parta/race-note.txt)).
+  (`race-note.txt`).
 - **No C2**: fourteen rows are exhausted on fuel at one commit and on the wall clock at the other; under section 1's
   reading 6 such a row is (c′), decided by its re-runs, and none moves on fuel with no wall-clock exhaustion on either
   side. The `RegExp` row moves between `NestedLoadFanOut` and the wall clock. No variant is a regression.
@@ -512,18 +512,18 @@ or C4 and is listed, and the native pair meets the same conditions."
 
 **MET.** "MET if and only if every check named passes at both commits, and no file under src/tests/cldr/ or
 src/tests/temporal/ differs between them."
-- **The checks named** ([`base/datasets/named-checks.txt`](base/datasets/named-checks.txt),
-  [`after/datasets/named-checks.txt`](after/datasets/named-checks.txt)), on section 1's reading 8: the area's four,
+- **The checks named** (`base/datasets/named-checks.txt`,
+  `after/datasets/named-checks.txt`), on section 1's reading 8: the area's four,
   `intl/i1/german-phonebook-and-search-order`, `intl/i1/german-and-english-orderings-match-icu` (the `orderings`
   dataset against its retained answer) and `intl/i1/the-root-collation-orders-collationtest-non-ignorable` and
   `-shifted` (the archived CollationTest files); and thirty guards, every other check whose name begins `intl/`,
   `tzdb/` or `temporal/` as the base's run prints them. The names the base's sources spell, with the two templates
   each check of theirs takes, are the same thirty-four, none printed without a source and none spelled and not printed
-  ([`source-names.txt`](base/datasets/source-names.txt)).
-- **Every one passes at both commits** ([`after/datasets/compare.txt`](after/datasets/compare.txt)): each prints `ok`
+  (`source-names.txt`).
+- **Every one passes at both commits** (`after/datasets/compare.txt`): each prints `ok`
   in the slice compiler's `--checks --verbose`, built in Release from a clean archive of each commit, and each check's
   whole line, its answer included, is the same at both. Each run exits 0, every check of the run passing or not run on
-  this machine and claimed by nothing ([`checks.log`](after/datasets/checks.log)); the three not run are native rows
+  this machine and claimed by nothing (`checks.log`); the three not run are native rows
   of the `x86-64-win64` backend, which this host does not arm, as at bundle `sjl-9-001`.
 - **No file differs**: `git diff` between the commits over `src/tests/cldr/` and `src/tests/temporal/` is empty, and the
   181 files under them hash alike at both commits (`files.sha256`, the same file at both).
@@ -534,12 +534,12 @@ src/tests/temporal/ differs between them."
 
 **MET.** "MET if and only if every twin, in both forms, after gives the verdict it gave at the base at each ceiling
 tried, and completes with the base's answer where it completes."
-- **The base** ([`base/fuel-parity.log`](base/fuel-parity.log)): the ten `*.small.js` twins of `src/tests/forms/wide`,
+- **The base** (`base/fuel-parity.log`): the ten `*.small.js` twins of `src/tests/forms/wide`,
   each one's smallest completing fuel allowance bisected under the bytecode form with the command-line root, then each
   form at that figure and one less, the native form under `x86-64-sysv`, with the wall allowance 600,000 ms (section 1's
-  reading 9); every attempt is in [`base/local/partc/attempts.tsv`](base/local/partc/attempts.tsv). Each twin completes
+  reading 9); every attempt is in `base/local/partc/attempts.tsv`. Each twin completes
   at its figure and is refused with `AllowanceExhausted` on fuel one below, in both forms, with one answer in both.
-- **After** ([`after/fuel-parity.log`](after/fuel-parity.log), [`attempts.tsv`](after/local/partc/attempts.tsv)): every
+- **After** (`after/fuel-parity.log`, `attempts.tsv`): every
   twin, in both forms, completes at its base figure with the base's answer and is refused on fuel one below, so it gives
   the base's verdict at each ceiling tried. The figures are those bundle `sjl-9-001` retains for this commit as its
   after commit.
@@ -568,15 +568,15 @@ exclusion of this kind is cited in. The table above is left as written but for i
 *(Added 2026-11-15, at SJL-17.6.)* The rule's "What this file does not decide" leaves this family's clauses 6, 8 and 9
 to their own mechanisms: rules I1 to I7 and I5's rows, three-mode publication, optionality under I3, and N28's budget.
 JSD-0086 section 6 leaves the composition register's closures to SJL-17.6. Each is taken at the after commit
-`983d690a` in [`after-closures/`](after-closures/README.md), from a clean checkout behind the lock and the gate of
+`983d690a` in `after-closures/`, from a clean checkout behind the lock and the gate of
 section 5, and **read here, not judged**: no part of the rule reads them, and SJL-17's exit reading, which reads
 clauses 6 to 9, follows Broiler.JS's SJL-17.5.
 
 | Clause | Its words | What `after-closures/` holds at `983d690a` |
 |---|---|---|
-| 6 | "Rules `I1` to `I7` hold, and rule `I5` holds the deletion list." | The whole architecture suite passes, every test of rules I1 to I7 among them ([`rules.tsv`](after-closures/rules.tsv)). SJL-17.4's deletion list is absent from the tree, and rule I5's register holds a row of SJL-17.4 for each of its types and members ([`deletion-search.txt`](after-closures/deletion-search.txt); the same search finds each at the base, [`deletion-search-base.txt`](after-closures/deletion-search-base.txt)) |
-| 8 | "Every root is published and run in three modes." | ExecutionOnly, SliceCompiler, Conformance, Cli and PolyglotCli, each published and run under the JIT, trimming and Native AOT, every publish and run exiting as it should; the Android root is EX-126 (section 1's reading 10). Every closure, catalog and admitted package's identity is the base's byte for byte, as bundle `sjl-9-001` collected them at `68cad8b`, and SJL-9.4's (`cutover/closures/`), so no root's assemblies move at SJL-17.4; every other difference is attributed ([`compare.txt`](after-closures/compare.txt)) |
-| 9 | "Optionality is unchanged, as rule `I3` shows, and N28's budget holds for the collation tables." | Rule I3 holds on the Native AOT images of ExecutionOnly, SliceCompiler, Conformance and Cli as on the project graph, in a suite that passes whole with the image records in place; rule N28's tests pass, the one that holds the table data under its budget among them ([`rules.tsv`](after-closures/rules.tsv)); `JsCldrTables.g.cs` is the same blob at the base and the after commit ([`commit-conditions.txt`](after/commits/commit-conditions.txt)), so the collation tables in it, the root, root `search`, and German `phonebook` and `search`, do not move. The collation data's size is restated by citation: bundle [`sjl-8-001`](../sjl-8-001/README.md)'s section 12 gives the table data's size against N28's budget, as section 3 of this README quotes it, and the tables have not moved since |
+| 6 | "Rules `I1` to `I7` hold, and rule `I5` holds the deletion list." | The whole architecture suite passes, every test of rules I1 to I7 among them (`rules.tsv`). SJL-17.4's deletion list is absent from the tree, and rule I5's register holds a row of SJL-17.4 for each of its types and members (`deletion-search.txt`; the same search finds each at the base, `deletion-search-base.txt`) |
+| 8 | "Every root is published and run in three modes." | ExecutionOnly, SliceCompiler, Conformance, Cli and PolyglotCli, each published and run under the JIT, trimming and Native AOT, every publish and run exiting as it should; the Android root is EX-126 (section 1's reading 10). Every closure, catalog and admitted package's identity is the base's byte for byte, as bundle `sjl-9-001` collected them at `68cad8b`, and SJL-9.4's (`cutover/closures/`), so no root's assemblies move at SJL-17.4; every other difference is attributed (`compare.txt`) |
+| 9 | "Optionality is unchanged, as rule `I3` shows, and N28's budget holds for the collation tables." | Rule I3 holds on the Native AOT images of ExecutionOnly, SliceCompiler, Conformance and Cli as on the project graph, in a suite that passes whole with the image records in place; rule N28's tests pass, the one that holds the table data under its budget among them (`rules.tsv`); `JsCldrTables.g.cs` is the same blob at the base and the after commit (`commit-conditions.txt`), so the collation tables in it, the root, root `search`, and German `phonebook` and `search`, do not move. The collation data's size is restated by citation: bundle [`sjl-8-001`](../sjl-8-001/README.md)'s section 12 gives the table data's size against N28's budget, as section 3 of this README quotes it, and the tables have not moved since |
 
 **The composition register.** The rows of the four roots that compile name bundle `sjl-13-001`'s
 `after/publication/closures/`, a later tree, and the execution-only root's row names bundle `sjl-9-001`'s
@@ -587,22 +587,22 @@ the rows at the after commit, where the architecture suite passes. No row moves.
 - **A clean clone, not a clean archive.** The brief that set this stage's work asked for each run "from a clean `git
   archive` of its commit". The closures, the solution's build for rule I3 and the architecture suite ran instead in a
   `git clone --no-checkout` of this repository with the after commit checked out detached and no line of `git status
-  --porcelain` ([`local/checkout.txt`](after-closures/local/checkout.txt)), because the collector reads git:
+  --porcelain` (`local/checkout.txt`), because the collector reads git:
   `collect-area.py` calls `git rev-parse HEAD`, `git status --porcelain` and `git ls-tree -r HEAD`. Bundle
   `sjl-9-001`'s `after-closures/` was taken the same way. The build and the suite then ran in that same tree, after the
-  collector's publishes in it ([`closures.sh.txt`](after/scripts/closures.sh.txt)). Only the head checks were taken
+  collector's publishes in it (`closures.sh.txt`). Only the head checks were taken
   from an archive. Nothing was re-run.
 - **Clause 6's deletion list.** The row's "SJL-17.4's deletion list is absent from the tree" first rested on
-  [`deletion-search.sh.txt`](after/scripts/deletion-search.sh.txt), which searches the two files, the types
+  `deletion-search.sh.txt`, which searches the two files, the types
   `JsCollator`, `JsCaseFirst` and `JsCollationData`, and the members `JsRealm.CollatorKeyData` and
   `JsIntlTables.Collation` with its lazy. It does not search `JsCollationData`'s nested `Tailoring` or `NewCollator`'s
   tailoring core, which the milestone's SJL-17.4 and JSD-0086 section 5 also list.
-  [`deletion-search-tailoring.txt`](after-closures/deletion-search-tailoring.txt), by
-  [`deletion-search-tailoring.sh.txt`](after/scripts/deletion-search-tailoring.sh.txt), git reads alone, searches
+  `deletion-search-tailoring.txt`, by
+  `deletion-search-tailoring.sh.txt`, git reads alone, searches
   them. At the after commit nothing declares `Tailoring` or `TailoringNamed`, the lookup the core called, and
   `NewCollator` takes its tailoring from `data.TailoringFor(...)` (`JsRealm.Intl.cs` line 239), which no file of this
   repository declares: the library's `UcaCollationData` answers it. At the base
-  ([`deletion-search-tailoring-base.txt`](after-closures/deletion-search-tailoring-base.txt)) `JsCollationData.cs`
+  (`deletion-search-tailoring-base.txt`) `JsCollationData.cs`
   line 108 declares `Tailoring`, and `NewCollator` chooses a tailoring by name and builds a `JsCollator` with it
   (`JsRealm.Intl.cs` lines 211 to 222). The tailoring core is lines of `NewCollator`, a member that stays, so rule I5
   has no row for it, as JSD-0086 section 5 says; and `Tailoring` left with `JsCollationData`, whose row rule I5 holds,
@@ -612,8 +612,8 @@ the rows at the after commit, where the architecture suite passes. No row moves.
   holds no `mstat-*.mstat`. The copy's source held all five when it ran (`closures/mstat.sha256`, written just
   before); no record of the destination was retained. A later run should retain a listing and the digests of
   `src/i3-image-records/` taken just before the suite.
-- **`compare.txt`'s labels.** [`compare-closures.py.txt`](after/scripts/compare-closures.py.txt) labels the folder it
-  is given first `cutover/` whatever it is. In [`compare.txt`](after-closures/compare.txt)'s first block, which reads
+- **`compare.txt`'s labels.** `compare-closures.py.txt` labels the folder it
+  is given first `cutover/` whatever it is. In `compare.txt`'s first block, which reads
   bundle `sjl-9-001`'s `after-closures/closures/`, "cutover/" and "--- cutover" mean that folder.
 - **Clause 8's roots.** Section 1's reading 10 only scopes this run, to every JavaScript root this machine can
   publish. The composition register (`docs/compositions.md` section 3) also lists roots that are not JavaScript's,
@@ -638,31 +638,31 @@ later still), each bundle reading its own repository's half.
 was taken, with the notes of 2026-11-01 and 2026-11-04 under its SJL-17.4. The evidence is this bundle's:
 - the run of the rule at the base `68cad8b` and the after commit `983d690a` (sections 5 to 8), judged on section 1's
   readings;
-- the closures and the rule checks at the after commit, [`after-closures/`](after-closures/README.md), read in section
+- the closures and the rule checks at the after commit, `after-closures/`, read in section
   10 with that section's notes of SJL-17.6's review;
-- **the head's rule checks**, [`exit-reading/`](exit-reading/), taken for this reading before any change of it, at
-  `44511066`: a clean `git archive` on a tmpfs ([`local/archive.txt`](exit-reading/local/archive.txt)), whose scratch
+- **the head's rule checks**, `exit-reading/`, taken for this reading before any change of it, at
+  `44511066`: a clean `git archive` on a tmpfs (`local/archive.txt`), whose scratch
   folder is named `base` in the retained records because the checks are this reading's answers before it changed
   anything, though they hold the head and not the rule's base `68cad8b`; the solution built there in Release with
-  `--disable-build-servers`, with no warning ([`build-solution.out.txt`](exit-reading/local/build-solution.out.txt),
-  [`build-warnings.txt`](exit-reading/local/build-warnings.txt), empty), then the architecture suite and the contract
-  tests with `--no-build`, each passing ([`test-architecture.out.txt`](exit-reading/local/test-architecture.out.txt),
-  [`test-contract.out.txt`](exit-reading/local/test-contract.out.txt)). Each wrote a TRX of every test, which is not
-  retained ([`trx.sha256`](exit-reading/trx.sha256)); the architecture suite's rows for rules I1 to I7, N27 and N28 are
-  [`rules.tsv`](exit-reading/rules.tsv), each `Passed`, by
-  [`rules-from-trx.py.txt`](exit-reading/scripts/rules-from-trx.py.txt). Each step ran under the exclusive lock and
-  behind the hard idle gate of section 5 ([`gate.log`](exit-reading/local/gate.log),
-  [`checks.sh.txt`](exit-reading/scripts/checks.sh.txt) with [`run.sh.txt`](exit-reading/scripts/run.sh.txt) and
-  [`gate.sh.txt`](exit-reading/scripts/gate.sh.txt)), whose `stop-servers` lines name no leftover process, on the
+  `--disable-build-servers`, with no warning (`build-solution.out.txt`,
+  `build-warnings.txt`, empty), then the architecture suite and the contract
+  tests with `--no-build`, each passing (`test-architecture.out.txt`,
+  `test-contract.out.txt`). Each wrote a TRX of every test, which is not
+  retained (`trx.sha256`); the architecture suite's rows for rules I1 to I7, N27 and N28 are
+  `rules.tsv`, each `Passed`, by
+  `rules-from-trx.py.txt`. Each step ran under the exclusive lock and
+  behind the hard idle gate of section 5 (`gate.log`,
+  `checks.sh.txt` with `run.sh.txt` and
+  `gate.sh.txt`), whose `stop-servers` lines name no leftover process, on the
   machine section 1's reading 1 names (each run's `machine.txt`);
-- [`exit-reading/deletion-search.txt`](exit-reading/deletion-search.txt), git reads alone at `44511066`
-  ([`deletion-search.sh.txt`](exit-reading/scripts/deletion-search.sh.txt)): section 10's two searches of SJL-17.4's
+- `exit-reading/deletion-search.txt`, git reads alone at `44511066`
+  (`deletion-search.sh.txt`): section 10's two searches of SJL-17.4's
   deletion list, `deletion-search.sh` and `deletion-search-tailoring.sh`, run one after the other, unchanged but for
   the repository they read;
-- [`exit-reading/verify-hashes.txt`](exit-reading/verify-hashes.txt): every `hashes.txt` of this bundle checked with
+- `exit-reading/verify-hashes.txt`: every `hashes.txt` of this bundle checked with
   `sha256sum -c` in a clean archive of `44511066`, and [`manifest.json`](manifest.json) checked against the tree of the
-  commit it was collected at, all of them verifying ([`verify-hashes.sh.txt`](exit-reading/scripts/verify-hashes.sh.txt),
-  [`verify-manifest.py.txt`](exit-reading/scripts/verify-manifest.py.txt)).
+  commit it was collected at, all of them verifying (`verify-hashes.sh.txt`,
+  `verify-manifest.py.txt`).
 
 **The head is not the after commit.** It carries the merges after it, SJL-13's step 2 and the shared stream's move to
 `0.1.0-preview.11` of 2026-11-13 among them, so `Broiler.ECMAScript.Intl`, which computes this family's collation, is
@@ -671,20 +671,20 @@ at `0.1.0-preview.11` there where the after commit has `0.1.0-preview.9`. `JsCld
 head, and rule I5's register keeps SJL-17.4's rows, gaining SJL-13.3's. So each clause below is read at the commit its
 evidence was taken, the after commit for SJL-17.4's state, and the head's checks show that the rules clauses 6 and 9
 name still hold there. The commits that carry this reading change documents and `exit-reading/` alone.
-[`exit-reading/hashes.txt`](exit-reading/hashes.txt) holds the SHA-256 of every other file of that folder, which
+`exit-reading/hashes.txt` holds the SHA-256 of every other file of that folder, which
 `sha256sum -c` verifies. *(Added 2026-11-16, later, on the same branch.)* The architecture suite also reads documents (rule
 I7 reads bundles), so the same checks were taken again at this change's later head
 `f096dceae0d0df515f3befeebb4c36f06449361b`, which carries the reading's documents, from a clean `git archive` by the
 same scripts, behind the same lock and gate: the solution built with no warning, both suites passed, the rows of rules
-I1 to I7, N27 and N28 are those of [`rules.tsv`](exit-reading/rules.tsv), each `Passed`, and every `hashes.txt` of the
+I1 to I7, N27 and N28 are those of `rules.tsv`, each `Passed`, and every `hashes.txt` of the
 bundle and its manifest verified. That run is not retained; `exit-reading/` keeps the run at `44511066`.
 
 | Clause | Its words | Read from, at the commit | Reading, and what it rests on |
 |---|---|---|---|
-| 6 | "Rules `I1` to `I7` hold, and rule `I5` holds the deletion list." | [`after-closures/rules.tsv`](after-closures/rules.tsv), [`deletion-search.txt`](after-closures/deletion-search.txt) and [`deletion-search-tailoring.txt`](after-closures/deletion-search-tailoring.txt) at `983d690a`, with their base searches at `68cad8b`; [`exit-reading/rules.tsv`](exit-reading/rules.tsv) and [`exit-reading/deletion-search.txt`](exit-reading/deletion-search.txt) at `44511066` | **Read met** at `983d690a` and at `44511066`: every test of rules I1 to I7 passes, in a suite that passes whole, at the after commit with the image records in place (on reading 2 below), and at the head. SJL-17.4's deletion list, as the milestone's SJL-17.4 and JSD-0086 section 5 give it, is absent at both: no path `JsCollator.cs` or `JsCollationData.cs`; no declaration of `JsCollator`, `JsCaseFirst`, `JsCollationData` or its nested `Tailoring`, nor of `JsRealm.CollatorKeyData` or of `JsIntlTables.Collation` and its lazy; and `NewCollator` takes its tailoring from `data.TailoringFor(...)`, which no file of this repository declares, the library's `UcaCollationData` answering it, where at the base it chose a tailoring by name and built a `JsCollator`. The same searches find each item at the base, which shows they can. Rule I5's register holds a row of SJL-17.4 for each of its types and members, at both commits, and I5's tests, which refuse a registered member declared again and report the witness of one, pass. It rests on no ruling and no revision. It rests on JSD-0084's decision E11, taken on 2026-11-01 under the owner's standing direction of 2026-10-18, which reads the milestone's "the collation core of the `JsRealm.*` Intl files" as `NewCollator`'s tailoring core and `CollatorKeyData`, and on reading 3 below for what rule I5 can hold |
+| 6 | "Rules `I1` to `I7` hold, and rule `I5` holds the deletion list." | `after-closures/rules.tsv`, `deletion-search.txt` and `deletion-search-tailoring.txt` at `983d690a`, with their base searches at `68cad8b`; `exit-reading/rules.tsv` and `exit-reading/deletion-search.txt` at `44511066` | **Read met** at `983d690a` and at `44511066`: every test of rules I1 to I7 passes, in a suite that passes whole, at the after commit with the image records in place (on reading 2 below), and at the head. SJL-17.4's deletion list, as the milestone's SJL-17.4 and JSD-0086 section 5 give it, is absent at both: no path `JsCollator.cs` or `JsCollationData.cs`; no declaration of `JsCollator`, `JsCaseFirst`, `JsCollationData` or its nested `Tailoring`, nor of `JsRealm.CollatorKeyData` or of `JsIntlTables.Collation` and its lazy; and `NewCollator` takes its tailoring from `data.TailoringFor(...)`, which no file of this repository declares, the library's `UcaCollationData` answering it, where at the base it chose a tailoring by name and built a `JsCollator`. The same searches find each item at the base, which shows they can. Rule I5's register holds a row of SJL-17.4 for each of its types and members, at both commits, and I5's tests, which refuse a registered member declared again and report the witness of one, pass. It rests on no ruling and no revision. It rests on JSD-0084's decision E11, taken on 2026-11-01 under the owner's standing direction of 2026-10-18, which reads the milestone's "the collation core of the `JsRealm.*` Intl files" as `NewCollator`'s tailoring core and `CollatorKeyData`, and on reading 3 below for what rule I5 can hold |
 | 7 | "Whole-suite test262 in both forms, and the `orderings` reference dataset, meet the area rule." | parts A and B of [`decision-rule-area.md`](decision-rule-area.md), at `68cad8b` and `983d690a` (sections 5 to 7) | **Read met.** Part A is MET (section 6): all four hosted runs complete, every changed verdict of either pair in class C4 (c′), its re-runs at both commits agreeing, no row in class C1, and every variant of the `Collator` and `localeCompare` directories the same verdict at both commits. Part B is MET (section 7): every named check passes at both commits with the same line, `intl/i1/german-and-english-orderings-match-icu`, the `orderings` dataset against its retained answer, among them, and no file under `src/tests/cldr/` or `src/tests/temporal/` differs. Part C, the rule's third part, is MET too (section 8). It rests on no ruling and on no revision, the rule having none. It rests on section 1's readings, each taken under the owner's standing direction of 2026-10-18 before any run was read, none the owner's own answer: part A on readings 1 to 6, and **it turns on reading 6**, under whose alternative its rows exhausted on fuel at one commit and on the wall clock at the other would be regressions and part A not met; part B on readings 1, 3, 4 and 8. Under reading 3's or reading 4's alternative every part would be void, and under reading 1's parts B and C would be untaken and part A's (c′) rows unadmitted |
-| 8 | "Every root is published and run in three modes." | [`after-closures/`](after-closures/README.md), at `983d690a` | **Read met** at `983d690a` for every JavaScript root this machine can publish, ExecutionOnly, SliceCompiler, Conformance, Cli and PolyglotCli, each published and run under the JIT, trimming and Native AOT, every publish and run exiting as it should, the collector's last line reading "every root published and run in three modes: True"; every closure, catalog and admitted package's identity is the base's byte for byte, as bundle `sjl-9-001` collected them at `68cad8b`, and every other difference is attributed ([`compare.txt`](after-closures/compare.txt)). It rests on no ruling and no revision, and on an exclusion, EX-126 for the Android root (bundle `sjl-3-001`), as SJL-9's clause 14 and SJL-13's clause 8 did; and on section 1's reading 10, which scoped the run, and reading 1 below, which reads the clause, both taken under the owner's standing direction of 2026-10-18. That the closures were taken in a clean clone and not a clean archive (section 10's notes), as bundle `sjl-9-001`'s were, moves no answer |
-| 9 | "Optionality is unchanged, as rule `I3` shows, and N28's budget holds for the collation tables." | [`after-closures/`](after-closures/README.md)'s rule I3 on the image records and [`rules.tsv`](after-closures/rules.tsv) at `983d690a`; [`exit-reading/rules.tsv`](exit-reading/rules.tsv) at `44511066`; the blob reads of section 5 and above | **Read met.** At the after commit rule I3 holds on the Native AOT images of ExecutionOnly, SliceCompiler, Conformance and Cli as on the project graph, in a suite that passes whole, on reading 2 below: no compiler-free root holds the shared frontend, and no root carries optional data `docs/compositions.md` does not declare. At the head it holds on the graph, with its witnesses, the image half's among them. Every closure is the base's (clause 8), so no root gains or loses an assembly at SJL-17.4. Rule N28's tests pass at both commits, the one that holds the table data under its budget among them, and `JsCldrTables.g.cs` is the same blob at `68cad8b`, `983d690a` and `44511066`, so the collation tables in it, the root, root `search`, and German `phonebook` and `search`, do not move; their size is restated by citation of bundle [`sjl-8-001`](../sjl-8-001/README.md)'s section 12, as section 3 quotes it. It rests on no ruling and no revision |
+| 8 | "Every root is published and run in three modes." | `after-closures/`, at `983d690a` | **Read met** at `983d690a` for every JavaScript root this machine can publish, ExecutionOnly, SliceCompiler, Conformance, Cli and PolyglotCli, each published and run under the JIT, trimming and Native AOT, every publish and run exiting as it should, the collector's last line reading "every root published and run in three modes: True"; every closure, catalog and admitted package's identity is the base's byte for byte, as bundle `sjl-9-001` collected them at `68cad8b`, and every other difference is attributed (`compare.txt`). It rests on no ruling and no revision, and on an exclusion, EX-126 for the Android root (bundle `sjl-3-001`), as SJL-9's clause 14 and SJL-13's clause 8 did; and on section 1's reading 10, which scoped the run, and reading 1 below, which reads the clause, both taken under the owner's standing direction of 2026-10-18. That the closures were taken in a clean clone and not a clean archive (section 10's notes), as bundle `sjl-9-001`'s were, moves no answer |
+| 9 | "Optionality is unchanged, as rule `I3` shows, and N28's budget holds for the collation tables." | `after-closures/`'s rule I3 on the image records and `rules.tsv` at `983d690a`; `exit-reading/rules.tsv` at `44511066`; the blob reads of section 5 and above | **Read met.** At the after commit rule I3 holds on the Native AOT images of ExecutionOnly, SliceCompiler, Conformance and Cli as on the project graph, in a suite that passes whole, on reading 2 below: no compiler-free root holds the shared frontend, and no root carries optional data `docs/compositions.md` does not declare. At the head it holds on the graph, with its witnesses, the image half's among them. Every closure is the base's (clause 8), so no root gains or loses an assembly at SJL-17.4. Rule N28's tests pass at both commits, the one that holds the table data under its budget among them, and `JsCldrTables.g.cs` is the same blob at `68cad8b`, `983d690a` and `44511066`, so the collation tables in it, the root, root `search`, and German `phonebook` and `search`, do not move; their size is restated by citation of bundle [`sjl-8-001`](../sjl-8-001/README.md)'s section 12, as section 3 quotes it. It rests on no ruling and no revision |
 
 **The readings this exit reading takes.** Each is taken under the owner's standing direction of 2026-10-18 ("Please do
 all recommended decisions and skip waiting for review") as the recommended choice, recorded as the owner's dated
@@ -700,7 +700,7 @@ None changes a rule, a clause or a verdict of sections 6 to 8.
    met until they were.
 2. **Clause 9's "as rule `I3` shows", on the image records.** Section 10's notes say that the records' placement under
    `src/i3-image-records/` is inferred, not recorded: `closures.sh` wrote the digests of the five records
-   ([`mstat.sha256`](after-closures/closures/mstat.sha256)) and then copied the same folder's records into the tree
+   (`mstat.sha256`) and then copied the same folder's records into the tree
    before the suite ran, with no listing of the destination. *Taken:* rule I3 read the four records whose root it
    reads, on that script as run, the suite passing whole. *Not taken:* the image half unshown at the after commit, so
    that the clause rests on rule I3 over the project graph alone, at the after commit and the head, as SJL-9's clause
@@ -717,8 +717,8 @@ None changes a rule, a clause or a verdict of sections 6 to 8.
    `CollatorKeyData`, each registered in rule I5". That disagrees with JSD-0086 section 5, which says the tailoring
    core "is lines of a member that stays, not a member", and with rule I5's register as it is at `983d690a` and at
    `44511066`, which holds rows of SJL-17.4 for the list's types and members and none for the tailoring core or for the
-   nested `Tailoring` ([`after-closures/deletion-search.txt`](after-closures/deletion-search.txt) and
-   [`exit-reading/deletion-search.txt`](exit-reading/deletion-search.txt), part 4 of each). The reading follows
+   nested `Tailoring` (`after-closures/deletion-search.txt` and
+   `exit-reading/deletion-search.txt`, part 4 of each). The reading follows
    JSD-0086 and the register; the disagreement is the owner's to settle, and the programme ledger's entry of
    2026-11-16, later yet, lists it. The milestone's note is left as written.
 

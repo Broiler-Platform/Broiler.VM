@@ -9,7 +9,7 @@ after part C's first run, [`../measurement/`](../measurement/README.md), had bee
 decision is **weaker evidence** than one under the rule as written. It moves arm A to this family on Broiler.Unicode
 `0.1.0-preview.5` and changes nothing else. `collect-area.py --only measure-revised` took it on the local machine the
 original rule's header names. The bundle's `area-manifest.json` does not list this directory;
-[`manifest.txt`](manifest.txt) and [`hashes.txt`](hashes.txt) are its own.
+`manifest.txt` and `hashes.txt` are its own.
 
 **Part C, as revised, is MET.** All three clauses hold. For every workload and form the after arm's median is
 below the base's, so D is negative in all six. Under the revised rule's reading, **JSD-0031's fifth reason, the
@@ -20,14 +20,14 @@ MET stands as the reading of arm A at `be0b610`, on `0.1.0-preview.4`.
 
 - **Arms.**
   - B, the base: the command-line composition root built in Release from `7b44dc7`, the commit that carries the
-    original rule, as in the first run. Its binaries' listing, [`binaries-b.sha256`](binaries-b.sha256), names the
+    original rule, as in the first run. Its binaries' listing, `binaries-b.sha256`, names the
     same files as the first run's, 16 of them with other digests, the main assembly among them, because the build was
     taken again in another directory.
   - A: built from `6cc39c8`, the commit that carries the revised rule. That commit descends from `9508bd5` and
     differs from it in no file outside the documents.
   - A-again: A's binaries, measured a second time under another lane name, the A/A lane.
 
-  [`manifest.txt`](manifest.txt) names each arm's binaries by hash, and every commit since the first run's after
+  `manifest.txt` names each arm's binaries by hash, and every commit since the first run's after
   commit `be0b610` with its files outside the documents. Two merges carry product changes: #137, the
   `Intl.Locale` and Temporal casing defects, and #138, the family on `0.1.0-preview.5`. The manifest was written
   and made read-only before any lane ran.
@@ -38,10 +38,10 @@ MET stands as the reading of arm A at `be0b610`, on `0.1.0-preview.4`.
 - **Protocol.** The first run's, unchanged:
   - in each repetition the arms ran in an order that rotated by repetition, each running the workload and then its
     control;
-  - three warm-up repetitions, retained in [`runs.tsv`](runs.tsv) and named, are excluded from Q, and seven are
+  - three warm-up repetitions, retained in `runs.tsv` and named, are excluded from Q, and seven are
     retained per lane;
   - every timed child ran with `--runtime`, fuel 100,000,000,000 and a wall allowance of 600,000 ms;
-  - every arm's answer was checked before and after its repetitions ([`conditions.tsv`](conditions.tsv)).
+  - every arm's answer was checked before and after its repetitions (`conditions.tsv`).
 - **When, and beside what.** On 2026-10-17 the step started at 12:54:19Z, and its lanes ran from 12:55:28Z to
   13:00:43Z after both arms' builds.
   - The step started about half a minute after Broiler.Unicode's library run for its bundle's third reading
@@ -60,7 +60,7 @@ MET stands as the reading of arm A at `be0b610`, on `0.1.0-preview.4`.
 | 2. Every effective-configuration line identical across arms, lanes and repetitions | **Holds.** One line in every timed child and every check: `linux-x64`, X64, workstation GC, interactive latency, tiering and PGO unset, dynamic code on, native arming installed |
 | 3. For every workload and form, D <= N | **Holds for six of six** |
 
-[`summary.txt`](summary.txt), in milliseconds of wall time per process, the median of the seven retained
+`summary.txt`, in milliseconds of wall time per process, the median of the seven retained
 repetitions:
 
 | Form | Workload | Q(B) | Q(A) | Q(A-again) | N | D | D <= N |
@@ -98,10 +98,10 @@ repetitions:
 
 | File | What it is |
 |---|---|
-| [`manifest.txt`](manifest.txt) | the revised rule and the rule it revises, the collector and the arms by digest, every commit since the first run's after commit, the protocol and the machine; written and made read-only before the first lane |
-| [`binaries-b.sha256`](binaries-b.sha256), [`binaries-a.sha256`](binaries-a.sha256) | every file of each arm's build output |
-| [`build-cli-b.log`](build-cli-b.log), [`build-cli-a.log`](build-cli-a.log) | each arm's build |
-| [`runs.tsv`](runs.tsv) | every timed child, 360 of them, warm-up repetitions named |
-| [`conditions.tsv`](conditions.tsv) | every answer check, 72 of them |
-| [`summary.txt`](summary.txt) | Q, N, D and E per workload and form, and every effective-configuration line |
-| [`hashes.txt`](hashes.txt) | the SHA-256 of every file above; this README was written after the step |
+| `manifest.txt` | the revised rule and the rule it revises, the collector and the arms by digest, every commit since the first run's after commit, the protocol and the machine; written and made read-only before the first lane |
+| `binaries-b.sha256`, `binaries-a.sha256` | every file of each arm's build output |
+| `build-cli-b.log`, `build-cli-a.log` | each arm's build |
+| `runs.tsv` | every timed child, 360 of them, warm-up repetitions named |
+| `conditions.tsv` | every answer check, 72 of them |
+| `summary.txt` | Q, N, D and E per workload and form, and every effective-configuration line |
+| `hashes.txt` | the SHA-256 of every file above; this README was written after the step |

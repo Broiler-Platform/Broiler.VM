@@ -52,7 +52,7 @@ first parent is the base named above, `389b55c9ec9bb77409bb2487067fbebc0868849b`
 first-parent commit after the base. Part A's two runs were dispatched from the default branch at the after commit, with
 `forms both`: the base run, workflow run 43651721567, tested `389b55c9`, and the after run, workflow run 43652416341,
 tested `467ad7c3`. Each run's artifact `test262-evidence` is imported unchanged, with the digest of its zip as
-downloaded, into [`base/hosted/`](base/hosted/imported.txt) and [`after/hosted/`](after/hosted/imported.txt); each
+downloaded, into `base/hosted/` and `after/hosted/`; each
 `imported.txt` names the run, the tested commit and the commit input, the workflow's and the driver's blobs at the
 dispatched ref, which are the base commit's, and the images. Nothing here reads or judges them yet.
 
@@ -126,7 +126,7 @@ out.)* Where each part's output is:
 - **Part G:** `--fuzz-wide` and the four `--fuzz` sessions at both commits (`local/fuzz-*`); the planted throws, the
   wide one in the binder's walk over the shared tree (`controls/partg-*`).
 
-[`controls/note.txt`](controls/note.txt) says how each control was made and reverted. Nothing here is a verdict: the
+`controls/note.txt` says how each control was made and reverted. Nothing here is a verdict: the
 next task reads these outputs under the rule.
 
 *(Added 2026-11-15, at task 7.3 of step 2's evidence.)* **The parts are judged.** Section 4 judges each part of the
@@ -331,16 +331,16 @@ The note above and the readings are left as written, but for the parenthetical r
 section that reads that log (rule H5). A test262 suite total is never quoted.
 
 *(Noted 2026-11-15, at task 7.3 of step 2's evidence.)* The list above names no folder for what task 7.3 reads and
-takes itself, nor for clause 8's publication. They are [`after/judgement/`](after/judgement/) (the git reads of the
+takes itself, nor for clause 8's publication. They are `after/judgement/` (the git reads of the
 commits' conditions, part A's completeness and table of changed verdicts, part C's probe of control K4 and part D's
-reads, each folder with a `hashes.txt`) and [`after/publication/`](after/publication/README.md) (every JavaScript root
+reads, each folder with a `hashes.txt`) and `after/publication/` (every JavaScript root
 published and run in three modes at the after commit). `manifest.json` lists every file of the bundle with its SHA-256.
 The list is left as written.
 
 ## 3. What task 7.3 took itself (2026-11-15)
 
 **Written 2026-11-15, at task 7.3 of step 2's evidence.** Everything task 7.3 read or wrote is in
-[`after/judgement/`](after/judgement/) and [`after/publication/`](after/publication/README.md), each folder with a
+`after/judgement/` and `after/publication/`, each folder with a
 `hashes.txt`. Its local runs were taken on 2026-11-15 on this family's local machine (four logical processors, .NET
 SDK 10.0.404, Ubuntu 24.04.5 LTS; section 1's reading 4 carries bundle `sjl-13-001`'s reading 10), each behind the
 gate and under the exclusive lock tasks 7.1 and 7.2 used, which wait, with no fallback, for a one-minute load of at
@@ -349,24 +349,24 @@ its command line, exit, wall time, peak memory, the machine record before and af
 its start, and the gate's record. The drivers are kept outside this repository; a driver retained here carries a
 `.txt` suffix.
 
-- **The commits' conditions** ([`after/judgement/commits/`](after/judgement/commits/)): git reads alone, by
+- **The commits' conditions** (`after/judgement/commits/`): git reads alone, by
   `commit-conditions.sh.txt`, whose output is `commit-conditions.txt`; section 4's table reads them.
-- **Part A's completeness and its changed verdicts** ([`after/judgement/parta/`](after/judgement/parta/)):
+- **Part A's completeness and its changed verdicts** (`after/judgement/parta/`):
   `part-a-tables.py`, which reads the imported artifacts, the retained comparisons and re-runs and runs nothing,
   writes `completeness.txt` and `changed-verdicts.tsv`.
-- **Control K4's overflow** ([`after/judgement/partc/k4-probe/`](after/judgement/partc/k4-probe/note.txt)): the K4
+- **Control K4's overflow** (`after/judgement/partc/k4-probe/`): the K4
   library made again as task 7.2 made it (`controls/k4.patch` on a `git archive` of Broiler.JS `29061d65`, packed as
   `0.1.0-preview.11` into the scratch feed `controls/k4-nuget-config.patch` names), a copy of the after commit
   restoring it, and a copy of the after commit with the published library; each copy's slice compiler, built in
   Release with `--disable-build-servers`, ran `--parse-corpus` over B1 and B2 with `--select`, one process per input,
   over every compilation the after commit's run 1 refuses with code 2103, the contract's nesting refusal, with a
   journal.
-- **Part D's reads** ([`after/judgement/partd/`](after/judgement/partd/)): `partd-reads.sh.txt`, git reads of the
+- **Part D's reads** (`after/judgement/partd/`): `partd-reads.sh.txt`, git reads of the
   family baseline (rule I6), of the files the after commit adds to and deletes from the compiler assembly (rule N12),
   and of rule I5's register against the units both commits' generated `assurance.manifest.json` list, by
   `i5-units.py`, with a coarse line read of the declarations of the compiler's files that stay (`fields.py`); the
   output is `partd-reads.txt`. It runs no build and no test.
-- **Clause 8's publication** ([`after/publication/`](after/publication/README.md)): bundle `sjl-7-001`'s collector,
+- **Clause 8's publication** (`after/publication/`): bundle `sjl-7-001`'s collector,
   `--only cutover-closures`, at the after commit, as step 1's was taken (section 5).
 
 Nothing else was run again. Tasks 7.1 and 7.2's retained outputs are read as they are, and none is edited.
@@ -381,8 +381,8 @@ quoted: part A is decided per variant. The rule admits no class but part A's C4 
 
 ### The commits, and the conditions the rule's header sets
 
-[`after/judgement/commits/commit-conditions.txt`](after/judgement/commits/commit-conditions.txt) is the output of
-[`commit-conditions.sh.txt`](after/judgement/commits/commit-conditions.sh.txt), git reads alone, over this repository,
+`after/judgement/commits/commit-conditions.txt` is the output of
+`commit-conditions.sh.txt`, git reads alone, over this repository,
 taken at task 7.3 against this branch's head before task 7.3's commits. Every condition holds on these reads, so no
 part is void. *(Added 2026-11-15, later, at the review of task 7.3.)* Where the table says "this branch's head", it is
 that head, `a2387f186e2c1a989448cbffdaa56c012039b12a`, as the read's first line says. Neither task 7.3's commits nor
@@ -398,7 +398,7 @@ revision's are the same at this branch's final head.
 | | descends from the commit bundle `sjl-13-001` names as its after commit, `a8d8398bd59e7f5600cb0aa9e733ff8948859cf4` | `git merge-base --is-ancestor a8d8398 389b55c`: yes |
 | | the after commit is the only first-parent commit that carries any part of step 2 | `git rev-list --first-parent 389b55c..467ad7c` is `467ad7c` alone, and it is the one merge on that line; at the base `JsSyntax.cs` and `JsFrontendAdapter.cs` are present and `JsTreeFacts.cs` is not; the branch the after commit merges begins with `db7a6f0eaf516d6113c2d11c986fe3232be9f6df`, whose parent is the base |
 | After commit `467ad7c395234b335c816b8f49ae5b505740e32c` (Broiler.VM#206) | the default-branch merge that lands step 2, one merge | parents `389b55c` and `bc12ab2c37c425b579db20b86ed7648cccaea482`, a true merge; `JsSyntax.cs` and `JsFrontendAdapter.cs` with its three parts are deleted and `JsTreeFacts.cs` added; there was one merge, so the rule's provision for more than one does not apply |
-| Part A's runs | dispatched at the base and the after commit, the workflow and the driver at the dispatched ref the base's | each `imported.txt` names its tested commit and the dispatched ref, the default branch at the after commit; the workflow's blob `740a70f8d919ced6cd4bdf31f8bb2408f12fdcf7` and the driver's `55f71ee3da6844dd3e3aeb23ea98d24143222a88` are the same at the base, the after commit and this branch's head ([`completeness.txt`](after/judgement/parta/completeness.txt)) |
+| Part A's runs | dispatched at the base and the after commit, the workflow and the driver at the dispatched ref the base's | each `imported.txt` names its tested commit and the dispatched ref, the default branch at the after commit; the workflow's blob `740a70f8d919ced6cd4bdf31f8bb2408f12fdcf7` and the driver's `55f71ee3da6844dd3e3aeb23ea98d24143222a88` are the same at the base, the after commit and this branch's head (`completeness.txt`) |
 | Parts B to G | taken locally from a clean checkout of each commit they name | task 7.2's paragraph above: clean `git archive`s of the base and the after commit, after the merge; and section 3 for task 7.3's own runs |
 | The default branch | nothing else merges into it until this bundle's evidence merges (section 1's reading 1) | `origin/main` reads `467ad7c` at every read of task 7.3, before each push |
 
@@ -406,19 +406,19 @@ revision's are the same at this branch's final head.
 
 | Part | Verdict | What it reads |
 |---|---|---|
-| A, test262 in both forms | **MET**, on reading 3 of section 6, the hosted runs' SDK and images | [`after/judgement/parta/`](after/judgement/parta/): `completeness.txt`, `changed-verdicts.tsv`; [`after/parta-comparisons/`](after/parta-comparisons/), [`after/parta-rerun/`](after/parta-rerun/), [`after/parta-race/`](after/parta-race/note.txt) |
-| B, artifact identity | **MET** | [`after/local/partb-keys/`](after/local/partb-keys/); part B's run 1 and census at each commit (`base/local/`, `after/local/`); [`controls/partb/`](controls/partb/) |
-| C, determinism | **MET**, on reading 1 of section 6, the reading of control K4 section 1's reading 4 carries | [`after/local/determinism/`](after/local/determinism/); `base/local/checks.log.gz`, `after/local/checks.log.gz`; [`controls/`](controls/note.txt) K1 to K4; [`after/judgement/partc/k4-probe/`](after/judgement/partc/k4-probe/note.txt) |
-| D, the front end's rules | **MET**, on reading 2 of section 6, what shows rule I6 | [`after/rules/`](after/rules/), [`controls/i5/`](controls/i5/), [`after/judgement/partd/`](after/judgement/partd/); the base, read: [`base/rules/`](base/rules/) |
-| E, the fuel-parity twins | **MET** | [`base/fuel-parity.log`](base/fuel-parity.log), [`after/fuel-parity.log`](after/fuel-parity.log), `base/parte/`, `after/parte/` |
-| F, the compile measurement (no gate clause, decision D24) | no verdict (section 1's reading 5; section 6's reading 4) | [`measurement/summary.txt`](measurement/summary.txt), `measurement/conditions.tsv`, `measurement/runs.tsv` |
+| A, test262 in both forms | **MET**, on reading 3 of section 6, the hosted runs' SDK and images | `after/judgement/parta/`: `completeness.txt`, `changed-verdicts.tsv`; `after/parta-comparisons/`, `after/parta-rerun/`, `after/parta-race/` |
+| B, artifact identity | **MET** | `after/local/partb-keys/`; part B's run 1 and census at each commit (`base/local/`, `after/local/`); `controls/partb/` |
+| C, determinism | **MET**, on reading 1 of section 6, the reading of control K4 section 1's reading 4 carries | `after/local/determinism/`; `base/local/checks.log.gz`, `after/local/checks.log.gz`; `controls/` K1 to K4; `after/judgement/partc/k4-probe/` |
+| D, the front end's rules | **MET**, on reading 2 of section 6, what shows rule I6 | `after/rules/`, `controls/i5/`, `after/judgement/partd/`; the base, read: `base/rules/` |
+| E, the fuel-parity twins | **MET** | `base/fuel-parity.log`, `after/fuel-parity.log`, `base/parte/`, `after/parte/` |
+| F, the compile measurement (no gate clause, decision D24) | no verdict (section 1's reading 5; section 6's reading 4) | `measurement/summary.txt`, `measurement/conditions.tsv`, `measurement/runs.tsv` |
 | G, source fuzzing | **MET** | `after/local/fuzz-*.log`, `controls/partg-control-wide.log`, `controls/partg-control-slice-*.log`; the base, read: `base/local/fuzz-*.log` |
 
 ### Part A: MET, on reading 3 of section 6, the hosted runs' SDK and images
 
 "MET if and only if all four runs are complete, and every changed verdict of either pair is in C4 and is listed."
 
-- **All four runs are complete** ([`completeness.txt`](after/judgement/parta/completeness.txt)), as bundle
+- **All four runs are complete** (`completeness.txt`), as bundle
   `sjl-13-001`'s part A states completeness: in each form at each commit, sixteen shard logs of sixteen, and the merge
   took sixteen shard reports; the run log's exit code is 1 in the bytecode form and 4 in the native form, both of
   which completeness admits; the merged report's retention object says retainable, its coverage is whole and it
@@ -432,7 +432,7 @@ revision's are the same at this branch's final head.
   (the same blob at the after commit), list 11 changed variants in the bytecode pair and 13 in the native pair, with
   `--exempt-guest-loads` over the pin extracted whole. Each exits 0, every row in the script's class (c′), a
   wall-clock exhaustion on one side, and none unclassified;
-  [`changed-verdicts.tsv`](after/judgement/parta/changed-verdicts.tsv) lists every row with its class and its re-runs.
+  `changed-verdicts.tsv` lists every row with its class and its re-runs.
 - **C4 (c′): every one of the 24 rows** is a test the earlier bundles saw race the wall clock: `decodeURI` and
   `decodeURIComponent`'s `A2.5_T1`, `staging/sm/Date/dst-offset-caching-2-of-8`, `-4-of-8` and `-8-of-8`, the counting
   sort, and the two `RegExp-*-escape-BMP` tests. Each row's three one-process re-runs at each commit
@@ -460,7 +460,7 @@ reported."
   1 reports with both census pairs, reports no difference in outcome, artifact hash, B5 specifiers or diagnostic list
   in any sub-population, B1 to B5, and both census pairs identical byte for byte; the differing keys it writes
   (`keys-base-after.tsv`) are none. The two run 1 reports are the same file (`<side>/local/reports.sha256`).
-- **The control** ([`controls/partb/`](controls/partb/)), a copy of the base's run 1 with `T000001`'s artifact hash
+- **The control** (`controls/partb/`), a copy of the base's run 1 with `T000001`'s artifact hash
   changed, `T000741`'s first diagnostic's column moved and `T013133`'s first B5 specifier changed with its note's hash
   and length, is reported as three differences, one artifact, one diagnostics and one specifiers difference, as
   stated.
@@ -475,7 +475,7 @@ height charge of a chain node ... the fifth row must fail" (that rule's revision
 - **One hash in all four compilations.** `eng/compare-parse-corpus.py determinism` (the base commit's) over the after
   commit's runs 1 to 3, run 1 the population report, puts every B1 and B3 compilation run 1 accepted in the population
   and finds none whose four results are not one accepted hash
-  ([`determinism-after-runs-1-2-3.tsv`](after/local/determinism/determinism-after-runs-1-2-3.tsv)).
+  (`determinism-after-runs-1-2-3.tsv`).
 - **All five rows pass at both commits**: "the wide lowering is deterministic", "the wide lowering declares lexical
   names in source order", "two goals on the wide path in one process do not reach each other", "a deep-nesting corpus
   is refused on the wide path rather than survived" and "a left operand's spine is charged to the chain it begins",
@@ -491,7 +491,7 @@ height charge of a chain node ... the fifth row must fail" (that rule's revision
 - **K4 as configured** (`controls/k4-checks.*`): the whole `--checks` run stopped with exit 134 and a stack overflow
   in this component's admission walk, `JsAdmissionWalk.Expression` under `JsFrontend.Parse`, after ten `ok` lines, the
   last "the lowering is deterministic", so no row of this part printed and the fifth row did not report FAIL. Task
-  7.3's probe ([`after/judgement/partc/k4-probe/`](after/judgement/partc/k4-probe/note.txt)) names the input:
+  7.3's probe (`after/judgement/partc/k4-probe/`) names the input:
   `J000451`, a stored input of the parse corpus whose function declares a variable initialised by one binary chain of
   `+` some twenty thousand operands long. The after commit with the published library refuses it at the parse with
   2103, the contract's nesting refusal, as run 1 does; under K4 the library no longer charges the chain's height,
@@ -531,14 +531,14 @@ it), I6 finds no shared type in this family's public API baseline, and the contr
   `JsTreeFacts.cs` ("The count read 62 before"), and the five it deleted, `JsSyntax.cs`, `JsFrontendAdapter.cs`,
   `JsFrontendAdapter.Expressions.cs`, `JsFrontendAdapter.Functions.cs` and `JsFrontendAdapter.Modules.cs` ("The count
   read 63 before"): exactly the files `git diff --name-status` adds to and deletes from the assembly between the base
-  and the after commit ([`partd-reads.txt`](after/judgement/partd/partd-reads.txt)).
+  and the after commit (`partd-reads.txt`).
 - **I5** registers, with milestone SJL-13.3, each of the 85 types the five deleted files declare directly in a
   namespace by type, none of which the after commit declares, and, by member, the two members types that stay lost,
   `JsCompiler.FindConstructor` and `JsCompiler.Unwrapped`, which moved to `JsTreeFacts`; its register paragraph for
   SJL-13.3's step 2 names by kind, per type, the positional record parameters, enumeration members and constructors
   its reader does not read. The read against both commits' generated assurance manifests finds no unit of the deleted
   files outside a registered type and no unit of a file that stays, listed at the base and not after, unregistered
-  ([`partd-reads.txt`](after/judgement/partd/partd-reads.txt)); its coarse read of the files that stay, `fields.py`,
+  (`partd-reads.txt`); its coarse read of the files that stay, `fields.py`,
   which prints a `gone` line for each field- or property-like name a file declares at the base and not after, prints
   none there, so it finds no such name lost. *(Revised 2026-11-15, later, at the review of task 7.3: it read "its
   coarse read of the files that stay finds no field or property name lost.", while the output shows that only by the
@@ -549,7 +549,7 @@ it), I6 finds no shared type in this family's public API baseline, and the contr
   type of every admitted assembly as restored, and that its witness, a family member returning an admitted type, is
   refused. The run writes no rule-message file for group I, since the test project writes none for that group at
   either commit; the git read beside it finds the baseline the same blob at both commits, with no line naming a
-  `Broiler.ECMAScript` type ([`partd-reads.txt`](after/judgement/partd/partd-reads.txt)). Section 6's reading 2 takes
+  `Broiler.ECMAScript` type (`partd-reads.txt`). Section 6's reading 2 takes
   the test's pass as what shows I6.
 - **The control is refused**: rule I5's control pinned by the revision, a scratch copy of the after commit declaring
   `JsMemberExpression` again with its member `NameSpan`, fails `I5_No_Retired_Member_Is_Declared_Again` (exit 1), and
@@ -604,7 +604,7 @@ stated."
 ## 5. Clause 8's publication, and the closures (2026-11-15, task 7.3)
 
 The rule leaves clause 8's publication to "the collector's runs at this file's after commit" ("What this file does not
-decide"). They are read, not judged. [`after/publication/`](after/publication/README.md), taken at task 7.3 (section
+decide"). They are read, not judged. `after/publication/`, taken at task 7.3 (section
 6's reading 13), shows every JavaScript root (ExecutionOnly, SliceCompiler, Conformance, Cli, PolyglotCli; Android
 under EX-126) published and run under the JIT, trimming and Native AOT at the after commit, the collector's last line
 reading "every root published and run in three modes: True". The compiler-bearing roots' JIT and trimmed closures
@@ -768,33 +768,33 @@ evidence:
 - **step 2**, this bundle: its rule's run at the base `389b55c9ec9bb77409bb2487067fbebc0868849b` and the after commit
   `467ad7c395234b335c816b8f49ae5b505740e32c` (Broiler-Platform/Broiler.VM#206), judged in section 4, with section 6's
   readings, each taken under the owner's standing direction of 2026-10-18 and none the owner's own answer, and the
-  publication at the after commit (section 5, [`after/publication/`](after/publication/README.md));
-- **the head's rule checks**, [`exit-reading/`](exit-reading/), taken for this reading before any change of it, at
-  `6efc0631`: a clean `git archive` on a tmpfs ([`local/archive.txt`](exit-reading/local/archive.txt)), whose scratch
+  publication at the after commit (section 5, `after/publication/`);
+- **the head's rule checks**, `exit-reading/`, taken for this reading before any change of it, at
+  `6efc0631`: a clean `git archive` on a tmpfs (`local/archive.txt`), whose scratch
   folder is named `base` in the retained records because the checks are this reading's answers before it changed
   anything, though they hold the head and not either rule's base; the solution built there in Release with
-  `--disable-build-servers`, with no warning ([`build-solution.out.txt`](exit-reading/local/build-solution.out.txt),
-  [`build-warnings.txt`](exit-reading/local/build-warnings.txt), empty), then the architecture suite and the contract
-  tests with `--no-build`, each passing ([`test-architecture.out.txt`](exit-reading/local/test-architecture.out.txt),
-  [`test-contract.out.txt`](exit-reading/local/test-contract.out.txt)). Each wrote a TRX of every test, which is not
-  retained ([`trx.sha256`](exit-reading/trx.sha256)); the architecture suite's rows for rules I1 to I7, N5 to N9, N12
-  and N19 are [`rules.tsv`](exit-reading/rules.tsv), each `Passed`, by
-  [`rules-from-trx.py.txt`](exit-reading/scripts/rules-from-trx.py.txt). Each step ran under the exclusive lock and
+  `--disable-build-servers`, with no warning (`build-solution.out.txt`,
+  `build-warnings.txt`, empty), then the architecture suite and the contract
+  tests with `--no-build`, each passing (`test-architecture.out.txt`,
+  `test-contract.out.txt`). Each wrote a TRX of every test, which is not
+  retained (`trx.sha256`); the architecture suite's rows for rules I1 to I7, N5 to N9, N12
+  and N19 are `rules.tsv`, each `Passed`, by
+  `rules-from-trx.py.txt`. Each step ran under the exclusive lock and
   behind the hard idle gate this bundle's runs used, which wait, with no fallback, for a one-minute load of at most 1.0
   and no dotnet, testhost, VBCSCompiler, MSBuild, ilc, crossgen or `Broiler.*` process
-  ([`gate.log`](exit-reading/local/gate.log), [`checks.sh.txt`](exit-reading/scripts/checks.sh.txt) with
-  [`run.sh.txt`](exit-reading/scripts/run.sh.txt) and [`gate.sh.txt`](exit-reading/scripts/gate.sh.txt)), whose
+  (`gate.log`, `checks.sh.txt` with
+  `run.sh.txt` and `gate.sh.txt`), whose
   `stop-servers` lines name no leftover process, on this family's local machine (four logical processors, .NET SDK
   10.0.404, Ubuntu 24.04.5 LTS, each run's `machine.txt`);
-- [`exit-reading/deletion-search.txt`](exit-reading/deletion-search.txt), git reads alone at `6efc0631`
-  ([`deletion-search.sh.txt`](exit-reading/scripts/deletion-search.sh.txt)): the files the two steps deleted searched by
+- `exit-reading/deletion-search.txt`, git reads alone at `6efc0631`
+  (`deletion-search.sh.txt`): the files the two steps deleted searched by
   name, every name rule I5's register holds for SJL-13.3 that names a type searched as a declaration in the family's
   product sources, and the shared library's parser and package reference where the wide path parses;
-- [`exit-reading/verify-hashes.txt`](exit-reading/verify-hashes.txt): every `hashes.txt` of both bundles checked with
+- `exit-reading/verify-hashes.txt`: every `hashes.txt` of both bundles checked with
   `sha256sum -c` in a clean archive of `6efc0631`, and both bundles' `manifest.json` checked against the tree of the
   commit each was collected at, all of them verifying
-  ([`verify-hashes.sh.txt`](exit-reading/scripts/verify-hashes.sh.txt),
-  [`verify-manifest.py.txt`](exit-reading/scripts/verify-manifest.py.txt));
+  (`verify-hashes.sh.txt`,
+  `verify-manifest.py.txt`);
 - **for clause 10**, the profile's JSC entries
   [JSC-329](../../../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-329) and
   [JSC-330](../../../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-330) and its ledger's JS-2 and
@@ -807,12 +807,12 @@ evidence:
 No path outside `docs/` and the profile's `docs/` differs between the after commit `467ad7c3` and the head `6efc0631`,
 and the commits that carry this reading change documents and `exit-reading/` alone, so the code the head's checks read
 is step 2's. The registry's last change is the registry commit `cbee7c4`, revision 19, at both after commits and the
-head. [`exit-reading/hashes.txt`](exit-reading/hashes.txt) holds the SHA-256 of every other file of that folder, which
+head. `exit-reading/hashes.txt` holds the SHA-256 of every other file of that folder, which
 `sha256sum -c` verifies. The architecture suite also reads documents (rule I7 reads bundles), so the same checks were
 taken again at this change's later head `04121034c0bc102f953254e8596b0c478c75492a`, which carries the reading's
 documents, from a clean `git archive` by the same scripts, behind the same lock and gate: the solution built with no
 warning, both suites passed, and the rows of rules I1 to I7, N5 to N9, N12 and N19 are those of
-[`rules.tsv`](exit-reading/rules.tsv), each `Passed`. That run is not retained; this folder keeps the run at
+`rules.tsv`, each `Passed`. That run is not retained; this folder keeps the run at
 `6efc0631`.
 
 **Whose readings these are.** A clause below rests on a reading where the documents did not settle its words. Step 1's
@@ -826,11 +826,11 @@ and D15; none is the owner's own dated answer.
 
 | Clause | Its words | Read from, at the commit | Reading, and what it rests on |
 |---|---|---|---|
-| 4 | "`JsParser` is gone, and the wide path parses with the frontend." | bundle `sjl-13-001`, section 4's commit conditions and part D, at `a8d8398`; this bundle, section 4's commit conditions and part D, at `467ad7c3`; [`deletion-search.txt`](exit-reading/deletion-search.txt) and [`rules.tsv`](exit-reading/rules.tsv) at `6efc0631` | **Read met** at `a8d8398`, at `467ad7c3` and at the head. At step 1's after commit `JsParser.cs` is absent and the wide path parses through `Broiler.ECMAScript.Frontend`, rule I5 registering `JsParser` and the rest of step 1's deletion list (bundle `sjl-13-001`, part D, MET); at step 2's, `JsSyntax.cs` and `JsFrontendAdapter.cs` with its parts are deleted and the admission walk, the numeric admission, the binder and the lowering read the shared tree, rule I5 registering what they declared (part D, MET). At the head no file either step deleted is in the tree, no type the register names for SJL-13.3 is declared again, `JsFrontend.Parse` calls the library's `SyntaxParser`, and rules I5 and N19, which counts the library's namespace as a parser that must run on the declared stack, pass. It rests on readings, on a revision of each step's rule and, for step 1's commit conditions, on an owner's ruling: the milestone's "Deleted: `JsParser`" read with step 1's deletion list (decision D20) and "the adapter and `JsSyntax`'s parse-only parts go" read as `JsSyntax` whole (decision D19), both of 2026-10-26; JSD-0083's note of 2026-11-10 on decision D20, which names the binder's checks of `syntax` rows by row where rule I5 cannot register them, written into bundle `sjl-13-001`'s part D by that rule's revision of 2026-11-10, and its note of 2026-11-13 on the same decision, written into this bundle's part D by this rule's revision of 2026-11-13, each revision filed before any run it judges; and section 1's reading 7 on where the facts are computed at step 2. Each of these was taken under the owner's standing direction of 2026-10-18 and is not the owner's own answer. Step 1's commit conditions, on which no part of bundle `sjl-13-001` is void, rest for the registry commit's "in each path only what the list says" on that bundle's reading 11, which the owner ruled on 2026-11-11 ("Accept both"). Part D's verdict here turns on section 6's reading 2, rule I6, which clause 4 does not name |
+| 4 | "`JsParser` is gone, and the wide path parses with the frontend." | bundle `sjl-13-001`, section 4's commit conditions and part D, at `a8d8398`; this bundle, section 4's commit conditions and part D, at `467ad7c3`; `deletion-search.txt` and `rules.tsv` at `6efc0631` | **Read met** at `a8d8398`, at `467ad7c3` and at the head. At step 1's after commit `JsParser.cs` is absent and the wide path parses through `Broiler.ECMAScript.Frontend`, rule I5 registering `JsParser` and the rest of step 1's deletion list (bundle `sjl-13-001`, part D, MET); at step 2's, `JsSyntax.cs` and `JsFrontendAdapter.cs` with its parts are deleted and the admission walk, the numeric admission, the binder and the lowering read the shared tree, rule I5 registering what they declared (part D, MET). At the head no file either step deleted is in the tree, no type the register names for SJL-13.3 is declared again, `JsFrontend.Parse` calls the library's `SyntaxParser`, and rules I5 and N19, which counts the library's namespace as a parser that must run on the declared stack, pass. It rests on readings, on a revision of each step's rule and, for step 1's commit conditions, on an owner's ruling: the milestone's "Deleted: `JsParser`" read with step 1's deletion list (decision D20) and "the adapter and `JsSyntax`'s parse-only parts go" read as `JsSyntax` whole (decision D19), both of 2026-10-26; JSD-0083's note of 2026-11-10 on decision D20, which names the binder's checks of `syntax` rows by row where rule I5 cannot register them, written into bundle `sjl-13-001`'s part D by that rule's revision of 2026-11-10, and its note of 2026-11-13 on the same decision, written into this bundle's part D by this rule's revision of 2026-11-13, each revision filed before any run it judges; and section 1's reading 7 on where the facts are computed at step 2. Each of these was taken under the owner's standing direction of 2026-10-18 and is not the owner's own answer. Step 1's commit conditions, on which no part of bundle `sjl-13-001` is void, rest for the registry commit's "in each path only what the list says" on that bundle's reading 11, which the owner ruled on 2026-11-11 ("Accept both"). Part D's verdict here turns on section 6's reading 2, rule I6, which clause 4 does not name |
 | 5 | "Artifacts are byte-identical over the parse corpus, or every difference is classified under the rule." | part B of bundle `sjl-13-001` at `df75f8c`, the registry commit `cbee7c4` and `a8d8398`; part B of this bundle at `389b55c9` and `467ad7c3` | **Read met.** Step 1's every difference between the base and the after commit is in a class its rule admits and is listed (R, R2, S, F for rows P37, D64 and P15b, and N), and B4 and the census show none but R (bundle `sjl-13-001`, part B, MET); step 2's runs show no difference of any kind in any sub-population, B5's ordered specifiers among them, and both census pairs are identical (part B, MET). It rests on the owner's rulings of 2026-11-11 on bundle `sjl-13-001`'s readings 3 ("Not undone"), 6 and 11 ("Accept both"), on which step 1's part B turns, and on that rule's revisions of 2026-11-02 to 2026-11-10, each filed before any run of step 1: the revision of 2026-11-02 on the owner's decision taken as recommended under the standing direction of 2026-10-18; those of 2026-11-04, 2026-11-08, 2026-11-09 and 2026-11-09, later that day, on the owner's own dated decisions; and that of 2026-11-10 on a reading taken under the direction. Two of them were written after a development pre-check of step 1, on a local branch never pushed, had seen the differences they admit: the revision of 2026-11-09 (class N's bounded class for the places and codes of refused inputs, "Revise rule: bounded class", and two corrections in class F) after the pre-check on `sjl-13-3-step1b`, and the revision of 2026-11-09, later that day (rows T33, P38 and P39 in class F, "Rows + class F", and class N widened, "Widen N narrowly"), after the pre-check on `sjl-13-3-step1c`. Each says no run it judges had been taken; what was seen was a pre-check, not a run the rule judges, but a rule revised after the differences it admits were seen is weaker evidence for part B, the same kind of fact as the home's clause 3 records. Step 2's part B rests on no reading |
 | 6 | "test262 in both forms meets the rule." | part A of bundle `sjl-13-001`, hosted runs at `df75f8c` and `a8d8398`, with its re-runs; part A of this bundle, hosted runs at `389b55c9` and `467ad7c3`, with its re-runs | **Read met.** Step 1: all four runs complete, every changed verdict of either pair in class C1 kind (F), each a row of this family's corrections, or C4, and listed (bundle `sjl-13-001`, part A, MET), on readings 1 and 10 that the owner ruled on 2026-11-12, on which no verdict turns. Step 1's part A rests on two revisions of its rule: its MET line as the revision of 2026-11-02 reads it, the owner's decision taken as recommended under the standing direction of 2026-10-18; and kind (F)'s rows T33, P38 and P39, which the revision of 2026-11-09, later that day, adds on the owner's own decision of that day ("Rows + class F"). Without that revision the variants of `test/staging/sm/RegExp/7.8.5-01.js`, `test/staging/sm/statements/arrow-function-in-for-statement-head.js` and `test/staging/sm/class/compPropNames.js` would each read as a regression, and part A would not be met. It was written after a development pre-check of step 1 had seen those three files fail at the base and pass after, and filed before any run part A judges; it is weaker evidence for part A for that reason. Step 2: all four runs complete, every changed verdict in C4 (c′), a wall-clock exhaustion whose re-runs agree, and none a regression (part A, MET). Step 2's rests on section 6's reading 3, taken under the owner's standing direction of 2026-10-18: the hosted runs as configured, built with .NET SDK 11.0.100 on images that differ between runners, which the rule does not name; the alternative would void both runs |
-| 7 | "Rules N5 to N9, N12 and N19 hold. The registry revision is filed, if any." | part D of bundle `sjl-13-001` at `a8d8398` and its part E (the registry and its mapping); part D of this bundle at `467ad7c3`; [`rules.tsv`](exit-reading/rules.tsv) at `6efc0631` | **Read met** at both after commits and at the head: every test of rules N5 to N9, N12 and N19 passes, in a suite that passes whole, each rule refusing the witness its register row names; N12 counts the compiler assembly's files with a dated comment naming each file each step added and deleted. Registry revision 19 is filed at step 1's registry commit (decision D12), and the mapping checker passes at step 1's after commit and refuses its three controls (bundle `sjl-13-001`, part E, MET); step 2 takes no revision, since it changes no meaning, and the registry's last change is the registry commit. It rests on no reading of clause 7's own words, but on an owner's ruling and on revisions of step 1's rule, the owner's own: registry revision 19's content, part D's population (rules N5 to N9, N12 and N19) and part E's checker are as the revision of 2026-11-04 sets them (its items 1, 7 and 8), on the owner's decision of that day ("Mixed fix"); the registry commit's file list, which step 1's commit conditions check, is the revision of 2026-11-08's (its item 1), on the owner's decision of that day ("Revise rule + rebuild"); and that the registry commit changes "in each path only what the list says" rests, for its code-swap sites and the mapping's lines, on bundle `sjl-13-001`'s reading 11, which the owner ruled on 2026-11-11 ("Accept both"). Step 2's part D is judged on this rule's revision of 2026-11-13, taken under the standing direction, and turns on section 6's reading 2, which reads rule I6, not one of the rules clause 7 names |
-| 8 | "Rule `I3` keeps the frontend out of the compiler-free roots. Every root is published and run in three modes." | bundle `sjl-13-001`'s part D and [`after/publication/`](../sjl-13-001/after/publication/README.md) at `a8d8398`; this bundle's section 5 and [`after/publication/`](after/publication/README.md) at `467ad7c3`, and the I3 test in part D's suite there; [`rules.tsv`](exit-reading/rules.tsv) at `6efc0631` | **Read met** at `a8d8398` and `467ad7c3` for every JavaScript root this machine can publish, ExecutionOnly, SliceCompiler, Conformance, Cli and PolyglotCli, each published and run under the JIT, trimming and Native AOT, the collector's last line reading "every root published and run in three modes: True" at both commits. In both closures the compiler-bearing roots carry `Broiler.ECMAScript.Frontend` and ExecutionOnly does not, and rule I3, whose register row names the frontend clause's subject from step 1, passes at both after commits and at the head. It rests on an exclusion, EX-126, for the Android root (bundle `sjl-3-001`), as SJL-3's, SJL-8's, SJL-10's and SJL-9's readings of the clause did, and on section 6's reading 13, taken under the owner's standing direction of 2026-10-18, that step 2's publication was taken at task 7.3; no verdict turns on that reading |
+| 7 | "Rules N5 to N9, N12 and N19 hold. The registry revision is filed, if any." | part D of bundle `sjl-13-001` at `a8d8398` and its part E (the registry and its mapping); part D of this bundle at `467ad7c3`; `rules.tsv` at `6efc0631` | **Read met** at both after commits and at the head: every test of rules N5 to N9, N12 and N19 passes, in a suite that passes whole, each rule refusing the witness its register row names; N12 counts the compiler assembly's files with a dated comment naming each file each step added and deleted. Registry revision 19 is filed at step 1's registry commit (decision D12), and the mapping checker passes at step 1's after commit and refuses its three controls (bundle `sjl-13-001`, part E, MET); step 2 takes no revision, since it changes no meaning, and the registry's last change is the registry commit. It rests on no reading of clause 7's own words, but on an owner's ruling and on revisions of step 1's rule, the owner's own: registry revision 19's content, part D's population (rules N5 to N9, N12 and N19) and part E's checker are as the revision of 2026-11-04 sets them (its items 1, 7 and 8), on the owner's decision of that day ("Mixed fix"); the registry commit's file list, which step 1's commit conditions check, is the revision of 2026-11-08's (its item 1), on the owner's decision of that day ("Revise rule + rebuild"); and that the registry commit changes "in each path only what the list says" rests, for its code-swap sites and the mapping's lines, on bundle `sjl-13-001`'s reading 11, which the owner ruled on 2026-11-11 ("Accept both"). Step 2's part D is judged on this rule's revision of 2026-11-13, taken under the standing direction, and turns on section 6's reading 2, which reads rule I6, not one of the rules clause 7 names |
+| 8 | "Rule `I3` keeps the frontend out of the compiler-free roots. Every root is published and run in three modes." | bundle `sjl-13-001`'s part D and `after/publication/` at `a8d8398`; this bundle's section 5 and `after/publication/` at `467ad7c3`, and the I3 test in part D's suite there; `rules.tsv` at `6efc0631` | **Read met** at `a8d8398` and `467ad7c3` for every JavaScript root this machine can publish, ExecutionOnly, SliceCompiler, Conformance, Cli and PolyglotCli, each published and run under the JIT, trimming and Native AOT, the collector's last line reading "every root published and run in three modes: True" at both commits. In both closures the compiler-bearing roots carry `Broiler.ECMAScript.Frontend` and ExecutionOnly does not, and rule I3, whose register row names the frontend clause's subject from step 1, passes at both after commits and at the head. It rests on an exclusion, EX-126, for the Android root (bundle `sjl-3-001`), as SJL-3's, SJL-8's, SJL-10's and SJL-9's readings of the clause did, and on section 6's reading 13, taken under the owner's standing direction of 2026-10-18, that step 2's publication was taken at task 7.3; no verdict turns on that reading |
 | 9 | "Fuzzing runs clean under the rule." | part G of bundle `sjl-13-001` at `a8d8398`; part G of this bundle at `467ad7c3`, SJL-13's final state | **Read met.** At each after commit the wide session over bundle `sjl-13-001`'s seeds and the four slice sessions end "no finding", and each control is reported as stated (bundle `sjl-13-001`, part G, MET; this bundle, part G, MET), the wide control at step 2 in the binder's walk over the shared tree. It rests on no ruling and no revision; section 6's reading 11, which places step 2's wide control, is taken under the owner's standing direction of 2026-10-18, and no verdict turns on it |
 | 10 | "JS-2 closes, with its JSC entries." | JSC-329 and JSC-330, and the profile ledger's JS-2 and JSB-1 rows, filed at `dfc818e2`; JSC-329 as later commits of this change extend it, at this change's head | **Read met** at `dfc818e2`, and on JSC-329 as later commits of this change extend it before it merges (its dated addition, made at `3cc0d2d2`, reading the delivery plan's statement of JS-2's gate as well, and its requirements mapped at the review of this change), as JSD-0083's decision D33 reads the clause: "the record of a closure that clauses 4 to 6 settle". JS-2's re-scoped gate reads met on both bundles, clauses 4 to 6 above with JSD-0063's requirements, and JSC-329 records it; the profile ledger's JS-2 row reads `[FULL]` and `In progress`, closed on the bundles and not accepted, and its blocker on the shared frontend is closed. JSC-330 and the JSB-1 row decision D34 calls for are filed in the same commit. It rests on readings taken under the owner's standing direction of 2026-10-18: decision D33 itself, and the reading that "closes" is the row read closed on the bundles in the ledger's own vocabulary, `In progress` and not `Accepted`, which needs review (EX-30), and not the row kept `Blocked` until SJL-13's gate is met; and the reading JSC-329 records of decision D33's "JSD-0063's requirements on bundles `sjl-13-001` and `sjl-13-002`": met by the programme's rules, this family's on its own bundles (part C's two-goals and deep-nesting rows; rule I2 for rules B5's and B5b's lists; the publications with warnings as errors for the code a root reaches) and the home's, read as observed, for what no rule of this family reads (rule SL2 for thread-static and async-local state in the library; SL10 and SL3 for conditional compilation and run-time generic construction; SL5 and the Native AOT probe for the code no root reaches; SL1 for the delivery plan's "no edge to an engine"). The alternative, that under the profile's invariant 12 those requirements are not shown until a bundle of this family shows them, would hold the row at `[PARTIAL]` and leave clause 10 unmet until then |
 

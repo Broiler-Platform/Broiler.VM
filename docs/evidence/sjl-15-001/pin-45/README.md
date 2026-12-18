@@ -62,15 +62,15 @@ under the name below; the files are the same bytes.
 
 | Run | Taken | Result | Files |
 |---|---|---|---|
-| Revision 44, the base | At `82990052` (Broiler-Platform/Broiler.VM#241, origin/main), on the pin it commits, 2026-12-03 from 13:26Z | 111,377 vectors: 111,316 match, 4 of them where the divergence no longer holds, 61 classified divergences, 0 unclassified differences; exit code 0 | [`run-base-revision-44.log`](run-base-revision-44.log), [`run-base-revision-44.tsv.gz`](run-base-revision-44.tsv.gz) |
-| Revision 45 | At `f982aaeb`, this branch's pin move, on the pin it commits, 2026-12-03 from 13:33Z | 111,377 vectors: 111,316 match, none where a divergence no longer holds, 61 classified divergences, 0 unclassified differences; exit code 0 | [`run-revision-45.log`](run-revision-45.log), [`run-revision-45.tsv.gz`](run-revision-45.tsv.gz) |
-| Its negative control | The same, with `--mutate semantics/named-evaluation/ne1/0001`, as `pin-13/`'s | 111,315 match, 61 classified divergences, 1 unclassified difference, the mutated vector; exit code 1 | [`run-negative-control-revision-45.log`](run-negative-control-revision-45.log), [`run-negative-control-revision-45.tsv.gz`](run-negative-control-revision-45.tsv.gz) |
+| Revision 44, the base | At `82990052` (Broiler-Platform/Broiler.VM#241, origin/main), on the pin it commits, 2026-12-03 from 13:26Z | 111,377 vectors: 111,316 match, 4 of them where the divergence no longer holds, 61 classified divergences, 0 unclassified differences; exit code 0 | `run-base-revision-44.log`, `run-base-revision-44.tsv.gz` |
+| Revision 45 | At `f982aaeb`, this branch's pin move, on the pin it commits, 2026-12-03 from 13:33Z | 111,377 vectors: 111,316 match, none where a divergence no longer holds, 61 classified divergences, 0 unclassified differences; exit code 0 | `run-revision-45.log`, `run-revision-45.tsv.gz` |
+| Its negative control | The same, with `--mutate semantics/named-evaluation/ne1/0001`, as `pin-13/`'s | 111,315 match, 61 classified divergences, 1 unclassified difference, the mutated vector; exit code 1 | `run-negative-control-revision-45.log`, `run-negative-control-revision-45.tsv.gz` |
 
 The 18 vectors whose `out` is a status are skipped in each run and named in its summary line. The 61 classified
 divergences at both are this family's fields of the regular-expression area, which its SJL-11.4 cut-over answers.
 
-**Every moved verdict is attributed**, by [`compare-revision-45.py`](compare-revision-45.py), after `pin-13/`'s
-`compare-revision-44.py`, whose output is [`comparison-revision-45.txt`](comparison-revision-45.txt):
+**Every moved verdict is attributed**, by `compare-revision-45.py`, after `pin-13/`'s
+`compare-revision-44.py`, whose output is `comparison-revision-45.txt`:
 
 - **Four verdicts move**, each from "match (divergence no longer holds)" to "match", and they are the four fields
   revision 45 retires: `semantics/annex-b/ab1/0005` (row AB1) and `semantics/jumps/lb1/0001`, `0002` and `0003` (row
@@ -100,6 +100,6 @@ read-only `git`.
 
 ## Files
 
-- the three runs, each a log and a report, [`compare-revision-45.py`](compare-revision-45.py) and
-  [`comparison-revision-45.txt`](comparison-revision-45.txt);
-- [`hashes.txt`](hashes.txt): the SHA-256 of every file here but itself, which `sha256sum -c` verifies.
+- the three runs, each a log and a report, `compare-revision-45.py` and
+  `comparison-revision-45.txt`;
+- `hashes.txt`: the SHA-256 of every file here but itself, which `sha256sum -c` verifies.

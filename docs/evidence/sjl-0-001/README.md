@@ -97,7 +97,7 @@ retained, because nothing asked ILC to write one at this base.
 
 ## 7. The measurement sub-bundle
 
-[`measurement/`](measurement/) holds one evidence class, a measurement, with its own `manifest.txt`
+`measurement/` holds one evidence class, a measurement, with its own `manifest.txt`
 (made read-only before any lane ran), `runs.tsv` (every repetition, warm-ups included and named),
 `conditions.tsv` (every answer checked before and after each workload's lanes), `summary.txt` and
 `hashes.txt`. It is **the base arm of part C** of [SJL-3's rule](../sjl-3-001/decision-rule.md),
