@@ -55,7 +55,7 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 4c | Expressions: members, calls, `new`, optional chains, tagged templates; member targets | 17 files | Done: `fc42180d`, Broiler-Platform/Broiler.JS#1188 |
 | 4d | Expressions: array and object literals | 5 files | Done: `e984d1b0`, Broiler-Platform/Broiler.JS#1189 (open) |
 | Records | The records commit after 4d | Docs only | Done, stacked on 4d |
-| **5** | Statements and `for`-loop lowering | Drafted as 5a to 5e | **Next**: designed, [its design](sjl-15-5-commit-5-design.md); Q-5-1 to Q-5-4 open |
+| **5** | Statements and `for`-loop lowering | 5a to 5e (171a) | **Next**: designed, [its design](sjl-15-5-commit-5-design.md); 5a in progress |
 | 6 | Functions and classes | May be split | To design |
 | 7 | Modules, `import()`, `import.meta` | | To design |
 | 8 | Eval | | To design |
@@ -136,6 +136,10 @@ For 4a to 4d the prediction was no move at all against 3g, and none moved in the
 | 169a | Commits 5 to 11 may each sit on one docs-only commit |
 | 170a | In 4a to 4d, a step-c test that fails on time and then passes may continue, with a filed record. Failing twice stops |
 | 163a | If `main` moves under the branch, how to merge is the owner's question |
+| 171a | Commit 5 is split into 5a to 5e, with one records commit after |
+| 172a | The for-loop pass is ported at 5d, which gets its own design first |
+| 173a | Item 3d-06 is fixed at 5e, after the parts that move nothing |
+| 174a | The "No label found" fallbacks become internal errors |
 
 `main` has moved since 163a, by the merge of the branch itself and then by 4a to 4c and the fixes between them.
 Each of 4a to 4d started from `main`, so no merge was needed; how the rule reads those merges is the base

@@ -3,8 +3,9 @@
 [← Commit plan](sjl-15-5-commit-plan.md) · [Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md)
 
 Written 2026-12-21. This is step 1 of commit 5, the design on paper: what it takes, the files, and a prediction for
-every check. Nothing is built yet. Four points are the owner's and are asked at the end (Q-5-1 to Q-5-4); the parts
-they do not touch can be built before they are answered.
+every check. Four points were the owner's (Q-5-1 to Q-5-4, section 8). The owner answered all four the same day, each
+with the recommended option (answers 171a to 174a): commit 5 is split, the for-loop pass is ported at 5d, item 3d-06
+is fixed at 5e, and the "No label found" fallbacks become internal errors.
 
 All of commit 5 changes Broiler.JS. Paths below are under `Broiler.JS/Broiler.JavaScript.Compiler/`.
 
@@ -81,8 +82,8 @@ manner of 4a to 4d. Each builds and passes alone.
 | **5a** | The join keeps statements. The statement dispatcher. Expression statements, `if`, `while`, `do`-`while`, `return`, `throw`, `with`, labelled statements, `break`, `continue`, `debugger`, empty statements. The two "No label found" fallbacks | No move |
 | **5b** | Blocks and the program's statement list, `switch`, `try` and `catch`, variable declarations with their binding patterns. The lexical-name collectors and the copy-out's blocking test read the model. `CreateAssignment`'s declaration and `catch` callers | No move |
 | **5c** | `for`, `for`-`in` and `for`-`of` whose head the for-loop pass leaves alone: a `var` head, an expression head and an assignment-pattern head. `CreateAssignment`'s `for`-head callers for those heads | No move |
-| **5d** | The for-loop pass ported: a `let`, `const`, `using` or `await using` head is lowered from the library's nodes, with the per-iteration copies made by the lowering, not by a tree rewrite. Rule H ends. The pass's lists go | No move, if Q-5-2 takes it |
-| **5e** | Item 3d-06, if Q-5-3 takes it | One recorded move: the global binding order |
+| **5d** | The for-loop pass ported: a `let`, `const`, `using` or `await using` head is lowered from the library's nodes, with the per-iteration copies made by the lowering, not by a tree rewrite. Rule H ends. The pass's lists go | No move |
+| **5e** | Item 3d-06 | One recorded move: the global binding order |
 
 One records commit follows 5d (or 5e), docs only, as the plan says.
 
@@ -207,5 +208,14 @@ Anything not predicted stops the part and goes to the owner.
 | **Q-5-2** | Port the for-loop pass at 5? | (1) Yes, as 5d with its own design first; (2) No: rule H stays, and the pass goes at commit 10 | (1): the table names "for-loop lowering" as 5's family, and commit 10 would have to port it anyway |
 | **Q-5-3** | Fix item 3d-06 at 5? | (1) Yes, as 5e, after the parts that move nothing; (2) No: it stays recorded, unchanged | (1): it is in the program's lowering, which 5b moves, and a separate commit keeps the no-move parts clean |
 | **Q-5-4** | Where do the "No label found" fallbacks go? | (1) Internal errors, as drafted; (2) deleted outright, the label lookup trusted | (1): an internal error still shows a missed label, if one exists |
+
+**Answered 2026-12-21:**
+
+| Answer | Decision |
+|---|---|
+| 171a | Q-5-1 option 1: commit 5 is 5a to 5d, and 5e, with one records commit after |
+| 172a | Q-5-2 option 1: the for-loop pass is ported at 5d, which gets its own design first |
+| 173a | Q-5-3 option 1: item 3d-06 is fixed at 5e, after the parts that move nothing |
+| 174a | Q-5-4 option 1: the "No label found" fallbacks become internal errors |
 
 The base-commit question (the plan's open item) is not asked again here. It does not block commit 5.
