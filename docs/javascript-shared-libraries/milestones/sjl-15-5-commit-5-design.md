@@ -302,6 +302,36 @@ allocate 0.5% more, within the 1 to 3% the design predicted for the series' larg
 to `eval` is never compiled by it, in 5a's check or in 5b's. The test projects and test262's eval-code tests cover
 that code.
 
+## 6c. How 5c was made and checked (2026-12-21)
+
+5c is commit `fdafd287` on Broiler.JS branch `claude/sjl-15-5-5c`, over 5b, pushed with no pull request yet. It lowers the `for`, `for`-`in` and `for`-`of` loops whose head
+the for-loop pass leaves as the bridge built it: no declaration, a `var` declaration, an expression or an assignment
+target.
+
+**Rule H ends for these heads.** The pass rewrites only a head that declares `let`, `const`, `using` or `await using`
+bindings; any other loop it keeps, and rebuilds (so it is in no pair) only when it replaces the loop's body. The join
+now keeps such a head's expressions, its `var` declaration and its top-level pattern (`SharedJoin.IsLexicalHead`), so
+they are lowered from the library like any other. A lexical head, and anything nested in it, stays as before.
+
+**How each loop reads its parts.** Each visitor's body became one method given the loop's head, test, update, target
+and body as bridged nodes. The library path reads from the library's node whether the head is a declaration, whether
+the update is an assignment or a counter's `++`/`--` (whose result is discarded, through commit 4b's
+`Update(TargetOf(...))`), and whether the loop awaits. A head's declaration or pattern is still read by the
+destructuring engine and the Annex B `for (var a = init in o)` path from the bridged node (answer 177a). In `check` mode
+each part is compared with the bridged loop's, and the bridge must have given the loop no dead-zone names, which only the
+pass gives.
+
+**The checks** (5c against 5b, the same machine):
+
+| Check | Result |
+|---|---|
+| Lowered trees, 166,392 compiles, join at `check`, at `off` and unset | Identical in all three. No join dropped |
+| Thirteen handmade inputs (5b's eleven, loop forms of every head kind with labels, nesting and `for await`, and a numeric loop) | Identical in both modes |
+| A copy with nine deliberate mistakes, each alone (a test dropped, the update's kind inverted, the counter path skipped, its direction flipped, a head's kind inverted, the labels of `for`-`in` and `for`-`of` dropped, `await` dropped, lexical heads kept in the join) | Six found on test262's statement tests. The update's kind matters only to a numeric local, and the `for`-`of` label only to a labelled `for`-`of` reached by a `continue`; handmade inputs find both. Keeping lexical heads in the join changed no tree: it is no lowering error, and shows the boundary costs nothing |
+| test262, 2,492 tests: `for`, `for`-`in`, `for`-`of`, `for await`, Annex B `for`-`in` | 2,491 pass and 1 fails on both builds. No verdict changed |
+| The Integration, BuiltIns, Parser, Compiler and Architecture tests | Pass: 6,768, 3,769, 664, 1,574 and 30, as at 5b |
+| Compile cost, the same 178 files | Time 13.1 to 14.2 s at 5b and 13.1 to 15.7 s at 5c (one slow first run), within the variation between runs. Allocation unchanged: 10,026 MB on both, to within 0.03% |
+
 ## 7. What 5 leaves
 
 | Left to | What |
