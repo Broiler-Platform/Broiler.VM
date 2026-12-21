@@ -58,7 +58,7 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 5a | Statements: expression and empty statements, `if`, `while`, `do`-`while`, `return`, `throw`, `with`, labels, `break`, `continue`, `debugger` | 11 files | Done: `d6f1e218`, Broiler.JS branch `claude/sjl-15-5-5a`, no pull request yet. One recorded move (175a) |
 | 5b | Statements: blocks, the program's list, `switch`, `try`, variable declarations; the block and `switch` collectors read the model | 11 files | Done: `297a3d72`, Broiler.JS branch `claude/sjl-15-5-5b`, stacked on 5a, no pull request yet. No move |
 | 5c | Statements: `for`, `for`-`in` and `for`-`of` whose head the for-loop pass leaves alone; rule H ends for those heads | 4 files | Done: `fdafd287`, Broiler.JS branch `claude/sjl-15-5-5c`, stacked on 5b, no pull request yet. No move |
-| **5d and 5e** | The for-loop pass ported with the destructuring engine; item 3d-06 and the mixed `switch` | 171a, 172a, 177a, 179a | **Next**: 5d's own design, from [the design](sjl-15-5-commit-5-design.md) |
+| **5d and 5e** | The for-loop pass ported with the destructuring engine; item 3d-06 and the mixed `switch` | 171a, 172a, 177a, 179a | **Next**: 5d, designed in [its own design](sjl-15-5-commit-5d-design.md), which asks to re-place the pass's port (Q-5d-1, open) |
 | 6 | Functions and classes | May be split | To design |
 | 7 | Modules, `import()`, `import.meta` | | To design |
 | 8 | Eval | | To design |

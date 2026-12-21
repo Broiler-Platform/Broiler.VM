@@ -155,6 +155,9 @@ is sized loosely because the pass is 1,287 lines, and lowering its shapes direct
 
 ### 5.5 5d in outline (Q-5-2)
 
+*Superseded in part (2026-12-21):* [5d's own design](sjl-15-5-commit-5d-design.md) found that four analyses of
+commits 6, 8 and 9 read the pass's output, and asks where the port goes (Q-5d-1).
+
 The pass emits a tree of bridged nodes that the lowering then lowers. A port cannot emit library nodes. It makes the
 same lowered tree another way: a small plan per loop (the carriers, the temporaries' names in the pass's order, the
 names in the head's dead zone, whether the copy-back runs in a `finally`), made from the library's loop, and a lowering
