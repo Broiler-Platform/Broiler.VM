@@ -128,7 +128,8 @@ After SJL-15.5 nothing in the engine reads the bridge, and the bridge remains on
 obsolete `Ast` and `Parser` adapter packages, until their removal version. Clause 10 judges the move.
 
 **State: in progress.** Commits 1 to 3g are merged (Broiler-Platform/Broiler.JS#1158, `fa298836`), and 4a to 4c each
-by a pull request of its own; 4d is open. Commits 5 to 11 are left: [the commit plan](sjl-15-5-commit-plan.md).
+by a pull request of its own; 4d is open. Commits 5 to 11 are left: [the commit plan](sjl-15-5-commit-plan.md). Commit
+5 is designed and not built: [its design](sjl-15-5-commit-5-design.md).
 
 ### SJL-15.6 — Evidence
 

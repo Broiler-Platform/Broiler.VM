@@ -7,7 +7,8 @@ model. It is planned as commits 1 to 11. **Commits 1 to 4d are done; 5 to 11 are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
-written when the work was stopped that day. Updated 2026-12-21, after commit 4d and its records commit.
+written when the work was stopped that day. Updated 2026-12-21, after commit 4d and its records commit, and again
+when commit 5's design was written.
 
 ---
 
@@ -54,7 +55,7 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 4c | Expressions: members, calls, `new`, optional chains, tagged templates; member targets | 17 files | Done: `fc42180d`, Broiler-Platform/Broiler.JS#1188 |
 | 4d | Expressions: array and object literals | 5 files | Done: `e984d1b0`, Broiler-Platform/Broiler.JS#1189 (open) |
 | Records | The records commit after 4d | Docs only | Done, stacked on 4d |
-| **5** | Statements and `for`-loop lowering | May be split | **Next**: to design |
+| **5** | Statements and `for`-loop lowering | Drafted as 5a to 5e | **Next**: designed, [its design](sjl-15-5-commit-5-design.md); Q-5-1 to Q-5-4 open |
 | 6 | Functions and classes | May be split | To design |
 | 7 | Modules, `import()`, `import.meta` | | To design |
 | 8 | Eval | | To design |
