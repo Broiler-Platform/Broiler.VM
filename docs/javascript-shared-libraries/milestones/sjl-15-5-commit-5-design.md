@@ -38,8 +38,8 @@ as at commit 4.
 | Item | Where in 5 | What 5 does |
 |---|---|---|
 | The two "No label found" fallbacks | 5a | The library reports an undefined label as an early error, so neither throw is reached. Each becomes an internal error that says so, like the if-clause cross-check of commit 3e |
-| The compiler's own lexical-name collectors, and its scope pushes that differ harmlessly from the model's scopes | 5b | `CollectTopLevelLexicalBindings`, `CollectBlockFunctionDeclarationNames` and `CollectSwitchLexicalBindings` read the model's declarations of the scope (`DeclarationsOf`) in place of a walk of the statements |
-| The copy-out's blocking test and target search, for names other than `arguments` | 5b | Outside eval code, whether a block function is copied out reads the model's answer, the function's Annex B entry names (commit 3e's `annexBEntryNames`), in place of `IsAnnexBHoistingBlocked`'s walk over the compiler's scopes. Eval code's own Annex B path stays, with the eval-code group at commit 10 |
+| The compiler's own lexical-name collectors, and its scope pushes that differ harmlessly from the model's scopes | 5b (the program's: 7, answer 178a) | `CollectTopLevelLexicalBindings`, `CollectBlockFunctionDeclarationNames` and `CollectSwitchLexicalBindings` read the model's declarations of the scope (`DeclarationsOf`) in place of a walk of the statements |
+| The copy-out's blocking test and target search, for names other than `arguments` | 6 (answer 176a; drafted for 5b) | Outside eval code, whether a block function is copied out reads the model's answer, the function's Annex B entry names (commit 3e's `annexBEntryNames`), in place of `IsAnnexBHoistingBlocked`'s walk over the compiler's scopes. Eval code's own Annex B path stays, with the eval-code group at commit 10 |
 | `CreateAssignment`'s statement callers | 5b and 5c | The declaration, `catch` and `for`-head callers hand it the library's pattern. The engine reads it through one form that takes its facts from either tree, as commit 4's bodies do |
 | The for-loop pass's lists | 5d | Go with the pass, if 5 ports it (Q-5-2) |
 | The `for`-head fallback on the bridge (rule H, residual R-4-5) | 5d | Ends if 5 ports the pass (Q-5-2); else it stays to commit 10 |
@@ -80,10 +80,10 @@ manner of 4a to 4d. Each builds and passes alone.
 | Part | Takes | Prediction |
 |---|---|---|
 | **5a** | The join keeps statements. The statement dispatcher. Expression statements, `if`, `while`, `do`-`while`, `return`, `throw`, `with`, labelled statements, `break`, `continue`, `debugger`, empty statements. The two "No label found" fallbacks | No move |
-| **5b** | Blocks and the program's statement list, `switch`, `try` and `catch`, variable declarations with their binding patterns. The lexical-name collectors and the copy-out's blocking test read the model. `CreateAssignment`'s declaration and `catch` callers | No move |
+| **5b** | Blocks and the program's statement list, `switch`, `try` and `catch`, variable declarations with their binding patterns. The block and `switch` collectors read the model. `CreateAssignment`'s declaration and `catch` callers (the engine itself: 5d, answer 177a) | No move |
 | **5c** | `for`, `for`-`in` and `for`-`of` whose head the for-loop pass leaves alone: a `var` head, an expression head and an assignment-pattern head. `CreateAssignment`'s `for`-head callers for those heads | No move |
-| **5d** | The for-loop pass ported: a `let`, `const`, `using` or `await using` head is lowered from the library's nodes, with the per-iteration copies made by the lowering, not by a tree rewrite. Rule H ends. The pass's lists go | No move |
-| **5e** | Item 3d-06 | One recorded move: the global binding order |
+| **5d** | The for-loop pass ported: a `let`, `const`, `using` or `await using` head is lowered from the library's nodes, with the per-iteration copies made by the lowering, not by a tree rewrite. Rule H ends. The pass's lists go. The destructuring engine reads the library's patterns (answer 177a) | No move |
+| **5e** | Item 3d-06; the `switch` that mixes number and string cases (answer 179a) | Two recorded moves: the global binding order, and such a `switch` compiling |
 
 One records commit follows 5d (or 5e), docs only, as the plan says.
 
@@ -141,7 +141,7 @@ Changed files:
 | `FastCompiler.cs` | 5a | Entry lines in the expression-statement, `continue` and `throw` visitors; the line table made in the constructor |
 | `Statements/FastCompiler.VisitIfStatement.cs`, `…VisitWhileStatement.cs`, `…VisitDoWhileStatement.cs`, `…VisitReturnStatement.cs`, `…VisitWithStatement.cs`, `…VisitLabeledStatement.cs`, `…VisitBreakStatement.cs` | 5a | One entry line each; the break fallback |
 | `Statements/FastCompiler.VisitBlock.cs`, `…VisitProgram.cs`, `…VisitSwitchStatement.cs`, `…VisitTryStatement.cs`, `…VisitVariableDeclaration.cs` | 5b | Entry lines; the collectors read the model |
-| `Expressions/FastCompiler.VisitAssignmentExpression.cs` | 5b | `CreateAssignment`'s pattern view, one form for both trees |
+| `Expressions/FastCompiler.VisitAssignmentExpression.cs` | 5d (answer 177a) | `CreateAssignment`'s pattern view, one form for both trees |
 | `Statements/FastCompiler.VisitFor.cs` | 5c, 5d | Entry lines; the per-iteration lowering |
 | `ForLoopPreparation.cs` | 5d | Deleted, or kept for the bridged fallback until commit 10 (decided in 5d's own design) |
 
@@ -236,12 +236,78 @@ printed by a reflection walk of every field (the expression printer fails on a n
 mid-way changes the process-wide counters of later compiles in the same process, so one aborted compile shows as many
 differences; each difference was confirmed by compiling the file alone.
 
+## 6b. How 5b was made and checked (2026-12-21)
+
+5b is commit `297a3d72` on Broiler.JS branch `claude/sjl-15-5-5b`, over 5a, pushed with no pull request yet. It lowers blocks, the program's statement list,
+`switch`, `try` and variable declarations from the library's nodes, and the block and `switch` collectors read the
+model.
+
+**How a list is read.** A block's, the program's and a case's statements are read from the library's list, each
+item's bridged node found through the join. Two rules make the list the bridged one:
+
+- **The bridge's own list rule.** In a block and in the program, the bridge drops an empty statement and an empty
+  block, but holds the first while the directive prologue is open and keeps it where a literal's expression statement
+  follows. A case keeps every statement. The library path applies the same rule to the library's nodes, and lowers a
+  kept empty one as the bridge's lowers.
+- **The for-loop pass's replacements.** The pass replaces a list item in place. It now records each replacement
+  (`ForLoopPreparation.Record.ReplacedStatements`), and the library path takes the replacement where the join gives
+  the original.
+
+In `check` mode each list is compared with the bridged list, item by item and position by position.
+
+**Positions.** A statement's line and column come from the library's span: the library and the bridge both count
+lines by ECMA-262 clause 12.3, CR LF as one, from the parse's base offset, 1-based. No line table was needed; the
+design's `SourceLines.cs` is not added. One exception was found by the first `check` run, in twelve compiles of seven
+test262 files: a decorated class declaration starts, in the bridged tree, at the token after its last decorator,
+which no library node starts at. Its position is read from its bridged node, with the classes (commit 6).
+
+**The model's names.** The model's pass over its scopes now also keeps, for each Block scope, the names its `let`,
+`const`, `using` and class declarations bind and the names of the functions it declares, and for each Switch scope
+the former. A block or `switch` lowered from the library reads these in place of `CollectTopLevelLexicalBindings`,
+`CollectBlockFunctionDeclarationNames` and `CollectSwitchLexicalBindings`; in `check` mode each is compared with the
+walk. A `switch` makes its function bindings in the order its cases declare them, so their names are read from the
+library's statements in that order, not from the model's set.
+
+**Where it departs from the design**, each asked and answered:
+
+| Answer | What |
+|---|---|
+| 176a | The Annex B copy-out's blocking test moves to commit 6. The copy-out is made only at a function declaration's own statement, and the blocking test is read only in eval code |
+| 177a | The destructuring engine (`CreateAssignment`) moves to reading the library's patterns with 5d. 5b's declarations and `catch` hand it the pattern's bridged node, which the join now keeps for every binding pattern |
+| 178a | The program's own collectors, which read exports and `*default*`, move with modules (commit 7). 5b takes only the program's list and positions |
+| 179a | A `switch` with a number case and a string case does not compile at 4d, 5a or 5b (`NotSupportedException`: a number case never clears the string fast path). 5b keeps it; 5e fixes it beside 3d-06 |
+
+**Also read from bridged nodes**, as at commit 4 (residual R-4-2): a declarator's initializer is entered through its
+partner, and whether it is a class is read there, with the named evaluation it decides (commit 6); a declaration or a
+`catch` pattern is the engine's (177a).
+
+**The checks** (5b against 5a, the same machine):
+
+| Check | Result |
+|---|---|
+| Lowered trees, 166,392 compiles, join at `check`, at `off` and unset | Identical in all three. No join dropped |
+| Eleven handmade inputs (5a's four and seven more: blocks and directives, `switch` cases of every kind, `try` forms, declaration forms, module items, a block's `function arguments`) | Identical in both modes |
+| A copy with thirteen deliberate mistakes, each alone (positions, the pass's replacements, a block's two name sets, a `switch`'s names, a case's sign, the default label's line, `catch`, `finally`, a declaration's kind and initializer, the program's order, a case's list rule) | Twelve found on test262's statement tests. The thirteenth (a block's function names) changes eval code and a block's own `function arguments`, which no statement test compiles outside eval; a handmade input finds it |
+| test262, 1,627 tests: blocks, `switch`, `try`, `var`, `let`, `const`, `using`, `await using`, block scope, global code, statement lists, Annex B function, global and statement code, directive prologues | 1,612 pass and 15 fail on both builds. No verdict changed |
+| test262's eval-code tests: `language/eval-code` and Annex B's | 816 pass on both builds. No verdict changed |
+| After the allocation change below, on the final build | Lowered trees identical to 5a at `check` and unset, the handmade inputs identical, the five test projects passing. test262 ran on the build before that change, whose trees are the same |
+| The Integration, BuiltIns, Parser, Compiler and Architecture tests | Pass: 6,768, 3,769, 664, 1,574 and 30, as at 5a |
+| Compile cost, the same 178 files | Time 13.0 to 14.0 s at 5a and 13.4 to 14.3 s at 5b, within the variation between runs. Allocation up 0.47% (9,978 to 10,025 MB). The first build was up 0.55%; most of that was a copy of every bridged list, which 5b then stopped making |
+
+**The allocation.** The design predicted no change after 5a. 5b allocates 0.47% more than 5a: the lists read from the
+library's tree, a list of declarators per declaration, and the model's name sets. Against 4d, 5a and 5b together
+allocate 0.5% more, within the 1 to 3% the design predicted for the series' larger join.
+
+**What the tree comparison cannot see.** It compiles each input and does not run it, so code that a program hands
+to `eval` is never compiled by it, in 5a's check or in 5b's. The test projects and test262's eval-code tests cover
+that code.
+
 ## 7. What 5 leaves
 
 | Left to | What |
 |---|---|
-| 6 | Function and class declarations; a function's body block; the Annex B if-clause block the bridge makes |
-| 7 | Module items: imports, exports and their declarations |
+| 6 | Function and class declarations, a decorated class's position among them; a function's body block; the Annex B if-clause block the bridge makes; the Annex B copy-out and its blocking test (176a) |
+| 7 | Module items: imports, exports and their declarations; the program's own collectors (178a) |
 | 8 | Direct eval's own statement paths |
 | 9 | The numeric tier's statement reads (`TryCreateSpeculativeTreeStore`, the loop planner) through partners |
 | 10 | The bridge, the join, the bridged visitors' bodies; the for-loop pass too, if Q-5-2 leaves it |
@@ -266,5 +332,9 @@ differences; each difference was confirmed by compiling the file alone.
 | 173a | Q-5-3 option 1: item 3d-06 is fixed at 5e, after the parts that move nothing |
 | 174a | Q-5-4 option 1: the "No label found" fallbacks become internal errors |
 | 175a | Asked during 5a: take the escaped-label fix in 5a, on both paths, as 5a's one recorded move (section 6a) |
+| 176a | Asked during 5b: the Annex B copy-out's blocking test moves to commit 6 (section 6b) |
+| 177a | Asked during 5b: the destructuring engine reads the library's patterns from 5d |
+| 178a | Asked during 5b: the program's own collectors move with modules (commit 7) |
+| 179a | Asked during 5b: the `switch` that mixes number and string cases is fixed at 5e |
 
 The base-commit question (the plan's open item) is not asked again here. It does not block commit 5.

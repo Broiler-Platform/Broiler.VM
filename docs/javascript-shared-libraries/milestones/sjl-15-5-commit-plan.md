@@ -3,7 +3,7 @@
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
 
 SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
-model. It is planned as commits 1 to 11. **Commits 1 to 4d and 5a are done; 5b to 11 are left.** All of them are
+model. It is planned as commits 1 to 11. **Commits 1 to 4d, 5a and 5b are done; 5c to 11 are left.** All of them are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
@@ -16,7 +16,7 @@ when commit 5's design was written.
 
 | Item | Value |
 |---|---|
-| Last code commit | `d6f1e218` (commit 5a), on Broiler.JS branch `claude/sjl-15-5-5a`, stacked on the records commit after 4d. The one before it is `e984d1b0` (commit 4d), in Broiler-Platform/Broiler.JS#1189 |
+| Last code commit | `297a3d72` (commit 5b), on Broiler.JS branch `claude/sjl-15-5-5b`, stacked on `d6f1e218` (commit 5a, branch `claude/sjl-15-5-5a`), which is stacked on the records commit after 4d. The one before it is `e984d1b0` (commit 4d), in Broiler-Platform/Broiler.JS#1189 |
 | Last records commit | The records commit after 4d, docs only, stacked on 4d. The one before it is `4234139b` ("R4") |
 | On Broiler.JS `main` | Commits 1 to 3g by `fa298836` (Broiler-Platform/Broiler.JS#1158), whose first parent is `18345e2b`; then each of 4a to 4c by a pull request of its own (below) |
 
@@ -56,7 +56,8 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 4d | Expressions: array and object literals | 5 files | Done: `e984d1b0`, Broiler-Platform/Broiler.JS#1189 (open) |
 | Records | The records commit after 4d | Docs only | Done, stacked on 4d |
 | 5a | Statements: expression and empty statements, `if`, `while`, `do`-`while`, `return`, `throw`, `with`, labels, `break`, `continue`, `debugger` | 11 files | Done: `d6f1e218`, Broiler.JS branch `claude/sjl-15-5-5a`, no pull request yet. One recorded move (175a) |
-| **5b to 5e** | Blocks, `switch`, `try`, declarations; the `for` loops; the for-loop pass ported; item 3d-06 | 171a | **Next**: 5b, from [the design](sjl-15-5-commit-5-design.md) |
+| 5b | Statements: blocks, the program's list, `switch`, `try`, variable declarations; the block and `switch` collectors read the model | 11 files | Done: `297a3d72`, Broiler.JS branch `claude/sjl-15-5-5b`, stacked on 5a, no pull request yet. No move |
+| **5c to 5e** | The `for` loops; the for-loop pass ported with the destructuring engine; item 3d-06 and the mixed `switch` | 171a, 177a, 179a | **Next**: 5c, from [the design](sjl-15-5-commit-5-design.md) |
 | 6 | Functions and classes | May be split | To design |
 | 7 | Modules, `import()`, `import.meta` | | To design |
 | 8 | Eval | | To design |
@@ -86,11 +87,12 @@ design, what stays on the bridged tree, and where every open item goes.
 
 - **Records after 4d (done).** The corrections to R4's README notes, the homes of the leftover items, and the
   template raw-text divergence (a leading `}` is dropped), which is kept and recorded.
-- **5.** The loop pass's lists and scope pushes; the copy-out's blocking test; item 3d-06; the "No label found"
-  fallbacks; the `for`-head fallback on the bridge ("rule H"); `CreateAssignment`'s statement callers.
-- **6.** The class and `FunctionName` pushes; R-3e-9 and the arrow `var arguments` family; class-kind parameters;
+- **5.** The loop pass's lists and scope pushes; item 3d-06; the "No label found" fallbacks (done at 5a); the
+  `for`-head fallback on the bridge ("rule H"); `CreateAssignment`'s statement callers (5b) and the engine (5d). The
+  copy-out's blocking test moved to 6 (176a).
+- **6.** The Annex B copy-out and its blocking test (176a); a decorated class's position; the class and `FunctionName` pushes; R-3e-9 and the arrow `var arguments` family; class-kind parameters;
   row NE1's second half; `super` calls.
-- **7.** The module halves of rows MR1 and MR2.
+- **7.** The module halves of rows MR1 and MR2; the program's own collectors (178a).
 - **8.** `Execute`'s three lists; the eval-code test group; item 3e-09; the missing clear of a parenthesised
   logical target.
 - **9.** The instruments' lookup by name; the counting blindness; a logical right side compiled twice; numeric
@@ -142,6 +144,10 @@ For 4a to 4d the prediction was no move at all against 3g, and none moved in the
 | 173a | Item 3d-06 is fixed at 5e, after the parts that move nothing |
 | 174a | The "No label found" fallbacks become internal errors |
 | 175a | 5a takes the escaped-label fix on both paths, as its one recorded move |
+| 176a | The Annex B copy-out's blocking test moves to commit 6 |
+| 177a | The destructuring engine reads the library's patterns from 5d |
+| 178a | The program's own collectors move with modules (commit 7) |
+| 179a | The `switch` that mixes number and string cases, which does not compile, is fixed at 5e |
 
 `main` has moved since 163a, by the merge of the branch itself and then by 4a to 4c and the fixes between them.
 Each of 4a to 4d started from `main`, so no merge was needed; how the rule reads those merges is the base
