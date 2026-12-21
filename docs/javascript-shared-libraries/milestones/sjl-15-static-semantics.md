@@ -127,8 +127,8 @@ At SJL-14 the compiler parses through the bridge, which builds its old tree from
 After SJL-15.5 nothing in the engine reads the bridge, and the bridge remains only as the implementation of the
 obsolete `Ast` and `Parser` adapter packages, until their removal version. Clause 10 judges the move.
 
-**State: in progress.** Commits 1 to 3g are merged (Broiler-Platform/Broiler.JS#1158, `fa298836`). Commits 4a to 11
-are left: [the commit plan](sjl-15-5-commit-plan.md).
+**State: in progress.** Commits 1 to 3g are merged (Broiler-Platform/Broiler.JS#1158, `fa298836`), and 4a to 4c each
+by a pull request of its own; 4d is open. Commits 5 to 11 are left: [the commit plan](sjl-15-5-commit-plan.md).
 
 ### SJL-15.6 — Evidence
 

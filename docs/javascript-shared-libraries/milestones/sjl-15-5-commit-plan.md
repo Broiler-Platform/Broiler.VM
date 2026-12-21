@@ -3,11 +3,11 @@
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
 
 SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
-model. It is planned as commits 1 to 11. **Commits 1 to 3g are done; 4a to 11 are left.** All of them are
+model. It is planned as commits 1 to 11. **Commits 1 to 4d are done; 5 to 11 are left.** All of them are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
-written when the work was stopped that day.
+written when the work was stopped that day. Updated 2026-12-21, after commit 4d and its records commit.
 
 ---
 
@@ -15,26 +15,29 @@ written when the work was stopped that day.
 
 | Item | Value |
 |---|---|
-| Last code commit | `0d446088` (commit 3g) |
-| Last records commit | `4234139b` ("R4"), docs only |
-| On Broiler.JS `main` | Since 2026-12-18, by `fa298836` (Broiler-Platform/Broiler.JS#1158), whose first parent is `18345e2b` |
-| Commit 4a | Not started. A partial, unchecked source exists on the backup branch. Write it fresh |
+| Last code commit | `e984d1b0` (commit 4d), in Broiler-Platform/Broiler.JS#1189 |
+| Last records commit | The records commit after 4d, docs only, stacked on 4d. The one before it is `4234139b` ("R4") |
+| On Broiler.JS `main` | Commits 1 to 3g by `fa298836` (Broiler-Platform/Broiler.JS#1158), whose first parent is `18345e2b`; then each of 4a to 4c by a pull request of its own (below) |
 
-**`main` holds the cut-over half done.** The compiler parses with the shared library and reads the model, and
-it still lowers expressions, statements, functions, modules and eval from the bridged tree.
+**`main` holds the expressions moved.** The compiler parses with the shared library, reads the model, and
+lowers expressions from the shared tree. It still lowers statements, functions, modules and eval from the
+bridged tree, and keeps the bridged expression visitors as the fallback.
 
-## Decide before commit 4a
+## Still to decide: the rule's base commit
 
 **What is the rule's base commit now?** Bundle `sjl-15-001`'s rule (Broiler.JS) judges SJL-15.5 as *one merge
 whose first parent is the base commit*. Broiler-Platform/Broiler.JS#1158 merged commits 1 to 3g on their own, so
-that shape no longer exists. The choices are:
+that shape no longer exists. Commits 4a to 4d were then merged one by one, and fixes that change answers went into
+`main` between them (Broiler-Platform/Broiler.JS#1161, and #1163 to #1187). The choices are:
 
 - **(a)** a dated revision of the rule, filed before any judged run, that keeps `18345e2b` as the base and names
   the merge that lands commit 11 as the after commit. This is the recommendation: nothing has been judged yet,
   and no work is repeated;
 - **(b)** taking the rest as a second window, with its own base and after runs.
 
-This is the owner's choice. It does not block writing 4a, and it does block the base runs (step B-4 below).
+This is the owner's choice. It was asked to be decided before commit 4a and was not. It does not block commits
+5 to 11, and it does block the base runs (step B-4 below). Either choice now also has to say how the fixes merged
+between the series' commits are read.
 
 ---
 
@@ -46,11 +49,12 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 |---|---|---|---|
 | 1, 1a, 2 | Parse with the library; delete the compiler's own early-error checks | | Done |
 | 3a to 3g | Facts read from the model: dynamic answers, scopes, declarations, `arguments`, Annex B, names | | Done |
-| **4a** | Expressions: the join between the trees, identifiers, `this`, literals, templates, `new.target` | 12 files | **Next** |
-| 4b | Expressions: unary, update, operators, assignment | 11 files | Designed |
-| 4c | Expressions: members, calls, `new`, optional chains, tagged templates | 9 files | Designed |
-| 4d | Expressions: array and object literals | 4 files | Designed |
-| 5 | Statements and `for`-loop lowering | May be split | To design |
+| 4a | Expressions: the join between the trees, identifiers, `this`, literals, templates, `new.target` | 13 files | Done: `4b14de5b`, Broiler-Platform/Broiler.JS#1160 |
+| 4b | Expressions: unary, update, operators, assignment | 12 files | Done: `2378a1b9`, Broiler-Platform/Broiler.JS#1162 |
+| 4c | Expressions: members, calls, `new`, optional chains, tagged templates; member targets | 17 files | Done: `fc42180d`, Broiler-Platform/Broiler.JS#1188 |
+| 4d | Expressions: array and object literals | 5 files | Done: `e984d1b0`, Broiler-Platform/Broiler.JS#1189 (open) |
+| Records | The records commit after 4d | Docs only | Done, stacked on 4d |
+| **5** | Statements and `for`-loop lowering | May be split | **Next**: to design |
 | 6 | Functions and classes | May be split | To design |
 | 7 | Modules, `import()`, `import.meta` | | To design |
 | 8 | Eval | | To design |
@@ -58,12 +62,28 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 10 | The bridge leaves the compiler | Deletes the bridged tree behind row FC1's facade | To design |
 | 11 | Tests and records | | To design |
 
-Records commits are docs only: one after 4d, then one after each of 5 to 9. None goes between 4a and 4d.
+Records commits are docs only: one after each of 5 to 9. The one after 4d is done.
+
+### How 4a to 4d were made
+
+Not as the steps below describe. They were made in a later session, on a Windows machine, from `main`, and none
+went through the seven gated checks, whose scripts are tied to the earlier session's container. Each was checked
+against `main` as it stood before it:
+
+- the lowered tree of 167,532 compiles (55,844 test262 and parse-corpus files, as sloppy, strict and module code),
+  identical, with the join's switch at `check` and, from 4b, also at `off`. No join was dropped;
+- a copy with deliberate mistakes, which the comparison found (4b to 4d);
+- a part of test262 for the families each moves, with no verdict changed;
+- the Integration, BuiltIns, Parser, Compiler and Architecture tests;
+- the compile cost: 5 to 7% more time at 4a, for the join, and no change from 4b to 4d.
+
+Broiler.JS's bundle `sjl-15-001` README holds the full record: what each commit takes, where it departs from the
+design, what stays on the bridged tree, and where every open item goes.
 
 ### Carried into each commit
 
-- **Records after 4d.** The corrections to R4's README notes, the homes of the leftover items, and the template
-  raw-text divergence (a leading `}` is dropped), which is kept and recorded.
+- **Records after 4d (done).** The corrections to R4's README notes, the homes of the leftover items, and the
+  template raw-text divergence (a leading `}` is dropped), which is kept and recorded.
 - **5.** The loop pass's lists and scope pushes; the copy-out's blocking test; item 3d-06; the "No label found"
   fallbacks; the `for`-head fallback on the bridge ("rule H"); `CreateAssignment`'s statement callers.
 - **6.** The class and `FunctionName` pushes; R-3e-9 and the arrow `var arguments` family; class-kind parameters;
@@ -87,9 +107,7 @@ Records commits are docs only: one after 4d, then one after each of 5 to 9. None
 
 Anything not predicted stops the commit and goes to the owner.
 
-**For 4a to 4d the prediction is no move at all against 3g.** Each also takes one diagnostic run before the
-gated checks, with the join's `SharedJoin` switch set to `check`: the step-c tests pass, and the snippets,
-probes and forms answer the same with the switch off and on.
+For 4a to 4d the prediction was no move at all against 3g, and none moved in the checks above.
 
 ---
 
@@ -118,7 +136,9 @@ probes and forms answer the same with the switch off and on.
 | 170a | In 4a to 4d, a step-c test that fails on time and then passes may continue, with a filed record. Failing twice stops |
 | 163a | If `main` moves under the branch, how to merge is the owner's question |
 
-`main` has moved since 163a, by the merge of the branch itself. Commit 4a starts from `main`.
+`main` has moved since 163a, by the merge of the branch itself and then by 4a to 4c and the fixes between them.
+Each of 4a to 4d started from `main`, so no merge was needed; how the rule reads those merges is the base
+question above.
 
 ---
 
