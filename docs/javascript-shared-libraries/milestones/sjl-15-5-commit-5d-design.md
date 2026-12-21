@@ -151,3 +151,10 @@ uses go with it: `DirectEvalSupport`'s validating `Prepare` (with eval, 8) and t
 | **Q-5d-2** | 5d as drafted in section 4: one commit, or the engine (5d) and the lexical heads (a part of its own)? | (1) One commit; (2) two parts | (1): the head change moves no tree, and both are checked by the same runs |
 
 Answer 172a stays recorded; this design asks to revise it, as 176a revised 166a's placement of the copy-out.
+
+**Answered 2026-12-21:**
+
+| Answer | Decision |
+|---|---|
+| 180a | Q-5d-1 option 1: the for-loop pass is ported as the last part of commit 9, once its readers read the library's tree. This revises 172a. 5d takes the destructuring engine and ends rule H where the pass keeps the user's node (section 4) |
+| 181a | Q-5d-2 option 1: 5d is one commit |

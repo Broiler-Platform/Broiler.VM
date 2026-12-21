@@ -58,11 +58,11 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 5a | Statements: expression and empty statements, `if`, `while`, `do`-`while`, `return`, `throw`, `with`, labels, `break`, `continue`, `debugger` | 11 files | Done: `d6f1e218`, Broiler.JS branch `claude/sjl-15-5-5a`, no pull request yet. One recorded move (175a) |
 | 5b | Statements: blocks, the program's list, `switch`, `try`, variable declarations; the block and `switch` collectors read the model | 11 files | Done: `297a3d72`, Broiler.JS branch `claude/sjl-15-5-5b`, stacked on 5a, no pull request yet. No move |
 | 5c | Statements: `for`, `for`-`in` and `for`-`of` whose head the for-loop pass leaves alone; rule H ends for those heads | 4 files | Done: `fdafd287`, Broiler.JS branch `claude/sjl-15-5-5c`, stacked on 5b, no pull request yet. No move |
-| **5d and 5e** | The for-loop pass ported with the destructuring engine; item 3d-06 and the mixed `switch` | 171a, 172a, 177a, 179a | **Next**: 5d, designed in [its own design](sjl-15-5-commit-5d-design.md), which asks to re-place the pass's port (Q-5d-1, open) |
+| **5d and 5e** | 5d: the destructuring engine reads the library's patterns, and rule H ends where the pass keeps the user's node; 5e: item 3d-06 and the mixed `switch` | 171a, 177a, 179a to 181a | **Next**: 5d, from [its own design](sjl-15-5-commit-5d-design.md). The pass's port moved to commit 9 (180a) |
 | 6 | Functions and classes | May be split | To design |
 | 7 | Modules, `import()`, `import.meta` | | To design |
 | 8 | Eval | | To design |
-| 9 | Deferral and tiering | | To design |
+| 9 | Deferral and tiering; the for-loop pass ported as its last part (180a) | | To design |
 | 10 | The bridge leaves the compiler | Deletes the bridged tree behind row FC1's facade | To design |
 | 11 | Tests and records | | To design |
 
@@ -88,16 +88,18 @@ design, what stays on the bridged tree, and where every open item goes.
 
 - **Records after 4d (done).** The corrections to R4's README notes, the homes of the leftover items, and the
   template raw-text divergence (a leading `}` is dropped), which is kept and recorded.
-- **5.** The loop pass's lists and scope pushes; item 3d-06; the "No label found" fallbacks (done at 5a); the
-  `for`-head fallback on the bridge ("rule H"); `CreateAssignment`'s statement callers (5b) and the engine (5d). The
-  copy-out's blocking test moved to 6 (176a).
+- **5.** Item 3d-06 (5e); the "No label found" fallbacks (done at 5a); the `for`-head fallback on the bridge ("rule
+  H": ended at 5c, and at 5d where the pass keeps the user's node); `CreateAssignment`'s statement callers (5b) and the
+  engine (5d). The copy-out's blocking test moved to 6 (176a); the loop pass's lists and scope pushes moved with the
+  pass to 9 (180a).
 - **6.** The Annex B copy-out and its blocking test (176a); a decorated class's position; the class and `FunctionName` pushes; R-3e-9 and the arrow `var arguments` family; class-kind parameters;
   row NE1's second half; `super` calls.
 - **7.** The module halves of rows MR1 and MR2; the program's own collectors (178a).
 - **8.** `Execute`'s three lists; the eval-code test group; item 3e-09; the missing clear of a parenthesised
   logical target.
 - **9.** The instruments' lookup by name; the counting blindness; a logical right side compiled twice; numeric
-  speculation.
+  speculation; as its last part, the for-loop pass ported, with its lists, its scope pushes and the rest of rule H
+  (180a).
 - **10.** The eval chain at `with` and holder entries; `arguments` under `with`; CI-14's limit; R-3a-4 and
   R-3b-14; the free-name scan; the two unsafe instrument residuals; the parser bridge's lists.
 - **11.** The rest of the test migration, the admission files, and the comment-only cleanup.
@@ -149,6 +151,8 @@ For 4a to 4d the prediction was no move at all against 3g, and none moved in the
 | 177a | The destructuring engine reads the library's patterns from 5d |
 | 178a | The program's own collectors move with modules (commit 7) |
 | 179a | The `switch` that mixes number and string cases, which does not compile, is fixed at 5e |
+| 180a | The for-loop pass is ported as the last part of commit 9, once its readers (commits 6, 8, 9) read the library's tree; revises 172a |
+| 181a | 5d is one commit: the destructuring engine and the lexical heads' kept nodes |
 
 `main` has moved since 163a, by the merge of the branch itself and then by 4a to 4c and the fixes between them.
 Each of 4a to 4d started from `main`, so no merge was needed; how the rule reads those merges is the base
