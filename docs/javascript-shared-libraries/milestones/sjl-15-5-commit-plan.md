@@ -3,7 +3,7 @@
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
 
 SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
-model. It is planned as commits 1 to 11. **Commits 1 to 4d are done; 5 to 11 are left.** All of them are
+model. It is planned as commits 1 to 11. **Commits 1 to 4d and 5a are done; 5b to 11 are left.** All of them are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
@@ -16,7 +16,7 @@ when commit 5's design was written.
 
 | Item | Value |
 |---|---|
-| Last code commit | `e984d1b0` (commit 4d), in Broiler-Platform/Broiler.JS#1189 |
+| Last code commit | `d6f1e218` (commit 5a), on Broiler.JS branch `claude/sjl-15-5-5a`, stacked on the records commit after 4d. The one before it is `e984d1b0` (commit 4d), in Broiler-Platform/Broiler.JS#1189 |
 | Last records commit | The records commit after 4d, docs only, stacked on 4d. The one before it is `4234139b` ("R4") |
 | On Broiler.JS `main` | Commits 1 to 3g by `fa298836` (Broiler-Platform/Broiler.JS#1158), whose first parent is `18345e2b`; then each of 4a to 4c by a pull request of its own (below) |
 
@@ -55,7 +55,8 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 4c | Expressions: members, calls, `new`, optional chains, tagged templates; member targets | 17 files | Done: `fc42180d`, Broiler-Platform/Broiler.JS#1188 |
 | 4d | Expressions: array and object literals | 5 files | Done: `e984d1b0`, Broiler-Platform/Broiler.JS#1189 (open) |
 | Records | The records commit after 4d | Docs only | Done, stacked on 4d |
-| **5** | Statements and `for`-loop lowering | 5a to 5e (171a) | **Next**: designed, [its design](sjl-15-5-commit-5-design.md); 5a in progress |
+| 5a | Statements: expression and empty statements, `if`, `while`, `do`-`while`, `return`, `throw`, `with`, labels, `break`, `continue`, `debugger` | 11 files | Done: `d6f1e218`, Broiler.JS branch `claude/sjl-15-5-5a`, no pull request yet. One recorded move (175a) |
+| **5b to 5e** | Blocks, `switch`, `try`, declarations; the `for` loops; the for-loop pass ported; item 3d-06 | 171a | **Next**: 5b, from [the design](sjl-15-5-commit-5-design.md) |
 | 6 | Functions and classes | May be split | To design |
 | 7 | Modules, `import()`, `import.meta` | | To design |
 | 8 | Eval | | To design |
@@ -140,6 +141,7 @@ For 4a to 4d the prediction was no move at all against 3g, and none moved in the
 | 172a | The for-loop pass is ported at 5d, which gets its own design first |
 | 173a | Item 3d-06 is fixed at 5e, after the parts that move nothing |
 | 174a | The "No label found" fallbacks become internal errors |
+| 175a | 5a takes the escaped-label fix on both paths, as its one recorded move |
 
 `main` has moved since 163a, by the merge of the branch itself and then by 4a to 4c and the fixes between them.
 Each of 4a to 4d started from `main`, so no merge was needed; how the rule reads those merges is the base

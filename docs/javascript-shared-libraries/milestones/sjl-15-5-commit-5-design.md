@@ -188,6 +188,54 @@ scopes have missed a label the library accepted; that stops 5a and goes to the o
 
 Anything not predicted stops the part and goes to the owner.
 
+## 6a. How 5a was made and checked (2026-12-21)
+
+5a was built from this design on Broiler.JS branch `claude/sjl-15-5-5`, over the records commit `8a7be3a1`.
+
+**Where it departs from the design.**
+
+- **The line table moved to 5b.** No statement 5a lowers reads a position; the steps with a line and a column are made
+  by blocks and the program, which are 5b's. `Syntax/SourceLines.cs` is not added in 5a.
+- **One body, given bridged children.** Each moved visitor's body became a method that takes the statement's children
+  as bridged nodes (`While`, `DoWhile`, `If`, `Return`, `Throw`, `With`, `Labeled`, `Break`, `Continue`, and
+  `StatementExpression` for the expression statement's value). The bridged visitor passes its own children; the library
+  path reads the kind, the label and the flags from the library's node and passes each child's partner. No body is
+  written twice, and no closure is made.
+- **A clause that is a function declaration** is read from the bridged `if`, since it may be a block the bridge made
+  for it (Annex B.3.4), with no library node. It is the functions' family (commit 6).
+- **The join keeps every statement it pairs**, the declarations and the `for`, `switch` and `try` statements too, so
+  5b and 5c add no new pairs of statements.
+- **Lists are 5b's question.** The for-loop pass rebuilds a statement that holds a rewritten loop directly (an `if`, a
+  loop, a label, a `with`, a `try`), so that statement is in no pair, and the statements 5a lowers are ones the pass did
+  not change. It changes a statement list in place, though, so 5b's blocks must read each item from the list as the
+  pass left it. In `check` mode every child 5a enters is compared with the bridged node's own child.
+
+**One move, asked and taken (answer 175a).** The bridged label visitor read a label's name from the source text, and
+`break` and `continue` read it cooked. So `a\u0062: { break ab; }`, which is valid, was refused at the base with "No
+label found for ab". 5a reads the name from the library, cooked, and the bridged fallback now reads the cooked name
+too. The program compiles. No input of the corpus or of test262 breaks to an escaped label, so no checked answer
+changed; the owner chose to take the fix in 5a. The "No label found" fallbacks (answer 174a) are then unreached.
+
+**The checks** (5a against 4d's code, the same machine):
+
+| Check | Result |
+|---|---|
+| Lowered trees, 166,392 compiles (55,464 files: test262 at the pin and the parse inputs, each as sloppy, strict and module code), join at `check`, at `off` and unset | Identical in all three modes. No join dropped. A first `check` run found the escaped-label case above, in six compiles of three files |
+| Four handmade inputs: label chains with `continue`, escaped labels, Annex B clauses, generators, empty bodies, `with`, `debugger` | Identical except the escaped labels of answer 175a |
+| A copy with one deliberate mistake in each of the twelve moved kinds, each alone | Eleven found on test262's 9,359 statement tests. The twelfth (an outer label of a loop's label set) is found only by the handmade inputs: no corpus file holds a chain of labels on a loop |
+| test262, 1,016 tests: `if`, `while`, `do`-`while`, `return`, `throw`, `with`, labels, `break`, `continue`, `debugger`, empty and expression statements, Annex B statements, statement lists, assignment | 1,008 pass and 8 fail on both builds. No verdict changed |
+| The Integration, BuiltIns, Parser, Compiler and Architecture tests | Pass: 6,768, 3,769, 664, 1,574 and 30, as at 4d |
+| Compile cost: the 178 largest corpus files under 100 KB that compile (5.7 MB), three rounds each, the builds alternated three times | Time 15.1 to 17.6 s at 4d and 15.1 to 18.3 s at 5a, within the variation between runs. Allocation 9,979 MB on both, to within 0.03%: below the 1 to 3% predicted, since the join's statement entries are small beside the lowering's own allocation |
+
+5a is commit `d6f1e218` on Broiler.JS branch `claude/sjl-15-5-5a`, stacked on the records commit `8a7be3a1`. It is
+pushed and has no pull request yet. The 178 files are this check's own choice: the files of 4a to 4d's measurement are
+not named in either repository.
+
+**The harness.** A console that compiles each input with a fresh `JSContext` and writes a hash of the lowered tree,
+printed by a reflection walk of every field (the expression printer fails on a null argument). A compile that throws
+mid-way changes the process-wide counters of later compiles in the same process, so one aborted compile shows as many
+differences; each difference was confirmed by compiling the file alone.
+
 ## 7. What 5 leaves
 
 | Left to | What |
@@ -217,5 +265,6 @@ Anything not predicted stops the part and goes to the owner.
 | 172a | Q-5-2 option 1: the for-loop pass is ported at 5d, which gets its own design first |
 | 173a | Q-5-3 option 1: item 3d-06 is fixed at 5e, after the parts that move nothing |
 | 174a | Q-5-4 option 1: the "No label found" fallbacks become internal errors |
+| 175a | Asked during 5a: take the escaped-label fix in 5a, on both paths, as 5a's one recorded move (section 6a) |
 
 The base-commit question (the plan's open item) is not asked again here. It does not block commit 5.
