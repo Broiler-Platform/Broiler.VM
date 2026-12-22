@@ -3,7 +3,7 @@
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
 
 SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
-model. It is planned as commits 1 to 11. **Commits 1 to 5e and the records commit after 5 are done; 6a to 6f are on a branch; the records commit after 6, and 7 to 11, are left.** All of them are
+model. It is planned as commits 1 to 11. **Commits 1 to 5e and the records commit after 5 are done; 6a to 6f and the records commit after them have open pull requests; 7 to 11 are left.** All of them are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
@@ -69,8 +69,8 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | Loop heads | A `const` head sees its own bindings; a `let` head's update renames them alone (190a) | 2 files and tests | Done: `e15e3a25`, on the same branch |
 | 6e | R-3e-9: an arrow's `var arguments` is its own | 3 files and a test | Done: `c8d9dfd5`, on the same branch. One recorded move (184a) |
 | 6f | Row NE1's rest: a class's name before its static elements; no name for a parenthesised target | 5 files and 2 tests | Done: `b4744a37`, on the same branch. Recorded moves (185a) |
-| **Records** | The records commit after commit 6 (Broiler.JS, docs only) | Docs only | **Next** |
-| 7 | Modules, `import()`, `import.meta` | | To design |
+| Records | The records commit after commit 6 (Broiler.JS, docs only) | Docs only | Done: `3a29fa16`. Commit 6's ten commits are open as a stack, Broiler-Platform/Broiler.JS#1197 to #1206, in the order of this table; the fix to 5d is the first |
+| **7** | Modules, `import()`, `import.meta` | | **Next**. To design |
 | 8 | Eval | | To design |
 | 9 | Deferral and tiering; the for-loop pass ported as its last part (180a) | | To design |
 | 10 | The bridge leaves the compiler | Deletes the bridged tree behind row FC1's facade | To design |

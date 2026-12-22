@@ -217,7 +217,7 @@ Anything not predicted stops the part and goes to the owner.
 ## 6a. How 6a was made and checked (2026-12-22)
 
 6a is on Broiler.JS branch `claude/sleepy-fermat-b9xl1r`, over `main` (`6bf66f20`), in two commits: `aa46cad0`, a fix to 5d,
-then `cd4c9481`, 6a itself. Neither has a pull request yet.
+then `cd4c9481`, 6a itself. Their pull requests are Broiler-Platform/Broiler.JS#1197 and #1198.
 
 **A defect of 5d, found and fixed first.** 5d lowers every expression of a lexical `for` head from the library's tree,
 but the join went on keeping no pattern anywhere inside such a head, also in the functions, classes and assignments its
