@@ -9,7 +9,7 @@ changes to Broiler.JS.
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
 written when the work was stopped that day. Updated 2026-12-21, after commit 4d and its records commit, and again
 when commit 5's design was written. Updated 2026-12-22, when commit 6's design was written and again
-when commit 6 was merged.
+when commit 6 was merged and when commit 7's design was written.
 
 ---
 
@@ -21,8 +21,8 @@ when commit 6 was merged.
 | Last records commit | `3a29fa16`, the records commit after commit 6 (docs only), merged by Broiler-Platform/Broiler.JS#1206. The ones before it are `08fe0937`, after commit 5, merged by Broiler-Platform/Broiler.JS#1196, and the records commit after 4d, `8a7be3a1` |
 | On Broiler.JS `main` | Commits 1 to 3g by `fa298836` (Broiler-Platform/Broiler.JS#1158), whose first parent is `18345e2b`; then each of 4a to 4d and the records commit after 4d by a pull request of its own (below); then commit 5's six commits by Broiler-Platform/Broiler.JS#1191 to #1196 (2026-12-22), each retargeted onto `main` and merged in turn (`6bf66f20`); then commit 6's ten commits by Broiler-Platform/Broiler.JS#1197 to #1206 in the same way (2026-12-22); `main` is `406089c1` |
 
-**`main` holds the expressions and the statements moved.** The compiler parses with the shared library, reads the model, and
-lowers expressions and statements from the shared tree. It still lowers functions, classes, modules, eval and the
+**`main` holds the expressions, the statements, the functions and the classes moved.** The compiler parses with the shared library, reads the model, and
+lowers expressions, statements, functions and classes from the shared tree. It still lowers modules, eval and the
 loops with a lexical head from the bridged tree, and keeps the bridged visitors as the fallback.
 
 ## Still to decide: the rule's base commit
@@ -71,7 +71,7 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 6e | R-3e-9: an arrow's `var arguments` is its own | 3 files and a test | Done: `c8d9dfd5`, merged by Broiler-Platform/Broiler.JS#1204 (`5a50f168`, 2026-12-22). One recorded move (184a) |
 | 6f | Row NE1's rest: a class's name before its static elements; no name for a parenthesised target | 5 files and 2 tests | Done: `b4744a37`, merged by Broiler-Platform/Broiler.JS#1205 (`00f3b90e`, 2026-12-22). Recorded moves (185a) |
 | Records | The records commit after commit 6 (Broiler.JS, docs only) | Docs only | Done: `3a29fa16`, merged by Broiler-Platform/Broiler.JS#1206 (`406089c1`, 2026-12-22) |
-| **7** | Modules, `import()`, `import.meta` | | **Next**. To design |
+| **7** | Modules, `import()`, `import.meta` ([its design](sjl-15-5-commit-7-design.md)) | Drafted as 7a to 7c, after a fix of its own | **Next**: designed on paper 2026-12-22, not built; Q-7-1 to Q-7-5 are the owner's |
 | 8 | Eval | | To design |
 | 9 | Deferral and tiering; the for-loop pass ported as its last part (180a) | | To design |
 | 10 | The bridge leaves the compiler | Deletes the bridged tree behind row FC1's facade | To design |
