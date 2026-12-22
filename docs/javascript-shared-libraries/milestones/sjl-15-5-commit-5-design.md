@@ -289,7 +289,7 @@ partner, and whether it is a class is read there, with the named evaluation it d
 | Check | Result |
 |---|---|
 | Lowered trees, 166,392 compiles, join at `check`, at `off` and unset | Identical in all three. No join dropped |
-| Eleven handmade inputs (5a's four and seven more: blocks and directives, `switch` cases of every kind, `try` forms, declaration forms, module items, a block's `function arguments`) | Identical in both modes |
+| Nine handmade inputs (5a's four and five more: blocks, `try` and declaration forms; directives; module items; a `switch` mixing number and string cases; a block's `function arguments`) | Identical in both modes. The mixed `switch` fails to compile in both (answer 179a) |
 | A copy with thirteen deliberate mistakes, each alone (positions, the pass's replacements, a block's two name sets, a `switch`'s names, a case's sign, the default label's line, `catch`, `finally`, a declaration's kind and initializer, the program's order, a case's list rule) | Twelve found on test262's statement tests. The thirteenth (a block's function names) changes eval code and a block's own `function arguments`, which no statement test compiles outside eval; a handmade input finds it |
 | test262, 1,627 tests: blocks, `switch`, `try`, `var`, `let`, `const`, `using`, `await using`, block scope, global code, statement lists, Annex B function, global and statement code, directive prologues | 1,612 pass and 15 fail on both builds. No verdict changed |
 | test262's eval-code tests: `language/eval-code` and Annex B's | 816 pass on both builds. No verdict changed |
@@ -329,7 +329,7 @@ pass gives.
 | Check | Result |
 |---|---|
 | Lowered trees, 166,392 compiles, join at `check`, at `off` and unset | Identical in all three. No join dropped |
-| Thirteen handmade inputs (5b's eleven, loop forms of every head kind with labels, nesting and `for await`, and a numeric loop) | Identical in both modes |
+| Eleven handmade inputs (5b's nine, loop forms of every head kind with labels, nesting and `for await`, and a numeric loop) | Identical in both modes |
 | A copy with nine deliberate mistakes, each alone (a test dropped, the update's kind inverted, the counter path skipped, its direction flipped, a head's kind inverted, the labels of `for`-`in` and `for`-`of` dropped, `await` dropped, lexical heads kept in the join) | Six found on test262's statement tests. The update's kind matters only to a numeric local, and the `for`-`of` label only to a labelled `for`-`of` reached by a `continue`; handmade inputs find both. Keeping lexical heads in the join changed no tree: it is no lowering error, and shows the boundary costs nothing |
 | test262, 2,492 tests: `for`, `for`-`in`, `for`-`of`, `for await`, Annex B `for`-`in` | 2,491 pass and 1 fails on both builds. No verdict changed |
 | The Integration, BuiltIns, Parser, Compiler and Architecture tests | Pass: 6,768, 3,769, 664, 1,574 and 30, as at 5b |
@@ -364,7 +364,7 @@ and the compile threw `NotSupportedException`; through the script host that was 
 | Check | Result |
 |---|---|
 | Lowered trees, 166,392 compiles, join at `check`, at `off` and unset | Identical in all three. No corpus input mixes a number case and a string case: no compile of 5d failed that way |
-| Sixteen handmade inputs (5d's fifteen and a mixed `switch`) | The mixed `switch` compiles, where it threw; every other input identical (one that follows it in the same process moved by the counters, and is identical alone) |
+| Thirteen handmade inputs, 5d's, among them the mixed `switch` since 5b | The mixed `switch` compiles, where it threw; every other input identical (one that follows it in the same process moved by the counters, and is identical alone) |
 | The mixed `switch` run | `one,a,minus two,string one,none,none,none`, node's answer; at 5d the script host crashed |
 | test262 `language/statements/switch`, `language/statements/block` and `language/block-scope`, 277 tests | 277 pass on both builds. No verdict changed; no test262 test mixes a number case and a string case |
 | The five test projects | Pass: 6,768, 3,769, 664, 1,574 and 30, as at 5d |

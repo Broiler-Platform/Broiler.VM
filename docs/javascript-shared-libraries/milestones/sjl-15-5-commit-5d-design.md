@@ -158,7 +158,7 @@ take the view too.
 | Check | Result |
 |---|---|
 | Lowered trees, 166,392 compiles, join at `check`, at `off` and unset | Identical in all three. No join dropped, and no pattern differed from its bridged pattern in `check` mode |
-| Fifteen handmade inputs (5c's thirteen, destructuring of every kind in declarations, `catch`, heads, assignments, parameters and `with`, and a `with` block's `var` defaults) | Identical in both modes |
+| Thirteen handmade inputs (5c's eleven, destructuring of every kind in declarations, `catch`, heads, assignments, parameters and `with`, and a `with` block's `var` defaults) | Identical in both modes |
 | A copy with eight deliberate mistakes, each alone (a key's computed flag, a dropped default, a rest made an entry, dropped holes, a wrong inference name, a default's `=` flag, a member target misread, lexical heads' patterns kept) | Six found on test262's statement and assignment tests. The default's `=` flag matters only to a `var` destructured with a default in a `with` or in eval code; a handmade input finds it. Keeping lexical heads' patterns changed no tree: no lowering from the library asks for them, so the boundary costs nothing |
 | test262: destructuring of `var`, `let`, `const`, `catch`, `for`, `for`-`in`, `for`-`of`, `for await`, assignment, and `language/destructuring` | 3,000 pass and 1 fails on both builds, of 3,001. No verdict changed |
 | The Integration, BuiltIns, Parser, Compiler and Architecture tests | Pass: 6,768, 3,769, 664, 1,574 and 30, as at 5c |

@@ -3,7 +3,7 @@
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
 
 SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
-model. It is planned as commits 1 to 11. **Commits 1 to 4d and 5a to 5e are done; commit 5's records commit and 6 to 11 are left.** All of them are
+model. It is planned as commits 1 to 11. **Commits 1 to 5e and the records commit after 5 are done; 6 to 11 are left.** All of them are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
@@ -17,7 +17,7 @@ when commit 5's design was written.
 | Item | Value |
 |---|---|
 | Last code commit | `59a0d616` (commit 5e), on Broiler.JS branch `claude/sjl-15-5-5e`, stacked on `3374fcb5` (5d, branch `claude/sjl-15-5-5d`), stacked on `fdafd287` (5c, branch `claude/sjl-15-5-5c`), `297a3d72` (5b, branch `claude/sjl-15-5-5b`) and `d6f1e218` (5a, branch `claude/sjl-15-5-5a`), which is stacked on the records commit after 4d. The one before it is `e984d1b0` (commit 4d), in Broiler-Platform/Broiler.JS#1189 |
-| Last records commit | The records commit after 4d, docs only, stacked on 4d. The one before it is `4234139b` ("R4") |
+| Last records commit | `08fe0937`, the records commit after commit 5 (docs only), on Broiler.JS branch `claude/sjl-15-5-records-5`, stacked on 5e. The one before it is the records commit after 4d, `8a7be3a1` |
 | On Broiler.JS `main` | Commits 1 to 3g by `fa298836` (Broiler-Platform/Broiler.JS#1158), whose first parent is `18345e2b`; then each of 4a to 4c by a pull request of its own (below) |
 
 **`main` holds the expressions moved.** The compiler parses with the shared library, reads the model, and
@@ -60,8 +60,8 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 5c | Statements: `for`, `for`-`in` and `for`-`of` whose head the for-loop pass leaves alone; rule H ends for those heads | 4 files | Done: `fdafd287`, Broiler.JS branch `claude/sjl-15-5-5c`, stacked on 5b, no pull request yet. No move |
 | 5d | The destructuring engine reads the library's patterns; rule H ends where the pass keeps the user's node ([its design](sjl-15-5-commit-5d-design.md)) | 10 files | Done: `3374fcb5`, Broiler.JS branch `claude/sjl-15-5-5d`, stacked on 5c, no pull request yet. No move. The pass's port moved to commit 9 (180a) |
 | 5e | The mixed `switch` compiles; 3d-06 found to be no defect | 1 file | Done: `59a0d616`, Broiler.JS branch `claude/sjl-15-5-5e`, stacked on 5d, no pull request yet. One recorded move (179a); 3d-06's record corrected and two order differences recorded open (182a) |
-| **Records** | The records commit after commit 5 (Broiler.JS, docs only): the cut-over record of 5a to 5e in bundle `sjl-15-001`, 3d-06's correction | 169a | **Next** |
-| 6 | Functions and classes | May be split | To design |
+| Records | The records commit after commit 5 (Broiler.JS, docs only): the cut-over record of 5a to 5e in bundle `sjl-15-001`, 3d-06's correction in place | Docs only | Done: `08fe0937`, Broiler.JS branch `claude/sjl-15-5-records-5`, stacked on 5e, no pull request yet |
+| **6** | Functions and classes | May be split | **Next**: to design |
 | 7 | Modules, `import()`, `import.meta` | | To design |
 | 8 | Eval | | To design |
 | 9 | Deferral and tiering; the for-loop pass ported as its last part (180a) | | To design |
