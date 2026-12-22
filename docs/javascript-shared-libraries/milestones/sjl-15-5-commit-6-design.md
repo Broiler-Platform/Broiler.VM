@@ -3,7 +3,8 @@
 [← Commit plan](sjl-15-5-commit-plan.md) · [Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md)
 
 Written 2026-12-22. This is step 1 of commit 6, the design on paper: what it takes, the files, and a prediction for
-every check. Nothing is built yet. Four points are the owner's (Q-6-1 to Q-6-4, section 8).
+every check. Four points were the owner's (Q-6-1 to Q-6-4, section 8). The owner answered all four the same day, each
+with the recommended option (answers 183a to 186a). 6a is built (section 6a).
 
 All of commit 6 changes Broiler.JS. Paths below are under `Broiler.JS/Broiler.JavaScript.Compiler/`.
 
@@ -28,7 +29,8 @@ the shared tree)". The correspondence table names the family: "6 functions and c
 |---|---|---|
 | A function's body block, function declarations, an `if` clause's function | 6a | Lowered from the library's nodes (section 4.2) |
 | The `FunctionName` push; the class push | 6a, 6b | The pushes stay: the lowering needs the scopes. What decides them (a name, a declaration or an expression) is read from the library's node |
-| Row NE1's "6": names of methods, accessors and shorthand entries, the `super` test of an object literal's method | 6a | Read from the library's key and function |
+| Row NE1's "6": names of methods, accessors and shorthand entries | 6a | Read from the library's key and function |
+| The `super` test of an object literal's method | not 6a (section 6a) | Drafted for 6a. A true port moves answers, so it is asked (Q-6-5) |
 | A decorated class's position | 6b | The bridge starts the class at the token after its last decorator. The library's node starts at the first decorator, so the position needs a rule of its own (section 4.3) |
 | `super(...)` calls | 6b | Their arguments are read from the library, as any call's are since 4c |
 | Class-kind parameters (`createClass`, `forceStrictMode`) | 6b | Section 4.3 |
@@ -212,6 +214,54 @@ default-export row of the negative class population goes to pass.
 
 Anything not predicted stops the part and goes to the owner.
 
+## 6a. How 6a was made and checked (2026-12-22)
+
+6a is on Broiler.JS branch `claude/sleepy-fermat-b9xl1r`, over `main` (`6bf66f20`), in two commits: `aa46cad0`, a fix to 5d,
+then `cd4c9481`, 6a itself. Neither has a pull request yet.
+
+**A defect of 5d, found and fixed first.** 5d lowers every expression of a lexical `for` head from the library's tree,
+but the join went on keeping no pattern anywhere inside such a head, also in the functions, classes and assignments its
+expressions hold. Lowering one threw `InvalidOperationException` at compile time, on `main`, for valid programs:
+
+    for (let f = function () { var { a } = { a: 1 }; return a; }; ; ) …
+    for (let i = 0; i < 3; i++, (({ x }) => { var { y } = { y: x }; })({ x: i })) ;
+
+Fifteen of seventeen probes of the form failed, and all pass with the join off. The join now leaves out only the patterns
+the head itself declares. No corpus input holds the form, which is why 5d's comparison did not show it. Nine cases in
+`SharedJoinTests` do.
+
+**What 6a does.** `CreateFunction` reads a function through one view (`Declarations/FastCompiler.FunctionUse.cs`): its name,
+text, position, parameters and body, from the library's node where the join pairs the function. The join keeps every
+function. A function declaration's statement and the names of an object literal's accessors come from the library, and a
+mapped `arguments` object's parameters from the model.
+
+**Where it departs from the design.**
+
+- **The `super` test of an object literal's method stays bridged.** Its scan skips declarators, `switch` cases, `catch`
+  patterns and the keys and values of object literals and patterns. So `super` only there finds no home object, on `main` as before:
+  `m() { var x = super.p; return x }` reads `p` from the object itself, `m() { var r = super.m(); return r }` throws
+  `InvalidProgramException`, and a getter with `let v = super.p` calls itself until the stack ends. Nine of eleven probes
+  of the form were wrong. A port that finds every `super` changes these answers, so 6a does not make it (Q-6-5).
+- **An `if` clause's own block** (Annex B.3.4), which the bridge makes where the function is named like a parameter, has no
+  library node and stays bridged until commit 10. The function in it is read from the library.
+- **The offset of a body's opening brace**, read where eval code has a body environment of its own, is not in the library's
+  tree and is read from the bridged block.
+- **A class's static block** is no function in the library's tree. It stays bridged until 6b.
+
+**The checks** (6a against 5e with the fix above):
+
+| Check | Result |
+|---|---|
+| Lowered trees, 166,044 compiles (55,348 files: test262 at the pin without its fixtures, and the parse inputs, as sloppy, strict and module code), join at `check`, at `off` and unset | Identical in all three. No join dropped. A first run found nine compiles of four files where a shorthand entry's name was made from the source's text and not from a string; 6a was changed to keep the string |
+| Six handmade inputs: function forms, bodies and environments, Annex B, object literals, functions in lexical heads, numeric locals | Identical in all three |
+| A copy with sixteen deliberate mistakes, each alone | Fifteen found. The sixteenth emptied a set of names that the model's list already held, so it could change nothing; that code is gone |
+| The 116 probes of section 3 | Unchanged |
+| test262, 7,625 tests: functions, arrows, generators, async, object literals, `super`, `arguments`, eval code, Annex B, `Function`, and every sixth class test | 7,577 pass and 48 fail. The 48 were run on the build before, and each fails there too, so no test went from pass to fail. The passing ones were not run on both builds |
+| The Integration, BuiltIns, Parser, Compiler and Architecture tests | Pass: 6,768, 3,769, 664, 1,583 (5e's 1,574 and the nine new cases) and 30. The Modules tests, 193, pass too |
+| Compile cost, the 178 largest corpus files under 100 KB that compile, nine rounds each, the builds alternated | Time within the variation between runs. Allocation unchanged: 230.0 MB on both, to within 0.1%. The measure is this session's own (the lowering alone), so its figures do not compare with commit 5's |
+
+The harness is this session's own, and is kept in no repository.
+
 ## 7. What 6 leaves
 
 | Left to | What |
@@ -229,5 +279,20 @@ Anything not predicted stops the part and goes to the owner.
 | **Q-6-2** | Fix R-3e-9 at 6? | (1) Yes, as 6e, at both places of finding 3; (2) No: it stays recorded | (1): the cause is known and small, and the answers are wrong without an error |
 | **Q-6-3** | Take row NE1's rest at 6? | (1) Yes, as 6f: the class name at every site, the default export's among them, and no name for a parenthesised target; (2) only the class name; (3) neither | (1): the model holds both answers already |
 | **Q-6-4** | Close "names from literal keys"? | (1) Yes, no defect, on finding 6's probes; (2) keep it open | (1) |
+
+**Answered 2026-12-22:**
+
+| Answer | Decision |
+|---|---|
+| 183a | Q-6-1 option 1: commit 6 is 6a to 6f, with one records commit after |
+| 184a | Q-6-2 option 1: R-3e-9 is fixed as 6e, at both places |
+| 185a | Q-6-3 option 1: row NE1's rest is taken as 6f |
+| 186a | Q-6-4 option 1: names from literal keys are no defect |
+
+**Open, found during 6a:**
+
+| # | Question | Options | Recommended |
+|---|---|---|---|
+| **Q-6-5** | Fix the `super` test of an object literal's method (section 6a)? | (1) Now, as a fix of its own before 6b; (2) with the moves, beside 6e and 6f; (3) keep it recorded | (1): ordinary code crashes or gives a wrong answer, and the fix is small |
 
 The base-commit question (the plan's open item) is not asked again here. It does not block commit 6.

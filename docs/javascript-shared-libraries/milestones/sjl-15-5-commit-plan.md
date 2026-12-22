@@ -3,7 +3,7 @@
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
 
 SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
-model. It is planned as commits 1 to 11. **Commits 1 to 5e and the records commit after 5 are done; 6 to 11 are left.** All of them are
+model. It is planned as commits 1 to 11. **Commits 1 to 5e and the records commit after 5 are done; 6a is on a branch; 6b to 11 are left.** All of them are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
@@ -61,7 +61,10 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 5d | The destructuring engine reads the library's patterns; rule H ends where the pass keeps the user's node ([its design](sjl-15-5-commit-5d-design.md)) | 10 files | Done: `3374fcb5`, merged by Broiler-Platform/Broiler.JS#1194 (`e0f04c60`, 2026-12-22). No move. The pass's port moved to commit 9 (180a) |
 | 5e | The mixed `switch` compiles; 3d-06 found to be no defect | 1 file | Done: `59a0d616`, merged by Broiler-Platform/Broiler.JS#1195 (`8ca370d7`, 2026-12-22). One recorded move (179a); 3d-06's record corrected and two order differences recorded open (182a) |
 | Records | The records commit after commit 5 (Broiler.JS, docs only): the cut-over record of 5a to 5e in bundle `sjl-15-001`, 3d-06's correction in place | Docs only | Done: `08fe0937`, merged by Broiler-Platform/Broiler.JS#1196 (`6bf66f20`, 2026-12-22) |
-| **6** | Functions and classes ([its design](sjl-15-5-commit-6-design.md)) | Drafted as 6a to 6f | **Next**: designed on paper 2026-12-22, not built; Q-6-1 to Q-6-4 are the owner's |
+| 6a | Functions: declarations, expressions, arrows, methods, parameters, the body ([commit 6's design](sjl-15-5-commit-6-design.md)); a fix to 5d's join first | 9 files | Done: `cd4c9481`, after the fix `aa46cad0`, on Broiler.JS branch `claude/sleepy-fermat-b9xl1r`; no pull request yet. No move |
+| **6b** | Classes, `super(...)`, the class-kind parameters | | **Next** |
+| 6c, 6d | The Annex B copy-out reads the model; the captured-name scan reads the library's tree | | Designed |
+| 6e, 6f | R-3e-9; row NE1's rest | | Designed. Moves, taken by 184a and 185a |
 | 7 | Modules, `import()`, `import.meta` | | To design |
 | 8 | Eval | | To design |
 | 9 | Deferral and tiering; the for-loop pass ported as its last part (180a) | | To design |
@@ -156,6 +159,10 @@ For 4a to 4d the prediction was no move at all against 3g, and none moved in the
 | 180a | The for-loop pass is ported as the last part of commit 9, once its readers (commits 6, 8, 9) read the library's tree; revises 172a |
 | 181a | 5d is one commit: the destructuring engine and the lexical heads' kept nodes |
 | 182a | 3d-06 is no defect: its record took V8's order for the specification's. The two differences found beside it (functions by first declaration, Annex B names last) are recorded open, not fixed |
+| 183a | Commit 6 is split into 6a to 6f, with one records commit after |
+| 184a | R-3e-9 is fixed as 6e |
+| 185a | Row NE1's rest is taken as 6f: the class name at every site, the default export's among them, and no name for a parenthesised target |
+| 186a | Names from literal keys are no defect |
 
 `main` has moved since 163a, by the merge of the branch itself and then by 4a to 4c and the fixes between them.
 Each of 4a to 4d started from `main`, so no merge was needed; how the rule reads those merges is the base
