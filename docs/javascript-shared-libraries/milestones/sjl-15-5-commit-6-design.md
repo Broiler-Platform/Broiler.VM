@@ -4,7 +4,8 @@
 
 Written 2026-12-22. This is step 1 of commit 6, the design on paper: what it takes, the files, and a prediction for
 every check. Four points were the owner's (Q-6-1 to Q-6-4, section 8). The owner answered all four the same day, each
-with the recommended option (answers 183a to 186a). 6a is built (section 6a).
+with the recommended option (answers 183a to 186a). All of it is built (sections 6a to 6f) and merged, by
+Broiler-Platform/Broiler.JS#1197 to #1206.
 
 All of commit 6 changes Broiler.JS. Paths below are under `Broiler.JS/Broiler.JavaScript.Compiler/`.
 
