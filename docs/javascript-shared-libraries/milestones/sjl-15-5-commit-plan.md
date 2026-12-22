@@ -3,13 +3,13 @@
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
 
 SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
-model. It is planned as commits 1 to 11. **Commits 1 to 6f and the records commit after 6 are merged; 7 is done on a branch; 8 to 11 are left.** All of them are
+model. It is planned as commits 1 to 11. **Commits 1 to 6f and the records commit after 6 are merged; 7 and 8 are done on branches; 9 to 11 are left.** All of them are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
 written when the work was stopped that day. Updated 2026-12-21, after commit 4d and its records commit, and again
 when commit 5's design was written. Updated 2026-12-22, when commit 6's design was written and again
-when commit 6 was merged, when commit 7's design was written, when commit 7 was built and when commit 8's design was written.
+when commit 6 was merged, when commit 7's design was written, when commit 7 was built, when commit 8's design was written, and when commit 8 was built and commit 9's design was written.
 
 ---
 
@@ -76,8 +76,13 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 7b | The linker reads the model's module record (194a) | 2 files | Done on a branch: `75c8190a`, Broiler-Platform/Broiler.JS#1209, open. No move |
 | 7c | Eval code's `import()` loads a module not yet loaded (193a) | 1 file and a test | Done on a branch: `51a9f249`, Broiler-Platform/Broiler.JS#1210, open. One recorded move |
 | Records | The records commit after commit 7 (Broiler.JS, docs only) | Docs only | Done on a branch: `38211f0c`, Broiler-Platform/Broiler.JS#1211, open |
-| **8** | Eval ([its design](sjl-15-5-commit-8-design.md)) | Drafted as 8a to 8e | **Next**: designed on paper 2026-12-22, not built; Q-8-1 to Q-8-5 are the owner's |
-| 9 | Deferral and tiering; the for-loop pass ported as its last part (180a) | | To design |
+| 8a | Eval: a direct eval's call, what is read before the compile, the `arguments` scan ([commit 8's design](sjl-15-5-commit-8-design.md)) | 10 files, a test among them | Done on a branch: `77f11a541`, Broiler-Platform/Broiler.JS#1212, open. No move |
+| 8b | No name for a function that a logical assignment does not define (198a) | 1 file, a test and the changelog | Done on a branch: `563e7cad8`, Broiler-Platform/Broiler.JS#1213, open. One recorded move |
+| 8c | `arguments` in a parameter's eval (199a) | 1 file, a test and the changelog | Done on a branch: `92d3eb1e8`, Broiler-Platform/Broiler.JS#1214, open. One recorded move |
+| 8d | A variable that `delete` removed, in a function's eval code (200a) | 8 files, a test and the changelog among them | Built on a branch: `3f8a083a1`, Broiler-Platform/Broiler.JS#1215, open. One recorded move. **Back to the owner**: it slows one kind of loop (200a) |
+| 8e | `Execute`'s two lists are no longer filled (201a) | 3 files | Done on a branch: `41bb62f6e`, Broiler-Platform/Broiler.JS#1216, open. No answer moves |
+| Records | The records commit after commit 8 (Broiler.JS, docs only) | Docs only | To write, once 8d is settled |
+| **9** | Deferral and tiering; the for-loop pass ported as its last part, 180a ([its design](sjl-15-5-commit-9-design.md)) | Drafted as 9a to 9g | **Next**: designed on paper 2026-12-22, not built; Q-9-1 to Q-9-6 are the owner's |
 | 10 | The bridge leaves the compiler | Deletes the bridged tree behind row FC1's facade | To design |
 | 11 | Tests and records | | To design |
 
@@ -183,6 +188,11 @@ For 4a to 4d the prediction was no move at all against 3g, and none moved in the
 | 194a | The linker reads the model's module record, as 7b |
 | 195a | The escaped function name is fixed on its own, before 7a |
 | 196a | The module loader stays a property of the global object, recorded open |
+| 197a | Commit 8 is split into 8a to 8e, with one records commit after |
+| 198a | A logical assignment names no function it does not define, everywhere, as 8b |
+| 199a | Eval code in a parameter sees the function's `arguments`, as 8c |
+| 200a | The deleted variable is fixed as 8d; it comes back to the owner if it slows eval code that deletes nothing |
+| 201a | `Execute`'s two lists are no longer filled, as 8e; its signature stays |
 
 `main` has moved since 163a, by the merge of the branch itself and then by 4a to 4c and the fixes between them.
 Each of 4a to 4d started from `main`, so no merge was needed; how the rule reads those merges is the base

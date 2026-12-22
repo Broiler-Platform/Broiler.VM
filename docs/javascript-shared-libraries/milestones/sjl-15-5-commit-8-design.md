@@ -3,7 +3,8 @@
 [← Commit plan](sjl-15-5-commit-plan.md) · [Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md)
 
 Written 2026-12-22. This is step 1 of commit 8, the design on paper: what it takes, the files, and a prediction for
-every check. Five points are the owner's (Q-8-1 to Q-8-5, section 8). Nothing is built.
+every check. Five points were the owner's (Q-8-1 to Q-8-5, section 8),
+answered the same day. Section 6a records how it was built and checked.
 
 All of commit 8 changes Broiler.JS. Paths below are under `Broiler.JS/Broiler.JavaScript.Compiler/`.
 
@@ -177,6 +178,27 @@ changes every direct eval's tree and no probe. No test262 verdict goes from pass
 
 Anything not predicted stops the part and goes to the owner.
 
+## 6a. How commit 8 was made and checked (2026-12-22)
+
+Five commits on five stacked branches, `claude/sjl-15-5-8a` to `claude/sjl-15-5-8e`: Broiler-Platform/Broiler.JS#1212 to #1216, all open.
+
+**Departures from the design.** 8a's scan first missed a destructuring into `arguments`; `check` mode found it. A rule of that scan
+that could change no answer was removed. In 8d a removed cell asks for the name again at the read or the store, in the runtime
+(`JSVariable`, `EvalShadowVariable`). In 8e the public members of `FastFunctionScope` stay until commit 10, as `Execute`'s
+signature does. Two rows of 8a's new tests expected what the probe harness prints, not what the code does; CI found them, and a
+second commit on 8a corrects them, merged up the stack.
+
+| Check | Result |
+|---|---|
+| Lowered trees, 8a against 7c: 332,784 compiles, in six modes, eval code's three among them, join at `check` and at `off` | Identical. The scan's removed rule was dropped after this run |
+| Lowered trees of 8b to 8e, each against the one before it, join at `check` | They differ in 21, 163, 30,038 and 1,477 files. 8b's all hold a logical assignment, 8c's and 8e's all hold the word `eval`, and 8d's differ only as eval code in a function. A first comparison listed more, because the comparison numbers labels across a run; each listed file was compiled again on both builds |
+| The 504 probes and 58 more, join at `check`, at `off` and unset | The three modes agree. 8a and 8e move none, 8b its 43, 8c its 28 and 8d its 20, all as predicted, and 8d 16 more of the added ones |
+| A copy with 21 deliberate mistakes in 8a | 19 found. The other two can change no answer |
+| test262, 2,794 tests of eval, `with`, `arguments`, `delete`, functions and assignment, 7c against 8e | No verdict changed: 2,778 pass and 16 fail. Four timed out at 8e while the machine was overloaded, and pass when run again |
+| The six test projects at 8e | Pass, but for the two test rows above, which pass once corrected |
+| 8d's speed | **It slows one kind of loop.** 14 runs of each build in turn, best of six inside each, nothing deleted. A loop of plain `var` arithmetic in eval code: 156 ms for 148 ms at best and 194.5 for 179.5 at the median, so 5 to 8% slower. The same with an array: no difference (112 for 113, 137.5 for 136). `let` variables, which 8d does not touch: no difference (median ratio 0.998). A shorter loop, three runs each, showed more: 50 to 51 ms for 38 to 43. By 200a this is the owner's again (below) |
+| The cost of a direct eval, 7c against 8e | Not measured yet |
+
 ## 7. What 8 leaves
 
 | Left to | What |
@@ -194,5 +216,21 @@ Anything not predicted stops the part and goes to the owner.
 | **Q-8-3** | Fix `arguments` in a parameter's eval (finding 2)? | (1) Yes, as 8c; (2) keep it recorded | (1): valid code throws, and the fix is small and tried |
 | **Q-8-4** | Fix the deleted variable (finding 3)? | (1) Yes, as 8d; (2) keep it recorded | (1), with a limit: if it slows eval code that deletes nothing, it comes back to the owner |
 | **Q-8-5** | `Execute`'s lists (finding 8)? | (1) Stop filling them, as 8e, and keep the signature; (2) a new overload without them; (3) leave them to commit 10 | (1): the work at each eval goes, and no public member changes |
+
+**Answered 2026-12-22**, each by option 1:
+
+| Answer | Decision |
+|---|---|
+| 197a | Q-8-1: 8a to 8e as drafted, one records commit after |
+| 198a | Q-8-2: the logical assignment's name is fixed everywhere, as 8b |
+| 199a | Q-8-3: `arguments` in a parameter's eval is fixed, as 8c |
+| 200a | Q-8-4: the deleted variable is fixed, as 8d, and comes back to the owner if it slows eval code that deletes nothing |
+| 201a | Q-8-5: `Execute`'s two lists are no longer filled, as 8e, and its signature stays |
+
+**Asked again by 200a's limit:**
+
+| # | Question | Options | Recommended |
+|---|---|---|---|
+| **Q-8-6** | 8d slows a tight `var` loop in eval code by 5 to 8% (section 6a). Keep it? | (1) Keep it as it is; (2) make the test cheaper first, then measure again; (3) drop it, and record the fault | (1): only variables that a function's eval code declares pay, and without it valid code throws |
 
 The base-commit question (the plan's open item) is not asked again here. It does not block commit 8.
