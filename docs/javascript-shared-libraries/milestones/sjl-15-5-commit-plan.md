@@ -3,7 +3,7 @@
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
 
 SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
-model. It is planned as commits 1 to 11. **Commits 1 to 5e and the records commit after 5 are done; 6a to 6d are on a branch; 6e to 11 are left.** All of them are
+model. It is planned as commits 1 to 11. **Commits 1 to 5e and the records commit after 5 are done; 6a to 6e are on a branch; 6f to 11 are left.** All of them are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
@@ -67,8 +67,8 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 6c | The Annex B copy-out reads the model | 2 files and a test | Done: `73209178`, on the same branch. Two recorded moves (188a) |
 | 6d | The scans read the library's tree: captured names, computed keys, field initializers, the object literal's `super` | 8 files and a test | Done: `6228b6d5`, on the same branch. One recorded move (189a) |
 | Loop heads | A `const` head sees its own bindings; a `let` head's update renames them alone (190a) | 2 files and tests | Done: `e15e3a25`, on the same branch |
-| **6e** | R-3e-9 | | **Next**. A move, taken by 184a |
-| 6f | Row NE1's rest | | Designed. Moves, taken by 185a |
+| 6e | R-3e-9: an arrow's `var arguments` is its own | 3 files and a test | Done: `c8d9dfd5`, on the same branch. One recorded move (184a) |
+| **6f** | Row NE1's rest | | **Next**. Moves, taken by 185a |
 | 7 | Modules, `import()`, `import.meta` | | To design |
 | 8 | Eval | | To design |
 | 9 | Deferral and tiering; the for-loop pass ported as its last part (180a) | | To design |

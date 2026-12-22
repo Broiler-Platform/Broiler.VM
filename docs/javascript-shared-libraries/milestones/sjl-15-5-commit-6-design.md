@@ -387,6 +387,25 @@ tests on this engine code and failed in the next two (8.2 times on the last, ove
 machine, three runs each, 2,000 declarations cost 6.2 to 6.9 times what 500 do on `main` (`6bf66f20`), 6.5 to 6.8 at 6c, 6.4 to 7.4
 at 6d and 6.0 to 7.1 with this fix. The owner chose to commit and record it (answer 191a). The test and its bound are unchanged.
 
+## 6e. How 6e was made and checked (2026-12-22)
+
+6e is `c8d9dfd5` on the same branch, over the loop-head fix. The body's hoisting asks the body's own function whether it is an arrow,
+as finding 3 proposed.
+
+**Where it departs from the design.** The `with` fallback stood in two places, not one: reads in `VisitIdentifier` and writes,
+updates and `delete` in `TryResolveArgumentsBeyondWiths`. Both now ask one method for the nearest binding of the name. So a
+`let arguments` in an ordinary function is found inside a `with` too, which finding 3 did not name; it read the function's object before.
+
+| Check | Result |
+|---|---|
+| Ninety-three probes: hoisting, nesting, parameters, `with`, direct eval, assignment, `delete`, `let` | All give the specification's answer, with the join at `check` and at `off`; 36 did not before. Every earlier probe is unchanged but the nine of finding 3, which are right now |
+| Lowered trees against the loop-head fix, 166,044 compiles, join at `check` and at `off` | Identical: no corpus input holds the form, as the record of R-3e-9 said. A handmade input shows the comparison sees it |
+| Each of the three changed places put back, each alone | Found by the probes |
+| test262, 3,817 tests that name `arguments` | 3,804 pass and 13 fail. The 13 were run on the build before, and each fails there too. The passing ones were not run on both builds |
+| The test projects | Pass. Integration has twenty-four new cases: 6,868 |
+
+Compile cost was not measured: one test per hoisted `arguments` changed.
+
 ## 7. What 6 leaves
 
 | Left to | What |
