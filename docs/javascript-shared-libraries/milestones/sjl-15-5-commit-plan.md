@@ -72,9 +72,9 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 6f | Row NE1's rest: a class's name before its static elements; no name for a parenthesised target | 5 files and 2 tests | Done: `b4744a37`, merged by Broiler-Platform/Broiler.JS#1205 (`00f3b90e`, 2026-12-22). Recorded moves (185a) |
 | Records | The records commit after commit 6 (Broiler.JS, docs only) | Docs only | Done: `3a29fa16`, merged by Broiler-Platform/Broiler.JS#1206 (`406089c1`, 2026-12-22) |
 | Name fix | A function's name written with an escape (195a; [commit 7's design](sjl-15-5-commit-7-design.md)) | 1 file and a test | Done on a branch: `ac3c15e1`, Broiler-Platform/Broiler.JS#1207, open. One recorded move |
-| 7a | Modules, `import()`, `import.meta`, the program's own collectors | 8 files and a test | Done on a branch: `257aefab`. No move |
-| 7b | The linker reads the model's module record (194a) | 2 files | Done on a branch: `75c8190a`. No move |
-| 7c | Eval code's `import()` loads a module not yet loaded (193a) | 1 file and a test | Done on a branch: `51a9f249`. One recorded move |
+| 7a | Modules, `import()`, `import.meta`, the program's own collectors | 8 files and a test | Done on a branch: `257aefab`, Broiler-Platform/Broiler.JS#1208, open. No move |
+| 7b | The linker reads the model's module record (194a) | 2 files | Done on a branch: `75c8190a`, Broiler-Platform/Broiler.JS#1209, open. No move |
+| 7c | Eval code's `import()` loads a module not yet loaded (193a) | 1 file and a test | Done on a branch: `51a9f249`, Broiler-Platform/Broiler.JS#1210, open. One recorded move |
 | Records | The records commit after commit 7 (Broiler.JS, docs only) | Docs only | Done on a branch: `38211f0c`, Broiler-Platform/Broiler.JS#1211, open |
 | **8** | Eval | | **Next**, once commit 7 is merged. To design |
 | 9 | Deferral and tiering; the for-loop pass ported as its last part (180a) | | To design |
