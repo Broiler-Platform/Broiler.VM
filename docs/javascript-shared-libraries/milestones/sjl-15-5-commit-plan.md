@@ -9,7 +9,7 @@ changes to Broiler.JS.
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
 written when the work was stopped that day. Updated 2026-12-21, after commit 4d and its records commit, and again
 when commit 5's design was written. Updated 2026-12-22, when commit 6's design was written and again
-when commit 6 was merged, when commit 7's design was written and when commit 7 was built.
+when commit 6 was merged, when commit 7's design was written, when commit 7 was built and when commit 8's design was written.
 
 ---
 
@@ -76,7 +76,7 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 7b | The linker reads the model's module record (194a) | 2 files | Done on a branch: `75c8190a`, Broiler-Platform/Broiler.JS#1209, open. No move |
 | 7c | Eval code's `import()` loads a module not yet loaded (193a) | 1 file and a test | Done on a branch: `51a9f249`, Broiler-Platform/Broiler.JS#1210, open. One recorded move |
 | Records | The records commit after commit 7 (Broiler.JS, docs only) | Docs only | Done on a branch: `38211f0c`, Broiler-Platform/Broiler.JS#1211, open |
-| **8** | Eval | | **Next**, once commit 7 is merged. To design |
+| **8** | Eval ([its design](sjl-15-5-commit-8-design.md)) | Drafted as 8a to 8e | **Next**: designed on paper 2026-12-22, not built; Q-8-1 to Q-8-5 are the owner's |
 | 9 | Deferral and tiering; the for-loop pass ported as its last part (180a) | | To design |
 | 10 | The bridge leaves the compiler | Deletes the bridged tree behind row FC1's facade | To design |
 | 11 | Tests and records | | To design |
