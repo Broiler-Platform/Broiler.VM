@@ -83,7 +83,7 @@ manner of 4a to 4d. Each builds and passes alone.
 | **5b** | Blocks and the program's statement list, `switch`, `try` and `catch`, variable declarations with their binding patterns. The block and `switch` collectors read the model. `CreateAssignment`'s declaration and `catch` callers (the engine itself: 5d, answer 177a) | No move |
 | **5c** | `for`, `for`-`in` and `for`-`of` whose head the for-loop pass leaves alone: a `var` head, an expression head and an assignment-pattern head. `CreateAssignment`'s `for`-head callers for those heads | No move |
 | **5d** | The for-loop pass ported: a `let`, `const`, `using` or `await using` head is lowered from the library's nodes, with the per-iteration copies made by the lowering, not by a tree rewrite. Rule H ends. The pass's lists go. The destructuring engine reads the library's patterns (answer 177a) | No move |
-| **5e** | Item 3d-06; the `switch` that mixes number and string cases (answer 179a) | Two recorded moves: the global binding order, and such a `switch` compiling |
+| **5e** | Item 3d-06; the `switch` that mixes number and string cases (answer 179a) | Two recorded moves: the global binding order, and such a `switch` compiling. Made: one, the `switch`; 3d-06 is no defect (answer 182a, section 6e) |
 
 One records commit follows 5d (or 5e), docs only, as the plan says.
 
@@ -335,6 +335,41 @@ pass gives.
 | The Integration, BuiltIns, Parser, Compiler and Architecture tests | Pass: 6,768, 3,769, 664, 1,574 and 30, as at 5b |
 | Compile cost, the same 178 files | Time 13.1 to 14.2 s at 5b and 13.1 to 15.7 s at 5c (one slow first run), within the variation between runs. Allocation unchanged: 10,026 MB on both, to within 0.03% |
 
+## 6e. How 5e was made and checked (2026-12-22)
+
+5e is commit `59a0d616` on Broiler.JS branch `claude/sjl-15-5-5e`, over 5d ([5d's design](sjl-15-5-commit-5d-design.md)), pushed with no pull request yet. It changes one file.
+
+**Item 3d-06 is no defect (answer 182a).** Its snippet, `var td06b; function td06a() {} var td06c; let td06d = 1;`,
+prints `td06a,td06b,td06c` from `Object.keys(globalThis)` at commits 3c (`d34e5279`), 3d (`34e40da4`), 3g
+(`0d446088`), 4d and 5d, through the test262 script host and through `JSContext.Eval`. That is the specification's
+answer: GlobalDeclarationInstantiation makes the functions' bindings before the vars'. The record of 3d-06 took
+`td06b,td06a,td06c` for the specification's answer; it is node's (V8 makes them in source order here). Nothing is fixed.
+
+**Two differences found beside it, recorded open (answer 182a).** A longer probe shows the engine still differs from
+GlobalDeclarationInstantiation in two places, as V8 does too:
+
+- functions are made in the order of each name's **first** declaration; the specification orders them by each name's
+  **last** (`function b(){} function d(){} function b(){}` makes `b, d`; the specification `d, b`);
+- an Annex B block function's binding is made **after** the functions and vars; B.3.2.2 makes it **before** them.
+
+Only the order of the global object's keys shows either. The owner chose to record them and fix neither at 5.
+
+**The `switch` (answer 179a).** A number case now clears the strings' dispatch, as a string case clears the numbers'.
+Before, a `switch` with both a number case and a string case took the strings' dispatch, its number failed to convert,
+and the compile threw `NotSupportedException`; through the script host that was an unhandled .NET exception. Such a
+`switch` now takes the general dispatch, matching by `===`. A `switch` with no such mix lowers as before.
+
+**The checks** (5e against 5d):
+
+| Check | Result |
+|---|---|
+| Lowered trees, 166,392 compiles, join at `check`, at `off` and unset | Identical in all three. No corpus input mixes a number case and a string case: no compile of 5d failed that way |
+| Sixteen handmade inputs (5d's fifteen and a mixed `switch`) | The mixed `switch` compiles, where it threw; every other input identical (one that follows it in the same process moved by the counters, and is identical alone) |
+| The mixed `switch` run | `one,a,minus two,string one,none,none,none`, node's answer; at 5d the script host crashed |
+| test262 `language/statements/switch`, `language/statements/block` and `language/block-scope`, 277 tests | 277 pass on both builds. No verdict changed; no test262 test mixes a number case and a string case |
+| The five test projects | Pass: 6,768, 3,769, 664, 1,574 and 30, as at 5d |
+| Compile cost | Not measured: the change sets one flag per number case, and no corpus tree differs from 5d's |
+
 ## 7. What 5 leaves
 
 | Left to | What |
@@ -369,5 +404,6 @@ pass gives.
 | 177a | Asked during 5b: the destructuring engine reads the library's patterns from 5d |
 | 178a | Asked during 5b: the program's own collectors move with modules (commit 7) |
 | 179a | Asked during 5b: the `switch` that mixes number and string cases is fixed at 5e |
+| 182a | Asked during 5e: item 3d-06 is no defect, and its record is corrected; the two differences found beside it (functions by first declaration, Annex B names last) are recorded open, not fixed |
 
 The base-commit question (the plan's open item) is not asked again here. It does not block commit 5.
