@@ -124,7 +124,7 @@ record is in Broiler.JS's `docs/evidence/lanes/`.
 
 | # | Work | Repository | Waits on | Done when |
 |---|---|---|---|---|
-| 1 | **SJL-15.5, commits 4a to 11**: the compiler off the bridged tree. [Commit plan](milestones/sjl-15-5-commit-plan.md) | Broiler.JS | Nothing | Commit 11 is merged and nothing in the engine reads the bridge |
+| 1 | **SJL-15.5, commits 6 to 11**: the compiler off the bridged tree; commit 5 is merged (Broiler-Platform/Broiler.JS#1191 to #1196). [Commit plan](milestones/sjl-15-5-commit-plan.md) | Broiler.JS | Nothing | Commit 11 is merged and nothing in the engine reads the bridge |
 | 2 | **SJL-14, part I**: the parse measurement | Broiler.JS | A lane session | Part I is read (clause 6) |
 | 3 | **SJL-3, part C**: the third and last measurement, under [its revised rule](../evidence/sjl-3-001/decision-rule-revised-2026-11-18.md) | Broiler.VM | A lane session | Part C is read (clause 13) |
 | 4 | **SJL-11.5, part B**: the regular-expression measurement | Broiler.JS | A lane session | Part B is read. It is no gate clause |
@@ -147,7 +147,7 @@ Each is the owner's. The first three block work; the others do not.
 
 | # | Question | Blocks | Recommendation |
 |---|---|---|---|
-| 1 | **What is SJL-15.5's base commit**, now that commits 1 to 3g are merged on their own? | 9 | Revise the rule: keep `18345e2b` as the base. See [the commit plan](milestones/sjl-15-5-commit-plan.md#decide-before-commit-4a) |
+| 1 | **What is SJL-15.5's base commit**, now that commits 1 to 5 are merged on their own, with fixes between them? | 9 | Revise the rule: keep `18345e2b` as the base. See [the commit plan](milestones/sjl-15-5-commit-plan.md#still-to-decide-the-rules-base-commit) |
 | 2 | **How does bundle `sjl-11-001`'s rule admit** the evidence workflow's change of 2026-10-30 and the loss of row S5? | 6 | One dated rule file, before any base run |
 | 3 | **How is SJL-15's clause 5 closed?** Part S, which judges it, is read not met, on test262 module files the census reads as scripts | 9 | Revise the clause to admit those census lines by list, as weaker evidence |
 | 4 | **What happens to SJL-4's clause 9**, and to any of SJL-3's clause 13 and SJL-14's clause 6 that stay unmet? | The gates | Wait until they are the only unmet clauses, as [SJL-D-23](decisions.md#sjl-d-23)'s trigger (b) says |
