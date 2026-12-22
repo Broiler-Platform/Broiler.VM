@@ -184,7 +184,7 @@ module items (7), but for the one name 6f passes; eval's own paths (8); the test
 |---|---|---|
 | **6a** | Functions: declarations, expressions, arrows, methods, parameters, the body block | No move |
 | **6b** | Classes, `super(...)`, the class-kind parameters | No move |
-| **6c** | The Annex B copy-out reads the model | No move |
+| **6c** | The Annex B copy-out reads the model | No move (wrong: two moves, taken by 188a, section 6c) |
 | **6d** | The captured-name scan reads the library's tree | No move |
 | **6e** | R-3e-9 | One move, toward the specification, if taken |
 | **6f** | Row NE1's rest: findings 4 and 5 | Two moves, toward the specification, if taken |
@@ -309,6 +309,32 @@ with the function the bridge makes of it.
 
 Compile cost: time within the variation between runs, allocation unchanged (230.0 MB on both, to within 0.1%), measured as for 6a.
 
+## 6c. How 6c was made and checked (2026-12-22)
+
+6c is `73209178` on the same branch, over 6b. `AppendAnnexBOuterBindingAssignments` reads the model's answer for a block function's
+declaration. The scope walk stays for the top level of eval code and for a function that is no block function.
+
+**The prediction was wrong, and the owner was asked (answer 188a).** A build that logged both answers over the corpus found the
+walk and the model apart on two declarations. Each is a defect of the walk, on `main` too:
+
+| Form | Before | 6c and the specification |
+|---|---|---|
+| `function f() { return 1 } { function f() { return 2 } } return f()` in a function's body | 1 | 2 |
+| `{ function f() { return 1 } { function f() { return 2 } } r = f() }`, anywhere, eval code included | 2 | 1 |
+
+The twenty Annex B probes of section 3 held neither form, so finding 6's statement that the engine blocks a nested block
+function's copy-out as the specification does is wrong: the outer variable was right, and the enclosing block's function was not.
+
+| Check | Result |
+|---|---|
+| Thirty probes of the two forms and their neighbours | All give the specification's answer; fifteen did not before. Every earlier probe is unchanged |
+| Lowered trees against 6b, 166,044 compiles, join at `check` and at `off` | Two compiles change, the same in both: the two declarations above |
+| Four deliberate mistakes, each alone | Three found. The fourth drops the scope walk in eval code, and nothing tried shows it: the walk may be needless there. Commit 8 decides |
+| test262, 2,282 tests on both builds: Annex B, eval code, function code, blocks, `switch`, `if`, functions, global code | 2,259 pass and 23 fail on both. No verdict changed |
+| The test projects | Pass: Integration 6,807 with nineteen new cases, BuiltIns 3,769, Parser 664, Compiler 1,586, Architecture 30, Modules 193 |
+
+Compile cost was not measured: a lookup replaces a walk.
+
 ## 7. What 6 leaves
 
 | Left to | What |
@@ -341,5 +367,7 @@ Compile cost: time within the variation between runs, allocation unchanged (230.
 | # | Question | Options | Recommended |
 |---|---|---|---|
 | **Q-6-5** | Fix the `super` test of an object literal's method (section 6a)? | (1) Now, as a fix of its own before 6b; (2) with the moves, beside 6e and 6f; (3) keep it recorded | (1): ordinary code crashes or gives a wrong answer, and the fix is small |
+
+**Asked during 6c, 2026-12-22:** 188a: 6c takes both of its moves.
 
 The base-commit question (the plan's open item) is not asked again here. It does not block commit 6.
