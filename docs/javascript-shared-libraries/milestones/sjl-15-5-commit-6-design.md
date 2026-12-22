@@ -185,7 +185,7 @@ module items (7), but for the one name 6f passes; eval's own paths (8); the test
 | **6a** | Functions: declarations, expressions, arrows, methods, parameters, the body block | No move |
 | **6b** | Classes, `super(...)`, the class-kind parameters | No move |
 | **6c** | The Annex B copy-out reads the model | No move (wrong: two moves, taken by 188a, section 6c) |
-| **6d** | The captured-name scan reads the library's tree | No move |
+| **6d** | The scans read the library's tree | No move (wrong: one move, taken by 189a, section 6d) |
 | **6e** | R-3e-9 | One move, toward the specification, if taken |
 | **6f** | Row NE1's rest: findings 4 and 5 | Two moves, toward the specification, if taken |
 
@@ -335,6 +335,58 @@ function's copy-out as the specification does is wrong: the outer variable was r
 
 Compile cost was not measured: a lookup replaces a walk.
 
+## 6d. How 6d was made and checked (2026-12-22)
+
+6d is `6228b6d5` on the same branch, over 6c. Five scans read the library's tree (`Declarations/FastCompiler.SharedScans.cs`):
+captured names, a constructor's field initializers, a computed key's store and its suspension, and the object literal's
+`super`. They share `SharedTreeWalk`'s walk, now a base class, and continue a deep tree on a fresh stack.
+
+**Where it departs from the design.** The for-loop pass records no renames. Section 4.5 asked for them, but the pass's
+temporaries are never in a list of declarations that the sets are asked about, so the scan only has to hold every source
+name. In `check` mode it must find everything the bridged scan finds; over the corpus it always did.
+
+**One move, asked and taken (answer 189a).** A catch parameter's pattern holds expressions, and neither the scans nor
+commit 9's numeric analysis read them. On `main` too, `var x = 1; try { throw {} } catch ({a = (x += 'b')}) {}` left `x` as
+`NaN`, and a function that read a variable only there could see 0 where it is `undefined`. The scans, their bridged fallbacks
+and `NumericLocalAnalysis` read it now.
+
+**Recorded open.** A store to a frozen object in a computed class key that also holds a `yield` or an `await` is ignored, where
+class code throws a TypeError. It was so before 6d.
+
+| Check | Result |
+|---|---|
+| Lowered trees against 6c, 166,044 compiles, join at `check` and at `off` | One file changes, the same in both: a `catch` pattern with a default. From 6d the harness compares name sets sorted, and leaves out `this`, private names and loop temporaries |
+| Fifteen deliberate mistakes, each alone | Fourteen found by the trees. The other leaves catch patterns out, which the new tests find |
+| test262, 3,380 tests: every fourth test of functions, classes, objects, loops and declarations, and all of `try` | 3,373 pass and 7 fail. The 7 were run on 6c too, and fail there. The passing ones were not run on both builds |
+| The test projects | Pass. Integration has thirteen new cases: 6,820 |
+| Compile cost | Time within the variation between runs, allocation unchanged |
+
+## 6d-1. The loop-head fix (2026-12-22, answer 190a)
+
+`e15e3a25`, over 6d. Found by 6d's probes, in the for-loop pass, on `main` too:
+
+- **A `const` head was renamed apart.** `for (const a = 1, b = a; ; )` threw "a is not defined", or read an outer `a`. A `const` head
+  has one environment and no per-iteration copies, so the pass now leaves the loop as written.
+- **The rename of a `let` head's update took a property's name for a reference.** `for (let i = 0; i < 2; i += o.i)` read a wrong property,
+  and `for (let a = 5; o.a < 1; o.a++)` never ended. It also left a pattern's targets out and lost a `?.`. The question to the owner named
+  only the `const` form of this; the cause and the fix are one. The pass has a renamer of its own now.
+
+**Recorded open.** A head's name used before its declarator, `for (let a = a; ; )` or `for (let a = b, b = 2; ; )`, reads an outer
+binding or `undefined`, where the specification throws a ReferenceError. It was so before, for `let` and `const`.
+
+| Check | Result |
+|---|---|
+| Sixty-one probes of loop heads, each in a process of its own | All give the specification's answer but the three recorded open |
+| Lowered trees against 6d, join at `check` and at `off` | 261 compiles of 87 files change, the same in both. Every file has a C-style `const` head |
+| test262, 919 tests on both builds: every test262 file whose tree changed, all of `for`, and half of `let`, `const`, `for`-`of` and SpiderMonkey's lexical-environment tests | 919 pass on both |
+| The test projects | Pass, but for one timing test (below). Integration has twenty-four new cases: 6,844. One row of `ForLoopPreparationTests` pinned the statement the pass added to a `const` loop; it is 0 now |
+| Compile cost | Time within the variation between runs, allocation unchanged |
+
+**A timing test failed twice.** `ManyTopLevelDeclarations_CompileInTimeLinearInTheirCount` passed in the first run of the Compiler
+tests on this engine code and failed in the next two (8.2 times on the last, over its bound of 8). Measured alone on the same
+machine, three runs each, 2,000 declarations cost 6.2 to 6.9 times what 500 do on `main` (`6bf66f20`), 6.5 to 6.8 at 6c, 6.4 to 7.4
+at 6d and 6.0 to 7.1 with this fix. The owner chose to commit and record it (answer 191a). The test and its bound are unchanged.
+
 ## 7. What 6 leaves
 
 | Left to | What |
@@ -368,6 +420,8 @@ Compile cost was not measured: a lookup replaces a walk.
 |---|---|---|---|
 | **Q-6-5** | Fix the `super` test of an object literal's method (section 6a)? | (1) Now, as a fix of its own before 6b; (2) with the moves, beside 6e and 6f; (3) keep it recorded | (1): ordinary code crashes or gives a wrong answer, and the fix is small |
 
-**Asked during 6c, 2026-12-22:** 188a: 6c takes both of its moves.
+**Asked during 6c and 6d, 2026-12-22:** 188a: 6c takes both of its moves. 189a: 6d takes the whole `catch` fix, the numeric analysis's part
+among it. 190a: the loop heads are fixed after 6d, before 6e.
+191a: the loop-head fix is committed over a timing test that failed twice, with its measurements recorded.
 
 The base-commit question (the plan's open item) is not asked again here. It does not block commit 6.

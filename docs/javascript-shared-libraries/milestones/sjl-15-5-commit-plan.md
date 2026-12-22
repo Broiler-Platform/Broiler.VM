@@ -3,7 +3,7 @@
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
 
 SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
-model. It is planned as commits 1 to 11. **Commits 1 to 5e and the records commit after 5 are done; 6a to 6c are on a branch; 6d to 11 are left.** All of them are
+model. It is planned as commits 1 to 11. **Commits 1 to 5e and the records commit after 5 are done; 6a to 6d are on a branch; 6e to 11 are left.** All of them are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
@@ -65,8 +65,10 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | `super` fix | `super` in an object literal's method, found wherever it stands (187a) | 1 file and its tests | Done: `13d7257e`, on the same branch. One recorded move |
 | 6b | Classes, `super(...)`, the class-kind parameters | 14 files and a test | Done: `d1d96eef`, on the same branch. No move |
 | 6c | The Annex B copy-out reads the model | 2 files and a test | Done: `73209178`, on the same branch. Two recorded moves (188a) |
-| **6d** | The scans read the library's tree: captured names, computed keys, field initializers, the object literal's `super` | | **Next** |
-| 6e, 6f | R-3e-9; row NE1's rest | | Designed. Moves, taken by 184a and 185a |
+| 6d | The scans read the library's tree: captured names, computed keys, field initializers, the object literal's `super` | 8 files and a test | Done: `6228b6d5`, on the same branch. One recorded move (189a) |
+| Loop heads | A `const` head sees its own bindings; a `let` head's update renames them alone (190a) | 2 files and tests | Done: `e15e3a25`, on the same branch |
+| **6e** | R-3e-9 | | **Next**. A move, taken by 184a |
+| 6f | Row NE1's rest | | Designed. Moves, taken by 185a |
 | 7 | Modules, `import()`, `import.meta` | | To design |
 | 8 | Eval | | To design |
 | 9 | Deferral and tiering; the for-loop pass ported as its last part (180a) | | To design |
@@ -167,6 +169,9 @@ For 4a to 4d the prediction was no move at all against 3g, and none moved in the
 | 186a | Names from literal keys are no defect |
 | 187a | The `super` scan of an object literal's methods is fixed on its own, before 6b |
 | 188a | 6c takes two moves: a block function replaces the body's function of its name, and leaves the enclosing block's |
+| 189a | 6d reads a `catch` pattern's expressions, in the scans, their fallbacks and the numeric analysis |
+| 190a | The loop heads are fixed on their own, after 6d and before 6e |
+| 191a | The loop-head fix is committed over a timing test that failed twice, with its measurements recorded |
 
 `main` has moved since 163a, by the merge of the branch itself and then by 4a to 4c and the fixes between them.
 Each of 4a to 4d started from `main`, so no merge was needed; how the rule reads those merges is the base
