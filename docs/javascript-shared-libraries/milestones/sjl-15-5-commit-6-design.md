@@ -1,0 +1,233 @@
+# SJL-15.5 — The design of commit 6: functions and classes
+
+[← Commit plan](sjl-15-5-commit-plan.md) · [Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md)
+
+Written 2026-12-22. This is step 1 of commit 6, the design on paper: what it takes, the files, and a prediction for
+every check. Nothing is built yet. Four points are the owner's (Q-6-1 to Q-6-4, section 8).
+
+All of commit 6 changes Broiler.JS. Paths below are under `Broiler.JS/Broiler.JavaScript.Compiler/`.
+
+---
+
+## 1. Where it starts
+
+| Item | Value |
+|---|---|
+| Parent | `6bf66f20`, Broiler.JS `main`, which holds 5a to 5e and the records commit after them |
+| Compared against | 5e's code (`59a0d616`), which the records commit does not change |
+| Build | SDK 10.0.405. The pinned compiler toolset (5.12.0) does not load in the SDK 10.0.1xx that Ubuntu's packages, and so the repository's session hook, install. Microsoft's Debian packages hold 10.0.405 |
+
+## 2. What binds commit 6
+
+**The rows.** Row SC1's and row RS1's "4-9", as for commits 4 and 5, and row NE1's "6 (functions and classes lowered on
+the shared tree)". The correspondence table names the family: "6 functions and classes".
+
+**Carried into 6** (the plan's list, answers 149a, 159a, 166a and 176a):
+
+| Item | Part | What 6 does |
+|---|---|---|
+| A function's body block, function declarations, an `if` clause's function | 6a | Lowered from the library's nodes (section 4.2) |
+| The `FunctionName` push; the class push | 6a, 6b | The pushes stay: the lowering needs the scopes. What decides them (a name, a declaration or an expression) is read from the library's node |
+| Row NE1's "6": names of methods, accessors and shorthand entries, the `super` test of an object literal's method | 6a | Read from the library's key and function |
+| A decorated class's position | 6b | The bridge starts the class at the token after its last decorator. The library's node starts at the first decorator, so the position needs a rule of its own (section 4.3) |
+| `super(...)` calls | 6b | Their arguments are read from the library, as any call's are since 4c |
+| Class-kind parameters (`createClass`, `forceStrictMode`) | 6b | Section 4.3 |
+| The Annex B copy-out and its blocking test (176a) | 6c | Section 4.4 |
+| The captured-name scan, named by 5d's design as 6's | 6d | Section 4.5 |
+| R-3e-9 and the arrow `var arguments` family | 6e | A move, asked (Q-6-2) |
+| Answer 149a's items: a default to a parenthesised name; the class name before static elements | 6f | Moves, asked (Q-6-3) |
+| Answer 149a's third item: names from literal keys | none | Closed by the probes, if the owner agrees (Q-6-4) |
+
+## 3. Findings that shape the design
+
+The answers below come from 116 probes, each in a fresh `JSContext` on `6bf66f20`. A first set of 57 answered the same
+with the join at `check`, at `off` and unset. Expected answers are the specification's; node 22 gives them all but for three
+Annex B probes (finding 6).
+
+1. **The join steps through functions and classes and keeps few of them.** It keeps a function or class *expression*,
+   and a declaration's *statement*. It keeps no function node of a declaration, method, accessor or static block, no
+   class element and no parameter. A body has no library node: the library holds a list, the bridge a block.
+
+2. **The function's bridged node is also an identity, and stays one.** `FastFunctionScope.Function` is a public property of
+   type `AstFunctionExpression`, and the compiler's scopes are told apart by comparing it. The numeric-local analyses,
+   the loop planner, the tier-up test, the deferred bodies and the free-name scan each take the bridged function too.
+   Those are commit 9's. So 6 makes the *lowering* read the library's function and hands the bridged one on, as
+   commits 4 and 5 hand on a child's partner. The property's type changes with the bridge, at commit 10.
+
+3. **R-3e-9 is a hoisting defect, and wider than its record.** The record describes an arrow whose own `var arguments`
+   shares the enclosing function's object. That holds only where the name is used *before* its declarator runs, or the
+   declarator never runs:
+
+   | Snippet | Specification | Engine |
+   |---|---|---|
+   | `(function(a){ return (()=>{ var t = typeof arguments; var arguments = 1; return t })() })(9)` | `undefined` | `object` |
+   | `(function(a){ return (()=>{ if (0) { var arguments } return typeof arguments })() })(9)` | `undefined` | `object` |
+   | `(function(a){ (()=>{ arguments = 7; var arguments })(); return arguments[0] })(9)` | `9` | `undefined` |
+   | `(function(a){ try { (()=>{ arguments[0] = 1; var arguments })(); return a } catch (e) { return e.name } })(9)` | `TypeError` | `9` |
+
+   Nine of the 42 probes of the family differ. Where the declarator runs first, the arrow's binding is already right.
+
+   **The cause** is one test in `Statements/FastCompiler.VisitBlock.cs`: it asks whether the function is an arrow of
+   `scope.RootScope.Function`, and an arrow's root scope is its *enclosing* function's. Asking `scope.Function` instead
+   was tried and reverted: all nine then give the specification's answer. **It is not enough alone.** One probe that is
+   right today went wrong, `with ({}) { var arguments; return typeof arguments }` in such an arrow, because the `with`
+   branch of `Expressions/FastCompiler.VisitIdentifier.cs` always falls back to the enclosing function's object. The fix
+   needs both places.
+
+4. **A class's name reaches its static elements at one site only.** The model gives the name at every site, and only a
+   variable declarator hands it to the class before its static elements run. Seventeen probes differ. At each site below,
+   `class { static n = this.name }` gives `""` where the specification gives the name:
+
+   an assignment, a logical assignment (`??=`, `||=`), a default in a binding pattern, in an
+   assignment pattern and of a parameter, an object literal's entry (plain or with a computed key), and a static, instance or private field's initializer.
+
+   `export default class { … }` has the same gap in the code (`Statements/FastCompiler.Module.cs` passes no name) and
+   was not probed. The records say a gated row fails on it: the negative class population's default-export row.
+
+5. **A default to a parenthesised name is named, and should not be.** `[(f) = function(){}] = []` names the function `f`;
+   the specification names nothing, since `(f)` is no IdentifierRef. Four probes differ, for a function, an arrow and a
+   class. The model already answers this: the site asks the bridged tree, which has no parentheses.
+
+6. **Two suspected differences are none.** Ten probes of names from literal keys (`1e3`, `0x10`, `1n`, `.5`,
+   `1e21`, strings, accessors, static members and fields) give the specification's answers. So do the twenty Annex B probes
+   (blocks, `switch`, `if` clauses, `catch`, loop heads, labels, generators, parameters). On three of those node answers
+   differently, for a block function nested under another of its name: there the specification blocks the inner copy-out,
+   and the engine does.
+
+## 4. The change
+
+### 4.1 The join (6a, 6b)
+
+`SharedJoin.Walk.Function` keeps each function's node with its bridged function, `Class` each class's node, and each
+class element with its bridged property. An expression's node is paired already, and the maps hold one partner per node,
+so for an expression the function's node is reached through the expression. Parameters are kept as binding patterns are,
+except a pattern in a lexical `for` head.
+
+### 4.2 Functions (6a)
+
+`CreateFunctionCore` stays one body. It is given a small view of the function, made from either tree, in place of
+reading `AstFunctionExpression`:
+
+| Fact | From the library | Today |
+|---|---|---|
+| Name, and whether it is a declaration | `FunctionNode.Name`; the parent node's kind | `Id`, `IsStatement` |
+| Source text and position | The node's span | `Code`, `Start` |
+| `length` | `Parameters`, up to the first default or rest | `GetExpectedArgumentCount` |
+| Each parameter: target, default, rest | The pattern, through 5d's `PatternUse`; the default entered by its partner | `Params` |
+| Body: a list or an expression | `Body` or `ExpressionBody`, by 5b's list rule | `Body`, a block or a synthetic `return` |
+
+The body block's names come from the model by the function's offset, as today. Its items come from the library's list,
+with the for-loop pass's replacements taken from its record, as 5b's blocks do.
+
+`VisitFunctionExpression`, the function declaration's statement, `VisitRuntimeFunctionDeclaration`,
+`VisitImplicitBlockFunctionDeclaration` and an object literal's methods and accessors enter through the view. A module's
+anonymous default function stays bridged until commit 7.
+
+### 4.3 Classes (6b)
+
+`CreateClass` stays one body, given a view of the class and of each element: kind, `static`, `accessor`, private or not,
+computed or not, key, value or function. The library names no constructor kind, so the view applies the bridge's rule:
+a non-static, non-computed method named `constructor`, by name or by string.
+
+- **`forceStrictMode` goes.** Every class part is strict in the model (`FunctionFacts.IsStrict`), which the lowering
+  already reads. The build that deletes it first checks, on every compile, that the two agree.
+- **`createClass` stays as a fact of the call**, since it also selects the constructor's return rule; the caller sets it
+  from the view.
+- **Position.** The first token after the last decorator is found by scanning past trivia from the decorator's end. In
+  `check` mode it is compared with the bridged token.
+- **The small scans over class code** (does a computed key store; does it suspend; which names a constructor binds; does
+  the text hold `eval`) read the library's nodes, each compared with the bridged scan in `check` mode.
+
+### 4.4 The Annex B copy-out (6c)
+
+Outside eval code, whether a block function copies out is the model's answer for that declaration.
+`ParseResolutions.AnnexBAliasKinds` has held it since commit 3e, and nothing reads it. It replaces
+`IsAnnexBHoistingBlocked` at that site. The search for the binding to write stays, since it finds storage (row RS1).
+In eval code the walk stays: what blocks there includes the caller's bindings, and it goes with commits 8 and 10.
+
+### 4.5 The captured-name scan (6d)
+
+`ScalarReplacementHazardDetector` and `NestedFunctionScanner` decide which locals may leave their cells. They walk the
+tree *after* the for-loop pass, so they see the pass's temporaries. A library walk sees the source names. The two differ
+only where a closure in a loop's test or update names a head binding that the pass renamed. The pass therefore records
+each rename it makes inside a function, and the library walk adds those temporaries.
+
+This part has the most to lose: a name missed is a miscompile, not a slower program. So it is alone in its part, and in
+`check` mode every function's sets are compared with the bridged scan's.
+
+### 4.6 Files
+
+| File | Part | Change |
+|---|---|---|
+| `Declarations/Shared/FastCompiler.FunctionUse.cs` (new) | 6a | The function's view |
+| `Declarations/Shared/FastCompiler.ClassUse.cs` (new) | 6b | The class's and the element's view |
+| `Declarations/Shared/CapturedNames.cs` (new) | 6d | The scan over the library's tree |
+| `Syntax/SharedJoin.cs`, `Syntax/FastCompiler.SharedLowering.cs` | 6a, 6b | New pairs; function, class and `super(...)` kinds move |
+| `Declarations/FastCompiler.CreateFunction.cs` | 6a, 6b, 6d | Reads the view; loses `forceStrictMode`; calls the new scan |
+| `Declarations/FastCompiler.CreateClass.cs`, `…FieldInitializerScope.cs` | 6b, 6f | Reads the views; every site's name |
+| `FastCompiler.cs` | 6a, 6c | The declaration visitors; the copy-out |
+| `Statements/FastCompiler.VisitBlock.cs`, `…VisitIfStatement.cs`, `Statements/Shared/…LowerBlocks.cs` | 6a, 6b, 6e | The body block; clauses; the class position; R-3e-9 |
+| `Expressions/FastCompiler.VisitObjectLiteral.cs`, `…VisitCallExpression.cs`, `Expressions/Shared/…` | 6a, 6b, 6f | Methods; `super(...)`; the naming sites |
+| `Expressions/FastCompiler.VisitIdentifier.cs` | 6e | The `with` branch for `arguments` |
+| `ForLoopPreparation.cs` | 6d | Records its renames |
+
+**Unchanged**: the bridge, the Ast library and the Frontend; the numeric tier, deferral and the free-name scan (9);
+module items (7), but for the one name 6f passes; eval's own paths (8); the tests.
+
+**Public surface**: no change predicted.
+
+## 5. The split (Q-6-1)
+
+| Part | Takes | Prediction |
+|---|---|---|
+| **6a** | Functions: declarations, expressions, arrows, methods, parameters, the body block | No move |
+| **6b** | Classes, `super(...)`, the class-kind parameters | No move |
+| **6c** | The Annex B copy-out reads the model | No move |
+| **6d** | The captured-name scan reads the library's tree | No move |
+| **6e** | R-3e-9 | One move, toward the specification, if taken |
+| **6f** | Row NE1's rest: findings 4 and 5 | Two moves, toward the specification, if taken |
+
+The parts that move answers come last and alone, as 5e did. One records commit follows, docs only.
+
+## 6. Predictions and checks
+
+Each part against the part before it, as for commit 5:
+
+| Check | Prediction for 6a to 6d |
+|---|---|
+| The lowered tree of every compile of the corpus (test262 and the parse inputs, as sloppy, strict and module code), join at `check`, at `off` and unset | Identical. No join dropped |
+| A copy with deliberate mistakes, at least one per moved fact | The comparison finds each, or a handmade input does |
+| test262: functions, arrows, generators, async, classes, `super`, object methods, Annex B, eval code | No verdict changed |
+| The Integration, BuiltIns, Parser, Compiler and Architecture tests | Pass |
+| This design's 116 probes | Unchanged |
+| Compile cost, the 178 largest corpus files | No time change beyond the variation between runs; allocation up by at most 1% |
+
+**The comparison is blind in one place.** It compiles and does not run, so code handed to `eval` or `Function` is not in
+it. The eval-code tests and the test projects cover that code.
+
+**6e and 6f, if taken.** Lowered trees change only for an arrow that declares `var arguments`, for an anonymous class at a
+site of finding 4, and for a default to a parenthesised name. Of the probes, the nine of finding 3, the seventeen of
+finding 4 and the four of finding 5 change to the specification's answer, and no other. No test262 verdict goes from pass to fail; the
+default-export row of the negative class population goes to pass.
+
+Anything not predicted stops the part and goes to the owner.
+
+## 7. What 6 leaves
+
+| Left to | What |
+|---|---|
+| 7 | A module's exported functions and classes as items; the program's own collectors |
+| 8 | The copy-out's blocking test in eval code |
+| 9 | The numeric-local analyses, the loop planner, the tier-up test, deferred bodies, the free-name scan |
+| 10 | `FastFunctionScope.Function`'s type; the bridged visitors' bodies; the join |
+
+## 8. Questions for the owner
+
+| # | Question | Options | Recommended |
+|---|---|---|---|
+| **Q-6-1** | Split commit 6? | (1) 6a to 6f as drafted, one records commit after; (2) one commit | (1): each part is checked on its own, and the scan of 6d, whose errors would be miscompiles, stands alone |
+| **Q-6-2** | Fix R-3e-9 at 6? | (1) Yes, as 6e, at both places of finding 3; (2) No: it stays recorded | (1): the cause is known and small, and the answers are wrong without an error |
+| **Q-6-3** | Take row NE1's rest at 6? | (1) Yes, as 6f: the class name at every site, the default export's among them, and no name for a parenthesised target; (2) only the class name; (3) neither | (1): the model holds both answers already |
+| **Q-6-4** | Close "names from literal keys"? | (1) Yes, no defect, on finding 6's probes; (2) keep it open | (1) |
+
+The base-commit question (the plan's open item) is not asked again here. It does not block commit 6.

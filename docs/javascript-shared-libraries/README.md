@@ -121,7 +121,7 @@ so it is not quoted beside the correction; only a revised gate clause keeps its 
 | SJL-12: the frontend contract and in-place preparation | [milestones/sjl-12-frontend-contract.md](milestones/sjl-12-frontend-contract.md) |
 | SJL-13: the shared syntax library and the VM wide path | [milestones/sjl-13-shared-syntax-and-vm.md](milestones/sjl-13-shared-syntax-and-vm.md) |
 | SJL-14: Broiler.JS on the shared syntax library | [milestones/sjl-14-broiler-js-syntax.md](milestones/sjl-14-broiler-js-syntax.md) |
-| SJL-15: shared static semantics | [milestones/sjl-15-static-semantics.md](milestones/sjl-15-static-semantics.md), with [SJL-15.5's commit plan](milestones/sjl-15-5-commit-plan.md) and [commit 5's design](milestones/sjl-15-5-commit-5-design.md) |
+| SJL-15: shared static semantics | [milestones/sjl-15-static-semantics.md](milestones/sjl-15-static-semantics.md), with [SJL-15.5's commit plan](milestones/sjl-15-5-commit-plan.md), [commit 5's design](milestones/sjl-15-5-commit-5-design.md) and [commit 6's](milestones/sjl-15-5-commit-6-design.md) |
 | SJL-16: close-out | [milestones/sjl-16-close-out.md](milestones/sjl-16-close-out.md) |
 | SJL-17: collation | [milestones/sjl-17-collation.md](milestones/sjl-17-collation.md) |
 
