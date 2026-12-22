@@ -18,7 +18,7 @@ when commit 5's design was written.
 |---|---|
 | Last code commit | `59a0d616` (commit 5e), on Broiler.JS branch `claude/sjl-15-5-5e`, stacked on `3374fcb5` (5d, branch `claude/sjl-15-5-5d`), stacked on `fdafd287` (5c, branch `claude/sjl-15-5-5c`), `297a3d72` (5b, branch `claude/sjl-15-5-5b`) and `d6f1e218` (5a, branch `claude/sjl-15-5-5a`), which is stacked on the records commit after 4d. The one before it is `e984d1b0` (commit 4d), in Broiler-Platform/Broiler.JS#1189 |
 | Last records commit | `08fe0937`, the records commit after commit 5 (docs only), on Broiler.JS branch `claude/sjl-15-5-records-5`, stacked on 5e. The one before it is the records commit after 4d, `8a7be3a1` |
-| On Broiler.JS `main` | Commits 1 to 3g by `fa298836` (Broiler-Platform/Broiler.JS#1158), whose first parent is `18345e2b`; then each of 4a to 4c by a pull request of its own (below) |
+| On Broiler.JS `main` | Commits 1 to 3g by `fa298836` (Broiler-Platform/Broiler.JS#1158), whose first parent is `18345e2b`; then each of 4a to 4d and the records commit after 4d by a pull request of its own (below); `main` is `a9978dba`. Commit 5's six commits are open pull requests, Broiler-Platform/Broiler.JS#1191 to #1196, each stacked on the one before, the first on `main` |
 
 **`main` holds the expressions moved.** The compiler parses with the shared library, reads the model, and
 lowers expressions from the shared tree. It still lowers statements, functions, modules and eval from the
@@ -53,14 +53,14 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 4a | Expressions: the join between the trees, identifiers, `this`, literals, templates, `new.target` | 13 files | Done: `4b14de5b`, Broiler-Platform/Broiler.JS#1160 |
 | 4b | Expressions: unary, update, operators, assignment | 12 files | Done: `2378a1b9`, Broiler-Platform/Broiler.JS#1162 |
 | 4c | Expressions: members, calls, `new`, optional chains, tagged templates; member targets | 17 files | Done: `fc42180d`, Broiler-Platform/Broiler.JS#1188 |
-| 4d | Expressions: array and object literals | 5 files | Done: `e984d1b0`, Broiler-Platform/Broiler.JS#1189 (open) |
-| Records | The records commit after 4d | Docs only | Done, stacked on 4d |
-| 5a | Statements: expression and empty statements, `if`, `while`, `do`-`while`, `return`, `throw`, `with`, labels, `break`, `continue`, `debugger` | 11 files | Done: `d6f1e218`, Broiler.JS branch `claude/sjl-15-5-5a`, no pull request yet. One recorded move (175a) |
-| 5b | Statements: blocks, the program's list, `switch`, `try`, variable declarations; the block and `switch` collectors read the model | 11 files | Done: `297a3d72`, Broiler.JS branch `claude/sjl-15-5-5b`, stacked on 5a, no pull request yet. No move |
-| 5c | Statements: `for`, `for`-`in` and `for`-`of` whose head the for-loop pass leaves alone; rule H ends for those heads | 4 files | Done: `fdafd287`, Broiler.JS branch `claude/sjl-15-5-5c`, stacked on 5b, no pull request yet. No move |
-| 5d | The destructuring engine reads the library's patterns; rule H ends where the pass keeps the user's node ([its design](sjl-15-5-commit-5d-design.md)) | 10 files | Done: `3374fcb5`, Broiler.JS branch `claude/sjl-15-5-5d`, stacked on 5c, no pull request yet. No move. The pass's port moved to commit 9 (180a) |
-| 5e | The mixed `switch` compiles; 3d-06 found to be no defect | 1 file | Done: `59a0d616`, Broiler.JS branch `claude/sjl-15-5-5e`, stacked on 5d, no pull request yet. One recorded move (179a); 3d-06's record corrected and two order differences recorded open (182a) |
-| Records | The records commit after commit 5 (Broiler.JS, docs only): the cut-over record of 5a to 5e in bundle `sjl-15-001`, 3d-06's correction in place | Docs only | Done: `08fe0937`, Broiler.JS branch `claude/sjl-15-5-records-5`, stacked on 5e, no pull request yet |
+| 4d | Expressions: array and object literals | 5 files | Done: `e984d1b0`, merged by Broiler-Platform/Broiler.JS#1189 (`21a2d433`, 2026-12-21) |
+| Records | The records commit after 4d | Docs only | Done: `8a7be3a1`, merged by Broiler-Platform/Broiler.JS#1190 (`a9978dba`, 2026-12-21) |
+| 5a | Statements: expression and empty statements, `if`, `while`, `do`-`while`, `return`, `throw`, `with`, labels, `break`, `continue`, `debugger` | 11 files | Done: `d6f1e218`, Broiler-Platform/Broiler.JS#1191 (open). One recorded move (175a) |
+| 5b | Statements: blocks, the program's list, `switch`, `try`, variable declarations; the block and `switch` collectors read the model | 11 files | Done: `297a3d72`, Broiler-Platform/Broiler.JS#1192 (open, stacked on 5a). No move |
+| 5c | Statements: `for`, `for`-`in` and `for`-`of` whose head the for-loop pass leaves alone; rule H ends for those heads | 4 files | Done: `fdafd287`, Broiler-Platform/Broiler.JS#1193 (open, stacked on 5b). No move |
+| 5d | The destructuring engine reads the library's patterns; rule H ends where the pass keeps the user's node ([its design](sjl-15-5-commit-5d-design.md)) | 10 files | Done: `3374fcb5`, Broiler-Platform/Broiler.JS#1194 (open, stacked on 5c). No move. The pass's port moved to commit 9 (180a) |
+| 5e | The mixed `switch` compiles; 3d-06 found to be no defect | 1 file | Done: `59a0d616`, Broiler-Platform/Broiler.JS#1195 (open, stacked on 5d). One recorded move (179a); 3d-06's record corrected and two order differences recorded open (182a) |
+| Records | The records commit after commit 5 (Broiler.JS, docs only): the cut-over record of 5a to 5e in bundle `sjl-15-001`, 3d-06's correction in place | Docs only | Done: `08fe0937`, Broiler-Platform/Broiler.JS#1196 (open, stacked on 5e) |
 | **6** | Functions and classes | May be split | **Next**: to design |
 | 7 | Modules, `import()`, `import.meta` | | To design |
 | 8 | Eval | | To design |
