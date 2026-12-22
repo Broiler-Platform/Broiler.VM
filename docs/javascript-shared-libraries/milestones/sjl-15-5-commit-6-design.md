@@ -406,6 +406,28 @@ updates and `delete` in `TryResolveArgumentsBeyondWiths`. Both now ask one metho
 
 Compile cost was not measured: one test per hoisted `arguments` changed.
 
+## 6f. How 6f was made and checked (2026-12-22)
+
+6f is `b4744a37` on the same branch, over 6e.
+
+- **A name the source fixes.** `CreateClass` asks the model for it, at every site and for the default export. The hint a
+  declaration passed is gone.
+- **A name a computed key gives.** It is known at run time only. The site passes the class an expression that reads the key's
+  value, and the class takes the name before its static fields and blocks run. The key is still evaluated once. With the join at
+  `check`, a class the model names by a key that is compiled without one, or the reverse, throws.
+- **A parenthesised target.** Whether a pattern's default is named is the model's answer.
+
+| Check | Result |
+|---|---|
+| 114 probes | All give the specification's answer, with the join on, at `check` and at `off`; 61 did not before. Every earlier probe is unchanged |
+| Lowered trees against 6e, 166,044 compiles, join at `check` and at `off` | 846 compiles in 298 files moved, the same in both modes. Each of the files holds an anonymous class or a parenthesised target |
+| Seven deliberate mistakes | All found by the probes |
+| test262, 2,717 tests: every moved file, and tests of names, classes, assignments and object literals | 2,678 pass and 39 fail. The 39 were run on 6e, and each fails there too. The passing ones were not run on both builds |
+| The test projects | Pass. Integration has thirty-three new cases (6,901) and Modules two (195) |
+| Compile cost | The same: 494 to 503 ms against 486 to 510 ms, and 230.2 MB on both |
+
+A static member called `name` still replaces the name, as the specification has it.
+
 ## 7. What 6 leaves
 
 | Left to | What |
