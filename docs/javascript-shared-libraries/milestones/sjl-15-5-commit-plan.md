@@ -3,7 +3,7 @@
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
 
 SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
-model. It is planned as commits 1 to 11. **Commits 1 to 4d and 5a to 5c are done; 5d to 11 are left.** All of them are
+model. It is planned as commits 1 to 11. **Commits 1 to 4d and 5a to 5d are done; 5e to 11 are left.** All of them are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
@@ -16,7 +16,7 @@ when commit 5's design was written.
 
 | Item | Value |
 |---|---|
-| Last code commit | `fdafd287` (commit 5c), on Broiler.JS branch `claude/sjl-15-5-5c`, stacked on `297a3d72` (5b, branch `claude/sjl-15-5-5b`) and `d6f1e218` (5a, branch `claude/sjl-15-5-5a`), which is stacked on the records commit after 4d. The one before it is `e984d1b0` (commit 4d), in Broiler-Platform/Broiler.JS#1189 |
+| Last code commit | `3374fcb5` (commit 5d), on Broiler.JS branch `claude/sjl-15-5-5d`, stacked on `fdafd287` (5c, branch `claude/sjl-15-5-5c`), `297a3d72` (5b, branch `claude/sjl-15-5-5b`) and `d6f1e218` (5a, branch `claude/sjl-15-5-5a`), which is stacked on the records commit after 4d. The one before it is `e984d1b0` (commit 4d), in Broiler-Platform/Broiler.JS#1189 |
 | Last records commit | The records commit after 4d, docs only, stacked on 4d. The one before it is `4234139b` ("R4") |
 | On Broiler.JS `main` | Commits 1 to 3g by `fa298836` (Broiler-Platform/Broiler.JS#1158), whose first parent is `18345e2b`; then each of 4a to 4c by a pull request of its own (below) |
 
@@ -58,7 +58,8 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 5a | Statements: expression and empty statements, `if`, `while`, `do`-`while`, `return`, `throw`, `with`, labels, `break`, `continue`, `debugger` | 11 files | Done: `d6f1e218`, Broiler.JS branch `claude/sjl-15-5-5a`, no pull request yet. One recorded move (175a) |
 | 5b | Statements: blocks, the program's list, `switch`, `try`, variable declarations; the block and `switch` collectors read the model | 11 files | Done: `297a3d72`, Broiler.JS branch `claude/sjl-15-5-5b`, stacked on 5a, no pull request yet. No move |
 | 5c | Statements: `for`, `for`-`in` and `for`-`of` whose head the for-loop pass leaves alone; rule H ends for those heads | 4 files | Done: `fdafd287`, Broiler.JS branch `claude/sjl-15-5-5c`, stacked on 5b, no pull request yet. No move |
-| **5d and 5e** | 5d: the destructuring engine reads the library's patterns, and rule H ends where the pass keeps the user's node; 5e: item 3d-06 and the mixed `switch` | 171a, 177a, 179a to 181a | **Next**: 5d, from [its own design](sjl-15-5-commit-5d-design.md). The pass's port moved to commit 9 (180a) |
+| 5d | The destructuring engine reads the library's patterns; rule H ends where the pass keeps the user's node ([its design](sjl-15-5-commit-5d-design.md)) | 10 files | Done: `3374fcb5`, Broiler.JS branch `claude/sjl-15-5-5d`, stacked on 5c, no pull request yet. No move. The pass's port moved to commit 9 (180a) |
+| **5e** | Item 3d-06 and the mixed `switch`, each a recorded move | 173a, 179a | **Next** |
 | 6 | Functions and classes | May be split | To design |
 | 7 | Modules, `import()`, `import.meta` | | To design |
 | 8 | Eval | | To design |

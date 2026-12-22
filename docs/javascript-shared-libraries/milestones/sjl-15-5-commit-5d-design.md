@@ -115,7 +115,7 @@ compiles.
 | `Statements/FastCompiler.VisitFor.cs`, `…VisitVariableDeclaration.cs`, `…VisitTryStatement.cs`, `Declarations/FastCompiler.CreateFunction.cs` | Bridged callers wrap their node in the view |
 | `Syntax/SharedJoin.cs` | Lexical heads kept, but for their patterns; binding and cover patterns kept where a caller reads them |
 
-**Size**, from the engine's line count: about 600 lines changed or added.
+**Size**, from the engine's line count: about 600 lines changed or added. (Built: 10 files, about 330 lines added and 120 changed; the view is smaller than drafted because the keys go through the join.)
 
 ### 4.4 Predictions
 
@@ -129,6 +129,40 @@ compiles.
 | Compile cost | Time unchanged; allocation within 0.5% of 5c (a view per pattern node) |
 
 Anything not predicted stops the part and goes to the owner.
+
+## 4a. How 5d was made and checked (2026-12-22)
+
+5d is commit `3374fcb5` on Broiler.JS branch `claude/sjl-15-5-5d`, over 5c, as section 4 drafts it, in one commit (181a). It is pushed, with no pull request yet.
+
+**The view.** `Expressions/Shared/FastCompiler.PatternUse.cs` gives a pattern of either tree: its kind, a name's `NameUse`
+and inference name, a member target's bridged node, a default's target and value, a rest's target, an array's elements
+and an object's entries (each a rest, or a key, whether computed, a target and a default). A library pattern's structure
+comes from the library's nodes and its leaves through the join. The engine's two overloads now take the view; the bridged
+overloads wrap their node, so every bridged caller is unchanged. `ResolveVarTarget` and `PrepareDestructuringInitializer`
+take the view too.
+
+**Departures from the design.**
+
+- **Keys through the join.** A name or literal key of an object pattern is now kept by the join (outside a lexical
+  head), and the engine enters it by its bridged node, as it enters a computed key. The design named commit 4d's `KeyUse`;
+  the bridged key keeps the key expressions the engine makes exactly as they were, including 4d's two ways of holding a
+  name.
+- **A for-in or for-of head** gives the engine its one declarator's target, or the head itself, from the library; the
+  declarator count and kind that decide the path are still read from the head's bridged declaration, compared in `check`
+  mode. The Annex B `for (var a = init in o)` initializer keeps its bridged declarator.
+- **The join's head rule.** `inForHead` is gone: no head's expressions are left out any more. A lexical head's patterns
+  and their keys are still not kept (`inLexicalHead`).
+
+**The checks** (5d against 5c, the same machine):
+
+| Check | Result |
+|---|---|
+| Lowered trees, 166,392 compiles, join at `check`, at `off` and unset | Identical in all three. No join dropped, and no pattern differed from its bridged pattern in `check` mode |
+| Fifteen handmade inputs (5c's thirteen, destructuring of every kind in declarations, `catch`, heads, assignments, parameters and `with`, and a `with` block's `var` defaults) | Identical in both modes |
+| A copy with eight deliberate mistakes, each alone (a key's computed flag, a dropped default, a rest made an entry, dropped holes, a wrong inference name, a default's `=` flag, a member target misread, lexical heads' patterns kept) | Six found on test262's statement and assignment tests. The default's `=` flag matters only to a `var` destructured with a default in a `with` or in eval code; a handmade input finds it. Keeping lexical heads' patterns changed no tree: no lowering from the library asks for them, so the boundary costs nothing |
+| test262: destructuring of `var`, `let`, `const`, `catch`, `for`, `for`-`in`, `for`-`of`, `for await`, assignment, and `language/destructuring` | 3,000 pass and 1 fails on both builds, of 3,001. No verdict changed |
+| The Integration, BuiltIns, Parser, Compiler and Architecture tests | Pass: 6,768, 3,769, 664, 1,574 and 30, as at 5c |
+| Compile cost, the same 178 files | Time 15.4 to 17.7 s at 5c and 15.9 to 17.8 s at 5d, within the variation between runs. Allocation up 0.13% (10,027 to 10,040 MB), within the 0.5% predicted |
 
 ## 5. Where the pass would go
 
