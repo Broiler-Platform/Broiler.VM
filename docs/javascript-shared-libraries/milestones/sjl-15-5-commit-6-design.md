@@ -240,7 +240,7 @@ mapped `arguments` object's parameters from the model.
 - **The `super` test of an object literal's method stays bridged.** Its scan skips declarators, `switch` cases, `catch`
   patterns and the keys and values of object literals and patterns. So `super` only there finds no home object, on `main` as before:
   `m() { var x = super.p; return x }` reads `p` from the object itself, `m() { var r = super.m(); return r }` throws
-  `InvalidProgramException`, and a getter with `let v = super.p` calls itself until the stack ends. Nine of eleven probes
+  `InvalidProgramException`, and a getter with `let v = super.p` calls itself until the stack ends. Eight of eleven probes
   of the form were wrong. A port that finds every `super` changes these answers, so 6a does not make it (Q-6-5).
 - **An `if` clause's own block** (Annex B.3.4), which the bridge makes where the function is named like a parameter, has no
   library node and stays bridged until commit 10. The function in it is read from the library.
