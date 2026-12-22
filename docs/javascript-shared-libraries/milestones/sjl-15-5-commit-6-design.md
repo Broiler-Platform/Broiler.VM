@@ -419,7 +419,7 @@ Compile cost was not measured: one test per hoisted `arguments` changed.
 
 | Check | Result |
 |---|---|
-| 114 probes | All give the specification's answer, with the join on, at `check` and at `off`; 61 did not before. Every earlier probe is unchanged |
+| 114 probes | All give the specification's answer, with the join on, at `check` and at `off`; 61 did not before. No earlier probe became wrong |
 | Lowered trees against 6e, 166,044 compiles, join at `check` and at `off` | 846 compiles in 298 files moved, the same in both modes. Each of the files holds an anonymous class or a parenthesised target |
 | Seven deliberate mistakes | All found by the probes |
 | test262, 2,717 tests: every moved file, and tests of names, classes, assignments and object literals | 2,678 pass and 39 fail. The 39 were run on 6e, and each fails there too. The passing ones were not run on both builds |
