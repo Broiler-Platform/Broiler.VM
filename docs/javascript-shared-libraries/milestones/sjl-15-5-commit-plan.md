@@ -3,13 +3,13 @@
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
 
 SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
-model. It is planned as commits 1 to 11. **Commits 1 to 6f and the records commit after 6 are done; 7 to 11 are left.** All of them are
+model. It is planned as commits 1 to 11. **Commits 1 to 6f and the records commit after 6 are merged; 7 is done on a branch; 8 to 11 are left.** All of them are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
 written when the work was stopped that day. Updated 2026-12-21, after commit 4d and its records commit, and again
 when commit 5's design was written. Updated 2026-12-22, when commit 6's design was written and again
-when commit 6 was merged and when commit 7's design was written.
+when commit 6 was merged, when commit 7's design was written and when commit 7 was built.
 
 ---
 
@@ -71,8 +71,12 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 6e | R-3e-9: an arrow's `var arguments` is its own | 3 files and a test | Done: `c8d9dfd5`, merged by Broiler-Platform/Broiler.JS#1204 (`5a50f168`, 2026-12-22). One recorded move (184a) |
 | 6f | Row NE1's rest: a class's name before its static elements; no name for a parenthesised target | 5 files and 2 tests | Done: `b4744a37`, merged by Broiler-Platform/Broiler.JS#1205 (`00f3b90e`, 2026-12-22). Recorded moves (185a) |
 | Records | The records commit after commit 6 (Broiler.JS, docs only) | Docs only | Done: `3a29fa16`, merged by Broiler-Platform/Broiler.JS#1206 (`406089c1`, 2026-12-22) |
-| **7** | Modules, `import()`, `import.meta` ([its design](sjl-15-5-commit-7-design.md)) | Drafted as 7a to 7c, after a fix of its own | **Next**: designed on paper 2026-12-22, not built; Q-7-1 to Q-7-5 are the owner's |
-| 8 | Eval | | To design |
+| Name fix | A function's name written with an escape (195a; [commit 7's design](sjl-15-5-commit-7-design.md)) | 1 file and a test | Done on a branch: `ac3c15e1`, on branch `claude/hopeful-tesla-mziq65`, not merged. One recorded move |
+| 7a | Modules, `import()`, `import.meta`, the program's own collectors | 8 files and a test | Done on a branch: `257aefab`. No move |
+| 7b | The linker reads the model's module record (194a) | 2 files | Done on a branch: `75c8190a`. No move |
+| 7c | Eval code's `import()` loads a module not yet loaded (193a) | 1 file and a test | Done on a branch: `51a9f249`. One recorded move |
+| Records | The records commit after commit 7 (Broiler.JS, docs only) | Docs only | Done on a branch: `38211f0c` |
+| **8** | Eval | | **Next**, once commit 7 is merged. To design |
 | 9 | Deferral and tiering; the for-loop pass ported as its last part (180a) | | To design |
 | 10 | The bridge leaves the compiler | Deletes the bridged tree behind row FC1's facade | To design |
 | 11 | Tests and records | | To design |
@@ -174,6 +178,11 @@ For 4a to 4d the prediction was no move at all against 3g, and none moved in the
 | 189a | 6d reads a `catch` pattern's expressions, in the scans, their fallbacks and the numeric analysis |
 | 190a | The loop heads are fixed on their own, after 6d and before 6e |
 | 191a | The loop-head fix is committed over a timing test that failed twice, with its measurements recorded |
+| 192a | Commit 7 is split into 7a to 7c, with one records commit after |
+| 193a | `import()` in eval code is fixed as 7c; a module compile takes nothing of the running eval, which narrows 114a |
+| 194a | The linker reads the model's module record, as 7b |
+| 195a | The escaped function name is fixed on its own, before 7a |
+| 196a | The module loader stays a property of the global object, recorded open |
 
 `main` has moved since 163a, by the merge of the branch itself and then by 4a to 4c and the fixes between them.
 Each of 4a to 4d started from `main`, so no merge was needed; how the rule reads those merges is the base

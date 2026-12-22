@@ -3,7 +3,8 @@
 [← Commit plan](sjl-15-5-commit-plan.md) · [Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md)
 
 Written 2026-12-22. This is step 1 of commit 7, the design on paper: what it takes, the files, and a prediction for
-every check. Five points are the owner's (Q-7-1 to Q-7-5, section 8). Nothing is built.
+every check. Five points were the owner's (Q-7-1 to Q-7-5, section 8). The owner answered all five the same day, each with
+the recommended option (answers 192a to 196a). All of it is built on a branch (section 6a) and not merged.
 
 All of commit 7 changes Broiler.JS. Paths below are under `Broiler.JS/Broiler.JavaScript.Compiler/` unless they name
 another project.
@@ -195,6 +196,32 @@ with two phase probes that then load their module and act as `import()` does. No
 
 Anything not predicted stops the part and goes to the owner.
 
+## 6a. How commit 7 was made and checked (2026-12-22)
+
+Commit 7 is on Broiler.JS branch `claude/hopeful-tesla-mziq65`, over `main` (`406089c1`): `ac3c15e1`, the name fix; `257aefab`, 7a;
+`75c8190a`, 7b; `51a9f249`, 7c.
+
+**Where it departs from the design.**
+
+- **7a.** An export list's names are read from its specifiers and an exported declaration's from the record's local entries, so
+  finding 5's names stay published.
+- **7b.** The bridge changes after all: its `ParseSharedTree` had no caller but the linker's walk, and is deleted.
+- **7c.** A module compile takes nothing of the running eval's context, where the trial left out the flag alone.
+
+| Check | Result |
+|---|---|
+| Lowered trees, 166,392 compiles (55,464 files as sloppy, strict and module code) | The name fix, at `check`: 19 compiles of 9 files, each with a function named with an escape. 7a against it, at `check` and at `off`: none. 7b and 7c against 7a, at `check`: none. No join dropped |
+| 326 handmade modules, at `check`, at `off` and unset | 7a moves none |
+| A copy with sixteen deliberate mistakes in 7a, each alone | All found by the trees. Two needed inputs the set lacked: a labelled function in a script, and a script that awaits at its top level |
+| 7b: the linker's lists, old walk against record | Equal for all 49,574 modules that compile |
+| The 236 probes, join unset, at `check` and at `off` | 32 moved, as predicted: nine by the name fix, 23 by 7c. No other |
+| test262, 3,157 tests on both builds | 2,736 pass and 421 fail on both. No verdict changed. Most of the 421 are `import()` in the script host, which has no module loader, and `import defer` |
+| The test projects | Pass: Integration 6,913, BuiltIns 3,769, Parser 664, Compiler 1,586, Architecture 30, Modules 237. 54 cases are new |
+| Compile cost, the 178 largest corpus files under 100 KB that compile as modules | Compile time within the variation between runs. 7b adds about 0.3 s to the linker's analysis of the 178, about 2% of their compile time, so it did not go back to the owner |
+
+**One path embedded in the trees.** A few nodes hold the path of the compiler's own source file. The builds lay in different
+folders, so the raw comparison showed moves that were only that; the compiles it named were compared again without the path.
+
 ## 7. What 7 leaves
 
 | Left to | What |
@@ -202,7 +229,7 @@ Anything not predicted stops the part and goes to the owner.
 | 8 | The eval flag for every other compile made while eval code runs; `Execute`'s lists |
 | 9 | The for-loop pass's walk of export declarations |
 | 10 | The bridged visitors' bodies; the join |
-| Recorded open | Finding 4; finding 3 as Q-7-5 decides |
+| Recorded open | Findings 3 (196a) and 4 |
 
 ## 8. Questions for the owner
 
@@ -213,5 +240,15 @@ Anything not predicted stops the part and goes to the owner.
 | **Q-7-3** | Have the linker read the model's module record (finding 7)? | (1) Yes, as 7b; (2) No: its own walk already reads the shared tree, and row MR1 is recorded as met so | (1): row MR1 says SJL-15.5 reads the record. If 7b's measured cost is not small, it comes back to the owner |
 | **Q-7-4** | Fix the escaped function name (finding 2)? | (1) Yes, on its own before 7a; (2) keep it recorded | (1): the name is wrong with no error, and the cause is known |
 | **Q-7-5** | Take the loader off the global object (finding 3)? | (1) No: record it open; (2) Yes, as a part of its own | (1): it changes the Engine and Modules projects and what a host can replace, which is not this milestone's work |
+
+**Answered 2026-12-22**, each with option 1:
+
+| Answer | Decision |
+|---|---|
+| 192a | Q-7-1: commit 7 is 7a to 7c, with one records commit after |
+| 193a | Q-7-2: `import()` in eval code is fixed as 7c. It narrows 114a: a module compile takes nothing of the running eval |
+| 194a | Q-7-3: the linker reads the model's module record, as 7b |
+| 195a | Q-7-4: the escaped function name is fixed on its own, before 7a |
+| 196a | Q-7-5: the loader stays on the global object, recorded open |
 
 The base-commit question (the plan's open item) is not asked again here. It does not block commit 7.
