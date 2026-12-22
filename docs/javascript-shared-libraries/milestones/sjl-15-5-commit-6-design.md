@@ -30,7 +30,7 @@ the shared tree)". The correspondence table names the family: "6 functions and c
 | A function's body block, function declarations, an `if` clause's function | 6a | Lowered from the library's nodes (section 4.2) |
 | The `FunctionName` push; the class push | 6a, 6b | The pushes stay: the lowering needs the scopes. What decides them (a name, a declaration or an expression) is read from the library's node |
 | Row NE1's "6": names of methods, accessors and shorthand entries | 6a | Read from the library's key and function |
-| The `super` test of an object literal's method | 6b | Drafted for 6a. Its scan missed forms, which a fix of its own corrected first (187a); 6b can then port it with no move |
+| The `super` test of an object literal's method | 6d (section 6b) | Drafted for 6a. Its scan missed forms, which a fix of its own corrected first (187a); it can then be ported with no move |
 | A decorated class's position | 6b | The bridge starts the class at the token after its last decorator. The library's node starts at the first decorator, so the position needs a rule of its own (section 4.3) |
 | `super(...)` calls | 6b | Their arguments are read from the library, as any call's are since 4c |
 | Class-kind parameters (`createClass`, `forceStrictMode`) | 6b | Section 4.3 |
@@ -273,6 +273,41 @@ The harness is this session's own, and is kept in no repository.
 | Lowered trees against 6a, 166,044 compiles, join at `check` and at `off` | 48 compiles of 16 files change, the same in both, each file with `super` or a direct eval in an object literal's method |
 | test262, 436 tests: `super`, object methods, and `super` in classes, on both builds | `async-super-call-body.js` goes from fail to pass. No other verdict changed; five fail on both |
 | The test projects | Pass. Integration has twenty new cases: 6,788 |
+
+## 6b. How 6b was made and checked (2026-12-22)
+
+6b is `d1d96eef` on the same branch, over the `super` fix. `CreateClass` and `InitMembers` read a class and its elements through
+views (`Declarations/FastCompiler.ClassUse.cs`), from the library's nodes where the join pairs them. An object literal's
+entry and a class's element share one view of their key. The join now keeps every class, each element, and a static block
+with the function the bridge makes of it.
+
+- **`forceStrictMode` is gone.** The build before its removal asserted, for every function of every class the corpus
+  compiles, that the model calls it strict. It held.
+- **`super(...)`** is one method that both paths call, given its arguments from either tree.
+- **A decorated class's position and text** start at the first token after its last decorator, found by skipping white
+  space and comments from the decorator's end. A decorated element's extent starts alike.
+- **A class declaration's statement** is lowered from the library.
+
+**Where it departs from the design.**
+
+- **Three scans over class code stay bridged, and move to 6d**: whether a computed key stores, whether it suspends, and
+  whether the field initializers need a scope of their own. They skip the forms the `super` scan skipped, or share a
+  scanner with 6d's captured-name scan. Fourteen probes of such forms gave the specification's answers, so they cost no
+  answer today. A port that sees more would change lowered trees, so it goes with the part that is about scans.
+- **The object literal's `super` scan** (187a) goes to 6d with them.
+
+**The checks** (6b against the `super` fix):
+
+| Check | Result |
+|---|---|
+| Lowered trees, 166,044 compiles, join at `check`, unset and `off` | Identical in all three. No join dropped |
+| Nine handmade inputs, three of them new: every element and key form, decorators, module classes | Identical in all three |
+| A copy with twenty deliberate mistakes, each alone | All found: fifteen by a sample of 342 class files, five (a string `constructor`, `accessor`, and decorators' and static blocks' facts) by the handmade inputs alone |
+| The probes of sections 3, 6a and 6a-1 | Unchanged |
+| test262, 4,334 tests: every third class test, `super`, eval code, computed names, Annex B, and SpiderMonkey's class tests | 4,302 pass and 32 fail. The 32 were run on the build before, and each fails there too. The passing ones were not run on both builds |
+| The Integration, BuiltIns, Parser, Compiler, Architecture and Modules tests | Pass: 6,788, 3,769, 664, 1,583, 30 and 193. Three new cases in the Compiler tests were added after that run and pass |
+
+Compile cost: time within the variation between runs, allocation unchanged (230.0 MB on both, to within 0.1%), measured as for 6a.
 
 ## 7. What 6 leaves
 

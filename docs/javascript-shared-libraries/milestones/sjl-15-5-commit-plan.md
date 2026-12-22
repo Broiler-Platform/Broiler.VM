@@ -3,7 +3,7 @@
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
 
 SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
-model. It is planned as commits 1 to 11. **Commits 1 to 5e and the records commit after 5 are done; 6a is on a branch; 6b to 11 are left.** All of them are
+model. It is planned as commits 1 to 11. **Commits 1 to 5e and the records commit after 5 are done; 6a and 6b are on a branch; 6c to 11 are left.** All of them are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
@@ -63,8 +63,9 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | Records | The records commit after commit 5 (Broiler.JS, docs only): the cut-over record of 5a to 5e in bundle `sjl-15-001`, 3d-06's correction in place | Docs only | Done: `08fe0937`, merged by Broiler-Platform/Broiler.JS#1196 (`6bf66f20`, 2026-12-22) |
 | 6a | Functions: declarations, expressions, arrows, methods, parameters, the body ([commit 6's design](sjl-15-5-commit-6-design.md)); a fix to 5d's join first | 9 files | Done: `cd4c9481`, after the fix `aa46cad0`, on Broiler.JS branch `claude/sleepy-fermat-b9xl1r`; no pull request yet. No move |
 | `super` fix | `super` in an object literal's method, found wherever it stands (187a) | 1 file and its tests | Done: `13d7257e`, on the same branch. One recorded move |
-| **6b** | Classes, `super(...)`, the class-kind parameters; the object literal's `super` scan | | **Next** |
-| 6c, 6d | The Annex B copy-out reads the model; the captured-name scan reads the library's tree | | Designed |
+| 6b | Classes, `super(...)`, the class-kind parameters | 14 files and a test | Done: `d1d96eef`, on the same branch. No move |
+| **6c** | The Annex B copy-out reads the model | | **Next** |
+| 6d | The scans read the library's tree: captured names, computed keys, field initializers, the object literal's `super` | | Designed |
 | 6e, 6f | R-3e-9; row NE1's rest | | Designed. Moves, taken by 184a and 185a |
 | 7 | Modules, `import()`, `import.meta` | | To design |
 | 8 | Eval | | To design |
