@@ -30,7 +30,7 @@ the shared tree)". The correspondence table names the family: "6 functions and c
 | A function's body block, function declarations, an `if` clause's function | 6a | Lowered from the library's nodes (section 4.2) |
 | The `FunctionName` push; the class push | 6a, 6b | The pushes stay: the lowering needs the scopes. What decides them (a name, a declaration or an expression) is read from the library's node |
 | Row NE1's "6": names of methods, accessors and shorthand entries | 6a | Read from the library's key and function |
-| The `super` test of an object literal's method | not 6a (section 6a) | Drafted for 6a. A true port moves answers, so it is asked (Q-6-5) |
+| The `super` test of an object literal's method | 6b | Drafted for 6a. Its scan missed forms, which a fix of its own corrected first (187a); 6b can then port it with no move |
 | A decorated class's position | 6b | The bridge starts the class at the token after its last decorator. The library's node starts at the first decorator, so the position needs a rule of its own (section 4.3) |
 | `super(...)` calls | 6b | Their arguments are read from the library, as any call's are since 4c |
 | Class-kind parameters (`createClass`, `forceStrictMode`) | 6b | Section 4.3 |
@@ -262,6 +262,18 @@ mapped `arguments` object's parameters from the model.
 
 The harness is this session's own, and is kept in no repository.
 
+## 6a-1. The `super` fix (2026-12-22, answer 187a)
+
+`13d7257e`, over 6a on the same branch. The scan now descends declarators, entries of object patterns, `switch` cases and the
+`catch` parameter. It still reads the bridged tree.
+
+| Check | Result |
+|---|---|
+| The sixteen `super` probes | All give the specification's answer; eleven did not before. The 116 probes of section 3 are unchanged |
+| Lowered trees against 6a, 166,044 compiles, join at `check` and at `off` | 48 compiles of 16 files change, the same in both, each file with `super` or a direct eval in an object literal's method |
+| test262, 436 tests: `super`, object methods, and `super` in classes, on both builds | `async-super-call-body.js` goes from fail to pass. No other verdict changed; five fail on both |
+| The test projects | Pass. Integration has twenty new cases: 6,788 |
+
 ## 7. What 6 leaves
 
 | Left to | What |
@@ -289,7 +301,7 @@ The harness is this session's own, and is kept in no repository.
 | 185a | Q-6-3 option 1: row NE1's rest is taken as 6f |
 | 186a | Q-6-4 option 1: names from literal keys are no defect |
 
-**Open, found during 6a:**
+**Found during 6a, answered 2026-12-22** (187a: option 1, before 6b; section 6a-1):
 
 | # | Question | Options | Recommended |
 |---|---|---|---|

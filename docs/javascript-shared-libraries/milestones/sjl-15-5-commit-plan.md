@@ -62,7 +62,8 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 5e | The mixed `switch` compiles; 3d-06 found to be no defect | 1 file | Done: `59a0d616`, merged by Broiler-Platform/Broiler.JS#1195 (`8ca370d7`, 2026-12-22). One recorded move (179a); 3d-06's record corrected and two order differences recorded open (182a) |
 | Records | The records commit after commit 5 (Broiler.JS, docs only): the cut-over record of 5a to 5e in bundle `sjl-15-001`, 3d-06's correction in place | Docs only | Done: `08fe0937`, merged by Broiler-Platform/Broiler.JS#1196 (`6bf66f20`, 2026-12-22) |
 | 6a | Functions: declarations, expressions, arrows, methods, parameters, the body ([commit 6's design](sjl-15-5-commit-6-design.md)); a fix to 5d's join first | 9 files | Done: `cd4c9481`, after the fix `aa46cad0`, on Broiler.JS branch `claude/sleepy-fermat-b9xl1r`; no pull request yet. No move |
-| **6b** | Classes, `super(...)`, the class-kind parameters | | **Next** |
+| `super` fix | `super` in an object literal's method, found wherever it stands (187a) | 1 file and its tests | Done: `13d7257e`, on the same branch. One recorded move |
+| **6b** | Classes, `super(...)`, the class-kind parameters; the object literal's `super` scan | | **Next** |
 | 6c, 6d | The Annex B copy-out reads the model; the captured-name scan reads the library's tree | | Designed |
 | 6e, 6f | R-3e-9; row NE1's rest | | Designed. Moves, taken by 184a and 185a |
 | 7 | Modules, `import()`, `import.meta` | | To design |
@@ -163,6 +164,7 @@ For 4a to 4d the prediction was no move at all against 3g, and none moved in the
 | 184a | R-3e-9 is fixed as 6e |
 | 185a | Row NE1's rest is taken as 6f: the class name at every site, the default export's among them, and no name for a parenthesised target |
 | 186a | Names from literal keys are no defect |
+| 187a | The `super` scan of an object literal's methods is fixed on its own, before 6b |
 
 `main` has moved since 163a, by the merge of the branch itself and then by 4a to 4c and the fixes between them.
 Each of 4a to 4d started from `main`, so no merge was needed; how the rule reads those merges is the base
