@@ -199,7 +199,8 @@ Anything not predicted stops the part and goes to the owner.
 ## 6a. How commit 7 was made and checked (2026-12-22)
 
 Commit 7 is on Broiler.JS branch `claude/hopeful-tesla-mziq65`, over `main` (`406089c1`): `ac3c15e1`, the name fix; `257aefab`, 7a;
-`75c8190a`, 7b; `51a9f249`, 7c.
+`75c8190a`, 7b; `51a9f249`, 7c. Their pull requests are
+Broiler-Platform/Broiler.JS#1207 to #1210, stacked in that order, and the records commit's is #1211.
 
 **Where it departs from the design.**
 
