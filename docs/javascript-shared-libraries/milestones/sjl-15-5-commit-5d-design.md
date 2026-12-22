@@ -115,7 +115,7 @@ compiles.
 | `Statements/FastCompiler.VisitFor.cs`, `…VisitVariableDeclaration.cs`, `…VisitTryStatement.cs`, `Declarations/FastCompiler.CreateFunction.cs` | Bridged callers wrap their node in the view |
 | `Syntax/SharedJoin.cs` | Lexical heads kept, but for their patterns; binding and cover patterns kept where a caller reads them |
 
-**Size**, from the engine's line count: about 600 lines changed or added. (Built: 10 files, about 330 lines added and 120 changed; the view is smaller than drafted because the keys go through the join.)
+**Size**, from the engine's line count: about 600 lines changed or added. (Built: 10 files, 470 lines added and 115 removed.)
 
 ### 4.4 Predictions
 
