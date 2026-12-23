@@ -2,7 +2,7 @@
 
 These documents turn [the feasibility report](../javascript-shared-libraries-feasibility.md) into a programme of
 milestones, `SJL-0` to `SJL-17`. Most of it is built: the areas are shared and live in both engines, but for this
-family's regular expressions (SJL-11.4). Broiler.JS's compiler is on the shared tree and model (SJL-15.5); its last commit is in review.
+family's regular expressions (SJL-11.4). Broiler.JS's compiler is on the shared tree and model since 2026-12-23 (SJL-15.5).
 
 - **What is left to do:** [the roadmap, section 4](roadmap.md#4-what-is-left).
 - **What has happened:** [the ledger](status.md). **Nothing is accepted**, because review is deferred.

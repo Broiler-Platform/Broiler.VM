@@ -1,15 +1,15 @@
-# SJL-15.5 — The commits that are left
+# SJL-15.5 — The commits
 
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
 
 SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
-model. It is planned as commits 1 to 11. **Commits 1 to 10 and their records commits are merged; 11 is built, and its pull requests are open.** All of them are
+model. It is planned as commits 1 to 11. **All of them and their records commits are merged. What is left is the rule's judged runs, below under "After commit 11".** All of them are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
 written when the work was stopped that day. Updated 2026-12-21, after commit 4d and its records commit, and again
 when commit 5's design was written. Updated 2026-12-22, when commit 6's design was written and again
-when commit 6 was merged, when commit 7's design was written, when commit 7 was built, when commit 8's design was written, and when commit 8 was built and commit 9's design was written. Updated 2026-12-23, when commit 9 was built and when commits 7 to 9 were merged, when commit 10's design was written and when it was merged, and when commit 11 was designed, built and put up for review.
+when commit 6 was merged, when commit 7's design was written, when commit 7 was built, when commit 8's design was written, and when commit 8 was built and commit 9's design was written. Updated 2026-12-23, when commit 9 was built and when commits 7 to 9 were merged, when commit 10's design was written and when it was merged, and when commit 11 was designed, built and merged.
 
 ---
 
@@ -17,17 +17,17 @@ when commit 6 was merged, when commit 7's design was written, when commit 7 was 
 
 | Item | Value |
 |---|---|
-| Last code commit | `ee9f3c07d` (commit 10e), merged by Broiler-Platform/Broiler.JS#1232. The last of commit 9 is `33391056a` (9h), merged by Broiler-Platform/Broiler.JS#1226. The last of commit 6 is `b4744a37` (6f), merged by Broiler-Platform/Broiler.JS#1205. The last of commit 5 is `59a0d616` (5e), merged by Broiler-Platform/Broiler.JS#1195; it was on Broiler.JS branch `claude/sjl-15-5-5e`, stacked on `3374fcb5` (5d, branch `claude/sjl-15-5-5d`), stacked on `fdafd287` (5c, branch `claude/sjl-15-5-5c`), `297a3d72` (5b, branch `claude/sjl-15-5-5b`) and `d6f1e218` (5a, branch `claude/sjl-15-5-5a`), which is stacked on the records commit after 4d. The one before it is `e984d1b0` (commit 4d), in Broiler-Platform/Broiler.JS#1189 |
-| Last records commit | The records commit after commit 10 (docs only), merged by Broiler-Platform/Broiler.JS#1233. The ones before it are those after 9 (Broiler-Platform/Broiler.JS#1227), 8 and 7 (Broiler-Platform/Broiler.JS#1220 and #1211), `3a29fa16`, after commit 6, merged by Broiler-Platform/Broiler.JS#1206, `08fe0937`, after commit 5, merged by Broiler-Platform/Broiler.JS#1196, and the records commit after 4d, `8a7be3a1` |
-| On Broiler.JS `main` | Commits 1 to 3g by `fa298836` (Broiler-Platform/Broiler.JS#1158), whose first parent is `18345e2b`; then each of 4a to 4d and the records commit after 4d by a pull request of its own (below); then commit 5's six commits by Broiler-Platform/Broiler.JS#1191 to #1196 (2026-12-22), each retargeted onto `main` and merged in turn (`6bf66f20`); then commit 6's ten commits by Broiler-Platform/Broiler.JS#1197 to #1206 in the same way (2026-12-22); then, on 2026-12-23, 9a and 9b by Broiler-Platform/Broiler.JS#1218 and #1219, commits 7 and 8 by Broiler-Platform/Broiler.JS#1207 to #1216, and the rest of commit 9 with the records after 8 and 9 by Broiler-Platform/Broiler.JS#1220 to #1227; then commit 10 and its records by Broiler-Platform/Broiler.JS#1228 to #1233, and the threading fix found on the way by Broiler-Platform/Broiler.JS#1234; `main` is `41451f66c` |
+| Last code commit | `79e3040c1` (commit 11d), merged by Broiler-Platform/Broiler.JS#1238. The last of commit 10 is `ee9f3c07d` (10e), merged by Broiler-Platform/Broiler.JS#1232. The last of commit 9 is `33391056a` (9h), merged by Broiler-Platform/Broiler.JS#1226. The last of commit 6 is `b4744a37` (6f), merged by Broiler-Platform/Broiler.JS#1205. The last of commit 5 is `59a0d616` (5e), merged by Broiler-Platform/Broiler.JS#1195; it was on Broiler.JS branch `claude/sjl-15-5-5e`, stacked on `3374fcb5` (5d, branch `claude/sjl-15-5-5d`), stacked on `fdafd287` (5c, branch `claude/sjl-15-5-5c`), `297a3d72` (5b, branch `claude/sjl-15-5-5b`) and `d6f1e218` (5a, branch `claude/sjl-15-5-5a`), which is stacked on the records commit after 4d. The one before it is `e984d1b0` (commit 4d), in Broiler-Platform/Broiler.JS#1189 |
+| Last records commit | `c62024538`, after commit 11, merged by Broiler-Platform/Broiler.JS#1239. The ones before it are those after 10 (Broiler-Platform/Broiler.JS#1233), 9 (Broiler-Platform/Broiler.JS#1227), 8 and 7 (Broiler-Platform/Broiler.JS#1220 and #1211), `3a29fa16`, after commit 6, merged by Broiler-Platform/Broiler.JS#1206, `08fe0937`, after commit 5, merged by Broiler-Platform/Broiler.JS#1196, and the records commit after 4d, `8a7be3a1` |
+| On Broiler.JS `main` | Commits 1 to 3g by `fa298836` (Broiler-Platform/Broiler.JS#1158), whose first parent is `18345e2b`; then each of 4a to 4d and the records commit after 4d by a pull request of its own (below); then commit 5's six commits by Broiler-Platform/Broiler.JS#1191 to #1196 (2026-12-22), each retargeted onto `main` and merged in turn (`6bf66f20`); then commit 6's ten commits by Broiler-Platform/Broiler.JS#1197 to #1206 in the same way (2026-12-22); then, on 2026-12-23, 9a and 9b by Broiler-Platform/Broiler.JS#1218 and #1219, commits 7 and 8 by Broiler-Platform/Broiler.JS#1207 to #1216, and the rest of commit 9 with the records after 8 and 9 by Broiler-Platform/Broiler.JS#1220 to #1227; then commit 10 and its records by Broiler-Platform/Broiler.JS#1228 to #1233, and the threading fix found on the way by Broiler-Platform/Broiler.JS#1234; then commit 11 and its records by Broiler-Platform/Broiler.JS#1235 to #1239; `main` is `eaf3b12e6` |
 
-**On `main` the compiler reads the shared tree and the model alone.** The bridge serves the parser package's obsolete types, and one check
-that two other engine projects call. Commit 11, not merged yet, moves that check out.
+**On `main` the compiler reads the shared tree and the model alone**, and no engine project reads the bridge, which serves the parser package's
+obsolete types until version `1.0.0`.
 
 ## Decided: the rule's base commit
 
-The base commit is `18345e2b`, the first parent of the first merge, and the after commit is the merge that brings in commit 11's records
-(answer 220a, 2026-12-23). The rule itself provides for several merges. Broiler.JS's `decision-rule-revised-2026-12-23.md`, in bundle
+The base commit is `18345e2b`, the first parent of the first merge, and the after commit is `eaf3b12e6`, the merge that brings in commit 11's
+records (answer 220a, 2026-12-23). The rule itself provides for several merges. Broiler.JS's `decision-rule-revised-2026-12-23.md`, in bundle
 `sjl-15-001`, names SJL-15.5's merges, lists the 19 others between them, and says how a difference one of those makes is read. It is filed
 before any judged run.
 
@@ -87,12 +87,12 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 10d | The compiler parses without the bridge | 26 files | Done: merged by Broiler-Platform/Broiler.JS#1231 (`9f8679f71`, 2026-12-23): `7d378e033`. No answer moves; compiling costs less |
 | 10e | The free names are the model's; two obsolete facades are left (214a) | 17 files | Done: merged by Broiler-Platform/Broiler.JS#1232 (`17f72b515`, 2026-12-23): `ee9f3c07d`. No program's answer moves |
 | Records | The records commit after commit 10 (Broiler.JS, docs only) | Docs only | Done: merged by Broiler-Platform/Broiler.JS#1233 (`84a45befe`, 2026-12-23) |
-| 11a | `eval` in a class field or a computed key is strict ([commit 11's design](sjl-15-5-commit-11-design.md)) | 1 file, a test and the changelog | Built: branch `claude/sjl-15-5-11a` (Broiler-Platform/Broiler.JS#1235, open). One recorded move, wider than designed |
-| 11a, second commit | Six answers lost between 3g and commit 6, on a block function named `arguments` in an arrow | 2 files, a test and the changelog | Built: the same branch. One recorded move |
-| 11b | The engine leaves the bridge; the build refuses the old types | 19 files | Built: branch `claude/sjl-15-5-11b` (Broiler-Platform/Broiler.JS#1236, open). No move |
-| 11c | The tests left to migrate; the benchmarks' parse | 175 snippets, a test and 7 files | Built: branch `claude/sjl-15-5-11c` (Broiler-Platform/Broiler.JS#1237, open). No product code |
-| 11d | Comments alone | 26 files | Built: branch `claude/sjl-15-5-11d` (Broiler-Platform/Broiler.JS#1238, open) |
-| Records | The records commit after commit 11, with part I's search script | Docs and the script | Built: branch `claude/sjl-15-5-records-11` (Broiler-Platform/Broiler.JS#1239, open) |
+| 11a | `eval` in a class field or a computed key is strict ([commit 11's design](sjl-15-5-commit-11-design.md)) | 1 file, a test and the changelog | Done: merged by Broiler-Platform/Broiler.JS#1235 (`48206593b`, 2026-12-23). One recorded move, wider than designed |
+| 11a, second commit | Six answers lost between 3g and commit 6, on a block function named `arguments` in an arrow | 2 files, a test and the changelog | Done: the same merge. One recorded move |
+| 11b | The engine leaves the bridge; the build refuses the old types | 19 files | Done: merged by Broiler-Platform/Broiler.JS#1236 (`ed5a17d48`, 2026-12-23). No move |
+| 11c | The tests left to migrate; the benchmarks' parse | 175 snippets, a test and 7 files | Done: merged by Broiler-Platform/Broiler.JS#1237 (`fa7af551b`, 2026-12-23). No product code |
+| 11d | Comments alone | 26 files | Done: merged by Broiler-Platform/Broiler.JS#1238 (`ca4ee1a4f`, 2026-12-23) |
+| Records | The records commit after commit 11, with part I's search script | Docs and the script | Done: merged by Broiler-Platform/Broiler.JS#1239 (`eaf3b12e6`, 2026-12-23) |
 
 Records commits are docs only: one after each of 5 to 10. The one after 4d is done.
 

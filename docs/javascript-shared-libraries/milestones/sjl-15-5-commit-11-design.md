@@ -151,7 +151,7 @@ Anything not predicted stops the part and goes to the owner.
 ## 6a. How commit 11 was made and checked (2026-12-23)
 
 Four parts on four branches of Broiler.JS, `claude/sjl-15-5-11a` to `claude/sjl-15-5-11d`, each on the one before it, with the records on
-`claude/sjl-15-5-records-11`.
+`claude/sjl-15-5-records-11`. Broiler-Platform/Broiler.JS#1235 to #1239, merged 2026-12-23.
 
 **The six lost answers** went with Broiler-Platform/Broiler.JS#1162, by two fixes to eval that its branch brought (`a12d5efc7`,
 `a60eceee1`). The call that runs eval code hands it the variables around it, and left out the one an arrow gets from its block's function. The fix is

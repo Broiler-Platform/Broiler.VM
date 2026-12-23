@@ -70,7 +70,7 @@ deterministic and free of ambient state. It is built against:
 Broiler.JS, the last of them `159fd811` (stage 8). The owner published it as `0.1.0-preview.13`, which this family
 pins. Broiler.JS's bundle reads part B met at each model commit, and parts F and G met at `159fd811`.
 
-**One condition stays live.** Until SJL-15.5 is complete, `Broiler.ECMAScript.Frontend*` takes no change but a model
+**One condition held until SJL-15.5 was complete** (2026-12-23): `Broiler.ECMAScript.Frontend*` took no change but a model
 commit, judged by its own part B, with parts F and G then taken again (Broiler.JS's decision
 D-js-last-model-commit).
 
@@ -127,11 +127,11 @@ At SJL-14 the compiler parses through the bridge, which builds its old tree from
 After SJL-15.5 nothing in the engine reads the bridge, and the bridge remains only as the implementation of the
 obsolete `Ast` and `Parser` adapter packages, until their removal version. Clause 10 judges the move.
 
-**State: in progress.** Commits 1 to 3g are merged (Broiler-Platform/Broiler.JS#1158, `fa298836`), and 4a to 4d and
+**State: done** (2026-12-23). Commits 1 to 3g are merged (Broiler-Platform/Broiler.JS#1158, `fa298836`), and 4a to 4d and
 the records commit after 4d each by a pull request of its own. Commit 5 ([its design](sjl-15-5-commit-5-design.md)) is
 done: 5a to 5e and its records commit were merged by Broiler-Platform/Broiler.JS#1191 to #1196 (2026-12-22). Commits 6 to 10
-were merged by Broiler-Platform/Broiler.JS#1197 to #1233 (2026-12-23). Commit 11 ([its design](sjl-15-5-commit-11-design.md)) is built, and its
-pull requests are open (Broiler-Platform/Broiler.JS#1235 to #1239): [the commit plan](sjl-15-5-commit-plan.md).
+were merged by Broiler-Platform/Broiler.JS#1197 to #1233 (2026-12-23). Commit 11 ([its design](sjl-15-5-commit-11-design.md)) was
+merged by Broiler-Platform/Broiler.JS#1235 to #1239 the same day: [the commit plan](sjl-15-5-commit-plan.md).
 
 ### SJL-15.6 — Evidence
 
@@ -148,7 +148,7 @@ Both engines' full suites under the rules:
 ([JSD-0088](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0088-static-semantics-move-to-the-shared-frontend.md),
 decision D-measure).
 
-**State: this family's half is run, Broiler.JS's waits on the merge of SJL-15.5's commit 11.** Its rule names its commits since 2026-12-23. Bundle
+**State: this family's half is run, Broiler.JS's is to be run.** Its rule names the base commit `18345e2b`, and its after commit is `eaf3b12e6`. Bundle
 [`sjl-15-001`](../../evidence/sjl-15-001/README.md) reads parts A to I met over both windows, and parts J and S not
 met. The exit reading over both repositories comes last.
 
