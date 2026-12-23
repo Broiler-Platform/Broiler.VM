@@ -107,6 +107,11 @@ tool was tried on six scripts and one corpus input whose change is known, and na
 the deleted test gives no difference at the base commit, and was not run at the after commit. Three names differ from the table: the controls' edits
 are in `controls-edits/`, and `tools/judged-runs/` and `tools/part-d/` came along.
 
+**The runs, 2026-12-23.** Parts A, C, D, E, H and I were run and compared, on Broiler.JS's branch `claude/sjl-15-judged-results` (`comparison/README.md` of the
+bundle). Nothing is declared yet. Parts C, D, E, H and I leave no difference the rule does not explain. Part A has one regression: an arrow function at a script's top
+level that declares a function in its body leaves a global of that name. Both commits do so, and since commits 1 to 3 the name `arguments` does too where the arrow has
+parameters, which one test262 row sees.
+
 ## 5. How a result is read
 
 | Outcome of a row | Reading |
