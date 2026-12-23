@@ -81,15 +81,16 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 8c | `arguments` in a parameter's eval (199a) | 1 file, a test and the changelog | Done on a branch: `92d3eb1e8`, Broiler-Platform/Broiler.JS#1214, open. One recorded move |
 | 8d | A variable that `delete` removed, in a function's eval code (200a) | 8 files, a test and the changelog among them | Done on a branch: `3f8a083a1`, Broiler-Platform/Broiler.JS#1215, open. One recorded move. It slows one kind of loop, and stays (202a) |
 | 8e | `Execute`'s two lists are no longer filled (201a) | 3 files | Done on a branch: `41bb62f6e`, Broiler-Platform/Broiler.JS#1216, open. No answer moves |
-| Records | The records commit after commit 8 (Broiler.JS, docs only) | Docs only | Done on branch `claude/sjl-15-5-records-8`, no pull request yet |
-| 9a | A numeric local is read before a later operand writes it, 204a ([commit 9's design](sjl-15-5-commit-9-design.md)) | 1 file, a test and the changelog | Done on branch `claude/sjl-15-5-9a`, from `main`: `16aa79791`. One recorded move |
-| 9b | A `let` loop's test and update see the iteration, and nothing of the body (205a) | 1 file, a test and the changelog | Done on branch `claude/sjl-15-5-9b`, on 9a: `4c9027d7c`. One recorded move, wider than designed |
-| 9c | A compound or logical assignment's right side is compiled once (206a) | 1 file and a test | Done on branch `claude/sjl-15-5-9c`, on 8e with 9a and 9b merged in: `ea1d78cba`. No answer moves |
-| 9d | A plan of each loop with variables of its own | 3 files | Done on branch `claude/sjl-15-5-9d`: `fc3a9b86b`. No move |
-| 9e | The numeric tier's analyses | 11 files | Done on branch `claude/sjl-15-5-9e`: `9b7d750cc`. No move |
-| 9f | The guarded numeric trees | 8 files | Done on branch `claude/sjl-15-5-9f`: `156c37261`. No move |
-| 9g | The loops; the for-loop pass serves the fallback alone (208a) | 13 files and a test | Done on branch `claude/sjl-15-5-9g`: `47b0cd7bf`. No move |
-| Records | The records commit after commit 9 (Broiler.JS, docs only) | Docs only | Done on branch `claude/sjl-15-5-records-9`, no pull request yet |
+| Records | The records commit after commit 8 (Broiler.JS, docs only) | Docs only | Done on a branch: Broiler-Platform/Broiler.JS#1220, open |
+| 9a | A numeric local is read before a later operand writes it, 204a ([commit 9's design](sjl-15-5-commit-9-design.md)) | 1 file, a test and the changelog | Done on branch `claude/sjl-15-5-9a` (Broiler-Platform/Broiler.JS#1218, open), from `main`: `16aa79791`. One recorded move |
+| 9b | A `let` loop's test and update see the iteration, and nothing of the body (205a) | 1 file, a test and the changelog | Done on branch `claude/sjl-15-5-9b` (Broiler-Platform/Broiler.JS#1219, open), on 9a: `4c9027d7c`. One recorded move, wider than designed |
+| 9c | A compound or logical assignment's right side is compiled once (206a) | 1 file and a test | Done on branch `claude/sjl-15-5-9c` (Broiler-Platform/Broiler.JS#1221, open), on 8e with 9a and 9b merged in: `ea1d78cba`. No answer moves |
+| 9d | A plan of each loop with variables of its own | 3 files | Done on branch `claude/sjl-15-5-9d` (Broiler-Platform/Broiler.JS#1222, open): `fc3a9b86b`. No move |
+| 9e | The numeric tier's analyses | 11 files | Done on branch `claude/sjl-15-5-9e` (Broiler-Platform/Broiler.JS#1223, open): `9b7d750cc`. No move |
+| 9f | The guarded numeric trees | 8 files | Done on branch `claude/sjl-15-5-9f` (Broiler-Platform/Broiler.JS#1224, open): `156c37261`. No move |
+| 9g | The loops; the for-loop pass serves the fallback alone (208a) | 13 files and a test | Done on branch `claude/sjl-15-5-9g` (Broiler-Platform/Broiler.JS#1225, open): `47b0cd7bf`. No move |
+| 9h | An assignment to a name found at run time stores once, and only where it assigns (209a, 210a) | 1 file, 2 tests and the changelog | Done on branch `claude/sjl-15-5-9h` (Broiler-Platform/Broiler.JS#1226, open): `33391056a`. One recorded move |
+| Records | The records commit after commit 9 (Broiler.JS, docs only) | Docs only | Done on a branch: Broiler-Platform/Broiler.JS#1227, open |
 | **10** | The bridge leaves the compiler | Deletes the bridged tree behind row FC1's facade | To design |
 | 11 | Tests and records | | To design |
 
@@ -207,6 +208,8 @@ For 4a to 4d the prediction was no move at all against 3g, and none moved in the
 | 206a | The right side is compiled once, for logical and compound assignments, as 9c |
 | 207a | The deferral instruments move to commit 10, with the free-name scan |
 | 208a | The for-loop pass stays for the fallback and `check` mode until commit 10 |
+| 209a | A logical assignment that does not assign stores nothing, as 9h |
+| 210a | The right side of a plain `=` is compiled once too, as 9h |
 
 `main` has moved since 163a, by the merge of the branch itself and then by 4a to 4c and the fixes between them.
 Each of 4a to 4d started from `main`, so no merge was needed; how the rule reads those merges is the base

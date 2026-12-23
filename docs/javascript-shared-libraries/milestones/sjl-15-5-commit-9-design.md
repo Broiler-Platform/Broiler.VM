@@ -178,7 +178,7 @@ Anything not predicted stops the part and goes to the owner.
 
 ## 6a. How commit 9 was made and checked (2026-12-23)
 
-Seven commits on seven branches, `claude/sjl-15-5-9a` to `claude/sjl-15-5-9g`, pushed, with no pull request yet. 9a and 9b stand on
+Seven commits on seven branches, `claude/sjl-15-5-9a` to `claude/sjl-15-5-9g`: Broiler-Platform/Broiler.JS#1218 to #1225, but for #1220, all open. 9a and 9b stand on
 `main`; 9c stands on 8e with both merged in.
 
 **Departures from the design.**
@@ -203,7 +203,7 @@ Seven commits on seven branches, `claude/sjl-15-5-9a` to `claude/sjl-15-5-9g`, p
 
 A destructuring update, `[i] = [i + 1]`, failed to compile in 9g's first form, and no file of the corpus showed it; a probe did.
 
-**Found on the way, not fixed** (Q-9-7 and Q-9-8): a logical assignment that stores where it should not, and a plain `=` that still
+**Found on the way** (Q-9-7 and Q-9-8), and fixed after as 9h (Broiler-Platform/Broiler.JS#1226): a logical assignment that stores where it should not, and a plain `=` that still
 compiles its right side twice. A function in a loop's head that reads a name declared later in the head does not find it; that joins
 the recorded item on loop heads.
 
@@ -242,5 +242,10 @@ the recorded item on loop heads.
 |---|---|---|---|
 | **Q-9-7** | `x \|\|= 2` on a name found at run time stores the old value where it should store nothing: a setter runs, and a read-only global throws in strict code. Fix it? | (1) Yes, on its own, after 9g; (2) keep it recorded | (1): valid code throws, and 9c left one place to change |
 | **Q-9-8** | `a = (b = …)` to such names doubles the code per level, as `+=` did. Compile it once? | (1) Yes, with Q-9-7's fix; (2) keep it recorded | (1): the cause and the cure are 9c's |
+
+**Answered 2026-12-23**, both by option 1: 209a (Q-9-7) and 210a (Q-9-8), as 9h.
+
+**Found with 9h, not fixed.** A function called from inside a `with` finds the names of the `with` object where it reads a global:
+with `h = () => String(1)`, `with ({ String: () => 'x' }) h()` gives `x`. It was so before commit 7.
 
 The base-commit question (the plan's open item) is not asked again here. It does not block commit 9.
