@@ -3,7 +3,7 @@
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
 
 SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
-model. It is planned as commits 1 to 11. **Commits 1 to 10 and their records commits are merged; 11 is left.** All of them are
+model. It is planned as commits 1 to 11. **Commits 1 to 10 and their records commits are merged; 11 is built.** All of them are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
@@ -24,21 +24,12 @@ when commit 6 was merged, when commit 7's design was written, when commit 7 was 
 **On `main` the compiler reads the shared tree and the model alone.** The bridge serves the parser package's obsolete types, and one check
 that two other engine projects call, which commit 11 moves out of it.
 
-## Still to decide: the rule's base commit
+## Decided: the rule's base commit
 
-**What is the rule's base commit now?** Bundle `sjl-15-001`'s rule (Broiler.JS) judges SJL-15.5 as *one merge
-whose first parent is the base commit*. Broiler-Platform/Broiler.JS#1158 merged commits 1 to 3g on their own, so
-that shape no longer exists. Commits 4a to 4d were then merged one by one, and fixes that change answers went into
-`main` between them (Broiler-Platform/Broiler.JS#1161, and #1163 to #1187). The choices are:
-
-- **(a)** a dated revision of the rule, filed before any judged run, that keeps `18345e2b` as the base and names
-  the merge that lands commit 11 as the after commit. This is the recommendation: nothing has been judged yet,
-  and no work is repeated;
-- **(b)** taking the rest as a second window, with its own base and after runs.
-
-This is the owner's choice, asked again as Q-11-4 of commit 11's design. It was asked to be decided before commit 4a and was not. It does not block commits
-5 to 11, and it does block the base runs (step B-4 below). Either choice now also has to say how the fixes merged
-between the series' commits are read.
+The base commit is `18345e2b`, the first parent of the first merge, and the after commit is the merge that brings in commit 11's records
+(answer 220a, 2026-12-23). The rule itself provides for several merges. Broiler.JS's `decision-rule-revised-2026-12-23.md`, in bundle
+`sjl-15-001`, names SJL-15.5's merges, lists the 19 others between them, and says how a difference one of those makes is read. It is filed
+before any judged run.
 
 ---
 
@@ -96,12 +87,12 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 10d | The compiler parses without the bridge | 26 files | Done: merged by Broiler-Platform/Broiler.JS#1231 (`9f8679f71`, 2026-12-23): `7d378e033`. No answer moves; compiling costs less |
 | 10e | The free names are the model's; two obsolete facades are left (214a) | 17 files | Done: merged by Broiler-Platform/Broiler.JS#1232 (`17f72b515`, 2026-12-23): `ee9f3c07d`. No program's answer moves |
 | Records | The records commit after commit 10 (Broiler.JS, docs only) | Docs only | Done: merged by Broiler-Platform/Broiler.JS#1233 (`84a45befe`, 2026-12-23) |
-| 11a | `eval` in a class field or a computed key is strict ([commit 11's design](sjl-15-5-commit-11-design.md)) | | Designed, asked (Q-11-2) |
-| 11a, second commit | Six answers lost between 3g and commit 6, on a block function named `arguments` in an arrow | | Designed, asked (Q-11-5) |
-| 11b | The engine leaves the bridge; the build refuses the old types | | Designed |
-| 11c | The tests left to migrate; the benchmarks' parse | | Designed, asked (Q-11-3) |
-| 11d | Comments alone | | Designed |
-| Records | The records commit after commit 11, with part I's search script | Docs and the script | Designed |
+| 11a | `eval` in a class field or a computed key is strict ([commit 11's design](sjl-15-5-commit-11-design.md)) | 1 file, a test and the changelog | Built: branch `claude/sjl-15-5-11a`. One recorded move, wider than designed |
+| 11a, second commit | Six answers lost between 3g and commit 6, on a block function named `arguments` in an arrow | 2 files, a test and the changelog | Built: the same branch. One recorded move |
+| 11b | The engine leaves the bridge; the build refuses the old types | 19 files | Built: branch `claude/sjl-15-5-11b`. No move |
+| 11c | The tests left to migrate; the benchmarks' parse | 175 snippets, a test and 7 files | Built: branch `claude/sjl-15-5-11c`. No product code |
+| 11d | Comments alone | 26 files | Built: branch `claude/sjl-15-5-11d` |
+| Records | The records commit after commit 11, with part I's search script | Docs and the script | Built: branch `claude/sjl-15-5-records-11` |
 
 Records commits are docs only: one after each of 5 to 10. The one after 4d is done.
 
@@ -219,6 +210,8 @@ For 4a to 4d the prediction was no move at all against 3g, and none moved in the
 | 208a | The for-loop pass stays for the fallback and `check` mode until commit 10 |
 | 209a | A logical assignment that does not assign stores nothing, as 9h |
 | 210a | The right side of a plain `=` is compiled once too, as 9h |
+| 211a to 216a | In [commit 10's design](sjl-15-5-commit-10-design.md), section 8 |
+| 217a to 221a | In [commit 11's design](sjl-15-5-commit-11-design.md), section 7 |
 
 `main` has moved since 163a, by the merge of the branch itself and then by 4a to 4c and the fixes between them.
 Each of 4a to 4d started from `main`, so no merge was needed; how the rule reads those merges is the base

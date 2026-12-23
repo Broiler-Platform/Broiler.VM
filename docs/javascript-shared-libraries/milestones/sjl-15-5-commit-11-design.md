@@ -3,7 +3,7 @@
 [← Commit plan](sjl-15-5-commit-plan.md) · [Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md)
 
 Written 2026-12-23. This is step 1 of commit 11, the design on paper: what it takes, the files, and a prediction for
-every check. Five points are the owner's (Q-11-1 to Q-11-5, section 7).
+every check. Five points were the owner's (Q-11-1 to Q-11-5, section 7), answered the same day.
 
 All of commit 11 changes Broiler.JS. Paths below are under `Broiler.JS/`, unless they say otherwise.
 
@@ -148,6 +148,38 @@ choice. No code line changes.
 
 Anything not predicted stops the part and goes to the owner.
 
+## 6a. How commit 11 was made and checked (2026-12-23)
+
+Four parts on four branches of Broiler.JS, `claude/sjl-15-5-11a` to `claude/sjl-15-5-11d`, each on the one before it, with the records on
+`claude/sjl-15-5-records-11`.
+
+**The six lost answers** went with Broiler-Platform/Broiler.JS#1162, by two fixes to eval that its branch brought (`a12d5efc7`,
+`a60eceee1`). The call that runs eval code hands it the variables around it, and left out the one an arrow gets from its block's function. The fix is
+three places of a line or two. It also rights 3a-06 and 3a-15, the same fault. Of 672 variants 153 are righted and none made wrong.
+
+**Departures from the design.**
+
+- **11a moves more than eval.** A name used in a computed key or a field without an eval was no strict reference either:
+  `class A { [undeclared = 1] = 1 }` made a global. 110 of the 199 lowered trees that move do so for this. It is the same correction.
+- **Finding 3 was wrong.** The compiler used one more obsolete type, the parser package's list pool, which it only passed around. It is
+  gone, and four public overloads that take it are obsolete.
+- **The test for the bridge** stands in the integration tests, which hold every engine assembly, and not in the architecture project.
+- **175 snippets became tests**, not 82: those of commits 3c to 3g too, but for four, whose answer depends on the stack or is a known wrong one. They cover the groups
+  of finding 6 that were missing.
+- **The rule already allowed several merges**, so the revision of answer 220a names them, and says how the changes between are read.
+
+**11b broke a `switch` on number cases for a while**, by two overloads taken for twins. The old snippets found it, and a sample of 1,500 lowered trees had not.
+
+| Check | Result |
+|---|---|
+| Lowered trees, 277,320 compiles, 11d against 10e | 199 files differ, as sloppy script and as eval code of a sloppy function: 110 by a name's strict lookup, 89 by the arguments of an `eval` call, all in class code. Strict and module code: identical |
+| 5,378 probes of commits 7 to 10 | One moved, to the specification's answer: a class field's eval in a `with` |
+| Refusals of function text, 488 texts for the four constructors, 360 refused | Message, type and place identical, 11b against 11a |
+| test262, 2,999 tests: every language and Annex B test with an eval, and those of classes, computed names, `arguments`, arrows, `switch` and the function constructors | 13 fail on 11d, and all 13 fail on 10e too: 12 on another realm's prototypes, 1 on `import()` |
+| The six test projects at 11d | Pass: 7,420 (Integration), 3,772 (BuiltIns, 3 not run), 664 (Parser), 1,611 (Compiler), 30 (Architecture), 268 (Modules). At 11a they pass too |
+| Controls of the two new guards | An old type used in an engine project fails the build, and a call of the bridge fails the test |
+| 11d | Every changed line of code is a comment |
+
 ## 7. Questions for the owner
 
 | # | Question | Options | Recommended |
@@ -158,7 +190,17 @@ Anything not predicted stops the part and goes to the owner.
 | **Q-11-4** | The rule's base commit, open since commit 4a? | (1) A dated revision of the rule, filed before any judged run: the base stays `18345e2b`, the after commit is the merge that ends commit 11, and the fixes merged between are listed; (2) the rest as a second window with its own base | (1): nothing has been judged yet, and no work is repeated |
 | **Q-11-5** | The six lost answers (finding 9)? | (1) Find the commit and fix it, beside 11a; back to the owner if it is no small fix; (2) record them open | (1): they were right, and a commit of this work or beside it broke them. The form is rare, so (2) harms few |
 
-Q-11-4 is asked now because the records commit is the last place to file the revision before the base runs (step B-4).
+**Answered 2026-12-23**, each by option 1:
+
+| Answer | Decision |
+|---|---|
+| 217a | Q-11-1: 11a to 11d as drafted, one records commit after |
+| 218a | Q-11-2: eval in class code is fixed, as 11a, from `main` |
+| 219a | Q-11-3: the benchmarks measure the parse the compiler makes, and older figures do not compare |
+| 220a | Q-11-4: the base commit stays `18345e2b`; a dated revision of the rule names the merges and lists the fixes between them |
+| 221a | Q-11-5: the six lost answers are found and fixed, beside 11a |
+
+Q-11-4 was asked then because the records commit is the last place to file the revision before the base runs (step B-4).
 
 ## 8. What SJL-15.5 leaves
 
