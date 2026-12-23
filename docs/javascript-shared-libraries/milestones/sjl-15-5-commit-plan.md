@@ -87,12 +87,12 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 10d | The compiler parses without the bridge | 26 files | Done: merged by Broiler-Platform/Broiler.JS#1231 (`9f8679f71`, 2026-12-23): `7d378e033`. No answer moves; compiling costs less |
 | 10e | The free names are the model's; two obsolete facades are left (214a) | 17 files | Done: merged by Broiler-Platform/Broiler.JS#1232 (`17f72b515`, 2026-12-23): `ee9f3c07d`. No program's answer moves |
 | Records | The records commit after commit 10 (Broiler.JS, docs only) | Docs only | Done: merged by Broiler-Platform/Broiler.JS#1233 (`84a45befe`, 2026-12-23) |
-| 11a | `eval` in a class field or a computed key is strict ([commit 11's design](sjl-15-5-commit-11-design.md)) | 1 file, a test and the changelog | Built: branch `claude/sjl-15-5-11a`. One recorded move, wider than designed |
+| 11a | `eval` in a class field or a computed key is strict ([commit 11's design](sjl-15-5-commit-11-design.md)) | 1 file, a test and the changelog | Built: branch `claude/sjl-15-5-11a` (Broiler-Platform/Broiler.JS#1235, open). One recorded move, wider than designed |
 | 11a, second commit | Six answers lost between 3g and commit 6, on a block function named `arguments` in an arrow | 2 files, a test and the changelog | Built: the same branch. One recorded move |
-| 11b | The engine leaves the bridge; the build refuses the old types | 19 files | Built: branch `claude/sjl-15-5-11b`. No move |
-| 11c | The tests left to migrate; the benchmarks' parse | 175 snippets, a test and 7 files | Built: branch `claude/sjl-15-5-11c`. No product code |
-| 11d | Comments alone | 26 files | Built: branch `claude/sjl-15-5-11d` |
-| Records | The records commit after commit 11, with part I's search script | Docs and the script | Built: branch `claude/sjl-15-5-records-11` |
+| 11b | The engine leaves the bridge; the build refuses the old types | 19 files | Built: branch `claude/sjl-15-5-11b` (Broiler-Platform/Broiler.JS#1236, open). No move |
+| 11c | The tests left to migrate; the benchmarks' parse | 175 snippets, a test and 7 files | Built: branch `claude/sjl-15-5-11c` (Broiler-Platform/Broiler.JS#1237, open). No product code |
+| 11d | Comments alone | 26 files | Built: branch `claude/sjl-15-5-11d` (Broiler-Platform/Broiler.JS#1238, open) |
+| Records | The records commit after commit 11, with part I's search script | Docs and the script | Built: branch `claude/sjl-15-5-records-11` (Broiler-Platform/Broiler.JS#1239, open) |
 
 Records commits are docs only: one after each of 5 to 10. The one after 4d is done.
 
