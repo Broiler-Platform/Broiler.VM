@@ -1,9 +1,9 @@
 # The shared JavaScript libraries programme — roadmap
 
 The programme gives Broiler.VM's JavaScript profile and Broiler.JS one shared implementation of each JavaScript
-language algorithm, data set and front-end stage. **Every area is now shared and live in both engines, but for two:**
-Broiler.VM still has its own regular-expression matcher (SJL-11.4), and Broiler.JS's compiler is half way onto the
-shared tree (SJL-15.5). This roadmap says what is left.
+language algorithm, data set and front-end stage. **Every area is now shared and live in both engines, but for one:**
+Broiler.VM still has its own regular-expression matcher (SJL-11.4). Broiler.JS's compiler is on the shared tree and model, and
+the last commit of that move (SJL-15.5) is in review. This roadmap says what is left.
 
 - **State** is in [the ledger](status.md). This file moves no row there.
 - **Each milestone's scope and exit gate** are in its [milestone file](milestones/).
@@ -124,7 +124,7 @@ record is in Broiler.JS's `docs/evidence/lanes/`.
 
 | # | Work | Repository | Waits on | Done when |
 |---|---|---|---|---|
-| 1 | **SJL-15.5, commit 11**: tests, records and the last reads of the bridge; commits 1 to 10 are merged (the last by Broiler-Platform/Broiler.JS#1228 to #1234). [Commit plan](milestones/sjl-15-5-commit-plan.md) | Broiler.JS | Nothing | Commit 11 is merged and nothing in the engine reads the bridge |
+| 1 | **SJL-15.5, commit 11**: built, its pull requests open (Broiler-Platform/Broiler.JS#1235 to #1239); commits 1 to 10 are merged. [Commit plan](milestones/sjl-15-5-commit-plan.md) | Broiler.JS | Review and merge, in order | Commit 11 is merged and nothing in the engine reads the bridge |
 | 2 | **SJL-14, part I**: the parse measurement | Broiler.JS | A lane session | Part I is read (clause 6) |
 | 3 | **SJL-3, part C**: the third and last measurement, under [its revised rule](../evidence/sjl-3-001/decision-rule-revised-2026-11-18.md) | Broiler.VM | A lane session | Part C is read (clause 13) |
 | 4 | **SJL-11.5, part B**: the regular-expression measurement | Broiler.JS | A lane session | Part B is read. It is no gate clause |
@@ -132,7 +132,7 @@ record is in Broiler.JS's `docs/evidence/lanes/`.
 | 6 | **SJL-11.4**: Broiler.VM onto Broiler.Regex. [Package](milestones/sjl-11-regexp.md) | Broiler.VM | Decision 2 below | `JsRegExpMatcher` is deleted and its public types are gone from the API baseline |
 | 7 | **SJL-11.6**: evidence and clauses 4 to 13, with the exit reading | Both | 6 | Every clause is read |
 | 8 | **SJL-14.6**: the bundle's `manifest.json`, clauses 1 to 6, and the exit reading | Broiler.JS | 2 | Every clause is read |
-| 9 | **SJL-15.6**: Broiler.JS's runs and judgement, then the exit reading over both repositories | Both | 1, and decisions 1 and 3 | Every clause is read |
+| 9 | **SJL-15.6**: Broiler.JS's runs and judgement, then the exit reading over both repositories | Both | 1, and decision 3 | Every clause is read |
 | 10 | **SJL-16**: [close-out](milestones/sjl-16-close-out.md) | All | 7, 8 and 9 | Its gate is met |
 
 **Items 2 to 5 share one lane** and can be taken in one sitting, one measurement at a time with nothing else
@@ -143,11 +143,11 @@ left in Broiler.VM, and none of SJL-15.5's files.
 
 ### 4.2 Open decisions
 
-Each is the owner's. The first three block work; the others do not.
+Each is the owner's. Decisions 2 and 3 block work, and 4 the gates; the others do not. Decision 1 is taken.
 
 | # | Question | Blocks | Recommendation |
 |---|---|---|---|
-| 1 | **What is SJL-15.5's base commit**, now that commits 1 to 6 are merged on their own, with fixes between them? | 9 | Revise the rule: keep `18345e2b` as the base. See [the commit plan](milestones/sjl-15-5-commit-plan.md#still-to-decide-the-rules-base-commit) |
+| 1 | *Decided 2026-12-23 (answer 220a):* SJL-15.5's base commit stays `18345e2b`, and the after commit is the merge of commit 11's records. See [the commit plan](milestones/sjl-15-5-commit-plan.md#decided-the-rules-base-commit) | Nothing | Taken |
 | 2 | **How does bundle `sjl-11-001`'s rule admit** the evidence workflow's change of 2026-10-30 and the loss of row S5? | 6 | One dated rule file, before any base run |
 | 3 | **How is SJL-15's clause 5 closed?** Part S, which judges it, is read not met, on test262 module files the census reads as scripts | 9 | Revise the clause to admit those census lines by list, as weaker evidence |
 | 4 | **What happens to SJL-4's clause 9**, and to any of SJL-3's clause 13 and SJL-14's clause 6 that stay unmet? | The gates | Wait until they are the only unmet clauses, as [SJL-D-23](decisions.md#sjl-d-23)'s trigger (b) says |

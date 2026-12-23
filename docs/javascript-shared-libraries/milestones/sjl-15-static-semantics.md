@@ -130,7 +130,8 @@ obsolete `Ast` and `Parser` adapter packages, until their removal version. Claus
 **State: in progress.** Commits 1 to 3g are merged (Broiler-Platform/Broiler.JS#1158, `fa298836`), and 4a to 4d and
 the records commit after 4d each by a pull request of its own. Commit 5 ([its design](sjl-15-5-commit-5-design.md)) is
 done: 5a to 5e and its records commit were merged by Broiler-Platform/Broiler.JS#1191 to #1196 (2026-12-22). Commits 6 to 10
-were merged by Broiler-Platform/Broiler.JS#1197 to #1233 (2026-12-23). Commit 11 ([its design](sjl-15-5-commit-11-design.md)) is left: [the commit plan](sjl-15-5-commit-plan.md).
+were merged by Broiler-Platform/Broiler.JS#1197 to #1233 (2026-12-23). Commit 11 ([its design](sjl-15-5-commit-11-design.md)) is built, and its
+pull requests are open (Broiler-Platform/Broiler.JS#1235 to #1239): [the commit plan](sjl-15-5-commit-plan.md).
 
 ### SJL-15.6 — Evidence
 
@@ -147,7 +148,7 @@ Both engines' full suites under the rules:
 ([JSD-0088](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0088-static-semantics-move-to-the-shared-frontend.md),
 decision D-measure).
 
-**State: this family's half is run, Broiler.JS's waits on SJL-15.5.** Bundle
+**State: this family's half is run, Broiler.JS's waits on the merge of SJL-15.5's commit 11.** Its rule names its commits since 2026-12-23. Bundle
 [`sjl-15-001`](../../evidence/sjl-15-001/README.md) reads parts A to I met over both windows, and parts J and S not
 met. The exit reading over both repositories comes last.
 

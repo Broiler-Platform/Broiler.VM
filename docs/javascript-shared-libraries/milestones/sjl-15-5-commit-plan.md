@@ -3,13 +3,13 @@
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
 
 SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
-model. It is planned as commits 1 to 11. **Commits 1 to 10 and their records commits are merged; 11 is built.** All of them are
+model. It is planned as commits 1 to 11. **Commits 1 to 10 and their records commits are merged; 11 is built, and its pull requests are open.** All of them are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
 written when the work was stopped that day. Updated 2026-12-21, after commit 4d and its records commit, and again
 when commit 5's design was written. Updated 2026-12-22, when commit 6's design was written and again
-when commit 6 was merged, when commit 7's design was written, when commit 7 was built, when commit 8's design was written, and when commit 8 was built and commit 9's design was written. Updated 2026-12-23, when commit 9 was built and when commits 7 to 9 were merged, when commit 10's design was written and when it was merged, and when commit 11's design was written.
+when commit 6 was merged, when commit 7's design was written, when commit 7 was built, when commit 8's design was written, and when commit 8 was built and commit 9's design was written. Updated 2026-12-23, when commit 9 was built and when commits 7 to 9 were merged, when commit 10's design was written and when it was merged, and when commit 11 was designed, built and put up for review.
 
 ---
 
@@ -22,7 +22,7 @@ when commit 6 was merged, when commit 7's design was written, when commit 7 was 
 | On Broiler.JS `main` | Commits 1 to 3g by `fa298836` (Broiler-Platform/Broiler.JS#1158), whose first parent is `18345e2b`; then each of 4a to 4d and the records commit after 4d by a pull request of its own (below); then commit 5's six commits by Broiler-Platform/Broiler.JS#1191 to #1196 (2026-12-22), each retargeted onto `main` and merged in turn (`6bf66f20`); then commit 6's ten commits by Broiler-Platform/Broiler.JS#1197 to #1206 in the same way (2026-12-22); then, on 2026-12-23, 9a and 9b by Broiler-Platform/Broiler.JS#1218 and #1219, commits 7 and 8 by Broiler-Platform/Broiler.JS#1207 to #1216, and the rest of commit 9 with the records after 8 and 9 by Broiler-Platform/Broiler.JS#1220 to #1227; then commit 10 and its records by Broiler-Platform/Broiler.JS#1228 to #1233, and the threading fix found on the way by Broiler-Platform/Broiler.JS#1234; `main` is `41451f66c` |
 
 **On `main` the compiler reads the shared tree and the model alone.** The bridge serves the parser package's obsolete types, and one check
-that two other engine projects call, which commit 11 moves out of it.
+that two other engine projects call. Commit 11, not merged yet, moves that check out.
 
 ## Decided: the rule's base commit
 
@@ -151,7 +151,7 @@ For 4a to 4d the prediction was no move at all against 3g, and none moved in the
 | Step | What |
 |---|---|
 | B-2 | A local test262 run that names every path that changed |
-| B-3 | The pull request |
+| B-3 | The pull request. *Done otherwise: each commit had its own, Broiler-Platform/Broiler.JS#1158 to #1239* |
 | B-4 to B-9 | Base and after runs of the rule's parts A to I, and the per-part judgement |
 | B-10 | Part J, the measurement, on the owner's lane `win-x64-r7-5800x`. It is a rule part and no gate clause |
 | SJL-15.6 | The exit reading over both repositories; Broiler.VM's records catch up on Broiler.JS's merges |
