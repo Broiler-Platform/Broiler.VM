@@ -175,6 +175,40 @@ noise, it comes back to the owner.
 
 Anything not predicted stops the part and goes to the owner.
 
+## 6a. How commit 10 was made and checked (2026-12-23)
+
+Five commits on five branches of Broiler.JS, `claude/sjl-15-5-10a` to `claude/sjl-15-5-10e`, each on the one before it; 10a is on `main`. No
+pull request is open yet.
+
+**Departures from the design.**
+
+- **10b takes part of 10d.** Entering each child by its library node, the plan's statements built without a node, and `FastCompiler`'s
+  base class went with the fallback. Kept apart, the entry would have needed a second stack guard between the two parts.
+- **The bridge refused one source itself**, an import attribute other than `type`, which section 4.4 did not know. The compiler does it now,
+  with the same message.
+- **The capture-layout check does not count an arrow's `this`**, only the deferral counter does: the check leaves `this` out on both sides by
+  its own rule.
+- **The comparison leaves out one number**, where a body with variables of its own begins. 10c takes it from the parameters' end, which
+  parts the same positions; 216 probes were made for it, and all agree with node.
+
+| Check | Result |
+|---|---|
+| Lowered trees, 277,320 compiles, 10b against 10a | 3 files differ and no answer does: a column in two, and in one a key read from the script's text and not from a constant |
+| The same, 10e against 10b | Identical. 10c and 10d over 6,000 compiles each: identical |
+| With the eleven off-by-default switches on, 4,940 compiles | Identical |
+| Deliberate mistakes | 12 of 13 found. The other changes no answer in the 216 probes |
+| test262 | `test/language`, 23,645 tests, on 10a and 10e: running, not finished when this was written. 10a against `main`, 2,188 tests: no verdict changed |
+| The six test projects, at 10a and 10e | Pass. At 10b, 10c and 10d: not finished when this was written |
+| 5,378 probes, 10e against 10a | Unchanged. Seven more never end by their own source, on both |
+| Source 9,000 levels deep, on stacks of 0.5 to 16 MB | Same outcome as 10a on each; without the guard it overflows at 8 MB |
+| Compile cost, 4,000 test262 files | 8 to 17% less time and 17% less memory. 14 larger files: about 25% and 14% |
+| A search of the compiler's project for the bridge and its types | The two obsolete facades alone |
+
+On the larger files the time falls by more than predicted, as the prediction counted the bridge and the join and not the second lowering's own work.
+
+**Found on the way**, and recorded open: a direct eval in a class field leaks its `var`. `class K { v = (eval("var x = 7"), x) }` finds `x`,
+where class code is strict and must throw. It was so before commit 7.
+
 ## 7. What 10 leaves
 
 | Left to | What |
