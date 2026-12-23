@@ -3,8 +3,8 @@
 [← Commit plan](sjl-15-5-commit-plan.md) · [Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md)
 
 Written 2026-12-22. This is step 1 of commit 9, the design on paper: what it takes, the files, and a prediction for
-every check. Six points are the owner's (Q-9-1 to Q-9-6, section 8). Nothing is built; two fixes were tried in a scratch
-copy (section 3).
+every check. Six points were the owner's (Q-9-1 to Q-9-6, section 8), answered
+the same day. Section 6a records how it was built and checked.
 
 All of commit 9 changes Broiler.JS. Paths below are under `Broiler.JS/Broiler.JavaScript.Compiler/`.
 
@@ -176,6 +176,37 @@ to the owner.
 
 Anything not predicted stops the part and goes to the owner.
 
+## 6a. How commit 9 was made and checked (2026-12-23)
+
+Seven commits on seven branches, `claude/sjl-15-5-9a` to `claude/sjl-15-5-9g`, pushed, with no pull request yet. 9a and 9b stand on
+`main`; 9c stands on 8e with both merged in.
+
+**Departures from the design.**
+
+- **9b takes more.** An eval that runs in the iteration would have seen what the body declares. So did, already, an eval in the test,
+  and a plain name in a declarator, a pattern's default or a `switch` case of a function in the head. All have one cause, and are fixed.
+- **9g makes the few statements a plan adds as bridged nodes**, where section 4.7 said they would be built directly. Every child is
+  still entered by its bridged node, so they go with the rest at commit 10.
+- **9a's test for a name** treats every name from outside the function as code: a `var` can stand over a global getter.
+
+| Check | Result |
+|---|---|
+| Lowered trees, 9g against 9c: 166,392 compiles at `check`, 110,928 at `off` | Identical. Unset and `off` are identical too |
+| Lowered trees, 9a against `main`, and 9b against 9a | 8 files, and none |
+| The same with the off-by-default switches on | Checked for 9f, over 4,558 compiles: identical |
+| Deliberate mistakes | 9a 3 of 3, 9d 20 of 20, 9e 23 of 29, 9f and 9g 19 of 21. Of the eight others, six can change no answer and two change a counter alone |
+| test262, 1,458 tests, on `main`, 9b, 8e and 9g | All pass on each |
+| The six test projects, at 9b and 9g | Pass |
+| 1,913 probes and 1,200 random programs | As predicted, but for three probes that were wrong before, below |
+| Speed of the numeric loops 9a changes | No slower |
+| Compile time, 9g against 8e, over 100 large files | 1% more at the median, within the variation between runs; allocation unchanged |
+
+A destructuring update, `[i] = [i + 1]`, failed to compile in 9g's first form, and no file of the corpus showed it; a probe did.
+
+**Found on the way, not fixed** (Q-9-7 and Q-9-8): a logical assignment that stores where it should not, and a plain `=` that still
+compiles its right side twice. A function in a loop's head that reads a name declared later in the head does not find it; that joins
+the recorded item on loop heads.
+
 ## 7. What 9 leaves
 
 | Left to | What |
@@ -193,5 +224,23 @@ Anything not predicted stops the part and goes to the owner.
 | **Q-9-4** | Compile the right side once (finding 3)? | (1) Yes, as 9c, for logical and compound assignments; (2) for logical ones only, as recorded; (3) keep it recorded | (1): the cause is one |
 | **Q-9-5** | The deferral instruments? | (1) To commit 10, with the free-name scan; (2) here, as a part of their own | (1): they are off by default and compile nothing, and the plan places the scan at both commits |
 | **Q-9-6** | The for-loop pass after 9g? | (1) Kept for the fallback and `check` mode until commit 10; (2) deleted at 9g, which ends `off` mode for these loops | (1): every part so far was checked with the join off as well |
+
+**Answered 2026-12-22**, each by option 1:
+
+| Answer | Decision |
+|---|---|
+| 203a | Q-9-1: 9a to 9g as drafted, one records commit after |
+| 204a | Q-9-2: the wrong arithmetic is fixed, as 9a, from `main` |
+| 205a | Q-9-3: the eval in a loop's update is fixed, as 9b, from the same base |
+| 206a | Q-9-4: the right side is compiled once, as 9c, for logical and compound assignments |
+| 207a | Q-9-5: the deferral instruments go to commit 10 |
+| 208a | Q-9-6: the for-loop pass stays for the fallback and `check` mode until commit 10 |
+
+**Asked after the build:**
+
+| # | Question | Options | Recommended |
+|---|---|---|---|
+| **Q-9-7** | `x \|\|= 2` on a name found at run time stores the old value where it should store nothing: a setter runs, and a read-only global throws in strict code. Fix it? | (1) Yes, on its own, after 9g; (2) keep it recorded | (1): valid code throws, and 9c left one place to change |
+| **Q-9-8** | `a = (b = …)` to such names doubles the code per level, as `+=` did. Compile it once? | (1) Yes, with Q-9-7's fix; (2) keep it recorded | (1): the cause and the cure are 9c's |
 
 The base-commit question (the plan's open item) is not asked again here. It does not block commit 9.

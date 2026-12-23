@@ -196,8 +196,8 @@ second commit on 8a corrects them, merged up the stack.
 | A copy with 21 deliberate mistakes in 8a | 19 found. The other two can change no answer |
 | test262, 2,794 tests of eval, `with`, `arguments`, `delete`, functions and assignment, 7c against 8e | No verdict changed: 2,778 pass and 16 fail. Four timed out at 8e while the machine was overloaded, and pass when run again |
 | The six test projects at 8e | Pass, but for the two test rows above, which pass once corrected |
-| 8d's speed | **It slows one kind of loop.** 14 runs of each build in turn, best of six inside each, nothing deleted. A loop of plain `var` arithmetic in eval code: 156 ms for 148 ms at best and 194.5 for 179.5 at the median, so 5 to 8% slower. The same with an array: no difference (112 for 113, 137.5 for 136). `let` variables, which 8d does not touch: no difference (median ratio 0.998). A shorter loop, three runs each, showed more: 50 to 51 ms for 38 to 43. By 200a this is the owner's again (below) |
-| The cost of a direct eval, 7c against 8e | Not measured yet |
+| 8d's speed | **It slows one kind of loop.** 14 runs of each build in turn, best of six inside each, nothing deleted. A loop of plain `var` arithmetic in eval code: 156 ms for 148 ms at best and 194.5 for 179.5 at the median, so 5 to 8% slower. The same with an array: no difference (112 for 113, 137.5 for 136). `let` variables, which 8d does not touch: no difference (median ratio 0.998). A shorter loop, three runs each, showed more: 50 to 51 ms for 38 to 43. By 200a this went back to the owner, who keeps it (202a) |
+| The cost of a direct eval, 7c against 8e | The same: over four kinds the median ratio is 0.98 to 1.00 (8 runs of each). Lower was predicted |
 
 ## 7. What 8 leaves
 
@@ -232,5 +232,7 @@ second commit on 8a corrects them, merged up the stack.
 | # | Question | Options | Recommended |
 |---|---|---|---|
 | **Q-8-6** | 8d slows a tight `var` loop in eval code by 5 to 8% (section 6a). Keep it? | (1) Keep it as it is; (2) make the test cheaper first, then measure again; (3) drop it, and record the fault | (1): only variables that a function's eval code declares pay, and without it valid code throws |
+
+**Answered 2026-12-22**: 202a, option 1.
 
 The base-commit question (the plan's open item) is not asked again here. It does not block commit 8.
