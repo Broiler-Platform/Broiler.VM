@@ -3,7 +3,8 @@
 [← Commit plan](sjl-15-5-commit-plan.md) · [Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md)
 
 Written 2026-12-23. This is step 1 of commit 10, the design on paper: what it takes, the files, and a prediction for
-every check. Nothing is built. Six points are the owner's (Q-10-1 to Q-10-6, section 8).
+every check. Six points were the owner's (Q-10-1 to Q-10-6, section 8), answered
+the same day.
 
 All of commit 10 changes Broiler.JS. Paths below are under `Broiler.JS/Broiler.JavaScript.Compiler/`, unless they say otherwise.
 
@@ -192,5 +193,16 @@ Anything not predicted stops the part and goes to the owner.
 | **Q-10-4** | `FreeNameScan` (finding 4)? | (1) The facade over the model, with its differences recorded; (2) keep the old walk, obsolete and unused, which needs a dated change to `dispositions.md` and part I; (3) the facade, adding `this` as the old scan does | (1): the model's answers are the right ones, and 157a accepted the same differences in the counters |
 | **Q-10-5** | The second opinion after 10b? | (1) `check` and `off` modes go with the fallback; (2) keep the bridged comparisons until 10d, at the cost of keeping most of the old code one part longer | (1): the comparison with `main`'s build does not depend on them |
 | **Q-10-6** | `var arguments` in a direct eval (finding 3)? | (1) Keep it recorded; (2) fix it as a part of its own | (1): rare, and no part of the bridge. The fix is not tried |
+
+**Answered 2026-12-23**, each by option 1:
+
+| Answer | Decision |
+|---|---|
+| 211a | Q-10-1: 10a to 10e as drafted, one records commit after |
+| 212a | Q-10-2: the `with` leak is fixed, as 10a, from `main` |
+| 213a | Q-10-3: `FastCompiler` loses its base class, its overrides and `ToNativeExpression`, recorded as a breaking change |
+| 214a | Q-10-4: `FreeNameScan` becomes the facade over the model, its differences recorded |
+| 215a | Q-10-5: `check` and `off` modes go with the fallback, at 10b |
+| 216a | Q-10-6: a direct eval's `var arguments` stays recorded open |
 
 The base-commit question (the plan's open item) is not asked again here. It does not block commit 10.
