@@ -3,7 +3,8 @@
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Commit plan of SJL-15.5](sjl-15-5-commit-plan.md) · [Roadmap](../roadmap.md)
 
 Written 2026-12-23, after SJL-15.5's last merge. It is the detailed plan of steps B-2 to B-10, which answer 164a left until commit 11
-was done. Four points are the owner's (section 7).
+was done. Four points were the owner's (section 7), answered the
+same day.
 
 **No part has been run for this plan.** What section 3 says comes from reading the two commits, their diffs and the tools, and from building
 the tools. A revision of the rule written after a run is seen is weaker evidence, so what needs one comes first.
@@ -28,15 +29,16 @@ They answer the milestone's clauses 1 to 3, 10 and 11 for Broiler.JS. SJL-15.6 r
 |---|---|---|---|---|
 | **A** test262 | Every path's verdict at both commits, in two variants, with negative tests | 2 runs | GitHub, `test262-evidence.yml` | 65 minutes each, side by side |
 | **B** the model merges | Each model merge changes no answer | **Nothing.** Read met at each | | |
-| **C** the parse corpus | Outcome, type, message and tree of 2,270 inputs at both commits | 2 runs, a control, the classes | Container | Under an hour |
+| **C** the parse corpus | Outcome, type, message and tree of 55,751 inputs, each in its variants, at both commits | 2 runs, a control, the classes | Container | 6 minutes each |
 | **D** the closure suites | 19 named test classes pass at both commits, none of their tests deleted | 2 runs, and **a revision first** (finding 1) | Container | Minutes |
-| **E** the `semantics` vectors | Every vector matches or differs as listed | 2 runs, a control | Container | Under an hour |
+| **E** the `semantics` vectors | Every vector matches or differs as listed | 2 runs, a control | Container | 10 minutes each |
 | **F, G** the library | The model's contract, rule SL9, Native AOT | **Nothing.** Read met at `159fd811` | | |
 | **H** fuzzing | 64 mutants of each of about 500 seeds: accepted or a `SyntaxError` | 1 session of two seed lists, a control | Container | One to two hours, not measured yet |
 | **I** the deletion search | Nothing on the deletion list is left | 1 search, two controls | Container | A minute |
 | **J** compile time | No workload compiles slower than the noise | 27 runs for each workload, and a second session if the first reads met | The owner's workstation | One sitting |
 
-The times for A are those of the two runs of bundle `sjl-14-001`. The others are estimates.
+The times for A are those of the two runs of bundle `sjl-14-001`, and those for C and E of this bundle's earlier runs. The others are estimates.
+*(Corrected the same day: C's row read "2,270 inputs", which is the number of files the repository stores of them.)*
 
 **Why B, F and G need nothing.** The library's source is the same tree at `159fd811`, the last model commit, at the base and at the after
 commit. The rule judges F and G at the last model commit before the base, and B at each model commit.
@@ -100,6 +102,11 @@ changed path. B-3 is done. B-4 to B-9 are R-2 to R-6, and B-10 is R-7.
 
 The attribution tool is tried on a difference that is known, such as commit 11a's, and not on a part's population.
 
+**Done 2026-12-23**, on Broiler.JS's branch `claude/sjl-15-judged-runs`, where `judged-runs.md` is the protocol. No part was run. The attribution
+tool was tried on six scripts and one corpus input whose change is known, and named the merge of each. The tool that stands in for
+the deleted test gives no difference at the base commit, and was not run at the after commit. Three names differ from the table: the controls' edits
+are in `controls-edits/`, and `tools/judged-runs/` and `tools/part-d/` came along.
+
 ## 5. How a result is read
 
 | Outcome of a row | Reading |
@@ -131,4 +138,13 @@ A path that times out is run again alone by the workflow, and both runs are kept
 | **Q-R-3** | If a part shows a regression? | (1) Every run is finished, and all findings come at once. A fix then makes a new after commit, by a dated revision, and all after runs are taken again; the base runs stay; (2) stop at the first and fix it | (1): the after runs are taken again once at most, and not once for each finding |
 | **Q-R-4** | Items 4 and 5 of the revision of 2026-12-23, the session's reading of changes that other merges, or fixes within SJL-15.5, make? | (1) They stand: toward the specification is listed, away from it is a regression, whoever made it; (2) only a row of the correction tables admits a change, so each other one comes to the owner by row | (1): 19 merges and some 20 recorded moves are known and in the changelog. What nothing names comes to the owner under either |
 
-Q-R-4 is asked because it was filed as the session's reading. After the first run it could not be changed without weakening the evidence.
+**Answered 2026-12-23**, each by option 1:
+
+| Answer | Decision |
+|---|---|
+| 222a | Q-R-1: part D admits the one deletion by a dated revision, and its 11 sources are run instead |
+| 223a | Q-R-2: the session starts the two test262 runs, once the preparation is merged |
+| 224a | Q-R-3: every run is finished before a finding is acted on |
+| 225a | Q-R-4: items 4 and 5 of the revision of 2026-12-23 stand |
+
+Q-R-4 was asked because it was filed as the session's reading. After the first run it could not be changed without weakening the evidence.
