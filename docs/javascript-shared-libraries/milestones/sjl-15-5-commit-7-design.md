@@ -4,7 +4,7 @@
 
 Written 2026-12-22. This is step 1 of commit 7, the design on paper: what it takes, the files, and a prediction for
 every check. Five points were the owner's (Q-7-1 to Q-7-5, section 8). The owner answered all five the same day, each with
-the recommended option (answers 192a to 196a). All of it is built on a branch (section 6a) and not merged.
+the recommended option (answers 192a to 196a). All of it is built (section 6a) and was merged on 2026-12-23.
 
 All of commit 7 changes Broiler.JS. Paths below are under `Broiler.JS/Broiler.JavaScript.Compiler/` unless they name
 another project.

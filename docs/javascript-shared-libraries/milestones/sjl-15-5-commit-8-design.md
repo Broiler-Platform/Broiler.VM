@@ -180,7 +180,7 @@ Anything not predicted stops the part and goes to the owner.
 
 ## 6a. How commit 8 was made and checked (2026-12-22)
 
-Five commits on five stacked branches, `claude/sjl-15-5-8a` to `claude/sjl-15-5-8e`: Broiler-Platform/Broiler.JS#1212 to #1216, all open.
+Five commits on five stacked branches, `claude/sjl-15-5-8a` to `claude/sjl-15-5-8e`: Broiler-Platform/Broiler.JS#1212 to #1216, merged 2026-12-23.
 
 **Departures from the design.** 8a's scan first missed a destructuring into `arguments`; `check` mode found it. A rule of that scan
 that could change no answer was removed. In 8d a removed cell asks for the name again at the read or the store, in the runtime

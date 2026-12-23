@@ -178,7 +178,7 @@ Anything not predicted stops the part and goes to the owner.
 
 ## 6a. How commit 9 was made and checked (2026-12-23)
 
-Seven commits on seven branches, `claude/sjl-15-5-9a` to `claude/sjl-15-5-9g`: Broiler-Platform/Broiler.JS#1218 to #1225, but for #1220, all open. 9a and 9b stand on
+Seven commits on seven branches, `claude/sjl-15-5-9a` to `claude/sjl-15-5-9g`: Broiler-Platform/Broiler.JS#1218 to #1225, but for #1220, merged 2026-12-23. 9a and 9b stand on
 `main`; 9c stands on 8e with both merged in.
 
 **Departures from the design.**
