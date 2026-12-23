@@ -91,12 +91,12 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 9g | The loops; the for-loop pass serves the fallback alone (208a) | 13 files and a test | Done: merged by Broiler-Platform/Broiler.JS#1225 (`eb4109d45`, 2026-12-23): `47b0cd7bf`. No move |
 | 9h | An assignment to a name found at run time stores once, and only where it assigns (209a, 210a) | 1 file, 2 tests and the changelog | Done: merged by Broiler-Platform/Broiler.JS#1226 (`9f7b9f118`, 2026-12-23): `33391056a`. One recorded move |
 | Records | The records commit after commit 9 (Broiler.JS, docs only) | Docs only | Done: merged by Broiler-Platform/Broiler.JS#1227 (`c6625fe65`, 2026-12-23) |
-| **10a** | A function called from inside a `with` does not see the object, 212a ([commit 10's design](sjl-15-5-commit-10-design.md)) | 2 files, a test and the changelog | Made and checked, no pull request yet: `791fa84d6`, from `main`. One recorded move |
-| **10b** | The compiler lowers the shared tree alone (213a, 215a) | 78 files, 6,200 lines fewer | Made and checked: `5074f4739`. No answer moves; `FastCompiler` loses its base class |
-| **10c** | The compiler's scopes hold the library's nodes | 28 files | Made and checked: `d46473c55`. No move |
-| **10d** | The compiler parses without the bridge | 26 files | Made and checked: `7d378e033`. No answer moves; compiling costs less |
-| **10e** | The free names are the model's; two obsolete facades are left (214a) | 17 files | Made and checked: `ee9f3c07d`. No program's answer moves |
-| Records | The records commit after commit 10 (Broiler.JS, docs only) | Docs only | Drafted; waits for the last checks |
+| 10a | A function called from inside a `with` does not see the object, 212a ([commit 10's design](sjl-15-5-commit-10-design.md)) | 2 files, a test and the changelog | Done: merged by Broiler-Platform/Broiler.JS#1228 (`daf5350eb`, 2026-12-23): `791fa84d6`. One recorded move |
+| 10b | The compiler lowers the shared tree alone (213a, 215a) | 78 files, 6,200 lines fewer | Done: merged by Broiler-Platform/Broiler.JS#1229 (`9c08056b8`, 2026-12-23): `5074f4739`. No answer moves; `FastCompiler` loses its base class |
+| 10c | The compiler's scopes hold the library's nodes | 28 files | Done: merged by Broiler-Platform/Broiler.JS#1230 (`a5ba78925`, 2026-12-23): `d46473c55`. No move |
+| 10d | The compiler parses without the bridge | 26 files | Done: merged by Broiler-Platform/Broiler.JS#1231 (`9f8679f71`, 2026-12-23): `7d378e033`. No answer moves; compiling costs less |
+| 10e | The free names are the model's; two obsolete facades are left (214a) | 17 files | Done: merged by Broiler-Platform/Broiler.JS#1232 (`17f72b515`, 2026-12-23): `ee9f3c07d`. No program's answer moves |
+| Records | The records commit after commit 10 (Broiler.JS, docs only) | Docs only | Done: merged by Broiler-Platform/Broiler.JS#1233 (`84a45befe`, 2026-12-23) |
 | 11 | Tests and records | | To design |
 
 Records commits are docs only: one after each of 5 to 10. The one after 4d is done.

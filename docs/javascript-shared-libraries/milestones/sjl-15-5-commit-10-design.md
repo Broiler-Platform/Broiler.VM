@@ -177,8 +177,8 @@ Anything not predicted stops the part and goes to the owner.
 
 ## 6a. How commit 10 was made and checked (2026-12-23)
 
-Five commits on five branches of Broiler.JS, `claude/sjl-15-5-10a` to `claude/sjl-15-5-10e`, each on the one before it; 10a is on `main`. No
-pull request is open yet.
+Five commits on five branches of Broiler.JS, `claude/sjl-15-5-10a` to `claude/sjl-15-5-10e`, each on the one before it; 10a is on `main`.
+Broiler-Platform/Broiler.JS#1228 to #1232, merged 2026-12-23.
 
 **Departures from the design.**
 
@@ -197,8 +197,8 @@ pull request is open yet.
 | The same, 10e against 10b | Identical. 10c and 10d over 6,000 compiles each: identical |
 | With the eleven off-by-default switches on, 4,940 compiles | Identical |
 | Deliberate mistakes | 12 of 13 found. The other changes no answer in the 216 probes |
-| test262 | `test/language`, 23,645 tests, on 10a and 10e: running, not finished when this was written. 10a against `main`, 2,188 tests: no verdict changed |
-| The six test projects, at 10a and 10e | Pass. At 10b, 10c and 10d: not finished when this was written |
+| test262 | `test/language`, 23,645 tests, on 10e: 466 fail, and all 466 fail on 10a too. 10a against `main`, 2,188 tests: no verdict changed |
+| The six test projects, at 10a and 10e | Pass. 10b, 10c and 10d pass them in CI, on Linux and Windows |
 | 5,378 probes, 10e against 10a | Unchanged. Seven more never end by their own source, on both |
 | Source 9,000 levels deep, on stacks of 0.5 to 16 MB | Same outcome as 10a on each; without the guard it overflows at 8 MB |
 | Compile cost, 4,000 test262 files | 8 to 17% less time and 17% less memory. 14 larger files: about 25% and 14% |
@@ -208,6 +208,9 @@ On the larger files the time falls by more than predicted, as the prediction cou
 
 **Found on the way**, and recorded open: a direct eval in a class field leaks its `var`. `class K { v = (eval("var x = 7"), x) }` finds `x`,
 where class code is strict and must throw. It was so before commit 7.
+
+**CI found two things.** A script test read the deleted scan's words in the compiler's source; it reads the new scan's now, and is part of
+10b and 10c. And two threads that call `Eval` on one context could make one throw, on `main` before commit 10 too: Broiler-Platform/Broiler.JS#1234.
 
 ## 7. What 10 leaves
 
