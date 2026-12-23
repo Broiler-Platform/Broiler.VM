@@ -9,7 +9,7 @@ changes to Broiler.JS.
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
 written when the work was stopped that day. Updated 2026-12-21, after commit 4d and its records commit, and again
 when commit 5's design was written. Updated 2026-12-22, when commit 6's design was written and again
-when commit 6 was merged, when commit 7's design was written, when commit 7 was built, when commit 8's design was written, and when commit 8 was built and commit 9's design was written. Updated 2026-12-23, when commit 9 was built and when commits 7 to 9 were merged.
+when commit 6 was merged, when commit 7's design was written, when commit 7 was built, when commit 8's design was written, and when commit 8 was built and commit 9's design was written. Updated 2026-12-23, when commit 9 was built and when commits 7 to 9 were merged, and when commit 10's design was written.
 
 ---
 
@@ -91,7 +91,7 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 9g | The loops; the for-loop pass serves the fallback alone (208a) | 13 files and a test | Done: merged by Broiler-Platform/Broiler.JS#1225 (`eb4109d45`, 2026-12-23): `47b0cd7bf`. No move |
 | 9h | An assignment to a name found at run time stores once, and only where it assigns (209a, 210a) | 1 file, 2 tests and the changelog | Done: merged by Broiler-Platform/Broiler.JS#1226 (`9f7b9f118`, 2026-12-23): `33391056a`. One recorded move |
 | Records | The records commit after commit 9 (Broiler.JS, docs only) | Docs only | Done: merged by Broiler-Platform/Broiler.JS#1227 (`c6625fe65`, 2026-12-23) |
-| **10** | The bridge leaves the compiler | Deletes the bridged tree behind row FC1's facade | To design |
+| **10** | The bridge leaves the compiler | Deletes the bridged tree behind row FC1's facade | Designed ([commit 10's design](sjl-15-5-commit-10-design.md)), as 10a to 10e. Six questions open |
 | 11 | Tests and records | | To design |
 
 Records commits are docs only: one after each of 5 to 9. The one after 4d is done.
