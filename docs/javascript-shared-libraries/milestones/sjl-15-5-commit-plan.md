@@ -3,13 +3,13 @@
 [← Milestone SJL-15](sjl-15-static-semantics.md) · [Roadmap](../roadmap.md) · [Ledger](../status.md)
 
 SJL-15.5 moves Broiler.JS's compiler from the bridged `AstNode` tree to the shared tree and the semantic
-model. It is planned as commits 1 to 11. **Commits 1 to 6f and the records commit after 6 are done; 7 to 11 are left.** All of them are
+model. It is planned as commits 1 to 11. **Commits 1 to 9 and their records commits are merged; 10 and 11 are left.** All of them are
 changes to Broiler.JS.
 
 Written 2026-12-18. It replaces `docs/sjl-15-5-redo/STATE-AND-ROADMAP-2026-12-18.md`, the hand-over note
 written when the work was stopped that day. Updated 2026-12-21, after commit 4d and its records commit, and again
 when commit 5's design was written. Updated 2026-12-22, when commit 6's design was written and again
-when commit 6 was merged.
+when commit 6 was merged, when commit 7's design was written, when commit 7 was built, when commit 8's design was written, and when commit 8 was built and commit 9's design was written. Updated 2026-12-23, when commit 9 was built and when commits 7 to 9 were merged.
 
 ---
 
@@ -17,13 +17,13 @@ when commit 6 was merged.
 
 | Item | Value |
 |---|---|
-| Last code commit | `b4744a37` (commit 6f), merged by Broiler-Platform/Broiler.JS#1205. The last of commit 5 is `59a0d616` (5e), merged by Broiler-Platform/Broiler.JS#1195; it was on Broiler.JS branch `claude/sjl-15-5-5e`, stacked on `3374fcb5` (5d, branch `claude/sjl-15-5-5d`), stacked on `fdafd287` (5c, branch `claude/sjl-15-5-5c`), `297a3d72` (5b, branch `claude/sjl-15-5-5b`) and `d6f1e218` (5a, branch `claude/sjl-15-5-5a`), which is stacked on the records commit after 4d. The one before it is `e984d1b0` (commit 4d), in Broiler-Platform/Broiler.JS#1189 |
-| Last records commit | `3a29fa16`, the records commit after commit 6 (docs only), merged by Broiler-Platform/Broiler.JS#1206. The ones before it are `08fe0937`, after commit 5, merged by Broiler-Platform/Broiler.JS#1196, and the records commit after 4d, `8a7be3a1` |
-| On Broiler.JS `main` | Commits 1 to 3g by `fa298836` (Broiler-Platform/Broiler.JS#1158), whose first parent is `18345e2b`; then each of 4a to 4d and the records commit after 4d by a pull request of its own (below); then commit 5's six commits by Broiler-Platform/Broiler.JS#1191 to #1196 (2026-12-22), each retargeted onto `main` and merged in turn (`6bf66f20`); then commit 6's ten commits by Broiler-Platform/Broiler.JS#1197 to #1206 in the same way (2026-12-22); `main` is `406089c1` |
+| Last code commit | `33391056a` (commit 9h), merged by Broiler-Platform/Broiler.JS#1226. The last of commit 6 is `b4744a37` (6f), merged by Broiler-Platform/Broiler.JS#1205. The last of commit 5 is `59a0d616` (5e), merged by Broiler-Platform/Broiler.JS#1195; it was on Broiler.JS branch `claude/sjl-15-5-5e`, stacked on `3374fcb5` (5d, branch `claude/sjl-15-5-5d`), stacked on `fdafd287` (5c, branch `claude/sjl-15-5-5c`), `297a3d72` (5b, branch `claude/sjl-15-5-5b`) and `d6f1e218` (5a, branch `claude/sjl-15-5-5a`), which is stacked on the records commit after 4d. The one before it is `e984d1b0` (commit 4d), in Broiler-Platform/Broiler.JS#1189 |
+| Last records commit | The records commit after commit 9 (docs only), merged by Broiler-Platform/Broiler.JS#1227. The ones before it are those after 8 and 7 (Broiler-Platform/Broiler.JS#1220 and #1211), `3a29fa16`, after commit 6, merged by Broiler-Platform/Broiler.JS#1206, `08fe0937`, after commit 5, merged by Broiler-Platform/Broiler.JS#1196, and the records commit after 4d, `8a7be3a1` |
+| On Broiler.JS `main` | Commits 1 to 3g by `fa298836` (Broiler-Platform/Broiler.JS#1158), whose first parent is `18345e2b`; then each of 4a to 4d and the records commit after 4d by a pull request of its own (below); then commit 5's six commits by Broiler-Platform/Broiler.JS#1191 to #1196 (2026-12-22), each retargeted onto `main` and merged in turn (`6bf66f20`); then commit 6's ten commits by Broiler-Platform/Broiler.JS#1197 to #1206 in the same way (2026-12-22); then, on 2026-12-23, 9a and 9b by Broiler-Platform/Broiler.JS#1218 and #1219, commits 7 and 8 by Broiler-Platform/Broiler.JS#1207 to #1216, and the rest of commit 9 with the records after 8 and 9 by Broiler-Platform/Broiler.JS#1220 to #1227; `main` is `c6625fe65` |
 
-**`main` holds the expressions and the statements moved.** The compiler parses with the shared library, reads the model, and
-lowers expressions and statements from the shared tree. It still lowers functions, classes, modules, eval and the
-loops with a lexical head from the bridged tree, and keeps the bridged visitors as the fallback.
+**`main` lowers everything from the shared tree but what the bridge still carries.** The compiler parses with the shared library, reads the
+model, and lowers expressions, statements, functions, classes, modules, eval code and loops from the shared tree. The bridge still
+builds its tree: every child is entered by its bridged node, and the bridged visitors are the fallback. Both go at commit 10.
 
 ## Still to decide: the rule's base commit
 
@@ -71,10 +71,27 @@ Each commit lowers one family and leaves the rest on the bridge, so every commit
 | 6e | R-3e-9: an arrow's `var arguments` is its own | 3 files and a test | Done: `c8d9dfd5`, merged by Broiler-Platform/Broiler.JS#1204 (`5a50f168`, 2026-12-22). One recorded move (184a) |
 | 6f | Row NE1's rest: a class's name before its static elements; no name for a parenthesised target | 5 files and 2 tests | Done: `b4744a37`, merged by Broiler-Platform/Broiler.JS#1205 (`00f3b90e`, 2026-12-22). Recorded moves (185a) |
 | Records | The records commit after commit 6 (Broiler.JS, docs only) | Docs only | Done: `3a29fa16`, merged by Broiler-Platform/Broiler.JS#1206 (`406089c1`, 2026-12-22) |
-| **7** | Modules, `import()`, `import.meta` | | **Next**. To design |
-| 8 | Eval | | To design |
-| 9 | Deferral and tiering; the for-loop pass ported as its last part (180a) | | To design |
-| 10 | The bridge leaves the compiler | Deletes the bridged tree behind row FC1's facade | To design |
+| Name fix | A function's name written with an escape (195a; [commit 7's design](sjl-15-5-commit-7-design.md)) | 1 file and a test | Done: `ac3c15e1`, merged by Broiler-Platform/Broiler.JS#1207 (`5d0444ae2`, 2026-12-23). One recorded move |
+| 7a | Modules, `import()`, `import.meta`, the program's own collectors | 8 files and a test | Done: `257aefab`, merged by Broiler-Platform/Broiler.JS#1208 (`d4e882751`, 2026-12-23). No move |
+| 7b | The linker reads the model's module record (194a) | 2 files | Done: `75c8190a`, merged by Broiler-Platform/Broiler.JS#1209 (`9f878e639`, 2026-12-23). No move |
+| 7c | Eval code's `import()` loads a module not yet loaded (193a) | 1 file and a test | Done: `51a9f249`, merged by Broiler-Platform/Broiler.JS#1210 (`ac4cddf21`, 2026-12-23). One recorded move |
+| Records | The records commit after commit 7 (Broiler.JS, docs only) | Docs only | Done: `38211f0c`, merged by Broiler-Platform/Broiler.JS#1211 (`56503a9c2`, 2026-12-23) |
+| 8a | Eval: a direct eval's call, what is read before the compile, the `arguments` scan ([commit 8's design](sjl-15-5-commit-8-design.md)) | 10 files, a test among them | Done: `77f11a541`, merged by Broiler-Platform/Broiler.JS#1212 (`4195ea5e5`, 2026-12-23). No move |
+| 8b | No name for a function that a logical assignment does not define (198a) | 1 file, a test and the changelog | Done: `563e7cad8`, merged by Broiler-Platform/Broiler.JS#1213 (`8d99eb02e`, 2026-12-23). One recorded move |
+| 8c | `arguments` in a parameter's eval (199a) | 1 file, a test and the changelog | Done: `92d3eb1e8`, merged by Broiler-Platform/Broiler.JS#1214 (`dc6f30e0a`, 2026-12-23). One recorded move |
+| 8d | A variable that `delete` removed, in a function's eval code (200a) | 8 files, a test and the changelog among them | Done: `3f8a083a1`, merged by Broiler-Platform/Broiler.JS#1215 (`be6449644`, 2026-12-23). One recorded move. It slows one kind of loop, and stays (202a) |
+| 8e | `Execute`'s two lists are no longer filled (201a) | 3 files | Done: `41bb62f6e`, merged by Broiler-Platform/Broiler.JS#1216 (`8e5e29fdc`, 2026-12-23). No answer moves |
+| Records | The records commit after commit 8 (Broiler.JS, docs only) | Docs only | Done: merged by Broiler-Platform/Broiler.JS#1220 (`23e50ce95`, 2026-12-23) |
+| 9a | A numeric local is read before a later operand writes it, 204a ([commit 9's design](sjl-15-5-commit-9-design.md)) | 1 file, a test and the changelog | Done: merged by Broiler-Platform/Broiler.JS#1218 (`bfd16efd9`, 2026-12-23), from `main`: `16aa79791`. One recorded move |
+| 9b | A `let` loop's test and update see the iteration, and nothing of the body (205a) | 1 file, a test and the changelog | Done: merged by Broiler-Platform/Broiler.JS#1219 (`a3a81cf90`, 2026-12-23), on 9a: `4c9027d7c`. One recorded move, wider than designed |
+| 9c | A compound or logical assignment's right side is compiled once (206a) | 1 file and a test | Done: merged by Broiler-Platform/Broiler.JS#1221 (`0dd363d5b`, 2026-12-23), on 8e with 9a and 9b merged in: `ea1d78cba`. No answer moves |
+| 9d | A plan of each loop with variables of its own | 3 files | Done: merged by Broiler-Platform/Broiler.JS#1222 (`3027c3ca2`, 2026-12-23): `fc3a9b86b`. No move |
+| 9e | The numeric tier's analyses | 11 files | Done: merged by Broiler-Platform/Broiler.JS#1223 (`085b091d6`, 2026-12-23): `9b7d750cc`. No move |
+| 9f | The guarded numeric trees | 8 files | Done: merged by Broiler-Platform/Broiler.JS#1224 (`02779dbe1`, 2026-12-23): `156c37261`. No move |
+| 9g | The loops; the for-loop pass serves the fallback alone (208a) | 13 files and a test | Done: merged by Broiler-Platform/Broiler.JS#1225 (`eb4109d45`, 2026-12-23): `47b0cd7bf`. No move |
+| 9h | An assignment to a name found at run time stores once, and only where it assigns (209a, 210a) | 1 file, 2 tests and the changelog | Done: merged by Broiler-Platform/Broiler.JS#1226 (`9f7b9f118`, 2026-12-23): `33391056a`. One recorded move |
+| Records | The records commit after commit 9 (Broiler.JS, docs only) | Docs only | Done: merged by Broiler-Platform/Broiler.JS#1227 (`c6625fe65`, 2026-12-23) |
+| **10** | The bridge leaves the compiler | Deletes the bridged tree behind row FC1's facade | To design |
 | 11 | Tests and records | | To design |
 
 Records commits are docs only: one after each of 5 to 9. The one after 4d is done.
@@ -174,6 +191,25 @@ For 4a to 4d the prediction was no move at all against 3g, and none moved in the
 | 189a | 6d reads a `catch` pattern's expressions, in the scans, their fallbacks and the numeric analysis |
 | 190a | The loop heads are fixed on their own, after 6d and before 6e |
 | 191a | The loop-head fix is committed over a timing test that failed twice, with its measurements recorded |
+| 192a | Commit 7 is split into 7a to 7c, with one records commit after |
+| 193a | `import()` in eval code is fixed as 7c; a module compile takes nothing of the running eval, which narrows 114a |
+| 194a | The linker reads the model's module record, as 7b |
+| 195a | The escaped function name is fixed on its own, before 7a |
+| 196a | The module loader stays a property of the global object, recorded open |
+| 197a | Commit 8 is split into 8a to 8e, with one records commit after |
+| 198a | A logical assignment names no function it does not define, everywhere, as 8b |
+| 199a | Eval code in a parameter sees the function's `arguments`, as 8c |
+| 200a | The deleted variable is fixed as 8d; it comes back to the owner if it slows eval code that deletes nothing |
+| 201a | `Execute`'s two lists are no longer filled, as 8e; its signature stays |
+| 202a | 8d stays as it is, though it slows a tight `var` loop in eval code by 5 to 8% |
+| 203a | Commit 9 is split into 9a to 9g, with one records commit after |
+| 204a | The wrong arithmetic is fixed as 9a, from `main` |
+| 205a | The eval in a loop's update is fixed as 9b, from the same base |
+| 206a | The right side is compiled once, for logical and compound assignments, as 9c |
+| 207a | The deferral instruments move to commit 10, with the free-name scan |
+| 208a | The for-loop pass stays for the fallback and `check` mode until commit 10 |
+| 209a | A logical assignment that does not assign stores nothing, as 9h |
+| 210a | The right side of a plain `=` is compiled once too, as 9h |
 
 `main` has moved since 163a, by the merge of the branch itself and then by 4a to 4c and the fixes between them.
 Each of 4a to 4d started from `main`, so no merge was needed; how the rule reads those merges is the base
