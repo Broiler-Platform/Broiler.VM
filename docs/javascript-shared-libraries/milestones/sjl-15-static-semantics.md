@@ -129,8 +129,8 @@ obsolete `Ast` and `Parser` adapter packages, until their removal version. Claus
 
 **State: in progress.** Commits 1 to 3g are merged (Broiler-Platform/Broiler.JS#1158, `fa298836`), and 4a to 4d and
 the records commit after 4d each by a pull request of its own. Commit 5 ([its design](sjl-15-5-commit-5-design.md)) is
-done: 5a to 5e and its records commit were merged by Broiler-Platform/Broiler.JS#1191 to #1196 (2026-12-22). Commits 6 to 11
-are left: [the commit plan](sjl-15-5-commit-plan.md).
+done: 5a to 5e and its records commit were merged by Broiler-Platform/Broiler.JS#1191 to #1196 (2026-12-22). Commits 6 to 10
+were merged by Broiler-Platform/Broiler.JS#1197 to #1233 (2026-12-23). Commit 11 ([its design](sjl-15-5-commit-11-design.md)) is left: [the commit plan](sjl-15-5-commit-plan.md).
 
 ### SJL-15.6 — Evidence
 

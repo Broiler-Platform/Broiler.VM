@@ -124,7 +124,7 @@ record is in Broiler.JS's `docs/evidence/lanes/`.
 
 | # | Work | Repository | Waits on | Done when |
 |---|---|---|---|---|
-| 1 | **SJL-15.5, commits 7 to 11**: the compiler off the bridged tree; commit 6 is merged (Broiler-Platform/Broiler.JS#1197 to #1206). [Commit plan](milestones/sjl-15-5-commit-plan.md) | Broiler.JS | Nothing | Commit 11 is merged and nothing in the engine reads the bridge |
+| 1 | **SJL-15.5, commit 11**: tests, records and the last reads of the bridge; commits 1 to 10 are merged (the last by Broiler-Platform/Broiler.JS#1228 to #1234). [Commit plan](milestones/sjl-15-5-commit-plan.md) | Broiler.JS | Nothing | Commit 11 is merged and nothing in the engine reads the bridge |
 | 2 | **SJL-14, part I**: the parse measurement | Broiler.JS | A lane session | Part I is read (clause 6) |
 | 3 | **SJL-3, part C**: the third and last measurement, under [its revised rule](../evidence/sjl-3-001/decision-rule-revised-2026-11-18.md) | Broiler.VM | A lane session | Part C is read (clause 13) |
 | 4 | **SJL-11.5, part B**: the regular-expression measurement | Broiler.JS | A lane session | Part B is read. It is no gate clause |
