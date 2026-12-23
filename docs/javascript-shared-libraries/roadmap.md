@@ -124,7 +124,7 @@ record is in Broiler.JS's `docs/evidence/lanes/`.
 
 | # | Work | Repository | Waits on | Done when |
 |---|---|---|---|---|
-| 1 | **SJL-15's judged runs in Broiler.JS**: the base and after runs of its rule's parts A to I, at `18345e2b` and `eaf3b12e6`. SJL-15.5 is done. [Commit plan](milestones/sjl-15-5-commit-plan.md#after-commit-11) | Broiler.JS | Nothing | Each part is read |
+| 1 | **SJL-15's judged runs in Broiler.JS**: the base and after runs of its rule's parts A to I, at `18345e2b` and `eaf3b12e6`. SJL-15.5 is done. [Plan](milestones/sjl-15-judged-runs-plan.md) | Broiler.JS | The plan's four questions | Each part is read |
 | 2 | **SJL-14, part I**: the parse measurement | Broiler.JS | A lane session | Part I is read (clause 6) |
 | 3 | **SJL-3, part C**: the third and last measurement, under [its revised rule](../evidence/sjl-3-001/decision-rule-revised-2026-11-18.md) | Broiler.VM | A lane session | Part C is read (clause 13) |
 | 4 | **SJL-11.5, part B**: the regular-expression measurement | Broiler.JS | A lane session | Part B is read. It is no gate clause |

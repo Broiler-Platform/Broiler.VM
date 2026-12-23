@@ -34,7 +34,7 @@ They answer the milestone's clauses 1 to 3, 10 and 11 for Broiler.JS. SJL-15.6 r
 | **F, G** the library | The model's contract, rule SL9, Native AOT | **Nothing.** Read met at `159fd811` | | |
 | **H** fuzzing | 64 mutants of each of about 500 seeds: accepted or a `SyntaxError` | 1 session of two seed lists, a control | Container | One to two hours, not measured yet |
 | **I** the deletion search | Nothing on the deletion list is left | 1 search, two controls | Container | A minute |
-| **J** compile time | No workload compiles slower than the noise | 2 sessions of 27 runs for each workload | The owner's workstation | One sitting |
+| **J** compile time | No workload compiles slower than the noise | 27 runs for each workload, and a second session if the first reads met | The owner's workstation | One sitting |
 
 The times for A are those of the two runs of bundle `sjl-14-001`. The others are estimates.
 
@@ -58,7 +58,7 @@ commit. The rule judges F and G at the last model commit before the base, and B 
    made, since a changed path may lie in any of 72 merges.
 
 4. **Part J needs its column named and a collector.** Its protocol says how to repeat the runs, but not which column of the harness it
-   reads. The rule's quantity, source text to compiled delegate, is `endToEndMs`. Commit 11c changed what `parseMs` and
+   reads. The rule's quantity, source text to compiled delegate, is `endToEndMs` by the session's reading. Commit 11c changed what `parseMs` and
    `treeMs` mean, and not this one. The collector of bundle `sjl-14-001` reads `parseMs`.
 
 5. **The old tools build at both commits**: the parse-corpus tool, the fuzzing session and the vectors' runner. Part C's reading aid is made to be
@@ -83,7 +83,7 @@ are not blind. No run compared the whole of test262 between the two commits. Par
 | **R-7** Part J | On the workstation, with the collector. It can share a sitting with the roadmap's items 2 to 5 | Owner | R-1 |
 | **R-8** | SJL-15.6: the judgement over all parts, and the exit reading over both repositories | Both | R-6, R-7, and how clause 5 is closed |
 
-R-2 and R-3 run side by side. Without findings, R-1 to R-6 fit in a day.
+R-2 and R-3 run side by side, so without findings the runs take a few hours.
 
 **This replaces the older steps**: B-2, a local test262 run before the pull request, has no pull request left to guard, and part A names every
 changed path. B-3 is done. B-4 to B-9 are R-2 to R-6, and B-10 is R-7.
@@ -117,7 +117,7 @@ A path that times out is run again alone by the workflow, and both runs are kept
 | Risk | What then |
 |---|---|
 | Part A shows a regression | Q-R-3 |
-| The shells of old merges no longer build here | The attribution takes the nearest merges that do, and says so. Every shell tried between 4a and 11d built |
+| The shells of old merges no longer build here | The attribution takes the nearest merges that do, and says so. The eight tried for commit 11a all built |
 | A run is lost or incomplete | It is taken again whole, and both are kept. An incomplete run decides nothing |
 | Broiler.JS's `main` moves meanwhile | Nothing changes. Both commits are fixed, so no hold is needed |
 | This container is lost | Each finished run is pushed to the records branch before the next begins |

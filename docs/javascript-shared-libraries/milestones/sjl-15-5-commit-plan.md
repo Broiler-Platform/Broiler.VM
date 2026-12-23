@@ -148,6 +148,9 @@ For 4a to 4d the prediction was no move at all against 3g, and none moved in the
 
 ## After commit 11
 
+[The plan of the judged runs](sjl-15-judged-runs-plan.md) takes these steps up in detail and replaces them: B-2 falls away, B-4 to B-9 are its R-2 to
+R-6, and B-10 is its R-7.
+
 | Step | What |
 |---|---|
 | B-2 | A local test262 run that names every path that changed |
