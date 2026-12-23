@@ -112,6 +112,10 @@ bundle). Nothing is declared yet. Parts C, D, E, H and I leave no difference the
 level that declares a function in its body leaves a global of that name. Both commits do so, and since commits 1 to 3 the name `arguments` does too where the arrow has
 parameters, which one test262 row sees.
 
+**The fix, answered 2026-12-23 (226a):** "Fix the arrow function defect and run again". The defect is wider than the row: the function also overwrote a variable of its name
+outside the arrow. The merge of the fix is the new after commit, by the rule's revision `decision-rule-revised-2026-12-23c.md`, and every after run and control is taken
+again. Part J waits for it.
+
 ## 5. How a result is read
 
 | Outcome of a row | Reading |
