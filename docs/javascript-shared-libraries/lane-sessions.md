@@ -7,11 +7,11 @@ and a rule differ, the rule holds.
 |---|---|---|
 | **SJL-14, part I**: parsing | SJL-14's clause 6 | Yes: its collector is filed |
 | **SJL-15, part J**: compiling | None | Yes: its collector is filed. It was run to its end in a container on 2026-12-24, with the base commit in both arms and one repetition |
-| **SJL-3, part C**: Broiler.VM's numbers, the third and last run | SJL-3's clause 13 | No: its revised rule asks for a lane collector, which is not written |
+| **SJL-3, part C**: Broiler.VM's numbers, the third and last run | SJL-3's clause 13 | Its collector is filed since 2026-12-24. It starts only if the machine still matches its record (below) |
 | **SJL-11.5, part B**: regular expressions | None | No: no collector is written |
 | **SJL-7, part B**: Unicode | None | No: the filed collector writes a local, void run, and the arms at today's code are not named |
 
-SJL-14's part I holds a gate, so it is the one to take first.
+SJL-3's part C holds almost every later gate, and SJL-14's part I holds SJL-14's and SJL-15's. They are the two to take first.
 
 ## Before each session
 
@@ -32,6 +32,32 @@ git clone -c core.autocrlf=false https://github.com/chromium/octane ../octane
 git -C ../octane checkout 570ad1ccfe86e3eecba0636c8f932ac08edec517
 ```
 
+## SJL-3, part C
+
+Taken once: there is no fourth run, whatever this one reads. From a full Broiler.VM clone with its `main` up to date, beside a Broiler.JS clone:
+
+```sh
+git worktree add --detach ../vm-a ebf93cd3e8fba11002f3da563b13b32ca54afe32
+git worktree add --detach ../vm-b 0087e8d73ae3833200fa263b68f71db15b059a9c
+```
+
+First the check. It takes every refusal and builds both versions, and runs neither, so it can be repeated:
+
+```sh
+python -X utf8 docs/evidence/sjl-3-001/collect-lane.py --tree ../vm-a --base-tree ../vm-b --broiler-js ../Broiler.JS --check-only
+```
+
+**It refuses if the machine differs from its record of 2026-11-16** in anything but the time and the last boot: a Windows update, a new .NET SDK or runtime, a power setting. It then
+prints the lines that differ. The rule sends that question back to the owner, and no run is taken.
+
+Then the measurement:
+
+```sh
+python -X utf8 docs/evidence/sjl-3-001/collect-lane.py --tree ../vm-a --base-tree ../vm-b --broiler-js ../Broiler.JS
+```
+
+Its results are in `docs/evidence/sjl-3-001/measurement-win-x64-r7-5800x/`. The desktop programs left open are named in that folder's README, so they are noted down. It takes no confirmation run.
+
 ## SJL-14, part I
 
 ```sh
@@ -46,7 +72,7 @@ python -X utf8 docs/evidence/sjl-15-001/collect-part-j.py --lane win-x64-r7-5800
 
 ## After a session
 
-- `summary.tsv` in the new folder below `measurement/` has N and D for each workload. A workload meets its line where D is at most N, and `conditions.tsv` must read `True` in every row.
-- If the first run would read met, the whole command is taken again with `--folder win-x64-r7-5800x-confirmation`.
+- For Broiler.JS's two: `summary.tsv` in the new folder below `measurement/` has N and D for each workload. A workload meets its line where D is at most N, and `conditions.tsv` must read `True` in every row.
+- For Broiler.JS's two: if the first run would read met, the whole command is taken again with `--folder win-x64-r7-5800x-confirmation`.
 - If a script stops, its folder is kept and renamed so that its name says it stopped, and the run starts again from the beginning.
 - The new folders are committed as they are and pushed on a branch.
