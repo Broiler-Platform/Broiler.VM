@@ -135,7 +135,7 @@ record is in Broiler.JS's `docs/evidence/lanes/`.
 | 9 | **SJL-15.6**: Broiler.JS's judgement, part J on the lane, then the exit reading over both repositories. [Draft](milestones/sjl-15-6-exit-reading-draft.md) | Both | 1, and decision 3 | Every clause is read |
 | 10 | **SJL-16**: [close-out](milestones/sjl-16-close-out.md) | All | 7, 8 and 9 | Its gate is met |
 
-**Items 2 to 5 share one lane** and can be taken in one sitting, one measurement at a time with nothing else
+**Items 2 to 5, and item 1, share one lane** ([the sessions, with their commands](lane-sessions.md)) and can be taken in one sitting, one measurement at a time with nothing else
 running.
 
 **Items 1 and 6 touch different repositories** and can run side by side. Item 6 changes the validator that SJL-13
