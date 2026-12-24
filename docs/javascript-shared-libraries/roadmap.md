@@ -132,7 +132,7 @@ record is in Broiler.JS's `docs/evidence/lanes/`.
 | 6 | **SJL-11.4**: Broiler.VM onto Broiler.Regex. [Package](milestones/sjl-11-regexp.md) | Broiler.VM | Decision 2 below | `JsRegExpMatcher` is deleted and its public types are gone from the API baseline |
 | 7 | **SJL-11.6**: evidence and clauses 4 to 13, with the exit reading | Both | 6 | Every clause is read |
 | 8 | **SJL-14.6**: the bundle's `manifest.json`, clauses 1 to 6, and the exit reading | Broiler.JS | 2 | Every clause is read |
-| 9 | **SJL-15.6**: Broiler.JS's judgement, part J on the lane, then the exit reading over both repositories | Both | 1, and decision 3 | Every clause is read |
+| 9 | **SJL-15.6**: Broiler.JS's judgement, part J on the lane, then the exit reading over both repositories. [Draft](milestones/sjl-15-6-exit-reading-draft.md) | Both | 1, and decision 3 | Every clause is read |
 | 10 | **SJL-16**: [close-out](milestones/sjl-16-close-out.md) | All | 7, 8 and 9 | Its gate is met |
 
 **Items 2 to 5 share one lane** and can be taken in one sitting, one measurement at a time with nothing else
@@ -162,18 +162,15 @@ None blocks a gate, and SJL-16's sweep should find each one closed or listed.
 
 **Broiler.JS**
 
-- Row M28: `String.prototype.split`'s fallback ignores the `y` flag when `@@split` is `undefined` or `null`. Probe it in
-  both engines, then correct it.
-- Thai under `usage: "search"` reports `ignorePunctuation` as `false`.
-- `BannedSymbols.HostCulture.txt`'s header still names a path SJL-17 removed.
-- The Intl design document owes a note on row T37.
-- The follow-up architecture test for the globalization rules.
+- Row M28 and `BannedSymbols.HostCulture.txt`'s header: done on the branch `claude/split-without-symbol-split`, not merged. Broiler.VM
+  already gives the specification's answer for M28 (probed 2026-12-24).
+
+*(Closed 2026-12-24.)* Thai under `usage: "search"` reports `ignorePunctuation` as `false` in the pinned reference too. The Intl design document
+explains row T37 in two places. `HostCultureTests` holds every product project to the globalization rules.
 
 **Broiler.VM**
 
-- Rule I5's register and the SJL-17 milestone disagree on `NewCollator`'s tailoring core. JSD-0086 gives it no row.
 - The next collection of closures should keep a listing of `src/i3-image-records/` taken just before the suite.
-- The locale divergences' calendar group header is stale (JSD-0046, section 5).
 - Broiler.JS's row IC7, the computed-key record, has no class in this family yet.
 
 **Broiler.RegEx**

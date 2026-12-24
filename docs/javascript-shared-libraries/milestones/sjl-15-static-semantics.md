@@ -148,8 +148,8 @@ Both engines' full suites under the rules:
 ([JSD-0088](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0088-static-semantics-move-to-the-shared-frontend.md),
 decision D-measure).
 
-**State: this family's half is run, Broiler.JS's is to be run.** Its rule names the base commit `18345e2b`, and its after commit is `eaf3b12e6`:
-[the plan of the runs](sjl-15-judged-runs-plan.md). Bundle
+**State: both halves are run, but for Broiler.JS's part J.** Its rule names the base commit `18345e2b` and, since 2026-12-24, the after commit `2e1c8ea9`, where parts A, C, D,
+E, H and I read met: [the plan of the runs](sjl-15-judged-runs-plan.md), and [the exit reading, drafted](sjl-15-6-exit-reading-draft.md). Bundle
 [`sjl-15-001`](../../evidence/sjl-15-001/README.md) reads parts A to I met over both windows, and parts J and S not
 met. The exit reading over both repositories comes last.
 

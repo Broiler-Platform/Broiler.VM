@@ -34,9 +34,9 @@
 36 und-AT => und-AT base=und-AT language=und script=undefined region=AT
 59 und-x-private => und-x-private base=und language=und script=undefined region=undefined
 
-# The profile formats the Gregorian calendar alone (JSD-0045). ECMA-402 (15.5.9 CalendarsOfLocale)
-# keeps of a region's calendars in use those AvailableCalendars has, so the profile answers gregory
-# where Node, whose ICU formats them all, lists the region's others too.
+# The profile's data holds no CLDR calendar preference data (row L16 of bundle sjl-9-001's correspondence), so for
+# ECMA-402's CalendarsOfLocale (15.5.9) it answers gregory alone, where Node lists the region's others too. It formats
+# every calendar supportedValuesOf lists.
 14 ar calendars => [gregory]
 15 ar-EG calendars => [gregory]
 16 he calendars => [gregory]
