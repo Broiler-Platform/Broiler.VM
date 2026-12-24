@@ -32,6 +32,10 @@ explains would be a finding and a regression; no file at the pin is expected to 
 owner's answers 229a to 231a. Part A names the evidence workflow by its blob, which admits the runner change of 2026-10-30; row S5 leaves the corrections of parts A and B; and part
 A's sentence on row S9b's file says that it passes at the base. So part A can be taken again.
 
+*(Added 2026-12-24, later.)* The rule is revised a fourth time, before any of its runs, by [`decision-rule-area-revised-2026-12-24b.md`](decision-rule-area-revised-2026-12-24b.md), on the owner's answer 238a.
+`unicode-braced.js`, once row S10's correction lets it run, evaluates a literal of 2^24 characters and stops on the nested-load allowance; it is admitted only if it passes alone with that allowance raised.
+This was found by trying an unfinished build of the change, and the file says so.
+
 **Records:** [JSD-0081](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0081-regular-expressions-move-to-broiler-regex-under-its-owner-conditions.md),
 the area verdict, which records decision SJL-D-14 as this area applies it and the owner's decisions D1 to D41. Its
 input is [`correspondence.md`](correspondence.md), with every probe and each engine's answers in
@@ -52,9 +56,25 @@ input is [`correspondence.md`](correspondence.md), with every probe and each eng
 - [`scripts/parta_table.py`](scripts/parta_table.py): part A's table. It classes each variant that moves, and each one failing at both commits whose stop at a matcher ceiling moves, and names the re-runs
   it owes. It admits no row it cannot place: a source whose literal is malformed, or built inside a string, is left to be read by hand.
 - [`scripts/adversarial.py`](scripts/adversarial.py): takes part D's runs, compares them, and makes control K2's altered copy.
+- [`scripts/parta_load.py`](scripts/parta_load.py): the one re-run the revision of 2026-12-24b asks for.
 
-Both were tried on scratch builds of this branch with the admission entry applied, and the table's classes on reports made up for the purpose. Those are no runs of the rule. On the trial, part D's
+- [`scripts/local_runs.py`](scripts/local_runs.py): takes the local runs of parts B, C and D, the same way at both commits. It was written after the admission commit, and it judges nothing.
+
+**The base runs, taken at the admission commit `6a9762dc587f0e122c295683e8f809fc43ca79a2`:**
+- **Local, 2026-12-24** ([`base/local/`](base/local/)): parts B, C and D, on this family's machine as replaced (four processors, .NET SDK 10.0.405, Ubuntu 24.04.5 LTS; `machine.txt`), with nothing else running on it.
+  Part B was taken twice. The first taking covered B1 and B3 alone, which the comparison refuses; its rows are the second's, and the second is the one kept. Its control gave its two differences.
+  Part D's cases gave their declared outcomes but for O07 and O08 in both forms, which part D expects of the base.
+- **Hosted, 2026-12-24**: part A, run [51646690992](https://github.com/Broiler-Platform/Broiler.VM/actions/runs/51646690992), both forms, whole and
+  retainable, with one assembly list in each form. Its artifact is imported unchanged as [`base/hosted/test262-evidence.zip`](base/hosted/test262-evidence.zip), whose digest is the one GitHub gives it. Every
+  file of the admitted proposal is reported under its variants, and the five files part A names for rows S10, M7 and T3 fail.
+
+They were tried on scratch builds of this branch with the admission entry applied, and the table's classes on reports made up for the purpose. Those are no runs of the rule. On the trial, part D's
 106 processes gave their declared outcomes but for O07 and O08 in both forms, which declare a name twice and are refused today, as part D expects of the base.
+
+**The cut-over's images, taken 2026-12-24:** [`cutover/`](cutover/README.md), every JavaScript root published and run in three modes, with its closures. No verdict.
+
+**Rehearsals, before the merge.** Every part but E was run once at `690ff072` or later on this branch, to find faults early, and the shared conformance vectors at corpus revision 45. They are no runs of the
+rule, nothing of them is retained, and the after runs are taken again at the merge. A reader should know that they were seen.
 
 **Owner and reviewer:** one person holds every role (EX-30), and nobody independent has read this bundle.
 

@@ -63,6 +63,10 @@
     <PackageVersion Include="Broiler.Unicode.Algorithms" Version="0.1.0-preview.6" />
     <PackageVersion Include="Broiler.Unicode.Segmentation" Version="0.1.0-preview.6" />
     <PackageVersion Include="Broiler.Unicode.Generation" Version="0.1.0-preview.6" />
+    <!-- The regular-expression library (JSD-0081, decisions D13 and D15; milestone SJL-11.4), from nuget.org under
+         the same rule, referenced by the JavaScript profile and its compiler. It is the version Broiler.JS names,
+         and the two move together (the owner's answer 234a). It carries no Unicode data. -->
+    <PackageVersion Include="Broiler.Regex" Version="0.1.0-preview.6" />
     <!-- Broiler.VM.Architecture.Tests only; see that project for why each is pinned. -->
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.9.0" />
     <PackageVersion Include="System.Reflection.MetadataLoadContext" Version="10.0.14" />

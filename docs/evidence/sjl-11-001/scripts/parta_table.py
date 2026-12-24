@@ -19,12 +19,15 @@
 #   C2       an exhausted dimension or a ceiling stop on either side, in a source that holds the identifier
 #            RegExp or a regular-expression literal; not Passed after owes one re-run at the after commit at
 #            ten times the allowances (kind c2), and is admitted only if that run passes
+#   C1 (R) load   unicode-braced.js alone (the revision of 2026-12-24b): Failed on row S10 at the base and stopped
+#            on NestedLoadBytes after; owes the re-run parta_load.py takes (kind load), and is admitted only
+#            if that run passes
 #   C3       a --named row for row M4's empty match
 #   C4 (a), (b)  the comparison's own classes
 #   REGRESSION   everything else
 #
-# --reruns: `kind<TAB>side<TAB>result|...` a line, the row as the conformance root wrote it; kind c', e or
-# c2, side base or after. --named: `path<TAB>variant<TAB>row<TAB>reason`, for rows S8a and M4, of which the
+# --reruns: `kind<TAB>side<TAB>result|...` a line, the row as the conformance root wrote it; kind c', e,
+# c2 or load, side base or after. --named: `path<TAB>variant<TAB>row<TAB>reason`, for rows S8a and M4, of which the
 # correspondence names no test262 file; every such line is a reading by hand and is printed as one.
 #
 # Exit 0 when every row is admitted and the reports are complete, 1 when not, 3 when only re-runs are owed,
@@ -42,6 +45,8 @@ SPEC = importlib.util.spec_from_file_location("forms", ROOT / "eng" / "compare-t
 forms = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(forms)
 
+LOAD_FILE = "test/staging/sm/RegExp/unicode-braced.js"
+S10_REFUSAL = "InvalidRegularExpression at 166:18"
 CEILING = "the invocation answered ProfileFault/AllowanceExhausted and carried no payload"
 REFUSAL = "Duplicate capture group name"
 # The runtime names no reason "internal defect": one ends the call in a profile or host fault with no payload,
@@ -151,7 +156,7 @@ def read_reruns(path):
             continue
         kind, side, result = line.split("\t", 2)
         parts = result.split("|")
-        if kind not in ("c'", "e", "c2") or side not in ("base", "after") or len(parts) != 9:
+        if kind not in ("c'", "e", "c2", "load") or side not in ("base", "after") or len(parts) != 9:
             forms.refuse(f"# {path}: not a re-run line: {line[:120]}")
         key = (kind, side, parts[1], parts[2])
         if key in table:
@@ -200,6 +205,13 @@ def classify(key, before, after, native, sources, reruns, named):
         if named.get(key, ("",))[0] in ("S8a", "M4"):
             return "C1 (R)", True, "row {} by hand: {}".format(*named[key])
         return "REGRESSION", False, "a correction no row names: a finding the correspondence missed"
+    if path == LOAD_FILE and before.verdict == "Failed" and S10_REFUSAL in before.detail and (
+            after.verdict, after.dimension) == ("Exhausted", "NestedLoadBytes"):
+        again = reruns.get(("load", "after", path, variant))
+        if again is None:
+            return "C1 (R) load", None, "row S10: owes a re-run with the nested-load-bytes allowance raised"
+        good = again.verdict == "Passed"
+        return "C1 (R) load" if good else "REGRESSION", good, f"row S10, with the load allowance raised: {shown(again)}"
     if named.get(key, ("",))[0] == "M4-empty":
         return "C3", True, "by hand: " + named[key][1]
     stopped = "Exhausted" in (before.verdict, after.verdict) or is_ceiling(before) or is_ceiling(after)

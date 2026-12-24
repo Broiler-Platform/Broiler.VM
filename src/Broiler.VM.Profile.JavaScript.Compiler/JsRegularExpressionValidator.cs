@@ -3,19 +3,21 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   5
-// Annotated:        5/5
+// Relevant units:   6
+// Annotated:        6/6
 // Exempt:           1
-// Human-reviewed:   0/5
-// IP risk:          None
+// Human-reviewed:   0/6
+// IP risk:          Low
 // Security risk:    High
 // Criteria:         2/2
 // Resource impact:  3/10 max
-// Unverified:       5
+// Unverified:       6
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 using Broiler.ECMAScript.Syntax;
+using Broiler.Regex;
+using Broiler.Regex.Text;
 
 namespace Broiler.VM.Profile.JavaScript.Compiler;
 
@@ -26,11 +28,10 @@ namespace Broiler.VM.Profile.JavaScript.Compiler;
 /// </summary>
 /// <remarks>
 /// <para>
-/// <b>It answers what the binder answered, in its order and with its texts</b>: a flag the language
-/// does not define, or one given twice; <c>u</c> with <c>v</c>; and then the pattern, which the matcher
-/// this family runs compiles under the literal's flags, a pattern it refuses being refused with its own
-/// message. The checks moved here from the binder unchanged; the binder's had moved there from the
-/// lowering's <c>RefuseRegExpLiteralFlags</c> and <c>CompileRegExpLiteral</c> with SJL-12.6 item 2.
+/// <b>It checks in the binder's order</b>: a flag the language does not define, or one given twice;
+/// <c>u</c> with <c>v</c>; and then the pattern, which <c>Broiler.Regex</c>, the library the runtime
+/// matches with, validates under the literal's flags (JSD-0081, decision D18; SJL-11.4). The flags'
+/// refusals keep this family's texts, and a pattern's has the library's.
 /// </para>
 /// <para>
 /// <b>The library reports the refusal at the literal's span</b>, the span the binder reported it at,
@@ -39,12 +40,12 @@ namespace Broiler.VM.Profile.JavaScript.Compiler;
 /// the binder rendered (decision D11).
 /// </para>
 /// <para>
-/// <b>Nothing here is mutable</b> (rule N12): the one instance holds no state, and the matcher it calls
-/// builds its program per call.
+/// <b>Nothing here is mutable</b> (rule N12): the one instance holds no state, and the library keeps none
+/// between calls.
 /// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=CBE35E
-// Broiler-Falsified-If: a literal the matcher compiles is refused, or one it refuses, or whose flags the language refuses, is admitted
+// Broiler-Falsified-If: a literal the runtime compiles is refused, or one it refuses, or whose flags the language refuses, is admitted
 // Broiler-Human:        PENDING
 internal sealed class JsRegularExpressionValidator : IRegularExpressionValidator
 {
@@ -52,6 +53,11 @@ internal sealed class JsRegularExpressionValidator : IRegularExpressionValidator
     // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=009E70
     // Broiler-Human:        PENDING
     internal const string InvalidLiteral = "regexp.literal.invalid";
+
+    /// <summary>The deepest nesting a literal's pattern may have: the runtime's limit (decision D7).</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D9AD49
+    // Broiler-Human:        PENDING
+    private const int NestingLimit = 512;
 
     /// <summary>The validator every request of this family names.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=0E4EE2
@@ -65,39 +71,24 @@ internal sealed class JsRegularExpressionValidator : IRegularExpressionValidator
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=248115
-    // Broiler-Falsified-If: the answer for a literal differs from the binder's CheckRegExp at step 1's base, in outcome or in text
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=449A80
+    // Broiler-Falsified-If: the answer for a literal differs in outcome from the one the runtime's RegExp constructor gives its pattern and flags
     // Broiler-Human:        PENDING
     public RegularExpressionVerdict Validate(string pattern, string flags)
     {
-        for (var at = 0; at < flags.Length; at++)
+        if (RegexFlagsText.Parse(flags, out var parsed, out var refusal) != RegexStatus.Success)
         {
-            if ("dgimsuyv".IndexOf(flags[at], System.StringComparison.Ordinal) < 0 ||
-                flags.IndexOf(flags[at], at + 1) >= 0)
-            {
-                return Refused("Invalid regular expression flags: " + flags, inFlags: true);
-            }
+            return Refused(
+                "Invalid regular expression flags: " + flags +
+                    (refusal.Code == RegexDiagnosticCode.UnicodeWithUnicodeSets ? " (u and v may not be combined)" : ""),
+                inFlags: true);
         }
 
-        if (flags.Contains('v', System.StringComparison.Ordinal) &&
-            flags.Contains('u', System.StringComparison.Ordinal))
+        // A pattern nested past the limit is refused as the runtime refuses it, with the library's text.
+        if (BroilerRegex.Validate(
+                pattern, parsed, JsCompilerUnicode.Tables, NestingLimit, out var diagnostic, out _) != RegexStatus.Success)
         {
-            return Refused("Invalid regular expression flags: " + flags + " (u and v may not be combined)", inFlags: true);
-        }
-
-        try
-        {
-            _ = Format.JsRegExpMatcher.Compile(
-                pattern,
-                flags.Contains('i', System.StringComparison.Ordinal),
-                flags.Contains('m', System.StringComparison.Ordinal),
-                flags.Contains('s', System.StringComparison.Ordinal),
-                flags.Contains('u', System.StringComparison.Ordinal),
-                flags.Contains('v', System.StringComparison.Ordinal));
-        }
-        catch (Format.JsRegExpSyntaxError failure)
-        {
-            return Refused(failure.Message, inFlags: false);
+            return Refused(diagnostic.Message, inFlags: false);
         }
 
         return RegularExpressionVerdict.Valid;

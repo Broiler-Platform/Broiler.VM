@@ -12,7 +12,7 @@ Three places call the matcher, and nothing else does:
 |---|---|---|
 | `JsRealm.RegExp.cs` | The `RegExp` constructor and every match | An internal adapter, `JsRealm.RegExp.Matcher.cs`, over `BroilerRegex.Compile` and `BroilerRegex.Match` |
 | `JsRegularExpressionValidator.cs` (compiler) | A literal's flags and pattern, before anything runs | `BroilerRegex.Validate` with the flags text |
-| `RegExpFuzzing.cs` (a composition root) | The fuzz session `broiler-js-regexp-fuzz` | The same session over a script's `RegExp`, since the adapter is internal |
+| `RegExpFuzzing.cs` (a composition root) | The fuzz session `broiler-js-regexp-fuzz` | The same session over a script's `RegExp`, since the adapter is internal *(as built: an artifact written by hand, since that root holds no compiler)* |
 
 **The Unicode tables stay where they are.** They sit in the Format assembly beside the matcher, behind the public `JsUnicodeData`, and the runtime and the compiler already have providers over them. Both
 are handed to the library as they are.

@@ -414,14 +414,14 @@ public sealed partial class JsCompiler
     /// same way that <c>var = 1</c> is; a front end that emitted it and let the constructor refuse it
     /// at run time answered the right kind of error at the wrong time, and a program that never
     /// reached the literal - one behind a `false` branch, which is how the pinned suite writes these -
-    /// was accepted outright. The binder pass checks every literal once, by the matcher's own grammar
-    /// (SJL-12.6 item 2), and a unit with a literal it refuses is never lowered; this lowering checked
+    /// was accepted outright. The parse checks every literal once, by the grammar the runtime matches with
+    /// (SJL-12.6 item 2, SJL-13.3), and a unit with a literal it refuses is never lowered; this lowering checked
     /// each literal again every time it emitted one until then.
     /// </para>
     /// <para>
-    /// <b>The check is the matcher's own and not a second opinion.</b> The pattern grammar lives in
-    /// the format assembly, which both this front end and the executor read, precisely so that the
-    /// two cannot disagree about what a pattern is.
+    /// <b>The check is the matcher's own and not a second opinion.</b> The pattern grammar is
+    /// <c>Broiler.Regex</c>'s, which <see cref="JsRegularExpressionValidator"/> validates with and the runtime
+    /// compiles with, so the two cannot disagree about what a pattern is.
     /// </para>
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C4BE09

@@ -49,6 +49,11 @@ namespace Broiler.VM.Architecture.Tests;
 /// hold its sources. This rule reads the Intl data assembly too, since it now holds segmentation's
 /// adapter: until SJL-7.4 it read the three other product assemblies alone.
 /// </para>
+/// <para>
+/// <b>The matcher itself followed</b> (re-pointed 2026-12-24, programme milestone SJL-11.4; JSD-0081). It is
+/// <c>Broiler.Regex</c>, an admitted package, whose image rule I2 holds to naming no platform
+/// regular-expression type. What this rule reads by name is the adapter over it, in the profile assembly.
+/// </para>
 /// </remarks>
 public sealed class N18PlatformMatcherRuleTests
 {
@@ -87,10 +92,10 @@ public sealed class N18PlatformMatcherRuleTests
 
         // Non-vacuous in both of the ways this rule can be empty for the wrong reason: it passes by
         // finding nothing, so a renamed assembly or a moved path would be its cleanest-looking
-        // result. All four assemblies have to be represented - the matcher is in the format one,
+        // result. All four assemblies have to be represented - the format one, which held the matcher until SJL-11.4,
         // the literal that reaches it is compiled by the compiler one, the realm that constructs a
         // `RegExp` is in the profile one, and the Intl data, which segments text since SJL-7.4, is
-        // the fourth - and the file the matcher lives in has to be among them by name.
+        // the fourth - and the adapter over the shared matcher has to be among them by name.
         Assert.Equal(
             ProfileAssemblies.Order(StringComparer.Ordinal),
             covered.Select(static file => file.Assembly).Distinct().Order(StringComparer.Ordinal));
@@ -101,7 +106,7 @@ public sealed class N18PlatformMatcherRuleTests
             covered,
             file => string.Equals(
                 file.RelativePath,
-                "src/Broiler.VM.Profile.JavaScript.Format/JsRegExpMatcher.cs",
+                "src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs",
                 StringComparison.Ordinal));
 
         Assert.Empty(Violations(covered));
@@ -140,6 +145,6 @@ public sealed class N18PlatformMatcherRuleTests
         from file in covered
         from spelling in Spellings
         where file.Text.Contains(spelling, StringComparison.Ordinal)
-        select $"{file.RelativePath} names `{spelling}`: the profile owns its matcher, and a call " +
+        select $"{file.RelativePath} names `{spelling}`: the profile matches with Broiler.Regex, and a call " +
             "site reaching the platform's engine restores the dialect JSW-4 removed";
 }

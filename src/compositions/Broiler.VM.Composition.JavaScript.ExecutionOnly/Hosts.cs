@@ -66,6 +66,17 @@ internal static class Hosts
             : JavaScriptProfile.Descriptor)
         .Build();
 
+    /// <summary>How much fuel one regular-expression fuzz iteration may spend before it is abandoned.</summary>
+    /// <remarks>
+    /// A pattern that backtracks catastrophically is charged for, and the charge is what a caller's
+    /// allowance stops. This is the fuel each iteration's runtime is given: an iteration that spends
+    /// it is not a finding, it is a pattern doing what the allowance exists for, and the session moves on.
+    /// </remarks>
+    internal const ulong RegExpWorkCeiling = 2_000_000;
+
+    /// <summary>The mode of one regular-expression fuzz iteration, whose fuel is <see cref="RegExpWorkCeiling"/>.</summary>
+    internal const string RegExpMode = "regexp-fuzz";
+
     /// <summary>Creates the runtime a replay mode calls for.</summary>
     internal static VmRuntime? Runtime(string mode, out string failure)
     {
@@ -219,6 +230,12 @@ internal static class Hosts
             if (tight.Mode is not null && dimension == tight.Dimension)
             {
                 ceilings.Add(VmCeilingSpec.Value(dimension, tight.Value));
+                continue;
+            }
+
+            if (string.Equals(mode, RegExpMode, StringComparison.Ordinal) && dimension == VmBudgetDimension.Fuel)
+            {
+                ceilings.Add(VmCeilingSpec.Value(dimension, RegExpWorkCeiling));
                 continue;
             }
 

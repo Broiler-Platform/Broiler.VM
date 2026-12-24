@@ -50,7 +50,7 @@ namespace Broiler.VM.Profile.JavaScript;
 /// clauses mechanically, so that filter still reads the suite's own proposed-and-standard split
 /// and the two authorities can disagree. One disagreement is known and measured -
 /// <c>regexp-duplicate-named-groups</c> is in this edition and the pinned checkout still calls it
-/// a proposal - and it moves no figure, because no case claiming it was ever scorable here.
+/// a proposal. The conformance root admits it since SJL-11.4 (JSD-0081, decision D15), so its files are scored.
 /// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=D72744

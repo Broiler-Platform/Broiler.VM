@@ -7,7 +7,7 @@
 **whatever JS-10 makes packable be frozen in a baseline of its own, compared in both directions so an
 addition and a removal each fail**. This is that baseline: the JavaScript family's packable set, each
 package's dependencies and each package's files, as the candidate pack of
-**bundle [JS-10-018](evidence/js-10-018/README.md)** produced them *(recertified on 2026-11-29, [JSC-331](roadmap.corrections.md#jsc-331), at SJL-15's pin commit, when the shared stream moved to `0.1.0-preview.13`; previously JS-10-017. Recertified on 2026-11-13, [JSC-327](roadmap.corrections.md#jsc-327), when the shared stream moved to `0.1.0-preview.11`; previously JS-10-016. Recertified on 2026-11-08, at SJL-13.3's step 1, when `Broiler.VM.Profile.JavaScript.Compiler` took `Broiler.ECMAScript.Frontend` and the shared stream moved to `0.1.0-preview.10`; previously JS-10-015. Recertified on 2026-11-03, at SJL-9.4, [JSC-324](roadmap.corrections.md#jsc-324), when `Broiler.VM.Profile.JavaScript` took `Broiler.ECMAScript.Intl`; previously JS-10-014. Recertified on 2026-11-03 for ECMAScript preview.9, JSC-323; previously JS-10-013. Recertified on 2026-10-31 for the already selected Unicode preview.6; previously JS-10-012. Recertified on 2026-10-30 for ECMAScript preview.8; previously JS-10-011. Earlier corrections: JSC-300, JSC-302,
+**bundle [JS-10-019](evidence/js-10-019/README.md)** produced them *(recertified on 2026-12-24, [JSC-333](roadmap.corrections.md#jsc-333), at SJL-11.4, when `Broiler.VM.Profile.JavaScript` and `.Compiler` took `Broiler.Regex`; previously JS-10-018. Recertified on 2026-11-29, [JSC-331](roadmap.corrections.md#jsc-331), at SJL-15's pin commit, when the shared stream moved to `0.1.0-preview.13`; previously JS-10-017. Recertified on 2026-11-13, [JSC-327](roadmap.corrections.md#jsc-327), when the shared stream moved to `0.1.0-preview.11`; previously JS-10-016. Recertified on 2026-11-08, at SJL-13.3's step 1, when `Broiler.VM.Profile.JavaScript.Compiler` took `Broiler.ECMAScript.Frontend` and the shared stream moved to `0.1.0-preview.10`; previously JS-10-015. Recertified on 2026-11-03, at SJL-9.4, [JSC-324](roadmap.corrections.md#jsc-324), when `Broiler.VM.Profile.JavaScript` took `Broiler.ECMAScript.Intl`; previously JS-10-014. Recertified on 2026-11-03 for ECMAScript preview.9, JSC-323; previously JS-10-013. Recertified on 2026-10-31 for the already selected Unicode preview.6; previously JS-10-012. Recertified on 2026-10-30 for ECMAScript preview.8; previously JS-10-011. Earlier corrections: JSC-300, JSC-302,
 JSC-308, JSC-311, JSC-312, JSC-314, JSC-318; it was bundle JS-10-010's pack, before the shared algorithms
 dependency moved to `0.1.0-preview.7`, before that bundle JS-10-009's pack, before it moved to `0.1.0-preview.6`, before that bundle JS-10-008's pack, before it moved to `0.1.0-preview.5`, before that bundle JS-10-007's pack, before the Unicode area's dependencies moved to
 `0.1.0-preview.5`, before that bundle JS-10-006's pack, before the Unicode cut-over gave the family's packages the
@@ -32,16 +32,20 @@ restores. `Broiler.VM.Profile.MachineCode` is packable and is its own family's, 
 
 | Package | Depends on | Files |
 |---|---|---|
-| `Broiler.VM.Profile.JavaScript` | `Broiler.VM.Abstractions`, `Broiler.VM.Binary`, `Broiler.VM.Profile.JavaScript.Format`, `Broiler.ECMAScript.Algorithms`, `Broiler.ECMAScript.Intl`, `Broiler.Unicode.Algorithms` | `README.md`, `THIRD_PARTY_NOTICES.md`, `icon.png`, `lib/net10.0/Broiler.VM.Profile.JavaScript.dll`, `lib/net10.0/Broiler.VM.Profile.JavaScript.xml` |
-| `Broiler.VM.Profile.JavaScript.Compiler` | `Broiler.VM.Abstractions`, `Broiler.VM.Profile.JavaScript.Format`, `Broiler.ECMAScript.Algorithms`, `Broiler.ECMAScript.Frontend`, `Broiler.Unicode.Algorithms` | `README.md`, `THIRD_PARTY_NOTICES.md`, `icon.png`, `lib/net10.0/Broiler.VM.Profile.JavaScript.Compiler.dll`, `lib/net10.0/Broiler.VM.Profile.JavaScript.Compiler.xml` |
+| `Broiler.VM.Profile.JavaScript` | `Broiler.VM.Abstractions`, `Broiler.VM.Binary`, `Broiler.VM.Profile.JavaScript.Format`, `Broiler.ECMAScript.Algorithms`, `Broiler.ECMAScript.Intl`, `Broiler.Regex`, `Broiler.Unicode.Algorithms` | `README.md`, `THIRD_PARTY_NOTICES.md`, `icon.png`, `lib/net10.0/Broiler.VM.Profile.JavaScript.dll`, `lib/net10.0/Broiler.VM.Profile.JavaScript.xml` |
+| `Broiler.VM.Profile.JavaScript.Compiler` | `Broiler.VM.Abstractions`, `Broiler.VM.Profile.JavaScript.Format`, `Broiler.ECMAScript.Algorithms`, `Broiler.ECMAScript.Frontend`, `Broiler.Regex`, `Broiler.Unicode.Algorithms` | `README.md`, `THIRD_PARTY_NOTICES.md`, `icon.png`, `lib/net10.0/Broiler.VM.Profile.JavaScript.Compiler.dll`, `lib/net10.0/Broiler.VM.Profile.JavaScript.Compiler.xml` |
 | `Broiler.VM.Profile.JavaScript.Format` | `Broiler.Unicode.Algorithms` | `README.md`, `THIRD_PARTY_NOTICES.md`, `icon.png`, `lib/net10.0/Broiler.VM.Profile.JavaScript.Format.dll`, `lib/net10.0/Broiler.VM.Profile.JavaScript.Format.xml` |
 | `Broiler.VM.Profile.JavaScript.Intl` | `Broiler.VM.Profile.JavaScript.Format`, `Broiler.Unicode.Algorithms`, `Broiler.Unicode.Segmentation` | `README.md`, `THIRD_PARTY_NOTICES.md`, `icon.png`, `lib/net10.0/Broiler.VM.Profile.JavaScript.Intl.dll`, `lib/net10.0/Broiler.VM.Profile.JavaScript.Intl.xml` |
 
-**No foreign dependency.** Every dependency above is a Broiler.VM package but five, each a shared
+**No foreign dependency.** Every dependency above is a Broiler.VM package but six, each a shared
 package rule I1 admits for shipping, for the projects that declare it and no other *(revised 2026-11-03, at
 SJL-9.4: it read "but three", before `Broiler.ECMAScript.Intl` joined the list; revised 2026-11-08, at SJL-13.3's step 1:
-it read "but four", before `Broiler.ECMAScript.Frontend` joined it)*:
+it read "but four", before `Broiler.ECMAScript.Frontend` joined it; revised 2026-12-24, at SJL-11.4: it read "but five", before
+`Broiler.Regex` joined it)*:
 
+- `Broiler.Regex`, the regular-expression library, which `Broiler.VM.Profile.JavaScript` and `.Compiler` declare at `0.1.0-preview.6` since
+  2026-12-24, published to nuget.org from Broiler.Regex `df5cfc2c`; it depends on `Broiler.Unicode.Algorithms` alone and carries no
+  Unicode data ([JSD-0090](decisions/0090-the-profile-on-broiler-regex.md));
 - `Broiler.ECMAScript.Algorithms`, the shared JavaScript libraries' algorithms package, which
   `Broiler.VM.Profile.JavaScript` and `.Compiler` declare at `0.1.0-preview.13` since 2026-11-29, published to
   nuget.org from Broiler.JS `cc69a455` with `0.1.0-preview.11`'s code, no file of its project changing between them,
@@ -125,8 +129,8 @@ a later one *(corrected: JSC-296, JSC-300)*.
 
 The pristine consumer, `samples/Broiler.VM.Sample.JavaScriptConsumer`, references the three core
 packages and these four and nothing else (rule A14); it restores `Broiler.ECMAScript.Algorithms` and,
-since SJL-9.4, `Broiler.ECMAScript.Intl` and, since SJL-13.3's step 1, `Broiler.ECMAScript.Frontend` through them, and the Unicode area's `Broiler.Unicode.Algorithms` and
-`Broiler.Unicode.Segmentation` with them *(revised 2026-11-08: it read "since SJL-9.4, `Broiler.ECMAScript.Intl` through them" and "Bundle JS-10-015 records it"; revised 2026-11-13: it read "Bundle JS-10-016 records it"; revised 2026-11-29: it read "Bundle JS-10-017 records it")*. Bundle JS-10-018 records it restoring and running with upstream feeds unreachable, from
+since SJL-9.4, `Broiler.ECMAScript.Intl` and, since SJL-13.3's step 1, `Broiler.ECMAScript.Frontend` and, since SJL-11.4, `Broiler.Regex` through them, and the Unicode area's `Broiler.Unicode.Algorithms` and
+`Broiler.Unicode.Segmentation` with them *(revised 2026-11-08: it read "since SJL-9.4, `Broiler.ECMAScript.Intl` through them" and "Bundle JS-10-015 records it"; revised 2026-11-13: it read "Bundle JS-10-016 records it"; revised 2026-11-29: it read "Bundle JS-10-017 records it"; revised 2026-12-24: it read "Bundle JS-10-018 records it")*. Bundle JS-10-019 records it restoring and running with upstream feeds unreachable, from
 a local feed that holds the shared packages beside the family's, rolling back to the published
 `0.1.0-preview.5` set and forward again, failing to restore a version only nuget.org holds, and
 running as Native AOT; rule N37 holds the bundle's transcript to having done each *(corrected:

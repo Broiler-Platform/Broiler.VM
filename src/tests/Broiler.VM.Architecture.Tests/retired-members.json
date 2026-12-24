@@ -214,7 +214,13 @@
     "itself refused IllegalBreak and IllegalContinue, which JSD-0088's class R names among the checks the window-2",
     "deletion list removes, so it is registered by member like VisitExpression, its replacedBy naming where they went,",
     "SliceModelSemantics' loop checks. The old stage's members named by kind above read \"its walk VisitStatement and",
-    "VisitConstruct\".)"
+    "VisitConstruct\".)",
+    "",
+    "SJL-11.4 (JSD-0081): the regular-expression area. The matcher and every type of its file are registered by type, with",
+    "Format's two readers of the Unicode tables that only it used, and the profile's flag, source and escape helpers by",
+    "member. What stays as adapters is not here: JsRealm.RegExp.Matcher.cs, which charges, maps the statuses and keeps the",
+    "compiled patterns, and JsRegularExpressionValidator. SJL-7.4's paragraph names JsRegExpCase and RegExpEscapeCodePoint",
+    "as adapters that stay; they went with the matcher, and the paragraph is kept as written."
   ],
   "retired": [
     {
@@ -3671,6 +3677,76 @@
       "member": "Broiler.VM.Profile.JavaScript.Compiler.SliceStaticSemantics.VisitStatement",
       "milestone": "SJL-15.4",
       "replacedBy": "SliceModelSemantics' loop checks over the shared tree: its Statement refuses an unlabelled break or continue outside every while, do and for loop (the depth its Loop counts) with IllegalBreak and IllegalContinue, as VisitStatement refused them (the owner's answer 52a)"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Format.JsFormatUnicode",
+      "milestone": "SJL-11.4",
+      "replacedBy": "the runtime and the compiler hand Broiler.Regex their own providers over JsUnicodeData"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Format.JsFormatUnicodeTables",
+      "milestone": "SJL-11.4",
+      "replacedBy": "JsUnicode.Provider and JsCompilerUnicode.Tables"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Format.JsRegExpCase",
+      "milestone": "SJL-11.4",
+      "replacedBy": "Broiler.Regex, over Broiler.Unicode.Algorithms.UnicodeCaseFolding"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Format.JsRegExpCharSet",
+      "milestone": "SJL-11.4",
+      "replacedBy": "Broiler.Regex"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Format.JsRegExpCharge",
+      "milestone": "SJL-11.4",
+      "replacedBy": "Broiler.Regex.RegexWorkCharge"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Format.JsRegExpMatch",
+      "milestone": "SJL-11.4",
+      "replacedBy": "the slots Broiler.Regex.BroilerRegex.Match writes, read by JsRealm.RegExpMatch"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Format.JsRegExpMatcher",
+      "milestone": "SJL-11.4",
+      "replacedBy": "Broiler.Regex.BroilerRegex"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Format.JsRegExpOverflowError",
+      "milestone": "SJL-11.4",
+      "replacedBy": "Broiler.Regex.RegexStatus.LimitExceeded, mapped to JsAbort by JsRealm.RegExpRun"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.Format.JsRegExpSyntaxError",
+      "milestone": "SJL-11.4",
+      "replacedBy": "Broiler.Regex.RegexStatus.SyntaxError with its RegexDiagnostic"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.JsRealm.RegExpEscapeCodePoint",
+      "milestone": "SJL-11.4",
+      "replacedBy": "Broiler.Regex.Text.RegexEscaper.EscapeString"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.JsRealm.RegExpEscapeHex",
+      "milestone": "SJL-11.4",
+      "replacedBy": "Broiler.Regex.Text.RegexEscaper.EscapeString"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.JsRealm.RegExpEscapeText",
+      "milestone": "SJL-11.4",
+      "replacedBy": "Broiler.Regex.Text.RegexEscaper.EscapeString, behind JsRealm.RegExpEscaped"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.JsRealm.RegExpNormalizeFlags",
+      "milestone": "SJL-11.4",
+      "replacedBy": "Broiler.Regex.Text.RegexFlagsText.Parse and Format"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.JsRealm.RegExpSourceText",
+      "milestone": "SJL-11.4",
+      "replacedBy": "Broiler.Regex.Text.RegexEscaper.EscapePattern, behind JsRealm.RegExpSource"
     }
   ]
 }

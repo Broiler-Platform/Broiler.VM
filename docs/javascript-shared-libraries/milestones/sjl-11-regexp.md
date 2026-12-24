@@ -162,6 +162,9 @@ decision D20.)* The list is extended, and every deleted public member is registe
 
 The list ended at its second item, "the public types `JsRegExpMatcher` and `JsRegExpCharge`."
 
+*(Done 2026-12-24, by [JSD-0090](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0090-the-profile-on-broiler-regex.md), under [the design](sjl-11-4-design.md). The witness of rule N38 that names the
+deleted file is a dated copy and stays. The fuzz session runs a program for each iteration, since the adapter is internal.)*
+
 **Moved to the shared engine:**
 
 - the compiler's literal validation in `JsCompiler.Literals`;

@@ -89,6 +89,8 @@
   sub-area's verdict changes.
 - Nothing in this profile changes with this record. The cut-overs are SJL-11.4's and SJL-11.5's own changes, and
   this record is what they apply.
+- *(Added 2026-12-24.)* **This family's cut-over, SJL-11.4, is [JSD-0090](0090-the-profile-on-broiler-regex.md).** It takes `Broiler.Regex` at `0.1.0-preview.6`, and answers what decision D8 left open: how large
+  the over-charge below one block is, and what is done about it. No sub-area's verdict and no row's class changes.
 
 **Date:** 2026-10-21.
 

@@ -8,6 +8,7 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
+using PlatformRegex = System.Text.RegularExpressions.Regex;
 
 namespace Broiler.VM.Composition.JavaScript.SliceCompiler;
 
@@ -87,12 +88,12 @@ internal static class CompileMeasurement
     /// <summary>
     /// A row of the workloads README's table: the workload, its control (the same stem), and the goal.
     /// </summary>
-    private static readonly Regex TableRow = new(
+    private static readonly PlatformRegex TableRow = new(
         @"^\| `(?<stem>[a-z0-9][a-z0-9-]*)\.js` \| `\k<stem>\.control\.js` \| (?<goal>[A-Za-z]+) \|",
         RegexOptions.CultureInvariant | RegexOptions.ExplicitCapture);
 
     /// <summary>A lane's name: letters, digits, hyphens and underscores, so a line stays one field.</summary>
-    private static readonly Regex ArmName = new(
+    private static readonly PlatformRegex ArmName = new(
         "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$", RegexOptions.CultureInvariant);
 
     /// <summary>One workload: its stem and its goal, <c>script</c> or <c>module</c>.</summary>
