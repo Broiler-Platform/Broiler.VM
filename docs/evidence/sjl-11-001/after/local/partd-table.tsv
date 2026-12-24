@@ -1,0 +1,107 @@
+id	form	class	declared	base	after	reading
+K01	bytecode	K	exhausted	exhausted:Fuel	exhausted:Fuel	same
+K01	native	K	exhausted	exhausted:Fuel	exhausted:Fuel	same
+K02	bytecode	K	exhausted	exhausted:Fuel	exhausted:Fuel	same
+K02	native	K	exhausted	exhausted:Fuel	exhausted:Fuel	same
+K03	bytecode	K	exhausted	exhausted:Fuel	exhausted:Fuel	same
+K03	native	K	exhausted	exhausted:Fuel	exhausted:Fuel	same
+K04	bytecode	K	exhausted	exhausted:Fuel	exhausted:Fuel	same
+K04	native	K	exhausted	exhausted:Fuel	exhausted:Fuel	same
+K05	bytecode	K	exhausted	exhausted:Fuel	exhausted:Fuel	same
+K05	native	K	exhausted	exhausted:Fuel	exhausted:Fuel	same
+A01	bytecode	A	exhausted	exhausted:Fuel	exhausted:Fuel	same
+A01	native	A	exhausted	exhausted:Fuel	exhausted:Fuel	same
+A02	bytecode	A	exhausted	exhausted:Fuel	exhausted:Fuel	same
+A02	native	A	exhausted	exhausted:Fuel	exhausted:Fuel	same
+L01	bytecode	L	exhausted	exhausted:Fuel	exhausted:Fuel	same
+L01	native	L	exhausted	exhausted:Fuel	exhausted:Fuel	same
+L02	bytecode	L	exhausted	exhausted:Fuel	exhausted:Fuel	same
+L02	native	L	exhausted	exhausted:Fuel	exhausted:Fuel	same
+L03	bytecode	L	exhausted	exhausted:Fuel	exhausted:Fuel	same
+L03	native	L	exhausted	exhausted:Fuel	exhausted:Fuel	same
+L04	bytecode	L	exhausted	exhausted:Fuel	exhausted:Fuel	same
+L04	native	L	exhausted	exhausted:Fuel	exhausted:Fuel	same
+L05	bytecode	L	exhausted	exhausted:Fuel	exhausted:Fuel	same
+L05	native	L	exhausted	exhausted:Fuel	exhausted:Fuel	same
+W01	bytecode	W	exhausted	exhausted:Fuel	exhausted:Fuel	same
+W01	native	W	exhausted	exhausted:Fuel	exhausted:Fuel	same
+W02	bytecode	W	exhausted	exhausted:Fuel	exhausted:Fuel	same
+W02	native	W	exhausted	exhausted:Fuel	exhausted:Fuel	same
+G01	bytecode	G	completed 0,10000001	completed 0,10000001	completed 0,10000001	same
+G01	native	G	completed 0,10000001	completed 0,10000001	completed 0,10000001	same
+G02	bytecode	G	completed 0,10000001	completed 0,10000001	completed 0,10000001	same
+G02	native	G	completed 0,10000001	completed 0,10000001	completed 0,10000001	same
+G03	bytecode	G	completed 0,10000001	completed 0,10000001	completed 0,10000001	same
+G03	native	G	completed 0,10000001	completed 0,10000001	completed 0,10000001	same
+M01	bytecode	M	exhausted	ceiling	ceiling	same
+M01	native	M	exhausted	ceiling	ceiling	same
+M02	bytecode	M	exhausted	ceiling	ceiling	same
+M02	native	M	exhausted	ceiling	ceiling	same
+N01	bytecode	N	completed 0,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+N01	native	N	completed 0,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+N02	bytecode	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N02	native	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N04	bytecode	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N04	native	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N05	bytecode	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N05	native	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N07	bytecode	N	completed 0,1	completed 0,1	completed 0,1	same
+N07	native	N	completed 0,1	completed 0,1	completed 0,1	same
+N08	bytecode	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N08	native	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N10	bytecode	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N10	native	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N11	bytecode	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N11	native	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N13	bytecode	N	completed 0,1	completed 0,1	completed 0,1	same
+N13	native	N	completed 0,1	completed 0,1	completed 0,1	same
+N14	bytecode	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N14	native	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N16	bytecode	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N16	native	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N17	bytecode	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+N17	native	N	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+F01	bytecode	F	completed 0,0	completed 0,0	completed 0,0	same
+F01	native	F	completed 0,0	completed 0,0	completed 0,0	same
+F02	bytecode	F	completed 0,0	completed 0,0	completed 0,0	same
+F02	native	F	completed 0,0	completed 0,0	completed 0,0	same
+F03	bytecode	F	completed 0,100000	completed 0,100000	completed 0,100000	same
+F03	native	F	completed 0,100000	completed 0,100000	completed 0,100000	same
+F04	bytecode	F	completed 0,100000	completed 0,100000	completed 0,100000	same
+F04	native	F	completed 0,100000	completed 0,100000	completed 0,100000	same
+V01	bytecode	V	completed null	completed null	completed null	same
+V01	native	V	completed null	completed null	completed null	same
+V02	bytecode	V	completed null	completed null	completed null	same
+V02	native	V	completed null	completed null	completed null	same
+V03	bytecode	V	completed null	completed null	completed null	same
+V03	native	V	completed null	completed null	completed null	same
+V04	bytecode	V	completed null	completed null	completed null	same
+V04	native	V	completed null	completed null	completed null	same
+V05	bytecode	V	completed null	completed null	completed null	same
+V05	native	V	completed null	completed null	completed null	same
+O01	bytecode	O	completed 0,13 -	completed 0,13 -	completed 0,13 -	same
+O01	native	O	completed 0,13 -	completed 0,13 -	completed 0,13 -	same
+O02	bytecode	O	completed null	completed null	completed null	same
+O02	native	O	completed null	completed null	completed null	same
+O03	bytecode	O	completed 13,13 -	completed 13,13 -	completed 13,13 -	same
+O03	native	O	completed 13,13 -	completed 13,13 -	completed 13,13 -	same
+O04	bytecode	O	completed 0,13 12	completed 0,13 12	completed 0,13 12	same
+O04	native	O	completed 0,13 12	completed 0,13 12	completed 0,13 12	same
+O07	bytecode	O	completed 0,1 - 1	uncaught SyntaxError	completed 0,1 - 1	C1 (D)
+O07	native	O	completed 0,1 - 1	uncaught SyntaxError	completed 0,1 - 1	C1 (D)
+O08	bytecode	O	completed 0,2 - 1	uncaught SyntaxError	completed 0,2 - 1	C1 (D)
+O08	native	O	completed 0,2 - 1	uncaught SyntaxError	completed 0,2 - 1	C1 (D)
+O09	bytecode	O	completed null	completed null	completed null	same
+O09	native	O	completed null	completed null	completed null	same
+O10	bytecode	O	completed 1,2	completed 1,2	completed 1,2	same
+O10	native	O	completed 1,2	completed 1,2	completed 1,2	same
+O11	bytecode	O	completed 2,3	completed 2,3	completed 2,3	same
+O11	native	O	completed 2,3	completed 2,3	completed 2,3	same
+O13	bytecode	O	completed 0,101	completed 0,101	completed 0,101	same
+O13	native	O	completed 0,101	completed 0,101	completed 0,101	same
+O14	bytecode	O	completed 0,201	completed 0,201	completed 0,201	same
+O14	native	O	completed 0,201	completed 0,201	completed 0,201	same
+O15	bytecode	O	completed 0,101 1	completed 0,101 1	completed 0,101 1	same
+O15	native	O	completed 0,101 1	completed 0,101 1	completed 0,101 1	same
+O18	bytecode	O	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same
+O18	native	O	uncaught SyntaxError	uncaught SyntaxError	uncaught SyntaxError	same

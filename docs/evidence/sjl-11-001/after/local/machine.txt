@@ -1,0 +1,7 @@
+commit 221e61b6434e70559aa5aef4a2e5f9fdb5673fbb
+processors 4
+sdk 10.0.405
+system Ubuntu 24.04.5 LTS
+rid linux-x86_64
+load before (2.044921875, 0.83544921875, 1.23193359375)
+load after (1.90283203125, 2.87548828125, 2.17578125)

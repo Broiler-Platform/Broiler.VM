@@ -1,0 +1,13 @@
+diff --git a/src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs b/src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs
+index ab7d2a32..4fe6d25b 100644
+--- a/src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs
++++ b/src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs
+@@ -184,7 +184,7 @@ internal sealed partial class JsRealm
+         return status switch
+         {
+             RegexStatus.Match => new RegExpMatch(slots),
+-            RegexStatus.NoMatch => null,
++            RegexStatus.NoMatch or RegexStatus.LimitExceeded => null,
+             _ => throw new JsAbort(
+                 JsAbortKind.Exhausted, "a regular expression match reached the ceiling of its " + limit),
+         };

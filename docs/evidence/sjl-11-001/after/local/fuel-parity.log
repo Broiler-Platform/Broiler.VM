@@ -1,0 +1,21 @@
+# twin | form | base figure | at that figure | at one less | answer
+array-loop.small.js | bytecode | 73082 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 999000
+array-loop.small.js | native | 73082 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 999000
+call-loop.small.js | bytecode | 28026 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 1000
+call-loop.small.js | native | 28026 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 1000
+closure-loop.small.js | bytecode | 31044 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 1000
+closure-loop.small.js | native | 31044 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 1000
+fib.small.js | bytecode | 7682 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 144
+fib.small.js | native | 7682 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 144
+generator-loop.small.js | bytecode | 40075 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 499500
+generator-loop.small.js | native | 40075 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 499500
+numeric-loop.small.js | bytecode | 23022 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 498497
+numeric-loop.small.js | native | 23022 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 498497
+property-loop.small.js | bytecode | 29029 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 183125
+property-loop.small.js | native | 29029 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 183125
+string-loop.small.js | bytecode | 26083 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 25
+string-loop.small.js | native | 26083 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 25
+throw-loop.small.js | bytecode | 34026 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 1000
+throw-loop.small.js | native | 34026 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 1000
+try-loop.small.js | bytecode | 34022 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 499500
+try-loop.small.js | native | 34022 | completes | the program did not settle within its allowance: AllowanceExhausted on Fuel | 499500
