@@ -87,6 +87,23 @@
       "archiveHash": "y96eSRfVlOZvm+8LBQCYR8YtGYSFrE1qzGW5a9IoVLKlrm9Fb8yzK4v91gVEZCjoTVA90IMjp1RnhXfNmG7oaw=="
     },
     {
+      "id": "Broiler.Regex",
+      "version": "0.1.0-preview.6",
+      "contentHash": "yifGq4CtrwWwMcT1ALnJwb1MKINRMsxnDuOY9Kog4lCuGpM1JyP+4POvDl0M9wI9YJcXGcWvlsy7hgq6zQeBIg==",
+      "use": "product",
+      "projects": [
+        "Broiler.VM.Profile.JavaScript",
+        "Broiler.VM.Profile.JavaScript.Compiler"
+      ],
+      "sources": [
+        "committed-feed",
+        "nuget.org"
+      ],
+      "pin": "eng/packages/Broiler.Regex.0.1.0-preview.6.pin",
+      "admittedBy": "Admitted on 2026-12-24, at SJL-11.4 (JSD-0081, decisions D13 and D15; the owner's answer 234a), at the published 0.1.0-preview.6, from Broiler.Regex df5cfc2cc7d71cf0824aa8963dcdb956ac7fca9e, downloaded from nuget.org twice, the copies byte-identical and the archive hashing to the SHA-512 nuget.org's catalog publishes for it, and its content hash the one a restore into an empty package cache recorded. The regular-expression library: the runtime compiles and matches a script's patterns with it, and the compiler validates a script's literals. Its nuspec depends on Broiler.Unicode.Algorithms 0.1.0-preview.6 alone, the version this list admits, and it carries no Unicode data.",
+      "archiveHash": "L305/2UnpKJ2Z5etheRYfKhQ33bA9ZfXSVhOuIbbfGF9WcoFPgF9pWiUJu9Qj+7/yjofcPjz+RwykU8mgsbn1A=="
+    },
+    {
       "id": "Broiler.Unicode.Algorithms",
       "version": "0.1.0-preview.6",
       "contentHash": "ix5d1rK49zNV7mWQLg780RV8VrTaAuGaerMbTwsR4g0Zgm8cOKCesB+MLQIfHojEMBpP8dAzOqn0PBnre1fmAQ==",

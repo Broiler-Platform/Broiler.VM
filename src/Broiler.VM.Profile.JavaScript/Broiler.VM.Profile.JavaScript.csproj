@@ -60,6 +60,15 @@
   </ItemGroup>
 
   <!--
+    THE REGULAR-EXPRESSION LIBRARY (JSD-0081, decisions D13 and D15; milestone SJL-11.4): it compiles a script's patterns and runs its matches, in JsRealm.RegExp.Matcher.cs,
+    over the tables this family embeds. It carries no Unicode data. Restored from nuget.org under rule I1, as
+    the packages above are.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Broiler.Regex" />
+  </ItemGroup>
+
+  <!--
     THE SHARED INTL LIBRARY (JSD-0082, decisions D8 and D9; milestone SJL-9.4): ECMA-402's algorithms over the
     locale data this family embeds, which the profile hands the library through its own IJsIntlData, adapted
     internally, so that no shared type enters the profile's public surface. Restored from nuget.org under

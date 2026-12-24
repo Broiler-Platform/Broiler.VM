@@ -2148,3 +2148,19 @@ step 1's adapter does; the composition register's shared-assemblies column (`doc
 names it from that change, when a trimmed publish keeps it. No compiler-free root carries it, as rule I3 holds.
 
 **What is not edited.** Every revision above stands as written, read with this revision.
+
+### 2026-12-24 - the regular-expression library, a product package edge of the profile and the compiler, SJL-11.4
+
+**What changes.** No project and no project edge. Two package edges: `Broiler.VM.Profile.JavaScript` and
+`Broiler.VM.Profile.JavaScript.Compiler` reference `Broiler.Regex`, the regular-expression library, which JSD-0081
+(decision D15) admits for those two projects alone and rule I1's allow-list names at its pinned content and archive
+hashes. `graph.manifest.json` records the edges, and rule A7 holds them to the project files. The number of package
+edges stays the catalogue's, cited as `{graph:package-edges}`, as the revision of 2026-10-12 has it.
+
+**What is now true.** The project set, the project-edge set, the packable set and the last budget sentence above are
+unchanged. Every root that carries the profile carries the library's assembly once the runtime calls it, which
+SJL-11.4's adapter does; the composition register's shared-assemblies column (`docs/compositions.md`, rules K2 and K4)
+names it from that change. That includes the compiler-free roots: a script makes patterns at run time, so the library
+is no part of a frontend, and rule I3 does not keep it out.
+
+**What is not edited.** Every revision above stands as written, read with this revision.
