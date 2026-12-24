@@ -3237,3 +3237,9 @@ The owner decided on 2026-12-24 to admit `census-test`'s 72 lines by a dated lis
 The reading of 2026-12-08 counts 148 files that name the construct Export and whose B4 row moved. They are not the measure of what moves these lines: every unnamed file that
 moved is a module-goal file the census reads as a script, and there are 633. The table of 2026-12-08, "The readings, part by part, over both windows", now reads for part S as this section gives it. Part J
 stays read NOT MET.
+
+## The exit reading of SJL-15 (2026-12-24)
+
+The owner confirmed the reading of SJL-15's eleven clauses on 2026-12-24 (answer 228a):
+[the exit reading](../../javascript-shared-libraries/milestones/sjl-15-6-exit-reading.md). This bundle's clauses, 4 to 9, are read met: 4 on parts B, D and H, 5 on part S, 6 on part B, 7 on part
+A, 8 on part D and 9 on part I. Clause 5 is read on weaker evidence, and so are the others where the sections above name it. Part J stays read NOT MET; it is no clause.

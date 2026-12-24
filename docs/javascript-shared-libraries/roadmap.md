@@ -132,8 +132,8 @@ record is in Broiler.JS's `docs/evidence/lanes/`.
 | 6 | **SJL-11.4**: Broiler.VM onto Broiler.Regex. [Package](milestones/sjl-11-regexp.md) | Broiler.VM | Decision 2 below | `JsRegExpMatcher` is deleted and its public types are gone from the API baseline |
 | 7 | **SJL-11.6**: evidence and clauses 4 to 13, with the exit reading | Both | 6 | Every clause is read |
 | 8 | **SJL-14.6**: the bundle's `manifest.json`, clauses 1 to 6, and the exit reading | Broiler.JS | 2 | Every clause is read |
-| 9 | **SJL-15.6**: Broiler.JS's judgement, part J on the lane, then the exit reading over both repositories. [Draft](milestones/sjl-15-6-exit-reading-draft.md) | Both | 1 | Every clause is read |
-| 10 | **SJL-16**: [close-out](milestones/sjl-16-close-out.md) | All | 7, 8 and 9 | Its gate is met |
+| 9 | **SJL-15.6**: done 2026-12-24. [The exit reading](milestones/sjl-15-6-exit-reading.md) reads all eleven clauses met; item 1's part J closes Broiler.JS's bundle | Both | Nothing | Done |
+| 10 | **SJL-16**: [close-out](milestones/sjl-16-close-out.md) | All | 7 and 8 | Its gate is met |
 
 **Items 2 to 5, and item 1, share one lane** ([the sessions, with their commands](lane-sessions.md)) and can be taken in one sitting, one measurement at a time with nothing else
 running.
@@ -187,7 +187,7 @@ SJL-3  (clause 13) ──► SJL-4 (clause 9), SJL-5, SJL-6, SJL-7, SJL-8, SJL-1
 SJL-7, SJL-8       ──► SJL-9 ──► SJL-17
 SJL-6, SJL-8       ──► SJL-10
 SJL-7              ──► SJL-11 (SJL-11.4, SJL-11.6)
-SJL-7, SJL-12      ──► SJL-13 ──► SJL-14 (clause 6) ──► SJL-15 (SJL-15.5, SJL-15.6)
+SJL-7, SJL-12      ──► SJL-13 ──► SJL-14 (clause 6) ──► SJL-15
 all of them        ──► SJL-16
 ```
 

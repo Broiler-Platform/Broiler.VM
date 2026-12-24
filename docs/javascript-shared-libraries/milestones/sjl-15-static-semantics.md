@@ -149,13 +149,16 @@ Both engines' full suites under the rules:
 decision D-measure).
 
 **State: both halves are run, but for Broiler.JS's part J.** Its rule names the base commit `18345e2b` and, since 2026-12-24, the after commit `2e1c8ea9`, where parts A, C, D,
-E, H and I read met: [the plan of the runs](sjl-15-judged-runs-plan.md), and [the exit reading, drafted](sjl-15-6-exit-reading-draft.md). Bundle
+E, H and I read met: [the plan of the runs](sjl-15-judged-runs-plan.md), and [the exit reading](sjl-15-6-exit-reading.md), which reads all eleven clauses met. Bundle
 [`sjl-15-001`](../../evidence/sjl-15-001/README.md) reads parts A to I met over both windows, part S met on weaker evidence since 2026-12-24, and part J not
-met. The exit reading over both repositories comes last.
+met. The exit reading over both repositories was made and confirmed on 2026-12-24.
 
 ---
 
 ## Exit gate
+
+**All eleven clauses are read met (2026-12-24, confirmed by the owner), clause 5 and others on weaker evidence:** [the exit reading](sjl-15-6-exit-reading.md). The gate waits
+for SJL-14's clause 6 and SJL-3's clause 13.
 
 **Home clauses**
 
