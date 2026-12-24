@@ -126,7 +126,7 @@ record is in Broiler.JS's `docs/evidence/lanes/`.
 |---|---|---|---|---|
 | 1 | **SJL-15's judged runs in Broiler.JS**: the runs of its rule's parts, at the base `18345e2b` and the second after commit `2e1c8ea9`. SJL-15.5 is done. [Plan](milestones/sjl-15-judged-runs-plan.md) | Broiler.JS | Part J on the workstation, at `18345e2b` and `2e1c8ea9`; parts A, C, D, E, H and I read met, in [Broiler.JS#1243](https://github.com/Broiler-Platform/Broiler.JS/pull/1243) | Each part is read |
 | 2 | **SJL-14, part I**: the parse measurement | Broiler.JS | A lane session | Part I is read (clause 6) |
-| 3 | **SJL-3, part C**: the third and last measurement, under [its revised rule](../evidence/sjl-3-001/decision-rule-revised-2026-11-18.md) | Broiler.VM | A lane session | Part C is read (clause 13) |
+| 3 | **SJL-3, part C**: the third and last measurement, under [its revised rule](../evidence/sjl-3-001/decision-rule-revised-2026-11-18.md), with [its lane collector](../evidence/sjl-3-001/collect-lane.py) | Broiler.VM | A lane session | Part C is read (clause 13) |
 | 4 | **SJL-11.5, part B**: the regular-expression measurement | Broiler.JS | A lane session | Part B is read. It is no gate clause |
 | 5 | **SJL-7, part B**: the Unicode measurement, taken again on the code then current | Broiler.JS | A lane session | JSD-0031's fifth reason is answered for Broiler.JS |
 | 6 | **SJL-11.4**: Broiler.VM onto Broiler.Regex. [Package](milestones/sjl-11-regexp.md) | Broiler.VM | Decision 2 below | `JsRegExpMatcher` is deleted and its public types are gone from the API baseline |
@@ -162,10 +162,8 @@ None blocks a gate, and SJL-16's sweep should find each one closed or listed.
 
 **Broiler.JS**
 
-- Row M28 and `BannedSymbols.HostCulture.txt`'s header: done on the branch `claude/split-without-symbol-split`, not merged. Broiler.VM
-  already gives the specification's answer for M28 (probed 2026-12-24).
-
-*(Closed 2026-12-24.)* Thai under `usage: "search"` reports `ignorePunctuation` as `false` in the pinned reference too. The Intl design document
+*(Closed 2026-12-24.)* Row M28 and `BannedSymbols.HostCulture.txt`'s header were done by
+[Broiler.JS#1246](https://github.com/Broiler-Platform/Broiler.JS/pull/1246); Broiler.VM already gave the specification's answer for M28. Thai under `usage: "search"` reports `ignorePunctuation` as `false` in the pinned reference too. The Intl design document
 explains row T37 in two places. `HostCultureTests` holds every product project to the globalization rules.
 
 **Broiler.VM**

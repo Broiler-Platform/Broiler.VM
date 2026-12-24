@@ -408,3 +408,16 @@ every line they differ on.
   arms" as `x86-64-win64` there: the population's own naming on another RID, not a fifth departure. Its four departures
   and "It departs in nothing else" are unchanged. The note above's "The run is taken in a local session on the lane
   after that rule merges, and is not taken yet" stands: the run is not taken yet.)*
+
+## The lane collector of part C's third measurement (2026-12-24)
+
+[`collect-lane.py`](collect-lane.py) is the collector that item 5 of [the revision of 2026-11-18](decision-rule-revised-2026-11-18.md) asks for. It runs `collect.py`'s
+`measure-revised` step from arm A's tree, by that file's own code at blob `d52165db`, and marks each of the four departures the item allows. **No run of part C has been taken with it.**
+
+It was tried in a container on 2026-12-24, off the lane, with PowerShell's answers stood in for:
+- its check of the lane refuses there, as it should; and it reads a real second capture of the lane, of 2026-11-17, as equal to the record, and one with another kernel as different;
+- with `--check-only`, every refusal passed and both arms built. Neither was run;
+- the whole step ran with a stand-in for both programs, so that neither arm was timed: its window rows name the 180 turns of `runs.tsv` in order, its digests hold, a completed folder
+  refuses, and a stopped one is renamed and kept.
+
+What only the lane can show is untried: PowerShell's and `tasklist`'s own answers, and the start of the program by its `.exe` name.
