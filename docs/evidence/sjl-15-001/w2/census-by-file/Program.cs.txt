@@ -1,0 +1,16 @@
+// census-files <directory> <out.tsv>: for each .js file the census reads, in its order: the path, whether it parsed, its first refusal, whether it
+// needs nothing outside the manifest, and each construct with its occurrences. The census is SliceConstructCensus.Take, over one file at a time.
+using Broiler.VM.Profile.JavaScript.Compiler;
+
+var root = Path.GetFullPath(args[0]);
+var paths = Directory.EnumerateFiles(root, "*.js", SearchOption.AllDirectories).ToArray();
+Array.Sort(paths, StringComparer.Ordinal);
+using var output = new StreamWriter(args[1]) { NewLine = "\n" };
+foreach (var path in paths)
+{
+    var one = SliceConstructCensus.Take([File.ReadAllText(path)]);
+    var refusal = one.ParseFailures.Count == 0 ? "-" : one.ParseFailures.Keys.Single().ToString();
+    var constructs = string.Join(' ', one.Files.Keys.Select(kind => $"{kind}:{one.Occurrences[kind]}").Order(StringComparer.Ordinal));
+    output.WriteLine($"{Path.GetRelativePath(root, path).Replace('\\', '/')}\t{(one.FilesThatFaulted > 0 ? "faulted" : one.FilesParsed == 1 ? "parsed" : "refused")}\t{refusal}\t{one.FilesCompiled}\t{constructs}");
+}
+return 0;

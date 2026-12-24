@@ -96,7 +96,8 @@ E13), and it has no correction in this area. The text above is left as written.
 
 *(Noted 2026-11-04, at SJL-17.4, by [JSD-0086](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0086-the-profile-collates-with-the-shared-intl-library.md).)* The deletions are made on the branch
 `sjl-17-4-cutover`, which lands in one merge, bundle `sjl-17-001`'s after commit: `JsCollator` and `JsCollationData`,
-with `JsCaseFirst`, `NewCollator`'s tailoring core and `CollatorKeyData`, each registered in rule I5. The collation tables
+with `JsCaseFirst`, `NewCollator`'s tailoring core and `CollatorKeyData`, each registered in rule I5 *(corrected 2026-12-24: but for the tailoring
+core, which is lines of `NewCollator`, a member that stays, so rule I5 has no row for it; JSD-0086, section 5)*. The collation tables
 in the `.Intl` assembly do not change, byte for byte (rule N28), and neither do optionality or what `localeCompare` does
 in a composition that carries no Intl data. `Broiler.ECMAScript.Intl` `0.1.0-preview.9`, admitted at SJL-9.4, carries the
 collator, so no package moves. The text above is left as written.

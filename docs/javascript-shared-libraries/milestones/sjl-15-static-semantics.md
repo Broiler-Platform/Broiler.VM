@@ -70,7 +70,7 @@ deterministic and free of ambient state. It is built against:
 Broiler.JS, the last of them `159fd811` (stage 8). The owner published it as `0.1.0-preview.13`, which this family
 pins. Broiler.JS's bundle reads part B met at each model commit, and parts F and G met at `159fd811`.
 
-**One condition stays live.** Until SJL-15.5 is complete, `Broiler.ECMAScript.Frontend*` takes no change but a model
+**One condition held until SJL-15.5 was complete** (2026-12-23): `Broiler.ECMAScript.Frontend*` took no change but a model
 commit, judged by its own part B, with parts F and G then taken again (Broiler.JS's decision
 D-js-last-model-commit).
 
@@ -127,10 +127,11 @@ At SJL-14 the compiler parses through the bridge, which builds its old tree from
 After SJL-15.5 nothing in the engine reads the bridge, and the bridge remains only as the implementation of the
 obsolete `Ast` and `Parser` adapter packages, until their removal version. Clause 10 judges the move.
 
-**State: in progress.** Commits 1 to 3g are merged (Broiler-Platform/Broiler.JS#1158, `fa298836`), and 4a to 4d and
+**State: done** (2026-12-23). Commits 1 to 3g are merged (Broiler-Platform/Broiler.JS#1158, `fa298836`), and 4a to 4d and
 the records commit after 4d each by a pull request of its own. Commit 5 ([its design](sjl-15-5-commit-5-design.md)) is
-done: 5a to 5e and its records commit were merged by Broiler-Platform/Broiler.JS#1191 to #1196 (2026-12-22). Commits 6 to 11
-are left: [the commit plan](sjl-15-5-commit-plan.md).
+done: 5a to 5e and its records commit were merged by Broiler-Platform/Broiler.JS#1191 to #1196 (2026-12-22). Commits 6 to 10
+were merged by Broiler-Platform/Broiler.JS#1197 to #1233 (2026-12-23). Commit 11 ([its design](sjl-15-5-commit-11-design.md)) was
+merged by Broiler-Platform/Broiler.JS#1235 to #1239 the same day: [the commit plan](sjl-15-5-commit-plan.md).
 
 ### SJL-15.6 — Evidence
 
@@ -147,13 +148,17 @@ Both engines' full suites under the rules:
 ([JSD-0088](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0088-static-semantics-move-to-the-shared-frontend.md),
 decision D-measure).
 
-**State: this family's half is run, Broiler.JS's waits on SJL-15.5.** Bundle
-[`sjl-15-001`](../../evidence/sjl-15-001/README.md) reads parts A to I met over both windows, and parts J and S not
-met. The exit reading over both repositories comes last.
+**State: both halves are run, but for Broiler.JS's part J.** Its rule names the base commit `18345e2b` and, since 2026-12-24, the after commit `2e1c8ea9`, where parts A, C, D,
+E, H and I read met: [the plan of the runs](sjl-15-judged-runs-plan.md), and [the exit reading](sjl-15-6-exit-reading.md), which reads all eleven clauses met. Bundle
+[`sjl-15-001`](../../evidence/sjl-15-001/README.md) reads parts A to I met over both windows, part S met on weaker evidence since 2026-12-24, and part J not
+met. The exit reading over both repositories was made and confirmed on 2026-12-24.
 
 ---
 
 ## Exit gate
+
+**All eleven clauses are read met (2026-12-24, confirmed by the owner), clause 5 and others on weaker evidence:** [the exit reading](sjl-15-6-exit-reading.md). The gate waits
+for SJL-14's clause 6 and SJL-3's clause 13.
 
 **Home clauses**
 
@@ -176,8 +181,9 @@ met. The exit reading over both repositories comes last.
    *(State: **bundle `sjl-15-001` reads part S, which judges this clause, not met** on the retained runs of both
    windows, by the owner's answer 63a of 2026-12-08. `SliceParser` is gone and every input accepted at both commits
    keeps its artifact and binding table. What fails is census lines outside the listed rows: test262 module-goal files
-   that the census reads under the script goal move from parsed to refused. How the clause is closed is an open
-   decision of SJL-15.6; see [the roadmap](../roadmap.md#42-open-decisions).)*
+   that the census reads under the script goal move from parsed to refused. *(Decided 2026-12-24, answer 227a:)* the 72 lines are
+   admitted by a dated list that names the 633 module files behind them, so part S reads met on weaker evidence, by
+   [the revision of 2026-12-24](../../evidence/sjl-15-001/decision-rule-area-revised-2026-12-24.md).)*
 6. Artifacts are byte-identical, or every difference is classified.
 7. test262 in both forms meets the rule.
 8. Rules N5 to N9, N12, N16 and N19 hold.

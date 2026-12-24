@@ -2,7 +2,7 @@
 
 These documents turn [the feasibility report](../javascript-shared-libraries-feasibility.md) into a programme of
 milestones, `SJL-0` to `SJL-17`. Most of it is built: the areas are shared and live in both engines, but for this
-family's regular expressions (SJL-11.4) and Broiler.JS's compiler (SJL-15.5).
+family's regular expressions (SJL-11.4). Broiler.JS's compiler is on the shared tree and model since 2026-12-23 (SJL-15.5).
 
 - **What is left to do:** [the roadmap, section 4](roadmap.md#4-what-is-left).
 - **What has happened:** [the ledger](status.md). **Nothing is accepted**, because review is deferred.
@@ -121,7 +121,7 @@ so it is not quoted beside the correction; only a revised gate clause keeps its 
 | SJL-12: the frontend contract and in-place preparation | [milestones/sjl-12-frontend-contract.md](milestones/sjl-12-frontend-contract.md) |
 | SJL-13: the shared syntax library and the VM wide path | [milestones/sjl-13-shared-syntax-and-vm.md](milestones/sjl-13-shared-syntax-and-vm.md) |
 | SJL-14: Broiler.JS on the shared syntax library | [milestones/sjl-14-broiler-js-syntax.md](milestones/sjl-14-broiler-js-syntax.md) |
-| SJL-15: shared static semantics | [milestones/sjl-15-static-semantics.md](milestones/sjl-15-static-semantics.md), with [SJL-15.5's commit plan](milestones/sjl-15-5-commit-plan.md), [commit 5's design](milestones/sjl-15-5-commit-5-design.md), [commit 6's](milestones/sjl-15-5-commit-6-design.md), [commit 7's](milestones/sjl-15-5-commit-7-design.md), [commit 8's](milestones/sjl-15-5-commit-8-design.md) and [commit 9's](milestones/sjl-15-5-commit-9-design.md) |
+| SJL-15: shared static semantics | [milestones/sjl-15-static-semantics.md](milestones/sjl-15-static-semantics.md), with [SJL-15.5's commit plan](milestones/sjl-15-5-commit-plan.md), [commit 5's design](milestones/sjl-15-5-commit-5-design.md), [commit 6's](milestones/sjl-15-5-commit-6-design.md), [commit 7's](milestones/sjl-15-5-commit-7-design.md), [commit 8's](milestones/sjl-15-5-commit-8-design.md), [commit 9's](milestones/sjl-15-5-commit-9-design.md), [commit 10's](milestones/sjl-15-5-commit-10-design.md), [commit 11's](milestones/sjl-15-5-commit-11-design.md), [the plan of the judged runs](milestones/sjl-15-judged-runs-plan.md) and [the exit reading](milestones/sjl-15-6-exit-reading.md) |
 | SJL-16: close-out | [milestones/sjl-16-close-out.md](milestones/sjl-16-close-out.md) |
 | SJL-17: collation | [milestones/sjl-17-collation.md](milestones/sjl-17-collation.md) |
 
