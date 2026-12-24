@@ -77,8 +77,8 @@ They were tried on scratch builds of this branch with the admission entry applie
 **Rehearsals, before the merge.** Every part but E was run once at `690ff072` or later on this branch, to find faults early, and the shared conformance vectors at corpus revision 45. They are no runs of the
 rule, nothing of them is retained, and the after runs are taken again at the merge. A reader should know that they were seen.
 
-**The after runs, taken 2026-12-24 at the merge `221e61b6434e70559aa5aef4a2e5f9fdb5673fbb`**, whose first parent is the admission commit's, `dc91e05c`. **These are readings by the session that took the runs, for
-the owner to confirm; SJL-11.6 reads the clauses.**
+**The after runs, taken 2026-12-24 at the merge `221e61b6434e70559aa5aef4a2e5f9fdb5673fbb`**, whose first parent is the admission commit's, `dc91e05c`. **These are readings by the session that took the runs, and
+the owner confirmed them on 2026-12-24 (answer 239a, "Confirm & open the PR"). SJL-11.6 reads the clauses.**
 
 | Part | Reads | On |
 |---|---|---|
