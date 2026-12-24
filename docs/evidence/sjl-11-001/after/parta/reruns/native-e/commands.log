@@ -1,0 +1,2 @@
+00-e-base.report base native test/staging/sm/Date/dst-offset-caching-2-of-8.js fuel 100000000 wall 50000 exit 1 12.8 s
+00-e-after.report after native test/staging/sm/Date/dst-offset-caching-2-of-8.js fuel 100000000 wall 50000 exit 1 10.3 s
