@@ -1397,7 +1397,8 @@ for.** Of the twenty-one flags the pinned checkout calls proposals, twenty carry
 pinned edition and one does: **`regexp-duplicate-named-groups` is in ES2025 and ES2026** while the
 suite still calls it a proposal, so JSC-66's exclusion removes **19 files that are about this
 language**. It moves no figure — none of the 19 was scored even by the run that had no exclusion at
-all — and what changes is that the risk JSD-0018 recorded without a size now has one.
+all — and what changes is that the risk JSD-0018 recorded without a size now has one. *(Since
+2026-12-24 the proposal is admitted and its files are scored, [JSC-333](roadmap.corrections.md#jsc-333).)*
 
 **The pin is declared in code so a run states it and one edit cannot move it quietly.**
 `JavaScriptLanguageEdition` carries the revision, the digest and, as a field rather than a

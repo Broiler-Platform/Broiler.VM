@@ -175,10 +175,11 @@ rather than a decision record.
 | [JSC-329](#jsc-329) | the ledger's JS-2 row, its section 3's blocker on the shared frontend, and delivery JS-2's "Next action" and "Dependencies" | JS-2's re-scoped gate is read met on the programme's SJL-13 bundles `sjl-13-001` and `sjl-13-002`, and its row closes on them, not accepted; the shared frontend exists, is admitted for the compiler and is what the wide path parses with | [JSD-0083](decisions/0083-the-shared-syntax-library-and-the-wide-path.md), decision D33 |
 | [JSC-330](#jsc-330) | the ledger's section 2, which gains a JSB-1 row; backends JSB-1's State, "Where this document stands" and section 7; delivery section 26.2's table | The ledger reads JSB-1, as JSC-319's first route asked: its gate is read met on bundle `sjl-13-001`'s two wide-lowering rows and their controls, and not accepted | [JSD-0083](decisions/0083-the-shared-syntax-library-and-the-wide-path.md), decision D34 |
 | [JSC-331](#jsc-331) | the records of the four admitted stream packages' version and identity: `Directory.Packages.props`, the allow-list, rule I1's witnesses, the feed's README and the notices rows | The stream's four packages move to `0.1.0-preview.13` as published on 2026-11-28, at SJL-15's pin commit, the algorithms, Intl and generator packages' code unchanged and the syntax package carrying SJL-15.2's semantic model, off by default | the publication of 2026-11-28 on the owner's answer of 2026-11-27; JSD-0088's decision D-pin; JSD-0083's decision D30, read on the owner's answer of 2026-11-29 |
+| [JSC-333](#jsc-333) | the plan's `broiler.javascript.regexp` row, delivery section 26's library row, workloads JSW-4, and the ledger's paragraph on `regexp-duplicate-named-groups` | Regular expressions are `Broiler.Regex`'s, an admitted package, and not a from-scratch matcher of this profile; the 19 files of the proposal are scored | [JSD-0090](decisions/0090-the-profile-on-broiler-regex.md) |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
-index holds JSC-320's row too.)* *(Added 2026-11-01, with JSC-321's row: the index holds JSC-321's row too.)* *(Added 2026-11-03, with JSC-322's row: the index holds JSC-322's row too.)* *(Added 2026-11-03, later, with JSC-323's row: the index holds JSC-323's row too.)* *(Added 2026-11-04, with JSC-324's row: the index holds JSC-324's row too.)* *(Added 2026-11-10, with JSC-326's row: the index holds JSC-326's row too. JSC-325, filed on 2026-11-04, was given no row, and has none.)* *(Added 2026-11-13, with JSC-327's row: the index holds JSC-327's row too.)* *(Added 2026-11-15, with JSC-329's and JSC-330's rows: the index holds both. JSC-328, filed on 2026-11-14, was given no row, and has none.)* *(Added 2026-11-29, with JSC-331's row: the index holds JSC-331's row too.)*
+index holds JSC-320's row too.)* *(Added 2026-11-01, with JSC-321's row: the index holds JSC-321's row too.)* *(Added 2026-11-03, with JSC-322's row: the index holds JSC-322's row too.)* *(Added 2026-11-03, later, with JSC-323's row: the index holds JSC-323's row too.)* *(Added 2026-11-04, with JSC-324's row: the index holds JSC-324's row too.)* *(Added 2026-11-10, with JSC-326's row: the index holds JSC-326's row too. JSC-325, filed on 2026-11-04, was given no row, and has none.)* *(Added 2026-11-13, with JSC-327's row: the index holds JSC-327's row too.)* *(Added 2026-11-15, with JSC-329's and JSC-330's rows: the index holds both. JSC-328, filed on 2026-11-14, was given no row, and has none.)* *(Added 2026-11-29, with JSC-331's row: the index holds JSC-331's row too.)* *(Added 2026-12-24, with JSC-333's row: the index holds JSC-333's row too. JSC-332, filed on 2026-12-05, was given no row, and has none.)*
 
 ### JSC-01
 
@@ -14392,3 +14393,24 @@ true on its date.
 
 **Authority and date.** Decision SJL-D-13 (a), taken by the owner on 2026-10-11; JSD-0089; the window-2 branch
 `vm-w2-2026-12-04`'s deletion commit `94904b5e`. 2026-12-05.
+
+### JSC-333
+
+**Where:** [`roadmap.md`](roadmap.md)'s feature-manifest row of `broiler.javascript.regexp`;
+[`roadmap.delivery.md`](roadmap.delivery.md)'s library row of section 26;
+[`roadmap.workloads.md`](roadmap.workloads.md)'s stage JSW-4; and [`roadmap.status.md`](roadmap.status.md)'s paragraph
+on the pinned edition and the suite's proposals. Each is left as written, with a dated note.
+
+**What the plan said.** Regular expressions run on a from-scratch matcher this profile owns, `JsRegExpMatcher` in the
+format assembly. The ledger said that the suite's exclusion of `regexp-duplicate-named-groups` removes 19 files that
+are about this language, and that none of them was scored.
+
+**What replaced it.** Since SJL-11.4 the matcher is `Broiler.Regex`, the shared JavaScript libraries programme's
+library, admitted under rule I1 for the profile and its compiler; this profile keeps an adapter, and rule N18's clause,
+that no product source reaches the platform's engine, holds as it did. The conformance root admits the proposal
+(JSD-0081, decision D15), so the 19 files are scored, and one group name in alternatives that cannot both match is
+read as the pinned edition reads it.
+
+**Authority and date.** [JSD-0090](decisions/0090-the-profile-on-broiler-regex.md), applying
+[JSD-0081](decisions/0081-regular-expressions-move-to-broiler-regex-under-its-owner-conditions.md) and decision
+SJL-D-14 (a). 2026-12-24.

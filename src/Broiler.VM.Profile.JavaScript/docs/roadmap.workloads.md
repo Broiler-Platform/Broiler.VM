@@ -341,6 +341,8 @@ the act that would turn a stage into a milestone with a ledger row.
 
 ### JSW-4 — Regular expressions over the from-scratch matcher
 
+*(Since 2026-12-24 the matcher is `Broiler.Regex`, [JSC-333](roadmap.corrections.md#jsc-333).)*
+
 - **Objective.** `regexp` stops disagreeing with its own checksum, because the matcher is the one
   this profile owns rather than a translation to another engine's dialect.
 - **Waits on.** The satellite acquisition that `JS-6` names, and which the ledger's
