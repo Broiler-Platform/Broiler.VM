@@ -58,6 +58,14 @@ input is [`correspondence.md`](correspondence.md), with every probe and each eng
 - [`scripts/adversarial.py`](scripts/adversarial.py): takes part D's runs, compares them, and makes control K2's altered copy.
 - [`scripts/parta_load.py`](scripts/parta_load.py): the one re-run the revision of 2026-12-24b asks for.
 
+- [`scripts/local_runs.py`](scripts/local_runs.py): takes the local runs of parts B, C and D, the same way at both commits. It was written after the admission commit, and it judges nothing.
+
+**The base runs, taken at the admission commit `6a9762dc587f0e122c295683e8f809fc43ca79a2`:**
+- **Local, 2026-12-24** ([`base/local/`](base/local/)): parts B, C and D, on this family's machine as replaced (four processors, .NET SDK 10.0.405, Ubuntu 24.04.5 LTS; `machine.txt`), with nothing else running on it.
+  Part B was taken twice. The first taking covered B1 and B3 alone, which the comparison refuses; its rows are the second's, and the second is the one kept. Its control gave its two differences.
+  Part D's cases gave their declared outcomes but for O07 and O08 in both forms, which part D expects of the base.
+- **Hosted, 2026-12-24**: part A, run [51646690992](https://github.com/Broiler-Platform/Broiler.VM/actions/runs/51646690992), both forms, complete. Its artifact is still to be imported.
+
 They were tried on scratch builds of this branch with the admission entry applied, and the table's classes on reports made up for the purpose. Those are no runs of the rule. On the trial, part D's
 106 processes gave their declared outcomes but for O07 and O08 in both forms, which declare a name twice and are refused today, as part D expects of the base.
 
