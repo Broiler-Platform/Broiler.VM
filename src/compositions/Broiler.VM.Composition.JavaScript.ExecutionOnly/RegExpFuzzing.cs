@@ -46,14 +46,6 @@ namespace Broiler.VM.Composition.JavaScript.ExecutionOnly;
 /// </remarks>
 internal static class RegExpFuzzing
 {
-    /// <summary>How much matching work one iteration may spend before it is abandoned.</summary>
-    /// <remarks>
-    /// A pattern that backtracks catastrophically is charged for, and the charge is what a caller's
-    /// allowance stops. This is the fuel each iteration's runtime is given: an iteration that spends
-    /// it is not a finding, it is a pattern doing what the allowance exists for, and the session moves on.
-    /// </remarks>
-    internal const ulong WorkCeiling = 2_000_000;
-
     /// <summary>How many mutants the seed pool may hold.</summary>
     private const int PoolCeiling = 512;
 
