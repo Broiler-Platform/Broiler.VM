@@ -64,7 +64,9 @@ input is [`correspondence.md`](correspondence.md), with every probe and each eng
 - **Local, 2026-12-24** ([`base/local/`](base/local/)): parts B, C and D, on this family's machine as replaced (four processors, .NET SDK 10.0.405, Ubuntu 24.04.5 LTS; `machine.txt`), with nothing else running on it.
   Part B was taken twice. The first taking covered B1 and B3 alone, which the comparison refuses; its rows are the second's, and the second is the one kept. Its control gave its two differences.
   Part D's cases gave their declared outcomes but for O07 and O08 in both forms, which part D expects of the base.
-- **Hosted, 2026-12-24**: part A, run [51646690992](https://github.com/Broiler-Platform/Broiler.VM/actions/runs/51646690992), both forms, complete. Its artifact is still to be imported.
+- **Hosted, 2026-12-24**: part A, run [51646690992](https://github.com/Broiler-Platform/Broiler.VM/actions/runs/51646690992), both forms, whole and
+  retainable, with one assembly list in each form. Its artifact is imported unchanged as [`base/hosted/test262-evidence.zip`](base/hosted/test262-evidence.zip), whose digest is the one GitHub gives it. Every
+  file of the admitted proposal is reported under its variants, and the five files part A names for rows S10, M7 and T3 fail.
 
 They were tried on scratch builds of this branch with the admission entry applied, and the table's classes on reports made up for the purpose. Those are no runs of the rule. On the trial, part D's
 106 processes gave their declared outcomes but for O07 and O08 in both forms, which declare a name twice and are refused today, as part D expects of the base.
