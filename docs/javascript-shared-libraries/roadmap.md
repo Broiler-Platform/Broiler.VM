@@ -162,10 +162,8 @@ None blocks a gate, and SJL-16's sweep should find each one closed or listed.
 
 **Broiler.JS**
 
-- Row M28 and `BannedSymbols.HostCulture.txt`'s header: done on the branch `claude/split-without-symbol-split`, not merged. Broiler.VM
-  already gives the specification's answer for M28 (probed 2026-12-24).
-
-*(Closed 2026-12-24.)* Thai under `usage: "search"` reports `ignorePunctuation` as `false` in the pinned reference too. The Intl design document
+*(Closed 2026-12-24.)* Row M28 and `BannedSymbols.HostCulture.txt`'s header were done by
+[Broiler.JS#1246](https://github.com/Broiler-Platform/Broiler.JS/pull/1246); Broiler.VM already gave the specification's answer for M28. Thai under `usage: "search"` reports `ignorePunctuation` as `false` in the pinned reference too. The Intl design document
 explains row T37 in two places. `HostCultureTests` holds every product project to the globalization rules.
 
 **Broiler.VM**
