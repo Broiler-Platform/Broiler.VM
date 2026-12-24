@@ -77,8 +77,9 @@ ANDROID_CLOSURE = os.path.join(
     "src", "Broiler.VM.Profile.JavaScript", "docs", "evidence", "js-android-001",
     "closure-android.txt")
 # The matcher, which one control injects into.
+# The adapter over Broiler.Regex, which holds the matcher since SJL-11.4.
 PROFILE_MATCHER = os.path.join(
-    "src", "Broiler.VM.Profile.JavaScript.Format", "JsRegExpMatcher.cs")
+    "src", "Broiler.VM.Profile.JavaScript", "JsRealm.RegExp.Matcher.cs")
 EXECUTION_ONLY_HOSTS = os.path.join(
     "src", "compositions", "Broiler.VM.Composition.JavaScript.ExecutionOnly", "Hosts.cs")
 
@@ -1485,16 +1486,15 @@ FUZZ_CONTROLS = [
 # which is the whole reason every session in this file has a control beside it.
 REGEXP_CONTROLS = [
     (
-        "the-matcher-throws-something-it-does-not-declare",
-        "A refusal the parser makes becomes an ordinary exception instead of the matcher's own. "
-        "The caller that turns a matcher failure into a guest-visible answer knows about exactly "
-        "two exception types, so a third reaching it is an answer no guest could be given - which "
-        "is what this session calls a counterexample and what the control demonstrates it would "
-        "catch. Exit 1: a finding.",
+        "the-adapter-throws-something-it-does-not-declare",
+        "A pattern the library refuses becomes an ordinary exception instead of the guest's SyntaxError. "
+        "The core catches it and reports a profile fault with no payload, an answer no guest could be "
+        "given - which is what this session calls a counterexample and what the control demonstrates it "
+        "would catch. Exit 1: a finding.",
         PROFILE_MATCHER,
         lambda text: text.replace(
-            '                    throw new JsRegExpSyntaxError("Duplicate capture group name");',
-            '                    throw new System.InvalidOperationException("undeclared");'),
+            '            throw engine.Error(\n                "SyntaxError", "Invalid regular expression: /"',
+            '            throw new System.InvalidOperationException("Invalid regular expression: /"'),
         1,
     ),
 ]

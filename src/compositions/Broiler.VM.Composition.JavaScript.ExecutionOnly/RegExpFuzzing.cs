@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
 
+using Broiler.VM.Abstractions;
+using Broiler.VM.Profile.JavaScript;
 using Broiler.VM.Profile.JavaScript.Format;
 
 namespace Broiler.VM.Composition.JavaScript.ExecutionOnly;
@@ -23,11 +25,17 @@ namespace Broiler.VM.Composition.JavaScript.ExecutionOnly;
 /// one where a backtracker spends its time.
 /// </para>
 /// <para>
-/// <b>The declared refusals are answers and everything else is a defect.</b>
-/// <see cref="JsRegExpSyntaxError"/> is the matcher saying a pattern is not one, and
-/// <see cref="JsRegExpOverflowError"/> is it reaching a ceiling it declares for itself. Any other
-/// exception escaping is a counterexample, because the caller that turns these into guest-visible
-/// answers knows about exactly two.
+/// <b>Each iteration is a program, run through this profile's own realm.</b> The matcher is
+/// <c>Broiler.Regex</c>'s since SJL-11.4, and what this repository owns is the adapter over it, which is
+/// internal. So an iteration writes an artifact, <c>JSON.stringify(new RegExp(pattern, flags).exec(subject))</c>,
+/// verifies it and invokes it, as a caller would: the constructor, the first try, the meter and the result
+/// Array are all in the way. This image carries no compiler, so the artifact is written by hand.
+/// </para>
+/// <para>
+/// <b>The declared refusals are answers and everything else is a defect.</b> A <c>SyntaxError</c> is a
+/// pattern refused, a fuel exhaustion is the iteration's allowance, and an exhaustion with no dimension is
+/// a ceiling of the matcher. Any other end is a counterexample: another error, or a fault with no payload,
+/// which is how the core reports an exception that escaped the executor.
 /// </para>
 /// <para>
 /// <b>The guidance is by published answer, as it is everywhere else in this component</b>, and
@@ -40,12 +48,11 @@ internal static class RegExpFuzzing
 {
     /// <summary>How much matching work one iteration may spend before it is abandoned.</summary>
     /// <remarks>
-    /// A pattern that backtracks catastrophically is a pattern this matcher charges for, and the
-    /// charge is what a real caller's allowance stops. A session has no allowance of its own, so it
-    /// states one here: an iteration that spends more than this is not a finding, it is a pattern
-    /// doing what the ceiling exists for, and the session moves on.
+    /// A pattern that backtracks catastrophically is charged for, and the charge is what a caller's
+    /// allowance stops. This is the fuel each iteration's runtime is given: an iteration that spends
+    /// it is not a finding, it is a pattern doing what the allowance exists for, and the session moves on.
     /// </remarks>
-    private const ulong WorkCeiling = 2_000_000;
+    internal const ulong WorkCeiling = 2_000_000;
 
     /// <summary>How many mutants the seed pool may hold.</summary>
     private const int PoolCeiling = 512;
@@ -67,13 +74,16 @@ internal static class RegExpFuzzing
         "é", "😀", "\ud800", "\udc00", "0123456789", "  spaced  ", "z",
     ];
 
+    /// <summary>The flags an iteration may give its pattern.</summary>
+    private static readonly string[] Flags = ["", "", "i", "u", "v", "ms", "dg", "y", "iu"];
+
     /// <summary>Runs one session and reports what it did.</summary>
     internal static int Run(ulong seed, int iterations)
     {
         Console.WriteLine(
             $"broiler-js-regexp-fuzz: seed {seed}, {iterations} iterations, " +
             $"{SeedPatterns.Length} seed patterns and {SeedSubjects.Length} seed subjects, " +
-            "surface: the regular-expression matcher over pattern and subject");
+            "surface: the RegExp constructor and exec over pattern, flags and subject");
 
         var answers = new SortedDictionary<string, int>(StringComparer.Ordinal);
         var patterns = new List<string>(SeedPatterns);
@@ -90,7 +100,7 @@ internal static class RegExpFuzzing
         {
             foreach (var subject in SeedSubjects)
             {
-                baseline.Add(Answer(pattern, subject, out _));
+                baseline.Add(Answer(pattern, string.Empty, subject, out _));
             }
         }
 
@@ -106,7 +116,8 @@ internal static class RegExpFuzzing
         {
             var pattern = Mutate(patterns[(int)(Next(ref state) % (ulong)patterns.Count)], ref state);
             var subject = Mutate(subjects[(int)(Next(ref state) % (ulong)subjects.Count)], ref state);
-            var answer = Answer(pattern, subject, out var escaped);
+            var flags = Flags[(int)(Next(ref state) % (ulong)Flags.Length)];
+            var answer = Answer(pattern, flags, subject, out var escaped);
 
             answers[answer] = answers.TryGetValue(answer, out var seen) ? seen + 1 : 1;
             offered++;
@@ -114,8 +125,7 @@ internal static class RegExpFuzzing
             if (escaped is not null)
             {
                 counterexample =
-                    $"pattern {Render(pattern)} over subject {Render(subject)} escaped " +
-                    $"{escaped.GetType().FullName}: {escaped.Message}";
+                    $"pattern {Render(pattern)} with flags \"{flags}\" over subject {Render(subject)} ended in {escaped}";
 
                 continue;
             }
@@ -176,58 +186,166 @@ internal static class RegExpFuzzing
         return 0;
     }
 
-    /// <summary>What the matcher published for this pair, and what escaped if anything did.</summary>
-    private static string Answer(string pattern, string subject, out Exception? escaped)
+    /// <summary>What the profile published for this pattern and subject, and what escaped if anything did.</summary>
+    private static string Answer(string pattern, string flags, string subject, out string? escaped)
     {
         escaped = null;
-        ulong spent = 0;
+        using var runtime = Hosts.Runtime(Hosts.RegExpMode, out var failure);
 
-        try
+        if (runtime is null)
         {
-            var matcher = JsRegExpMatcher.Compile(
-                pattern, ignoreCase: false, multiline: false, dotAll: false, unicode: false);
+            escaped = "a runtime that was not created: " + failure;
+            return "escaped:runtime";
+        }
 
-            var match = matcher.Match(
-                subject,
-                0,
-                anchored: false,
-                units =>
+        var descriptor = Hosts.Descriptor("wide");
+        var verified = runtime.Verify(in descriptor, Program(pattern, flags, subject), CancellationToken.None);
+
+        if (!verified.TryGetArtifact(out var artifact) ||
+            !runtime.Instantiate(artifact, CancellationToken.None).TryGetInstance(out var instance))
+        {
+            escaped = $"an artifact that was not admitted: {verified.Outcome}/{verified.Reason}";
+            return "escaped:artifact";
+        }
+
+        var request = new VmInvocationRequest(new VmUtf8Text("main"u8));
+        var result = instance.Invoke(in request, CancellationToken.None);
+
+        if (result.Outcome == VmOutcome.Normal && JavaScriptProfile.TryGetWideCompletion(in result, out var completion))
+        {
+            return Matched(completion.Value);
+        }
+
+        if (result.Outcome == VmOutcome.ResourceExhaustion)
+        {
+            return "exhausted";
+        }
+
+        // A CEILING OF THE MATCHER IS AN EXHAUSTION NO BUDGET DIMENSION RECORDS, so the core reports it as
+        // a profile fault with this reason and no payload (JSD-0081, decision D10).
+        if (result.Outcome == VmOutcome.ProfileFault && result.Reason == VmReason.AllowanceExhausted)
+        {
+            return "ceiling";
+        }
+
+        if (JavaScriptProfile.TryGetUncaught(in result, out var uncaught))
+        {
+            const string Refusal = "SyntaxError: Invalid regular expression: /";
+            var message = uncaught.Message;
+
+            if (string.Equals(uncaught.ErrorName, "SyntaxError", StringComparison.Ordinal) &&
+                message.StartsWith(Refusal, StringComparison.Ordinal))
+            {
+                return "refused:" + First(message[(message.LastIndexOf("/: ", StringComparison.Ordinal) + 3)..]);
+            }
+
+            escaped = $"an uncaught {uncaught.ErrorName}: {message}";
+            return "escaped:" + uncaught.ErrorName;
+        }
+
+        escaped = $"{result.Outcome}/{result.Reason} with no payload";
+        return "escaped:" + result.Reason;
+    }
+
+    /// <summary>The answer class of a match, from the text <c>JSON.stringify</c> gave its Array.</summary>
+    /// <remarks>
+    /// The length of the first element, how many groups follow it and how many of those took part. A
+    /// character JSON escapes counts as one, which is enough for a class.
+    /// </remarks>
+    private static string Matched(string json)
+    {
+        if (string.Equals(json, "null", StringComparison.Ordinal))
+        {
+            return "no-match";
+        }
+
+        var elements = 0;
+        var strings = 0;
+        var length = 0;
+
+        for (var at = 1; at < json.Length - 1; at++)
+        {
+            elements++;
+
+            if (json[at] != '"')
+            {
+                at += "null".Length;
+                continue;
+            }
+
+            strings++;
+
+            for (at++; json[at] != '"'; at++)
+            {
+                if (json[at] == '\\')
                 {
-                    spent += units;
+                    at += json[at + 1] == 'u' ? 5 : 1;
+                }
 
-                    if (spent > WorkCeiling)
-                    {
-                        throw new JsRegExpOverflowError("the session's own work ceiling");
-                    }
-                });
-
-            if (match is null)
-            {
-                return "no-match";
+                length += elements == 1 ? 1 : 0;
             }
 
-            var participating = 0;
+            at++;
+        }
 
-            for (var group = 1; group <= match.CaptureCount; group++)
+        return $"match:{length}:{elements - 1}:{strings - 1}";
+    }
+
+    /// <summary>An artifact whose entry answers <c>JSON.stringify(new RegExp(pattern, flags).exec(subject))</c>.</summary>
+    private static byte[] Program(string pattern, string flags, string subject)
+    {
+        // The names are interned and the three texts are not, in the order the instructions index them.
+        byte[][] constants =
+        [
+            JsArtifactWriter.InternedNameConstant("JSON"), JsArtifactWriter.InternedNameConstant("stringify"),
+            JsArtifactWriter.InternedNameConstant("RegExp"), JsArtifactWriter.InternedNameConstant("exec"),
+            JsArtifactWriter.StringConstant(pattern), JsArtifactWriter.StringConstant(flags),
+            JsArtifactWriter.StringConstant(subject),
+        ];
+
+        var code = new List<byte>();
+        Method(code, () => JsArtifactWriter.Emit(code, JsOpcode.LoadGlobal, (ushort)0), 1);
+        Method(
+            code,
+            () =>
             {
-                participating += match.Participated(group) ? 1 : 0;
-            }
+                JsArtifactWriter.Emit(code, JsOpcode.LoadGlobal, (ushort)2);
+                JsArtifactWriter.Emit(code, JsOpcode.LoadConstant, (ushort)4);
+                JsArtifactWriter.Emit(code, JsOpcode.LoadConstant, (ushort)5);
+                JsArtifactWriter.Emit(code, JsOpcode.Construct, (byte)2);
+            },
+            3);
+        JsArtifactWriter.Emit(code, JsOpcode.LoadConstant, (ushort)6);
+        JsArtifactWriter.Emit(code, JsOpcode.Call, (byte)1);
+        JsArtifactWriter.Emit(code, JsOpcode.Call, (byte)1);
+        JsArtifactWriter.Emit(code, JsOpcode.Return);
 
-            return $"match:{match.Length}:{match.CaptureCount}:{participating}";
-        }
-        catch (JsRegExpSyntaxError failure)
-        {
-            return "refused:" + First(failure.Message);
-        }
-        catch (JsRegExpOverflowError)
-        {
-            return "overflow";
-        }
-        catch (Exception failure)
-        {
-            escaped = failure;
-            return "escaped:" + failure.GetType().Name;
-        }
+        const uint Stack = 8;
+        return JsArtifactWriter.Write(
+            JavaScriptProfile.WideManifest.ToString(),
+            [
+                Section(JsFormat.SectionKind.Limits, JsArtifactWriter.Limits(Stack, 0, 1, (uint)constants.Length)),
+                Section(JsFormat.SectionKind.Constants, JsArtifactWriter.Constants(constants)),
+                Section(JsFormat.SectionKind.Code, [.. code]),
+                Section(JsFormat.SectionKind.Entries, JsArtifactWriter.Entries([("main", 0)])),
+                Section(
+                    JsFormat.SectionKind.Functions,
+                    JsArtifactWriter.Functions(
+                        [new JsFunctionRow(0, 0, 0, Stack, 0, (uint)code.Count, (uint)JsFormat.FunctionFlags.ProgramBody)])),
+            ]);
+    }
+
+    /// <summary>One section of the artifact.</summary>
+    private static JavaScriptArtifactWriter.Section Section(JsFormat.SectionKind kind, byte[] body) =>
+        new((JavaScriptFormat.SectionKind)kind, body);
+
+    /// <summary>Emits a receiver and leaves the method it names under it, as a call wants them.</summary>
+    private static void Method(List<byte> code, Action receiver, ushort name)
+    {
+        receiver();
+        JsArtifactWriter.Emit(code, JsOpcode.Duplicate);
+        JsArtifactWriter.Emit(code, JsOpcode.GetProperty, name);
+        JsArtifactWriter.Emit(code, JsOpcode.Swap);
     }
 
     /// <summary>One edit to a string: an insertion, a deletion, a replacement or a doubling.</summary>

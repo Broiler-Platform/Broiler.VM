@@ -66,6 +66,9 @@ internal static class Hosts
             : JavaScriptProfile.Descriptor)
         .Build();
 
+    /// <summary>The mode of one regular-expression fuzz iteration, whose fuel is the session's work ceiling.</summary>
+    internal const string RegExpMode = "regexp-fuzz";
+
     /// <summary>Creates the runtime a replay mode calls for.</summary>
     internal static VmRuntime? Runtime(string mode, out string failure)
     {
@@ -219,6 +222,12 @@ internal static class Hosts
             if (tight.Mode is not null && dimension == tight.Dimension)
             {
                 ceilings.Add(VmCeilingSpec.Value(dimension, tight.Value));
+                continue;
+            }
+
+            if (string.Equals(mode, RegExpMode, StringComparison.Ordinal) && dimension == VmBudgetDimension.Fuel)
+            {
+                ceilings.Add(VmCeilingSpec.Value(dimension, RegExpFuzzing.WorkCeiling));
                 continue;
             }
 

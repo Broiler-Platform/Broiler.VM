@@ -357,11 +357,9 @@ internal sealed record FuzzObservation(
 /// long as this sentence went unrevisited. **It then said "the regular-expression matcher does not
 /// exist" until 2026-09-08, and by then the matcher had landed and was being fuzzed by
 /// <see cref="RegExpFuzzing"/> in this same directory** - the same sentence going unrevisited a
-/// second time, for the fourth surface instead of the second. The matcher is
-/// <c>JsRegExpMatcher</c> in <c>Broiler.VM.Profile.JavaScript.Format</c>; commit 204f1e4 and
-/// bundle JS-9-005 are what made the sentence false, and
-/// <c>src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md</c> is where the JSC number
-/// for this second correction belongs.
+/// second time, for the fourth surface instead of the second. The matcher was this family's own then
+/// (commit 204f1e4, bundle JS-9-005), and is <c>Broiler.Regex</c>'s since SJL-11.4; the session runs the
+/// adapter over it, through the realm.
 /// </para>
 /// <para>
 /// <b>It is answer-guided mutation, and the adjective is load-bearing.</b> A mutant's coverage

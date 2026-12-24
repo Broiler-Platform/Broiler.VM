@@ -34,8 +34,8 @@ namespace Broiler.VM.Profile.JavaScript.Format;
 /// section framing, constant pool, code, exception regions and position tables, at format version
 /// 1 since JS-1 - and beside it the other things a lowering and an executor must agree on while
 /// neither depends on the other: the optional-surface identities, the numeric feature manifest,
-/// the native frame ABI and its emitter, and the regular-expression matcher with its own charge
-/// callback and ceilings.
+/// the native frame ABI and its emitter, and the Unicode tables. It held the regular-expression matcher
+/// until SJL-11.4, when <c>Broiler.Regex</c> took its place.
 /// </para>
 /// <para>
 /// <i>(Corrected 2026-09-08. The second paragraph read "What this assembly will hold is the
