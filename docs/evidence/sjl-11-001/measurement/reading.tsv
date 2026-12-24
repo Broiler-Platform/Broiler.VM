@@ -1,0 +1,15 @@
+workload	form	Q(B)	Q(A)	Q(A-again)	N	D	reading	E(B)	E(A)
+scan	bytecode	513.5	682.0	587.4	94.7	168.6	slower	64.1	230.3
+scan	native	735.4	834.3	789.2	45.1	98.9	slower	148.5	208.8
+captures	bytecode	823.9	880.5	872.0	8.4	56.5	slower	277.5	329.5
+captures	native	1051.3	1118.9	1113.0	5.9	67.6	slower	288.8	349.7
+replace	bytecode	914.5	898.8	874.6	24.2	-15.7	below resolution	466.6	428.8
+replace	native	1021.0	1078.7	1098.4	19.7	57.7	slower	367.7	398.9
+split	bytecode	962.0	862.0	862.6	0.6	-100.0	faster	499.7	376.3
+split	native	1103.7	1040.4	984.6	55.8	-63.3	faster	477.8	388.8
+unicode	bytecode	1422.2	889.3	837.6	51.6	-532.9	faster	860.8	364.6
+unicode	native	1642.8	1044.6	1057.0	12.4	-598.3	faster	953.1	346.5
+backtrack	bytecode	668.9	792.0	738.7	53.4	123.1	slower	234.1	345.3
+backtrack	native	859.0	871.3	856.0	15.3	12.3	below resolution	284.2	231.3
+# milliseconds, medians over the retained repetitions
+# conditions pass; 6 of 12 workloads and forms slower beyond the noise floor: part E NOT MET
