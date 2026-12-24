@@ -116,8 +116,8 @@ parameters, which one test262 row sees.
 outside the arrow. The merge of the fix is the new after commit, by the rule's revision `decision-rule-revised-2026-12-23c.md`, and every after run and control is taken
 again. Part J waits for it.
 
-**The second runs, 2026-12-24**, at `2e1c8ea9`, the merge of the fix. Parts A, C, D, E, H and I read met (`comparison-2/README.md` of the bundle, on Broiler.JS's branch
-`claude/sjl-15-judged-results-2`). Part A has 36 rows from fail to pass and no regression. Open are the merge of that record, part J on the workstation (R-7), and SJL-15.6 (R-8).
+**The second runs, 2026-12-24**, at `2e1c8ea9`, the merge of the fix. Parts A, C, D, E, H and I read met (`comparison-2/README.md` of the bundle, merged with
+[Broiler.JS#1243](https://github.com/Broiler-Platform/Broiler.JS/pull/1243)). Part A has 36 rows from fail to pass and no regression. Open are part J on the workstation (R-7) and SJL-15.6 (R-8).
 
 ## 5. How a result is read
 
