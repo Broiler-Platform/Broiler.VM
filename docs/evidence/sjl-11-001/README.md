@@ -48,6 +48,14 @@ input is [`correspondence.md`](correspondence.md), with every probe and each eng
   the corpus is a revision under the rule's "Revisions" section, and the manifest then names another SHA-256.
 - [`inputs/workloads/`](inputs/workloads/README.md): part E's six workloads and six controls, with their README.
 
+**Scripts, committed 2026-12-24, before any base run**, as parts A and D ask:
+- [`scripts/parta_table.py`](scripts/parta_table.py): part A's table. It classes each variant that moves, and each one failing at both commits whose stop at a matcher ceiling moves, and names the re-runs
+  it owes. It admits no row it cannot place: a source whose literal is malformed, or built inside a string, is left to be read by hand.
+- [`scripts/adversarial.py`](scripts/adversarial.py): takes part D's runs, compares them, and makes control K2's altered copy.
+
+Both were tried on scratch builds of this branch with the admission entry applied, and the table's classes on reports made up for the purpose. Those are no runs of the rule. On the trial, part D's
+106 processes gave their declared outcomes but for O07 and O08 in both forms, which declare a name twice and are refused today, as part D expects of the base.
+
 **Owner and reviewer:** one person holds every role (EX-30), and nobody independent has read this bundle.
 
 **State:** rules and correspondence, 2026-10-25, at SJL-11.1; this family's engine-level runs of the

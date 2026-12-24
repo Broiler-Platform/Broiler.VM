@@ -1,6 +1,6 @@
 # SJL-11.4: the design of Broiler.VM's move onto Broiler.Regex
 
-**Written 2026-12-24. No code exists yet.** SJL-11.4 replaces this family's own matcher, `JsRegExpMatcher` (4,671 lines), with `Broiler.Regex`, which Broiler.JS already runs. What is moved, deleted and
+**Written 2026-12-24. The owner answered the same day "Build as recommended": option 1 of each question in section 7.** No code existed when this was written. SJL-11.4 replaces this family's own matcher, `JsRegExpMatcher` (4,671 lines), with `Broiler.Regex`, which Broiler.JS already runs. What is moved, deleted and
 charged was decided in [JSD-0081](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0081-regular-expressions-move-to-broiler-regex-under-its-owner-conditions.md) (D5 to D20). This page says how
 it is done, what was measured, and which six points are the owner's (section 7).
 
@@ -96,7 +96,16 @@ runs, with the merge behind each difference.
 **What a program will notice**: duplicate group names work; three rare patterns are accepted; `index` after a `lastIndex` inside a surrogate pair, and a back-reference to half a pair, follow the
 specification; `source` prints `[/]` and an escaped line terminator; and the text of a `SyntaxError` changes. Fuel changes as section 3 says.
 
-## 7. The questions
+## 7. The questions, each answered with option 1
+
+| Answer | Taken |
+|---|---|
+| **232a** (Q-1) | A first try of 64 steps |
+| **233a** (Q-2) | The last 128 compiled patterns kept in each realm, with the same fuel on a hit |
+| **234a** (Q-3) | `0.1.0-preview.6` |
+| **235a** (Q-4) | The library's text behind today's opening |
+| **236a** (Q-5) | Commits 0 to 5 in one pull request |
+| **237a** (Q-6) | `main` is held as soon as the rule and this design are on it |
 
 **Q-1: the fuel of short matches.**
 1. **A first try of 64 steps** (recommended): no change of the library, and most matches stay near today's cost.
