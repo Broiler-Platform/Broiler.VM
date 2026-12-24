@@ -28,6 +28,10 @@ owner's workflow change of 2026-10-30 and does not drop row S5, each of which st
 dated file before any run. The alternative not taken was no revision, under which a test262 variant that row S8a
 explains would be a finding and a regression; no file at the pin is expected to move for it.
 
+*(Added 2026-12-24.)* The rule is revised a third time, before any of its runs, by [`decision-rule-area-revised-2026-12-24.md`](decision-rule-area-revised-2026-12-24.md), on the
+owner's answers 229a to 231a. Part A names the evidence workflow by its blob, which admits the runner change of 2026-10-30; row S5 leaves the corrections of parts A and B; and part
+A's sentence on row S9b's file says that it passes at the base. So part A can be taken again.
+
 **Records:** [JSD-0081](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0081-regular-expressions-move-to-broiler-regex-under-its-owner-conditions.md),
 the area verdict, which records decision SJL-D-14 as this area applies it and the owner's decisions D1 to D41. Its
 input is [`correspondence.md`](correspondence.md), with every probe and each engine's answers in

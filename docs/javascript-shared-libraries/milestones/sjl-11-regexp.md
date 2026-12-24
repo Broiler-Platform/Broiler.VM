@@ -216,7 +216,8 @@ as the first operand of a class difference under `iv`, whose class this family's
 found by Broiler.Regex's reference arms. Bundle `sjl-11-001`'s rule lists it in part A's kind R corrections by its
 revision of 2026-11-16, filed before any of its runs. So the correspondence's kind R corrections, which read without S5
 under decision D-s5, are rows S8a, S10, M4, M7 and T3. The rule's part A and part B still list S5 among them, as its
-revision of 2026-11-16 leaves them, until the owner files a dated rule file that drops it. The same day the
+revision of 2026-11-16 leaves them, until the owner files a dated rule file that drops it. *(Filed 2026-12-24: [the revision of
+that day](../../evidence/sjl-11-001/decision-rule-area-revised-2026-12-24.md) drops it.)* The same day the
 correspondence adds rows S12 to S15, M8 and M9, corrections of Broiler.JS that the arms found, which SJL-11.5 makes. The
 paragraph above is left as written.
 

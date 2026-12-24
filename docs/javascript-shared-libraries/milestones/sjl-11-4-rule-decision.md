@@ -1,6 +1,7 @@
 # Before SJL-11.4: three points of its rule
 
-**Written 2026-12-24. Nothing is decided and no rule is changed here.** SJL-11.4 moves Broiler.VM onto `Broiler.Regex` and deletes its own matcher. Bundle
+**Written 2026-12-24, and answered the same day (229a to 231a): each by its first option.** The rule is revised by
+[`decision-rule-area-revised-2026-12-24.md`](../../evidence/sjl-11-001/decision-rule-area-revised-2026-12-24.md). SJL-11.4 moves Broiler.VM onto `Broiler.Regex` and deletes its own matcher. Bundle
 [`sjl-11-001`](../../evidence/sjl-11-001/README.md)'s rule judges it, and three of the rule's sentences no longer fit. No run of the rule exists, so a dated file written now is not weaker
 evidence. All three can stand in one file.
 
@@ -44,7 +45,6 @@ Node refuses these patterns. That does not reopen D-s5, but it is worth knowing.
 
 ## What follows
 
-- With the answers, the session files `decision-rule-area-revised-<date>.md`, which quotes the rule whole as the earlier revisions do.
 - **Then SJL-11.4 needs a design before code**, with questions of its own: how the adapter charges fuel, how it maps the library's statuses, and how the work is split into commits.
 - **While SJL-11.4 is open, nothing else may be merged into Broiler.VM's default branch.** The rule asks that the merge's first parent be the commit its base was made from; if another merge comes
   between, the base runs are void and are taken again. A result of a lane session can wait on its branch.
