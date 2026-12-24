@@ -103,6 +103,7 @@ internal sealed record SuiteFeatures(
             ["Temporal"] = "JSD-0054",
             ["Intl.Era-monthcode"] = "JSD-0056",
             ["canonical-tz"] = "JSD-0082",
+            ["regexp-duplicate-named-groups"] = "JSD-0081",
         };
 
     /// <summary>The proposed flags a <c>--test262</c> run skips: every proposal not admitted.</summary>
