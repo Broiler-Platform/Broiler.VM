@@ -117,7 +117,7 @@ so it is not quoted beside the correction; only a revised gate clause keeps its 
 | SJL-8: time-zone and calendar data | [milestones/sjl-8-time-zones-and-calendars.md](milestones/sjl-8-time-zones-and-calendars.md) |
 | SJL-9: locale data and Intl algorithms | [milestones/sjl-9-locale-data-and-intl.md](milestones/sjl-9-locale-data-and-intl.md) |
 | SJL-10: Temporal core | [milestones/sjl-10-temporal.md](milestones/sjl-10-temporal.md) |
-| SJL-11: regular expressions | [milestones/sjl-11-regexp.md](milestones/sjl-11-regexp.md) |
+| SJL-11: regular expressions | [milestones/sjl-11-regexp.md](milestones/sjl-11-regexp.md), with [SJL-11.4's design](milestones/sjl-11-4-design.md) |
 | SJL-12: the frontend contract and in-place preparation | [milestones/sjl-12-frontend-contract.md](milestones/sjl-12-frontend-contract.md) |
 | SJL-13: the shared syntax library and the VM wide path | [milestones/sjl-13-shared-syntax-and-vm.md](milestones/sjl-13-shared-syntax-and-vm.md) |
 | SJL-14: Broiler.JS on the shared syntax library | [milestones/sjl-14-broiler-js-syntax.md](milestones/sjl-14-broiler-js-syntax.md) |

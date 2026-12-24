@@ -28,6 +28,10 @@ owner's workflow change of 2026-10-30 and does not drop row S5, each of which st
 dated file before any run. The alternative not taken was no revision, under which a test262 variant that row S8a
 explains would be a finding and a regression; no file at the pin is expected to move for it.
 
+*(Added 2026-12-24.)* The rule is revised a third time, before any of its runs, by [`decision-rule-area-revised-2026-12-24.md`](decision-rule-area-revised-2026-12-24.md), on the
+owner's answers 229a to 231a. Part A names the evidence workflow by its blob, which admits the runner change of 2026-10-30; row S5 leaves the corrections of parts A and B; and part
+A's sentence on row S9b's file says that it passes at the base. So part A can be taken again.
+
 **Records:** [JSD-0081](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0081-regular-expressions-move-to-broiler-regex-under-its-owner-conditions.md),
 the area verdict, which records decision SJL-D-14 as this area applies it and the owner's decisions D1 to D41. Its
 input is [`correspondence.md`](correspondence.md), with every probe and each engine's answers in
@@ -43,6 +47,14 @@ input is [`correspondence.md`](correspondence.md), with every probe and each eng
   byte-identical files, and these are a byte-for-byte copy of them. Nothing in the folder is edited here; a change of
   the corpus is a revision under the rule's "Revisions" section, and the manifest then names another SHA-256.
 - [`inputs/workloads/`](inputs/workloads/README.md): part E's six workloads and six controls, with their README.
+
+**Scripts, committed 2026-12-24, before any base run**, as parts A and D ask:
+- [`scripts/parta_table.py`](scripts/parta_table.py): part A's table. It classes each variant that moves, and each one failing at both commits whose stop at a matcher ceiling moves, and names the re-runs
+  it owes. It admits no row it cannot place: a source whose literal is malformed, or built inside a string, is left to be read by hand.
+- [`scripts/adversarial.py`](scripts/adversarial.py): takes part D's runs, compares them, and makes control K2's altered copy.
+
+Both were tried on scratch builds of this branch with the admission entry applied, and the table's classes on reports made up for the purpose. Those are no runs of the rule. On the trial, part D's
+106 processes gave their declared outcomes but for O07 and O08 in both forms, which declare a name twice and are refused today, as part D expects of the base.
 
 **Owner and reviewer:** one person holds every role (EX-30), and nobody independent has read this bundle.
 
