@@ -56,7 +56,8 @@ ended gave another answer. The library's work never passes what was charged.
   (S10); `index` from inside a surrogate pair (M4); half a pair in a back-reference (M7); an escaped line terminator in `source` (T3).
 - **Implementation-defined:** `source` prints `[/]` where it printed `[\/]` (T2).
 - **The text of a refusal** is the library's, behind this family's opening (answer 235a).
-- **Fuel** moves as section 2 has it. A back-reference is charged for the length it compares, which this family's matcher did not charge.
+- **Fuel** moves as section 2 has it. A long scan costs more: over 1,080 characters the library's units were 1.4 times this family's in the middle, and test262's largest property-escape files need about
+  103,000,000 units where they needed 48,000,000. A back-reference is charged for the length it compares, which this family's matcher did not charge.
 
 ### 5. Deleted, and rule I5
 
@@ -69,6 +70,8 @@ ended gave another answer. The library's work never passes what was charged.
 - **N18** names the adapter's file where it named the matcher's. The library's image is held by rule I2, which refuses a platform regular-expression type.
 - **The fuzz session** `broiler-js-regexp-fuzz` runs a program for each iteration, an artifact written by hand, because the adapter is internal and that image carries no compiler. So it covers the constructor, the first try, the
   meter and the result too, and it gives patterns flags, which it never did. Its control makes a refusal an undeclared exception, as before, and the session catches it.
+- **The charging granularity of regular expressions is 512 units**, declared here as roadmap section 8 asks of an operation family. It was one. The slice compiler's proportionality check found it: at 64, 128 and
+  256 characters a match past its first try costs the same block. The check now declares 512 for this family and measures it at 1,024 to 8,192 characters, with the shape and the floor it asks of every family.
 - **The witness of rule N38** that names the deleted file is a copy of a record at its date, with other files that are gone since. It is left as it is.
 - **The differential probe** `the-unicode-lexical-grammar` moves in three cases, all row M4's. V8 still gives the old answer, and the file declares it.
 

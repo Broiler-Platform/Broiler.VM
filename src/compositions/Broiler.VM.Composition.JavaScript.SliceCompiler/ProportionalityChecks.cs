@@ -41,7 +41,9 @@ namespace Broiler.VM.Composition.JavaScript.SliceCompiler;
 /// number out of a string cost the same for four digits as for five hundred. The floor is the
 /// declared function, which catches a charge that grows but grows below what the work costs. The
 /// declared granularity is one, so the floor is the function itself rather than a ceiling over a
-/// window.
+/// window. Regular expressions are the exception since SJL-11.4: past a match's first 64 units the
+/// library is paid in blocks of 512 (JSD-0090), so that family declares 512 and is measured at inputs
+/// of several blocks, where the same shape and floor are asked of it.
 /// </para>
 /// <para>
 /// <b>Structured cloning is the seventh family and it does not ship</b>, so it has no fixture here
@@ -73,7 +75,14 @@ internal static class ProportionalityChecks
         string DeclaredFunction,
         System.Func<int, ulong> Floor,
         System.Func<int, string> Candidate,
-        System.Func<int, string> Control);
+        System.Func<int, string> Control,
+        int Granularity = 1)
+    {
+        /// <summary>The inputs this family is measured at: the shared ones, or as many of its own units.</summary>
+        internal int[] Inputs => Granularity == 1
+            ? Magnitudes
+            : [2 * Granularity, 4 * Granularity, 8 * Granularity, 16 * Granularity];
+    }
 
     /// <summary>The families this increment ships, with the function each declares.</summary>
     /// <remarks>
@@ -132,7 +141,8 @@ internal static class ProportionalityChecks
             static n => $"var s='a'.repeat({n});var re=/a+b?/;var m=0;" +
                         "for(var i=0;i<4;i++){if(re.exec(s))m++;}m;",
             static n => $"var s='a'.repeat({n});var re=/a+b?/;var m=0;" +
-                        "for(var i=0;i<4;i++){m++;}m;"),
+                        "for(var i=0;i<4;i++){m++;}m;",
+            Granularity: 512),
         new(
             "numeric conversion of large values",
             "8 conversions over a numeral of n digits",
@@ -154,11 +164,12 @@ internal static class ProportionalityChecks
     private static (string, bool, string) Measure(Family family)
     {
         var name = $"{family.Name} is charged proportionally to its input";
-        var attributed = new ulong[Magnitudes.Length];
+        var inputs = family.Inputs;
+        var attributed = new ulong[inputs.Length];
 
-        for (var index = 0; index < Magnitudes.Length; index++)
+        for (var index = 0; index < inputs.Length; index++)
         {
-            var magnitude = Magnitudes[index];
+            var magnitude = inputs[index];
             var candidate = Cost(family.Candidate(magnitude));
             var control = Cost(family.Control(magnitude));
 
@@ -181,14 +192,14 @@ internal static class ProportionalityChecks
 
         var complaints = new System.Collections.Generic.List<string>();
 
-        for (var index = 0; index < Magnitudes.Length; index++)
+        for (var index = 0; index < inputs.Length; index++)
         {
-            var floor = family.Floor(Magnitudes[index]);
+            var floor = family.Floor(inputs[index]);
 
             if (attributed[index] < floor)
             {
                 complaints.Add(
-                    $"at n={Magnitudes[index]} the charge {attributed[index]} is below the declared " +
+                    $"at n={inputs[index]} the charge {attributed[index]} is below the declared " +
                     $"floor {floor}");
             }
 
@@ -204,12 +215,12 @@ internal static class ProportionalityChecks
             {
                 complaints.Add(
                     $"the charge fell from {attributed[index - 1]} to {attributed[index]} between " +
-                    $"n={Magnitudes[index - 1]} and n={Magnitudes[index]}");
+                    $"n={inputs[index - 1]} and n={inputs[index]}");
             }
             else if (attributed[index] * 2 < attributed[index - 1] * 3)
             {
                 complaints.Add(
-                    $"doubling n from {Magnitudes[index - 1]} to {Magnitudes[index]} took the charge " +
+                    $"doubling n from {inputs[index - 1]} to {inputs[index]} took the charge " +
                     $"only from {attributed[index - 1]} to {attributed[index]}");
             }
         }
@@ -217,14 +228,14 @@ internal static class ProportionalityChecks
         var series = string.Join(
             ", ",
             System.Linq.Enumerable.Select(
-                System.Linq.Enumerable.Range(0, Magnitudes.Length),
-                index => $"n={Magnitudes[index]}:{attributed[index]}"));
+                System.Linq.Enumerable.Range(0, inputs.Length),
+                index => $"n={inputs[index]}:{attributed[index]}"));
 
         return (
             name,
             complaints.Count == 0,
             complaints.Count == 0
-                ? $"declared {family.DeclaredFunction}, granularity 1; measured against its own " +
+                ? $"declared {family.DeclaredFunction}, granularity {family.Granularity}; measured against its own " +
                   $"control at {series}"
                 : string.Join("; ", complaints) + $" (measured {series})");
     }
