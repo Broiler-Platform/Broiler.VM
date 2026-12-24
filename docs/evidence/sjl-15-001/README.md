@@ -3224,3 +3224,16 @@ observation) stay information; no run reads them, and nothing is asked on them. 
 This evidence's merge, which ends the hold of reading PR-W2-7h; v05 to v07's own change after it (answer 40a);
 SJL-15.5 in Broiler.JS; SJL-15.6 and SJL-15's exit reading; Broiler.JS's records note on Broiler.VM's merges (plan
 W2-10). Nothing here is declared met or accepted.
+
+## Part S, read MET on weaker evidence by a dated list (2026-12-24)
+
+The owner decided on 2026-12-24 to admit `census-test`'s 72 lines by a dated list (answer 227a, "Admit the 72 lines").
+[`decision-rule-area-revised-2026-12-24.md`](decision-rule-area-revised-2026-12-24.md) records it, with
+[its list](decision-rule-area-revised-2026-12-24-admitted.tsv) of 633 files and 72 lines, and
+[`w2/census-by-file/`](w2/census-by-file/read.txt) holds the census taken file by file at both commits, which prints both filed outputs byte for byte.
+**Part S is read MET on the retained runs of both windows, on weaker evidence**, since the list was written after the runs and after the reading of
+2026-12-08, which stands as the reading of its day.
+
+The reading of 2026-12-08 counts 148 files that name the construct Export and whose B4 row moved. They are not the measure of what moves these lines: every unnamed file that
+moved is a module-goal file the census reads as a script, and there are 633. The table of 2026-12-08, "The readings, part by part, over both windows", now reads for part S as this section gives it. Part J
+stays read NOT MET.

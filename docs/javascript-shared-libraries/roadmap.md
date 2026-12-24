@@ -132,7 +132,7 @@ record is in Broiler.JS's `docs/evidence/lanes/`.
 | 6 | **SJL-11.4**: Broiler.VM onto Broiler.Regex. [Package](milestones/sjl-11-regexp.md) | Broiler.VM | Decision 2 below | `JsRegExpMatcher` is deleted and its public types are gone from the API baseline |
 | 7 | **SJL-11.6**: evidence and clauses 4 to 13, with the exit reading | Both | 6 | Every clause is read |
 | 8 | **SJL-14.6**: the bundle's `manifest.json`, clauses 1 to 6, and the exit reading | Broiler.JS | 2 | Every clause is read |
-| 9 | **SJL-15.6**: Broiler.JS's judgement, part J on the lane, then the exit reading over both repositories. [Draft](milestones/sjl-15-6-exit-reading-draft.md) | Both | 1, and decision 3 | Every clause is read |
+| 9 | **SJL-15.6**: Broiler.JS's judgement, part J on the lane, then the exit reading over both repositories. [Draft](milestones/sjl-15-6-exit-reading-draft.md) | Both | 1 | Every clause is read |
 | 10 | **SJL-16**: [close-out](milestones/sjl-16-close-out.md) | All | 7, 8 and 9 | Its gate is met |
 
 **Items 2 to 5, and item 1, share one lane** ([the sessions, with their commands](lane-sessions.md)) and can be taken in one sitting, one measurement at a time with nothing else
@@ -143,13 +143,13 @@ left in Broiler.VM, and no file item 1 runs.
 
 ### 4.2 Open decisions
 
-Each is the owner's. Decisions 2 and 3 block work, and 4 the gates; the others do not. Decision 1 is taken.
+Each is the owner's. Decision 2 blocks work, and 4 the gates; the others do not. Decisions 1 and 3 are taken.
 
 | # | Question | Blocks | Recommendation |
 |---|---|---|---|
 | 1 | *Decided 2026-12-23 (answer 220a):* SJL-15.5's base commit stays `18345e2b`, and the after commit is `eaf3b12e6`, the merge of commit 11's records. See [the commit plan](milestones/sjl-15-5-commit-plan.md#decided-the-rules-base-commit) | Nothing | Taken |
 | 2 | **How does bundle `sjl-11-001`'s rule admit** the evidence workflow's change of 2026-10-30 and the loss of row S5? | 6 | One dated rule file, before any base run |
-| 3 | **How is SJL-15's clause 5 closed?** Part S, which judges it, is read not met, on test262 module files the census reads as scripts | 9 | Revise the clause to admit those census lines by list, as weaker evidence |
+| 3 | *Decided 2026-12-24 (answer 227a):* SJL-15's clause 5 is closed by a dated list of the 633 module files that move `census-test`'s 72 lines, as weaker evidence. See [the revision](../evidence/sjl-15-001/decision-rule-area-revised-2026-12-24.md) | Nothing | Taken |
 | 4 | **What happens to SJL-4's clause 9**, and to any of SJL-3's clause 13 and SJL-14's clause 6 that stay unmet? | The gates | Wait until they are the only unmet clauses, as [SJL-D-23](decisions.md#sjl-d-23)'s trigger (b) says |
 | 5 | **Should the repositories pin a .NET SDK?** Hosted runs build with a newer one than the workflow asks for | Nothing | Pin it after SJL-15's evidence, so no base moves |
 | 6 | **Should the native floor have a System V row?** Hosted native runs are `x86-64-sysv`, and the floor names only `x86-64-win64` | Nothing | Add the row |

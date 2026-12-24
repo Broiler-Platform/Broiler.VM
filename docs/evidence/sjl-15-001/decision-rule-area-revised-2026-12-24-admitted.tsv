@@ -1,0 +1,706 @@
+# file rows: file, id, path, goal, at the base, after, refusal after. line rows: line, kind, key, base line, after line
+file	T013133	test/built-ins/Proxy/preventExtensions/trap-is-undefined-target-is-proxy.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T015698	test/built-ins/ShadowRealm/prototype/importValue/import-value_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T031685	test/language/expressions/class/cpn-class-expr-accessors-computed-property-name-from-await-expression.js	module	parsed	refused	ExpectedToken
+file	T031716	test/language/expressions/class/cpn-class-expr-computed-property-name-from-await-expression.js	module	parsed	refused	ExpectedToken
+file	T031747	test/language/expressions/class/cpn-class-expr-fields-computed-property-name-from-await-expression.js	module	parsed	refused	ExpectedToken
+file	T031778	test/language/expressions/class/cpn-class-expr-fields-methods-computed-property-name-from-await-expression.js	module	parsed	refused	ExpectedToken
+file	T034180	test/language/expressions/class/elements/class-name-static-initializer-default-export.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036092	test/language/expressions/dynamic-import/assignment-expression/import-meta.js	module	parsed	refused	ImportMetaOutsideModuleGoal
+file	T036099	test/language/expressions/dynamic-import/assignment-expression/module-code-other_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036100	test/language/expressions/dynamic-import/assignment-expression/module-code_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036112	test/language/expressions/dynamic-import/await-import-evaluation_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036116	test/language/expressions/dynamic-import/catch/instn-iee-err-ambiguous-1_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036117	test/language/expressions/dynamic-import/catch/instn-iee-err-ambiguous-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036118	test/language/expressions/dynamic-import/catch/instn-iee-err-ambiguous-export_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036119	test/language/expressions/dynamic-import/catch/instn-iee-err-ambiguous_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036120	test/language/expressions/dynamic-import/catch/instn-iee-err-circular-1_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036121	test/language/expressions/dynamic-import/catch/instn-iee-err-circular-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036300	test/language/expressions/dynamic-import/custom-tostring_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036301	test/language/expressions/dynamic-import/custom-valueof_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036302	test/language/expressions/dynamic-import/dynamic-import-module_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036305	test/language/expressions/dynamic-import/eval-export-dflt-cls-anon.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036306	test/language/expressions/dynamic-import/eval-export-dflt-cls-name-meth.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036307	test/language/expressions/dynamic-import/eval-export-dflt-cls-named.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036308	test/language/expressions/dynamic-import/eval-export-dflt-expr-cls-anon.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036309	test/language/expressions/dynamic-import/eval-export-dflt-expr-cls-name-meth.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036310	test/language/expressions/dynamic-import/eval-export-dflt-expr-cls-named.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036311	test/language/expressions/dynamic-import/eval-export-dflt-expr-fn-anon.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036312	test/language/expressions/dynamic-import/eval-export-dflt-expr-fn-named.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036313	test/language/expressions/dynamic-import/eval-export-dflt-expr-gen-anon.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036314	test/language/expressions/dynamic-import/eval-export-dflt-expr-gen-named.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036315	test/language/expressions/dynamic-import/eval-export-dflt-expr-in.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036317	test/language/expressions/dynamic-import/eval-rqstd-once_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036320	test/language/expressions/dynamic-import/for-await-resolution-and-error-a_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036323	test/language/expressions/dynamic-import/for-await-resolution-and-error-b_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036347	test/language/expressions/dynamic-import/import-attributes/2nd-param_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036353	test/language/expressions/dynamic-import/import-defer/import-defer-async-module/tla_FIXTURE.js	module	parsed	refused	ExpectedToken
+file	T036354	test/language/expressions/dynamic-import/import-defer/import-defer-transitive-async-module/imports-tla_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036358	test/language/expressions/dynamic-import/import-defer/import-defer-transitive-async-module/tla_FIXTURE.js	module	parsed	refused	ExpectedToken
+file	T036360	test/language/expressions/dynamic-import/import-defer/sync-dependency-of-deferred-async-module/imports-tla-with-dep_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036363	test/language/expressions/dynamic-import/import-defer/sync-dependency-of-deferred-async-module/tla-with-dep_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036367	test/language/expressions/dynamic-import/import-defer/sync/sync_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036370	test/language/expressions/dynamic-import/imported-self-update.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036371	test/language/expressions/dynamic-import/indirect-resolution-1_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036372	test/language/expressions/dynamic-import/indirect-resolution-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036374	test/language/expressions/dynamic-import/module-code_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036409	test/language/expressions/dynamic-import/namespace/define-own-property_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036411	test/language/expressions/dynamic-import/namespace/get-nested-namespace-dflt-skip-named-end_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036412	test/language/expressions/dynamic-import/namespace/get-nested-namespace-dflt-skip-named_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036413	test/language/expressions/dynamic-import/namespace/get-nested-namespace-dflt-skip-prod-end_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036414	test/language/expressions/dynamic-import/namespace/get-nested-namespace-dflt-skip-prod_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036415	test/language/expressions/dynamic-import/namespace/get-nested-namespace-props-nrml-1_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036416	test/language/expressions/dynamic-import/namespace/get-nested-namespace-props-nrml-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036417	test/language/expressions/dynamic-import/namespace/get-nested-namespace-props-nrml-3_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036418	test/language/expressions/dynamic-import/namespace/module-code_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036419	test/language/expressions/dynamic-import/namespace/own-keys-sort_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036454	test/language/expressions/dynamic-import/reuse-namespace-object-from-import.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036961	test/language/expressions/dynamic-import/update-to-dynamic-import-other_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036963	test/language/expressions/dynamic-import/update-to-dynamic-import_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036965	test/language/expressions/dynamic-import/usage/dynamic-import-module_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036966	test/language/expressions/dynamic-import/usage/eval-gtbndng-indirect-update-dflt_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036967	test/language/expressions/dynamic-import/usage/eval-gtbndng-indirect-update_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T036968	test/language/expressions/dynamic-import/usage/module-code_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T037823	test/language/expressions/import.meta/distinct-for-each-module.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T037824	test/language/expressions/import.meta/distinct-for-each-module_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T037825	test/language/expressions/import.meta/import-meta-is-an-ordinary-object.js	module	parsed	refused	ImportMetaOutsideModuleGoal
+file	T037827	test/language/expressions/import.meta/same-object-returned.js	module	parsed	refused	ImportMetaOutsideModuleGoal
+file	T037834	test/language/expressions/import.meta/syntax/goal-module-nested-function.js	module	parsed	refused	ImportMetaOutsideModuleGoal
+file	T037835	test/language/expressions/import.meta/syntax/goal-module.js	module	parsed	refused	ImportMetaOutsideModuleGoal
+file	T038463	test/language/expressions/object/cpn-obj-lit-computed-property-name-from-await-expression.js	module	parsed	refused	ExpectedToken
+file	T040805	test/language/import/import-attributes/json-extensibility-array.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040806	test/language/import/import-attributes/json-extensibility-object.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040807	test/language/import/import-attributes/json-idempotency-indirect_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040808	test/language/import/import-attributes/json-idempotency.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040810	test/language/import/import-attributes/json-invalid.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040812	test/language/import/import-attributes/json-named-bindings.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040814	test/language/import/import-attributes/json-value-array.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040816	test/language/import/import-attributes/json-value-boolean.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040818	test/language/import/import-attributes/json-value-null.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040820	test/language/import/import-attributes/json-value-number.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040822	test/language/import/import-attributes/json-value-object.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040824	test/language/import/import-attributes/json-value-string.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040826	test/language/import/import-attributes/json-via-namespace.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040828	test/language/import/import-attributes/text-empty.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040829	test/language/import/import-attributes/text-javascript.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040831	test/language/import/import-attributes/text-self.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040832	test/language/import/import-attributes/text-string.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040833	test/language/import/import-attributes/text-via-namespace.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040834	test/language/import/import-bytes/bytes-from-empty.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040835	test/language/import/import-bytes/bytes-from-js.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040837	test/language/import/import-bytes/bytes-from-json.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040839	test/language/import/import-bytes/bytes-from-png.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040840	test/language/import/import-bytes/bytes-from-txt.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040843	test/language/import/import-defer/deferred-namespace-object/dep2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040844	test/language/import/import-defer/deferred-namespace-object/dep_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040854	test/language/import/import-defer/errors/get-other-while-dep-evaluating-async/promises_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040862	test/language/import/import-defer/errors/get-other-while-evaluating-async/promises_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040877	test/language/import/import-defer/errors/resolution-error/resolution-error_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040888	test/language/import/import-defer/evaluation-top-level-await/flattening-order/dep-2.1.1-tla_FIXTURE.js	module	parsed	refused	ExpectedToken
+file	T040889	test/language/import/import-defer/evaluation-top-level-await/flattening-order/dep-2.1_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040890	test/language/import/import-defer/evaluation-top-level-await/flattening-order/dep-2.2-tla_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040892	test/language/import/import-defer/evaluation-top-level-await/flattening-order/dep-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040894	test/language/import/import-defer/evaluation-top-level-await/flattening-order/dep-4.1-tla_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040895	test/language/import/import-defer/evaluation-top-level-await/flattening-order/dep-4_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040901	test/language/import/import-defer/evaluation-top-level-await/import-defer-async-module/tla_FIXTURE.js	module	parsed	refused	ExpectedToken
+file	T040902	test/language/import/import-defer/evaluation-top-level-await/import-defer-transitive-async-module/imports-tla_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040905	test/language/import/import-defer/evaluation-top-level-await/import-defer-transitive-async-module/tla_FIXTURE.js	module	parsed	refused	ExpectedToken
+file	T040907	test/language/import/import-defer/evaluation-top-level-await/sync-dependency-of-deferred-async-module/imports-tla-with-dep_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040910	test/language/import/import-defer/evaluation-top-level-await/sync-dependency-of-deferred-async-module/tla-with-dep_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040911	test/language/import/import-defer/evaluation-triggers/dep-then_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040912	test/language/import/import-defer/evaluation-triggers/dep_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040984	test/language/import/import-defer/syntax/dep_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T040992	test/language/import/import-defer/syntax/valid-default-binding-named-defer.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041594	test/language/module-code/ambiguous-export-bindings/error-export-from-named-1_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041595	test/language/module-code/ambiguous-export-bindings/error-export-from-named-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041596	test/language/module-code/ambiguous-export-bindings/error-export-from-named-as.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041597	test/language/module-code/ambiguous-export-bindings/error-export-from-named.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041598	test/language/module-code/ambiguous-export-bindings/error-export-from-named_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041599	test/language/module-code/ambiguous-export-bindings/error-import-named-1_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041600	test/language/module-code/ambiguous-export-bindings/error-import-named-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041601	test/language/module-code/ambiguous-export-bindings/error-import-named-as.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041602	test/language/module-code/ambiguous-export-bindings/error-import-named.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041603	test/language/module-code/ambiguous-export-bindings/error-import-named_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041604	test/language/module-code/ambiguous-export-bindings/import-and-export-propagates-binding.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041605	test/language/module-code/ambiguous-export-bindings/import-and-export-propagates-binding_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041606	test/language/module-code/ambiguous-export-bindings/import-and-export-propagates-binding_export-from_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041607	test/language/module-code/ambiguous-export-bindings/import-and-export-propagates-binding_import-and-export_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041609	test/language/module-code/ambiguous-export-bindings/namespace-export-star-as-from-1_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041610	test/language/module-code/ambiguous-export-bindings/namespace-export-star-as-from-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041611	test/language/module-code/ambiguous-export-bindings/namespace-import-star-as-and-export-1_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041612	test/language/module-code/ambiguous-export-bindings/namespace-import-star-as-and-export-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041613	test/language/module-code/ambiguous-export-bindings/namespace-unambiguous-if-export-star-as-from-and-import-star-as-and-export.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041614	test/language/module-code/ambiguous-export-bindings/namespace-unambiguous-if-export-star-as-from.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041615	test/language/module-code/ambiguous-export-bindings/namespace-unambiguous-if-import-star-as-and-export.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041616	test/language/module-code/ambiguous-export-bindings/omitted-from-namespace-1_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041617	test/language/module-code/ambiguous-export-bindings/omitted-from-namespace-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041618	test/language/module-code/ambiguous-export-bindings/omitted-from-namespace.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041619	test/language/module-code/ambiguous-export-bindings/omitted-from-namespace_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041649	test/language/module-code/eval-export-cls-semi.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041651	test/language/module-code/eval-export-dflt-cls-anon.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041652	test/language/module-code/eval-export-dflt-cls-name-meth.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041654	test/language/module-code/eval-export-dflt-cls-named.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041655	test/language/module-code/eval-export-dflt-expr-cls-anon.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041656	test/language/module-code/eval-export-dflt-expr-cls-name-meth.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041657	test/language/module-code/eval-export-dflt-expr-cls-named.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041658	test/language/module-code/eval-export-dflt-expr-err-eval.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041659	test/language/module-code/eval-export-dflt-expr-err-get-value.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041660	test/language/module-code/eval-export-dflt-expr-fn-anon.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041661	test/language/module-code/eval-export-dflt-expr-fn-named.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041662	test/language/module-code/eval-export-dflt-expr-gen-anon.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041663	test/language/module-code/eval-export-dflt-expr-gen-named.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041664	test/language/module-code/eval-export-dflt-expr-in.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041669	test/language/module-code/eval-export-fun-semi.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041670	test/language/module-code/eval-export-gen-semi.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041671	test/language/module-code/eval-gtbndng-indirect-trlng-comma.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041672	test/language/module-code/eval-gtbndng-indirect-trlng-comma_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041673	test/language/module-code/eval-gtbndng-indirect-update-as.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041674	test/language/module-code/eval-gtbndng-indirect-update-as_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041675	test/language/module-code/eval-gtbndng-indirect-update-dflt.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041676	test/language/module-code/eval-gtbndng-indirect-update-dflt_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041677	test/language/module-code/eval-gtbndng-indirect-update.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041678	test/language/module-code/eval-gtbndng-indirect-update_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041685	test/language/module-code/eval-rqstd-abrupt.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041686	test/language/module-code/eval-rqstd-once.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041687	test/language/module-code/eval-rqstd-once_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041691	test/language/module-code/eval-rqstd-order-4_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041693	test/language/module-code/eval-rqstd-order-6_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041695	test/language/module-code/eval-rqstd-order-8_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041697	test/language/module-code/eval-rqstd-order.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041699	test/language/module-code/eval-self-once.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041702	test/language/module-code/export-default-asyncfunction-declaration-binding.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041704	test/language/module-code/export-default-asyncgenerator-declaration-binding.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041706	test/language/module-code/export-default-function-declaration-binding.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041708	test/language/module-code/export-default-generator-declaration-binding.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041709	test/language/module-code/export-expname-binding-index.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041710	test/language/module-code/export-expname-binding-index_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041711	test/language/module-code/export-expname-binding-string.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041713	test/language/module-code/export-expname-from-binding-string.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041714	test/language/module-code/export-expname-from-star-string.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041716	test/language/module-code/export-expname-from-star.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041717	test/language/module-code/export-expname-from-string-binding.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041718	test/language/module-code/export-expname-from-string-string.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041719	test/language/module-code/export-expname-from-string.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041721	test/language/module-code/export-expname-import-string-binding.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041725	test/language/module-code/export-expname_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041726	test/language/module-code/export-star-as-dflt.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041727	test/language/module-code/export-star-as-dflt_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041732	test/language/module-code/import-attributes/ensure-linking-error_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041733	test/language/module-code/import-attributes/import-attribute-1_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041734	test/language/module-code/import-attributes/import-attribute-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041735	test/language/module-code/import-attributes/import-attribute-3_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041736	test/language/module-code/import-attributes/import-attribute-empty.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041737	test/language/module-code/import-attributes/import-attribute-key-identifiername.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041738	test/language/module-code/import-attributes/import-attribute-key-string-double.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041739	test/language/module-code/import-attributes/import-attribute-key-string-single.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041740	test/language/module-code/import-attributes/import-attribute-many.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041741	test/language/module-code/import-attributes/import-attribute-newlines.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041742	test/language/module-code/import-attributes/import-attribute-trlng-comma.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041743	test/language/module-code/import-attributes/import-attribute-value-string-double.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041744	test/language/module-code/import-attributes/import-attribute-value-string-single.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041745	test/language/module-code/instn-iee-bndng-cls.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041746	test/language/module-code/instn-iee-bndng-cls_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041747	test/language/module-code/instn-iee-bndng-const.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041748	test/language/module-code/instn-iee-bndng-const_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041749	test/language/module-code/instn-iee-bndng-fun.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041750	test/language/module-code/instn-iee-bndng-fun_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041751	test/language/module-code/instn-iee-bndng-gen.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041752	test/language/module-code/instn-iee-bndng-gen_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041753	test/language/module-code/instn-iee-bndng-let.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041754	test/language/module-code/instn-iee-bndng-let_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041755	test/language/module-code/instn-iee-bndng-var.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041756	test/language/module-code/instn-iee-bndng-var_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041757	test/language/module-code/instn-iee-err-circular-as.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041758	test/language/module-code/instn-iee-err-circular.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041759	test/language/module-code/instn-iee-err-circular_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041760	test/language/module-code/instn-iee-err-dflt-thru-star-as.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041761	test/language/module-code/instn-iee-err-dflt-thru-star-dflt_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041762	test/language/module-code/instn-iee-err-dflt-thru-star-int_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041763	test/language/module-code/instn-iee-err-dflt-thru-star.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041764	test/language/module-code/instn-iee-err-not-found-as.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041766	test/language/module-code/instn-iee-err-not-found.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041767	test/language/module-code/instn-iee-iee-cycle-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041768	test/language/module-code/instn-iee-iee-cycle.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041769	test/language/module-code/instn-iee-star-cycle-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041770	test/language/module-code/instn-iee-star-cycle-indirect-x_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041771	test/language/module-code/instn-iee-star-cycle.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041772	test/language/module-code/instn-iee-trlng-comma.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041773	test/language/module-code/instn-iee-trlng-comma_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041776	test/language/module-code/instn-local-bndng-export-cls.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041777	test/language/module-code/instn-local-bndng-export-const.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041778	test/language/module-code/instn-local-bndng-export-fun.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041779	test/language/module-code/instn-local-bndng-export-gen.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041780	test/language/module-code/instn-local-bndng-export-let.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041781	test/language/module-code/instn-local-bndng-export-var.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041789	test/language/module-code/instn-named-bndng-cls.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041790	test/language/module-code/instn-named-bndng-const.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041791	test/language/module-code/instn-named-bndng-dflt-cls.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041792	test/language/module-code/instn-named-bndng-dflt-expr.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041793	test/language/module-code/instn-named-bndng-dflt-fun-anon.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041794	test/language/module-code/instn-named-bndng-dflt-fun-named.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041795	test/language/module-code/instn-named-bndng-dflt-gen-anon.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041796	test/language/module-code/instn-named-bndng-dflt-gen-named.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041797	test/language/module-code/instn-named-bndng-dflt-named.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041798	test/language/module-code/instn-named-bndng-dflt-star.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041799	test/language/module-code/instn-named-bndng-fun.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041800	test/language/module-code/instn-named-bndng-gen.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041801	test/language/module-code/instn-named-bndng-let.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041802	test/language/module-code/instn-named-bndng-trlng-comma.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041803	test/language/module-code/instn-named-bndng-var.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041804	test/language/module-code/instn-named-err-dflt-thru-star-as.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041805	test/language/module-code/instn-named-err-dflt-thru-star-dflt.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041806	test/language/module-code/instn-named-err-dflt-thru-star-dflt_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041807	test/language/module-code/instn-named-err-dflt-thru-star-int_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041808	test/language/module-code/instn-named-err-not-found-as.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041809	test/language/module-code/instn-named-err-not-found-dflt.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041811	test/language/module-code/instn-named-err-not-found.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041812	test/language/module-code/instn-named-id-name.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041813	test/language/module-code/instn-named-iee-cycle-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041814	test/language/module-code/instn-named-iee-cycle.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041815	test/language/module-code/instn-named-star-cycle-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041816	test/language/module-code/instn-named-star-cycle-indirect-x_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041817	test/language/module-code/instn-named-star-cycle.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041818	test/language/module-code/instn-once.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041836	test/language/module-code/instn-same-global.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041837	test/language/module-code/instn-star-as-props-dflt-skip.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041838	test/language/module-code/instn-star-binding.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041839	test/language/module-code/instn-star-equality-other_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041840	test/language/module-code/instn-star-equality.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041842	test/language/module-code/instn-star-err-not-found-faulty_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041843	test/language/module-code/instn-star-err-not-found.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041844	test/language/module-code/instn-star-id-name.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041845	test/language/module-code/instn-star-iee-cycle-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041846	test/language/module-code/instn-star-iee-cycle.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041847	test/language/module-code/instn-star-iee-multi-cycle-same-name-a_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041848	test/language/module-code/instn-star-iee-multi-cycle-same-name-b_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041849	test/language/module-code/instn-star-iee-multi-cycle-same-name-c_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041850	test/language/module-code/instn-star-iee-multi-cycle-same-name-d_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041851	test/language/module-code/instn-star-iee-multi-cycle-same-name.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041852	test/language/module-code/instn-star-iee-single-cycle-same-name-a_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041853	test/language/module-code/instn-star-iee-single-cycle-same-name-b_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041854	test/language/module-code/instn-star-iee-single-cycle-same-name-c_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041855	test/language/module-code/instn-star-iee-single-cycle-same-name.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041856	test/language/module-code/instn-star-props-circular-a_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041857	test/language/module-code/instn-star-props-circular-b_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041858	test/language/module-code/instn-star-props-circular.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041859	test/language/module-code/instn-star-props-dflt-keep-indirect-def_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041860	test/language/module-code/instn-star-props-dflt-keep-indirect-reexport_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041861	test/language/module-code/instn-star-props-dflt-keep-indirect.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041862	test/language/module-code/instn-star-props-dflt-keep-local-named_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041863	test/language/module-code/instn-star-props-dflt-keep-local-prod_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041864	test/language/module-code/instn-star-props-dflt-keep-local.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041865	test/language/module-code/instn-star-props-dflt-skip-named_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041866	test/language/module-code/instn-star-props-dflt-skip-prod_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041867	test/language/module-code/instn-star-props-dflt-skip-star-as-named-end_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041868	test/language/module-code/instn-star-props-dflt-skip-star-as-named_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041869	test/language/module-code/instn-star-props-dflt-skip-star-as-prod-end_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041870	test/language/module-code/instn-star-props-dflt-skip-star-as-prod_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041871	test/language/module-code/instn-star-props-dflt-skip-star-named_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041872	test/language/module-code/instn-star-props-dflt-skip-star-prod_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041873	test/language/module-code/instn-star-props-dflt-skip.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041874	test/language/module-code/instn-star-props-nrml-1_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041875	test/language/module-code/instn-star-props-nrml-indirect_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041876	test/language/module-code/instn-star-props-nrml-star_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041877	test/language/module-code/instn-star-props-nrml.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041878	test/language/module-code/instn-star-star-cycle-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041879	test/language/module-code/instn-star-star-cycle-indirect-x_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041880	test/language/module-code/instn-star-star-cycle.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041882	test/language/module-code/instn-uniq-env-rec.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041887	test/language/module-code/namespace/Symbol.iterator.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041888	test/language/module-code/namespace/Symbol.toStringTag.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041889	test/language/module-code/namespace/internals/define-own-property.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041890	test/language/module-code/namespace/internals/delete-exported-init.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041891	test/language/module-code/namespace/internals/delete-exported-uninit.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041892	test/language/module-code/namespace/internals/delete-non-exported.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041893	test/language/module-code/namespace/internals/enumerate-binding-uninit.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041894	test/language/module-code/namespace/internals/get-nested-namespace-dflt-skip-named-end_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041895	test/language/module-code/namespace/internals/get-nested-namespace-dflt-skip-named_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041896	test/language/module-code/namespace/internals/get-nested-namespace-dflt-skip-prod-end_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041897	test/language/module-code/namespace/internals/get-nested-namespace-dflt-skip-prod_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041898	test/language/module-code/namespace/internals/get-nested-namespace-dflt-skip.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041899	test/language/module-code/namespace/internals/get-nested-namespace-props-nrml-1_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041900	test/language/module-code/namespace/internals/get-nested-namespace-props-nrml-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041901	test/language/module-code/namespace/internals/get-nested-namespace-props-nrml-3_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041902	test/language/module-code/namespace/internals/get-nested-namespace-props-nrml.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041903	test/language/module-code/namespace/internals/get-own-property-str-found-init.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041904	test/language/module-code/namespace/internals/get-own-property-str-found-uninit.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041905	test/language/module-code/namespace/internals/get-own-property-str-not-found.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041906	test/language/module-code/namespace/internals/get-own-property-sym.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041907	test/language/module-code/namespace/internals/get-prototype-of.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041908	test/language/module-code/namespace/internals/get-str-found-init.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041909	test/language/module-code/namespace/internals/get-str-found-uninit.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041910	test/language/module-code/namespace/internals/get-str-initialize.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041911	test/language/module-code/namespace/internals/get-str-not-found.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041912	test/language/module-code/namespace/internals/get-str-update.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041913	test/language/module-code/namespace/internals/get-sym-found.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041914	test/language/module-code/namespace/internals/get-sym-not-found.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041915	test/language/module-code/namespace/internals/has-property-str-found-init.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041916	test/language/module-code/namespace/internals/has-property-str-found-uninit.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041917	test/language/module-code/namespace/internals/has-property-str-not-found.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041918	test/language/module-code/namespace/internals/has-property-sym-found.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041919	test/language/module-code/namespace/internals/has-property-sym-not-found.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041920	test/language/module-code/namespace/internals/is-extensible.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041921	test/language/module-code/namespace/internals/object-hasOwnProperty-binding-uninit.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041922	test/language/module-code/namespace/internals/object-keys-binding-uninit.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041923	test/language/module-code/namespace/internals/object-propertyIsEnumerable-binding-uninit.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041924	test/language/module-code/namespace/internals/own-property-keys-binding-types.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041925	test/language/module-code/namespace/internals/own-property-keys-binding-types_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041926	test/language/module-code/namespace/internals/own-property-keys-sort.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041927	test/language/module-code/namespace/internals/prevent-extensions.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041928	test/language/module-code/namespace/internals/set-prototype-of-null.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041929	test/language/module-code/namespace/internals/set-prototype-of.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041930	test/language/module-code/namespace/internals/set.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041931	test/language/module-code/namespace/internals/super-access-to-tdz-binding.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T041932	test/language/module-code/namespace/internals/super-set-to-tdz-binding-with-accessor.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042036	test/language/module-code/parse-export-empty.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042047	test/language/module-code/source-phase-import/ensure-linking-error_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042049	test/language/module-code/source-phase-import/import-source-binding-name_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042052	test/language/module-code/top-level-await/async-module-does-not-block-sibling-modules.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042053	test/language/module-code/top-level-await/async-module-sync_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042054	test/language/module-code/top-level-await/async-module-tla_FIXTURE.js	module	parsed	refused	ExpectedToken
+file	T042055	test/language/module-code/top-level-await/await-awaits-thenable-not-callable.js	module	parsed	refused	ExpectedToken
+file	T042056	test/language/module-code/top-level-await/await-awaits-thenables-that-throw.js	module	parsed	refused	ExpectedToken
+file	T042057	test/language/module-code/top-level-await/await-awaits-thenables.js	module	parsed	refused	ExpectedToken
+file	T042058	test/language/module-code/top-level-await/await-dynamic-import-rejection.js	module	parsed	refused	ExpectedToken
+file	T042059	test/language/module-code/top-level-await/await-dynamic-import-resolution.js	module	parsed	refused	ExpectedToken
+file	T042060	test/language/module-code/top-level-await/await-expr-func-expression.js	module	parsed	refused	ExpectedToken
+file	T042061	test/language/module-code/top-level-await/await-expr-new-expr-reject.js	module	parsed	refused	ExpectedToken
+file	T042062	test/language/module-code/top-level-await/await-expr-new-expr.js	module	parsed	refused	ExpectedToken
+file	T042064	test/language/module-code/top-level-await/await-expr-reject-throws.js	module	parsed	refused	ExpectedToken
+file	T042065	test/language/module-code/top-level-await/await-expr-resolution.js	module	parsed	refused	ExpectedToken
+file	T042066	test/language/module-code/top-level-await/await-void-expr.js	module	parsed	refused	ExpectedToken
+file	T042067	test/language/module-code/top-level-await/dfs-invariant-async_FIXTURE.js	module	parsed	refused	ExpectedToken
+file	T042068	test/language/module-code/top-level-await/dfs-invariant-direct-1_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042069	test/language/module-code/top-level-await/dfs-invariant-direct-2_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042070	test/language/module-code/top-level-await/dfs-invariant-indirect_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042071	test/language/module-code/top-level-await/dfs-invariant.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042074	test/language/module-code/top-level-await/dynamic-import-of-waiting-module_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042078	test/language/module-code/top-level-await/fulfillment-order.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042079	test/language/module-code/top-level-await/fulfillment-order_a-sentinel_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042080	test/language/module-code/top-level-await/fulfillment-order_a_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042081	test/language/module-code/top-level-await/fulfillment-order_b-sentinel_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042082	test/language/module-code/top-level-await/fulfillment-order_b_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042083	test/language/module-code/top-level-await/fulfillment-order_setup_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042084	test/language/module-code/top-level-await/if-await-expr.js	module	parsed	refused	ExpectedToken
+file	T042085	test/language/module-code/top-level-await/module-async-import-async-resolution-ticks.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042086	test/language/module-code/top-level-await/module-graphs-does-not-hang.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042087	test/language/module-code/top-level-await/module-graphs-grandparent-tla_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042088	test/language/module-code/top-level-await/module-graphs-parent-tla_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042089	test/language/module-code/top-level-await/module-import-rejection-body.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042090	test/language/module-code/top-level-await/module-import-rejection-body_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042091	test/language/module-code/top-level-await/module-import-rejection-tick.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042092	test/language/module-code/top-level-await/module-import-rejection-tick_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042093	test/language/module-code/top-level-await/module-import-rejection.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042094	test/language/module-code/top-level-await/module-import-rejection_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042095	test/language/module-code/top-level-await/module-import-resolution.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042096	test/language/module-code/top-level-await/module-import-resolution_FIXTURE.js	module	parsed	refused	ExpectedToken
+file	T042097	test/language/module-code/top-level-await/module-import-unwrapped.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042098	test/language/module-code/top-level-await/module-import-unwrapped_FIXTURE.js	module	parsed	refused	ExpectedToken
+file	T042099	test/language/module-code/top-level-await/module-self-import-async-resolution-ticks.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042100	test/language/module-code/top-level-await/module-sync-import-async-resolution-ticks.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042101	test/language/module-code/top-level-await/new-await-parens.js	module	parsed	refused	ExpectedToken
+file	T042105	test/language/module-code/top-level-await/pending-async-dep-from-cycle.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042106	test/language/module-code/top-level-await/pending-async-dep-from-cycle_cycle-leaf_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042107	test/language/module-code/top-level-await/pending-async-dep-from-cycle_cycle-root_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042108	test/language/module-code/top-level-await/pending-async-dep-from-cycle_import-cycle-leaf_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042110	test/language/module-code/top-level-await/rejection-order.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042111	test/language/module-code/top-level-await/rejection-order_a-sentinel_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042112	test/language/module-code/top-level-await/rejection-order_a_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042113	test/language/module-code/top-level-await/rejection-order_b-sentinel_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042114	test/language/module-code/top-level-await/rejection-order_b_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042115	test/language/module-code/top-level-await/rejection-order_setup_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042116	test/language/module-code/top-level-await/syntax/await-expr-dyn-import.js	module	parsed	refused	ExpectedToken
+file	T042117	test/language/module-code/top-level-await/syntax/block-await-expr-array-literal.js	module	parsed	refused	UnexpectedToken
+file	T042118	test/language/module-code/top-level-await/syntax/block-await-expr-func-expression.js	module	parsed	refused	ExpectedToken
+file	T042119	test/language/module-code/top-level-await/syntax/block-await-expr-identifier.js	module	parsed	refused	ExpectedToken
+file	T042120	test/language/module-code/top-level-await/syntax/block-await-expr-literal-number.js	module	parsed	refused	ExpectedToken
+file	T042121	test/language/module-code/top-level-await/syntax/block-await-expr-literal-string.js	module	parsed	refused	ExpectedToken
+file	T042122	test/language/module-code/top-level-await/syntax/block-await-expr-nested.js	module	parsed	refused	ExpectedToken
+file	T042123	test/language/module-code/top-level-await/syntax/block-await-expr-new-expr.js	module	parsed	refused	ExpectedToken
+file	T042124	test/language/module-code/top-level-await/syntax/block-await-expr-null.js	module	parsed	refused	ExpectedToken
+file	T042125	test/language/module-code/top-level-await/syntax/block-await-expr-obj-literal.js	module	parsed	refused	ExpectedToken
+file	T042126	test/language/module-code/top-level-await/syntax/block-await-expr-regexp.js	module	parsed	refused	UnexpectedToken
+file	T042128	test/language/module-code/top-level-await/syntax/block-await-expr-this.js	module	parsed	refused	ExpectedToken
+file	T042129	test/language/module-code/top-level-await/syntax/catch-parameter.js	module	parsed	refused	ExpectedToken
+file	T042135	test/language/module-code/top-level-await/syntax/export-class-decl-await-expr-array-literal.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042136	test/language/module-code/top-level-await/syntax/export-class-decl-await-expr-func-expression.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042137	test/language/module-code/top-level-await/syntax/export-class-decl-await-expr-identifier.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042138	test/language/module-code/top-level-await/syntax/export-class-decl-await-expr-literal-number.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042139	test/language/module-code/top-level-await/syntax/export-class-decl-await-expr-literal-string.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042140	test/language/module-code/top-level-await/syntax/export-class-decl-await-expr-nested.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042141	test/language/module-code/top-level-await/syntax/export-class-decl-await-expr-new-expr.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042142	test/language/module-code/top-level-await/syntax/export-class-decl-await-expr-null.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042143	test/language/module-code/top-level-await/syntax/export-class-decl-await-expr-obj-literal.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042144	test/language/module-code/top-level-await/syntax/export-class-decl-await-expr-regexp.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042145	test/language/module-code/top-level-await/syntax/export-class-decl-await-expr-template-literal.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042146	test/language/module-code/top-level-await/syntax/export-class-decl-await-expr-this.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042147	test/language/module-code/top-level-await/syntax/export-dflt-assign-expr-await-expr-array-literal.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042148	test/language/module-code/top-level-await/syntax/export-dflt-assign-expr-await-expr-func-expression.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042149	test/language/module-code/top-level-await/syntax/export-dflt-assign-expr-await-expr-identifier.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042150	test/language/module-code/top-level-await/syntax/export-dflt-assign-expr-await-expr-literal-number.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042151	test/language/module-code/top-level-await/syntax/export-dflt-assign-expr-await-expr-literal-string.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042152	test/language/module-code/top-level-await/syntax/export-dflt-assign-expr-await-expr-nested.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042153	test/language/module-code/top-level-await/syntax/export-dflt-assign-expr-await-expr-new-expr.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042154	test/language/module-code/top-level-await/syntax/export-dflt-assign-expr-await-expr-null.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042155	test/language/module-code/top-level-await/syntax/export-dflt-assign-expr-await-expr-obj-literal.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042156	test/language/module-code/top-level-await/syntax/export-dflt-assign-expr-await-expr-regexp.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042157	test/language/module-code/top-level-await/syntax/export-dflt-assign-expr-await-expr-template-literal.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042158	test/language/module-code/top-level-await/syntax/export-dflt-assign-expr-await-expr-this.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042159	test/language/module-code/top-level-await/syntax/export-dft-class-decl-await-expr-array-literal.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042160	test/language/module-code/top-level-await/syntax/export-dft-class-decl-await-expr-func-expression.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042161	test/language/module-code/top-level-await/syntax/export-dft-class-decl-await-expr-identifier.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042162	test/language/module-code/top-level-await/syntax/export-dft-class-decl-await-expr-literal-number.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042163	test/language/module-code/top-level-await/syntax/export-dft-class-decl-await-expr-literal-string.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042164	test/language/module-code/top-level-await/syntax/export-dft-class-decl-await-expr-nested.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042165	test/language/module-code/top-level-await/syntax/export-dft-class-decl-await-expr-new-expr.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042166	test/language/module-code/top-level-await/syntax/export-dft-class-decl-await-expr-null.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042167	test/language/module-code/top-level-await/syntax/export-dft-class-decl-await-expr-obj-literal.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042168	test/language/module-code/top-level-await/syntax/export-dft-class-decl-await-expr-regexp.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042169	test/language/module-code/top-level-await/syntax/export-dft-class-decl-await-expr-template-literal.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042170	test/language/module-code/top-level-await/syntax/export-dft-class-decl-await-expr-this.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042171	test/language/module-code/top-level-await/syntax/export-lex-decl-await-expr-array-literal.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042172	test/language/module-code/top-level-await/syntax/export-lex-decl-await-expr-func-expression.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042173	test/language/module-code/top-level-await/syntax/export-lex-decl-await-expr-identifier.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042174	test/language/module-code/top-level-await/syntax/export-lex-decl-await-expr-literal-number.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042175	test/language/module-code/top-level-await/syntax/export-lex-decl-await-expr-literal-string.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042176	test/language/module-code/top-level-await/syntax/export-lex-decl-await-expr-nested.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042177	test/language/module-code/top-level-await/syntax/export-lex-decl-await-expr-new-expr.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042178	test/language/module-code/top-level-await/syntax/export-lex-decl-await-expr-null.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042179	test/language/module-code/top-level-await/syntax/export-lex-decl-await-expr-obj-literal.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042180	test/language/module-code/top-level-await/syntax/export-lex-decl-await-expr-regexp.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042181	test/language/module-code/top-level-await/syntax/export-lex-decl-await-expr-template-literal.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042182	test/language/module-code/top-level-await/syntax/export-lex-decl-await-expr-this.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042183	test/language/module-code/top-level-await/syntax/export-var-await-expr-array-literal.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042184	test/language/module-code/top-level-await/syntax/export-var-await-expr-func-expression.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042185	test/language/module-code/top-level-await/syntax/export-var-await-expr-identifier.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042186	test/language/module-code/top-level-await/syntax/export-var-await-expr-literal-number.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042187	test/language/module-code/top-level-await/syntax/export-var-await-expr-literal-string.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042188	test/language/module-code/top-level-await/syntax/export-var-await-expr-nested.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042189	test/language/module-code/top-level-await/syntax/export-var-await-expr-new-expr.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042190	test/language/module-code/top-level-await/syntax/export-var-await-expr-null.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042191	test/language/module-code/top-level-await/syntax/export-var-await-expr-obj-literal.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042192	test/language/module-code/top-level-await/syntax/export-var-await-expr-regexp.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042193	test/language/module-code/top-level-await/syntax/export-var-await-expr-template-literal.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042194	test/language/module-code/top-level-await/syntax/export-var-await-expr-this.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042195	test/language/module-code/top-level-await/syntax/for-await-await-expr-array-literal.js	module	parsed	refused	ExpectedToken
+file	T042196	test/language/module-code/top-level-await/syntax/for-await-await-expr-func-expression.js	module	parsed	refused	ExpectedToken
+file	T042197	test/language/module-code/top-level-await/syntax/for-await-await-expr-identifier.js	module	parsed	refused	ExpectedToken
+file	T042198	test/language/module-code/top-level-await/syntax/for-await-await-expr-literal-number.js	module	parsed	refused	ExpectedToken
+file	T042199	test/language/module-code/top-level-await/syntax/for-await-await-expr-literal-string.js	module	parsed	refused	ExpectedToken
+file	T042200	test/language/module-code/top-level-await/syntax/for-await-await-expr-nested.js	module	parsed	refused	ExpectedToken
+file	T042201	test/language/module-code/top-level-await/syntax/for-await-await-expr-new-expr.js	module	parsed	refused	ExpectedToken
+file	T042202	test/language/module-code/top-level-await/syntax/for-await-await-expr-null.js	module	parsed	refused	ExpectedToken
+file	T042203	test/language/module-code/top-level-await/syntax/for-await-await-expr-obj-literal.js	module	parsed	refused	ExpectedToken
+file	T042204	test/language/module-code/top-level-await/syntax/for-await-await-expr-regexp.js	module	parsed	refused	ExpectedToken
+file	T042205	test/language/module-code/top-level-await/syntax/for-await-await-expr-template-literal.js	module	parsed	refused	ExpectedToken
+file	T042206	test/language/module-code/top-level-await/syntax/for-await-await-expr-this.js	module	parsed	refused	ExpectedToken
+file	T042207	test/language/module-code/top-level-await/syntax/for-await-expr-array-literal.js	module	parsed	refused	UnexpectedToken
+file	T042208	test/language/module-code/top-level-await/syntax/for-await-expr-func-expression.js	module	parsed	refused	ExpectedToken
+file	T042209	test/language/module-code/top-level-await/syntax/for-await-expr-identifier.js	module	parsed	refused	ExpectedToken
+file	T042210	test/language/module-code/top-level-await/syntax/for-await-expr-literal-number.js	module	parsed	refused	ExpectedToken
+file	T042211	test/language/module-code/top-level-await/syntax/for-await-expr-literal-string.js	module	parsed	refused	ExpectedToken
+file	T042212	test/language/module-code/top-level-await/syntax/for-await-expr-nested.js	module	parsed	refused	ExpectedToken
+file	T042213	test/language/module-code/top-level-await/syntax/for-await-expr-new-expr.js	module	parsed	refused	ExpectedToken
+file	T042214	test/language/module-code/top-level-await/syntax/for-await-expr-null.js	module	parsed	refused	ExpectedToken
+file	T042215	test/language/module-code/top-level-await/syntax/for-await-expr-obj-literal.js	module	parsed	refused	ExpectedToken
+file	T042216	test/language/module-code/top-level-await/syntax/for-await-expr-regexp.js	module	parsed	refused	UnexpectedToken
+file	T042218	test/language/module-code/top-level-await/syntax/for-await-expr-this.js	module	parsed	refused	ExpectedToken
+file	T042219	test/language/module-code/top-level-await/syntax/for-in-await-expr-array-literal.js	module	parsed	refused	UnexpectedToken
+file	T042220	test/language/module-code/top-level-await/syntax/for-in-await-expr-func-expression.js	module	parsed	refused	ExpectedToken
+file	T042221	test/language/module-code/top-level-await/syntax/for-in-await-expr-identifier.js	module	parsed	refused	ExpectedToken
+file	T042222	test/language/module-code/top-level-await/syntax/for-in-await-expr-literal-number.js	module	parsed	refused	ExpectedToken
+file	T042223	test/language/module-code/top-level-await/syntax/for-in-await-expr-literal-string.js	module	parsed	refused	ExpectedToken
+file	T042224	test/language/module-code/top-level-await/syntax/for-in-await-expr-nested.js	module	parsed	refused	ExpectedToken
+file	T042225	test/language/module-code/top-level-await/syntax/for-in-await-expr-new-expr.js	module	parsed	refused	ExpectedToken
+file	T042226	test/language/module-code/top-level-await/syntax/for-in-await-expr-null.js	module	parsed	refused	ExpectedToken
+file	T042227	test/language/module-code/top-level-await/syntax/for-in-await-expr-obj-literal.js	module	parsed	refused	ExpectedToken
+file	T042228	test/language/module-code/top-level-await/syntax/for-in-await-expr-regexp.js	module	parsed	refused	UnexpectedToken
+file	T042230	test/language/module-code/top-level-await/syntax/for-in-await-expr-this.js	module	parsed	refused	ExpectedToken
+file	T042231	test/language/module-code/top-level-await/syntax/for-of-await-expr-array-literal.js	module	parsed	refused	UnexpectedToken
+file	T042232	test/language/module-code/top-level-await/syntax/for-of-await-expr-func-expression.js	module	parsed	refused	ExpectedToken
+file	T042233	test/language/module-code/top-level-await/syntax/for-of-await-expr-identifier.js	module	parsed	refused	ExpectedToken
+file	T042234	test/language/module-code/top-level-await/syntax/for-of-await-expr-literal-number.js	module	parsed	refused	ExpectedToken
+file	T042235	test/language/module-code/top-level-await/syntax/for-of-await-expr-literal-string.js	module	parsed	refused	ExpectedToken
+file	T042236	test/language/module-code/top-level-await/syntax/for-of-await-expr-nested.js	module	parsed	refused	ExpectedToken
+file	T042237	test/language/module-code/top-level-await/syntax/for-of-await-expr-new-expr.js	module	parsed	refused	ExpectedToken
+file	T042238	test/language/module-code/top-level-await/syntax/for-of-await-expr-null.js	module	parsed	refused	ExpectedToken
+file	T042239	test/language/module-code/top-level-await/syntax/for-of-await-expr-obj-literal.js	module	parsed	refused	ExpectedToken
+file	T042240	test/language/module-code/top-level-await/syntax/for-of-await-expr-regexp.js	module	parsed	refused	UnexpectedToken
+file	T042242	test/language/module-code/top-level-await/syntax/for-of-await-expr-this.js	module	parsed	refused	ExpectedToken
+file	T042243	test/language/module-code/top-level-await/syntax/if-block-await-expr-array-literal.js	module	parsed	refused	UnexpectedToken
+file	T042244	test/language/module-code/top-level-await/syntax/if-block-await-expr-func-expression.js	module	parsed	refused	ExpectedToken
+file	T042245	test/language/module-code/top-level-await/syntax/if-block-await-expr-identifier.js	module	parsed	refused	ExpectedToken
+file	T042246	test/language/module-code/top-level-await/syntax/if-block-await-expr-literal-number.js	module	parsed	refused	ExpectedToken
+file	T042247	test/language/module-code/top-level-await/syntax/if-block-await-expr-literal-string.js	module	parsed	refused	ExpectedToken
+file	T042248	test/language/module-code/top-level-await/syntax/if-block-await-expr-nested.js	module	parsed	refused	ExpectedToken
+file	T042249	test/language/module-code/top-level-await/syntax/if-block-await-expr-new-expr.js	module	parsed	refused	ExpectedToken
+file	T042250	test/language/module-code/top-level-await/syntax/if-block-await-expr-null.js	module	parsed	refused	ExpectedToken
+file	T042251	test/language/module-code/top-level-await/syntax/if-block-await-expr-obj-literal.js	module	parsed	refused	ExpectedToken
+file	T042252	test/language/module-code/top-level-await/syntax/if-block-await-expr-regexp.js	module	parsed	refused	UnexpectedToken
+file	T042254	test/language/module-code/top-level-await/syntax/if-block-await-expr-this.js	module	parsed	refused	ExpectedToken
+file	T042255	test/language/module-code/top-level-await/syntax/if-expr-await-expr-array-literal.js	module	parsed	refused	UnexpectedToken
+file	T042256	test/language/module-code/top-level-await/syntax/if-expr-await-expr-func-expression.js	module	parsed	refused	ExpectedToken
+file	T042257	test/language/module-code/top-level-await/syntax/if-expr-await-expr-identifier.js	module	parsed	refused	ExpectedToken
+file	T042258	test/language/module-code/top-level-await/syntax/if-expr-await-expr-literal-number.js	module	parsed	refused	ExpectedToken
+file	T042259	test/language/module-code/top-level-await/syntax/if-expr-await-expr-literal-string.js	module	parsed	refused	ExpectedToken
+file	T042260	test/language/module-code/top-level-await/syntax/if-expr-await-expr-nested.js	module	parsed	refused	ExpectedToken
+file	T042261	test/language/module-code/top-level-await/syntax/if-expr-await-expr-new-expr.js	module	parsed	refused	ExpectedToken
+file	T042262	test/language/module-code/top-level-await/syntax/if-expr-await-expr-null.js	module	parsed	refused	ExpectedToken
+file	T042263	test/language/module-code/top-level-await/syntax/if-expr-await-expr-obj-literal.js	module	parsed	refused	ExpectedToken
+file	T042264	test/language/module-code/top-level-await/syntax/if-expr-await-expr-regexp.js	module	parsed	refused	UnexpectedToken
+file	T042266	test/language/module-code/top-level-await/syntax/if-expr-await-expr-this.js	module	parsed	refused	ExpectedToken
+file	T042267	test/language/module-code/top-level-await/syntax/top-level-await-expr-array-literal.js	module	parsed	refused	UnexpectedToken
+file	T042268	test/language/module-code/top-level-await/syntax/top-level-await-expr-func-expression.js	module	parsed	refused	ExpectedToken
+file	T042269	test/language/module-code/top-level-await/syntax/top-level-await-expr-identifier.js	module	parsed	refused	ExpectedToken
+file	T042270	test/language/module-code/top-level-await/syntax/top-level-await-expr-literal-number.js	module	parsed	refused	ExpectedToken
+file	T042271	test/language/module-code/top-level-await/syntax/top-level-await-expr-literal-string.js	module	parsed	refused	ExpectedToken
+file	T042272	test/language/module-code/top-level-await/syntax/top-level-await-expr-nested.js	module	parsed	refused	ExpectedToken
+file	T042273	test/language/module-code/top-level-await/syntax/top-level-await-expr-new-expr.js	module	parsed	refused	ExpectedToken
+file	T042274	test/language/module-code/top-level-await/syntax/top-level-await-expr-null.js	module	parsed	refused	ExpectedToken
+file	T042275	test/language/module-code/top-level-await/syntax/top-level-await-expr-obj-literal.js	module	parsed	refused	ExpectedToken
+file	T042276	test/language/module-code/top-level-await/syntax/top-level-await-expr-regexp.js	module	parsed	refused	UnexpectedToken
+file	T042278	test/language/module-code/top-level-await/syntax/top-level-await-expr-this.js	module	parsed	refused	ExpectedToken
+file	T042279	test/language/module-code/top-level-await/syntax/try-await-expr-array-literal.js	module	parsed	refused	UnexpectedToken
+file	T042280	test/language/module-code/top-level-await/syntax/try-await-expr-func-expression.js	module	parsed	refused	ExpectedToken
+file	T042281	test/language/module-code/top-level-await/syntax/try-await-expr-identifier.js	module	parsed	refused	ExpectedToken
+file	T042282	test/language/module-code/top-level-await/syntax/try-await-expr-literal-number.js	module	parsed	refused	ExpectedToken
+file	T042283	test/language/module-code/top-level-await/syntax/try-await-expr-literal-string.js	module	parsed	refused	ExpectedToken
+file	T042284	test/language/module-code/top-level-await/syntax/try-await-expr-nested.js	module	parsed	refused	ExpectedToken
+file	T042285	test/language/module-code/top-level-await/syntax/try-await-expr-new-expr.js	module	parsed	refused	ExpectedToken
+file	T042286	test/language/module-code/top-level-await/syntax/try-await-expr-null.js	module	parsed	refused	ExpectedToken
+file	T042287	test/language/module-code/top-level-await/syntax/try-await-expr-obj-literal.js	module	parsed	refused	ExpectedToken
+file	T042288	test/language/module-code/top-level-await/syntax/try-await-expr-regexp.js	module	parsed	refused	UnexpectedToken
+file	T042290	test/language/module-code/top-level-await/syntax/try-await-expr-this.js	module	parsed	refused	ExpectedToken
+file	T042291	test/language/module-code/top-level-await/syntax/typeof-await-expr-array-literal.js	module	parsed	refused	UnexpectedToken
+file	T042292	test/language/module-code/top-level-await/syntax/typeof-await-expr-func-expression.js	module	parsed	refused	ExpectedToken
+file	T042293	test/language/module-code/top-level-await/syntax/typeof-await-expr-identifier.js	module	parsed	refused	ExpectedToken
+file	T042294	test/language/module-code/top-level-await/syntax/typeof-await-expr-literal-number.js	module	parsed	refused	ExpectedToken
+file	T042295	test/language/module-code/top-level-await/syntax/typeof-await-expr-literal-string.js	module	parsed	refused	ExpectedToken
+file	T042296	test/language/module-code/top-level-await/syntax/typeof-await-expr-nested.js	module	parsed	refused	ExpectedToken
+file	T042297	test/language/module-code/top-level-await/syntax/typeof-await-expr-new-expr.js	module	parsed	refused	ExpectedToken
+file	T042298	test/language/module-code/top-level-await/syntax/typeof-await-expr-null.js	module	parsed	refused	ExpectedToken
+file	T042299	test/language/module-code/top-level-await/syntax/typeof-await-expr-obj-literal.js	module	parsed	refused	ExpectedToken
+file	T042300	test/language/module-code/top-level-await/syntax/typeof-await-expr-regexp.js	module	parsed	refused	UnexpectedToken
+file	T042302	test/language/module-code/top-level-await/syntax/typeof-await-expr-this.js	module	parsed	refused	ExpectedToken
+file	T042303	test/language/module-code/top-level-await/syntax/void-await-expr-array-literal.js	module	parsed	refused	UnexpectedToken
+file	T042304	test/language/module-code/top-level-await/syntax/void-await-expr-func-expression.js	module	parsed	refused	ExpectedToken
+file	T042305	test/language/module-code/top-level-await/syntax/void-await-expr-identifier.js	module	parsed	refused	ExpectedToken
+file	T042306	test/language/module-code/top-level-await/syntax/void-await-expr-literal-number.js	module	parsed	refused	ExpectedToken
+file	T042307	test/language/module-code/top-level-await/syntax/void-await-expr-literal-string.js	module	parsed	refused	ExpectedToken
+file	T042308	test/language/module-code/top-level-await/syntax/void-await-expr-nested.js	module	parsed	refused	ExpectedToken
+file	T042309	test/language/module-code/top-level-await/syntax/void-await-expr-new-expr.js	module	parsed	refused	ExpectedToken
+file	T042310	test/language/module-code/top-level-await/syntax/void-await-expr-null.js	module	parsed	refused	ExpectedToken
+file	T042311	test/language/module-code/top-level-await/syntax/void-await-expr-obj-literal.js	module	parsed	refused	ExpectedToken
+file	T042312	test/language/module-code/top-level-await/syntax/void-await-expr-regexp.js	module	parsed	refused	UnexpectedToken
+file	T042314	test/language/module-code/top-level-await/syntax/void-await-expr-this.js	module	parsed	refused	ExpectedToken
+file	T042315	test/language/module-code/top-level-await/syntax/while-await-expr-array-literal.js	module	parsed	refused	UnexpectedToken
+file	T042316	test/language/module-code/top-level-await/syntax/while-await-expr-func-expression.js	module	parsed	refused	ExpectedToken
+file	T042317	test/language/module-code/top-level-await/syntax/while-await-expr-identifier.js	module	parsed	refused	ExpectedToken
+file	T042318	test/language/module-code/top-level-await/syntax/while-await-expr-literal-number.js	module	parsed	refused	ExpectedToken
+file	T042319	test/language/module-code/top-level-await/syntax/while-await-expr-literal-string.js	module	parsed	refused	ExpectedToken
+file	T042320	test/language/module-code/top-level-await/syntax/while-await-expr-nested.js	module	parsed	refused	ExpectedToken
+file	T042321	test/language/module-code/top-level-await/syntax/while-await-expr-new-expr.js	module	parsed	refused	ExpectedToken
+file	T042322	test/language/module-code/top-level-await/syntax/while-await-expr-null.js	module	parsed	refused	ExpectedToken
+file	T042323	test/language/module-code/top-level-await/syntax/while-await-expr-obj-literal.js	module	parsed	refused	ExpectedToken
+file	T042324	test/language/module-code/top-level-await/syntax/while-await-expr-regexp.js	module	parsed	refused	UnexpectedToken
+file	T042326	test/language/module-code/top-level-await/syntax/while-await-expr-this.js	module	parsed	refused	ExpectedToken
+file	T042327	test/language/module-code/top-level-await/tla_FIXTURE.js	module	parsed	refused	ExpectedToken
+file	T042328	test/language/module-code/top-level-await/top-level-ticks-2.js	module	parsed	refused	ExpectedToken
+file	T042329	test/language/module-code/top-level-await/top-level-ticks.js	module	parsed	refused	ExpectedToken
+file	T042330	test/language/module-code/top-level-await/unobservable-global-async-evaluation-count-reset-a_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042331	test/language/module-code/top-level-await/unobservable-global-async-evaluation-count-reset-b_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042332	test/language/module-code/top-level-await/unobservable-global-async-evaluation-count-reset-c_FIXTURE.js	module	parsed	refused	ExpectedToken
+file	T042333	test/language/module-code/top-level-await/unobservable-global-async-evaluation-count-reset-d_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042334	test/language/module-code/top-level-await/unobservable-global-async-evaluation-count-reset-e_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042335	test/language/module-code/top-level-await/unobservable-global-async-evaluation-count-reset-setup_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042336	test/language/module-code/top-level-await/unobservable-global-async-evaluation-count-reset.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042337	test/language/module-code/top-level-await/void-await-expr.js	module	parsed	refused	ExpectedToken
+file	T042338	test/language/module-code/top-level-await/while-dynamic-evaluation.js	module	parsed	refused	ExpectedToken
+file	T042339	test/language/module-code/verify-dfs-a_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042340	test/language/module-code/verify-dfs-b_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T042341	test/language/module-code/verify-dfs.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T043312	test/language/statements/class/cpn-class-decl-accessors-computed-property-name-from-await-expression.js	module	parsed	refused	ExpectedToken
+file	T043343	test/language/statements/class/cpn-class-decl-computed-property-name-from-await-expression.js	module	parsed	refused	ExpectedToken
+file	T043374	test/language/statements/class/cpn-class-decl-fields-computed-property-name-from-await-expression.js	module	parsed	refused	ExpectedToken
+file	T043405	test/language/statements/class/cpn-class-decl-fields-methods-computed-property-name-from-await-expression.js	module	parsed	refused	ExpectedToken
+file	T053035	test/staging/sm/expressions/optional-chain-first-expression-module.js	module	parsed	refused	ImportMetaOutsideModuleGoal
+file	T053219	test/staging/sm/module/bug1488117-import-namespace_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T053220	test/staging/sm/module/bug1488117.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T053223	test/staging/sm/module/module-export-name-star.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T053477	test/staging/source-phase-imports/modules-simple_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T053478	test/staging/top-level-await/grandparent-tla_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T053479	test/staging/top-level-await/parent-tla_FIXTURE.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T053480	test/staging/top-level-await/tla-hang-entry.js	module	parsed	refused	ModuleDeclarationOutsideModuleGoal
+file	T053481	test/staging/top-level-await/tla_FIXTURE.js	module	parsed	refused	ExpectedToken
+line	#	#:# N of N parsed files are admissible once all N ranked const	# 52568 of 52568 parsed files are admissible once all 54 ranked constructs are admitted	# 48557 of 48557 parsed files are admissible once all 53 ranked constructs are admitted
+line	construct	construct:ArrayLiteral	ArrayLiteral|17826|174441	ArrayLiteral|17000|172565
+line	construct	construct:ArrowFunction	ArrowFunction|10473|20685	ArrowFunction|10046|20238
+line	construct	construct:BitwiseNot	BitwiseNot|28|176	BitwiseNot|21|169
+line	construct	construct:CompoundAssignment	CompoundAssignment|5359|8691	CompoundAssignment|5164|8512
+line	construct	construct:ComputedMemberAccess	ComputedMemberAccess|7128|23294	ComputedMemberAccess|7070|23084
+line	construct	construct:ComputedProperty	ComputedProperty|2079|4021	ComputedProperty|2154|4128
+line	construct	construct:DefaultParameter	DefaultParameter|3649|4016	DefaultParameter|3376|3743
+line	construct	construct:Delete	Delete|1077|1456	Delete|878|1262
+line	construct	construct:Exponentiation	Exponentiation|136|1030	Exponentiation|123|1017
+line	construct	construct:Export	Export|414|735	-
+line	construct	construct:ForIn	ForIn|564|663	ForIn|513|593
+line	construct	construct:ForOf	ForOf|4463|6170	ForOf|4299|5974
+line	construct	construct:Import	Import|1372|1713	Import|467|584
+line	construct	construct:In	In|401|839	In|361|717
+line	construct	construct:Instanceof	Instanceof|1445|1902	Instanceof|1436|1887
+line	construct	construct:Label	Label|234|428	Label|132|306
+line	construct	construct:LooseEquality	LooseEquality|398|1153	LooseEquality|380|1135
+line	construct	construct:New	New|23018|64540	New|22732|64493
+line	construct	construct:Null	Null|5536|9287	Null|5433|9098
+line	construct	construct:NullishCoalescing	NullishCoalescing|44|339	NullishCoalescing|34|329
+line	construct	construct:OptionalChain	OptionalChain|66|321	OptionalChain|40|288
+line	construct	construct:PrivateName	PrivateName|18|19	PrivateName|13|13
+line	construct	construct:RestParameter	RestParameter|191|276	RestParameter|121|206
+line	construct	construct:Return	Return|12782|30552	Return|12378|30173
+line	construct	construct:Sequence	Sequence|870|1077	Sequence|763|963
+line	construct	construct:ShorthandProperty	ShorthandProperty|5081|25186	ShorthandProperty|4758|24868
+line	construct	construct:Spread	Spread|3382|4052	Spread|2725|3392
+line	construct	construct:StringValue	StringValue|42865|488203	StringValue|41541|485802
+line	construct	construct:Super	Super|434|676	Super|416|648
+line	construct	construct:Switch	Switch|220|230	Switch|148|158
+line	construct	construct:This	This|5682|16320	This|5345|15830
+line	construct	construct:Throw	Throw|8069|27123	Throw|8014|27128
+line	construct	construct:Try	Try|1876|4691	Try|1806|4581
+line	construct	construct:TypeOf	TypeOf|3199|5014	TypeOf|3090|4891
+line	construct	construct:Update	Update|3210|5028	Update|3167|4988
+line	construct	construct:Void	Void|277|377	Void|177|270
+line	construct	construct:With	With|371|447	With|322|398
+line	needs	needs:13	13|1127	13|1082
+line	needs	needs:14	14|729	14|686
+line	needs	needs:15	15|383	15|367
+line	needs	needs:16	16|262	16|258
+line	needs	needs:18	18|172	18|175
+line	needs	needs:19	19|59	19|61
+line	needs	needs:20	20|34	20|35
+line	needs	needs:24	-	24|2
+line	needs	needs:25	-	25|1
+line	needs	needs:8	8|5257	8|5122
+line	rank	rank:BitwiseNot	52|BitwiseNot|28|52549	51|BitwiseNot|21|48543
+line	rank	rank:Debugger	54|Debugger|1|52568	53|Debugger|1|48557
+line	rank	rank:Export	40|Export|401|50226	-
+line	rank	rank:NullishCoalescing	51|NullishCoalescing|44|52521	50|NullishCoalescing|34|48522
+line	rank	rank:OptionalChain	49|OptionalChain|59|52418	49|OptionalChain|39|48488
+line	rank	rank:PrivateName	53|PrivateName|18|52567	52|PrivateName|13|48556
+line	refusal	refusal:ConstWithoutInitialiser	-	ConstWithoutInitialiser|11
+line	refusal	refusal:CoverInitialiserOutsidePattern	-	CoverInitialiserOutsidePattern|1
+line	refusal	refusal:DuplicateLexicalDeclaration	-	DuplicateLexicalDeclaration|240
+line	refusal	refusal:ExpectedToken	ExpectedToken|504	ExpectedToken|427
+line	refusal	refusal:ImportMetaOutsideModuleGoal	-	ImportMetaOutsideModuleGoal|10
+line	refusal	refusal:InvalidAssignmentTarget	-	InvalidAssignmentTarget|431
+line	refusal	refusal:InvalidRegularExpression	-	InvalidRegularExpression|379
+line	refusal	refusal:LegacyOctalInStrictCode	-	LegacyOctalInStrictCode|10
+line	refusal	refusal:ModuleDeclarationOutsideModuleGoal	-	ModuleDeclarationOutsideModuleGoal|725
+line	refusal	refusal:NewTargetOutsideFunction	-	NewTargetOutsideFunction|3
+line	refusal	refusal:ReservedWordAsBinding	-	ReservedWordAsBinding|483
+line	refusal	refusal:ReturnInStaticBlock	-	ReturnInStaticBlock|1
+line	refusal	refusal:ReturnOutsideFunction	-	ReturnOutsideFunction|13
+line	refusal	refusal:UnexpectedCharacter	UnexpectedCharacter|62	UnexpectedCharacter|110
+line	refusal	refusal:UnexpectedToken	UnexpectedToken|183	UnexpectedToken|1832
+line	refusal	refusal:UnknownEscapeSequence	UnknownEscapeSequence|12	UnknownEscapeSequence|28
+line	refusal	refusal:UnterminatedRegularExpression	UnterminatedRegularExpression|23	UnterminatedRegularExpression|21
+line	refusal	refusal:VarAndLexicalCollision	-	VarAndLexicalCollision|70

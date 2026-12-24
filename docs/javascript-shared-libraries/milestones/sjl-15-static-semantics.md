@@ -150,7 +150,7 @@ decision D-measure).
 
 **State: both halves are run, but for Broiler.JS's part J.** Its rule names the base commit `18345e2b` and, since 2026-12-24, the after commit `2e1c8ea9`, where parts A, C, D,
 E, H and I read met: [the plan of the runs](sjl-15-judged-runs-plan.md), and [the exit reading, drafted](sjl-15-6-exit-reading-draft.md). Bundle
-[`sjl-15-001`](../../evidence/sjl-15-001/README.md) reads parts A to I met over both windows, and parts J and S not
+[`sjl-15-001`](../../evidence/sjl-15-001/README.md) reads parts A to I met over both windows, part S met on weaker evidence since 2026-12-24, and part J not
 met. The exit reading over both repositories comes last.
 
 ---
@@ -178,8 +178,9 @@ met. The exit reading over both repositories comes last.
    *(State: **bundle `sjl-15-001` reads part S, which judges this clause, not met** on the retained runs of both
    windows, by the owner's answer 63a of 2026-12-08. `SliceParser` is gone and every input accepted at both commits
    keeps its artifact and binding table. What fails is census lines outside the listed rows: test262 module-goal files
-   that the census reads under the script goal move from parsed to refused. How the clause is closed is an open
-   decision of SJL-15.6; see [the roadmap](../roadmap.md#42-open-decisions).)*
+   that the census reads under the script goal move from parsed to refused. *(Decided 2026-12-24, answer 227a:)* the 72 lines are
+   admitted by a dated list that names the 633 module files behind them, so part S reads met on weaker evidence, by
+   [the revision of 2026-12-24](../../evidence/sjl-15-001/decision-rule-area-revised-2026-12-24.md).)*
 6. Artifacts are byte-identical, or every difference is classified.
 7. test262 in both forms meets the rule.
 8. Rules N5 to N9, N12, N16 and N19 hold.

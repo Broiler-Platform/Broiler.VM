@@ -1,9 +1,9 @@
 # SJL-15.6: the exit reading, drafted
 
 **Drafted 2026-12-24. It decides nothing.** It lays out SJL-15's eleven clauses with the evidence each rests on, so that the reading can be made as soon as the
-two open points are closed. The clauses are the [milestone](sjl-15-static-semantics.md)'s, and the verdict on each is the owner's to confirm.
+owner confirms it. The clauses are the [milestone](sjl-15-static-semantics.md)'s, and the verdict on each is the owner's to confirm.
 
-**Open:** clause 5, which needs the owner's decision (section 2), and part J of Broiler.JS's rule, which is a rule part and no gate clause.
+**Open:** part J of Broiler.JS's rule, which is a rule part and no gate clause. Clause 5 was decided the same day (section 2).
 
 ## 1. The clauses
 
@@ -15,7 +15,7 @@ two open points are closed. The clauses are the [milestone](sjl-15-static-semant
 | 2 | Every catalogue row is covered | JS part F, as above. Rows EA0006 to EA0008, which only a run reaches, are named as the rule asks | Met |
 | 3 | Rule SL9 and the Native AOT probe pass | JS part G, read met at `159fd811` | Met |
 | 4 | The binder pass is gone, and the lowering reads the model | VM: SJL-15.3's merge, and parts B, D and H, read met over both windows | Met |
-| 5 | The slice path is rebuilt on the shared model, and the slice corpus is the same but for listed moves | VM part S, **read not met** (answer 63a) | **Open** |
+| 5 | The slice path is rebuilt on the shared model, and the slice corpus is the same but for listed moves | VM part S, read met on weaker evidence by the revision of 2026-12-24 (answer 227a) | Met, on weaker evidence |
 | 6 | Artifacts are byte-identical, or every difference is classified | VM part B, read met over both windows | Met |
 | 7 | test262 in both forms meets the rule | VM part A, read met over both windows | Met |
 | 8 | Rules N5 to N9, N12, N16 and N19 hold | VM part D, read met over both windows | Met |
@@ -33,22 +33,15 @@ entry for the corrections of SJL-15.5's commits 1 to 3 and 6 was written after t
 
 ## 2. Clause 5
 
-**What fails.** 72 census lines of `census-test`. That census reads test262's module files under the script goal. The deleted `SliceParser` parsed an `export` there, and the
-library refuses it, as the specification does: 148 such files moved from parsed to refused. Every input accepted at both commits keeps its artifact and binding table, and all other lines
-are admitted.
+**Decided 2026-12-24 (answer 227a): admit the 72 lines by a dated list.** `census-test` reads test262's module files under the script goal. The deleted `SliceParser` parsed module syntax
+there, and the library refuses it, as the specification does. [The revision of 2026-12-24](../../evidence/sjl-15-001/decision-rule-area-revised-2026-12-24.md) names the 633 files that
+moved so and the 72 lines they move. They were found by taking the census file by file at both commits, which prints both filed outputs byte for byte, and no other unnamed file moved.
 
-**Why it is not admitted yet.** The files were not named in the list written before window 2's runs, and answer 63a did not take a list written afterwards.
+An earlier form of this draft named 148 files. That was a count of the files with an `export` whose artifact row moved, not of the files behind the lines.
 
-| Option | What it means |
-|---|---|
-| **1. Admit the 72 lines by a list** (recommended) | A dated file names the 148 files and the lines they move, under the class that already describes the mechanism. Clause 5 is then read met on weaker evidence, which the verdict names. No code changes |
-| 2. Repair the census | It reads each module file under the module goal, and both commits are run again. The evidence is stronger. It needs a build of the old commit with a changed tool and a new rule file |
-| 3. Leave the clause unmet | SJL-15 stays in progress until the owner decides otherwise, and SJL-16 waits |
-
-Option 1 is recommended because the cause is known file by file, the new answer is the specification's, and nothing a program can observe depends on it.
+Not taken: repairing the census and running both commits again; and leaving the clause unmet.
 
 ## 3. What is left, in order
 
-1. The owner decides clause 5.
-2. The owner runs part J of Broiler.JS's rule on the workstation. The reading of the clauses does not wait for it; the closing of the bundle does.
-3. The session writes the reading into both bundles, the milestone and the status ledger, and makes the invariant's record final.
+1. The owner runs part J of Broiler.JS's rule on the workstation. The reading of the clauses does not wait for it; the closing of the bundle does.
+2. With the owner's confirmation, the session writes the reading into both bundles, the milestone and the status ledger, and makes the invariant's record final.

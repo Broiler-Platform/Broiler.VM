@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Rebuilds the census's printed output from census-files' two tables, compares it with the filed output, and lists the files that moved.
+
+    python3 -I read_files.py <repository> <base files.tsv> <after files.tsv> <out folder>
+
+Reads the filed runs, the listing's pool and the list of record from 07e229c9^, the commit before the bundle was pruned."""
+import collections, gzip, subprocess, sys
+repo, basef, afterf, out = sys.argv[1:5]
+REV = '07e229c9^'; B = 'docs/evidence/sjl-15-001'
+
+def text(path):
+    data = subprocess.run(['git', '-C', repo, 'show', f'{REV}:{path}'], check=True, capture_output=True).stdout
+    return (gzip.decompress(data) if path.endswith('.gz') else data).decode('utf-8')
+
+def table(path):
+    rows = {}
+    for line in open(path, encoding='utf-8'):
+        name, state, refusal, compiled, constructs = line.rstrip('\n').split('\t')
+        rows['test/' + name] = (state, refusal, int(compiled), {k: int(v) for k, v in (c.rsplit(':', 1) for c in constructs.split())})
+    return rows
+
+def printed(rows):
+    files, occ, fail = collections.Counter(), collections.Counter(), collections.Counter()
+    needs = []; compiled = 0; faulted = 0
+    for state, refusal, comp, cons in rows.values():
+        compiled += comp; faulted += state == 'faulted'
+        if refusal != '-': fail[refusal] += 1
+        if state == 'parsed': needs.append(frozenset(cons))
+        for k, v in cons.items(): files[k] += 1; occ[k] += v
+    parsed = len(needs)
+    o = [f'# broiler.javascript.slice construct census over {len(rows)} files', f'# {parsed} parsed, {len(rows)-parsed-faulted} did not, and {compiled} contain nothing outside the declared manifest']
+    if faulted: o.append(f'# {faulted} threw out of the front end, which is a defect in it')
+    o.append('# construct|files|occurrences')
+    ranked = sorted(files, key=lambda k: (-files[k], k))
+    o += [f'{k}|{files[k]}|{occ[k]}' for k in ranked]
+    if fail:
+        o.append('# the sources that did not parse, by the first refusal each got'); o += [f'{k}|{fail[k]}' for k in sorted(fail, key=lambda k: (-fail[k], k))]
+    o += ['# how many constructs a file needs, and how many files need that many', '# constructs-needed|files']
+    sizes = collections.Counter(map(len, needs)); o += [f'{k}|{sizes[k]}' for k in sorted(sizes)]
+    o += ['# admitting the ranked constructs in order, and what each one buys', '# rank|construct|files-newly-admissible|files-admissible-in-total']
+    place = {k: i + 1 for i, k in enumerate(ranked)}; at = collections.Counter(max((place[k] for k in n), default=0) for n in needs); now = at[0]
+    for i, k in enumerate(ranked, 1):
+        if at[i]: now += at[i]; o.append(f'{i}|{k}|{at[i]}|{now}')
+    o.append(f'# {now} of {parsed} parsed files are admissible once all {len(ranked)} ranked constructs are admitted')
+    return o
+
+base, after = table(basef), table(afterf)
+for name, rows in (('base', base), ('after', after)):
+    filed = text(f'{B}/w2/{name}/census-test.txt').rstrip('\n').split('\n')
+    print(f'{name}: the per-file table prints the filed census: {printed(rows) == filed}')
+
+manifest = {}
+for line in text('src/tests/corpus/parse-1/corpus.manifest').split('\n'):
+    c = line.split('\t')
+    if len(c) > 4 and not line.startswith(('#', 'id\t')): manifest[c[2]] = (c[0], c[4])
+listing = text(f'{B}/w2/listing-r-c-h.md').split('\n')
+i = next(i for i, l in enumerate(listing) if l.startswith('### 5.2')); j = next(k for k in range(i + 1, len(listing)) if listing[k].startswith('Files ('))
+pool = set()
+for l in listing[j + 1:]:
+    if l.startswith('#'): break
+    if l.startswith('| ') and not l.startswith(('| id', '|---')): pool.add([x.strip() for x in l.strip().strip('|').split('|')][1].strip('`'))
+rows_of_record = {l.split('\t')[1] for l in text(f'{B}/decision-rule-area-revised-2026-12-04c-admitted.tsv.gz').split('\n') if l.startswith('census-file-test\t')}
+moved = collections.Counter(); new = []
+for path in sorted(base):
+    b, a = base[path], after[path]
+    if b[:2] == a[:2]:
+        if b != a: moved['parsed at both, other constructs' if b[0] == 'parsed' else 'other', path in pool, path in rows_of_record] += 1
+        continue
+    goal = manifest.get(path, ('-', '-'))[1]
+    moved[f'{b[0]} {b[1]} -> {a[0]} {a[1]}', goal, 'pool' if path in pool else 'row' if path in rows_of_record else 'NEW'] += 1
+    if path not in pool and path not in rows_of_record: new.append((manifest.get(path, ('-', '-'))[0], path, goal, b[0], b[1], a[0], a[1]))
+for k, v in sorted(moved.items(), key=lambda kv: -kv[1]): print(v, *k)
+open(out + '/new-files.tsv', 'w').write(''.join('\t'.join(r) + '\n' for r in new)); print('new files', len(new), collections.Counter(r[2:] for r in new))
