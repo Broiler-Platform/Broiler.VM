@@ -13,14 +13,14 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 316 |
-| Files carrying an annotation | 316 |
-| Code units | 10719 |
-| Relevant | 6081 |
-| Exempt by predicate | 4638 |
-| Annotated | 6081 of 6081 (100%) |
-| Human reviewed | 0 of 6081 (0%) |
-| Unverified | 6081 |
+| Files scanned | 317 |
+| Files carrying an annotation | 317 |
+| Code units | 10742 |
+| Relevant | 6099 |
+| Exempt by predicate | 4643 |
+| Annotated | 6099 of 6099 (100%) |
+| Human reviewed | 0 of 6099 (0%) |
+| Unverified | 6099 |
 
 ## Review states
 
@@ -28,19 +28,19 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6081 |
+| HUMAN_PENDING | 6099 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 4638 |
+| EXEMPT | 4643 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1368 |
-| Low | 6039 |
-| Medium | 90 |
+| Low | 6068 |
+| Medium | 84 |
 | High | 0 |
 | Unknown | 0 |
 | *not annotated* | 0 |
@@ -50,8 +50,8 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1338 |
-| Medium | 4256 |
+| Low | 1339 |
+| Medium | 4278 |
 | High | 1641 |
 | Critical | 253 |
 | *not annotated* | 0 |
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.7 / 10 |
-| Units scored | 6081 |
+| Units scored | 6099 |
 
 ## High-security review areas
 
@@ -1993,13 +1993,13 @@ that the rule is reviewable in one place rather than in several hundred.
 
 | Case | Units |
 |---|---:|
-| TrivialPropertyOrAccessor | 1533 |
-| ParameterAssigningConstructor | 147 |
+| TrivialPropertyOrAccessor | 1534 |
+| ParameterAssigningConstructor | 148 |
 | TrivialExpressionBodiedMember | 65 |
 | CompilerSuppliedRecordOrEnumMember | 27 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 818 |
+| FieldDeclaringStorage | 821 |
 | EnumMemberOfADeclaredVocabulary | 1865 |
 | DeclaredInSource | 63 |
 
@@ -2082,7 +2082,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-10719 of them, exempt and relevant alike - with the fingerprint of its declaration.
+10742 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in
@@ -2090,7 +2090,7 @@ this component has moved off `PENDING`. What the manifest adds is that a unit th
 predicate treats as trivial is no longer invisible: a semantic change to one moves a value
 in a generated file the gate compares byte for byte. Rule J7 holds the manifest to the tree.
 
-Beside the units it lists **every covered file** - 316 of them - with a
+Beside the units it lists **every covered file** - 317 of them - with a
 fingerprint over the complete token stream of its compilation unit. A unit entry exists only
 for a declaration kind the scanner enumerates, and an enumeration is a whitelist: an
 `[assembly: ...]` attribute is a member of nothing and can be in no unit at all.

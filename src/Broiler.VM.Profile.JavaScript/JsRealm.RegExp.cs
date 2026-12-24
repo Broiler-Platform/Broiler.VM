@@ -3,26 +3,27 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   54
-// Annotated:        54/54
-// Exempt:           13
-// Human-reviewed:   0/54
+// Relevant units:   47
+// Annotated:        47/47
+// Exempt:           12
+// Human-reviewed:   0/47
 // IP risk:          Medium
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  4/10 max
-// Unverified:       54
+// Unverified:       47
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 using Broiler.ECMAScript.Numbers;
 using Broiler.ECMAScript.Text;
+using Broiler.Regex;
+using Broiler.Regex.Text;
 
 namespace Broiler.VM.Profile.JavaScript;
 
 using System;
 using System.Collections.Generic;
-using Broiler.VM.Profile.JavaScript.Format;
 
 /// <summary>
 /// The <c>RegExp</c> intrinsic, its prototype, and the four <c>String.prototype</c> methods that
@@ -30,91 +31,33 @@ using Broiler.VM.Profile.JavaScript.Format;
 /// </summary>
 /// <remarks>
 /// <para>
-/// <b>The pattern is compiled by a matcher this profile owns.</b> <see cref="JsRegExpMatcher"/>
-/// parses the ECMAScript pattern grammar - Annex B included, because real code uses it - lowers it
-/// to an instruction array and runs it on a backtracking machine with an explicit stack. Nothing
-/// here translates a pattern into another engine's dialect, and no host regular-expression type is
-/// named anywhere in this file or in that one. What that buys is the list of things the translation
-/// got wrong and this does not: capture numbering is by opening parenthesis whether a group is
-/// named or not; a quantified group is reset to <c>undefined</c> on each repetition, so
-/// <c>/(?:(a)|b)+/.exec("ab")</c> reports <c>undefined</c> for its group; <c>$</c> without <c>m</c>
-/// matches at the very end and not before a trailing newline; <c>y</c> is a real anchored attempt
-/// at <c>lastIndex</c> that costs one attempt rather than a forward search whose answer is thrown
-/// away, and <c>match</c>, <c>search</c>, <c>replace</c> and <c>split</c> all honour it; <c>u</c>
-/// matches code point by code point, takes <c>\u{...}</c>, folds with the full simple case folding
-/// and steps over a surrogate pair as one position; <c>s</c> is a flag rather than a reason to
-/// re-parse; and an <c>exec</c> result carries <c>groups</c> when the pattern named any.
+/// <b>The pattern is compiled and matched by <c>Broiler.Regex</c></b>, the programme's library, which
+/// implements the language's own grammar and matching, Annex B and the <c>v</c> flag included, over the
+/// Unicode 17.0.0 tables this family embeds (JSD-0081; SJL-11.4). No host regular-expression type is named
+/// here. <c>JsRealm.RegExp.Matcher.cs</c> is the adapter; what is in this file is the objects: the
+/// constructor, <c>lastIndex</c>, the results' shape and the pattern protocol. Until SJL-11.4 this family had
+/// a matcher of its own.
 /// </para>
 /// <para>
-/// <b>Backtracking is metered rather than timed.</b> Every instruction the machine dispatches is
-/// charged to the engine's fuel meter, which is where a spent allowance becomes an abort the guest
-/// cannot catch and where cancellation is polled. A catastrophically backtracking pattern therefore
-/// spends the guest's allowance and ends as a resource exhaustion with a named dimension - not as a
-/// hang, and no longer as the wall-clock <c>RangeError</c> the translation carried, which was a
-/// value the language does not have. The matcher's own two ceilings on the backtrack stack and the
-/// undo trail are reported the same way, for a host that granted an unbounded allowance.
+/// <b>Backtracking is metered rather than timed.</b> The library's work is charged to the engine's fuel
+/// meter before it is done, which is where a spent allowance becomes an abort the guest cannot catch and
+/// where cancellation is polled. A catastrophically backtracking pattern therefore ends as a resource
+/// exhaustion with a named dimension, and not as a hang. The ceilings on the backtrack stack and the undo
+/// trail are reported the same way, for a host that granted an unbounded allowance.
 /// </para>
 /// <para>
-/// <b>What is still not here.</b> The list is shorter than it was and it is the whole of what is
-/// known to differ; anything found later belongs on it.
+/// <b>What a reader should know.</b>
 /// </para>
 /// <list type="bullet">
 /// <item>
-/// <b>Property escapes are <c>u</c>-mode only.</b> Under <c>u</c>, <c>\p{...}</c> and <c>\P{...}</c>
-/// resolve against the pinned Unicode 17.0.0 tables by the exact names ES2026 admits (JSeal F09);
-/// the seven properties of strings are <c>SyntaxError</c>s, as the language makes them under
-/// <c>u</c>. Outside <c>u</c> a <c>\p</c> is the identity escape Annex B makes it.
+/// <b>A pattern may not nest 512 levels deep.</b> 511 groups compile and 512 are a <c>SyntaxError</c> the
+/// language would not have raised (JSD-0081, decision D7).
 /// </item>
 /// <item>
-/// <b>No <c>v</c> flag</b>, and none of the set operations, string properties or nested classes it
-/// brings. A literal carrying it is an early <c>SyntaxError</c> when the source is compiled, whose
-/// message names the flag as unsupported, and a flag string holding it is a <c>SyntaxError</c>
-/// from the constructor; neither is what the language answers. A literal's other flags are
-/// checked when it is compiled too: a letter outside <c>dgimsuyv</c>, a repeat, or <c>u</c> with
-/// <c>v</c> is the language's early <c>SyntaxError</c> (JSeal slice JSD-0031-later).
-/// </item>
-/// <item>
-/// <b><c>d</c> builds <c>indices</c></b> (since 2026-09-29): an <c>exec</c> result of a pattern
-/// carrying it has an <c>indices</c> array of code-unit <c>[start, end]</c> pairs, with its own
-/// <c>groups</c>, as MakeMatchIndicesIndexPairArray builds it. Until then this item read: "<c>d</c>
-/// is parsed, ordered and reported, and builds no <c>indices</c>. The flag is accepted, appears in
-/// <c>flags</c> in the specification's position, and <c>hasIndices</c> answers for it - but an
-/// <c>exec</c> result has no <c>indices</c> property, so code that reads one gets <c>undefined</c>
-/// rather than the array of offset pairs." <c>hasIndices</c> answering <c>true</c> for a result
-/// with no <c>indices</c> was one of the places the parity roadmap's JSP-8 finds this component
-/// disagreeing with itself.
-/// </item>
-/// <item>
-/// <b>Canonicalize reads the pinned tables, and differs in one known place.</b> Under <c>u</c> it
-/// is <c>CaseFolding.txt</c>'s simple folding; without it, <c>UnicodeData.txt</c>'s simple upper
-/// case of one code unit with the language's two exceptions (JSeal F09 and slice
-/// JSD-0031-later), so neither depends on the host's globalization mode and <c>/\uA7CE/i</c>
-/// matches U+A7CF. The specification's non-<c>u</c> upper-casing is the full one, under which the
-/// 27 Greek letters with a ypogegrammeni (U+1F80 and its neighbours) become two code points and
-/// so stay themselves; <c>SpecialCasing.txt</c> is not archived, and they match their title-case
-/// partner here.
-/// </item>
-/// <item>
-/// <b>A pattern may not nest more than 128 groups deep.</b> Past that the parser raises a
-/// <c>SyntaxError</c> the language would not have raised. It is the declared price of a recursive
-/// descent parser in a profile that has already lost a process to a stack it could not translate,
-/// and it is far past anything a person writes.
-/// </item>
-/// <item>
-/// <b>Under <c>u</c>, a <c>lastIndex</c> inside a surrogate pair reports the pair's start.</b>
-/// The match starts at the code point holding <c>lastIndex</c>, as RegExpBuiltinExec says, and its
-/// <c>index</c> is that code point's first unit rather than the mid-pair <c>lastIndex</c> the
-/// pinned text writes there, which for an empty match would place the start after the end
-/// GetMatchString asserts it precedes. The comparison engine answers the same (JSeal slice
-/// JSD-0031-later).
-/// </item>
-/// <item>
-/// <b>A duplicate group name in alternatives that cannot both match is refused</b>, which the
-/// specification now admits. Group names themselves - literal, <c>\u</c>-escaped, or outside the
-/// Basic Multilingual Plane - are classified by the pinned Unicode 17.0.0 <c>ID_Start</c> and
-/// <c>ID_Continue</c> the tokenizer also reads (JSeal slice JSD-0031-later). The second
-/// refusal is what the comparison engine at the version measured against does too, so it costs
-/// nothing today and will cost something the day that engine moves.
+/// <b>An empty match from a <c>lastIndex</c> inside a surrogate pair reports the pair's start</b>, under
+/// <c>u</c> and <c>v</c>. The text would put the match's start past its end, which its own assertion
+/// forbids; decision D41 classes the case implementation-defined. A match that is not empty reports
+/// <c>lastIndex</c>, as the text has it.
 /// </item>
 /// <item>
 /// <b>The pattern protocol dispatches, and the RegExp's own <c>exec</c> answers for it.</b>
@@ -146,11 +89,6 @@ using Broiler.VM.Profile.JavaScript.Format;
 // Broiler-Human:        PENDING
 internal sealed partial class JsRealm
 {
-    /// <summary>The meter the matcher charges its instructions to, built once per realm.</summary>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=4BE525
-    // Broiler-Human:        PENDING
-    private JsRegExpCharge? regExpCharge;
-
     /// <summary>
     /// <c>%RegExp%</c>: the constructor the call-form identity check compares with and the default
     /// <c>RegExp.prototype[Symbol.matchAll]</c>'s species lookup falls back to.
@@ -186,7 +124,7 @@ internal sealed partial class JsRealm
     ];
 
     /// <summary>Builds <c>RegExp</c>, <c>RegExp.prototype</c>, and the String methods that take one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=75951F
+    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=DD315A
     // Broiler-Human:        PENDING
     private void SetupRegExp()
     {
@@ -244,7 +182,7 @@ internal sealed partial class JsRealm
         // `RegExp.escape` TAKES A STRING AND NOTHING ELSE. The specification converts nothing here:
         // a number, a String wrapper and an object with its own `toString` are each a TypeError,
         // and the object's `toString` is never called. The answer is pattern text that matches the
-        // argument literally wherever it is placed - see RegExpEscapeText for the rules.
+        // argument literally wherever it is placed - see RegExpEscaped.
         Method(regExpConstructor, "escape", 1, static (engine, thisValue, arguments) =>
         {
             _ = thisValue;
@@ -255,7 +193,7 @@ internal sealed partial class JsRealm
                 return engine.ThrowTypeError("RegExp.escape requires a String argument");
             }
 
-            return JsValue.String(RegExpEscapeText(engine, given.AsString()));
+            return JsValue.String(RegExpEscaped(engine, given.AsString()));
         });
 
         Method(prototype, "exec", 1, (engine, thisValue, arguments) =>
@@ -301,7 +239,7 @@ internal sealed partial class JsRealm
         {
             if (thisValue.AsObjectOrNull() is RegExpObject target)
             {
-                return JsValue.String(RegExpSourceText(target.Source));
+                return JsValue.String(RegExpSource(engine, target.Source));
             }
 
             return ReferenceEquals(thisValue.AsObjectOrNull(), prototype)
@@ -313,8 +251,7 @@ internal sealed partial class JsRealm
         // no slot: any Object is a receiver, an own `global` of `false` drops the "g", and
         // `RegExp.prototype.flags` is "" because every flag getter answers `undefined` there (it
         // answered the internal flags of a real RegExp until 2026-09-21; JSeal follow-up
-        // VM-FIX-G). `unicodeSets` is read like the others, and its accessor answers `false` for
-        // every RegExp this matcher builds, because none can carry `v`.
+        // VM-FIX-G). `unicodeSets` is read like the others.
         RegExpGetter(prototype, "flags", (engine, thisValue, arguments) =>
         {
             if (!thisValue.IsObject)
@@ -382,9 +319,7 @@ internal sealed partial class JsRealm
                 chosen = flags.Type == JsType.Undefined ? string.Empty : engine.ToStringValue(flags);
             }
 
-            var normalized = RegExpNormalizeFlags(engine, chosen);
-            engine.Charge((ulong)source.Length + 32);
-            target.Reinitialise(source, normalized, RegExpCompile(engine, source, normalized));
+            target.Reinitialise(source, RegExpCompile(engine, source, RegExpFlags(engine, chosen)));
 
             if (!target.LastIndexWritable)
             {
@@ -868,7 +803,7 @@ internal sealed partial class JsRealm
     /// of the answer is charged, and the answer is held to <c>StringLengthCeiling</c>.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=DEEE3D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=D1D729
     // Broiler-Human:        PENDING
     private JsValue RegExpSymbolReplace(JsEngine engine, JsValue receiver, JsValue argument, JsValue replaceValue)
     {
@@ -890,7 +825,7 @@ internal sealed partial class JsRealm
         // the attempts nor the reads below can be told apart from the language's.
         var pristine = RegExpPristineExec(receiver);
         var results = new List<JsValue>();
-        var matches = new List<JsRegExpMatch>();
+        var matches = new List<RegExpMatch>();
 
         while (true)
         {
@@ -1052,7 +987,7 @@ internal sealed partial class JsRealm
     /// <c>lastIndex</c> is left where the per-position walk would have left it.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=545EAF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=1B5C34
     // Broiler-Human:        PENDING
     private JsValue RegExpSymbolSplit(
         JsEngine engine, JsValue receiver, JsValue argument, JsValue bound)
@@ -1094,7 +1029,7 @@ internal sealed partial class JsRealm
         {
             engine.Charge(4);
             int end;
-            JsRegExpMatch? match = null;
+            RegExpMatch? match = null;
             JsValue result = JsValue.Null;
 
             if (pristine is not null)
@@ -1435,141 +1370,6 @@ internal sealed partial class JsRealm
     private static JsValue ArgOfRegExp(JsValue[] arguments, int at) =>
         at < arguments.Length ? arguments[at] : JsValue.Undefined;
 
-    /// <summary>
-    /// The body of <c>RegExp.escape</c>: <paramref name="text"/> rewritten, code point by code
-    /// point, as pattern text that matches it literally.
-    /// </summary>
-    /// <remarks>
-    /// <para>
-    /// These are the pinned specification's steps, written out rather than delegated: no platform
-    /// regular-expression escaper is consulted, because none of them escapes the same set. A
-    /// LEADING ASCII letter or digit becomes <c>\xHH</c>, so the answer placed after <c>\c</c>,
-    /// <c>\0</c> or a back reference such as <c>\1</c> cannot extend that escape; every later code
-    /// point goes through <see cref="RegExpEscapeCodePoint"/>. A surrogate pair is one code point
-    /// and is copied; a lone surrogate is a code point of its own and is escaped.
-    /// </para>
-    /// <para>
-    /// The charge is one unit per input code unit before any work and one per output code unit
-    /// after it, and the answer is held to the same <c>StringLengthCeiling</c> that <c>repeat</c>
-    /// and <c>padStart</c> keep - an escaped lone surrogate is six units for one, so the answer can
-    /// be six times its argument.
-    /// </para>
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=13C313
-    // Broiler-Human:        PENDING
-    private static string RegExpEscapeText(JsEngine engine, string text)
-    {
-        StringCharge(engine, text.Length);
-        var builder = new System.Text.StringBuilder(text.Length + 8);
-
-        for (var at = 0; at < text.Length; at++)
-        {
-            int codePoint = text[at];
-
-            if (char.IsHighSurrogate(text[at]) && at + 1 < text.Length &&
-                char.IsLowSurrogate(text[at + 1]))
-            {
-                codePoint = char.ConvertToUtf32(text[at], text[at + 1]);
-                at++;
-            }
-
-            if (builder.Length == 0 && codePoint < 0x80 && char.IsAsciiLetterOrDigit((char)codePoint))
-            {
-                RegExpEscapeHex(builder, codePoint);
-            }
-            else
-            {
-                RegExpEscapeCodePoint(builder, codePoint);
-            }
-
-            if (builder.Length > StringLengthCeiling)
-            {
-                throw engine.Error("RangeError", "Invalid string length");
-            }
-        }
-
-        StringCharge(engine, builder.Length);
-        return builder.ToString();
-    }
-
-    /// <summary>
-    /// The specification's <c>EncodeForRegExpEscape</c>: appends the pattern text matching
-    /// <paramref name="codePoint"/> to <paramref name="builder"/>.
-    /// </summary>
-    /// <remarks>
-    /// A SyntaxCharacter or <c>/</c> takes a backslash; the five characters with a ControlEscape
-    /// take that letter; the other punctuators <c>,-=&lt;&gt;#&amp;!%:;@~'`"</c>, white space, line
-    /// terminators and lone surrogates take <c>\xHH</c> up to 0xFF and <c>\uHHHH</c> per code unit
-    /// past it; everything else is itself. The punctuators are escaped as hex rather than with a
-    /// backslash because an identity escape of most of them is a SyntaxError under <c>u</c>.
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=DD35B6
-    // Broiler-Human:        PENDING
-    private static void RegExpEscapeCodePoint(System.Text.StringBuilder builder, int codePoint)
-    {
-        switch (codePoint)
-        {
-            case '^' or '$' or '\\' or '.' or '*' or '+' or '?' or '(' or ')' or '[' or ']' or
-                '{' or '}' or '|' or '/':
-                builder.Append('\\').Append((char)codePoint);
-                return;
-            case '\t':
-                builder.Append("\\t");
-                return;
-            case '\n':
-                builder.Append("\\n");
-                return;
-            case '\u000B':
-                builder.Append("\\v");
-                return;
-            case '\u000C':
-                builder.Append("\\f");
-                return;
-            case '\r':
-                builder.Append("\\r");
-                return;
-            case ',' or '-' or '=' or '<' or '>' or '#' or '&' or '!' or '%' or ':' or ';' or
-                '@' or '~' or '\'' or '`' or '"':
-                RegExpEscapeHex(builder, codePoint);
-                return;
-        }
-
-        if (codePoint > 0xFFFF)
-        {
-            builder.Append(char.ConvertFromUtf32(codePoint));
-            return;
-        }
-
-        var unit = (char)codePoint;
-
-        // WhiteSpace is TAB, VT, FF, ZWNBSP and every Zs character; LineTerminator is LF, CR, LS
-        // and PS. The ones with a ControlEscape were answered above. Both are the language's sets
-        // from the pinned Unicode 17.0.0 tables since SJL-7.4 (JSD-0074): until then the Zs test
-        // asked the platform's CharUnicodeInfo (correspondence row W4), which answers the same set.
-        if (JsUnicode.Lexical.IsWhiteSpace(unit) || Broiler.Unicode.Algorithms.EcmaScriptLexical.IsLineTerminator(unit) ||
-            char.IsSurrogate(unit))
-        {
-            RegExpEscapeHex(builder, codePoint);
-            return;
-        }
-
-        builder.Append(unit);
-    }
-
-    /// <summary>
-    /// Appends <c>\xHH</c> for a code point up to 0xFF and <c>\uHHHH</c> for a BMP code unit past
-    /// it, in the lower-case hex <c>Number::toString</c> and <c>UnicodeEscape</c> produce.
-    /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=0F6C7B
-    // Broiler-Human:        PENDING
-    private static void RegExpEscapeHex(System.Text.StringBuilder builder, int codePoint)
-    {
-        var digits = codePoint <= 0xFF ? 2 : 4;
-        builder.Append('\\').Append(digits == 2 ? 'x' : 'u');
-        builder.Append(codePoint.ToString(
-            digits == 2 ? "x2" : "x4", System.Globalization.CultureInfo.InvariantCulture));
-    }
-
     /// <summary>Defines a getter-only accessor on <paramref name="host"/>.</summary>
     // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=861B32
     // Broiler-Human:        PENDING
@@ -1721,158 +1521,10 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>Compiles one pattern and wraps it in an object.</summary>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=FAC3D1
+    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=5FE79A
     // Broiler-Human:        PENDING
-    private RegExpObject RegExpBuild(JsEngine engine, string source, string flags)
-    {
-        var normalized = RegExpNormalizeFlags(engine, flags);
-        engine.Charge((ulong)source.Length + 32);
-
-        return new RegExpObject(
-            RegExpPrototype, source, normalized, RegExpCompile(engine, source, normalized));
-    }
-
-    /// <summary>Validates a flag string and returns it in the specification's order.</summary>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=E32186
-    // Broiler-Human:        PENDING
-    private static string RegExpNormalizeFlags(JsEngine engine, string flags)
-    {
-        var seen = 0;
-
-        foreach (var flag in flags)
-        {
-            var bit = flag switch
-            {
-                'd' => 1,
-                'g' => 2,
-                'i' => 4,
-                'm' => 8,
-                's' => 16,
-                'u' => 32,
-                'v' => 64,
-                'y' => 128,
-                _ => 0,
-            };
-
-            if (bit == 0 || (seen & bit) != 0)
-            {
-                throw engine.Error("SyntaxError", "Invalid regular expression flags: " + flags);
-            }
-
-            seen |= bit;
-        }
-
-        // `u` AND `v` ARE TWO UNICODE MODES AND A PATTERN HAS ONE: together they are a SyntaxError
-        // (phase F2, which admitted `v`).
-        if ((seen & 96) == 96)
-        {
-            throw engine.Error("SyntaxError", "Invalid regular expression flags: " + flags);
-        }
-
-        // THE ORDER IS THE SPECIFICATION'S AND NOT THE ORDER THEY WERE WRITTEN IN, which is what
-        // makes `new RegExp("x", "yg").flags` answer "gy" and what `toString` prints.
-        var builder = new System.Text.StringBuilder(8);
-        var order = "dgimsuvy";
-
-        for (var at = 0; at < order.Length; at++)
-        {
-            if ((seen & (1 << at)) != 0)
-            {
-                builder.Append(order[at]);
-            }
-        }
-
-        return builder.ToString();
-    }
-
-    /// <summary>Compiles a pattern with this profile's own matcher.</summary>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=1CF1D4
-    // Broiler-Human:        PENDING
-    private static JsRegExpMatcher RegExpCompile(JsEngine engine, string source, string flags)
-    {
-        try
-        {
-            return JsRegExpMatcher.Compile(
-                source,
-                RegExpHasFlag(flags, 'i'),
-                RegExpHasFlag(flags, 'm'),
-                RegExpHasFlag(flags, 's'),
-                RegExpHasFlag(flags, 'u'),
-                RegExpHasFlag(flags, 'v'));
-        }
-        catch (JsRegExpSyntaxError failure)
-        {
-            throw engine.Error(
-                "SyntaxError",
-                "Invalid regular expression: /" + source + "/: " + failure.Message);
-        }
-    }
-
-    /// <summary>The escaped text the <c>source</c> accessor and <c>toString</c> report.</summary>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=374213
-    // Broiler-Human:        PENDING
-    private static string RegExpSourceText(string source)
-    {
-        if (source.Length == 0)
-        {
-            return "(?:)";
-        }
-
-        var builder = new System.Text.StringBuilder(source.Length + 2);
-        var escaped = false;
-
-        foreach (var character in source)
-        {
-            if (escaped)
-            {
-                builder.Append(character);
-                escaped = false;
-                continue;
-            }
-
-            switch (character)
-            {
-                case '\\':
-                    builder.Append(character);
-                    escaped = true;
-                    break;
-
-                case '/':
-                    builder.Append("\\/");
-                    break;
-
-                case '\n':
-                    builder.Append("\\n");
-                    break;
-
-                case '\r':
-                    builder.Append("\\r");
-                    break;
-
-                default:
-                    // The two Unicode line separators are line terminators to the language even
-                    // though they are ordinary characters otherwise, so a source text carrying one
-                    // has to escape it or stop being a single line when it is printed. They are
-                    // spelled numerically because a C# source file cannot hold either one.
-                    if (character == (char)0x2028)
-                    {
-                        builder.Append("\\u2028");
-                    }
-                    else if (character == (char)0x2029)
-                    {
-                        builder.Append("\\u2029");
-                    }
-                    else
-                    {
-                        builder.Append(character);
-                    }
-
-                    break;
-            }
-        }
-
-        return builder.ToString();
-    }
+    private RegExpObject RegExpBuild(JsEngine engine, string source, string flags) =>
+        new(RegExpPrototype, source, RegExpCompile(engine, source, RegExpFlags(engine, flags)));
 
     /// <summary>The <c>exec</c> protocol, which is the whole of what <c>lastIndex</c> is for.</summary>
     /// <remarks>
@@ -1895,9 +1547,9 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>One <c>exec</c>, answering the match itself rather than an Array.</summary>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=9BE4BE
+    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=5EECF2
     // Broiler-Human:        PENDING
-    private static JsRegExpMatch? RegExpMatchOne(
+    private static RegExpMatch? RegExpMatchOne(
         JsEngine engine, RegExpObject target, string input)
     {
         engine.Charge(16);
@@ -1914,21 +1566,20 @@ internal sealed partial class JsRealm
             start = 0;
         }
 
-        // UNDER `u` THE MATCH STARTS AT THE CODE POINT THAT HOLDS `lastIndex`, which is what
-        // RegExpBuiltinExec's "the character that was obtained from element lastIndex of S" means
-        // when `lastIndex` names the trailing half of a surrogate pair: the input is a list of code
-        // points, and that element belongs to the pair's. Starting at the trailing unit let
-        // `/\udf06/gu` match half of U+1D306 (JSeal slice JSD-0031-later). The match's start is
-        // then the pair's first unit - the only start at which the matched substring and the
-        // captures are code points, and the answer V8 gives - rather than the
-        // mid-pair `lastIndex` the step writes into "index", which for an empty match would put the
-        // start after the end that GetMatchString asserts it precedes.
-        if (target.Matcher.Unicode &&
+        // UNDER `u` AND `v` THE MATCHER STARTS AT THE CODE POINT THAT HOLDS `lastIndex`, as
+        // RegExpBuiltinExec's step 13.b has it: where `lastIndex` names a pair's second unit, that is the
+        // pair, so `/\udf06/gu` does not match half of U+1D306. A match found there is then reported from
+        // `lastIndex` itself, the text's "index" and the start of its Match Record (JSD-0081, row M4) - but
+        // an empty one stays at the pair, since the text would put its start past its end (decision D41).
+        var within = false;
+
+        if (target.Unicode &&
             start > 0 && start < input.Length &&
             char.IsLowSurrogate(input[(int)start]) &&
             char.IsHighSurrogate(input[(int)start - 1]))
         {
             start--;
+            within = true;
         }
 
         var match = start > input.Length
@@ -1960,35 +1611,19 @@ internal sealed partial class JsRealm
             target.LastIndex = JsValue.Number(match.End);
         }
 
+        if (within && match.Index == (int)start && match.Length > 0)
+        {
+            match.Slots[0]++;
+        }
+
         return match;
     }
 
-    /// <summary>Runs the matcher, turning its two ceilings into a stop the guest cannot catch.</summary>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=9C3846
-    // Broiler-Human:        PENDING
-    private static JsRegExpMatch? RegExpRun(
-        JsEngine engine, RegExpObject target, string input, int start, bool anchored)
-    {
-        try
-        {
-            return target.Matcher.Match(input, start, anchored, engine.Realm.RegExpMeter(engine));
-        }
-        catch (JsRegExpOverflowError failure)
-        {
-            throw new JsAbort(JsAbortKind.Exhausted, failure.Message);
-        }
-    }
-
-    /// <summary>The delegate the matcher charges through, built once and kept.</summary>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=624853
-    // Broiler-Human:        PENDING
-    private JsRegExpCharge RegExpMeter(JsEngine owner) => regExpCharge ??= owner.Charge;
-
     /// <summary>The Array an <c>exec</c> answers with.</summary>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=C2F6D6
+    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=E246E4
     // Broiler-Human:        PENDING
     private JsArray RegExpResult(
-        JsEngine engine, RegExpObject target, JsRegExpMatch match, string input)
+        JsEngine engine, RegExpObject target, RegExpMatch match, string input)
     {
         var result = NewArray();
         result.Push(JsValue.String(match.TextOf(input, 0)));
@@ -2025,19 +1660,17 @@ internal sealed partial class JsRealm
     /// <remarks>
     /// ES2026 22.2.7.8, MakeMatchIndicesIndexPairArray. The offsets are code units, under <c>u</c>
     /// as well, because the matcher's are. <c>groups</c> is <c>undefined</c> when the pattern named
-    /// nothing, and otherwise an object with no prototype holding each named group's pair. This
-    /// profile refuses a duplicate group name, so each name has one group and no pair is
-    /// overwritten. Every element, pair and name is created by definition, never by a set that an
+    /// nothing, and otherwise an object with no prototype holding each name's pair. Every element, pair and name is created by definition, never by a set that an
     /// inherited setter could see.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=D8A04F
+    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=B6B701
     // Broiler-Human:        PENDING
-    private JsArray RegExpMatchIndices(JsEngine engine, RegExpObject target, JsRegExpMatch match)
+    private JsArray RegExpMatchIndices(JsEngine engine, RegExpObject target, RegExpMatch match)
     {
         var indices = NewArray();
-        var groups = target.Matcher.HasGroupNames ? new JsObject(null) : null;
+        var pairs = new JsValue[match.CaptureCount + 1];
 
-        for (var at = 0; at <= match.CaptureCount; at++)
+        for (var at = 0; at < pairs.Length; at++)
         {
             engine.Charge(1);
             var pair = JsValue.Undefined;
@@ -2050,15 +1683,12 @@ internal sealed partial class JsRealm
                 pair = JsValue.Object(bounds);
             }
 
+            pairs[at] = pair;
             indices.Push(pair);
-
-            if (at > 0 && groups is not null && target.Matcher.NameOf(at) is { } name)
-            {
-                groups.DefineOrdinary(name, pair);
-            }
         }
 
-        indices.DefineOrdinary("groups", groups is null ? JsValue.Undefined : JsValue.Object(groups));
+        indices.DefineOrdinary(
+            "groups", RegExpGroups(target, match, group => group == 0 ? JsValue.Undefined : pairs[group]));
         return indices;
     }
 
@@ -2106,30 +1736,37 @@ internal sealed partial class JsRealm
     /// prototype is nothing at all is what keeps <c>result.groups.toString</c> from finding
     /// <c>Object.prototype</c>'s. The realm can build one, so there is no deviation to declare here.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=50A993
+    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=7F7213
     // Broiler-Human:        PENDING
-    private static JsValue RegExpNamedGroups(
-        RegExpObject pattern, JsRegExpMatch match, string input)
+    private static JsValue RegExpNamedGroups(RegExpObject pattern, RegExpMatch match, string input) =>
+        RegExpGroups(
+            pattern, match, group => group == 0 ? JsValue.Undefined : JsValue.String(match.TextOf(input, group)));
+
+    /// <summary>
+    /// An object holding one value for each group name, in the order the names first appear, or
+    /// <c>undefined</c> when the pattern named nothing.
+    /// </summary>
+    /// <remarks>
+    /// A name two alternatives share is one property, and at most one of its groups took part (row S1):
+    /// <paramref name="valueOf"/> is given that group, or 0 when none did.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=600404
+    // Broiler-Human:        PENDING
+    private static JsValue RegExpGroups(RegExpObject pattern, RegExpMatch match, Func<int, JsValue> valueOf)
     {
-        if (!pattern.Matcher.HasGroupNames)
+        var names = pattern.Matcher.GroupNames;
+
+        if (names.Count == 0)
         {
             return JsValue.Undefined;
         }
 
         var groups = new JsObject(null);
 
-        for (var at = 1; at <= match.CaptureCount; at++)
+        for (var at = 0; at < names.Count; at++)
         {
-            var name = pattern.Matcher.NameOf(at);
-
-            if (name is null)
-            {
-                continue;
-            }
-
-            groups.DefineOrdinary(
-                name,
-                match.Participated(at) ? JsValue.String(match.TextOf(input, at)) : JsValue.Undefined);
+            var name = names.NameAt(at);
+            groups.DefineOrdinary(name, valueOf(names.ParticipatingGroup(name, match.Slots)));
         }
 
         return JsValue.Object(groups);
@@ -2284,46 +1921,29 @@ internal sealed partial class JsRealm
     private sealed class RegExpObject : JsObject
     {
         /// <summary>Creates a compiled regular expression.</summary>
-        // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=6D39FD
+        // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=36AAAE
         // Broiler-Human:        PENDING
         internal RegExpObject(
             JsObject? prototype,
             string source,
-            string flags,
-            JsRegExpMatcher matcher)
-            : base(prototype, "RegExp") => Reinitialise(source, flags, matcher);
+            BroilerRegex matcher)
+            : base(prototype, "RegExp") => Reinitialise(source, matcher);
 
         /// <summary>
         /// Gives this object a pattern, its flags and its matcher, which construction does once and
         /// Annex B's <c>compile</c> does again.
         /// </summary>
-        // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=8FAB1A
+        // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=519536
         // Broiler-Human:        PENDING
         [System.Diagnostics.CodeAnalysis.MemberNotNull(nameof(Source), nameof(Flags), nameof(Matcher))]
-        internal void Reinitialise(string source, string flags, JsRegExpMatcher matcher)
+        internal void Reinitialise(string source, BroilerRegex matcher)
         {
             Source = source;
-            Flags = flags;
+            Flags = RegexFlagsText.Format(matcher.Flags);
             Matcher = matcher;
-            Global = false;
-            Sticky = false;
-
-            foreach (var flag in flags)
-            {
-                switch (flag)
-                {
-                    case 'g':
-                        Global = true;
-                        break;
-
-                    case 'y':
-                        Sticky = true;
-                        break;
-
-                    default:
-                        break;
-                }
-            }
+            Global = (matcher.Flags & RegexFlags.Global) != 0;
+            Sticky = (matcher.Flags & RegexFlags.Sticky) != 0;
+            Unicode = RegexFlagsParser.IsUnicodeMode(matcher.Flags);
         }
 
         /// <summary>The pattern text, exactly as it was given.</summary>
@@ -2337,9 +1957,9 @@ internal sealed partial class JsRealm
         internal string Flags { get; private set; }
 
         /// <summary>The compiled matcher.</summary>
-        // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=2503E4
+        // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=424FA1
         // Broiler-Human:        PENDING
-        internal JsRegExpMatcher Matcher { get; private set; }
+        internal BroilerRegex Matcher { get; private set; }
 
         /// <summary>Whether the <c>g</c> flag is set.</summary>
         // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=D03B5A
@@ -2351,10 +1971,10 @@ internal sealed partial class JsRealm
         // Broiler-Human:        PENDING
         internal bool Sticky { get; private set; }
 
-        /// <summary>Whether the <c>u</c> flag is set, which decides how an index advances.</summary>
-        // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=B271D1
+        /// <summary>Whether the <c>u</c> or <c>v</c> flag is set, which decides how an index advances.</summary>
+        // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=04FA88
         // Broiler-Human:        PENDING
-        internal bool Unicode => Matcher.Unicode;
+        internal bool Unicode { get; private set; }
 
         /// <summary>Where the next <c>g</c> or <c>y</c> search starts, as the guest last left it.</summary>
         // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=D28876

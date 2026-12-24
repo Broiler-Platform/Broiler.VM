@@ -267,7 +267,7 @@ threw/a-class-called-without-new.js|1|cannot be invoked without 'new'
 #
 # The counts are pinned rather than left open. A sweep that silently stopped reading half the tree
 # would still exit 0, and a row asserting only the exit code would pass over it.
-runs|0|# Completed: 147
+runs|0|# Completed: 148
 threw|1|# Faulted: 3
 
 # THE CLASS BODY ITSELF, which moved from refused-by-name to admitted on 2026-09-04. Every value
@@ -1051,6 +1051,11 @@ runs/a-with-reference-resolved-once.js|0|6:0 / 6:0 / 1 / 2:10 / 5:7 / 9:0 / 4
 # its body alone, and its early errors are SyntaxErrors. The values are the specification's; the
 # comparison engine reads them only under --js-regexp-modifiers *(JSC-244)*.
 runs/regexp-pattern-modifiers.js|0|true:false / true:false / true:false:false / true:false / true:false / AbC / true:false / true:false / true / true / SyntaxError,SyntaxError,SyntaxError,SyntaxError,SyntaxError
+
+# WHAT MOVED WITH THE SHARED REGULAR-EXPRESSION LIBRARY (2026-12-24, SJL-11.4). One group name in two
+# alternatives, a match from inside a surrogate pair, half a pair in a back-reference, `source`'s escapes and
+# the nesting limit (JSD-0081, rows S1, S10, M4, M7, T2 and T3, and decisions D7 and D41).
+runs/regexp-corrections-of-the-shared-library.js|0|{"y":"2026","m":"12"} / {"y":[3,7],"m":[0,2]} / 12.2026,12.2026 / x:undefined / SyntaxError / null / 1,1,2,1,2 / 0,0,0 / 2 / null / [/] \/ \n (?:) / true,SyntaxError
 
 # A SLASH IS READ BY WHAT ITS BRACKET CLOSED (2026-10-03). After a block, a declaration's body or a
 # statement head a `/` opens a regular expression; after a value it divides, and a contextual

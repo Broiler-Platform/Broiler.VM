@@ -10,7 +10,8 @@
 // flags are an early error, and a well-formed v is refused by name at compile time. Without u, the
 // matcher's Canonicalize is UnicodeData.txt's simple upper case of one code unit (not the
 // platform's Unicode 16 data); under u a lastIndex inside a surrogate pair starts the match at the
-// pair.
+// pair, and a match that is not empty is reported from lastIndex, as RegExpBuiltinExec has it (since
+// SJL-11.4; V8, and this engine until then, reports the pair's start).
 //
 // Source text holding a non-ASCII identifier is built with String.fromCodePoint, and every answer
 // is ASCII, so the probe reads the same on any console code page. The last cases walk every BMP
@@ -213,7 +214,7 @@ function walk(classed) {
 p(function () { return walk(false); });
 p(function () { return walk(true); });
 
-// 90-95: under u, lastIndex inside a surrogate pair starts the match at the pair.
+// 90-95: under u, lastIndex inside a surrogate pair starts the match at the pair and reports lastIndex.
 function exec(re, s, last) { re.lastIndex = last; var m = re.exec(s); return m === null ? "null " + re.lastIndex : m.index + " " + m[0].length + " " + re.lastIndex; }
 p(function () { return exec(/./gu, "\uD834\uDF06", 1); });
 p(function () { return exec(/./yu, "\uD834\uDF06", 1); });

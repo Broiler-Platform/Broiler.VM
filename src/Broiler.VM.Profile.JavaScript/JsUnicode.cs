@@ -43,9 +43,9 @@ namespace Broiler.VM.Profile.JavaScript;
 internal static class JsUnicode
 {
     /// <summary>The provider every instance reads.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=89AFF0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=A09BB3
     // Broiler-Human:        PENDING
-    private static readonly Tables Provider = new();
+    internal static readonly IUnicodeTables Provider = new Tables();
 
     /// <summary>The exact property lookups, which the lexical classes read.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=5FD0FC
