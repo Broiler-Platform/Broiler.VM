@@ -148,7 +148,7 @@ Each is the owner's. Decision 2 blocks work, and 4 the gates; the others do not.
 | # | Question | Blocks | Recommendation |
 |---|---|---|---|
 | 1 | *Decided 2026-12-23 (answer 220a):* SJL-15.5's base commit stays `18345e2b`, and the after commit is `eaf3b12e6`, the merge of commit 11's records. See [the commit plan](milestones/sjl-15-5-commit-plan.md#decided-the-rules-base-commit) | Nothing | Taken |
-| 2 | **How does bundle `sjl-11-001`'s rule admit** the evidence workflow's change of 2026-10-30 and the loss of row S5? | 6 | One dated rule file, before any base run |
+| 2 | **How does bundle `sjl-11-001`'s rule admit** the evidence workflow's change of 2026-10-30 and the loss of row S5? | 6 | One dated rule file, before any base run: [three questions, with what was checked](milestones/sjl-11-4-rule-decision.md) |
 | 3 | *Decided 2026-12-24 (answer 227a):* SJL-15's clause 5 is closed by a dated list of the 633 module files that move `census-test`'s 72 lines, as weaker evidence. See [the revision](../evidence/sjl-15-001/decision-rule-area-revised-2026-12-24.md) | Nothing | Taken |
 | 4 | **What happens to SJL-4's clause 9**, and to any of SJL-3's clause 13 and SJL-14's clause 6 that stay unmet? | The gates | Wait until they are the only unmet clauses, as [SJL-D-23](decisions.md#sjl-d-23)'s trigger (b) says |
 | 5 | **Should the repositories pin a .NET SDK?** Hosted runs build with a newer one than the workflow asks for | Nothing | Pin it after SJL-15's evidence, so no base moves |
