@@ -71,6 +71,11 @@ input is [`correspondence.md`](correspondence.md), with every probe and each eng
 They were tried on scratch builds of this branch with the admission entry applied, and the table's classes on reports made up for the purpose. Those are no runs of the rule. On the trial, part D's
 106 processes gave their declared outcomes but for O07 and O08 in both forms, which declare a name twice and are refused today, as part D expects of the base.
 
+**The cut-over's images, taken 2026-12-24:** [`cutover/`](cutover/README.md), every JavaScript root published and run in three modes, with its closures. No verdict.
+
+**Rehearsals, before the merge.** Every part but E was run once at `690ff072` or later on this branch, to find faults early, and the shared conformance vectors at corpus revision 45. They are no runs of the
+rule, nothing of them is retained, and the after runs are taken again at the merge. A reader should know that they were seen.
+
 **Owner and reviewer:** one person holds every role (EX-30), and nobody independent has read this bundle.
 
 **State:** rules and correspondence, 2026-10-25, at SJL-11.1; this family's engine-level runs of the

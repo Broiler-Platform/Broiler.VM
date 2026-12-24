@@ -1,0 +1,7 @@
+bundle sjl-11-001, the closures at SJL-11.4's cut-over
+collected 2026-12-24T22:31:00Z
+commit 433bedd4ed2488db9db0370d6ba88e11ef1e7d46
+tree clean
+product-sources sha256=2fc6f489efffdcfa174d6a22f5ec65b7c785a9a29bb0060ea9706ada49e321b6 over 5434 entries of `git ls-tree -r`, every path outside docs/ and outside any docs/ directory
+sdk 10.0.405
+machine Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39 x86_64 cpus=4

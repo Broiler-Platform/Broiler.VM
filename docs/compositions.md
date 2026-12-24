@@ -184,6 +184,11 @@ which retains the four roots' catalog tables and closures from all three publish
 cells named before (`wa-0-001`, `vm-7-cli-001`, `ubc-2-001`) are unchanged and remain the record of what
 those images were when they were collected.
 
+**The JavaScript rows gained `Broiler.Regex`** *(added 2026-12-24, by the shared JavaScript libraries programme's
+SJL-11.4, JSD-0090)*. The runtime matches a script's patterns with it, so every root that carries the profile carries it,
+the compiler-free ones included. The five rows that name a retained closure name bundle `sjl-11-001`'s `cutover/closures`,
+taken from all three publish modes; the Android row's predates the shared assemblies, as its cell says.
+
 **The JavaScript rows name bundle `js-10-004`** *(corrected 2026-10-11)*. The compiler-bearing
 rows' declared sibling assemblies grew with their roots: `Broiler.VM.Profile.MachineCode` joined the
 SliceCompiler root on 2026-09-18 and the Conformance and Cli roots on 2026-09-23, and
