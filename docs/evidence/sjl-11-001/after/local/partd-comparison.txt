@@ -1,0 +1,6 @@
+O07	bytecode	O	completed 0,1 - 1	uncaught SyntaxError	completed 0,1 - 1	C1 (D)
+O07	native	O	completed 0,1 - 1	uncaught SyntaxError	completed 0,1 - 1	C1 (D)
+O08	bytecode	O	completed 0,2 - 1	uncaught SyntaxError	completed 0,2 - 1	C1 (D)
+O08	native	O	completed 0,2 - 1	uncaught SyntaxError	completed 0,2 - 1	C1 (D)
+# 106 rows, 102 the same, 0 not met
+exit 0

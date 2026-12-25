@@ -1,0 +1,4 @@
+2026-12-24T23:11:32Z part-b exit 0 332.3 s: dotnet <checkout>/src/compositions/Broiler.VM.Composition.JavaScript.SliceCompiler/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.SliceCompiler.dll --parse-corpus <checkout>/src/tests/corpus/parse-1/corpus.manifest <out>/partb/parse-corpus.report --workers 4 --archive <checkout>/src/tests/conformance/pins/test262-ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e.tar.gz
+part-c: 20 rows
+2026-12-24T23:17:30Z part-d exit 0 57.7 s: /usr/local/bin/python3 <scripts>/adversarial.py run <checkout>/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli.dll /home/user/Broiler.VM/docs/evidence/sjl-11-001/inputs/adversarial <out>/partd --jobs 1
+106 processes; <out>/partd/report.tsv

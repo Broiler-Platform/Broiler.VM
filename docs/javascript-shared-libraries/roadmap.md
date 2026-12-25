@@ -2,8 +2,8 @@
 
 The programme gives Broiler.VM's JavaScript profile and Broiler.JS one shared implementation of each JavaScript
 language algorithm, data set and front-end stage. **Every area is now shared and live in both engines**: Broiler.VM's
-regular expressions moved last, onto `Broiler.Regex` (SJL-11.4, JSD-0090), and its judged after runs are left. This
-roadmap says what is left.
+regular expressions moved last, onto `Broiler.Regex` (SJL-11.4, JSD-0090). This roadmap says what is
+left.
 
 - **State** is in [the ledger](status.md). This file moves no row there.
 - **Each milestone's scope and exit gate** are in its [milestone file](milestones/).
@@ -129,7 +129,7 @@ record is in Broiler.JS's `docs/evidence/lanes/`.
 | 3 | **SJL-3, part C**: the third and last measurement, under [its revised rule](../evidence/sjl-3-001/decision-rule-revised-2026-11-18.md), with [its lane collector](../evidence/sjl-3-001/collect-lane.py) | Broiler.VM | A lane session | Part C is read (clause 13) |
 | 4 | **SJL-11.5, part B**: the regular-expression measurement | Broiler.JS | A lane session | Part B is read. It is no gate clause |
 | 5 | **SJL-7, part B**: the Unicode measurement, taken again on the code then current | Broiler.JS | A lane session | JSD-0031's fifth reason is answered for Broiler.JS |
-| 6 | **SJL-11.4**: Broiler.VM onto Broiler.Regex. [Package](milestones/sjl-11-regexp.md), [design](milestones/sjl-11-4-design.md) | Broiler.VM | Landed with JSD-0090. The after runs at the merge, then SJL-11.6's reading | `JsRegExpMatcher` is deleted and its public types are gone from the API baseline |
+| 6 | **SJL-11.4**: Broiler.VM onto Broiler.Regex. [Package](milestones/sjl-11-regexp.md), [design](milestones/sjl-11-4-design.md) | Broiler.VM | Landed with JSD-0090. Its runs are read: parts A to D met, part E not met. SJL-11.6's reading of the clauses is left | `JsRegExpMatcher` is deleted and its public types are gone from the API baseline |
 | 7 | **SJL-11.6**: evidence and clauses 4 to 13, with the exit reading | Both | 6 | Every clause is read |
 | 8 | **SJL-14.6**: the bundle's `manifest.json`, clauses 1 to 6, and the exit reading | Broiler.JS | 2 | Every clause is read |
 | 9 | **SJL-15.6**: done 2026-12-24. [The exit reading](milestones/sjl-15-6-exit-reading.md) reads all eleven clauses met; item 1's part J closes Broiler.JS's bundle | Both | Nothing | Done |

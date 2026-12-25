@@ -1,0 +1,73 @@
+test/annexB/built-ins/RegExp/RegExp-trailing-escape-BMP.js	sloppy	C4 (c')	admitted	Exhausted/NestedLoadFanOut	Exhausted/WallClock	re-runs agree: Exhausted/NestedLoadFanOut
+test/annexB/built-ins/RegExp/prototype/compile/duplicate-named-capturing-groups-syntax.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/annexB/built-ins/RegExp/prototype/compile/duplicate-named-capturing-groups-syntax.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/duplicate-named-capturing-groups-syntax.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/duplicate-named-capturing-groups-syntax.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-exec.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-exec.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-group-property-enumeration-order.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-group-property-enumeration-order.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-match-indices.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-match-indices.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-match.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-match.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-matchall.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-matchall.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-replace.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-replace.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-replaceall.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-replaceall.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-search.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-search.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-split.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-split.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-test.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/named-groups/duplicate-names-test.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Decimal_Number.js	sloppy	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Decimal_Number.js	strict	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Letter.js	sloppy	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Letter.js	strict	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Lowercase_Letter.js	sloppy	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Lowercase_Letter.js	strict	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Mark.js	sloppy	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Mark.js	strict	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Other.js	sloppy	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Other.js	strict	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Other_Letter.js	sloppy	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Other_Letter.js	strict	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Punctuation.js	sloppy	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Punctuation.js	strict	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Unassigned.js	sloppy	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Unassigned.js	strict	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Uppercase_Letter.js	sloppy	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/property-escapes/generated/General_Category_-_Uppercase_Letter.js	strict	C2	admitted	Passed	Exhausted/Fuel	at ten times the allowances: Passed
+test/built-ins/RegExp/prototype/exec/duplicate-named-groups-properties.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/prototype/exec/duplicate-named-groups-properties.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/prototype/exec/duplicate-named-indices-groups-properties.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/RegExp/prototype/exec/duplicate-named-indices-groups-properties.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/String/prototype/match/duplicate-named-groups-properties.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/String/prototype/match/duplicate-named-groups-properties.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/String/prototype/match/duplicate-named-indices-groups-properties.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/String/prototype/match/duplicate-named-indices-groups-properties.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/built-ins/decodeURIComponent/S15.1.3.2_A2.5_T1.js	strict	C4 (c')	admitted	Exhausted/WallClock	Exhausted/Fuel	re-runs agree: Exhausted/Fuel
+test/staging/built-ins/RegExp/named-groups/duplicate-named-groups-replace.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/staging/built-ins/RegExp/named-groups/duplicate-named-groups-replace.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/staging/built-ins/RegExp/named-groups/duplicate-named-groups-search.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/staging/built-ins/RegExp/named-groups/duplicate-named-groups-search.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/staging/built-ins/RegExp/named-groups/duplicate-named-groups.js	sloppy	C1 (D)	admitted	Failed	Passed	row S1
+test/staging/built-ins/RegExp/named-groups/duplicate-named-groups.js	strict	C1 (D)	admitted	Failed	Passed	row S1
+test/staging/sm/Date/dst-offset-caching-2-of-8.js	sloppy	C4 (c')	admitted	Exhausted/WallClock	Exhausted/Fuel	re-runs agree: Exhausted/Fuel
+test/staging/sm/Date/dst-offset-caching-2-of-8.js	strict	C4 (e)	admitted	Exhausted/WallClock	Exhausted/Fuel	at ten times the wall: Exhausted/Fuel, Exhausted/Fuel
+test/staging/sm/Date/dst-offset-caching-6-of-8.js	sloppy	C4 (c')	admitted	Exhausted/Fuel	Exhausted/WallClock	re-runs agree: Exhausted/WallClock
+test/staging/sm/Date/dst-offset-caching-6-of-8.js	strict	C4 (c')	admitted	Exhausted/Fuel	Exhausted/WallClock	re-runs agree: Exhausted/Fuel
+test/staging/sm/RegExp/escape.js	sloppy	C1 (R)	admitted	Failed	Passed	row T3
+test/staging/sm/RegExp/escape.js	strict	C1 (R)	admitted	Failed	Passed	row T3
+test/staging/sm/RegExp/unicode-back-reference.js	sloppy	C1 (R)	admitted	Failed	Passed	row M7
+test/staging/sm/RegExp/unicode-back-reference.js	strict	C1 (R)	admitted	Failed	Passed	row M7
+test/staging/sm/RegExp/unicode-braced.js	sloppy	C1 (R) load	admitted	Failed	Exhausted/NestedLoadBytes	row S10, with the load allowance raised: Passed
+test/staging/sm/RegExp/unicode-braced.js	strict	C1 (R) load	admitted	Failed	Exhausted/NestedLoadBytes	row S10, with the load allowance raised: Passed
+test/staging/sm/RegExp/unicode-class-lead-trail.js	sloppy	C1 (R)	admitted	Failed	Passed	row S10
+test/staging/sm/RegExp/unicode-class-lead-trail.js	strict	C1 (R)	admitted	Failed	Passed	row S10
+test/staging/sm/RegExp/unicode-lead-trail.js	sloppy	C1 (R)	admitted	Failed	Passed	row S10
+test/staging/sm/RegExp/unicode-lead-trail.js	strict	C1 (R)	admitted	Failed	Passed	row S10
+# native: 101761 variants in both, 165 Failed at both and read by detail, 72 rows; C1 (D) admitted 38, C1 (R) admitted 8, C1 (R) load admitted 2, C2 admitted 18, C4 (c') admitted 5, C4 (e) admitted 1

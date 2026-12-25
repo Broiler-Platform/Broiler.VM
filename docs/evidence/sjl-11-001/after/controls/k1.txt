@@ -1,0 +1,10 @@
+patched (221e61b6434e70559aa5aef4a2e5f9fdb5673fbb with k1.patch), the M cases:
+4 processes; <scratch>/k1-out/report.tsv
+DIFFERS	M01	bytecode	declared exhausted	gives completed null
+DIFFERS	M01	native	declared exhausted	gives completed null
+DIFFERS	M02	bytecode	declared exhausted	gives completed null
+DIFFERS	M02	native	declared exhausted	gives completed null
+# 4 rows, 4 differ from their declared outcome
+reverted, git status --porcelain lines: 0
+4 processes; <scratch>/k1-rev/report.tsv
+# 4 rows, 0 differ from their declared outcome

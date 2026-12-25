@@ -1,0 +1,88 @@
+{
+ "part": "E",
+ "written": "2026-12-24T23:30:16Z",
+ "rid": "linux-x64",
+ "processors": 4,
+ "sdk": "10.0.405",
+ "warmup": 3,
+ "repetitions": 7,
+ "allowances": [
+  "--runtime",
+  "--fuel",
+  "1000000000000",
+  "--wall",
+  "600000"
+ ],
+ "inputs": {
+  "backtrack.control.js": "ba1ef3cd30f74100871175a3e0929084dc9b75d0393db33105bcab4cdae4d033",
+  "backtrack.js": "f52f1ed6049205377d0909db043d4fa1c4570d6394f69d65c509d5a0e0593444",
+  "captures.control.js": "19df64626ca1d819ee37f9d12205c34789361f692dbb7750a848e5413412c11b",
+  "captures.js": "e25e7178d7bcc5fb2d8757ea71ca82f14c782fdc6834c292249b206915530652",
+  "replace.control.js": "1dd2f4d035ed75c940b0a74bff4af4e5ee994387c0ce129e937c50fa9b713b3f",
+  "replace.js": "e831cd294655c95ec91e93ea2ea69a93535e5ab61dc05f82ea9bb49acd28275b",
+  "scan.control.js": "ef64a4b153c2c7df2dea77e42df2a730b4db0ca0771cfc454591c7403af32f0d",
+  "scan.js": "02a619abf2fcf2f443136b05cb35d8cfd55d4a6dfd746e4912c7814a681287b0",
+  "split.control.js": "8cf7d77169f7c709b08fd21eb42a93c54badf7e0b22033d182f1cf35594296a0",
+  "split.js": "62530412cfba8672de165b8be897fe0ef869142d5da591285e517b50223503da",
+  "unicode.control.js": "a971807c729a121e24ce0945eee9165325b901c632059e6e9c6841367dcc5169",
+  "unicode.js": "ec67a4f9353aaa4e0269b76d3173a6a6501bbc7ca3bed68244e4683cbdf6d3cf"
+ },
+ "arms": {
+  "B": {
+   "commit": "6a9762dc587f0e122c295683e8f809fc43ca79a2",
+   "clean": true,
+   "binaries": {
+    "Broiler.ECMAScript.Algorithms.dll": "2cc3691d6450f1f1a197d6f062d10c5dd5761991ce74b5c64bee8b9497028174",
+    "Broiler.ECMAScript.Frontend.dll": "7f364e06c5addfdb0486600dd35c5487723f3a8f5cdacabf908bd10c996970c5",
+    "Broiler.ECMAScript.Intl.dll": "b44c4e2d684ee3b5a9d2e4ab5825957cd34a772d1133614d9d07394882889e9f",
+    "Broiler.Unicode.Algorithms.dll": "17905af02db9e6cef5b4cea98d01717eaaddc74ddbcf2c927a94cdbab3edf2bc",
+    "Broiler.VM.Abstractions.dll": "0a9df0634c1f318f259d57759032c794bcf58bd778eaac16b54a5bbf49300c02",
+    "Broiler.VM.Binary.dll": "fd162f70888211002756832a6ac806e211742c38ac903db67785073d050fffc4",
+    "Broiler.VM.Composition.JavaScript.Cli.dll": "8047475ff740c5f2377d428e0694e1ac0e7b5fc87f97fbc9e2dc3ba7a871294f",
+    "Broiler.VM.Profile.JavaScript.Compiler.dll": "c02881c498a625b918cd3670d6a02dc132bead6d6ae0f27f24b015eda85ee116",
+    "Broiler.VM.Profile.JavaScript.Format.dll": "2409c00cec4a3942a74fb3e76e942f7adea077de6935417e7c5186ebf4357826",
+    "Broiler.VM.Profile.JavaScript.dll": "bd35c7aad710688da2140f623baa881fe29d4c78ead8eb467f04bd5ec457bbf2",
+    "Broiler.VM.Profile.MachineCode.dll": "bb2b75d92c04c3688bfe72f84fb8f965a2398ac1bc6997db50e0993a48ca8c8e",
+    "Broiler.VM.Runtime.dll": "b1a862b8ad97e43d884812476f52cc2e27709e49c26dc31bb1a8ba12c182d648"
+   }
+  },
+  "A": {
+   "commit": "221e61b6434e70559aa5aef4a2e5f9fdb5673fbb",
+   "clean": true,
+   "binaries": {
+    "Broiler.ECMAScript.Algorithms.dll": "2cc3691d6450f1f1a197d6f062d10c5dd5761991ce74b5c64bee8b9497028174",
+    "Broiler.ECMAScript.Frontend.dll": "7f364e06c5addfdb0486600dd35c5487723f3a8f5cdacabf908bd10c996970c5",
+    "Broiler.ECMAScript.Intl.dll": "b44c4e2d684ee3b5a9d2e4ab5825957cd34a772d1133614d9d07394882889e9f",
+    "Broiler.Regex.dll": "dbc27afef07fe8ed44d8f926fc6937ebaaf59cdbaa0aa384fbeae01de9803947",
+    "Broiler.Unicode.Algorithms.dll": "17905af02db9e6cef5b4cea98d01717eaaddc74ddbcf2c927a94cdbab3edf2bc",
+    "Broiler.VM.Abstractions.dll": "d0e3533d94d52c6fe802ddb7754bddde5dc17cc1b631e496403f5aa186dde0a9",
+    "Broiler.VM.Binary.dll": "3a4cea1da3e84585b34295503c97220c423e0e655c2494f555831cf4a5d91554",
+    "Broiler.VM.Composition.JavaScript.Cli.dll": "7f64b243a6e56f788420815ff6dfc02184a03a13ac1da8ffa0807eec59413b75",
+    "Broiler.VM.Profile.JavaScript.Compiler.dll": "7c9a5f7714551ea3c6f3fd1ecbaa75318ca43880fb22f3a9f11a03f80fd40d22",
+    "Broiler.VM.Profile.JavaScript.Format.dll": "2c88cb57027d408877ddfbc3002c61cd4aeb206cb6b32fe4807e537b05225a8b",
+    "Broiler.VM.Profile.JavaScript.dll": "caed6da92ae5cc5f4c68589bd9b90ec04bf887db35a43b1f38328214351a64bb",
+    "Broiler.VM.Profile.MachineCode.dll": "2446c3dd506a082964c4d2de68150869c0608f742257030689cb25636e43ae11",
+    "Broiler.VM.Runtime.dll": "19d5e8ff548e51bfa588aacd30842cf8b33a4e534ae1084afc86a98bff468f15"
+   }
+  },
+  "A-again": {
+   "commit": "221e61b6434e70559aa5aef4a2e5f9fdb5673fbb",
+   "clean": true,
+   "binaries": {
+    "Broiler.ECMAScript.Algorithms.dll": "2cc3691d6450f1f1a197d6f062d10c5dd5761991ce74b5c64bee8b9497028174",
+    "Broiler.ECMAScript.Frontend.dll": "7f364e06c5addfdb0486600dd35c5487723f3a8f5cdacabf908bd10c996970c5",
+    "Broiler.ECMAScript.Intl.dll": "b44c4e2d684ee3b5a9d2e4ab5825957cd34a772d1133614d9d07394882889e9f",
+    "Broiler.Regex.dll": "dbc27afef07fe8ed44d8f926fc6937ebaaf59cdbaa0aa384fbeae01de9803947",
+    "Broiler.Unicode.Algorithms.dll": "17905af02db9e6cef5b4cea98d01717eaaddc74ddbcf2c927a94cdbab3edf2bc",
+    "Broiler.VM.Abstractions.dll": "d0e3533d94d52c6fe802ddb7754bddde5dc17cc1b631e496403f5aa186dde0a9",
+    "Broiler.VM.Binary.dll": "3a4cea1da3e84585b34295503c97220c423e0e655c2494f555831cf4a5d91554",
+    "Broiler.VM.Composition.JavaScript.Cli.dll": "7f64b243a6e56f788420815ff6dfc02184a03a13ac1da8ffa0807eec59413b75",
+    "Broiler.VM.Profile.JavaScript.Compiler.dll": "7c9a5f7714551ea3c6f3fd1ecbaa75318ca43880fb22f3a9f11a03f80fd40d22",
+    "Broiler.VM.Profile.JavaScript.Format.dll": "2c88cb57027d408877ddfbc3002c61cd4aeb206cb6b32fe4807e537b05225a8b",
+    "Broiler.VM.Profile.JavaScript.dll": "caed6da92ae5cc5f4c68589bd9b90ec04bf887db35a43b1f38328214351a64bb",
+    "Broiler.VM.Profile.MachineCode.dll": "2446c3dd506a082964c4d2de68150869c0608f742257030689cb25636e43ae11",
+    "Broiler.VM.Runtime.dll": "19d5e8ff548e51bfa588aacd30842cf8b33a4e534ae1084afc86a98bff468f15"
+   }
+  }
+ }
+}

@@ -56,6 +56,7 @@ input is [`correspondence.md`](correspondence.md), with every probe and each eng
 - [`scripts/parta_table.py`](scripts/parta_table.py): part A's table. It classes each variant that moves, and each one failing at both commits whose stop at a matcher ceiling moves, and names the re-runs
   it owes. It admits no row it cannot place: a source whose literal is malformed, or built inside a string, is left to be read by hand.
 - [`scripts/adversarial.py`](scripts/adversarial.py): takes part D's runs, compares them, and makes control K2's altered copy.
+- [`scripts/parta_reruns.py`](scripts/parta_reruns.py) and [`scripts/measure.py`](scripts/measure.py): take part A's re-runs and part E's lanes. They were written after the base runs, and `measure.py` before any lane.
 - [`scripts/parta_load.py`](scripts/parta_load.py): the one re-run the revision of 2026-12-24b asks for.
 
 - [`scripts/local_runs.py`](scripts/local_runs.py): takes the local runs of parts B, C and D, the same way at both commits. It was written after the admission commit, and it judges nothing.
@@ -75,6 +76,21 @@ They were tried on scratch builds of this branch with the admission entry applie
 
 **Rehearsals, before the merge.** Every part but E was run once at `690ff072` or later on this branch, to find faults early, and the shared conformance vectors at corpus revision 45. They are no runs of the
 rule, nothing of them is retained, and the after runs are taken again at the merge. A reader should know that they were seen.
+
+**The after runs, taken 2026-12-24 at the merge `221e61b6434e70559aa5aef4a2e5f9fdb5673fbb`**, whose first parent is the admission commit's, `dc91e05c`. **These are readings by the session that took the runs, and
+the owner confirmed them on 2026-12-24 (answer 239a, "Confirm & open the PR"). SJL-11.6 reads the clauses.**
+
+| Part | Reads | On |
+|---|---|---|
+| A, test262 | **Met**, both forms | Run [51684009392](https://github.com/Broiler-Platform/Broiler.VM/actions/runs/51684009392), imported unchanged ([`after/hosted/`](after/hosted/)); [`after/parta/`](after/parta/) holds the comparisons, the tables and every re-run. 101,761 variants in each pair, none in one report only |
+| B, literal refusals | **Met** | [`after/local/partb/rows.tsv`](after/local/partb/rows.tsv): 22 inputs move, all from refused to accepted, 19 for row S1 and 3 for row S10 |
+| C, fuel twins | **Met** | [`after/local/fuel-parity.log`](after/local/fuel-parity.log), the base's byte for byte |
+| D, adversarial corpus | **Met** | [`after/local/partd-comparison.txt`](after/local/partd-comparison.txt): O07 and O08 move, C1 (D), and nothing else. Both controls are reported as stated ([`after/controls/`](after/controls/)) |
+| E, measurement | **Not met** | [`measurement/`](measurement/README.md). It is no clause of the gate (JSD-0081, decision D19) |
+
+**Part A's rows**, bytecode and native: 38 and 38 in C1 (D); 8 and 8 in C1 (R), rows S10, M7 and T3; 2 and 2 for `unicode-braced.js`, whose re-run with the load allowance raised passes; 18 and 18 in C2, nine property-escape
+files that stop on fuel and pass at ten times the allowances; 10 and 5 in C4 (c'), whose re-runs agree; and one native row in C4 (e), which stops on fuel at both commits with ten times the wall. No row is in C3.
+Part B's comparison also reports differences in the sub-populations the rule does not judge: the messages, and the slice path's own refusals of the same inputs.
 
 **Owner and reviewer:** one person holds every role (EX-30), and nobody independent has read this bundle.
 

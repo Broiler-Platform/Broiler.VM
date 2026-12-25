@@ -1,0 +1,12 @@
+altered: K01, A01, L01, W01, G01, in both forms
+DIFFERS	K01	bytecode	declared exhausted	gives completed null
+DIFFERS	K01	native	declared exhausted	gives completed null
+DIFFERS	A01	bytecode	declared exhausted	gives completed null
+DIFFERS	A01	native	declared exhausted	gives completed null
+DIFFERS	L01	bytecode	declared exhausted	gives completed null
+DIFFERS	L01	native	declared exhausted	gives completed null
+DIFFERS	W01	bytecode	declared exhausted	gives completed null
+DIFFERS	W01	native	declared exhausted	gives completed null
+DIFFERS	G01	bytecode	declared completed 0,10000001	gives completed 0,10000001 altered
+DIFFERS	G01	native	declared completed 0,10000001	gives completed 0,10000001 altered
+# 106 rows, 10 differ from their declared outcome
