@@ -161,7 +161,8 @@ is admitted under a decision listed in the bundle.
 **Broiler.VM clauses.**
 
 8. Rules `I1` to `I7` hold, and rule `I5` holds the deletion list.
-9. Whole-suite test262 in both forms meets the area rule.
+9. *(Withdrawn 2026-12-27, by the owner's choice under [SJL-D-23](../decisions.md#sjl-d-23), answer 246a. It was not met: part A was read not met twice, on one variant that exhausts an allowance in every run at
+   both commits. It read "Whole-suite test262 in both forms meets the area rule.")*
 10. The fuel-parity twins and the exhaustion verdicts meet the area rule.
 11. Every root is published and run in three modes, and its closure is declared.
 12. Engine-level vectors pass.

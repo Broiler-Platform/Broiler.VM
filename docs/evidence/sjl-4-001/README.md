@@ -182,6 +182,8 @@ is run again, and neither rule is revised. The decision was taken under the owne
 2026-10-18, "Please do all recommended decisions and skip waiting for review.", which changes no
 programme rule.)*
 
+*(Decided 2026-12-27, by the owner: clause 9 is withdrawn from the gate, answer 246a. Part A's reading stays NOT MET, and nothing above changes.)*
+
 *(Noted 2026-11-18, at that next dated choice: clause 9 is still left unmet, and nothing here
 changes. SJL-D-23's trigger (a) was reached on 2026-11-17, when Broiler.JS recorded the controlled
 lane `win-x64-r7-5800x` (Broiler-Platform/Broiler.JS#1121, `dcab5079`, observed). At it, on

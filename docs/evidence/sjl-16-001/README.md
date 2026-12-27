@@ -1,13 +1,15 @@
 # Bundle SJL-16-001: the close-out's sweep
 
-**Prepared 2026-12-27, before SJL-16 starts. Nothing here is a verdict.** The milestone is [SJL-16](../../javascript-shared-libraries/milestones/sjl-16-close-out.md), and its clause 1
-asks for the sweep. The run that decides the clause is taken at the close-out, at commits named then.
+**Prepared and closed on 2026-12-27.** [The exit reading](../../javascript-shared-libraries/milestones/sjl-16-exit-reading.md) holds the verdicts. The milestone is [SJL-16](../../javascript-shared-libraries/milestones/sjl-16-close-out.md), and its clause 1
+asks for the sweep. The run that decides the clause is `sweep-2026-12-27.txt`, at the commits it names.
 
 | File | What it is |
 |---|---|
 | [`sweep.py`](sweep.py) | The sweep: deleted members in both engines, the package allow-list, the shared libraries' `SL` rules |
 | [`deletions-broiler-js.tsv`](deletions-broiler-js.tsv) | Broiler.JS's deletion lists, name by name, from the area pages |
 | [`deletions-components.tsv`](deletions-components.tsv) | The same for Broiler.Regex and Broiler.Unicode |
+| [`sweep-2026-12-27.txt`](sweep-2026-12-27.txt) | **The deciding run**: nothing found |
+| [`sweep-2026-12-27-control.txt`](sweep-2026-12-27-control.txt) | Its negative control: all five planted faults are reported |
 | [`preview-2026-12-27.txt`](preview-2026-12-27.txt) | A first run, to find faults early: nothing found |
 | [`preview-2026-12-27-control.txt`](preview-2026-12-27-control.txt) | The same with one fault for each engine, each component and the table packages: all five are reported |
 
@@ -26,16 +28,16 @@ wrong name from an expression-bodied member with a generic type, so it could hav
 
 ## The records SJL-16.2 and SJL-16.3 ask for
 
-Read on 2026-12-27. What was plainly out of date was corrected the same day; the close-out reads them once more.
+Read on 2026-12-27, and once more at the close-out that day.
 
 | Record | State |
 |---|---|
 | Broiler.VM: `docs/compositions.md`, the programme's README, roadmap and area pages, the support table | Say what is there today |
-| Broiler.VM: ADR 0014 | Revised on 2026-12-27 for the end state. **Left for the close-out**: the owner's confirmation of decisions SJL-D-17 and SJL-D-18, clause 5 |
+| Broiler.VM: ADR 0014 | Revised on 2026-12-27 for the end state, with the owner's confirmation of decisions SJL-D-17 and SJL-D-18, clause 5 |
 | Broiler.VM: the rule register's remarks | N18 and N23 say it. A search of groups I, K, L, N and R for words of a state to come ("not yet", "until SJL", the old matcher's name) finds only I3's, which its own note corrects |
-| Broiler.JS: `dependencies.md`, `public-api.md`, the plan pair | Say what is there today. **The pair's final state is left for the close-out** |
+| Broiler.JS: `dependencies.md`, `public-api.md`, the plan pair | Say what is there today, and the pair is in its final state |
 | Broiler.JS: the maintenance guide | Written, with the security contact, and linked from all four repositories, clause 4 |
-| The reference arms, the test-only copies of the old implementations | **Still there.** They are retired at the close-out |
+| The reference arms, the test-only copies of the old implementations | Retired from Broiler.JS, Broiler.RegEx and Broiler.Unicode. Broiler.VM held none |
 | Broiler.JS: its compliance documents | The dashboard names the library and the data pin behind each shared area |
 | Broiler.Unicode: the README and the adapter guide | Name their consumers |
 | Broiler.Regex: `docs/roadmap.md` | Closed on 2026-12-27, by [Broiler.RegEx#31](https://github.com/Broiler-Platform/Broiler.RegEx/pull/31) |

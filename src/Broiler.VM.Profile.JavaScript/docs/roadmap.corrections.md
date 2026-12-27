@@ -179,6 +179,7 @@ rather than a decision record.
 | [JSC-334](#jsc-334) | the records of the four admitted stream packages' version and identity: `Directory.Packages.props`, the allow-list, rule I1's witnesses, the feed's README, the notices rows and the package baseline | The stream's four packages move to `0.1.0-preview.14` as published on 2026-12-27; the Intl library and its generator change, in answers this family's data does not reach | the publication of 2026-12-27; the owner's answer of that day, "Prepare Broiler.VM's move to the shared preview.14" |
 | [JSC-335](#jsc-335) | the support table's rows on locale-sensitive and on calendar and time-zone behaviour | Each names the shared library its algorithms are in, as the number row does since JSC-297 | the shared JavaScript libraries programme's SJL-16.3; [JSD-0085](decisions/0085-the-profile-on-the-shared-intl-library.md), [JSD-0077](decisions/0077-the-profile-on-the-shared-time-zones-and-calendars.md) |
 | [JSC-336](#jsc-336) | the artifact format's section kinds, the diagnostic registry and the retained corpus | A class's superclass expression and computed keys are strict in a sloppy unit, by an optional section, kind 17 | [JSD-0091](decisions/0091-class-code-is-strict-in-a-sloppy-unit.md) |
+| [JSC-337](#jsc-337) | the plan's references to the shared JavaScript libraries programme as work to come, and two rows of the release gate | The programme's work is done, a System V native floor is filed, and a security policy exists | The programme's [exit reading](../../../docs/javascript-shared-libraries/milestones/sjl-16-exit-reading.md) |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14463,3 +14464,16 @@ writes, deletes and direct evaluations to strict rules. The registry gains `1634
 entries. No retained artifact changes.
 
 **Authority and date.** [JSD-0091](decisions/0091-class-code-is-strict-in-a-sloppy-unit.md). 2026-12-27.
+
+### JSC-337
+
+**Where:** this plan's documents where they name a milestone of [the shared JavaScript libraries programme](../../../docs/javascript-shared-libraries/README.md) as still to come,
+and the rows `G9-wide-native-ratchet` and `G13-no-security-intake` of [`release-gate.md`](release-gate.md).
+
+**What they said.** That a milestone will bring or replace something; that no floor was admitted for the System V form; and that there is no security contact or intake channel.
+
+**What replaced it.** Every milestone's work is done, SJL-16 the last, and nothing in this plan waits on the programme any more. The System V form has the floor `test262-wide-native-sysv.floor`. The repository has a
+[`SECURITY.md`](../../../SECURITY.md), which names GitHub's private reporting. **Both rows of the gate stay as they are**: the gate judged bundle `js-10-003`, and only a new candidate is judged again. The intake is not
+open until the owner has switched private reporting on.
+
+**Authority and date.** The programme's [exit reading](../../../docs/javascript-shared-libraries/milestones/sjl-16-exit-reading.md) and the owner's answers 245a and 246a. 2026-12-27.

@@ -121,21 +121,21 @@ Every area is live in both engines. The five measurements are left out by the ow
 
 ### 4.1 Work
 
-| # | Work | Repository | Waits on | Done when |
-|---|---|---|---|---|
-| 1 | **SJL-14.6**: the bundle's `manifest.json`. [The exit reading](milestones/sjl-14-6-exit-reading.md) reads clauses 1 to 5 met; clause 6 is withdrawn | Broiler.JS | Nothing | It is filed |
-| 2 | **SJL-16**: [close-out](milestones/sjl-16-close-out.md). Prepared: [the sweep](../evidence/sjl-16-001/README.md) over all four repositories, and the maintenance model in Broiler.JS's `Broiler.ECMAScript/docs/maintenance.md` | All | Decision 4, for its gate | Its gate is met |
+**None.** The programme's work is done, and [the exit reading](milestones/sjl-16-exit-reading.md) closes it. What is left is not work of the programme:
+
+- **Independent review**, which every acceptance waits for.
+- **The owner's:** private vulnerability reporting, to be switched on in the four repositories; and the scratch branch of section 4.3.
 
 ### 4.2 Open decisions
 
-Each is the owner's. **Only decision 4 is open**, and it holds the close-out's gate.
+Each is the owner's. **None is open.**
 
 | # | Question | Blocks | Recommendation |
 |---|---|---|---|
 | 1 | *Decided 2026-12-23 (answer 220a):* SJL-15.5's base commit stays `18345e2b`, and the after commit is `eaf3b12e6`, the merge of commit 11's records. See [the commit plan](milestones/sjl-15-5-commit-plan.md#decided-the-rules-base-commit) | Nothing | Taken |
 | 2 | *Decided 2026-12-24 (answers 229a to 231a):* bundle `sjl-11-001`'s rule names the evidence workflow by its blob, drops row S5, and restates row S9b's file. See [the three points](milestones/sjl-11-4-rule-decision.md) | Nothing | Taken |
 | 3 | *Decided 2026-12-24 (answer 227a):* SJL-15's clause 5 is closed by a dated list of the 633 module files that move `census-test`'s 72 lines, as weaker evidence. See [the revision](../evidence/sjl-15-001/decision-rule-area-revised-2026-12-24.md) | Nothing | Taken |
-| 4 | **What happens to SJL-4's clause 9?** It is the only unmet clause of SJL-3 to SJL-15 and SJL-17: test262 in the native form meets its rule but for one variant, which exhausts an allowance in every run at both commits and is refused only because of which allowance runs out first. The measurement clauses beside it are withdrawn | The close-out's gate | Withdraw the clause too, or admit the one variant by a dated revision, as weaker evidence |
+| 4 | *Decided 2026-12-27 (answer 246a):* SJL-4's clause 9 is withdrawn, not met on one test262 variant that exhausts an allowance at both commits | Nothing | Taken |
 | 5 | *Decided 2026-12-27 (answer 245a):* the repositories pin the .NET SDK to its 10.0.4xx band, by `global.json` and in the workflows | Nothing | Taken |
 | 6 | *Decided 2026-12-27 (answer 245a):* the native floor has a System V file beside the win64 one | Nothing | Taken |
 | 7 | *Decided 2026-12-27 (answer 245a):* SJL-17.5's revision of `LibraryRunTests` is acknowledged | Nothing | Taken |
@@ -147,7 +147,7 @@ Each is the owner's. **Only decision 4 is open**, and it holds the close-out's g
 
 ### 4.3 Small follow-ups
 
-None blocks a gate, and SJL-16's sweep should find each one closed or listed.
+None blocks a gate.
 
 **Broiler.JS**
 
@@ -177,8 +177,7 @@ explains row T37 in two places. `HostCultureTests` holds every product project t
 
 No milestone is accepted, because review is deferred under [`docs/mvp.md`](../mvp.md). Apart from review:
 
-**SJL-4's clause 9 is the only unmet clause.** SJL-3's clause 13 and SJL-14's clause 6, the two measurements that held every later gate, are withdrawn (2026-12-27). SJL-16 waits on every other milestone, so
-clause 9 holds it.
+**Nothing.** Three clauses are withdrawn by the owner, never met: SJL-3's 13, SJL-4's 9 and SJL-14's 6 (2026-12-27, [SJL-D-23](decisions.md#sjl-d-23)). Every other clause reads met on its bundle.
 
 ---
 
@@ -272,7 +271,7 @@ cannot be reported met while owing one of them.
 | [SJL-1](milestones/sjl-1-shared-conformance-vectors.md) | The shared conformance vectors | SJL-0 | Done |
 | [SJL-2](milestones/sjl-2-the-admission-path.md) | The admission path and the shared folder | SJL-0 | Done |
 | [SJL-3](milestones/sjl-3-number-conversion-pilot.md) | Number conversion, the pilot | SJL-1, SJL-2 | Live |
-| [SJL-4](milestones/sjl-4-numerics.md) | Numerics | SJL-3 | Live. Clause 9 unmet |
+| [SJL-4](milestones/sjl-4-numerics.md) | Numerics | SJL-3 | Live |
 | [SJL-5](milestones/sjl-5-text-algorithms.md) | Text algorithms | SJL-3 | Live |
 | [SJL-6](milestones/sjl-6-date.md) | Date | SJL-3 | Live |
 | [SJL-7](milestones/sjl-7-unicode.md) | Unicode, from Broiler.Unicode | SJL-3 | Live |
@@ -285,7 +284,7 @@ cannot be reported met while owing one of them.
 | [SJL-14](milestones/sjl-14-broiler-js-syntax.md) | Broiler.JS on the shared syntax library | SJL-13 | Live |
 | [SJL-15](milestones/sjl-15-static-semantics.md) | Shared static semantics | SJL-13, SJL-14 | Live |
 | [SJL-17](milestones/sjl-17-collation.md) | Collation | SJL-9 | Live |
-| [SJL-16](milestones/sjl-16-close-out.md) | Close-out | Every other milestone | Prepared, **not started** |
+| [SJL-16](milestones/sjl-16-close-out.md) | Close-out | Every other milestone | Done |
 
 ---
 
@@ -293,7 +292,7 @@ cannot be reported met while owing one of them.
 
 | Milestone | Rules | Records |
 |---|---|---|
-| SJL-16 | Every rule whose remarks the end state made stale | ADR 0014's revision; final JSC entries; both plan pairs' final state; the maintenance model |
+| None | None since 2026-12-27 | None |
 
 ---
 

@@ -331,10 +331,10 @@ above names the first alone and is not extended; this sentence replaces it.
 - Decision 2 ends "Until those rules exist, nothing is admitted". The rules exist and are active.
 - Decision 4 gives Unicode a fallback home, "otherwise the Broiler.JS repository". Broiler.Unicode met the owner conditions, so it was not used.
 - Decision 7's pilot met its criteria but one, this family's measurement, which was read not met twice. The owner withdrew that clause and SJL-14's on 2026-12-27 (`SJL-D-23`), and left out every measurement still
-  due. **So this record claims nothing about speed.**
+  due. SJL-4's test262 clause, unmet on one variant, was withdrawn the same day. **So this record claims nothing about speed.**
 
-**What is not planned stays so.** Decision 8 is unchanged: no new evidence for unifying the runtimes, or for moving Broiler.JS's non-standard extensions into the shared libraries, has come up. SJL-16's fifth clause asks the
-owner to confirm it, and that confirmation is dated in the milestone's exit reading and not here.
+**What is not planned stays so.** Decision 8 is unchanged: no new evidence for unifying the runtimes, or for moving Broiler.JS's non-standard extensions into the shared libraries, has come up. **The owner confirmed both
+on 2026-12-27**, as SJL-16's fifth clause asks.
 
 **How it is kept.** The [maintenance guide](https://github.com/Broiler-Platform/Broiler.JS/blob/main/Broiler.ECMAScript/docs/maintenance.md) in the Broiler.JS repository says who owns each library, how a release and a
 data version are made, and how a defect and a security report are routed.

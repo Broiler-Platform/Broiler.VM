@@ -691,6 +691,12 @@ trigger (b)'s list is unchanged, and no clause or exit gate is revised.
 - **SJL-4's clause 9 is not a measurement**, and this answer does not reach it. With the two clauses gone it is the only unmet clause of SJL-3 to SJL-15 and SJL-17, so **trigger (b) is reached for it**, and its choice
   is the owner's next.
 
+**Taken 2026-12-27, at trigger (b): alternative (b), a gate revision, for SJL-4's clause 9 too** (answer 246a). Asked "Should I open and merge the four pull requests, withdraw clause 9, confirm those two decisions as they stand, and finish the close-out?", the owner answered "Do all of it".
+- **The clause is withdrawn, and was not met.** Part A of bundle `sjl-4-001` was read not met twice: once as filed and once under the revision of 2026-10-14. The bytecode form met the rule, and so did the native form but
+  for one variant, `decodeURI/S15.1.3.1_A2.5_T1.js` in strict mode. It exhausts an allowance in every run at both commits, and only which allowance runs out first differs.
+- **No variant that passed before the cut-over fails after it.** That is what the bundle shows, and it is not the clause.
+- **No unmet clause of SJL-3 to SJL-15 and SJL-17 is left**, so this decision brings no further choice.
+
 <a id="sjl-d-16"></a>
 ### SJL-D-16 — Observable corrections at cut-over
 
@@ -785,6 +791,8 @@ plan.
 **Taken 2026-10-11, as recommended: no.** The extensions stay in Broiler.JS. **Recorded by** the
 Broiler.JS plan (SJL-0.5), and listed in ADR 0014 (SJL-0.2).
 
+**Confirmed 2026-12-27, by the owner, at SJL-16** (answer 246a).
+
 <a id="sjl-d-18"></a>
 ### SJL-D-18 — Whole-runtime unification is not planned
 
@@ -802,6 +810,8 @@ SJL-16 confirms the record, or reopens it only on new evidence.
 
 **Taken 2026-10-11, as recommended: not planned.** **Recorded by** ADR 0014 (SJL-0.2). SJL-16
 confirms it, or reopens it only on new evidence.
+
+**Confirmed 2026-12-27, by the owner, at SJL-16** (answer 246a). No new evidence came up.
 
 ---
 
