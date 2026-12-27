@@ -58,7 +58,7 @@ In delivery order.
 | SJL-16, close-out | `Not started` | All unmet. Its sweep is written, and a first run finds nothing | | [`sjl-16-001`](../evidence/sjl-16-001/README.md) |
 
 **What this family ships today:** the shared libraries at `0.1.0-preview.14`, Broiler.Unicode at `0.1.0-preview.6`, and
-the vectors pin at corpus revision 47.
+the vectors pin at corpus revision 48.
 
 **What excludes the Android root:** EX-126. "Every root published and run in three modes" is met for every root but
 that one.
