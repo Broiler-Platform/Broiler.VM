@@ -7,6 +7,8 @@ the evidence is Broiler.JS's, in its bundle `sjl-14-001`: the base commit is `69
 
 **The gate itself is not met.** It needs clause 6, and the gates SJL-14 waits on, which wait for SJL-3's clause 13. Nothing is accepted, since review is deferred.
 
+**Noted 2026-12-27: clause 6 is withdrawn**, by the owner's choice under [SJL-D-23](../decisions.md#sjl-d-23), and so is SJL-3's clause 13. Part I is not taken. Sections 1 and 3 are left as they were read.
+
 ## 1. The clauses
 
 | # | Clause | Evidence | Reading |

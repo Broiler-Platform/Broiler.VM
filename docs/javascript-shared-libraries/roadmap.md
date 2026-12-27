@@ -117,42 +117,33 @@ existing series (ADR, JSD, JSC, MVP, EX) take the next free number at filing tim
 
 ## 4. What is left
 
-Work that can be done now, in the order it should be done. The lane is `win-x64-r7-5800x`, the owner's workstation; its
-record is in Broiler.JS's `docs/evidence/lanes/`.
+Every area is live in both engines. The five measurements are left out by the owner's choice of 2026-12-27 ([SJL-D-23](decisions.md#sjl-d-23)).
 
 ### 4.1 Work
 
 | # | Work | Repository | Waits on | Done when |
 |---|---|---|---|---|
-| 1 | **SJL-15, part J**: the compile measurement, at `18345e2b` and `2e1c8ea9`. The rule's other parts and all eleven clauses are read met | Broiler.JS | A lane session | Part J is read. It is no gate clause |
-| 2 | **SJL-14, part I**: the parse measurement | Broiler.JS | A lane session | Part I is read (clause 6) |
-| 3 | **SJL-3, part C**: the third and last measurement, under [its revised rule](../evidence/sjl-3-001/decision-rule-revised-2026-11-18.md), with [its lane collector](../evidence/sjl-3-001/collect-lane.py) | Broiler.VM | A lane session | Part C is read (clause 13) |
-| 4 | **SJL-11.5, part B**: the regular-expression measurement. Its lane collector is filed | Broiler.JS | A lane session | Part B is read. It is no gate clause |
-| 5 | **SJL-7, part B**: the Unicode measurement, taken again. Its arm A is the code of 2026-12-27, and its lane collector is filed | Broiler.JS | A lane session | JSD-0031's fifth reason is answered for Broiler.JS |
-| 6 | **SJL-14.6**: [the exit reading](milestones/sjl-14-6-exit-reading.md) reads clauses 1 to 5 met, confirmed by the owner on 2026-12-27. Clause 6 and the bundle's `manifest.json` are left | Broiler.JS | 2 | Every clause is read |
-| 7 | **SJL-16**: [close-out](milestones/sjl-16-close-out.md). Prepared: [the sweep](../evidence/sjl-16-001/README.md) over all four repositories, and a draft of the maintenance model in Broiler.JS's `Broiler.ECMAScript/docs/maintenance.md` | All | 3 and 6, and decisions 4 and 10 | Its gate is met |
-
-**Items 1 to 5 share one lane** ([the sessions, with their commands](lane-sessions.md)) and can be taken in one sitting, one measurement at a time with nothing else running. Items 2 and 3 hold the
-gates, so they come first.
+| 1 | **SJL-14.6**: the bundle's `manifest.json`. [The exit reading](milestones/sjl-14-6-exit-reading.md) reads clauses 1 to 5 met; clause 6 is withdrawn | Broiler.JS | Nothing | It is filed |
+| 2 | **SJL-16**: [close-out](milestones/sjl-16-close-out.md). Prepared: [the sweep](../evidence/sjl-16-001/README.md) over all four repositories, and the maintenance model in Broiler.JS's `Broiler.ECMAScript/docs/maintenance.md` | All | Decision 4, for its gate | Its gate is met |
 
 ### 4.2 Open decisions
 
-Each is the owner's. Decision 4 holds the gates and decision 10 a clause of SJL-16; the others block nothing. Decisions 1 to 3 and 9 are taken.
+Each is the owner's. **Only decision 4 is open**, and it holds the close-out's gate.
 
 | # | Question | Blocks | Recommendation |
 |---|---|---|---|
 | 1 | *Decided 2026-12-23 (answer 220a):* SJL-15.5's base commit stays `18345e2b`, and the after commit is `eaf3b12e6`, the merge of commit 11's records. See [the commit plan](milestones/sjl-15-5-commit-plan.md#decided-the-rules-base-commit) | Nothing | Taken |
 | 2 | *Decided 2026-12-24 (answers 229a to 231a):* bundle `sjl-11-001`'s rule names the evidence workflow by its blob, drops row S5, and restates row S9b's file. See [the three points](milestones/sjl-11-4-rule-decision.md) | Nothing | Taken |
 | 3 | *Decided 2026-12-24 (answer 227a):* SJL-15's clause 5 is closed by a dated list of the 633 module files that move `census-test`'s 72 lines, as weaker evidence. See [the revision](../evidence/sjl-15-001/decision-rule-area-revised-2026-12-24.md) | Nothing | Taken |
-| 4 | **What happens to SJL-4's clause 9**, and to any of SJL-3's clause 13 and SJL-14's clause 6 that stay unmet? | The gates | Wait until they are the only unmet clauses, as [SJL-D-23](decisions.md#sjl-d-23)'s trigger (b) says |
-| 5 | **Should the repositories pin a .NET SDK?** Hosted runs build with a newer one than the workflow asks for | Nothing | Pin it after SJL-15's evidence, so no base moves |
-| 6 | **Should the native floor have a System V row?** Hosted native runs are `x86-64-sysv`, and the floor names only `x86-64-win64` | Nothing | Add the row |
-| 7 | **Is SJL-17.5's revision of `LibraryRunTests` acknowledged?** | Nothing | Acknowledge it |
-| 8 | **Do the readings taken under the standing direction stand?** Bundles `sjl-13-002`, `sjl-15-001` and `sjl-17-001` name theirs | Nothing | Let them stand unless one is overturned |
+| 4 | **What happens to SJL-4's clause 9?** It is the only unmet clause of SJL-3 to SJL-15 and SJL-17: test262 in the native form meets its rule but for one variant, which exhausts an allowance in every run at both commits and is refused only because of which allowance runs out first. The measurement clauses beside it are withdrawn | The close-out's gate | Withdraw the clause too, or admit the one variant by a dated revision, as weaker evidence |
+| 5 | *Decided 2026-12-27 (answer 245a):* the repositories pin the .NET SDK to its 10.0.4xx band, by `global.json` and in the workflows | Nothing | Taken |
+| 6 | *Decided 2026-12-27 (answer 245a):* the native floor has a System V file beside the win64 one | Nothing | Taken |
+| 7 | *Decided 2026-12-27 (answer 245a):* SJL-17.5's revision of `LibraryRunTests` is acknowledged | Nothing | Taken |
+| 8 | *Decided 2026-12-27 (answer 245a):* the readings of bundles `sjl-13-002`, `sjl-15-001` and `sjl-17-001` taken under the standing direction stand | Nothing | Taken |
 | 9 | *Decided 2026-12-27 (answer 242a):* the shared frontend gets no edge to `Broiler.Regex`, which Broiler.JS's decision D65 had left for after SJL-11.4. See [the exit reading](milestones/sjl-11-6-exit-reading.md) | Nothing | Taken |
-| 10 | **Where do security reports go?** No repository has a `SECURITY.md`, and SJL-16.4's maintenance model has to name a contact | SJL-16's clause 4 | GitHub's private vulnerability reporting in each repository, and a short `SECURITY.md` that points to it |
-| 11 | **Two answers of Broiler.JS that the vectors keep as differences**: `ja`'s hour cycle with `hour12: true`, and the Hebrew list before a word that is not Hebrew. *A third, `` String.raw`}a` ``, was decided on 2026-12-27 (answer 244a, which replaces 168a): it is fixed* | Nothing | Keep both as they are, since the library follows CLDR's data |
-| 12 | **Do Broiler.Unicode's loose lookups go?** SJL-7's list deletes them "once no consumer needs them". No engine and no `Broiler.Regex` uses `Broiler.Unicode.Properties` any more, but it is a public package | Nothing | Keep them, with their warning, and mark the four lookups obsolete in the next release |
+| 10 | *Decided 2026-12-27 (answer 245a):* security reports go through GitHub's private vulnerability reporting, and each repository has a `SECURITY.md`. The setting itself is the owner's to switch on | Nothing | Taken |
+| 11 | *Decided 2026-12-27 (answer 245a):* both of Broiler.JS's answers stay: `ja`'s hour cycle with `hour12: true`, and the Hebrew list before a word that is not Hebrew. The library follows CLDR's data | Nothing | Taken |
+| 12 | *Decided 2026-12-27 (answer 245a):* Broiler.Unicode's four loose lookups stay and are obsolete from the next release | Nothing | Taken |
 
 ### 4.3 Small follow-ups
 
@@ -166,10 +157,11 @@ explains row T37 in two places. `HostCultureTests` holds every product project t
 
 **Broiler.VM**
 
-- *(Closed 2026-12-27.)* The vectors pin is at corpus revision 48, where Broiler.VM has no difference left to note.
+- *(Closed 2026-12-27.)* The vectors pin is at corpus revision 49, where Broiler.VM has no difference left to note.
 - The next collection of closures should keep a listing of `src/i3-image-records/` taken just before the suite.
 - *(Closed 2026-12-27.)* Broiler.JS's row IC7 was one case of a wider defect here: in a sloppy function a class's superclass expression and computed keys were not strict. Both engines are corrected
-  ([the finding and its checks](../evidence/class-code-strictness/README.md)). Vectors for the shared corpus are left, and Broiler.JS's case of a `yield` or an `await` in the expression.
+  ([the finding and its checks](../evidence/class-code-strictness/README.md)). Corpus revision 49 holds vectors for it, and
+  Broiler.JS's case of a `yield` or an `await` in the expression is corrected too.
 
 **The shared Intl library**
 
@@ -185,17 +177,8 @@ explains row T37 in two places. `HostCultureTests` holds every product project t
 
 No milestone is accepted, because review is deferred under [`docs/mvp.md`](../mvp.md). Apart from review:
 
-```text
-SJL-3  (clause 13) ──► SJL-4 (clause 9), SJL-5, SJL-6, SJL-7, SJL-8, SJL-12
-SJL-7, SJL-8       ──► SJL-9 ──► SJL-17
-SJL-6, SJL-8       ──► SJL-10
-SJL-7              ──► SJL-11
-SJL-7, SJL-12      ──► SJL-13 ──► SJL-14 (clause 6) ──► SJL-15
-all of them        ──► SJL-16
-```
-
-A milestone may start before the ones it waits on meet their gates. It may not meet its own gate before they do. So
-**SJL-3's clause 13 holds every gate after it**, and the third measurement is the shortest way to free them.
+**SJL-4's clause 9 is the only unmet clause.** SJL-3's clause 13 and SJL-14's clause 6, the two measurements that held every later gate, are withdrawn (2026-12-27). SJL-16 waits on every other milestone, so
+clause 9 holds it.
 
 ---
 
@@ -288,19 +271,19 @@ cannot be reported met while owing one of them.
 | [SJL-0](milestones/sjl-0-records-decisions-and-baselines.md) | Records, decisions, baselines, predeclared rules | Nothing | Done |
 | [SJL-1](milestones/sjl-1-shared-conformance-vectors.md) | The shared conformance vectors | SJL-0 | Done |
 | [SJL-2](milestones/sjl-2-the-admission-path.md) | The admission path and the shared folder | SJL-0 | Done |
-| [SJL-3](milestones/sjl-3-number-conversion-pilot.md) | Number conversion, the pilot | SJL-1, SJL-2 | Live. One measurement left |
-| [SJL-4](milestones/sjl-4-numerics.md) | Numerics | SJL-3 | Live. Clause 9 unmet, by the owner's choice |
+| [SJL-3](milestones/sjl-3-number-conversion-pilot.md) | Number conversion, the pilot | SJL-1, SJL-2 | Live |
+| [SJL-4](milestones/sjl-4-numerics.md) | Numerics | SJL-3 | Live. Clause 9 unmet |
 | [SJL-5](milestones/sjl-5-text-algorithms.md) | Text algorithms | SJL-3 | Live |
 | [SJL-6](milestones/sjl-6-date.md) | Date | SJL-3 | Live |
-| [SJL-7](milestones/sjl-7-unicode.md) | Unicode, from Broiler.Unicode | SJL-3 | Live. One measurement left |
+| [SJL-7](milestones/sjl-7-unicode.md) | Unicode, from Broiler.Unicode | SJL-3 | Live |
 | [SJL-8](milestones/sjl-8-time-zones-and-calendars.md) | Time zones and calendars | SJL-3 | Live |
 | [SJL-9](milestones/sjl-9-locale-data-and-intl.md) | Locale data and Intl | SJL-7, SJL-8 | Live |
 | [SJL-10](milestones/sjl-10-temporal.md) | Temporal core | SJL-6, SJL-8 | Live |
 | [SJL-11](milestones/sjl-11-regexp.md) | Regular expressions, from Broiler.RegEx | SJL-7 | Live |
 | [SJL-12](milestones/sjl-12-frontend-contract.md) | The frontend contract | SJL-0; SJL-3 to exit | Done |
 | [SJL-13](milestones/sjl-13-shared-syntax-and-vm.md) | The shared syntax library, and Broiler.VM on it | SJL-12, SJL-3, SJL-7 | Live |
-| [SJL-14](milestones/sjl-14-broiler-js-syntax.md) | Broiler.JS on the shared syntax library | SJL-13 | Live. One measurement left, clause 6 |
-| [SJL-15](milestones/sjl-15-static-semantics.md) | Shared static semantics | SJL-13, SJL-14 | Live. One measurement left, no clause |
+| [SJL-14](milestones/sjl-14-broiler-js-syntax.md) | Broiler.JS on the shared syntax library | SJL-13 | Live |
+| [SJL-15](milestones/sjl-15-static-semantics.md) | Shared static semantics | SJL-13, SJL-14 | Live |
 | [SJL-17](milestones/sjl-17-collation.md) | Collation | SJL-9 | Live |
 | [SJL-16](milestones/sjl-16-close-out.md) | Close-out | Every other milestone | Prepared, **not started** |
 

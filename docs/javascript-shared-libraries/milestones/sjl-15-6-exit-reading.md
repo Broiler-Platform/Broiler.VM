@@ -7,6 +7,8 @@
 **The gate itself is not met yet.** A milestone may not meet its gate before those it waits on, and SJL-14's clause 6 and SJL-3's clause 13 are open, each on a measurement on the owner's lane
 ([the sessions](../lane-sessions.md)). Nothing is accepted, since review is deferred.
 
+**Noted 2026-12-27:** the measurement clauses this gate waited for are withdrawn, by the owner's choice under [SJL-D-23](../decisions.md#sjl-d-23). Nothing but review holds it now.
+
 ## 1. The clauses
 
 "VM" is Broiler.VM's bundle [`sjl-15-001`](../../evidence/sjl-15-001/README.md), "JS" Broiler.JS's bundle of the same name.

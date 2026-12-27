@@ -238,7 +238,8 @@ Broiler.JS's public-API dispositions and changelog; both bundles, with the simpl
 11. Engine-level vectors pass, and the differential harness shows no new undeclared finding.
 12. The composition register, notices, the JSD and its JSC entries, and the exclusion for code
     leaving assurance coverage are filed.
-13. Broiler.VM's measurement meets its predeclared rule.
+13. *(Withdrawn 2026-12-27, by the owner's choice under [SJL-D-23](../decisions.md#sjl-d-23), answer 245a. It was never met: part C was read not met twice, and its third measurement is not taken. It read
+    "Broiler.VM's measurement meets its predeclared rule.")*
 
 **Programme clause**
 

@@ -5,6 +5,8 @@
 **All thirteen clauses of SJL-11 read met, clauses 1 and 10 with something a reader should weigh.** The gate itself is not met yet: SJL-11 waits on SJL-7, SJL-7 on SJL-3, and SJL-3's clause 13 is open on a
 measurement on the owner's lane ([the sessions](../lane-sessions.md)). Nothing is accepted, since review is deferred.
 
+**Noted 2026-12-27:** the measurement clauses this gate waited for are withdrawn, by the owner's choice under [SJL-D-23](../decisions.md#sjl-d-23). Nothing but review holds it now.
+
 ## 1. The clauses
 
 "RX" is Broiler.Regex's bundle `sjl-11-001`, read at its `b288182`; "JS" is Broiler.JS's bundle of that name, read at `0b9d66b4`; "VM" is Broiler.VM's [`sjl-11-001`](../../evidence/sjl-11-001/README.md),

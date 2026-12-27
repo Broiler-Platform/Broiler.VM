@@ -23,7 +23,8 @@
 # what a Linux runner emits) is a different form to this file: without --admit
 # the ratchet refuses and says the output form moved, and with --admit it
 # re-bases onto that run rather than comparing against these rows. No System V
-# run has been admitted here or taken on the machine this floor came from.
+# run has been admitted here or taken on the machine this floor came from. (Since
+# 2026-12-27 that convention has a floor of its own, test262-wide-native-sysv.floor.)
 #
 # WHAT READS THIS FILE: NOTHING AUTOMATIC. No workflow passes it to --floor on
 # the day it was set; the lane's floors are the ones broiler-vm-lane.yml names,

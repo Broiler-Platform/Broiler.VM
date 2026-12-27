@@ -681,6 +681,16 @@ owner's lane.**" So part I's arms now exist, and part I is due on the lane, as t
 trigger (a) takes it; clause 6 stays unmet until part I is read there. Nothing else of the notes above changes,
 trigger (b)'s list is unchanged, and no clause or exit gate is revised.
 
+**Taken 2026-12-27: alternative (b), a gate revision, for the two measurement clauses** (answer 245a). Asked what was left, with the five measurements and the open decisions listed, the owner answered:
+"Take all recommendations and leave out measurement as there will be much more refactorings". It is the owner's own dated choice, which the notes above reserve.
+- **SJL-3's clause 13 and SJL-14's clause 6 are withdrawn from their gates.** Neither was ever met. SJL-3's part C was read not met twice, and its third measurement is not taken. SJL-14's part I was never taken.
+  The exit gates are revised in their milestone files, with the text they replace.
+- **This is the first exit-gate revision made after the evidence it concerns**, as the note of 2026-10-20 foresaw. So no document may say that a cut-over kept its engine's speed. What was read stays in the bundles.
+- **The three measurements that are no clause are dropped too**: SJL-15's part J, SJL-11.5's part B and SJL-7's part B, in Broiler.JS.
+- **The reason is that the code will be refactored further**, so a measurement now would describe code that is about to change. A later measurement is new work, under a rule of its own.
+- **SJL-4's clause 9 is not a measurement**, and this answer does not reach it. With the two clauses gone it is the only unmet clause of SJL-3 to SJL-15 and SJL-17, so **trigger (b) is reached for it**, and its choice
+  is the owner's next.
+
 <a id="sjl-d-16"></a>
 ### SJL-D-16 — Observable corrections at cut-over
 
