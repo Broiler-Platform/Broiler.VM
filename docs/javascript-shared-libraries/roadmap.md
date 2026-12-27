@@ -131,7 +131,7 @@ record is in Broiler.JS's `docs/evidence/lanes/`.
 | 5 | **SJL-7, part B**: the Unicode measurement, taken again. Its arm A is the code of 2026-12-27, and its lane collector is filed | Broiler.JS | A lane session | JSD-0031's fifth reason is answered for Broiler.JS |
 | 6 | **SJL-11.4**: Broiler.VM onto Broiler.Regex. [Package](milestones/sjl-11-regexp.md), [design](milestones/sjl-11-4-design.md) | Broiler.VM | Landed with JSD-0090. Its runs are read: parts A to D met, part E not met | `JsRegExpMatcher` is deleted and its public types are gone from the API baseline |
 | 7 | **SJL-11.6**: evidence and the clauses. [The exit reading](milestones/sjl-11-6-exit-reading.md) reads all thirteen met, confirmed by the owner on 2026-12-27 | Both | Nothing | Done |
-| 8 | **SJL-14.6**: [the exit reading](milestones/sjl-14-6-exit-reading.md) reads clauses 1 to 5 met, for the owner to confirm. Clause 6 and the bundle's `manifest.json` are left | Broiler.JS | 2 | Every clause is read |
+| 8 | **SJL-14.6**: [the exit reading](milestones/sjl-14-6-exit-reading.md) reads clauses 1 to 5 met, confirmed by the owner on 2026-12-27. Clause 6 and the bundle's `manifest.json` are left | Broiler.JS | 2 | Every clause is read |
 | 9 | **SJL-15.6**: done 2026-12-24. [The exit reading](milestones/sjl-15-6-exit-reading.md) reads all eleven clauses met; item 1's part J closes Broiler.JS's bundle | Both | Nothing | Done |
 | 10 | **SJL-16**: [close-out](milestones/sjl-16-close-out.md). Prepared: [the sweep](../evidence/sjl-16-001/README.md), and a draft of the maintenance model in Broiler.JS's `Broiler.ECMAScript/docs/maintenance.md` | All | 8, and decision 4 | Its gate is met |
 

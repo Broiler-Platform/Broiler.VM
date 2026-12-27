@@ -1,6 +1,6 @@
 # SJL-14.6: the exit reading
 
-**Read 2026-12-27. For the owner to confirm.**
+**Read 2026-12-27, and confirmed by the owner the same day** (answer 243a: "Confirm, open & merge", to "Do you confirm the SJL-14 reading, and should I open the three pull requests and merge them once their checks are green?").
 
 **Clauses 1 to 5 of SJL-14 are read met, 2 and 3 on weaker evidence. Clause 6 waits for its measurement.** The [milestone](sjl-14-broiler-js-syntax.md) holds the clauses. All
 the evidence is Broiler.JS's, in its bundle `sjl-14-001`: the base commit is `69a8a13b`, the after commit the cut-over's merge `83a9bd82`. Nothing was run for this reading.
