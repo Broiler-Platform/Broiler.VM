@@ -234,7 +234,7 @@ internal sealed partial class JsEngine
     /// program to evaluate, so there is nothing about the calling scope to get wrong.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=DB31AD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=0D529B
     // Broiler-Falsified-If: a direct eval with no site row at a module's top level, or in a script body whose current record is not its entry record, evaluates the source instead of throwing an EvalError
     // Broiler-Human:        PENDING
     private JsValue EvaluateDirect(JsProgram program, int unitIndex, int site, List<JsEnvironment> scopes, JsValue[] arguments,
@@ -286,7 +286,7 @@ internal sealed partial class JsEngine
             // global one.
             return EvaluateGlobal(
                 arguments[0].AsString(),
-                unit.IsStrict ? JsFormat.EvalRequestFlags.Strict : JsFormat.EvalRequestFlags.None,
+                unit.IsStrictAt(site) ? JsFormat.EvalRequestFlags.Strict : JsFormat.EvalRequestFlags.None,
                 thisValue);
         }
 

@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   63
 // Annotated:        63/63
-// Exempt:           64
+// Exempt:           65
 // Human-reviewed:   0/63
 // IP risk:          None
 // Security risk:    High
@@ -63,7 +63,7 @@ public static class JsFormat
     /// version-1 meanings; their bodies are read under version 2's rules where those differ, and
     /// the two places they differ - the limits body and the exception-region body - say so.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=44A389
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=E47580
     // Broiler-Human:        PENDING
     public enum SectionKind : uint
     {
@@ -243,6 +243,26 @@ public static class JsFormat
         /// </para>
         /// </remarks>
         SourceText = 16,
+
+        /// <summary>
+        /// The class code: the runs of a sloppy unit's code that are strict, because they are a class's
+        /// superclass expression or one of its computed keys (JSD-0091).
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// <b>One row per run, in ascending code order</b>: the unit, and the code offsets the run starts
+        /// at and ends before. Every part of a class is strict mode code (ECMA-262 11.2.2), and these two
+        /// parts run in the unit around the class, whose own flag says sloppy. The runs of one unit do not
+        /// overlap, and a strict unit has none.
+        /// </para>
+        /// <para>
+        /// <b>It is optional, and its absence means "a unit's flag speaks for all of its code"</b>, which is
+        /// what every artifact written before the kind existed says. The compiler writes a row only where an
+        /// instruction of the run answers differently for it. It is admitted beside every manifest and
+        /// <b>it grants nothing</b>: it can only make a failing write or delete throw.
+        /// </para>
+        /// </remarks>
+        ClassCode = 17,
     }
 
     /// <summary>What one import entry binds its local name to.</summary>

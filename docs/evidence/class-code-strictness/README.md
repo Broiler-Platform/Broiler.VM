@@ -1,6 +1,8 @@
-# Class code is not strict in Broiler.VM: the finding and the design of its correction
+# Class code was not strict in Broiler.VM: the finding, the design of its correction and its checks
 
-**Found 2026-12-27**, from Broiler.JS's row IC7. **The design waits for the owner. Nothing here is built.**
+**Found 2026-12-27**, from Broiler.JS's row IC7. **Design A was chosen by the owner the same day and is built**, by
+[JSD-0091](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0091-class-code-is-strict-in-a-sloppy-unit.md). The finding and the design are kept as they were written before the build; [the checks](#the-checks-of-the-build)
+are at the end.
 
 ## The finding
 
@@ -53,8 +55,20 @@ unit around the class, so they take its flag. The verifier also refuses an `eval
 6. **Evidence.** These probes as tests, in the bytecode and both native forms; the slice corpus byte for byte; test262's `class` directories per path; a decision record (JSD-0091) with its JSC entry;
    vectors for the shared corpus.
 
-**Not measured:** the cost of the test in a loop, and what test262 says today.
+## The checks of the build
 
-## What the owner decides
+Taken on 2026-12-27 in a container on linux-x64, against the tree before the change (`29bfed09`). They judge nothing by a rule written first, and no reading of a gate rests on them.
 
-Whether to build A, and with it the new section.
+| Check | Result |
+|---|---|
+| [`probes.js`](probes.js), against Node 22 | All 198 answers are the same, in the bytecode, native, value and flat value forms, and in the value form under handle stress. [`answers.tsv`](answers.tsv) holds the answers before |
+| [`positions.js`](positions.js): a class with such an expression in 19 positions, 456 probes | The same, in the same forms |
+| A `yield` before the failing write, in both places | A `TypeError`, as in Node |
+| test262's `test/language`, 33,215 variants, bytecode form | No verdict changes, so test262 holds no test of this rule that failed |
+| The same in the native form | 27 verdicts differ from the bytecode form's, all tail-call tests, which that form does not support |
+| A retained differential file, [`the-strictness-of-class-code.js`](../../../src/tests/differential/the-strictness-of-class-code.js) | Its 658 lines agree with Node 22; before the change 175 did not |
+| The retained corpus | Every earlier artifact has the same bytes; nine entries are new |
+| Loops of property, index and global writes and of deletes, eight runs of each tree | Medians 1 to 4 percent apart, as for a loop that writes nothing. That is noise and not a measurement |
+
+**Two departures from the design.** A run gets a row only where one of its instructions reads the strictness, so an ordinary `extends B` changes no artifact. And the shared corpus has no vectors for the rule
+yet; they are Broiler.JS's to hold, with its own correction.

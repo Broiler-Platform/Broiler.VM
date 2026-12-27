@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   23
 // Annotated:        23/23
-// Exempt:           82
+// Exempt:           83
 // Human-reviewed:   0/23
 // IP risk:          Low
 // Security risk:    High
@@ -562,6 +562,11 @@ public sealed partial class JsCompiler
         // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=4C27F0
         // Broiler-Human:        PENDING
         internal System.Collections.Generic.List<(uint Offset, uint Line, uint Column)> Positions { get; } = [];
+
+        /// <summary>The runs of this sloppy unit's code that are class code, at unit-relative offsets (JSD-0091).</summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=893628
+        // Broiler-Human:        PENDING
+        internal System.Collections.Generic.List<(int Start, int End)> ClassCode { get; } = [];
 
         /// <summary>The direct-<c>eval</c> sites of this unit that get a map row, at unit-relative offsets.</summary>
         // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=775BA1

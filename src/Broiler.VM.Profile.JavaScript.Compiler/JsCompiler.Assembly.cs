@@ -29,7 +29,7 @@ public sealed partial class JsCompiler
 
     // ---- assembly ------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=698C25
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=6C6EF0
     // Broiler-Human:        PENDING
     private byte[] Assemble()
     {
@@ -183,6 +183,18 @@ public sealed partial class JsCompiler
                 (uint)unit, (uint)offset + bases[unit], (uint)shape, (uint)depth, flags);
         }
 
+        // THE CLASS CODE OF THE SLOPPY UNITS (JSD-0091), in code order: the units are laid down in order
+        // and each records its runs as it compiles them.
+        var classCodeRows = new List<(uint FunctionIndex, uint Start, uint End)>();
+
+        for (var index = 0; index < units.Count; index++)
+        {
+            foreach (var (start, end) in units[index].ClassCode)
+            {
+                classCodeRows.Add(((uint)index, (uint)start + bases[index], (uint)end + bases[index]));
+            }
+        }
+
         var assembled = new JsAssembledProgram(ManifestId(), [.. code], rows, regions, constants, maximumStack, maximumSlots);
 
         if (request.Manifest == JsFeatureManifest.Numeric)
@@ -328,6 +340,14 @@ public sealed partial class JsCompiler
             sections.Add(new JavaScriptArtifactWriter.Section(
                 (JavaScriptFormat.SectionKind)JsFormat.SectionKind.SourceText,
                 JsArtifactWriter.SourceText([.. sourceRows])));
+        }
+
+        // THE CLASS CODE IS WRITTEN ONLY WHERE A SLOPPY UNIT HAS A RUN OF IT that an instruction reads.
+        if (classCodeRows.Count != 0)
+        {
+            sections.Add(new JavaScriptArtifactWriter.Section(
+                (JavaScriptFormat.SectionKind)JsFormat.SectionKind.ClassCode,
+                JsArtifactWriter.ClassCode([.. classCodeRows])));
         }
 
         return JsArtifactWriter.Write(ManifestId(), [.. sections]);

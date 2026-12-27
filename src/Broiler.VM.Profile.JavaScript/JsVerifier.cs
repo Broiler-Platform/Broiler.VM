@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   63
-// Annotated:        63/63
-// Exempt:           51
-// Human-reviewed:   0/63
+// Relevant units:   65
+// Annotated:        65/65
+// Exempt:           52
+// Human-reviewed:   0/65
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         18/17
+// Criteria:         19/17
 // Resource impact:  3/10 max
-// Unverified:       63
+// Unverified:       65
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -239,7 +239,7 @@ internal sealed class JsVerifier
         return VmVerifierOutcome.Verified(EmptyState.Instance, VmArtifactSharing.Shareable);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=07E0E7
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=035703
     // Broiler-Human:        PENDING
     private static VmVerifierOutcome ReadSection(
         ref VmBoundedReader reader,
@@ -260,7 +260,7 @@ internal sealed class JsVerifier
             return FromReader(ref reader, reader.Position);
         }
 
-        if (kind is < 1 or > 16)
+        if (kind is < 1 or > 17)
         {
             return Invalid(
                 VmReason.UnknownFeature, JavaScriptDiagnosticCode.UnknownSectionKind, at);
@@ -295,6 +295,7 @@ internal sealed class JsVerifier
             JsFormat.SectionKind.ScriptDeclarations => ReadScriptDeclarations(ref reader, state),
             JsFormat.SectionKind.ScriptReferrers => ReadScriptReferrers(ref reader, state),
             JsFormat.SectionKind.SourceText => ReadSourceText(ref reader, state),
+            JsFormat.SectionKind.ClassCode => ReadClassCode(ref reader, state),
             _ => Invalid(
                 VmReason.UnknownFeature,
                 JavaScriptDiagnosticCode.SuspensionTargetOutsideManifest,
@@ -1536,7 +1537,7 @@ internal sealed class JsVerifier
         return true;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=2421F2
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=5E8861
     // Broiler-Human:        PENDING
     private static VmVerifierOutcome Link(
         Sections state,
@@ -1744,6 +1745,14 @@ internal sealed class JsVerifier
             }
         }
 
+        // BEFORE THE EVAL SITES, whose strict flag is held to the strictness at the site.
+        var classCode = LinkClassCode(state, units, adapter);
+
+        if (classCode.Category != VmOutcome.Normal)
+        {
+            return classCode;
+        }
+
         var evalMap = LinkEvalScopes(state, units, adapter, out var linkedEvalMap);
 
         if (evalMap.Category != VmOutcome.Normal)
@@ -1884,7 +1893,7 @@ internal sealed class JsVerifier
     /// carries it.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=BF07DB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=064F77
     // Broiler-Falsified-If: an eval scope map row that names a non-name constant, a unit, an offset or a row it may not name reaches the executor
     // Broiler-Human:        PENDING
     private static VmVerifierOutcome LinkEvalScopes(
@@ -2004,7 +2013,7 @@ internal sealed class JsVerifier
 
             if (site.Offset < unit.CodeOffset ||
                 site.Offset >= unit.CodeOffset + unit.CodeLength ||
-                strict != unit.IsStrict ||
+                strict != unit.IsStrictAt((int)site.Offset) ||
                 !ReachesRoot(state, shapes, site, unit) ||
                 !IsEvalCall(state.Code!, unit, site.Offset, adapter))
             {
@@ -2418,6 +2427,105 @@ internal sealed class JsVerifier
         }
 
         sources = linked;
+        return Ok;
+    }
+
+    /// <summary>Reads the class-code section (JSD-0091) into its rows.</summary>
+    /// <remarks>
+    /// Only the framing is judged here; what a row may name is judged by <see cref="LinkClassCode"/>, once
+    /// the function table exists.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=C568E0
+    // Broiler-Human:        PENDING
+    private static VmVerifierOutcome ReadClassCode(ref VmBoundedReader reader, Sections state)
+    {
+        if (!reader.TryReadDeclaredCount(out var rowCount))
+        {
+            return FromReader(ref reader, reader.Position);
+        }
+
+        if (rowCount > JsFormat.CeilingExceptionRegions)
+        {
+            return Invalid(
+                VmReason.InconsistentStructure,
+                JavaScriptDiagnosticCode.MalformedClassCode,
+                reader.Position);
+        }
+
+        var rows = new (uint FunctionIndex, uint Start, uint End)[rowCount];
+
+        for (var index = 0u; index < rowCount; index++)
+        {
+            if (!reader.TryReadVarUInt32(out var unit) ||
+                !reader.TryReadVarUInt32(out var start) ||
+                !reader.TryReadVarUInt32(out var end))
+            {
+                return FromReader(ref reader, reader.Position);
+            }
+
+            rows[index] = (unit, start, end);
+        }
+
+        state.ClassCodeRows = rows;
+        return Ok;
+    }
+
+    /// <summary>
+    /// Holds the class-code rows to the function table and gives each unit its runs (JSD-0091).
+    /// </summary>
+    /// <remarks>
+    /// <b>A row names a sloppy unit and a non-empty run inside its code, and starts no earlier than the row
+    /// before it ends</b>, so the runs of a unit are in order and do not overlap, which is how the executor
+    /// reads them. Each row is charged one unit of work.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=B92ADA
+    // Broiler-Falsified-If: a class-code row for a strict unit or one past the table, or whose run is empty, leaves its unit's code or overlaps the row before it, reaches the executor
+    // Broiler-Human:        PENDING
+    private static VmVerifierOutcome LinkClassCode(Sections state, JsCodeUnit[] units, JavaScriptReadAdapter adapter)
+    {
+        if (state.ClassCodeRows is not { } rows)
+        {
+            return Ok;
+        }
+
+        var previous = 0u;
+
+        for (var index = 0; index < rows.Length;)
+        {
+            var function = rows[index].FunctionIndex;
+            var first = index;
+
+            for (; index < rows.Length && rows[index].FunctionIndex == function; index++)
+            {
+                if (!adapter.TryChargeWork(1))
+                {
+                    return VmVerifierOutcome.ResourceExhaustion(
+                        VmBudgetDimension.VerifierWork, VmBudgetScope.Artifact);
+                }
+
+                var (_, start, end) = rows[index];
+
+                if (function >= units.Length ||
+                    units[function].IsStrict ||
+                    units[function].ClassCode is not null ||
+                    start < previous ||
+                    end <= start ||
+                    start < units[function].CodeOffset ||
+                    end > units[function].CodeOffset + units[function].CodeLength)
+                {
+                    return Invalid(
+                        VmReason.InconsistentStructure,
+                        JavaScriptDiagnosticCode.MalformedClassCode,
+                        start);
+                }
+
+                previous = end;
+            }
+
+            units[function].ClassCode =
+                System.Array.ConvertAll(rows[first..index], static row => (row.Start, row.End));
+        }
+
         return Ok;
     }
 
@@ -3691,6 +3799,11 @@ internal sealed class JsVerifier
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=88753B
         // Broiler-Human:        PENDING
         internal (uint FunctionIndex, uint TextConstant, uint Start, uint Length)[]? SourceTextRows { get; set; }
+
+        /// <summary>The class-code rows as read, before they are linked (JSD-0091).</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B2AFFA
+        // Broiler-Human:        PENDING
+        internal (uint FunctionIndex, uint Start, uint End)[]? ClassCodeRows { get; set; }
 
         /// <summary>Whether any code unit is flagged as eval code.</summary>
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=5C5485

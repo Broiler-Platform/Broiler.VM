@@ -54,6 +54,7 @@
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode.LocalIndexOutOfRange : const Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode = 1408
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode.MalformedBigIntConstant : const Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode = 1305
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode.MalformedBooleanConstant : const Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode = 1302
+  Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode.MalformedClassCode : const Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode = 1634
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode.MalformedEncoding : const Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode = 1902
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode.MalformedEntryName : const Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode = 1504
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode.MalformedEvalScopes : const Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode = 1627
@@ -1081,6 +1082,7 @@
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JavaScriptOpcodes.PushCount(Broiler.VM.Profile.JavaScript.Format.JavaScriptOpcode opcode) : static System.Int32
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactWriter.BigIntConstant(System.Boolean negative, System.Byte[] magnitude) : static System.Byte[]
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactWriter.BooleanConstant(System.Boolean value) : static System.Byte[]
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactWriter.ClassCode(System.ValueTuple<System.UInt32, System.UInt32, System.UInt32>[] rows) : static System.Byte[]
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactWriter.Constants(System.Byte[][] entries, System.Nullable<System.UInt32> declaredCount) : static System.Byte[]
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactWriter.Emit(System.Collections.Generic.List<System.Byte> code, Broiler.VM.Profile.JavaScript.Format.JsOpcode opcode) : static System.Void
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactWriter.Emit(System.Collections.Generic.List<System.Byte> code, Broiler.VM.Profile.JavaScript.Format.JsOpcode opcode, System.Byte first, System.UInt16 second) : static System.Void
@@ -1355,6 +1357,7 @@
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.ScriptRequestFlags.Strict : const Broiler.VM.Profile.JavaScript.Format.JsFormat.ScriptRequestFlags = 1
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.ScriptRequestFlags.value__ : System.Byte
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.ScriptRequestMark : const System.Byte = 2
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.SectionKind.ClassCode : const Broiler.VM.Profile.JavaScript.Format.JsFormat.SectionKind = 17
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.SectionKind.Code : const Broiler.VM.Profile.JavaScript.Format.JsFormat.SectionKind = 3
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.SectionKind.Constants : const Broiler.VM.Profile.JavaScript.Format.JsFormat.SectionKind = 2
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsFormat.SectionKind.Entries : const Broiler.VM.Profile.JavaScript.Format.JsFormat.SectionKind = 4
