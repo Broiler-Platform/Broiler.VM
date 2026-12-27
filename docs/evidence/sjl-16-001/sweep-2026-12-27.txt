@@ -1,0 +1,20 @@
+Broiler.VM eea2122bbaaca64040ba797ffe9c30b97a8dccb6
+Broiler.JS 68f7be6139b447c9ee4d7a532977be4ab6feaaec
+Broiler.Regex bdb35f792427ec668ba93b7d62d6735502c4f498
+Broiler.Unicode 5f44dd0adf466cfb2afc9543a7140ac396dbb829
+
+Broiler.VM: members of rule I5's register: 705 read, 0 found
+
+Broiler.JS: names of the areas' deletion lists: 90 read, 0 found
+
+Broiler.Regex: names of its deletion list: 5 read, 0 found
+
+Broiler.Unicode: names of its deletion list: 5 read, 0 found
+
+Broiler.VM: packages on the allow-list: 8 read, 0 found
+
+The engines and Broiler.Regex: project files, for a Unicode package with tables: 77 read, 0 found
+
+The shared libraries' SL rules: 10 read, 0 found
+
+Refused areas: none, so no source pointer is owed (the ledger, docs/javascript-shared-libraries/status.md).

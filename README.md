@@ -373,13 +373,20 @@ implementation each, in libraries that name neither engine, and both engines con
 [ADR 0014](docs/adr/0014-shared-javascript-libraries.md) records the admission policy and the scope
 reading of ADR 0011 it rests on, and the profile's decision
 [JSD-0063](src/Broiler.VM.Profile.JavaScript/docs/decisions/0063-shared-libraries-admission-and-the-seed-copy-withdrawn.md)
-withdraws the copy. No package is admitted before the programme's milestone SJL-2, no edge runs
-between the two engines in either direction, and no evidence transfers between them.
+withdraws the copy. No edge runs between the two engines in either direction, and no evidence
+transfers between them. How the shared libraries are owned, released and repaired is in their
+[maintenance guide](https://github.com/Broiler-Platform/Broiler.JS/blob/main/Broiler.ECMAScript/docs/maintenance.md).
+*(Revised 2026-12-27: "No package is admitted before the programme's milestone SJL-2" stood here; the packages are
+admitted and in use.)*
 *(Corrected 2026-10-11: from "The JavaScript profile is expected", this paragraph read "The
 JavaScript profile is expected to begin from a snapshot **copy** of that component taken after its
 in-flight fix programme lands — a fork used as a base, with no dependency edge in either direction.
 The conditions on that copy are recorded in [section 9 of the roadmap](docs/roadmap.md)." Its second
 sentence read "Broiler.VM does not depend on it, wrap it, or replace it".)*
+
+## Security
+
+Vulnerabilities are reported privately, as [SECURITY.md](SECURITY.md) says.
 
 ## Roadmap
 

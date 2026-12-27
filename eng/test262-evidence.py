@@ -59,9 +59,12 @@ import sys
 FUEL = 100_000_000
 WALL = 5_000
 
+# A floor names one form, and the native form's name holds the calling convention: win64 on Windows, System V elsewhere.
+NATIVE_FLOOR = "test262-wide-native.floor" if os.name == "nt" else "test262-wide-native-sysv.floor"
+
 RUNS = {
     "bytecode": ("wide-bytecode", [], "test262-wide.floor"),
-    "native": ("wide-native", ["--form", "native"], "test262-wide-native.floor"),
+    "native": ("wide-native", ["--form", "native"], NATIVE_FLOOR),
 }
 
 FLOORS = pathlib.Path("src", "tests", "conformance", "floors")

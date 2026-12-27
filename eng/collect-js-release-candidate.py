@@ -50,9 +50,12 @@ FLOORS = os.path.join(ROOT, "src", "tests", "conformance", "floors")
 FUEL = 100_000_000
 WALL = 5_000
 
+# A floor names one form, and the native form's name holds the calling convention: win64 on Windows, System V elsewhere.
+NATIVE_FLOOR = "test262-wide-native.floor" if os.name == "nt" else "test262-wide-native-sysv.floor"
+
 RUNS = [
     ("wide-bytecode", [], "test262-wide.floor"),
-    ("wide-native", ["--form", "native"], "test262-wide-native.floor"),
+    ("wide-native", ["--form", "native"], NATIVE_FLOOR),
     ("slice-bytecode", ["--manifest", "broiler.javascript.slice"], None),
     ("numeric-native", ["--manifest", "broiler.javascript.numeric", "--form", "native"], None),
 ]

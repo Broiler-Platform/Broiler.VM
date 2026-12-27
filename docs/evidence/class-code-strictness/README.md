@@ -70,5 +70,5 @@ Taken on 2026-12-27 in a container on linux-x64, against the tree before the cha
 | The retained corpus | Every earlier artifact has the same bytes; nine entries are new |
 | Loops of property, index and global writes and of deletes, eight runs of each tree | Medians 1 to 4 percent apart, as for a loop that writes nothing. That is noise and not a measurement |
 
-**Two departures from the design.** A run gets a row only where one of its instructions reads the strictness, so an ordinary `extends B` changes no artifact. And the shared corpus has no vectors for the rule
-yet; they are Broiler.JS's to hold, with its own correction.
+**Two departures from the design.** A run gets a row only where one of its instructions reads the strictness, so an ordinary `extends B` changes no artifact. The shared corpus has held 12
+vectors for the rule since its revision 49, `semantics/expressions/ic7`, added with Broiler.JS's correction of the suspended case (Broiler-Platform/Broiler.JS#1256).

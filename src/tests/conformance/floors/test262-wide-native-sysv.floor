@@ -1,0 +1,28 @@
+# broiler-js-conformance test262 floor 1
+# The whole-suite --test262 ratchet. A later run of THIS revision under THIS
+# manifest may not cross a row below. `atLeast` may not fall; `atMost` may not
+# rise. Exhaustions are deliberately not held: a spent allowance says what the
+# machine was doing, not what the engine does. A revision or manifest change
+# re-bases with --admit and retires the old rows here with their reason.
+#
+# THE WIDE MANIFEST'S FLOOR IN THE BASELINE NATIVE FORM, IN THE SYSTEM V CONVENTION,
+# which a Linux runner emits. test262-wide-native.floor beside it names the win64
+# convention, and a floor names one form. It was set on 2026-12-27 with --admit from
+# one merged whole-suite run of Broiler.VM de1abf94 on linux-x64, by the owner's
+# decision of that day; docs/evidence/native-floor-sysv holds the run.
+#
+# WHAT READS THIS FILE: eng/test262-evidence.py and eng/collect-js-release-candidate.py,
+# on a machine that is not Windows. No workflow passes it to --floor.
+#
+# It is not acceptance of the native form, no support claim, and says nothing about
+# speed.
+suite test262
+revision 46d54f57ae3a4803c6ebc5f4625dd4b417254ed65058836732f182801e1cfe93
+manifest broiler.javascript.wide
+form native x86-64-sysv
+atLeast files 53469
+atLeast variants 101761
+atLeast passed 100418
+atMost failed 164
+atMost unsupported 0
+atMost skipped 1115

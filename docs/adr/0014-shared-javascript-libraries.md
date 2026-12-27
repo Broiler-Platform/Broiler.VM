@@ -305,3 +305,36 @@ package identities and every other decision of this record are unchanged. What g
 package substituted under the prefix is what already held at SJL-2: package source mapping, lock files
 whose content hashes rule `I1` holds to the allow-list's pins, and the upstream commit rule `I7`
 records.
+
+### 2026-12-27 - the end state, for SJL-16
+
+The decisions above stand. This revision says what they came to, and which of their sentences the end state replaces.
+
+**What Broiler.VM consumes.** Eight packages, each on rule `I1`'s allow-list with its version, its content hash and the hash of its archive:
+
+| Package | Home | Area |
+|---|---|---|
+| `Broiler.ECMAScript.Algorithms` | Broiler.JS | Number conversion, numerics, text, Date, time zones and calendars, Temporal's core |
+| `Broiler.ECMAScript.Intl` | Broiler.JS | Intl and collation, over this family's own tables |
+| `Broiler.ECMAScript.Frontend` | Broiler.JS | Tokenizer, parser, early errors and the semantic model |
+| `Broiler.Unicode.Algorithms`, `.Segmentation` | Broiler.Unicode | Unicode properties, casing, normalization and segmentation, over this family's own tables |
+| `Broiler.Regex` | Broiler.RegEx | Regular expressions |
+| `Broiler.ECMAScript.Generation`, `Broiler.Unicode.Generation` | Broiler.JS, Broiler.Unicode | The table generators. Test-only |
+
+**Every area was accepted, and none was refused.** The verdicts are the profile's decisions JSD-0065, 0067, 0070, 0072, 0074, 0076, 0078, 0081, 0082, 0083, 0084 and 0088. The list "Area verdicts, added as each is filed"
+above names the first alone and is not extended; this sentence replaces it.
+
+**Sentences the end state replaces.**
+
+- Decision 2 says "is pinned by content hash, in a lock file", and decision 5 that Broiler.VM "restores the shared packages from a committed, hash-pinned local feed" with "lock files restored in locked mode" while an
+  area is in development. Since the owner's change of 2026-10-30 the packages restore from nuget.org, there are no lock files, and the allow-list holds the hashes.
+- Decision 2 ends "Until those rules exist, nothing is admitted". The rules exist and are active.
+- Decision 4 gives Unicode a fallback home, "otherwise the Broiler.JS repository". Broiler.Unicode met the owner conditions, so it was not used.
+- Decision 7's pilot met its criteria but one, this family's measurement, which was read not met twice. The owner withdrew that clause and SJL-14's on 2026-12-27 (`SJL-D-23`), and left out every measurement still
+  due. SJL-4's test262 clause, unmet on one variant, was withdrawn the same day. **So this record claims nothing about speed.**
+
+**What is not planned stays so.** Decision 8 is unchanged: no new evidence for unifying the runtimes, or for moving Broiler.JS's non-standard extensions into the shared libraries, has come up. **The owner confirmed both
+on 2026-12-27**, as SJL-16's fifth clause asks.
+
+**How it is kept.** The [maintenance guide](https://github.com/Broiler-Platform/Broiler.JS/blob/main/Broiler.ECMAScript/docs/maintenance.md) in the Broiler.JS repository says who owns each library, how a release and a
+data version are made, and how a defect and a security report are routed.

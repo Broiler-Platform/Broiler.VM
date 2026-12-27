@@ -2,7 +2,7 @@
 
 These documents turn [the feasibility report](../javascript-shared-libraries-feasibility.md) into a programme of
 milestones, `SJL-0` to `SJL-17`. All of it is built but the close-out: every area is shared and live in both engines since
-2026-12-24. Measurements on the owner's workstation, and the close-out, are left.
+2026-12-24. The owner left the measurements out on 2026-12-27, and the programme closed that day: [the exit reading](milestones/sjl-16-exit-reading.md).
 
 - **What is left to do:** [the roadmap, section 4](roadmap.md#4-what-is-left).
 - **What has happened:** [the ledger](status.md). **Nothing is accepted**, because review is deferred.

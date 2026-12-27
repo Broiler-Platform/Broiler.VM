@@ -87,6 +87,7 @@ cut-over, kept in the home's test project. For each area:
 
    **An unclassified difference leaves the area unmet.**
 5. **Retire.** The arms are removed at SJL-16, or kept as a frozen regression population by decision.
+   *(2026-12-27: they are removed from all three repositories that held them.)*
 
 **Reference arms run under JIT only**, in the home's test project. They copy code that Native AOT may
 not accept, such as Broiler.JS's reflection-based JSON deserialization, and code that depends on the

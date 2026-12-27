@@ -221,11 +221,8 @@ carries it by a dated note of the same day.
    lose no test: every test that passes against the base candidate passes against the after
    candidate.
 
-6. Broiler.JS's parse measurement meets its rule.
-   *(State: **due, not run.** It is part I of Broiler.JS's bundle `sjl-14-001` rule, taken as written on the
-   controlled lane `win-x64-r7-5800x`, by the owner's choice of 2026-11-18. Arm B is built from the base commit
-   `69a8a13b`, and arms A and A-again from the after commit `83a9bd82`, the cut-over's merge. The clause is met only by
-   a MET reading there. [SJL-D-23](../decisions.md#sjl-d-23) lists it among the clauses of its trigger (b).)*
+6. *(Withdrawn 2026-12-27, by the owner's choice under [SJL-D-23](../decisions.md#sjl-d-23), answer 245a. It was never met: part I of Broiler.JS's bundle `sjl-14-001` was not taken. It read "Broiler.JS's parse
+   measurement meets its rule.")*
 
 ---
 
