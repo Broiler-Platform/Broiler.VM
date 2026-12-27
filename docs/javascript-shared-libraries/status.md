@@ -57,7 +57,7 @@ In delivery order.
 | SJL-15, static semantics | `In progress` | **All read met** (2026-12-24, confirmed by the owner), clause 5 and others on weaker evidence: [the exit reading](milestones/sjl-15-6-exit-reading.md). The gate waits for SJL-14 and SJL-3. Here, SJL-15.3 and SJL-15.4 are merged and parts A to I are met, and part S on weaker evidence since 2026-12-24; **part J is not met**. In Broiler.JS, the model is done and SJL-15.5 is done, commits 1 to 11 (the last by Broiler-Platform/Broiler.JS#1239, observed); its rule's parts A, C, D, E, H and I read met at `2e1c8ea9`, and part J is left. | [JSD-0088](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0088-static-semantics-move-to-the-shared-frontend.md), [JSD-0089](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0089-the-slice-path-is-rebuilt-on-the-shared-tree-and-model.md) | [`sjl-15-001`](../evidence/sjl-15-001/README.md) |
 | SJL-16, close-out | `Not started` | All unmet. Its sweep is written, and a first run finds nothing | | [`sjl-16-001`](../evidence/sjl-16-001/README.md) |
 
-**What this family ships today:** the shared libraries at `0.1.0-preview.13`, Broiler.Unicode at `0.1.0-preview.6`, and
+**What this family ships today:** the shared libraries at `0.1.0-preview.14`, Broiler.Unicode at `0.1.0-preview.6`, and
 the vectors pin at corpus revision 47.
 
 **What excludes the Android root:** EX-126. "Every root published and run in three modes" is met for every root but

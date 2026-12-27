@@ -176,6 +176,7 @@ rather than a decision record.
 | [JSC-330](#jsc-330) | the ledger's section 2, which gains a JSB-1 row; backends JSB-1's State, "Where this document stands" and section 7; delivery section 26.2's table | The ledger reads JSB-1, as JSC-319's first route asked: its gate is read met on bundle `sjl-13-001`'s two wide-lowering rows and their controls, and not accepted | [JSD-0083](decisions/0083-the-shared-syntax-library-and-the-wide-path.md), decision D34 |
 | [JSC-331](#jsc-331) | the records of the four admitted stream packages' version and identity: `Directory.Packages.props`, the allow-list, rule I1's witnesses, the feed's README and the notices rows | The stream's four packages move to `0.1.0-preview.13` as published on 2026-11-28, at SJL-15's pin commit, the algorithms, Intl and generator packages' code unchanged and the syntax package carrying SJL-15.2's semantic model, off by default | the publication of 2026-11-28 on the owner's answer of 2026-11-27; JSD-0088's decision D-pin; JSD-0083's decision D30, read on the owner's answer of 2026-11-29 |
 | [JSC-333](#jsc-333) | the plan's `broiler.javascript.regexp` row, delivery section 26's library row, workloads JSW-4, and the ledger's paragraph on `regexp-duplicate-named-groups` | Regular expressions are `Broiler.Regex`'s, an admitted package, and not a from-scratch matcher of this profile; the 19 files of the proposal are scored | [JSD-0090](decisions/0090-the-profile-on-broiler-regex.md) |
+| [JSC-334](#jsc-334) | the records of the four admitted stream packages' version and identity: `Directory.Packages.props`, the allow-list, rule I1's witnesses, the feed's README, the notices rows and the package baseline | The stream's four packages move to `0.1.0-preview.14` as published on 2026-12-27; the Intl library and its generator change, in answers this family's data does not reach | the publication of 2026-12-27; the owner's answer of that day, "Prepare Broiler.VM's move to the shared preview.14" |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14414,3 +14415,22 @@ read as the pinned edition reads it.
 **Authority and date.** [JSD-0090](decisions/0090-the-profile-on-broiler-regex.md), applying
 [JSD-0081](decisions/0081-regular-expressions-move-to-broiler-regex-under-its-owner-conditions.md) and decision
 SJL-D-14 (a). 2026-12-24.
+
+### JSC-334
+
+**Where:** the records of the four packages of the shared stream this repository admits: `Directory.Packages.props`, the
+allow-list, rule I1's two witnesses, [the feed's README](../../../eng/packages/README.md), the notices' rows,
+[`packages.md`](packages.md) and [`support.md`](support.md).
+
+**What they said.** All four are `0.1.0-preview.13`, from Broiler.JS `cc69a455`.
+
+**What replaced it.** All four are `0.1.0-preview.14`, published to nuget.org on 2026-12-27 from Broiler.JS `95f792a4` (tag
+`ecmascript-v0.1.0-preview.14`). Between the two commits no file of the algorithms or the syntax package's project changes.
+The Intl library's number formatter changes in three answers: a positive currency amount takes no minus sign from a pattern
+that states one, a unit pattern without a place for the number is the whole text, and a currency takes its numbering
+system's own pattern where the data has one. **None of them moves an answer of this profile**: its data has the locales `en`
+and `de`, whose patterns are of none of the three kinds. The generator changes only for an embedding that asks for every
+numbering system's symbols, which this family's does not, so rule N28's tables stay byte for byte.
+
+**Authority and date.** The publication by Broiler.JS's run 52142389741, and the owner's answer of the same day, "Prepare
+Broiler.VM's move to the shared preview.14". 2026-12-27.
