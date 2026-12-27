@@ -157,6 +157,7 @@ Each is the owner's. Decision 4 holds the gates and decision 10 a clause of SJL-
 | 8 | **Do the readings taken under the standing direction stand?** Bundles `sjl-13-002`, `sjl-15-001` and `sjl-17-001` name theirs | Nothing | Let them stand unless one is overturned |
 | 9 | *Decided 2026-12-27 (answer 242a):* the shared frontend gets no edge to `Broiler.Regex`, which Broiler.JS's decision D65 had left for after SJL-11.4. See [the exit reading](milestones/sjl-11-6-exit-reading.md) | Nothing | Taken |
 | 10 | **Where do security reports go?** No repository has a `SECURITY.md`, and SJL-16.4's maintenance model has to name a contact | SJL-16's clause 4 | GitHub's private vulnerability reporting in each repository, and a short `SECURITY.md` that points to it |
+| 11 | **Three answers of Broiler.JS that the vectors keep as differences**: `` String.raw`}a` `` (answer 168a kept it, a fix to be asked later), `ja`'s hour cycle with `hour12: true`, and the Hebrew list before a word that is not Hebrew | Nothing | Fix the first; keep the other two as they are, since the library follows CLDR's data in both |
 
 ### 4.3 Small follow-ups
 
@@ -170,13 +171,19 @@ explains row T37 in two places. `HostCultureTests` holds every product project t
 
 **Broiler.VM**
 
+- Move the vectors pin to corpus revision 46 once Broiler.JS has merged it. It retires the 61 notes SJL-11.4 answered.
 - The next collection of closures should keep a listing of `src/i3-image-records/` taken just before the suite.
 - Broiler.JS's row IC7, the computed-key record, has no class in this family yet.
 
+**The shared Intl library**
+
+- A unit pattern without `{0}` is dropped, so Arabic "an hour" is written `1`; and the currency pattern of `ar-EG` and `fa` is the one for Latin digits. Eleven vectors, only in Broiler.JS, since
+  Broiler.VM's data has neither locale.
+
 **Broiler.RegEx**
 
-- Delete the scratch branch `sjl-11-2-control-b`, which its task 4.2 waits on.
-- Move its host job's Broiler.JS pin past SJL-11.5, with a dated record.
+- Delete the scratch branch `sjl-11-2-control-b`, which its task 4.2 waits on. It holds a planted fault, which the evidence cites as `deac674`, and its revert. The owner's to delete.
+- Its host job's Broiler.JS pin moves past SJL-11.5 on its branch `claude/host-job-pin` (2026-12-27), with the record.
 
 ### 4.4 What holds each gate
 
