@@ -1,6 +1,6 @@
 # SJL-11.6: the exit reading
 
-**Read 2026-12-27. For the owner to confirm.** The [milestone](sjl-11-regexp.md) holds the clauses.
+**Read 2026-12-27, and confirmed by the owner the same day** (answer 240a: "Confirm & open both PRs", to "Do you confirm the exit reading with both recommendations, and should I open the two pull requests?"). The [milestone](sjl-11-regexp.md) holds the clauses.
 
 **All thirteen clauses of SJL-11 read met, clauses 1 and 10 with something a reader should weigh.** The gate itself is not met yet: SJL-11 waits on SJL-7, SJL-7 on SJL-3, and SJL-3's clause 13 is open on a
 measurement on the owner's lane ([the sessions](../lane-sessions.md)). Nothing is accepted, since review is deferred.
@@ -46,7 +46,9 @@ whose after commit is `221e61b6`. RX and JS are quoted as they stand: nothing of
 | The differential cross-check (decision D38) | [`after/differential/report.txt`](../../evidence/sjl-11-001/after/differential/report.txt). It meets no clause |
 | Broiler.JS's record, with `Component.md` section 3 closed | The closing note was never written. It is on a branch of Broiler.JS, `claude/sjl-11-6-records` |
 
-## 4. Two points for the owner
+## 4. Two points for the owner, each answered with option 1
+
+**241a** (Q-1): no end reading is owed. **242a** (Q-2): no edge.
 
 **Q-1: does Broiler.Regex owe an end reading?** Its rule asks for one "at the commit both engines pin after their cut-overs, if it differs". Both engines pin `0.1.0-preview.6`, packed from `df5cfc2c`, where the
 candidate reading was taken at `49d7be1f`. The commits differ and the library's sources do not, as that bundle says, and the owner confirmed the reading at that commit on 2026-11-18.
