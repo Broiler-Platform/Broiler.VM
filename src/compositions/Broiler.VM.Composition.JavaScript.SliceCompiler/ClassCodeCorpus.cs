@@ -47,8 +47,10 @@ internal static class ClassCodeCorpus
         // THE HAND-WRITTEN SOUND ROWS, run: the body completes with 1.
         Sound("class-code-sound-rows-that-verify", "1", Artifact([(0, 0, 3), (0, 3, 4)])),
 
-        // ROWS THE LOWERING WROTE: a failing write throws in a superclass expression, in a computed key and
-        // in an evaluation in one, and is silent before and after them in the same function.
+        // ROWS THE LOWERING WROTE: a failing write throws in a superclass expression and in a computed key, a
+        // failing delete and a write to an undeclared name throw in one, and a failing write is silent before
+        // and after them in the same function. No row evaluates a source, since a root with no provider
+        // replays this corpus too.
         Sound(
             "class-code-writes-the-lowering-marked",
             "0TTR0",
@@ -58,7 +60,7 @@ internal static class ClassCodeCorpus
                 "t(function () { o.a = 2; class A { } });\n" +
                 "t(function () { class A extends (o.a = 2, Object) { } });\n" +
                 "t(function () { class A { [delete o.a]() { } } });\n" +
-                "t(function () { class A { static [eval('undeclared = 1')] = 1; } });\n" +
+                "t(function () { class A { static [undeclared = 1] = 1; } });\n" +
                 "t(function () { class A { [1]() { } } o.a = 2; });\n" +
                 "r;\n")),
 
