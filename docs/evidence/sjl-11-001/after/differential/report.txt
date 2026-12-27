@@ -1,0 +1,50 @@
+# Broiler.VM 221e61b6434e70559aa5aef4a2e5f9fdb5673fbb, eng/run-differential.py --only <probe> --against node (v22.24.0); no rule (JSD-0081, decision D38)
+--- the-regexp-escape.js
+    FAIL: undeclared divergence node/1: host='"function"', comparison='"undefined"'
+    FAIL: undeclared divergence node/2: host='"1:escape"', comparison='TypeError'
+    FAIL: undeclared divergence node/3: host='"true,false,true"', comparison='TypeError'
+    FAIL: undeclared divergence node/4: host='""', comparison='TypeError'
+    FAIL: undeclared divergence node/5: host='"\\\\x66oo"', comparison='TypeError'
+    FAIL: undeclared divergence node/6: host='"\\\\x31st"', comparison='TypeError'
+    FAIL: undeclared divergence node/7: host='"_foo"', comparison='TypeError'
+    FAIL: undeclared divergence node/8: host='"\\\\x5a9"', comparison='TypeError'
+    FAIL: undeclared divergence node/9: host='"\\\\^\\\\$\\\\\\\\\\\\.\\\\*\\\\+\\\\?\\\\(\\\\)\\\\[\\\\]\\\\{\\\\}\\\\|\\\\/"', comparison='TypeError'
+    FAIL: undeclared divergence node/10: host='"\\\\x2c\\\\x2d\\\\x3d\\\\x3c\\\\x3e\\\\x23\\\\x26\\\\x21\\\\x25\\\\x3a\\\\x3b\\\\x40\\\\x7e\\\\x27\\\\x60\\\\x22"', comparison='TypeError'
+    FAIL: undeclared divergence node/11: host='"\\\\t\\\\n\\\\v\\\\f\\\\r"', comparison='TypeError'
+    FAIL: undeclared divergence node/12: host='"\\\\x20\\\\xa0\\\\u1680\\\\u2000\\\\u200a\\\\u202f\\\\u205f\\\\u3000\\\\ufeff"', comparison='TypeError'
+    FAIL: undeclared divergence node/13: host='"\\\\u2028\\\\u2029"', comparison='TypeError'
+    FAIL: undeclared divergence node/14: host='"\\\\ud800\\\\|\\\\udfff\\\\| d83d de00"', comparison='TypeError'
+    FAIL: undeclared divergence node/15: host='"e9 4e2d 200b 180e 5f"', comparison='TypeError'
+    FAIL: undeclared divergence node/16: host='"\\\\x61\\\\.b\\\\*c"', comparison='TypeError'
+    FAIL: undeclared divergence node/24: host='"\\\\x61\\\\.b"', comparison='TypeError'
+    FAIL: undeclared divergence node/25: host='true', comparison='TypeError'
+    FAIL: undeclared divergence node/26: host='true', comparison='TypeError'
+    FAIL: undeclared divergence node/27: host='true', comparison='TypeError'
+    FAIL: undeclared divergence node/28: host='true', comparison='TypeError'
+    FAIL: undeclared divergence node/29: host='"z-a^]\\\\"', comparison='TypeError'
+    FAIL: undeclared divergence node/30: host='true', comparison='TypeError'
+    FAIL: undeclared divergence node/31: host='true', comparison='TypeError'
+    FAIL: undeclared divergence node/32: host='true', comparison='TypeError'
+    FAIL: undeclared divergence node/33: host='true', comparison='TypeError'
+    FAIL: undeclared divergence node/34: host='true', comparison='TypeError'
+    FAIL: undeclared divergence node/35: host='true', comparison='TypeError'
+    FAIL: undeclared divergence node/36: host='60003', comparison='TypeError'
+exit 1
+--- the-regexp-guards-in-string-search.js
+    declared 35: the pinned language asks only an Object pattern for Symbol.replace (Test262 replaceAll/cstm-replaceall-on-number-primitive); the comparison engine still consults Number.prototype
+    declared 36: the same for Symbol.matchAll (Test262 matchAll/cstm-matchall-on-number-primitive): a primitive pattern is converted to a global RegExp and never dispatched
+exit 0
+--- the-regexp-protocols.js
+    declared 24: the pinned language asks only an Object pattern for Symbol.match (Test262 match/cstm-matcher-on-number-primitive); the comparison engine still consults Number.prototype
+    declared 25: the same for Symbol.search (Test262 search/cstm-search-on-string-primitive)
+    declared 26: the same for Symbol.replace (Test262 replace/cstm-replace-on-boolean-primitive)
+    declared 27: the same for Symbol.split (Test262 split/cstm-split-on-number-primitive)
+exit 0
+--- the-regexp-symbol-methods.js
+    declared 8: the pinned RegExp.prototype[Symbol.replace] decides globality from ToString(Get(rx, "flags")) (Test262 Symbol.replace/get-flags-err); the comparison engine answers as though it read the receiver's "global" property, which this RegExp-like object lacks
+    declared 13: the pinned flags getter reads unicodeSets before sticky (sec-get-regexp.prototype.flags); the comparison engine reads sticky first
+    declared 15: an own flags of "g" makes Symbol.replace and Symbol.match global in the pinned edition; the comparison engine answers as though it read the pattern's "global" getter
+    declared 16: an own flags of "" makes Symbol.replace non-global in the pinned edition, so one built-in exec of a g pattern runs and leaves lastIndex at 1; the comparison engine answers as though it read "global"
+    FAIL: undeclared divergence node/6: host='"q,r"', comparison='"q"'
+    FAIL: undeclared divergence node/18: host='RangeError', comparison='a'
+exit 1

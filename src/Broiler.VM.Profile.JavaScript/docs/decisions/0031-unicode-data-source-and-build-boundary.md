@@ -11,7 +11,9 @@ and no generated table, and the probes below are against the tree as it stands. 
 2026-09-22: slices U1 and U2 have been performed and are recorded in
 [section 9](#9-2026-09-22-u1-performed-the-owners-decisions-as-given-and-what-u2-built); the owner's
 licence and size decisions were given in conversation and are recorded there unsigned. The record
-is still proposed, and nothing in it is signed or co-signed.)*
+is still proposed, and nothing in it is signed or co-signed.)* *(Noted 2026-12-27: this record speaks of this profile's own
+regular-expression matcher. Since 2026-12-24 the matcher is `Broiler.Regex`,
+[JSC-333](../roadmap.corrections.md#jsc-333); the statements are left as written.)*
 
 **Owner:** MaiRat, as this profile's owner. **Co-signer needed:** the release owner, because
 [`THIRD_PARTY_NOTICES.md`](../../../../THIRD_PARTY_NOTICES.md) requires that co-signature from any
