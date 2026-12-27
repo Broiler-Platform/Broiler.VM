@@ -1,6 +1,7 @@
 # SJL-16: the exit reading, and the programme's
 
-**Read 2026-12-27**, when the owner asked for the close-out to be finished (answer 246a: "Do all of it", to "Should I open and merge the four pull requests, withdraw clause 9, confirm those two decisions as they stand, and finish the close-out?"). The verdicts below are the reading's. The owner was not asked to confirm them one by one.
+**Read 2026-12-27, and confirmed by the owner the same day** (answer 247a: "Confirm the final reading", after being asked to look it over). The close-out itself was asked for by answer 246a, "Do all of it", to "Should I open and merge
+the four pull requests, withdraw clause 9, confirm those two decisions as they stand, and finish the close-out?".
 
 **All five clauses of SJL-16 read met.** The [milestone](sjl-16-close-out.md) holds the clauses. **Nothing is accepted**: review is deferred under [`docs/mvp.md`](../../mvp.md), and no independent person has read any of this.
 
