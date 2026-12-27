@@ -171,7 +171,7 @@ explains row T37 in two places. `HostCultureTests` holds every product project t
 
 **Broiler.VM**
 
-- Move the vectors pin to corpus revision 47 once Broiler.JS has merged it. Revision 46 retires the 61 notes SJL-11.4 answered, and 47 changes nothing here.
+- *(Closed 2026-12-27.)* The vectors pin is at corpus revision 47, where Broiler.VM has no difference left to note.
 - The next collection of closures should keep a listing of `src/i3-image-records/` taken just before the suite.
 - Broiler.JS's row IC7, the computed-key record, has no class in this family yet.
 

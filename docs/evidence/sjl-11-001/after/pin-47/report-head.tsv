@@ -1,0 +1,8 @@
+# engine: broiler-vm
+# corpus: Broiler-Platform/broiler.js@f9e2731e3545b04078b488daf3ee524f9026cbe5 content sha256 ba23feb73fc4325af97862d8fd59f61d98844acbbe0a9f0af6fa1844515cbf6b
+# vectors: 111377
+# match: 111377
+# classified-divergence: 0
+# difference: 0
+# divergence no longer holds: 0
+id	class	expected	rendered	verdict

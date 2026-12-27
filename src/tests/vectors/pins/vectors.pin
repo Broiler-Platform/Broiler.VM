@@ -3,9 +3,9 @@
 # The shared conformance vectors of the shared JavaScript libraries programme (milestone SJL-1): a
 # corpus whose home is the Broiler.JS repository, retained here as the archive of one named corpus
 # revision. `revision` is the Broiler.JS commit that carries it, an immutable commit and never a
-# branch name, and the corpus at that commit is at corpus revision 45 (its REVISIONS.md).
+# branch name, and the corpus at that commit is at corpus revision 47 (its REVISIONS.md).
 #
-# HOW IT WAS TAKEN. On 2026-12-03, with `git archive` of that commit, twice, into two files: the two
+# HOW IT WAS TAKEN. On 2026-12-27, with `git archive` of that commit, twice, into two files: the two
 # were byte-identical. The second was extracted into a fresh directory and its files hashed there,
 # independently of the in-memory reading the harness makes, which is what makes `content-sha256` a
 # reading rather than a copy of an earlier one. The command, which anybody with the Broiler.JS
@@ -13,7 +13,7 @@
 #
 #   git archive --format=tar.gz <revision> -- conformance/vectors ':(exclude)conformance/vectors/controls'
 #
-# WHAT IS HERE. One file of 2,360,714 bytes hashing to `archive-sha256`, which extracts to the 89
+# WHAT IS HERE. One file of 2,342,187 bytes hashing to `archive-sha256`, which extracts to the 89
 # files `content-sha256` is over: the number area's ten vector files, the numerics area's eight, the
 # text area's six, the Date area's seven, the Unicode area's five, the time-zone area's seven, the
 # Temporal area's six, the Intl area's five, the syntax area's six, the regular-expression area's
@@ -214,13 +214,20 @@
 # `5b224dca66cb76713d76407e0a5957c0ddfb05b4`, at both commits. Its header read, for revision 44: "the corpus at that
 # commit is at corpus revision 44", "On 2026-11-29" and "One file of 2,358,687 bytes hashing to `archive-sha256`"; the
 # number of files did not change.
+# Moved to revision 47 on 2026-12-27, after SJL-11.6: revision 46 retires this profile's 61 divergence fields of the
+# regular-expression area, rows S1, S10, M4, M7 and T3, every one it had left, which its SJL-11.4 cut-over corrected
+# (Broiler-Platform/Broiler.VM#255, `221e61b6`), and 258 of Broiler.JS's; revision 47 retires two more of Broiler.JS's.
+# No `out`, `per-engine` field, script or id changed. The commit is Broiler.JS's default branch after both merged
+# (Broiler-Platform/Broiler.JS#1249 and Broiler-Platform/Broiler.JS#1250). Its header read, for revision 45: "the corpus
+# at that commit is at corpus revision 45", "On 2026-12-03" and "One file of 2,360,714 bytes hashing to
+# `archive-sha256`"; the number of files did not change.
 
 suite broiler-js-vectors
 upstream Broiler-Platform/broiler.js
-revision 783e57592d09ac4410a169de6300fb8b7c9e7400
-archive git archive --format=tar.gz 783e57592d09ac4410a169de6300fb8b7c9e7400 -- conformance/vectors :(exclude)conformance/vectors/controls
-archive-sha256 69edadd2138246c8d70cc182ebb464788da99efe03d54bb1dfc40efe9beb8c26
-content-sha256 734b7d0608bfca28ac98e3f37b7ccd45994c27dce4fa83287d097dc06d0e528f
+revision f9e2731e3545b04078b488daf3ee524f9026cbe5
+archive git archive --format=tar.gz f9e2731e3545b04078b488daf3ee524f9026cbe5 -- conformance/vectors :(exclude)conformance/vectors/controls
+archive-sha256 201928991ba531ddd614395a46b84ec7f8a0ea3001ba0c97d5cbd9d89688852c
+content-sha256 ba23feb73fc4325af97862d8fd59f61d98844acbbe0a9f0af6fa1844515cbf6b
 files 89
 archived yes
-archived-at src/tests/vectors/pins/broiler-js-vectors-783e57592d09ac4410a169de6300fb8b7c9e7400.tar.gz
+archived-at src/tests/vectors/pins/broiler-js-vectors-f9e2731e3545b04078b488daf3ee524f9026cbe5.tar.gz
