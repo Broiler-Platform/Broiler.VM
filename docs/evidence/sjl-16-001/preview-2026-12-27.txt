@@ -1,0 +1,11 @@
+Broiler.VM 50113375730a8cbe82ad7eccd1761da9b7105c78, Broiler.JS b0706a478e887f332b9bb56e493ebd31db41fc12
+
+Broiler.VM: members of rule I5's register: 705 read, 0 found
+
+Broiler.JS: names of the areas' deletion lists: 90 read, 0 found
+
+Broiler.VM: packages on the allow-list: 8 read, 0 found
+
+The shared libraries' SL rules: 10 read, 0 found
+
+Refused areas: none, so no source pointer is owed (the ledger, docs/javascript-shared-libraries/status.md).
