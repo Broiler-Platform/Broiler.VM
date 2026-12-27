@@ -32,7 +32,7 @@ Read on 2026-12-27. What was plainly out of date was corrected the same day; the
 |---|---|
 | Broiler.VM: `docs/compositions.md`, the programme's README, roadmap and area pages, the support table | Say what is there today |
 | Broiler.VM: ADR 0014 | **Left for the close-out**: its revision, with decisions SJL-D-17 and SJL-D-18 confirmed or reopened by the owner |
-| Broiler.VM: the rule register's remarks | N18 and N23 say it. **The others are left for the close-out** |
+| Broiler.VM: the rule register's remarks | N18 and N23 say it. A search of groups I, K, L, N and R for words of a state to come ("not yet", "until SJL", the old matcher's name) finds only I3's, which its own note corrects |
 | Broiler.JS: `dependencies.md`, `public-api.md`, the plan pair, the maintenance draft | Say what is there today. **The pair's final state is left for the close-out** |
 | Broiler.JS: its compliance documents | The dashboard names the library and the data pin behind each shared area |
 | Broiler.Unicode: the README and the adapter guide | Name their consumers |
