@@ -14,8 +14,8 @@ logs, shard reports, per-run dumps, first takings and stage scratch. **All of it
 | `sjl-13-001/inputs/`, `sjl-12-001/corpus/`, `sjl-13-001/corpus/` | CI, the corpus tools and the diagnostic mapping read them |
 | `closures/` of `sjl-7-001`, `sjl-9-001` and `sjl-13-001` | `docs/compositions.md` declares each root's closure from them, under rules K2 to K4 and I7 |
 | `sjl-3-001/`'s collector, `transcript/`, `revision-check/` and `measurement-revised/` | SJL-3's third measurement is still to be taken |
-| `sjl-11-001/inputs/` | SJL-11.4 is still to be done |
-| `sjl-15-001/`'s judgement readings | SJL-15's exit reading is still to be taken |
+| `sjl-11-001/inputs/` | The rule of SJL-11 names them |
+| `sjl-15-001/`'s judgement readings | SJL-15's exit reading, taken 2026-12-24, rests on them |
 
 To read one pruned file, or to put a whole bundle back beside what is kept:
 

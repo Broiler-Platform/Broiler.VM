@@ -131,9 +131,9 @@ record is in Broiler.JS's `docs/evidence/lanes/`.
 | 5 | **SJL-7, part B**: the Unicode measurement, taken again. Its arm A is the code of 2026-12-27, and its lane collector is filed | Broiler.JS | A lane session | JSD-0031's fifth reason is answered for Broiler.JS |
 | 6 | **SJL-11.4**: Broiler.VM onto Broiler.Regex. [Package](milestones/sjl-11-regexp.md), [design](milestones/sjl-11-4-design.md) | Broiler.VM | Landed with JSD-0090. Its runs are read: parts A to D met, part E not met | `JsRegExpMatcher` is deleted and its public types are gone from the API baseline |
 | 7 | **SJL-11.6**: evidence and the clauses. [The exit reading](milestones/sjl-11-6-exit-reading.md) reads all thirteen met, confirmed by the owner on 2026-12-27 | Both | Nothing | Done |
-| 8 | **SJL-14.6**: the bundle's `manifest.json`, clauses 1 to 6, and the exit reading | Broiler.JS | 2 | Every clause is read |
+| 8 | **SJL-14.6**: [the exit reading](milestones/sjl-14-6-exit-reading.md) reads clauses 1 to 5 met, confirmed by the owner on 2026-12-27. Clause 6 and the bundle's `manifest.json` are left | Broiler.JS | 2 | Every clause is read |
 | 9 | **SJL-15.6**: done 2026-12-24. [The exit reading](milestones/sjl-15-6-exit-reading.md) reads all eleven clauses met; item 1's part J closes Broiler.JS's bundle | Both | Nothing | Done |
-| 10 | **SJL-16**: [close-out](milestones/sjl-16-close-out.md) | All | 7 and 8 | Its gate is met |
+| 10 | **SJL-16**: [close-out](milestones/sjl-16-close-out.md). Prepared: [the sweep](../evidence/sjl-16-001/README.md), and a draft of the maintenance model in Broiler.JS's `Broiler.ECMAScript/docs/maintenance.md` | All | 8, and decision 4 | Its gate is met |
 
 **Items 2 to 5, and item 1, share one lane** ([the sessions, with their commands](lane-sessions.md)) and can be taken in one sitting, one measurement at a time with nothing else
 running.
@@ -143,7 +143,7 @@ left in Broiler.VM, and no file item 1 runs.
 
 ### 4.2 Open decisions
 
-Each is the owner's. Decision 4 holds the gates; the others block nothing. Decisions 1 to 3 and 9 are taken.
+Each is the owner's. Decision 4 holds the gates and decision 10 a clause of SJL-16; the others block nothing. Decisions 1 to 3 and 9 are taken.
 
 | # | Question | Blocks | Recommendation |
 |---|---|---|---|
@@ -156,6 +156,8 @@ Each is the owner's. Decision 4 holds the gates; the others block nothing. Decis
 | 7 | **Is SJL-17.5's revision of `LibraryRunTests` acknowledged?** | Nothing | Acknowledge it |
 | 8 | **Do the readings taken under the standing direction stand?** Bundles `sjl-13-002`, `sjl-15-001` and `sjl-17-001` name theirs | Nothing | Let them stand unless one is overturned |
 | 9 | *Decided 2026-12-27 (answer 242a):* the shared frontend gets no edge to `Broiler.Regex`, which Broiler.JS's decision D65 had left for after SJL-11.4. See [the exit reading](milestones/sjl-11-6-exit-reading.md) | Nothing | Taken |
+| 10 | **Where do security reports go?** No repository has a `SECURITY.md`, and SJL-16.4's maintenance model has to name a contact | SJL-16's clause 4 | GitHub's private vulnerability reporting in each repository, and a short `SECURITY.md` that points to it |
+| 11 | **Three answers of Broiler.JS that the vectors keep as differences**: `` String.raw`}a` `` (answer 168a kept it, a fix to be asked later), `ja`'s hour cycle with `hour12: true`, and the Hebrew list before a word that is not Hebrew | Nothing | Fix the first; keep the other two as they are, since the library follows CLDR's data in both |
 
 ### 4.3 Small follow-ups
 
@@ -169,13 +171,19 @@ explains row T37 in two places. `HostCultureTests` holds every product project t
 
 **Broiler.VM**
 
+- Move the vectors pin to corpus revision 46 once Broiler.JS has merged it. It retires the 61 notes SJL-11.4 answered.
 - The next collection of closures should keep a listing of `src/i3-image-records/` taken just before the suite.
 - Broiler.JS's row IC7, the computed-key record, has no class in this family yet.
 
+**The shared Intl library**
+
+- A unit pattern without `{0}` is dropped, so Arabic "an hour" is written `1`; and the currency pattern of `ar-EG` and `fa` is the one for Latin digits. Eleven vectors, only in Broiler.JS, since
+  Broiler.VM's data has neither locale.
+
 **Broiler.RegEx**
 
-- Delete the scratch branch `sjl-11-2-control-b`, which its task 4.2 waits on.
-- Move its host job's Broiler.JS pin past SJL-11.5, with a dated record.
+- Delete the scratch branch `sjl-11-2-control-b`, which its task 4.2 waits on. It holds a planted fault, which the evidence cites as `deac674`, and its revert. The owner's to delete.
+- Its host job's Broiler.JS pin moves past SJL-11.5 on its branch `claude/host-job-pin` (2026-12-27), with the record.
 
 ### 4.4 What holds each gate
 

@@ -2,7 +2,7 @@
 
 What has happened, milestone by milestone. [The roadmap](roadmap.md) says what is left to do.
 
-**Last updated:** 2026-12-24, SJL-15's row. The ledger was condensed on 2026-12-18. Until then it opened with a running log of every change.
+**Last updated:** 2026-12-27, SJL-14's, SJL-11's and SJL-16's rows. The ledger was condensed on 2026-12-18. Until then it opened with a running log of every change.
 That log is this file at commit `a6660b14`, and each later change is in git.
 
 **Where things stand:** SJL-0 to SJL-15 and SJL-17 are in progress, SJL-16 is not started, and **nothing is
@@ -53,9 +53,9 @@ In delivery order.
 | SJL-17, collation | `In progress` | All read met | [JSD-0084](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0084-collation-moves-to-the-shared-intl-library.md), [JSD-0086](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0086-the-profile-collates-with-the-shared-intl-library.md) | [`sjl-17-001`](../evidence/sjl-17-001/README.md) |
 | SJL-11, regular expressions | `In progress` | **All read met** (2026-12-27, confirmed by the owner), clause 1 on weaker evidence: [the exit reading](milestones/sjl-11-6-exit-reading.md). The gate waits for SJL-7, and that for SJL-3. Both cut-overs are merged, `b2b226cd` and `221e61b6`. No clause: this family's part E, **not met**, and Broiler.JS's part B, not taken | [JSD-0081](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0081-regular-expressions-move-to-broiler-regex-under-its-owner-conditions.md) | [`sjl-11-001`](../evidence/sjl-11-001/README.md) |
 | SJL-13, the shared syntax library | `In progress` | All read met, some on weaker evidence | [JSD-0083](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0083-the-shared-syntax-library-and-the-wide-path.md), [JSD-0087](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0087-the-wide-path-parses-with-the-shared-syntax-library.md) | [`sjl-13-001`](../evidence/sjl-13-001/README.md), [`sjl-13-002`](../evidence/sjl-13-002/README.md) |
-| SJL-14, Broiler.JS's syntax | `In progress` | **None read.** The cut-over is merged as `83a9bd82`. Parts A, D, J and K met on weaker evidence and E to H met; **part C read not met**; **part I, clause 6, not taken** (observed) | JSD-0083 covers it | Broiler.JS's `sjl-14-001` |
+| SJL-14, Broiler.JS's syntax | `In progress` | **1 to 5 read met** (2026-12-27, confirmed by the owner), 2 and 3 on weaker evidence: [the exit reading](milestones/sjl-14-6-exit-reading.md). **Clause 6 is open**: part I, the parse measurement, is not taken. The cut-over is merged as `83a9bd82`. Part C is read not met and is no clause (observed) | JSD-0083 covers it | Broiler.JS's `sjl-14-001` |
 | SJL-15, static semantics | `In progress` | **All read met** (2026-12-24, confirmed by the owner), clause 5 and others on weaker evidence: [the exit reading](milestones/sjl-15-6-exit-reading.md). The gate waits for SJL-14 and SJL-3. Here, SJL-15.3 and SJL-15.4 are merged and parts A to I are met, and part S on weaker evidence since 2026-12-24; **part J is not met**. In Broiler.JS, the model is done and SJL-15.5 is done, commits 1 to 11 (the last by Broiler-Platform/Broiler.JS#1239, observed); its rule's parts A, C, D, E, H and I read met at `2e1c8ea9`, and part J is left. | [JSD-0088](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0088-static-semantics-move-to-the-shared-frontend.md), [JSD-0089](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0089-the-slice-path-is-rebuilt-on-the-shared-tree-and-model.md) | [`sjl-15-001`](../evidence/sjl-15-001/README.md) |
-| SJL-16, close-out | `Not started` | All unmet | | |
+| SJL-16, close-out | `Not started` | All unmet. Its sweep is written, and a first run finds nothing | | [`sjl-16-001`](../evidence/sjl-16-001/README.md) |
 
 **What this family ships today:** the shared libraries at `0.1.0-preview.13`, Broiler.Unicode at `0.1.0-preview.6`, and
 the vectors pin at corpus revision 45.

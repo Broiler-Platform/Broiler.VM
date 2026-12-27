@@ -1,0 +1,29 @@
+# Broiler.JS's deletion lists, from the area pages (docs/javascript-shared-libraries/areas/) as their dated notes correct them, name by name.
+# SJL-14's and SJL-15's lists are not here: their bundles' own search scripts hold them.
+# disposition: gone = declared nowhere in the engine; kept = a public forwarder or shell a decision keeps; in:<path> = gone from that file or folder only,
+#   because the name is a common one that another type also has. A row in `reading` is a passage, not a name, and no search decides it.
+milestone	names	disposition
+SJL-3	NumberCoercion ParseCore ParseCoreStatus integerPowersOfTen ParseHex ParseOctal ParseBinary IsWhiteSpaceOrLineTerminator RefineEstimate AddUlps ScaleToInteger	gone
+SJL-3	CoerceToNumber TryCoerceToUInt32 TryGetArrayIndex	kept
+SJL-3	ToECMAString RoundTrippable NumberToECMAString RoundScaled ToExactFraction ExactSignificantDigits Compare10Pow ShortestSignificantDigits FormatExponential	gone
+SJL-3	DecimalToBase DecimalToArbitrarySystem	kept
+SJL-3	BigIntLiteralToValue ParseBigIntRadix TryParseBigIntLiteral trimCharacters	gone
+SJL-4	TryStringToBigInt TryParseBigIntString TryParsePrefixedDigits BigIntegerToRadixString CompareToNumber	gone
+SJL-4	Shift	in:Broiler.JS/Broiler.JavaScript.BuiltIns/BigInt
+SJL-5	IsWellFormedUtf16 ToWellFormedUtf16 GetSubstitution UriHelper Base64DecodeResult DecodeBase64Chunk SkipAsciiWhitespace Base64Value TryParseHexByte HexDigitValue QuoteString	gone
+SJL-6	TryParseExtendedIso CoercedIntValue DaysFromCivil CivilFromDays IsoDayOfWeek IsoWeek WeeksInIsoYear IsValidISODate	gone
+SJL-6	IsLeapYear	gone
+SJL-6	DaysInMonth	in:Broiler.JS/Broiler.JavaScript.BuiltIns/Date
+SJL-6	ToDateTime invalidDate	in:Broiler.JS/Broiler.JavaScript.BuiltIns/Date/JSDate.cs
+SJL-6	DateParser	kept
+SJL-7	JSStringSpecialCasing	gone
+SJL-7	IsIdentifierStart IsIdentifierPart	in:Broiler.JS/Broiler.JavaScript.Parser/CharExtensions.cs
+SJL-8	IanaTimeZone IanaTimeZoneDatabase TzifReader	gone
+SJL-10	TemporalIsoString TemporalNonIso TemporalArithmeticCalendar TemporalCalendarMath IsValidTime IsValidISODateTime IsWithinIsoDateLimits AddISODate BalanceISOYearMonth RejectIncompatibleStyle	gone
+SJL-9	JSIntlDateTimeFormatEngine ExactRational JSIntlDefaultNumberingSystems FormatDayPeriod	gone
+SJL-11	ClampLargeQuantifiers RegexTiering GapScan TryRouteToBroiler FromNet RegExpValidator DecodeBracedUnicodeEscapes CreateRegex TryAppendEscape EscapePatternSource	gone
+SJL-11	RegExpUnicodeValidator	kept
+# reading: SJL-3 one of the two parseInt/parseFloat wrapper pairs; SJL-4 the bodies, inline clamps, masks, casts and duplicated helpers; SJL-5 the builders and
+# System.Text.Json for guest JSON; SJL-6 the inline tables and copies; SJL-7 the platform calls (IsValidNativeFunctionToStringName's char.IsLetter among them; the method stays), white-space lists and patch tables; SJL-8 and SJL-10 the zone
+# helpers, formatters and patterns; SJL-9 the members inside JSIntl; SJL-11 every Transform*, Rewrite*, Validate* and Expand* member, and the flag parsers;
+# SJL-17 the CompareInfo path. Each area's own bundle holds the search or the reading that decided it at its cut-over.
