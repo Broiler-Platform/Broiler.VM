@@ -157,7 +157,7 @@ Each is the owner's. Decision 4 holds the gates and decision 10 a clause of SJL-
 | 8 | **Do the readings taken under the standing direction stand?** Bundles `sjl-13-002`, `sjl-15-001` and `sjl-17-001` name theirs | Nothing | Let them stand unless one is overturned |
 | 9 | *Decided 2026-12-27 (answer 242a):* the shared frontend gets no edge to `Broiler.Regex`, which Broiler.JS's decision D65 had left for after SJL-11.4. See [the exit reading](milestones/sjl-11-6-exit-reading.md) | Nothing | Taken |
 | 10 | **Where do security reports go?** No repository has a `SECURITY.md`, and SJL-16.4's maintenance model has to name a contact | SJL-16's clause 4 | GitHub's private vulnerability reporting in each repository, and a short `SECURITY.md` that points to it |
-| 11 | **Three answers of Broiler.JS that the vectors keep as differences**: `` String.raw`}a` `` (answer 168a kept it, a fix to be asked later), `ja`'s hour cycle with `hour12: true`, and the Hebrew list before a word that is not Hebrew | Nothing | Fix the first; keep the other two as they are, since the library follows CLDR's data in both |
+| 11 | **Two answers of Broiler.JS that the vectors keep as differences**: `ja`'s hour cycle with `hour12: true`, and the Hebrew list before a word that is not Hebrew. *A third, `` String.raw`}a` ``, was decided on 2026-12-27 (answer 244a, which replaces 168a): it is fixed* | Nothing | Keep both as they are, since the library follows CLDR's data |
 
 ### 4.3 Small follow-ups
 
@@ -171,7 +171,7 @@ explains row T37 in two places. `HostCultureTests` holds every product project t
 
 **Broiler.VM**
 
-- Move the vectors pin to corpus revision 46 once Broiler.JS has merged it. It retires the 61 notes SJL-11.4 answered.
+- *(Closed 2026-12-27.)* The vectors pin is at corpus revision 47, where Broiler.VM has no difference left to note.
 - The next collection of closures should keep a listing of `src/i3-image-records/` taken just before the suite.
 - Broiler.JS's row IC7, the computed-key record, has no class in this family yet.
 
@@ -183,7 +183,7 @@ explains row T37 in two places. `HostCultureTests` holds every product project t
 **Broiler.RegEx**
 
 - Delete the scratch branch `sjl-11-2-control-b`, which its task 4.2 waits on. It holds a planted fault, which the evidence cites as `deac674`, and its revert. The owner's to delete.
-- Its host job's Broiler.JS pin moves past SJL-11.5 on its branch `claude/host-job-pin` (2026-12-27), with the record.
+- *(Closed 2026-12-27.)* Its host job's Broiler.JS pin moved past SJL-11.5, by [Broiler.RegEx#31](https://github.com/Broiler-Platform/Broiler.RegEx/pull/31).
 
 ### 4.4 What holds each gate
 
