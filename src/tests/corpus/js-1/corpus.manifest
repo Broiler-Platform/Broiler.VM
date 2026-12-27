@@ -180,3 +180,12 @@ source-text-an-empty-span|45e1486a1d0ed0087fbe60348d815e08666201dbe662d4750c0c21
 source-text-a-unit-named-twice|6ccab6500bff24ac5dc4d908e1752d985a19f70b8693f5368b578aa86a3a9dcb|wide|InvalidArtifact|InconsistentStructure|1633|-|-|-|-
 source-text-a-sound-row-that-verifies|d93b0a1be1fd1b95ddd20fa8beaebae55e33c75ab842a0539d8d0425813133ca|wide|Normal|NormalCompleted|0|1|-|-|-
 source-text-a-function-the-lowering-wrote|082e268ca3775a6f1f23da8de8b0d1f207929c00f0fbac1615583d984ee87ae2|wide|Normal|NormalCompleted|0|27|-|-|-
+class-code-a-row-naming-no-unit|cd78f4f110ba47664552e165d23ff86efa94f167238ed2f008ea05adb4ab207d|wide|InvalidArtifact|InconsistentStructure|1634|-|-|-|-
+class-code-a-row-for-a-strict-unit|ee6751ef60c91ccc891ce3bd053a5a10558aab707510cb7dc4fe93547ea5981f|wide|InvalidArtifact|InconsistentStructure|1634|-|-|-|-
+class-code-an-empty-run|5341e68524d5c95af438bf1213b60a273e81f23217907a69d677931d0934234d|wide|InvalidArtifact|InconsistentStructure|1634|-|-|-|-
+class-code-a-run-past-its-unit|e7150314e11e76be59e7e7a2b5c74a660c3691dc54b4447c968c8399a89e2157|wide|InvalidArtifact|InconsistentStructure|1634|-|-|-|-
+class-code-runs-that-overlap|4b91f5def93049e48bac25897214baf518552b65c2353847c0ade4e1a95c09a3|wide|InvalidArtifact|InconsistentStructure|1634|-|-|-|-
+class-code-runs-out-of-order|2e9abde4e9f6e43cacebd43d3f46648cd078c910924acd851bd7930abefc8d96|wide|InvalidArtifact|InconsistentStructure|1634|-|-|-|-
+class-code-sound-rows-that-verify|5aaa20e9d6fc180d77b0f56e6fcf6f13bba5877df962bd1d45132050bc680916|wide|Normal|NormalCompleted|0|1|-|-|-
+class-code-writes-the-lowering-marked|2749a7a7df95fa10278f6ace2f892e626f2b6eda885166103d13fb671a050560|wide|Normal|NormalCompleted|0|0TTR0|-|-|-
+class-code-across-a-yield-and-a-catch|e1933cb7812d84f751705932bf1cf2a7dd743ec829691bb7e819db49ec287181|wide|Normal|NormalCompleted|0|T1|-|-|-

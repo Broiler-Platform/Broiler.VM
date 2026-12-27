@@ -178,6 +178,7 @@ rather than a decision record.
 | [JSC-333](#jsc-333) | the plan's `broiler.javascript.regexp` row, delivery section 26's library row, workloads JSW-4, and the ledger's paragraph on `regexp-duplicate-named-groups` | Regular expressions are `Broiler.Regex`'s, an admitted package, and not a from-scratch matcher of this profile; the 19 files of the proposal are scored | [JSD-0090](decisions/0090-the-profile-on-broiler-regex.md) |
 | [JSC-334](#jsc-334) | the records of the four admitted stream packages' version and identity: `Directory.Packages.props`, the allow-list, rule I1's witnesses, the feed's README, the notices rows and the package baseline | The stream's four packages move to `0.1.0-preview.14` as published on 2026-12-27; the Intl library and its generator change, in answers this family's data does not reach | the publication of 2026-12-27; the owner's answer of that day, "Prepare Broiler.VM's move to the shared preview.14" |
 | [JSC-335](#jsc-335) | the support table's rows on locale-sensitive and on calendar and time-zone behaviour | Each names the shared library its algorithms are in, as the number row does since JSC-297 | the shared JavaScript libraries programme's SJL-16.3; [JSD-0085](decisions/0085-the-profile-on-the-shared-intl-library.md), [JSD-0077](decisions/0077-the-profile-on-the-shared-time-zones-and-calendars.md) |
+| [JSC-336](#jsc-336) | the artifact format's section kinds, the diagnostic registry and the retained corpus | A class's superclass expression and computed keys are strict in a sloppy unit, by an optional section, kind 17 | [JSD-0091](decisions/0091-class-code-is-strict-in-a-sloppy-unit.md) |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14449,3 +14450,16 @@ status changes.
 **Authority and date.** The shared JavaScript libraries programme's work package SJL-16.3, which asks each support document
 to name the library behind a fixed surface; decisions [JSD-0085](decisions/0085-the-profile-on-the-shared-intl-library.md) and
 [JSD-0077](decisions/0077-the-profile-on-the-shared-time-zones-and-calendars.md). 2026-12-27.
+
+### JSC-336
+
+**Where:** the artifact format's section kinds, the [diagnostic registry](diagnostics/registry.txt) and the retained corpus `js-1`.
+
+**What they said.** A unit's strictness is its flag, for all of its code. So a class's superclass expression and computed keys were sloppy
+code in a sloppy unit, against ECMA-262 11.2.2, and no document of the plan named it.
+
+**What replaced it.** An optional section, kind 17, names the runs of a sloppy unit's code that are class code, and the executor holds their
+writes, deletes and direct evaluations to strict rules. The registry gains `1634 MalformedClassCode` at revision 20, and the corpus nine
+entries. No retained artifact changes.
+
+**Authority and date.** [JSD-0091](decisions/0091-class-code-is-strict-in-a-sloppy-unit.md). 2026-12-27.

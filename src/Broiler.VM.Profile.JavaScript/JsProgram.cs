@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   20
-// Annotated:        20/20
-// Exempt:           48
-// Human-reviewed:   0/20
+// Relevant units:   21
+// Annotated:        21/21
+// Exempt:           49
+// Human-reviewed:   0/21
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         4/4
+// Criteria:         5/4
 // Resource impact:  2/10 max
-// Unverified:       20
+// Unverified:       21
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -88,6 +88,39 @@ internal sealed class JsCodeUnit
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=22CEE5
     // Broiler-Human:        PENDING
     internal bool IsStrict => (Flags & JsFormat.FunctionFlags.Strict) != 0;
+
+    /// <summary>
+    /// The runs of a sloppy unit's code that are class code, in ascending order, or <see langword="null"/>
+    /// where it has none (JSD-0091).
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=C7AC87
+    // Broiler-Human:        PENDING
+    internal (uint Start, uint End)[]? ClassCode { get; set; }
+
+    /// <summary>
+    /// Whether the instruction at <paramref name="offset"/> is strict-mode code: the unit is, or the
+    /// instruction lies in one of its runs of class code.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B14368
+    // Broiler-Falsified-If: an instruction inside a run of class code of a sloppy unit is answered sloppy, or one outside every run is answered strict
+    // Broiler-Human:        PENDING
+    internal bool IsStrictAt(int offset)
+    {
+        if (ClassCode is not { } runs)
+        {
+            return IsStrict;
+        }
+
+        foreach (var (start, end) in runs)
+        {
+            if ((uint)offset < end)
+            {
+                return (uint)offset >= start;
+            }
+        }
+
+        return false;
+    }
 
     /// <summary>Whether the unit is an arrow function.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=784C8F

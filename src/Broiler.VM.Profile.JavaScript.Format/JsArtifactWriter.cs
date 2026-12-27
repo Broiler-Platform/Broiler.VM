@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   42
-// Annotated:        42/42
+// Relevant units:   43
+// Annotated:        43/43
 // Exempt:           0
-// Human-reviewed:   0/42
+// Human-reviewed:   0/43
 // IP risk:          None
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  1/10 max
-// Unverified:       42
+// Unverified:       43
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -641,6 +641,28 @@ public static class JsArtifactWriter
         {
             JavaScriptArtifactWriter.WriteVarUInt(buffer, function);
             JavaScriptArtifactWriter.WriteVarUInt(buffer, referrer);
+        }
+
+        return buffer.ToArray();
+    }
+
+    /// <summary>Encodes the class-code section body (JSD-0091).</summary>
+    /// <remarks>
+    /// A count of rows, then per row the unit and the code offsets its run starts at and ends before.
+    /// Every figure is a variable-length integer, and the count is written as told.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=63C889
+    // Broiler-Human:        PENDING
+    public static byte[] ClassCode((uint FunctionIndex, uint Start, uint End)[] rows)
+    {
+        var buffer = new System.Collections.Generic.List<byte>();
+        JavaScriptArtifactWriter.WriteVarUInt(buffer, (ulong)rows.Length);
+
+        foreach (var (function, start, end) in rows)
+        {
+            JavaScriptArtifactWriter.WriteVarUInt(buffer, function);
+            JavaScriptArtifactWriter.WriteVarUInt(buffer, start);
+            JavaScriptArtifactWriter.WriteVarUInt(buffer, end);
         }
 
         return buffer.ToArray();

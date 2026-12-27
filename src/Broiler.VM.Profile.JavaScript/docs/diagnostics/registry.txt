@@ -1,6 +1,6 @@
 # broiler.javascript.slice diagnostic-code registry
 #
-# registry-revision: 19
+# registry-revision: 20
 # published-at-milestone: JS-3a (revision 1), JS-3b (revision 2), JS-4 (revision 3), JSW-2 (revision 4),
 #                         JSW-5 (revisions 5, 6, 7 and 9), JSW-8 (revisions 8 and 10),
 #                         JSN-1 (revisions 11 and 12); revision 13 at no milestone (JSeal V14, the
@@ -15,7 +15,8 @@
 #                         (phase F3, the source-text section of proposed decision JSD-0037,
 #                         JSC-259, not an accepted stage); revision 19 at no milestone (SJL-13.3's
 #                         step 1, the registry commit of JSD-0083 decision D12, not an accepted
-#                         stage)
+#                         stage); revision 20 at no milestone (the class-code section of decision
+#                         JSD-0091, JSC-336, not an accepted stage)
 # owning-decision: JSD-0009
 # format-version: 1, 2
 # feature-manifest: broiler.javascript.slice, broiler.javascript.wide, broiler.javascript.numeric
@@ -166,6 +167,7 @@
 1631|MalformedScriptDeclarations|core-result|InconsistentStructure|functions|corpus|script-declarations-a-row-for-a-function|15
 1632|MalformedScriptReferrers|core-result|InconsistentStructure|functions|corpus|script-referrers-a-row-for-a-function|16
 1633|MalformedSourceText|core-result|InconsistentStructure|functions|corpus|source-text-a-span-past-its-text|18
+1634|MalformedClassCode|core-result|InconsistentStructure|functions|corpus|class-code-a-row-for-a-strict-unit|20
 1901|Truncated|core-result|Truncated|reader|corpus|a-truncated-payload|1
 1902|MalformedEncoding|core-result|MalformedEncoding|reader|corpus|an-overlong-variable-length-integer|1
 1903|ReaderStopped|core-result|InconsistentStructure|reader|defensive|every bounded-read status this build was compiled against has its own arm, so this one answers a status the reader does not currently have|1

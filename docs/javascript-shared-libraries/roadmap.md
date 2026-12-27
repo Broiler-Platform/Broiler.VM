@@ -168,8 +168,8 @@ explains row T37 in two places. `HostCultureTests` holds every product project t
 
 - *(Closed 2026-12-27.)* The vectors pin is at corpus revision 48, where Broiler.VM has no difference left to note.
 - The next collection of closures should keep a listing of `src/i3-image-records/` taken just before the suite.
-- Broiler.JS's row IC7 is one case of a wider defect here: in a sloppy function a class's superclass expression and computed keys are not strict. [The finding, with a design that waits for the
-  owner](../evidence/class-code-strictness/README.md).
+- *(Closed 2026-12-27.)* Broiler.JS's row IC7 was one case of a wider defect here: in a sloppy function a class's superclass expression and computed keys were not strict. Both engines are corrected
+  ([the finding and its checks](../evidence/class-code-strictness/README.md)). Vectors for the shared corpus are left, and Broiler.JS's case of a `yield` or an `await` in the expression.
 
 **The shared Intl library**
 

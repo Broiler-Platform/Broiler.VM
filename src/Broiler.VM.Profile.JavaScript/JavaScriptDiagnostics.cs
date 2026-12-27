@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   7
 // Annotated:        7/7
-// Exempt:           72
+// Exempt:           73
 // Human-reviewed:   0/7
 // IP risk:          Low
 // Security risk:    High
@@ -49,7 +49,7 @@ namespace Broiler.VM.Profile.JavaScript;
 /// predicate's own record calls a worse record than one block on the vocabulary.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=EAD910
+// Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=684362
 // Broiler-Human:        PENDING
 public enum JavaScriptDiagnosticCode
 {
@@ -558,6 +558,17 @@ public enum JavaScriptDiagnosticCode
     /// it grants nothing.
     /// </remarks>
     MalformedSourceText = 1633,
+
+    /// <summary>
+    /// The class-code section disagrees with itself, with the function table or with the code.
+    /// </summary>
+    /// <remarks>
+    /// <b>One code for every structural disagreement the bytes can show</b> (JSD-0091): a row for a unit
+    /// past the table, or for a strict one, whose code needs no row; and a run that is empty, that leaves
+    /// its unit's code, or that starts before the run before it ends. What it cannot say is that the run
+    /// is a class's code: a row grants nothing, and can only make a failing write or delete throw.
+    /// </remarks>
+    MalformedClassCode = 1634,
 
     // ---- 1900: the bounded reader's own statuses, mapped -----------------------------------
 

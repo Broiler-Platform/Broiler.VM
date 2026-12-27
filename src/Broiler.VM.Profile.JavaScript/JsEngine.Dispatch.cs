@@ -130,7 +130,7 @@ internal sealed partial class JsEngine
     /// instruction pointer are integers and are handed back when the step stops.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=A042AA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=B79155
     // Broiler-Falsified-If: an instantiation over a per-opcode step mode runs more or fewer than one charged instruction per call, the block instantiation stops anywhere but at the first boundary after its first instruction at which JsBaselineBlocks.StopsAfter holds, or the interpreted instantiation behaves differently from the loop before it was made generic
     // Broiler-Human:        PENDING
     internal JsValue ExecuteCore<TMode>(JsProgram program, int unitIndex, JsEnvironment? environment, JsValue thisValue, JsValue[] actualArguments, JsScriptFunction? self,
@@ -517,7 +517,7 @@ internal sealed partial class JsEngine
                                 // what the arm below does; strict code gets the `ReferenceError` the
                                 // language gives, because the alternative — a silent global — is the
                                 // defect strict mode exists to make impossible.
-                                if (strict && !HasProperty(Realm.GlobalObject, target))
+                                if (unit.IsStrictAt(current) && !HasProperty(Realm.GlobalObject, target))
                                 {
                                     sp--;
                                     ThrowReferenceError(target + " is not defined");
@@ -527,7 +527,7 @@ internal sealed partial class JsEngine
                                     JsValue.Object(Realm.GlobalObject),
                                     target,
                                     stack[--sp],
-                                    strict);
+                                    unit.IsStrictAt(current));
 
                                 pc += 3;
                                 break;
@@ -636,7 +636,7 @@ internal sealed partial class JsEngine
                                 EvalBoundary(scopes, code[pc + 1]),
                                 names[U16(code, pc + 1)],
                                 stack[--sp],
-                                strict);
+                                unit.IsStrictAt(current));
 
                             pc += 4;
                             break;
@@ -665,7 +665,7 @@ internal sealed partial class JsEngine
 
                         case JsOpcode.DeleteEvalName:
                             stack[sp++] = DeleteEvalName(
-                                EvalBoundary(scopes, code[pc + 1]), names[U16(code, pc + 1)], strict);
+                                EvalBoundary(scopes, code[pc + 1]), names[U16(code, pc + 1)], unit.IsStrictAt(current));
 
                             pc += 4;
                             break;
@@ -758,7 +758,7 @@ internal sealed partial class JsEngine
                             {
                                 var value = stack[--sp];
                                 var target = stack[--sp];
-                                SetProperty(target, names[U16(code, pc)], value, strict);
+                                SetProperty(target, names[U16(code, pc)], value, unit.IsStrictAt(current));
                                 stack[sp++] = value;
                                 pc += 3;
                                 break;
@@ -775,7 +775,7 @@ internal sealed partial class JsEngine
 
                                 stack[sp - 1] = HasProperty(holder, name)
                                     ? GetProperty(stack[sp - 1], name)
-                                    : strict
+                                    : unit.IsStrictAt(current)
                                         ? ThrowReferenceError(name + " is not defined")
                                         : JsValue.Undefined;
 
@@ -792,12 +792,12 @@ internal sealed partial class JsEngine
                                 // THE PROPERTY IS ASKED FOR IN SLOPPY CODE TOO, because `stillExists` is
                                 // step 1 of SetMutableBinding whatever the mode, and a proxy sees the
                                 // question. Until 2026-10-04 sloppy code skipped it (JSC-258).
-                                if (!HasProperty(target.AsObject(), name) && strict)
+                                if (!HasProperty(target.AsObject(), name) && unit.IsStrictAt(current))
                                 {
                                     ThrowReferenceError(name + " is not defined");
                                 }
 
-                                SetProperty(target, name, value, strict);
+                                SetProperty(target, name, value, unit.IsStrictAt(current));
                                 stack[sp++] = value;
                                 pc += 3;
                                 break;
@@ -817,7 +817,7 @@ internal sealed partial class JsEngine
                                 var value = stack[--sp];
                                 var key = stack[--sp];
                                 var target = stack[--sp];
-                                SetIndexed(target, key, value, strict);
+                                SetIndexed(target, key, value, unit.IsStrictAt(current));
                                 stack[sp++] = value;
                                 pc++;
                                 break;
@@ -943,7 +943,7 @@ internal sealed partial class JsEngine
                                 // may not have asked, and as an exception where it said it wanted to
                                 // know. A `false` nobody reads is how a frozen property gets treated as
                                 // deleted by the code after it.
-                                if (!went && strict)
+                                if (!went && unit.IsStrictAt(current))
                                 {
                                     ThrowTypeError("Cannot delete property '" + key + "'");
                                 }
@@ -976,7 +976,7 @@ internal sealed partial class JsEngine
                                     ? holder.DeleteOwnSymbol(property.AsSymbol())
                                     : holder.DeleteOwnProperty(property.AsString());
 
-                                if (!removed && strict)
+                                if (!removed && unit.IsStrictAt(current))
                                 {
                                     ThrowTypeError(
                                         "Cannot delete property '" +
@@ -1067,10 +1067,10 @@ internal sealed partial class JsEngine
 
                                 if (!key.IsSymbol)
                                 {
-                                    SetSuper(start, receiver, key.AsString(), value, strict);
+                                    SetSuper(start, receiver, key.AsString(), value, unit.IsStrictAt(current));
                                 }
                                 else if (!SetSymbolWithReceiver(start, key.AsSymbol(), value, receiver) &&
-                                    strict)
+                                    unit.IsStrictAt(current))
                                 {
                                     ThrowTypeError("Cannot assign to a read only Symbol-keyed property");
                                 }

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   8
-// Annotated:        8/8
+// Relevant units:   10
+// Annotated:        10/10
 // Exempt:           0
-// Human-reviewed:   0/8
+// Human-reviewed:   0/10
 // IP risk:          None
 // Security risk:    Medium
-// Criteria:         0/0
+// Criteria:         1/0
 // Resource impact:  3/10 max
-// Unverified:       8
+// Unverified:       10
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -92,7 +92,7 @@ public sealed partial class JsCompiler
     /// was written would have collapsed the middle two and been wrong about both.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=C8E219
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=F0B4B1
     // Broiler-Human:        PENDING
     private void CompileClass(ClassNode node, string inferredName)
     {
@@ -124,7 +124,7 @@ public sealed partial class JsCompiler
 
         if (heritage)
         {
-            CompileExpression(node.Heritage!);
+            CompileClassCode(node.Heritage!);
         }
 
         // THE PRIVATE NAMES ARE DECLARED AFTER THE HERITAGE IS COMPILED, because the heritage is
@@ -206,7 +206,7 @@ public sealed partial class JsCompiler
             }
             else
             {
-                CompileExpression(computed);
+                CompileClassCode(computed);
             }
 
             Emit(JsOpcode.Closure, (ushort)CompileFunction(method.Function, JsTreeFacts.At(method), key, isMethod: true));
@@ -249,6 +249,52 @@ public sealed partial class JsCompiler
     }
 
     /// <summary>
+    /// Lowers a class's superclass expression or one of its computed keys, which are strict mode code in
+    /// whatever unit the class stands in (ECMA-262 11.2.2; JSD-0091).
+    /// </summary>
+    /// <remarks>
+    /// In a sloppy unit the run is recorded, so the executor holds its writes, its deletes and its direct
+    /// evaluations to strict rules. <b>It is recorded only where an instruction of it reads the
+    /// strictness</b>, so <c>class A extends B</c> says nothing and its artifact is the one it was. A class
+    /// nested in the expression is inside the run already, and a function in it is a unit of its own.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=7978E4
+    // Broiler-Human:        PENDING
+    private void CompileClassCode(Expression expression)
+    {
+        if (strict)
+        {
+            CompileExpression(expression);
+            return;
+        }
+
+        var start = buffer.Code.Count;
+        strict = true;
+        CompileExpression(expression);
+        strict = false;
+
+        for (var at = start; at < buffer.Code.Count; at += JsOpcodes.InstructionWidth((JsOpcode)buffer.Code[at]))
+        {
+            if (ReadsStrictness((JsOpcode)buffer.Code[at]))
+            {
+                buffer.ClassCode.Add((start, buffer.Code.Count));
+                return;
+            }
+        }
+    }
+
+    /// <summary>Whether the executor's arm for <paramref name="opcode"/> asks whether the code it runs in is strict.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=7A1BE1
+    // Broiler-Falsified-If: an instruction whose executor arm reads the strictness of its code is answered false, so a run of class code that holds it alone gets no row
+    // Broiler-Human:        PENDING
+    private static bool ReadsStrictness(JsOpcode opcode) => opcode is
+        JsOpcode.StoreGlobal or JsOpcode.StoreEvalName or JsOpcode.DeleteEvalName or
+        JsOpcode.GetObjectBinding or JsOpcode.SetObjectBinding or
+        JsOpcode.SetProperty or JsOpcode.SetIndex or JsOpcode.StoreSuperProperty or
+        JsOpcode.DeleteProperty or JsOpcode.DeleteIndex or
+        JsOpcode.CallEval or JsOpcode.CallEvalSpread;
+
+    /// <summary>
     /// Lowers one field, private member or static block into a record on the constructor.
     /// </summary>
     /// <remarks>
@@ -257,7 +303,7 @@ public sealed partial class JsCompiler
     /// the initialiser are pushed and consumed by the one instruction, and the pair beneath them is
     /// read rather than popped.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=217BAA
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=5D61CD
     // Broiler-Human:        PENDING
     private void CompileClassElement(SyntaxNode member)
     {
@@ -301,7 +347,7 @@ public sealed partial class JsCompiler
         }
         else
         {
-            CompileExpression(computed);
+            CompileClassCode(computed);
         }
 
         if (member is MethodDefinition element)

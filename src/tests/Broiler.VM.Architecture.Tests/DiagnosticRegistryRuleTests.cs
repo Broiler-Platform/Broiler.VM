@@ -176,10 +176,15 @@ public sealed class DiagnosticRegistryRuleTests
         // front end's mapping recorded as a split row. Thirteen are reached by a retained source and
         // three are defensive, and no code is given a changed meaning. It is published at no
         // milestone.
-        Assert.Equal(72, Vocabulary.Count);
+        //
+        // Revision 20 is ONE CORE CODE, the class-code section (JSD-0091, JSC-336), and THE SEAM HALF
+        // DOES NOT GROW: no source is refused for it. One code covers every clause of a row that
+        // disagrees with itself, the function table or the code, and the retained `class-code-*`
+        // entries tell the clauses apart. It is published at no milestone.
+        Assert.Equal(73, Vocabulary.Count);
         Assert.Equal(46, SeamVocabulary.Count);
         Assert.Equal(Vocabulary.Count + SeamVocabulary.Count, Registry.Count);
-        Assert.Equal(19, DiagnosticRegistry.Revision);
+        Assert.Equal(20, DiagnosticRegistry.Revision);
 
         // The two vocabularies live in two assemblies that cannot see each other, so the one thing
         // no compiler could catch is a number used in both. Nothing else in the build reads both
@@ -376,10 +381,10 @@ public sealed class DiagnosticRegistryRuleTests
         // Sixty-seven since revision 13, whose two eval scope rows name retained entries, and
         // sixty-eight since revision 14, whose BigInt constant row names one, sixty-nine since
         // revision 15, whose script-declarations row names one, seventy since revision 16, whose
-        // script-referrers row names one, and seventy-one since revision 18, whose source-text
-        // row names one.
+        // script-referrers row names one, seventy-one since revision 18, whose source-text row
+        // names one, and seventy-two since revision 20, whose class-code row names one.
         Assert.Equal(
-            71,
+            72,
             Registry.Count(static row => row.Reachability == "corpus"));
         // Twenty-nine since revision 17, whose JSON module row names a retained `.json` source, and
         // forty-two since revision 19, whose thirteen reachable rows each name a retained source.
