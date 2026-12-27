@@ -1,4 +1,8 @@
-Broiler.VM 50113375730a8cbe82ad7eccd1761da9b7105c78, Broiler.JS b0706a478e887f332b9bb56e493ebd31db41fc12, with the control planted
+Broiler.VM b92a5d41b90369f89d666b81dbcf94a3102f6382
+Broiler.JS 752159b0783e468ef2ed252754a34d41d66ae128
+Broiler.Regex 606751db9f8cceda453f83aa3e41ac5e79d31fa8
+Broiler.Unicode 3c20e35e725f5bb56a1a04c9d8e0d6195d80b879
+With the control planted
 
 Broiler.VM: members of rule I5's register: 705 read, 1 found
   Broiler.VM.Profile.JavaScript.JsNumberFormat.ToRadixString (SJL-3.4): (control):2
@@ -6,7 +10,19 @@ Broiler.VM: members of rule I5's register: 705 read, 1 found
 Broiler.JS: names of the areas' deletion lists: 90 read, 1 found
   RoundTrippable (SJL-3): Broiler.JS/(control):2
 
+Broiler.Regex: names of its deletion list: 5 read, 1 found
+  StepLimit (SJL-11): (control):1
+
+Broiler.Unicode: names of its deletion list: 5 read, 4 found
+  GetBinaryProperty (SJL-7): a decision keeps it, and it is not declared
+  GetScript (SJL-7): a decision keeps it, and it is not declared
+  GetScriptExtensions (SJL-7): a decision keeps it, and it is not declared
+  GetGeneralCategory (SJL-7): a decision keeps it, and it is not declared
+
 Broiler.VM: packages on the allow-list: 8 read, 0 found
+
+The engines and Broiler.Regex: project files, for a Unicode package with tables: 78 read, 1 found
+  Broiler.JS: (control) references Broiler.Unicode.Tables
 
 The shared libraries' SL rules: 10 read, 0 found
 

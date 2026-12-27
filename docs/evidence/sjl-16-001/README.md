@@ -7,8 +7,9 @@ asks for the sweep. The run that decides the clause is taken at the close-out, a
 |---|---|
 | [`sweep.py`](sweep.py) | The sweep: deleted members in both engines, the package allow-list, the shared libraries' `SL` rules |
 | [`deletions-broiler-js.tsv`](deletions-broiler-js.tsv) | Broiler.JS's deletion lists, name by name, from the area pages |
+| [`deletions-components.tsv`](deletions-components.tsv) | The same for Broiler.Regex and Broiler.Unicode |
 | [`preview-2026-12-27.txt`](preview-2026-12-27.txt) | A first run, to find faults early: nothing found |
-| [`preview-2026-12-27-control.txt`](preview-2026-12-27-control.txt) | The same with one deleted member planted in each engine: both are reported |
+| [`preview-2026-12-27-control.txt`](preview-2026-12-27-control.txt) | The same with one fault for each engine, each component and the table packages: all five are reported |
 
 **What the first run said before its list was corrected.** Three names, none a survivor: `DaysInMonth`, which is also the name of Temporal's own getters;
 `IsValidNativeFunctionToStringName`, of which SJL-7 replaced one line and not the method; and rule I1's admission probe, a project its test makes and deletes.
@@ -17,4 +18,22 @@ asks for the sweep. The run that decides the clause is taken at the close-out, a
 - **Passages without a name of their own**, such as an inline clamp or a copied loop. The list's last comment names them. Each area's bundle holds the search that decided them.
 - **SJL-14's and SJL-15's lists in Broiler.JS.** Their bundles' own scripts hold them. SJL-15's was run again on 2026-12-27 on the tree the preview names and found nothing. SJL-14's
   lists hits for a reading and gives no verdict of its own; it was not run again.
-- **The component repositories' lists**, Broiler.Regex's and Broiler.Unicode's, which the close-out still has to add.
+- **Broiler.Unicode's loose lookups.** SJL-7's list deletes them "once no consumer needs them". Nothing the sweep reads uses them, but the package is public, so whether they go is the owner's
+  (the roadmap's decision 12). The sweep holds that they are still declared, so that their removal is a decision and not an accident.
+
+**The sweep's reading was corrected on 2026-12-27, before any verdict.** Its first form read only declarations with a modifier, missed nested generic types and arrays of tuples, and took the
+wrong name from an expression-bodied member with a generic type, so it could have missed a survivor. It now reads all of these, and its result on the engines is the same.
+
+## The records SJL-16.2 and SJL-16.3 ask for
+
+Read on 2026-12-27. What was plainly out of date was corrected the same day; the close-out reads them once more.
+
+| Record | State |
+|---|---|
+| Broiler.VM: `docs/compositions.md`, the programme's README, roadmap and area pages, the support table | Say what is there today |
+| Broiler.VM: ADR 0014 | **Left for the close-out**: its revision, with decisions SJL-D-17 and SJL-D-18 confirmed or reopened by the owner |
+| Broiler.VM: the rule register's remarks | N18 and N23 say it. **The others are left for the close-out** |
+| Broiler.JS: `dependencies.md`, `public-api.md`, the plan pair, the maintenance draft | Say what is there today. **The pair's final state is left for the close-out** |
+| Broiler.JS: its compliance documents | The dashboard names the library and the data pin behind each shared area |
+| Broiler.Unicode: the README and the adapter guide | Name their consumers |
+| Broiler.Regex: `docs/roadmap.md` | Closed on 2026-12-27, by [Broiler.RegEx#31](https://github.com/Broiler-Platform/Broiler.RegEx/pull/31) |

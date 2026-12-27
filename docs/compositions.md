@@ -591,7 +591,7 @@ about regular expressions was stale in the same direction**: the translation ont
 the platform's engine was replaced by a matcher this profile owns, and rule N18
 asserts over the profile's product assemblies that none of them constructs a
 platform matcher at all — so the clause described an approximation the checkout
-had already stopped making.
+had already stopped making. *(Since 2026-12-24 that matcher is `Broiler.Regex`, an admitted package, [JSC-333](../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-333).)*
 
 **BigInt is the survivor of that list, and what changed about it today ran the
 other way.** Until 2026-09-08 the wide front end **admitted** a BigInt literal

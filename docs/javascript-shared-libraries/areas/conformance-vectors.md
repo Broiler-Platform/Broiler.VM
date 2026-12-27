@@ -2,7 +2,7 @@
 
 **Delivered by:** [SJL-1](../milestones/sjl-1-shared-conformance-vectors.md), then extended by every
 area milestone. **Home:** the Broiler.JS repository (decision [SJL-D-1](../decisions.md#sjl-d-1)).
-Broiler.VM receives the corpus as a pinned archive. **Status:** design.
+Broiler.VM receives the corpus as a pinned archive. **Status:** built, and live in both engines ([the ledger](../status.md)); this page is its design.
 
 ---
 

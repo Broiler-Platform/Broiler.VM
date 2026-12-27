@@ -1,7 +1,7 @@
 # Area: text algorithms: whitespace, UTF-16 helpers, substitution, URI, base64 and hex, JSON lexing
 
 **Delivered by:** [SJL-5](../milestones/sjl-5-text-algorithms.md). **Library:**
-`Broiler.ECMAScript.Algorithms`. **Status:** design; its verdict is [JSD-0070](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0070-text-algorithms-move-to-the-shared-algorithms-library.md),
+`Broiler.ECMAScript.Algorithms`. **Status:** built, and live in both engines ([the ledger](../status.md)); this page is its design; its verdict is [JSD-0070](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0070-text-algorithms-move-to-the-shared-algorithms-library.md),
 all six sub-areas accepted on 2026-10-14. Observations marked *(reading)* are to be confirmed by vectors.
 
 ---

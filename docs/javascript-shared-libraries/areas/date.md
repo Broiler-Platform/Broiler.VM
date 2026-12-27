@@ -1,7 +1,7 @@
 # Area: Date arithmetic, the Date string grammar and Date formatting
 
 **Delivered by:** [SJL-6](../milestones/sjl-6-date.md). **Library:**
-`Broiler.ECMAScript.Algorithms`. **Status:** design; its verdict is [JSD-0072](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md), all four sub-areas accepted
+`Broiler.ECMAScript.Algorithms`. **Status:** built, and live in both engines ([the ledger](../status.md)); this page is its design; its verdict is [JSD-0072](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md), all four sub-areas accepted
 and decision SJL-D-19 recorded on 2026-10-15. Observations marked *(reading)* are to be confirmed by
 vectors.
 

@@ -8,7 +8,7 @@
 
 **Static semantics** are in [static-semantics.md](static-semantics.md) and delivered by SJL-15.
 
-**Library:** `Broiler.ECMAScript.Frontend`. **Status:** design. Feature statements come from reading
+**Library:** `Broiler.ECMAScript.Frontend`. **Status:** built, and live in both engines ([the ledger](../status.md)); this page is its design. Feature statements come from reading
 both front ends at Broiler.VM `88d8b51d` and Broiler.JS `44a214dc`.
 
 *(Added 2026-10-19, at SJL-12.1.)* [JSD-0080](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0080-the-shared-frontend-contract-and-the-in-place-preparation.md)

@@ -4,7 +4,7 @@
 conditions of SJL-7.1; otherwise the Broiler.JS repository (decision
 [SJL-D-1](../decisions.md#sjl-d-1) (b), taken on 2026-10-11). **Data:** the owner holds the
 generator and the pins, and each engine embeds the tables (decision
-[SJL-D-6](../decisions.md#sjl-d-6) (c)). **Status:** design; its verdict is [JSD-0074](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0074-unicode-moves-to-broiler-unicode-under-the-owner-conditions.md), all six sub-areas
+[SJL-D-6](../decisions.md#sjl-d-6) (c)). **Status:** built, and live in both engines ([the ledger](../status.md)); this page is its design; its verdict is [JSD-0074](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0074-unicode-moves-to-broiler-unicode-under-the-owner-conditions.md), all six sub-areas
 accepted and placed with Broiler.Unicode under its owner conditions, and decision SJL-D-6 recorded, on
 2026-10-16. Data comparisons below were made by decoding the generated tables of both sides without executing
 either engine.
