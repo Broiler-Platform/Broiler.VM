@@ -1,7 +1,7 @@
 # Area: Temporal core
 
 **Delivered by:** [SJL-10](../milestones/sjl-10-temporal.md). **Library:**
-`Broiler.ECMAScript.Algorithms`. **Status:** design. Observations marked *(reading)* are to be
+`Broiler.ECMAScript.Algorithms`. **Status:** built, and live in both engines ([the ledger](../status.md)); this page is its design. Observations marked *(reading)* are to be
 confirmed by vectors or by the reference dataset.
 
 ---

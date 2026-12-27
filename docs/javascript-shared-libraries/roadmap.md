@@ -124,22 +124,16 @@ record is in Broiler.JS's `docs/evidence/lanes/`.
 
 | # | Work | Repository | Waits on | Done when |
 |---|---|---|---|---|
-| 1 | **SJL-15's judged runs in Broiler.JS**: the runs of its rule's parts, at the base `18345e2b` and the second after commit `2e1c8ea9`. SJL-15.5 is done. [Plan](milestones/sjl-15-judged-runs-plan.md) | Broiler.JS | Part J on the workstation, at `18345e2b` and `2e1c8ea9`; parts A, C, D, E, H and I read met, in [Broiler.JS#1243](https://github.com/Broiler-Platform/Broiler.JS/pull/1243) | Each part is read |
+| 1 | **SJL-15, part J**: the compile measurement, at `18345e2b` and `2e1c8ea9`. The rule's other parts and all eleven clauses are read met | Broiler.JS | A lane session | Part J is read. It is no gate clause |
 | 2 | **SJL-14, part I**: the parse measurement | Broiler.JS | A lane session | Part I is read (clause 6) |
 | 3 | **SJL-3, part C**: the third and last measurement, under [its revised rule](../evidence/sjl-3-001/decision-rule-revised-2026-11-18.md), with [its lane collector](../evidence/sjl-3-001/collect-lane.py) | Broiler.VM | A lane session | Part C is read (clause 13) |
 | 4 | **SJL-11.5, part B**: the regular-expression measurement. Its lane collector is filed | Broiler.JS | A lane session | Part B is read. It is no gate clause |
 | 5 | **SJL-7, part B**: the Unicode measurement, taken again. Its arm A is the code of 2026-12-27, and its lane collector is filed | Broiler.JS | A lane session | JSD-0031's fifth reason is answered for Broiler.JS |
-| 6 | **SJL-11.4**: Broiler.VM onto Broiler.Regex. [Package](milestones/sjl-11-regexp.md), [design](milestones/sjl-11-4-design.md) | Broiler.VM | Landed with JSD-0090. Its runs are read: parts A to D met, part E not met | `JsRegExpMatcher` is deleted and its public types are gone from the API baseline |
-| 7 | **SJL-11.6**: evidence and the clauses. [The exit reading](milestones/sjl-11-6-exit-reading.md) reads all thirteen met, confirmed by the owner on 2026-12-27 | Both | Nothing | Done |
-| 8 | **SJL-14.6**: [the exit reading](milestones/sjl-14-6-exit-reading.md) reads clauses 1 to 5 met, confirmed by the owner on 2026-12-27. Clause 6 and the bundle's `manifest.json` are left | Broiler.JS | 2 | Every clause is read |
-| 9 | **SJL-15.6**: done 2026-12-24. [The exit reading](milestones/sjl-15-6-exit-reading.md) reads all eleven clauses met; item 1's part J closes Broiler.JS's bundle | Both | Nothing | Done |
-| 10 | **SJL-16**: [close-out](milestones/sjl-16-close-out.md). Prepared: [the sweep](../evidence/sjl-16-001/README.md), and a draft of the maintenance model in Broiler.JS's `Broiler.ECMAScript/docs/maintenance.md` | All | 8, and decision 4 | Its gate is met |
+| 6 | **SJL-14.6**: [the exit reading](milestones/sjl-14-6-exit-reading.md) reads clauses 1 to 5 met, confirmed by the owner on 2026-12-27. Clause 6 and the bundle's `manifest.json` are left | Broiler.JS | 2 | Every clause is read |
+| 7 | **SJL-16**: [close-out](milestones/sjl-16-close-out.md). Prepared: [the sweep](../evidence/sjl-16-001/README.md) over all four repositories, and a draft of the maintenance model in Broiler.JS's `Broiler.ECMAScript/docs/maintenance.md` | All | 3 and 6, and decisions 4 and 10 | Its gate is met |
 
-**Items 2 to 5, and item 1, share one lane** ([the sessions, with their commands](lane-sessions.md)) and can be taken in one sitting, one measurement at a time with nothing else
-running.
-
-**Items 1 and 6 touch different repositories** and can run side by side. Item 6 changes the validator that SJL-13
-left in Broiler.VM, and no file item 1 runs.
+**Items 1 to 5 share one lane** ([the sessions, with their commands](lane-sessions.md)) and can be taken in one sitting, one measurement at a time with nothing else running. Items 2 and 3 hold the
+gates, so they come first.
 
 ### 4.2 Open decisions
 
@@ -158,6 +152,7 @@ Each is the owner's. Decision 4 holds the gates and decision 10 a clause of SJL-
 | 9 | *Decided 2026-12-27 (answer 242a):* the shared frontend gets no edge to `Broiler.Regex`, which Broiler.JS's decision D65 had left for after SJL-11.4. See [the exit reading](milestones/sjl-11-6-exit-reading.md) | Nothing | Taken |
 | 10 | **Where do security reports go?** No repository has a `SECURITY.md`, and SJL-16.4's maintenance model has to name a contact | SJL-16's clause 4 | GitHub's private vulnerability reporting in each repository, and a short `SECURITY.md` that points to it |
 | 11 | **Two answers of Broiler.JS that the vectors keep as differences**: `ja`'s hour cycle with `hour12: true`, and the Hebrew list before a word that is not Hebrew. *A third, `` String.raw`}a` ``, was decided on 2026-12-27 (answer 244a, which replaces 168a): it is fixed* | Nothing | Keep both as they are, since the library follows CLDR's data |
+| 12 | **Do Broiler.Unicode's loose lookups go?** SJL-7's list deletes them "once no consumer needs them". No engine and no `Broiler.Regex` uses `Broiler.Unicode.Properties` any more, but it is a public package | Nothing | Keep them, with their warning, and mark the four lookups obsolete in the next release |
 
 ### 4.3 Small follow-ups
 
@@ -193,7 +188,7 @@ No milestone is accepted, because review is deferred under [`docs/mvp.md`](../mv
 SJL-3  (clause 13) ──► SJL-4 (clause 9), SJL-5, SJL-6, SJL-7, SJL-8, SJL-12
 SJL-7, SJL-8       ──► SJL-9 ──► SJL-17
 SJL-6, SJL-8       ──► SJL-10
-SJL-7              ──► SJL-11 (SJL-11.4, SJL-11.6)
+SJL-7              ──► SJL-11
 SJL-7, SJL-12      ──► SJL-13 ──► SJL-14 (clause 6) ──► SJL-15
 all of them        ──► SJL-16
 ```
@@ -300,13 +295,13 @@ cannot be reported met while owing one of them.
 | [SJL-8](milestones/sjl-8-time-zones-and-calendars.md) | Time zones and calendars | SJL-3 | Live |
 | [SJL-9](milestones/sjl-9-locale-data-and-intl.md) | Locale data and Intl | SJL-7, SJL-8 | Live |
 | [SJL-10](milestones/sjl-10-temporal.md) | Temporal core | SJL-6, SJL-8 | Live |
-| [SJL-11](milestones/sjl-11-regexp.md) | Regular expressions, from Broiler.RegEx | SJL-7 | **Live in Broiler.JS only** |
+| [SJL-11](milestones/sjl-11-regexp.md) | Regular expressions, from Broiler.RegEx | SJL-7 | Live |
 | [SJL-12](milestones/sjl-12-frontend-contract.md) | The frontend contract | SJL-0; SJL-3 to exit | Done |
 | [SJL-13](milestones/sjl-13-shared-syntax-and-vm.md) | The shared syntax library, and Broiler.VM on it | SJL-12, SJL-3, SJL-7 | Live |
-| [SJL-14](milestones/sjl-14-broiler-js-syntax.md) | Broiler.JS on the shared syntax library | SJL-13 | Live, through a bridge. One measurement and the exit reading left |
-| [SJL-15](milestones/sjl-15-static-semantics.md) | Shared static semantics | SJL-13, SJL-14 | Live in Broiler.VM. **In progress in Broiler.JS** |
+| [SJL-14](milestones/sjl-14-broiler-js-syntax.md) | Broiler.JS on the shared syntax library | SJL-13 | Live. One measurement left, clause 6 |
+| [SJL-15](milestones/sjl-15-static-semantics.md) | Shared static semantics | SJL-13, SJL-14 | Live. One measurement left, no clause |
 | [SJL-17](milestones/sjl-17-collation.md) | Collation | SJL-9 | Live |
-| [SJL-16](milestones/sjl-16-close-out.md) | Close-out | Every other milestone | **Not started** |
+| [SJL-16](milestones/sjl-16-close-out.md) | Close-out | Every other milestone | Prepared, **not started** |
 
 ---
 
@@ -314,8 +309,6 @@ cannot be reported met while owing one of them.
 
 | Milestone | Rules | Records |
 |---|---|---|
-| SJL-11.4, SJL-11.6 | N18's vacuity guard re-pointed; N10's baseline loses the matcher's public types; I5 gains the deleted members | A JSD, "The profile on Broiler.Regex", with its JSC entries; an exclusion for the code that leaves assurance coverage; `Component.md` section 3 closed in Broiler.JS |
-| SJL-15.5, SJL-15.6 | None | Broiler.JS's record closing Modernization invariant 3; `public-api.md` for the types SJL-15.5 empties |
 | SJL-16 | Every rule whose remarks the end state made stale | ADR 0014's revision; final JSC entries; both plan pairs' final state; the maintenance model |
 
 ---

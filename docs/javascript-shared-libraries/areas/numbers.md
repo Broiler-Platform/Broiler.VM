@@ -1,7 +1,7 @@
 # Area: number conversion (the pilot)
 
 **Delivered by:** [SJL-3](../milestones/sjl-3-number-conversion-pilot.md). **Library:**
-`Broiler.ECMAScript.Algorithms` (decision `SJL-D-2`). **Status:** design. Members are named as they
+`Broiler.ECMAScript.Algorithms` (decision `SJL-D-2`). **Status:** built, and live in both engines ([the ledger](../status.md)); this page is its design. Members are named as they
 exist on 2026-10-11, at Broiler.VM `88d8b51d` and Broiler.JS `44a214dc`. Statements about what a
 script would observe are **readings of the code**, marked *(reading)*. They are confirmed or refuted
 by the vectors of SJL-1, not by this document.

@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """SJL-16.1, the sweep: clause 1 of SJL-16's gate, against the trees as they stand.
 
-    python3 -I docs/evidence/sjl-16-001/sweep.py --vm . --broiler-js ../Broiler.JS [--out <file>] [--control]
+    python3 -I docs/evidence/sjl-16-001/sweep.py --vm . --broiler-js ../Broiler.JS --broiler-regex ../Broiler.RegEx \
+        --broiler-unicode ../Broiler.Unicode [--out <file>] [--control]
 
-1. No member on a deletion list is declared in either engine. Broiler.VM's list is rule I5's register, which the rule's own
+1. No member on a deletion list is declared in either engine or in the two component repositories, whose list is
+   deletions-components.tsv. Broiler.VM's list is rule I5's register, which the rule's own
    test holds with the compiler's syntax tree; this is a second look, over text. Broiler.JS's is deletions-broiler-js.tsv
    and the search scripts of bundles sjl-14-001 and sjl-15-001, which are named here and run on their own.
-2. Every admitted package is referenced, and every shared package referenced is admitted (rule I1's allow-list).
+2. Every admitted package is referenced, and every shared package referenced is admitted (rule I1's allow-list). Neither
+   engine and no package either takes references a Unicode package that carries tables (decision SJL-D-6 (c)).
 3. Every SL rule is active in the shared libraries' register, with a test.
 4. Every refused area's source pointers exist.
 
 It reads declarations by their shape on one line, so it can report a name another type declares: a finding is a question to
-read, and an empty list is the answer the gate asks for. --control plants one deleted member in memory in each engine and
-expects both to be reported. The exit code is 1 where anything is found.
+read, and an empty list is the answer the gate asks for. --control changes the trees in memory only: it plants one
+deleted member in each engine and in Broiler.Regex, takes a kept one from Broiler.Unicode, and adds one reference to a package
+with tables. All five have to be reported. The exit code is 1 where anything is found.
 """
 
 from __future__ import annotations
@@ -28,12 +32,16 @@ HERE = Path(__file__).resolve().parent
 # Rule I1's test makes this project, builds it and deletes it again, so no project file in the tree references for it.
 MADE_BY_A_TEST = "Broiler.VM.Profile.JavaScript.AdmissionProbe"
 RULES = "src/tests/Broiler.VM.Architecture.Tests"
-WORD = r"[A-Za-z_][\w.]*(?:<[^;(){}]*>)?(?:\[[,\s]*\])*\??"
-TYPE = re.compile(r"^\s*(?:(?:public|internal|private|protected|file|static|sealed|abstract|readonly|ref|partial|unsafe)\s+)*"
-                  r"(?:class|struct|interface|enum|record(?:\s+(?:class|struct))?|delegate\s+\S+)\s+(\w+)")
+GENERIC = r"<(?:[^<>=;{}]|<(?:[^<>=;{}]|<[^<>=;{}]*>)*>)*>"
+SUFFIX = r"(?:\??\[[,\s]*\])*[?*]*"
+WORD = rf"[A-Za-z_][\w.]*(?:{GENERIC})?{SUFFIX}"
+TYPE = re.compile(r"^\s*(?:\[[^\]]*\]\s*)*(?:(?:public|internal|private|protected|file|static|sealed|abstract|readonly|ref|partial|unsafe|new)\s+)*"
+                  rf"(?:class|struct|interface|enum|record(?:\s+(?:class|struct))?|delegate\s+(?:\([^()]*\){SUFFIX}|{WORD}))\s+(\w+)")
+# A member with no modifier is private, so none is required; a statement that starts with one of these words is not a declaration.
+STATEMENT = r"(?!(?:return|throw|new|await|yield|else|goto|case|using|namespace|in|out|is|as|when|where|from|select|join|let|orderby|var)\b)"
 MEMBER = re.compile(r"^\s*(?:\[[^\]]*\]\s*)*(?:(?:public|internal|private|protected|static|readonly|const|override|virtual|abstract|sealed|"
-                    r"async|extern|unsafe|new|partial|volatile|required|ref|implicit|explicit)\s+)+"
-                    rf"(?:\([^()]*\)\??|{WORD})\s+(\w+)\s*(?:<[^>()]*>)?\s*(?:[({{=;]|=>|$)")
+                    r"async|extern|unsafe|new|partial|volatile|required|ref|implicit|explicit|event|fixed)\s+)*"
+                    rf"{STATEMENT}(?:\([^()]*\){SUFFIX}|{WORD})\s+(?:[\w.]+(?:{GENERIC})?\.)?(\w+)\s*(?:{GENERIC})?\s*(?:[({{=;\[]|=>|$)")
 
 
 def git(tree: Path, *arguments: str) -> str:
@@ -85,12 +93,30 @@ def broiler_js(tree: Path, control: bool) -> tuple[list[str], int]:
     files = sources(tree, "Broiler.JS")
     if control:
         files["Broiler.JS/(control)"] = ["internal static class Planted", "    private static bool RoundTrippable(double value) => true;"]
+    return listed_names(files, rows("deletions-broiler-js.tsv"))
+
+
+def component(tree: Path, repository: str, folder: str, control: bool) -> tuple[list[str], int]:
+    files = sources(tree, folder)
+    mine = [row[1:] for row in rows("deletions-components.tsv") if row[0] == repository]
+    if control:
+        _, names, disposition = mine[0]
+        if disposition == "gone":
+            files["(control)"] = [f"internal static class {names.split()[0]}"]
+        else:  # Nothing on this list is gone yet, so the fault is a kept name taken away.
+            files = {path: lines for path, lines in files.items() if not any(f" {names.split()[0]}(" in line for line in lines)}
+    return listed_names(files, mine)
+
+
+def rows(name: str) -> list[list[str]]:
+    lines = (HERE / name).read_text(encoding="utf-8").splitlines()
+    return [line.split("\t") for line in lines if line and not line.startswith(("#", "milestone\t", "repository\t"))]
+
+
+def listed_names(files: dict[str, list[str]], listed_rows: list[list[str]]) -> tuple[list[str], int]:
     names = declarations(files)
     problems, count = [], 0
-    for line in (HERE / "deletions-broiler-js.tsv").read_text(encoding="utf-8").splitlines():
-        if not line or line.startswith(("#", "milestone\t")):
-            continue
-        milestone, listed, disposition = line.split("\t")
+    for milestone, listed, disposition in listed_rows:
         for name in listed.split():
             count += 1
             scope = disposition[3:] if disposition.startswith("in:") else ""
@@ -116,6 +142,20 @@ def packages(tree: Path) -> tuple[list[str], int]:
     return problems, len(admitted)
 
 
+def table_packages(trees: list[tuple[str, Path]], control: bool) -> tuple[list[str], int]:
+    """Project and version files that reference a Unicode package with tables of its own. Tests and probes may."""
+    carries = re.compile(r'<PackageReference\s+Include="(Broiler\.Unicode\.(?:Tables|Properties|Emoji\.StringProperties|Cldr\.LocaleData))"')
+    skip = re.compile(r"(^|/)(tests?|benchmarks?|samples?|probes?)/|Tests/|\.Tests\.", re.I)
+    problems, count = [], 0
+    for name, tree in trees:
+        texts = {p: (tree / p).read_text(encoding="utf-8-sig") for p in git(tree, "ls-files", "*.csproj", "*.props", "*.targets").splitlines() if not skip.search(p)}
+        if control and name == "Broiler.JS":
+            texts["(control)"] = '<PackageReference Include="Broiler.Unicode.Tables" />'
+        count += len(texts)
+        problems += [f"{name}: {path} references {package}" for path, text in texts.items() for package in carries.findall(re.sub(r"<!--.*?-->", "", text, flags=re.S))]
+    return problems, count
+
+
 def shared_rules(tree: Path) -> tuple[list[str], int]:
     folder = tree / "Broiler.ECMAScript" / "Broiler.ECMAScript.Architecture.Tests"
     register = json.loads((folder / "rules.register.json").read_text(encoding="utf-8"))
@@ -135,16 +175,23 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--vm", required=True)
     parser.add_argument("--broiler-js", required=True)
+    parser.add_argument("--broiler-regex", required=True)
+    parser.add_argument("--broiler-unicode", required=True)
     parser.add_argument("--out")
     parser.add_argument("--control", action="store_true")
     args = parser.parse_args()
     vm, js = Path(args.vm).resolve(), Path(args.broiler_js).resolve()
-    lines = [f"Broiler.VM {git(vm, 'rev-parse', 'HEAD').strip()}, Broiler.JS {git(js, 'rev-parse', 'HEAD').strip()}{', with the control planted' if args.control else ''}"]
+    regex, unicode = Path(args.broiler_regex).resolve(), Path(args.broiler_unicode).resolve()
+    trees = [("Broiler.VM", vm), ("Broiler.JS", js), ("Broiler.Regex", regex), ("Broiler.Unicode", unicode)]
+    lines = [f"{name} {git(tree, 'rev-parse', 'HEAD').strip()}" for name, tree in trees] + (["With the control planted"] if args.control else [])
     total = 0
     for title, (problems, count) in (
             ("Broiler.VM: members of rule I5's register", broiler_vm(vm, args.control)),
             ("Broiler.JS: names of the areas' deletion lists", broiler_js(js, args.control)),
+            ("Broiler.Regex: names of its deletion list", component(regex, "Broiler.Regex", "Broiler.Regex", args.control)),
+            ("Broiler.Unicode: names of its deletion list", component(unicode, "Broiler.Unicode", "src", args.control)),
             ("Broiler.VM: packages on the allow-list", packages(vm)),
+            ("The engines and Broiler.Regex: project files, for a Unicode package with tables", table_packages(trees[:3], args.control)),
             ("The shared libraries' SL rules", shared_rules(js))):
         total += len(problems)
         lines += ["", f"{title}: {count} read, {len(problems)} found"] + [f"  {p}" for p in problems]

@@ -177,6 +177,7 @@ rather than a decision record.
 | [JSC-331](#jsc-331) | the records of the four admitted stream packages' version and identity: `Directory.Packages.props`, the allow-list, rule I1's witnesses, the feed's README and the notices rows | The stream's four packages move to `0.1.0-preview.13` as published on 2026-11-28, at SJL-15's pin commit, the algorithms, Intl and generator packages' code unchanged and the syntax package carrying SJL-15.2's semantic model, off by default | the publication of 2026-11-28 on the owner's answer of 2026-11-27; JSD-0088's decision D-pin; JSD-0083's decision D30, read on the owner's answer of 2026-11-29 |
 | [JSC-333](#jsc-333) | the plan's `broiler.javascript.regexp` row, delivery section 26's library row, workloads JSW-4, and the ledger's paragraph on `regexp-duplicate-named-groups` | Regular expressions are `Broiler.Regex`'s, an admitted package, and not a from-scratch matcher of this profile; the 19 files of the proposal are scored | [JSD-0090](decisions/0090-the-profile-on-broiler-regex.md) |
 | [JSC-334](#jsc-334) | the records of the four admitted stream packages' version and identity: `Directory.Packages.props`, the allow-list, rule I1's witnesses, the feed's README, the notices rows and the package baseline | The stream's four packages move to `0.1.0-preview.14` as published on 2026-12-27; the Intl library and its generator change, in answers this family's data does not reach | the publication of 2026-12-27; the owner's answer of that day, "Prepare Broiler.VM's move to the shared preview.14" |
+| [JSC-335](#jsc-335) | the support table's rows on locale-sensitive and on calendar and time-zone behaviour | Each names the shared library its algorithms are in, as the number row does since JSC-297 | the shared JavaScript libraries programme's SJL-16.3; [JSD-0085](decisions/0085-the-profile-on-the-shared-intl-library.md), [JSD-0077](decisions/0077-the-profile-on-the-shared-time-zones-and-calendars.md) |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14434,3 +14435,17 @@ numbering system's symbols, which this family's does not, so rule N28's tables s
 
 **Authority and date.** The publication by Broiler.JS's run 52142389741, and the owner's answer of the same day, "Prepare
 Broiler.VM's move to the shared preview.14". 2026-12-27.
+
+### JSC-335
+
+**Where:** [`support.md`](support.md) section 2, the rows "Locale-sensitive behaviour" and "Calendar and time-zone behaviour".
+
+**What they said.** The data each answer comes from, and not where the algorithms are.
+
+**What replaced it.** Each also names the admitted shared library whose algorithms this profile runs over its own tables:
+`Broiler.ECMAScript.Intl` since SJL-9.4, and `Broiler.ECMAScript.Algorithms` since SJL-8.5. No surface, data version or
+status changes.
+
+**Authority and date.** The shared JavaScript libraries programme's work package SJL-16.3, which asks each support document
+to name the library behind a fixed surface; decisions [JSD-0085](decisions/0085-the-profile-on-the-shared-intl-library.md) and
+[JSD-0077](decisions/0077-the-profile-on-the-shared-time-zones-and-calendars.md). 2026-12-27.

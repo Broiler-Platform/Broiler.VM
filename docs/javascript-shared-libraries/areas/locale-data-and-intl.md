@@ -4,7 +4,7 @@
 [SJL-17](../milestones/sjl-17-collation.md) for collation. **Libraries:** `Broiler.ECMAScript.Intl`
 (algorithms), over locale data that Broiler.VM's generator produces from its pins, both moved to the
 Broiler.JS repository, and that each engine embeds (decisions [SJL-D-22](../decisions.md#sjl-d-22)
-(a) and [SJL-D-6](../decisions.md#sjl-d-6) (c)). **Status:** design. Observations marked *(reading)*
+(a) and [SJL-D-6](../decisions.md#sjl-d-6) (c)). **Status:** built, and live in both engines ([the ledger](../status.md)); this page is its design. Observations marked *(reading)*
 are to be confirmed by vectors and reference datasets.
 
 ---

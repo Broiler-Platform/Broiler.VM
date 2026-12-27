@@ -1,7 +1,7 @@
 # Area: numerics: integer conversions, Float16, Math kernels, exact rounding and BigInt
 
 **Delivered by:** [SJL-4](../milestones/sjl-4-numerics.md). **Library:**
-`Broiler.ECMAScript.Algorithms`. **Status:** design; its verdict is [JSD-0067](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0067-numerics-move-to-the-shared-algorithms-library.md),
+`Broiler.ECMAScript.Algorithms`. **Status:** built, and live in both engines ([the ledger](../status.md)); this page is its design; its verdict is [JSD-0067](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0067-numerics-move-to-the-shared-algorithms-library.md),
 all four sub-areas accepted on 2026-10-13. Observations marked *(reading)* are to be confirmed by vectors.
 
 ---

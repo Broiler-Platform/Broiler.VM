@@ -1,0 +1,7 @@
+# The component repositories' deletion lists, from areas/regexp.md section 5 and areas/unicode.md section 5, name by name.
+# disposition: as in deletions-broiler-js.tsv; kept = the list deletes it only "once no consumer needs them", which its owner decides.
+repository	milestone	names	disposition
+Broiler.Regex	SJL-11	StepLimit Budget RegexOverflowException CaseFolding CaseFoldingData	gone
+Broiler.Unicode	SJL-7	GetBinaryProperty GetScript GetScriptExtensions GetGeneralCategory JSStringSpecialCasing	kept
+# reading: SJL-11 the start-position reset, the fast path's early exit, the stack guard, the continuation-passing matcher (its folder Matching/ is gone), the
+# loose property lookup and the static cache. Broiler.Regex's part A of bundle sjl-11-001 read them at its cut-over.

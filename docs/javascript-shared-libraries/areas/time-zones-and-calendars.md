@@ -5,7 +5,7 @@ time-data generator and pins in the Broiler.JS repository (decision
 [SJL-D-1](../decisions.md#sjl-d-1) (b-iii)), whose tables each engine embeds (decision
 [SJL-D-6](../decisions.md#sjl-d-6) (c)); and the zone algorithms and the table decoder in
 `Broiler.ECMAScript.Algorithms`. The identity `Broiler.ECMAScript.TimeData` is reserved for a data
-package that a later decision may publish. **Status:** design.
+package that a later decision may publish. **Status:** built, and live in both engines ([the ledger](../status.md)); this page is its design.
 
 ---
 

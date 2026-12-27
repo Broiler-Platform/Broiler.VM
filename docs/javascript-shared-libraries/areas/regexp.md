@@ -1,7 +1,7 @@
 # Area: regular expressions
 
 **Delivered by:** [SJL-11](../milestones/sjl-11-regexp.md). **Owner:** Broiler.RegEx (package
-`Broiler.Regex`). **Status:** design; its verdict is [JSD-0081](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0081-regular-expressions-move-to-broiler-regex-under-its-owner-conditions.md), all six sub-areas accepted and placed
+`Broiler.Regex`). **Status:** built, and live in both engines ([the ledger](../status.md)); this page is its design; its verdict is [JSD-0081](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0081-regular-expressions-move-to-broiler-regex-under-its-owner-conditions.md), all six sub-areas accepted and placed
 with Broiler.RegEx under its owner conditions, and decision SJL-D-14 recorded, on 2026-10-21. Behaviour statements
 about Broiler.Regex come from its source at `c1422f4d`, which is the commit its preview.4 package was built from.
 
