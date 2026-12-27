@@ -8,6 +8,9 @@
 
 **Date:** 2026-12-24.
 
+*(Added 2026-12-27, at SJL-11.6, as JSD-0081's decision D19 asks.)* **This family's measurement, part E of bundle `sjl-11-001`, reads not met: a slower but bounded matcher.** It is no clause of the gate. The
+figures are in the bundle's `measurement/` and nowhere else.
+
 **Owner:** the JavaScript profile owner. **Co-signers:** the core architecture owner, for rules I1, I5, N10 and N18 and the composition register. **Both roles are held by one person** (EX-30), and this
 record does not claim that anyone independent has read it.
 

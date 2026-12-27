@@ -92,6 +92,11 @@ the owner confirmed them on 2026-12-24 (answer 239a, "Confirm & open the PR"). S
 files that stop on fuel and pass at ten times the allowances; 10 and 5 in C4 (c'), whose re-runs agree; and one native row in C4 (e), which stops on fuel at both commits with ten times the wall. No row is in C3.
 Part B's comparison also reports differences in the sub-populations the rule does not judge: the messages, and the slice path's own refusals of the same inputs.
 
+**SJL-11.6, taken 2026-12-25 to 2026-12-27 at the after commit:** [`after/publication/`](after/publication/identity.txt), every JavaScript root but Android's published and run in three modes, its closures those of
+[`cutover/`](cutover/README.md) byte for byte; [`after/rules.log`](after/rules.log), the architecture tests with the image records placed for rule I3; and [`after/differential/`](after/differential/report.txt), the
+regular-expression probes against Node 22, retained without a rule (JSD-0081, decision D38). That Node has no `RegExp.escape`, which is most of what differs. The clauses are read in
+[the exit reading](../../javascript-shared-libraries/milestones/sjl-11-6-exit-reading.md).
+
 **Owner and reviewer:** one person holds every role (EX-30), and nobody independent has read this bundle.
 
 **State:** rules and correspondence, 2026-10-25, at SJL-11.1; this family's engine-level runs of the
@@ -424,3 +429,4 @@ reads an exclusion's definition, as in bundles `sjl-3-001` to `sjl-12-001`.
 | ID | Status | Exclusion |
 |---|---|---|
 | (none) | | No exclusion is defined at SJL-11.1, and none is planned. A later exclusion takes the next free identifier and is defined in this table |
+| EX-137 | Open | **The regular-expression code that left this component's assurance coverage** *(added 2026-12-27, at SJL-11.6, as JSD-0081's decision D28 asks)*. The types and members rule I5 registers for SJL-11.4 (`src/tests/Broiler.VM.Architecture.Tests/retired-members.json`) left the JavaScript family's sources at the after commit `221e61b6`: `JsRegExpMatcher.cs` whole, Format's two readers of the Unicode tables that only it used, and the realm's flag, `source` and escape helpers. What computes them now is `Broiler.Regex` `0.1.0-preview.6`, whose own assurance covers it in the Broiler.Regex repository (`assurance.manifest.json`, `HUMAN_REVIEW.md`). No rule of this component reads those units, their human review is that repository's, and this component's assurance figures no longer count them. The adapter, `JsRealm.RegExp.Matcher.cs`, and `JsRegularExpressionValidator` stay here and stay covered. EX-125 and EX-127 to EX-136 say the same of the earlier areas |

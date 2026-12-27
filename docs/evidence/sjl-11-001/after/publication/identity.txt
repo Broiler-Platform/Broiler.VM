@@ -1,0 +1,7 @@
+bundle sjl-11-001, the closures at the after commit
+collected 2026-12-25T09:03:32Z
+commit 221e61b6434e70559aa5aef4a2e5f9fdb5673fbb
+tree clean
+product-sources sha256=9deb407cb9c10ffeca1c92d4e54653dbafaef8f8d0b8760f3a816698cae57da3 over 5434 entries of `git ls-tree -r`, every path outside docs/ and outside any docs/ directory
+sdk 10.0.405
+machine Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39 x86_64 cpus=4

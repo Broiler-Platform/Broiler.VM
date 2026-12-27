@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "capturedUtc": "2026-12-25T09:03:48.310011+00:00",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "driver": {
+    "path": "<scratch>/afterx/eng/run-differential.py",
+    "sha256": "a0fe941ef340f1e40be2fdde0b29376590727de01516a526a40ce988e877c2ec"
+  },
+  "environment": {
+    "TZ": "UTC",
+    "PYTHONIOENCODING": "utf-8",
+    "DOTNET_CLI_UI_LANGUAGE": "en-US"
+  },
+  "engines": [
+    {
+      "name": "broiler-vm",
+      "executable": "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli",
+      "scriptArgs": [
+        "--quiet",
+        "{probe}"
+      ],
+      "moduleArgs": [
+        "--quiet",
+        "--module",
+        "{probe}"
+      ],
+      "sourceRoot": "<scratch>/afterx",
+      "resolvedExecutable": "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli",
+      "binaries": [
+        {
+          "path": "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.ECMAScript.Algorithms.dll",
+          "sha256": "2cc3691d6450f1f1a197d6f062d10c5dd5761991ce74b5c64bee8b9497028174"
+        },
+        {
+          "path": "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.ECMAScript.Frontend.dll",
+          "sha256": "7f364e06c5addfdb0486600dd35c5487723f3a8f5cdacabf908bd10c996970c5"
+        },
+        {
+          "path": "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.ECMAScript.Intl.dll",
+          "sha256": "b44c4e2d684ee3b5a9d2e4ab5825957cd34a772d1133614d9d07394882889e9f"
+        },
+        {
+          "path": "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.Regex.dll",
+          "sha256": "dbc27afef07fe8ed44d8f926fc6937ebaaf59cdbaa0aa384fbeae01de9803947"
+        },
+        {
+          "path": "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.Unicode.Algorithms.dll",
+          "sha256": "17905af02db9e6cef5b4cea98d01717eaaddc74ddbcf2c927a94cdbab3edf2bc"
+        },
+        {
+          "path": "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Abstractions.dll",
+          "sha256": "d0e3533d94d52c6fe802ddb7754bddde5dc17cc1b631e496403f5aa186dde0a9"
+        },
+        {
+          "path": "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Binary.dll",
+          "sha256": "3a4cea1da3e84585b34295503c97220c423e0e655c2494f555831cf4a5d91554"
+        },
+        {
+          "path": "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli",
+          "sha256": "590d1efe3e8788766454d8cf6cf6c7004ce01a3d350ed17b778600aed83ebb22"
+        },
+        {
+          "path": "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli.dll",
+          "sha256": "7f64b243a6e56f788420815ff6dfc02184a03a13ac1da8ffa0807eec59413b75"
+        },
+        {
+          "path": "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.Compiler.dll",
+          "sha256": "7c9a5f7714551ea3c6f3fd1ecbaa75318ca43880fb22f3a9f11a03f80fd40d22"
+        },
+        {
+          "path": "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.Format.dll",
+          "sha256": "2c88cb57027d408877ddfbc3002c61cd4aeb206cb6b32fe4807e537b05225a8b"
+        },
+        {
+          "path": "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.dll",
+          "sha256": "caed6da92ae5cc5f4c68589bd9b90ec04bf887db35a43b1f38328214351a64bb"
+        },
+        {
+          "path": "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Profile.MachineCode.dll",
+          "sha256": "2446c3dd506a082964c4d2de68150869c0608f742257030689cb25636e43ae11"
+        },
+        {
+          "path": "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Runtime.dll",
+          "sha256": "19d5e8ff548e51bfa588aacd30842cf8b33a4e534ae1084afc86a98bff468f15"
+        }
+      ],
+      "source": {
+        "revision": "221e61b6434e70559aa5aef4a2e5f9fdb5673fbb",
+        "workingTree": ""
+      }
+    },
+    {
+      "name": "node",
+      "executable": "/opt/node22/bin/node",
+      "scriptArgs": [
+        "--require",
+        "{shim}",
+        "{probe}"
+      ],
+      "moduleArgs": [
+        "--require",
+        "{shim}",
+        "{probe}"
+      ],
+      "resolvedExecutable": "/opt/node22/bin/node",
+      "binaries": [
+        {
+          "path": "/opt/node22/bin/node",
+          "sha256": "e3484c40c368946dc7e0cb7098bb30303c3a470da15f69ad6303935cee9b4d19"
+        }
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "name": "the-regexp-symbol-methods.js",
+      "input": {
+        "path": "<scratch>/afterx/src/tests/differential/the-regexp-symbol-methods.js",
+        "sha256": "99f61cd1c0fbf9f99c5634334588313f76ba407a3b3e4cf9dc30053d19686dec"
+      },
+      "runs": [
+        {
+          "engine": "broiler-vm",
+          "goal": "script",
+          "argv": [
+            "<scratch>/afterx/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli",
+            "--quiet",
+            "<scratch>/afterx/src/tests/differential/the-regexp-symbol-methods.js"
+          ],
+          "cwd": "<scratch>/afterx/src/tests/differential",
+          "timeoutSeconds": 30,
+          "exitCode": 0,
+          "timedOut": false,
+          "stdout": "1 TypeError\n2 TypeError\n3 TypeError\n4 TypeError\n5 \"[\\\"zz\\\"]\"\n6 \"q,r\"\n7 \"a[b]c\"\n8 \"-b-\"\n9 2\n10 \"7;abcQ;[\\\"x\\\"]\"\n11 \"---;4\"\n12 TypeError\n13 \"gy:hasIndices,global,ignoreCase,multiline,dotAll,unicode,unicodeSets,sticky\"\n14 \";baa\"\n15 \"bbba;2\"\n16 \"baa;1\"\n17 TypeError\n18 RangeError\n19 \"4;0\"\n20 TypeError\n21 \"-1;2\"\n22 \"0;;object\"\n23 \"[\\\"\\\",\\\"\\\",\\\"\\\"];0,1,2,3\"\n24 \"[\\\"\\\",\\\"\\\"]\"\n25 \"a|b|c;y\"\n26 \"a|b;y;0\"\n27 \"[\\\"abc\\\"]\"\n28 \"[\\\"A\\\",null,\\\"B\\\",\\\"bold\\\",\\\"/\\\",\\\"B\\\",\\\"and\\\"]\"\n29 \"[\\\"a\\\",\\\"b\\\"][\\\"\\\",\\\"b\\\"][][\\\"a\\\",\\\"b\\\"]\"\n30 \"09/2026||$<\"\n31 \"a[K]c\"\n32 \"a[3]c\"\n33 \"ab,c1,1,abc,{1}c\"\n34 \"abb0$00$0$2c\"\n35 \"aX11c\"\n36 \"ab<>\"\n37 \"ab_\"\n38 \"0;valueOf\"\n39 RangeError\n40 true\n41 TypeError\n42 \"<xbx>\"\n43 \"012\"\n44 \"[0object]x[1object]E[3object]y[4object]|a<1>b<2><2>\"\n45 \"a|b;bXb;6\"\n",
+          "stderr": "",
+          "elapsedSeconds": 0.5
+        },
+        {
+          "engine": "node",
+          "goal": "script",
+          "argv": [
+            "/opt/node22/bin/node",
+            "--require",
+            "/tmp/broiler-differential-4j9maxi_/print.cjs",
+            "<scratch>/afterx/src/tests/differential/the-regexp-symbol-methods.js"
+          ],
+          "cwd": "<scratch>/afterx/src/tests/differential",
+          "timeoutSeconds": 30,
+          "exitCode": 0,
+          "timedOut": false,
+          "stdout": "1 TypeError\n2 TypeError\n3 TypeError\n4 TypeError\n5 \"[\\\"zz\\\"]\"\n6 \"q\"\n7 \"a[b]c\"\n8 \"-bc\"\n9 2\n10 \"7;abcQ;[\\\"x\\\"]\"\n11 \"---;4\"\n12 TypeError\n13 \"gy:hasIndices,global,ignoreCase,multiline,dotAll,unicode,sticky,unicodeSets\"\n14 \";baa\"\n15 \"baba;1\"\n16 \"bbb;0\"\n17 TypeError\n18 a\n19 \"4;0\"\n20 TypeError\n21 \"-1;2\"\n22 \"0;;object\"\n23 \"[\\\"\\\",\\\"\\\",\\\"\\\"];0,1,2,3\"\n24 \"[\\\"\\\",\\\"\\\"]\"\n25 \"a|b|c;y\"\n26 \"a|b;y;0\"\n27 \"[\\\"abc\\\"]\"\n28 \"[\\\"A\\\",null,\\\"B\\\",\\\"bold\\\",\\\"/\\\",\\\"B\\\",\\\"and\\\"]\"\n29 \"[\\\"a\\\",\\\"b\\\"][\\\"\\\",\\\"b\\\"][][\\\"a\\\",\\\"b\\\"]\"\n30 \"09/2026||$<\"\n31 \"a[K]c\"\n32 \"a[3]c\"\n33 \"ab,c1,1,abc,{1}c\"\n34 \"abb0$00$0$2c\"\n35 \"aX11c\"\n36 \"ab<>\"\n37 \"ab_\"\n38 \"0;valueOf\"\n39 RangeError\n40 true\n41 TypeError\n42 \"<xbx>\"\n43 \"012\"\n44 \"[0object]x[1object]E[3object]y[4object]|a<1>b<2><2>\"\n45 \"a|b;bXb;6\"\n",
+          "stderr": "",
+          "elapsedSeconds": 0.026
+        }
+      ],
+      "failures": [
+        "undeclared divergence node/6: host='\"q,r\"', comparison='\"q\"'",
+        "undeclared divergence node/18: host='RangeError', comparison='a'"
+      ],
+      "declaredDivergences": [
+        {
+          "case": "8",
+          "reason": "the pinned RegExp.prototype[Symbol.replace] decides globality from ToString(Get(rx, \"flags\")) (Test262 Symbol.replace/get-flags-err); the comparison engine answers as though it read the receiver's \"global\" property, which this RegExp-like object lacks",
+          "host": "\"-b-\"",
+          "comparison": "\"-bc\""
+        },
+        {
+          "case": "13",
+          "reason": "the pinned flags getter reads unicodeSets before sticky (sec-get-regexp.prototype.flags); the comparison engine reads sticky first",
+          "host": "\"gy:hasIndices,global,ignoreCase,multiline,dotAll,unicode,unicodeSets,sticky\"",
+          "comparison": "\"gy:hasIndices,global,ignoreCase,multiline,dotAll,unicode,sticky,unicodeSets\""
+        },
+        {
+          "case": "15",
+          "reason": "an own flags of \"g\" makes Symbol.replace and Symbol.match global in the pinned edition; the comparison engine answers as though it read the pattern's \"global\" getter",
+          "host": "\"bbba;2\"",
+          "comparison": "\"baba;1\""
+        },
+        {
+          "case": "16",
+          "reason": "an own flags of \"\" makes Symbol.replace non-global in the pinned edition, so one built-in exec of a g pattern runs and leaves lastIndex at 1; the comparison engine answers as though it read \"global\"",
+          "host": "\"baa;1\"",
+          "comparison": "\"bbb;0\""
+        }
+      ],
+      "retainedInput": {
+        "path": "<scratch>/afterx/src/tests/differential/the-regexp-symbol-methods.expected.txt",
+        "sha256": "be35957f1964feace19ad4d6ae4fc34cecd01df41f031fcb16db8cbb6a8f27f5"
+      },
+      "dependencies": [
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/async-generators.mjs",
+          "sha256": "f30c550120ae0b8d5104920f83773e54786815d42ed114d01e23f354d84f4bdb"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/awaits.mjs",
+          "sha256": "2f910d5721c44d16e8f3fe144d7734a6c44dcc180148034fa3a8d0d3918d29ed"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/counter.mjs",
+          "sha256": "ad17d3788ad8221e85a1e2f7d12b4d5540e8d5343190bbf29b63fca083ee419c"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/cycle-first.mjs",
+          "sha256": "ad2c9da277c75c5a98b616f66f3e13a85220e0b8d8f9c6d1fffe1a52586860c9"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/cycle-second.mjs",
+          "sha256": "0eb60f5c2acc88abff37a7663b1267cfef625448612c1006c0e33a83245044ff"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/evaluation-awaited-dependent.mjs",
+          "sha256": "fe44c29eb21d00b87273803eea81952bcbbaafeb7c5fff29e6949c551e9f2cf7"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/evaluation-awaited.mjs",
+          "sha256": "f261c8f23dc6d277527d6edce662396b29e3c0c53a4337780ed0c54285146488"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/evaluation-both.mjs",
+          "sha256": "32c8bcb4e60b338fd11a30ea78a73e22b50947498695c609e4a0f0a5fffb8d8e"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/evaluation-concurrent-throws.mjs",
+          "sha256": "7f91a6a98bff95c12a18f13b93ed3733b1ec48214f3fa538525b7961d8159f54"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/evaluation-concurrent-value.mjs",
+          "sha256": "6fe98497062ddd42e596bea37d21f9f96933378ce620f43dd67e855543cfa6d6"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/evaluation-cycle-first.mjs",
+          "sha256": "b9c1549235b1a74cc15bec3ebadafa50cca0c28f75de420fd1837a6d2f3b6738"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/evaluation-cycle-second.mjs",
+          "sha256": "c78cf1e688c82c17a1447726a8b3091379729c7dac2d3ec6e1f18bcc19bb9c18"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/evaluation-dependent.mjs",
+          "sha256": "4e8aa9bc00b3a001e41b0a7959a6e95531e84778a436b1dd7181beeebc38ccbf"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/evaluation-early.mjs",
+          "sha256": "8d55a7ade792a5ee067646ff9bd13212978a17655d34c640e433d778a1884cad"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/evaluation-late.mjs",
+          "sha256": "8ecc2e1852e82023966b3cad973243560a1b29fe11a61069b9a27a3be708b3fc"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/evaluation-self-then.mjs",
+          "sha256": "690379159317dde65e8cbd7b43707e9241a1d449eb0559ce0a855b66d140f76f"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/evaluation-self.mjs",
+          "sha256": "93487de413996e72e815306086118d8dcf01a91fad3bb0cdeaed0e5235497906"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/evaluation-sibling.mjs",
+          "sha256": "5de3c31d78a3bba9fe18631d10cf71c41b2796b0c91e71f11472ac814732ca6a"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/evaluation-throws.mjs",
+          "sha256": "41e6a412d8a7a633fffa389e260bc93ddc2a3354e7a11bbce912406d4a8f53a2"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-after-slow.mjs",
+          "sha256": "1afbbbaab9968c277e1e1c614069081841011449667ecd3c2ab9f4a448916730"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-await-a.mjs",
+          "sha256": "b21b037427c05d1f8c4c7fa00c58f312558913760d5967f083404c055d0f6a62"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-await-b.mjs",
+          "sha256": "4058ba38ba00e0a24a0cc04dc9819961bbd20d6240aa88f124d6653d5d87e235"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-cycle-a.mjs",
+          "sha256": "b6b28456683ed28ad79867cf8f77cd8707f702e71fc355335e4f06a58a718bdd"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-cycle-b.mjs",
+          "sha256": "129c31e8d981f5741a9af142fbf131e39bf13ba352973fd5b74bc6a1b932d371"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-dep.mjs",
+          "sha256": "8c3f655a160e411fd6426c7669ac9da8392d742254bdaf0d2f0a2468dc10009a"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-errcycle-a.mjs",
+          "sha256": "7472ce78895481e35474b025d488868320942839fe714f5ce0bd2a06fc9d75cc"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-errcycle-b.mjs",
+          "sha256": "343d3fc94f81166db11b709119f1bc0c76a935732f9b5ba7d97f516883ecf434"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-fresh.mjs",
+          "sha256": "d76819301e6b3f8b6f81cd4ce68a4e9cde30e25e1c621b410048c54efdbd73f6"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-last-promise.mjs",
+          "sha256": "0ccc1dfee86a12080687616888ba1779330994dc6f8806bc4b6be1b7c3940cfb"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-on-throws.mjs",
+          "sha256": "3df18552ea8f1dedce3e42f93cbd5219621a683e4e2410aa059312cf6f1ad628"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-on-tla-throws.mjs",
+          "sha256": "8aca5491c191c83dce03614ee0f88fdab5cfd925ac4c12130e34433cccbb3b79"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-rootfail-a.mjs",
+          "sha256": "265dbea705a23f128ec5d77f367d1b29feb5cbf323488d875df2eb5a69b22603"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-rootfail-b.mjs",
+          "sha256": "a67e6def54abde086efe8eb7dad962cb8c5191e09380497049b35d2257c8af5b"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-rootfail-c.mjs",
+          "sha256": "39e05f205f202ddf57c97d31e045a3ec5df5e6ac2fe3fe058ce55b46792f48dd"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-rootfail-slow.mjs",
+          "sha256": "9ea97776f856b9de5b687fe95ac42ff5483f690ad94dbdbddf4fabeb75ed5f13"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-slow.mjs",
+          "sha256": "362b18f2710d54db4b1083d5957287f31cad9cdc3549bfbdcb9ecbc640a15344"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-split-a.mjs",
+          "sha256": "50a58771825d85db8f6550ed4e9690395bc9903c87f4501b8d5104791d839f3e"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-split-b.mjs",
+          "sha256": "9d54074219b573ac03418cb7775cb0e5642045e812b991026e49a092435ba79b"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-split-slow.mjs",
+          "sha256": "6dee169352c891c012b972d9df9aada1c9eed4589ad48bd1887313de50cf4a13"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-throws.mjs",
+          "sha256": "8a5a134f869cb147dde220e261212ce99caf858229515a8ee156dbee1cf4f725"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-tla-sync-throws.mjs",
+          "sha256": "e7872b013cccbbcb73a02f7a0eb6f3157a53510f70fa85565db9214093eb5280"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/identity-tla-throws.mjs",
+          "sha256": "4470d7a05a0de169e32648aa452f4e7359eea4199677455ac1313fc6dc47c067"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/late.mjs",
+          "sha256": "adbfb6a404a458870e77200703c153c4aae47ea814b7cfdd3eca33b894905ecd"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/no-such-export.mjs",
+          "sha256": "3a7d13d160b168947f5c9bae7d1d143a4550a78d64d2dd28ff8f35f2b78c745c"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/re-exports.mjs",
+          "sha256": "565eea8d1ef2a4ff3129908a42c8e955b55030b5be84952dcc2e13dae9fc91b0"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/referrer-inner.mjs",
+          "sha256": "d10ff9dde22da704405d696abcafa5e689f322d2701632ab83576c6d01e14703"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/referrer-target.mjs",
+          "sha256": "9cd73fef84d4fe3ff7967cc84801c237499a9dfdf1f5c7603c59c9b1aae03236"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/scoped-eval-dep.mjs",
+          "sha256": "50f187c34d9bcb87ccca4308d7123120da58cb30ae392cda9aa14802328b72af"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/scoped-eval-early.mjs",
+          "sha256": "6ba242c34c1fc498740eea7f94ae8ae1ab4bfc0e0a642447d72ed7711efcd6e6"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-again.mjs",
+          "sha256": "f351256b2f9ef57ff8b5062cc1a6b91a10de9a5fb2c1a3b6b8f5804320cbb1c1"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-check-root.mjs",
+          "sha256": "51f4acfb9405487d312c534682dae10f227928e740b0321840d22bd27014118f"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-check-sync.mjs",
+          "sha256": "99cfd2f2dc16b11730c17372d67f7a28e8c742682afaccc348f22f77eb8d6e2f"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-check-tla.mjs",
+          "sha256": "6dd9d02e17d299db1036d5e0e4bde8d9db756c3e86f7c118b1aa4361a1372f1f"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-cycle-a.mjs",
+          "sha256": "d70e21c74b9a9e0f0872c69ac1b4b7656023d378a8a2267cfbaab9efbdca0b92"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-cycle-b.mjs",
+          "sha256": "7a0caa497687bed300d642c83a37c2ee43a37a7f5d24571d440c21e22e4f02d1"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-cycle-c.mjs",
+          "sha256": "c0d83f28102bd01c9c94d9d3ba308c3f7cb140d6a91eca8d470749dab131fa7d"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-diamond-root.mjs",
+          "sha256": "0f1de6ab0d974397cf30caa85d5f6632992848de406a4a27992b47cd9762b6b4"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-diamond-t.mjs",
+          "sha256": "52b4b69afd219317992c945cac6cb2254ebb110f5dff379c93431a1ecd6580ec"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-diamond-x.mjs",
+          "sha256": "e5de58db8dfc08a17c9804b7b683bc142aa5367d32c4854df555a7067f8a32c9"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-diamond-y.mjs",
+          "sha256": "401ac83bad8b557d1ec6270af2149b7d91c18f0bae3a11642932eed3a54840a1"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-early-bad.mjs",
+          "sha256": "300b54b9064e6d2aba886da0b4a505fb923809eef7f1745ca04d815b443fcd55"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-early-root.mjs",
+          "sha256": "728b73fc0c65caf06fa29b2162578e126e3fd06ad3ce5b0131d25b4ba7d7bc3e"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-early-tla.mjs",
+          "sha256": "7665ffc0d5d76f7acc26fb813e8fb3f72f17acbd38e8a505f9a2b743cc22ae5b"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-mixed-m1.mjs",
+          "sha256": "5f18903b48ee723b38fe5c3206a86db82cfc84e2b1691a0653c930f065aa4335"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-mixed-m2.mjs",
+          "sha256": "563944f5123e2948d4ee5e7a1589343c8319b58fa9ac80fa249aead582f74bfa"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-mixed-root.mjs",
+          "sha256": "1b438a96b538ffef31625cd9738fefb027e5be15012bb3e73766ff7709a84fd8"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-mixed-t.mjs",
+          "sha256": "8736135b420e43932c4affd7778dcd9cf4e7701ce3446225e212c94f30958933"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-race-fast.mjs",
+          "sha256": "b56d8cc451c4bcc248b36e3c111e8ce3b8100dc4e765e269d337daa355d6e031"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-race-p.mjs",
+          "sha256": "1cb323d4c37a2fbf3d6d0927b088e46432b5c515ebfa8656c4decdd7b196fc57"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-race-q.mjs",
+          "sha256": "109ee527a952b93848f50b301ef43ca74b42439fde7c8ca6005ed617d280237e"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-race-root.mjs",
+          "sha256": "0ae8fae52e6881cc254376b3b5830281da38ede2907850410b5ed147be27cbad"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-race-slow.mjs",
+          "sha256": "6f71b2d41b87d1150bbff5c7afb2ebbbef3d56d7473eee6fa0e6aec7a54ac700"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-reject-bad.mjs",
+          "sha256": "0998a75766661677b89cf0a19c5f315add1ce0f786a80fa0e157c4274a5d8744"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-reject-good.mjs",
+          "sha256": "383d48b49437048b02fe3c3d35be7202343298465a62e214ec0482b24f6174a0"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-reject-r1.mjs",
+          "sha256": "e13be4401a092f46ac5509a0dd0aa6defe3dec584ef13236864654356073d189"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-reject-r2.mjs",
+          "sha256": "be0352f6f7a8c3dfd0820baa25527a14d78198050008b3408e6c55c947fd115d"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-reject-root.mjs",
+          "sha256": "0eb10b12e3383cb54a8c4c0b19f0da63fde9303e7ae938d3718875d81b4956d2"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-split-a.mjs",
+          "sha256": "366bc43bb9fb9f82177fb4a0d2069dec5bcaad50f0dca3e9d5816c7e4e15a8d3"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-split-b.mjs",
+          "sha256": "7ff01380c6a3e505a0d1cd1e55d3b07229fbc79ad8be9de3cc08fe20facc0287"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-split-c.mjs",
+          "sha256": "4fbbdc79d3f2a9241ffbc0b4857245f20ae9a04a86a1946b96b8bbee76a04ee8"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-split-slow.mjs",
+          "sha256": "277880e7242228190bdf87a0c4823da51d726ab4a7f1e312518b0d8505b80f9f"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-sync-throw-bad.mjs",
+          "sha256": "90832d0f3415ae97c6997ca0879b63b1d2e13dd493767b552ed3b23697443ba5"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-sync-throw-root.mjs",
+          "sha256": "418ad99b789c7b345d23aa70770f8fcf5dd59ab3679a0d4c35f7feea34db3950"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-sync-throw-tla.mjs",
+          "sha256": "4a46532217844ab7c34e542d0808f80444c1b4ed899625b9c7038f13965019b8"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-two-a.mjs",
+          "sha256": "e30604d339a9ce0d6f11ef92a954c48ecd928d625b62f6b9550b02f286c5101d"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-two-b.mjs",
+          "sha256": "555297c4fe6e834c843df36ea1c766287060870a666344e21bfb75e636182c73"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-two-root.mjs",
+          "sha256": "15842005617b8356038958a495b876da98ce82d8326d1ba46e234821ddc4de9a"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/siblings-two-s.mjs",
+          "sha256": "95828bce51a15b14eb1466c10a4a76cf1ba4187cb2d3a23db9159a120e9e919f"
+        },
+        {
+          "path": "<scratch>/afterx/src/tests/differential/modules/unparsable.mjs",
+          "sha256": "46db89bb35397883bf58d53ff2fc77bc5947ebf800b6f39f11e4b4f452ded75e"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "ok": false
+}
