@@ -177,9 +177,8 @@ explains row T37 in two places. `HostCultureTests` holds every product project t
 
 **The shared Intl library**
 
-- Two gaps, a unit pattern without `{0}` and a numbering system's own currency pattern, and a defect found with them are fixed on Broiler.JS's branch
-  `claude/intl-unit-currency-patterns` (2026-12-27). The defect: a positive currency amount took a minus sign in `ar`, `de-CH`, `he`, `nb`, `nl` and `no`. Broiler.VM's `en` and `de`
-  were never affected. Broiler.VM takes the fixes with the next published version of the shared packages, and its answers do not move.
+- *(Closed 2026-12-27.)* Two gaps, a unit pattern without `{0}` and a numbering system's own currency pattern, and a wrong minus sign on positive currency amounts are fixed in
+  `0.1.0-preview.14`, which both engines take. Broiler.VM's answers did not move, since its data has only `en` and `de`.
 
 **Broiler.RegEx**
 
