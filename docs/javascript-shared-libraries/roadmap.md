@@ -177,8 +177,9 @@ explains row T37 in two places. `HostCultureTests` holds every product project t
 
 **The shared Intl library**
 
-- A unit pattern without `{0}` is dropped, so Arabic "an hour" is written `1`; and the currency pattern of `ar-EG` and `fa` is the one for Latin digits. Eleven vectors, only in Broiler.JS, since
-  Broiler.VM's data has neither locale.
+- Two gaps, a unit pattern without `{0}` and a numbering system's own currency pattern, and a defect found with them are fixed on Broiler.JS's branch
+  `claude/intl-unit-currency-patterns` (2026-12-27). The defect: a positive currency amount took a minus sign in `ar`, `de-CH`, `he`, `nb`, `nl` and `no`. Broiler.VM's `en` and `de`
+  were never affected. Broiler.VM takes the fixes with the next published version of the shared packages, and its answers do not move.
 
 **Broiler.RegEx**
 
