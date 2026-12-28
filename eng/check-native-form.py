@@ -11,6 +11,8 @@ the emitted code of THIS machine's calling convention and of no other: a Linux r
   wasm         the WebAssembly harness's own lanes, in the native form
   wasm-spec    the pinned WebAssembly suite in both forms, whose verdicts have to be the same line for line
   cli          the command line's acceptance rows, with `--native` before each that names no form of its own
+  programs     JavaScript programs made at random, in both forms: what they print, how many instructions they execute and the
+               smallest fuel they complete on (eng/check-native-programs.py)
   test262      a selection of the pinned JavaScript suite in both forms, whose verdicts have to be the same
 
 Every project is built already, by `dotnet build Broiler.VM.slnx -c Release`; nothing here builds one.
@@ -27,7 +29,7 @@ import tempfile
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STEPS = ("fixture", "wasm", "wasm-spec", "cli", "test262")
+STEPS = ("fixture", "wasm", "wasm-spec", "cli", "programs", "test262")
 
 # WHAT OF THE SUITE IS RUN IN BOTH FORMS. A selection, chosen for what leaves the loop and comes back to it:
 # exceptions, suspension, callbacks out of the library, code loaded at run time and modules. A whole run is a
@@ -103,6 +105,7 @@ def wasm_spec():
 
             numbers = re.search(r"^# instructions emitted=(\d+) routine=(\d+) dispatched=(\d+)", output, re.MULTILINE)
             counted["native" if form else "bytecode"] = sum(int(number) for number in numbers.groups())
+            dispatched = int(numbers.group(3))
 
             with open(written, encoding="utf-8") as file:
                 verdicts["native" if form else "bytecode"] = file.read().splitlines()
@@ -114,13 +117,21 @@ def wasm_spec():
         print(f"  bytecode: {one}\n  native:   {two}")
 
     print(f"  {counted['bytecode']} instructions in the bytecode form, {counted['native']} in the native one")
-    return not differing and counted["native"] == counted["bytecode"] and len(verdicts["native"]) == len(verdicts["bytecode"]) != 0
+    print(f"  {dispatched} of the native form's were dispatched")
+    return dispatched == 0 and not differing and counted["native"] == counted["bytecode"] and len(verdicts["native"]) == len(verdicts["bytecode"]) != 0
 
 
 def cli():
     code, _ = run(
         [sys.executable, os.path.join("eng", "run-cli-acceptance.py"), "--with=--native", "--jobs", "2"],
         lambda line: line.startswith(("FAIL", "#", "       ")))
+    return code == 0
+
+
+def programs():
+    code, _ = run(
+        [sys.executable, os.path.join("eng", "check-native-programs.py"), "--programs", "240", "--jobs", "4"],
+        lambda line: line.startswith(("seed", "the programs")) or line.endswith("between the forms"))
     return code == 0
 
 

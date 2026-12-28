@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   46
-// Annotated:        46/46
-// Exempt:           11
-// Human-reviewed:   0/46
+// Relevant units:   66
+// Annotated:        66/66
+// Exempt:           20
+// Human-reviewed:   0/66
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         13/12
+// Criteria:         20/19
 // Resource impact:  3/10 max
-// Unverified:       46
+// Unverified:       66
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -19,6 +19,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Text;
+using System.Threading;
 using Broiler.VM.Abstractions;
 using Broiler.VM.Profile.JavaScript.Format;
 using Broiler.VM.Ubc;
@@ -464,7 +465,7 @@ public static class JsUniversal
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=D906F3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=55C347
     // Broiler-Falsified-If: a row has another shape or effect than the format gives its instruction
     // Broiler-Human:        PENDING
     private static UbcInstructionTable BuildTable()
@@ -497,9 +498,11 @@ public static class JsUniversal
             rows.Add(new UbcInstructionRow(
                 value, name, UbcOperandShape.None, UbcEffect.Listed(pops, pushes), UbcTarget.None, UbcInstructionKind.Primitive, primitive: primitive));
 
-        void Own(byte value, string name, UbcOperandShape shape, ImmutableArray<UbcSlotType> pops, ImmutableArray<UbcSlotType> pushes, bool terminal = false) =>
+        void Own(
+            byte value, string name, UbcOperandShape shape, ImmutableArray<UbcSlotType> pops, ImmutableArray<UbcSlotType> pushes, bool terminal = false, bool routine = false) =>
             rows.Add(new UbcInstructionRow(
-                value, name, shape, UbcEffect.Listed(pops, pushes), UbcTarget.None, UbcInstructionKind.Dynamic, isTerminal: terminal));
+                value, name, shape, UbcEffect.Listed(pops, pushes), UbcTarget.None, UbcInstructionKind.Dynamic, isTerminal: terminal,
+                inline: routine ? UbcInline.Routine : null));
 
         Word(JsUniversalTyping.F64Add, "js.number.add", pair, f64, UbcPrimitive.F64Add);
         Word(JsUniversalTyping.F64Sub, "js.number.subtract", pair, f64, UbcPrimitive.F64Sub);
@@ -513,8 +516,8 @@ public static class JsUniversal
         Word(JsUniversalTyping.F64Eq, "js.number.equal", pair, i32, UbcPrimitive.F64Eq);
         Word(JsUniversalTyping.F64Ne, "js.number.notequal", pair, i32, UbcPrimitive.F64Ne);
         Word(JsUniversalTyping.I32Eqz, "js.truth.not", i32, i32, UbcPrimitive.I32Eqz);
-        Own(JsUniversalTyping.IsNumberParameter, "js.parameter.isnumber", UbcOperandShape.U16, none, i32);
-        Own(JsUniversalTyping.NumberParameter, "js.parameter.number", UbcOperandShape.U16, none, f64);
+        Own(JsUniversalTyping.IsNumberParameter, "js.parameter.isnumber", UbcOperandShape.U16, none, i32, routine: true);
+        Own(JsUniversalTyping.NumberParameter, "js.parameter.number", UbcOperandShape.U16, none, f64, routine: true);
         Own(JsUniversalTyping.Parameter, "js.parameter", UbcOperandShape.U16, none, v);
         Own(JsUniversalTyping.BoxNumber, "js.number.box", UbcOperandShape.None, f64, v);
         Own(JsUniversalTyping.BoxTruth, "js.truth.box", UbcOperandShape.None, i32, v);
@@ -524,7 +527,7 @@ public static class JsUniversal
         Own(JsUniversalTyping.InitialiseOuter, "js.outer.initialise", UbcOperandShape.U8U16, v, none);
         Own(JsUniversalTyping.LoadEmpty, "js.binding.empty", UbcOperandShape.None, none, v);
         Own(JsUniversalTyping.RequireInitialised, "js.binding.require", UbcOperandShape.None, v, v);
-        Own(JsUniversalTyping.ReturnNumber, "js.number.return", UbcOperandShape.None, f64, none, terminal: true);
+        Own(JsUniversalTyping.ReturnNumber, "js.number.return", UbcOperandShape.None, f64, none, terminal: true, routine: true);
         Own(JsUniversalTyping.GetIndexNumber, "js.number.getindex", UbcOperandShape.None, [UbcSlotType.V, UbcSlotType.F64], v);
         Own(JsUniversalTyping.SetIndexNumber, "js.number.setindex", UbcOperandShape.None, [UbcSlotType.V, UbcSlotType.F64, UbcSlotType.V], v);
 
@@ -586,7 +589,7 @@ public static class JsUniversal
     }
 
     /// <summary>The JavaScript program behind a verified artifact of either container, or false when it is neither.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D8DE36
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=911F12
     // Broiler-Falsified-If: it answers a program for a state this family's hook did not make
     // Broiler-Human:        PENDING
     internal static bool TryGetProgram(IVmVerifiedState? state, out JsProgram program)
@@ -596,7 +599,7 @@ public static class JsUniversal
             program = family.Program;
 
             // Written with one value whoever writes it: the family state belongs to this one program.
-            program.Universal = new JsUniversalProgram(verified, family.Code, program.Functions, program.Code);
+            program.Universal = new JsUniversalProgram(verified, family.Code, program.Functions, program.Code, family);
             return true;
         }
 
@@ -640,24 +643,230 @@ internal sealed record JsUniversalCode(
 internal sealed record JsUniversalPad(int Start, int End, int Handler, int Offset, int Height, int Declared);
 
 /// <summary>What the family's hook leaves on a verified program.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4FB89C
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=309223
 // Broiler-Human:        PENDING
-internal sealed record JsUniversalState(JsProgram Program, JsUniversalCode Code);
+internal sealed class JsUniversalState(JsProgram program, JsUniversalCode code, JsArtifactImage artifact) : IUbcCellSource
+{
+    private readonly JsCellUnit?[] cells = new JsCellUnit?[program.Functions.Length];
+
+    private readonly bool[] lowered = new bool[program.Functions.Length];
+
+    private JsNativeProgramImage? image;
+
+    private JsBaselineHandlerOffsets? handlers;
+
+    internal JsProgram Program { get; } = program;
+
+    internal JsUniversalCode Code { get; } = code;
+
+    /// <summary>How a <see cref="JsValue"/> lies, which <see cref="JsValue.Lies"/> holds this process to.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=8471F3
+    // Broiler-Falsified-If: it differs from how a value lies in a process that runs the emission
+    // Broiler-Human:        PENDING
+    internal static UbcCellLayout ValueLayout { get; } = new()
+    {
+        Size = 24, Number = 8, Tag = 16, NumberTag = (byte)JsType.Number, TruthTag = (byte)JsType.Boolean, LastPlain = (byte)JsType.Number,
+    };
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2364F6
+    // Broiler-Human:        PENDING
+    public UbcCellLayout CellShape => ValueLayout;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0AF642
+    // Broiler-Human:        PENDING
+    public int Routines => (int)JsCellRoutine.Count;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C9130F
+    // Broiler-Human:        PENDING
+    public int SettleRoutine => (int)JsCellRoutine.Settle;
+
+    /// <inheritdoc/>
+    /// <remarks>A byte of code is at most one step, whose record is about a hundred bytes and is held twice while it is written.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=64DDD0
+    // Broiler-Human:        PENDING
+    public ulong Cost => (ulong)Program.Code.Length * 96;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=838A57
+    // Broiler-Falsified-If: two calls for one unit answer different steps
+    // Broiler-Human:        PENDING
+    public UbcCellUnit? Unit(int unit)
+    {
+        var made = Cells(unit);
+
+        // The steps are dropped once a program runs. Whoever asks after that is given them again.
+        return made is null ? null : made.Unit ?? Lower(unit)!.Unit;
+    }
+
+    /// <summary>The unit over cells, or null for one that is the form's own from end to end.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=D5BD62
+    // Broiler-Falsified-If: two calls for one unit answer different steps
+    // Broiler-Human:        PENDING
+    internal JsCellUnit? Cells(int unit)
+    {
+        if (!Volatile.Read(ref lowered[unit]))
+        {
+            Interlocked.CompareExchange(ref cells[unit], Lower(unit), null);
+            Volatile.Write(ref lowered[unit], true);
+        }
+
+        return cells[unit];
+    }
+
+    /// <summary>Lets go of the steps, which only writing the code reads.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6BAEBD
+    // Broiler-Human:        PENDING
+    internal void Written()
+    {
+        foreach (var unit in cells)
+        {
+            unit?.Drop();
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=1D61E6
+    // Broiler-Falsified-If: two calls for one unit answer different steps
+    // Broiler-Human:        PENDING
+    private JsCellUnit? Lower(int unit)
+    {
+        var typed = Code.Units[unit].Locals.Length != 0;
+        var words = typed && AllWords(unit);
+
+        // A typed body that assumes nothing has no untyped one behind it.
+        if (words && Code.RowsFrom[unit] == int.MaxValue)
+        {
+            return null;
+        }
+
+        var read = image ??= Image();
+        var grouped = handlers ??= JsBaselineBlocks.GroupHandlerOffsets(read);
+        return JsCellLowering.Lower(read, unit, grouped.Of(unit), words, typed && !words ? Costs(unit) : null);
+    }
+
+    /// <summary>What the unit's instructions cost in its typed body.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A6E32D
+    // Broiler-Human:        PENDING
+    private JsTypedCosts Costs(int unit)
+    {
+        var row = Code.Units[unit];
+        var own = Program.Functions[unit];
+        return JsTypedCosts.Read(
+            Code, (int)row.CodeOffset, Math.Min(Code.RowsFrom[unit], (int)(row.CodeOffset + row.CodeLength)), (int)own.CodeOffset, (int)own.CodeLength);
+    }
+
+    /// <summary>
+    /// Whether a unit's typed body is words from end to end: arithmetic a form writes for itself, and the few rows that take
+    /// the parameters and give the answer. One that also moves values is written over cells whole.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=021063
+    // Broiler-Human:        PENDING
+    private bool AllWords(int unit)
+    {
+        var row = Code.Units[unit];
+        var end = Math.Min(Code.RowsFrom[unit], (int)(row.CodeOffset + row.CodeLength));
+
+        for (var at = (int)row.CodeOffset; at < end;)
+        {
+            if (Code.Code[at] < UbcFormat.FamilyPrefixBase)
+            {
+                at += 1 + UbcOperandShapes.Width(UbcOpcodes.Row((UbcOpcode)Code.Code[at]).Shape);
+                continue;
+            }
+
+            if (!JsUniversal.Table.TryGetRow(Code.Code[at + 1], out var own) || (own.Kind != UbcInstructionKind.Primitive && own.Inline is null))
+            {
+                return false;
+            }
+
+            at += 2 + UbcOperandShapes.Width(own.Shape);
+        }
+
+        return true;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=0417F4
+    // Broiler-Human:        PENDING
+    private JsNativeProgramImage Image()
+    {
+        var constants = Program.Constants;
+        var values = new double[constants.Length];
+        var numbers = new bool[constants.Length];
+
+        for (var index = 0; index < constants.Length; index++)
+        {
+            numbers[index] = constants[index].IsNumber;
+            values[index] = numbers[index] ? constants[index].AsNumber() : 0;
+        }
+
+        return new JsNativeProgramImage(Program.Code, [.. artifact.Functions], values, numbers, 0) { Regions = [.. artifact.ExceptionRegions] };
+    }
+}
 
 /// <summary>A program's universal half, for the engine that runs it.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8AD404
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DD4E37
 // Broiler-Human:        PENDING
-internal sealed record JsUniversalProgram(UbcVerifiedProgram Verified, JsUniversalCode Code, JsCodeUnit[] Functions, byte[] JsCode)
+internal sealed record JsUniversalProgram(UbcVerifiedProgram Verified, JsUniversalCode Code, JsCodeUnit[] Functions, byte[] JsCode, JsUniversalState State)
 {
+    private nint entry = -1;
+
+    private nint[] starts = [];
+
+    /// <summary>The unit over cells, or null.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=376910
+    // Broiler-Human:        PENDING
+    internal JsCellUnit? Cells(int unit) => State.Cells(unit);
+
+    /// <summary>The address of the routine that enters the program's machine code, or zero in a form that has none.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=CAA960
+    // Broiler-Falsified-If: it answers an address of another program's code
+    // Broiler-Human:        PENDING
+    internal nint Entry(IUbcUnitRunner runner)
+    {
+        if (entry == -1)
+        {
+            var found = runner.CellAddress(Verified, -1, 0);
+            starts = new nint[Functions.Length];
+            State.Written();
+            entry = found;
+            entered = null;
+        }
+
+        return entry;
+    }
+
+    /// <summary>The address of a unit's first instruction.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=4D16A9
+    // Broiler-Falsified-If: it is another unit's address
+    // Broiler-Human:        PENDING
+    internal nint Start(IUbcUnitRunner runner, int unit)
+    {
+        var start = starts[unit];
+        return start != 0 ? start : starts[unit] = AddressOf(runner, unit, (int)Functions[unit].CodeOffset);
+    }
+
+    /// <summary>The address of an instruction something may arrive at, or zero.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=0AD7C1
+    // Broiler-Falsified-If: it is the address of another instruction
+    // Broiler-Human:        PENDING
+    internal nint AddressOf(IUbcUnitRunner runner, int unit, int pc) =>
+        State.Cells(unit) is { } cells && cells.StepOf(pc) is var step and >= 0 ? runner.CellAddress(Verified, unit, step) : 0;
+
     /// <summary>Per unit, how a run may enter it as a frame of its own.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BC34BF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=128DAA
     // Broiler-Falsified-If: a unit with a typed body, a generator, an async function or a derived constructor has a flag set
     // Broiler-Human:        PENDING
-    internal JsEntered[] Entered { get; } = Enters(Verified, Functions, JsCode);
+    private JsEntered[]? entered;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=9DCC39
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BE431A
     // Broiler-Human:        PENDING
-    private static JsEntered[] Enters(UbcVerifiedProgram verified, JsCodeUnit[] functions, byte[] code)
+    internal JsEntered[] Entered => entered ??= Enters(Verified, Functions, JsCode, entry > 0 ? State : null);
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=AAF549
+    // Broiler-Human:        PENDING
+    private static JsEntered[] Enters(UbcVerifiedProgram verified, JsCodeUnit[] functions, byte[] code, JsUniversalState? cells)
     {
         var entered = new JsEntered[functions.Length];
 
@@ -665,7 +874,7 @@ internal sealed record JsUniversalProgram(UbcVerifiedProgram Verified, JsUnivers
         {
             var row = functions[unit];
 
-            if (row.IsGenerator || row.IsAsync || verified.Units[unit].Unit.Locals.Length != 0)
+            if (row.IsGenerator || row.IsAsync || (verified.Units[unit].Unit.Locals.Length != 0 && cells?.Cells(unit) is not { Beside: false }))
             {
                 continue;
             }
@@ -713,7 +922,7 @@ internal sealed record JsUniversalProgram(UbcVerifiedProgram Verified, JsUnivers
 internal sealed class JsUniversalVerifier(ImmutableArray<string> surfaces) : IUbcFamilyVerifier
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=34F170
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=E8FBB3
     // Broiler-Falsified-If: it admits code that differs in one byte from the translation of the JavaScript artifact beside it, or a JavaScript artifact the profile's own verifier refuses
     // Broiler-Human:        PENDING
     public UbcHookAnswer Begin(UbcHookArtifact artifact, out object? familyState)
@@ -757,7 +966,7 @@ internal sealed class JsUniversalVerifier(ImmutableArray<string> surfaces) : IUb
             return Mismatch;
         }
 
-        familyState = new JsUniversalState(program, code);
+        familyState = new JsUniversalState(program, code, image);
         return UbcHookAnswer.Admit;
     }
 
@@ -880,7 +1089,7 @@ internal sealed class JsUniversalPlane(JsValue[] stack) : IUbcValuePlane
 internal readonly struct JsFamily : IUbcFamily
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2CC25C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=985184
     // Broiler-Falsified-If: it answers that control goes on at an instruction other than the one the engine stopped at
     // Broiler-Human:        PENDING
     public static UbcStatus Handle(ref UbcActivation activation, byte familyOpcode, ulong operand)
@@ -908,6 +1117,13 @@ internal readonly struct JsFamily : IUbcFamily
         // FROM HERE ON EVERY INSTRUCTION IS THIS FAMILY'S: it runs them, to the end of the activation.
         if (activation.Pc >= map.RowsFrom[act.UnitIndex])
         {
+            // In a form that writes functions over cells, only the untyped half of one with a typed half is reached from here.
+            if (act.Cells is { } cells)
+            {
+                engine.GoOnOverCells(act, cells, pc);
+                return UbcStatus.Leave;
+            }
+
             engine.RunRows(act, pc, activation.ValueArgs +
                 (opcode == JsOpcode.YieldDelegate && act.Frame is { Delegating: true } ? 0 : JsValueWindows.Pops(code, pc)));
             return UbcStatus.Leave;
@@ -959,6 +1175,44 @@ internal readonly struct JsFamily : IUbcFamily
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=16D6D9
     // Broiler-Human:        PENDING
     public static void OnLand(ref UbcActivation activation, byte regionKind) => throw NotHosted();
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E96F69
+    // Broiler-Human:        PENDING
+    public static UbcRoutine? Routine(byte familyOpcode) => familyOpcode switch
+    {
+        JsUniversalTyping.IsNumberParameter => IsNumberParameter,
+        JsUniversalTyping.NumberParameter => NumberParameter,
+        JsUniversalTyping.ReturnNumber => ReturnNumber,
+        _ => null,
+    };
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1E7CDE
+    // Broiler-Human:        PENDING
+    internal static UbcStatus IsNumberParameter(ref UbcActivation activation, ulong operand)
+    {
+        var act = ((JsEngine)activation.InstanceState!).UniversalActivation!;
+        activation.Words[activation.WordArgs] = act.Scopes[0].Slots[(int)operand].IsNumber ? 1UL : 0UL;
+        return UbcStatus.Next;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=423919
+    // Broiler-Human:        PENDING
+    internal static UbcStatus NumberParameter(ref UbcActivation activation, ulong operand)
+    {
+        var act = ((JsEngine)activation.InstanceState!).UniversalActivation!;
+        activation.Words[activation.WordArgs] = BitConverter.DoubleToUInt64Bits(act.Scopes[0].Slots[(int)operand].AsNumber());
+        return UbcStatus.Next;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A098DE
+    // Broiler-Human:        PENDING
+    internal static UbcStatus ReturnNumber(ref UbcActivation activation, ulong operand)
+    {
+        var act = ((JsEngine)activation.InstanceState!).UniversalActivation!;
+        act.Exit(JsValue.Number(BitConverter.UInt64BitsToDouble(activation.Words[activation.WordArgs])));
+        return UbcStatus.Leave;
+    }
 
     /// <inheritdoc/>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=42058B

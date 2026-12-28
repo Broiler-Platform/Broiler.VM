@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   22
 // Annotated:        22/22
-// Exempt:           3
+// Exempt:           4
 // Human-reviewed:   0/22
 // IP risk:          Low
 // Security risk:    High
@@ -632,27 +632,33 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>One running call of a sloppy plain function, and the depth it runs at.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=177516
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F75625
     // Broiler-Human:        PENDING
-    private readonly record struct LegacyFrame(JsScriptFunction Function, JsValue[]? Arguments, int Count, JsEnvironment Environment, int Depth);
+    private readonly record struct LegacyFrame(JsScriptFunction Function, JsValue[]? Arguments, int Count, JsEnvironment? Environment, int Depth)
+    {
+        /// <summary>For a function whose bindings are cells, the activation they are in; it has no record then.</summary>
+        internal JsNativeActivation? Activation { get; init; }
+    }
 
     /// <summary>The legacy <c>caller</c> of <paramref name="function"/>'s latest running call.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=68336F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=9915D3
     // Broiler-Falsified-If: it answers a strict function, a built-in, or a function that did not make the call
     // Broiler-Human:        PENDING
     internal JsValue LegacyCaller(JsScriptFunction function)
     {
-        for (var at = legacyFrames.Count - 1; at >= 0; at--)
+        var frames = LegacyFrames();
+
+        for (var at = 0; at < frames.Count; at++)
         {
             Charge(1);
 
-            if (!ReferenceEquals(legacyFrames[at].Function, function))
+            if (!ReferenceEquals(frames[at].Function, function))
             {
                 continue;
             }
 
-            return at > 0 && legacyFrames[at - 1].Depth == legacyFrames[at].Depth - 1
-                ? JsValue.Object(legacyFrames[at - 1].Function)
+            return at + 1 < frames.Count && frames[at + 1].Depth == frames[at].Depth - 1
+                ? JsValue.Object(frames[at + 1].Function)
                 : JsValue.Null;
         }
 
@@ -663,15 +669,14 @@ internal sealed partial class JsEngine
     /// The legacy <c>arguments</c> of <paramref name="function"/>'s latest running call: an
     /// arguments object for it, or <c>null</c> when it is not running.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=9613E2
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=21DBF8
     // Broiler-Falsified-If: it answers an object for a function that is not running, or for a call other than its latest
     // Broiler-Human:        PENDING
     internal JsValue LegacyArguments(JsScriptFunction function)
     {
-        for (var at = legacyFrames.Count - 1; at >= 0; at--)
+        foreach (var frame in LegacyFrames())
         {
             Charge(1);
-            var frame = legacyFrames[at];
 
             if (!ReferenceEquals(frame.Function, function))
             {
@@ -679,13 +684,14 @@ internal sealed partial class JsEngine
             }
 
             var unit = function.Program.Functions[function.Unit];
+            var record = RecordOf(in frame);
 
             return JsValue.Object(
                 Realm.CreateArguments(
-                    frame.Arguments ?? frame.Environment.Slots.AsSpan(0, frame.Count).ToArray(),
+                    frame.Arguments ?? record.Slots.AsSpan(0, frame.Count).ToArray(),
                     function,
                     false,
-                    unit.BindsParameters ? null : frame.Environment,
+                    unit.BindsParameters ? null : record,
                     (int)unit.ParameterCount));
         }
 

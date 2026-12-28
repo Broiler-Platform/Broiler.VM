@@ -41,9 +41,9 @@ namespace Broiler.VM.Emitter.X86;
 public static class UbcX86Emitter
 {
     /// <summary>The emitter's semantic version: it moves whenever a program's emission does.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4AD700
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B84AAF
     // Broiler-Human:        PENDING
-    public const int SemanticVersion = 1;
+    public const int SemanticVersion = 2;
 
     /// <summary>The form under the System V convention.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B1C913
@@ -254,7 +254,7 @@ internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
     // Broiler-Human:        PENDING
     private const ulong MapsPerInstruction = 24;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=04C947
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=D0F151
     // Broiler-Falsified-If: it admits an emission one byte of which this assembly would not have written for the program
     // Broiler-Human:        PENDING
     public bool TryAdmit(
@@ -282,6 +282,13 @@ internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
         if (!meter.TryCharge(VmBudgetDimension.AllocatedBytes, instructions * MapsPerInstruction))
         {
             exhausted = VmBudgetDimension.AllocatedBytes;
+            return false;
+        }
+
+        if (program.FamilyState is IUbcCellSource source &&
+            (!meter.TryCharge(VmBudgetDimension.VerifierWork, source.Cost) || !meter.TryCharge(VmBudgetDimension.AllocatedBytes, source.Cost)))
+        {
+            exhausted = meter.TryCharge(VmBudgetDimension.VerifierWork, 0) ? VmBudgetDimension.AllocatedBytes : VmBudgetDimension.VerifierWork;
             return false;
         }
 

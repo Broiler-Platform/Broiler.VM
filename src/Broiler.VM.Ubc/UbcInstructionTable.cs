@@ -693,7 +693,7 @@ public sealed class UbcInstructionTable
         return CheckPrimitive(row, trapCodes, regions);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=151D79
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=714ED4
     // Broiler-Falsified-If: a row is admitted whose stated work moves other slots than its effect says, or addresses a region the table does not declare with that element size
     // Broiler-Human:        PENDING
     private static string? CheckInline(
@@ -702,14 +702,15 @@ public sealed class UbcInstructionTable
         System.Collections.Generic.HashSet<ushort> trapCodes,
         UbcRegionDeclaration[] regions)
     {
-        if (row.IsTerminal)
-        {
-            return "a row an emitter may write inline falls through";
-        }
-
+        // A routine may be a terminal row's, for a family that leaves its runs itself.
         if (inline.Kind == UbcInlineKind.Routine)
         {
             return row.Kind == UbcInstructionKind.Dynamic ? null : "only a dynamic row is one call of a routine";
+        }
+
+        if (row.IsTerminal)
+        {
+            return "a row an emitter may write inline falls through";
         }
 
         var bytes = inline.Kind == UbcInlineKind.TableCall ? 4 : 8;

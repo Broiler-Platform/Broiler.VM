@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   31
-// Annotated:        31/31
-// Exempt:           21
-// Human-reviewed:   0/31
+// Relevant units:   34
+// Annotated:        34/34
+// Exempt:           22
+// Human-reviewed:   0/34
 // IP risk:          Low
-// Security risk:    High
-// Criteria:         1/1
+// Security risk:    Critical
+// Criteria:         4/4
 // Resource impact:  1/10 max
-// Unverified:       31
+// Unverified:       34
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -106,11 +106,11 @@ internal readonly struct JsValue : System.IEquatable<JsValue>
     // Broiler-Human:        PENDING
     private readonly object? reference;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=0FC5B3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7EFC42
     // Broiler-Human:        PENDING
     private JsValue(JsType type, double value, object? handle)
     {
-        Type = type;
+        this.type = type;
         number = value;
         reference = handle;
     }
@@ -141,9 +141,11 @@ internal readonly struct JsValue : System.IEquatable<JsValue>
     internal static JsValue False { get; } = new(JsType.Boolean, 0, null);
 
     /// <summary>Which kind this value is.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=5BD727
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=5EDD10
     // Broiler-Human:        PENDING
-    internal JsType Type { get; }
+    internal JsType Type => type;
+
+    private readonly JsType type;
 
     /// <summary>A Number.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=3ABA88
@@ -210,6 +212,49 @@ internal readonly struct JsValue : System.IEquatable<JsValue>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=5A93EC
     // Broiler-Human:        PENDING
     internal bool IsEmpty => Type == JsType.Empty;
+
+    /// <summary>
+    /// The value without what native code may have left beside a number or a truth: it writes a cell's number and tag, and never
+    /// its reference.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DCB5B6
+    // Broiler-Falsified-If: a plain value comes out of it with a reference
+    // Broiler-Human:        PENDING
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    internal JsValue Sound() => Type > JsType.Number ? this : new(Type, number, null);
+
+    /// <summary>
+    /// Writes the value into a cell native code reads. A plain one is written as native code writes it, its number and its
+    /// tag and nothing else, which costs no barrier; what lies beside them means nothing.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=A0E87C
+    // Broiler-Falsified-If: a value that is a reference is written without it
+    // Broiler-Human:        PENDING
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    internal static void Put(ref JsValue cell, in JsValue value)
+    {
+        if (value.Type > JsType.Number)
+        {
+            cell = value;
+            return;
+        }
+
+        System.Runtime.CompilerServices.Unsafe.AsRef(in cell.number) = value.number;
+        System.Runtime.CompilerServices.Unsafe.AsRef(in cell.type) = value.Type;
+    }
+
+    /// <summary>Whether a value lies in memory as <paramref name="layout"/> says, which native code was written for.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=3362D0
+    // Broiler-Falsified-If: it answers true where the number or the tag lies elsewhere
+    // Broiler-Human:        PENDING
+    internal static unsafe bool Lies(Broiler.VM.Ubc.UbcCellLayout layout)
+    {
+        var value = Number(1.5);
+        ref var start = ref System.Runtime.CompilerServices.Unsafe.As<JsValue, byte>(ref value);
+        return sizeof(double) == 8 && System.Runtime.CompilerServices.Unsafe.SizeOf<JsValue>() == layout.Size &&
+            System.Runtime.CompilerServices.Unsafe.ReadUnaligned<double>(ref System.Runtime.CompilerServices.Unsafe.Add(ref start, layout.Number)) == 1.5 &&
+            System.Runtime.CompilerServices.Unsafe.Add(ref start, layout.Tag) == (byte)JsType.Number;
+    }
 
     /// <summary>Whether this is <c>undefined</c> or <c>null</c>.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=324941

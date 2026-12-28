@@ -54,6 +54,12 @@ public sealed partial class NativeBaselineRuleTests
     /// </summary>
     internal const string UniversalRunnerFile = "src/Broiler.VM.Emitter.X86/UbcX86Runner.cs";
 
+    /// <summary>
+    /// The routines the native form of an ordinary JavaScript function calls, each an entry point of its own (stage NAT-3 of
+    /// <c>docs/native-execution.roadmap.md</c>). Its thread slot is held to the runner's terms.
+    /// </summary>
+    internal const string CellRoutineFile = "src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs";
+
     /// <summary>The value form's helper file: the profile's one other file whose methods native code may call.</summary>
     internal const string ValueHelperFile = "src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs";
 
@@ -242,6 +248,25 @@ public sealed partial class NativeBaselineRuleTests
     }
 
     /// <summary>The universal runner's slot is held too: a second writer, a second reader and a partial owner are reported.</summary>
+    [Fact]
+    public void X3_The_Cell_Routines_Slot_Is_Held_To_The_Same_Terms()
+    {
+        var routines = Tree.Single(static file => string.Equals(file.RelativePath, CellRoutineFile, StringComparison.Ordinal));
+        Assert.Empty(X3(Tree));
+
+        // A second member that reads the slot without being an entry point, and an owner another file could add to.
+        foreach (var (from, to) in new[]
+                 {
+                     ("    internal static long[] Table()", "    internal static object? Peek() => Read();\n\n    private static object? Read()\n    {\n        return current;\n    }\n\n    internal static long[] Table()"),
+                     ("internal static unsafe class JsCellRoutines", "internal static unsafe partial class JsCellRoutines"),
+                 })
+        {
+            Assert.Contains(from, routines.Text, StringComparison.Ordinal);
+            var edited = routines with { Text = routines.Text.Replace(from, to, StringComparison.Ordinal) };
+            Assert.NotEmpty(X3([.. Tree.Where(file => !ReferenceEquals(file, routines)), edited]));
+        }
+    }
+
     [Fact]
     public void X3_The_Universal_Runners_Slot_Is_Held_To_The_Same_Terms()
     {
@@ -1328,7 +1353,7 @@ public sealed partial class NativeBaselineRuleTests
         if (slots.Length != 1 || slots[0].Declaration.Variables is not [{ Identifier.ValueText: "current" }] ||
             !slots[0].Modifiers.Any(static modifier => modifier.ValueText == "private"))
         {
-            yield return $"{UniversalRunnerFile} declares something other than the one private thread slot named current";
+            yield return $"{file.RelativePath} declares something other than the one private thread slot named current";
             yield break;
         }
 
@@ -1336,7 +1361,7 @@ public sealed partial class NativeBaselineRuleTests
 
         if (owner.Modifiers.Any(static modifier => modifier.ValueText == "partial"))
         {
-            yield return $"{UniversalRunnerFile} makes {owner.Identifier.ValueText} partial, so another file may name its thread slot";
+            yield return $"{file.RelativePath} makes {owner.Identifier.ValueText} partial, so another file may name its thread slot";
         }
 
         var readers = 0;
@@ -1353,7 +1378,7 @@ public sealed partial class NativeBaselineRuleTests
 
             if (method != "Run" && (written || !unmanaged))
             {
-                yield return $"{UniversalRunnerFile} {(written ? "writes" : "reads")} its thread slot in {method}, and Run and the unmanaged entry points alone may name it, Run alone to write it";
+                yield return $"{file.RelativePath} {(written ? "writes" : "reads")} its thread slot in {method}, and Run and the unmanaged entry points alone may name it, Run alone to write it";
             }
 
             readers += unmanaged ? 1 : 0;
@@ -1361,7 +1386,7 @@ public sealed partial class NativeBaselineRuleTests
 
         if (readers == 0 || !UnmanagedEntry.IsMatch(file.Text))
         {
-            yield return $"{UniversalRunnerFile} has no unmanaged entry point that reads its thread slot, so the place this rule pins is not the place its native code calls";
+            yield return $"{file.RelativePath} has no unmanaged entry point that reads its thread slot, so the place this rule pins is not the place its native code calls";
         }
     }
 
@@ -1392,13 +1417,14 @@ public sealed partial class NativeBaselineRuleTests
         var handler = Named(HandlerFile);
         var valueHelpers = Named(ValueHelperFile);
         var universal = Named(UniversalRunnerFile);
+        var cells = Named(CellRoutineFile);
         var entering = Named(EnteringFile);
         var activation = Named(ActivationFile);
 
         foreach (var (path, file) in new[]
                  {
                      (HandlerFile, handler), (ValueHelperFile, valueHelpers), (EnteringFile, entering),
-                     (ActivationFile, activation), (UniversalRunnerFile, universal),
+                     (ActivationFile, activation), (UniversalRunnerFile, universal), (CellRoutineFile, cells),
                  })
         {
             if (file is null)
@@ -1413,11 +1439,12 @@ public sealed partial class NativeBaselineRuleTests
             if (!string.Equals(file.RelativePath, HandlerFile, StringComparison.Ordinal) &&
                 !string.Equals(file.RelativePath, ValueHelperFile, StringComparison.Ordinal) &&
                 !string.Equals(file.RelativePath, UniversalRunnerFile, StringComparison.Ordinal) &&
+                !string.Equals(file.RelativePath, CellRoutineFile, StringComparison.Ordinal) &&
                 UnmanagedEntry.IsMatch(file.Text))
             {
                 yield return
-                    $"{file.RelativePath} names UnmanagedCallersOnly, and the three files whose methods " +
-                    $"native code may call are {HandlerFile}, {ValueHelperFile} and {UniversalRunnerFile}";
+                    $"{file.RelativePath} names UnmanagedCallersOnly, and the four files whose methods " +
+                    $"native code may call are {HandlerFile}, {ValueHelperFile}, {UniversalRunnerFile} and {CellRoutineFile}";
             }
 
             if (!string.Equals(file.RelativePath, EnteringFile, StringComparison.Ordinal) &&
@@ -1458,9 +1485,9 @@ public sealed partial class NativeBaselineRuleTests
                 "value form is not the place its native code calls";
         }
 
-        if (universal is not null)
+        foreach (var file in new[] { universal, cells })
         {
-            foreach (var violation in UniversalSlot(universal))
+            foreach (var violation in file is null ? [] : UniversalSlot(file))
             {
                 yield return violation;
             }

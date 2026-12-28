@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   58
 // Annotated:        58/58
-// Exempt:           21
+// Exempt:           22
 // Human-reviewed:   0/58
 // IP risk:          Low
 // Security risk:    Critical
@@ -23,10 +23,13 @@ using Broiler.VM.Ubc;
 namespace Broiler.VM.Emitter.X86;
 
 /// <summary>The emitted bytes of a program, and where in them execution may enter.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=ECEB86
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=475E67
 // Broiler-Human:        PENDING
-internal sealed class X86Code(byte[] bytes, int[] units, int[][] entries)
+internal sealed class X86Code(byte[] bytes, int[] units, int[][] entries, int[][] steps)
 {
+    /// <summary>Per unit written over cells, the offset execution may arrive at a step, or minus one.</summary>
+    internal int[][] Steps { get; } = steps;
+
     /// <summary>The bytes. Offset zero is the routine managed code enters through.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=245A48
     // Broiler-Human:        PENDING
@@ -218,7 +221,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>Writes every unit of <paramref name="program"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=A89E7E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=117A0E
     // Broiler-Falsified-If: two calls over one program answer different bytes
     // Broiler-Human:        PENDING
     internal static X86Code Emit(UbcVerifiedProgram program, bool windows, int alignment)
@@ -226,17 +229,30 @@ internal sealed class X86UnitEmitter
         var emitter = new X86UnitEmitter(windows);
         var units = new int[program.Units.Length];
         var entries = new int[units.Length][];
+        var steps = new int[units.Length][];
         emitter.Begin(program);
+        var source = program.FamilyState as IUbcCellSource;
+        var cells = source is null ? null : new X86CellEmitter(emitter.asm, source, windows, emitter.leave);
 
         for (var unit = 0; unit < units.Length; unit++)
         {
             emitter.asm.Align(alignment);
             units[unit] = emitter.asm.Position;
-            entries[unit] = emitter.Unit(program, program.Units[unit]);
+            var written = source?.Unit(unit);
+
+            if (written is null || written.Beside)
+            {
+                entries[unit] = emitter.Unit(program, program.Units[unit]);
+            }
+
+            if (written is not null)
+            {
+                steps[unit] = cells!.Write(written);
+            }
         }
 
         emitter.End();
-        return new X86Code(emitter.asm.Finish(), units, entries);
+        return new X86Code(emitter.asm.Finish(), units, entries, steps);
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=4DF65D
@@ -508,7 +524,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>A length no emission of <paramref name="program"/> passes, found without writing it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=E93FF5
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=3FCD00
     // Broiler-Falsified-If: an emission is longer than it
     // Broiler-Human:        PENDING
     internal static ulong Bound(UbcVerifiedProgram program)
@@ -519,8 +535,25 @@ internal sealed class X86UnitEmitter
         var bound = Routine + 16;
         var called = Called(program, out var indirectly);
 
+        var source = program.FamilyState as IUbcCellSource;
+
+        if (source is not null)
+        {
+            bound += 32;
+        }
+
         foreach (var unit in program.Units)
         {
+            if (source?.Unit(unit.Index) is { } written)
+            {
+                bound += 16 + X86CellEmitter.Bound(written);
+
+                if (!written.Beside)
+                {
+                    continue;
+                }
+            }
+
             var spans = Spans(program, unit);
             var targeted = Targets(program, unit);
             var left = 0;
@@ -1096,7 +1129,7 @@ internal sealed class X86UnitEmitter
 
     // ---- what a family's row states ----------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=09DB88
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=7EB72E
     // Broiler-Falsified-If: an element past the region's end is read or written, or a unit is entered whose type is not the operand's
     // Broiler-Human:        PENDING
     private void Stated(int index, in UbcInstruction ins, UbcInstructionRow row, UbcInline inline, int top)
@@ -1110,6 +1143,13 @@ internal sealed class X86UnitEmitter
             Call(index, pending, X86Layout.Routine);
             pending = untested = 0;
             Forget();
+
+            if (row.IsTerminal)
+            {
+                asm.Jump(leave);
+                return;
+            }
+
             asm.Raw(0x48, 0x85, 0xC0);                                  // test rax, rax
             asm.Jump(X86Condition.Equal, leave);
             Regions();

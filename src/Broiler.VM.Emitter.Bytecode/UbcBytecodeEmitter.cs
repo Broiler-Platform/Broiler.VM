@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   18
-// Annotated:        18/18
+// Relevant units:   20
+// Annotated:        20/20
 // Exempt:           30
-// Human-reviewed:   0/18
+// Human-reviewed:   0/20
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         11/10
-// Resource impact:  2/10 max
-// Unverified:       18
+// Criteria:         13/12
+// Resource impact:  3/10 max
+// Unverified:       20
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -494,6 +494,26 @@ internal sealed class UbcUnitRunner<TFamily> : IUbcUnitRunner
     // Broiler-Falsified-If: it answers true for a program of a native form whose code this process cannot enter
     // Broiler-Human:        PENDING
     public bool Prepare(UbcVerifiedProgram program) => code is null || code.Prepare(program);
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=952CAC
+    // Broiler-Falsified-If: the bytecode form answers an address
+    // Broiler-Human:        PENDING
+    public nint CellAddress(UbcVerifiedProgram program, int unit, int step) => code?.CellAddress(program, unit, step) ?? 0;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=FC40A8
+    // Broiler-Falsified-If: a form with no emitted code goes on
+    // Broiler-Human:        PENDING
+    public void RunCells(long[] context, nint address)
+    {
+        if (code is null)
+        {
+            throw new InvalidOperationException("the bytecode form has no address to go on at");
+        }
+
+        code.RunCells(context, address);
+    }
 
     /// <inheritdoc/>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=A5819D

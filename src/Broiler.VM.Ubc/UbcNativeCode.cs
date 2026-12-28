@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   15
-// Annotated:        15/15
+// Relevant units:   17
+// Annotated:        17/17
 // Exempt:           23
-// Human-reviewed:   0/15
+// Human-reviewed:   0/17
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         15/15
+// Criteria:         17/17
 // Resource impact:  3/10 max
-// Unverified:       15
+// Unverified:       17
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -203,6 +203,18 @@ public abstract class UbcCodeRunner
     // Broiler-Falsified-If: it answers true for a program whose code this process cannot call into
     // Broiler-Human:        PENDING
     public abstract bool Prepare(UbcVerifiedProgram program);
+
+    /// <summary>What <see cref="IUbcUnitRunner.CellAddress"/> answers in this form.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=9A09D7
+    // Broiler-Falsified-If: an address is answered that relies on what the step before it left
+    // Broiler-Human:        PENDING
+    public abstract nint CellAddress(UbcVerifiedProgram program, int unit, int step);
+
+    /// <summary>What <see cref="IUbcUnitRunner.RunCells"/> does in this form.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=4A5A1F
+    // Broiler-Falsified-If: it returns while emitted code still stands
+    // Broiler-Human:        PENDING
+    public abstract void RunCells(long[] context, nint address);
 }
 
 /// <summary>

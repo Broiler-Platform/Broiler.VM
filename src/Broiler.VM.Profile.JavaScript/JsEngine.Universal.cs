@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   5
-// Annotated:        5/5
-// Exempt:           6
-// Human-reviewed:   0/5
+// Relevant units:   7
+// Annotated:        7/7
+// Exempt:           7
+// Human-reviewed:   0/7
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         4/4
+// Criteria:         6/6
 // Resource impact:  5/10 max
-// Unverified:       5
+// Unverified:       7
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -44,7 +44,7 @@ internal sealed partial class JsEngine
     /// A throw no region of the unit catches leaves the runner as the exception it is and unwinds through
     /// here, as it unwinds through the interpreter's own frames.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=F5B4DC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=CD1D31
     // Broiler-Falsified-If: an activation is entered at another instruction, height or scope than the interpreter would enter it at
     // Broiler-Human:        PENDING
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -76,6 +76,25 @@ internal sealed partial class JsEngine
 
         var outer = UniversalActivation;
         UniversalActivation = act;
+
+        // A FUNCTION WRITTEN OVER CELLS is run by its machine code from here to its end, and so are the ones it calls. One with
+        // a typed body begins in that, and comes to its cells only if its arguments are not what the body assumes.
+        if (CellsOf(program, unitIndex) is { } cells && (frame is not null || !cells.Beside))
+        {
+            try
+            {
+                return frame is null ? RunFlattened(act, cells, environment) : RunFrame(act, cells, frame);
+            }
+            finally
+            {
+                UniversalActivation = outer;
+
+                if (frame is null)
+                {
+                    Return(act, height);
+                }
+            }
+        }
 
         try
         {
@@ -114,6 +133,62 @@ internal sealed partial class JsEngine
             }
         }
     }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=56C080
+    // Broiler-Falsified-If: a parameter's value is left in a record the unit does not read
+    // Broiler-Human:        PENDING
+    private JsValue RunFlattened(JsNativeActivation act, JsCellUnit cells, JsEnvironment? environment)
+    {
+        Flatten(act, cells);
+
+        // Whoever asks for this call's legacy `arguments` reads the parameters where they now are.
+        if (cells.Flat && legacyFrames.Count != 0 && ReferenceEquals(legacyFrames[^1].Environment, environment))
+        {
+            legacyFrames[^1] = legacyFrames[^1] with { Environment = null, Activation = act };
+        }
+
+        RunCells(act);
+        return act.Result;
+    }
+
+    /// <summary>Runs a generator's or an async function's frame, whose values are in a stack of native code's own for as long as it runs.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=2C674C
+    // Broiler-Falsified-If: a frame that suspends loses a value of its stack
+    // Broiler-Human:        PENDING
+    private JsValue RunFrame(JsNativeActivation act, JsCellUnit cells, JsFrame frame)
+    {
+        var kept = act.Stack;
+        var own = frameStacks.TryPop(out var spare) && spare.Length >= cells.Cells ? spare : GC.AllocateArray<JsValue>(Math.Max(cells.Cells, 64), pinned: true);
+        kept.AsSpan(0, act.Sp).CopyTo(own);
+        act.Cells = cells;
+        act.Pin(own);
+
+        try
+        {
+            RunCells(act);
+
+            if (frame.Suspended)
+            {
+                own.AsSpan(0, Math.Min(kept.Length, cells.Cells)).CopyTo(kept);
+            }
+
+            return act.Result;
+        }
+        finally
+        {
+            act.Stack = kept;
+            Array.Clear(own, 0, cells.Cells);
+
+            if (frameStacks.Count < SpareMost)
+            {
+                frameStacks.Push(own);
+            }
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=DC896A
+    // Broiler-Human:        PENDING
+    private readonly Stack<JsValue[]> frameStacks = new();
 
     /// <summary>
     /// Runs the instruction at <paramref name="pc"/> when it is one a few calls make, with its inputs from
@@ -318,7 +393,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Runs one of the family's own instructions, whose words are Numbers and truth values.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=03B3D6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=A29AD7
     // Broiler-Falsified-If: a row answers another value than the JavaScript instruction it was written for gives the same operands
     // Broiler-Human:        PENDING
     internal UbcStatus Typed(JsNativeActivation act, ref UbcActivation activation, byte row, ulong operand, int pc)
@@ -338,12 +413,10 @@ internal sealed partial class JsEngine
         switch (row)
         {
             case JsUniversalTyping.IsNumberParameter:
-                words[word] = act.Scopes[0].Slots[(int)operand].IsNumber ? 1UL : 0UL;
-                return UbcStatus.Next;
+                return JsFamily.IsNumberParameter(ref activation, operand);
 
             case JsUniversalTyping.NumberParameter:
-                words[word] = BitConverter.DoubleToUInt64Bits(act.Scopes[0].Slots[(int)operand].AsNumber());
-                return UbcStatus.Next;
+                return JsFamily.NumberParameter(ref activation, operand);
 
             case JsUniversalTyping.Parameter:
                 stack[at] = act.Scopes[0].Slots[(int)operand];
@@ -408,8 +481,7 @@ internal sealed partial class JsEngine
                 return UbcStatus.Next;
 
             case JsUniversalTyping.ReturnNumber:
-                act.Exit(JsValue.Number(Number(0)));
-                return UbcStatus.Leave;
+                return JsFamily.ReturnNumber(ref activation, operand);
 
             case JsUniversalTyping.GetIndexNumber:
                 stack[at] = GetIndexed(stack[at], JsValue.Number(Number(0)));

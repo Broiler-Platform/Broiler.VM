@@ -185,6 +185,7 @@ rather than a decision record.
 | [JSC-340](#jsc-340) | JSC-339's account of how the universal form runs an untyped body, a call and a property access | An untyped body runs in the engine's own loop, with guest calls as frames; objects share layouts, and an instruction remembers the way to a property | The owner's direction of 2026-12-28 |
 | [JSC-341](#jsc-341) | what the command line runs when no form is named, and the defaults of the descriptor over universal bytecode | The universal container in its bytecode form; larger defaults for artifacts, for what a program loads and for verifying both | The owner's decision of 2026-12-28 |
 | [JSC-342](#jsc-342) | what `--native` names on the command line, and when a machine that cannot run a form says so | The universal container's x86-64 form; a refusal by name before the program starts | The owner's decision D1 of 2026-12-28 |
+| [JSC-343](#jsc-343) | what the universal container's x86-64 form emits | Every ordinary function: its control flow, numbers, tests and frame variables as machine code, and one routine an operation for the rest of the core | Stage NAT-3 of the native execution roadmap, started by the owner on 2026-12-28 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14598,3 +14599,32 @@ execute or call one routine for. Both are of [the native execution roadmap](../.
 figure follows, and the older forms stay: UBC-D-1 is open.
 
 **Authority and date.** The owner's decision on the roadmap's question D1, 2026-12-28.
+
+### JSC-343
+
+**Where:** [JSC-342](#jsc-342) and [JSC-340](#jsc-340), on what the universal container's x86-64 form does with a function that has no typed body.
+
+**What they said.** "Most functions are still run by the engine's loop in it, and `--count` shows it."
+
+**What replaced it.** The form writes every function over the engine's own value cells. This profile lowers a unit's verified instructions to steps over cells -
+a function of the program and nothing else, so that the verifier writes the same bytes - and the emitter, which knows no language, writes the steps: jumps,
+tests, comparisons and arithmetic on numbers inline, behind a test of each operand's tag, with one routine beside each for any other operand. Property and
+element access, globals, calls, construction, `throw` and the rest of the core are one routine each, and each is the same call the bytecode form's loop makes.
+
+- **Where values stand.** The first cells are the operand stack. A binding no closure, `eval`, `with` or mapped `arguments` reaches is a cell behind it, by the
+  analysis the value form has; a function all of whose bindings are cells makes no scope record at all. A generator's and an async function's bindings stay in
+  their records.
+- **What emitted code touches.** A cell's number and its tag, never its reference. A cell that becomes a number keeps the reference it had, which its tag says
+  means nothing, and managed code that takes a value out of a cell leaves it behind.
+- **Throws.** The routine that raised one finds the handler among the frames and answers its address. A guest's own `throw` raises nothing in the host.
+- **Fuel** is the bytecode form's to the unit, for a function with a typed body too: where the bytecode form runs that body, this one counts as it does.
+- **What is still dispatched** is what NAT-4 covers: closures, literals, classes, iteration, suspension, `eval`, `with`, declarations and modules, an instruction
+  at a time.
+
+**A departure.** The legacy `arguments` property of a sloppy function that is running answers an object of its own in this form when the function's bindings are
+cells: it shows the parameters as they are, and writing to it does not change them. In the bytecode form the two are joined. The language does not say; the
+`arguments` a function names in its own code is joined in both.
+
+**What it does not change.** The bytecode form, any artifact's meaning, and the older forms. No support claim and no figure follows.
+
+**Authority and date.** The owner started stages NAT-2 and NAT-3 on 2026-12-28.

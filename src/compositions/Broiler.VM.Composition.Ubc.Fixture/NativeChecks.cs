@@ -65,6 +65,7 @@ internal static class NativeChecks
         yield return PrimitivesAgree();
         yield return RandomProgramsAgree(seeds: 3000);
         yield return ModuleChecks.RandomModulesAgree(seeds: 4000);
+        yield return CellRaceChecks.NumbersBesideReferences();
     }
 
     private static byte[]? Compile(TallyProgram program, string form) => UbcX86Emitter.TryCompile(

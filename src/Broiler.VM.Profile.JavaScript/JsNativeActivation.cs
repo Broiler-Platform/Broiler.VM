@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   10
-// Annotated:        10/10
-// Exempt:           34
-// Human-reviewed:   0/10
+// Relevant units:   12
+// Annotated:        12/12
+// Exempt:           41
+// Human-reviewed:   0/12
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         27/27
+// Criteria:         30/30
 // Resource impact:  5/10 max
-// Unverified:       10
+// Unverified:       12
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -161,10 +161,68 @@ internal sealed unsafe class JsNativeActivation
     /// <b>These four are fields rather than properties because a step reads each of them for every
     /// step it runs</b>, and they are written by the dispatch loop's entry and step boundary only.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=5C6FE1
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=8BD5A6
     // Broiler-Falsified-If: a step runs over a stack other than the one the entry built or borrowed from the frame
     // Broiler-Human:        PENDING
-    internal JsValue[] Stack = [];
+    internal JsValue[] Stack
+    {
+        get => stack;
+        set
+        {
+            stack = value;
+            CellAddress = 0;
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5EF800
+    // Broiler-Human:        PENDING
+    private JsValue[] stack = [];
+
+    /// <summary>The unit over cells the activation runs, or null in every other form.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BC8997
+    // Broiler-Human:        PENDING
+    internal JsCellUnit? Cells;
+
+    /// <summary>Where the first cell is: the address of a pinned stack, given with it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=A8071D
+    // Broiler-Falsified-If: the stack may move, or is another one by now
+    // Broiler-Human:        PENDING
+    internal nint CellAddress { get; private set; }
+
+    /// <summary>Gives the activation a stack native code may be handed the address of.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=043CD3
+    // Broiler-Falsified-If: the array is not pinned
+    // Broiler-Human:        PENDING
+    internal void Pin(JsValue[] pinned)
+    {
+        Stack = pinned;
+        CellAddress = (nint)Unsafe.AsPointer(ref System.Runtime.InteropServices.MemoryMarshal.GetArrayDataReference(pinned));
+    }
+
+    /// <summary>For a frame of a run over cells, where its caller goes on, and the cell the answer goes to.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=4BD0C1
+    // Broiler-Falsified-If: it is an address of another caller
+    // Broiler-Human:        PENDING
+    internal nint Back;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=988E41
+    // Broiler-Human:        PENDING
+    internal int BackCell;
+
+    /// <summary>Whether the activation is a flat unit's frame, from the pool of those.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3010A1
+    // Broiler-Human:        PENDING
+    internal bool FromCells;
+
+    /// <summary>How many arguments the call had, whether or not anything carries them.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=087818
+    // Broiler-Human:        PENDING
+    internal int Passed;
+
+    /// <summary>How deep the call stands, for the legacy members that ask who called whom.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BA9597
+    // Broiler-Human:        PENDING
+    internal int Depth;
 
     /// <summary>The scope chain, set by the entry and shared by every step.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=A0CC86

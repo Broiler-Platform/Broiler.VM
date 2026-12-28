@@ -3,7 +3,7 @@
 
 # Everything native when native is asked for — status ledger
 
-**Last updated:** 2026-12-28 (NAT-0 and NAT-1 evidenced; NAT-2 owns code).
+**Last updated:** 2026-12-28 (NAT-0 and NAT-1 evidenced; NAT-2 and NAT-3 own code).
 
 This file records what has happened to the stages of [the native execution roadmap](native-execution.roadmap.md),
 which says what each is and what would count. It carries no figure and makes no claim about speed. The words in the
@@ -18,7 +18,8 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | NAT-0 Count it | `In progress` | **Every clause met on retained evidence; not accepted.** Two readings are recorded below: the counts are printed by `--count` and not by `--runtime`, and the numeric form's count is of its own fuel | [bundle nat-0-001](evidence/nat-0-001/README.md), with [the rule](evidence/nat-0-001/decision-rule.md) later stages are judged by |
 | NAT-1 One native form | `In progress` | **Every clause met on retained evidence; not accepted.** The Windows form was executed for the first time. No whole run of test262 was made on Windows, and the stage does not ask for one | [bundle nat-1-001](evidence/nat-1-001/README.md) |
 | NAT-2 WebAssembly, wholly native | `In progress` | Built. On Linux the pinned suite gives every verdict the bytecode form gives with nothing dispatched, and random programs of several units stop at the same instruction, the same call and the same fuel. **Open:** the same on Windows, and a bundle | none yet |
-| NAT-3 to NAT-9 | `Not started` | all | none |
+| NAT-3 JavaScript's core | `In progress` | Built. Every instruction kind the stage covers is emitted or one routine. **Open:** the verdict of [the rule](evidence/nat-0-001/decision-rule.md), the census taken again, the runs on Windows, and a bundle | none yet |
+| NAT-4 to NAT-9 | `Not started` | all; `throw` and the handlers it finds came with NAT-3 | none |
 | NAT-10, NAT-11 | `Not started` | optional; NAT-10 waits on D4 | none |
 
 ## Decisions
@@ -47,6 +48,17 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
   ([ADR 0004](adr/0004-lifecycle-and-state-machine.md)), so nothing can read a write the charge came too late for.
 - **Call depth is held until it is needed.** A frame emitted code returns from stays charged for, so that the next call to
   that depth asks nothing. It is given back before a routine of the family runs, and when the operation ends.
+- **JavaScript is lowered to steps over cells** by its own profile, and not by a row of the instruction table as the roadmap's section 8
+  expected. A row can say "if both are numbers"; it cannot say where an operand stands or which variables are the frame's, and
+  that is where the calls out of emitted code are saved. The steps are as free of language as a row would have been.
+- **An operand may be named to a routine by where it is**, a variable in a record or a global among them, so that `a.b` is one call. The
+  routine reads a place, whose kind was chosen when the code was written, and no instruction. A load made so is counted as a routine's.
+- **A copy of a reference between two cells is a routine too**, because emitted code may not move one. It is counted with the instruction
+  it serves, so `--count` shows fewer calls out of emitted code than there are.
+- **One departure from the bytecode form's answers is known**, about a running sloppy function's legacy `arguments` property
+  ([JSC-343](../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-343)).
+- **The rule's script was committed after a candidate existed**, though before any was: the rule asks for the script first. What it computes is
+  the rule's text, whose constants it reads, and no figure had been judged by it.
 - **No instruction beyond baseline x86-64 is used.** Rounding, bit counts and the conversions of unsigned words are written as
   sequences of older ones, so the form states no requirement on the processor.
 - **The numeric form counts its own fuel**, which it charges once a pass of a loop. Its count of emitted instructions is

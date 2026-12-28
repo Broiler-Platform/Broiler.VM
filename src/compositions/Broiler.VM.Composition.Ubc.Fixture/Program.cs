@@ -45,6 +45,12 @@ internal static class Program
                 return ReportClosure();
             }
 
+            // It may end this process, which is what it is for.
+            if (args.Contains("--clear-references", StringComparer.Ordinal))
+            {
+                return CellRaceChecks.ClearReferences();
+            }
+
             if (args.Contains("--transcripts", StringComparer.Ordinal))
             {
                 foreach (var program in TallyPrograms.All)

@@ -196,6 +196,8 @@ jobs:
         run: python eng/check-native-form.py wasm wasm-spec
       - name: The JavaScript command line, every row that names no form
         run: python eng/check-native-form.py cli
+      - name: JavaScript programs made at random, in both forms
+        run: python eng/check-native-form.py programs
       - name: A selection of the pinned JavaScript suite in both forms
         run: python eng/check-native-form.py test262
 

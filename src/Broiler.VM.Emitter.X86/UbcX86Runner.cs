@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   26
-// Annotated:        26/26
+// Relevant units:   29
+// Annotated:        29/29
 // Exempt:           25
-// Human-reviewed:   0/26
+// Human-reviewed:   0/29
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         26/26
-// Resource impact:  2/10 max
-// Unverified:       26
+// Criteria:         29/29
+// Resource impact:  3/10 max
+// Unverified:       29
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -87,10 +87,17 @@ internal sealed class UbcX86Program(X86Code code)
     }
 
     /// <summary>The offset execution may enter an instruction at, or minus one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F8EC97
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=311C96
     // Broiler-Falsified-If: it answers an address that is not the first byte of an instruction the emitter marked as an entry
     // Broiler-Human:        PENDING
-    internal int Entry(int unit, int index) => code.Entries[unit][index];
+    internal int Entry(int unit, int index) => code.Entries[unit] is { } entries ? entries[index] : -1;
+
+    /// <summary>The address of a step written over cells, or zero.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=35DFA8
+    // Broiler-Falsified-If: an address is answered while the code is not mapped
+    // Broiler-Human:        PENDING
+    internal nint Step(int unit, int step) =>
+        mapped is { } ready && code.Steps[unit] is { } steps && (uint)step < (uint)steps.Length && steps[step] >= 0 ? ready.Address + steps[step] : 0;
 }
 
 /// <summary>What emitted code reads and writes through <c>r12</c>, at the offsets <see cref="X86Layout"/> names.</summary>
@@ -188,6 +195,27 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
     public override bool Prepare(UbcVerifiedProgram program) =>
         string.Equals(UbcX86Emitter.HostForm, identity, StringComparison.Ordinal) &&
         program.FormState is UbcX86Program code && code.Map(mapper) != 0;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D9DB49
+    // Broiler-Falsified-If: it answers an address in another program's code, or of a step nothing may arrive at
+    // Broiler-Human:        PENDING
+    public override nint CellAddress(UbcVerifiedProgram program, int unit, int step) =>
+        program.FormState is not UbcX86Program code ? 0 : unit < 0 ? code.Map(mapper) : code.Step(unit, step);
+
+    /// <inheritdoc/>
+    /// <remarks>No exception crosses emitted code: a routine keeps its own and leaves, and the family throws it again.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=287BE8
+    // Broiler-Falsified-If: the context is not pinned while emitted code reads it
+    // Broiler-Human:        PENDING
+    public override void RunCells(long[] context, nint address)
+    {
+        // The routine that enters is the same in every program's code, so whichever program's it is it leaves as the others do.
+        fixed (long* laid = context)
+        {
+            ((delegate* unmanaged<long*, nint, void>)(nint)laid[UbcCellContext.Entry])(laid, address);
+        }
+    }
 
     /// <inheritdoc/>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=916D65

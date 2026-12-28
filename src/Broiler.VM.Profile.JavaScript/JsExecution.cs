@@ -248,7 +248,7 @@ internal sealed class JsInstance : IVmInstanceState
 internal static class JsExecution
 {
     /// <summary>Builds an instance and its realm.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A36949
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=76C2F3
     // Broiler-Human:        PENDING
     internal static VmExecutionStep Instantiate(JsProgram program, IVmExecutionEnvironment environment, IJsHostSurface? hostSurface,
         CancellationToken cancellationToken, bool handleStress = false, bool sweepsFinalization = false, JsIntlTables? intl = null,
@@ -269,7 +269,7 @@ internal static class JsExecution
         }
 
         // The same refusal at the same place for a native form of universal bytecode.
-        if (universalRunner is not null && !universalRunner.Prepare(program.Universal!.Verified))
+        if (universalRunner is not null && (!universalRunner.Prepare(program.Universal!.Verified) || !JsEngine.CellsLie(program, universalRunner)))
         {
             return VmExecutionStep.ContractViolation(VmReason.UnsatisfiedHostAssumption);
         }

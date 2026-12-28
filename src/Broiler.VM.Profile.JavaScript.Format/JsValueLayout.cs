@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   61
-// Annotated:        61/61
-// Exempt:           120
-// Human-reviewed:   0/61
+// Relevant units:   62
+// Annotated:        62/62
+// Exempt:           121
+// Human-reviewed:   0/62
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         40/40
+// Criteria:         41/41
 // Resource impact:  3/10 max
-// Unverified:       61
+// Unverified:       62
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -401,8 +401,10 @@ public sealed class JsValueUnitPlan
         int residentWords,
         int[] residentBase,
         int[] residentSlots,
-        bool suspends)
+        bool suspends,
+        int unreached)
     {
+        Unreached = unreached;
         Blocks = blocks;
         this.heights = heights;
         this.depths = depths;
@@ -453,6 +455,20 @@ public sealed class JsValueUnitPlan
     // Broiler-Falsified-If: it answers false for a generator's or an async function's unit, or true for any other
     // Broiler-Human:        PENDING
     public bool Suspends { get; }
+
+    /// <summary>
+    /// The lowest scope depth no closure, eval, name search or mapped <c>arguments</c> reaches, or the largest integer when every
+    /// depth is reached: whether or not anything is declared at it.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=9EC458
+    // Broiler-Falsified-If: something outside the activation can hold the record of a depth at or above it
+    // Broiler-Human:        PENDING
+    public int Unreached { get; }
+
+    /// <summary>How many slots the record at <paramref name="depth"/> declares, resident or not.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=07DCF2
+    // Broiler-Human:        PENDING
+    public int DeclaredSlotsOf(int depth) => (uint)depth < (uint)residentSlots.Length ? residentSlots[depth] : 0;
 
     /// <summary>How many scope depths the plan describes: one past the deepest the unit reaches.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6CEDCA
@@ -653,7 +669,7 @@ public static class JsValueLayout
     /// <param name="residentBindings">Whether any binding may be resident, as the artifact's form byte says.</param>
     /// <param name="plan">The plan, when the answer is <see langword="true"/>.</param>
     /// <param name="refusal">Why there is no plan, when the answer is <see langword="false"/>.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=272EE2
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=A03B5A
     // Broiler-Falsified-If: a plan it answers has a height or depth other than the verifier's at some instruction, a resident depth the remark refuses, or an inline decision for an instruction whose height is not known
     // Broiler-Human:        PENDING
     public static bool TryPlan(
@@ -792,7 +808,8 @@ public static class JsValueLayout
         }
 
         plan = new JsValueUnitPlan(
-            blocks, heights, depths, inline, operands, arguments, (int)resident, residentBase, residentSlots, suspends);
+            blocks, heights, depths, inline, operands, arguments, (int)resident, residentBase, residentSlots, suspends,
+            eligible ? poisoned + 1 : int.MaxValue);
 
         refusal = string.Empty;
         return true;

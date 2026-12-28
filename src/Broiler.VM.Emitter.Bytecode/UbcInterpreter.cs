@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   52
-// Annotated:        52/52
+// Relevant units:   53
+// Annotated:        53/53
 // Exempt:           36
-// Human-reviewed:   0/52
+// Human-reviewed:   0/53
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         35/32
+// Criteria:         36/33
 // Resource impact:  5/10 max
-// Unverified:       52
+// Unverified:       53
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -612,7 +612,7 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=1BF796
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=5DF3E6
     // Broiler-Falsified-If: the operation goes on after a routine that did not answer next
     // Broiler-Human:        PENDING
     public override bool Routine(int index)
@@ -631,7 +631,8 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
 
         return status.Kind switch
         {
-            UbcStatusKind.Next => true,
+            UbcStatusKind.Next when !ins.Row!.IsTerminal => true,
+            UbcStatusKind.Leave when hosted => Left(),
             UbcStatusKind.Trap when activation.Program.Table.DefinesTrap(status.Code) =>
                 Over(Finish(VmExecutionStep.Faulted(TFamily.Fault(ref activation, activation.Program.FamilySlot, status.Code)))),
             _ => Over(Finish(VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation))),
@@ -640,6 +641,16 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
 
     // The family's routines by opcode, each asked for once.
     private readonly UbcRoutine?[] routines = new UbcRoutine?[256];
+
+    /// <summary>Ends a hosted run a routine has left, and answers false.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=5A322B
+    // Broiler-Falsified-If: the operation goes on after it
+    // Broiler-Human:        PENDING
+    private bool Left()
+    {
+        left = true;
+        return Over(default);
+    }
 
     /// <summary>Ends the operation a native form drives in <paramref name="step"/>, and answers false.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6E81C6

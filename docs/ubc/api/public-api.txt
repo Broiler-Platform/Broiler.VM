@@ -15,6 +15,11 @@
 # without running anything: the architecture tests do not reference this
 # assembly, and loading it would run code the describer has no reason to run.
 
+  Broiler.VM.Ubc Broiler.VM.Ubc.IUbcCellSource.CellShape : abstract Broiler.VM.Ubc.UbcCellLayout { get; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.IUbcCellSource.Cost : abstract System.UInt64 { get; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.IUbcCellSource.Routines : abstract System.Int32 { get; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.IUbcCellSource.SettleRoutine : abstract System.Int32 { get; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.IUbcCellSource.Unit(System.Int32 unit) : abstract Broiler.VM.Ubc.UbcCellUnit
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcExecutorFactory.Create<TFamily>(UbcFamilyRegistration<TFamily> family, Broiler.VM.Ubc.UbcFamilyDeclaration declaration, Broiler.VM.Abstractions.IVmExecutionEnvironment environment) : abstract Broiler.VM.Abstractions.IVmProfileExecutor
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcExecutorFactory.CreateRunner<TFamily>(Broiler.VM.Ubc.UbcFamilyDeclaration declaration, Broiler.VM.Abstractions.IVmExecutionEnvironment environment) : abstract Broiler.VM.Ubc.IUbcUnitRunner
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcFamily.AbandonInstance(System.Object instanceState) : static virtual System.Void
@@ -40,10 +45,12 @@
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcFamilyVerifier.CheckInstruction(System.Object familyState, in Broiler.VM.Ubc.UbcHookInstruction instruction) : abstract Broiler.VM.Ubc.UbcHookAnswer
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcFamilyVerifier.End(System.Object familyState) : abstract Broiler.VM.Ubc.UbcHookAnswer
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcFormVerifier.TryAdmit(Broiler.VM.Ubc.UbcVerifiedProgram program, Broiler.VM.Ubc.UbcEmission emission, Broiler.VM.Abstractions.IVmMeter meter, out System.Object formState, out System.Nullable<Broiler.VM.Abstractions.VmBudgetDimension> exhausted) : abstract System.Boolean
+  Broiler.VM.Ubc Broiler.VM.Ubc.IUbcUnitRunner.CellAddress(Broiler.VM.Ubc.UbcVerifiedProgram program, System.Int32 unit, System.Int32 step) : abstract System.IntPtr
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcUnitRunner.Counts : abstract Broiler.VM.Ubc.UbcInstructionCounts { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcUnitRunner.Meter : abstract Broiler.VM.Abstractions.IVmMeter { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcUnitRunner.Prepare(Broiler.VM.Ubc.UbcVerifiedProgram program) : abstract System.Boolean
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcUnitRunner.Run(Broiler.VM.Ubc.UbcVerifiedProgram program, System.Int32 unit, System.Int32 index, System.Object instanceState, Broiler.VM.Ubc.IUbcValuePlane values) : abstract Broiler.VM.Ubc.UbcRunEnd
+  Broiler.VM.Ubc Broiler.VM.Ubc.IUbcUnitRunner.RunCells(System.Int64[] context, System.IntPtr address) : abstract System.Void
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcValuePlane.Capacity : abstract System.Int32 { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcValuePlane.Clear(System.Int32 start, System.Int32 count) : abstract System.Void
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcValuePlane.Copy(System.Int32 from, System.Int32 to) : abstract System.Void
@@ -105,6 +112,74 @@
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCallRequest.Unit : System.Int32 { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCallRequest.op_Equality(Broiler.VM.Ubc.UbcCallRequest left, Broiler.VM.Ubc.UbcCallRequest right) : static System.Boolean
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCallRequest.op_Inequality(Broiler.VM.Ubc.UbcCallRequest left, Broiler.VM.Ubc.UbcCallRequest right) : static System.Boolean
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellContext.Cells : const System.Int32 = 2
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellContext.Entry : const System.Int32 = 0
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellContext.FirstRoutine : const System.Int32 = 13
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Call : const Broiler.VM.Ubc.UbcCellKind = 11
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Compare : const Broiler.VM.Ubc.UbcCellKind = 5
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.CompareJump : const Broiler.VM.Ubc.UbcCellKind = 4
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Compute : const Broiler.VM.Ubc.UbcCellKind = 3
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Copy : const Broiler.VM.Ubc.UbcCellKind = 2
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Guard : const Broiler.VM.Ubc.UbcCellKind = 12
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.IsTag : const Broiler.VM.Ubc.UbcCellKind = 9
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Jump : const Broiler.VM.Ubc.UbcCellKind = 10
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.None : const Broiler.VM.Ubc.UbcCellKind = 0
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Plain : const Broiler.VM.Ubc.UbcCellKind = 1
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.TagJump : const Broiler.VM.Ubc.UbcCellKind = 8
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Test : const Broiler.VM.Ubc.UbcCellKind = 7
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.TestJump : const Broiler.VM.Ubc.UbcCellKind = 6
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.value__ : System.Byte
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellLayout..ctor() : void
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellLayout.LastPlain : System.Byte { get; set; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellLayout.Number : System.Int32 { get; set; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellLayout.NumberTag : System.Byte { get; set; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellLayout.Size : System.Int32 { get; set; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellLayout.Tag : System.Int32 { get; set; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellLayout.TruthTag : System.Byte { get; set; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.Add : const Broiler.VM.Ubc.UbcCellOperation = 1
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.And : const Broiler.VM.Ubc.UbcCellOperation = 9
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.Divide : const Broiler.VM.Ubc.UbcCellOperation = 4
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.Equal : const Broiler.VM.Ubc.UbcCellOperation = 18
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.Greater : const Broiler.VM.Ubc.UbcCellOperation = 16
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.GreaterOrEqual : const Broiler.VM.Ubc.UbcCellOperation = 17
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.Keep : const Broiler.VM.Ubc.UbcCellOperation = 7
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.Less : const Broiler.VM.Ubc.UbcCellOperation = 14
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.LessOrEqual : const Broiler.VM.Ubc.UbcCellOperation = 15
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.Multiply : const Broiler.VM.Ubc.UbcCellOperation = 3
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.Negate : const Broiler.VM.Ubc.UbcCellOperation = 6
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.None : const Broiler.VM.Ubc.UbcCellOperation = 0
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.NotEqual : const Broiler.VM.Ubc.UbcCellOperation = 19
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.Or : const Broiler.VM.Ubc.UbcCellOperation = 8
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.Remainder : const Broiler.VM.Ubc.UbcCellOperation = 5
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.ShiftLeft : const Broiler.VM.Ubc.UbcCellOperation = 11
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.ShiftRight : const Broiler.VM.Ubc.UbcCellOperation = 12
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.ShiftRightUnsigned : const Broiler.VM.Ubc.UbcCellOperation = 13
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.Subtract : const Broiler.VM.Ubc.UbcCellOperation = 2
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.Xor : const Broiler.VM.Ubc.UbcCellOperation = 10
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation.value__ : System.Byte
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Any : const System.Int32 = -2
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.At : System.Int64
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Bits : System.UInt64
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Continues : System.Boolean
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Destination : System.Int32
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Ends : System.Boolean
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Enters : System.Boolean
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Fuel : System.Int32
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Immediate : const System.Int32 = -1
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Kind : Broiler.VM.Ubc.UbcCellKind
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Left : System.Int32
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Operands : System.Int64
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Operation : Broiler.VM.Ubc.UbcCellOperation
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Right : System.Int32
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Routine : System.Int32
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Sense : System.Boolean
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Tag : System.Byte
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Target : System.Int32
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Then : System.Int32
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellUnit..ctor(System.Collections.Immutable.ImmutableArray<Broiler.VM.Ubc.UbcCellStep> steps, System.Int32 cells, System.Boolean beside) : void
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellUnit.Beside : System.Boolean { get; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellUnit.Cells : System.Int32 { get; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellUnit.Steps : System.Collections.Immutable.ImmutableArray<Broiler.VM.Ubc.UbcCellStep> { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCodeBuilder..ctor(System.UInt32 baseOffset) : void
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCodeBuilder.BaseOffset : System.UInt32 { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCodeBuilder.Emit(Broiler.VM.Ubc.UbcOpcode opcode, System.UInt64 operand) : Broiler.VM.Ubc.UbcCodeBuilder
@@ -117,8 +192,10 @@
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCodeBuilder.Raw(System.Byte[] raw) : Broiler.VM.Ubc.UbcCodeBuilder
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCodeBuilder.ToArray() : System.Byte[]
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCodeRunner..ctor() : void
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCodeRunner.CellAddress(Broiler.VM.Ubc.UbcVerifiedProgram program, System.Int32 unit, System.Int32 step) : abstract System.IntPtr
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCodeRunner.Prepare(Broiler.VM.Ubc.UbcVerifiedProgram program) : abstract System.Boolean
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCodeRunner.Run(Broiler.VM.Ubc.UbcMachine machine) : abstract System.Void
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCodeRunner.RunCells(System.Int64[] context, System.IntPtr address) : abstract System.Void
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCommonEffect.Call : const Broiler.VM.Ubc.UbcCommonEffect = 5
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCommonEffect.Drop : const Broiler.VM.Ubc.UbcCommonEffect = 6
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCommonEffect.Dup : const Broiler.VM.Ubc.UbcCommonEffect = 7
@@ -881,6 +958,7 @@
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcVerifier.VerifierSemanticVersion : System.Int32 { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcVerifier.Verify(in Broiler.VM.Abstractions.VmArtifactDescriptor descriptor, System.ReadOnlySpan<System.Byte> payload, Broiler.VM.Abstractions.IVmVerificationContext context, System.Threading.CancellationToken cancellationToken) : Broiler.VM.Abstractions.VmVerifierOutcome
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcVerifier.WalkVersion : const System.Int32 = 2
+type Broiler.VM.Ubc Broiler.VM.Ubc.IUbcCellSource : interface
 type Broiler.VM.Ubc Broiler.VM.Ubc.IUbcExecutorFactory : interface
 type Broiler.VM.Ubc Broiler.VM.Ubc.IUbcFamily : interface
 type Broiler.VM.Ubc Broiler.VM.Ubc.IUbcFamilyVerifier : interface
@@ -892,6 +970,12 @@ type Broiler.VM.Ubc Broiler.VM.Ubc.UbcArtifact : sealed class
 type Broiler.VM.Ubc Broiler.VM.Ubc.UbcArtifactReader : static class
 type Broiler.VM.Ubc Broiler.VM.Ubc.UbcArtifactWriter : sealed class
 type Broiler.VM.Ubc Broiler.VM.Ubc.UbcCallRequest : struct System.IEquatable<Broiler.VM.Ubc.UbcCallRequest>
+type Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellContext : static class
+type Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind : enum
+type Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellLayout : sealed class
+type Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellOperation : enum
+type Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep : struct
+type Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellUnit : sealed class
 type Broiler.VM.Ubc Broiler.VM.Ubc.UbcCodeBuilder : sealed class
 type Broiler.VM.Ubc Broiler.VM.Ubc.UbcCodeRunner : abstract class
 type Broiler.VM.Ubc Broiler.VM.Ubc.UbcCommonEffect : enum

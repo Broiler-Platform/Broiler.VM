@@ -1,0 +1,1824 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// Broiler Code Assurance
+// ----------------------
+// Relevant units:   80
+// Annotated:        80/80
+// Exempt:           97
+// Human-reviewed:   0/80
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         24/24
+// Resource impact:  3/10 max
+// Unverified:       80
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
+using System;
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using Broiler.VM.Profile.JavaScript.Format;
+using Broiler.VM.Ubc;
+
+namespace Broiler.VM.Profile.JavaScript;
+
+/// <summary>The routines cell code calls, by the number a step names one by.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5F9BA3
+// Broiler-Human:        PENDING
+internal enum JsCellRoutine
+{
+    Settle = 0,
+    Step,
+    Load,
+    LoadScoped,
+    LoadGlobal,
+    Unbound,
+    StoreScoped,
+    InitialiseScoped,
+    StoreGlobal,
+    PushScope,
+    PopScope,
+    CopyScope,
+    LoadArgument,
+    NewObject,
+    TypeOf,
+    Truth,
+    Increment,
+    Decrement,
+    ToNumeric,
+    ToNumber,
+    Negate,
+    BitwiseNot,
+    Add,
+    Subtract,
+    Multiply,
+    Divide,
+    Remainder,
+    Exponent,
+    BitwiseOr,
+    BitwiseAnd,
+    BitwiseXor,
+    ShiftLeft,
+    ShiftRight,
+    ShiftRightUnsigned,
+    LessThan,
+    LessThanOrEqual,
+    GreaterThan,
+    GreaterThanOrEqual,
+    StrictEquals,
+    StrictNotEquals,
+    LooseEquals,
+    LooseNotEquals,
+    InstanceOf,
+    In,
+    GetProperty,
+    SetProperty,
+    GetIndex,
+    SetIndex,
+    Call,
+    Construct,
+    Return,
+    Throw,
+    Count,
+}
+
+/// <summary>Where an operand stands: a cell, or something a routine reads for itself.</summary>
+/// <remarks>
+/// A cell is its own number. Everything else is below zero: a kind chosen when the code was written, and what that kind needs
+/// to know. A binding or a global stands for the load that names it, which its routine makes in the operand's turn.
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E9B50A
+// Broiler-Human:        PENDING
+internal static class JsPlace
+{
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=65563F
+    // Broiler-Human:        PENDING
+    internal const int Undefined = 0, Null = 1, True = 2, False = 3, This = 4, Constant = 5, Site = 6;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=ED801E
+    // Broiler-Human:        PENDING
+    private const int Shift = 26;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8EE538
+    // Broiler-Human:        PENDING
+    internal const int Most = (1 << Shift) - 1;
+
+    /// <summary>No operand, and as a destination no cell.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0B05E1
+    // Broiler-Human:        PENDING
+    internal const int None = int.MinValue;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DE67A4
+    // Broiler-Human:        PENDING
+    internal static int Of(int kind, int payload = 0) => ~((kind << Shift) | payload);
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B1BE9C
+    // Broiler-Human:        PENDING
+    internal static int KindOf(int place) => ~place >> Shift;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6E4D29
+    // Broiler-Human:        PENDING
+    internal static int PayloadOf(int place) => ~place & Most;
+
+    /// <summary>Whether reading the operand can be seen: a binding in its dead zone, or a global that is a getter.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E72281
+    // Broiler-Human:        PENDING
+    internal static bool IsLate(int place) => place < 0 && place != None && KindOf(place) == Site;
+}
+
+/// <summary>A load an operand stands for: a binding so many records out, a global, or a `this` that may have no value yet.</summary>
+/// <remarks><c>Ahead</c> is how much fuel its step counts for what comes after the load, which a load that throws takes back.</remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=EE4568
+// Broiler-Human:        PENDING
+internal readonly record struct JsCellLoad(JsCellLoadKind Kind, int Pc, int Outward, int Slot, int Ahead = 0);
+
+/// <summary>What an operand that stands for a load loads.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=400E3D
+// Broiler-Human:        PENDING
+internal enum JsCellLoadKind : byte
+{
+    Scoped,
+    Global,
+    GlobalOrUndefined,
+    This,
+}
+
+/// <summary>One unit over cells, and what its routines read beside the steps.</summary>
+/// <remarks>
+/// The first cells are the operand stack as every other form has it, then one that is scratch, then the bindings no closure
+/// reaches. A step that leaves for the dispatch body, a handler or another activation finds its operands in the first.
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8DCABF
+// Broiler-Falsified-If: a step names a cell past Cells, or a binding something outside the activation reaches is one of them
+// Broiler-Human:        PENDING
+internal sealed class JsCellUnit(UbcCellUnit written, JsCellLoad[] loads, int[][] operands, int[] stepOf, int first, int bindings, bool flat)
+{
+    private UbcCellUnit? unit = written;
+
+    /// <summary>The steps, until the code is written from them.</summary>
+    internal UbcCellUnit? Unit => unit;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1555B9
+    // Broiler-Human:        PENDING
+    internal void Drop() => unit = null;
+
+    /// <summary>Whether the unit has a typed body too, which it begins in.</summary>
+    internal bool Beside { get; } = written.Beside;
+
+    /// <summary>The loads operands stand for.</summary>
+    internal JsCellLoad[] Loads { get; } = loads;
+
+    /// <summary>The operands of the steps that have more than two.</summary>
+    internal int[][] Operands { get; } = operands;
+
+    /// <summary>The cell of the unit's first own binding.</summary>
+    internal int Bindings { get; } = bindings;
+
+    /// <summary>Whether the unit has no scope record of its own: every binding is a cell, and nothing in it makes a closure.</summary>
+    internal bool Flat { get; } = flat;
+
+    internal int Cells { get; } = written.Cells;
+
+    /// <summary>The step an instruction begins at, or minus one where nothing may arrive.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DE52A7
+    // Broiler-Falsified-If: it answers a step written for another instruction
+    // Broiler-Human:        PENDING
+    internal int StepOf(int pc) => (uint)(pc - first) < (uint)stepOf.Length ? stepOf[pc - first] : -1;
+}
+
+/// <summary>What each instruction of a unit costs in its typed body, which spends other instructions on it than the unit has.</summary>
+/// <remarks>
+/// The bytecode form runs that body, so a native form that runs the unit over cells has to count as it does: the tests of the
+/// parameters it assumes are Numbers, the copying of the parameters, and for each instruction the ones it became, up to
+/// the last that can throw and after it.
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=68FD41
+// Broiler-Falsified-If: an amount differs from what the typed body spends on the same path
+// Broiler-Human:        PENDING
+internal sealed class JsTypedCosts
+{
+    private readonly int first;
+    private readonly int[] upTo;
+    private readonly int[] behind;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=805EE2
+    // Broiler-Human:        PENDING
+    private JsTypedCosts(int first, int length)
+    {
+        this.first = first;
+        upTo = new int[length];
+        behind = new int[length];
+    }
+
+    /// <summary>The parameters assumed, in the order they are tested.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4696A6
+    // Broiler-Human:        PENDING
+    internal List<int> Assumed { get; } = [];
+
+    /// <summary>What copying the parameters costs.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9EA07C
+    // Broiler-Human:        PENDING
+    internal int Copying { get; private set; }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=71EF1E
+    // Broiler-Human:        PENDING
+    internal int UpTo(int pc) => upTo[pc - first];
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3BCB90
+    // Broiler-Human:        PENDING
+    internal int Behind(int pc) => behind[pc - first];
+
+    /// <summary>Reads the costs out of the typed body, which lies from <paramref name="from"/> to <paramref name="to"/>.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=2BEEEF
+    // Broiler-Falsified-If: a cost is another instruction's, or splits an instruction anywhere but after the last of it that can throw
+    // Broiler-Human:        PENDING
+    internal static JsTypedCosts Read(JsUniversalCode code, int from, int to, int first, int length)
+    {
+        var costs = new JsTypedCosts(first, length);
+        var bytes = code.Code;
+
+        for (var at = from; at < to;)
+        {
+            var own = bytes[at] >= UbcFormat.FamilyPrefixBase;
+            var row = own ? bytes[at + 1] : bytes[at];
+            UbcInstructionRow? described = null;
+
+            if (own && !JsUniversal.Table.TryGetRow(row, out described))
+            {
+                throw new InvalidOperationException("a typed body holds a row its table does not have");
+            }
+
+            var shape = described?.Shape ?? UbcOpcodes.Row((UbcOpcode)row).Shape;
+            var source = code.SourceOf[at];
+
+            if (own && row == JsUniversalTyping.IsNumberParameter)
+            {
+                costs.Assumed.Add(bytes[at + 2] | (bytes[at + 3] << 8));
+            }
+            else if (own && row is JsUniversalTyping.NumberParameter or JsUniversalTyping.Parameter)
+            {
+                costs.Copying += 2;
+                at += 2 + UbcOperandShapes.Width(shape);
+                shape = UbcOpcodes.Row((UbcOpcode)bytes[at]).Shape;
+                own = false;
+            }
+            else if (source >= 0)
+            {
+                costs.behind[source - first]++;
+
+                // What can throw is this family's own and moves a value; a word's operation, a box and a constant cannot.
+                if (own && row is not (JsUniversalTyping.BoxNumber or JsUniversalTyping.BoxTruth or JsUniversalTyping.LoadEmpty or JsUniversalTyping.UnboxNumber) &&
+                    described!.Kind != UbcInstructionKind.Primitive)
+                {
+                    costs.upTo[source - first] += costs.behind[source - first];
+                    costs.behind[source - first] = 0;
+                }
+            }
+
+            at += (own ? 2 : 1) + UbcOperandShapes.Width(shape);
+        }
+
+        for (var at = 0; at < length; at++)
+        {
+            // An instruction nothing in which throws is counted whole when it is gone through.
+            if (costs.upTo[at] == 0)
+            {
+                (costs.upTo[at], costs.behind[at]) = (costs.behind[at], 0);
+            }
+        }
+
+        return costs;
+    }
+}
+
+/// <summary>Writes one unit's reachable instructions as steps over cells.</summary>
+/// <remarks>
+/// <para>
+/// <b>An operand is where it was made until something needs it elsewhere.</b> The operand stack is walked as a list of places,
+/// so a constant, a variable or a copy costs nothing until it is used, and `a.b` is one call. Where two paths meet, where a
+/// handler begins and before a step of the dispatch body, every operand is in its own cell of the stack.
+/// </para>
+/// <para>
+/// <b>What can be seen keeps its order.</b> An operand that stands for a load is made by the step that uses it, and by
+/// nothing if anything that can be seen would come before it: then it is loaded first.
+/// </para>
+/// <para>
+/// <b>Fuel is counted instruction by instruction.</b> An instruction written together with the one before it is counted
+/// after that one has gone on, so what a throw has cost is what it costs in every other form.
+/// </para>
+/// <para>
+/// <b>It is a function of the program alone</b>, because the machine code is written from it and has to be the same twice.
+/// </para>
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=E675CB
+// Broiler-Falsified-If: a step reads an operand after something wrote over it, a load happens in another order than the instructions say, or an instruction's fuel is counted twice or never
+// Broiler-Human:        PENDING
+internal sealed class JsCellLowering
+{
+    private readonly JsNativeProgramImage image;
+    private readonly JsValueUnitPlan plan;
+    private readonly byte[] code;
+    private readonly int first;
+    private readonly int end;
+
+    private readonly List<UbcCellStep> steps = [];
+    private readonly List<JsCellLoad> loads = [];
+    private readonly List<int[]> operands = [];
+    private int[] stepOf;
+    private readonly bool[] leads;
+    private readonly List<int> places = [];
+    private readonly HashSet<int> moving = [];
+
+    // How many of the lowest operands are known to be in their own cells.
+    private int homed;
+
+    // The cells: the operand stack and one the engine keeps above it, the scratch one, the bindings.
+    private readonly int scratch;
+    private readonly int bindings;
+    private readonly int cells;
+
+    // The lowest scope depth that is cells and nothing else, and every one above it with it.
+    private readonly int cellsFrom;
+
+    // Which bindings are known to have a value, where the walk stands and where each leader begins.
+    private readonly Dictionary<int, ulong[]> known = [];
+    private ulong[] bound = [];
+
+    // Fuel of instructions already gone through that no step has yet, and of the one being written.
+    private int fuel;
+
+    private int own;
+
+    // What the instruction being written still costs once it has gone on.
+    private int behind;
+
+    // What instructions cost in the body being written, or null where each costs one.
+    private JsTypedCosts? costs;
+
+    // The loads the step being written makes for its operands.
+    private readonly List<int> taking = [];
+
+    // How many instructions have been gone through, and how many had been at each load.
+    private long passed;
+
+    private readonly List<long> stamps = [];
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4BA315
+    // Broiler-Human:        PENDING
+    private JsCellLowering(JsNativeProgramImage image, JsValueUnitPlan plan, int cellsFrom)
+    {
+        this.image = image;
+        this.plan = plan;
+        this.cellsFrom = cellsFrom;
+        code = image.Code;
+        first = plan.First;
+        end = plan.End;
+        var height = (int)image.Functions[plan.UnitIndex].MaxOperandStack;
+        scratch = height + 1;
+        bindings = height + 2;
+        cells = bindings + plan.ResidentWords;
+        stepOf = new int[end - first];
+        leads = new bool[end - first];
+        Array.Fill(stepOf, -1);
+    }
+
+    /// <summary>The unit over cells, or null for one whose layout has no plan.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=920BB1
+    // Broiler-Falsified-If: it depends on anything but the program
+    // Broiler-Human:        PENDING
+    internal static JsCellUnit? Lower(JsNativeProgramImage image, int unit, ReadOnlySpan<uint> handlers, bool beside, JsTypedCosts? typed)
+    {
+        var row = image.Functions[unit];
+
+        // A FRAME THAT SUSPENDS KEEPS ITS BINDINGS IN ITS RECORDS, where they are when it comes back.
+        var suspends = ((JsFormat.FunctionFlags)row.Flags & (JsFormat.FunctionFlags.Generator | JsFormat.FunctionFlags.Async)) != 0;
+
+        if (row.CodeLength > MostCode || !JsValueLayout.TryPlan(image, unit, handlers, !suspends, out var plan, out _))
+        {
+            return null;
+        }
+
+        // Every activation is as large as its unit's cells, so a unit with very many bindings keeps them in records.
+        if (plan.ResidentWords > MostBindings && !JsValueLayout.TryPlan(image, unit, handlers, false, out plan, out _))
+        {
+            return null;
+        }
+
+        var from = plan.Unreached;
+
+        // Every depth from the one on has to be cells: a record with a slot that is none stays a record.
+        for (var depth = plan.Depths - 1; depth >= 0 && depth >= from; depth--)
+        {
+            if (plan.ResidentBaseOf(depth) < 0 && plan.DeclaredSlotsOf(depth) != 0)
+            {
+                from = int.MaxValue;
+            }
+        }
+
+        var lowering = new JsCellLowering(image, plan, from);
+        lowering.Leaders();
+        lowering.Bound((int)row.ParameterCount, ((JsFormat.FunctionFlags)row.Flags & JsFormat.FunctionFlags.BindsParameters) != 0);
+
+        if (typed is not null)
+        {
+            // Its parameters are cells, or nothing here could test them where the typed body does.
+            if (from != 0 || typed.Assumed.Exists(parameter => parameter >= plan.ResidentSlotsOf(0)))
+            {
+                return null;
+            }
+
+            lowering.Typed(typed);
+        }
+
+        lowering.Write();
+
+        if (typed is not null)
+        {
+            lowering.Begins();
+        }
+
+        return new JsCellUnit(
+            new UbcCellUnit([.. lowering.steps], lowering.cells, beside), [.. lowering.loads], [.. lowering.operands], lowering.stepOf, lowering.first,
+            lowering.bindings, from == 0);
+    }
+
+    // The tests a unit with a typed body begins with, whose misses go to the body that assumes nothing.
+    private readonly List<int> misses = [];
+
+    /// <summary>Writes the tests of the parameters assumed to be Numbers, and the unit as its typed body counts it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=02FC21
+    // Broiler-Falsified-If: a parameter that is no Number reaches the body counted as if all were
+    // Broiler-Human:        PENDING
+    private void Typed(JsTypedCosts typed)
+    {
+        Emit(new UbcCellStep { Kind = UbcCellKind.None, Enters = true });
+
+        foreach (var parameter in typed.Assumed)
+        {
+            misses.Add(steps.Count);
+            fuel += 2;
+            Emit(new UbcCellStep
+            {
+                Kind = UbcCellKind.TagJump, Left = bindings + plan.ResidentBaseOf(0) - plan.ArgumentWords + parameter, Tag = (byte)JsType.Number, Sense = false,
+            });
+        }
+
+        // Counted once, whatever jumps back to the first instruction.
+        fuel = typed.Copying;
+        Emit(new UbcCellStep { Kind = UbcCellKind.None });
+        costs = typed;
+        Write();
+        costs = null;
+        fuel = 0;
+    }
+
+    /// <summary>Has the unit begin with its tests, and the tests that miss go to the body written last.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=494D10
+    // Broiler-Falsified-If: a miss goes anywhere but to the first instruction of the body that assumes nothing
+    // Broiler-Human:        PENDING
+    private void Begins()
+    {
+        foreach (var miss in misses)
+        {
+            steps[miss] = steps[miss] with { Target = stepOf[0] };
+        }
+
+        stepOf[0] = 0;
+    }
+
+    // The longest unit whose instructions' offsets, sites and cells all fit what a place holds.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=46A0A4
+    // Broiler-Human:        PENDING
+    private const int MostCode = 1 << 24;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=69FA82
+    // Broiler-Human:        PENDING
+    private const int MostBindings = 1024;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4BA98C
+    // Broiler-Human:        PENDING
+    private JsOpcode At(int pc) => (JsOpcode)code[pc];
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=59254C
+    // Broiler-Human:        PENDING
+    private int Next(int pc) => pc + JsOpcodes.InstructionWidth(At(pc));
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=95D431
+    // Broiler-Human:        PENDING
+    private int Operand(int pc) => (int)JsValueWindows.Operand(code, pc, At(pc));
+
+    /// <summary>Marks every instruction something may arrive at other than by falling into it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=0D194C
+    // Broiler-Human:        PENDING
+    private void Leaders()
+    {
+        leads[0] = true;
+
+        foreach (var region in image.Regions)
+        {
+            if (region.FunctionIndex == (uint)plan.UnitIndex)
+            {
+                Lead((int)region.HandlerOffset);
+                Lead((int)region.TryStart);
+            }
+        }
+
+        for (var pc = first; pc < end; pc = Next(pc))
+        {
+            if (plan.HeightAt(pc) < 0)
+            {
+                continue;
+            }
+
+            if (JsOpcodes.HasCodeTarget(At(pc)))
+            {
+                Lead(Operand(pc));
+            }
+
+            // A frame may come back to an instruction that suspended, or to the one after it.
+            if (JsValueLayout.IsSuspension(At(pc)))
+            {
+                Lead(pc);
+                Lead(Next(pc));
+            }
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=569B23
+    // Broiler-Human:        PENDING
+    private void Lead(int pc)
+    {
+        if (pc >= first && pc < end)
+        {
+            leads[pc - first] = true;
+        }
+    }
+
+    // ---- which bindings have a value ---------------------------------------------------------------
+
+    /// <summary>Finds, for every leader, the bindings that have been given a value on every path to it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=79F27E
+    // Broiler-Falsified-If: a binding is called known on a path that never gave it a value
+    // Broiler-Human:        PENDING
+    private void Bound(int parameters, bool bindsOwn)
+    {
+        var words = (plan.ResidentWords + 63) / 64;
+        bound = new ulong[words];
+
+        if (words == 0)
+        {
+            return;
+        }
+
+        var start = new ulong[words];
+        var slots = plan.ResidentSlotsOf(0);
+
+        for (var slot = 0; slot < slots && slot < parameters && !bindsOwn; slot++)
+        {
+            Set(start, plan.ResidentBaseOf(0) - plan.ArgumentWords + slot, true);
+        }
+
+        var own = new List<JsExceptionRegionRow>();
+
+        foreach (var region in image.Regions)
+        {
+            if (region.FunctionIndex == (uint)plan.UnitIndex)
+            {
+                own.Add(region);
+            }
+        }
+
+        var pending = new Stack<int>();
+        Meet(first, start, pending);
+
+        // What a program can make this cost is bounded. Past it nothing is known but at the start, and every load asks.
+        var allowance = Math.Max(1 << 16, 32L * (end - first));
+
+        while (pending.TryPop(out var pc))
+        {
+            var now = (ulong[])known[pc].Clone();
+            allowance -= words + own.Count;
+
+            if (allowance < 0)
+            {
+                foreach (var leader in new List<int>(known.Keys))
+                {
+                    known[leader] = leader == first && !Repeats() ? start : new ulong[words];
+                }
+
+                for (var at = first; at < end; at++)
+                {
+                    if (leads[at - first] && !known.ContainsKey(at))
+                    {
+                        known[at] = new ulong[words];
+                    }
+                }
+
+                return;
+            }
+
+            // A handler finds what its region had on the way in: a value once given is taken back only by a scope deeper than it.
+            foreach (var region in own)
+            {
+                if (pc >= (int)region.TryStart && pc < (int)region.TryEnd)
+                {
+                    Meet((int)region.HandlerOffset, now, pending);
+                }
+            }
+
+            while (true)
+            {
+                allowance--;
+                Transfer(pc, now);
+                var opcode = At(pc);
+
+                if (JsOpcodes.HasCodeTarget(opcode))
+                {
+                    Meet(Operand(pc), now, pending);
+                }
+
+                if (JsOpcodes.IsTerminal(opcode))
+                {
+                    break;
+                }
+
+                pc = Next(pc);
+
+                if (leads[pc - first])
+                {
+                    Meet(pc, now, pending);
+                    break;
+                }
+            }
+        }
+    }
+
+    /// <summary>Whether anything jumps back to the first instruction.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=327B21
+    // Broiler-Human:        PENDING
+    private bool Repeats()
+    {
+        for (var pc = first; pc < end; pc = Next(pc))
+        {
+            if (JsOpcodes.HasCodeTarget(At(pc)) && Operand(pc) == first)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=14039B
+    // Broiler-Human:        PENDING
+    private void Meet(int pc, ulong[] now, Stack<int> pending)
+    {
+        if (!known.TryGetValue(pc, out var there))
+        {
+            known[pc] = (ulong[])now.Clone();
+            pending.Push(pc);
+            return;
+        }
+
+        var changed = false;
+
+        for (var word = 0; word < there.Length; word++)
+        {
+            var both = there[word] & now[word];
+            changed |= both != there[word];
+            there[word] = both;
+        }
+
+        if (changed)
+        {
+            pending.Push(pc);
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2E8806
+    // Broiler-Human:        PENDING
+    private void Transfer(int pc, ulong[] now)
+    {
+        switch (At(pc))
+        {
+            case JsOpcode.StoreScoped or JsOpcode.InitialiseScoped or JsOpcode.LoadScoped when Binding(pc) is var cell and >= 0:
+                Set(now, cell - bindings, true);
+                break;
+
+            case JsOpcode.PushScope:
+                {
+                    var depth = plan.DepthAt(pc) + 1;
+
+                    for (var slot = 0; slot < plan.ResidentSlotsOf(depth); slot++)
+                    {
+                        Set(now, plan.ResidentBaseOf(depth) - plan.ArgumentWords + slot, false);
+                    }
+
+                    break;
+                }
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=06B00D
+    // Broiler-Human:        PENDING
+    private static void Set(ulong[] bits, int at, bool value)
+    {
+        if (value)
+        {
+            bits[at >> 6] |= 1UL << (at & 63);
+        }
+        else
+        {
+            bits[at >> 6] &= ~(1UL << (at & 63));
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CDF278
+    // Broiler-Human:        PENDING
+    private bool IsBound(int cell) => (bound[(cell - bindings) >> 6] & (1UL << ((cell - bindings) & 63))) != 0;
+
+    /// <summary>The cell of the binding a scoped instruction names, or minus one when it is in a record.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=74603E
+    // Broiler-Falsified-If: a slot past its record's own is given a cell of the next
+    // Broiler-Human:        PENDING
+    private int Binding(int pc)
+    {
+        var operand = Operand(pc);
+        var depth = plan.DepthAt(pc) - (operand >> 16);
+        var slot = operand & 0xFFFF;
+        return depth >= 0 && slot < plan.ResidentSlotsOf(depth) ? bindings + plan.ResidentBaseOf(depth) - plan.ArgumentWords + slot : -1;
+    }
+
+    /// <summary>How many records out from the innermost one that exists the record of a scoped instruction is.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6C17E1
+    // Broiler-Falsified-If: a depth that is cells is counted as a record
+    // Broiler-Human:        PENDING
+    private int Outward(int pc)
+    {
+        var depth = plan.DepthAt(pc);
+        var innermost = depth >= cellsFrom ? cellsFrom - 1 : depth;
+        return innermost - (depth - (Operand(pc) >> 16));
+    }
+
+    // ---- places ------------------------------------------------------------------------------------
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B257A8
+    // Broiler-Human:        PENDING
+    private void Emit(UbcCellStep step, int target = -1)
+    {
+        Count(0);
+
+        foreach (var load in taking)
+        {
+            loads[load] = loads[load] with { Ahead = (int)(passed - stamps[load]) };
+        }
+
+        taking.Clear();
+        step.Target = target;
+        step.Fuel += fuel;
+        fuel = 0;
+        steps.Add(step);
+    }
+
+    /// <summary>Writes a move an instruction needs before it: if it throws, the instruction has not run and is not counted.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C06C1D
+    // Broiler-Human:        PENDING
+    private void Move(UbcCellStep step, long upTo = long.MaxValue)
+    {
+        var kept = own;
+        var held = taking.ToArray();
+        taking.Clear();
+        var later = (int)Math.Max(0, passed - Math.Max(upTo, passed - fuel));
+        own = 0;
+        fuel -= later;
+        Emit(step);
+        own = kept;
+        fuel = later;
+        taking.AddRange(held);
+    }
+
+    /// <summary>What the instruction at <paramref name="pc"/> costs, whole.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=75E8D6
+    // Broiler-Human:        PENDING
+    private int Cost(int pc) => costs is null ? 1 : costs.UpTo(pc) + costs.Behind(pc);
+
+    /// <summary>What is left of the instruction's own cost, once.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=41BF0A
+    // Broiler-Human:        PENDING
+    private int Rest()
+    {
+        var rest = behind;
+        behind = 0;
+        return rest;
+    }
+
+    /// <summary>Counts the instruction being written, and <paramref name="more"/> written with it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BA2613
+    // Broiler-Human:        PENDING
+    private void Count(int more)
+    {
+        Add(own + more);
+        own = 0;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9080EB
+    // Broiler-Human:        PENDING
+    private void Add(int instructions)
+    {
+        fuel += instructions;
+        passed += instructions;
+    }
+
+    /// <summary>Notes a load an operand stands for, and how many instructions have been gone through with it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=45AC0B
+    // Broiler-Human:        PENDING
+    private void Loads(JsCellLoadKind kind, int pc, int outward = 0, int slot = 0)
+    {
+        loads.Add(new JsCellLoad(kind, pc, outward, slot));
+        stamps.Add(passed + own);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=42F44E
+    // Broiler-Human:        PENDING
+    private static long Pair(int low, int high) => (uint)low | ((long)high << 32);
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=37624F
+    // Broiler-Human:        PENDING
+    private void Routine(JsCellRoutine routine, int pc, int destination = JsPlace.None, int one = JsPlace.None, int two = JsPlace.None, bool ends = false) =>
+        Emit(new UbcCellStep
+        {
+            Kind = UbcCellKind.Call,
+            Routine = (int)routine,
+            At = Pair(pc, destination),
+            Operands = Pair(one, two),
+            Destination = destination >= 0 ? destination : -1,
+            Ends = ends,
+            Continues = routine is JsCellRoutine.Call or JsCellRoutine.Construct,
+        });
+
+    /// <summary>Puts the value at <paramref name="place"/> into <paramref name="cell"/>, which no operand stands in any more.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=7170B1
+    // Broiler-Falsified-If: the cell holds another value afterwards than the place stood for
+    // Broiler-Human:        PENDING
+    private void Assign(int cell, int place, int pc)
+    {
+        if (place == cell)
+        {
+            return;
+        }
+
+        if (place >= 0)
+        {
+            Move(new UbcCellStep
+            {
+                Kind = UbcCellKind.Copy, Destination = cell, Left = place, Routine = (int)JsCellRoutine.Load, At = Pair(pc, cell), Operands = Pair(place, JsPlace.None),
+            });
+            return;
+        }
+
+        if (Plain(place, out var tag, out var bits))
+        {
+            Move(new UbcCellStep { Kind = UbcCellKind.Plain, Destination = cell, Tag = tag, Bits = bits });
+            return;
+        }
+
+        var upTo = long.MaxValue;
+
+        if (JsPlace.IsLate(place))
+        {
+            var load = loads[JsPlace.PayloadOf(place)];
+
+            // The instruction is the load's own, and what came after it has not run if it throws.
+            upTo = stamps[JsPlace.PayloadOf(place)];
+            pc = load.Pc;
+
+            if (load.Kind is JsCellLoadKind.Scoped or JsCellLoadKind.Global)
+            {
+                Load(load.Kind == JsCellLoadKind.Scoped ? JsCellRoutine.LoadScoped : JsCellRoutine.LoadGlobal, pc, Pair(load.Slot, load.Outward));
+                return;
+            }
+        }
+
+        Load(JsCellRoutine.Load, pc, Pair(place, JsPlace.None));
+
+        void Load(JsCellRoutine routine, int at, long told) =>
+            Move(new UbcCellStep { Kind = UbcCellKind.Call, Routine = (int)routine, At = Pair(at, cell), Operands = told, Destination = cell }, upTo);
+    }
+
+    /// <summary>Whether the place is a value that is no reference and is known here.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=57F7EE
+    // Broiler-Human:        PENDING
+    private bool Plain(int place, out byte tag, out ulong bits)
+    {
+        tag = 0;
+        bits = 0;
+
+        if (place >= 0 || place == JsPlace.None)
+        {
+            return false;
+        }
+
+        switch (JsPlace.KindOf(place))
+        {
+            case JsPlace.Undefined: tag = (byte)JsType.Undefined; return true;
+            case JsPlace.Null: tag = (byte)JsType.Null; return true;
+            case JsPlace.False: tag = (byte)JsType.Boolean; return true;
+
+            case JsPlace.True:
+                tag = (byte)JsType.Boolean;
+                bits = BitConverter.DoubleToUInt64Bits(1);
+                return true;
+
+            case JsPlace.Constant when image.ConstantIsNumber[JsPlace.PayloadOf(place)]:
+                tag = (byte)JsType.Number;
+                bits = BitConverter.DoubleToUInt64Bits(image.ConstantValues[JsPlace.PayloadOf(place)]);
+                return true;
+
+            default:
+                return false;
+        }
+    }
+
+    /// <summary>Moves every operand that stands in <paramref name="cell"/> to its own cell, so that the cell may be written.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=CBDAA4
+    // Broiler-Falsified-If: an operand still stands in the cell when it is written
+    // Broiler-Human:        PENDING
+    private void Vacate(int cell, int kept, int pc)
+    {
+        for (var at = homed; at < kept; at++)
+        {
+            if (places[at] == cell && at != cell)
+            {
+                if (moving.Contains(at))
+                {
+                    // Two operands stand in each other's cells: one waits in the scratch cell.
+                    Assign(scratch, cell, pc);
+                    Retarget(cell, scratch);
+                    return;
+                }
+
+                Home(at, pc);
+            }
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F48760
+    // Broiler-Human:        PENDING
+    private void Retarget(int from, int to)
+    {
+        for (var at = homed; at < places.Count; at++)
+        {
+            if (places[at] == from && at != from)
+            {
+                places[at] = to;
+            }
+        }
+    }
+
+    /// <summary>Moves operand <paramref name="at"/> to its own cell.</summary>
+    /// <remarks>An operand an instruction is about to take is still on the list while this runs, or it could be written over.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F47354
+    // Broiler-Falsified-If: another operand's value is written over
+    // Broiler-Human:        PENDING
+    private void Home(int at, int pc)
+    {
+        if (places[at] == at)
+        {
+            return;
+        }
+
+        moving.Add(at);
+        Vacate(at, places.Count, pc);
+        moving.Remove(at);
+        Assign(at, places[at], pc);
+        places[at] = at;
+
+        // The scratch cell is free again before anything else can need it. None of these can be part of a ring.
+        for (var waiting = homed; moving.Count == 0 && waiting < places.Count; waiting++)
+        {
+            if (places[waiting] == scratch)
+            {
+                Home(waiting, pc);
+            }
+        }
+    }
+
+    /// <summary>Moves the lowest <paramref name="count"/> operands to their own cells, the lowest first.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=890A01
+    // Broiler-Falsified-If: an operand below the count is not in its own cell afterwards
+    // Broiler-Human:        PENDING
+    private void HomeAll(int count, int pc)
+    {
+        for (; homed < count; homed++)
+        {
+            Home(homed, pc);
+        }
+    }
+
+    /// <summary>Makes the loads the lowest <paramref name="count"/> operands stand for, in their order.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BA39E6
+    // Broiler-Falsified-If: a load is made after something that can be seen and stood behind it
+    // Broiler-Human:        PENDING
+    private void LoadLate(int count, int pc)
+    {
+        for (var at = homed; at < count; at++)
+        {
+            if (JsPlace.IsLate(places[at]))
+            {
+                Home(at, pc);
+            }
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5697A0
+    // Broiler-Human:        PENDING
+    private void Push(int place) => places.Add(place);
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D40B2F
+    // Broiler-Human:        PENDING
+    private int Pop()
+    {
+        var place = places[^1];
+
+        if (JsPlace.IsLate(place))
+        {
+            taking.Add(JsPlace.PayloadOf(place));
+        }
+
+        places.RemoveAt(places.Count - 1);
+        homed = Math.Min(homed, places.Count);
+        return place;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3068C6
+    // Broiler-Human:        PENDING
+    private bool Follows(int pc, JsOpcode opcode) => pc < end && !leads[pc - first] && At(pc) == opcode;
+
+    /// <summary>Where a value goes, and what is to be done once it is made.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0E6CB2
+    // Broiler-Human:        PENDING
+    private readonly record struct Aim(int Cell, bool Pushed, int After);
+
+    /// <summary>
+    /// Chooses the cell the value made at <paramref name="pc"/> is written to, and moves the lowest <paramref name="count"/>
+    /// operands out of its way: the variable the instructions after it store it in, where that is all they do, or its own.
+    /// </summary>
+    /// <remarks>The instruction's own operands are still on the list, above the count, and are taken from it afterwards.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=CEFD77
+    // Broiler-Falsified-If: a value goes to a variable the instructions after it do not store it in, or one that is still read
+    // Broiler-Human:        PENDING
+    private Aim Towards(int pc, ref int next, int count)
+    {
+        var at = next;
+        var after = 0;
+        var copied = Follows(at, JsOpcode.Duplicate);
+
+        if (copied)
+        {
+            after = Cost(at);
+            at = Next(at);
+        }
+
+        if ((Follows(at, JsOpcode.StoreScoped) || Follows(at, JsOpcode.InitialiseScoped)) && Binding(at) is var cell and >= 0 &&
+            (At(at) == JsOpcode.InitialiseScoped || IsBound(cell)))
+        {
+            Vacate(cell, count, pc);
+            Set(bound, cell - bindings, true);
+            after += Cost(at);
+            next = Next(at);
+            return new Aim(cell, copied, after);
+        }
+
+        Vacate(count, count, pc);
+        return new Aim(count, true, 0);
+    }
+
+    /// <summary>Puts the value on the list, if it is left there, and counts what was written with its instruction.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F9D98C
+    // Broiler-Human:        PENDING
+    private void Made(Aim aim)
+    {
+        if (aim.Pushed)
+        {
+            Push(aim.Cell);
+        }
+
+        Count(Rest() + aim.After);
+    }
+
+    // ---- instructions ------------------------------------------------------------------------------
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=FC82FD
+    // Broiler-Falsified-If: an instruction something arrives at has no step of its own, or a step relies there on what fell into it
+    // Broiler-Human:        PENDING
+    private void Write()
+    {
+        var falls = false;
+        var began = steps.Count;
+        stepOf = new int[end - first];
+        Array.Fill(stepOf, -1);
+
+        for (var pc = first; pc < end;)
+        {
+            if (plan.HeightAt(pc) < 0)
+            {
+                pc = Next(pc);
+                falls = false;
+                continue;
+            }
+
+            if (leads[pc - first])
+            {
+                if (falls)
+                {
+                    HomeAll(places.Count, pc);
+
+                    if (fuel != 0)
+                    {
+                        Emit(new UbcCellStep { Kind = UbcCellKind.None });
+                    }
+                }
+
+                places.Clear();
+
+                for (var at = 0; at < plan.HeightAt(pc); at++)
+                {
+                    places.Add(at);
+                }
+
+                homed = places.Count;
+
+                if (known.TryGetValue(pc, out var there))
+                {
+                    bound = (ulong[])there.Clone();
+                }
+
+                stepOf[pc - first] = steps.Count;
+                Move(new UbcCellStep { Kind = UbcCellKind.None, Enters = costs is null });
+            }
+
+            var next = Next(pc);
+            own = costs?.UpTo(pc) ?? 1;
+            behind = costs?.Behind(pc) ?? 0;
+            Instruction(pc, ref next);
+            Count(Rest());
+            falls = !JsOpcodes.IsTerminal(At(pc));
+            pc = next;
+        }
+
+        // Targets were written as offsets, because a step may go forwards.
+        for (var at = began; at < steps.Count; at++)
+        {
+            var step = steps[at];
+
+            if (step.Target >= 0)
+            {
+                step.Target = stepOf[step.Target - first];
+                steps[at] = step;
+            }
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=3D0584
+    // Broiler-Falsified-If: an instruction is written as another, or its operands are taken in another order
+    // Broiler-Human:        PENDING
+    private void Instruction(int pc, ref int next)
+    {
+        var opcode = At(pc);
+
+        switch (opcode)
+        {
+            case JsOpcode.Nop: return;
+            case JsOpcode.LoadUndefined: Push(JsPlace.Of(JsPlace.Undefined)); return;
+            case JsOpcode.LoadNull: Push(JsPlace.Of(JsPlace.Null)); return;
+            case JsOpcode.LoadTrue: Push(JsPlace.Of(JsPlace.True)); return;
+            case JsOpcode.LoadFalse: Push(JsPlace.Of(JsPlace.False)); return;
+            case JsOpcode.LoadConstant: Push(JsPlace.Of(JsPlace.Constant, Operand(pc))); return;
+
+            // An arrow's `this` and a derived constructor's are in a cell of their own that may have none yet.
+            case JsOpcode.LoadThis when OwnThis():
+                Push(JsPlace.Of(JsPlace.This));
+                return;
+
+            case JsOpcode.LoadThis:
+                Push(JsPlace.Of(JsPlace.Site, loads.Count));
+                Loads(JsCellLoadKind.This, pc);
+                return;
+
+            case JsOpcode.LoadScoped:
+                {
+                    var cell = Binding(pc);
+
+                    if (cell < 0)
+                    {
+                        Push(JsPlace.Of(JsPlace.Site, loads.Count));
+                        Loads(JsCellLoadKind.Scoped, pc, Outward(pc), Operand(pc) & 0xFFFF);
+                        return;
+                    }
+
+                    Require(pc, cell);
+                    Push(cell);
+                    return;
+                }
+
+            case JsOpcode.LoadGlobal or JsOpcode.LoadGlobalOrUndefined:
+                Push(JsPlace.Of(JsPlace.Site, loads.Count));
+                Loads(opcode == JsOpcode.LoadGlobal ? JsCellLoadKind.Global : JsCellLoadKind.GlobalOrUndefined, pc);
+                return;
+
+            case JsOpcode.StoreScoped or JsOpcode.InitialiseScoped:
+                {
+                    var cell = Binding(pc);
+
+                    if (cell < 0)
+                    {
+                        LoadLate(places.Count - 1, pc);
+                        Loads(JsCellLoadKind.Scoped, pc, Outward(pc), Operand(pc) & 0xFFFF);
+                        Routine(
+                            opcode == JsOpcode.StoreScoped ? JsCellRoutine.StoreScoped : JsCellRoutine.InitialiseScoped, pc, one: Pop(), two: loads.Count - 1);
+                        return;
+                    }
+
+                    if (JsPlace.IsLate(places[^1]) || (opcode == JsOpcode.StoreScoped && !IsBound(cell)))
+                    {
+                        LoadLate(places.Count, pc);
+                    }
+
+                    if (opcode == JsOpcode.StoreScoped)
+                    {
+                        Require(pc, cell);
+                    }
+
+                    Vacate(cell, places.Count - 1, pc);
+                    Assign(cell, Pop(), pc);
+                    Set(bound, cell - bindings, true);
+                    return;
+                }
+
+            case JsOpcode.StoreGlobal:
+                LoadLate(places.Count - 1, pc);
+                Routine(JsCellRoutine.StoreGlobal, pc, one: Pop());
+                return;
+
+            case JsOpcode.PushScope:
+                {
+                    var depth = plan.DepthAt(pc) + 1;
+
+                    if (depth < cellsFrom)
+                    {
+                        // An operand may stand for a load, which counts its records from the one that is innermost now.
+                        LoadLate(places.Count, pc);
+                        Routine(JsCellRoutine.PushScope, pc);
+                    }
+
+                    for (var slot = 0; slot < plan.ResidentSlotsOf(depth); slot++)
+                    {
+                        var cell = bindings + plan.ResidentBaseOf(depth) - plan.ArgumentWords + slot;
+                        Vacate(cell, places.Count, pc);
+                        Emit(new UbcCellStep { Kind = UbcCellKind.Plain, Destination = cell, Tag = (byte)JsType.Empty });
+                        Set(bound, cell - bindings, false);
+                    }
+
+                    return;
+                }
+
+            case JsOpcode.PopScope:
+                if (plan.DepthAt(pc) < cellsFrom)
+                {
+                    // An operand may stand for a load out of the record that goes.
+                    LoadLate(places.Count, pc);
+                    Routine(JsCellRoutine.PopScope, pc);
+                }
+
+                return;
+
+            case JsOpcode.CopyScope:
+                // Nothing but a closure tells a record from its copy.
+                if (plan.DepthAt(pc) < cellsFrom)
+                {
+                    LoadLate(places.Count, pc);
+                    Routine(JsCellRoutine.CopyScope, pc);
+                }
+
+                return;
+
+            case JsOpcode.Pop:
+                if (JsPlace.IsLate(places[^1]))
+                {
+                    LoadLate(places.Count, pc);
+                }
+
+                _ = Pop();
+                return;
+
+            case JsOpcode.Duplicate: LoadLate(places.Count, pc); Push(places[^1]); return;
+
+            case JsOpcode.DuplicateTwo:
+                LoadLate(places.Count, pc);
+                Push(places[^2]);
+                Push(places[^2]);
+                return;
+
+            case JsOpcode.Swap:
+                LoadLate(places.Count, pc);
+                (places[^1], places[^2]) = (places[^2], places[^1]);
+                homed = Math.Min(homed, places.Count - 2);
+                return;
+
+            case JsOpcode.Pick:
+                LoadLate(places.Count, pc);
+                Push(places[^(1 + Operand(pc))]);
+                return;
+
+            case JsOpcode.Jump:
+                HomeAll(places.Count, pc);
+                Emit(new UbcCellStep { Kind = UbcCellKind.Jump, Ends = true }, Operand(pc));
+                return;
+
+            case JsOpcode.JumpIfFalse or JsOpcode.JumpIfTrue:
+                Tested(pc, opcode == JsOpcode.JumpIfTrue, Operand(pc));
+                return;
+
+            case JsOpcode.Not:
+                Negated(pc, ref next);
+                return;
+
+            case JsOpcode.Increment or JsOpcode.Decrement:
+                Unary(pc, ref next, opcode == JsOpcode.Increment ? UbcCellOperation.Add : UbcCellOperation.Subtract,
+                    opcode == JsOpcode.Increment ? JsCellRoutine.Increment : JsCellRoutine.Decrement, one: true);
+                return;
+
+            case JsOpcode.ToNumeric: Unary(pc, ref next, UbcCellOperation.Keep, JsCellRoutine.ToNumeric); return;
+            case JsOpcode.ToNumber: Unary(pc, ref next, UbcCellOperation.Keep, JsCellRoutine.ToNumber); return;
+            case JsOpcode.Negate: Unary(pc, ref next, UbcCellOperation.Negate, JsCellRoutine.Negate); return;
+            case JsOpcode.BitwiseNot: Unary(pc, ref next, UbcCellOperation.Xor, JsCellRoutine.BitwiseNot, one: true, by: -1); return;
+            case JsOpcode.Add: Binary(pc, ref next, UbcCellOperation.Add, JsCellRoutine.Add); return;
+            case JsOpcode.Subtract: Binary(pc, ref next, UbcCellOperation.Subtract, JsCellRoutine.Subtract); return;
+            case JsOpcode.Multiply: Binary(pc, ref next, UbcCellOperation.Multiply, JsCellRoutine.Multiply); return;
+            case JsOpcode.Divide: Binary(pc, ref next, UbcCellOperation.Divide, JsCellRoutine.Divide); return;
+            case JsOpcode.Remainder: Binary(pc, ref next, UbcCellOperation.Remainder, JsCellRoutine.Remainder); return;
+            case JsOpcode.Exponent: Binary(pc, ref next, UbcCellOperation.None, JsCellRoutine.Exponent); return;
+            case JsOpcode.BitwiseOr: Binary(pc, ref next, UbcCellOperation.Or, JsCellRoutine.BitwiseOr); return;
+            case JsOpcode.BitwiseAnd: Binary(pc, ref next, UbcCellOperation.And, JsCellRoutine.BitwiseAnd); return;
+            case JsOpcode.BitwiseXor: Binary(pc, ref next, UbcCellOperation.Xor, JsCellRoutine.BitwiseXor); return;
+            case JsOpcode.ShiftLeft: Binary(pc, ref next, UbcCellOperation.ShiftLeft, JsCellRoutine.ShiftLeft); return;
+            case JsOpcode.ShiftRight: Binary(pc, ref next, UbcCellOperation.ShiftRight, JsCellRoutine.ShiftRight); return;
+            case JsOpcode.ShiftRightUnsigned: Binary(pc, ref next, UbcCellOperation.ShiftRightUnsigned, JsCellRoutine.ShiftRightUnsigned); return;
+            case JsOpcode.InstanceOf: Binary(pc, ref next, UbcCellOperation.None, JsCellRoutine.InstanceOf); return;
+            case JsOpcode.In: Binary(pc, ref next, UbcCellOperation.None, JsCellRoutine.In); return;
+            case JsOpcode.GetIndex: Binary(pc, ref next, UbcCellOperation.None, JsCellRoutine.GetIndex); return;
+            case JsOpcode.LessThan: Compared(pc, ref next, UbcCellOperation.Less, JsCellRoutine.LessThan); return;
+            case JsOpcode.LessThanOrEqual: Compared(pc, ref next, UbcCellOperation.LessOrEqual, JsCellRoutine.LessThanOrEqual); return;
+            case JsOpcode.GreaterThan: Compared(pc, ref next, UbcCellOperation.Greater, JsCellRoutine.GreaterThan); return;
+            case JsOpcode.GreaterThanOrEqual: Compared(pc, ref next, UbcCellOperation.GreaterOrEqual, JsCellRoutine.GreaterThanOrEqual); return;
+            case JsOpcode.StrictEquals: Compared(pc, ref next, UbcCellOperation.Equal, JsCellRoutine.StrictEquals); return;
+            case JsOpcode.StrictNotEquals: Compared(pc, ref next, UbcCellOperation.NotEqual, JsCellRoutine.StrictNotEquals); return;
+            case JsOpcode.LooseEquals: Compared(pc, ref next, UbcCellOperation.Equal, JsCellRoutine.LooseEquals); return;
+            case JsOpcode.LooseNotEquals: Compared(pc, ref next, UbcCellOperation.NotEqual, JsCellRoutine.LooseNotEquals); return;
+
+            case JsOpcode.TypeOf: Made(pc, ref next, JsCellRoutine.TypeOf, 1); return;
+            case JsOpcode.GetProperty: Made(pc, ref next, JsCellRoutine.GetProperty, 1); return;
+            case JsOpcode.LoadArgument: Made(pc, ref next, JsCellRoutine.LoadArgument, 0); return;
+            case JsOpcode.NewObject: Made(pc, ref next, JsCellRoutine.NewObject, 0); return;
+
+            case JsOpcode.SetProperty:
+                {
+                    // The value is the answer, so it stays where it is, and has to be somewhere.
+                    LoadLate(places.Count - 2, pc);
+
+                    if (JsPlace.IsLate(places[^1]) && !Follows(next, JsOpcode.Pop))
+                    {
+                        LoadLate(places.Count, pc);
+                    }
+
+                    var value = Pop();
+                    var target = Pop();
+                    Routine(JsCellRoutine.SetProperty, pc, one: target, two: value);
+                    Push(JsPlace.IsLate(value) ? JsPlace.Of(JsPlace.Undefined) : value);
+                    return;
+                }
+
+            case JsOpcode.SetIndex:
+                {
+                    LoadLate(places.Count - 3, pc);
+
+                    if (JsPlace.IsLate(places[^1]) && !Follows(next, JsOpcode.Pop))
+                    {
+                        LoadLate(places.Count, pc);
+                    }
+
+                    var value = Pop();
+                    var key = Pop();
+                    var target = Pop();
+                    operands.Add([target, key, value]);
+                    Routine(JsCellRoutine.SetIndex, pc, one: operands.Count - 1);
+                    Push(JsPlace.IsLate(value) ? JsPlace.Of(JsPlace.Undefined) : value);
+                    return;
+                }
+
+            case JsOpcode.Call: Called(pc, ref next, JsCellRoutine.Call, code[pc + 1] + 2); return;
+            case JsOpcode.Construct: Called(pc, ref next, JsCellRoutine.Construct, code[pc + 1] + 1); return;
+
+            case JsOpcode.Return:
+                LoadLate(places.Count - 1, pc);
+                Routine(JsCellRoutine.Return, pc, one: Pop(), ends: true);
+                return;
+
+            case JsOpcode.ReturnUndefined:
+                LoadLate(places.Count, pc);
+                Routine(JsCellRoutine.Return, pc, one: JsPlace.Of(JsPlace.Undefined), ends: true);
+                return;
+
+            case JsOpcode.Throw:
+                LoadLate(places.Count - 1, pc);
+                Routine(JsCellRoutine.Throw, pc, one: Pop(), ends: true);
+                return;
+
+            default:
+                Stepped(pc, opcode);
+                return;
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AE673F
+    // Broiler-Human:        PENDING
+    private bool OwnThis()
+    {
+        var flags = (JsFormat.FunctionFlags)image.Functions[plan.UnitIndex].Flags;
+        return (flags & (JsFormat.FunctionFlags.Arrow | JsFormat.FunctionFlags.DerivedConstructor | JsFormat.FunctionFlags.EvalCode)) == 0;
+    }
+
+    /// <summary>Has the routine say what is wrong with a binding that has no value yet, unless every path here gave it one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7E77B3
+    // Broiler-Falsified-If: a load of a binding with no value goes on
+    // Broiler-Human:        PENDING
+    private void Require(int pc, int cell)
+    {
+        if (IsBound(cell))
+        {
+            return;
+        }
+
+        // The routine throws, which can be seen, and so does an operand's load before it.
+        LoadLate(places.Count, pc);
+        Emit(new UbcCellStep { Kind = UbcCellKind.Guard, Left = cell, Tag = (byte)JsType.Empty, Routine = (int)JsCellRoutine.Unbound, At = Pair(pc, JsPlace.None) });
+        Set(bound, cell - bindings, true);
+    }
+
+    /// <summary>An instruction whose operands a routine takes where they stand, and whose answer is one value.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=530E02
+    // Broiler-Human:        PENDING
+    private void Made(int pc, ref int next, JsCellRoutine routine, int count)
+    {
+        LoadLate(places.Count - count, pc);
+        var aim = Towards(pc, ref next, places.Count - count);
+        var two = count > 1 ? Pop() : JsPlace.None;
+        var one = count > 0 ? Pop() : JsPlace.None;
+        Routine(routine, pc, aim.Cell, one, two);
+        Made(aim);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=6683CD
+    // Broiler-Human:        PENDING
+    private void Called(int pc, ref int next, JsCellRoutine routine, int count)
+    {
+        LoadLate(places.Count - count, pc);
+        var aim = Towards(pc, ref next, places.Count - count);
+        var taken = new int[count];
+
+        for (var at = count - 1; at >= 0; at--)
+        {
+            taken[at] = Pop();
+        }
+
+        operands.Add(taken);
+        Routine(routine, pc, aim.Cell, operands.Count - 1, plan.HeightAt(pc) - count);
+        Made(aim);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F8C628
+    // Broiler-Human:        PENDING
+    private void Unary(int pc, ref int next, UbcCellOperation operation, JsCellRoutine routine, bool one = false, double by = 1)
+    {
+        LoadLate(places.Count, pc);
+
+        if (places[^1] < 0)
+        {
+            Home(places.Count - 1, pc);
+        }
+
+        var aim = Towards(pc, ref next, places.Count - 1);
+        var left = Pop();
+        Emit(new UbcCellStep
+        {
+            Kind = UbcCellKind.Compute,
+            Operation = operation,
+            Destination = aim.Cell,
+            Left = left,
+            Right = one ? UbcCellStep.Immediate : left,
+            Bits = BitConverter.DoubleToUInt64Bits(by),
+            Routine = (int)routine,
+            At = Pair(pc, aim.Cell),
+            Operands = Pair(left, JsPlace.None),
+        });
+        Made(aim);
+    }
+
+    /// <summary>
+    /// Whether the two operands on top are to be computed with here, each then a cell or a number known here. Otherwise the
+    /// routine has them where they stand.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=AAED9A
+    // Broiler-Falsified-If: the operands are called numbers known here and are not
+    // Broiler-Human:        PENDING
+    private bool Computes(int pc, UbcCellOperation operation)
+    {
+        LoadLate(places.Count - 2, pc);
+        var cells = 0;
+
+        // Two loads would be two calls and then the operation; the routine makes both and does it in one.
+        if (operation == UbcCellOperation.None || (JsPlace.IsLate(places[^1]) && JsPlace.IsLate(places[^2])))
+        {
+            return false;
+        }
+
+        for (var at = places.Count - 2; at < places.Count; at++)
+        {
+            if (places[at] >= 0 || JsPlace.IsLate(places[at]))
+            {
+                cells++;
+            }
+            else if (!Plain(places[at], out var tag, out _) || tag != (byte)JsType.Number)
+            {
+                return false;
+            }
+        }
+
+        // Two numbers known here are left to the routine: the compiler has folded what it could.
+        if (cells == 0)
+        {
+            return false;
+        }
+
+        LoadLate(places.Count, pc);
+        return true;
+    }
+
+    /// <summary>Takes the two operands on top.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=03F7B8
+    // Broiler-Falsified-If: the routine is told of another operand than the step computes with
+    // Broiler-Human:        PENDING
+    private void Take(bool computes, out int left, out int right, out ulong bits, out long told)
+    {
+        var second = Pop();
+        var first = Pop();
+        told = Pair(first, second);
+        left = first;
+        right = second;
+        bits = 0;
+
+        if (!computes)
+        {
+            return;
+        }
+
+        if (Plain(first, out _, out var number))
+        {
+            left = UbcCellStep.Immediate;
+            bits = number;
+        }
+        else if (Plain(second, out _, out number))
+        {
+            right = UbcCellStep.Immediate;
+            bits = number;
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=24B956
+    // Broiler-Human:        PENDING
+    private void Binary(int pc, ref int next, UbcCellOperation operation, JsCellRoutine routine)
+    {
+        var computes = Computes(pc, operation);
+        var aim = Towards(pc, ref next, places.Count - 2);
+        Take(computes, out var left, out var right, out var bits, out var told);
+
+        if (!computes)
+        {
+            Routine(routine, pc, aim.Cell, left, right);
+        }
+        else
+        {
+            Emit(new UbcCellStep
+            {
+                Kind = UbcCellKind.Compute, Operation = operation, Destination = aim.Cell, Left = left, Right = right, Bits = bits,
+                Routine = (int)routine, At = Pair(pc, aim.Cell), Operands = told,
+            });
+        }
+
+        Made(aim);
+    }
+
+    /// <summary>What a truth is for: a jump, through any number of negations, or a value.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F660C7
+    // Broiler-Human:        PENDING
+    private bool Jumps(ref int next, ref bool sense, out int target, out int after)
+    {
+        after = 0;
+
+        while (Follows(next, JsOpcode.Not))
+        {
+            sense = !sense;
+            after += Cost(next);
+            next = Next(next);
+        }
+
+        target = 0;
+
+        if (!Follows(next, JsOpcode.JumpIfFalse) && !Follows(next, JsOpcode.JumpIfTrue))
+        {
+            return false;
+        }
+
+        after += Cost(next);
+        sense = At(next) == JsOpcode.JumpIfTrue == sense;
+        target = Operand(next);
+        next = Next(next);
+        return true;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=0D8B62
+    // Broiler-Falsified-If: the jump or the value has the sense of another comparison than the instruction's
+    // Broiler-Human:        PENDING
+    private void Compared(int pc, ref int next, UbcCellOperation operation, JsCellRoutine routine)
+    {
+        // Whether a value is `undefined` or `null` is its tag's to say, where the comparison is strict.
+        if (routine is JsCellRoutine.StrictEquals or JsCellRoutine.StrictNotEquals && Constant(places[^1], out var tag))
+        {
+            Tagged(pc, ref next, tag, routine == JsCellRoutine.StrictEquals);
+            return;
+        }
+
+        var computes = Computes(pc, operation);
+        var sense = true;
+
+        if (Jumps(ref next, ref sense, out var target, out var after))
+        {
+            // The two stand above what goes home, so they are moved as it is and read where they end up.
+            HomeAll(places.Count - 2, pc);
+            Take(computes, out var left, out var right, out var bits, out var told);
+            Emit(
+                new UbcCellStep
+                {
+                    Kind = computes ? UbcCellKind.CompareJump : UbcCellKind.Call,
+                    Operation = operation, Sense = sense, Destination = -1, Left = left, Right = right, Bits = bits, Then = Rest() + after,
+                    Routine = (int)routine, At = Pair(pc, Answer(true, sense, 0)), Operands = told,
+                },
+                target);
+        }
+        else
+        {
+            var aim = Towards(pc, ref next, places.Count - 2);
+            Take(computes, out var left, out var right, out var bits, out var told);
+            Emit(new UbcCellStep
+            {
+                Kind = computes ? UbcCellKind.Compare : UbcCellKind.Call,
+                Operation = operation, Sense = sense, Destination = aim.Cell, Left = left, Right = right, Bits = bits,
+                Routine = (int)routine, At = Pair(pc, Answer(false, sense, aim.Cell)), Operands = told,
+            });
+            Count(Rest() + after);
+            Made(aim);
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=757642
+    // Broiler-Human:        PENDING
+    private void Tagged(int pc, ref int next, byte tag, bool same)
+    {
+        // The constant is on top and stands for no load.
+        LoadLate(places.Count, pc);
+        _ = Pop();
+
+        if (places[^1] < 0)
+        {
+            Home(places.Count - 1, pc);
+        }
+
+        var jumps = Jumps(ref next, ref same, out var target, out var after);
+        Add(Rest() + after);
+
+        if (jumps)
+        {
+            HomeAll(places.Count - 1, pc);
+            Emit(new UbcCellStep { Kind = UbcCellKind.TagJump, Left = Pop(), Tag = tag, Sense = same }, target);
+            return;
+        }
+
+        var aim = Towards(pc, ref next, places.Count - 1);
+        Emit(new UbcCellStep { Kind = UbcCellKind.IsTag, Left = Pop(), Tag = tag, Sense = same, Destination = aim.Cell });
+        Made(aim);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=44AD26
+    // Broiler-Human:        PENDING
+    private static int Answer(bool jumps, bool sense, int made) => jumps ? (sense ? -2 : -3) : sense ? made : ~made - 8;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0FBB92
+    // Broiler-Human:        PENDING
+    private static bool Constant(int place, out byte tag)
+    {
+        tag = 0;
+
+        if (place >= 0 || place == JsPlace.None || JsPlace.KindOf(place) is not (JsPlace.Undefined or JsPlace.Null))
+        {
+            return false;
+        }
+
+        tag = JsPlace.KindOf(place) == JsPlace.Undefined ? (byte)JsType.Undefined : (byte)JsType.Null;
+        return true;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=571C48
+    // Broiler-Human:        PENDING
+    private void Tested(int pc, bool sense, int target)
+    {
+        LoadLate(places.Count, pc);
+
+        if (places[^1] < 0)
+        {
+            Home(places.Count - 1, pc);
+        }
+
+        HomeAll(places.Count - 1, pc);
+        var value = Pop();
+        Emit(
+            new UbcCellStep
+            {
+                Kind = UbcCellKind.TestJump, Left = value, Sense = sense, Routine = (int)JsCellRoutine.Truth,
+                At = Pair(pc, Answer(true, sense, 0)), Operands = Pair(value, JsPlace.None),
+            },
+            target);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B1B845
+    // Broiler-Human:        PENDING
+    private void Negated(int pc, ref int next)
+    {
+        var sense = false;
+        LoadLate(places.Count, pc);
+
+        if (Jumps(ref next, ref sense, out var target, out var after))
+        {
+            Add(Rest() + after);
+            Tested(pc, sense, target);
+            return;
+        }
+
+        Add(Rest() + after);
+        LoadLate(places.Count, pc);
+
+        if (places[^1] < 0)
+        {
+            Home(places.Count - 1, pc);
+        }
+
+        var aim = Towards(pc, ref next, places.Count - 1);
+        var value = Pop();
+        Emit(new UbcCellStep
+        {
+            Kind = UbcCellKind.Test, Left = value, Sense = sense, Destination = aim.Cell, Routine = (int)JsCellRoutine.Truth,
+            At = Pair(pc, Answer(false, sense, aim.Cell)), Operands = Pair(value, JsPlace.None),
+        });
+        Made(aim);
+    }
+
+    /// <summary>An instruction of the dispatch body's, with everything where that body looks for it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=85213A
+    // Broiler-Falsified-If: the dispatch body finds an operand anywhere but in its own cell
+    // Broiler-Human:        PENDING
+    private void Stepped(int pc, JsOpcode opcode)
+    {
+        HomeAll(places.Count, pc);
+        var target = JsOpcodes.HasCodeTarget(opcode) ? Operand(pc) : -1;
+        Emit(
+            new UbcCellStep
+            {
+                Kind = UbcCellKind.Call, Routine = (int)JsCellRoutine.Step, At = Pair(pc, JsPlace.None), Operands = Pair(plan.HeightAt(pc), target),
+                Destination = UbcCellStep.Any, Ends = JsOpcodes.IsTerminal(opcode), Then = target >= 0 ? Rest() : 0,
+            },
+            target);
+        JsOpcodes.TryDescribe(opcode, (uint)Operand(pc), out var pops, out var pushes);
+
+        for (var at = 0; at < pops; at++)
+        {
+            _ = Pop();
+        }
+
+        for (var at = 0; at < pushes; at++)
+        {
+            Push(places.Count);
+        }
+
+        homed = places.Count;
+    }
+}

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   19
-// Annotated:        19/19
-// Exempt:           6
-// Human-reviewed:   0/19
+// Relevant units:   20
+// Annotated:        20/20
+// Exempt:           7
+// Human-reviewed:   0/20
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         14/14
+// Criteria:         15/15
 // Resource impact:  5/10 max
-// Unverified:       19
+// Unverified:       20
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -155,21 +155,29 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>An activation to fill in.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=648B2D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=38B7CF
     // Broiler-Human:        PENDING
     private JsNativeActivation Rent(JsProgram program, int unitIndex, int height, JsEnvironment? environment, JsValue thisValue, JsValue[] arguments,
         JsScriptFunction? self, JsValue newTarget, JsCell? thisBinding)
     {
+        var cells = CellsOf(program, unitIndex);
+        height = Math.Max(height, cells?.Cells ?? 0);
+
         if (!spare.TryPop(out var act))
         {
-            return new JsNativeActivation(this, program, unitIndex, environment, thisValue, arguments, self, newTarget, thisBinding, null)
+            var made = new JsNativeActivation(this, program, unitIndex, environment, thisValue, arguments, self, newTarget, thisBinding, null)
             {
                 Prepaid = true,
-                Stack = new JsValue[Math.Max(height, 16)],
+                Cells = cells,
                 Scopes = new List<JsEnvironment>(4) { environment! },
                 Pc = (int)program.Functions[unitIndex].CodeOffset,
             };
+
+            Room(made, Math.Max(height, 16));
+            return made;
         }
+
+        act.Cells = cells;
 
         act.Program = program;
         act.UnitIndex = unitIndex;
@@ -187,19 +195,43 @@ internal sealed partial class JsEngine
 
         if (act.Stack.Length < height)
         {
-            act.Stack = new JsValue[Math.Max(height, act.Stack.Length * 2)];
+            Room(act, Math.Max(height, act.Stack.Length * 2));
         }
 
         return act;
     }
 
+    /// <summary>Gives an activation a stack of <paramref name="length"/> values, pinned where native code is handed its address.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=920DEE
+    // Broiler-Falsified-If: a stack is handed to native code that the collector may move
+    // Broiler-Human:        PENDING
+    private void Room(JsNativeActivation act, int length)
+    {
+        if (native)
+        {
+            act.Pin(GC.AllocateArray<JsValue>(length, pinned: true));
+        }
+        else
+        {
+            act.Stack = new JsValue[length];
+        }
+    }
+
+    // Whether activations run over cells here: the form emitted code for some unit.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=627DB6
+    // Broiler-Human:        PENDING
+    private bool native;
+
     /// <summary>Takes an activation back. Nothing it held is kept alive by it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=80319B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=5B3725
     // Broiler-Falsified-If: an activation a frame still runs is given to another call
     // Broiler-Human:        PENDING
     private void Return(JsNativeActivation act, int height)
     {
-        if (spare.Count >= SpareMost || act.Stack.Length > 1024)
+        height = Math.Max(height, act.Cells?.Cells ?? 0);
+
+        // A pinned array costs more to make, so a run over cells keeps enough of them for a deep recursion.
+        if (spare.Count >= (native ? 16 * SpareMost : SpareMost) || act.Stack.Length > 1024)
         {
             return;
         }
@@ -265,7 +297,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Leaves the frame on top and answers the one below it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=68E80B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=71512C
     // Broiler-Falsified-If: something Push set is left as it was during the call
     // Broiler-Human:        PENDING
     private JsNativeActivation Pop(JsNativeActivation act)
@@ -280,6 +312,13 @@ internal sealed partial class JsEngine
 
         activeReferrer = act.CallerReferrer!;
         LeaveCall();
+
+        if (act.FromCells)
+        {
+            GiveCells(act);
+            return caller;
+        }
+
         Return(act, (int)act.Program.Functions[act.UnitIndex].MaxOperandStack + 1);
         return caller;
     }

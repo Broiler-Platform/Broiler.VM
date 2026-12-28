@@ -1443,7 +1443,11 @@ public sealed class ReviewRecordRuleTests
         //
         // AND WHAT EXECUTED THE INSTRUCTIONS (2026-12-28, stage NAT-0 of docs/native-execution.roadmap.md) ADDED
         // ONE: the universal bytecode's UbcInstructionCounts.cs, which every form counts in. The count read 330 before.
-        Assert.Equal(331, AssuranceSources.Files.Count);
+        //
+        // AND THE NATIVE FORM OF AN ORDINARY JAVASCRIPT FUNCTION (2026-12-28, stage NAT-3 of the same roadmap) ADDED
+        // FIVE: the contract's UbcCells.cs, the emitter's X86CellEmitter.cs, and the profile's JsCellLowering.cs,
+        // JsCellRoutines.cs and JsEngine.Cells.cs. The count read 331 before.
+        Assert.Equal(336, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

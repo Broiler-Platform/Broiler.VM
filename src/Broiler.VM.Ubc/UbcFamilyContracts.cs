@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   65
-// Annotated:        65/65
+// Relevant units:   67
+// Annotated:        67/67
 // Exempt:           86
-// Human-reviewed:   0/65
+// Human-reviewed:   0/67
 // IP risk:          Low
-// Security risk:    High
-// Criteria:         15/14
-// Resource impact:  2/10 max
-// Unverified:       65
+// Security risk:    Critical
+// Criteria:         17/16
+// Resource impact:  3/10 max
+// Unverified:       67
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -607,6 +607,24 @@ public interface IUbcUnitRunner
     // Broiler-Falsified-If: it answers true and a run of the program then finds no code to enter
     // Broiler-Human:        PENDING
     bool Prepare(UbcVerifiedProgram program);
+
+    /// <summary>
+    /// The address of step <paramref name="step"/> of a unit written over cells, or zero in a form that emits none or for a
+    /// step execution may not arrive at from outside.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=0640DD
+    // Broiler-Falsified-If: an address is answered that relies on what the step before it left
+    // Broiler-Human:        PENDING
+    nint CellAddress(UbcVerifiedProgram program, int unit, int step);
+
+    /// <summary>
+    /// Goes on at <paramref name="address"/>, an address <see cref="CellAddress"/> answered, until a routine leaves, with
+    /// <paramref name="context"/> laid out as <see cref="UbcCellContext"/> says and pinned.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=6E582F
+    // Broiler-Falsified-If: it returns while emitted code still stands, or runs an address of code that is no longer mapped
+    // Broiler-Human:        PENDING
+    void RunCells(long[] context, nint address);
 }
 
 /// <summary>
