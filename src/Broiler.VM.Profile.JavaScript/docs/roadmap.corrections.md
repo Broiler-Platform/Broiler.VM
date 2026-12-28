@@ -14556,6 +14556,10 @@ wait for that body to be compiled once for every such opcode it used.
 **What the default costs.** Every program, and every source an `eval` or an `import()` loads, is translated before it runs and verified in both of the
 shapes its artifact carries, so a program that mostly loads code does more work than under `--no-ubc`.
 
+**The Android head is untouched by it.** That image composes the profile's own container and links no emitter of universal bytecode, so its driver leaves the
+corpus's entries of that container out and its report counts them. The profile references `Broiler.VM.Ubc`, so the image carries that assembly; the head's
+retained closure was collected before and does not list it, and is to be collected again with a device or an emulator.
+
 **What it is not.** Not decision UBC-D-1: nothing is retired, and no support claim or figure follows.
 
 **Authority and date.** The owner's decision, 2026-12-28.

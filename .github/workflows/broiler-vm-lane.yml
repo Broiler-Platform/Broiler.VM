@@ -906,8 +906,10 @@ jobs:
       # each machine cannot do, and what the lane's runs have printed: on an x86-64 machine the rows
       # that enter a unit emitted for the OTHER calling convention - three for Win64 on a System V
       # machine, because only Win64 has a shadow space to lose, and two for System V on a Windows
-      # one - and on an arm64 machine twelve: one row for the whole x86-64 obligation table, one for
-      # each of ten baseline execution rows and one for the value form's execution. A row that
+      # one - and on an arm64 machine sixteen: one row for the whole x86-64 obligation table, one for
+      # each of ten baseline execution rows, one for the value form's execution, and one for each of the
+      # four rows that run a program through the numeric machine-code pipeline, which JSC-338 repaired on
+      # 2026-12-28 and which emits x86-64 alone. The number was twelve before those four existed. A row that
       # newly cannot run, or newly can, moves the number, and the number is moved here in front of a
       # reader rather than absorbed.
       - name: Run the slice compiler's checks, every row by name
@@ -925,7 +927,7 @@ jobs:
           case "$RID" in
             linux-x64|osx-x64) expected=3 ;;
             win-x64) expected=2 ;;
-            linux-arm64|win-arm64|osx-arm64) expected=12 ;;
+            linux-arm64|win-arm64|osx-arm64) expected=16 ;;
             *)
               echo "no count of rows not run is recorded for $RID; take it from a run of this job and add it here" >&2
               exit 1
