@@ -9,7 +9,7 @@
 // Human-reviewed:   0/30
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         17/26
+// Criteria:         26/26
 // Resource impact:  3/10 max
 // Unverified:       30
 //
@@ -131,6 +131,7 @@ internal sealed class X86UnitEmitter
     private int xmmSlot = -1;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=15DA90
+    // Broiler-Falsified-If: the registers it is told to use are not those of the convention its form is named for
     // Broiler-Human:        PENDING
     private X86UnitEmitter(bool windows)
     {
@@ -179,6 +180,7 @@ internal sealed class X86UnitEmitter
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=BB0A0B
+    // Broiler-Falsified-If: an instruction control can reach has no code, or code reads a word above the height the walk proved
     // Broiler-Human:        PENDING
     private int[] Unit(UbcVerifiedProgram program, UbcUnitCode unit)
     {
@@ -396,6 +398,7 @@ internal sealed class X86UnitEmitter
 
     /// <summary>Writes one instruction, and answers how many after it were written with it.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=3A60CB
+    // Broiler-Falsified-If: an inline form leaves other words, or takes another branch, than the loop executing the same instruction
     // Broiler-Human:        PENDING
     private int Instruction(int index, in UbcInstruction ins, bool[] targeted)
     {
@@ -525,6 +528,7 @@ internal sealed class X86UnitEmitter
     // ---- fuel and calls into the loop --------------------------------------------------------------
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C10BAC
+    // Broiler-Falsified-If: the fuel run up at a point of the code is not the number of instructions executed since the last settlement
     // Broiler-Human:        PENDING
     private void Cost(int fuel)
     {
@@ -614,6 +618,7 @@ internal sealed class X86UnitEmitter
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=CF4197
+    // Broiler-Falsified-If: it reads a slot other than the one named at its frame offset
     // Broiler-Human:        PENDING
     private void Load(int slot)
     {
@@ -625,6 +630,7 @@ internal sealed class X86UnitEmitter
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C9C61A
+    // Broiler-Falsified-If: it writes a slot other than the one named at its frame offset
     // Broiler-Human:        PENDING
     private void Store(int slot)
     {
@@ -634,6 +640,7 @@ internal sealed class X86UnitEmitter
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=FCF351
+    // Broiler-Falsified-If: the slot moved to does not hold the word of the slot moved from, or the cached slot is taken for another
     // Broiler-Human:        PENDING
     private void Move(int from, int to)
     {
@@ -719,6 +726,7 @@ internal sealed class X86UnitEmitter
 
     /// <summary>Writes the compare; the flags are the answer.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E3B175
+    // Broiler-Falsified-If: an unordered operand makes a comparison true that the primitive table answers false
     // Broiler-Human:        PENDING
     private void Compared(Compare comparison, int args)
     {
@@ -731,6 +739,7 @@ internal sealed class X86UnitEmitter
     /// have pushed is popped by the jump, so nothing can read the slot it is left out of.
     /// </summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=BB20A5
+    // Broiler-Falsified-If: the fused pair branches where the comparison and the jump executed apart would not
     // Broiler-Human:        PENDING
     private void CompareAndJump(int index, in UbcInstruction ins, Compare comparison, int args)
     {

@@ -181,6 +181,7 @@ rather than a decision record.
 | [JSC-336](#jsc-336) | the artifact format's section kinds, the diagnostic registry and the retained corpus | A class's superclass expression and computed keys are strict in a sloppy unit, by an optional section, kind 17 | [JSD-0091](decisions/0091-class-code-is-strict-in-a-sloppy-unit.md) |
 | [JSC-337](#jsc-337) | the plan's references to the shared JavaScript libraries programme as work to come, and two rows of the release gate | The programme's work is done, a System V native floor is filed, and a security policy exists | The programme's [exit reading](../../../docs/javascript-shared-libraries/milestones/sjl-16-exit-reading.md) |
 | [JSC-338](#jsc-338) | the backend roadmap's paragraph on the `BMC` compiler, and its repair-or-retire task | `JsNativeCompiler` and the MachineCode profile are repaired, for the numeric manifest alone | The owner's direction of 2026-12-28 |
+| [JSC-339](#jsc-339) | the backend roadmap's sentence that the JavaScript migration to the universal bytecode is unfinished; the diagnostic registry and the retained corpus | The profile declares a universal bytecode family, opt-in, beside its own container | The owner's direction of 2026-12-28 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14490,3 +14491,21 @@ answers what the interpreter answers. It is still not the CLI path, it refuses `
 [task](../../../docs/tasks/repair-or-retire-js-native-compiler.md) records what was wrong, including an out-of-bounds binding slab it had not named. No support claim follows.
 
 **Authority and date.** The owner's direction to repair what is defunct. 2026-12-28.
+
+### JSC-339
+
+**Where:** [`roadmap.backends.md`](roadmap.backends.md), "Current execution behavior", its paragraph on the universal bytecode; the
+[registry](diagnostics/registry.txt); the retained corpus `src/tests/corpus/js-1`.
+
+**What they said.** "The planned universal-bytecode native emitter and JavaScript migration are also unfinished, as their
+[ledger](../../../docs/universal-bytecode.status.md) records".
+
+**What replaced it.** Both exist and neither has replaced anything. A JavaScript artifact is translated into universal bytecode that carries it
+whole; the profile's hook verifies the carried artifact, translates it again and refuses a difference with the new code 1635. The engine keeps its
+own activations and is handed instructions one at a time by the composed form's loop. A function whose bindings nothing outside its activation can
+reach also gets a typed body, whose Numbers are machine words and whose arithmetic the x86-64 form writes as instructions. Everything else - property
+access, calls, strings, objects - runs in the engine in either form. The command line reaches it by `--ubc`, alone or with `--native`. The default
+form, the baseline native form and the value form are unchanged, and the migration that would retire them is decision UBC-D-1, which is open. No
+support claim and no claim about speed follows.
+
+**Authority and date.** The owner's direction to implement the universal bytecode fully. 2026-12-28.

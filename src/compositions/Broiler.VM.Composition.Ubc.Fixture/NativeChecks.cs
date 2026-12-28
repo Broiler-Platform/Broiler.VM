@@ -21,7 +21,7 @@ internal static class NativeChecks
 {
     internal static string Host => UbcX86Emitter.HostForm ?? UbcX86Emitter.SystemV;
 
-    internal static UbcForm Form(string identity) => UbcX86Emitter.Form(identity, Map);
+    internal static UbcForm Form(string identity) => UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(identity, Map));
 
     private static readonly VmProfileDescriptor Tally = UbcDescriptors.Build(
         TallyProfile.Registration, TallyProfile.Declaration, UbcEmitterSet.Create(Form(Host)));

@@ -11,16 +11,15 @@
   </PropertyGroup>
 
   <!--
-    FOUR EDGES, ALL DOWN, and never a profile. The bytecode emitter is one of them because every
-    instruction this emitter does not write inline is executed by that emitter's loop, which is what
-    keeps the two forms from disagreeing. The executable pages come from a mapper the composition
-    supplies, so this assembly maps nothing itself.
+    THREE EDGES, ALL DOWN, and never a profile or another emitter (rule A11). Every instruction this
+    emitter does not write inline runs in the bytecode emitter's loop, which it reaches through the
+    contract Broiler.VM.Ubc declares; the composition root joins the two. The executable pages come from
+    a mapper the root supplies as well, so this assembly maps nothing itself.
   -->
   <ItemGroup>
     <ProjectReference Include="..\Broiler.VM.Abstractions\Broiler.VM.Abstractions.csproj" />
     <ProjectReference Include="..\Broiler.VM.Binary\Broiler.VM.Binary.csproj" />
     <ProjectReference Include="..\Broiler.VM.Ubc\Broiler.VM.Ubc.csproj" />
-    <ProjectReference Include="..\Broiler.VM.Emitter.Bytecode\Broiler.VM.Emitter.Bytecode.csproj" />
   </ItemGroup>
 
 </Project>

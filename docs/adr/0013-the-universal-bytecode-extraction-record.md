@@ -445,3 +445,29 @@ ADR 0001 carries the dated revision of the packable set; `Broiler.VM.Ubc.Native`
 the decision stays open for it. The release owner and the architecture owner are the same person as
 every other holder, recorded as EX-30, and this section does not claim their agreement is independent.
 Nothing is published by this section.
+
+## Candidate B, noted again (added 2026-12-28)
+
+**The state the unsatisfied-G1 note describes has changed, and this section records that without a verdict.**
+The note says that one product profile has a native form and the other has no emitted code at all, and names what
+would end that: "a second product profile's own emitted code over its bytecode". Both product profiles' units now
+have emitted x86-64 code over universal bytecode, written by one emitter, `Broiler.VM.Emitter.X86`, that names
+neither. Whether that satisfies G1 is the core architecture owner's to rule. A reader should weigh two things.
+The code came from the shared mechanism and not from two implementations of it. And it was built before a
+verdict, on the owner's direction of 2026-12-28 to implement the universal bytecode fully.
+
+**What was built is not the mechanism the note's milestones plan.** The differences, stated:
+
+- there is no `Broiler.VM.Ubc.Native`, no handler table and no template scan. A form's verifier writes the
+  program's emission again and admits an artifact only if its bytes are the same, so an image that runs an
+  emission carries the emitter;
+- one assembly holds the encoder, the verifier and the runner, where the roadmap plans a format, an encoder and
+  an execution half apart;
+- emitted code holds words only. Every instruction that touches a language value is the bytecode emitter's
+  loop's, called for a run of instructions at a time;
+- the arming path stays in `Broiler.VM.Profile.MachineCode`, which is neither renamed nor retired, and the
+  JavaScript profile's own bytecode pipeline, its baseline form and its value form all stay. Decision UBC-D-1 is
+  open and nothing here takes it.
+
+**The contract moved.** `UbcContract.Version` is 3: a form may carry a verifier of emissions, a native half and a
+runner of single units, and a family may be hosted by an engine that keeps its own activations.

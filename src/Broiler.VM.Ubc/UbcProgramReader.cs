@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   7
-// Annotated:        7/7
+// Relevant units:   8
+// Annotated:        8/8
 // Exempt:           4
-// Human-reviewed:   0/7
+// Human-reviewed:   0/8
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         1/0
 // Resource impact:  4/10 max
-// Unverified:       7
+// Unverified:       8
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -32,7 +32,7 @@ namespace Broiler.VM.Ubc;
 public static class UbcProgramReader
 {
     /// <summary>Walks <paramref name="artifact"/> under the table <paramref name="manifest"/> selects, or says why it does not walk.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=3528F5
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=476E34
     // Broiler-Falsified-If: it answers a program the verifier would refuse
     // Broiler-Human:        PENDING
     public static bool TryRead(
@@ -43,7 +43,7 @@ public static class UbcProgramReader
         out string refusal) => TryRead(family, manifest, artifact, out program, out _, out refusal);
 
     /// <summary>The same, answering what decoded even when it does not walk.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=1DF819
     // Broiler-Human:        PENDING
     public static bool TryRead(
         UbcFamilyRegistration family,

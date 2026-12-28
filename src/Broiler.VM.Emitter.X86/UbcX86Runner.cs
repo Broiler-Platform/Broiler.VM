@@ -9,7 +9,7 @@
 // Human-reviewed:   0/13
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         12/19
+// Criteria:         19/19
 // Resource impact:  2/10 max
 // Unverified:       13
 //
@@ -19,7 +19,6 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
-using Broiler.VM.Emitter.Bytecode;
 using Broiler.VM.Ubc;
 
 namespace Broiler.VM.Emitter.X86;
@@ -53,6 +52,7 @@ public delegate UbcMappedCode? UbcCodeMapper(ReadOnlySpan<byte> code);
 
 /// <summary>The admitted code of one program, mapped once, when it first runs.</summary>
 // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=A23866
+// Broiler-Falsified-If: a program's pages hold other bytes than the emission its verifier admitted
 // Broiler-Human:        PENDING
 internal sealed class UbcX86Program(X86Code code)
 {
@@ -63,6 +63,7 @@ internal sealed class UbcX86Program(X86Code code)
 
     /// <summary>The address of the entering routine, or zero when the code cannot be mapped.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=E2B8D9
+    // Broiler-Falsified-If: the bytes are mapped twice for one program, or a page other than an executable copy of them is answered
     // Broiler-Human:        PENDING
     internal nint Map(UbcCodeMapper mapper)
     {
@@ -87,6 +88,7 @@ internal sealed class UbcX86Program(X86Code code)
 
     /// <summary>The offset execution may enter an instruction at, or minus one.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F8EC97
+    // Broiler-Falsified-If: it answers an address that is not the first byte of an instruction the emitter marked as an entry
     // Broiler-Human:        PENDING
     internal int Entry(int unit, int index) => code.Entries[unit][index];
 }
@@ -98,14 +100,16 @@ internal sealed class UbcX86Program(X86Code code)
 [StructLayout(LayoutKind.Explicit)]
 internal unsafe struct UbcX86Context
 {
-    /// <summary>Executes one instruction.</summary>
+    /// <summary>Executes a span of instructions.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=53065C
+    // Broiler-Falsified-If: it names anything but the runner's own unmanaged entry point for a span
     // Broiler-Human:        PENDING
     [FieldOffset(0)]
     internal delegate* unmanaged<int, long, long, nint> Execute;
 
     /// <summary>Charges fuel.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=3D7AAF
+    // Broiler-Falsified-If: it names anything but the runner's own unmanaged entry point for a settlement
     // Broiler-Human:        PENDING
     [FieldOffset(8)]
     internal delegate* unmanaged<int, long, nint> Settle;
@@ -144,6 +148,7 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
 
     /// <inheritdoc/>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=9395D5
+    // Broiler-Falsified-If: emitted code is entered with a context, a frame or an address that is not of the operation on top, or an exception crosses an emitted frame
     // Broiler-Human:        PENDING
     public override void Run(UbcMachine machine)
     {
@@ -258,6 +263,7 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
 
     /// <summary>One run's state between two calls out of emitted code.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=F1B546
+    // Broiler-Falsified-If: an entry point reaches the pass of another thread or of a run that is not the innermost
     // Broiler-Human:        PENDING
     private sealed class Pass(UbcMachine machine, UbcCodeMapper mapper, UbcX86Context* context)
     {

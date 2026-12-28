@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   44
-// Annotated:        44/44
-// Exempt:           44
-// Human-reviewed:   0/44
+// Relevant units:   39
+// Annotated:        39/39
+// Exempt:           37
+// Human-reviewed:   0/39
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         26/23
+// Criteria:         21/18
 // Resource impact:  5/10 max
-// Unverified:       44
+// Unverified:       39
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -148,90 +148,6 @@ internal sealed class UbcLoopMeter : IVmMeter
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=25888A
     // Broiler-Human:        PENDING
     public void ReportReleased(VmBudgetDimension dimension, ulong amount) => inner.ReportReleased(dimension, amount);
-}
-
-/// <summary>
-/// One operation as a native form sees it: the frame on top, its words, and the two things emitted code
-/// asks of managed code - execute an instruction, and settle the fuel it has run up.
-/// </summary>
-/// <remarks>
-/// <b>Everything a native form does not emit inline is this loop's own execution of that instruction</b>,
-/// so the two forms cannot disagree about a call, a trap, an unwinding, a suspension or a handler's
-/// answer: there is one implementation of each.
-/// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D26131
-// Broiler-Falsified-If: Execute gives an instruction another effect than the loop gives it
-// Broiler-Human:        PENDING
-public abstract class UbcMachine
-{
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F0ED30
-    // Broiler-Human:        PENDING
-    private protected UbcMachine()
-    {
-    }
-
-    /// <summary>The program of the frame on top.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=41E47A
-    // Broiler-Human:        PENDING
-    public abstract UbcVerifiedProgram Program { get; }
-
-    /// <summary>The unit of the frame on top.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7C5511
-    // Broiler-Human:        PENDING
-    public abstract int Unit { get; }
-
-    /// <summary>The instruction the frame on top continues at.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=50DC42
-    // Broiler-Human:        PENDING
-    public abstract int Index { get; }
-
-    /// <summary>How many frames stand.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=31B6CF
-    // Broiler-Human:        PENDING
-    public abstract int Depth { get; }
-
-    /// <summary>The word plane, pinned for a native form; replaced when it grows.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6A254E
-    // Broiler-Human:        PENDING
-    public abstract ulong[] Words { get; }
-
-    /// <summary>The index in <see cref="Words"/> of the first word local of the frame on top.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C44351
-    // Broiler-Human:        PENDING
-    public abstract int WordBase { get; }
-
-    /// <summary>
-    /// Executes from the instruction at <paramref name="index"/> of the frame on top, charging each before it,
-    /// for as long as execution stays in that frame and between <paramref name="from"/> and
-    /// <paramref name="to"/>, and answers whether the operation goes on; if it does, <see cref="Program"/>,
-    /// <see cref="Unit"/> and <see cref="Index"/> say where. At least one instruction is executed.
-    /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=7D1268
-    // Broiler-Falsified-If: it answers that the operation goes on after a step that ended it
-    // Broiler-Human:        PENDING
-    public abstract bool Execute(int index, int from, int to);
-
-    /// <summary>
-    /// Charges <paramref name="fuel"/> for instructions already executed, and answers whether the
-    /// operation goes on.
-    /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E4E07A
-    // Broiler-Falsified-If: it answers that the operation goes on after a refused charge or poll
-    // Broiler-Human:        PENDING
-    public abstract bool Settle(ulong fuel);
-}
-
-/// <summary>Runs an operation on emitted code: a native form's executing half.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=A54CCE
-// Broiler-Falsified-If: Run returns while the operation still goes on, or executes code no form verifier admitted
-// Broiler-Human:        PENDING
-public abstract class UbcCodeRunner
-{
-    /// <summary>Runs <paramref name="machine"/> until one of its members answers that the operation is over.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=D6B3BC
-    // Broiler-Falsified-If: it returns while the operation still goes on
-    // Broiler-Human:        PENDING
-    public abstract void Run(UbcMachine machine);
 }
 
 /// <summary>Whether the loop runs to the operation's end, or stops where emitted code continues.</summary>

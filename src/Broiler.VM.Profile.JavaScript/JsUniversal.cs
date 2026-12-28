@@ -9,7 +9,7 @@
 // Human-reviewed:   0/42
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         8/10
+// Criteria:         11/10
 // Resource impact:  3/10 max
 // Unverified:       42
 //
@@ -403,6 +403,7 @@ public static class JsUniversal
 
     /// <summary>Writes the instruction at <paramref name="at"/>, noting where a code target is to be patched.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=037FCF
+    // Broiler-Falsified-If: an instruction is written with another opcode or operand than the JavaScript instruction at its offset has
     // Broiler-Human:        PENDING
     private static void Write(byte[] source, int at, List<byte> code, List<(int At, int Target)> fixes)
     {
@@ -561,6 +562,7 @@ public static class JsUniversal
 
     /// <summary>The JavaScript program behind a verified artifact of either container, or false when it is neither.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=AE1B67
+    // Broiler-Falsified-If: it answers a program for a state this family's hook did not make
     // Broiler-Human:        PENDING
     internal static bool TryGetProgram(IVmVerifiedState? state, out JsProgram program)
     {
@@ -631,6 +633,7 @@ internal sealed class JsUniversalVerifier(ImmutableArray<string> surfaces) : IUb
 {
     /// <inheritdoc/>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=34F170
+    // Broiler-Falsified-If: it admits code that differs in one byte from the translation of the JavaScript artifact beside it, or a JavaScript artifact the profile's own verifier refuses
     // Broiler-Human:        PENDING
     public UbcHookAnswer Begin(UbcHookArtifact artifact, out object? familyState)
     {
@@ -795,7 +798,7 @@ internal sealed class JsUniversalPlane(JsValue[] stack) : IUbcValuePlane
 internal readonly struct JsFamily : IUbcFamily
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=68A71F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=989985
     // Broiler-Falsified-If: it answers that control goes on at an instruction other than the one the engine stopped at
     // Broiler-Human:        PENDING
     public static UbcStatus Handle(ref UbcActivation activation, byte familyOpcode, ulong operand)

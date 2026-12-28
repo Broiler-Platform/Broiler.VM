@@ -9,7 +9,7 @@
 // Human-reviewed:   0/5
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         1/4
+// Criteria:         4/4
 // Resource impact:  1/10 max
 // Unverified:       5
 //
@@ -30,15 +30,18 @@ namespace Broiler.VM.Profile.JavaScript;
 internal static unsafe class JsUniversalSteps
 {
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4CABE9
+    // Broiler-Falsified-If: an entry runs the arm of another opcode than its index
     // Broiler-Human:        PENDING
     private static readonly delegate*<JsNativeActivation, void>[] Steps = Build();
 
     /// <summary>Runs the instruction <paramref name="act"/> stands at; a throw nothing in the unit catches escapes.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B46C29
+    // Broiler-Falsified-If: it runs an instruction other than the one the opcode names
     // Broiler-Human:        PENDING
     internal static void Run(JsOpcode opcode, JsNativeActivation act) => Steps[(int)opcode](act);
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=9E3C00
+    // Broiler-Falsified-If: it runs more than the one arm its mode names
     // Broiler-Human:        PENDING
     private static void Step<TMode>(JsNativeActivation act)
         where TMode : struct, IJsExecutionMode =>

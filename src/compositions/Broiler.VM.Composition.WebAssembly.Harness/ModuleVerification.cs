@@ -149,7 +149,7 @@ internal static class ModuleVerification
     internal static VmProfileDescriptor Descriptor => descriptor ??= UbcDescriptors.Build(
         WebAssemblyProfile.Registration,
         WebAssemblyProfile.Declaration,
-        UbcEmitterSet.Create(Native is { } form ? UbcX86Emitter.Form(form, Map) : UbcBytecodeEmitter.Form));
+        UbcEmitterSet.Create(Native is { } form ? UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(form, Map)) : UbcBytecodeEmitter.Form));
 
     private static VmProfileDescriptor? descriptor;
 

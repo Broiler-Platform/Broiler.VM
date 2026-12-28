@@ -48,7 +48,13 @@ public sealed partial class NativeBaselineRuleTests
     /// <summary>The one file whose methods native code may call.</summary>
     internal const string HandlerFile = "src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs";
 
-    /// <summary>The value form's helper file: the one other file whose methods native code may call.</summary>
+    /// <summary>
+    /// The universal bytecode's x86-64 runner: the file whose two methods its emitted code calls, and whose
+    /// own thread slot rule X3 holds to the same terms as the profile's.
+    /// </summary>
+    internal const string UniversalRunnerFile = "src/Broiler.VM.Emitter.X86/UbcX86Runner.cs";
+
+    /// <summary>The value form's helper file: the profile's one other file whose methods native code may call.</summary>
     internal const string ValueHelperFile = "src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs";
 
     /// <summary>The one file outside the activation that may read or write the thread slot.</summary>
@@ -218,6 +224,30 @@ public sealed partial class NativeBaselineRuleTests
             "JsNativeHostCallbacks.cs names JsNativeActivation.Current", StringComparison.Ordinal));
 
         Assert.Equal(2, violations.Length);
+    }
+
+    /// <summary>The universal runner's slot is held too: a second writer, a second reader and a partial owner are reported.</summary>
+    [Fact]
+    public void X3_The_Universal_Runners_Slot_Is_Held_To_The_Same_Terms()
+    {
+        var runner = Tree.Single(static file => string.Equals(file.RelativePath, UniversalRunnerFile, StringComparison.Ordinal));
+
+        string[] With(string from, string to)
+        {
+            Assert.Contains(from, runner.Text, StringComparison.Ordinal);
+            var edited = runner with { Text = runner.Text.Replace(from, to, StringComparison.Ordinal) };
+            return [.. X3([.. Tree.Where(file => !ReferenceEquals(file, runner) && file.RelativePath != UniversalRunnerFile), edited])];
+        }
+
+        const string Slot = "    private static Pass? current;";
+        Assert.Contains(With(Slot, Slot + "\n    internal static void Park(Pass? pass) => current = pass;"), static message =>
+            message.Contains("writes its thread slot in Park", StringComparison.Ordinal));
+        Assert.Contains(With(Slot, Slot + "\n    internal static object? Peek() => current;"), static message =>
+            message.Contains("reads its thread slot in Peek", StringComparison.Ordinal));
+        Assert.Contains(With("internal sealed unsafe class UbcX86Runner", "internal sealed unsafe partial class UbcX86Runner"), static message =>
+            message.Contains("makes UbcX86Runner partial", StringComparison.Ordinal));
+        Assert.Contains(With(Slot, "    internal static Pass? current;"), static message =>
+            message.Contains("other than the one private thread slot", StringComparison.Ordinal));
     }
 
     /// <summary>
@@ -1270,6 +1300,57 @@ public sealed partial class NativeBaselineRuleTests
     ];
 
     /// <summary>
+    /// The universal runner's half of X3: one private thread-static slot named <c>current</c> in a type that is
+    /// not partial, written in <c>Run</c> alone, and named otherwise only by the file's unmanaged entry points.
+    /// </summary>
+    private static IEnumerable<string> UniversalSlot(NativeMappingRules.SourceUnit file)
+    {
+        var root = Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree.ParseText(file.Text).GetRoot();
+        var slots = root.DescendantNodes().OfType<Microsoft.CodeAnalysis.CSharp.Syntax.FieldDeclarationSyntax>()
+            .Where(static field => field.AttributeLists.ToString().Contains("ThreadStatic", StringComparison.Ordinal))
+            .ToArray();
+
+        if (slots.Length != 1 || slots[0].Declaration.Variables is not [{ Identifier.ValueText: "current" }] ||
+            !slots[0].Modifiers.Any(static modifier => modifier.ValueText == "private"))
+        {
+            yield return $"{UniversalRunnerFile} declares something other than the one private thread slot named current";
+            yield break;
+        }
+
+        var owner = (Microsoft.CodeAnalysis.CSharp.Syntax.TypeDeclarationSyntax)slots[0].Parent!;
+
+        if (owner.Modifiers.Any(static modifier => modifier.ValueText == "partial"))
+        {
+            yield return $"{UniversalRunnerFile} makes {owner.Identifier.ValueText} partial, so another file may name its thread slot";
+        }
+
+        var readers = 0;
+
+        foreach (var name in root.DescendantNodes().OfType<Microsoft.CodeAnalysis.CSharp.Syntax.IdentifierNameSyntax>()
+                     .Where(static name => name.Identifier.ValueText == "current"))
+        {
+            var member = name.Ancestors().OfType<Microsoft.CodeAnalysis.CSharp.Syntax.MethodDeclarationSyntax>().FirstOrDefault();
+            var method = member?.Identifier.ValueText ?? "a member that is no method";
+            var unmanaged = member?.AttributeLists.ToString().Contains("UnmanagedCallersOnly", StringComparison.Ordinal) == true;
+            var written = name.Ancestors().OfType<Microsoft.CodeAnalysis.CSharp.Syntax.AssignmentExpressionSyntax>()
+                .Any(assignment => assignment.Left.Span.Contains(name.Span)) ||
+                name.Parent is Microsoft.CodeAnalysis.CSharp.Syntax.RefExpressionSyntax or Microsoft.CodeAnalysis.CSharp.Syntax.ArgumentSyntax { RefKindKeyword.RawKind: not 0 };
+
+            if (method != "Run" && (written || !unmanaged))
+            {
+                yield return $"{UniversalRunnerFile} {(written ? "writes" : "reads")} its thread slot in {method}, and Run and the unmanaged entry points alone may name it, Run alone to write it";
+            }
+
+            readers += unmanaged ? 1 : 0;
+        }
+
+        if (readers == 0 || !UnmanagedEntry.IsMatch(file.Text))
+        {
+            yield return $"{UniversalRunnerFile} has no unmanaged entry point that reads its thread slot, so the place this rule pins is not the place its native code calls";
+        }
+    }
+
+    /// <summary>
     /// X3: native code enters managed code only through the handler file, and the activation slot
     /// is written and read only where decision JSD-0025 argues it is.
     /// </summary>
@@ -1295,13 +1376,14 @@ public sealed partial class NativeBaselineRuleTests
 
         var handler = Named(HandlerFile);
         var valueHelpers = Named(ValueHelperFile);
+        var universal = Named(UniversalRunnerFile);
         var entering = Named(EnteringFile);
         var activation = Named(ActivationFile);
 
         foreach (var (path, file) in new[]
                  {
                      (HandlerFile, handler), (ValueHelperFile, valueHelpers), (EnteringFile, entering),
-                     (ActivationFile, activation),
+                     (ActivationFile, activation), (UniversalRunnerFile, universal),
                  })
         {
             if (file is null)
@@ -1315,11 +1397,12 @@ public sealed partial class NativeBaselineRuleTests
         {
             if (!string.Equals(file.RelativePath, HandlerFile, StringComparison.Ordinal) &&
                 !string.Equals(file.RelativePath, ValueHelperFile, StringComparison.Ordinal) &&
+                !string.Equals(file.RelativePath, UniversalRunnerFile, StringComparison.Ordinal) &&
                 UnmanagedEntry.IsMatch(file.Text))
             {
                 yield return
-                    $"{file.RelativePath} names UnmanagedCallersOnly, and the two files whose methods " +
-                    $"native code may call are {HandlerFile} and {ValueHelperFile}";
+                    $"{file.RelativePath} names UnmanagedCallersOnly, and the three files whose methods " +
+                    $"native code may call are {HandlerFile}, {ValueHelperFile} and {UniversalRunnerFile}";
             }
 
             if (!string.Equals(file.RelativePath, EnteringFile, StringComparison.Ordinal) &&
@@ -1358,6 +1441,14 @@ public sealed partial class NativeBaselineRuleTests
             yield return
                 "the value helper file names no UnmanagedCallersOnly, so the place this rule pins for the " +
                 "value form is not the place its native code calls";
+        }
+
+        if (universal is not null)
+        {
+            foreach (var violation in UniversalSlot(universal))
+            {
+                yield return violation;
+            }
         }
 
         if (entering is not null && !SlotWritten.IsMatch(entering.Text))

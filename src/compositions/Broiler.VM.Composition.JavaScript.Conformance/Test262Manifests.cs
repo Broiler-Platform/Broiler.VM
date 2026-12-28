@@ -155,7 +155,7 @@ internal sealed class Test262Manifest
         return !IsUniversalForm(form) ? JavaScriptProfile.DescriptorComposing(composition)
             : JavaScriptProfile.DescriptorOverUniversalBytecode(
                 string.Equals(form, UniversalNative, StringComparison.Ordinal)
-                    ? UbcX86Emitter.Form(UbcX86Emitter.HostForm!, Map)
+                    ? UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(UbcX86Emitter.HostForm!, Map))
                     : UbcBytecodeEmitter.Form,
                 composition);
     }

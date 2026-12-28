@@ -181,10 +181,14 @@ public sealed class DiagnosticRegistryRuleTests
         // DOES NOT GROW: no source is refused for it. One code covers every clause of a row that
         // disagrees with itself, the function table or the code, and the retained `class-code-*`
         // entries tell the clauses apart. It is published at no milestone.
-        Assert.Equal(73, Vocabulary.Count);
+        //
+        // Revision 21 is ONE CORE CODE, the universal container's (JSC-339), and THE SEAM HALF DOES NOT
+        // GROW: a universal artifact whose code is not the translation of the JavaScript artifact it
+        // carries. It is published at no milestone.
+        Assert.Equal(74, Vocabulary.Count);
         Assert.Equal(46, SeamVocabulary.Count);
         Assert.Equal(Vocabulary.Count + SeamVocabulary.Count, Registry.Count);
-        Assert.Equal(20, DiagnosticRegistry.Revision);
+        Assert.Equal(21, DiagnosticRegistry.Revision);
 
         // The two vocabularies live in two assemblies that cannot see each other, so the one thing
         // no compiler could catch is a number used in both. Nothing else in the build reads both
@@ -382,9 +386,10 @@ public sealed class DiagnosticRegistryRuleTests
         // sixty-eight since revision 14, whose BigInt constant row names one, sixty-nine since
         // revision 15, whose script-declarations row names one, seventy since revision 16, whose
         // script-referrers row names one, seventy-one since revision 18, whose source-text row
-        // names one, and seventy-two since revision 20, whose class-code row names one.
+        // names one, seventy-two since revision 20, whose class-code row names one, and seventy-three
+        // since revision 21, whose universal-container row names one.
         Assert.Equal(
-            72,
+            73,
             Registry.Count(static row => row.Reachability == "corpus"));
         // Twenty-nine since revision 17, whose JSON module row names a retained `.json` source, and
         // forty-two since revision 19, whose thirteen reachable rows each name a retained source.

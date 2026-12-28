@@ -24,6 +24,9 @@ internal enum UbcCorpusHookMode
 
     /// <summary>Answers the first family instruction with an allocated-bytes exhaustion.</summary>
     Exhausting = 3,
+
+    /// <summary>The family's own hook, in a descriptor over the corpus's emitting form instead of the bytecode form.</summary>
+    EmittingForm = 4,
 }
 
 /// <summary>
@@ -255,7 +258,7 @@ internal static class UbcCorpusFamily
     /// <summary>The hook of one mode.</summary>
     internal static IUbcFamilyVerifier Hook(UbcCorpusHookMode mode) => mode switch
     {
-        UbcCorpusHookMode.Standard => new UbcCorpusHook(),
+        UbcCorpusHookMode.Standard or UbcCorpusHookMode.EmittingForm => new UbcCorpusHook(),
         _ => new UbcCorpusMisbehavingHook(mode),
     };
 
@@ -349,7 +352,40 @@ internal static class UbcCorpusFamily
     internal static VmProfileDescriptor Descriptor(
         UbcCorpusHookMode mode = UbcCorpusHookMode.Standard,
         uint maxUnchargedWork = MaxUnchargedWork) =>
-        UbcDescriptors.Build(Registration(mode), Declaration(maxUnchargedWork: maxUnchargedWork), Forms());
+        UbcDescriptors.Build(
+            Registration(mode),
+            Declaration(maxUnchargedWork: maxUnchargedWork),
+            mode == UbcCorpusHookMode.EmittingForm
+                ? UbcEmitterSet.Create(
+                    new UbcForm(EmittingForm, 1, new UbcCorpusExecutorFactory(), UbcContract.Version, formVerifier: new UbcCorpusFormVerifier()))
+                : Forms());
+
+    /// <summary>The corpus's form that carries an emission: what it writes for every program is <see cref="Emitted"/>.</summary>
+    internal const string EmittingForm = "corpus-emitting";
+
+    /// <summary>The one emission <see cref="EmittingForm"/> admits. Nothing runs it.</summary>
+    internal static ReadOnlySpan<byte> Emitted => [0x90, 0xC3];
+}
+
+/// <summary>
+/// Judges the corpus's emitting form: the code is the form's one constant or it is refused. What it keeps
+/// is charged before it answers, as a real form's work is.
+/// </summary>
+internal sealed class UbcCorpusFormVerifier : IUbcFormVerifier
+{
+    public bool TryAdmit(UbcVerifiedProgram program, UbcEmission emission, IVmMeter meter, out object? formState, out VmBudgetDimension? exhausted)
+    {
+        formState = null;
+        exhausted = null;
+
+        if (!meter.TryCharge(VmBudgetDimension.VerifierWork, (ulong)emission.Bytes.Length))
+        {
+            exhausted = VmBudgetDimension.VerifierWork;
+            return false;
+        }
+
+        return emission.Bytes.AsSpan().SequenceEqual(UbcCorpusFamily.Emitted);
+    }
 }
 
 /// <summary>

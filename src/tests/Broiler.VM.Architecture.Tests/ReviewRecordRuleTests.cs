@@ -1421,7 +1421,15 @@ public sealed class ReviewRecordRuleTests
         // which reads back what the writer beside it writes, and the MachineCode profile's MachineCodePayloads.cs,
         // the completion and the fault its executor answers. Each is covered on the same terms as every other
         // product file, and nothing in them has been read by a human. The count read 316 before.
-        Assert.Equal(318, AssuranceSources.Files.Count);
+        //
+        // AND THE UNIVERSAL BYTECODE'S X86-64 EMITTER AND JAVASCRIPT FAMILY (2026-12-28) ADDED TEN: the whole of
+        // Broiler.VM.Emitter.X86 - the assembler, the unit emitter, the form with its verifier, and the runner that
+        // enters emitted code; in Broiler.VM.Ubc the program reader of an ahead-of-time tool, and the contract
+        // between an operation, a runner of emitted code and the loop both share; and in the JavaScript profile
+        // the translation with its hook and handlers, the table of dispatch arms, the engine's half, and the typed
+        // bodies. The emitter writes bytes a process executes, which is a reason to read it first. Nothing in the
+        // ten has been read by a human. The count read 318 before.
+        Assert.Equal(328, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

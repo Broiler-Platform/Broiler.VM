@@ -4,12 +4,12 @@
 // Broiler Code Assurance
 // ----------------------
 // Relevant units:   54
-// Annotated:        27/54
+// Annotated:        54/54
 // Exempt:           28
 // Human-reviewed:   0/54
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         10/13
+// Criteria:         13/13
 // Resource impact:  4/10 max
 // Unverified:       54
 //
@@ -63,34 +63,88 @@ internal enum JsWordType : byte
 internal sealed class JsUniversalTyping
 {
     // Rows of the family that no JavaScript opcode is: words in and out, and bindings reached past the frame.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A555F1
+    // Broiler-Human:        PENDING
     internal const byte F64Add = 0xC0;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=14D1B6
+    // Broiler-Human:        PENDING
     internal const byte F64Sub = 0xC1;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=05BA47
+    // Broiler-Human:        PENDING
     internal const byte F64Mul = 0xC2;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=42809F
+    // Broiler-Human:        PENDING
     internal const byte F64Div = 0xC3;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AE4988
+    // Broiler-Human:        PENDING
     internal const byte F64Neg = 0xC4;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B5D7C9
+    // Broiler-Human:        PENDING
     internal const byte F64Lt = 0xC5;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EE8790
+    // Broiler-Human:        PENDING
     internal const byte F64Le = 0xC6;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2E1DAC
+    // Broiler-Human:        PENDING
     internal const byte F64Gt = 0xC7;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=05FC18
+    // Broiler-Human:        PENDING
     internal const byte F64Ge = 0xC8;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CA8FCE
+    // Broiler-Human:        PENDING
     internal const byte F64Eq = 0xC9;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8C2E31
+    // Broiler-Human:        PENDING
     internal const byte F64Ne = 0xCA;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2E59C5
+    // Broiler-Human:        PENDING
     internal const byte I32Eqz = 0xCB;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7F689C
+    // Broiler-Human:        PENDING
     internal const byte IsNumberParameter = 0xD0;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5344D9
+    // Broiler-Human:        PENDING
     internal const byte NumberParameter = 0xD1;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E83B75
+    // Broiler-Human:        PENDING
     internal const byte Parameter = 0xD2;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F03D57
+    // Broiler-Human:        PENDING
     internal const byte BoxNumber = 0xD3;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8942C5
+    // Broiler-Human:        PENDING
     internal const byte BoxTruth = 0xD4;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=50B923
+    // Broiler-Human:        PENDING
     internal const byte UnboxNumber = 0xD5;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D5C1DC
+    // Broiler-Human:        PENDING
     internal const byte LoadOuter = 0xD6;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5D17BB
+    // Broiler-Human:        PENDING
     internal const byte StoreOuter = 0xD7;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A23AD8
+    // Broiler-Human:        PENDING
     internal const byte InitialiseOuter = 0xD8;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7B4B4B
+    // Broiler-Human:        PENDING
     internal const byte LoadEmpty = 0xD9;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=593024
+    // Broiler-Human:        PENDING
     internal const byte RequireInitialised = 0xDA;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=495797
+    // Broiler-Human:        PENDING
     internal const byte ReturnNumber = 0xDB;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BBF98F
+    // Broiler-Human:        PENDING
     internal const byte GetIndexNumber = 0xDC;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D84BDC
+    // Broiler-Human:        PENDING
     internal const byte SetIndexNumber = 0xDD;
 
     /// <summary>The first of the rows that compute over two Numbers in the engine: one per opcode of <see cref="Computed"/>.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C1B671
+    // Broiler-Human:        PENDING
     internal const byte ComputedFirst = 0xE8;
 
     /// <summary>The opcodes whose arithmetic on two Numbers no word primitive states.</summary>
@@ -288,6 +342,7 @@ internal sealed class JsUniversalTyping
 
     /// <summary>Interprets until nothing changes, or answers false for a unit whose scopes do not nest statically.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=B57349
+    // Broiler-Falsified-If: it answers true while some instruction's state would still change
     // Broiler-Human:        PENDING
     private bool Solve()
     {
@@ -407,6 +462,7 @@ internal sealed class JsUniversalTyping
 
     /// <summary>Has whatever made a word box it; nothing to do for a value.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=652D3F
+    // Broiler-Falsified-If: a word still reaches an instruction that reads a value there
     // Broiler-Human:        PENDING
     private bool Demand(Cell cell)
     {
@@ -421,6 +477,7 @@ internal sealed class JsUniversalTyping
 
     /// <summary>Widens a binding's type, and answers whether that changed it.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8A86C5
+    // Broiler-Falsified-If: a binding's type is narrowed after an instruction was typed by it
     // Broiler-Human:        PENDING
     private bool Raise(Variable variable, JsWordType type)
     {

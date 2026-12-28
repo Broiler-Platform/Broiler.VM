@@ -35,7 +35,7 @@
   ],
   "milestone": "UBC-1",
   "coreContractVersion": 1,
-  "ubcContractVersion": 2,
+  "ubcContractVersion": 3,
   "ubcFormatVersion": 1,
   "walkVersion": 2,
   "profile": "com.example.ubccorpus",
@@ -4696,6 +4696,138 @@
         "position": "24:132:-1:-1"
       },
       "note": "An Emission section stating a thousand emitted bytes and carrying two. The reader refuses the run before allocating it."
+    },
+    {
+      "id": "an-emission-its-form-admits",
+      "family": "form",
+      "provenance": "Seeded",
+      "pinning": "Exact",
+      "file": "an-emission-its-form-admits.bin",
+      "bytes": 151,
+      "sha256": "5ba5d3a2792fcb78f622b19fa622dd2a5acdd66e6aaa37848026f5538f010c33",
+      "descriptorFormatVersion": 1,
+      "artifactBytesRequest": 0,
+      "descriptorManifest": "com.example.ubccorpus.base",
+      "hook": "EmittingForm",
+      "cancelled": false,
+      "ceilings": {},
+      "expected": {
+        "outcome": "Normal",
+        "reason": "NormalCompleted",
+        "profileDiagnosticCode": 0,
+        "dimension": "Fuel",
+        "scope": "Artifact",
+        "position": "-",
+        "namesDimension": false
+      },
+      "recorded": {
+        "outcome": "Normal",
+        "reason": "NormalCompleted",
+        "profileDiagnosticCode": 0,
+        "dimension": "Fuel",
+        "scope": "Artifact",
+        "position": "0:0:0:0"
+      },
+      "note": "The emitting form's one emission beside a program the walk admits: the control the three after it vary."
+    },
+    {
+      "id": "an-emitting-form-without-its-emission",
+      "family": "form",
+      "provenance": "Seeded",
+      "pinning": "Exact",
+      "file": "an-emitting-form-without-its-emission.bin",
+      "bytes": 114,
+      "sha256": "6a6a3fb88a471931c8f59a4b06359e13e8d437baf9434f6e34d617075a20a8b8",
+      "descriptorFormatVersion": 1,
+      "artifactBytesRequest": 0,
+      "descriptorManifest": "com.example.ubccorpus.base",
+      "hook": "EmittingForm",
+      "cancelled": false,
+      "ceilings": {},
+      "expected": {
+        "outcome": "InvalidArtifact",
+        "reason": "InconsistentStructure",
+        "profileDiagnosticCode": 3702,
+        "dimension": "Fuel",
+        "scope": "Artifact",
+        "position": "-1:0:-1:-1",
+        "namesDimension": false
+      },
+      "recorded": {
+        "outcome": "InvalidArtifact",
+        "reason": "InconsistentStructure",
+        "profileDiagnosticCode": 3702,
+        "dimension": "Fuel",
+        "scope": "Artifact",
+        "position": "-1:0:-1:-1"
+      },
+      "note": "An artifact of a form that carries an emission, with no Emission section."
+    },
+    {
+      "id": "an-emission-naming-another-form",
+      "family": "form",
+      "provenance": "Seeded",
+      "pinning": "Exact",
+      "file": "an-emission-naming-another-form.bin",
+      "bytes": 150,
+      "sha256": "5dcce6dc0b038664bf530446e3cee70c480d3a399f64f7bf77bb0785c4b9f11b",
+      "descriptorFormatVersion": 1,
+      "artifactBytesRequest": 0,
+      "descriptorManifest": "com.example.ubccorpus.base",
+      "hook": "EmittingForm",
+      "cancelled": false,
+      "ceilings": {},
+      "expected": {
+        "outcome": "InvalidArtifact",
+        "reason": "InconsistentStructure",
+        "profileDiagnosticCode": 3703,
+        "dimension": "Fuel",
+        "scope": "Artifact",
+        "position": "24:0:-1:-1",
+        "namesDimension": false
+      },
+      "recorded": {
+        "outcome": "InvalidArtifact",
+        "reason": "InconsistentStructure",
+        "profileDiagnosticCode": 3703,
+        "dimension": "Fuel",
+        "scope": "Artifact",
+        "position": "24:0:-1:-1"
+      },
+      "note": "An Emission section whose own form is not the header's."
+    },
+    {
+      "id": "an-emission-its-form-refuses",
+      "family": "form",
+      "provenance": "Seeded",
+      "pinning": "Exact",
+      "file": "an-emission-its-form-refuses.bin",
+      "bytes": 151,
+      "sha256": "4aa5b1ad5cfcd2bf1908510371fe2d24187b5243dccd90161aefdb949ff0a642",
+      "descriptorFormatVersion": 1,
+      "artifactBytesRequest": 0,
+      "descriptorManifest": "com.example.ubccorpus.base",
+      "hook": "EmittingForm",
+      "cancelled": false,
+      "ceilings": {},
+      "expected": {
+        "outcome": "InvalidArtifact",
+        "reason": "InconsistentStructure",
+        "profileDiagnosticCode": 3704,
+        "dimension": "Fuel",
+        "scope": "Artifact",
+        "position": "24:0:-1:-1",
+        "namesDimension": false
+      },
+      "recorded": {
+        "outcome": "InvalidArtifact",
+        "reason": "InconsistentStructure",
+        "profileDiagnosticCode": 3704,
+        "dimension": "Fuel",
+        "scope": "Artifact",
+        "position": "24:0:-1:-1"
+      },
+      "note": "The control with its last emitted byte changed: the form's verifier refuses it, and nothing else would have."
     },
     {
       "id": "a-constant-index-past-the-family-pool",

@@ -8,7 +8,7 @@
 // Exempt:           27
 // Human-reviewed:   0/16
 // IP risk:          Low
-// Security risk:    Critical
+// Security risk:    High
 // Criteria:         10/9
 // Resource impact:  2/10 max
 // Unverified:       16
@@ -61,18 +61,18 @@ public static class UbcBytecodeEmitter
     public static UbcForm Form { get; } = new(UbcFormat.BytecodeForm, SemanticVersion, new UbcBytecodeExecutorFactory(), authoredUbcContractVersion: 3);
 
     /// <summary>
-    /// A native form over this loop: <paramref name="code"/> runs the bytes <paramref name="verifier"/>
-    /// admitted, and comes back here for every instruction it did not emit.
+    /// The native form whose emitted code <paramref name="code"/> judges and runs, over this loop for every
+    /// instruction that emitter did not write.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=708CC8
-    // Broiler-Falsified-If: an operation of the form is run by anything but the runner it names
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=847E4A
+    // Broiler-Falsified-If: the form runs an emission its verifier did not admit, or carries another contract version than the emitter did
     // Broiler-Human:        PENDING
-    public static UbcForm NativeForm(string identity, int semanticVersion, IUbcFormVerifier verifier, UbcCodeRunner code, int authoredUbcContractVersion)
+    public static UbcForm NativeForm(UbcNativeCode code)
     {
-        ArgumentNullException.ThrowIfNull(verifier);
         ArgumentNullException.ThrowIfNull(code);
         return new UbcForm(
-            identity, semanticVersion, new UbcBytecodeExecutorFactory(code), authoredUbcContractVersion, formVerifier: verifier);
+            code.Identity, code.SemanticVersion, new UbcBytecodeExecutorFactory(code.Runner), code.AuthoredUbcContractVersion,
+            code.BuiltAgainstUbcContractVersion, code.Verifier);
     }
 }
 

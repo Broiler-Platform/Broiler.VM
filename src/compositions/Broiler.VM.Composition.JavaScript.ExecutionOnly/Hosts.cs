@@ -61,10 +61,16 @@ internal static class Hosts
     /// differs: the same bytes, the same descriptor presented with them, the same ceilings.
     /// </remarks>
     internal static VmCatalog Catalog(string mode) => VmCatalog.CreateBuilder()
-        .Add(string.Equals(mode, "wide-declining", StringComparison.Ordinal)
-            ? JavaScriptProfile.DescriptorAdmitting()
-            : JavaScriptProfile.Descriptor)
+        .Add(mode switch
+        {
+            "wide-declining" => JavaScriptProfile.DescriptorAdmitting(),
+            UniversalMode => JavaScriptProfile.DescriptorOverUniversalBytecode(Broiler.VM.Emitter.Bytecode.UbcBytecodeEmitter.Form),
+            _ => JavaScriptProfile.Descriptor,
+        })
         .Build();
+
+    /// <summary>The mode that takes a program in the universal container and runs it on the bytecode emitter's loop.</summary>
+    internal const string UniversalMode = "universal";
 
     /// <summary>How much fuel one regular-expression fuzz iteration may spend before it is abandoned.</summary>
     /// <remarks>
@@ -126,6 +132,16 @@ internal static class Hosts
         // version-2 bytes; what this mode changes is which format version and manifest the caller
         // says they are, because a descriptor that said version 1 would be refused for the
         // mismatch before the version-2 pass ever read a section.
+        if (string.Equals(mode, UniversalMode, StringComparison.Ordinal))
+        {
+            return new VmArtifactDescriptor(
+                JavaScriptProfile.Id,
+                Broiler.VM.Ubc.UbcFormat.FormatVersion,
+                JavaScriptProfile.WideManifest,
+                default,
+                VmCallerIdentity.FromCanonicalIdentity("js-execution-only://corpus"));
+        }
+
         if (string.Equals(mode, "wide", StringComparison.Ordinal) ||
             string.Equals(mode, "wide-declining", StringComparison.Ordinal) ||
             mode.StartsWith(ModuleMode, StringComparison.Ordinal))

@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6200 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6204 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -78,13 +78,13 @@ date, any annotation is malformed or any generated artefact is stale.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 327 |
-| Code units | 10886 |
-| Relevant | 6200 |
-| Exempt | 4686 |
-| Assessed | 6173 of 6200 (100%) |
-| Human reviewed | 0 of 6200 (0%) |
-| Unverified | 6200 |
+| Files scanned | 328 |
+| Code units | 10896 |
+| Relevant | 6204 |
+| Exempt | 4692 |
+| Assessed | 6204 of 6204 (100%) |
+| Human reviewed | 0 of 6204 (0%) |
+| Unverified | 6204 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -94,13 +94,13 @@ annotations and the current fingerprints; nothing stores them.
 
 | State | Units |
 |---|---:|
-| NEW | 27 |
+| NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6173 |
+| HUMAN_PENDING | 6204 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 4686 |
+| EXEMPT | 4692 |
 
 ## 5. Aliases In The Tree
 
@@ -141,12 +141,12 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Binary/VmBoundedReader.cs` | 36 | 22 | 14 | 22 | Low | High | 20/19 |
 | `src/Broiler.VM.Binary/VmReadBounds.cs` | 11 | 3 | 8 | 3 | Low | Low | 0/0 |
 | `src/Broiler.VM.Binary/VmSectionFrame.cs` | 10 | 3 | 7 | 3 | Low | Low | 0/0 |
-| `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` | 43 | 16 | 27 | 16 | Low | Critical | 10/9 |
-| `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` | 88 | 44 | 44 | 44 | Low | Critical | 26/23 |
-| `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` | 22 | 21 | 1 | 21 | Low | Critical | 3/8 |
-| `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` | 26 | 13 | 13 | 13 | Low | Critical | 12/19 |
+| `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` | 43 | 16 | 27 | 16 | Low | High | 10/9 |
+| `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` | 76 | 39 | 37 | 39 | Low | Critical | 21/18 |
+| `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` | 23 | 22 | 1 | 22 | Low | Critical | 8/8 |
+| `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` | 26 | 13 | 13 | 13 | Low | Critical | 19/19 |
 | `src/Broiler.VM.Emitter.X86/X86Assembler.cs` | 29 | 14 | 15 | 14 | Low | Critical | 3/3 |
-| `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` | 44 | 30 | 14 | 30 | Low | Critical | 17/26 |
+| `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` | 44 | 30 | 14 | 30 | Low | Critical | 26/26 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/AssemblyMarker.cs` | 1 | 1 | 0 | 1 | None | None | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/CompilationStack.cs` | 3 | 3 | 0 | 3 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsAdmissionWalk.cs` | 28 | 24 | 4 | 24 | Low | High | 11/11 |
@@ -351,9 +351,9 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsThrow.cs` | 10 | 5 | 5 | 5 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsUnicode.cs` | 9 | 8 | 1 | 8 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsUnicodeTables.g.cs` | 13 | 2 | 11 | 2 | Low | Low | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` | 52 | 42 | 10 | 42 | Low | Critical | 8/10 |
-| `src/Broiler.VM.Profile.JavaScript/JsUniversalSteps.cs` | 6 | 5 | 1 | 5 | Low | High | 1/4 |
-| `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` | 82 | 54 | 28 | 54 | Low | High | 10/13 |
+| `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` | 52 | 42 | 10 | 42 | Low | Critical | 11/10 |
+| `src/Broiler.VM.Profile.JavaScript/JsUniversalSteps.cs` | 6 | 5 | 1 | 5 | Low | High | 4/4 |
+| `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` | 82 | 54 | 28 | 54 | Low | High | 13/13 |
 | `src/Broiler.VM.Profile.JavaScript/JsValue.cs` | 50 | 29 | 21 | 29 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` | 446 | 445 | 1 | 445 | Low | Critical | 446/446 |
 | `src/Broiler.VM.Profile.JavaScript/JsValueSlab.cs` | 14 | 11 | 3 | 11 | Low | Critical | 7/7 |
@@ -434,9 +434,10 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Ubc/UbcFamilyRegistrationOfT.cs` | 3 | 3 | 0 | 3 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Ubc/UbcFormat.cs` | 33 | 17 | 16 | 17 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Ubc/UbcInstructionTable.cs` | 60 | 18 | 42 | 18 | Low | High | 6/6 |
+| `src/Broiler.VM.Ubc/UbcNativeCode.cs` | 20 | 7 | 13 | 7 | Low | Critical | 6/6 |
 | `src/Broiler.VM.Ubc/UbcOpcodes.cs` | 60 | 11 | 49 | 11 | Low | High | 3/2 |
 | `src/Broiler.VM.Ubc/UbcPrimitives.cs` | 190 | 34 | 156 | 34 | Low | Critical | 18/10 |
-| `src/Broiler.VM.Ubc/UbcProgramReader.cs` | 11 | 7 | 4 | 7 | Low | Medium | 1/0 |
+| `src/Broiler.VM.Ubc/UbcProgramReader.cs` | 12 | 8 | 4 | 8 | Low | Medium | 1/0 |
 | `src/Broiler.VM.Ubc/UbcRefusal.cs` | 26 | 17 | 9 | 17 | Low | High | 5/4 |
 | `src/Broiler.VM.Ubc/UbcSlotTypes.cs` | 33 | 14 | 19 | 14 | Low | High | 2/1 |
 | `src/Broiler.VM.Ubc/UbcVerifiedProgram.cs` | 57 | 12 | 45 | 12 | Low | High | 7/5 |
@@ -537,8 +538,8 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an over-long encoding is accepted: a group past maxBits, an overflowing tail, a zero continuation
 - `Broiler.VM.Binary.VmBoundedReader.ChargeWork(ulong)` in `src/Broiler.VM.Binary/VmBoundedReader.cs` - Security=High, Spec=none cited, `04F760`, PENDING
   - Falsified if: WorkBudgetExhausted is latched for a Poll that returned false under cancellation, not exhaustion, or a charge is batched, or work accumulates past the granularity without a poll
-- `Broiler.VM.Emitter.Bytecode.UbcBytecodeEmitter.NativeForm(string, int, IUbcFormVerifier, UbcCodeRunner, int)` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=Critical, Spec=none cited, `708CC8`, PENDING
-  - Falsified if: an operation of the form is run by anything but the runner it names
+- `Broiler.VM.Emitter.Bytecode.UbcBytecodeEmitter.NativeForm(UbcNativeCode)` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=none cited, `847E4A`, PENDING
+  - Falsified if: the form runs an emission its verifier did not admit, or carries another contract version than the emitter did
 - `Broiler.VM.Emitter.Bytecode.UbcBytecodeExecutorFactory.Create<TFamily>(UbcFamilyRegistration<TFamily>, UbcFamilyDeclaration, IVmExecutionEnvironment)` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=none cited, `9A197E`, PENDING
   - Falsified if: the executor made here runs a family other than the type argument, or one registration's executor serves another's programs
 - `Broiler.VM.Emitter.Bytecode.UbcContinuation` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=none cited, `74C552`, PENDING
@@ -561,16 +562,6 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a charge is split so that work since the last poll passes the bound, or a refused piece is answered as spent
 - `Broiler.VM.Emitter.Bytecode.UbcLoopMeter.TryCharge(VmBudgetDimension, ulong)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `78EF54`, PENDING
   - Falsified if: fuel a handler charges reaches the core's meter without being counted toward the bound
-- `Broiler.VM.Emitter.Bytecode.UbcMachine` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `D26131`, PENDING
-  - Falsified if: Execute gives an instruction another effect than the loop gives it
-- `Broiler.VM.Emitter.Bytecode.UbcMachine.Execute(int, int, int)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `7D1268`, PENDING
-  - Falsified if: it answers that the operation goes on after a step that ended it
-- `Broiler.VM.Emitter.Bytecode.UbcMachine.Settle(ulong)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `E4E07A`, PENDING
-  - Falsified if: it answers that the operation goes on after a refused charge or poll
-- `Broiler.VM.Emitter.Bytecode.UbcCodeRunner` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=Critical, Spec=none cited, `A54CCE`, PENDING
-  - Falsified if: Run returns while the operation still goes on, or executes code no form verifier admitted
-- `Broiler.VM.Emitter.Bytecode.UbcCodeRunner.Run(UbcMachine)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=Critical, Spec=none cited, `D6B3BC`, PENDING
-  - Falsified if: it returns while the operation still goes on
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter<TFamily>` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=Critical, Spec=ADR-0013, `D44C3E`, PENDING
   - Falsified if: an instruction's effect happens before its fuel is charged, a frame is pushed without CallDepth being charged, or a slot is read or written outside the heights the walk proved
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Start(int, ReadOnlySpan<byte>)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `DBE661`, PENDING
@@ -605,18 +596,18 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: code of one convention is executed under the other
 - `Broiler.VM.Emitter.X86.UbcX86Emitter.HostForm` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `C654BC`, PENDING
   - Falsified if: it names a form of another architecture or convention than this process's
-- `Broiler.VM.Emitter.X86.UbcX86Emitter.Form(string, UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `215FE8`, PENDING
-  - Falsified if: no criterion is stated
+- `Broiler.VM.Emitter.X86.UbcX86Emitter.Code(string, UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `F05608`, PENDING
+  - Falsified if: it joins one form's verifier to another convention's runner
 - `Broiler.VM.Emitter.X86.UbcX86Emitter.Emit(UbcVerifiedProgram, string)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `FE4587`, PENDING
-  - Falsified if: no criterion is stated
-- `Broiler.VM.Emitter.X86.UbcX86Emitter.TryCompile(UbcFamilyRegistration, VmFeatureManifestId, ReadOnlySpan<byte>, string, out byte[], out string)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `6463E4`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: the emission differs between two calls over one program and form, or names another form than it was written in
+- `Broiler.VM.Emitter.X86.UbcX86Emitter.TryCompile(UbcFamilyRegistration, VmFeatureManifestId, ReadOnlySpan<byte>, string, out byte[], out string)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `5CC16C`, PENDING
+  - Falsified if: it answers true for an artifact the family's verifier refuses, or the bytecode it writes back is not the bytecode it was given
 - `Broiler.VM.Emitter.X86.UbcX86Emitter.Write(UbcVerifiedProgram, string)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `A1902A`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: a unit's symbol names an offset other than the one its code begins at
 - `Broiler.VM.Emitter.X86.UbcX86Verifier` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `DF3C00`, PENDING
   - Falsified if: a section that differs in any byte, symbol or header field from the emitter's is admitted
 - `Broiler.VM.Emitter.X86.UbcX86Verifier.TryAdmit(UbcVerifiedProgram, UbcEmission, IVmMeter, out object?, out VmBudgetDimension?)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `551A52`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: it admits an emission one byte of which this assembly would not have written for the program
 - `Broiler.VM.Emitter.X86.UbcMappedCode` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `B5F0D0`, PENDING
   - Falsified if: the memory is writable while it is executable, or is released while this is reachable and in use
 - `Broiler.VM.Emitter.X86.UbcMappedCode.Address` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `1B64CC`, PENDING
@@ -624,19 +615,19 @@ written out, so a unit that becomes `High` joins it at the next generation.
 - `Broiler.VM.Emitter.X86.UbcCodeMapper` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `C33B85`, PENDING
   - Falsified if: it answers memory whose bytes are not the ones it was given
 - `Broiler.VM.Emitter.X86.UbcX86Program` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `A23866`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: a program's pages hold other bytes than the emission its verifier admitted
 - `Broiler.VM.Emitter.X86.UbcX86Program.mapped` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `B67D12`, PENDING
   - Falsified if: it holds a mapping of bytes other than this program's
 - `Broiler.VM.Emitter.X86.UbcX86Program.Map(UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `E2B8D9`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: the bytes are mapped twice for one program, or a page other than an executable copy of them is answered
 - `Broiler.VM.Emitter.X86.UbcX86Program.Entry(int, int)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `F8EC97`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: it answers an address that is not the first byte of an instruction the emitter marked as an entry
 - `Broiler.VM.Emitter.X86.UbcX86Context` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `B8260A`, PENDING
   - Falsified if: a field sits at another offset than X86UnitEmitter reads it at
 - `Broiler.VM.Emitter.X86.UbcX86Context.Execute` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `53065C`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: it names anything but the runner's own unmanaged entry point for a span
 - `Broiler.VM.Emitter.X86.UbcX86Context.Settle` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `3D7AAF`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: it names anything but the runner's own unmanaged entry point for a settlement
 - `Broiler.VM.Emitter.X86.UbcX86Context.Words` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `3B436B`, PENDING
   - Falsified if: it is stale when emitted code reads it
 - `Broiler.VM.Emitter.X86.UbcX86Runner` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `B091EC`, PENDING
@@ -644,13 +635,13 @@ written out, so a unit that becomes `High` joins it at the next generation.
 - `Broiler.VM.Emitter.X86.UbcX86Runner.current` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `1CE1C5`, PENDING
   - Falsified if: it names a run other than the innermost one on this thread while emitted code is entered
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Run(UbcMachine)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `9395D5`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: emitted code is entered with a context, a frame or an address that is not of the operation on top, or an exception crosses an emitted frame
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Execute(int, long, long)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `CB2FC8`, PENDING
   - Falsified if: it answers one when execution goes on anywhere but right after the span in the same frame
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Settle(int, long)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `0546ED`, PENDING
   - Falsified if: it answers anything but zero after a refused charge
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Pass` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `F1B546`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: an entry point reaches the pass of another thread or of a run that is not the innermost
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Pass.Enter` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `D15229`, PENDING
   - Falsified if: it is the entering routine of another program's code than the one Locate answered an address in
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Pass.Locate()` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `D1F7CE`, PENDING
@@ -672,11 +663,11 @@ written out, so a unit that becomes `High` joins it at the next generation.
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.xmmSlot` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `692AA2`, PENDING
   - Falsified if: it names a slot whose binary64 xmm0 does not hold
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.X86UnitEmitter(bool)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `15DA90`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: the registers it is told to use are not those of the convention its form is named for
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Emit(UbcVerifiedProgram, bool, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `E82683`, PENDING
   - Falsified if: two calls over one program answer different bytes
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Unit(UbcVerifiedProgram, UbcUnitCode)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `BB0A0B`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: an instruction control can reach has no code, or code reads a word above the height the walk proved
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Spans(UbcUnitCode)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `897034`, PENDING
   - Falsified if: an instruction is in no span and is not one Instruction writes inline
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Span(int, int, bool[], int[])` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `0AB547`, PENDING
@@ -684,9 +675,9 @@ written out, so a unit that becomes `High` joins it at the next generation.
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Targets(UbcVerifiedProgram, UbcUnitCode)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `A1470C`, PENDING
   - Falsified if: an instruction some jump, table or region reaches is not marked
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Instruction(int, in UbcInstruction, bool[])` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `3A60CB`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: an inline form leaves other words, or takes another branch, than the loop executing the same instruction
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Cost(int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `C10BAC`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: the fuel run up at a point of the code is not the number of instructions executed since the last settlement
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Flush()` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `8135F8`, PENDING
   - Falsified if: the flags or registers an instruction already written relies on are lost here
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Test(int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `9D6A60`, PENDING
@@ -696,19 +687,19 @@ written out, so a unit that becomes `High` joins it at the next generation.
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Overwritten(int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `A37ADB`, PENDING
   - Falsified if: a register is still taken to hold a slot written since
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Load(int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `CF4197`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: it reads a slot other than the one named at its frame offset
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Store(int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `C9C61A`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: it writes a slot other than the one named at its frame offset
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Move(int, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `FCF351`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: the slot moved to does not hold the word of the slot moved from, or the cached slot is taken for another
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Comparison(UbcPrimitive)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `5BA049`, PENDING
   - Falsified if: a comparison is given a condition that differs from the primitive's meaning for some operands
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Fuses(int, bool[])` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `97F1E5`, PENDING
   - Falsified if: it answers true for a jump some other instruction transfers to
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Compared(Compare, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `E3B175`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: an unordered operand makes a comparison true that the primitive table answers false
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.CompareAndJump(int, in UbcInstruction, Compare, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `BB20A5`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: the fused pair branches where the comparison and the jump executed apart would not
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Writes(UbcPrimitive)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `F4C1DD`, PENDING
   - Falsified if: it differs from what Primitive answers
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Primitive(int, UbcPrimitive, int, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `380778`, PENDING
@@ -2608,29 +2599,29 @@ written out, so a unit that becomes `High` joins it at the next generation.
 - `Broiler.VM.Profile.JavaScript.JsUniversal.TryReach(byte[], int, int, List<JsExceptionRegionRow>, int[], out int, out string)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `85A367`, PENDING
   - Falsified if: an instruction control can reach keeps no height
 - `Broiler.VM.Profile.JavaScript.JsUniversal.Write(byte[], int, List<byte>, List<(int At, int Target)>)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `037FCF`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: an instruction is written with another opcode or operand than the JavaScript instruction at its offset has
 - `Broiler.VM.Profile.JavaScript.JsUniversal.TryGetProgram(IVmVerifiedState?, out JsProgram)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `AE1B67`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: it answers a program for a state this family's hook did not make
 - `Broiler.VM.Profile.JavaScript.JsUniversalVerifier` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=Critical, Spec=none cited, `86FB9B`, PENDING
   - Falsified if: universal code that is not the translation of the artifact beside it is admitted
 - `Broiler.VM.Profile.JavaScript.JsUniversalVerifier.Begin(UbcHookArtifact, out object?)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=Critical, Spec=none cited, `34F170`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: it admits code that differs in one byte from the translation of the JavaScript artifact beside it, or a JavaScript artifact the profile's own verifier refuses
 - `Broiler.VM.Profile.JavaScript.JsUniversalVerifier.Same(UbcArtifact, JsUniversalCode)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=Critical, Spec=none cited, `2D094C`, PENDING
   - Falsified if: it answers true for sections that differ from the translation's in any field
 - `Broiler.VM.Profile.JavaScript.JsUniversalVerifier.Context` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `051EBB`, PENDING
   - Falsified if: a runtime that registers no module resolver has a module artifact admitted
 - `Broiler.VM.Profile.JavaScript.JsFamily` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `307270`, PENDING
   - Falsified if: an instruction is given another meaning than the interpreter's arm for it
-- `Broiler.VM.Profile.JavaScript.JsFamily.Handle(ref UbcActivation, byte, ulong)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `68A71F`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsFamily.Handle(ref UbcActivation, byte, ulong)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `989985`, PENDING
   - Falsified if: it answers that control goes on at an instruction other than the one the engine stopped at
 - `Broiler.VM.Profile.JavaScript.JsUniversalSteps` in `src/Broiler.VM.Profile.JavaScript/JsUniversalSteps.cs` - Security=High, Spec=none cited, `B46DAC`, PENDING
   - Falsified if: an opcode's entry runs the step of another
 - `Broiler.VM.Profile.JavaScript.JsUniversalSteps.Steps` in `src/Broiler.VM.Profile.JavaScript/JsUniversalSteps.cs` - Security=High, Spec=none cited, `4CABE9`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: an entry runs the arm of another opcode than its index
 - `Broiler.VM.Profile.JavaScript.JsUniversalSteps.Run(JsOpcode, JsNativeActivation)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalSteps.cs` - Security=High, Spec=none cited, `B46C29`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: it runs an instruction other than the one the opcode names
 - `Broiler.VM.Profile.JavaScript.JsUniversalSteps.Step<TMode>(JsNativeActivation)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalSteps.cs` - Security=High, Spec=none cited, `9E3C00`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: it runs more than the one arm its mode names
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `233469`, PENDING
   - Falsified if: a word instruction runs on a slot that could hold a value other than a Number, or a binding is read before it is stored without the ReferenceError the language gives
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.variables` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `270D70`, PENDING
@@ -2640,13 +2631,13 @@ written out, so a unit that becomes `High` joins it at the next generation.
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Admits(JsOpcode)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `142956`, PENDING
   - Falsified if: an instruction whose arm reads, captures or replaces the activation's scope list is admitted
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Solve()` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `B57349`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: it answers true while some instruction's state would still change
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Join(int, State)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `9AF175`, PENDING
   - Falsified if: two paths that disagree about a slot's type or about a binding's having been stored are merged into the stronger claim
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Demand(Cell)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `652D3F`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: a word still reaches an instruction that reads a value there
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Raise(Variable, JsWordType)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `8A86C5`, PENDING
-  - Falsified if: no criterion is stated
+  - Falsified if: a binding's type is narrowed after an instruction was typed by it
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.TryVariable(int, int[], out Variable)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `D7788D`, PENDING
   - Falsified if: a binding of an enclosing function is answered as this one's
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Interpret(int, State, out List<(int Target, State State)>)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `B7BD60`, PENDING
@@ -4379,6 +4370,18 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a primitive row's effect differs from its primitive's signature and the row is admitted, a non-primitive row carries a primitive or a trap mapping, or a signature effect is admitted on a row that is not a call or whose operand is not a U16 or U32
 - `Broiler.VM.Ubc.UbcInstructionTable.CheckPrimitive(UbcInstructionRow, System.Collections.Generic.HashSet<ushort>, System.Collections.Generic.HashSet<byte>)` in `src/Broiler.VM.Ubc/UbcInstructionTable.cs` - Security=High, Spec=none cited, `56F521`, PENDING
   - Falsified if: a primitive row is admitted without a mapping for a trap its primitive can raise, or with a region the table does not declare
+- `Broiler.VM.Ubc.UbcMachine` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `D26131`, PENDING
+  - Falsified if: Execute gives an instruction another effect than the loop gives it
+- `Broiler.VM.Ubc.UbcMachine.Execute(int, int, int)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `7D1268`, PENDING
+  - Falsified if: it answers that the operation goes on after a step that ended it
+- `Broiler.VM.Ubc.UbcMachine.Settle(ulong)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `E4E07A`, PENDING
+  - Falsified if: it answers that the operation goes on after a refused charge or poll
+- `Broiler.VM.Ubc.UbcCodeRunner` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=Critical, Spec=none cited, `A54CCE`, PENDING
+  - Falsified if: Run returns while the operation still goes on, or executes code no form verifier admitted
+- `Broiler.VM.Ubc.UbcCodeRunner.Run(UbcMachine)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=Critical, Spec=none cited, `D6B3BC`, PENDING
+  - Falsified if: it returns while the operation still goes on
+- `Broiler.VM.Ubc.UbcNativeCode` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `40ACD8`, PENDING
+  - Falsified if: the version it carries is not the one its emitter was compiled against
 - `Broiler.VM.Ubc.UbcOpcodes` in `src/Broiler.VM.Ubc/UbcOpcodes.cs` - Security=High, Spec=ADR-0013, `944BD6`, PENDING
   - Falsified if: a common row's width or effect is stated anywhere in this assembly outside this table
 - `Broiler.VM.Ubc.UbcOpcodes.TryDescribe(byte, out UbcCommonRow)` in `src/Broiler.VM.Ubc/UbcOpcodes.cs` - Security=High, Spec=none cited, `3E1C8B`, PENDING
@@ -4515,7 +4518,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6034 of the 6173 assessed units declare
+That is not a figure of speech. 6065 of the 6204 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

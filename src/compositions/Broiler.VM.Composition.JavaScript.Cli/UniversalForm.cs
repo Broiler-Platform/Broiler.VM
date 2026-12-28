@@ -39,7 +39,7 @@ internal sealed class UniversalForm
 
     /// <summary>The profile's descriptor over this form.</summary>
     internal VmProfileDescriptor Descriptor() => JavaScriptProfile.DescriptorOverUniversalBytecode(
-        native is null ? UbcBytecodeEmitter.Form : UbcX86Emitter.Form(native, Map),
+        native is null ? UbcBytecodeEmitter.Form : UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(native, Map)),
         new JsComposition { SweepsFinalization = true });
 
     /// <summary>The descriptor an artifact of this container is verified under.</summary>

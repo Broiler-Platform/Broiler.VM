@@ -46,7 +46,7 @@
     "",
     "SJL-11.4 adds two package edges and no project (2026-12-24): Broiler.VM.Profile.JavaScript and Broiler.VM.Profile.JavaScript.Compiler reference Broiler.Regex, the regular-expression library, which JSD-0081 (decision D15) admits and the allow-list names for these two projects only, at its pinned content and archive hashes. The project count and the project edges do not move.",
     "",
-    "UBC-5's first emitter adds one project and edges (2026-12-28), taking the graph from 32 projects and 116 edges to 33 and 131: Broiler.VM.Emitter.X86, the x86-64 emitter, references Broiler.VM.Abstractions, Broiler.VM.Binary, Broiler.VM.Ubc and Broiler.VM.Emitter.Bytecode, the last because every instruction it does not write inline runs in that emitter's loop; Broiler.VM.Profile.JavaScript references Broiler.VM.Ubc, to declare the JavaScript family; Broiler.VM.Composition.JavaScript.Cli and Broiler.VM.Composition.JavaScript.Conformance each reference Broiler.VM.Ubc and both emitters; and Broiler.VM.Composition.Ubc.Fixture and Broiler.VM.Composition.WebAssembly.Harness each reference Broiler.VM.Emitter.X86 and Broiler.VM.Profile.MachineCode, whose mapped page they hand to it. It adds ZERO packable assemblies: Broiler.VM.Emitter.X86 declares IsPackable false, and whether it becomes a package is the owner's question."
+    "UBC-5's first emitter adds one project and edges (2026-12-28), taking the graph from 32 projects and 116 edges to 33 and 133: Broiler.VM.Emitter.X86, the x86-64 emitter, references Broiler.VM.Abstractions, Broiler.VM.Binary and Broiler.VM.Ubc, and no other emitter (rule A11), because a composition root joins it to the bytecode emitter's loop; Broiler.VM.Profile.JavaScript references Broiler.VM.Ubc, to declare the JavaScript family; Broiler.VM.Composition.JavaScript.Cli and Broiler.VM.Composition.JavaScript.Conformance each reference Broiler.VM.Ubc and both emitters; Broiler.VM.Composition.JavaScript.ExecutionOnly references Broiler.VM.Ubc and Broiler.VM.Emitter.Bytecode, to run a universal artifact in an image with no compiler; Broiler.VM.Composition.JavaScript.SliceCompiler references Broiler.VM.Ubc, to write the retained entries; and Broiler.VM.Composition.Ubc.Fixture and Broiler.VM.Composition.WebAssembly.Harness each reference Broiler.VM.Emitter.X86 and Broiler.VM.Profile.MachineCode, whose mapped page they hand to it. It adds ZERO packable assemblies: Broiler.VM.Emitter.X86 declares IsPackable false, and whether it becomes a package is the owner's question."
   ],
   "milestone": "JS-1",
   "coreContractVersion": 1,
@@ -213,8 +213,7 @@
       "projectReferences": [
         "Broiler.VM.Abstractions",
         "Broiler.VM.Binary",
-        "Broiler.VM.Ubc",
-        "Broiler.VM.Emitter.Bytecode"
+        "Broiler.VM.Ubc"
       ],
       "packageReferences": []
     },
@@ -275,7 +274,9 @@
         "Broiler.VM.Abstractions",
         "Broiler.VM.Binary",
         "Broiler.VM.Runtime",
-        "Broiler.VM.Profile.JavaScript"
+        "Broiler.VM.Profile.JavaScript",
+        "Broiler.VM.Ubc",
+        "Broiler.VM.Emitter.Bytecode"
       ],
       "packageReferences": []
     },
@@ -293,7 +294,8 @@
         "Broiler.VM.Profile.JavaScript",
         "Broiler.VM.Profile.JavaScript.Compiler",
         "Broiler.VM.Profile.JavaScript.Intl",
-        "Broiler.VM.Profile.MachineCode"
+        "Broiler.VM.Profile.MachineCode",
+        "Broiler.VM.Ubc"
       ],
       "packageReferences": []
     },

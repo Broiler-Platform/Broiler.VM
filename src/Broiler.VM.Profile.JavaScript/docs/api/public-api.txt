@@ -90,6 +90,7 @@
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode.TrailingBytes : const Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode = 1104
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode.Truncated : const Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode = 1901
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode.TruncatedInstruction : const Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode = 1402
+  Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode.UniversalCodeNotTheTranslation : const Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode = 1635
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode.UnknownConstantTag : const Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode = 1301
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode.UnknownOpcode : const Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode = 1401
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode.UnknownSectionKind : const Broiler.VM.Profile.JavaScript.JavaScriptDiagnosticCode = 1101
@@ -133,6 +134,7 @@
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorAdmitting(Broiler.VM.Abstractions.VmFeatureManifestId[] surfaces) : static Broiler.VM.Abstractions.VmProfileDescriptor
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorComposing(Broiler.VM.Profile.JavaScript.JsComposition composition) : static Broiler.VM.Abstractions.VmProfileDescriptor
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorHostingRealms(Broiler.VM.Profile.JavaScript.IJsHostSurface surface, Broiler.VM.Abstractions.VmFeatureManifestId[] surfaces) : static Broiler.VM.Abstractions.VmProfileDescriptor
+  Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorOverUniversalBytecode(Broiler.VM.Ubc.UbcForm form, Broiler.VM.Profile.JavaScript.JsComposition composition) : static Broiler.VM.Abstractions.VmProfileDescriptor
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorReEmittingWith(Broiler.VM.Profile.JavaScript.Format.IJsNativeEmitter emitter, Broiler.VM.Abstractions.VmFeatureManifestId[] surfaces) : static Broiler.VM.Abstractions.VmProfileDescriptor
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorSweepingFinalization(Broiler.VM.Profile.JavaScript.IJsHostSurface surface, System.Boolean handleStress, Broiler.VM.Abstractions.VmFeatureManifestId[] surfaces) : static Broiler.VM.Abstractions.VmProfileDescriptor
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorUnderHandleStress(Broiler.VM.Profile.JavaScript.IJsHostSurface surface, Broiler.VM.Abstractions.VmFeatureManifestId[] surfaces) : static Broiler.VM.Abstractions.VmProfileDescriptor
@@ -160,6 +162,7 @@
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptProfile.TryGetUncaught(in Broiler.VM.Abstractions.VmInvocationResult result, out Broiler.VM.Profile.JavaScript.JsUncaught uncaught) : static System.Boolean
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptProfile.TryGetWideCompletion(in Broiler.VM.Abstractions.VmInvocationResult result, out Broiler.VM.Profile.JavaScript.JsCompletion completion) : static System.Boolean
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptProfile.TurnEntryPoint : const System.String = "#host-turn"
+  Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptProfile.UniversalRegistration : static Broiler.VM.Ubc.UbcFamilyRegistration { get; }
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptProfile.WideCompletionKindId : const System.Int32 = 1003
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptProfile.WideFaultKindId : const System.Int32 = 1004
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptProfile.WideManifest : static Broiler.VM.Abstractions.VmFeatureManifestId { get; }
@@ -390,6 +393,8 @@
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsUncaught.ErrorName : System.String { get; }
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsUncaught.Identity : Broiler.VM.Abstractions.VmPayloadIdentity { get; }
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsUncaught.Message : System.String { get; }
+  Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsUniversal.Table : static Broiler.VM.Ubc.UbcInstructionTable { get; }
+  Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsUniversal.TryTranslate(System.ReadOnlySpan<System.Byte> artifact, out System.Byte[] universal, out System.String refusal) : static System.Boolean
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsWordChecks.Fuzz(System.Int32 seed, System.Int32 iterations, System.Boolean stress) : static System.ValueTuple<System.String, System.Boolean, System.String>
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsWordChecks.Run() : static System.ValueTuple<System.String, System.Boolean, System.String>[]
   Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.IJsNativeBackend.Architecture : abstract Broiler.VM.Profile.JavaScript.Format.JsNativeArchitecture { get; }
@@ -2121,6 +2126,7 @@ type Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsNativeAbiObse
 type Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsNativePage : sealed class System.IDisposable
 type Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsPause : sealed class Broiler.VM.Abstractions.IVmProfilePayload
 type Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsUncaught : sealed class Broiler.VM.Abstractions.IVmProfilePayload
+type Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsUniversal : static class
 type Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsWordChecks : static class
 type Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.IJsNativeBackend : interface
 type Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.JsArm64Assembler : sealed class
