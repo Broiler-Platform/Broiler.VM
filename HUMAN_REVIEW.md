@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6685 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6683 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 336 |
-| Code units | 11688 |
-| Relevant | 6685 |
+| Code units | 11686 |
+| Relevant | 6683 |
 | Exempt | 5003 |
-| Assessed | 6685 of 6685 (100%) |
-| Human reviewed | 0 of 6685 (0%) |
-| Unverified | 6685 |
+| Assessed | 6683 of 6683 (100%) |
+| Human reviewed | 0 of 6683 (0%) |
+| Unverified | 6683 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,7 +96,7 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6685 |
+| HUMAN_PENDING | 6683 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
@@ -358,7 +358,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsThrow.cs` | 11 | 5 | 6 | 5 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsUnicode.cs` | 9 | 8 | 1 | 8 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsUnicodeTables.g.cs` | 13 | 2 | 11 | 2 | Low | Low | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` | 87 | 67 | 20 | 67 | Low | Critical | 20/19 |
+| `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` | 85 | 65 | 20 | 65 | Low | Critical | 20/19 |
 | `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` | 86 | 57 | 29 | 57 | Low | High | 15/15 |
 | `src/Broiler.VM.Profile.JavaScript/JsValue.cs` | 56 | 34 | 22 | 34 | Low | Critical | 4/4 |
 | `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` | 446 | 445 | 1 | 445 | Low | Critical | 446/446 |
@@ -2570,7 +2570,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: it answers false while a handler of the run covers the instruction its frame stands at
 - `Broiler.VM.Profile.JavaScript.JsEngine.Room(JsNativeActivation, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `77F374`, PENDING
   - Falsified if: a stack is handed to native code that the collector may move
-- `Broiler.VM.Profile.JavaScript.JsEngine.Return(JsNativeActivation, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `BD339F`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.Return(JsNativeActivation, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `BAFA1C`, PENDING
   - Falsified if: an activation a frame still runs is given to another call
 - `Broiler.VM.Profile.JavaScript.JsEngine.Push(JsNativeActivation, JsScriptFunction, JsValue, ReadOnlySpan<JsValue>, JsValue, JsObject?)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `BDB28F`, PENDING
   - Falsified if: the function is entered with another receiver, scope, realm, referrer, depth or charge than a call through the host gives it
@@ -3104,13 +3104,13 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: two calls for one unit answer different steps
 - `Broiler.VM.Profile.JavaScript.JsUniversalState.Lower(int)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `1D61E6`, PENDING
   - Falsified if: two calls for one unit answer different steps
-- `Broiler.VM.Profile.JavaScript.JsUniversalProgram.Entry(IUbcUnitRunner)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `CAA960`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsUniversalProgram.Entry(IUbcUnitRunner)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `07BFD6`, PENDING
   - Falsified if: it answers an address of another program's code
 - `Broiler.VM.Profile.JavaScript.JsUniversalProgram.Start(IUbcUnitRunner, int)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `4D16A9`, PENDING
   - Falsified if: it is another unit's address
 - `Broiler.VM.Profile.JavaScript.JsUniversalProgram.AddressOf(IUbcUnitRunner, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `0AD7C1`, PENDING
   - Falsified if: it is the address of another instruction
-- `Broiler.VM.Profile.JavaScript.JsUniversalProgram.entered` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `128DAA`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsUniversalProgram.Entered` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `C5CA09`, PENDING
   - Falsified if: a unit with a typed body, a generator, an async function or a derived constructor has a flag set
 - `Broiler.VM.Profile.JavaScript.JsUniversalProgram.ReadsArguments(JsCodeUnit, byte[])` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `508634`, PENDING
   - Falsified if: it answers false for a unit whose code reads an argument other than from its environment
@@ -5076,7 +5076,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6546 of the 6685 assessed units declare
+That is not a figure of speech. 6544 of the 6683 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

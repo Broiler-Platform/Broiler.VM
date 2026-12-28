@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   67
-// Annotated:        67/67
+// Relevant units:   65
+// Annotated:        65/65
 // Exempt:           20
-// Human-reviewed:   0/67
+// Human-reviewed:   0/65
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         20/19
 // Resource impact:  3/10 max
-// Unverified:       67
+// Unverified:       65
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -820,7 +820,7 @@ internal sealed record JsUniversalProgram(UbcVerifiedProgram Verified, JsUnivers
     internal JsCellUnit? Cells(int unit) => State.Cells(unit);
 
     /// <summary>The address of the routine that enters the program's machine code, or zero in a form that has none.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=CAA960
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=07BFD6
     // Broiler-Falsified-If: it answers an address of another program's code
     // Broiler-Human:        PENDING
     internal nint Entry(IUbcUnitRunner runner)
@@ -831,7 +831,12 @@ internal sealed record JsUniversalProgram(UbcVerifiedProgram Verified, JsUnivers
             starts = new nint[Functions.Length];
             State.Written();
             entry = found;
-            entered = null;
+
+            // A unit with a typed body may be a frame when its machine code goes on in its cells.
+            if (found != 0)
+            {
+                Entered = Enters(Verified, Functions, JsCode, State);
+            }
         }
 
         return entry;
@@ -855,23 +860,10 @@ internal sealed record JsUniversalProgram(UbcVerifiedProgram Verified, JsUnivers
         State.Cells(unit) is { } cells && cells.StepOf(pc) is var step and >= 0 ? runner.CellAddress(Verified, unit, step) : 0;
 
     /// <summary>Per unit, how a run may enter it as a frame of its own.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=128DAA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C5CA09
     // Broiler-Falsified-If: a unit with a typed body, a generator, an async function or a derived constructor has a flag set
     // Broiler-Human:        PENDING
-    private JsEntered[]? entered;
-
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=FBB0A3
-    // Broiler-Human:        PENDING
-    internal JsEntered[] Entered
-    {
-        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-        get => entered ?? Enter();
-    }
-
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=30F702
-    // Broiler-Human:        PENDING
-    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-    private JsEntered[] Enter() => entered = Enters(Verified, Functions, JsCode, entry > 0 ? State : null);
+    internal JsEntered[] Entered { get; private set; } = Enters(Verified, Functions, JsCode, null);
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=AAF549
     // Broiler-Human:        PENDING

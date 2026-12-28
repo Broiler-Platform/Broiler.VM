@@ -155,15 +155,15 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>An activation to fill in.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5C2469
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=6B7C5C
     // Broiler-Human:        PENDING
     private JsNativeActivation Rent(JsProgram program, int unitIndex, int height, JsEnvironment? environment, JsValue thisValue, JsValue[] arguments,
         JsScriptFunction? self, JsValue newTarget, JsCell? thisBinding)
     {
         // What a run over cells needs is asked for by one test here, which is all it costs the bytecode form.
-        var cells = OverCells ? CellsOf(program, unitIndex) : null;
+        JsCellUnit? cells = null;
 
-        if (cells is not null)
+        if (OverCells && (cells = CellsOf(program, unitIndex)) is not null)
         {
             height = Math.Max(height, cells.Cells);
         }
@@ -182,7 +182,7 @@ internal sealed partial class JsEngine
             return made;
         }
 
-        if (OverCells)
+        if (cells is not null)
         {
             act.Cells = cells;
         }
@@ -231,7 +231,7 @@ internal sealed partial class JsEngine
     internal bool OverCells { get; init; }
 
     /// <summary>Takes an activation back. Nothing it held is kept alive by it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BD339F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BAFA1C
     // Broiler-Falsified-If: an activation a frame still runs is given to another call
     // Broiler-Human:        PENDING
     private void Return(JsNativeActivation act, int height)
@@ -242,6 +242,7 @@ internal sealed partial class JsEngine
         {
             // A pinned array costs more to make, so enough of them are kept for a deep recursion.
             height = Math.Max(height, act.Cells?.Cells ?? 0);
+            act.Cells = null;
             most *= 16;
         }
 
