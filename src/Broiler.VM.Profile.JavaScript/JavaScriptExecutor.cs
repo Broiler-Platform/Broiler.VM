@@ -261,7 +261,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=6BB511
     // Broiler-Human:        PENDING
-    internal JavaScriptExecutor(VmProfileId profileId, IVmExecutionEnvironment executionEnvironment, IJsHostSurface? surface = null, bool stress = false, bool sweeps = false, JsIntlTables? intl = null)
+    internal JavaScriptExecutor(VmProfileId profileId, IVmExecutionEnvironment executionEnvironment, IJsHostSurface? surface = null, bool stress = false, bool sweeps = false, JsIntlTables? intl = null, Broiler.VM.Ubc.IUbcUnitRunner? runner = null)
     {
         ProfileId = profileId;
         environment = executionEnvironment;
@@ -269,7 +269,13 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
         handleStress = stress;
         sweepsFinalization = sweeps;
         intlTables = intl;
+        universalRunner = runner;
     }
+
+    /// <summary>What runs units of universal bytecode, when the descriptor is of that container.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private readonly Broiler.VM.Ubc.IUbcUnitRunner? universalRunner;
 
     /// <summary>The internationalization tables this executor's descriptor was built with, or nothing (JSD-0043).</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=747049
@@ -287,7 +293,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
     // Broiler-Human:        PENDING
     public VmExecutionStep Instantiate(VmVerifiedArtifact artifact, CancellationToken cancellationToken)
     {
-        if (artifact.TryGetState(out var wide) && wide is JsProgram wideProgram)
+        if (artifact.TryGetState(out var wide) && JsUniversal.TryGetProgram(wide, out var wideProgram))
         {
             // THE ARM IS CHOSEN FROM WHAT THE ARTIFACT CARRIED AND FROM NOTHING ELSE. The form was
             // fixed when the artifact was compiled and pinned when it was verified, so this test
@@ -308,7 +314,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
                     wideProgram.ManifestId, JsNumericManifest.ManifestId, System.StringComparison.Ordinal)
                 ? JsNativeExecution.Instantiate(wideProgram, environment)
                 : JsExecution.Instantiate(
-                    wideProgram, environment, hostSurface, cancellationToken, handleStress, sweepsFinalization, intlTables);
+                    wideProgram, environment, hostSurface, cancellationToken, handleStress, sweepsFinalization, intlTables, universalRunner);
         }
 
         if (!artifact.TryGetState(out var state) || state is not JavaScriptProgram program)

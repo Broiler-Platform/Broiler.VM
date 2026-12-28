@@ -1,0 +1,805 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+
+using System;
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Text;
+using Broiler.VM.Abstractions;
+using Broiler.VM.Profile.JavaScript.Format;
+using Broiler.VM.Ubc;
+
+namespace Broiler.VM.Profile.JavaScript;
+
+/// <summary>JavaScript as a family of the universal bytecode: its table, and the translation of an artifact onto it.</summary>
+/// <remarks>
+/// <para>
+/// <b>One instruction becomes one instruction.</b> A row of this table is a <see cref="JsOpcode"/> under its
+/// own byte, with the operand shape and the stack effect <see cref="JsOpcodes"/> gives it, so the table is
+/// derived from the format and cannot disagree with it. The stack shuffles and the unconditional jump are the
+/// common family's own instructions. Code no path reaches is left out, because the walk refuses it.
+/// </para>
+/// <para>
+/// <b>The artifact it was translated from travels in the FamilyData section, whole.</b> Constants, names,
+/// functions, scopes, modules and positions are read from there by this profile's own verifier, and the
+/// translation is made again and compared, so the code the universal walk admitted is the code that verifier
+/// judged.
+/// </para>
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=TBF
+// Broiler-Human:        PENDING
+public static class JsUniversal
+{
+    /// <summary>The slot the family takes in its artifacts.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal const byte Slot = 1;
+
+    /// <summary>The version of the table below.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal const uint TableVersion = 1;
+
+    // Three JavaScript instructions have an effect their operand decides otherwise than by counting, and
+    // one effect to a row is the table's rule: the other effect is a row under a byte no opcode takes.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal const byte NewDerivedClass = 0xE0;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal const byte DisposeEndCompleting = 0xE1;
+
+    /// <summary>The table of <c>broiler.javascript.wide</c>.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static UbcInstructionTable Table { get; } = BuildTable();
+
+    /// <summary>
+    /// Translates a <c>broiler.javascript.wide</c> bytecode artifact into universal bytecode in the bytecode
+    /// form, or says why not.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static bool TryTranslate(ReadOnlySpan<byte> artifact, out byte[] universal, out string refusal)
+    {
+        universal = [];
+
+        if (!JsArtifactReader.TryRead(artifact, out var image, out refusal))
+        {
+            return false;
+        }
+
+        if (!string.Equals(image.ManifestId, JsFormat.ManifestId, StringComparison.Ordinal))
+        {
+            refusal = $"the artifact names `{image.ManifestId}`, and only `{JsFormat.ManifestId}` has a universal table";
+            return false;
+        }
+
+        if (!TryTranslate(image, out var code, out refusal))
+        {
+            return false;
+        }
+
+        universal = UbcArtifactWriter.Write(new UbcArtifact(
+            new UbcHeader(
+                UbcFormat.FormatVersion, JavaScriptProfile.Id.ToString(), JsFormat.ManifestId, UbcFormat.BytecodeForm, "broiler.javascript.translator", 1),
+            [new UbcFamilyEntry(Slot, JavaScriptProfile.Id.ToString(), TableVersion, JsFormat.ManifestId)],
+            [new UbcSignature([], [])],
+            code.Units,
+            code.Code,
+            [],
+            code.Regions,
+            code.Entries,
+            [],
+            [new UbcFamilyData(Slot, [.. artifact])],
+            null));
+        return true;
+    }
+
+    /// <summary>The code, units, regions and entries an artifact translates to, and the map between the two codes.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=TBF
+    // Broiler-Falsified-If: two calls over one image answer different code, or a reachable instruction is left out
+    // Broiler-Human:        PENDING
+    internal static bool TryTranslate(JsArtifactImage image, out JsUniversalCode translated, out string refusal)
+    {
+        translated = null!;
+        var source = image.Code;
+        var code = new List<byte>(source.Length + (source.Length / 2));
+        var units = ImmutableArray.CreateBuilder<UbcUnit>(image.Functions.Count);
+        var regions = ImmutableArray.CreateBuilder<UbcRegion>();
+        var indexOf = new int[source.Length];
+        var offsetOf = new int[source.Length];
+        var sourceOf = new List<int>(source.Length);
+        var heights = new int[source.Length];
+        Array.Fill(indexOf, -1);
+        Array.Fill(offsetOf, -1);
+        Array.Fill(heights, -1);
+        var entered = new bool[image.Functions.Count];
+        var pads = new List<JsUniversalPad>();
+
+        foreach (var (_, function) in image.Entries)
+        {
+            entered[function] = true;
+        }
+
+        for (var unit = 0; unit < image.Functions.Count; unit++)
+        {
+            var row = image.Functions[unit];
+            var start = (int)row.CodeOffset;
+            var end = start + (int)row.CodeLength;
+            var own = new List<JsExceptionRegionRow>();
+
+            foreach (var region in image.ExceptionRegions)
+            {
+                if (region.FunctionIndex == (uint)unit)
+                {
+                    own.Add(region);
+                }
+            }
+
+            if (!TryReach(source, start, end, own, heights, out var highest, out refusal))
+            {
+                refusal = "code unit " + unit + ": " + refusal;
+                return false;
+            }
+
+            var from = code.Count;
+            var fixes = new List<(int At, int Target)>();
+            var count = 0;
+
+            for (var at = start; at < end; at++)
+            {
+                if (heights[at] < 0)
+                {
+                    continue;
+                }
+
+                indexOf[at] = count++;
+                offsetOf[at] = code.Count;
+                var first = code.Count;
+                Write(source, at, code, fixes);
+
+                while (sourceOf.Count < code.Count)
+                {
+                    sourceOf.Add(sourceOf.Count == first ? at : -1);
+                }
+            }
+
+            foreach (var (at, target) in fixes)
+            {
+                System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(
+                    System.Runtime.InteropServices.CollectionsMarshal.AsSpan(code)[at..], (uint)offsetOf[target]);
+            }
+
+            var bodyEnd = code.Count;
+            var landings = new SortedSet<uint>();
+
+            foreach (var region in own)
+            {
+                var first = Next(heights, (int)region.TryStart, end);
+                var last = Next(heights, (int)region.TryEnd, end);
+
+                // A region no reachable instruction is in catches nothing.
+                if (first >= last || first >= (int)region.TryEnd)
+                {
+                    continue;
+                }
+
+                var lowest = (int)region.StackHeight;
+
+                for (var at = first; at < last; at++)
+                {
+                    lowest = heights[at] < 0 ? lowest : Math.Min(lowest, heights[at]);
+                }
+
+                var handler = offsetOf[region.HandlerOffset];
+
+                if (lowest < (int)region.StackHeight)
+                {
+                    // THE LOWERING DECLARES A HANDLER DEEPER THAN THE CODE IT COVERS KEEPS, where a pattern
+                    // nests in a pattern, and the engine leaves whatever stood in the slots between. The walk
+                    // wants a height every covered instruction holds, so the landing is on a pad that fills
+                    // those slots with undefined and goes on to the handler.
+                    var pad = code.Count;
+
+                    for (var slot = lowest; slot < (int)region.StackHeight; slot++)
+                    {
+                        code.Add((byte)(UbcFormat.FamilyPrefixBase + Slot));
+                        code.Add((byte)JsOpcode.LoadUndefined);
+                        code.Add((byte)UbcOpcode.Swap);
+                    }
+
+                    code.Add((byte)UbcOpcode.Jump);
+
+                    for (var shift = 0; shift < 32; shift += 8)
+                    {
+                        code.Add((byte)(handler >> shift));
+                    }
+
+                    pads.Add(new JsUniversalPad((int)region.TryStart, (int)region.TryEnd, (int)region.HandlerOffset, pad, lowest, (int)region.StackHeight));
+                    handler = pad;
+                }
+
+                landings.Add((uint)handler);
+                regions.Add(new UbcRegion(
+                    (uint)unit, (uint)offsetOf[first], last < end ? (uint)offsetOf[last] : (uint)bodyEnd, (uint)handler, 0, (uint)lowest,
+                    (byte)region.Kind));
+            }
+
+            while (sourceOf.Count < code.Count)
+            {
+                sourceOf.Add(-1);
+            }
+
+            units.Add(new UbcUnit(
+                0, Slot, [], 0, (uint)highest, (uint)from, (uint)(code.Count - from),
+                entered[unit] ? UbcUnitFlags.Entry : UbcUnitFlags.None, [.. landings]));
+        }
+
+        var entries = ImmutableArray.CreateBuilder<UbcEntry>(image.Entries.Count);
+
+        foreach (var (name, function) in image.Entries)
+        {
+            entries.Add(new UbcEntry([.. Encoding.UTF8.GetBytes(name)], function));
+        }
+
+        translated = new JsUniversalCode(
+            [.. code], units.MoveToImmutable(), regions.ToImmutable(), entries.MoveToImmutable(), indexOf, offsetOf, [.. sourceOf], [.. pads]);
+        refusal = string.Empty;
+        return true;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static int Next(int[] heights, int at, int end)
+    {
+        while (at < end && heights[at] < 0)
+        {
+            at++;
+        }
+
+        return at;
+    }
+
+    /// <summary>Marks every instruction some path reaches with its operand height, and finds the greatest.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-Falsified-If: an instruction control can reach keeps no height
+    // Broiler-Human:        PENDING
+    private static bool TryReach(
+        byte[] code, int start, int end, List<JsExceptionRegionRow> regions, int[] heights, out int highest, out string refusal)
+    {
+        var pending = new Stack<(int At, int Height)>();
+        var landed = new bool[regions.Count];
+        highest = 0;
+        pending.Push((start, 0));
+
+        while (true)
+        {
+            while (pending.TryPop(out var next))
+            {
+                var (at, height) = next;
+
+                while (true)
+                {
+                    if (at < start || at >= end || !JsOpcodes.IsDefined(code[at]) ||
+                        at + JsOpcodes.InstructionWidth((JsOpcode)code[at]) > end)
+                    {
+                        refusal = "no instruction begins at " + at;
+                        return false;
+                    }
+
+                    highest = Math.Max(highest, height);
+
+                    if (heights[at] >= 0)
+                    {
+                        break;
+                    }
+
+                    heights[at] = height;
+                    var opcode = (JsOpcode)code[at];
+                    var operand = JsOpcodes.Shape(opcode) == JsOperandShape.None ? 0 : JsValueWindows.Operand(code, at, opcode);
+                    JsOpcodes.TryDescribe(opcode, operand, out var pops, out var pushes);
+
+                    if (height < pops)
+                    {
+                        refusal = "the instruction at " + at + " pops more than its stack holds";
+                        return false;
+                    }
+
+                    if (JsOpcodes.HasCodeTarget(opcode))
+                    {
+                        // A stepping instruction leaves nothing on its taken edge, and no other branch pushes.
+                        pending.Push(((int)Math.Min(operand, int.MaxValue), height - pops));
+                    }
+
+                    if (JsOpcodes.IsTerminal(opcode))
+                    {
+                        break;
+                    }
+
+                    height += pushes - pops;
+                    at += JsOpcodes.InstructionWidth(opcode);
+                }
+            }
+
+            // A handler is reached once anything its region covers is, and may bring another region to life.
+            for (var index = 0; index < landed.Length; index++)
+            {
+                var region = regions[index];
+
+                if (!landed[index] && region.TryStart >= (uint)start && region.TryEnd <= (uint)end &&
+                    Next(heights, (int)region.TryStart, (int)region.TryEnd) < (int)region.TryEnd)
+                {
+                    landed[index] = true;
+                    pending.Push(((int)Math.Min(region.HandlerOffset, int.MaxValue), (int)region.StackHeight + 1));
+                }
+            }
+
+            if (pending.Count == 0)
+            {
+                refusal = string.Empty;
+                return true;
+            }
+        }
+    }
+
+    /// <summary>Writes the instruction at <paramref name="at"/>, noting where a code target is to be patched.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static void Write(byte[] source, int at, List<byte> code, List<(int At, int Target)> fixes)
+    {
+        var opcode = (JsOpcode)source[at];
+
+        switch (opcode)
+        {
+            case JsOpcode.Nop: code.Add((byte)UbcOpcode.Nop); return;
+            case JsOpcode.Pop: code.Add((byte)UbcOpcode.Drop); return;
+            case JsOpcode.Duplicate: code.Add((byte)UbcOpcode.Dup); return;
+            case JsOpcode.DuplicateTwo: code.Add((byte)UbcOpcode.Dup2); return;
+            case JsOpcode.Swap: code.Add((byte)UbcOpcode.Swap); return;
+            case JsOpcode.Jump: code.Add((byte)UbcOpcode.Jump); break;
+            default:
+                code.Add((byte)(UbcFormat.FamilyPrefixBase + Slot));
+                code.Add(opcode switch
+                {
+                    JsOpcode.NewClass when (source[at + 1] & JsOpcodes.ClassIsDerived) != 0 => NewDerivedClass,
+                    JsOpcode.DisposeEnd when source[at + 1] != 0 => DisposeEndCompleting,
+                    _ => (byte)opcode,
+                });
+                break;
+        }
+
+        if (JsOpcodes.HasCodeTarget(opcode))
+        {
+            fixes.Add((code.Count, (int)JsValueWindows.Operand(source, at, opcode)));
+        }
+
+        for (var index = 1; index < JsOpcodes.InstructionWidth(opcode); index++)
+        {
+            code.Add(source[at + index]);
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=TBF
+    // Broiler-Falsified-If: a row has another shape or effect than the format gives its instruction
+    // Broiler-Human:        PENDING
+    private static UbcInstructionTable BuildTable()
+    {
+        var rows = new List<UbcInstructionRow>();
+
+        for (var value = 0; value < 256; value++)
+        {
+            var opcode = (JsOpcode)value;
+
+            if (!JsOpcodes.IsDefined((byte)value) ||
+                opcode is JsOpcode.Nop or JsOpcode.Pop or JsOpcode.Duplicate or JsOpcode.DuplicateTwo or JsOpcode.Swap or JsOpcode.Jump)
+            {
+                continue;
+            }
+
+            rows.Add(Row((byte)value, opcode, 0));
+        }
+
+        rows.Add(Row(NewDerivedClass, JsOpcode.NewClass, JsOpcodes.ClassIsDerived));
+        rows.Add(Row(DisposeEndCompleting, JsOpcode.DisposeEnd, 1));
+
+        return UbcInstructionTable.TryCreate(
+            JavaScriptProfile.Id.ToString(), TableVersion, JavaScriptProfile.WideManifest, rows,
+            [
+                new UbcRegionKindRow((byte)JsFormat.HandlerKind.Catch, "js.catch", [UbcSlotType.V]),
+                new UbcRegionKindRow((byte)JsFormat.HandlerKind.Finally, "js.finally", [UbcSlotType.V]),
+            ],
+            [], [], canonicaliseNaN: true, out var table, out var defect)
+            ? table!
+            : throw new InvalidOperationException("the JavaScript family's table is refused: " + defect);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static UbcInstructionRow Row(byte value, JsOpcode opcode, uint operand)
+    {
+        JsOpcodes.TryDescribe(opcode, operand, out var pops, out var pushes);
+        JsOpcodes.TryDescribe(opcode, operand + 2, out var more, out _);
+        var results = Values(pushes);
+
+        // The one step an operand of two apart takes is even, so a flag in the low bits is not read as a count.
+        var each = opcode is JsOpcode.NewClass or JsOpcode.DisposeEnd ? 0 : (more - pops) / 2;
+        var branches = JsOpcodes.HasCodeTarget(opcode);
+        var steps = branches && pushes != 0;
+
+        return new UbcInstructionRow(
+            value,
+            "js." + opcode.ToString().ToLowerInvariant() + (value == (byte)opcode ? string.Empty : ".completing"),
+            JsOpcodes.Shape(opcode) switch
+            {
+                JsOperandShape.U8 => UbcOperandShape.U8,
+                JsOperandShape.U16 => UbcOperandShape.U16,
+                JsOperandShape.U32 => UbcOperandShape.U32,
+                JsOperandShape.U8U16 => UbcOperandShape.U8U16,
+                _ => UbcOperandShape.None,
+            },
+            each == 0 ? UbcEffect.Listed(Values(pops), results) : UbcEffect.Counted(Values(pops), UbcSlotType.V, (byte)each, results),
+            !branches ? UbcTarget.None : steps ? UbcTarget.Code([]) : UbcTarget.Code(),
+            branches ? UbcInstructionKind.Branch : UbcInstructionKind.Dynamic,
+            isTerminal: JsOpcodes.IsTerminal(opcode));
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static ImmutableArray<UbcSlotType> Values(int count)
+    {
+        var types = new UbcSlotType[count];
+        Array.Fill(types, UbcSlotType.V);
+        return [.. types];
+    }
+
+    /// <summary>The JavaScript program behind a verified artifact of either container, or false when it is neither.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal static bool TryGetProgram(IVmVerifiedState? state, out JsProgram program)
+    {
+        if (state is UbcVerifiedProgram { FamilyState: JsUniversalState family } verified)
+        {
+            program = family.Program;
+
+            // Written with one value whoever writes it: the family state belongs to this one program.
+            program.Universal = new JsUniversalProgram(verified, family.Code);
+            return true;
+        }
+
+        program = (state as JsProgram)!;
+        return program is not null;
+    }
+}
+
+/// <summary>A translation: the universal code, and where each instruction of either code is in the other.</summary>
+/// <param name="Code">The universal code section.</param>
+/// <param name="Units">One unit per function.</param>
+/// <param name="Regions">The handler regions, in the artifact's order.</param>
+/// <param name="Entries">The entry points.</param>
+/// <param name="IndexOf">Per offset of the JavaScript code, the instruction's index in its unit, or minus one.</param>
+/// <param name="OffsetOf">Per offset of the JavaScript code, the instruction's universal offset, or minus one.</param>
+/// <param name="SourceOf">Per offset of the universal code, the JavaScript offset it was written from, or minus one.</param>
+/// <param name="Pads">The landing pads.</param>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=TBF
+// Broiler-Human:        PENDING
+internal sealed record JsUniversalCode(
+    ImmutableArray<byte> Code,
+    ImmutableArray<UbcUnit> Units,
+    ImmutableArray<UbcRegion> Regions,
+    ImmutableArray<UbcEntry> Entries,
+    int[] IndexOf,
+    int[] OffsetOf,
+    int[] SourceOf,
+    JsUniversalPad[] Pads);
+
+/// <summary>A landing pad: where a region whose declared height its code does not keep lands instead.</summary>
+/// <param name="Start">The first covered offset of the JavaScript code.</param>
+/// <param name="End">The offset one past the last.</param>
+/// <param name="Handler">The handler's JavaScript offset.</param>
+/// <param name="Offset">The pad's universal offset.</param>
+/// <param name="Height">The height the pad is entered at, below the value the landing pushes.</param>
+/// <param name="Declared">The height the handler expects below it.</param>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+// Broiler-Human:        PENDING
+internal sealed record JsUniversalPad(int Start, int End, int Handler, int Offset, int Height, int Declared);
+
+/// <summary>What the family's hook leaves on a verified program.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+// Broiler-Human:        PENDING
+internal sealed record JsUniversalState(JsProgram Program, JsUniversalCode Code);
+
+/// <summary>A program's universal half, for the engine that runs it.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+// Broiler-Human:        PENDING
+internal sealed record JsUniversalProgram(UbcVerifiedProgram Verified, JsUniversalCode Code);
+
+/// <summary>
+/// The family's verifier hook: this profile's own verifier over the artifact in FamilyData, and the
+/// translation of it held to the code the walk is about to admit.
+/// </summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=TBF
+// Broiler-Falsified-If: universal code that is not the translation of the artifact beside it is admitted
+// Broiler-Human:        PENDING
+internal sealed class JsUniversalVerifier(ImmutableArray<string> surfaces) : IUbcFamilyVerifier
+{
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public UbcHookAnswer Begin(UbcHookArtifact artifact, out object? familyState)
+    {
+        familyState = null;
+        var descriptor = new VmArtifactDescriptor(
+            JavaScriptProfile.Id, (int)JsFormat.FormatVersion, JavaScriptProfile.WideManifest, default,
+            VmCallerIdentity.FromCanonicalIdentity("broiler.javascript://universal"));
+        var outcome = JsVerifier.Verify(
+            in descriptor, artifact.FamilyData.Span, new Context(artifact), surfaces, emitter: null, System.Threading.CancellationToken.None);
+
+        if (outcome.State is not JsProgram program)
+        {
+            return outcome.Category switch
+            {
+                VmOutcome.ResourceExhaustion => UbcHookAnswer.Exhaust(outcome.ExhaustedDimension),
+                VmOutcome.InvalidArtifact => UbcHookAnswer.Refuse(outcome.ProfileDiagnosticCode, outcome.Reason),
+                _ => Mismatch,
+            };
+        }
+
+        // An emission inside the artifact would be a second one, run by nothing and judged by nobody.
+        if (program.NativeCode.Length != 0 || !JsArtifactReader.TryRead(artifact.FamilyData.Span, out var image, out _))
+        {
+            return Mismatch;
+        }
+
+        // Translating reads every byte of the code a fixed number of times and keeps three maps of it.
+        if (!artifact.Meter.TryCharge(VmBudgetDimension.VerifierWork, (ulong)image.Code.Length * 4))
+        {
+            return UbcHookAnswer.Exhaust(VmBudgetDimension.VerifierWork);
+        }
+
+        if (!artifact.Meter.TryCharge(VmBudgetDimension.AllocatedBytes, (ulong)image.Code.Length * 24))
+        {
+            return UbcHookAnswer.Exhaust(VmBudgetDimension.AllocatedBytes);
+        }
+
+        if (!JsUniversal.TryTranslate(image, out var code, out _) || !Same(artifact.Artifact, code))
+        {
+            return Mismatch;
+        }
+
+        familyState = new JsUniversalState(program, code);
+        return UbcHookAnswer.Admit;
+    }
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public UbcHookAnswer CheckInstruction(object? familyState, in UbcHookInstruction instruction) => UbcHookAnswer.Admit;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public UbcHookAnswer End(object? familyState) => UbcHookAnswer.Admit;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static UbcHookAnswer Mismatch =>
+        UbcHookAnswer.Refuse((int)JavaScriptDiagnosticCode.UniversalCodeNotTheTranslation, VmReason.InconsistentStructure);
+
+    /// <summary>Whether the artifact carries exactly the translation: its code, its one signature, its units, regions and entries.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=TBF
+    // Broiler-Falsified-If: it answers true for sections that differ from the translation's in any field
+    // Broiler-Human:        PENDING
+    private static bool Same(UbcArtifact artifact, JsUniversalCode code) =>
+        artifact.Code.AsSpan().SequenceEqual(code.Code.AsSpan()) &&
+        artifact.Types is [{ Parameters.Length: 0, Results.Length: 0 }] &&
+        artifact.JumpTables.Length == 0 &&
+        UbcSectionEncoder.Units(artifact.Units).AsSpan().SequenceEqual(UbcSectionEncoder.Units(code.Units)) &&
+        UbcSectionEncoder.Regions(artifact.Regions).AsSpan().SequenceEqual(UbcSectionEncoder.Regions(code.Regions)) &&
+        UbcSectionEncoder.Entries(artifact.Entries).AsSpan().SequenceEqual(UbcSectionEncoder.Entries(code.Entries));
+
+    /// <summary>
+    /// The context this profile's verifier runs in here: the runtime's own ceilings and capabilities, with
+    /// the work charged through the hook's meter.
+    /// </summary>
+    /// <remarks>
+    /// A tool reads an artifact outside a runtime, where there is nothing to ask. It is answered under the
+    /// profile's hard maxima and as if the profile's capabilities were registered; what it makes is verified
+    /// again by the runtime that loads it.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: a runtime that registers no module resolver has a module artifact admitted
+    // Broiler-Human:        PENDING
+    private sealed class Context(UbcHookArtifact artifact) : IVmVerificationContext
+    {
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+        // Broiler-Human:        PENDING
+        public VmEffectiveCeilings Ceilings { get; } = artifact.Context?.Ceilings ??
+            new VmEffectiveCeilings(JavaScriptProfile.Descriptor.ProfileHardMaxima, JavaScriptProfile.Descriptor.ProfileHardMaxima);
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+        // Broiler-Human:        PENDING
+        public IVmMeter Meter { get; } = artifact.Meter;
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+        // Broiler-Human:        PENDING
+        public ImmutableArray<VmHostCapabilityDescriptor> RegisteredCapabilities => artifact.Context?.RegisteredCapabilities ?? [];
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+        // Broiler-Human:        PENDING
+        public bool TryGetCapabilityDescriptor(VmCapabilityId capabilityId, int version, out VmHostCapabilityDescriptor descriptor)
+        {
+            if (artifact.Context is { } context)
+            {
+                return context.TryGetCapabilityDescriptor(capabilityId, version, out descriptor);
+            }
+
+            descriptor = JavaScriptProfile.ResolveCapability;
+            return capabilityId == descriptor.CapabilityId && version == descriptor.Version;
+        }
+    }
+}
+
+/// <summary>The value plane of one activation: the engine's own operand stack.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+// Broiler-Human:        PENDING
+internal sealed class JsUniversalPlane(JsValue[] stack) : IUbcValuePlane
+{
+    /// <summary>The stack, which is the activation's and not a copy of it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal JsValue[] Stack { get; private set; } = stack;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public int Capacity => Stack.Length;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public int ValueBytes => 24;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public void Resize(int capacity)
+    {
+        var grown = new JsValue[capacity];
+        Array.Copy(Stack, grown, Stack.Length);
+        Stack = grown;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public void Copy(int from, int to) => Stack[to] = Stack[from];
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public void Clear(int start, int count) => Array.Clear(Stack, start, count);
+}
+
+/// <summary>The family's handlers: each instruction is the engine's own arm for it, one step at a time.</summary>
+/// <remarks>
+/// <b>The engine keeps its activations.</b> A call, a generator's resumption, a module's evaluation and a
+/// callback out of the library all start a unit through <see cref="JsEngine"/>, which runs it on the
+/// composed form's runner; so this family is hosted, and the members a family that owns no lifecycle would
+/// need are never asked for.
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+// Broiler-Falsified-If: an instruction is given another meaning than the interpreter's arm for it
+// Broiler-Human:        PENDING
+internal readonly struct JsFamily : IUbcFamily
+{
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-Falsified-If: it answers that control goes on at an instruction other than the one the engine stopped at
+    // Broiler-Human:        PENDING
+    public static UbcStatus Handle(ref UbcActivation activation, byte familyOpcode, ulong operand)
+    {
+        var engine = (JsEngine)activation.InstanceState!;
+        var act = engine.UniversalActivation!;
+        var map = act.Program.Universal!.Code;
+        var pc = map.SourceOf[activation.Pc];
+
+        if (pc < 0)
+        {
+            // Only a landing pad has an instruction no JavaScript one was the source of.
+            act.Stack[activation.ValueArgs] = JsValue.Undefined;
+            return UbcStatus.Next;
+        }
+
+        var code = act.Code;
+        var opcode = (JsOpcode)code[pc];
+        act.Pc = pc;
+        act.Sp = activation.ValueArgs + JsValueWindows.Pops(code, pc);
+        act.Landed = false;
+        JsUniversalSteps.Run(opcode, act);
+
+        if (act.Exited)
+        {
+            return UbcStatus.Leave;
+        }
+
+        if (act.Landed)
+        {
+            activation.Pc = (uint)map.OffsetOf[act.Pc];
+
+            foreach (var pad in map.Pads)
+            {
+                if (pad.Handler == act.Pc && pc >= pad.Start && pc < pad.End)
+                {
+                    act.Stack[pad.Height] = act.Stack[pad.Declared];
+                    activation.Pc = (uint)pad.Offset;
+                    break;
+                }
+            }
+
+            return UbcStatus.Landed;
+        }
+
+        return JsOpcodes.HasCodeTarget(opcode) && act.Pc != pc + JsOpcodes.InstructionWidth(opcode) ? UbcStatus.Taken : UbcStatus.Next;
+    }
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static void OnLand(ref UbcActivation activation, byte regionKind) => throw NotHosted();
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static void OnResume(ref UbcActivation activation, object reason) => throw NotHosted();
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static IUbcValuePlane CreateValuePlane(int capacity) => new JsUniversalPlane(new JsValue[capacity]);
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static object CreateInstance(UbcInstanceContext context) => throw NotHosted();
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static bool BindParameters(ref UbcActivation activation, ReadOnlySpan<byte> entryName) => false;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static IVmProfilePayload? Completion(ref UbcActivation activation) => null;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static IVmProfilePayload Fault(ref UbcActivation activation, byte familySlot, ushort code) => throw NotHosted();
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static IVmProfilePayload? Uncaught(ref UbcActivation activation) => null;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static IVmProfilePayload? SuspendProjection(ref UbcActivation activation) => null;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static IVmProfilePayload? EntryRefused(object instanceState, ReadOnlySpan<byte> entryName) => null;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static object CaptureValues(IUbcValuePlane plane, int start, int count) => throw NotHosted();
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static void RestoreValues(IUbcValuePlane plane, int start, object captured) => throw NotHosted();
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static NotSupportedException NotHosted() => new("the JavaScript family drives its own lifecycle");
+}

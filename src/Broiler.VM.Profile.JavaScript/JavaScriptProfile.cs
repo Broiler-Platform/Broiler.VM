@@ -846,6 +846,81 @@ public static class JavaScriptProfile
     public static bool TryGetUncaught(in VmInvocationResult result, out JsUncaught uncaught) => result.TryGetPayload(out uncaught);
 
     /// <summary>
+    /// The descriptor of this profile over universal bytecode in the form <paramref name="form"/>: the same
+    /// language, engine and host surface, read from the universal container <see cref="JsUniversal"/> writes.
+    /// </summary>
+    /// <remarks>
+    /// It takes the place of the profile's other descriptors in a catalog, because the profile is one
+    /// identity: an image composes one container for it. A source provider the host registers answers with
+    /// the same container and form, <c>eval</c> and <c>import()</c> included.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-Falsified-If: an artifact runs in a form other than the one named
+    // Broiler-Human:        PENDING
+    public static VmProfileDescriptor DescriptorOverUniversalBytecode(Broiler.VM.Ubc.UbcForm form, JsComposition? composition = null)
+    {
+        ArgumentNullException.ThrowIfNull(form);
+        composition ??= new JsComposition();
+
+        if (composition.NativeEmitter is not null || composition.HandleStress)
+        {
+            throw new ArgumentException("a native emitter and handle stress belong to the profile's own container", nameof(composition));
+        }
+
+        var names = composition.Surfaces is { } surfaces
+            ? Named([.. surfaces])
+            : EverySurfaceWith(composition.IntlData);
+
+        // The rows, and the refusals of surfaces that need another, are the profile's own.
+        var rows = Build(names, hostSurface: composition.HostSurface, sweepsFinalization: composition.SweepsFinalization, intl: composition.IntlData);
+        var intlTables = composition.IntlData is { } data && names.Contains(JsSurfaces.Intl) ? new JsIntlTables(data) : null;
+        var declaration = new Broiler.VM.Ubc.UbcFamilyDeclaration(
+            profileId: rows.ProfileId,
+            displayName: rows.DisplayName,
+            descriptorRevision: rows.DescriptorRevision,
+            artifactRepresentationKind: rows.ArtifactRepresentationKind,
+            artifactLifetimeKind: rows.ArtifactLifetimeKind,
+            supportsConcurrentVerification: rows.SupportsConcurrentVerification,
+            threadAffinity: rows.ThreadAffinity,
+            cancellationPollBound: rows.CancellationPollBound,
+            abandonBudget: rows.AbandonBudget,
+            limitDefaults: rows.LimitDefaults,
+            profileHardMaxima: rows.ProfileHardMaxima,
+            budgetDeclarationMatrix: rows.BudgetDeclarationMatrix,
+            hostCapabilityDescriptors: rows.HostCapabilityDescriptors,
+            guestInitiatedLoads: rows.GuestInitiatedLoads,
+            asynchronousInstantiation: rows.AsynchronousInstantiation,
+            externalSuspension: rows.ExternalSuspension,
+            payloadKindIdRange: rows.PayloadKindIdRange,
+            authoredCoreContractVersion: rows.AuthoredCoreContractVersion,
+            conformanceManifestId: rows.ConformanceManifestId,
+            conformanceManifestVersion: rows.ConformanceManifestVersion,
+            diagnosticsIdentity: rows.DiagnosticsIdentity,
+            packageIdentity: rows.PackageIdentity,
+            faultRecovery: rows.FaultRecovery,
+            maxUnchargedWork: rows.MaxUnchargedWork,
+            chargingGranularity: rows.ChargingGranularity,
+            artifactSharing: rows.ArtifactSharing);
+
+        return Broiler.VM.Ubc.UbcDescriptors.BuildHosted(
+            Universal(names),
+            declaration,
+            Broiler.VM.Ubc.UbcEmitterSet.Create(form),
+            (environment, runner) => new JavaScriptExecutor(
+                Id, environment, composition.HostSurface, stress: false, composition.SweepsFinalization, intlTables, runner));
+    }
+
+    /// <summary>The family a tool that lowers universal bytecode further reads artifacts with, every surface admitted.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static Broiler.VM.Ubc.UbcFamilyRegistration UniversalRegistration => Universal([.. JsSurfaces.All]);
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static Broiler.VM.Ubc.UbcFamilyRegistration<JsFamily> Universal(ImmutableArray<string> surfaces) =>
+        new(Id.ToString(), [JsUniversal.Table], new JsUniversalVerifier(surfaces), authoredUbcContractVersion: 3);
+
+    /// <summary>
     /// The one full-arity construction, with every row filled and the language-shaped ones marked.
     /// </summary>
     /// <remarks>

@@ -251,7 +251,8 @@ internal static class JsExecution
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=2877C3
     // Broiler-Human:        PENDING
     internal static VmExecutionStep Instantiate(JsProgram program, IVmExecutionEnvironment environment, IJsHostSurface? hostSurface,
-        CancellationToken cancellationToken, bool handleStress = false, bool sweepsFinalization = false, JsIntlTables? intl = null)
+        CancellationToken cancellationToken, bool handleStress = false, bool sweepsFinalization = false, JsIntlTables? intl = null,
+        Broiler.VM.Ubc.IUbcUnitRunner? universalRunner = null)
     {
         // A BASELINE ARTIFACT THIS PROCESS CANNOT ENTER IS REFUSED BEFORE ANYTHING IS CHARGED, and it
         // is a refusal and not a fallback. The bytecode is in the same artifact and this arm will not
@@ -272,8 +273,8 @@ internal static class JsExecution
             return VmExecutionStep.ContractViolation(VmReason.AllowanceExhausted);
         }
 
-        var engine = new JsEngine(environment.Meter, cancellationToken, environment.Capabilities, program.AdmittedSurfaces, nativeForm: native,
-            valueForm: native && program.NativeValueForm, handleStress: handleStress, sweepsFinalization: sweepsFinalization, intl: intl);
+        var engine = new JsEngine(universalRunner?.Meter ?? environment.Meter, cancellationToken, environment.Capabilities, program.AdmittedSurfaces, nativeForm: native,
+            valueForm: native && program.NativeValueForm, handleStress: handleStress, sweepsFinalization: sweepsFinalization, intl: intl, universalRunner: universalRunner);
 
         // THE PAGE IS MAPPED NOW AND NOT AT THE FIRST CALL, so a process that may not make memory
         // executable refuses the instance instead of faulting its first invocation.

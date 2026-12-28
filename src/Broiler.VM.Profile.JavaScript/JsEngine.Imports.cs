@@ -421,7 +421,7 @@ internal sealed partial class JsEngine
                     loaded.Outcome.ToString() + "/" + loaded.Reason.ToString());
         }
 
-        if (!artifact.TryGetState(out var state) || state is not JsProgram loadedProgram)
+        if (!artifact.TryGetState(out var state) || !JsUniversal.TryGetProgram(state, out var loadedProgram))
         {
             throw Error("TypeError", "the artifact provider answered with a foreign program");
         }

@@ -195,6 +195,20 @@ internal sealed unsafe class JsNativeActivation
     // Broiler-Human:        PENDING
     internal JsValue Result;
 
+    /// <summary>
+    /// Whether whoever drives this activation has charged each instruction before it runs, as the universal
+    /// loop does; the dispatch body then does not charge it again.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: an instruction of an activation this is true for runs uncharged
+    // Broiler-Human:        PENDING
+    internal bool Prepaid;
+
+    /// <summary>Whether a call in tail position may leave the activation for its caller to make.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal bool TailCalls;
+
     /// <summary>The value-form segment this activation's region is in, or nothing outside the value form.</summary>
     /// <remarks>
     /// <b>Set by the value form's entry for exactly the life of its region</b>, and cleared when the region

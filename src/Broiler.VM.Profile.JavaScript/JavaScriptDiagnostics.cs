@@ -570,6 +570,12 @@ public enum JavaScriptDiagnosticCode
     /// </remarks>
     MalformedClassCode = 1634,
 
+    /// <summary>
+    /// A universal bytecode artifact whose code, units, regions or entries are not the translation of the
+    /// JavaScript artifact in its FamilyData section, or whose inner artifact carries emitted code.
+    /// </summary>
+    UniversalCodeNotTheTranslation = 1635,
+
     // ---- 1900: the bounded reader's own statuses, mapped -----------------------------------
 
     /// <summary>The payload ended inside a value the reader was part-way through.</summary>

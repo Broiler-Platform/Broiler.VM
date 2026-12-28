@@ -411,6 +411,13 @@ public enum UbcStatusKind : byte
     /// <see cref="IUbcUnitRunner"/> started may end so; anywhere else it is a contract violation.
     /// </summary>
     Leave = 7,
+
+    /// <summary>
+    /// The family caught an exception itself, in the region of this instruction whose handler
+    /// <see cref="UbcActivation.Pc"/> now names, and has placed what the landing pushes. For a family whose
+    /// language has completions only some regions catch; admitted where <see cref="Leave"/> is.
+    /// </summary>
+    Landed = 8,
 }
 
 /// <summary>A handler's answer: a kind, and for a trap the family's code.</summary>
@@ -470,6 +477,11 @@ public readonly struct UbcStatus : System.IEquatable<UbcStatus>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
     // Broiler-Human:        PENDING
     public static UbcStatus Leave => new(UbcStatusKind.Leave, 0);
+
+    /// <summary>Continue at the handler <see cref="UbcActivation.Pc"/> names.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static UbcStatus Landed => new(UbcStatusKind.Landed, 0);
 
     /// <summary>A trap of the family's code <paramref name="code"/>.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=92636E
@@ -533,6 +545,15 @@ public enum UbcRunEnd : byte
 // Broiler-Human:        PENDING
 public interface IUbcUnitRunner
 {
+    /// <summary>
+    /// The operation's meter as this runner counts it. A family charges through it, so that its own work and
+    /// the loop's are one count toward the bound at which the profile owes the core a poll.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: fuel charged through it is not counted toward the runner's next poll
+    // Broiler-Human:        PENDING
+    IVmMeter Meter { get; }
+
     /// <summary>
     /// Runs <paramref name="unit"/> of <paramref name="program"/> from the instruction at
     /// <paramref name="index"/>, whose value height <paramref name="values"/> already holds, until a
@@ -624,7 +645,7 @@ public readonly struct UbcCallRequest : System.IEquatable<UbcCallRequest>
 /// write its outputs in <see cref="Words"/> and <see cref="Values"/> at and above
 /// <see cref="WordArgs"/> and <see cref="ValueArgs"/>, within its row's effect; set
 /// <see cref="CallRequest"/> or <see cref="Pending"/> before answering the status that reads them. It
-/// may not write any other field, and a loop is free to check that it did not.
+/// may not write any other field, but for <see cref="Pc"/> where <see cref="UbcStatusKind.Landed"/> says so, and a loop is free to check that it did not.
 /// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=0; Fingerprint=BAFCB2
@@ -761,8 +782,9 @@ public interface IUbcFamilyVerifier
 public sealed class UbcHookArtifact
 {
     /// <summary>The hook's view of an artifact.</summary>
-    public UbcHookArtifact(UbcArtifact artifact, byte slot, UbcInstructionTable table, System.ReadOnlyMemory<byte> familyData, IVmMeter meter)
+    public UbcHookArtifact(UbcArtifact artifact, byte slot, UbcInstructionTable table, System.ReadOnlyMemory<byte> familyData, IVmMeter meter, IVmVerificationContext? context = null)
     {
+        Context = context;
         Artifact = artifact;
         Slot = slot;
         Table = table;
@@ -781,6 +803,15 @@ public sealed class UbcHookArtifact
 
     /// <summary>The family's FamilyData section, empty when absent.</summary>
     public System.ReadOnlyMemory<byte> FamilyData { get; }
+
+    /// <summary>
+    /// The core's context of the verification, for its ceilings and the capabilities the runtime registers;
+    /// null when a tool reads an artifact outside a runtime. Work is charged to <see cref="Meter"/> and not
+    /// to the meter this carries.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public IVmVerificationContext? Context { get; }
 
     /// <summary>The verification meter the hook charges its work to.</summary>
     public IVmMeter Meter { get; }

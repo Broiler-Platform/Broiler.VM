@@ -573,6 +573,7 @@ internal sealed partial class JsEngine
     {
         if (JsNativeExecution.CarriesEmittedCode(loaded) != nativeForm ||
             loaded.NativeValueForm != valueForm ||
+            (loaded.Universal is null) != (universalRunner is null) ||
             (nativeForm &&
                 (loaded.NativeArchitecture != JsNativeExecution.HostArchitecture ||
                     string.Equals(

@@ -415,7 +415,7 @@ internal static class JsValueWindows
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B4C746
     // Broiler-Falsified-If: for some operand shape it answers other than the verifier's decoding of the same bytes
     // Broiler-Human:        PENDING
-    private static uint Operand(byte[] code, int pc, JsOpcode opcode) =>
+    internal static uint Operand(byte[] code, int pc, JsOpcode opcode) =>
         JsOpcodes.Shape(opcode) switch
         {
             JsOperandShape.U8 => code[pc + 1],

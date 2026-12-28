@@ -56,7 +56,8 @@ internal sealed partial class JsEngine
     private JsValue Execute(JsProgram program, int unitIndex, JsEnvironment? environment, JsValue thisValue, JsValue[] actualArguments, JsScriptFunction? self,
         JsValue newTarget, JsCell? thisBinding, JsFrame? frame, string? referrer = null, bool tailCalls = false)
     {
-        if ((program.NativeCode.Length != 0) != nativeForm || program.NativeValueForm != valueForm)
+        if ((program.NativeCode.Length != 0) != nativeForm || program.NativeValueForm != valueForm ||
+            (program.Universal is null) != (universalRunner is null))
         {
             throw new JsAbort(JsAbortKind.InternalDefect, "a program of the other output form reached this engine");
         }
@@ -71,7 +72,10 @@ internal sealed partial class JsEngine
 
         try
         {
-            return nativeForm
+            return universalRunner is not null
+                ? RunUniversal(
+                    program, unitIndex, environment, thisValue, actualArguments, self, newTarget, thisBinding, frame, tailCalls)
+                : nativeForm
                 ? valueForm
                     ? RunValue(
                         program, unitIndex, environment, thisValue, actualArguments, self, newTarget,
@@ -201,7 +205,7 @@ internal sealed partial class JsEngine
 
         // WHETHER THIS FRAME MAY HAND A TAIL CALL TO THE LOOP THAT ENTERED IT (JSC-256): the
         // interpreter's strict call frame, entered by `Invoke` as a call. See `InTailPosition`.
-        var tailing = typeof(TMode) == typeof(JsInterpreted) && tailCalls && strict &&
+        var tailing = (typeof(TMode) == typeof(JsInterpreted) ? tailCalls : act!.TailCalls) && strict &&
             frame is null && newTarget.Type == JsType.Undefined &&
             !unit.IsGenerator && !unit.IsAsync;
 
@@ -270,7 +274,13 @@ internal sealed partial class JsEngine
                     }
 
                     current = pc;
-                    Charge(FuelPerInstruction);
+
+                    // THE UNIVERSAL LOOP CHARGES EACH ROW'S COST BEFORE IT CALLS THE FAMILY, so a step it drives
+                    // is paid for; the interpreter's own instantiation folds the test away.
+                    if (typeof(TMode) == typeof(JsInterpreted) || !act!.Prepaid)
+                    {
+                        Charge(FuelPerInstruction);
+                    }
 
                     site.Pc = current;
 
@@ -1243,7 +1253,7 @@ internal sealed partial class JsEngine
                                 if (tailing && InTailPosition(program, unitIndex, current, pc + 2, callee))
                                 {
                                     tail = (callee.AsObject() as JsScriptFunction, receiver, arguments);
-                                    return default;
+                                    return typeof(TMode) == typeof(JsInterpreted) ? default : act!.Exit(default);
                                 }
 
                                 stack[sp++] = Call(callee, receiver, arguments);
@@ -1271,7 +1281,7 @@ internal sealed partial class JsEngine
                                     InTailPosition(program, unitIndex, current, pc + 2, callee))
                                 {
                                     tail = (callee.AsObject() as JsScriptFunction, receiver, arguments);
-                                    return default;
+                                    return typeof(TMode) == typeof(JsInterpreted) ? default : act!.Exit(default);
                                 }
 
                                 stack[sp++] = Realm.IsEvalIntrinsic(callee)
@@ -1328,7 +1338,7 @@ internal sealed partial class JsEngine
                                 if (tailing && InTailPosition(program, unitIndex, current, pc + 1, callee))
                                 {
                                     tail = (callee.AsObject() as JsScriptFunction, receiver, spread);
-                                    return default;
+                                    return typeof(TMode) == typeof(JsInterpreted) ? default : act!.Exit(default);
                                 }
 
                                 stack[sp++] = Call(callee, receiver, spread);

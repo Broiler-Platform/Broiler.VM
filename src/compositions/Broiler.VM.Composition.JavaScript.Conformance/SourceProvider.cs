@@ -39,7 +39,8 @@ namespace Broiler.VM.Composition.JavaScript.Conformance;
 /// <c>eval</c> into an internal defect that no bytecode run could show.
 /// </para>
 /// </remarks>
-internal sealed class SourceProvider(VmFeatureManifestId manifest, uint formatVersion, JsCompileRequest compileRequest)
+internal sealed class SourceProvider(VmFeatureManifestId manifest, uint formatVersion, JsCompileRequest compileRequest,
+    Func<byte[], byte[]>? contained = null)
     : IVmArtifactProvider
 {
     /// <summary>The identity this provider is registered under.</summary>
@@ -157,6 +158,6 @@ internal sealed class SourceProvider(VmFeatureManifestId manifest, uint formatVe
             default,
             VmCallerIdentity.FromCanonicalIdentity("broiler-js-conformance://source-provider"));
 
-        return VmArtifactProviderAnswer.Provided(in descriptor, artifact);
+        return VmArtifactProviderAnswer.Provided(in descriptor, contained?.Invoke(artifact) ?? artifact);
     }
 }

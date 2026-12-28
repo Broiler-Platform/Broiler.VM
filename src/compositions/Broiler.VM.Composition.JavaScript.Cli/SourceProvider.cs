@@ -34,7 +34,7 @@ namespace Broiler.VM.Composition.JavaScript.Cli;
 /// the one the artifact-provider contract draws in its own remark, applied to a compiler.
 /// </para>
 /// </remarks>
-internal sealed class SourceProvider(JsCompileRequest compileRequest) : IVmArtifactProvider
+internal sealed class SourceProvider(JsCompileRequest compileRequest, UniversalForm? universal = null) : IVmArtifactProvider
 {
     /// <summary>The identity this provider is registered under.</summary>
     public VmCapabilityId CapabilityId => JavaScriptProfile.SourceProviderCapability.CapabilityId;
@@ -100,6 +100,19 @@ internal sealed class SourceProvider(JsCompileRequest compileRequest) : IVmArtif
     /// </remarks>
     private VmArtifactProviderAnswer Answered(byte[] artifact)
     {
+        const string Caller = "broiler-js-cli://source-provider";
+
+        if (universal is not null)
+        {
+            if (!universal.TryWrap(artifact, out var wrapped, out _))
+            {
+                return VmArtifactProviderAnswer.NotFound(VmReason.ProviderArtifactNotFound);
+            }
+
+            var container = UniversalForm.Artifact(Caller);
+            return VmArtifactProviderAnswer.Provided(in container, wrapped);
+        }
+
         var descriptor = new VmArtifactDescriptor(
             JavaScriptProfile.Id,
             Broiler.VM.Profile.JavaScript.Format.JsFormat.FormatVersion,
@@ -107,7 +120,7 @@ internal sealed class SourceProvider(JsCompileRequest compileRequest) : IVmArtif
                 ? JavaScriptProfile.NumericManifest
                 : JavaScriptProfile.WideManifest,
             default,
-            VmCallerIdentity.FromCanonicalIdentity("broiler-js-cli://source-provider"));
+            VmCallerIdentity.FromCanonicalIdentity(Caller));
 
         return VmArtifactProviderAnswer.Provided(in descriptor, artifact);
     }

@@ -504,6 +504,11 @@ internal sealed class JsProgram : IVmVerifiedState
     // Broiler-Human:        PENDING
     internal JsNativeSymbolRow[] NativeSymbols { get; }
 
+    /// <summary>The program's universal half, when it came in the universal container; null otherwise.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal JsUniversalProgram? Universal { get; set; }
+
     /// <summary>The armed mapping of <see cref="NativeCode"/>, once an engine of the baseline form mapped it.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Critical; Resources=4; Fingerprint=F05E06
     // Broiler-Falsified-If: this is written more than once for one program, or holds a mapping that is not armed

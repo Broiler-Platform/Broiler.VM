@@ -117,8 +117,10 @@ internal sealed partial class JsEngine
         bool valueForm = false,
         bool handleStress = false,
         bool sweepsFinalization = false,
-        JsIntlTables? intl = null)
+        JsIntlTables? intl = null,
+        Broiler.VM.Ubc.IUbcUnitRunner? universalRunner = null)
     {
+        this.universalRunner = universalRunner;
         meter = contractMeter;
         Intl = intl;
         cancellation = token;

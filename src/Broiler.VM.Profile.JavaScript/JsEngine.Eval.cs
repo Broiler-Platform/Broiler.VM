@@ -190,7 +190,7 @@ internal sealed partial class JsEngine
                     loaded.Outcome.ToString() + "/" + loaded.Reason.ToString());
         }
 
-        if (!artifact.TryGetState(out var state) || state is not JsProgram evaluated)
+        if (!artifact.TryGetState(out var state) || !JsUniversal.TryGetProgram(state, out var evaluated))
         {
             throw Error("EvalError", "the artifact provider answered with a foreign program");
         }
@@ -407,7 +407,7 @@ internal sealed partial class JsEngine
                     loaded.Outcome.ToString() + "/" + loaded.Reason.ToString());
         }
 
-        if (!artifact.TryGetState(out var state) || state is not JsProgram evaluated)
+        if (!artifact.TryGetState(out var state) || !JsUniversal.TryGetProgram(state, out var evaluated))
         {
             throw Error("EvalError", "the artifact provider answered with a foreign program");
         }
@@ -503,7 +503,7 @@ internal sealed partial class JsEngine
             throw Error("EvalError", "the artifact provider did not supply a program: " + loaded.Outcome.ToString() + "/" + loaded.Reason.ToString());
         }
 
-        if (!artifact.TryGetState(out var state) || state is not JsProgram evaluated)
+        if (!artifact.TryGetState(out var state) || !JsUniversal.TryGetProgram(state, out var evaluated))
         {
             throw Error("EvalError", "the artifact provider answered with a foreign program");
         }

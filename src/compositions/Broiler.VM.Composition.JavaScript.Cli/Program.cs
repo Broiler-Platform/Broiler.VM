@@ -237,6 +237,29 @@ internal static class Program
             return ExitCodes.Usage;
         }
 
+        UniversalForm? universal = null;
+
+        if (args.Contains("--ubc", StringComparer.Ordinal))
+        {
+            if (slice || handleStress || request.Manifest != JsFeatureManifest.Wide || request.Form is not (JsOutputForm.Bytecode or JsOutputForm.Native))
+            {
+                Console.Error.WriteLine("broiler-js: --ubc is a container of the wide surface; it goes with --native and not with --slice, --numeric, --value or --handle-stress");
+                return ExitCodes.Usage;
+            }
+
+            var unnamed = string.Empty;
+            universal = request.Form == JsOutputForm.Native ? UniversalForm.Native(request.Backend, out unnamed) : UniversalForm.Bytecode;
+
+            if (universal is null)
+            {
+                Console.Error.WriteLine("broiler-js: " + unnamed);
+                return ExitCodes.Usage;
+            }
+
+            // The front end lowers to bytecode either way; the form is the container's.
+            request = new JsCompileRequest();
+        }
+
         if (!Fuel(args, out var fuel, out var fuelComplaint))
         {
             Console.Error.WriteLine("broiler-js: " + fuelComplaint);
@@ -362,14 +385,15 @@ internal static class Program
                 liveBytes,
                 request,
                 handleStress,
-                loads);
+                loads,
+                universal);
             Report(string.Join(' ', files), joined, single: true, all, quiet);
             return ExitCodes.For(joined.Status);
         }
 
         return Run(
             files, module, checkOnly, all, quiet, fuel, wall, depth, callDepth, liveBytes,
-            missing.Count, slice, forceStrict, request, handleStress, loads);
+            missing.Count, slice, forceStrict, request, handleStress, loads, universal);
     }
 
     /// <summary>Reads the feature manifest and output form the arguments ask for.</summary>
@@ -482,7 +506,8 @@ internal static class Program
         bool forceStrict,
         JsCompileRequest request,
         bool handleStress,
-        LoadAllowances loads)
+        LoadAllowances loads,
+        UniversalForm? universal)
     {
         // ONE FILE AND MANY FILES ARE REPORTED DIFFERENTLY, on purpose. Asked to run one program a
         // host should print what the program produced and nothing else, so its output can be piped.
@@ -506,7 +531,7 @@ internal static class Program
                 ? Host.Run(source, asModule, checkOnly, fuel, depth)
                 : WideHost.Run(
                     [source], asModule, checkOnly, forceStrict, fuel, wall, depth, callDepth,
-                    liveBytes, request, handleStress, loads);
+                    liveBytes, request, handleStress, loads, universal);
 
             counts[result.Status] = counts.TryGetValue(result.Status, out var seen) ? seen + 1 : 1;
 
@@ -803,7 +828,7 @@ internal static class Program
         "--module", "--check", "--all", "--quiet", "--fuel", "--max-depth", "--closure",
         "--slice", "--strict", "--sweep", "--wall", "--call-depth", "--live-bytes", "--help",
         "--version", "--numeric", "--native", "--host-surface", "--runtime", "--value", "--value-flat",
-        "--handle-stress", "--artifact-bytes", "--nested-load-bytes",
+        "--handle-stress", "--artifact-bytes", "--nested-load-bytes", "--ubc",
     ];
 
     /// <summary>
@@ -1020,6 +1045,13 @@ internal static class Program
         Console.WriteLine("  --value-flat <backend>");
         Console.WriteLine("              the value form with every binding classed non-resident: the");
         Console.WriteLine("              control run the residency analysis is held to");
+        Console.WriteLine("  --ubc       run the wide surface in the UNIVERSAL BYTECODE container instead of the");
+        Console.WriteLine("              profile's own: the same front end and engine, translated onto the one");
+        Console.WriteLine("              bytecode every language here shares. Alone it runs that container's");
+        Console.WriteLine("              bytecode form; with --native x86-64-sysv or x86-64-win64 its machine-code");
+        Console.WriteLine("              form, which the verifier admits only if it is byte for byte what the");
+        Console.WriteLine("              emitter writes for the bytecode beside it. An instruction over a");
+        Console.WriteLine("              JavaScript value is a call into the engine in either form.");
         Console.WriteLine("  --handle-stress");
         Console.WriteLine("              run a value-form program with its handle table compacting at every");
         Console.WriteLine("              helper call, so a word that names a handle nothing roots is an");

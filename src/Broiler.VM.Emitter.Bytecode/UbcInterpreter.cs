@@ -753,6 +753,16 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
 
                         goto Reload;
 
+                    case UbcStatusKind.Landed when hosted && HandlerAt(code, index, activation.Pc) is var landing and >= 0:
+                        {
+                            // What the instruction left above the landing's own height is dropped, so nothing dead is kept alive.
+                            var handler = instructions[landing];
+                            var live = stackValues + handler.ValueHeight;
+                            Discard(live, Math.Max(valueTop, activation.ValueArgs + ins.ValuePushes) - live);
+                            index = landing;
+                            continue;
+                        }
+
                     case UbcStatusKind.Leave when hosted:
                         left = true;
                         return default;
@@ -1220,6 +1230,23 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
         activation.ValueArgs = 0;
         activation.Pending = pending;
         return Unwound.Uncaught;
+    }
+
+    /// <summary>The handler at <paramref name="pc"/> of a region covering <paramref name="index"/>, or minus one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: it answers a handler of a region that does not cover the instruction
+    // Broiler-Human:        PENDING
+    private static int HandlerAt(UbcUnitCode code, int index, uint pc)
+    {
+        foreach (var region in code.Regions)
+        {
+            if (region.Covers(index) && code.Instructions[region.Handler].Pc == pc)
+            {
+                return region.Handler;
+            }
+        }
+
+        return -1;
     }
 
     /// <summary>How an unwinding ended.</summary>

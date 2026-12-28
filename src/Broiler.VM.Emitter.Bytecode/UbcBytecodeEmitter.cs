@@ -417,13 +417,39 @@ internal sealed class UbcExecutor<TFamily> : IVmProfileExecutor where TFamily : 
 // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
 // Broiler-Falsified-If: a run reads or writes state of another run
 // Broiler-Human:        PENDING
-internal sealed class UbcUnitRunner<TFamily>(UbcFamilyDeclaration declaration, IVmExecutionEnvironment environment, UbcCodeRunner? code) : IUbcUnitRunner
+internal sealed class UbcUnitRunner<TFamily> : IUbcUnitRunner
     where TFamily : struct, IUbcFamily
 {
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private readonly IVmHostCapabilityInvoker capabilities;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private readonly UbcCodeRunner? code;
+
     // One meter for every run, so that short runs in a row still reach the poll their total owes.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
     // Broiler-Human:        PENDING
-    private UbcLoopMeter? meter;
+    private readonly UbcLoopMeter meter;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private int nested;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal UbcUnitRunner(UbcFamilyDeclaration declaration, IVmExecutionEnvironment environment, UbcCodeRunner? code)
+    {
+        capabilities = environment.Capabilities;
+        this.code = code;
+        meter = new UbcLoopMeter(environment.Meter, declaration.MaxUnchargedWork);
+    }
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public IVmMeter Meter => meter;
 
     /// <inheritdoc/>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
@@ -431,14 +457,22 @@ internal sealed class UbcUnitRunner<TFamily>(UbcFamilyDeclaration declaration, I
     // Broiler-Human:        PENDING
     public UbcRunEnd Run(UbcVerifiedProgram program, int unit, int index, object instanceState, IUbcValuePlane values)
     {
-        var current = environment.Meter;
-
-        if (meter is null || !ReferenceEquals(meter.Inner, current))
+        // The outermost run starts its count from a poll, because what the step charged before it is not known here.
+        if (nested == 0 && !meter.Poll())
         {
-            meter = new UbcLoopMeter(current, declaration.MaxUnchargedWork);
+            return UbcRunEnd.Cancelled;
         }
 
-        return new UbcInterpreter<TFamily>(new UbcInstance(program, instanceState, this), meter, environment.Capabilities, code)
-            .RunHosted(program, unit, index, values);
+        nested++;
+
+        try
+        {
+            return new UbcInterpreter<TFamily>(new UbcInstance(program, instanceState, this), meter, capabilities, code)
+                .RunHosted(program, unit, index, values);
+        }
+        finally
+        {
+            nested--;
+        }
     }
 }

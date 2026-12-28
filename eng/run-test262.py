@@ -279,7 +279,7 @@ def main():
     parser.add_argument(
         "--manifest", default=None,
         help=f"defaults to {WIDE_MANIFEST} in either form; a native run may name {NUMERIC_MANIFEST}")
-    parser.add_argument("--form", choices=("bytecode", "native", "value", "value-stress", "value-flat"), default="bytecode")
+    parser.add_argument("--form", choices=("bytecode", "native", "value", "value-stress", "value-flat", "ubc", "ubc-native"), default="bytecode")
     parser.add_argument(
         "--backend", default=None, help="a native run's backend; the harness defaults it to the host's")
     parser.add_argument("--decline", action="append", default=[])
@@ -323,7 +323,7 @@ def main():
     if arguments.manifest is None:
         arguments.manifest = WIDE_MANIFEST
 
-    if arguments.backend and arguments.form == "bytecode":
+    if arguments.backend and arguments.form in ("bytecode", "ubc", "ubc-native"):
         parser.error("--backend names a native backend, and this run's form is bytecode")
 
     binary = pathlib.Path(arguments.binary_directory) / BINARY_NAME

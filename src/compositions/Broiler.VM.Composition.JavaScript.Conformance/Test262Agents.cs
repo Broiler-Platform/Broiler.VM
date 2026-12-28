@@ -155,7 +155,7 @@ internal sealed class Test262Agents : System.IDisposable
             throw realm.Error(JsHostErrorKind.SyntaxError, "$262.agent.start: the agent's source did not compile");
         }
 
-        var worker = new Test262Worker(this, compiled.Artifact, stopping.Token);
+        var worker = new Test262Worker(this, manifest.Contained(compiled.Artifact), stopping.Token);
         VmAggregateBudget shared;
 
         lock (workers)

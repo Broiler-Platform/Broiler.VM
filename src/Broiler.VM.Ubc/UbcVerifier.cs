@@ -113,7 +113,7 @@ public sealed class UbcVerifier : IVmProfileVerifier
             return Answer(refusal, cancellationToken);
         }
 
-        var walk = new UbcWalk(family, forms, artifact!, descriptor.ProfileId, descriptor.FeatureManifestId, meter, granularity);
+        var walk = new UbcWalk(family, forms, artifact!, descriptor.ProfileId, descriptor.FeatureManifestId, meter, granularity, context);
         var admitted = walk.Run(out var program);
         var settled = meter.Poll();
 
@@ -224,6 +224,10 @@ internal sealed class UbcWalk
     private byte slot;
     private object? familyState;
 
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private readonly IVmVerificationContext? context;
+
     internal UbcWalk(
         UbcFamilyRegistration family,
         UbcEmitterSet forms,
@@ -231,8 +235,10 @@ internal sealed class UbcWalk
         VmProfileId descriptorProfile,
         VmFeatureManifestId descriptorManifest,
         IVmMeter meter,
-        ulong granularity)
+        ulong granularity,
+        IVmVerificationContext? context = null)
     {
+        this.context = context;
         this.family = family;
         this.forms = forms;
         this.artifact = artifact;
@@ -274,7 +280,7 @@ internal sealed class UbcWalk
             familyData = data.Body.AsMemory();
         }
 
-        if (!Hook(family.Verifier.Begin(new UbcHookArtifact(artifact, slot, table, familyData, new HookMeter(this)), out familyState), UbcRefusal.InSection(slot == 0 ? UbcSectionKind.Families : (UbcSectionKind)UbcFormat.FamilyDataKind(slot), 0)))
+        if (!Hook(family.Verifier.Begin(new UbcHookArtifact(artifact, slot, table, familyData, new HookMeter(this), context), out familyState), UbcRefusal.InSection(slot == 0 ? UbcSectionKind.Families : (UbcSectionKind)UbcFormat.FamilyDataKind(slot), 0)))
         {
             return false;
         }

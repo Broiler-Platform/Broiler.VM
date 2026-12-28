@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 using Broiler.VM.Abstractions;
+using Broiler.VM.Emitter.Bytecode;
+using Broiler.VM.Emitter.X86;
+using Broiler.VM.Ubc;
 using Broiler.VM.Profile.JavaScript;
 using Broiler.VM.Profile.JavaScript.Compiler;
 using Broiler.VM.Profile.JavaScript.Format;
@@ -82,6 +85,12 @@ internal sealed class Test262Manifest
     /// </remarks>
     internal const string ValueFlat = "value-flat";
 
+    /// <summary>The universal bytecode container in its bytecode form.</summary>
+    internal const string Universal = "ubc";
+
+    /// <summary>The universal bytecode container in this host's x86-64 form.</summary>
+    internal const string UniversalNative = "ubc-native";
+
     private Test262Manifest(
         VmFeatureManifestId id,
         uint formatVersion,
@@ -92,7 +101,7 @@ internal sealed class Test262Manifest
         string backend = "")
     {
         Id = id;
-        FormatVersion = formatVersion;
+        FormatVersion = IsUniversalForm(form) ? UbcFormat.FormatVersion : formatVersion;
         LoadsHarness = loadsHarness;
         Admitted = admitted;
         Declined = declined;
@@ -132,15 +141,69 @@ internal sealed class Test262Manifest
     /// registries, with <paramref name="host"/> as its host surface, and handed the
     /// internationalization data, which <see cref="JsSurfaces.Intl"/> is built from (JSD-0043).
     /// </summary>
-    internal static VmProfileDescriptor Descriptor(IJsHostSurface? host, string form, VmFeatureManifestId[] surfaces) =>
-        JavaScriptProfile.DescriptorComposing(new JsComposition
+    internal static VmProfileDescriptor Descriptor(IJsHostSurface? host, string form, VmFeatureManifestId[] surfaces)
+    {
+        var composition = new JsComposition
         {
             Surfaces = surfaces,
             HostSurface = host,
             HandleStress = string.Equals(form, ValueStress, StringComparison.Ordinal),
             SweepsFinalization = true,
             IntlData = Broiler.VM.Profile.JavaScript.Intl.JsCldrData.Instance,
-        });
+        };
+
+        return !IsUniversalForm(form) ? JavaScriptProfile.DescriptorComposing(composition)
+            : JavaScriptProfile.DescriptorOverUniversalBytecode(
+                string.Equals(form, UniversalNative, StringComparison.Ordinal)
+                    ? UbcX86Emitter.Form(UbcX86Emitter.HostForm!, Map)
+                    : UbcBytecodeEmitter.Form,
+                composition);
+    }
+
+    /// <summary>Whether <paramref name="form"/> is a form of the universal container rather than of the profile's own.</summary>
+    internal static bool IsUniversalForm(string form) =>
+        string.Equals(form, Universal, StringComparison.Ordinal) || string.Equals(form, UniversalNative, StringComparison.Ordinal);
+
+    /// <summary>
+    /// The artifact in the container this run verifies: as the front end wrote it, or translated and, for the
+    /// native form, compiled. A translation that fails is a defect of this image and is thrown as one.
+    /// </summary>
+    internal byte[] Contained(byte[] artifact)
+    {
+        if (!IsUniversalForm(Form))
+        {
+            return artifact;
+        }
+
+        if (!JsUniversal.TryTranslate(artifact, out var translated, out var refusal) ||
+            (string.Equals(Form, UniversalNative, StringComparison.Ordinal) &&
+                !UbcX86Emitter.TryCompile(
+                    JavaScriptProfile.UniversalRegistration, JavaScriptProfile.WideManifest, translated, UbcX86Emitter.HostForm!, out translated, out refusal)))
+        {
+            throw new InvalidOperationException("the universal container refused an artifact this host produced: " + refusal);
+        }
+
+        return translated;
+    }
+
+    /// <summary>The arming path this image links.</summary>
+    private static UbcMappedCode? Map(ReadOnlySpan<byte> code)
+    {
+        var page = Broiler.VM.Profile.MachineCode.VmNativePage.TryMap(code);
+
+        if (page is null)
+        {
+            return null;
+        }
+
+        if (page.Arm())
+        {
+            return new UbcMappedCode(page, page.At(0));
+        }
+
+        page.Dispose();
+        return null;
+    }
 
     /// <summary>The catalog of one composition of this run, with <paramref name="host"/> as its host surface.</summary>
     private static VmCatalog CatalogWith(Test262Host? host, string form, VmFeatureManifestId[] surfaces)
@@ -315,16 +378,18 @@ internal sealed class Test262Manifest
 
         if (!string.Equals(chosenForm, Bytecode, StringComparison.Ordinal) &&
             !string.Equals(chosenForm, Native, StringComparison.Ordinal) &&
+            !IsUniversalForm(chosenForm) &&
             !IsValueForm(chosenForm))
         {
             failure =
                 $"`{chosenForm}` is not an output form; --form takes `{Bytecode}`, `{Native}`, " +
-                $"`{Value}`, `{ValueStress}` or `{ValueFlat}`";
+                $"`{Value}`, `{ValueStress}`, `{ValueFlat}`, `{Universal}` or `{UniversalNative}`";
 
             return false;
         }
 
-        var native = !string.Equals(chosenForm, Bytecode, StringComparison.Ordinal);
+        // The universal container's native form names no backend: it is this host's, or there is none.
+        var native = !string.Equals(chosenForm, Bytecode, StringComparison.Ordinal) && !IsUniversalForm(chosenForm);
         var chosenBackend = string.Empty;
 
         if (!native && backend is not null)
@@ -334,6 +399,14 @@ internal sealed class Test262Manifest
         }
 
         var name = named ?? Default;
+
+        if (IsUniversalForm(chosenForm) &&
+            (!string.Equals(name, Default, StringComparison.Ordinal) ||
+                (string.Equals(chosenForm, UniversalNative, StringComparison.Ordinal) && UbcX86Emitter.HostForm is null)))
+        {
+            failure = $"the universal container carries {Default} alone, and its native form runs on an x86-64 process alone";
+            return false;
+        }
 
         if (IsValueForm(chosenForm) &&
             !string.Equals(name, JavaScriptProfile.WideManifest.ToString(), StringComparison.Ordinal))
