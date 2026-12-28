@@ -45,7 +45,8 @@ constructs outside that restricted backend's admission rules.
 The executable backends are x86-64, with an explicitly selected Windows or System V convention;
 ARM64 is emitting-only. These are implementation facts, not support or acceptance claims.
 See the [JavaScript execution-mode table](src/Broiler.VM.Profile.JavaScript/docs/roadmap.backends.md#current-execution-behavior-2026-10-07)
-for the paths, limitations and remaining work. Native AOT compilation of the host does not itself
+for the paths, limitations and remaining work, and [the native execution roadmap](docs/native-execution.roadmap.md)
+for the plan to run every guest instruction as machine code when native code is asked for. Native AOT compilation of the host does not itself
 compile guest JavaScript into machine code.
 
 ## Status

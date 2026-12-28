@@ -38,6 +38,8 @@ semantics, rooting, exceptions, suspension and resource accounting. Ordinary run
 compatible with compiled execution; helpers that re-enter the opcode dispatcher are the remaining
 distinction here. The current value form is partial work toward that requirement, not its completion.
 *(Noted 2026-12-28, [JSC-339](roadmap.corrections.md#jsc-339): an emitter and an opt-in JavaScript family now exist; the migration has not happened.)*
+*(Noted later on 2026-12-28.)* [The native execution roadmap](../../../docs/native-execution.roadmap.md) plans how that requirement would be met, for this
+profile and for WebAssembly, in stages of its own. It starts none of them and moves no row here.
 The planned universal-bytecode native emitter and JavaScript migration are also unfinished, as
 their [ledger](../../../docs/universal-bytecode.status.md) records; naming them establishes no
 additional execution path.
