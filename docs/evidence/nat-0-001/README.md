@@ -14,7 +14,7 @@ the rule by which later stages' speed is judged.
 | [`decision-rule.md`](decision-rule.md) | the rule, committed before any code of the stages it judges |
 | `census.txt` | one row a program: emitted, routine and dispatched in the native form, and the counts of the two forms' other interpreters |
 | `kinds.txt` | the kinds of the instructions that were not emitted, over each group of programs |
-| *`octane-census.txt`, `octane-kinds.txt`* | *the same for the pinned Octane benchmarks: being collected, and not here yet* |
+| `octane-census.txt`, `octane-kinds.txt` | the same for the fifteen pinned Octane benchmarks |
 | `controls.log` | three planted faults and the check that met each |
 
 **Collected:** 2026-12-28 from the command line published as Native AOT at Broiler.VM `09a3b0ff`, on Linux x64, by
@@ -32,7 +32,10 @@ WebAssembly's counts are in [bundle nat-1-001](../nat-1-001/README.md), whose ru
   together are the instructions the bytecode form dispatches. The profile's own interpreter, which counts for itself,
   agrees for every program but those the universal container adds instructions of its own to.
 - **The native form of JavaScript emits almost nothing.** Only four of the six numeric kernels ran an emitted
-  instruction, and no program of the other groups did.
+  instruction, and no program of the other groups did, none of the fifteen Octane benchmarks among them.
+- **What is dispatched** in those benchmarks is, first, the reading of variables and constants and the moves of a stack
+  that go with it; then integer operators, indexed and named access, jumps on a test, and calls. `octane-kinds.txt` gives
+  the order, which is the one stage NAT-3 takes its work in.
 
 **What it does not show.** The kinds of emitted instructions, which emitted code does not record. Any count of an Octane
 benchmark is of however many repetitions its second held, so only the proportions of one run mean anything. The
