@@ -1447,7 +1447,10 @@ public sealed class ReviewRecordRuleTests
         // AND THE NATIVE FORM OF AN ORDINARY JAVASCRIPT FUNCTION (2026-12-28, stage NAT-3 of the same roadmap) ADDED
         // FIVE: the contract's UbcCells.cs, the emitter's X86CellEmitter.cs, and the profile's JsCellLowering.cs,
         // JsCellRoutines.cs and JsEngine.Cells.cs. The count read 331 before.
-        Assert.Equal(336, AssuranceSources.Files.Count);
+        //
+        // AND THE REST OF JAVASCRIPT IN THAT FORM (2026-12-28, stage NAT-4) ADDED TWO: the profile's JsEngine.Instructions.cs, what single
+        // instructions do for both forms, and JsEngine.CellInstructions.cs, their routines. The count read 336 before.
+        Assert.Equal(338, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

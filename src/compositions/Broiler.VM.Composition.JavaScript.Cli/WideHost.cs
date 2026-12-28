@@ -47,7 +47,7 @@ internal static class WideHost
         bool handleStress = false,
         LoadAllowances loads = default,
         UniversalForm? universal = null,
-        Counting counting = default)
+        bool counting = default)
     {
         // THE FORM AND THE MANIFEST ARE INPUTS AND THEY DEFAULT TO WHAT THIS HOST ALWAYS DID.
         // A caller that names neither gets the wide surface in bytecode, byte for byte the artifact
@@ -130,7 +130,7 @@ internal static class WideHost
             return new RunResult(RunStatus.HostDefect, string.Empty, "the artifact does not go into the universal container: " + refusal, []);
         }
 
-        var counts = counting.Counts || counting.RequiresNative ? new UbcInstructionCounts(counting.RequiresNative) : null;
+        var counts = counting ? new UbcInstructionCounts() : null;
         var created = VmRuntime.Create(
             Catalog(handleStress, universal, counts), Options(fuel, wallClock, callDepth, liveBytes, asked, loads, universal));
 
@@ -155,18 +155,7 @@ internal static class WideHost
                 universal is null ? asked.Backend : universal.Name,
                 universal);
 
-            // THE REFUSAL IS NAMED WHATEVER THE CORE CALLS THE STEP IT ENDED: the guest cannot have caught it, and
-            // the count of what ran before it is not the program's.
-            if (counts is { HasRefused: true })
-            {
-                return new RunResult(
-                    RunStatus.RefusedArtifact,
-                    string.Empty,
-                    $"--require-native: `{counts.RefusedName(JsUniversal.Table)}` would have been dispatched and not run as native code",
-                    []);
-            }
-
-            return counting.Counts ? result with { Counts = counts } : result;
+            return counting ? result with { Counts = counts } : result;
         }
     }
 
@@ -445,8 +434,3 @@ internal static class WideHost
 /// <param name="ArtifactBytes">The artifact-bytes ceiling, or the profile's default.</param>
 /// <param name="NestedLoadBytes">The nested-load-bytes ceiling, or the profile's default.</param>
 internal readonly record struct LoadAllowances(ulong? ArtifactBytes, ulong? NestedLoadBytes);
-
-/// <summary>What a caller asked to know about who executes the instructions.</summary>
-/// <param name="Counts">Whether the counts are reported.</param>
-/// <param name="RequiresNative">Whether the run ends at the first instruction that would be dispatched.</param>
-internal readonly record struct Counting(bool Counts, bool RequiresNative);

@@ -326,18 +326,15 @@ internal sealed partial class JsEngine
     // Broiler-Human:        PENDING
     private readonly Broiler.VM.Ubc.UbcInstructionCounts? counts;
 
-    /// <summary>Counts an instruction this engine is about to run by reading it, or ends the operation where that is refused.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4E248B
+    /// <summary>Counts an instruction this engine is about to run by reading it, in the numbers of the form that composed it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=894DA2
     // Broiler-Human:        PENDING
     private void CountDispatched(byte code)
     {
         var opcode = (Broiler.VM.Profile.JavaScript.Format.JsOpcode)code;
         var common = JsUniversal.CommonOf(opcode);
 
-        if (!counts!.CountDispatched(common is null, common is { } shared ? (byte)shared : code))
-        {
-            throw new JsAbort(JsAbortKind.NotNative, "an instruction would have been dispatched in a run that may dispatch none");
-        }
+        counts!.CountDispatched(common is null, common is { } shared ? (byte)shared : code);
     }
 
     /// <summary>Takes back the count the composed form's loop made of an instruction it handed over to be run here.</summary>

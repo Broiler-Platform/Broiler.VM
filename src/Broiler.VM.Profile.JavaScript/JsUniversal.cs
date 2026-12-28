@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   65
-// Annotated:        65/65
+// Relevant units:   66
+// Annotated:        66/66
 // Exempt:           20
-// Human-reviewed:   0/65
+// Human-reviewed:   0/66
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         20/19
+// Criteria:         21/20
 // Resource impact:  3/10 max
-// Unverified:       65
+// Unverified:       66
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -727,7 +727,7 @@ internal sealed class JsUniversalState(JsProgram program, JsUniversalCode code, 
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=1D61E6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2A6581
     // Broiler-Falsified-If: two calls for one unit answer different steps
     // Broiler-Human:        PENDING
     private JsCellUnit? Lower(int unit)
@@ -743,7 +743,7 @@ internal sealed class JsUniversalState(JsProgram program, JsUniversalCode code, 
 
         var read = image ??= Image();
         var grouped = handlers ??= JsBaselineBlocks.GroupHandlerOffsets(read);
-        return JsCellLowering.Lower(read, unit, grouped.Of(unit), words, typed && !words ? Costs(unit) : null);
+        return JsCellLowering.Lower(read, unit, grouped.Of(unit), words ? Code.RowsFrom[unit] : -1, typed && !words ? Costs(unit) : null);
     }
 
     /// <summary>What the unit's instructions cost in its typed body.</summary>
@@ -1090,7 +1090,7 @@ internal sealed class JsUniversalPlane(JsValue[] stack) : IUbcValuePlane
 internal readonly struct JsFamily : IUbcFamily
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=985184
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2CC25C
     // Broiler-Falsified-If: it answers that control goes on at an instruction other than the one the engine stopped at
     // Broiler-Human:        PENDING
     public static UbcStatus Handle(ref UbcActivation activation, byte familyOpcode, ulong operand)
@@ -1118,13 +1118,6 @@ internal readonly struct JsFamily : IUbcFamily
         // FROM HERE ON EVERY INSTRUCTION IS THIS FAMILY'S: it runs them, to the end of the activation.
         if (activation.Pc >= map.RowsFrom[act.UnitIndex])
         {
-            // In a form that writes functions over cells, only the untyped half of one with a typed half is reached from here.
-            if (act.Cells is { } cells)
-            {
-                engine.GoOnOverCells(act, cells, pc);
-                return UbcStatus.Leave;
-            }
-
             engine.RunRows(act, pc, activation.ValueArgs +
                 (opcode == JsOpcode.YieldDelegate && act.Frame is { Delegating: true } ? 0 : JsValueWindows.Pops(code, pc)));
             return UbcStatus.Leave;
@@ -1178,15 +1171,36 @@ internal readonly struct JsFamily : IUbcFamily
     public static void OnLand(ref UbcActivation activation, byte regionKind) => throw NotHosted();
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E96F69
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=329C00
     // Broiler-Human:        PENDING
     public static UbcRoutine? Routine(byte familyOpcode) => familyOpcode switch
     {
         JsUniversalTyping.IsNumberParameter => IsNumberParameter,
         JsUniversalTyping.NumberParameter => NumberParameter,
         JsUniversalTyping.ReturnNumber => ReturnNumber,
-        _ => null,
+        _ => GoOnOverCells,
     };
+
+    /// <summary>
+    /// The routine of the instruction a unit written in words hands over at: the unit goes on in its cells, to its end. Emitted code asks for it at
+    /// no other, and a unit with no cells has none.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=37555E
+    // Broiler-Falsified-If: it runs for a unit whose arguments were not what its words assume and answers anything but the end of that unit
+    // Broiler-Human:        PENDING
+    internal static UbcStatus GoOnOverCells(ref UbcActivation activation, ulong operand)
+    {
+        var engine = (JsEngine)activation.InstanceState!;
+        var act = engine.UniversalActivation!;
+
+        if (act.Cells is not { } cells)
+        {
+            return UbcStatus.Defect;
+        }
+
+        engine.GoOnOverCells(act, cells, act.Program.Universal!.Code.SourceOf[activation.Pc]);
+        return UbcStatus.Leave;
+    }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1E7CDE
     // Broiler-Human:        PENDING

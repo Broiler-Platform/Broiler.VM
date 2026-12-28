@@ -7,7 +7,7 @@
 
 Each program runs once in either form. The two have to print the same, end the same way and execute the same number of
 instructions. For every third program that ends, the smallest allowance of fuel the bytecode form completes on is found, and the
-native form has to complete on it and be refused on one less.
+native form has to complete on it and be refused on one less (`--fuel-every`).
 
 A program that differs is written to --keep, and its seed says how to make it again. No program is kept otherwise.
 """
@@ -137,6 +137,218 @@ def scopes(r):
     return '\n'.join(out)
 
 
+def language(r):
+    """Classes, literals, patterns, iterators left early, generators and async functions resumed every way, `with` and `eval`."""
+    names = [0]
+
+    def fresh(prefix):
+        names[0] += 1
+        return f"{prefix}{names[0]}"
+
+    def value(scope, depth, inside=""):
+        """An expression; `inside` says what it may do: g yields, a awaits, m has super, p a private name."""
+        def v():
+            return value(scope, depth - 1, inside)
+
+        def own():
+            """One in a function of its own, which neither yields nor awaits for this one."""
+            return value(scope, depth - 1)
+
+        kind = r.randrange(6) if depth <= 0 else r.randrange(47)
+        special = [k for k, needs in ((20, "g"), (21, "g"), (22, "a"), (24, "m"), (25, "p"), (26, "p"), (47, "m"), (48, "m"), (49, "g")) if needs in inside]
+
+        # What only some functions can do is what few expressions would be, were it left to chance.
+        if depth > 0 and special and r.random() < 0.3:
+            kind = r.choice(special)
+
+        if kind < 3 and scope:
+            return r.choice(scope)
+        if kind < 6:
+            return r.choice(["0", "1", "-1", "2.5", "NaN", "'s'", "''", "null", "undefined", "true", "[1, 2]", "({ a: 1 })", "7n", "'3'"])
+        if kind < 9:
+            return f"(tag({v()}) {r.choice(['+', '===', '<', '&&', '||', '??', ','])} {v()})" if r.random() < 0.6 else f"({v()}, {v()})"
+        if kind == 9:
+            return f"[{v()}, ...it({v()}), {v()}]"
+        if kind == 10:
+            return f"[, {v()}, , {v()}].length"
+        if kind == 11:
+            return f"({{ a: {v()}, ['k' + tag({v()})]: {v()}, ...{v()}, get g() {{ return tag(this.a); }}, set g(q) {{ log('set', q); }}, m() {{ return {own()}; }} }})"
+        if kind == 12:
+            return f"({{ __proto__: base, m() {{ return super.m(tag({own()})); }} }}).m()"
+        if kind == 13:
+            return f"tag`x${{{v()}}}y${{{v()}}}`"
+        if kind == 14:
+            return f"delete box[{r.choice(['a', 'b'])!r}]"
+        if kind == 15:
+            return f"(box[key({v()})] {r.choice(['+=', '??=', '||=', '='])} {v()})"
+        if kind == 16:
+            return f"f({v()}, ...it({v()}))"
+        if kind == 17:
+            return f"new C({v()}, ...it({v()})).show()"
+        if kind == 18:
+            return f"eval({('typeof ' + r.choice(scope or ['box'])) !r})"
+        if kind == 19:
+            return f"attempt(() => {own()})"
+        if kind == 20 and "g" in inside:
+            return f"(yield {v()})"
+        if kind == 21 and "g" in inside:
+            return f"(yield* it({v()}))"
+        if kind in (22, 23) and "a" in inside:
+            return f"(await {v()})"
+        if kind == 24 and "m" in inside:
+            return f"super.m({v()})"
+        if kind == 25 and "p" in inside:
+            return f"(this.#p = {v()})"
+        if kind == 26 and "p" in inside:
+            return f"(#p in Object({v()}))"
+        if kind == 27:
+            return f"(typeof {v()})"
+        if kind == 28:
+            name = fresh("q")
+            return f"(({name}, {{ a = {own()} }} = {{}}, ...rest) => tag({name}, a, rest.length))({v()})"
+        if kind == 29:
+            return f"[...{r.choice(['[3, 4]', 'it(2)', 'new Set([1, 1])'])}].map((x, i) => tag(x) + i).join()"
+        if kind == 30:
+            return f"(function () {{ return tag(arguments.length, arguments[0]); }})({v()}, {v()})"
+        if kind == 31:
+            return f"(void {v()})"
+        if kind == 32:
+            return f"('a' in Object({v()}))"
+        if kind == 33:
+            return f"attempt(() => {own()} instanceof C)"
+        if kind == 34:
+            return f"(-({v()}) ? {v()} : {v()})" if r.random() < 0.3 else f"({v()} ? {v()} : {v()})"
+        if kind == 35:
+            return f"(new.target ? 1 : tag({v()}))" if inside and "a" not in inside else v()
+        if kind == 44:
+            return f"[(box.a = {v()}), {v()}].map(show).join()"
+        if kind == 45:
+            return f"tag((box.b = tag({v()})), {v()})"
+        if kind == 46:
+            return f"(() => {{ for (const x of bad({r.randrange(4)})) {{ {r.choice(['break', 'return 1', 'throw 2'])}; }} }})()" if r.random() < 0.5 else f"(([q] = bad({r.randrange(4)})) => show(q))()"
+        if kind == 47:
+            return f"(() => super.m({own()}))()"
+        if kind == 48:
+            return f"[(box.a = tag(1)), (super[{r.choice(["'t'", "key('t' + " + v() + ")"])}] {r.choice(['+=', '??=', '='])} {v()})].map(show).join()"
+        if kind == 49:
+            return f"[{r.choice(['1', 'box', '(box.a = tag(2))'])}, (yield {v()}), {v()}].map(show).join()"
+        return v()
+
+    def statements(scope, depth, inside="", loop=False, count=None):
+        lines = []
+        scope = list(scope)
+
+        for _ in range(count or r.randrange(2, 5)):
+            kind = r.randrange(22) if depth > 0 else r.randrange(6)
+
+            def v(depth=2):
+                return value(scope, depth, inside)
+
+            def block(more=(), loop=loop):
+                return "{ " + " ".join(statements(scope + list(more), depth - 1, inside, loop)) + " }"
+
+            if kind < 2:
+                name = fresh("v")
+                lines.append(f"{r.choice(['let', 'var', 'const'])} {name} = {v()};")
+                if not lines[-1].startswith("const"):
+                    scope.append(name)
+            elif kind == 2:
+                lines.append(f"log({v()});")
+            elif kind == 3 and scope:
+                lines.append(f"{r.choice(scope)} = {v()};")
+            elif kind == 4:
+                one, two, three = fresh("d"), fresh("d"), fresh("d")
+                lines.append(f"let [{one}, {two} = {v(1)}, ...{three}] = it({v(1)}); log({one}, {two}, {three}.length);")
+                scope += [one, two]
+            elif kind == 5:
+                one, two = fresh("d"), fresh("d")
+                lines.append(f"let {{ a: {one} = {v(1)}, ['b']: {two}, ...{fresh('o')} }} = Object({v(1)}); log({one}, {two});")
+                scope += [one, two]
+            elif kind < 8:
+                name = fresh("i")
+                leave = f"if (log({name}) || {v(1)}) {r.choice(['break', 'continue'])};" if r.random() < 0.7 else ""
+                lines.append(f"for ({r.choice(['let', 'const', 'var'])} {name} of it({v(1)})) {{ {leave} {block([name], True)} }}")
+            elif kind == 8:
+                name = fresh("i")
+                lines.append(f"for (const {name} in Object({v(1)})) {{ log({name}); {block([], True)} }}")
+            elif kind == 9 and "a" in inside:
+                name = fresh("i")
+                lines.append(f"for await (const {name} of {r.choice(['it(2)', 'later(3)', '[later, 1]'])}) {{ log(typeof {name}); {block([], True)} }}")
+            elif kind < 12:
+                name = fresh("e")
+                final = f" finally {block()}" if r.random() < 0.5 else ""
+                lines.append(f"try {{ {block()} {f'throw {v(1)};' if r.random() < 0.6 else ''} }} catch ({name}) {{ log('caught', {name}); {block()} }}{final}")
+            elif kind == 12:
+                lines.append(f"try {block()} finally {block()}")
+            elif kind == 13 and "s" not in inside:
+                lines.append(f"with ({{ box: {v(1)}, w: 1 }}) {{ log(w, box); w = {v(1)}; {r.choice(['', 'log(eval(' + repr('typeof w') + '));'])} log([(q0.a = tag(w)), tag(w), f(w, 1)].map(show).join()); }}")
+            elif kind == 14 and "s" not in inside:
+                name = fresh("x")
+                lines.append(f"eval({f'var {name} = 5; let hidden = 6;'!r}); log(attempt(() => {name}++), typeof hidden, [(q0.a = tag({v(1)})), attempt(() => {name}), tag(3)].length); log((q0.b = tag(4)), tag(5), {name});")
+            elif kind == 15:
+                lines.append(f"if ({v(1)}) {block()} else {block()}")
+            elif kind == 16 and loop:
+                lines.append(f"if ({v(1)}) {r.choice(['break', 'continue'])};")
+            elif kind == 17 and inside:
+                lines.append(f"if ({v(1)}) return {v(1)};")
+            elif kind == 18:
+                name, base = fresh("K"), r.choice(["", " extends C"])
+                call = f"super({value(scope, 1)});" if base else ""
+                lines.append(
+                    f"class {name}{base} {{ #p = {value(scope, 1)}; static s = tag({value(scope, 1)}); static {{ log('static', this.s); }} "
+                    f"['f' + 1] = 2; constructor(q) {{ {call} this.q = q; }} "
+                    f"m(z) {{ {' '.join(statements(scope, 0, 'smp' if base else 'sp', count=2))} return {value(scope + ['z'], 2, 'smp' if base else 'sp')}; }} "
+                    f"get g() {{ return this.#p; }} static has(o) {{ return #p in o; }} "
+                    f"*[Symbol.iterator]() {{ yield this.#p; yield this.f1; }} }} "
+                    f"log(attempt(() => new {name}({value(scope, 1)}).m({value(scope, 1)})), attempt(() => new {name}(1).g), {name}.has({{}}), attempt(() => [...new {name}()].length));")
+            else:
+                lines.append(f"log({v()});")
+
+        return lines
+
+    text = [
+        "const out = []; let budget = 4000;",
+        "function show(x) { if (x === null) return 'null'; const t = typeof x; if (t === 'object') return Array.isArray(x) ? '[' + x.length + ']' : 'object';",
+        "  return t === 'function' ? 'function' : t === 'symbol' ? 'symbol' : t[0] + ':' + String(x); }",
+        "function log(...xs) { if (--budget < 0) throw new RangeError('budget'); console.log(xs.map(show).join(' ')); }",
+        "function tag(x, ...more) { if (--budget < 0) throw new RangeError('budget'); return x && x.raw ? x.raw.join('|') + more.map(show).join() : x; }",
+        "function attempt(g) { try { return g(); } catch (e) { return e instanceof Error ? e.name : 'threw'; } }",
+        "function key(x) { return { toString() { log('key'); return String(show(x)); } }; }",
+        "function* it(n) { try { for (let i = 0; i < (n | 0) % 4 + 2; i++) log('sent', yield i); return 'end'; } finally { log('closed'); } }",
+        "async function* later(n) { try { for (let i = 0; i < n; i++) yield i; } finally { log('later closed'); } }",
+        "function bad(n) { return { [Symbol.iterator]() { return { next() { return { value: n, done: false }; }, return() { log('return', n);"
+        " if (n === 0) throw new TypeError('no'); return n === 1 ? 1 : {}; } }; } }; }",
+        "var q0 = {}; const base = { m(x) { return ['base', x].length; } }; var box = { a: 1, b: { c: 2 } };",
+        "function f(a, b = tag(a), ...c) { return c.length ? tag(b, a) : arguments.length; }",
+        "class C { constructor(a, b) { this.a = a; this.b = b; this.t = new.target === C; } m(x) { return tag(x); } show() { return show(this.a) + show(this.b) + this.t; } }",
+    ]
+
+    for index in range(r.randrange(2, 4)):
+        kind = r.choice(["g", "g", "a", "ag", "s"])
+        head = {"g": "function* ", "a": "async function ", "ag": "async function* ", "s": "function "}[kind]
+        strict = "'use strict'; " if r.random() < 0.4 else ""
+        inside = kind + ("s" if strict and kind != "s" else "") if kind != "s" else ("s" if strict else "n")
+        parameter = f", b = {value(['a'], 1)}" if not strict else ", b"
+        body = " ".join(statements(["a", "b"], 3, inside, count=r.randrange(3, 6)))
+        text.append(f"{head}F{index}(a{parameter}) {{ {strict}{body} return {value(['a', 'b'], 1, inside)}; }}")
+
+        if kind == "g":
+            text.append(
+                f"for (const how of ['next', 'throw', 'return', 'spread']) {{ log(how); attempt(() => {{ const g = F{index}(how, 2); if (how === 'spread') return log([...g].length);"
+                f" let s = g.next(); for (let i = 0; i < 12 && !s.done; i++) {{ log(s.value); s = i === 1 ? g[how]('sent') : g.next(i); }} log(s.value, s.done); }}); }}")
+        elif kind == "s":
+            text.append(f"for (const x of [0, 'p', undefined]) log(attempt(() => F{index}(x)), attempt(() => F{index}.call(1, x, 2)));")
+        elif kind == "a":
+            text.append(f"for (const x of [1, 'p']) F{index}(x, 2).then(x => log('then', x), e => log('reject', e instanceof Error ? e.name : e));")
+        else:
+            text.append(
+                f"(async () => {{ for (const how of ['next', 'throw', 'return']) {{ try {{ const g = F{index}(how, 2); let s = await g.next();"
+                f" for (let i = 0; i < 8 && !s.done; i++) {{ log(s.value); s = await (i === 1 ? g[how]('sent') : g.next(i)); }} log(s.value, s.done); }}"
+                f" catch (e) {{ log('rejected', e instanceof Error ? e.name : e); }} }} }})();")
+
+    return "\n".join(text) + "\n"
+
+
 def run(host, form, program, fuel=FUEL):
     ran = subprocess.run(
         [*host, "--quiet", "--count", form, "--fuel", str(fuel), "--wall", "60000", program],
@@ -146,8 +358,8 @@ def run(host, form, program, fuel=FUEL):
     return ran.returncode, ran.stdout, said, sum(map(int, counted.groups())) if counted else -1
 
 
-def compare(host, seed, folder):
-    make = numbers if seed % 4 == 0 else scopes
+def compare(host, seed, folder, every):
+    make = (numbers, scopes, language, language)[seed % 4]
     program = os.path.join(folder, f"{make.__name__}-{seed}.js")
     text = make(random.Random(seed))
 
@@ -163,7 +375,7 @@ def compare(host, seed, folder):
         why = f"exit {one[0]} and {two[0]}; " + next((f"`{a[:100]}` in bytecode, `{b[:100]}` in native" for a, b in lines if a != b), "one says more")
     elif ended and one[3] != two[3]:
         why = f"{one[3]} instructions in bytecode, {two[3]} in native"
-    elif ended and seed % 3 == 0:
+    elif ended and every and seed % every == 0:
         low, high = 1, 4_000_000
 
         if run(host, "--ubc", program, high)[:2] == one[:2]:
@@ -184,6 +396,7 @@ def main():
     parser.add_argument("--binary-directory", default=os.path.join(ROOT, "src", "compositions", CLI, "bin", "Release", "net10.0"))
     parser.add_argument("--programs", type=int, default=300)
     parser.add_argument("--seed", type=int, default=1, help="the first program's; the others follow it")
+    parser.add_argument("--fuel-every", type=int, default=3, help="of how many programs one has its smallest fuel looked for, which runs it forty times; 0 for none")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--keep", help="a folder for the programs that differ")
     arguments = parser.parse_args()
@@ -194,7 +407,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="broiler-native-programs-") as folder, \
             concurrent.futures.ThreadPoolExecutor(arguments.jobs) as pool:
         for seed, text, why, printed, syntax in pool.map(
-                lambda seed: compare(host, seed, folder), range(arguments.seed, arguments.seed + arguments.programs)):
+                lambda seed: compare(host, seed, folder, arguments.fuel_every), range(arguments.seed, arguments.seed + arguments.programs)):
             lines += printed
             refused += syntax
 

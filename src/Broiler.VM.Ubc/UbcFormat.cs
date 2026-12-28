@@ -134,7 +134,8 @@ public static class UbcFormat
 /// time (<see cref="UbcDescriptors.BuildHosted"/>, <see cref="IUbcUnitRunner"/>,
 /// <see cref="UbcStatusKind.Leave"/>). Version 4 lets a row that is no primitive state its work as data
 /// (<see cref="UbcInline"/>), has a family hand over its regions and its routines, and gives a native form
-/// the frames themselves (<see cref="UbcFrameRecord"/>). The version is minted by a dated record in the core's ADR set
+/// the frames themselves (<see cref="UbcFrameRecord"/>). Version 5 takes back what let a native form have the loop execute an
+/// instruction for it: a program one of whose instructions has neither code nor a routine is refused. The version is minted by a dated record in the core's ADR set
 /// (the programme's route UBC-R9, at milestone UBC-9); until that record exists its number is this
 /// assembly's alone, and what holds a family or an emitter to it is the comparison the descriptor
 /// factory makes.
@@ -144,9 +145,9 @@ public static class UbcFormat
 public static class UbcContract
 {
     /// <summary>The universal bytecode contract version this assembly implements.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A8B022
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F964DD
     // Broiler-Human:        PENDING
-    public const int Version = 4;
+    public const int Version = 5;
 }
 
 /// <summary>The kinds of section a container may carry, in the order they must appear.</summary>

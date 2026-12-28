@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   67
 // Annotated:        67/67
-// Exempt:           86
+// Exempt:           85
 // Human-reviewed:   0/67
 // IP risk:          Low
 // Security risk:    Critical
@@ -536,7 +536,7 @@ public readonly struct UbcStatus : System.IEquatable<UbcStatus>
 }
 
 /// <summary>How a unit an <see cref="IUbcUnitRunner"/> ran came to an end.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FE1D98
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1756A7
 // Broiler-Human:        PENDING
 public enum UbcRunEnd : byte
 {
@@ -551,9 +551,6 @@ public enum UbcRunEnd : byte
 
     /// <summary>The run ended in a way a hosted unit may not: a return, a trap, an escaped exception, or a defect.</summary>
     Defect = 3,
-
-    /// <summary>The run's counts refuse an instruction that would be dispatched (<see cref="UbcInstructionCounts.RefusesDispatched"/>).</summary>
-    NotNative = 4,
 }
 
 /// <summary>

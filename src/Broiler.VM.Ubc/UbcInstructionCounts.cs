@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   13
-// Annotated:        13/13
-// Exempt:           8
-// Human-reviewed:   0/13
+// Relevant units:   12
+// Annotated:        12/12
+// Exempt:           5
+// Human-reviewed:   0/12
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  1/10 max
-// Unverified:       13
+// Unverified:       12
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -56,21 +56,6 @@ public sealed class UbcInstructionCounts
     // Broiler-Human:        PENDING
     private long emitted;
 
-    // The first instruction refused, as its opcode with bit eight set for a family's, or minus one.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DCA6BB
-    // Broiler-Human:        PENDING
-    private int refused = -1;
-
-    /// <summary>Counts, and refuses the first dispatched instruction when <paramref name="refusesDispatched"/> is set.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=96D619
-    // Broiler-Human:        PENDING
-    public UbcInstructionCounts(bool refusesDispatched = false) => RefusesDispatched = refusesDispatched;
-
-    /// <summary>Whether a run ends at the first instruction that would be dispatched.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=951F6B
-    // Broiler-Human:        PENDING
-    public bool RefusesDispatched { get; }
-
     /// <summary>The instructions emitted code executed.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=01E760
     // Broiler-Human:        PENDING
@@ -86,11 +71,6 @@ public sealed class UbcInstructionCounts
     // Broiler-Human:        PENDING
     public long Dispatched => Sum(common) + Sum(family);
 
-    /// <summary>Whether an instruction was refused because it would have been dispatched.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=13E947
-    // Broiler-Human:        PENDING
-    public bool HasRefused => Volatile.Read(ref refused) >= 0;
-
     /// <summary>Counts <paramref name="fuel"/> as instructions emitted code executed.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4998DF
     // Broiler-Human:        PENDING
@@ -104,30 +84,19 @@ public sealed class UbcInstructionCounts
     /// <summary>
     /// Counts an instruction about to be dispatched, or answers false where the run must end because it would be.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A72DDC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1BBDD4
     // Broiler-Human:        PENDING
-    public bool CountDispatched(bool ofFamily, byte opcode)
-    {
-        if (RefusesDispatched)
-        {
-            Interlocked.CompareExchange(ref refused, (ofFamily ? 256 : 0) | opcode, -1);
-            return false;
-        }
+    public void CountDispatched(bool ofFamily, byte opcode) => Interlocked.Increment(ref (ofFamily ? family : common)[opcode]);
 
-        Interlocked.Increment(ref (ofFamily ? family : common)[opcode]);
-        return true;
-    }
+    /// <summary>Takes back a routine of the family's that only handed over to where the instruction is then counted.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C5F14E
+    // Broiler-Human:        PENDING
+    public void TakeBackRoutine(byte opcode) => Interlocked.Decrement(ref routines[opcode]);
 
     /// <summary>Takes back one count of an instruction that whoever it was handed to will count itself.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B5B171
     // Broiler-Human:        PENDING
     public void TakeBackDispatched(bool ofFamily, byte opcode) => Interlocked.Decrement(ref (ofFamily ? family : common)[opcode]);
-
-    /// <summary>The name of the instruction refused, in the words of <paramref name="table"/>, or an empty string.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=500845
-    // Broiler-Human:        PENDING
-    public string RefusedName(UbcInstructionTable table) =>
-        HasRefused ? Name(table, refused >= 256, (byte)refused) : string.Empty;
 
     /// <summary>The routines and the dispatched instructions by name, the most frequent first.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=8217BD

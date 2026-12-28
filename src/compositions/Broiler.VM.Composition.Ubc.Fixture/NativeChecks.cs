@@ -99,7 +99,7 @@ internal static class NativeChecks
     /// <summary>Every bit of an emission matters: one flipped in any byte of the section is refused, and so is its absence.</summary>
     private static (string, bool, string) DamagedEmissionRefused()
     {
-        var program = TallyPrograms.Named("sum");
+        var program = TallyPrograms.Named("arithmetic");
         var native = Compile(program, Host)!;
         var bytecode = program.Artifact.ToArray();
         using var runtime = FixtureHost.Runtime(descriptor: Tally);
@@ -130,22 +130,34 @@ internal static class NativeChecks
     {
         var failures = new List<string>();
         var ran = 0;
-        var guest = Guest();
+        var refused = 0;
+        using var plain = FixtureHost.Runtime(descriptor: Tally);
 
         foreach (var program in TallyPrograms.All)
         {
             if (Compile(program, Host) is not { } native)
             {
-                // Refused by the walk, as the bytecode form refuses it.
-                if (!program.Expected.StartsWith("refused", StringComparison.Ordinal))
+                // Refused by the walk, as the bytecode form refuses it, or for an instruction that has no native form, by its name.
+                _ = UbcX86Emitter.TryCompile(TallyProfile.Registration, TallyProfile.Manifest, program.Artifact.AsSpan(), Host, out _, out var refusal);
+                var named = refusal.StartsWith("no x86-64 form for `", StringComparison.Ordinal);
+                refused += named ? 1 : 0;
+
+                if (!named && !program.Expected.StartsWith("refused", StringComparison.Ordinal))
                 {
-                    failures.Add($"{program.Name} did not compile");
+                    failures.Add($"{program.Name} did not compile: {refusal}");
+                }
+
+                // Its code left to the verifier, it is refused all the same.
+                if (named && Defer(program.Artifact.AsSpan()) is { } left && !FixtureHost.Transcript(plain, left, program.Entry).StartsWith("refused InvalidArtifact", StringComparison.Ordinal))
+                {
+                    failures.Add($"{program.Name} was refused when compiled and not when verified");
                 }
 
                 continue;
             }
 
-            using var runtime = FixtureHost.Runtime(descriptor: Tally, guest: guest);
+            // A runtime for each: what one spends the next does not have.
+            using var runtime = FixtureHost.Runtime(descriptor: Tally);
             var transcript = FixtureHost.Transcript(runtime, native, program.Entry);
             ran++;
 
@@ -155,19 +167,13 @@ internal static class NativeChecks
             }
         }
 
-        return ("native-program-corpus", failures.Count == 0, failures.Count == 0
-            ? $"{ran} programs answered their transcripts as {Host}"
+        return ("native-program-corpus", failures.Count == 0 && ran > 0 && refused > 0, failures.Count == 0
+            ? $"{ran} programs answered their transcripts as {Host}; {refused} refused for an instruction with no native form, each by its name"
             : string.Join("; ", failures));
     }
 
-    private static byte[] Guest() => UbcX86Emitter.TryCompile(
-        TallyProfile.Registration, TallyProfile.Manifest, TallyPrograms.Guest.AsSpan(), Host, out var compiled, out var refusal)
-        ? compiled
-        : throw new InvalidOperationException(refusal);
-
     private static (string, bool, string) FuelParityOverTheCorpus()
     {
-        var guest = Guest();
         var compared = 0;
 
         foreach (var program in TallyPrograms.All)
@@ -180,7 +186,7 @@ internal static class NativeChecks
             for (var fuel = 1UL; fuel <= 5000; fuel = fuel < 150 ? fuel + 1 : fuel + 97)
             {
                 using var one = FixtureHost.Runtime(limits => limits[(int)VmBudgetDimension.Fuel] = fuel);
-                using var two = FixtureHost.Runtime(limits => limits[(int)VmBudgetDimension.Fuel] = fuel, descriptor: Tally, guest: guest);
+                using var two = FixtureHost.Runtime(limits => limits[(int)VmBudgetDimension.Fuel] = fuel, descriptor: Tally);
                 var expected = FixtureHost.Transcript(one, program.Artifact.AsSpan(), program.Entry);
                 var answer = FixtureHost.Transcript(two, native, program.Entry);
                 compared++;
@@ -211,7 +217,7 @@ internal static class NativeChecks
 
         static string Answer(UbcForm form, string identity)
         {
-            var program = TallyPrograms.Named("sum");
+            var program = TallyPrograms.Named("arithmetic");
             var descriptor = UbcDescriptors.Build(TallyProfile.Registration, TallyProfile.Declaration, UbcEmitterSet.Create(form));
             using var runtime = FixtureHost.Runtime(descriptor: descriptor);
             return FixtureHost.Transcript(runtime, Compile(program, identity)!, program.Entry);
@@ -224,18 +230,19 @@ internal static class NativeChecks
     /// <summary>An artifact that names the form and carries no code runs the code its verifier wrote, and one that carries a part of some is refused.</summary>
     private static (string, bool, string) DeferredRunsWhatItsVerifierWrote()
     {
-        var guest = Defer(TallyPrograms.Guest.AsSpan());
         var ran = 0;
 
         foreach (var program in TallyPrograms.All)
         {
-            // One the walk refuses goes on under the form's name, and is refused by the runtime for its own fault.
-            if (Defer(program.Artifact.AsSpan()) is not { } deferred)
+            // One the walk refuses goes on under the form's name, and is refused by the runtime for its own fault; one with no native form is
+            // the corpus check's.
+            if ((Compile(program, Host) is null && !program.Expected.StartsWith("refused", StringComparison.Ordinal)) ||
+                Defer(program.Artifact.AsSpan()) is not { } deferred)
             {
                 continue;
             }
 
-            using var runtime = FixtureHost.Runtime(descriptor: Tally, guest: guest);
+            using var runtime = FixtureHost.Runtime(descriptor: Tally);
             var transcript = FixtureHost.Transcript(runtime, deferred, program.Entry);
             ran++;
 
@@ -245,7 +252,7 @@ internal static class NativeChecks
             }
         }
 
-        var sum = TallyPrograms.Named("sum");
+        var sum = TallyPrograms.Named("arithmetic");
         var whole = Defer(sum.Artifact.AsSpan())!;
         var bytecode = sum.Artifact.Length;
         var tried = 0;
@@ -275,9 +282,7 @@ internal static class NativeChecks
     {
         var emitted = 0L;
         var routine = 0L;
-        var dispatched = 0L;
-        var refused = 0;
-        var clean = 0;
+        var ran = 0;
 
         foreach (var program in TallyPrograms.All)
         {
@@ -288,46 +293,30 @@ internal static class NativeChecks
 
             var alone = new UbcInstructionCounts();
             var both = new UbcInstructionCounts();
-            var strict = new UbcInstructionCounts(refusesDispatched: true);
-            var one = Run(program.Artifact.ToArray(), program.Entry, UbcBytecodeEmitter.Counting(alone), TallyPrograms.Guest.ToArray());
-            _ = Run(native, program.Entry, UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(Host, Map), both), Guest());
-            var three = Run(native, program.Entry, UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(Host, Map), strict), Guest());
+            var one = Run(program.Artifact.ToArray(), program.Entry, UbcBytecodeEmitter.Counting(alone));
+            _ = Run(native, program.Entry, UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(Host, Map), both));
 
             // Emitted code runs up a lot before it charges it, so a run its fuel ends has counted what it was then refused.
             var ended = one.Contains("exhausted", StringComparison.Ordinal);
 
-            if (alone.Emitted != 0 || (!ended && alone.Dispatched != both.Emitted + both.Routines + both.Dispatched))
+            if (alone.Emitted != 0 || both.Dispatched != 0 || (!ended && alone.Dispatched != both.Emitted + both.Routines))
             {
                 return ("native-counts", false,
                     $"{program.Name}: {alone.Dispatched} instructions in the loop, {both.Emitted} emitted, {both.Routines} routine and {both.Dispatched} dispatched in the native form");
             }
 
-            // The strict run ends early exactly where the counted one dispatched something, and names one of those.
-            var table = TallyProfile.Registration.Tables[0];
-
-            if (strict.HasRefused != (both.Dispatched != 0) ||
-                (!strict.HasRefused && !string.Equals(one, three, StringComparison.Ordinal)) ||
-                (strict.HasRefused && (!both.ByName(table).Any(row => row.Dispatched && string.Equals(row.Name, strict.RefusedName(table), StringComparison.Ordinal)) ||
-                    strict.Dispatched != 0)))
-            {
-                return ("native-counts", false, $"{program.Name}: {both.Dispatched} dispatched, and the run that may dispatch none answered '{three}'");
-            }
-
             emitted += both.Emitted;
             routine += both.Routines;
-            dispatched += both.Dispatched;
-            refused += strict.HasRefused ? 1 : 0;
-            clean += strict.HasRefused ? 0 : 1;
+            ran++;
         }
 
-        return ("native-counts", emitted > 0 && dispatched > 0 && refused > 0,
-            $"{emitted} emitted, {routine} routine and {dispatched} dispatched add up to the loop's own count, program by program; " +
-            $"{refused} programs refused by name where nothing may be dispatched, {clean} not");
+        return ("native-counts", emitted > 0 && ran > 0,
+            $"{emitted} emitted and {routine} routine add up to the loop's own count, program by program, and none was dispatched");
 
-        static string Run(byte[] artifact, string entry, UbcForm form, byte[] guest)
+        static string Run(byte[] artifact, string entry, UbcForm form)
         {
             var descriptor = UbcDescriptors.Build(TallyProfile.Registration, TallyProfile.Declaration, UbcEmitterSet.Create(form));
-            using var runtime = FixtureHost.Runtime(descriptor: descriptor, guest: guest);
+            using var runtime = FixtureHost.Runtime(descriptor: descriptor);
             return FixtureHost.Transcript(runtime, artifact, entry);
         }
     }

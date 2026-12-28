@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   53
-// Annotated:        53/53
-// Exempt:           36
-// Human-reviewed:   0/53
+// Relevant units:   49
+// Annotated:        49/49
+// Exempt:           30
+// Human-reviewed:   0/49
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         36/33
+// Criteria:         35/32
 // Resource impact:  5/10 max
-// Unverified:       53
+// Unverified:       49
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -123,36 +123,6 @@ internal sealed class UbcLoopMeter : IVmMeter
     public void ReportReleased(VmBudgetDimension dimension, ulong amount) => inner.ReportReleased(dimension, amount);
 }
 
-/// <summary>Whether the loop runs to the operation's end, or stops where emitted code continues.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2DC4CC
-// Broiler-Human:        PENDING
-internal interface IUbcPace
-{
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AD950E
-    // Broiler-Human:        PENDING
-    static abstract bool Stops { get; }
-}
-
-/// <summary>The bytecode form's pace.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D78B64
-// Broiler-Human:        PENDING
-internal struct UbcWholeRun : IUbcPace
-{
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=163D9B
-    // Broiler-Human:        PENDING
-    public static bool Stops => false;
-}
-
-/// <summary>A native form's pace.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0EC0A8
-// Broiler-Human:        PENDING
-internal struct UbcSpan : IUbcPace
-{
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=12F2E6
-    // Broiler-Human:        PENDING
-    public static bool Stops => true;
-}
-
 /// <summary>
 /// The dispatch loop: one per operation, generic over the family so the loop specialises per family
 /// and reaches the family's handlers through static members with no interface dispatch.
@@ -219,20 +189,6 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D174AC
     // Broiler-Human:        PENDING
     private readonly UbcInstructionCounts? counts;
-
-    // Set when the counts refused an instruction, which ends the operation.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BD8D40
-    // Broiler-Human:        PENDING
-    private bool notNative;
-
-    // The instructions the loop may stay among before it hands the operation back to emitted code.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1A0584
-    // Broiler-Human:        PENDING
-    private int spanFrom;
-
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D8E285
-    // Broiler-Human:        PENDING
-    private int spanTo;
 
     // Whether an operation a native form drives goes on, and the step it ended with when it does not.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1226B9
@@ -416,14 +372,14 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
     }
 
     /// <summary>Runs one unit from <paramref name="index"/> on <paramref name="plane"/> until a handler leaves.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=7AE267
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=8682CA
     // Broiler-Falsified-If: a run that ended any other way answers that a handler left it
     // Broiler-Human:        PENDING
     internal UbcRunEnd RunHosted(UbcVerifiedProgram program, int unit, int index, IUbcValuePlane plane)
     {
         var top = program.Units[unit];
         hosted = true;
-        left = meterRefused = notNative = false;
+        left = meterRefused = false;
         values = plane;
 
         if (frames.Length == 0)
@@ -443,20 +399,20 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
 
         _ = Run();
         depth = 0;
-        return left ? UbcRunEnd.Left : meterRefused ? Ended() : notNative ? UbcRunEnd.NotNative : UbcRunEnd.Defect;
+        return left ? UbcRunEnd.Left : meterRefused ? Ended() : UbcRunEnd.Defect;
 
         UbcRunEnd Ended() => meter.Stopped ? UbcRunEnd.Cancelled : UbcRunEnd.Exhausted;
     }
 
     /// <summary>Runs the operation on the loop, or on the native form's emitted code.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=04B87A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=6740C6
     // Broiler-Falsified-If: a native form's run is answered with a step no instruction of it ended with
     // Broiler-Human:        PENDING
     private VmExecutionStep Run()
     {
         if (code is null)
         {
-            return RunLoop<UbcWholeRun>();
+            return RunLoop();
         }
 
         running = true;
@@ -498,26 +454,6 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=886F9A
     // Broiler-Human:        PENDING
     public override int WordBase => frames[depth - 1].WordBase;
-
-    /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=E32E73
-    // Broiler-Falsified-If: it executes an instruction outside the span, or answers that the operation goes on after a step that ended it
-    // Broiler-Human:        PENDING
-    public override bool Execute(int index, int from, int to)
-    {
-        frames[depth - 1].Index = index;
-        spanFrom = from;
-        spanTo = to;
-        running = false;
-        var step = RunLoop<UbcSpan>();
-
-        if (!running)
-        {
-            ended = step;
-        }
-
-        return running;
-    }
 
     /// <inheritdoc/>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=82BC05
@@ -718,13 +654,12 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
         : (UbcOpcode)opcode is UbcOpcode.Return or UbcOpcode.Call or UbcOpcode.Trap;
 
     /// <summary>The loop.</summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=5; Fingerprint=CF1FBF
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=5; Fingerprint=87B633
     // Broiler-Falsified-If: a common row is executed with another meaning than Appendix A gives it, or a family status its row's kind does not admit is acted on rather than answered as a contract violation
     // Broiler-Human:        PENDING
-    private VmExecutionStep RunLoop<TPace>() where TPace : struct, IUbcPace
+    private VmExecutionStep RunLoop()
     {
         var activation = Activation();
-        var executed = false;
         var due = 0UL;
 
     Reload:
@@ -737,41 +672,12 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
         var stackValues = frame.ValueBase + code.ValueLocals;
         var index = frame.Index;
 
-        // Another frame is on top, or a landing moved this one: emitted code finds its own way on.
-        if (TPace.Stops && executed)
-        {
-            running = true;
-            return default;
-        }
-
         while (true)
         {
-            if (TPace.Stops)
-            {
-                if (executed && (index < spanFrom || index >= spanTo))
-                {
-                    frames[depth - 1].Index = index;
-
-                    if (due != 0 && !meter.Spend(due))
-                    {
-                        return Finish(Stop());
-                    }
-
-                    running = true;
-                    return default;
-                }
-
-                executed = true;
-            }
-
             ref readonly var ins = ref instructions.ItemRef(index);
             var row = ins.Row;
 
-            if (counts is not null && !counts.CountDispatched(row is not null, ins.Opcode))
-            {
-                notNative = true;
-                return Finish(VmExecutionStep.ContractViolation(VmReason.UnsatisfiedHostAssumption));
-            }
+            counts?.CountDispatched(row is not null, ins.Opcode);
 
             // CHARGED IN SMALL LOTS, and always before an instruction whose effect outlives a refusal or can be
             // seen from outside the operation: a family's own, a region's, a call, a return and a trap. The verdict

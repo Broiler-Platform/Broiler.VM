@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   18
 // Annotated:        18/18
-// Exempt:           53
+// Exempt:           54
 // Human-reviewed:   0/18
 // IP risk:          Low
 // Security risk:    High
@@ -192,6 +192,11 @@ internal sealed class JsFrame
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=4; Fingerprint=35ED5B
     // Broiler-Human:        PENDING
     internal int Sp { get; set; }
+
+    /// <summary>Where a frame that ran over cells goes on when it is resumed with a value: the instruction after the one it left at.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=69A8E3
+    // Broiler-Human:        PENDING
+    internal int After { get; set; }
 
     /// <summary>Whether the loop left by suspending rather than by completing.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=4; Fingerprint=5EBCB2

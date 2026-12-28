@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   29
-// Annotated:        29/29
-// Exempt:           25
-// Human-reviewed:   0/29
+// Relevant units:   28
+// Annotated:        28/28
+// Exempt:           23
+// Human-reviewed:   0/28
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         29/29
+// Criteria:         28/28
 // Resource impact:  3/10 max
-// Unverified:       29
+// Unverified:       28
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -107,10 +107,6 @@ internal sealed class UbcX86Program(X86Code code)
 [StructLayout(LayoutKind.Explicit, Size = X86Layout.Bytes)]
 internal unsafe struct UbcX86Context
 {
-    /// <summary>Executes a span of instructions.</summary>
-    [FieldOffset(X86Layout.Execute)]
-    internal delegate* unmanaged<int, long, long, nint> Execute;
-
     /// <summary>Charges fuel.</summary>
     [FieldOffset(X86Layout.Settle)]
     internal delegate* unmanaged<int, long, nint> Settle;
@@ -218,7 +214,7 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=916D65
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=89D55C
     // Broiler-Falsified-If: emitted code is entered with a context, a frame or an address that is not of the operation on top, or an exception crosses an emitted frame
     // Broiler-Human:        PENDING
     public override void Run(UbcMachine machine)
@@ -230,7 +226,6 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
         }
 
         var context = default(UbcX86Context);
-        context.Execute = &Execute;
         context.Settle = &Settle;
         context.Call = &Call;
         context.Return = &Return;
@@ -248,14 +243,8 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
 
                 if (address == 0)
                 {
-                    if (run.Unmapped)
-                    {
-                        return;
-                    }
-
-                    // No entry point here: the loop takes one instruction and the place after it is tried.
-                    run.Over = !machine.Execute(machine.Index, machine.Index, machine.Index + 1);
-                    continue;
+                    // No code, or none that begins here: the run is left as it stands, which ends it as a violation.
+                    return;
                 }
 
                 ((delegate* unmanaged<UbcX86Context*, nint, void>)context.Code)(&context, address);
@@ -273,43 +262,6 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
         finally
         {
             current = outer;
-        }
-    }
-
-    /// <summary>
-    /// Emitted code's call for a span of instructions, its first in the low half of <paramref name="span"/> and
-    /// the one after its last in the high half: one when execution goes on right after the span, an address
-    /// when it goes on elsewhere, zero to leave.
-    /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=3C5877
-    // Broiler-Falsified-If: it answers one when execution goes on anywhere but right after the span in the same frame
-    // Broiler-Human:        PENDING
-    [UnmanagedCallersOnly]
-    private static nint Execute(int index, long fuel, long span)
-    {
-        var run = current!;
-
-        try
-        {
-            if (!run.Settle(fuel, 0))
-            {
-                return 0;
-            }
-
-            var machine = run.Machine;
-            var frame = machine.Depth;
-            var to = (int)(span >> 32);
-
-            if (!machine.Execute(index, (int)span, to))
-            {
-                return run.End();
-            }
-
-            return machine.Index == to && machine.Depth == frame ? run.GoOn() : run.Locate();
-        }
-        catch (Exception failure)
-        {
-            return run.Fail(failure);
         }
     }
 
@@ -430,10 +382,6 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
         // Broiler-Human:        PENDING
         internal bool Over { get; set; }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BD201E
-        // Broiler-Human:        PENDING
-        internal bool Unmapped { get; private set; }
-
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BDE025
         // Broiler-Human:        PENDING
         internal Exception? Failure { get; set; }
@@ -505,7 +453,7 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
         }
 
         /// <summary>The address the operation goes on at, with the context brought up to date, or zero.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=917AD6
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=8B0395
         // Broiler-Falsified-If: an address is answered while the context holds a plane, frames or a region the machine has replaced
         // Broiler-Human:        PENDING
         internal nint Locate()
@@ -533,7 +481,6 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
 
             if (context->Code == 0)
             {
-                Unmapped = true;
                 return 0;
             }
 

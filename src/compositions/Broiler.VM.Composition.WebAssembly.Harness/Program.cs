@@ -120,11 +120,9 @@ internal static class Program
 
         // THE COUNTS ARE OF EVERY RUN OF THIS PROCESS TOGETHER. A lane that compares two runs of one module runs
         // it twice in either form, so the totals of two processes given the same arguments can be compared.
-        var strict = args.Contains("--require-native", StringComparer.Ordinal);
-
-        if (strict || args.Contains("--count", StringComparer.Ordinal))
+        if (args.Contains("--count", StringComparer.Ordinal))
         {
-            ModuleVerification.Counts = new UbcInstructionCounts(strict);
+            ModuleVerification.Counts = new UbcInstructionCounts();
         }
 
         try
@@ -154,11 +152,6 @@ internal static class Program
 
         var table = WebAssemblyProfile.Registration.Tables[0];
         Console.WriteLine($"# instructions emitted={counts.Emitted.ToString(CultureInfo.InvariantCulture)} routine={counts.Routines.ToString(CultureInfo.InvariantCulture)} dispatched={counts.Dispatched.ToString(CultureInfo.InvariantCulture)}");
-
-        if (counts.HasRefused)
-        {
-            Console.WriteLine($"# --require-native: `{counts.RefusedName(table)}` was the first that would have been dispatched");
-        }
 
         foreach (var (name, dispatched, times) in counts.ByName(table))
         {

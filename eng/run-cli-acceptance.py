@@ -40,7 +40,7 @@ CONVENTIONS = ("x86-64-win64", "x86-64-sysv") if os.name == "nt" else ("x86-64-s
 # runs nothing: neither has an answer in another form to compare.
 OWN = {
     "--slice", "--numeric", "--value", "--value-flat", "--ubc", "--no-ubc", "--native", "--handle-stress",
-    "--help", "--version", "--closure", "--host-surface", "--count", "--require-native",
+    "--help", "--version", "--closure", "--host-surface", "--count",
 }
 
 

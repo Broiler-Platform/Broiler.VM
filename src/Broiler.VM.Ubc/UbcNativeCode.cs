@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   17
-// Annotated:        17/17
+// Relevant units:   16
+// Annotated:        16/16
 // Exempt:           23
-// Human-reviewed:   0/17
+// Human-reviewed:   0/16
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         17/17
+// Criteria:         16/16
 // Resource impact:  3/10 max
-// Unverified:       17
+// Unverified:       16
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -87,17 +87,6 @@ public abstract class UbcMachine
     // Broiler-Falsified-If: the array is not the one the family's handlers use at that moment
     // Broiler-Human:        PENDING
     public abstract System.Array? Region(byte region);
-
-    /// <summary>
-    /// Executes from the instruction at <paramref name="index"/> of the frame on top, charging each before it,
-    /// for as long as execution stays in that frame and between <paramref name="from"/> and
-    /// <paramref name="to"/>, and answers whether the operation goes on; if it does, <see cref="Program"/>,
-    /// <see cref="Unit"/> and <see cref="Index"/> say where. At least one instruction is executed.
-    /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=7D1268
-    // Broiler-Falsified-If: an instruction is executed that is outside the span and is not the first, or the operation goes on after the loop ended it
-    // Broiler-Human:        PENDING
-    public abstract bool Execute(int index, int from, int to);
 
     /// <summary>
     /// Charges <paramref name="fuel"/> for instructions already executed, <paramref name="frames"/> of it for frames

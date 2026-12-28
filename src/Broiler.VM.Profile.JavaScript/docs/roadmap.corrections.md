@@ -186,6 +186,7 @@ rather than a decision record.
 | [JSC-341](#jsc-341) | what the command line runs when no form is named, and the defaults of the descriptor over universal bytecode | The universal container in its bytecode form; larger defaults for artifacts, for what a program loads and for verifying both | The owner's decision of 2026-12-28 |
 | [JSC-342](#jsc-342) | what `--native` names on the command line, and when a machine that cannot run a form says so | The universal container's x86-64 form; a refusal by name before the program starts | The owner's decision D1 of 2026-12-28 |
 | [JSC-343](#jsc-343) | what the universal container's x86-64 form emits | Every ordinary function: its control flow, numbers, tests and frame variables as machine code, and one routine an operation for the rest of the core | Stage NAT-3 of the native execution roadmap, started by the owner on 2026-12-28 |
+| [JSC-344](#jsc-344) | what the universal container's x86-64 form dispatches | Nothing: every instruction is machine code or one routine, and a program with one that is neither is refused by name | Stage NAT-4 of the native execution roadmap, started by the owner on 2026-12-28 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14634,3 +14635,29 @@ cells: it shows the parameters as they are, and writing to it does not change th
 
 **Authority and date.** The owner started stages NAT-2 and NAT-3 on 2026-12-28, and on the same day decided that NAT-3 lands though its speed rule refused it
 (D7 of [the ledger](../../../docs/native-execution.status.md)).
+
+### JSC-344
+
+**Where:** [JSC-343](#jsc-343), on what is still dispatched, and [JSC-342](#jsc-342), on `--require-native`.
+
+**What they said.** "**What is still dispatched** is what NAT-4 covers: closures, literals, classes, iteration, suspension, `eval`, `with`, declarations and modules, an
+instruction at a time", and "`--require-native` ends a run at the first that emitted code did not execute or call one routine for."
+
+**What replaced it.** Each of those instructions is one routine, called at its own address with its operands named by where they stand and what the instruction
+says - a name, a count, a flag - read when the code was written. The routine and the dispatch body's arm call one method of the engine for what the
+instruction does.
+
+- **A frame that suspends** leaves its operands in its cells and says where it goes on; it is resumed at the emitted address of the instruction after, at the
+  handler around it for a throw, and at the `finally` around it for a return. No dispatch body is entered to resume one.
+- **A `yield*`** is entered again at its own address until the inner iterator is done.
+- **A function with a typed body** goes on in its cells through a routine when its arguments are not what that body assumes.
+- **There is nothing in the form that dispatches.** What let emitted code have the loop execute an instruction for it is gone from the universal bytecode's contract,
+  whose version is 5. A program with an instruction that has neither code nor a routine is refused by name when it is compiled, and refused when it is verified.
+- **`--require-native` is gone** with it: it is how the form behaves. `--count` still says what executed what.
+- **The exception is regular expressions,** by the owner's decision D4: a match is run by the machine inside the `Broiler.Regex` package, in this form as in every
+  other. `NAT-10` is where that would change.
+
+**What it does not change.** The bytecode form, any artifact's meaning, and the older native forms, which dispatch as they did. The departure
+[JSC-343](#jsc-343) records stands. No support claim and no figure follows.
+
+**Authority and date.** The owner started stage NAT-4 on 2026-12-28, with regular expressions as its named exception.

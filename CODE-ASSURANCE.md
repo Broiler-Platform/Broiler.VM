@@ -13,14 +13,14 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 336 |
-| Files carrying an annotation | 336 |
-| Code units | 11689 |
-| Relevant | 6686 |
-| Exempt by predicate | 5003 |
-| Annotated | 6686 of 6686 (100%) |
-| Human reviewed | 0 of 6686 (0%) |
-| Unverified | 6686 |
+| Files scanned | 338 |
+| Files carrying an annotation | 338 |
+| Code units | 11947 |
+| Relevant | 6880 |
+| Exempt by predicate | 5067 |
+| Annotated | 6880 of 6880 (100%) |
+| Human reviewed | 0 of 6880 (0%) |
+| Unverified | 6880 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6686 |
+| HUMAN_PENDING | 6880 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5003 |
+| EXEMPT | 5067 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1390 |
-| Low | 6796 |
+| Low | 6982 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -50,10 +50,10 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1645 |
-| Medium | 4275 |
-| High | 1969 |
-| Critical | 326 |
+| Low | 1672 |
+| Medium | 4328 |
+| High | 2072 |
+| Critical | 329 |
 | *not annotated* | 0 |
 
 ## Resource impact
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.5 / 10 |
-| Units scored | 6686 |
+| Units scored | 6880 |
 
 ## High-security review areas
 
@@ -127,7 +127,6 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Resume(UbcContinuation)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.RunHosted(UbcVerifiedProgram, int, int, IUbcValuePlane)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Run()` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, human line PENDING
-- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Execute(int, int, int)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Frames` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.PaidDepth` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Region(byte)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, human line PENDING
@@ -142,7 +141,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Unpaid()` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.FrameArray(int)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Observed(UbcInstructionRow?, byte)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, human line PENDING
-- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.RunLoop<TPace>()` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.RunLoop()` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Returned(ref UbcActivation, UbcVerifiedProgram, in UbcFrameRecord, in UbcInstruction, int, int, out VmExecutionStep)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Enter(UbcVerifiedProgram, int, int, int, int, int, int, int, bool)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Number(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, human line PENDING
@@ -176,7 +175,6 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.UbcX86Runner.CellAddress(UbcVerifiedProgram, int, int)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Runner.RunCells(long[], nint)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Run(UbcMachine)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, human line PENDING
-- `Broiler.VM.Emitter.X86.UbcX86Runner.Execute(int, long, long)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Settle(int, long)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Call(int, long, int)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Return(int, long)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, human line PENDING
@@ -223,11 +221,12 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Emit(UbcVerifiedProgram, bool, int, ulong, Predicate<ulong>?)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.End()` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.OnlyWords(UbcUnitCode)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
-- `Broiler.VM.Emitter.X86.X86UnitEmitter.Unit(UbcVerifiedProgram, UbcUnitCode)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, human line PENDING
-- `Broiler.VM.Emitter.X86.X86UnitEmitter.Spans(UbcVerifiedProgram, UbcUnitCode)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Unit(UbcVerifiedProgram, UbcUnitCode, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Written(UbcUnitCode, UbcCellUnit?)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Unwritable(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Inline(UbcVerifiedProgram, UbcUnitCode, in UbcInstruction)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Bound(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
-- `Broiler.VM.Emitter.X86.X86UnitEmitter.Span(int, int, bool[], int[])` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.HandOver(int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Targets(UbcVerifiedProgram, UbcUnitCode)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Instruction(int, in UbcInstruction, bool[])` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Entering(int, int, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, human line PENDING
@@ -873,7 +872,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsTypedCosts` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsTypedCosts.Read(JsUniversalCode, int, int, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
-- `Broiler.VM.Profile.JavaScript.JsCellLowering.Lower(JsNativeProgramImage, int, ReadOnlySpan<uint>, bool, JsTypedCosts?)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Lower(JsNativeProgramImage, int, ReadOnlySpan<uint>, int, JsTypedCosts?)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Typed(JsTypedCosts)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Begins()` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Bound(int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
@@ -891,13 +890,14 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Computes(int, UbcCellOperation)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Take(bool, out int, out int, out ulong, out long)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Compared(int, ref int, UbcCellOperation, JsCellRoutine)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
-- `Broiler.VM.Profile.JavaScript.JsCellLowering.Stepped(int, JsOpcode)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Does(int, ref int, JsCellRoutine, int, int, int, params ReadOnlySpan<int>)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Goes(int, JsCellRoutine, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.InTailPosition(int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellRoutines` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellRoutines.current` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellRoutines.Run(JsEngine.JsCellRun, IUbcUnitRunner, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellRoutines.Table()` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellRoutines.Settle(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
-- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Step(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellRoutines.Load(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadScoped(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadGlobal(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
@@ -948,6 +948,83 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsCellRoutines.Construct(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellRoutines.Return(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellRoutines.Throw(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.NewArguments(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadNewTarget(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.RestArguments(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DeclareGlobal(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DeclareLexical(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.InitialiseLexical(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DeleteGlobal(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.PushObjectScope(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ResolveName(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadEvalName(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.StoreEvalName(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadEvalNameWithBase(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DeleteEvalName(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.WithBaseObject(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.StoreEvalVariable(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SetEvalVariable(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.NewArray(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.GetObjectBinding(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SetObjectBinding(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DefineField(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DefineIndexed(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SetPrototypeLiteral(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DefineAccessor(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ArrayAppend(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ArrayHoles(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SpreadArray(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SpreadObject(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DeleteProperty(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DeleteIndex(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Closure(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DefineMethod(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadSuperProperty(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadSuperPropertyKeepKey(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.StoreSuperProperty(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.NewClass(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DefineClassElement(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.RunStaticElements(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.NewPrivateName(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadPrivate(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.StorePrivate(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.HasPrivate(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SuperCall(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SuperCallSpread(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SuperCallForwarded(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.RequireCoercible(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ToPropertyKey(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.GetTemplateObject(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.GetTemplateObjectWide(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ForInStart(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ForInNext(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateStart(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateNext(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateRest(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateClose(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateStartAsync(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateNextAsync(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateAwaitStep(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateCloseAsync(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateCloseCheck(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadImport(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ThrowImmutable(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ThrowReferenceError(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ImportCall(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ImportMeta(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DisposeScope(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DisposeAdd(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DisposeFold(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DisposeStep(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DisposeEnd(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.CallEval(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.CallEvalSpread(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.CallSpread(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ConstructSpread(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.EnterBody(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.YieldDelegate(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Yield(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Await(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCloneCarrier` in `src/Broiler.VM.Profile.JavaScript/JsClone.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCloneCarrier.MaxEntries` in `src/Broiler.VM.Profile.JavaScript/JsClone.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCloneCarrier.MaxBytes` in `src/Broiler.VM.Profile.JavaScript/JsClone.cs` - Security=High, human line PENDING
@@ -997,10 +1074,36 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsEngine.LegacyArguments(JsScriptFunction)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.InTailPosition(JsProgram, int, int, int, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.BindParameters(JsProgram, JsCodeUnit, JsScriptFunction, JsFrame, JsValue, JsValue[])` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.WithBaseObject(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Closure(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.LoadSuperProperty(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.LoadSuperPropertyKeepKey(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.StoreSuperProperty(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.NewClass(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.DefineClassElement(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.NewPrivateName(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.LoadPrivate(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.StorePrivate(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.SuperCall(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.SuperCallSpread(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.SuperCallForwarded(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.CallEval(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.CallEvalSpread(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.CallSpread(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.ConstructSpread(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Suspend(long, long, long, JsSuspension)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Leave(JsNativeActivation, JsFrame, int, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.EnterBody(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.YieldDelegate(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Active(JsNativeActivation)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Replaces(JsNativeActivation, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Evaluates(JsNativeActivation, long, JsValue, JsValue, JsValue[], bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.RunCells(JsNativeActivation)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.CellsLie(JsProgram, IUbcUnitRunner)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.Flatten(JsNativeActivation, JsCellUnit)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.GoOnOverCells(JsNativeActivation, JsCellUnit, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.Resume(JsNativeActivation, JsFrame)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.TryLand(JsNativeActivation, JsReturnSignal)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Context` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.At(JsNativeActivation, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=Critical, human line PENDING
@@ -1010,8 +1113,6 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Elsewhere(JsNativeActivation, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Record(JsNativeActivation, in JsCellLoad)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Answer(JsNativeActivation, long, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, human line PENDING
-- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Step(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, human line PENDING
-- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.StepAt(JsNativeActivation, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Replaced(JsNativeActivation)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.LoadScoped(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.StoreScoped(long, long, long, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, human line PENDING
@@ -1063,6 +1164,11 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsEngine.CompleteImport(string, string, JsPromiseObject)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Imports.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.TryOwnRequest(JsProgram, string, string, out (JsProgram Program, int Index))` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Imports.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.MediatedModule(string, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Imports.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.SetEvalVariableOf(JsEnvironment, int, string, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.BaseOfName(JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.ReadSuper(JsScriptFunction?, JsValue, JsCell?, ref JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.WriteSuper(JsScriptFunction?, JsValue, JsCell?, JsValue, JsValue, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.PrivateName(JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.DrainJobs()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Jobs.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.StepOneJob(out JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Jobs.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.DropPendingJobs()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Jobs.cs` - Security=High, human line PENDING
@@ -1397,6 +1503,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsUniversalVerifier.Context` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsFamily` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsFamily.Handle(ref UbcActivation, byte, ulong)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsFamily.GoOnOverCells(ref UbcActivation, ulong)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.allowance` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.widened` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, human line PENDING
@@ -2291,7 +2398,6 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Ubc.UbcMachine.Frames` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, human line PENDING
 - `Broiler.VM.Ubc.UbcMachine.PaidDepth` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, human line PENDING
 - `Broiler.VM.Ubc.UbcMachine.Region(byte)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, human line PENDING
-- `Broiler.VM.Ubc.UbcMachine.Execute(int, int, int)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, human line PENDING
 - `Broiler.VM.Ubc.UbcMachine.Settle(ulong, ulong)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, human line PENDING
 - `Broiler.VM.Ubc.UbcMachine.Call(int, int)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, human line PENDING
 - `Broiler.VM.Ubc.UbcMachine.Return(int)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, human line PENDING
@@ -2366,8 +2472,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 2452 |
-| Units required to carry one | 2295 |
+| Units carrying a criterion | 2558 |
+| Units required to carry one | 2401 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -2394,14 +2500,14 @@ that the rule is reviewable in one place rather than in several hundred.
 
 | Case | Units |
 |---|---:|
-| TrivialPropertyOrAccessor | 1612 |
-| ParameterAssigningConstructor | 151 |
-| TrivialExpressionBodiedMember | 82 |
+| TrivialPropertyOrAccessor | 1610 |
+| ParameterAssigningConstructor | 150 |
+| TrivialExpressionBodiedMember | 80 |
 | CompilerSuppliedRecordOrEnumMember | 28 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 962 |
-| EnumMemberOfADeclaredVocabulary | 1985 |
+| FieldDeclaringStorage | 957 |
+| EnumMemberOfADeclaredVocabulary | 2059 |
 | DeclaredInSource | 63 |
 
 ## Per-unit exemptions
@@ -2483,7 +2589,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-11689 of them, exempt and relevant alike - with the fingerprint of its declaration.
+11947 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in
@@ -2491,7 +2597,7 @@ this component has moved off `PENDING`. What the manifest adds is that a unit th
 predicate treats as trivial is no longer invisible: a semantic change to one moves a value
 in a generated file the gate compares byte for byte. Rule J7 holds the manifest to the tree.
 
-Beside the units it lists **every covered file** - 336 of them - with a
+Beside the units it lists **every covered file** - 338 of them - with a
 fingerprint over the complete token stream of its compilation unit. A unit entry exists only
 for a declaration kind the scanner enumerates, and an enumeration is a whitelist: an
 `[assembly: ...]` attribute is a member of nothing and can be in no unit at all.

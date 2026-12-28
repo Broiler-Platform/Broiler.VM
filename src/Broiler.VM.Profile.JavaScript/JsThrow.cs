@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   5
 // Annotated:        5/5
-// Exempt:           6
+// Exempt:           5
 // Human-reviewed:   0/5
 // IP risk:          Low
 // Security risk:    Medium
@@ -76,7 +76,7 @@ internal sealed class JsAbort : System.Exception
 }
 
 /// <summary>The stops that are not JavaScript exceptions.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4A605B
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F162B4
 // Broiler-Human:        PENDING
 internal enum JsAbortKind
 {
@@ -88,7 +88,4 @@ internal enum JsAbortKind
 
     /// <summary>The interpreter reached a state its verifier should have made unreachable.</summary>
     InternalDefect = 2,
-
-    /// <summary>The run may dispatch nothing, and an instruction would have been.</summary>
-    NotNative = 3,
 }

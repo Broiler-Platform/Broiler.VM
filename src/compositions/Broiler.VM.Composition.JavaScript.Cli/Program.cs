@@ -251,11 +251,11 @@ internal static class Program
             return ExitCodes.Usage;
         }
 
-        var counting = new Counting(args.Contains("--count", StringComparer.Ordinal), args.Contains("--require-native", StringComparer.Ordinal));
+        var counting = args.Contains("--count", StringComparer.Ordinal);
 
-        if (slice && (counting.Counts || counting.RequiresNative))
+        if (slice && counting)
         {
-            Console.Error.WriteLine("broiler-js: --count and --require-native are of the wide and numeric surfaces, and --slice is neither");
+            Console.Error.WriteLine("broiler-js: --count is of the wide and numeric surfaces, and --slice is neither");
             return ExitCodes.Usage;
         }
 
@@ -553,7 +553,7 @@ internal static class Program
         bool handleStress,
         LoadAllowances loads,
         UniversalForm? universal,
-        Counting counting)
+        bool counting)
     {
         // ONE FILE AND MANY FILES ARE REPORTED DIFFERENTLY, on purpose. Asked to run one program a
         // host should print what the program produced and nothing else, so its output can be piped.
@@ -888,7 +888,7 @@ internal static class Program
         "--module", "--check", "--all", "--quiet", "--fuel", "--max-depth", "--closure",
         "--slice", "--strict", "--sweep", "--wall", "--call-depth", "--live-bytes", "--help",
         "--version", "--numeric", "--native", "--host-surface", "--runtime", "--value", "--value-flat",
-        "--handle-stress", "--artifact-bytes", "--nested-load-bytes", "--ubc", "--no-ubc", "--count", "--require-native",
+        "--handle-stress", "--artifact-bytes", "--nested-load-bytes", "--ubc", "--no-ubc", "--count",
     ];
 
     /// <summary>
@@ -1068,10 +1068,11 @@ internal static class Program
         Console.WriteLine("  --native [<backend>]");
         Console.WriteLine("              run as machine code, with the backend of this process's own platform");
         Console.WriteLine("              unless one is named. Over the wide surface it is the universal");
-        Console.WriteLine("              container's x86-64 form. EVERY FUNCTION IS EMITTED, and not every");
-        Console.WriteLine("              instruction: closures, literals, classes, iteration, suspension and");
-        Console.WriteLine("              eval are dispatched as in the bytecode form, and --count says how");
-        Console.WriteLine("              much. A machine that cannot run the form refuses it by name.");
+        Console.WriteLine("              container's x86-64 form. NOTHING IN IT IS INTERPRETED: an");
+        Console.WriteLine("              instruction is machine code or a call of the one compiled routine");
+        Console.WriteLine("              for it, code loaded at run time included. The one exception is the");
+        Console.WriteLine("              matching of regular expressions, which a library does. A machine");
+        Console.WriteLine("              that cannot run the form refuses it by name.");
         Console.WriteLine("              With --numeric it is that surface's own form, and with --no-ubc the");
         Console.WriteLine("              baseline form over the wide one, which --native alone meant until");
         Console.WriteLine("              2026-12-28.");
@@ -1127,11 +1128,9 @@ internal static class Program
         Console.WriteLine("  --count     say on standard error what executed the program's instructions: machine");
         Console.WriteLine("              code (emitted), one runtime routine that machine code called for the");
         Console.WriteLine("              operation (routine), or something that read the instruction to find");
-        Console.WriteLine("              out what to do (dispatched), with the kinds of the last two");
-        Console.WriteLine("  --require-native");
-        Console.WriteLine("              end the run, by name and with exit 4, at the first instruction that");
-        Console.WriteLine("              would be dispatched. Nearly every program of the wide surface is");
-        Console.WriteLine("              refused by it today");
+        Console.WriteLine("              out what to do (dispatched), with the kinds of the last two. The");
+        Console.WriteLine("              x86-64 form has nothing that dispatches one, so it says none of any");
+        Console.WriteLine("              program; what no code can be written for is refused by name");
         Console.WriteLine("  --handle-stress");
         Console.WriteLine("              run a value-form program with its handle table compacting at every");
         Console.WriteLine("              helper call, so a word that names a handle nothing roots is an");

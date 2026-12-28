@@ -31,6 +31,9 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STEPS = ("fixture", "wasm", "wasm-spec", "cli", "programs", "test262")
 
+# Run only when named: the whole suite in both forms is the better part of an hour.
+ALONE = ("test262-whole",)
+
 # WHAT OF THE SUITE IS RUN IN BOTH FORMS. A selection, chosen for what leaves the loop and comes back to it:
 # exceptions, suspension, callbacks out of the library, code loaded at run time and modules. A whole run is a
 # bundle's and not this script's.
@@ -76,7 +79,7 @@ def fixture():
 
 def wasm():
     code, output = run(
-        ["dotnet", built("Broiler.VM.Composition.WebAssembly.Harness"), "--native", "--count", "--require-native",
+        ["dotnet", built("Broiler.VM.Composition.WebAssembly.Harness"), "--native", "--count",
          "--corpus", os.path.join("src", "tests", "wasm", "corpus")], interesting)
     return code == 0 and "# form x86-64-" in output and "emitted=0 " not in output and "dispatched=0" in output
 
@@ -130,12 +133,12 @@ def cli():
 
 def programs():
     code, _ = run(
-        [sys.executable, os.path.join("eng", "check-native-programs.py"), "--programs", "240", "--jobs", "4"],
+        [sys.executable, os.path.join("eng", "check-native-programs.py"), "--programs", "240", "--fuel-every", "6", "--jobs", "4"],
         lambda line: line.startswith(("seed", "the programs")) or line.endswith("between the forms"))
     return code == 0
 
 
-def test262():
+def test262(whole=False):
     pins = os.path.join(ROOT, "src", "tests", "conformance", "pins")
     verdicts = {}
 
@@ -152,7 +155,7 @@ def test262():
             code, output = run(
                 [sys.executable, os.path.join("eng", "run-test262.py"), "--suite", suite,
                  "--form", form, "--wall", "60000", "--jobs", str(os.cpu_count() or 2), "--out", out,
-                 *[word for tree in SUBTREES for word in ("--dir", tree)]], lambda line: False)
+                 *[word for tree in (() if whole else SUBTREES) for word in ("--dir", tree)]], lambda line: False)
             report = os.path.join(out, "test262.report")
 
             if not os.path.isfile(report):
@@ -181,12 +184,17 @@ def test262():
     return not differing and len(verdicts["ubc-native"]) != 0
 
 
+
+def test262_whole():
+    return test262(whole=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("steps", nargs="*", metavar="step", help="which of " + ", ".join(STEPS) + " to run; all when none is named")
+    parser.add_argument("steps", nargs="*", metavar="step", help="which of " + ", ".join(STEPS + ALONE) + " to run; all but the last when none is named")
     arguments = parser.parse_args()
     chosen = arguments.steps or list(STEPS)
-    unknown = [step for step in chosen if step not in STEPS]
+    unknown = [step for step in chosen if step not in STEPS + ALONE]
 
     if unknown:
         raise SystemExit("no step is called " + ", ".join(unknown))

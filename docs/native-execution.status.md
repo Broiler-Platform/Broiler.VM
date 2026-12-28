@@ -3,7 +3,7 @@
 
 # Everything native when native is asked for — status ledger
 
-**Last updated:** 2026-12-28 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision).
+**Last updated:** 2026-12-28 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision; NAT-4 owns code).
 
 This file records what has happened to the stages of [the native execution roadmap](native-execution.roadmap.md),
 which says what each is and what would count. It carries no figure and makes no claim about speed. The words in the
@@ -19,7 +19,8 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | NAT-1 One native form | `In progress` | **Every clause met on retained evidence; not accepted.** The Windows form was executed for the first time. No whole run of test262 was made on Windows, and the stage does not ask for one | [bundle nat-1-001](evidence/nat-1-001/README.md) |
 | NAT-2 WebAssembly, wholly native | `In progress` | **Every clause met on retained evidence; not accepted.** On Linux and Windows the pinned suite gives every verdict the bytecode form gives with nothing dispatched, and random programs of several units stop at the same instruction, the same call and the same fuel | [bundle nat-2-001](evidence/nat-2-001/README.md) |
 | NAT-3 JavaScript's core | `In progress` | Built, **refused by [the rule](evidence/nat-0-001/decision-rule.md) three times, and landed by the owner's decision D7**; not accepted. Each refusal is of clause 3, that the bytecode form has not moved; the last is of one program, whose instructions did not change. **That clause stays unmet.** Clause 2, that the native form is not slower, held for every program each time, and every other clause is met on retained evidence | [bundle nat-3-001](evidence/nat-3-001/README.md) |
-| NAT-4 to NAT-9 | `Not started` | all; `throw` and the handlers it finds came with NAT-3 | none |
+| NAT-4 All of JavaScript | `In progress` | Built. No instruction is dispatched, and nothing in the form can dispatch one. **Open:** the whole of test262 on Windows, which the stage asks for on both platforms, and a bundle | none yet |
+| NAT-5 to NAT-9 | `Not started` | all | none |
 | NAT-10, NAT-11 | `Not started` | optional; NAT-10 waits on D4 | none |
 
 ## Decisions
@@ -29,7 +30,7 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | D1 what `--native` alone means | **taken 2026-12-28** by the owner: the universal x86-64 form ([JSC-342](../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-342)) |
 | D2 whether a direct call of a compiled runtime routine counts as native | **taken 2026-12-28** by the owner: it does |
 | D3 a machine with no backend | open; the code refuses by name, as the roadmap recommends and as it did before |
-| D4 regular expressions | open, needed before NAT-4 |
+| D4 regular expressions | **taken 2026-12-28** by the owner, in starting NAT-4 on that question: a named exception for it. Whether they are compiled is NAT-10's |
 | D5 where guest data lives | open, on NAT-5's measurement |
 | D6 the older native forms (UBC-D-1) | open |
 | D7 whether NAT-3 lands though the rule refused it | **taken 2026-12-28** by the owner: it lands, on [bundle nat-3-001](evidence/nat-3-001/README.md). The verdict stays a refusal and the rule stays as it is for the stages after it |
@@ -52,6 +53,9 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 - **JavaScript is lowered to steps over cells** by its own profile, and not by a row of the instruction table as the roadmap's section 8
   expected. A row can say "if both are numbers"; it cannot say where an operand stands or which variables are the frame's, and
   that is where the calls out of emitted code are saved. The steps are as free of language as a row would have been.
+- **The contract moved again at NAT-4.** `UbcContract.Version` is 5: a native form's runner can no longer ask the loop to execute an instruction, so a family whose
+  rows have neither a sequence nor a routine has no native form, and its programs are refused by name. The fixture family has such rows on purpose; three of its others
+  became routines.
 - **An operand may be named to a routine by where it is**, a variable in a record or a global among them, so that `a.b` is one call. The
   routine reads a place, whose kind was chosen when the code was written, and no instruction. A load made so is counted as a routine's.
 - **A copy of a reference between two cells is a routine too**, because emitted code may not move one. It is counted with the instruction

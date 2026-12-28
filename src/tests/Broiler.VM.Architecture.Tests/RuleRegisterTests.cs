@@ -441,10 +441,12 @@ public sealed class RuleRegisterTests
         // its time zone tables, the calendar crates and their table, now regenerated with the time data
         // home's generator (JSD-0076). All four were Active in fact before they had rows; registering
         // them moves the Active count by four, and no other count moves.
-        Assert.Equal(129, byStatus["Active"]);
+        // Stage NAT-4 of docs/native-execution.roadmap.md adds X5: what runs a program in the universal x86-64 form reaches
+        // nothing that dispatches (2026-12-28). Active when minted; no other count moves.
+        Assert.Equal(130, byStatus["Active"]);
         Assert.Equal(0, byStatus.GetValueOrDefault("Vacuous"));
         Assert.Equal(1, byStatus["Deferred"]);
-        Assert.Equal(130, Loaded.Rules.Count);
+        Assert.Equal(131, Loaded.Rules.Count);
     }
 
     private static Register Load()

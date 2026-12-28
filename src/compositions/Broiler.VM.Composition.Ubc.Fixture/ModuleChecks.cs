@@ -33,7 +33,7 @@ internal struct ModuleFamily : IUbcFamily
         [.. Enum.GetValues<UbcPrimitive>().Where(static p => UbcPrimitives.IsDefined(p) && UbcPrimitives.IsRegionAccess(p) && p != UbcPrimitive.RegionSize)];
 
     internal static UbcFamilyRegistration<ModuleFamily> Registration { get; } =
-        new(Identity, [Table()], new Admitting(), authoredUbcContractVersion: 4);
+        new(Identity, [Table()], new Admitting(), authoredUbcContractVersion: 5);
 
     internal static VmProfileDescriptor Descriptor(UbcForm form) =>
         UbcDescriptors.Build(Registration, OperationsFamily.Declaration(Identity), UbcEmitterSet.Create(form));
@@ -72,7 +72,7 @@ internal struct ModuleFamily : IUbcFamily
             Grow, "module.grow", UbcOperandShape.None, UbcEffect.Listed([UbcSlotType.I32], [UbcSlotType.I32]), UbcTarget.None,
             UbcInstructionKind.Dynamic, cost: 2, inline: UbcInline.Routine));
         rows.Add(new UbcInstructionRow(
-            Note, "module.note", UbcOperandShape.None, UbcEffect.Listed([UbcSlotType.I64], []), UbcTarget.None, UbcInstructionKind.Dynamic, cost: 3));
+            Note, "module.note", UbcOperandShape.None, UbcEffect.Listed([UbcSlotType.I64], []), UbcTarget.None, UbcInstructionKind.Dynamic, cost: 3, inline: UbcInline.Routine));
 
         return UbcInstructionTable.TryCreate(
             Identity, 1, Manifest, rows, [],
@@ -130,7 +130,12 @@ internal struct ModuleFamily : IUbcFamily
     }
 
     /// <inheritdoc/>
-    public static UbcRoutine? Routine(byte familyOpcode) => familyOpcode == Grow ? Growing : null;
+    public static UbcRoutine? Routine(byte familyOpcode) => familyOpcode switch
+    {
+        Grow => Growing,
+        Note => static (ref UbcActivation activation, ulong operand) => Handle(ref activation, Note, operand),
+        _ => null,
+    };
 
     private static UbcStatus Growing(ref UbcActivation activation, ulong operand)
     {
@@ -373,7 +378,7 @@ internal static class ModuleChecks
             }
         }
 
-        return (Name, seen.Count > 10 && both.Emitted > both.Dispatched,
+        return (Name, seen.Count > 10 && both.Emitted > 0 && both.Dispatched == 0,
             $"{seeds} programs of several units under four ceilings each: {string.Join(", ", seen.Select(static pair => $"{pair.Value} {pair.Key}"))}; " +
             $"{both.Emitted} emitted, {both.Routines} routine, {both.Dispatched} dispatched");
     }

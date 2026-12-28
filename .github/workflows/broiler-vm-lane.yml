@@ -43,10 +43,10 @@
 # This is one lane definition with two callers - broiler-vm.yml on every push and pull request,
 # broiler-vm-full.yml on a release tag, a schedule and a button - because the alternative was two
 # copies of six hundred lines of prose that would have drifted apart on the first edit. What a
-# caller chooses is the RID matrix, the fuzz iteration count, the Octane benchmark selection and
-# whether the emulator runs. It does not choose what any check MEANS, and it cannot skip one: a
+# caller chooses is the RID matrix, the fuzz iteration count, the Octane benchmark selection, how much
+# of test262 the machine-code form is held to (since 2026-12-28) and whether the emulator runs. It does not choose what any check MEANS, and it cannot skip one: a
 # lane that could disable a check per caller would be two gates wearing one name. Each of those
-# four is a DEPTH - the sessions run at whatever the count is, the workload runs on every cell
+# five is a DEPTH - the sessions run at whatever the count is, the workload runs on every cell
 # whatever the selection is, and the false branch of the emulator switch still builds the head.
 #
 # SINCE 2026-10-19 broiler-vm.yml does not enter this file on a push to main whose tree its pull
@@ -95,6 +95,13 @@ on:
           Whether to boot the emulator. When false the mobile solution is still BUILT, so a head
           that stops compiling is a red job on every push rather than a discovery at release.
         required: true
+        type: boolean
+      whole-test262:
+        description: >
+          Whether the machine-code form of universal bytecode is held to the whole of test262 on both of its conventions, or to the
+          selection every lane runs. It is the better part of an hour on each.
+        required: false
+        default: false
         type: boolean
       octane-benchmarks:
         description: >
@@ -161,7 +168,7 @@ jobs:
       matrix:
         os: [ubuntu-24.04, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: ${{ inputs.whole-test262 && 150 || 45 }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
@@ -199,7 +206,7 @@ jobs:
       - name: JavaScript programs made at random, in both forms
         run: python eng/check-native-form.py programs
       - name: A selection of the pinned JavaScript suite in both forms
-        run: python eng/check-native-form.py test262
+        run: python eng/check-native-form.py ${{ inputs.whole-test262 && 'test262-whole' || 'test262' }}
 
   # Everything that is a property of the source rather than of the machine. It runs once, because
   # running it per platform would multiply the cost without multiplying the evidence: a rule about

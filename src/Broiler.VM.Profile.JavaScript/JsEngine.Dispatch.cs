@@ -134,7 +134,7 @@ internal sealed partial class JsEngine
     /// instruction pointer are integers and are handed back when the step stops.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=BC8544
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=E48C60
     // Broiler-Falsified-If: an instantiation over a per-opcode step mode runs more or fewer than one charged instruction per call, the block instantiation stops anywhere but at the first boundary after its first instruction at which JsBaselineBlocks.StopsAfter holds, or the interpreted instantiation behaves differently from the loop before it was made generic
     // Broiler-Human:        PENDING
     internal JsValue ExecuteCore<TMode>(JsProgram program, int unitIndex, JsEnvironment? environment, JsValue thisValue, JsValue[] actualArguments, JsScriptFunction? self,
@@ -378,20 +378,10 @@ internal sealed partial class JsEngine
                             }
 
                         case JsOpcode.RestArguments:
-                            {
-                                var from = U16(code, pc);
-                                var rest = Realm.NewArray();
+                            stack[sp++] = RestOf(actualArguments, U16(code, pc));
+                            pc += 3;
+                            break;
 
-                                for (var at = from; at < actualArguments.Length; at++)
-                                {
-                                    Charge(1);
-                                    rest.Push(actualArguments[at]);
-                                }
-
-                                stack[sp++] = JsValue.Object(rest);
-                                pc += 3;
-                                break;
-                            }
 
                         case JsOpcode.LoadScoped:
                             {
@@ -549,21 +539,10 @@ internal sealed partial class JsEngine
                             }
 
                         case JsOpcode.DeleteGlobalBinding:
-                            {
-                                var name = names[U16(code, pc)];
+                            stack[sp++] = DeleteGlobal(names[U16(code, pc)]);
+                            pc += 3;
+                            break;
 
-                                // A LEXICAL BINDING IS NOT A PROPERTY AND IS NOT DELETABLE, and a name
-                                // neither half carries was never there to keep - which the language
-                                // answers `true` for, not with the `ReferenceError` a READ of the same
-                                // name would give.
-                                stack[sp++] = JsValue.Boolean(
-                                    (!Realm.HasLexicals || !Realm.TryLexical(name, out _)) &&
-                                    (!Realm.GlobalObject.HasOwnProperty(name) ||
-                                        Realm.GlobalObject.DeleteOwnProperty(name)));
-
-                                pc += 3;
-                                break;
-                            }
 
                         case JsOpcode.DeclareGlobalLet:
                             Realm.DeclareLexical(names[U16(code, pc)], mutable: true);
@@ -576,38 +555,16 @@ internal sealed partial class JsEngine
                             break;
 
                         case JsOpcode.InitialiseGlobalLexical:
-                            {
-                                var name = names[U16(code, pc)];
+                            InitialiseLexical(names[U16(code, pc)], stack[--sp]);
+                            pc += 3;
+                            break;
 
-                                if (!Realm.TryLexical(name, out var bound))
-                                {
-                                    throw new JsAbort(
-                                        JsAbortKind.InternalDefect,
-                                        "a lexical initialiser named no binding");
-                                }
-
-                                bound.Value = stack[--sp];
-                                bound.Initialised = true;
-                                pc += 3;
-                                break;
-                            }
 
                         case JsOpcode.DeclareGlobal:
-                            {
-                                var name = names[U16(code, pc)];
+                            DeclareGlobalVariable(names[U16(code, pc)]);
+                            pc += 3;
+                            break;
 
-                                if (!Realm.GlobalObject.HasOwnProperty(name))
-                                {
-                                    Realm.GlobalObject.SetOwnProperty(
-                                        name,
-                                        JsProperty.Data(
-                                            JsValue.Undefined,
-                                            JsPropertyAttributes.Writable | JsPropertyAttributes.Enumerable));
-                                }
-
-                                pc += 3;
-                                break;
-                            }
 
                         case JsOpcode.PushScope:
                             scopes.Add(new JsEnvironment(U16(code, pc), scopes[^1]));
@@ -615,13 +572,10 @@ internal sealed partial class JsEngine
                             break;
 
                         case JsOpcode.PushObjectScope:
-                            // The coercion is charged like the allocation it usually is: a String or
-                            // a Number operand builds a wrapper object here, and `with (null)` is
-                            // the TypeError `ToObject` already throws.
-                            Charge(4);
-                            scopes.Add(new JsEnvironment(ToObject(stack[--sp]), scopes[^1]));
+                            scopes.Add(ObjectScope(stack[--sp], scopes[^1]));
                             pc++;
                             break;
+
 
                         case JsOpcode.ResolveName:
                             stack[sp++] = ResolveName(scopes, code[pc + 1], names[U16(code, pc + 1)]);
@@ -657,26 +611,11 @@ internal sealed partial class JsEngine
                             break;
 
                         case JsOpcode.LoadEvalNameWithBase:
-                            {
-                                var name = names[U16(code, pc + 1)];
-                                var binding = ResolveEvalName(EvalBoundary(scopes, code[pc + 1]), name);
+                            stack[sp] = EvalNameWithBase(EvalBoundary(scopes, code[pc + 1]), names[U16(code, pc + 1)], out stack[sp + 1]);
+                            sp += 2;
+                            pc += 4;
+                            break;
 
-                                if (binding.Object is { } holder)
-                                {
-                                    stack[sp++] = GetProperty(JsValue.Object(holder), name);
-                                    stack[sp++] = holder is JsEvalVariables
-                                        ? JsValue.Undefined
-                                        : JsValue.Object(holder);
-                                }
-                                else
-                                {
-                                    stack[sp++] = ReadEvalBinding(binding, name, false);
-                                    stack[sp++] = JsValue.Undefined;
-                                }
-
-                                pc += 4;
-                                break;
-                            }
 
                         case JsOpcode.DeleteEvalName:
                             stack[sp++] = DeleteEvalName(
@@ -700,35 +639,19 @@ internal sealed partial class JsEngine
                         // SJL-15.3's window 1, under the owner's answer 34): a declarative record's
                         // SetMutableBinding for a name it holds no slot for.
                         case JsOpcode.SetEvalVariable:
-                            {
-                                var record = scopes[^1].Ancestor(code[pc + 1]);
+                            SetEvalVariableOf(scopes[^1], code[pc + 1], names[U16(code, pc + 1)], stack[--sp]);
+                            pc += 4;
+                            break;
 
-                                // (Revised 2026-12-01, after review: the check is that the record is declarative, an
-                                // object record's or an eval view's being the executor's defect, as the instruction's
-                                // documentation says; compiled code names a function's variable environment. The
-                                // message read "an eval variable's record is no function's".)
-                                if (record is null || record.Binding is not null || record.EvalView is not null)
-                                {
-                                    throw new JsAbort(
-                                        JsAbortKind.InternalDefect, "an eval variable's record is not declarative");
-                                }
-
-                                SetEvalVariable(record, names[U16(code, pc + 1)], stack[--sp]);
-                                pc += 4;
-                                break;
-                            }
 
                         // THE RECEIVER OF A CALL THROUGH A NAME A SEARCH ANSWERED: the object for a
                         // `with` record, `undefined` for a function's eval variables, which no guest
                         // code may hold (JSeal V15).
                         case JsOpcode.WithBaseObject:
-                            if (stack[sp - 1].IsObject && stack[sp - 1].AsObject() is JsEvalVariables)
-                            {
-                                stack[sp - 1] = JsValue.Undefined;
-                            }
-
+                            stack[sp - 1] = BaseOfName(stack[sp - 1]);
                             pc++;
                             break;
+
 
                         case JsOpcode.PopScope:
                             scopes.RemoveAt(scopes.Count - 1);
@@ -748,18 +671,13 @@ internal sealed partial class JsEngine
                         case JsOpcode.NewArray:
                             {
                                 var count = U16(code, pc);
-                                var array = new JsArray(Realm.ArrayPrototype);
-
-                                for (var at = 0; at < count; at++)
-                                {
-                                    array.Push(stack[sp - count + at]);
-                                }
-
                                 sp -= count;
-                                stack[sp++] = JsValue.Object(array);
+                                stack[sp] = ArrayOf(stack.AsSpan(sp, count));
+                                sp++;
                                 pc += 3;
                                 break;
                             }
+
 
                         case JsOpcode.GetProperty:
                             {
@@ -784,39 +702,18 @@ internal sealed partial class JsEngine
                         // and one a getter or `Symbol.unscopables` removed since the search is a
                         // ReferenceError in strict code (GetBindingValue, SetMutableBinding).
                         case JsOpcode.GetObjectBinding:
-                            {
-                                var name = names[U16(code, pc)];
-                                var holder = stack[sp - 1].AsObject();
+                            stack[sp - 1] = ReadObjectBinding(stack[sp - 1], names[U16(code, pc)], unit.IsStrictAt(current));
+                            pc += 3;
+                            break;
 
-                                stack[sp - 1] = HasProperty(holder, name)
-                                    ? GetProperty(stack[sp - 1], name)
-                                    : unit.IsStrictAt(current)
-                                        ? ThrowReferenceError(name + " is not defined")
-                                        : JsValue.Undefined;
-
-                                pc += 3;
-                                break;
-                            }
 
                         case JsOpcode.SetObjectBinding:
-                            {
-                                var name = names[U16(code, pc)];
-                                var value = stack[--sp];
-                                var target = stack[--sp];
+                            WriteObjectBinding(stack[sp - 2], names[U16(code, pc)], stack[sp - 1], unit.IsStrictAt(current));
+                            stack[sp - 2] = stack[sp - 1];
+                            sp--;
+                            pc += 3;
+                            break;
 
-                                // THE PROPERTY IS ASKED FOR IN SLOPPY CODE TOO, because `stillExists` is
-                                // step 1 of SetMutableBinding whatever the mode, and a proxy sees the
-                                // question. Until 2026-10-04 sloppy code skipped it (JSC-258).
-                                if (!HasProperty(target.AsObject(), name) && unit.IsStrictAt(current))
-                                {
-                                    ThrowReferenceError(name + " is not defined");
-                                }
-
-                                SetProperty(target, name, value, unit.IsStrictAt(current));
-                                stack[sp++] = value;
-                                pc += 3;
-                                break;
-                            }
 
                         case JsOpcode.GetIndex:
                             {
@@ -839,13 +736,11 @@ internal sealed partial class JsEngine
                             }
 
                         case JsOpcode.DefineField:
-                            stack[sp - 2].AsObject().SetOwnProperty(
-                                names[U16(code, pc)],
-                                JsProperty.Data(stack[sp - 1], JsPropertyAttributes.Default));
-
+                            DefineLiteralField(stack[sp - 2], names[U16(code, pc)], stack[sp - 1]);
                             sp--;
                             pc += 3;
                             break;
+
 
                         case JsOpcode.DefineIndexed:
                             {
@@ -857,81 +752,39 @@ internal sealed partial class JsEngine
                             }
 
                         case JsOpcode.SetPrototypeLiteral:
-                            {
-                                var wanted = stack[--sp];
+                            DefineLiteralPrototype(stack[sp - 2], stack[sp - 1]);
+                            sp--;
+                            pc++;
+                            break;
 
-                                // A VALUE THAT IS NEITHER AN OBJECT NOR `null` IS IGNORED rather than
-                                // refused: `{ __proto__: 5 }` is an ordinary object, and the member is
-                                // dropped. No cycle is reachable here and no refusal is possible - the
-                                // object is one this instruction sequence just built, so it is
-                                // extensible and nothing else holds a reference through which it could
-                                // appear in the chain being installed.
-                                if (wanted.IsObject)
-                                {
-                                    stack[sp - 1].AsObject().Prototype = wanted.AsObject();
-                                }
-                                else if (wanted.Type == JsType.Null)
-                                {
-                                    stack[sp - 1].AsObject().Prototype = null;
-                                }
-
-                                pc++;
-                                break;
-                            }
 
                         case JsOpcode.DefineGetter:
                         case JsOpcode.DefineSetter:
-                            {
-                                var accessor = stack[--sp].AsObject();
-                                var host = stack[sp - 1].AsObject();
-                                var key = names[U16(code, pc)];
-                                host.TryGetOwnProperty(key, out var existing);
+                            DefineLiteralAccessor(stack[sp - 2], names[U16(code, pc)], stack[sp - 1], opcode == JsOpcode.DefineGetter);
+                            sp--;
+                            pc += 3;
+                            break;
 
-                                host.SetOwnProperty(
-                                    key,
-                                    JsProperty.Accessor(
-                                        opcode == JsOpcode.DefineGetter ? accessor : existing.Getter,
-                                        opcode == JsOpcode.DefineSetter ? accessor : existing.Setter,
-                                        JsPropertyAttributes.Enumerable | JsPropertyAttributes.Configurable));
-
-                                pc += 3;
-                                break;
-                            }
 
                         case JsOpcode.ArrayAppend:
-                            {
-                                var element = stack[--sp];
-                                var array = (JsArray)stack[sp - 1].AsObject();
-                                Charge(1);
-                                array.SetIndex(array.Length, element);
-                                pc++;
-                                break;
-                            }
+                            AppendElement(stack[sp - 2], stack[sp - 1]);
+                            sp--;
+                            pc++;
+                            break;
+
 
                         case JsOpcode.ArrayHoles:
-                            {
-                                var array = (JsArray)stack[sp - 1].AsObject();
-                                array.SetLength(array.Length + U16(code, pc));
-                                pc += 3;
-                                break;
-                            }
+                            AppendHoles(stack[sp - 1], U16(code, pc));
+                            pc += 3;
+                            break;
+
 
                         case JsOpcode.SpreadArray:
-                            {
-                                var source = stack[--sp];
-                                var array = (JsArray)stack[sp - 1].AsObject();
-                                var values = new List<JsValue>();
-                                IterateInto(source, values);
+                            AppendSpread(stack[sp - 2], stack[sp - 1]);
+                            sp--;
+                            pc++;
+                            break;
 
-                                foreach (var element in values)
-                                {
-                                    Charge(1);
-                                    array.SetIndex(array.Length, element);
-                                }
-
-                                pc++;
-                                break;
-                            }
 
                         case JsOpcode.SpreadObject:
                             {
@@ -942,31 +795,10 @@ internal sealed partial class JsEngine
                             }
 
                         case JsOpcode.DeleteProperty:
-                            {
-                                var target = stack[--sp];
-                                var key = names[U16(code, pc)];
+                            stack[sp - 1] = DeleteNamed(stack[sp - 1], names[U16(code, pc)], unit.IsStrictAt(current));
+                            pc += 3;
+                            break;
 
-                                // `ToObject` OF THE BASE, AS THE OPERATOR SAYS: a nullish base is a
-                                // `TypeError` and a primitive is asked through its wrapper, so
-                                // `delete "abc".length` is the refusal a String's own non-configurable
-                                // `length` gives and not a `true` nobody checked (JSC-236).
-                                var went = ToObject(target).DeleteOwnProperty(key);
-
-                                // A REFUSED DELETE ANSWERS `false` IN SLOPPY CODE AND THROWS IN STRICT
-                                // CODE, and the pair is the same rule the assignment above follows: an
-                                // operation the object refused is reported as a value where a program
-                                // may not have asked, and as an exception where it said it wanted to
-                                // know. A `false` nobody reads is how a frozen property gets treated as
-                                // deleted by the code after it.
-                                if (!went && unit.IsStrictAt(current))
-                                {
-                                    ThrowTypeError("Cannot delete property '" + key + "'");
-                                }
-
-                                stack[sp++] = JsValue.Boolean(went);
-                                pc += 3;
-                                break;
-                            }
 
                         // A COMPUTED DELETE OBEYS THE SAME STRICT RULE THE STATIC ONE DOES, and it
                         // did not: `delete o.frozen` threw in strict code and `delete o["frozen"]`
@@ -974,37 +806,11 @@ internal sealed partial class JsEngine
                         // so a program that reached a refused delete through a computed key was
                         // told nothing and carried on as though the property were gone.
                         case JsOpcode.DeleteIndex:
-                            {
-                                var key = stack[--sp];
-                                var target = stack[--sp];
+                            stack[sp - 2] = DeleteIndexed(stack[sp - 2], stack[sp - 1], unit.IsStrictAt(current));
+                            sp--;
+                            pc++;
+                            break;
 
-                                // The base is converted before the key, as `delete` orders the two, so
-                                // `delete undefined[k]` throws without running `k`'s `toString`.
-                                var holder = ToObject(target);
-
-                                // THE KEY IS CONVERTED ONCE, and the refusal names the converted key:
-                                // converting it again for the message ran its `toString` a second time
-                                // in strict code until 2026-10-04 (JSC-256).
-                                var property = ToPropertyKeyValue(key);
-
-                                var removed = property.IsSymbol
-                                    ? holder.DeleteOwnSymbol(property.AsSymbol())
-                                    : holder.DeleteOwnProperty(property.AsString());
-
-                                if (!removed && unit.IsStrictAt(current))
-                                {
-                                    ThrowTypeError(
-                                        "Cannot delete property '" +
-                                        (property.IsSymbol
-                                            ? property.AsSymbol().Rendered
-                                            : property.AsString()) +
-                                        "'");
-                                }
-
-                                stack[sp++] = JsValue.Boolean(removed);
-                                pc++;
-                                break;
-                            }
 
                         case JsOpcode.Closure:
                             stack[sp++] = JsValue.Object(
@@ -1026,23 +832,11 @@ internal sealed partial class JsEngine
                         // the iteration protocol, and converting the key to a String first threw
                         // the TypeError that conversion owes rather than defining the member.
                         case JsOpcode.DefineMethod:
-                            {
-                                var member = stack[--sp];
-                                var key = ToPropertyKeyValue(stack[--sp]);
-                                var host = stack[sp - 1].AsObject();
+                            DefineLiteralMethod(stack[sp - 3], stack[sp - 2], stack[sp - 1], code[pc + 1]);
+                            sp -= 2;
+                            pc += 2;
+                            break;
 
-                                if (key.IsSymbol)
-                                {
-                                    DefineSymbolMember(host, key.AsSymbol(), member, code[pc + 1]);
-                                }
-                                else
-                                {
-                                    DefineMember(host, key.AsString(), member, code[pc + 1]);
-                                }
-
-                                pc += 2;
-                                break;
-                            }
 
                         // THE ORDER OF THE THREE STEPS IS OBSERVABLE AND IS THE SPECIFICATION'S:
                         // the this binding is read, then the base is taken from the home object,
@@ -1051,49 +845,18 @@ internal sealed partial class JsEngine
                         // was made against, and a derived constructor that has not called
                         // `super()` fails before the conversion runs at all.
                         case JsOpcode.LoadSuperProperty:
-                            {
-                                var receiver = thisBinding is null
-                                    ? thisValue
-                                    : ThisBinding(thisBinding);
+                            stack[sp - 1] = ReadSuper(active, thisValue, thisBinding, ref stack[sp - 1]);
+                            pc++;
+                            break;
 
-                                // A SUPER KEY IS A PROPERTY KEY AND NOT A STRING: `super[Symbol.replace]`
-                                // is how a subclass of a built-in reaches the parent's protocol method.
-                                var start = SuperBase(active);
-                                var key = ToPropertyKeyValue(stack[--sp]);
-
-                                stack[sp++] = key.IsSymbol
-                                    ? GetSymbolWithReceiver(start, key.AsSymbol(), receiver)
-                                    : Lookup(start, key.AsString(), receiver);
-
-                                pc++;
-                                break;
-                            }
 
                         case JsOpcode.StoreSuperProperty:
-                            {
-                                var value = stack[--sp];
+                            WriteSuper(active, thisValue, thisBinding, stack[sp - 2], stack[sp - 1], unit.IsStrictAt(current));
+                            stack[sp - 2] = stack[sp - 1];
+                            sp--;
+                            pc++;
+                            break;
 
-                                var receiver = thisBinding is null
-                                    ? thisValue
-                                    : ThisBinding(thisBinding);
-
-                                var start = SuperBase(active);
-                                var key = ToPropertyKeyValue(stack[--sp]);
-
-                                if (!key.IsSymbol)
-                                {
-                                    SetSuper(start, receiver, key.AsString(), value, unit.IsStrictAt(current));
-                                }
-                                else if (!SetSymbolWithReceiver(start, key.AsSymbol(), value, receiver) &&
-                                    unit.IsStrictAt(current))
-                                {
-                                    ThrowTypeError("Cannot assign to a read only Symbol-keyed property");
-                                }
-
-                                stack[sp++] = value;
-                                pc++;
-                                break;
-                            }
 
                         // THE READ HALF OF A `super[k]` THAT IS READ AND THEN WRITTEN, in the order
                         // LoadSuperProperty keeps - this binding, base, key - and leaving the key it
@@ -1102,22 +865,11 @@ internal sealed partial class JsEngine
                         // conversion `GetValue` performs runs once and the write uses its answer, as
                         // the reference keeps it (JSC-236).
                         case JsOpcode.LoadSuperPropertyKeepKey:
-                            {
-                                var receiver = thisBinding is null
-                                    ? thisValue
-                                    : ThisBinding(thisBinding);
+                            stack[sp] = ReadSuper(active, thisValue, thisBinding, ref stack[sp - 1]);
+                            sp++;
+                            pc++;
+                            break;
 
-                                var start = SuperBase(active);
-                                var key = ToPropertyKeyValue(stack[sp - 1]);
-                                stack[sp - 1] = key;
-
-                                stack[sp++] = key.IsSymbol
-                                    ? GetSymbolWithReceiver(start, key.AsSymbol(), receiver)
-                                    : Lookup(start, key.AsString(), receiver);
-
-                                pc++;
-                                break;
-                            }
 
                         case JsOpcode.NewClass:
                             {
@@ -1156,16 +908,10 @@ internal sealed partial class JsEngine
                             break;
 
                         case JsOpcode.NewPrivateName:
-                            Charge(2);
-
-                            stack[sp++] = JsValue.Symbol(
-                                new JsSymbol(program.Constants[U16(code, pc)].AsString(), described: true)
-                                {
-                                    IsPrivateName = true,
-                                });
-
+                            stack[sp++] = PrivateName(program.Constants[U16(code, pc)]);
                             pc += 3;
                             break;
+
 
                         case JsOpcode.LoadPrivate:
                             {
@@ -1194,21 +940,11 @@ internal sealed partial class JsEngine
                         // is the same operator with a name the grammar spells differently. The
                         // opposite reading was written first and the comparison engine refused it.
                         case JsOpcode.HasPrivate:
-                            {
-                                var name = stack[--sp].AsSymbol();
-                                var host = stack[--sp];
+                            stack[sp - 2] = AsksPrivate(stack[sp - 2], stack[sp - 1].AsSymbol());
+                            sp--;
+                            pc++;
+                            break;
 
-                                if (!host.IsObject)
-                                {
-                                    ThrowTypeError(
-                                        "Cannot use 'in' operator to search for '" + name.Description +
-                                        "' in " + Describe(host));
-                                }
-
-                                stack[sp++] = JsValue.Boolean(host.AsObject().HasPrivate(name));
-                                pc++;
-                                break;
-                            }
 
                         case JsOpcode.SuperCall:
                             {
@@ -1555,49 +1291,20 @@ internal sealed partial class JsEngine
                             break;
 
                         case JsOpcode.RequireCoercible:
-                            {
-                                var subject = stack[sp - 1];
+                            RequireCoercible(stack[sp - 1], names[U16(code, pc)]);
+                            pc += 3;
+                            break;
 
-                                if (subject.IsNullish)
-                                {
-                                    var named = names[U16(code, pc)];
-
-                                    ThrowTypeError(
-                                        named.Length == 0
-                                            ? "Cannot destructure " + Describe(subject)
-                                            : "Cannot destructure property '" + named + "' of " +
-                                                Describe(subject));
-                                }
-
-                                pc += 3;
-                                break;
-                            }
 
                         // ONLY AN OBJECT KEY IS CONVERTED HERE, because only an object can run code
                         // on its way to becoming a key; the read and the write after this see the
                         // String or Symbol it produced and convert nothing observable. The base is
                         // refused first, as `GetValue` refuses it before converting the key.
                         case JsOpcode.ToPropertyKey:
-                            {
-                                var key = stack[sp - 1];
+                            stack[sp - 1] = KeyOf(stack[sp - 2], stack[sp - 1]);
+                            pc++;
+                            break;
 
-                                if (key.IsObject)
-                                {
-                                    var target = stack[sp - 2];
-
-                                    if (target.IsNullish)
-                                    {
-                                        ThrowTypeError(
-                                            "Cannot read properties of " +
-                                                (target.Type == JsType.Null ? "null" : "undefined"));
-                                    }
-
-                                    stack[sp - 1] = ToPropertyKeyValue(key);
-                                }
-
-                                pc++;
-                                break;
-                            }
 
                         case JsOpcode.Jump:
                             pc = (int)U32(code, pc);
@@ -1683,21 +1390,10 @@ internal sealed partial class JsEngine
                             break;
 
                         case JsOpcode.IterateClose:
-                            {
-                                var record = (JsIteratorRecord)stack[--sp].AsObject();
+                            CloseIterator((JsIteratorRecord)stack[--sp].AsObject(), quietly: code[pc + 1] != 0);
+                            pc += 2;
+                            break;
 
-                                if (code[pc + 1] == 0)
-                                {
-                                    CloseIterator(record);
-                                }
-                                else
-                                {
-                                    CloseIteratorQuietly(record);
-                                }
-
-                                pc += 2;
-                                break;
-                            }
 
                         case JsOpcode.Yield:
                             {
@@ -1783,39 +1479,21 @@ internal sealed partial class JsEngine
                         // a module whose body threw - reaches the guest as a rejection, because
                         // that is the one thing the language guarantees about this production.
                         case JsOpcode.ImportCall:
-                            {
-                                var options = stack[--sp];
-                                var specifier = stack[--sp];
+                            stack[sp - 2] = ImportDynamically(program, names[U16(code, pc)], stack[sp - 2], stack[sp - 1]);
+                            sp--;
+                            pc += 3;
+                            break;
 
-                                // CODE COMPILED WITH NO REFERRER - eval code, a Function body - resolves
-                                // against the running script or module (JSD-0024 section 20).
-                                var written = names[U16(code, pc)];
-
-                                stack[sp++] = DynamicImport(
-                                    program, written.Length == 0 ? activeReferrer : written, specifier, options);
-
-                                pc += 3;
-                                break;
-                            }
 
                         // AND `import.meta` LEAVES THE ONE OBJECT THE MODULE HAS, built the first
                         // time it is asked for. Building it in the module's initialiser instead
                         // would have made an object for every module of every graph, whether or not
                         // a line of the module ever mentions it.
                         case JsOpcode.ImportMeta:
-                            {
-                                var instance = Graph(program)[U16(code, pc)];
+                            stack[sp++] = MetaOf(program, U16(code, pc));
+                            pc += 3;
+                            break;
 
-                                if (instance.Meta is null)
-                                {
-                                    Charge(FuelPerInstruction);
-                                    instance.Meta = new JsObject(prototype: null);
-                                }
-
-                                stack[sp++] = JsValue.Object(instance.Meta);
-                                pc += 3;
-                                break;
-                            }
 
                         case JsOpcode.Await:
                             {
@@ -1863,107 +1541,49 @@ internal sealed partial class JsEngine
                             break;
 
                         case JsOpcode.IterateNextAsync:
-                            {
-                                // WHAT IS PUSHED IS UNAWAITED AND IS NOT A STEP. An async iterator's
-                                // `next` answers a promise, and the instruction after this one is the
-                                // `Await` that resolves it - so nothing here reads `done` or `value`,
-                                // because neither exists yet.
-                                var record = (JsIteratorRecord)stack[sp - 1].AsObject();
-                                Charge(2);
+                            stack[sp] = NextAsync((JsIteratorRecord)stack[sp - 1].AsObject());
+                            sp++;
+                            pc++;
+                            break;
 
-                                // THE RECORD IS MARKED DONE FOR THE LENGTH OF THE STEP, and unmarked by
-                                // `IterateAwaitStep` when the step turns out to have a value. A head
-                                // step that fails - the call throwing, the promise rejecting, the
-                                // answer not being an object - owes the iterator NO `return`: the
-                                // specification propagates all of those with `?` and closes only for an
-                                // abrupt binding or body. The loop's handler closes unconditionally, so
-                                // the flag is what tells it which of the two happened, exactly as the
-                                // synchronous `TryIterateNext` uses it.
-                                record.Done = true;
-                                stack[sp++] = Call(record.Next, record.Iterator, []);
-                                pc++;
-                                break;
-                            }
 
                         case JsOpcode.IterateAwaitStep:
+                            sp -= 2;
+
+                            if (TakeAwaitedStep((JsIteratorRecord)stack[sp].AsObject(), stack[sp + 1], out var taken))
                             {
-                                var step = stack[--sp];
-                                var record = (JsIteratorRecord)stack[--sp].AsObject();
-
-                                if (!step.IsObject)
-                                {
-                                    ThrowTypeError(
-                                        "Iterator result " + Describe(step) + " is not an object");
-                                }
-
-                                if (GetProperty(step, "done").ToBooleanValue())
-                                {
-                                    pc = (int)U32(code, pc);
-                                    break;
-                                }
-
-                                // THE RECORD COMES BACK OFF DONE HERE, and only here. Everything from
-                                // the call of `next` to this point is a head step the specification
-                                // propagates without closing; from this point to the next call it is
-                                // the loop body, whose abrupt exits owe the iterator its `return`.
-                                record.Done = false;
-                                stack[sp++] = GetProperty(step, "value");
+                                stack[sp++] = taken;
                                 pc += 5;
-                                break;
                             }
+                            else
+                            {
+                                pc = (int)U32(code, pc);
+                            }
+
+                            break;
+
 
                         case JsOpcode.IterateCloseAsync:
+                            sp--;
+
+                            if (CloseIteratorAsync((JsIteratorRecord)stack[sp].AsObject(), out var closing))
                             {
-                                var record = (JsIteratorRecord)stack[--sp].AsObject();
-                                var method = record.Done
-                                    ? JsValue.Undefined
-                                    : GetProperty(record.Iterator, "return");
-
-                                // AN ITERATOR THAT IS DONE OR HAS NO `return` IS NOT AWAITED AT ALL,
-                                // and the branch is what keeps that promise-free. `AsyncIteratorClose`
-                                // returns its completion the moment it finds no `return` to call, so a
-                                // lowering that awaited unconditionally would have spent a turn of the
-                                // job queue on every `break` out of a loop over an Array.
-                                if (method.IsNullish)
-                                {
-                                    record.Done = true;
-                                    pc = (int)U32(code, pc);
-                                    break;
-                                }
-
-                                if (!method.IsObject || !method.AsObject().IsCallable)
-                                {
-                                    ThrowTypeError("The iterator's return is not a function");
-                                }
-
-                                record.Done = true;
-                                stack[sp++] = Call(method, record.Iterator, []);
+                                stack[sp++] = closing;
                                 pc += 5;
-                                break;
                             }
+                            else
+                            {
+                                pc = (int)U32(code, pc);
+                            }
+
+                            break;
+
 
                         case JsOpcode.IterateCloseCheck:
-                            {
-                                var answered = stack[--sp];
+                            CheckClosed(stack[--sp]);
+                            pc++;
+                            break;
 
-                                if (!answered.IsObject)
-                                {
-                                    ThrowTypeError(
-                                        "The iterator's return answered " + Describe(answered) +
-                                        " and not an object");
-                                }
-
-                                pc++;
-                                break;
-                            }
-
-                        // ---- resource scopes (JSD-0034) -----------------------------------------
-                        //
-                        // THE SCOPE VALUE CARRIES THE WHOLE OF DISPOSAL'S STATE, so these five arms
-                        // hold nothing between them: the entries, how far the unwinding has got,
-                        // the completion so far and the two await flags all live on the object the
-                        // lowering keeps in a hidden slot. That is what lets an async disposal leave
-                        // this loop at every `Await` and come back to the next step.
 
                         case JsOpcode.DisposeScope:
                             Charge(1);
@@ -2060,19 +1680,11 @@ internal sealed partial class JsEngine
                             }
 
                         case JsOpcode.GetTemplateObjectWide:
-                            {
-                                var raw = ArgumentsOf(stack[--sp]);
-                                var cooked = ArgumentsOf(stack[sp - 1]);
-                                var strings = TemplateObject(
-                                    program,
-                                    pc,
-                                    new ReadOnlySpan<JsValue>(cooked),
-                                    new ReadOnlySpan<JsValue>(raw));
+                            stack[sp - 2] = WideTemplateObject(program, pc, stack[sp - 2], stack[sp - 1]);
+                            sp--;
+                            pc++;
+                            break;
 
-                                stack[sp - 1] = JsValue.Object(strings);
-                                pc++;
-                                break;
-                            }
 
                         default:
                             throw new JsAbort(

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   80
-// Annotated:        80/80
-// Exempt:           97
-// Human-reviewed:   0/80
+// Relevant units:   84
+// Annotated:        84/84
+// Exempt:           173
+// Human-reviewed:   0/84
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         24/24
+// Criteria:         26/26
 // Resource impact:  3/10 max
-// Unverified:       80
+// Unverified:       84
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -24,12 +24,11 @@ using Broiler.VM.Ubc;
 namespace Broiler.VM.Profile.JavaScript;
 
 /// <summary>The routines cell code calls, by the number a step names one by.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5F9BA3
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AD41FD
 // Broiler-Human:        PENDING
 internal enum JsCellRoutine
 {
     Settle = 0,
-    Step,
     Load,
     LoadScoped,
     LoadGlobal,
@@ -80,6 +79,83 @@ internal enum JsCellRoutine
     Construct,
     Return,
     Throw,
+    NewArguments,
+    LoadNewTarget,
+    RestArguments,
+    DeclareGlobal,
+    DeclareLexical,
+    InitialiseLexical,
+    DeleteGlobal,
+    PushObjectScope,
+    ResolveName,
+    LoadEvalName,
+    StoreEvalName,
+    LoadEvalNameWithBase,
+    DeleteEvalName,
+    WithBaseObject,
+    StoreEvalVariable,
+    SetEvalVariable,
+    NewArray,
+    GetObjectBinding,
+    SetObjectBinding,
+    DefineField,
+    DefineIndexed,
+    SetPrototypeLiteral,
+    DefineAccessor,
+    ArrayAppend,
+    ArrayHoles,
+    SpreadArray,
+    SpreadObject,
+    DeleteProperty,
+    DeleteIndex,
+    Closure,
+    DefineMethod,
+    LoadSuperProperty,
+    LoadSuperPropertyKeepKey,
+    StoreSuperProperty,
+    NewClass,
+    DefineClassElement,
+    RunStaticElements,
+    NewPrivateName,
+    LoadPrivate,
+    StorePrivate,
+    HasPrivate,
+    SuperCall,
+    SuperCallSpread,
+    SuperCallForwarded,
+    RequireCoercible,
+    ToPropertyKey,
+    GetTemplateObject,
+    GetTemplateObjectWide,
+    ForInStart,
+    ForInNext,
+    IterateStart,
+    IterateNext,
+    IterateRest,
+    IterateClose,
+    IterateStartAsync,
+    IterateNextAsync,
+    IterateAwaitStep,
+    IterateCloseAsync,
+    IterateCloseCheck,
+    LoadImport,
+    ThrowImmutable,
+    ThrowReferenceError,
+    ImportCall,
+    ImportMeta,
+    DisposeScope,
+    DisposeAdd,
+    DisposeFold,
+    DisposeStep,
+    DisposeEnd,
+    CallEval,
+    CallEvalSpread,
+    CallSpread,
+    ConstructSpread,
+    EnterBody,
+    YieldDelegate,
+    Yield,
+    Await,
     Count,
 }
 
@@ -384,10 +460,10 @@ internal sealed class JsCellLowering
     }
 
     /// <summary>The unit over cells, or null for one whose layout has no plan.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=920BB1
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=E09897
     // Broiler-Falsified-If: it depends on anything but the program
     // Broiler-Human:        PENDING
-    internal static JsCellUnit? Lower(JsNativeProgramImage image, int unit, ReadOnlySpan<uint> handlers, bool beside, JsTypedCosts? typed)
+    internal static JsCellUnit? Lower(JsNativeProgramImage image, int unit, ReadOnlySpan<uint> handlers, int handsOver, JsTypedCosts? typed)
     {
         var row = image.Functions[unit];
 
@@ -400,7 +476,7 @@ internal sealed class JsCellLowering
         }
 
         // Every activation is as large as its unit's cells, so a unit with very many bindings keeps them in records.
-        if (plan.ResidentWords > MostBindings && !JsValueLayout.TryPlan(image, unit, handlers, false, out plan, out _))
+        if (typed is null && plan.ResidentWords > MostBindings && !JsValueLayout.TryPlan(image, unit, handlers, false, out plan, out _))
         {
             return null;
         }
@@ -439,7 +515,7 @@ internal sealed class JsCellLowering
         }
 
         return new JsCellUnit(
-            new UbcCellUnit([.. lowering.steps], lowering.cells, beside), [.. lowering.loads], [.. lowering.operands], lowering.stepOf, lowering.first,
+            new UbcCellUnit([.. lowering.steps], lowering.cells, handsOver), [.. lowering.loads], [.. lowering.operands], lowering.stepOf, lowering.first,
             lowering.bindings, from == 0);
     }
 
@@ -1109,7 +1185,7 @@ internal sealed class JsCellLowering
 
     // ---- instructions ------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=FC82FD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=F7E812
     // Broiler-Falsified-If: an instruction something arrives at has no step of its own, or a step relies there on what fell into it
     // Broiler-Human:        PENDING
     private void Write()
@@ -1164,6 +1240,13 @@ internal sealed class JsCellLowering
             Instruction(pc, ref next);
             Count(Rest());
             falls = !JsOpcodes.IsTerminal(At(pc));
+
+            // Every instruction leaves as many operands as the format says it does.
+            if (falls && next < end && plan.HeightAt(next) >= 0 && plan.HeightAt(next) != places.Count)
+            {
+                throw new InvalidOperationException($"{At(pc)} left {places.Count} operands where the next instruction has {plan.HeightAt(next)}");
+            }
+
             pc = next;
         }
 
@@ -1180,7 +1263,7 @@ internal sealed class JsCellLowering
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=3D0584
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=58580C
     // Broiler-Falsified-If: an instruction is written as another, or its operands are taken in another order
     // Broiler-Human:        PENDING
     private void Instruction(int pc, ref int next)
@@ -1224,7 +1307,7 @@ internal sealed class JsCellLowering
 
             case JsOpcode.LoadGlobal or JsOpcode.LoadGlobalOrUndefined:
                 Push(JsPlace.Of(JsPlace.Site, loads.Count));
-                Loads(opcode == JsOpcode.LoadGlobal ? JsCellLoadKind.Global : JsCellLoadKind.GlobalOrUndefined, pc);
+                Loads(opcode == JsOpcode.LoadGlobal ? JsCellLoadKind.Global : JsCellLoadKind.GlobalOrUndefined, pc, slot: Operand(pc));
                 return;
 
             case JsOpcode.StoreScoped or JsOpcode.InitialiseScoped:
@@ -1258,7 +1341,7 @@ internal sealed class JsCellLowering
 
             case JsOpcode.StoreGlobal:
                 LoadLate(places.Count - 1, pc);
-                Routine(JsCellRoutine.StoreGlobal, pc, one: Pop());
+                Routine(JsCellRoutine.StoreGlobal, pc, one: Pop(), two: Operand(pc));
                 return;
 
             case JsOpcode.PushScope:
@@ -1269,7 +1352,7 @@ internal sealed class JsCellLowering
                     {
                         // An operand may stand for a load, which counts its records from the one that is innermost now.
                         LoadLate(places.Count, pc);
-                        Routine(JsCellRoutine.PushScope, pc);
+                        Routine(JsCellRoutine.PushScope, pc, one: Operand(pc));
                     }
 
                     for (var slot = 0; slot < plan.ResidentSlotsOf(depth); slot++)
@@ -1298,7 +1381,7 @@ internal sealed class JsCellLowering
                 if (plan.DepthAt(pc) < cellsFrom)
                 {
                     LoadLate(places.Count, pc);
-                    Routine(JsCellRoutine.CopyScope, pc);
+                    Routine(JsCellRoutine.CopyScope, pc, one: Operand(pc));
                 }
 
                 return;
@@ -1378,8 +1461,8 @@ internal sealed class JsCellLowering
             case JsOpcode.LooseNotEquals: Compared(pc, ref next, UbcCellOperation.NotEqual, JsCellRoutine.LooseNotEquals); return;
 
             case JsOpcode.TypeOf: Made(pc, ref next, JsCellRoutine.TypeOf, 1); return;
-            case JsOpcode.GetProperty: Made(pc, ref next, JsCellRoutine.GetProperty, 1); return;
-            case JsOpcode.LoadArgument: Made(pc, ref next, JsCellRoutine.LoadArgument, 0); return;
+            case JsOpcode.GetProperty: Made(pc, ref next, JsCellRoutine.GetProperty, 1, Operand(pc)); return;
+            case JsOpcode.LoadArgument: Made(pc, ref next, JsCellRoutine.LoadArgument, 0, Operand(pc)); return;
             case JsOpcode.NewObject: Made(pc, ref next, JsCellRoutine.NewObject, 0); return;
 
             case JsOpcode.SetProperty:
@@ -1394,7 +1477,10 @@ internal sealed class JsCellLowering
 
                     var value = Pop();
                     var target = Pop();
-                    Routine(JsCellRoutine.SetProperty, pc, one: target, two: value);
+                    Emit(new UbcCellStep
+                    {
+                        Kind = UbcCellKind.Call, Routine = (int)JsCellRoutine.SetProperty, At = Pair(pc, Operand(pc)), Operands = Pair(target, value), Destination = -1,
+                    });
                     Push(JsPlace.IsLate(value) ? JsPlace.Of(JsPlace.Undefined) : value);
                     return;
                 }
@@ -1435,9 +1521,115 @@ internal sealed class JsCellLowering
                 Routine(JsCellRoutine.Throw, pc, one: Pop(), ends: true);
                 return;
 
-            default:
-                Stepped(pc, opcode);
+            case JsOpcode.NewArguments: Does(pc, ref next, JsCellRoutine.NewArguments, 0, 0, 1); return;
+            case JsOpcode.LoadNewTarget: Does(pc, ref next, JsCellRoutine.LoadNewTarget, 0, 0, 1); return;
+            case JsOpcode.RestArguments: Does(pc, ref next, JsCellRoutine.RestArguments, 0, 0, 1, Operand(pc)); return;
+            case JsOpcode.DeclareGlobal: Does(pc, ref next, JsCellRoutine.DeclareGlobal, 0, 0, 0, Operand(pc)); return;
+            case JsOpcode.DeclareGlobalLet: Does(pc, ref next, JsCellRoutine.DeclareLexical, 0, 0, 0, Operand(pc), 1); return;
+            case JsOpcode.DeclareGlobalConst: Does(pc, ref next, JsCellRoutine.DeclareLexical, 0, 0, 0, Operand(pc), 0); return;
+            case JsOpcode.InitialiseGlobalLexical: Does(pc, ref next, JsCellRoutine.InitialiseLexical, 1, 0, 0, Operand(pc)); return;
+            case JsOpcode.DeleteGlobalBinding: Does(pc, ref next, JsCellRoutine.DeleteGlobal, 0, 0, 1, Operand(pc)); return;
+            case JsOpcode.PushObjectScope: Does(pc, ref next, JsCellRoutine.PushObjectScope, 1, 0, 0); return;
+            case JsOpcode.ResolveName: Does(pc, ref next, JsCellRoutine.ResolveName, 0, 0, 1, code[pc + 1], Short(pc + 1)); return;
+            case JsOpcode.LoadEvalName: Does(pc, ref next, JsCellRoutine.LoadEvalName, 0, 0, 1, code[pc + 1], Short(pc + 1), 0); return;
+            case JsOpcode.LoadEvalNameOrUndefined: Does(pc, ref next, JsCellRoutine.LoadEvalName, 0, 0, 1, code[pc + 1], Short(pc + 1), 1); return;
+            case JsOpcode.StoreEvalName: Does(pc, ref next, JsCellRoutine.StoreEvalName, 1, 0, 0, code[pc + 1], Short(pc + 1)); return;
+            case JsOpcode.LoadEvalNameWithBase: Does(pc, ref next, JsCellRoutine.LoadEvalNameWithBase, 0, 0, 2, code[pc + 1], Short(pc + 1)); return;
+            case JsOpcode.DeleteEvalName: Does(pc, ref next, JsCellRoutine.DeleteEvalName, 0, 0, 1, code[pc + 1], Short(pc + 1)); return;
+            case JsOpcode.WithBaseObject: Does(pc, ref next, JsCellRoutine.WithBaseObject, 1, 0, 1); return;
+            case JsOpcode.StoreEvalVariable: Does(pc, ref next, JsCellRoutine.StoreEvalVariable, 1, 0, 0, code[pc + 1], Short(pc + 1)); return;
+            case JsOpcode.SetEvalVariable: Does(pc, ref next, JsCellRoutine.SetEvalVariable, 1, 0, 0, code[pc + 1], Short(pc + 1)); return;
+            case JsOpcode.NewArray: Does(pc, ref next, JsCellRoutine.NewArray, Operand(pc), 0, 1); return;
+            case JsOpcode.GetObjectBinding: Does(pc, ref next, JsCellRoutine.GetObjectBinding, 1, 0, 1, Operand(pc)); return;
+            case JsOpcode.SetObjectBinding: Does(pc, ref next, JsCellRoutine.SetObjectBinding, 2, 0, 1, Operand(pc)); return;
+            case JsOpcode.DefineField: Does(pc, ref next, JsCellRoutine.DefineField, 1, 1, 0, Operand(pc)); return;
+            case JsOpcode.DefineIndexed: Does(pc, ref next, JsCellRoutine.DefineIndexed, 2, 1, 0); return;
+            case JsOpcode.SetPrototypeLiteral: Does(pc, ref next, JsCellRoutine.SetPrototypeLiteral, 1, 1, 0); return;
+            case JsOpcode.DefineGetter: Does(pc, ref next, JsCellRoutine.DefineAccessor, 1, 1, 0, Operand(pc), 1); return;
+            case JsOpcode.DefineSetter: Does(pc, ref next, JsCellRoutine.DefineAccessor, 1, 1, 0, Operand(pc), 0); return;
+            case JsOpcode.ArrayAppend: Does(pc, ref next, JsCellRoutine.ArrayAppend, 1, 1, 0); return;
+            case JsOpcode.ArrayHoles: Does(pc, ref next, JsCellRoutine.ArrayHoles, 0, 1, 0, Operand(pc)); return;
+            case JsOpcode.SpreadArray: Does(pc, ref next, JsCellRoutine.SpreadArray, 1, 1, 0); return;
+            case JsOpcode.SpreadObject: Does(pc, ref next, JsCellRoutine.SpreadObject, 1, 1, 0); return;
+            case JsOpcode.DeleteProperty: Does(pc, ref next, JsCellRoutine.DeleteProperty, 1, 0, 1, Operand(pc)); return;
+            case JsOpcode.DeleteIndex: Does(pc, ref next, JsCellRoutine.DeleteIndex, 2, 0, 1); return;
+            case JsOpcode.Closure: Does(pc, ref next, JsCellRoutine.Closure, 0, 0, 1, Operand(pc)); return;
+            case JsOpcode.DefineMethod: Does(pc, ref next, JsCellRoutine.DefineMethod, 2, 1, 0, code[pc + 1]); return;
+            case JsOpcode.LoadSuperProperty: Does(pc, ref next, JsCellRoutine.LoadSuperProperty, 1, 0, 1); return;
+            case JsOpcode.LoadSuperPropertyKeepKey: Does(pc, ref next, JsCellRoutine.LoadSuperPropertyKeepKey, 1, 0, 2); return;
+            case JsOpcode.StoreSuperProperty: Does(pc, ref next, JsCellRoutine.StoreSuperProperty, 2, 0, 1); return;
+            case JsOpcode.NewClass: Does(pc, ref next, JsCellRoutine.NewClass, (code[pc + 1] & JsOpcodes.ClassIsDerived) != 0 ? 2 : 1, 0, 1); return;
+            case JsOpcode.DefineClassElement: Does(pc, ref next, JsCellRoutine.DefineClassElement, 2, 2, 0, code[pc + 1]); return;
+            case JsOpcode.RunStaticElements: Does(pc, ref next, JsCellRoutine.RunStaticElements, 0, 1, 0); return;
+            case JsOpcode.NewPrivateName: Does(pc, ref next, JsCellRoutine.NewPrivateName, 0, 0, 1, Operand(pc)); return;
+            case JsOpcode.LoadPrivate: Does(pc, ref next, JsCellRoutine.LoadPrivate, 2, 0, 1); return;
+            case JsOpcode.StorePrivate: Does(pc, ref next, JsCellRoutine.StorePrivate, 3, 0, 1); return;
+            case JsOpcode.HasPrivate: Does(pc, ref next, JsCellRoutine.HasPrivate, 2, 0, 1); return;
+            case JsOpcode.SuperCall: Does(pc, ref next, JsCellRoutine.SuperCall, code[pc + 1], 0, 1); return;
+            case JsOpcode.SuperCallSpread: Does(pc, ref next, JsCellRoutine.SuperCallSpread, 1, 0, 1); return;
+            case JsOpcode.SuperCallForwarded: Does(pc, ref next, JsCellRoutine.SuperCallForwarded, 0, 0, 1); return;
+            case JsOpcode.RequireCoercible: Does(pc, ref next, JsCellRoutine.RequireCoercible, 0, 1, 0, Operand(pc)); return;
+            case JsOpcode.ToPropertyKey: Does(pc, ref next, JsCellRoutine.ToPropertyKey, 1, 1, 1); return;
+            case JsOpcode.GetTemplateObject: Does(pc, ref next, JsCellRoutine.GetTemplateObject, 2 * code[pc + 1], 0, 1); return;
+            case JsOpcode.GetTemplateObjectWide: Does(pc, ref next, JsCellRoutine.GetTemplateObjectWide, 2, 0, 1); return;
+            case JsOpcode.ForInStart: Does(pc, ref next, JsCellRoutine.ForInStart, 1, 0, 1); return;
+            case JsOpcode.IterateStart: Does(pc, ref next, JsCellRoutine.IterateStart, 1, 0, 1); return;
+            case JsOpcode.IterateRest: Does(pc, ref next, JsCellRoutine.IterateRest, 1, 0, 1); return;
+            case JsOpcode.IterateClose: Does(pc, ref next, JsCellRoutine.IterateClose, 1, 0, 0, code[pc + 1]); return;
+            case JsOpcode.IterateStartAsync: Does(pc, ref next, JsCellRoutine.IterateStartAsync, 1, 0, 1); return;
+            case JsOpcode.IterateNextAsync: Does(pc, ref next, JsCellRoutine.IterateNextAsync, 0, 1, 1); return;
+            case JsOpcode.IterateCloseCheck: Does(pc, ref next, JsCellRoutine.IterateCloseCheck, 1, 0, 0); return;
+            case JsOpcode.LoadImport: Does(pc, ref next, JsCellRoutine.LoadImport, 0, 0, 1, Operand(pc)); return;
+            case JsOpcode.ThrowImmutable: Does(pc, ref next, JsCellRoutine.ThrowImmutable, 1, 0, 0, Operand(pc)); return;
+            case JsOpcode.ThrowReferenceError: Does(pc, ref next, JsCellRoutine.ThrowReferenceError, 0, 0, 1); return;
+            case JsOpcode.ImportCall: Does(pc, ref next, JsCellRoutine.ImportCall, 2, 0, 1, Operand(pc)); return;
+            case JsOpcode.ImportMeta: Does(pc, ref next, JsCellRoutine.ImportMeta, 0, 0, 1, Operand(pc)); return;
+            case JsOpcode.DisposeScope: Does(pc, ref next, JsCellRoutine.DisposeScope, 0, 0, 1); return;
+            case JsOpcode.DisposeAdd: Does(pc, ref next, JsCellRoutine.DisposeAdd, 1, 1, 0, code[pc + 1]); return;
+            case JsOpcode.DisposeFold: Does(pc, ref next, JsCellRoutine.DisposeFold, 2, 0, 0); return;
+            case JsOpcode.DisposeEnd: Does(pc, ref next, JsCellRoutine.DisposeEnd, 1, 0, code[pc + 1] != 0 ? 1 : 0, code[pc + 1]); return;
+            case JsOpcode.ConstructSpread: Does(pc, ref next, JsCellRoutine.ConstructSpread, 2, 0, 1); return;
+            case JsOpcode.ForInNext: Goes(pc, JsCellRoutine.ForInNext, 1); return;
+            case JsOpcode.IterateNext: Goes(pc, JsCellRoutine.IterateNext, 1); return;
+            case JsOpcode.IterateAwaitStep: Goes(pc, JsCellRoutine.IterateAwaitStep, 2); return;
+            case JsOpcode.IterateCloseAsync: Goes(pc, JsCellRoutine.IterateCloseAsync, 1); return;
+            case JsOpcode.DisposeStep: Goes(pc, JsCellRoutine.DisposeStep, 1); return;
+            case JsOpcode.CallSpread: Called(pc, ref next, JsCellRoutine.CallSpread, 3); return;
+            case JsOpcode.CallEval: Called(pc, ref next, JsCellRoutine.CallEval, code[pc + 1] + 2); return;
+            case JsOpcode.CallEvalSpread: Called(pc, ref next, JsCellRoutine.CallEvalSpread, 3); return;
+
+            case JsOpcode.Void:
+                LoadLate(places.Count, pc);
+                _ = Pop();
+                Push(JsPlace.Of(JsPlace.Undefined));
                 return;
+
+            case JsOpcode.Yield or JsOpcode.Await:
+                {
+                    // A frame may come back to this instruction, so every operand is in its own cell here already.
+                    var value = Pop();
+                    Emit(new UbcCellStep
+                    {
+                        Kind = UbcCellKind.Call, Routine = (int)(opcode == JsOpcode.Yield ? JsCellRoutine.Yield : JsCellRoutine.Await),
+                        At = Pair(pc, next), Operands = Pair(value, places.Count), Destination = UbcCellStep.Any, Ends = true,
+                    });
+                    Push(places.Count);
+                    homed = places.Count;
+                    return;
+                }
+
+            case JsOpcode.EnterBody or JsOpcode.YieldDelegate:
+                {
+                    Emit(new UbcCellStep
+                    {
+                        Kind = UbcCellKind.Call, Routine = (int)(opcode == JsOpcode.EnterBody ? JsCellRoutine.EnterBody : JsCellRoutine.YieldDelegate),
+                        At = Pair(pc, next), Operands = Pair(places.Count, JsPlace.None), Destination = UbcCellStep.Any,
+                    });
+                    return;
+                }
+
+            default:
+                throw new InvalidOperationException($"no step is written for {opcode}");
         }
     }
 
@@ -1467,19 +1659,18 @@ internal sealed class JsCellLowering
     }
 
     /// <summary>An instruction whose operands a routine takes where they stand, and whose answer is one value.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=530E02
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=52D172
     // Broiler-Human:        PENDING
-    private void Made(int pc, ref int next, JsCellRoutine routine, int count)
+    private void Made(int pc, ref int next, JsCellRoutine routine, int count, int says = JsPlace.None)
     {
         LoadLate(places.Count - count, pc);
         var aim = Towards(pc, ref next, places.Count - count);
-        var two = count > 1 ? Pop() : JsPlace.None;
         var one = count > 0 ? Pop() : JsPlace.None;
-        Routine(routine, pc, aim.Cell, one, two);
+        Routine(routine, pc, aim.Cell, one, says);
         Made(aim);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=6683CD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=53F797
     // Broiler-Human:        PENDING
     private void Called(int pc, ref int next, JsCellRoutine routine, int count)
     {
@@ -1493,7 +1684,16 @@ internal sealed class JsCellLowering
         }
 
         operands.Add(taken);
-        Routine(routine, pc, aim.Cell, operands.Count - 1, plan.HeightAt(pc) - count);
+        var height = plan.HeightAt(pc) - count;
+
+        // Those that may give up their frame are told whether this one may: a height below nothing says that it may.
+        var says = routine switch
+        {
+            JsCellRoutine.Call => InTailPosition(pc) ? ~height : height,
+            JsCellRoutine.CallEval or JsCellRoutine.CallSpread => InTailPosition(pc) ? 1 : 0,
+            _ => height,
+        };
+        Routine(routine, pc, aim.Cell, operands.Count - 1, says);
         Made(aim);
     }
 
@@ -1792,33 +1992,122 @@ internal sealed class JsCellLowering
         Made(aim);
     }
 
-    /// <summary>An instruction of the dispatch body's, with everything where that body looks for it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=85213A
-    // Broiler-Falsified-If: the dispatch body finds an operand anywhere but in its own cell
+    /// <summary>The number after a byte of an instruction that has both.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E68C96
     // Broiler-Human:        PENDING
-    private void Stepped(int pc, JsOpcode opcode)
+    private int Short(int at) => code[at + 1] | (code[at + 2] << 8);
+
+    /// <summary>An instruction that is one routine, whose operands are named by where they stand and followed by what the instruction says.</summary>
+    /// <param name="pops">How many operands it takes.</param>
+    /// <param name="keeps">How many below those it reads and leaves where they are.</param>
+    /// <param name="pushes">How many it leaves, two of them in cells beside each other.</param>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=9A4D56
+    // Broiler-Falsified-If: a routine is told another operand, or an operand it leaves is not where it was
+    // Broiler-Human:        PENDING
+    private void Does(int pc, ref int next, JsCellRoutine routine, int pops, int keeps, int pushes, params ReadOnlySpan<int> says)
     {
-        HomeAll(places.Count, pc);
-        var target = JsOpcodes.HasCodeTarget(opcode) ? Operand(pc) : -1;
+        var under = places.Count - pops;
+        LoadLate(under, pc);
+        var aim = default(Aim);
+
+        if (pushes == 1)
+        {
+            aim = Towards(pc, ref next, under);
+        }
+
+        for (var above = 0; pushes == 2 && above < 2; above++)
+        {
+            Vacate(under + above, under, pc);
+        }
+
+        operands.Add(Told(under - keeps, pops, says));
+        Emit(new UbcCellStep
+        {
+            Kind = UbcCellKind.Call, Routine = (int)routine, At = Pair(pc, pushes == 0 ? JsPlace.None : pushes == 1 ? aim.Cell : under),
+            Operands = Pair(operands.Count - 1, JsPlace.None), Destination = pushes == 0 ? -1 : pushes == 1 ? aim.Cell : UbcCellStep.Any,
+            Ends = JsOpcodes.IsTerminal(At(pc)),
+        });
+
+        if (pushes == 1)
+        {
+            Made(aim);
+        }
+        else if (pushes == 2)
+        {
+            Push(under);
+            Push(under + 1);
+        }
+    }
+
+    /// <summary>An instruction that leaves a value and goes on, or leaves none and jumps.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=11E051
+    // Broiler-Falsified-If: a value is left on the way that has none
+    // Broiler-Human:        PENDING
+    private void Goes(int pc, JsCellRoutine routine, int pops)
+    {
+        var under = places.Count - pops;
+        LoadLate(under, pc);
+        HomeAll(under, pc);
+        operands.Add(Told(under, pops, []));
         Emit(
             new UbcCellStep
             {
-                Kind = UbcCellKind.Call, Routine = (int)JsCellRoutine.Step, At = Pair(pc, JsPlace.None), Operands = Pair(plan.HeightAt(pc), target),
-                Destination = UbcCellStep.Any, Ends = JsOpcodes.IsTerminal(opcode), Then = target >= 0 ? Rest() : 0,
+                Kind = UbcCellKind.Call, Routine = (int)routine, At = Pair(pc, under), Operands = Pair(operands.Count - 1, JsPlace.None),
+                Destination = under, Then = Rest(),
             },
-            target);
-        JsOpcodes.TryDescribe(opcode, (uint)Operand(pc), out var pops, out var pushes);
+            Operand(pc));
+        Push(under);
+    }
 
-        for (var at = 0; at < pops; at++)
+    /// <summary>What a routine is told: the operands from <paramref name="from"/> on, of which the last <paramref name="pops"/> are taken, and what the instruction says.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=608B50
+    // Broiler-Human:        PENDING
+    private int[] Told(int from, int pops, ReadOnlySpan<int> says)
+    {
+        var count = places.Count - from;
+        var told = new int[count + says.Length];
+        says.CopyTo(told.AsSpan(count));
+
+        for (var at = count - 1; at >= 0; at--)
         {
-            _ = Pop();
+            told[at] = at >= count - pops ? Pop() : places[from + at];
         }
 
-        for (var at = 0; at < pushes; at++)
+        return told;
+    }
+
+    /// <summary>Whether what follows a call does nothing but answer what it answered, and no handler of this unit's is around it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B6CDBE
+    // Broiler-Falsified-If: a call whose frame is still needed is written as one in tail position
+    // Broiler-Human:        PENDING
+    private bool InTailPosition(int pc)
+    {
+        if (((JsFormat.FunctionFlags)image.Functions[plan.UnitIndex].Flags & JsFormat.FunctionFlags.Strict) == 0)
         {
-            Push(places.Count);
+            return false;
         }
 
-        homed = places.Count;
+        foreach (var region in image.Regions)
+        {
+            if (region.FunctionIndex == (uint)plan.UnitIndex && pc >= (int)region.TryStart && pc < (int)region.TryEnd)
+            {
+                return false;
+            }
+        }
+
+        var next = Next(pc);
+
+        for (var hops = 0; hops < 16; hops++)
+        {
+            switch (At(next))
+            {
+                case JsOpcode.Return: return true;
+                case JsOpcode.PopScope: next = Next(next); continue;
+                case JsOpcode.Jump: next = Operand(next); continue;
+                default: return false;
+            }
+        }
+
+        return false;
     }
 }

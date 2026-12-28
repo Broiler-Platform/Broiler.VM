@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   13
-// Annotated:        13/13
+// Relevant units:   14
+// Annotated:        14/14
 // Exempt:           63
-// Human-reviewed:   0/13
+// Human-reviewed:   0/14
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         2/2
 // Resource impact:  0/10 max
-// Unverified:       13
+// Unverified:       14
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -240,12 +240,22 @@ public struct UbcCellStep
 }
 
 /// <summary>A unit written over cells: its steps, and how many cells it uses.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4759DE
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=925A8B
 // Broiler-Human:        PENDING
-public sealed class UbcCellUnit(ImmutableArray<UbcCellStep> steps, int cells, bool beside)
+public sealed class UbcCellUnit(ImmutableArray<UbcCellStep> steps, int cells, int handsOver = -1)
 {
+    /// <summary>
+    /// The code offset of the instruction at which the unit's own code hands over to its cells, or minus one for a unit that is cells
+    /// and nothing else. The unit's instructions are written up to it, and an arrival at it is the routine the family has for it.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9C91AD
+    // Broiler-Human:        PENDING
+    public int HandsOver { get; } = handsOver;
+
     /// <summary>Whether the unit's instructions are written too, because something begins there and may come here.</summary>
-    public bool Beside { get; } = beside;
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=27D659
+    // Broiler-Human:        PENDING
+    public bool Beside => HandsOver >= 0;
 
     /// <summary>The steps. A target is an index into them.</summary>
     public ImmutableArray<UbcCellStep> Steps { get; } = steps;
@@ -295,12 +305,12 @@ public static class UbcCellContext
     public const int Entry = 0;
 
     /// <summary>The address of the first cell, read again wherever a routine answered an address.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EEB900
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=986A59
     // Broiler-Human:        PENDING
-    public const int Cells = 2;
+    public const int Cells = 1;
 
     /// <summary>The first routine's address; the others follow in order.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9167A6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CBD4FC
     // Broiler-Human:        PENDING
-    public const int FirstRoutine = 13;
+    public const int FirstRoutine = 12;
 }
