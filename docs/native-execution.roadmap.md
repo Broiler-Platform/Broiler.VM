@@ -70,8 +70,9 @@ hide it.
 ## 2. Where it stands
 
 What ran when each form was asked for, read from the code before stage NAT-0 began. NAT-1 has since closed the smaller
-gaps at the end of this section, and [the ledger](native-execution.status.md) says how; the table's last column has
-not changed, except that `--native` alone now names the form in its first row.
+gaps at the end of this section, NAT-2 has emptied the WebAssembly row's last column, and NAT-3 is built and not
+accepted by its rule; [the ledger](native-execution.status.md) says how each stands. `--native` alone now names the form in the
+table's first row.
 
 | Asked for | Emitted | Dispatched |
 |---|---|---|

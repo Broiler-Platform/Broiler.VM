@@ -15,12 +15,12 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 336 |
 | Files carrying an annotation | 336 |
-| Code units | 11686 |
-| Relevant | 6683 |
+| Code units | 11689 |
+| Relevant | 6686 |
 | Exempt by predicate | 5003 |
-| Annotated | 6683 of 6683 (100%) |
-| Human reviewed | 0 of 6683 (0%) |
-| Unverified | 6683 |
+| Annotated | 6686 of 6686 (100%) |
+| Human reviewed | 0 of 6686 (0%) |
+| Unverified | 6686 |
 
 ## Review states
 
@@ -28,7 +28,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6683 |
+| HUMAN_PENDING | 6686 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
@@ -39,7 +39,7 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 1390 |
-| Low | 6793 |
+| Low | 6796 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -50,9 +50,9 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1644 |
-| Medium | 4274 |
-| High | 1968 |
+| Low | 1645 |
+| Medium | 4275 |
+| High | 1969 |
 | Critical | 326 |
 | *not annotated* | 0 |
 
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.5 / 10 |
-| Units scored | 6683 |
+| Units scored | 6686 |
 
 ## High-security review areas
 
@@ -158,6 +158,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.UbcX86Emitter.TryCompile(UbcFamilyRegistration, VmFeatureManifestId, ReadOnlySpan<byte>, string, out byte[], out string)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Emitter.TryDefer(ReadOnlySpan<byte>, string, out byte[], out string)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Emitter.Write(UbcVerifiedProgram, string)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Emitter.Write(UbcVerifiedProgram, string, ulong, Predicate<ulong>?)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Verifier` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Verifier.TryAdmit(UbcVerifiedProgram, UbcEmission, IVmMeter, out object?, out VmBudgetDimension?)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcMappedCode` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, human line PENDING
@@ -219,7 +220,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.raxSlot` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.xmmSlot` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.X86UnitEmitter(bool)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, human line PENDING
-- `Broiler.VM.Emitter.X86.X86UnitEmitter.Emit(UbcVerifiedProgram, bool, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Emit(UbcVerifiedProgram, bool, int, ulong, Predicate<ulong>?)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.End()` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.OnlyWords(UbcUnitCode)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Unit(UbcVerifiedProgram, UbcUnitCode)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, human line PENDING
@@ -2365,8 +2366,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 2451 |
-| Units required to carry one | 2294 |
+| Units carrying a criterion | 2452 |
+| Units required to carry one | 2295 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -2482,7 +2483,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-11686 of them, exempt and relevant alike - with the fingerprint of its declaration.
+11689 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in

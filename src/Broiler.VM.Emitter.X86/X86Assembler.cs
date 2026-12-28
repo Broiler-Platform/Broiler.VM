@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   18
-// Annotated:        18/18
+// Relevant units:   19
+// Annotated:        19/19
 // Exempt:           19
-// Human-reviewed:   0/18
+// Human-reviewed:   0/19
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         8/8
 // Resource impact:  2/10 max
-// Unverified:       18
+// Unverified:       19
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -70,6 +70,11 @@ internal sealed class X86Assembler
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2E8918
     // Broiler-Human:        PENDING
     internal int Position => bytes.Count;
+
+    /// <summary>Makes room for code no longer than <paramref name="length"/> at once, so that writing it allocates that and no more.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=2; Fingerprint=64DCF4
+    // Broiler-Human:        PENDING
+    internal void Room(int length) => bytes.EnsureCapacity(length);
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=BCA66F
     // Broiler-Human:        PENDING

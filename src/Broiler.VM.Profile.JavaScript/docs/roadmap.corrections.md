@@ -14621,6 +14621,11 @@ element access, globals, calls, construction, `throw` and the rest of the core a
 - **What is still dispatched** is what NAT-4 covers: closures, literals, classes, iteration, suspension, `eval`, `with`, declarations and modules, an instruction
   at a time.
 
+**Allowances.** The form writes more code, and its verifier charges for it. So this form's defaults are twice the bytecode form's allocation, which is
+the hard maximum, and three times its verifier work; they were one and a half times each. The code's finished length is charged when it is known, where its bound
+was charged twice. A program that keeps loading code may do so about as often as in the bytecode form: two of the seven programs in
+[bundle nat-3-001](../../../docs/evidence/nat-3-001/README.md) somewhat less often. The hard maxima do not move.
+
 **A departure.** The legacy `arguments` property of a sloppy function that is running answers an object of its own in this form when the function's bindings are
 cells: it shows the parameters as they are, and writing to it does not change them. In the bytecode form the two are joined. The language does not say; the
 `arguments` a function names in its own code is joined in both.

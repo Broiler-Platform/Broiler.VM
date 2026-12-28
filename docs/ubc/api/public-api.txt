@@ -16,7 +16,7 @@
 # assembly, and loading it would run code the describer has no reason to run.
 
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcCellSource.CellShape : abstract Broiler.VM.Ubc.UbcCellLayout { get; }
-  Broiler.VM.Ubc Broiler.VM.Ubc.IUbcCellSource.Cost : abstract System.UInt64 { get; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.IUbcCellSource.MostSteps : abstract System.UInt64 { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcCellSource.Routines : abstract System.Int32 { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcCellSource.SettleRoutine : abstract System.Int32 { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.IUbcCellSource.Unit(System.Int32 unit) : abstract Broiler.VM.Ubc.UbcCellUnit

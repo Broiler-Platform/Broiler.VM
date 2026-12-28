@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6683 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6686 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 336 |
-| Code units | 11686 |
-| Relevant | 6683 |
+| Code units | 11689 |
+| Relevant | 6686 |
 | Exempt | 5003 |
-| Assessed | 6683 of 6683 (100%) |
-| Human reviewed | 0 of 6683 (0%) |
-| Unverified | 6683 |
+| Assessed | 6686 of 6686 (100%) |
+| Human reviewed | 0 of 6686 (0%) |
+| Unverified | 6686 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,7 +96,7 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6683 |
+| HUMAN_PENDING | 6686 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
@@ -143,9 +143,9 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Binary/VmSectionFrame.cs` | 10 | 3 | 7 | 3 | Low | Low | 0/0 |
 | `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` | 50 | 20 | 30 | 20 | Low | High | 13/12 |
 | `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` | 89 | 53 | 36 | 53 | Low | Critical | 36/33 |
-| `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` | 24 | 23 | 1 | 23 | Low | Critical | 9/9 |
+| `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` | 26 | 25 | 1 | 25 | Low | Critical | 10/10 |
 | `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` | 54 | 29 | 25 | 29 | Low | Critical | 29/29 |
-| `src/Broiler.VM.Emitter.X86/X86Assembler.cs` | 37 | 18 | 19 | 18 | Low | Critical | 8/8 |
+| `src/Broiler.VM.Emitter.X86/X86Assembler.cs` | 38 | 19 | 19 | 19 | Low | Critical | 8/8 |
 | `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` | 42 | 31 | 11 | 31 | Low | Critical | 15/15 |
 | `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` | 80 | 58 | 22 | 58 | Low | Critical | 40/40 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/AssemblyMarker.cs` | 1 | 1 | 0 | 1 | None | None | 0/0 |
@@ -648,11 +648,13 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: it answers true for an artifact the family's verifier refuses, or the bytecode it writes back is not the bytecode it was given
 - `Broiler.VM.Emitter.X86.UbcX86Emitter.TryDefer(ReadOnlySpan<byte>, string, out byte[], out string)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `8B82BD`, PENDING
   - Falsified if: it answers an artifact whose bytecode is not the bytecode it was given, or one that a verifier runs code it did not write for
-- `Broiler.VM.Emitter.X86.UbcX86Emitter.Write(UbcVerifiedProgram, string)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `A1902A`, PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Emitter.Write(UbcVerifiedProgram, string)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `18B607`, PENDING
   - Falsified if: a unit's symbol names an offset other than the one its code begins at
+- `Broiler.VM.Emitter.X86.UbcX86Emitter.Write(UbcVerifiedProgram, string, ulong, Predicate<ulong>?)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `68C32D`, PENDING
+  - Falsified if: the bytes written depend on the bound or on what pays
 - `Broiler.VM.Emitter.X86.UbcX86Verifier` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `DF3C00`, PENDING
   - Falsified if: a section that differs in any byte, symbol or header field from the emitter's is admitted
-- `Broiler.VM.Emitter.X86.UbcX86Verifier.TryAdmit(UbcVerifiedProgram, UbcEmission, IVmMeter, out object?, out VmBudgetDimension?)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `D0F151`, PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Verifier.TryAdmit(UbcVerifiedProgram, UbcEmission, IVmMeter, out object?, out VmBudgetDimension?)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `AE8E75`, PENDING
   - Falsified if: it admits an emission one byte of which this assembly would not have written for the program
 - `Broiler.VM.Emitter.X86.UbcMappedCode` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `B5F0D0`, PENDING
   - Falsified if: the memory is writable while it is executable, or is released while this is reachable and in use
@@ -772,7 +774,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: it names a slot whose binary64 xmm0 does not hold
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.X86UnitEmitter(bool)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `A6EEFB`, PENDING
   - Falsified if: the registers it is told to use are not those of the convention its form is named for
-- `Broiler.VM.Emitter.X86.X86UnitEmitter.Emit(UbcVerifiedProgram, bool, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `117A0E`, PENDING
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Emit(UbcVerifiedProgram, bool, int, ulong, Predicate<ulong>?)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `AB8070`, PENDING
   - Falsified if: two calls over one program answer different bytes
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.End()` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `E2925A`, PENDING
   - Falsified if: a row names another unit's prologue or class
@@ -1580,7 +1582,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a row here disagrees with decision JSD-0004 or JSD-0008 without a dated record of the correction
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.Defaults()` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `B1B19D`, PENDING
   - Falsified if: a default here is zero on a dimension this profile declares inapplicable, or any default exceeds its maximum
-- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.UniversalDefaults(bool)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `DB6726`, PENDING
+- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.UniversalDefaults(bool)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `D4DF20`, PENDING
   - Falsified if: a dimension other than AllocatedBytes, VerifierWork, ArtifactBytes and NestedLoadBytes differs from the profile's own defaults, or a default exceeds its maximum
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.Matrix()` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `AAA8EB`, PENDING
   - Falsified if: a row says charged for a dimension no code path charges, or inapplicable for one that is reachable
@@ -5076,7 +5078,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6544 of the 6683 assessed units declare
+That is not a figure of speech. 6547 of the 6686 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

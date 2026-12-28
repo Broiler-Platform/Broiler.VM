@@ -1160,7 +1160,7 @@ public static class JavaScriptProfile
     /// itself and once for everything it loads, and is not to be refused for the container it is in.
     /// The hard maximum is the same, and a host that states a ceiling gets the one it states.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=DB6726
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D4DF20
     // Broiler-Falsified-If: a dimension other than AllocatedBytes, VerifierWork, ArtifactBytes and NestedLoadBytes differs from the profile's own defaults, or a default exceeds its maximum
     // Broiler-Human:        PENDING
     private static VmLimitVector UniversalDefaults(bool native)
@@ -1182,8 +1182,8 @@ public static class JavaScriptProfile
         // a few bytes more. A program that runs in the bytecode form is not to be refused in this one for either.
         if (native)
         {
-            values[(int)VmBudgetDimension.AllocatedBytes] += values[(int)VmBudgetDimension.AllocatedBytes] / 2;
-            values[(int)VmBudgetDimension.VerifierWork] += values[(int)VmBudgetDimension.VerifierWork] / 2;
+            values[(int)VmBudgetDimension.AllocatedBytes] *= 2;
+            values[(int)VmBudgetDimension.VerifierWork] += values[(int)VmBudgetDimension.VerifierWork] * 2;
             values[(int)VmBudgetDimension.ArtifactBytes] += 1024 * 1024;
         }
 

@@ -221,12 +221,13 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>Writes every unit of <paramref name="program"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=117A0E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=AB8070
     // Broiler-Falsified-If: two calls over one program answer different bytes
     // Broiler-Human:        PENDING
-    internal static X86Code Emit(UbcVerifiedProgram program, bool windows, int alignment)
+    internal static X86Code? Emit(UbcVerifiedProgram program, bool windows, int alignment, ulong bound = 0, Predicate<ulong>? pays = null)
     {
         var emitter = new X86UnitEmitter(windows);
+        emitter.asm.Room(checked((int)bound));
         var units = new int[program.Units.Length];
         var entries = new int[units.Length][];
         var steps = new int[units.Length][];
@@ -252,6 +253,13 @@ internal sealed class X86UnitEmitter
         }
 
         emitter.End();
+
+        // The finished code is a second array, of a length that is known now.
+        if (pays is not null && !pays((ulong)emitter.asm.Position))
+        {
+            return null;
+        }
+
         return new X86Code(emitter.asm.Finish(), units, entries, steps);
     }
 

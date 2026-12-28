@@ -1068,10 +1068,10 @@ internal static class Program
         Console.WriteLine("  --native [<backend>]");
         Console.WriteLine("              run as machine code, with the backend of this process's own platform");
         Console.WriteLine("              unless one is named. Over the wide surface it is the universal");
-        Console.WriteLine("              container's x86-64 form. WHAT IT EMITS TODAY IS LITTLE: a function");
-        Console.WriteLine("              whose loops are nearly all arithmetic, and nothing of any other;");
-        Console.WriteLine("              the rest is dispatched as in the bytecode form, and --count says");
-        Console.WriteLine("              how much. A machine that cannot run the form refuses it by name.");
+        Console.WriteLine("              container's x86-64 form. EVERY FUNCTION IS EMITTED, and not every");
+        Console.WriteLine("              instruction: closures, literals, classes, iteration, suspension and");
+        Console.WriteLine("              eval are dispatched as in the bytecode form, and --count says how");
+        Console.WriteLine("              much. A machine that cannot run the form refuses it by name.");
         Console.WriteLine("              With --numeric it is that surface's own form, and with --no-ubc the");
         Console.WriteLine("              baseline form over the wide one, which --native alone meant until");
         Console.WriteLine("              2026-12-28.");

@@ -684,10 +684,10 @@ internal sealed class JsUniversalState(JsProgram program, JsUniversalCode code, 
     public int SettleRoutine => (int)JsCellRoutine.Settle;
 
     /// <inheritdoc/>
-    /// <remarks>A byte of code is at most one step, whose record is about a hundred bytes and is held twice while it is written.</remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=64DDD0
+    /// <remarks>An instruction is a step or none, and one that is written twice or needs a second is longer than a byte.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D781B2
     // Broiler-Human:        PENDING
-    public ulong Cost => (ulong)Program.Code.Length * 96;
+    public ulong MostSteps => (ulong)Program.Code.Length;
 
     /// <inheritdoc/>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=838A57

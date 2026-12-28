@@ -1,0 +1,9 @@
+# The native form while the collector runs, over programs of eng/check-native-programs.py, against the bytecode form left alone.
+# The build is 16fb73f8 with collector.patch, which adds to each of the 52 entry points of managed code a forced, compacting
+# collection, and a thread that makes such collections one after another. Compared: output, exit code, instructions executed.
+== a collection at every crossing
+36 programs, 310067 crossings, 310214 collections, 0 differ
+== a thread that collects without pause
+30 programs, 254534 crossings, 244625 collections, 0 differ
+== both at once
+five programs were tried and none finished within 150 seconds, so nothing is known of the two together

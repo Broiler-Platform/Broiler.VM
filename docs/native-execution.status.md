@@ -3,7 +3,7 @@
 
 # Everything native when native is asked for — status ledger
 
-**Last updated:** 2026-12-28 (NAT-0 and NAT-1 evidenced; NAT-2 and NAT-3 own code).
+**Last updated:** 2026-12-28 (NAT-0 to NAT-2 evidenced; NAT-3 built and refused by its rule).
 
 This file records what has happened to the stages of [the native execution roadmap](native-execution.roadmap.md),
 which says what each is and what would count. It carries no figure and makes no claim about speed. The words in the
@@ -17,8 +17,8 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 |---|---|---|---|
 | NAT-0 Count it | `In progress` | **Every clause met on retained evidence; not accepted.** Two readings are recorded below: the counts are printed by `--count` and not by `--runtime`, and the numeric form's count is of its own fuel | [bundle nat-0-001](evidence/nat-0-001/README.md), with [the rule](evidence/nat-0-001/decision-rule.md) later stages are judged by |
 | NAT-1 One native form | `In progress` | **Every clause met on retained evidence; not accepted.** The Windows form was executed for the first time. No whole run of test262 was made on Windows, and the stage does not ask for one | [bundle nat-1-001](evidence/nat-1-001/README.md) |
-| NAT-2 WebAssembly, wholly native | `In progress` | Built. On Linux the pinned suite gives every verdict the bytecode form gives with nothing dispatched, and random programs of several units stop at the same instruction, the same call and the same fuel. **Open:** the same on Windows, and a bundle | none yet |
-| NAT-3 JavaScript's core | `In progress` | Built. Every instruction kind the stage covers is emitted or one routine. **Open:** the verdict of [the rule](evidence/nat-0-001/decision-rule.md), the census taken again, the runs on Windows, and a bundle | none yet |
+| NAT-2 WebAssembly, wholly native | `In progress` | **Every clause met on retained evidence; not accepted.** On Linux and Windows the pinned suite gives every verdict the bytecode form gives with nothing dispatched, and random programs of several units stop at the same instruction, the same call and the same fuel | [bundle nat-2-001](evidence/nat-2-001/README.md) |
+| NAT-3 JavaScript's core | `Blocked` | Built, and **refused by [the rule](evidence/nat-0-001/decision-rule.md) three times**, so by the roadmap it does not land as it is. Each refusal is of clause 3, that the bytecode form has not moved; the last is of one program, whose instructions did not change. Clause 2, that the native form is not slower, held for every program each time. Every other clause is met on retained evidence. **Waits on the owner:** land it on that evidence, or keep it out until a run is accepted | [bundle nat-3-001](evidence/nat-3-001/README.md) |
 | NAT-4 to NAT-9 | `Not started` | all; `throw` and the handlers it finds came with NAT-3 | none |
 | NAT-10, NAT-11 | `Not started` | optional; NAT-10 waits on D4 | none |
 
@@ -59,6 +59,9 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
   ([JSC-343](../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-343)).
 - **The rule's script was committed after a candidate existed**, though before any was: the rule asks for the script first. What it computes is
   the rule's text, whose constants it reads, and no figure had been judged by it.
+- **Clause 3 of the rule may be narrower than its measure.** Builds of one commit that differ in code that never runs differ on `property-loop` by more than
+  the clause allows ([bundle nat-3-001](evidence/nat-3-001/README.md)). NAT-6, NAT-7 and NAT-8 are judged by the same rule, and
+  may change it only by a dated file committed before the first candidate of theirs is timed.
 - **No instruction beyond baseline x86-64 is used.** Rounding, bit counts and the conversions of unsigned words are written as
   sequences of older ones, so the form states no requirement on the processor.
 - **The numeric form counts its own fuel**, which it charges once a pass of a loop. Its count of emitted instructions is
@@ -69,4 +72,6 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
   is kept or sent still carries its code, and is still compared byte for byte.
 - **Allowances.** The descriptor's defaults for the native form are larger than the bytecode form's by what writing the
   code is charged. One bound is common to both and does not move: how many bytes one operation may load in all. A native
-  artifact is longer by the name of its form, so a program that meets that bound exactly meets it a load earlier.
+  artifact is longer by the name of its form, so a program that meets that bound exactly meets it a load earlier. *(NAT-3.)* The form writes
+  several times the code it did, so its defaults rose again, for allocation to the hard maximum. Two of the seven programs measured load
+  somewhat less often than in the bytecode form, and all of them at least as often as in the profile's own container.

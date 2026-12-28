@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   23
-// Annotated:        23/23
+// Relevant units:   25
+// Annotated:        25/25
 // Exempt:           1
-// Human-reviewed:   0/23
+// Human-reviewed:   0/25
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         9/9
+// Criteria:         10/10
 // Resource impact:  4/10 max
-// Unverified:       23
+// Unverified:       25
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -175,11 +175,17 @@ public static class UbcX86Emitter
             a.Families, a.Types, a.Units, a.Code, a.JumpTables, a.Regions, a.Entries, a.Positions, a.FamilyData, emission,
             emission is null ? a.PresentSections : a.PresentSections | (1u << (int)UbcSectionKind.Emission)));
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=A1902A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=18B607
     // Broiler-Falsified-If: a unit's symbol names an offset other than the one its code begins at
     // Broiler-Human:        PENDING
-    internal static X86Code Write(UbcVerifiedProgram program, string identity) =>
-        X86UnitEmitter.Emit(program, string.Equals(identity, Windows, StringComparison.Ordinal), Alignment);
+    internal static X86Code Write(UbcVerifiedProgram program, string identity) => Write(program, identity, 0, null)!;
+
+    /// <summary>Writes the code into room for <paramref name="bound"/> bytes, or answers null when <paramref name="pays"/> refuses the finished length.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=68C32D
+    // Broiler-Falsified-If: the bytes written depend on the bound or on what pays
+    // Broiler-Human:        PENDING
+    internal static X86Code? Write(UbcVerifiedProgram program, string identity, ulong bound, Predicate<ulong>? pays) =>
+        X86UnitEmitter.Emit(program, string.Equals(identity, Windows, StringComparison.Ordinal), Alignment, bound, pays);
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=0FB967
     // Broiler-Human:        PENDING
@@ -254,7 +260,12 @@ internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
     // Broiler-Human:        PENDING
     private const ulong MapsPerInstruction = 24;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=D0F151
+    // What a step over cells takes in memory: its record, held twice while a unit is written, over steps no more than half as many as they may be.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C0DE6D
+    // Broiler-Human:        PENDING
+    private const ulong BytesPerStep = 96;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=AE8E75
     // Broiler-Falsified-If: it admits an emission one byte of which this assembly would not have written for the program
     // Broiler-Human:        PENDING
     public bool TryAdmit(
@@ -285,23 +296,39 @@ internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
             return false;
         }
 
-        if (program.FamilyState is IUbcCellSource source &&
-            (!meter.TryCharge(VmBudgetDimension.VerifierWork, source.Cost) || !meter.TryCharge(VmBudgetDimension.AllocatedBytes, source.Cost)))
+        if (program.FamilyState is IUbcCellSource source)
         {
-            exhausted = meter.TryCharge(VmBudgetDimension.VerifierWork, 0) ? VmBudgetDimension.AllocatedBytes : VmBudgetDimension.VerifierWork;
-            return false;
+            // A step is written as an instruction is, and costs the same work.
+            if (!meter.TryCharge(VmBudgetDimension.VerifierWork, source.MostSteps * WorkPerInstruction))
+            {
+                exhausted = VmBudgetDimension.VerifierWork;
+                return false;
+            }
+
+            if (!meter.TryCharge(VmBudgetDimension.AllocatedBytes, source.MostSteps * BytesPerStep))
+            {
+                exhausted = VmBudgetDimension.AllocatedBytes;
+                return false;
+            }
         }
 
-        // The code is held twice, once growing and once finished. The bound is over every sequence the emitter has.
+        // The code is held twice: while it is written, in room for the longest it can be, which is charged before any is made; and
+        // finished, which is charged when its length is known and before it is made. The bound is over every sequence the emitter has.
         var bound = X86UnitEmitter.Bound(program);
 
-        if (!meter.TryCharge(VmBudgetDimension.AllocatedBytes, bound * 2))
+        if (bound > int.MaxValue || !meter.TryCharge(VmBudgetDimension.AllocatedBytes, bound))
         {
             exhausted = VmBudgetDimension.AllocatedBytes;
             return false;
         }
 
-        var code = UbcX86Emitter.Write(program, identity);
+        var code = UbcX86Emitter.Write(program, identity, bound, length => meter.TryCharge(VmBudgetDimension.AllocatedBytes, length));
+
+        if (code is null)
+        {
+            exhausted = VmBudgetDimension.AllocatedBytes;
+            return false;
+        }
 
         if ((ulong)code.Bytes.Length > bound)
         {

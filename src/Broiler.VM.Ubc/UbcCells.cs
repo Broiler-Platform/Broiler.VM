@@ -279,8 +279,8 @@ public interface IUbcCellSource
     // Broiler-Human:        PENDING
     UbcCellUnit? Unit(int unit);
 
-    /// <summary>What writing the program over cells costs in verifier work and in bytes, known before any of it is written.</summary>
-    ulong Cost { get; }
+    /// <summary>A number of steps the program's units do not pass together, known before any of them is written: what an emitter charges by.</summary>
+    ulong MostSteps { get; }
 }
 
 /// <summary>What the code of a cell unit is handed: a pinned array the family fills and keeps.</summary>
