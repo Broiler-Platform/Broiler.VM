@@ -205,7 +205,7 @@ internal sealed partial class JsEngine
     /// member only and never asks for fuel nothing has spent, and a debt that crosses a poll window polls
     /// cancellation and the wall clock where the interpreter would have (JSD-0035 section 7).
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=5E6619
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=7B3D0C
     // Broiler-Falsified-If: a debt is charged other than through Charge, or a zero debt charges or polls anything
     // Broiler-Human:        PENDING
     /// <param name="debt">The instructions emitted code executed since it last came here.</param>
@@ -225,7 +225,7 @@ internal sealed partial class JsEngine
 
                 if (call != 0)
                 {
-                    counts.CountRoutine((byte)Broiler.VM.Profile.JavaScript.Format.JsOpcode.Call);
+                    counts.CountRoutine(true, (byte)Broiler.VM.Profile.JavaScript.Format.JsOpcode.Call);
                 }
             }
 

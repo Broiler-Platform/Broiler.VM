@@ -347,7 +347,7 @@ Linux is the open question. It starts when that has an answer for each platform 
 | Record or rule | Today | Moves at |
 |---|---|---|
 | Route MVP-13 | Emitted code never touches a value slot | NAT-3: it reads and writes a cell's number and tag, and never its reference |
-| `UbcContract.Version`, the instruction-table schema | A row is a word operation or the family's | NAT-3: a row may be a guarded word operation with a routine beside it, and a family declares its cell |
+| `UbcContract.Version`, the instruction-table schema | A row is a word operation or the family's | NAT-2 *(corrected 2026-12-28, when it moved: this said NAT-3)*: a row states what it does with a region, and a family hands its regions over. NAT-3: a row may be a guarded word operation with a routine beside it, and a family declares its cell |
 | Rules X2 and X3 | Which frames hold no reference; which files declare entry points from native code | NAT-2 and NAT-3, by name |
 | Route MVP-8 | The wide manifest's native form calls the interpreter per block | NAT-1, when that form stops being what `--native` means |
 | JSD-0011, rows 1 and 2 | Every guest value is in a managed array the collector traces | NAT-6, only by NAT-5's record, with the security owner |

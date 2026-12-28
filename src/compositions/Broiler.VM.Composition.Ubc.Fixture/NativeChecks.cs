@@ -64,6 +64,7 @@ internal static class NativeChecks
         yield return CountsAddUp();
         yield return PrimitivesAgree();
         yield return RandomProgramsAgree(seeds: 3000);
+        yield return ModuleChecks.RandomModulesAgree(seeds: 4000);
     }
 
     private static byte[]? Compile(TallyProgram program, string form) => UbcX86Emitter.TryCompile(
@@ -272,6 +273,7 @@ internal static class NativeChecks
     private static (string, bool, string) CountsAddUp()
     {
         var emitted = 0L;
+        var routine = 0L;
         var dispatched = 0L;
         var refused = 0;
         var clean = 0;
@@ -290,10 +292,13 @@ internal static class NativeChecks
             _ = Run(native, program.Entry, UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(Host, Map), both), Guest());
             var three = Run(native, program.Entry, UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(Host, Map), strict), Guest());
 
-            if (alone.Emitted != 0 || alone.Dispatched != both.Emitted + both.Dispatched)
+            // Emitted code runs up a lot before it charges it, so a run its fuel ends has counted what it was then refused.
+            var ended = one.Contains("exhausted", StringComparison.Ordinal);
+
+            if (alone.Emitted != 0 || (!ended && alone.Dispatched != both.Emitted + both.Routines + both.Dispatched))
             {
                 return ("native-counts", false,
-                    $"{program.Name}: {alone.Dispatched} instructions in the loop, {both.Emitted} emitted and {both.Dispatched} dispatched in the native form");
+                    $"{program.Name}: {alone.Dispatched} instructions in the loop, {both.Emitted} emitted, {both.Routines} routine and {both.Dispatched} dispatched in the native form");
             }
 
             // The strict run ends early exactly where the counted one dispatched something, and names one of those.
@@ -308,13 +313,14 @@ internal static class NativeChecks
             }
 
             emitted += both.Emitted;
+            routine += both.Routines;
             dispatched += both.Dispatched;
             refused += strict.HasRefused ? 1 : 0;
             clean += strict.HasRefused ? 0 : 1;
         }
 
         return ("native-counts", emitted > 0 && dispatched > 0 && refused > 0,
-            $"{emitted} emitted and {dispatched} dispatched add up to the loop's own count, program by program; " +
+            $"{emitted} emitted, {routine} routine and {dispatched} dispatched add up to the loop's own count, program by program; " +
             $"{refused} programs refused by name where nothing may be dispatched, {clean} not");
 
         static string Run(byte[] artifact, string entry, UbcForm form, byte[] guest)

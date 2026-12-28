@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   13
 // Annotated:        13/13
-// Exempt:           7
+// Exempt:           8
 // Human-reviewed:   0/13
 // IP risk:          Low
 // Security risk:    Medium
@@ -31,7 +31,7 @@ namespace Broiler.VM.Ubc;
 /// </para>
 /// <para>
 /// <b>Emitted instructions are counted by the fuel emitted code settles</b>, which is one unit an instruction in
-/// both language families' tables, so their kinds are not known here. The kinds of the other two are.
+/// both language families' tables once what a frame costs is taken off it, so their kinds are not known here. The kinds of the other two are.
 /// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=0F7CAE
@@ -49,6 +49,8 @@ public sealed class UbcInstructionCounts
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6A3558
     // Broiler-Human:        PENDING
     private readonly long[] routines = new long[256];
+
+    private readonly long[] commonRoutines = new long[256];
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E0E408
     // Broiler-Human:        PENDING
@@ -75,9 +77,9 @@ public sealed class UbcInstructionCounts
     public long Emitted => Volatile.Read(ref emitted);
 
     /// <summary>The instructions one runtime routine executed at emitted code's call.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EAB48B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=85F6AD
     // Broiler-Human:        PENDING
-    public long Routines => Sum(routines);
+    public long Routines => Sum(routines) + Sum(commonRoutines);
 
     /// <summary>The instructions something read at run time to find out what to do.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6458CD
@@ -94,10 +96,10 @@ public sealed class UbcInstructionCounts
     // Broiler-Human:        PENDING
     public void CountEmitted(ulong fuel) => Interlocked.Add(ref emitted, (long)fuel);
 
-    /// <summary>Counts a family instruction that one routine executed for emitted code.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=692C00
+    /// <summary>Counts an instruction that one routine executed for emitted code.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4F7B36
     // Broiler-Human:        PENDING
-    public void CountRoutine(byte opcode) => Interlocked.Increment(ref routines[opcode]);
+    public void CountRoutine(bool ofFamily, byte opcode) => Interlocked.Increment(ref (ofFamily ? routines : commonRoutines)[opcode]);
 
     /// <summary>
     /// Counts an instruction about to be dispatched, or answers false where the run must end because it would be.
@@ -128,7 +130,7 @@ public sealed class UbcInstructionCounts
         HasRefused ? Name(table, refused >= 256, (byte)refused) : string.Empty;
 
     /// <summary>The routines and the dispatched instructions by name, the most frequent first.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=5F5ACC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=8217BD
     // Broiler-Human:        PENDING
     public IReadOnlyList<(string Name, bool Dispatched, long Count)> ByName(UbcInstructionTable table)
     {
@@ -140,6 +142,7 @@ public sealed class UbcInstructionCounts
             Add(Name(table, false, (byte)opcode), true, common[opcode]);
             Add(Name(table, true, (byte)opcode), true, family[opcode]);
             Add(Name(table, true, (byte)opcode), false, routines[opcode]);
+            Add(Name(table, false, (byte)opcode), false, commonRoutines[opcode]);
         }
 
         rows.Sort(static (left, right) => left.Count != right.Count

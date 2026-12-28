@@ -3,7 +3,7 @@
 
 # Everything native when native is asked for — status ledger
 
-**Last updated:** 2026-12-28 (opened; NAT-0 and NAT-1 own code).
+**Last updated:** 2026-12-28 (NAT-0 and NAT-1 evidenced; NAT-2 owns code).
 
 This file records what has happened to the stages of [the native execution roadmap](native-execution.roadmap.md),
 which says what each is and what would count. It carries no figure and makes no claim about speed. The words in the
@@ -15,9 +15,10 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 
 | Stage | State | What is met, and what is not | Evidence |
 |---|---|---|---|
-| NAT-0 Count it | `In progress` | Built, with a rule committed and the counters checked. **Open:** the census of the Octane benchmarks is not yet in the bundle. Two readings are recorded below: the counts are printed by `--count` and not by `--runtime`, and the numeric form's count is of its own fuel | [bundle nat-0-001](evidence/nat-0-001/README.md), with [the rule](evidence/nat-0-001/decision-rule.md) later stages are judged by |
-| NAT-1 One native form | `In progress` | Built. The acceptance rows pass on Linux and Windows, where the form was executed for the first time, and each refusal has a test. **Open:** every Octane benchmark finishing in the native form, and the whole of test262 on Linux, are being run | [bundle nat-1-001](evidence/nat-1-001/README.md) |
-| NAT-2 to NAT-9 | `Not started` | all | none |
+| NAT-0 Count it | `In progress` | **Every clause met on retained evidence; not accepted.** Two readings are recorded below: the counts are printed by `--count` and not by `--runtime`, and the numeric form's count is of its own fuel | [bundle nat-0-001](evidence/nat-0-001/README.md), with [the rule](evidence/nat-0-001/decision-rule.md) later stages are judged by |
+| NAT-1 One native form | `In progress` | **Every clause met on retained evidence; not accepted.** The Windows form was executed for the first time. No whole run of test262 was made on Windows, and the stage does not ask for one | [bundle nat-1-001](evidence/nat-1-001/README.md) |
+| NAT-2 WebAssembly, wholly native | `In progress` | Built. On Linux the pinned suite gives every verdict the bytecode form gives with nothing dispatched, and random programs of several units stop at the same instruction, the same call and the same fuel. **Open:** the same on Windows, and a bundle | none yet |
+| NAT-3 to NAT-9 | `Not started` | all | none |
 | NAT-10, NAT-11 | `Not started` | optional; NAT-10 waits on D4 | none |
 
 ## Decisions
@@ -38,6 +39,16 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 - **Emitted instructions are counted by the fuel they settle**, one unit each in both language families, so their kinds
   are not known from one run. The kinds come from comparing a native run's dispatched instructions with the bytecode
   form's, which the census does.
+- **The contract moved at NAT-2 and not at NAT-3.** `UbcContract.Version` is 4: a family states what a row does as data, hands
+  over the arrays its regions are held in, and names the one routine of a row that is a routine. The emitter reads those and
+  knows no language. No artifact changed, and neither did a table's version: the same rows mean the same.
+- **Fuel is still charged late, and nobody can tell.** Emitted code now writes memory and globals before the fuel of the
+  instructions in front of them is charged. A run whose charge is refused leaves its instance faulted, for good
+  ([ADR 0004](adr/0004-lifecycle-and-state-machine.md)), so nothing can read a write the charge came too late for.
+- **Call depth is held until it is needed.** A frame emitted code returns from stays charged for, so that the next call to
+  that depth asks nothing. It is given back before a routine of the family runs, and when the operation ends.
+- **No instruction beyond baseline x86-64 is used.** Rounding, bit counts and the conversions of unsigned words are written as
+  sequences of older ones, so the form states no requirement on the processor.
 - **The numeric form counts its own fuel**, which it charges once a pass of a loop. Its count of emitted instructions is
   therefore not one of instructions; that it dispatches none is exact.
 - **`--slice` is not counted.** It has an instruction set and an interpreter of its own, and no native form.

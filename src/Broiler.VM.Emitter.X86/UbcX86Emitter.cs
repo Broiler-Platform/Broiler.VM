@@ -74,14 +74,14 @@ public static class UbcX86Emitter
     /// a composition joins it to the bytecode emitter's loop. The descriptor of a form this process cannot
     /// call into verifies its artifacts and refuses to run them.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=F05608
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=EC38FD
     // Broiler-Falsified-If: it joins one form's verifier to another convention's runner
     // Broiler-Human:        PENDING
     public static UbcNativeCode Code(string identity, UbcCodeMapper mapper)
     {
         ArgumentNullException.ThrowIfNull(mapper);
         return new UbcNativeCode(
-            Known(identity), SemanticVersion, new UbcX86Verifier(identity), new UbcX86Runner(identity, mapper), authoredUbcContractVersion: 3);
+            Known(identity), SemanticVersion, new UbcX86Verifier(identity), new UbcX86Runner(identity, mapper), authoredUbcContractVersion: 4);
     }
 
     /// <summary>Writes <paramref name="program"/>'s Emission section in the form <paramref name="identity"/>.</summary>

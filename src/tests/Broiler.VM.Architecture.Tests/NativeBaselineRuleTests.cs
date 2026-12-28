@@ -105,6 +105,21 @@ public sealed partial class NativeBaselineRuleTests
         Assert.Contains("Helpers", valueFields);
         Assert.Contains("Cookie", valueFields);
         Assert.Empty(valueViolations);
+
+        // ...and the universal form's two (stage NAT-2 of docs/native-execution.roadmap.md): the context emitted code
+        // reads through a register, and the frame it writes.
+        var (contextViolations, contextFields) = InspectFrame(
+            context => context.LoadFromAssemblyPath(BuildOutput("Broiler.VM.Emitter.X86")), "Broiler.VM.Emitter.X86.UbcX86Context");
+
+        Assert.Contains("Regions", contextFields);
+        Assert.Contains("Top", contextFields);
+        Assert.Empty(contextViolations);
+
+        var (recordViolations, recordFields) = InspectFrame(
+            context => context.LoadFromAssemblyPath(BuildOutput("Broiler.VM.Ubc")), "Broiler.VM.Ubc.UbcFrameRecord");
+
+        Assert.Contains("Continuation", recordFields);
+        Assert.Empty(recordViolations);
     }
 
     /// <summary>
@@ -3098,11 +3113,14 @@ public sealed partial class NativeBaselineRuleTests
         Func<MetadataLoadContext, Assembly> load, string frameType = FrameType)
     {
         var resolverPaths = new List<string>();
-        var built = BuildOutput(FrameAssembly);
 
-        if (File.Exists(built))
+        // The universal context points at frames, whose type is the contract assembly's.
+        foreach (var built in new[] { BuildOutput(FrameAssembly), BuildOutput("Broiler.VM.Ubc") })
         {
-            resolverPaths.Add(built);
+            if (File.Exists(built))
+            {
+                resolverPaths.Add(built);
+            }
         }
 
         resolverPaths.AddRange(Directory.EnumerateFiles(

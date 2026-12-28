@@ -132,7 +132,9 @@ public static class UbcFormat
 /// registration carries. Version 3 admits native forms, each behind the verifier it names
 /// (<see cref="IUbcFormVerifier"/>), and families that drive their own lifecycle and run one unit at a
 /// time (<see cref="UbcDescriptors.BuildHosted"/>, <see cref="IUbcUnitRunner"/>,
-/// <see cref="UbcStatusKind.Leave"/>). The version is minted by a dated record in the core's ADR set
+/// <see cref="UbcStatusKind.Leave"/>). Version 4 lets a row that is no primitive state its work as data
+/// (<see cref="UbcInline"/>), has a family hand over its regions and its routines, and gives a native form
+/// the frames themselves (<see cref="UbcFrameRecord"/>). The version is minted by a dated record in the core's ADR set
 /// (the programme's route UBC-R9, at milestone UBC-9); until that record exists its number is this
 /// assembly's alone, and what holds a family or an emitter to it is the comparison the descriptor
 /// factory makes.
@@ -142,9 +144,9 @@ public static class UbcFormat
 public static class UbcContract
 {
     /// <summary>The universal bytecode contract version this assembly implements.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=EDC06B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A8B022
     // Broiler-Human:        PENDING
-    public const int Version = 3;
+    public const int Version = 4;
 }
 
 /// <summary>The kinds of section a container may carry, in the order they must appear.</summary>

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   14
-// Annotated:        14/14
-// Exempt:           13
-// Human-reviewed:   0/14
+// Relevant units:   26
+// Annotated:        26/26
+// Exempt:           25
+// Human-reviewed:   0/26
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         20/20
+// Criteria:         26/26
 // Resource impact:  2/10 max
-// Unverified:       14
+// Unverified:       26
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -93,41 +93,75 @@ internal sealed class UbcX86Program(X86Code code)
     internal int Entry(int unit, int index) => code.Entries[unit][index];
 }
 
-/// <summary>What emitted code reads through <c>r12</c>. The emitter writes these offsets.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=B8260A
-// Broiler-Falsified-If: a field sits at another offset than X86UnitEmitter reads it at
+/// <summary>What emitted code reads and writes through <c>r12</c>, at the offsets <see cref="X86Layout"/> names.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=50239C
+// Broiler-Falsified-If: a field is, or holds, a managed reference, or lies where the layout names another
 // Broiler-Human:        PENDING
-[StructLayout(LayoutKind.Explicit)]
+[StructLayout(LayoutKind.Explicit, Size = X86Layout.Bytes)]
 internal unsafe struct UbcX86Context
 {
     /// <summary>Executes a span of instructions.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=53065C
-    // Broiler-Falsified-If: it names anything but the runner's own unmanaged entry point for a span
-    // Broiler-Human:        PENDING
-    [FieldOffset(0)]
+    [FieldOffset(X86Layout.Execute)]
     internal delegate* unmanaged<int, long, long, nint> Execute;
 
     /// <summary>Charges fuel.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=3D7AAF
-    // Broiler-Falsified-If: it names anything but the runner's own unmanaged entry point for a settlement
-    // Broiler-Human:        PENDING
-    [FieldOffset(8)]
+    [FieldOffset(X86Layout.Settle)]
     internal delegate* unmanaged<int, long, nint> Settle;
 
-    /// <summary>The first word of the frame on top.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=3B436B
-    // Broiler-Falsified-If: it is stale when emitted code reads it
-    // Broiler-Human:        PENDING
-    [FieldOffset(16)]
+    /// <summary>The first word of the frame on top, for emitted code to begin or go on with.</summary>
+    [FieldOffset(X86Layout.Words)]
     internal ulong* Words;
+
+    /// <summary>Pushes a frame.</summary>
+    [FieldOffset(X86Layout.Call)]
+    internal delegate* unmanaged<int, long, int, nint> Call;
+
+    /// <summary>Returns from a frame whose caller has no known place to go on.</summary>
+    [FieldOffset(X86Layout.Return)]
+    internal delegate* unmanaged<int, long, nint> Return;
+
+    /// <summary>Ends the operation in a trap.</summary>
+    [FieldOffset(X86Layout.Trap)]
+    internal delegate* unmanaged<int, long, int, nint> Trap;
+
+    /// <summary>Calls the family's routine for an instruction.</summary>
+    [FieldOffset(X86Layout.Routine)]
+    internal delegate* unmanaged<int, long, nint> Routine;
+
+    /// <summary>The record of the frame on top: written by whichever side hands over to the other.</summary>
+    [FieldOffset(X86Layout.Top)]
+    internal UbcFrameRecord* Top;
+
+    /// <summary>The first record that stands for a frame nobody has paid for, or that has no room.</summary>
+    [FieldOffset(X86Layout.FrameLimit)]
+    internal UbcFrameRecord* FrameLimit;
+
+    /// <summary>The first word of the plane.</summary>
+    [FieldOffset(X86Layout.WordsStart)]
+    internal ulong* WordsStart;
+
+    /// <summary>The end of the plane.</summary>
+    [FieldOffset(X86Layout.WordLimit)]
+    internal ulong* WordLimit;
+
+    /// <summary>The first byte of the code of the program on top.</summary>
+    [FieldOffset(X86Layout.Code)]
+    internal nint Code;
+
+    /// <summary>How much of the fuel run up is frames' and not instructions'.</summary>
+    [FieldOffset(X86Layout.FrameFuel)]
+    internal long FrameFuel;
+
+    /// <summary>The regions: per index an address and a count of elements.</summary>
+    [FieldOffset(X86Layout.Regions)]
+    internal fixed long Regions[X86Layout.RegionCount * 2];
 }
 
 /// <summary>Runs an operation on emitted code.</summary>
 /// <remarks>
 /// <para>
-/// <b>One entry from managed code, whatever the guest's depth.</b> The loop owns the frames, so a guest call
-/// is a jump to the callee's code after the loop has pushed its frame, and the machine stack never grows
-/// with the guest's.
+/// <b>One entry from managed code, whatever the guest's depth.</b> A guest call is a jump to the callee's code once its
+/// frame stands, whichever side pushed it, so the machine stack never grows with the guest's.
 /// </para>
 /// <para>
 /// <b>No exception crosses emitted code.</b> One thrown under a call into the loop is kept, emitted code is
@@ -156,7 +190,7 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
         program.FormState is UbcX86Program code && code.Map(mapper) != 0;
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=D9D7D6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=916D65
     // Broiler-Falsified-If: emitted code is entered with a context, a frame or an address that is not of the operation on top, or an exception crosses an emitted frame
     // Broiler-Human:        PENDING
     public override void Run(UbcMachine machine)
@@ -167,9 +201,13 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
             return;
         }
 
-        UbcX86Context context;
+        var context = default(UbcX86Context);
         context.Execute = &Execute;
         context.Settle = &Settle;
+        context.Call = &Call;
+        context.Return = &Return;
+        context.Trap = &Trap;
+        context.Routine = &Routine;
         var run = new Pass(machine, mapper, &context);
         var outer = current;
         current = run;
@@ -192,7 +230,7 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
                     continue;
                 }
 
-                ((delegate* unmanaged<UbcX86Context*, nint, void>)run.Enter)(&context, address);
+                ((delegate* unmanaged<UbcX86Context*, nint, void>)context.Code)(&context, address);
 
                 if (run.Failure is { } failure)
                 {
@@ -215,7 +253,7 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
     /// the one after its last in the high half: one when execution goes on right after the span, an address
     /// when it goes on elsewhere, zero to leave.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=CB2FC8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=3C5877
     // Broiler-Falsified-If: it answers one when execution goes on anywhere but right after the span in the same frame
     // Broiler-Human:        PENDING
     [UnmanagedCallersOnly]
@@ -225,36 +263,31 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
 
         try
         {
-            var machine = run.Machine;
-
-            if (fuel != 0 && !machine.Settle((ulong)fuel))
+            if (!run.Settle(fuel, 0))
             {
-                run.Over = true;
                 return 0;
             }
 
+            var machine = run.Machine;
             var frame = machine.Depth;
-
             var to = (int)(span >> 32);
 
             if (!machine.Execute(index, (int)span, to))
             {
-                run.Over = true;
-                return 0;
+                return run.End();
             }
 
-            return machine.Index == to && machine.Depth == frame ? 1 : run.Locate();
+            return machine.Index == to && machine.Depth == frame ? run.GoOn() : run.Locate();
         }
         catch (Exception failure)
         {
-            run.Failure = failure;
-            return 0;
+            return run.Fail(failure);
         }
     }
 
     /// <summary>Emitted code's call to charge the fuel it has run up: zero to leave.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=0546ED
-    // Broiler-Falsified-If: it answers anything but zero after a refused charge
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=CE5AFE
+    // Broiler-Falsified-If: an exception leaves it, or emitted code goes on after the operation ended
     // Broiler-Human:        PENDING
     [UnmanagedCallersOnly]
     private static nint Settle(int index, long fuel)
@@ -263,13 +296,95 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
 
         try
         {
-            run.Over = !run.Machine.Settle((ulong)fuel);
-            return run.Over ? 0 : 1;
+            return run.Settle(fuel, 0) ? 1 : 0;
         }
         catch (Exception failure)
         {
-            run.Failure = failure;
-            return 0;
+            return run.Fail(failure);
+        }
+    }
+
+    /// <summary>Emitted code's call to push a frame of a unit, the call's own unit of fuel in <paramref name="fuel"/>: where the unit begins, or zero to leave.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=CD02C9
+    // Broiler-Falsified-If: an exception leaves it, or emitted code goes on after the operation ended
+    // Broiler-Human:        PENDING
+    [UnmanagedCallersOnly]
+    private static nint Call(int unit, long fuel, int continuation)
+    {
+        var run = current!;
+
+        try
+        {
+            return !run.Settle(fuel, 1) ? 0 : run.Machine.Call(unit, continuation) ? run.Locate() : run.End();
+        }
+        catch (Exception failure)
+        {
+            return run.Fail(failure);
+        }
+    }
+
+    /// <summary>Emitted code's call to return to a caller it does not know the place of: that place, or zero to leave.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=B00A5A
+    // Broiler-Falsified-If: an exception leaves it, or emitted code goes on after the operation ended
+    // Broiler-Human:        PENDING
+    [UnmanagedCallersOnly]
+    private static nint Return(int index, long fuel)
+    {
+        var run = current!;
+
+        try
+        {
+            return !run.Settle(fuel, 1) ? 0 : run.Machine.Return(index) ? run.Locate() : run.End();
+        }
+        catch (Exception failure)
+        {
+            return run.Fail(failure);
+        }
+    }
+
+    /// <summary>Emitted code's call to end the operation in a trap, its family slot above its code in <paramref name="trap"/>: zero.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=E229B8
+    // Broiler-Falsified-If: an exception leaves it, or emitted code goes on after the operation ended
+    // Broiler-Human:        PENDING
+    [UnmanagedCallersOnly]
+    private static nint Trap(int index, long fuel, int trap)
+    {
+        var run = current!;
+
+        try
+        {
+            if (run.Settle(fuel, 0))
+            {
+                run.Machine.Trap(index, (byte)(trap >> 16), (ushort)trap);
+            }
+
+            return run.End();
+        }
+        catch (Exception failure)
+        {
+            return run.Fail(failure);
+        }
+    }
+
+    /// <summary>Emitted code's call for the family's routine: one when execution goes on after the instruction, zero to leave.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=C6FB0D
+    // Broiler-Falsified-If: an exception leaves it, or emitted code goes on after the operation ended
+    // Broiler-Human:        PENDING
+    [UnmanagedCallersOnly]
+    private static nint Routine(int index, long fuel)
+    {
+        var run = current!;
+
+        try
+        {
+            var machine = run.Machine;
+            run.Stand();
+            var cost = machine.Program.Units[machine.Unit].Instructions.ItemRef(index).Row!.Cost;
+            return !run.Settle(fuel, cost) ? 0 : machine.Routine(index) ? run.GoOn() : run.End();
+        }
+        catch (Exception failure)
+        {
+            return run.Fail(failure);
         }
     }
 
@@ -295,22 +410,75 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
         // Broiler-Human:        PENDING
         internal Exception? Failure { get; set; }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D15229
-        // Broiler-Falsified-If: it is the entering routine of another program's code than the one Locate answered an address in
-        // Broiler-Human:        PENDING
-        internal nint Enter { get; private set; }
-
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C83D4C
         // Broiler-Human:        PENDING
         private UbcVerifiedProgram? located;
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1F1E41
-        // Broiler-Human:        PENDING
         private UbcX86Program? program;
 
-        /// <summary>The address the operation goes on at, with the context's words brought up to date, or zero.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=D1F7CE
-        // Broiler-Falsified-If: it answers an address outside the program of the frame on top, or leaves the context naming another frame's words
+        // How many regions the program's family declares, of those the context has room for.
+        private int regions;
+
+        private readonly int[] elementBytes = new int[X86Layout.RegionCount];
+
+        /// <summary>Tells the machine which frame emitted code left on top; nothing is asked of it before.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=01E511
+        // Broiler-Falsified-If: the machine is told of a frame emitted code did not leave on top
+        // Broiler-Human:        PENDING
+        internal void Stand() => Machine.Depth = (int)(context->Top - Frames()) + 1;
+
+        /// <summary>Says which frame is on top and charges the fuel run up, or ends the operation.</summary>
+        /// <param name="fuel">The fuel.</param>
+        /// <param name="routine">How much of it is an instruction's a routine is about to do, and to count.</param>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4A129F
+        // Broiler-Falsified-If: a refused charge lets emitted code go on
+        // Broiler-Human:        PENDING
+        internal bool Settle(long fuel, long routine)
+        {
+            Stand();
+            var frames = context->FrameFuel + routine;
+            context->FrameFuel = 0;
+
+            // With no fuel there may still be a count to correct: a return whose own unit its test has just settled.
+            if ((fuel == 0 && frames == 0) || Machine.Settle((ulong)fuel, (ulong)frames))
+            {
+                return true;
+            }
+
+            End();
+            return false;
+        }
+
+        /// <summary>Goes on right after the instructions done.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=17EA0A
+        // Broiler-Falsified-If: emitted code goes on with a limit or a region from before the routine
+        // Broiler-Human:        PENDING
+        internal nint GoOn()
+        {
+            FrameLimit();
+            Regions();
+            return 1;
+        }
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7CE898
+        // Broiler-Human:        PENDING
+        internal nint End()
+        {
+            Over = true;
+            return 0;
+        }
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C58834
+        // Broiler-Human:        PENDING
+        internal nint Fail(Exception failure)
+        {
+            Failure = failure;
+            return 0;
+        }
+
+        /// <summary>The address the operation goes on at, with the context brought up to date, or zero.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=917AD6
+        // Broiler-Falsified-If: an address is answered while the context holds a plane, frames or a region the machine has replaced
         // Broiler-Human:        PENDING
         internal nint Locate()
         {
@@ -320,11 +488,22 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
             {
                 // Only this form's verifier writes the state this reads, so a program without it is a defect.
                 program = (UbcX86Program)top.FormState!;
-                Enter = program.Map(mapper);
+                context->Code = program.Map(mapper);
                 located = top;
+                regions = 0;
+                Array.Fill(elementBytes, 1);
+
+                foreach (var region in top.Table.Regions)
+                {
+                    if (region.Index < X86Layout.RegionCount)
+                    {
+                        regions = Math.Max(regions, region.Index + 1);
+                        elementBytes[region.Index] = region.ElementBytes;
+                    }
+                }
             }
 
-            if (Enter == 0)
+            if (context->Code == 0)
             {
                 Unmapped = true;
                 return 0;
@@ -337,9 +516,41 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
                 return 0;
             }
 
-            // The plane is a pinned array, alive for as long as the machine holds it.
-            context->Words = (ulong*)Unsafe.AsPointer(ref MemoryMarshal.GetArrayDataReference(Machine.Words)) + Machine.WordBase;
-            return Enter + offset;
+            // The plane and the frames are pinned arrays, alive for as long as the machine holds them.
+            var words = (ulong*)Unsafe.AsPointer(ref MemoryMarshal.GetArrayDataReference(Machine.Words));
+            context->WordsStart = words;
+            context->WordLimit = words + Machine.Words.Length;
+            context->Words = words + Machine.WordBase;
+            context->Top = Frames() + (Machine.Depth - 1);
+            FrameLimit();
+            Regions();
+            return context->Code + offset;
+        }
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=BFB2C7
+        // Broiler-Falsified-If: the array may move while the address is in use
+        // Broiler-Human:        PENDING
+        private UbcFrameRecord* Frames() => (UbcFrameRecord*)Unsafe.AsPointer(ref MemoryMarshal.GetArrayDataReference(Machine.Frames));
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=697E91
+        // Broiler-Falsified-If: emitted code may push a frame past the array, or one that is not paid for
+        // Broiler-Human:        PENDING
+        private void FrameLimit() => context->FrameLimit = Frames() + Math.Min(Machine.PaidDepth, Machine.Frames.Length);
+
+        /// <summary>Asks the family where its regions are now.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=9EA4FA
+        // Broiler-Falsified-If: the context holds a region the family has replaced, or a count that is not the array's own
+        // Broiler-Human:        PENDING
+        private void Regions()
+        {
+            for (var index = 0; index < regions; index++)
+            {
+                // A pinned array, by the member's contract, which the instance holds for as long as it answers it.
+                // Its bytes are counted here, whatever its elements are; an array of anything but plain numbers throws.
+                var region = Machine.Region((byte)index);
+                context->Regions[index * 2] = region is null ? 0 : (long)Unsafe.AsPointer(ref MemoryMarshal.GetArrayDataReference(region));
+                context->Regions[(index * 2) + 1] = region is null ? 0 : Buffer.ByteLength(region) / elementBytes[index];
+            }
         }
     }
 }

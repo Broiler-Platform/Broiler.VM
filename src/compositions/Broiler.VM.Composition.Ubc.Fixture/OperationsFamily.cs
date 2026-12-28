@@ -31,7 +31,7 @@ internal struct OperationsFamily : IUbcFamily
     internal static VmFeatureManifestId Canonical { get; } = VmFeatureManifestId.Parse(Identity + ".canonical");
 
     internal static UbcFamilyRegistration<OperationsFamily> Registration { get; } =
-        new(Identity, [Table(Propagating, false), Table(Canonical, true)], new Admitting(), authoredUbcContractVersion: 3);
+        new(Identity, [Table(Propagating, false), Table(Canonical, true)], new Admitting(), authoredUbcContractVersion: 4);
 
     internal static VmProfileDescriptor Descriptor(UbcForm form) =>
         UbcDescriptors.Build(Registration, Declaration(), UbcEmitterSet.Create(form));
@@ -61,10 +61,10 @@ internal struct OperationsFamily : IUbcFamily
             : throw new InvalidOperationException(defect);
     }
 
-    private static UbcFamilyDeclaration Declaration()
+    internal static UbcFamilyDeclaration Declaration(string identity = Identity)
     {
-        var id = VmProfileId.Parse(Identity);
-        VmDiagnosticsIdentity.TryCreate(id, Identity + ".diagnostics", out var diagnostics);
+        var id = VmProfileId.Parse(identity);
+        VmDiagnosticsIdentity.TryCreate(id, identity + ".diagnostics", out var diagnostics);
         var rows = new VmBudgetApplicability[VmBudgetDimensions.Count];
         Array.Fill(rows, VmBudgetApplicability.Charged);
         rows[(int)VmBudgetDimension.NestedLoadDepth] = VmBudgetApplicability.NotApplicable;
@@ -90,7 +90,7 @@ internal struct OperationsFamily : IUbcFamily
             externalSuspension: VmDeclaration.NotDeclared,
             payloadKindIdRange: new VmPayloadKindIdRange(900, 999),
             authoredCoreContractVersion: 1,
-            conformanceManifestId: VmConformanceManifestId.Create(Identity + ".conformance"),
+            conformanceManifestId: VmConformanceManifestId.Create(identity + ".conformance"),
             conformanceManifestVersion: 1,
             diagnosticsIdentity: diagnostics,
             packageIdentity: new VmPackageIdentity("Broiler.VM.Composition.Ubc.Fixture", "1.0.0", "example-application"),

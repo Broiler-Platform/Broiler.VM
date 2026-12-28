@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   18
 // Annotated:        18/18
-// Exempt:           29
+// Exempt:           30
 // Human-reviewed:   0/18
 // IP risk:          Low
 // Security risk:    High
@@ -56,17 +56,17 @@ public static class UbcBytecodeEmitter
     /// executor, written for universal bytecode contract version 2 and carrying the version this
     /// assembly was compiled against, which the descriptor factory compares with its own.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=32A09C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=883855
     // Broiler-Human:        PENDING
-    public static UbcForm Form { get; } = new(UbcFormat.BytecodeForm, SemanticVersion, new UbcBytecodeExecutorFactory(), authoredUbcContractVersion: 3);
+    public static UbcForm Form { get; } = new(UbcFormat.BytecodeForm, SemanticVersion, new UbcBytecodeExecutorFactory(), authoredUbcContractVersion: 4);
 
     /// <summary>The bytecode form, every instruction of whose runs is counted in <paramref name="counts"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E290DB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C15B1F
     // Broiler-Human:        PENDING
     public static UbcForm Counting(UbcInstructionCounts counts)
     {
         ArgumentNullException.ThrowIfNull(counts);
-        return new UbcForm(UbcFormat.BytecodeForm, SemanticVersion, new UbcBytecodeExecutorFactory(null, counts), authoredUbcContractVersion: 3);
+        return new UbcForm(UbcFormat.BytecodeForm, SemanticVersion, new UbcBytecodeExecutorFactory(null, counts), authoredUbcContractVersion: 4);
     }
 
     /// <summary>
@@ -138,10 +138,11 @@ internal sealed class UbcInstance : IVmInstanceState
 // Broiler-Human:        PENDING
 internal sealed class UbcContinuation : IVmProfileContinuation
 {
-    internal UbcContinuation(object owner, UbcFrame[] frames, int depth, ulong[] words, object values, int valueCount, int resumeIndex, object reason)
+    internal UbcContinuation(object owner, UbcFrameRecord[] frames, UbcVerifiedProgram[] programs, int depth, ulong[] words, object values, int valueCount, int resumeIndex, object reason)
     {
         Owner = owner;
         Frames = frames;
+        Programs = programs;
         Depth = depth;
         Words = words;
         Values = values;
@@ -152,7 +153,10 @@ internal sealed class UbcContinuation : IVmProfileContinuation
 
     internal object Owner { get; }
 
-    internal UbcFrame[] Frames { get; }
+    internal UbcFrameRecord[] Frames { get; }
+
+    /// <summary>What the frames' program numbers stand for.</summary>
+    internal UbcVerifiedProgram[] Programs { get; }
 
     internal int Depth { get; }
 

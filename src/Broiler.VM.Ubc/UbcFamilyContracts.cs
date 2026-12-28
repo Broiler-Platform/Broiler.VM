@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   64
-// Annotated:        64/64
-// Exempt:           84
-// Human-reviewed:   0/64
+// Relevant units:   65
+// Annotated:        65/65
+// Exempt:           86
+// Human-reviewed:   0/65
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         14/13
+// Criteria:         15/14
 // Resource impact:  2/10 max
-// Unverified:       64
+// Unverified:       65
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -56,6 +56,28 @@ public interface IUbcFamily
     // Broiler-Falsified-If: a handler is reached for a row whose effect the walk did not apply, or its answer moves a plane's top
     // Broiler-Human:        PENDING
     static abstract UbcStatus Handle(ref UbcActivation activation, byte familyOpcode, ulong operand);
+
+    /// <summary>
+    /// The one routine that does the work of a row stated as <see cref="UbcInlineKind.Routine"/>, or null for a row
+    /// that is not. It does what <see cref="Handle"/> does for that opcode and reads no opcode to find out what.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3846FC
+    // Broiler-Human:        PENDING
+    static virtual UbcRoutine? Routine(byte familyOpcode) => null;
+
+    /// <summary>
+    /// The pinned array a declared region is held in now, of the elements its declaration says, or null where the
+    /// instance has none.
+    /// </summary>
+    /// <remarks>
+    /// An emitter that writes accesses inline asks again after every member of the family it calls, because that is
+    /// the only time a region may move. The array has to be one the collector does not move, and one the
+    /// instance keeps for as long as it answers it.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=E421D4
+    // Broiler-Falsified-If: a family answers an array the collector may move, or one the instance has let go
+    // Broiler-Human:        PENDING
+    static virtual System.Array? Region(object instanceState, byte region) => null;
 
     /// <summary>
     /// Places what a landing in a region of <paramref name="regionKind"/> pushes, at the argument bases,
@@ -203,6 +225,11 @@ public interface IUbcFamily
     // Broiler-Human:        PENDING
     static abstract void RestoreValues(IUbcValuePlane plane, int start, object captured);
 }
+
+/// <summary>One family instruction's work, compiled for it alone: what <see cref="IUbcFamily.Routine"/> answers.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=161755
+// Broiler-Human:        PENDING
+public delegate UbcStatus UbcRoutine(ref UbcActivation activation, ulong operand);
 
 /// <summary>A family's value plane: an array of the family's own value type, reached by index.</summary>
 /// <remarks>

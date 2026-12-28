@@ -3,23 +3,23 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   8
-// Annotated:        8/8
-// Exempt:           13
-// Human-reviewed:   0/8
+// Relevant units:   15
+// Annotated:        15/15
+// Exempt:           23
+// Human-reviewed:   0/15
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         7/7
-// Resource impact:  2/10 max
-// Unverified:       8
+// Criteria:         15/15
+// Resource impact:  3/10 max
+// Unverified:       15
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 namespace Broiler.VM.Ubc;
 
 /// <summary>
-/// One operation as a native form sees it: the frame on top, its words, and the two things emitted code
-/// asks of managed code - execute an instruction, and settle the fuel it has run up.
+/// One operation as a native form sees it: its frames, their words, and what emitted code asks of managed
+/// code - settle the fuel it has run up, do the one thing a member names, or execute a span of instructions.
 /// </summary>
 /// <remarks>
 /// <b>Everything a native form does not emit inline is this loop's own execution of that instruction</b>,
@@ -52,10 +52,10 @@ public abstract class UbcMachine
     // Broiler-Human:        PENDING
     public abstract int Index { get; }
 
-    /// <summary>How many frames stand.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=31B6CF
+    /// <summary>How many frames stand. Emitted code pushes and pops frames of its own, and its runner says so here.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=405065
     // Broiler-Human:        PENDING
-    public abstract int Depth { get; }
+    public abstract int Depth { get; set; }
 
     /// <summary>The word plane, pinned for a native form; replaced when it grows.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6A254E
@@ -67,25 +67,123 @@ public abstract class UbcMachine
     // Broiler-Human:        PENDING
     public abstract int WordBase { get; }
 
+    /// <summary>The frames, bottom first, pinned for a native form; replaced when they grow.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=4CD34D
+    // Broiler-Falsified-If: emitted code is handed the frames where the collector may move them
+    // Broiler-Human:        PENDING
+    public abstract UbcFrameRecord[] Frames { get; }
+
+    /// <summary>
+    /// How many frames, counted from the bottom, <c>CallDepth</c> stands charged for: a frame no higher than this
+    /// may be pushed without asking.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=A743A4
+    // Broiler-Falsified-If: a frame below it was refused, or never charged
+    // Broiler-Human:        PENDING
+    public abstract int PaidDepth { get; }
+
+    /// <summary>The pinned array region <paramref name="region"/> of the family is held in now, or null.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8899CC
+    // Broiler-Falsified-If: the array is not the one the family's handlers use at that moment
+    // Broiler-Human:        PENDING
+    public abstract System.Array? Region(byte region);
+
     /// <summary>
     /// Executes from the instruction at <paramref name="index"/> of the frame on top, charging each before it,
     /// for as long as execution stays in that frame and between <paramref name="from"/> and
     /// <paramref name="to"/>, and answers whether the operation goes on; if it does, <see cref="Program"/>,
     /// <see cref="Unit"/> and <see cref="Index"/> say where. At least one instruction is executed.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=7D1268
-    // Broiler-Falsified-If: it answers that the operation goes on after a step that ended it
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=7D1268
+    // Broiler-Falsified-If: an instruction is executed that is outside the span and is not the first, or the operation goes on after the loop ended it
     // Broiler-Human:        PENDING
     public abstract bool Execute(int index, int from, int to);
 
     /// <summary>
-    /// Charges <paramref name="fuel"/> for instructions already executed, and answers whether the
-    /// operation goes on.
+    /// Charges <paramref name="fuel"/> for instructions already executed, <paramref name="frames"/> of it for frames
+    /// and not for instructions, and answers whether the operation goes on.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E4E07A
-    // Broiler-Falsified-If: it answers that the operation goes on after a refused charge or poll
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=82360B
+    // Broiler-Falsified-If: a refused charge or a false poll lets the operation go on
     // Broiler-Human:        PENDING
-    public abstract bool Settle(ulong fuel);
+    public abstract bool Settle(ulong fuel, ulong frames);
+
+    /// <summary>
+    /// Pushes a frame of <paramref name="unit"/> for the call the frame on top stands at, whose cost is settled, with
+    /// <paramref name="continuation"/> as where its caller goes on, and answers whether the operation goes on.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=86E6EC
+    // Broiler-Falsified-If: a frame stands whose depth, fuel or room was refused
+    // Broiler-Human:        PENDING
+    public abstract bool Call(int unit, int continuation);
+
+    /// <summary>
+    /// Returns from the frame on top at its instruction <paramref name="index"/>, whose cost is settled, and answers
+    /// whether the operation goes on.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=A57B98
+    // Broiler-Falsified-If: the operation goes on after its bottom frame returned
+    // Broiler-Human:        PENDING
+    public abstract bool Return(int index);
+
+    /// <summary>
+    /// Ends the operation in the trap <paramref name="code"/> of family slot <paramref name="slot"/>, at the
+    /// instruction <paramref name="index"/> of the frame on top.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=320403
+    // Broiler-Falsified-If: the operation goes on after it, or its payload names another position
+    // Broiler-Human:        PENDING
+    public abstract void Trap(int index, byte slot, ushort code);
+
+    /// <summary>
+    /// Has the family's routine do the instruction <paramref name="index"/> of the frame on top, whose cost is settled,
+    /// and answers whether the operation goes on after it.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=843133
+    // Broiler-Falsified-If: the operation goes on after a routine that did not answer next
+    // Broiler-Human:        PENDING
+    public abstract bool Routine(int index);
+}
+
+/// <summary>One frame, as the loop and emitted code both read and write it.</summary>
+/// <remarks>
+/// It holds no reference, so that emitted code may write one: the program is a number the machine keeps the reference
+/// for, the same as the caller's for a call inside one program. The field order is what emitters write.
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=BCB6AC
+// Broiler-Falsified-If: a field moves, or one that is a reference is added
+// Broiler-Human:        PENDING
+[System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+public struct UbcFrameRecord
+{
+    /// <summary>The bytes one frame occupies.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AC6564
+    // Broiler-Human:        PENDING
+    public const int Bytes = 32;
+
+    /// <summary>Which of the machine's programs the unit belongs to.</summary>
+    public int Program;
+
+    /// <summary>The unit.</summary>
+    public int Unit;
+
+    /// <summary>The instruction the frame is at; for a caller, the instruction that called.</summary>
+    public int Index;
+
+    /// <summary>The frame's first word local.</summary>
+    public int WordBase;
+
+    /// <summary>The frame's first value local.</summary>
+    public int ValueBase;
+
+    /// <summary>Where the frame's word results go when it returns.</summary>
+    public int ReturnWords;
+
+    /// <summary>Where the frame's value results go when it returns.</summary>
+    public int ReturnValues;
+
+    /// <summary>Where in its program's emitted code the caller goes on, or zero where the machine has to find it.</summary>
+    public int Continuation;
 }
 
 /// <summary>Runs an operation on emitted code: a native form's executing half.</summary>

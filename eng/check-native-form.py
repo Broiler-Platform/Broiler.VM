@@ -74,9 +74,9 @@ def fixture():
 
 def wasm():
     code, output = run(
-        ["dotnet", built("Broiler.VM.Composition.WebAssembly.Harness"), "--native", "--count",
+        ["dotnet", built("Broiler.VM.Composition.WebAssembly.Harness"), "--native", "--count", "--require-native",
          "--corpus", os.path.join("src", "tests", "wasm", "corpus")], interesting)
-    return code == 0 and "# form x86-64-" in output and "emitted=0 " not in output
+    return code == 0 and "# form x86-64-" in output and "emitted=0 " not in output and "dispatched=0" in output
 
 
 def wasm_spec():
