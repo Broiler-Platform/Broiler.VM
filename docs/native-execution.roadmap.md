@@ -70,8 +70,8 @@ hide it.
 ## 2. Where it stands
 
 What ran when each form was asked for, read from the code before stage NAT-0 began. NAT-1 has since closed the smaller
-gaps at the end of this section, NAT-2 has emptied the WebAssembly row's last column, and NAT-3 is built and not
-accepted by its rule; [the ledger](native-execution.status.md) says how each stands. `--native` alone now names the form in the
+gaps at the end of this section, NAT-2 has emptied the WebAssembly row's last column, and NAT-3 was refused by its
+rule and landed by the owner's decision D7; [the ledger](native-execution.status.md) says how each stands. `--native` alone now names the form in the
 table's first row.
 
 | Asked for | Emitted | Dispatched |
@@ -342,6 +342,7 @@ Linux is the open question. It starts when that has an answer for each platform 
 | D4 | Are regular expressions part of "everything"? | A named exception until NAT-4, then decide on NAT-10 | NAT-4 |
 | D5 | Does guest data move into owned memory? | Decide on NAT-5's measurement | NAT-6 |
 | D6 | Do the older native forms go? This is decision UBC-D-1 of [the universal bytecode programme](universal-bytecode.status.md#decision-points), which is open | After NAT-4, when one form does all they do | NAT-9 |
+| D7 | Does NAT-3 land though NAT-0's rule refused it? *(Added 2026-12-28, when it did.)* | Yes: what is unmet is the bytecode form's time on one program that executes the same instructions | NAT-4 |
 
 ## 8. Records and rules that have to move
 

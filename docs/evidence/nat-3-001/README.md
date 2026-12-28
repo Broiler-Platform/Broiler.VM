@@ -8,7 +8,8 @@ machine code, with the bytecode form's answers, and judged for speed by [the rul
 
 **What it says first: the rule refused the stage, three times.** Under the rule a refused stage is reworked and measured again whole, or it does
 not land. What refused it is clause 3, about the bytecode form, each time; clause 2, about the native form, held for all sixteen programs
-each time. Whether the stage lands is the owner's to decide, and nothing here decides it.
+each time. Whether the stage lands is the owner's to decide, and nothing here decides it. *(Added 2026-12-28, after the bundle
+was made: the owner decided that it lands, as D7 of [the ledger](../../native-execution.status.md). No verdict here changes by that.)*
 
 **What it is not.** Not a support claim, not accepted, and nothing here has been reviewed.
 

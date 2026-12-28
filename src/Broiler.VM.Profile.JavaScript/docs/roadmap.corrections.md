@@ -14632,4 +14632,5 @@ cells: it shows the parameters as they are, and writing to it does not change th
 
 **What it does not change.** The bytecode form, any artifact's meaning, and the older forms. No support claim and no figure follows.
 
-**Authority and date.** The owner started stages NAT-2 and NAT-3 on 2026-12-28.
+**Authority and date.** The owner started stages NAT-2 and NAT-3 on 2026-12-28, and on the same day decided that NAT-3 lands though its speed rule refused it
+(D7 of [the ledger](../../../docs/native-execution.status.md)).

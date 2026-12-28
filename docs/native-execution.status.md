@@ -3,7 +3,7 @@
 
 # Everything native when native is asked for — status ledger
 
-**Last updated:** 2026-12-28 (NAT-0 to NAT-2 evidenced; NAT-3 built and refused by its rule).
+**Last updated:** 2026-12-28 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision).
 
 This file records what has happened to the stages of [the native execution roadmap](native-execution.roadmap.md),
 which says what each is and what would count. It carries no figure and makes no claim about speed. The words in the
@@ -18,7 +18,7 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | NAT-0 Count it | `In progress` | **Every clause met on retained evidence; not accepted.** Two readings are recorded below: the counts are printed by `--count` and not by `--runtime`, and the numeric form's count is of its own fuel | [bundle nat-0-001](evidence/nat-0-001/README.md), with [the rule](evidence/nat-0-001/decision-rule.md) later stages are judged by |
 | NAT-1 One native form | `In progress` | **Every clause met on retained evidence; not accepted.** The Windows form was executed for the first time. No whole run of test262 was made on Windows, and the stage does not ask for one | [bundle nat-1-001](evidence/nat-1-001/README.md) |
 | NAT-2 WebAssembly, wholly native | `In progress` | **Every clause met on retained evidence; not accepted.** On Linux and Windows the pinned suite gives every verdict the bytecode form gives with nothing dispatched, and random programs of several units stop at the same instruction, the same call and the same fuel | [bundle nat-2-001](evidence/nat-2-001/README.md) |
-| NAT-3 JavaScript's core | `Blocked` | Built, and **refused by [the rule](evidence/nat-0-001/decision-rule.md) three times**, so by the roadmap it does not land as it is. Each refusal is of clause 3, that the bytecode form has not moved; the last is of one program, whose instructions did not change. Clause 2, that the native form is not slower, held for every program each time. Every other clause is met on retained evidence. **Waits on the owner:** land it on that evidence, or keep it out until a run is accepted | [bundle nat-3-001](evidence/nat-3-001/README.md) |
+| NAT-3 JavaScript's core | `In progress` | Built, **refused by [the rule](evidence/nat-0-001/decision-rule.md) three times, and landed by the owner's decision D7**; not accepted. Each refusal is of clause 3, that the bytecode form has not moved; the last is of one program, whose instructions did not change. **That clause stays unmet.** Clause 2, that the native form is not slower, held for every program each time, and every other clause is met on retained evidence | [bundle nat-3-001](evidence/nat-3-001/README.md) |
 | NAT-4 to NAT-9 | `Not started` | all; `throw` and the handlers it finds came with NAT-3 | none |
 | NAT-10, NAT-11 | `Not started` | optional; NAT-10 waits on D4 | none |
 
@@ -32,6 +32,7 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | D4 regular expressions | open, needed before NAT-4 |
 | D5 where guest data lives | open, on NAT-5's measurement |
 | D6 the older native forms (UBC-D-1) | open |
+| D7 whether NAT-3 lands though the rule refused it | **taken 2026-12-28** by the owner: it lands, on [bundle nat-3-001](evidence/nat-3-001/README.md). The verdict stays a refusal and the rule stays as it is for the stages after it |
 
 ## Readings and departures
 
