@@ -178,8 +178,9 @@ jobs:
           dotnet build src/compositions/Broiler.VM.Composition.JavaScript.Conformance -c Release --nologo
 
       # WHETHER THIS MACHINE ENFORCES A SHADOW STACK IS PRINTED AND NOT ASSERTED. The runtime asks for it and the
-      # processor and the system decide; where it is on, a return in emitted code that does not match its call ends
-      # the process, so the steps below would fail. A log that says `OFF` says the machine did not ask the question.
+      # processor and the system decide. Where it is on, the system checks each return against the call it answers; out
+      # of strict mode it ends the process only for a module that says it is built for this, which emitted code is
+      # not. So `ON` says the form lives with it, and only strict mode would say that no return in it is unmatched.
       - name: Say whether the process runs under a hardware shadow stack
         if: runner.os == 'Windows'
         shell: pwsh
