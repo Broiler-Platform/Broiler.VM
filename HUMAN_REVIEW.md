@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6204 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6207 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 328 |
-| Code units | 10896 |
-| Relevant | 6204 |
-| Exempt | 4692 |
-| Assessed | 6204 of 6204 (100%) |
-| Human reviewed | 0 of 6204 (0%) |
-| Unverified | 6204 |
+| Code units | 10900 |
+| Relevant | 6207 |
+| Exempt | 4693 |
+| Assessed | 6207 of 6207 (100%) |
+| Human reviewed | 0 of 6207 (0%) |
+| Unverified | 6207 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6204 |
+| HUMAN_PENDING | 6207 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 4692 |
+| EXEMPT | 4693 |
 
 ## 5. Aliases In The Tree
 
@@ -353,7 +353,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsUnicodeTables.g.cs` | 13 | 2 | 11 | 2 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` | 52 | 42 | 10 | 42 | Low | Critical | 11/10 |
 | `src/Broiler.VM.Profile.JavaScript/JsUniversalSteps.cs` | 6 | 5 | 1 | 5 | Low | High | 4/4 |
-| `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` | 82 | 54 | 28 | 54 | Low | High | 13/13 |
+| `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` | 86 | 57 | 29 | 57 | Low | High | 15/15 |
 | `src/Broiler.VM.Profile.JavaScript/JsValue.cs` | 50 | 29 | 21 | 29 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` | 446 | 445 | 1 | 445 | Low | Critical | 446/446 |
 | `src/Broiler.VM.Profile.JavaScript/JsValueSlab.cs` | 14 | 11 | 3 | 11 | Low | Critical | 7/7 |
@@ -2624,25 +2624,29 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: it runs more than the one arm its mode names
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `233469`, PENDING
   - Falsified if: a word instruction runs on a slot that could hold a value other than a Number, or a binding is read before it is stored without the ReferenceError the language gives
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.allowance` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `B189E1`, PENDING
+  - Falsified if: the interpretation of a unit looks at or copies more cells than its allowance
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.widened` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `80B2F7`, PENDING
+  - Falsified if: a pass that changed a type or a demand leaves it unset
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.variables` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `270D70`, PENDING
   - Falsified if: an entry is weakened once it was set
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Qualifies(JsArtifactImage, JsFunctionRow, int[], out bool)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `CCB182`, PENDING
   - Falsified if: a function whose own scope records something outside the activation can reach qualifies
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Admits(JsOpcode)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `142956`, PENDING
   - Falsified if: an instruction whose arm reads, captures or replaces the activation's scope list is admitted
-- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Solve()` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `B57349`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Solve()` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `C9B886`, PENDING
   - Falsified if: it answers true while some instruction's state would still change
-- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Join(int, State)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `9AF175`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Join(int, State)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `00FD27`, PENDING
   - Falsified if: two paths that disagree about a slot's type or about a binding's having been stored are merged into the stronger claim
-- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Demand(Cell)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `652D3F`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Demand(Cell)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `E7E4B0`, PENDING
   - Falsified if: a word still reaches an instruction that reads a value there
-- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Raise(Variable, JsWordType)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `8A86C5`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Raise(Variable, JsWordType)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `15177B`, PENDING
   - Falsified if: a binding's type is narrowed after an instruction was typed by it
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.TryVariable(int, int[], out Variable)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `D7788D`, PENDING
   - Falsified if: a binding of an enclosing function is answered as this one's
-- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Interpret(int, State, out List<(int Target, State State)>)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `B7BD60`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Interpret(int, State, out List<(int Target, State State)>)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `78E40E`, PENDING
   - Falsified if: a result is given the type Number for some operands that make it anything else
-- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.DemandWindow(int, Cell[])` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `74C5DF`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.DemandWindow(int, Cell[])` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `039774`, PENDING
   - Falsified if: a slot the instruction's arm reads is left a word
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Kind(int, JsOpcode, Cell[])` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `A69EB5`, PENDING
   - Falsified if: two passes over one state are answered differently
@@ -4518,7 +4522,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6065 of the 6204 assessed units declare
+That is not a figure of speech. 6068 of the 6207 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

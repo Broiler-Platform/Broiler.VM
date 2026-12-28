@@ -15,12 +15,12 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 328 |
 | Files carrying an annotation | 328 |
-| Code units | 10896 |
-| Relevant | 6204 |
-| Exempt by predicate | 4692 |
-| Annotated | 6204 of 6204 (100%) |
-| Human reviewed | 0 of 6204 (0%) |
-| Unverified | 6204 |
+| Code units | 10900 |
+| Relevant | 6207 |
+| Exempt by predicate | 4693 |
+| Annotated | 6207 of 6207 (100%) |
+| Human reviewed | 0 of 6207 (0%) |
+| Unverified | 6207 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6204 |
+| HUMAN_PENDING | 6207 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 4692 |
+| EXEMPT | 4693 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1390 |
-| Low | 6242 |
+| Low | 6247 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -50,9 +50,9 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1500 |
+| Low | 1503 |
 | Medium | 4142 |
-| High | 1722 |
+| High | 1724 |
 | Critical | 297 |
 | *not annotated* | 0 |
 
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.6 / 10 |
-| Units scored | 6204 |
+| Units scored | 6207 |
 
 ## High-security review areas
 
@@ -1149,6 +1149,8 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsUniversalSteps.Run(JsOpcode, JsNativeActivation)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalSteps.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsUniversalSteps.Step<TMode>(JsNativeActivation)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalSteps.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.allowance` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.widened` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.variables` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Qualifies(JsArtifactImage, JsFunctionRow, int[], out bool)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Admits(JsOpcode)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, human line PENDING
@@ -2090,8 +2092,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 2176 |
-| Units required to carry one | 2019 |
+| Units carrying a criterion | 2178 |
+| Units required to carry one | 2021 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -2124,8 +2126,8 @@ that the rule is reviewable in one place rather than in several hundred.
 | CompilerSuppliedRecordOrEnumMember | 27 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 810 |
-| EnumMemberOfADeclaredVocabulary | 1879 |
+| FieldDeclaringStorage | 812 |
+| EnumMemberOfADeclaredVocabulary | 1878 |
 | DeclaredInSource | 63 |
 
 ## Per-unit exemptions
@@ -2207,7 +2209,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-10896 of them, exempt and relevant alike - with the fingerprint of its declaration.
+10900 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in

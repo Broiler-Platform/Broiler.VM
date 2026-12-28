@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   54
-// Annotated:        54/54
-// Exempt:           28
-// Human-reviewed:   0/54
+// Relevant units:   57
+// Annotated:        57/57
+// Exempt:           29
+// Human-reviewed:   0/57
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         13/13
+// Criteria:         15/15
 // Resource impact:  4/10 max
-// Unverified:       54
+// Unverified:       57
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -189,6 +189,38 @@ internal sealed class JsUniversalTyping
     // Broiler-Human:        PENDING
     private readonly int end;
 
+    /// <summary>
+    /// What the interpretation of one unit may cost, in cells of state looked at or copied: a floor, so much a
+    /// byte of code, and a ceiling. A unit that would cost more gets the untyped body alone.
+    /// </summary>
+    /// <remarks>
+    /// A state holds a cell per stack slot and stored binding, so a unit as deep as it is long would cost the
+    /// square of its length, and a verifier runs this over whatever code it is handed. The count is of the code
+    /// and of nothing else, so the translator and the verifier give up on the same units.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B189E1
+    // Broiler-Falsified-If: the interpretation of a unit looks at or copies more cells than its allowance
+    // Broiler-Human:        PENDING
+    private readonly long[] allowance;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=789C0E
+    // Broiler-Human:        PENDING
+    private const long AllowanceFloor = 16384;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=07EFC4
+    // Broiler-Human:        PENDING
+    private const long AllowancePerByte = 64;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=438983
+    // Broiler-Human:        PENDING
+    private const long AllowanceCeiling = 4_000_000;
+
+    // Whether the pass that is running widened anything, so that another has to follow it.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=80B2F7
+    // Broiler-Falsified-If: a pass that changed a type or a demand leaves it unset
+    // Broiler-Human:        PENDING
+    private bool widened;
+
     // The fixed point: each only ever grows.
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=270D70
     // Broiler-Falsified-If: an entry is weakened once it was set
@@ -207,10 +239,11 @@ internal sealed class JsUniversalTyping
     // Broiler-Human:        PENDING
     private readonly SortedDictionary<int, State> states = [];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6B2084
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=895D4A
     // Broiler-Human:        PENDING
-    private JsUniversalTyping(JsArtifactImage image, int unit, HashSet<int> assumed)
+    private JsUniversalTyping(JsArtifactImage image, int unit, HashSet<int> assumed, long[] allowance)
     {
+        this.allowance = allowance;
         code = image.Code;
         row = image.Functions[unit];
         constants = image.Constants;
@@ -220,7 +253,7 @@ internal sealed class JsUniversalTyping
     }
 
     /// <summary>A typed body, ready to be written, and the parameters it assumes to be Numbers.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=C7D964
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=0BA581
     // Broiler-Human:        PENDING
     internal static bool TryType(JsArtifactImage image, int unit, int[] heights, out JsUniversalTyping body)
     {
@@ -236,9 +269,12 @@ internal sealed class JsUniversalTyping
         // parameters nothing computes with are dropped at the end, so the test asks no more than it must.
         var assumed = Enumerable.Range(0, (int)row.ParameterCount).ToHashSet();
 
+        // One allowance for every attempt at the unit, in cells of state looked at or copied.
+        long[] allowance = [Math.Min(AllowanceFloor + (AllowancePerByte * (long)row.CodeLength), AllowanceCeiling)];
+
         while (true)
         {
-            var attempt = new JsUniversalTyping(image, unit, [.. assumed]);
+            var attempt = new JsUniversalTyping(image, unit, [.. assumed], allowance);
 
             if (!attempt.Solve())
             {
@@ -341,7 +377,7 @@ internal sealed class JsUniversalTyping
     // ---- the fixed point -----------------------------------------------------------------------------
 
     /// <summary>Interprets until nothing changes, or answers false for a unit whose scopes do not nest statically.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=B57349
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=C9B886
     // Broiler-Falsified-If: it answers true while some instruction's state would still change
     // Broiler-Human:        PENDING
     private bool Solve()
@@ -360,58 +396,48 @@ internal sealed class JsUniversalTyping
 
             states[start] = entry;
             pending.Push(start);
-            var settled = true;
+            widened = false;
 
-            while (settled && pending.TryPop(out var at))
+            // A pass goes on past what it widens, taking the slot for the value it will be, and the next one
+            // starts over: starting over at once would cost a pass for every element of a long literal.
+            while (pending.TryPop(out var at))
             {
-                switch (Interpret(at, states[at], out var next))
+                var state = states[at];
+                allowance[0] -= 4 + state.Stack.Length + state.Stored.Count;
+
+                if (allowance[0] < 0 || !Interpret(at, state, out var next))
                 {
-                    case Answer.Again:
-                        settled = false;
-                        break;
+                    return false;
+                }
 
-                    case Answer.Unsuitable:
-                        return false;
-
-                    default:
-                        foreach (var (target, state) in next)
-                        {
-                            switch (Join(target, state))
-                            {
-                                case Answer.Again: settled = false; break;
-                                case Answer.Unsuitable: return false;
-                                case Answer.Changed: pending.Push(target); break;
-                            }
-
-                            if (!settled)
-                            {
-                                break;
-                            }
-                        }
-
-                        break;
+                foreach (var (target, after) in next)
+                {
+                    switch (Join(target, after))
+                    {
+                        case Answer.Unsuitable: return false;
+                        case Answer.Changed: pending.Push(target); break;
+                    }
                 }
             }
 
-            if (settled)
+            if (!widened)
             {
                 return true;
             }
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F040E8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9B7702
     // Broiler-Human:        PENDING
     private enum Answer : byte
     {
         Same,
         Changed,
-        Again,
         Unsuitable,
     }
 
     /// <summary>Merges what one path knows into what is known at <paramref name="target"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=9AF175
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=00FD27
     // Broiler-Falsified-If: two paths that disagree about a slot's type or about a binding's having been stored are merged into the stronger claim
     // Broiler-Human:        PENDING
     private Answer Join(int target, State state)
@@ -436,7 +462,12 @@ internal sealed class JsUniversalTyping
             {
                 Demand(stack[slot]);
                 Demand(state.Stack[slot]);
-                return Answer.Again;
+
+                if (stack[slot].Type != JsWordType.Value)
+                {
+                    stack[slot] = stack[slot] with { Type = JsWordType.Value };
+                    changed = true;
+                }
             }
 
             var producers = stack[slot].Producers.Union(state.Stack[slot].Producers).Order().ToArray();
@@ -460,33 +491,33 @@ internal sealed class JsUniversalTyping
         return Answer.Changed;
     }
 
-    /// <summary>Has whatever made a word box it; nothing to do for a value.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=652D3F
+    /// <summary>Has whatever made a word box it, from the next pass on; nothing to do for a value.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=E7E4B0
     // Broiler-Falsified-If: a word still reaches an instruction that reads a value there
     // Broiler-Human:        PENDING
-    private bool Demand(Cell cell)
+    private void Demand(Cell cell)
     {
         if (cell.Type == JsWordType.Value)
         {
-            return false;
+            return;
         }
 
         boxed.UnionWith(cell.Producers);
-        return true;
+        widened = true;
     }
 
-    /// <summary>Widens a binding's type, and answers whether that changed it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8A86C5
+    /// <summary>Widens a binding's type, and has another pass follow when that changed it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=15177B
     // Broiler-Falsified-If: a binding's type is narrowed after an instruction was typed by it
     // Broiler-Human:        PENDING
-    private bool Raise(Variable variable, JsWordType type)
+    private void Raise(Variable variable, JsWordType type)
     {
         var known = variables.GetValueOrDefault(variable);
         var merged = known == JsWordType.None || known == type ? type : JsWordType.Value;
 
         if (merged == known)
         {
-            return false;
+            return;
         }
 
         variables[variable] = merged;
@@ -496,7 +527,7 @@ internal sealed class JsUniversalTyping
             numbers.Remove(variable.Slot);
         }
 
-        return true;
+        widened = true;
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=248E0A
@@ -524,10 +555,10 @@ internal sealed class JsUniversalTyping
     }
 
     /// <summary>What an instruction leaves, given what stands before it, with the paths out of it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=B7BD60
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=78E40E
     // Broiler-Falsified-If: a result is given the type Number for some operands that make it anything else
     // Broiler-Human:        PENDING
-    private Answer Interpret(int at, State state, out List<(int Target, State State)> next)
+    private bool Interpret(int at, State state, out List<(int Target, State State)> next)
     {
         next = [];
         var opcode = (JsOpcode)code[at];
@@ -556,7 +587,7 @@ internal sealed class JsUniversalTyping
                 // A pick is of any depth the operand states, and one byte is all the common row has for it.
                 if (opcode == JsOpcode.Pick && operand > byte.MaxValue)
                 {
-                    return Answer.Unsuitable;
+                    return false;
                 }
 
                 break;
@@ -570,10 +601,7 @@ internal sealed class JsUniversalTyping
                 break;
 
             case Shape.NumberFromValues:
-                if (DemandWindow(at, stack))
-                {
-                    return Answer.Again;
-                }
+                DemandWindow(at, stack);
 
                 results = [Made(JsWordType.Number)];
                 break;
@@ -581,16 +609,11 @@ internal sealed class JsUniversalTyping
             case Shape.IndexNumber:
                 {
                     // The object, and the value of a store, are values; the key between them stays a word.
-                    var again = Demand(Top(pops - 1));
+                    Demand(Top(pops - 1));
 
                     if (opcode == JsOpcode.SetIndex)
                     {
-                        again |= Demand(Top(0));
-                    }
-
-                    if (again)
-                    {
-                        return Answer.Again;
+                        Demand(Top(0));
                     }
 
                     results = [new Cell(JsWordType.Value, [at])];
@@ -600,14 +623,13 @@ internal sealed class JsUniversalTyping
             case Shape.Scoped:
                 if (!TryVariable(at, scopes, out var variable))
                 {
-                    if (opcode != JsOpcode.LoadScoped && Demand(Top(0)))
-                    {
-                        return Answer.Again;
-                    }
-
                     if (opcode == JsOpcode.LoadScoped)
                     {
                         results = [new Cell(JsWordType.Value, [at])];
+                    }
+                    else
+                    {
+                        Demand(Top(0));
                     }
 
                     break;
@@ -615,32 +637,40 @@ internal sealed class JsUniversalTyping
 
                 if (opcode == JsOpcode.LoadScoped)
                 {
-                    var type = variables.GetValueOrDefault(variable, JsWordType.Value);
-
-                    if (!stored.Contains(variable) && Raise(variable, JsWordType.Value))
+                    if (!stored.Contains(variable))
                     {
-                        return Answer.Again;
+                        Raise(variable, JsWordType.Value);
                     }
 
+                    var type = variables.GetValueOrDefault(variable, JsWordType.Value);
                     results = [Made(type == JsWordType.None ? JsWordType.Value : type)];
                     break;
                 }
 
                 // A store that may meet an unstored binding has to be able to see that it is one.
-                if ((opcode == JsOpcode.StoreScoped && !stored.Contains(variable) && Raise(variable, JsWordType.Value)) ||
-                    Raise(variable, Top(0).Type == JsWordType.Number ? JsWordType.Number : JsWordType.Value) ||
-                    (variables[variable] == JsWordType.Value && Demand(Top(0))))
+                if (opcode == JsOpcode.StoreScoped && !stored.Contains(variable))
                 {
-                    return Answer.Again;
+                    Raise(variable, JsWordType.Value);
                 }
 
-                stored = [.. stored, variable];
+                Raise(variable, Top(0).Type == JsWordType.Number ? JsWordType.Number : JsWordType.Value);
+
+                if (variables[variable] == JsWordType.Value)
+                {
+                    Demand(Top(0));
+                }
+
+                if (!stored.Contains(variable))
+                {
+                    stored = [.. stored, variable];
+                }
+
                 break;
 
             case Shape.PushScope:
                 if (scopes.Contains(at))
                 {
-                    return Answer.Unsuitable;
+                    return false;
                 }
 
                 scopes = [.. scopes, at];
@@ -650,7 +680,7 @@ internal sealed class JsUniversalTyping
             case Shape.PopScope:
                 if (scopes.Length == 1)
                 {
-                    return Answer.Unsuitable;
+                    return false;
                 }
 
                 scopes = scopes[..^1];
@@ -661,10 +691,7 @@ internal sealed class JsUniversalTyping
                 break;
 
             default:
-                if (DemandWindow(at, stack))
-                {
-                    return Answer.Again;
-                }
+                DemandWindow(at, stack);
 
                 for (var result = 0; result < results.Length; result++)
                 {
@@ -687,23 +714,21 @@ internal sealed class JsUniversalTyping
             next.Add((at + JsOpcodes.InstructionWidth(opcode), after));
         }
 
-        return Answer.Same;
+        return true;
     }
 
-    /// <summary>Has every slot the instruction pops or reads in place be a value, and answers whether one was not.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=74C5DF
+    /// <summary>Has every slot the instruction pops or reads in place be a value.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=039774
     // Broiler-Falsified-If: a slot the instruction's arm reads is left a word
     // Broiler-Human:        PENDING
-    private bool DemandWindow(int at, Cell[] stack)
+    private void DemandWindow(int at, Cell[] stack)
     {
-        var again = false;
+        var depth = Math.Min(JsValueWindows.ReadDepth(code, at), stack.Length);
 
-        for (var below = 0; below < JsValueWindows.ReadDepth(code, at) && below < stack.Length; below++)
+        for (var below = 0; below < depth; below++)
         {
-            again |= Demand(stack[stack.Length - 1 - below]);
+            Demand(stack[stack.Length - 1 - below]);
         }
-
-        return again;
     }
 
     /// <summary>How an instruction is written, given the types on its stack.</summary>
