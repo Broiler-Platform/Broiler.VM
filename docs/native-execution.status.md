@@ -15,8 +15,8 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 
 | Stage | State | What is met, and what is not | Evidence |
 |---|---|---|---|
-| NAT-0 Count it | `In progress` | Built, with a rule committed and the counters checked. **Open:** the census is not yet in the bundle. Two readings are recorded below: the counts are printed by `--count` and not by `--runtime`, and the numeric form's count is of its own fuel | [the rule](evidence/nat-0-001/decision-rule.md) later stages are judged by; bundle nat-0-001 is being collected |
-| NAT-1 One native form | `In progress` | Built and passing on Linux x64. **Open:** the Windows form has a lane that executes it and no run of that lane yet; no bundle is collected | none yet |
+| NAT-0 Count it | `In progress` | Built, with a rule committed and the counters checked. **Open:** the census of the Octane benchmarks is not yet in the bundle. Two readings are recorded below: the counts are printed by `--count` and not by `--runtime`, and the numeric form's count is of its own fuel | [bundle nat-0-001](evidence/nat-0-001/README.md), with [the rule](evidence/nat-0-001/decision-rule.md) later stages are judged by |
+| NAT-1 One native form | `In progress` | Built. The acceptance rows pass on Linux and Windows, where the form was executed for the first time, and each refusal has a test. **Open:** every Octane benchmark finishing in the native form, and the whole of test262 on Linux, are being run | [bundle nat-1-001](evidence/nat-1-001/README.md) |
 | NAT-2 to NAT-9 | `Not started` | all | none |
 | NAT-10, NAT-11 | `Not started` | optional; NAT-10 waits on D4 | none |
 
