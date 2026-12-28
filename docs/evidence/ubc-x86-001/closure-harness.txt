@@ -1,0 +1,25 @@
+# closure Broiler.VM.Composition.WebAssembly.Harness rid=linux-x64
+
+[jit] 9 non-framework assemblies
+Broiler.VM.Abstractions
+Broiler.VM.Binary
+Broiler.VM.Composition.WebAssembly.Harness
+Broiler.VM.Emitter.Bytecode
+Broiler.VM.Emitter.X86
+Broiler.VM.Profile.MachineCode
+Broiler.VM.Profile.WebAssembly
+Broiler.VM.Runtime
+Broiler.VM.Ubc
+
+[trimmed] 9 non-framework assemblies
+Broiler.VM.Abstractions
+Broiler.VM.Binary
+Broiler.VM.Composition.WebAssembly.Harness
+Broiler.VM.Emitter.Bytecode
+Broiler.VM.Emitter.X86
+Broiler.VM.Profile.MachineCode
+Broiler.VM.Profile.WebAssembly
+Broiler.VM.Runtime
+Broiler.VM.Ubc
+
+[aot] 0 non-framework assemblies

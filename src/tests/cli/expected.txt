@@ -267,7 +267,7 @@ threw/a-class-called-without-new.js|1|cannot be invoked without 'new'
 #
 # The counts are pinned rather than left open. A sweep that silently stopped reading half the tree
 # would still exit 0, and a row asserting only the exit code would pass over it.
-runs|0|# Completed: 148
+runs|0|# Completed: 149
 threw|1|# Faulted: 3
 
 # THE CLASS BODY ITSELF, which moved from refused-by-name to admitted on 2026-09-04. Every value
@@ -1258,3 +1258,15 @@ runs/a-shared-buffer-and-atomics.js|0|waitAsync true
 # TWO NUMBER LITERALS ONE UNIT IN THE LAST PLACE APART are two constants: the wide compiler keyed its
 # pool by the platform's "R" text, which renders both the same (milestone SJL-3.4). From node -p.
 runs/two-number-literals-one-unit-apart.js|0|false 2.9802322387695312e-8 2.980232238769531e-8
+
+# THE UNIVERSAL CONTAINER (2026-12-28, JSC-339). `--ubc` translates the compiled program into universal
+# bytecode and runs it in that container, and its answers are the ones the file gives without it - so each
+# row stands twice. The x86-64 form has no row: it names one convention, and these rows run on every RID.
+runs/the-universal-container.js|0|typed 42 1.5 true|out
+runs/the-universal-container.js|0|untyped 0222 0 TypeError|out
+runs/the-universal-container.js|0|unstored ReferenceError 2|out
+runs/the-universal-container.js|0|delegated a outer b!|out
+--ubc runs/the-universal-container.js|0|typed 42 1.5 true|out
+--ubc runs/the-universal-container.js|0|untyped 0222 0 TypeError|out
+--ubc runs/the-universal-container.js|0|unstored ReferenceError 2|out
+--ubc runs/the-universal-container.js|0|delegated a outer b!|out

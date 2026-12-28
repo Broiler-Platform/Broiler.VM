@@ -1,0 +1,27 @@
+# closure Broiler.VM.Composition.Ubc.Fixture rid=linux-x64
+
+[jit] 10 non-framework assemblies
+Broiler.VM.Abstractions
+Broiler.VM.Binary
+Broiler.VM.Composition.Ubc.Fixture
+Broiler.VM.Emitter.Bytecode
+Broiler.VM.Emitter.X86
+Broiler.VM.Profile.MachineCode
+Broiler.VM.Runtime
+Broiler.VM.Ubc
+Com.Example.Ledger
+Com.Example.Tally
+
+[trimmed] 10 non-framework assemblies
+Broiler.VM.Abstractions
+Broiler.VM.Binary
+Broiler.VM.Composition.Ubc.Fixture
+Broiler.VM.Emitter.Bytecode
+Broiler.VM.Emitter.X86
+Broiler.VM.Profile.MachineCode
+Broiler.VM.Runtime
+Broiler.VM.Ubc
+Com.Example.Ledger
+Com.Example.Tally
+
+[aot] 0 non-framework assemblies

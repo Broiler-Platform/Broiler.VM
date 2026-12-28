@@ -1,0 +1,7 @@
+bundle ubc-x86-001
+collected 2026-12-28T10:19:14Z
+commit 43f7ee3a4d5a54e3b3628cda219f8cc6893f7e3e
+tree clean
+sdk 10.0.400
+environment NuGetAudit=false
+machine Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39 x86_64

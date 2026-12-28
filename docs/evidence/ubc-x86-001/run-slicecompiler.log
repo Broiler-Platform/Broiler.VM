@@ -1,0 +1,13 @@
+--- jit: publish, exit 0
+--- jit: SliceCompiler --checks --pipeline-only
+broiler-js-slice-compiler: 14 checks passed (the machine-code pipeline's rows only)
+exit 0; as expected
+--- trimmed: publish, exit 0
+--- trimmed: SliceCompiler --checks --pipeline-only
+broiler-js-slice-compiler: 14 checks passed (the machine-code pipeline's rows only)
+exit 0; as expected
+--- aot: publish, exit 0
+--- aot: SliceCompiler --checks --pipeline-only
+broiler-js-slice-compiler: 14 checks passed (the machine-code pipeline's rows only)
+exit 0; as expected
+--- catalog table identical in 3 modes: yes
