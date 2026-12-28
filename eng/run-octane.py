@@ -266,11 +266,14 @@ def form_name(arguments):
     if arguments.ubc:
         return "ubc-native" if arguments.native else "ubc"
 
-    return "native" if arguments.native else "bytecode"
+    if arguments.native:
+        return "native"
+
+    return "bytecode" if arguments.no_ubc or not arguments.host_defaults_to_ubc else "ubc"
 
 
 def run(binary, checkout, name, fuel, wall, live_bytes, max_depth, native, value=None, stress=False,
-        artifact_bytes=None, nested_load_bytes=None, value_flat=None, ubc=False):
+        artifact_bytes=None, nested_load_bytes=None, value_flat=None, ubc=False, no_ubc=False):
     """One benchmark, one process, through the ordinary command line."""
     files = [str(checkout / "base.js")]
     files += [str(checkout / f) for f in COMPANIONS.get(name, [f"{name}.js"])]
@@ -297,6 +300,9 @@ def run(binary, checkout, name, fuel, wall, live_bytes, max_depth, native, value
 
     if ubc:
         command += ["--ubc"]
+
+    if no_ubc:
+        command += ["--no-ubc"]
 
     if artifact_bytes:
         command += ["--artifact-bytes", str(artifact_bytes)]
@@ -467,6 +473,8 @@ def main():
     parser.add_argument("--value", default=None, metavar="BACKEND")
     parser.add_argument("--value-flat", default=None, metavar="BACKEND")
     parser.add_argument("--handle-stress", action="store_true")
+    parser.add_argument("--no-ubc", action="store_true",
+                        help="run in the profile's own container, interpreted, which the host defaulted to before 2026-12-28")
     parser.add_argument("--ubc", action="store_true",
                         help="run in the universal bytecode container; with --native, in its machine-code form")
 
@@ -536,6 +544,12 @@ def main():
         raise SystemExit(
             f"# no binary at {binary}\n# and none at {binary.with_name(binary.name + '.exe')}")
 
+    # WHAT A RUN THAT NAMES NO FORM IS CALLED DEPENDS ON THE HOST: the universal container is its default since
+    # 2026-12-28 (JSC-341), and a host built before then runs the profile's own. It is asked, so that a report's
+    # form says what ran.
+    arguments.host_defaults_to_ubc = "--no-ubc" in subprocess.run(
+        [str(binary), "--help"], capture_output=True, text=True, timeout=120).stdout
+
     fields = pinned()
     scratch = pathlib.Path(tempfile.mkdtemp(prefix="broiler-octane-"))
 
@@ -545,7 +559,7 @@ def main():
         print(f"# {fields['files']} files, content {fields['content-sha256']}")
         print(f"# judging {binary}")
         backend = arguments.native or arguments.value or arguments.value_flat
-        print("# form " + (f"{form_name(arguments)} ({backend})" if backend else "bytecode"))
+        print("# form " + (f"{form_name(arguments)} ({backend})" if backend else form_name(arguments)))
 
         # AN ALLOWANCE THE CALLER MOVED IS PRINTED WHERE THE FORM IS, so a transcript read without its
         # report still says what the run was allowed.
@@ -572,7 +586,7 @@ def main():
                 binary, checkout, name, arguments.fuel, arguments.wall, arguments.live_bytes,
                 arguments.max_depth, arguments.native, arguments.value, arguments.handle_stress,
                 arguments.artifact_bytes, arguments.nested_load_bytes, arguments.value_flat,
-                arguments.ubc)
+                arguments.ubc, arguments.no_ubc)
             spent += seconds
             print(f"--- {name} (exit {code}, {seconds:.0f}s)")
 

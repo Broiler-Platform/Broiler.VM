@@ -13,14 +13,14 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 331 |
-| Files carrying an annotation | 331 |
-| Code units | 11034 |
-| Relevant | 6298 |
+| Files scanned | 330 |
+| Files carrying an annotation | 330 |
+| Code units | 11032 |
+| Relevant | 6296 |
 | Exempt by predicate | 4736 |
-| Annotated | 6298 of 6298 (100%) |
-| Human reviewed | 0 of 6298 (0%) |
-| Unverified | 6298 |
+| Annotated | 6296 of 6296 (100%) |
+| Human reviewed | 0 of 6296 (0%) |
+| Unverified | 6296 |
 
 ## Review states
 
@@ -28,7 +28,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6298 |
+| HUMAN_PENDING | 6296 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
@@ -39,7 +39,7 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 1390 |
-| Low | 6372 |
+| Low | 6370 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -51,8 +51,8 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | None | 9 |
 | Low | 1527 |
-| Medium | 4178 |
-| High | 1788 |
+| Medium | 4177 |
+| High | 1787 |
 | Critical | 298 |
 | *not annotated* | 0 |
 
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.6 / 10 |
-| Units scored | 6298 |
+| Units scored | 6296 |
 
 ## High-security review areas
 
@@ -560,6 +560,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorOverUniversalBytecode(Broiler.VM.Ubc.UbcForm, JsComposition?)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.Build(ImmutableArray<string>, IJsNativeEmitter?, IJsHostSurface?, bool, bool, IJsIntlData?)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.Defaults()` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.UniversalDefaults()` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.Matrix()` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JavaScriptValue.ToInt32()` in `src/Broiler.VM.Profile.JavaScript/JavaScriptValue.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JavaScriptValue.ToUint32()` in `src/Broiler.VM.Profile.JavaScript/JavaScriptValue.cs` - Security=High, human line PENDING
@@ -949,6 +950,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsEngine.Pop(JsNativeActivation)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.Enters(JsScriptFunction, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.Rows(JsNativeActivation, ref JsNativeActivation, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.StepOne(JsNativeActivation)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.Unwound(JsNativeActivation)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.Outward(JsEnvironment?, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.Compared(JsOpcode, in JsValue, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, human line PENDING
@@ -980,6 +982,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsInterpreted` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsNativeEntry` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsStepBlock` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsStepOne` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEvalMap` in `src/Broiler.VM.Profile.JavaScript/JsEvalMap.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEvalView` in `src/Broiler.VM.Profile.JavaScript/JsEvalMap.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEvalVariables` in `src/Broiler.VM.Profile.JavaScript/JsEvalMap.cs` - Security=High, human line PENDING
@@ -1208,10 +1211,6 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsUniversalVerifier.Context` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsFamily` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsFamily.Handle(ref UbcActivation, byte, ulong)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, human line PENDING
-- `Broiler.VM.Profile.JavaScript.JsUniversalSteps` in `src/Broiler.VM.Profile.JavaScript/JsUniversalSteps.cs` - Security=High, human line PENDING
-- `Broiler.VM.Profile.JavaScript.JsUniversalSteps.Steps` in `src/Broiler.VM.Profile.JavaScript/JsUniversalSteps.cs` - Security=High, human line PENDING
-- `Broiler.VM.Profile.JavaScript.JsUniversalSteps.Run(JsOpcode, JsNativeActivation)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalSteps.cs` - Security=High, human line PENDING
-- `Broiler.VM.Profile.JavaScript.JsUniversalSteps.Step<TMode>(JsNativeActivation)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalSteps.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.allowance` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsUniversalTyping.widened` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, human line PENDING
@@ -2157,8 +2156,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 2243 |
-| Units required to carry one | 2086 |
+| Units carrying a criterion | 2242 |
+| Units required to carry one | 2085 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -2274,7 +2273,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-11034 of them, exempt and relevant alike - with the fingerprint of its declaration.
+11032 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in
@@ -2282,7 +2281,7 @@ this component has moved off `PENDING`. What the manifest adds is that a unit th
 predicate treats as trivial is no longer invisible: a semantic change to one moves a value
 in a generated file the gate compares byte for byte. Rule J7 holds the manifest to the tree.
 
-Beside the units it lists **every covered file** - 331 of them - with a
+Beside the units it lists **every covered file** - 330 of them - with a
 fingerprint over the complete token stream of its compilation unit. A unit entry exists only
 for a declaration kind the scanner enumerates, and an enumeration is a whitelist: an
 `[assembly: ...]` attribute is a member of nothing and can be in no unit at all.

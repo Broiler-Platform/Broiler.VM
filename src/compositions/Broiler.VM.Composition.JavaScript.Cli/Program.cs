@@ -237,9 +237,25 @@ internal static class Program
             return ExitCodes.Usage;
         }
 
+        // THE UNIVERSAL CONTAINER IS THE DEFAULT, by the owner's decision of 2026-12-28 (JSC-341), for a run that
+        // names no form: `--native`, `--value`, `--numeric` and `--slice` each still mean what they name, over
+        // the profile's own container, and `--no-ubc` asks for that container in its bytecode form.
         UniversalForm? universal = null;
+        var asked = args.Contains("--ubc", StringComparer.Ordinal);
+        var declined = args.Contains("--no-ubc", StringComparer.Ordinal);
 
-        if (args.Contains("--ubc", StringComparer.Ordinal))
+        if (asked && declined)
+        {
+            Console.Error.WriteLine("broiler-js: --ubc and --no-ubc name two containers, and a run has one");
+            return ExitCodes.Usage;
+        }
+
+        if (!asked && !declined && !slice && !handleStress && request.Manifest == JsFeatureManifest.Wide && request.Form == JsOutputForm.Bytecode)
+        {
+            universal = UniversalForm.Bytecode;
+        }
+
+        if (asked)
         {
             if (slice || handleStress || request.Manifest != JsFeatureManifest.Wide || request.Form is not (JsOutputForm.Bytecode or JsOutputForm.Native))
             {
@@ -828,7 +844,7 @@ internal static class Program
         "--module", "--check", "--all", "--quiet", "--fuel", "--max-depth", "--closure",
         "--slice", "--strict", "--sweep", "--wall", "--call-depth", "--live-bytes", "--help",
         "--version", "--numeric", "--native", "--host-surface", "--runtime", "--value", "--value-flat",
-        "--handle-stress", "--artifact-bytes", "--nested-load-bytes", "--ubc",
+        "--handle-stress", "--artifact-bytes", "--nested-load-bytes", "--ubc", "--no-ubc",
     ];
 
     /// <summary>
@@ -1045,13 +1061,17 @@ internal static class Program
         Console.WriteLine("  --value-flat <backend>");
         Console.WriteLine("              the value form with every binding classed non-resident: the");
         Console.WriteLine("              control run the residency analysis is held to");
-        Console.WriteLine("  --ubc       run the wide surface in the UNIVERSAL BYTECODE container instead of the");
-        Console.WriteLine("              profile's own: the same front end and engine, translated onto the one");
-        Console.WriteLine("              bytecode every language here shares. Alone it runs that container's");
-        Console.WriteLine("              bytecode form; with --native x86-64-sysv or x86-64-win64 its machine-code");
+        Console.WriteLine("  --ubc       run the wide surface in the UNIVERSAL BYTECODE container, which is THE");
+        Console.WriteLine("              DEFAULT for a run that names no other form: the same front end and");
+        Console.WriteLine("              engine as the profile's own container, translated onto the one");
+        Console.WriteLine("              bytecode every language here shares. Alone it asks for what a plain");
+        Console.WriteLine("              run gets, that container's bytecode form; with --native x86-64-sysv or x86-64-win64 its machine-code");
         Console.WriteLine("              form, which the verifier admits only if it is byte for byte what the");
         Console.WriteLine("              emitter writes for the bytecode beside it. An instruction over a");
         Console.WriteLine("              JavaScript value is a call into the engine in either form.");
+        Console.WriteLine("  --no-ubc    run the wide surface in the profile's own container, interpreted, which");
+        Console.WriteLine("              was the default until 2026-12-28. --native, --value, --numeric and");
+        Console.WriteLine("              --slice use that container without being told to");
         Console.WriteLine("  --handle-stress");
         Console.WriteLine("              run a value-form program with its handle table compacting at every");
         Console.WriteLine("              helper call, so a word that names a handle nothing roots is an");

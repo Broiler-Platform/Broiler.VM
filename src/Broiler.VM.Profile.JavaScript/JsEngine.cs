@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   26
-// Annotated:        26/26
-// Exempt:           27
-// Human-reviewed:   0/26
+// Relevant units:   27
+// Annotated:        27/27
+// Exempt:           28
+// Human-reviewed:   0/27
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         15/15
+// Criteria:         16/16
 // Resource impact:  5/10 max
-// Unverified:       26
+// Unverified:       27
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -759,6 +759,23 @@ internal readonly struct JsStepBlock : IJsExecutionMode
 {
     /// <summary>Never asked: a block step reads each opcode from the code.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=AA45B6
+    // Broiler-Human:        PENDING
+    public static JsOpcode Opcode => default;
+}
+
+/// <summary>The mode that runs the one instruction the activation stands at, whichever it is.</summary>
+/// <remarks>
+/// It is how the universal family steps through the dispatch body for an instruction its own loop has no arm
+/// for. One mode serves them all: a mode for each opcode would have the whole body compiled again the first
+/// time a program used that opcode, which a short program pays for and never earns back.
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4A6F77
+// Broiler-Falsified-If: the loop instantiated over this mode runs more than one instruction, or another than the one at the activation's offset
+// Broiler-Human:        PENDING
+internal readonly struct JsStepOne : IJsExecutionMode
+{
+    /// <summary>Never asked: the step reads the opcode from the code.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AA45B6
     // Broiler-Human:        PENDING
     public static JsOpcode Opcode => default;
 }

@@ -1436,7 +1436,11 @@ public sealed class ReviewRecordRuleTests
         // wrong answer; and JsEngine.Rows.cs, the loop an untyped universal body runs in with the guest calls it makes.
         // They are covered on the same terms as every other product file, and nothing in them has been read by a human.
         // The count read 328 before.
-        Assert.Equal(331, AssuranceSources.Files.Count);
+        //
+        // AND ONE STEP FOR EVERY OPCODE (2026-12-28, JSC-341) TOOK ONE AWAY: the JavaScript profile's
+        // JsUniversalSteps.cs, a table of one step an opcode, whose place one mode of the dispatch body takes. The
+        // count read 331 before.
+        Assert.Equal(330, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

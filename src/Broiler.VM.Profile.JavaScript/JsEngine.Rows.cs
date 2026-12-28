@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   18
-// Annotated:        18/18
+// Relevant units:   19
+// Annotated:        19/19
 // Exempt:           6
-// Human-reviewed:   0/18
+// Human-reviewed:   0/19
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         13/13
+// Criteria:         14/14
 // Resource impact:  5/10 max
-// Unverified:       18
+// Unverified:       19
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -302,7 +302,7 @@ internal sealed partial class JsEngine
     /// stepped through that body. The offset is stored before an arm runs, so a throw, a stack trace and a
     /// handler search all find the frame at the instruction that threw.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=071C06
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=97CE31
     // Broiler-Falsified-If: an arm answers another value, another order of effects or another strictness than the dispatch body's arm
     // Broiler-Human:        PENDING
     private void Rows(JsNativeActivation root, ref JsNativeActivation top, int pc, int sp)
@@ -701,7 +701,7 @@ internal sealed partial class JsEngine
                     Settle();
                     act.Sp = sp;
                     act.Landed = false;
-                    JsUniversalSteps.Run((JsOpcode)code[pc], act);
+                    StepOne(act);
 
                     if (act.Exited)
                     {
@@ -727,6 +727,13 @@ internal sealed partial class JsEngine
             }
         }
     }
+
+    /// <summary>Runs the instruction <paramref name="act"/> stands at in the dispatch body; a throw nothing in the unit catches escapes.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=7F8F82
+    // Broiler-Falsified-If: it runs an instruction other than the one at the activation's offset
+    // Broiler-Human:        PENDING
+    internal void StepOne(JsNativeActivation act) => _ = ExecuteCore<JsStepOne>(
+        act.Program, act.UnitIndex, act.Environment, act.ThisValue, act.Arguments, act.Self, act.NewTarget, act.ThisBinding, act.Frame, act);
 
     /// <summary>
     /// Leaves a frame that asked for a call in its place, and makes that call for the frame below, whose operand

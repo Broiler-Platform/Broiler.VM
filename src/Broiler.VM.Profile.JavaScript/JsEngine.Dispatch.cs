@@ -134,7 +134,7 @@ internal sealed partial class JsEngine
     /// instruction pointer are integers and are handed back when the step stops.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=B39752
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=A8B604
     // Broiler-Falsified-If: an instantiation over a per-opcode step mode runs more or fewer than one charged instruction per call, the block instantiation stops anywhere but at the first boundary after its first instruction at which JsBaselineBlocks.StopsAfter holds, or the interpreted instantiation behaves differently from the loop before it was made generic
     // Broiler-Human:        PENDING
     internal JsValue ExecuteCore<TMode>(JsProgram program, int unitIndex, JsEnvironment? environment, JsValue thisValue, JsValue[] actualArguments, JsScriptFunction? self,
@@ -284,7 +284,7 @@ internal sealed partial class JsEngine
 
                     site.Pc = current;
 
-                    var opcode = typeof(TMode) == typeof(JsInterpreted) || typeof(TMode) == typeof(JsStepBlock)
+                    var opcode = typeof(TMode) == typeof(JsInterpreted) || typeof(TMode) == typeof(JsStepBlock) || typeof(TMode) == typeof(JsStepOne)
                         ? (JsOpcode)code[pc]
                         : TMode.Opcode;
 

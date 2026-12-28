@@ -183,6 +183,7 @@ rather than a decision record.
 | [JSC-338](#jsc-338) | the backend roadmap's paragraph on the `BMC` compiler, and its repair-or-retire task | `JsNativeCompiler` and the MachineCode profile are repaired, for the numeric manifest alone | The owner's direction of 2026-12-28 |
 | [JSC-339](#jsc-339) | the backend roadmap's sentence that the JavaScript migration to the universal bytecode is unfinished; the diagnostic registry and the retained corpus | The profile declares a universal bytecode family, opt-in, beside its own container | The owner's direction of 2026-12-28 |
 | [JSC-340](#jsc-340) | JSC-339's account of how the universal form runs an untyped body, a call and a property access | An untyped body runs in the engine's own loop, with guest calls as frames; objects share layouts, and an instruction remembers the way to a property | The owner's direction of 2026-12-28 |
+| [JSC-341](#jsc-341) | what the command line runs when no form is named, and the defaults of the descriptor over universal bytecode | The universal container in its bytecode form; eight times the profile's default allocation | The owner's decision of 2026-12-28 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14534,3 +14535,24 @@ form too, and that form gains on the bytecode one only where a typed body does a
 run calls and accesses as they did. No support claim and no figure follows.
 
 **Authority and date.** The owner's direction to speed up object access and calls in the universal form. 2026-12-28.
+
+### JSC-341
+
+**Where:** [`roadmap.backends.md`](roadmap.backends.md)'s execution-mode table and the repository README, on the command line's default;
+[JSC-339](#jsc-339), which says the command line reaches the universal container "by `--ubc`".
+
+**What they said.** "`JsOutputForm.Bytecode` / default", "The default is bytecode", and JSC-339's "The default form, the baseline native form and the value form are
+unchanged".
+
+**What replaced it.** A run of the command line that names no form goes into the universal container and runs its bytecode form. `--no-ubc` asks for the
+profile's own container, interpreted. An option that names a form or a manifest means what it meant: `--native` alone is still the baseline native form over
+the profile's own container, and `--ubc --native` the universal one's. The compile request's default and every other root are as they were.
+
+**Two things changed so that a default could.** The descriptor over universal bytecode allows eight times the allocated bytes by default that the profile's own
+does, because its artifact carries the JavaScript one whole and verifying it does both; the hard maximum is the same, and a host's own ceiling stands. And an
+instruction the engine's loop has no arm for is stepped through the dispatch body in one mode for all of them and not one for each, which had a short program
+wait for that body to be compiled once for every such opcode it used.
+
+**What it is not.** Not decision UBC-D-1: nothing is retired, and no support claim or figure follows.
+
+**Authority and date.** The owner's decision, 2026-12-28.

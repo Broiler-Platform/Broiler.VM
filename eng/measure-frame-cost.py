@@ -614,6 +614,12 @@ def main():
         print(f"# no binary at {binary}", file=sys.stderr)
         return 2
 
+    # The bytecode this measures is the profile's own container's. The host defaults to the universal one since
+    # 2026-12-28 (JSC-341), and a host built before then has no option to say so with.
+    if arguments.form == "bytecode" and "--no-ubc" in subprocess.run(
+            [str(binary), "--help"], capture_output=True, text=True).stdout:
+        form = ["--no-ubc"]
+
     commit, dirty, steps = build_identity(arguments.source_tree)
     returning_source, throwing_source = SHAPES[arguments.shape]
 

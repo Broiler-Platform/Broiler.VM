@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   33
-// Annotated:        33/33
+// Relevant units:   34
+// Annotated:        34/34
 // Exempt:           18
-// Human-reviewed:   0/33
+// Human-reviewed:   0/34
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         16/16
+// Criteria:         17/17
 // Resource impact:  3/10 max
-// Unverified:       33
+// Unverified:       34
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -854,7 +854,7 @@ public static class JavaScriptProfile
     /// identity: an image composes one container for it. A source provider the host registers answers with
     /// the same container and form, <c>eval</c> and <c>import()</c> included.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=6F6DC9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2DFBA6
     // Broiler-Falsified-If: an artifact runs in a form other than the one named
     // Broiler-Human:        PENDING
     public static VmProfileDescriptor DescriptorOverUniversalBytecode(Broiler.VM.Ubc.UbcForm form, JsComposition? composition = null)
@@ -884,7 +884,7 @@ public static class JavaScriptProfile
             threadAffinity: rows.ThreadAffinity,
             cancellationPollBound: rows.CancellationPollBound,
             abandonBudget: rows.AbandonBudget,
-            limitDefaults: rows.LimitDefaults,
+            limitDefaults: UniversalDefaults(),
             profileHardMaxima: rows.ProfileHardMaxima,
             budgetDeclarationMatrix: rows.BudgetDeclarationMatrix,
             hostCapabilityDescriptors: rows.HostCapabilityDescriptors,
@@ -1147,6 +1147,31 @@ public static class JavaScriptProfile
         values[(int)VmBudgetDimension.NestedLoadBytes] = 16L * 1024 * 1024;
         values[(int)VmBudgetDimension.LiveRuntimes] = 64;
 
+        VmLimitVector.TryCreate(values, out var vector);
+        return vector;
+    }
+
+    /// <summary>The defaults over universal bytecode: the profile's own, with more to allocate.</summary>
+    /// <remarks>
+    /// Its artifact carries the JavaScript one whole beside the translation, and verifying it verifies the one,
+    /// makes the translation again and walks the other. So a program the profile's own container takes under
+    /// its defaults needs several times the allocation here, and is not to be refused for the container it is in.
+    /// The hard maximum is the same, and a host that states a ceiling gets the one it states.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=07284D
+    // Broiler-Falsified-If: a dimension other than AllocatedBytes differs from the profile's own defaults, or the default exceeds its maximum
+    // Broiler-Human:        PENDING
+    private static VmLimitVector UniversalDefaults()
+    {
+        var own = Defaults();
+        var values = new ulong[VmBudgetDimensions.Count];
+
+        foreach (var dimension in VmBudgetDimensions.All)
+        {
+            values[(int)dimension] = own[dimension];
+        }
+
+        values[(int)VmBudgetDimension.AllocatedBytes] *= 8;
         VmLimitVector.TryCreate(values, out var vector);
         return vector;
     }

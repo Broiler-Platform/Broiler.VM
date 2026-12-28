@@ -866,7 +866,7 @@ internal sealed class JsUniversalPlane(JsValue[] stack) : IUbcValuePlane
 internal readonly struct JsFamily : IUbcFamily
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=B29EF0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2CC25C
     // Broiler-Falsified-If: it answers that control goes on at an instruction other than the one the engine stopped at
     // Broiler-Human:        PENDING
     public static UbcStatus Handle(ref UbcActivation activation, byte familyOpcode, ulong operand)
@@ -914,7 +914,7 @@ internal readonly struct JsFamily : IUbcFamily
         act.Sp = activation.ValueArgs +
             (opcode == JsOpcode.YieldDelegate && act.Frame is { Delegating: true } ? 0 : JsValueWindows.Pops(code, pc));
         act.Landed = false;
-        JsUniversalSteps.Run(opcode, act);
+        engine.StepOne(act);
 
         if (act.Exited)
         {

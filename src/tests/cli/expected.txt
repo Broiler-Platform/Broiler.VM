@@ -1260,8 +1260,12 @@ runs/a-shared-buffer-and-atomics.js|0|waitAsync true
 runs/two-number-literals-one-unit-apart.js|0|false 2.9802322387695312e-8 2.980232238769531e-8
 
 # THE UNIVERSAL CONTAINER (2026-12-28, JSC-339). `--ubc` translates the compiled program into universal
-# bytecode and runs it in that container, and its answers are the ones the file gives without it - so each
-# row stands twice. The x86-64 form has no row: it names one convention, and these rows run on every RID.
+# bytecode and runs it in that container, and its answers are the ones the file gives in the profile's own.
+# The x86-64 form has no row: it names one convention, and these rows run on every RID.
+#
+# IT IS THE DEFAULT SINCE THE SAME DAY (JSC-341), so a row that names no form is a row about it, and every
+# such row of this file has been one since. `--no-ubc` is the way back to the profile's own container, and
+# the rows that name it keep that container answering here.
 runs/the-universal-container.js|0|typed 42 1.5 true|out
 runs/the-universal-container.js|0|untyped 0222 0 TypeError|out
 runs/the-universal-container.js|0|unstored ReferenceError 2|out
@@ -1270,3 +1274,15 @@ runs/the-universal-container.js|0|delegated a outer b!|out
 --ubc runs/the-universal-container.js|0|untyped 0222 0 TypeError|out
 --ubc runs/the-universal-container.js|0|unstored ReferenceError 2|out
 --ubc runs/the-universal-container.js|0|delegated a outer b!|out
+--no-ubc runs/the-universal-container.js|0|typed 42 1.5 true|out
+--no-ubc runs/the-universal-container.js|0|untyped 0222 0 TypeError|out
+--no-ubc runs/the-universal-container.js|0|unstored ReferenceError 2|out
+--no-ubc runs/the-universal-container.js|0|delegated a outer b!|out
+--no-ubc runs/a-collection-subclass-uses-its-own-adder.js|0|map 1 / map 2 / set 3 / weakmap 4 / weakset object / true
+--no-ubc modules/a-live-binding.mjs|0|44
+--no-ubc modules/circular-a.mjs|4|1618
+--no-ubc limits/a-recursion-the-program-catches.js|0|RangeError after more than a thousand frames: true
+--ubc --no-ubc runs/a-product.js|2|name two containers|err
+--ubc --slice runs/a-product.js|2|--ubc is a container of the wide surface|err
+--no-ubc --numeric runs/a-product.js|0|42|out
+--help|0|--no-ubc    run the wide surface in the profile's own container|out

@@ -556,12 +556,24 @@ def check_manifest(manifest, path, arguments, rule, shapes, folder, removed):
     return held
 
 
+def own_container(command):
+    """What asks the host for the profile's own container: `--no-ubc`, for a host that has it.
+
+    The host's default has been the universal container since 2026-12-28 (JSC-341), and an arm built before
+    then has neither the default nor the option - so the host is asked rather than assumed.
+    """
+    told = subprocess.run([*command, "--help"], capture_output=True, text=True)
+    return ["--no-ubc"] if "--no-ubc" in told.stdout else []
+
+
 def invoke(binary, form, shape, arguments, check, environment, fuel=None):
     """One child process. Every timed child carries `--runtime` (rule 7)."""
     command = [str(binary), "--runtime"]
 
     if form == "native":
         command += ["--native", arguments.backend]
+    else:
+        command += own_container([str(binary)])
 
     command += ["--fuel", str(arguments.fuel if fuel is None else fuel), "--wall", str(arguments.wall)]
 
