@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   66
-// Annotated:        66/66
+// Relevant units:   67
+// Annotated:        67/67
 // Exempt:           20
-// Human-reviewed:   0/66
+// Human-reviewed:   0/67
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         20/19
 // Resource impact:  3/10 max
-// Unverified:       66
+// Unverified:       67
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -860,9 +860,18 @@ internal sealed record JsUniversalProgram(UbcVerifiedProgram Verified, JsUnivers
     // Broiler-Human:        PENDING
     private JsEntered[]? entered;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BE431A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=FBB0A3
     // Broiler-Human:        PENDING
-    internal JsEntered[] Entered => entered ??= Enters(Verified, Functions, JsCode, entry > 0 ? State : null);
+    internal JsEntered[] Entered
+    {
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        get => entered ?? Enter();
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=30F702
+    // Broiler-Human:        PENDING
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private JsEntered[] Enter() => entered = Enters(Verified, Functions, JsCode, entry > 0 ? State : null);
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=AAF549
     // Broiler-Human:        PENDING

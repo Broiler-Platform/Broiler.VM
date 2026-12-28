@@ -248,7 +248,7 @@ internal sealed class JsInstance : IVmInstanceState
 internal static class JsExecution
 {
     /// <summary>Builds an instance and its realm.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=76C2F3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=95E1D3
     // Broiler-Human:        PENDING
     internal static VmExecutionStep Instantiate(JsProgram program, IVmExecutionEnvironment environment, IJsHostSurface? hostSurface,
         CancellationToken cancellationToken, bool handleStress = false, bool sweepsFinalization = false, JsIntlTables? intl = null,
@@ -280,7 +280,10 @@ internal static class JsExecution
         }
 
         var engine = new JsEngine(universalRunner?.Meter ?? environment.Meter, cancellationToken, environment.Capabilities, program.AdmittedSurfaces, nativeForm: native,
-            valueForm: native && program.NativeValueForm, handleStress: handleStress, sweepsFinalization: sweepsFinalization, intl: intl, universalRunner: universalRunner, counts: universalRunner?.Counts ?? counts);
+            valueForm: native && program.NativeValueForm, handleStress: handleStress, sweepsFinalization: sweepsFinalization, intl: intl, universalRunner: universalRunner, counts: universalRunner?.Counts ?? counts)
+        {
+            OverCells = universalRunner is not null && program.Universal!.Entry(universalRunner) != 0,
+        };
 
         // THE PAGE IS MAPPED NOW AND NOT AT THE FIRST CALL, so a process that may not make memory
         // executable refuses the instance instead of faulting its first invocation.

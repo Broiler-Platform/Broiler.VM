@@ -16,11 +16,11 @@ figures below are the measurement of how far from that claim the component is.
 | Files scanned | 336 |
 | Files carrying an annotation | 336 |
 | Code units | 11688 |
-| Relevant | 6684 |
-| Exempt by predicate | 5004 |
-| Annotated | 6684 of 6684 (100%) |
-| Human reviewed | 0 of 6684 (0%) |
-| Unverified | 6684 |
+| Relevant | 6685 |
+| Exempt by predicate | 5003 |
+| Annotated | 6685 of 6685 (100%) |
+| Human reviewed | 0 of 6685 (0%) |
+| Unverified | 6685 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6684 |
+| HUMAN_PENDING | 6685 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5004 |
+| EXEMPT | 5003 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1390 |
-| Low | 6794 |
+| Low | 6795 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -50,7 +50,7 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1644 |
+| Low | 1645 |
 | Medium | 4275 |
 | High | 1968 |
 | Critical | 326 |
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.5 / 10 |
-| Units scored | 6684 |
+| Units scored | 6685 |
 
 ## High-security review areas
 
@@ -2393,13 +2393,13 @@ that the rule is reviewable in one place rather than in several hundred.
 
 | Case | Units |
 |---|---:|
-| TrivialPropertyOrAccessor | 1611 |
+| TrivialPropertyOrAccessor | 1612 |
 | ParameterAssigningConstructor | 151 |
 | TrivialExpressionBodiedMember | 82 |
-| CompilerSuppliedRecordOrEnumMember | 28 |
+| CompilerSuppliedRecordOrEnumMember | 27 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 964 |
+| FieldDeclaringStorage | 963 |
 | EnumMemberOfADeclaredVocabulary | 1985 |
 | DeclaredInSource | 63 |
 

@@ -75,10 +75,10 @@ internal sealed partial class JsEngine
         program.Universal!.Entry(runner) == 0 || JsValue.Lies(JsUniversalState.ValueLayout);
 
     /// <summary>Whether <paramref name="unit"/> of a program is run by its cells, which this form then emitted.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2C1B44
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=70BD71
     // Broiler-Human:        PENDING
     internal JsCellUnit? CellsOf(JsProgram program, int unit) =>
-        program.Universal is { } universal && universal.Entry(universalRunner!) != 0 && (native = true) ? universal.Cells(unit) : null;
+        OverCells && program.Universal is { } universal && universal.Entry(universalRunner!) != 0 ? universal.Cells(unit) : null;
 
     /// <summary>
     /// Moves the bindings the caller made a record of into the cells of a unit that has no record of its own, before its first
@@ -1201,7 +1201,7 @@ internal sealed partial class JsEngine
 
     /// <summary>The calls of sloppy functions that stand, the innermost first, for the two legacy members that show them.</summary>
     /// <remarks>A function whose bindings are cells is not written down when it is called: it is found here, among the frames.</remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7D70DF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=949B98
     // Broiler-Human:        PENDING
     private List<LegacyFrame> LegacyFrames()
     {
@@ -1211,7 +1211,7 @@ internal sealed partial class JsEngine
         {
             if (sites[at].Running is { FromCells: true, Self: { LegacyReflective: true } function } act && ReferenceEquals(act.Site, sites[at]))
             {
-                frames.Add(new LegacyFrame(function, act.Arguments.Length == act.Passed ? act.Arguments : null, act.Passed, null, act.Depth) { Activation = act });
+                frames.Add(new LegacyFrame(function, act.Arguments.Length == act.Passed ? act.Arguments : null, act.Passed, act, act.Depth));
             }
         }
 
@@ -1223,16 +1223,16 @@ internal sealed partial class JsEngine
     /// The record of a running function's parameters, for whoever asks for its legacy <c>arguments</c>: its own, or for a function
     /// whose bindings are cells one made of what they hold now.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=0F57BA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=E010F7
     // Broiler-Human:        PENDING
     private static JsEnvironment RecordOf(in LegacyFrame frame)
     {
-        if (frame.Environment is { } environment)
+        if (frame.Holder is JsEnvironment environment)
         {
             return environment;
         }
 
-        var act = frame.Activation!;
+        var act = (JsNativeActivation)frame.Holder;
         var count = (int)act.Program.Functions[act.UnitIndex].ScopeSlots;
         var record = new JsEnvironment(count, null);
 

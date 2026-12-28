@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   22
 // Annotated:        22/22
-// Exempt:           4
+// Exempt:           3
 // Human-reviewed:   0/22
 // IP risk:          Low
 // Security risk:    High
@@ -632,13 +632,9 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>One running call of a sloppy plain function, and the depth it runs at.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F75625
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=1B7490
     // Broiler-Human:        PENDING
-    private readonly record struct LegacyFrame(JsScriptFunction Function, JsValue[]? Arguments, int Count, JsEnvironment? Environment, int Depth)
-    {
-        /// <summary>For a function whose bindings are cells, the activation they are in; it has no record then.</summary>
-        internal JsNativeActivation? Activation { get; init; }
-    }
+    private readonly record struct LegacyFrame(JsScriptFunction Function, JsValue[]? Arguments, int Count, object Holder, int Depth);
 
     /// <summary>The legacy <c>caller</c> of <paramref name="function"/>'s latest running call.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=9915D3

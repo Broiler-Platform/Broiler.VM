@@ -134,7 +134,7 @@ internal sealed partial class JsEngine
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=56C080
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=F31A3A
     // Broiler-Falsified-If: a parameter's value is left in a record the unit does not read
     // Broiler-Human:        PENDING
     private JsValue RunFlattened(JsNativeActivation act, JsCellUnit cells, JsEnvironment? environment)
@@ -142,9 +142,9 @@ internal sealed partial class JsEngine
         Flatten(act, cells);
 
         // Whoever asks for this call's legacy `arguments` reads the parameters where they now are.
-        if (cells.Flat && legacyFrames.Count != 0 && ReferenceEquals(legacyFrames[^1].Environment, environment))
+        if (cells.Flat && legacyFrames.Count != 0 && ReferenceEquals(legacyFrames[^1].Holder, environment))
         {
-            legacyFrames[^1] = legacyFrames[^1] with { Environment = null, Activation = act };
+            legacyFrames[^1] = legacyFrames[^1] with { Holder = act };
         }
 
         RunCells(act);

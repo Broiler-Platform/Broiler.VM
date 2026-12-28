@@ -155,13 +155,18 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>An activation to fill in.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=38B7CF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5C2469
     // Broiler-Human:        PENDING
     private JsNativeActivation Rent(JsProgram program, int unitIndex, int height, JsEnvironment? environment, JsValue thisValue, JsValue[] arguments,
         JsScriptFunction? self, JsValue newTarget, JsCell? thisBinding)
     {
-        var cells = CellsOf(program, unitIndex);
-        height = Math.Max(height, cells?.Cells ?? 0);
+        // What a run over cells needs is asked for by one test here, which is all it costs the bytecode form.
+        var cells = OverCells ? CellsOf(program, unitIndex) : null;
+
+        if (cells is not null)
+        {
+            height = Math.Max(height, cells.Cells);
+        }
 
         if (!spare.TryPop(out var act))
         {
@@ -177,7 +182,10 @@ internal sealed partial class JsEngine
             return made;
         }
 
-        act.Cells = cells;
+        if (OverCells)
+        {
+            act.Cells = cells;
+        }
 
         act.Program = program;
         act.UnitIndex = unitIndex;
@@ -202,12 +210,12 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Gives an activation a stack of <paramref name="length"/> values, pinned where native code is handed its address.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=920DEE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=77F374
     // Broiler-Falsified-If: a stack is handed to native code that the collector may move
     // Broiler-Human:        PENDING
     private void Room(JsNativeActivation act, int length)
     {
-        if (native)
+        if (OverCells)
         {
             act.Pin(GC.AllocateArray<JsValue>(length, pinned: true));
         }
@@ -217,21 +225,27 @@ internal sealed partial class JsEngine
         }
     }
 
-    // Whether activations run over cells here: the form emitted code for some unit.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=627DB6
+    /// <summary>Whether activations run over cells here: every program this engine runs has machine code for them.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3DCCA8
     // Broiler-Human:        PENDING
-    private bool native;
+    internal bool OverCells { get; init; }
 
     /// <summary>Takes an activation back. Nothing it held is kept alive by it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=5B3725
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BD339F
     // Broiler-Falsified-If: an activation a frame still runs is given to another call
     // Broiler-Human:        PENDING
     private void Return(JsNativeActivation act, int height)
     {
-        height = Math.Max(height, act.Cells?.Cells ?? 0);
+        var most = SpareMost;
 
-        // A pinned array costs more to make, so a run over cells keeps enough of them for a deep recursion.
-        if (spare.Count >= (native ? 16 * SpareMost : SpareMost) || act.Stack.Length > 1024)
+        if (OverCells)
+        {
+            // A pinned array costs more to make, so enough of them are kept for a deep recursion.
+            height = Math.Max(height, act.Cells?.Cells ?? 0);
+            most *= 16;
+        }
+
+        if (spare.Count >= most || act.Stack.Length > 1024)
         {
             return;
         }
