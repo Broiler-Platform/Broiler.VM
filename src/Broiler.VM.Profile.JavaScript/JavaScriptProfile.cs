@@ -1151,15 +1151,16 @@ public static class JavaScriptProfile
         return vector;
     }
 
-    /// <summary>The defaults over universal bytecode: the profile's own, with more to allocate.</summary>
+    /// <summary>The defaults over universal bytecode: the profile's own, with more room for artifacts and for verifying them.</summary>
     /// <remarks>
     /// Its artifact carries the JavaScript one whole beside the translation, and verifying it verifies the one,
     /// makes the translation again and walks the other. So a program the profile's own container takes under
-    /// its defaults needs several times the allocation here, and is not to be refused for the container it is in.
+    /// its defaults is larger here and needs several times the work and many times the allocation, once for
+    /// itself and once for everything it loads, and is not to be refused for the container it is in.
     /// The hard maximum is the same, and a host that states a ceiling gets the one it states.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=07284D
-    // Broiler-Falsified-If: a dimension other than AllocatedBytes differs from the profile's own defaults, or the default exceeds its maximum
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=63DF31
+    // Broiler-Falsified-If: a dimension other than AllocatedBytes, VerifierWork, ArtifactBytes and NestedLoadBytes differs from the profile's own defaults, or a default exceeds its maximum
     // Broiler-Human:        PENDING
     private static VmLimitVector UniversalDefaults()
     {
@@ -1171,7 +1172,10 @@ public static class JavaScriptProfile
             values[(int)dimension] = own[dimension];
         }
 
-        values[(int)VmBudgetDimension.AllocatedBytes] *= 8;
+        values[(int)VmBudgetDimension.AllocatedBytes] *= 32;
+        values[(int)VmBudgetDimension.VerifierWork] *= 4;
+        values[(int)VmBudgetDimension.ArtifactBytes] *= 4;
+        values[(int)VmBudgetDimension.NestedLoadBytes] *= 4;
         VmLimitVector.TryCreate(values, out var vector);
         return vector;
     }

@@ -1286,3 +1286,7 @@ runs/the-universal-container.js|0|delegated a outer b!|out
 --ubc --slice runs/a-product.js|2|--ubc is a container of the wide surface|err
 --no-ubc --numeric runs/a-product.js|0|42|out
 --help|0|--no-ubc    run the wide surface in the profile's own container|out
+# Under the default allowances for everything but the clock, in both containers: the first defaults the universal
+# one was given stopped this program and the profile's own did not.
+--wall 60000 limits/a-program-that-keeps-loading-code.js|0|loaded 120 times|out
+--wall 60000 --no-ubc limits/a-program-that-keeps-loading-code.js|0|loaded 120 times|out

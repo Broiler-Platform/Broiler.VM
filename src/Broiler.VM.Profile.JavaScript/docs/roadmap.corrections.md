@@ -183,7 +183,7 @@ rather than a decision record.
 | [JSC-338](#jsc-338) | the backend roadmap's paragraph on the `BMC` compiler, and its repair-or-retire task | `JsNativeCompiler` and the MachineCode profile are repaired, for the numeric manifest alone | The owner's direction of 2026-12-28 |
 | [JSC-339](#jsc-339) | the backend roadmap's sentence that the JavaScript migration to the universal bytecode is unfinished; the diagnostic registry and the retained corpus | The profile declares a universal bytecode family, opt-in, beside its own container | The owner's direction of 2026-12-28 |
 | [JSC-340](#jsc-340) | JSC-339's account of how the universal form runs an untyped body, a call and a property access | An untyped body runs in the engine's own loop, with guest calls as frames; objects share layouts, and an instruction remembers the way to a property | The owner's direction of 2026-12-28 |
-| [JSC-341](#jsc-341) | what the command line runs when no form is named, and the defaults of the descriptor over universal bytecode | The universal container in its bytecode form; eight times the profile's default allocation | The owner's decision of 2026-12-28 |
+| [JSC-341](#jsc-341) | what the command line runs when no form is named, and the defaults of the descriptor over universal bytecode | The universal container in its bytecode form; larger defaults for artifacts, for what a program loads and for verifying both | The owner's decision of 2026-12-28 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14552,6 +14552,13 @@ the profile's own container, and `--ubc --native` the universal one's. The compi
 does, because its artifact carries the JavaScript one whole and verifying it does both; the hard maximum is the same, and a host's own ceiling stands. And an
 instruction the engine's loop has no arm for is stepped through the dispatch body in one mode for all of them and not one for each, which had a short program
 wait for that body to be compiled once for every such opcode it used.
+
+*(Corrected later the same day.)* The paragraph above named one allowance, and one was not enough: a program that keeps loading code still ran out of
+its allocation, and then of its nested-load bytes or its verifier work, sooner than under `--no-ubc`. The descriptor's defaults are now thirty-two times
+the profile's own for allocated bytes, and four times for verifier work, artifact bytes and nested-load bytes. The other dimensions, the hard maxima and a
+host's own ceilings are as they were. A row of the command line's acceptance list runs such a program in both containers. The x86-64 form still runs out
+sooner on some programs, because checking an emission is charged as well; [the native execution roadmap](../../../docs/native-execution.roadmap.md)'s
+stage NAT-1 owns that.
 
 **What the default costs.** Every program, and every source an `eval` or an `import()` loads, is translated before it runs and verified in both of the
 shapes its artifact carries, so a program that mostly loads code does more work than under `--no-ubc`.
