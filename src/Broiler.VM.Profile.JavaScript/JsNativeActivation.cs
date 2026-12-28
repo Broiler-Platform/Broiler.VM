@@ -525,7 +525,7 @@ internal sealed unsafe class JsNativeActivation
     /// lands nowhere is parked for the caller's caller.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=B9A0C6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=7DA9BB
     // Broiler-Falsified-If: a direct call is prepared for a call site whose checks fail, for a callee the ordinary helper should call, without its debt charged, or answers the direct call with the thread slot naming anything but the prepared callee; or anything but the direct call escapes into emitted code
     // Broiler-Human:        PENDING
     internal static int PrepareCall<TMode>(JsValueFrame* frame, int pc, JsValueFrame* context) where TMode : struct, IJsExecutionMode
@@ -555,7 +555,7 @@ internal sealed unsafe class JsNativeActivation
         {
             var debt = frame->Debt;
             frame->Debt = 0;
-            act.Engine.ChargeDebt(debt + JsEngine.DirectCallCharge);
+            act.Engine.ChargeDebt(debt, JsEngine.DirectCallCharge);
 
             pops = JsValueWindows.Enter(act, pc, out height);
             act.Landed = false;

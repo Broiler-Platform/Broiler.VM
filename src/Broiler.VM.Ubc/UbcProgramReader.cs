@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   8
-// Annotated:        8/8
+// Relevant units:   9
+// Annotated:        9/9
 // Exempt:           4
-// Human-reviewed:   0/8
+// Human-reviewed:   0/9
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         1/0
 // Resource impact:  4/10 max
-// Unverified:       8
+// Unverified:       9
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -43,7 +43,7 @@ public static class UbcProgramReader
         out string refusal) => TryRead(family, manifest, artifact, out program, out _, out refusal);
 
     /// <summary>The same, answering what decoded even when it does not walk.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=1DF819
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=3DDA87
     // Broiler-Human:        PENDING
     public static bool TryRead(
         UbcFamilyRegistration family,
@@ -56,11 +56,9 @@ public static class UbcProgramReader
         System.ArgumentNullException.ThrowIfNull(family);
         program = null!;
         var meter = new Unmetered();
-        var bounds = new Broiler.VM.Binary.VmReadBounds((ulong)artifact.Length, 64, 1 << 24, 64);
 
-        if (!UbcArtifactReader.TryRead(artifact, in bounds, new UbcReadAdapter(meter), 65536, UbcFormat.FormatVersion, out decoded, out var framing))
+        if (!TryDecode(artifact, out decoded, out refusal))
         {
-            refusal = Describe(framing);
             return false;
         }
 
@@ -80,6 +78,24 @@ public static class UbcProgramReader
         }
 
         program = walked!;
+        refusal = string.Empty;
+        return true;
+    }
+
+    /// <summary>Reads the sections of <paramref name="artifact"/> and judges nothing they say.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=F81B16
+    // Broiler-Human:        PENDING
+    public static bool TryDecode(System.ReadOnlySpan<byte> artifact, out UbcArtifact? decoded, out string refusal)
+    {
+        var bounds = new Broiler.VM.Binary.VmReadBounds((ulong)artifact.Length, 64, 1 << 24, 64);
+
+        if (!UbcArtifactReader.TryRead(
+                artifact, in bounds, new UbcReadAdapter(new Unmetered()), 65536, UbcFormat.FormatVersion, out decoded, out var framing))
+        {
+            refusal = Describe(framing);
+            return false;
+        }
+
         refusal = string.Empty;
         return true;
     }

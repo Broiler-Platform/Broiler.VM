@@ -180,13 +180,14 @@ internal sealed class Test262Manifest
             throw new InvalidOperationException("the universal container refused an artifact this host produced: " + refusal);
         }
 
-        // A program the language refuses at link time - a circular export, say - is refused by the family's
-        // own verifier, and the emitter reads it through that verifier too. What it answers then is refused
-        // by the runtime for the same fault, and that refusal is the test's answer.
+        // This process runs what it compiles, so its verifier writes the code. A program the language refuses at
+        // link time - a circular export, say - is refused there for its own fault, and that is the test's answer.
         if (string.Equals(Form, UniversalNative, StringComparison.Ordinal))
         {
-            _ = UbcX86Emitter.TryCompile(
-                JavaScriptProfile.UniversalRegistration, JavaScriptProfile.WideManifest, translated, UbcX86Emitter.HostForm!, out translated, out _);
+            if (!UbcX86Emitter.TryDefer(translated, UbcX86Emitter.HostForm!, out translated, out refusal))
+            {
+                throw new InvalidOperationException("the native form refused an artifact this host produced: " + refusal);
+            }
         }
 
         return translated;

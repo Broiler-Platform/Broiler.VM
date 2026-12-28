@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   22
-// Annotated:        22/22
+// Relevant units:   23
+// Annotated:        23/23
 // Exempt:           1
-// Human-reviewed:   0/22
+// Human-reviewed:   0/23
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         8/8
+// Criteria:         9/9
 // Resource impact:  4/10 max
-// Unverified:       22
+// Unverified:       23
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -56,9 +56,9 @@ public static class UbcX86Emitter
     public const string Windows = "x86-64-win64";
 
     /// <summary>The alignment of a unit's code.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C4DCDF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=065557
     // Broiler-Human:        PENDING
-    private const int Alignment = 16;
+    internal const int Alignment = 16;
 
     /// <summary>The form this process can call into, or null when it is not an x86-64 one.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C654BC
@@ -133,6 +133,38 @@ public static class UbcX86Emitter
         return true;
     }
 
+    /// <summary>
+    /// Puts a bytecode-form artifact into the form <paramref name="identity"/> with its code still to be written:
+    /// the verifier of whatever process loads it writes the code, once, and that is what runs.
+    /// </summary>
+    /// <remarks>
+    /// It is for a program this process compiles and runs itself. <see cref="TryCompile"/> walks the program and
+    /// writes its code, and the verifier then does both again to compare; here there is nothing to compare,
+    /// because no code came with the artifact. An artifact that is kept or sent carries its code, by
+    /// <see cref="TryCompile"/>.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=8B82BD
+    // Broiler-Falsified-If: it answers an artifact whose bytecode is not the bytecode it was given, or one that a verifier runs code it did not write for
+    // Broiler-Human:        PENDING
+    public static bool TryDefer(ReadOnlySpan<byte> artifact, string identity, out byte[] deferred, out string refusal)
+    {
+        deferred = [];
+
+        if (identity is not (SystemV or Windows))
+        {
+            refusal = $"`{identity}` names no x86-64 form; name `{SystemV}` or `{Windows}`";
+            return false;
+        }
+
+        if (!UbcProgramReader.TryDecode(artifact, out var decoded, out refusal))
+        {
+            return false;
+        }
+
+        deferred = Under(identity, decoded!, new UbcEmission(identity, SemanticVersion, Alignment, 0, [], []));
+        return true;
+    }
+
     /// <summary>The artifact <paramref name="a"/> under the form's name, with <paramref name="emission"/> as its emission.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=655515
     // Broiler-Human:        PENDING
@@ -202,23 +234,27 @@ public static class UbcX86Emitter
     }
 }
 
-/// <summary>Admits an Emission section that is, byte for byte, what this assembly writes for the program.</summary>
+/// <summary>
+/// Admits an Emission section that is, byte for byte, what this assembly writes for the program, or one that
+/// carries no code at all and leaves the writing to this.
+/// </summary>
+/// <remarks>Either way the code kept, and so the code run, is what is written here.</remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=DF3C00
 // Broiler-Falsified-If: a section that differs in any byte, symbol or header field from the emitter's is admitted
 // Broiler-Human:        PENDING
 internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
 {
-    // What writing one instruction again costs in work, and what it may allocate: an estimate of the
-    // longest sequence an instruction is written as, with its stubs, held twice while it is compared.
+    // What writing one instruction costs in work.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3D06BD
     // Broiler-Human:        PENDING
     private const ulong WorkPerInstruction = 32;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E87839
+    // What the emitter keeps for each instruction beside its code: labels, entries, spans and targets.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BE8D59
     // Broiler-Human:        PENDING
-    private const ulong BytesPerInstruction = 512;
+    private const ulong MapsPerInstruction = 24;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=551A52
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=04C947
     // Broiler-Falsified-If: it admits an emission one byte of which this assembly would not have written for the program
     // Broiler-Human:        PENDING
     public bool TryAdmit(
@@ -243,13 +279,40 @@ internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
             return false;
         }
 
-        if (!meter.TryCharge(VmBudgetDimension.AllocatedBytes, instructions * BytesPerInstruction))
+        if (!meter.TryCharge(VmBudgetDimension.AllocatedBytes, instructions * MapsPerInstruction))
+        {
+            exhausted = VmBudgetDimension.AllocatedBytes;
+            return false;
+        }
+
+        // The code is held twice, once growing and once finished. The bound is over every sequence the emitter has.
+        var bound = X86UnitEmitter.Bound(program);
+
+        if (!meter.TryCharge(VmBudgetDimension.AllocatedBytes, bound * 2))
         {
             exhausted = VmBudgetDimension.AllocatedBytes;
             return false;
         }
 
         var code = UbcX86Emitter.Write(program, identity);
+
+        if ((ulong)code.Bytes.Length > bound)
+        {
+            throw new InvalidOperationException("an emission is longer than what was charged for it");
+        }
+
+        if (emission.Bytes.Length == 0)
+        {
+            if (emission.EmitterVersion != UbcX86Emitter.SemanticVersion || emission.Alignment != UbcX86Emitter.Alignment ||
+                emission.Symbols.Length != 0 || emission.ShapeHash != 0)
+            {
+                return false;
+            }
+
+            formState = new UbcX86Program(code);
+            return true;
+        }
+
         var expected = UbcX86Emitter.Section(program, identity, code);
 
         if (emission.EmitterVersion != expected.EmitterVersion || emission.Alignment != expected.Alignment ||

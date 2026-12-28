@@ -13,8 +13,10 @@ the whole point: this is the host as a person meets it.
 """
 
 import argparse
+import concurrent.futures
 import io
 import os
+import platform
 import subprocess
 import sys
 
@@ -29,6 +31,18 @@ BINARY_NAME = "Broiler.VM.Composition.JavaScript.Cli"
 
 STREAMS = ("out", "err", "both")
 
+X64 = platform.machine().lower() in ("x86_64", "amd64")
+
+# This machine's calling convention and the other one, for the rows that name them.
+CONVENTIONS = ("x86-64-win64", "x86-64-sysv") if os.name == "nt" else ("x86-64-sysv", "x86-64-win64")
+
+# A ROW THAT NAMES A FORM, A CONTAINER OR A SMALLER SURFACE IS ABOUT THAT, and one that asks the host about itself
+# runs nothing: neither has an answer in another form to compare.
+OWN = {
+    "--slice", "--numeric", "--value", "--value-flat", "--ubc", "--no-ubc", "--native", "--handle-stress",
+    "--help", "--version", "--closure", "--host-surface", "--count", "--require-native",
+}
+
 
 def rows(path):
     """Every case: the argument words, the exit code, the substring, and the stream it is read on.
@@ -41,6 +55,7 @@ def rows(path):
     one to discover it.
     """
     cases = []
+    applies = True
 
     for number, line in enumerate(io.open(path, encoding="utf-8").read().splitlines(), start=1):
         text = line.strip()
@@ -48,6 +63,19 @@ def rows(path):
         if len(text) == 0 or text.startswith("#"):
             continue
 
+        # A ROW ABOUT MACHINE CODE HAS ONE ANSWER ON THE PROCESSOR IT IS FOR AND ANOTHER ELSEWHERE, and both are
+        # promised. The line in brackets says which machines the rows after it are for.
+        if text.startswith("["):
+            if text not in ("[x86-64]", "[elsewhere]", "[everywhere]"):
+                raise SystemExit(f"{path}:{number}: `{text}` names no set of machines")
+
+            applies = text == "[everywhere]" or (text == "[x86-64]") == X64
+            continue
+
+        if not applies:
+            continue
+
+        text = text.replace("{host}", CONVENTIONS[0]).replace("{other}", CONVENTIONS[1])
         parts = text.split("|")
 
         if len(parts) not in (3, 4):
@@ -106,6 +134,12 @@ def main():
         help="the directory holding the host to judge; a published output, or the build's")
     parser.add_argument("--build", action="store_true", help="build the host first")
     parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--jobs", type=int, default=1, help="how many command lines run at once; every row is a process of its own")
+    parser.add_argument(
+        "--with", dest="extra", default=None, metavar="OPTION",
+        help="put this option before the arguments of every row that names no form of its own and runs or "
+             "checks a file, and judge the answers by the same table: `--with=--native` asks whether the "
+             "native form answers what the default does")
     parser.add_argument(
         "--expected", default=EXPECTED,
         help="the expectation table to judge against. It exists so this script can be shown to "
@@ -124,17 +158,27 @@ def main():
 
     host = binary(arguments.binary_directory)
     cases = rows(arguments.expected)
+
+    if arguments.extra is not None:
+        kept = [case for case in cases if len(case[1]) != 0 and not OWN.intersection(case[1])]
+        print(f"# {arguments.extra} put before {len(kept)} rows; {len(cases) - len(kept)} name a form or run nothing, and are left out")
+        cases = [(number, [arguments.extra] + words, code, text, stream) for number, words, code, text, stream in kept]
+
     failed = []
 
     print(f"# judging {host}")
     print(f"# over {len(cases)} command lines from {shorten(arguments.expected)}")
 
-    for number, words, expected_exit, substring, stream in cases:
-        # The suite directory is the working directory, so every path in a row is relative to it
-        # and no row carries an absolute path that would differ between two machines.
-        done = subprocess.run(
-            [host] + words, cwd=SUITE, capture_output=True, text=True,
-            encoding="utf-8", errors="replace")
+    # The suite directory is the working directory, so every path in a row is relative to it
+    # and no row carries an absolute path that would differ between two machines.
+    with concurrent.futures.ThreadPoolExecutor(max(1, arguments.jobs)) as pool:
+        answers = list(pool.map(
+            lambda case: subprocess.run(
+                [host] + case[1], cwd=SUITE, capture_output=True, text=True,
+                encoding="utf-8", errors="replace"),
+            cases))
+
+    for (number, words, expected_exit, substring, stream), done in zip(cases, answers):
 
         read = {
             "out": done.stdout or "",

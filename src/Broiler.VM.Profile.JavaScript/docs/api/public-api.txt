@@ -217,6 +217,7 @@
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsCompletion.TypeOf : System.String { get; }
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsCompletion.Value : System.String { get; }
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsComposition..ctor() : void
+  Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsComposition.Counts : Broiler.VM.Ubc.UbcInstructionCounts { get; set; }
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsComposition.HandleStress : System.Boolean { get; set; }
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsComposition.HostSurface : Broiler.VM.Profile.JavaScript.IJsHostSurface { get; set; }
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsComposition.IntlData : Broiler.VM.Profile.JavaScript.Format.IJsIntlData { get; set; }

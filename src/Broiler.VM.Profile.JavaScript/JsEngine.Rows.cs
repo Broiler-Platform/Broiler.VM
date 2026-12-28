@@ -83,7 +83,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Runs <paramref name="root"/> from <paramref name="pc"/> to its end, its operands below <paramref name="sp"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=469D4F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=5D8FFA
     // Broiler-Falsified-If: a frame this run pushed still stands when it returns or throws
     // Broiler-Human:        PENDING
     internal void RunRows(JsNativeActivation root, int pc, int sp)
@@ -92,6 +92,7 @@ internal sealed partial class JsEngine
 
         // The loop charged the instruction it handed over.
         owed--;
+        TakeBackDispatched(root.Code[pc]);
 
         try
         {
@@ -302,12 +303,13 @@ internal sealed partial class JsEngine
     /// stepped through that body. The offset is stored before an arm runs, so a throw, a stack trace and a
     /// handler search all find the frame at the instruction that threw.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=97CE31
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=709DDE
     // Broiler-Falsified-If: an arm answers another value, another order of effects or another strictness than the dispatch body's arm
     // Broiler-Human:        PENDING
     private void Rows(JsNativeActivation root, ref JsNativeActivation top, int pc, int sp)
     {
         var act = top;
+        var counted = counts is not null;
         JsValue[] stack;
         JsValue[] constants;
         string[] names;
@@ -333,6 +335,11 @@ internal sealed partial class JsEngine
             }
 
             act.Pc = pc;
+
+            if (counted)
+            {
+                CountDispatched(code[pc]);
+            }
 
             switch ((JsOpcode)code[pc])
             {
@@ -548,6 +555,12 @@ internal sealed partial class JsEngine
                         if (code[pc] == (byte)JsOpcode.JumpIfFalse)
                         {
                             owed++;
+
+                            if (counted)
+                            {
+                                CountDispatched(code[pc]);
+                            }
+
                             pc = truth ? pc + 5 : (int)U32(code, pc);
                             continue;
                         }

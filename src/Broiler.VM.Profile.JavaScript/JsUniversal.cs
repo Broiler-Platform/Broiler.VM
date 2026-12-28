@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   45
-// Annotated:        45/45
+// Relevant units:   46
+// Annotated:        46/46
 // Exempt:           11
-// Human-reviewed:   0/45
+// Human-reviewed:   0/46
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         13/12
 // Resource impact:  3/10 max
-// Unverified:       45
+// Unverified:       46
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -411,6 +411,20 @@ public static class JsUniversal
             }
         }
     }
+
+    /// <summary>The common instruction <paramref name="opcode"/> is written as, or null for one that is a row of the family's.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=28D5C9
+    // Broiler-Human:        PENDING
+    internal static UbcOpcode? CommonOf(JsOpcode opcode) => opcode switch
+    {
+        JsOpcode.Nop => UbcOpcode.Nop,
+        JsOpcode.Pop => UbcOpcode.Drop,
+        JsOpcode.Duplicate => UbcOpcode.Dup,
+        JsOpcode.DuplicateTwo => UbcOpcode.Dup2,
+        JsOpcode.Swap => UbcOpcode.Swap,
+        JsOpcode.Jump => UbcOpcode.Jump,
+        _ => null,
+    };
 
     /// <summary>Writes the instruction at <paramref name="at"/>, noting where a code target is to be patched.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=037FCF

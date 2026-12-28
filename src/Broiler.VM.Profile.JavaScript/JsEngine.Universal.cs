@@ -44,7 +44,7 @@ internal sealed partial class JsEngine
     /// A throw no region of the unit catches leaves the runner as the exception it is and unwinds through
     /// here, as it unwinds through the interpreter's own frames.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=24D90D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=F5B4DC
     // Broiler-Falsified-If: an activation is entered at another instruction, height or scope than the interpreter would enter it at
     // Broiler-Human:        PENDING
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -91,6 +91,7 @@ internal sealed partial class JsEngine
                         UbcRunEnd.Cancelled when !cancellation.IsCancellationRequested =>
                             throw new JsAbort(JsAbortKind.Exhausted, "a budget dimension was reached"),
                         UbcRunEnd.Cancelled => throw new JsAbort(JsAbortKind.Cancelled, "cancellation was requested"),
+                        UbcRunEnd.NotNative => throw new JsAbort(JsAbortKind.NotNative, "an instruction would have been dispatched in a run that may dispatch none"),
                         _ => throw new JsAbort(JsAbortKind.InternalDefect, "a universal unit ended as a defect"),
                     };
                 }

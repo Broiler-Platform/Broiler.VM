@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   13
-// Annotated:        13/13
+// Relevant units:   14
+// Annotated:        14/14
 // Exempt:           13
-// Human-reviewed:   0/13
+// Human-reviewed:   0/14
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         19/19
+// Criteria:         20/20
 // Resource impact:  2/10 max
-// Unverified:       13
+// Unverified:       14
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -145,6 +145,15 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
     // Broiler-Human:        PENDING
     [ThreadStatic]
     private static Pass? current;
+
+    /// <inheritdoc/>
+    /// <remarks>The pages are mapped here, so memory that may not be made executable is found out before anything runs.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=A78EAF
+    // Broiler-Falsified-If: it answers true for code of the other convention, or without an armed mapping of it
+    // Broiler-Human:        PENDING
+    public override bool Prepare(UbcVerifiedProgram program) =>
+        string.Equals(UbcX86Emitter.HostForm, identity, StringComparison.Ordinal) &&
+        program.FormState is UbcX86Program code && code.Map(mapper) != 0;
 
     /// <inheritdoc/>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=D9D7D6

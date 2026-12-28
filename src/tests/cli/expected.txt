@@ -1290,3 +1290,37 @@ runs/the-universal-container.js|0|delegated a outer b!|out
 # one was given stopped this program and the profile's own did not.
 --wall 60000 limits/a-program-that-keeps-loading-code.js|0|loaded 120 times|out
 --wall 60000 --no-ubc limits/a-program-that-keeps-loading-code.js|0|loaded 120 times|out
+
+# WHAT EXECUTED THE INSTRUCTIONS (2026-12-28, stage NAT-0 of docs/native-execution.roadmap.md). `--count` says how
+# many were emitted machine code, one routine's or dispatched, on standard error; `--require-native` ends the run
+# at the first that would be dispatched. In a bytecode form every one is.
+--count runs/a-product.js|0|instructions emitted=0 routine=0 dispatched=|err
+--count runs/a-product.js|0|dispatched js.multiply 1|err
+--count runs/a-product.js|0|42|out
+--count --no-ubc runs/a-product.js|0|dispatched js.multiply 1|err
+--require-native runs/a-product.js|4|would have been dispatched and not run as native code|err
+--require-native --no-ubc runs/a-product.js|4|would have been dispatched and not run as native code|err
+--slice --count runs/a-product.js|2|--slice is neither|err
+--slice --require-native runs/a-product.js|2|--slice is neither|err
+
+# THE NATIVE FORM (stage NAT-1). `--native` takes the backend of this process's own platform unless one is named,
+# and a machine that cannot run what was asked for says so before the program starts. The rows of a whole table in
+# this form are this file's others under `--with=--native`; these are the ones only it can answer.
+--native arm64-aapcs64 runs/a-product.js|2|has no `arm64-aapcs64` form|err
+[x86-64]
+--native runs/a-product.js|0|42|out
+--native {host} runs/a-product.js|0|42|out
+--native {other} runs/a-product.js|4|this process runs {host} code and not {other}|err
+--native {other} --check runs/a-product.js|0|
+--ubc --native runs/a-product.js|0|42|out
+--native --count limits/an-ordinary-loop-past-the-default-allowance.js|5|dispatched=|err
+--native --count limits/a-native-loop.js|0|!emitted=0 |err
+--native limits/a-native-loop.js|0|mandelbrot 20644|out
+--native --require-native runs/a-product.js|4|would have been dispatched and not run as native code|err
+--numeric --native --require-native limits/a-numeric-loop.js|0|999000|out
+--no-ubc --native runs/a-product.js|0|42|out
+--no-ubc --native --count runs/a-product.js|0|emitted=0 routine=0 dispatched=|err
+[elsewhere]
+--native runs/a-product.js|4|this build's native forms are for x86-64|err
+--native --check runs/a-product.js|4|this build's native forms are for x86-64|err
+[everywhere]

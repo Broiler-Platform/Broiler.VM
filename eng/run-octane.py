@@ -67,7 +67,9 @@
 # this repository retains is a bytecode run and no benchmark had ever been driven through emitted
 # code. The backend is handed to the host unchanged - `x86-64-sysv` on Linux and macOS, `x86-64-win64`
 # on Windows - and a backend this machine does not arm is the host's refusal to print, not this
-# script's. The form is written into the report, because a bytecode score and a native score of the
+# script's. *(Noted 2026-12-28.)* On a host whose `--native` is the universal container's x86-64 form that is what
+# runs, and what the report says; `--no-ubc --native <backend>` is the baseline form there. The form is written into
+# the report, because a bytecode score and a native score of the
 # same benchmark are two numbers about two configurations and a reader must never have to guess which.
 #
 # `--value <backend>` RUNS IT IN THE WIDE MANIFEST'S VALUE FORM (JSD-0035), added 2026-09-24, and
@@ -266,8 +268,10 @@ def form_name(arguments):
     if arguments.ubc:
         return "ubc-native" if arguments.native else "ubc"
 
+    # `--native` alone is the universal container's form on a host whose help knows `--count` (JSC-342), and the
+    # baseline form on one built before it.
     if arguments.native:
-        return "native"
+        return "ubc-native" if arguments.host_native_is_ubc and not arguments.no_ubc else "native"
 
     return "bytecode" if arguments.no_ubc or not arguments.host_defaults_to_ubc else "ubc"
 
@@ -547,8 +551,9 @@ def main():
     # WHAT A RUN THAT NAMES NO FORM IS CALLED DEPENDS ON THE HOST: the universal container is its default since
     # 2026-12-28 (JSC-341), and a host built before then runs the profile's own. It is asked, so that a report's
     # form says what ran.
-    arguments.host_defaults_to_ubc = "--no-ubc" in subprocess.run(
-        [str(binary), "--help"], capture_output=True, text=True, timeout=120).stdout
+    told = subprocess.run([str(binary), "--help"], capture_output=True, text=True, timeout=120).stdout
+    arguments.host_defaults_to_ubc = "--no-ubc" in told
+    arguments.host_native_is_ubc = "--count" in told
 
     fields = pinned()
     scratch = pathlib.Path(tempfile.mkdtemp(prefix="broiler-octane-"))

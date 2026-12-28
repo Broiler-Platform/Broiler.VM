@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   1
 // Annotated:        1/1
-// Exempt:           6
+// Exempt:           7
 // Human-reviewed:   0/1
 // IP risk:          Low
 // Security risk:    Medium
@@ -71,4 +71,12 @@ public sealed class JsComposition
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=AC1E80
     // Broiler-Human:        PENDING
     public IJsIntlData? IntlData { get; init; }
+
+    /// <summary>
+    /// What counts who executes each instruction of a program in the profile's own container, or nothing. A form of
+    /// universal bytecode carries its own.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2FC301
+    // Broiler-Human:        PENDING
+    public Broiler.VM.Ubc.UbcInstructionCounts? Counts { get; init; }
 }

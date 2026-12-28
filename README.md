@@ -35,8 +35,9 @@ reference.
 **Current implementation, checked 2026-10-07:** a JavaScript program can run through one host
 invocation, but general JavaScript is not yet compiled entirely into operations that execute without
 interpreter dispatch. *(Revised 2026-12-28.)* The command line's default is the universal bytecode container
-(`--ubc`), run in its bytecode form; `--ubc --native` runs its x86-64 form, and `--no-ubc` runs the profile's
-own container, interpreted, which was the default before. The wide manifest's `--native` form emits machine
+(`--ubc`), run in its bytecode form; `--native` runs its x86-64 form, which emits few functions today and
+dispatches the rest, and `--count` says how much of a run was which. `--no-ubc` runs the profile's own
+container, interpreted, which was the default before; with `--native`, its baseline form, which emits machine
 code that calls interpreter handlers for blocks of instructions. `--value` emits some operations
 directly and uses interpreter handlers for others; it remains an unadopted, opt-in form.
 `--numeric --native` executes supported numeric programs directly as machine code, but refuses

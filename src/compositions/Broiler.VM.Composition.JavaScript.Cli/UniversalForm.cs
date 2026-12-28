@@ -33,13 +33,28 @@ internal sealed class UniversalForm
             return new UniversalForm(identity);
         }
 
-        complaint = $"--ubc has no `{identity}` form; it names {UbcX86Emitter.SystemV} and {UbcX86Emitter.Windows}";
+        complaint = $"the wide surface has no `{identity}` form; its native forms are {UbcX86Emitter.SystemV} and {UbcX86Emitter.Windows}";
         return null;
     }
 
+    /// <summary>The native form this process runs, or null when this build has none for its processor.</summary>
+    internal static string? Host => UbcX86Emitter.HostForm;
+
+    /// <summary>Why this process cannot run native code of the form <paramref name="identity"/>.</summary>
+    internal static string Unrunnable(string identity) => Host is not { } host
+        ? $"this process is {System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture}, and this build's native forms are for x86-64"
+        : !string.Equals(host, identity, StringComparison.Ordinal)
+        ? $"this process runs {host} code and not {identity}"
+        : "this process may not make memory executable";
+
+    /// <summary>The native form's name, or an empty string for the bytecode form.</summary>
+    internal string Name => native ?? string.Empty;
+
     /// <summary>The profile's descriptor over this form.</summary>
-    internal VmProfileDescriptor Descriptor() => JavaScriptProfile.DescriptorOverUniversalBytecode(
-        native is null ? UbcBytecodeEmitter.Form : UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(native, Map)),
+    internal VmProfileDescriptor Descriptor(UbcInstructionCounts? counts) => JavaScriptProfile.DescriptorOverUniversalBytecode(
+        native is not null ? UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(native, Map), counts)
+            : counts is not null ? UbcBytecodeEmitter.Counting(counts)
+            : UbcBytecodeEmitter.Form,
         new JsComposition { SweepsFinalization = true });
 
     /// <summary>The descriptor an artifact of this container is verified under.</summary>
@@ -54,12 +69,8 @@ internal sealed class UniversalForm
             return false;
         }
 
-        // A program its own verifier refuses - a module graph the language does not link - goes on as the
-        // emitter answers it, and the runtime refuses it in the words it uses for it in the other forms.
-        return native is null ||
-            UbcX86Emitter.TryCompile(
-                JavaScriptProfile.UniversalRegistration, JavaScriptProfile.WideManifest, wrapped, native, out wrapped, out refusal) ||
-            wrapped.Length != 0;
+        // This process runs what it compiles, so the code is written once, by the verifier that admits the program.
+        return native is null || UbcX86Emitter.TryDefer(wrapped, native, out wrapped, out refusal);
     }
 
     /// <summary>The arming path this image links.</summary>

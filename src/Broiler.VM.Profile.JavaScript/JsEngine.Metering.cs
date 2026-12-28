@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   17
-// Annotated:        17/17
-// Exempt:           3
-// Human-reviewed:   0/17
+// Relevant units:   19
+// Annotated:        19/19
+// Exempt:           4
+// Human-reviewed:   0/19
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         8/8
 // Resource impact:  5/10 max
-// Unverified:       17
+// Unverified:       19
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -205,19 +205,31 @@ internal sealed partial class JsEngine
     /// member only and never asks for fuel nothing has spent, and a debt that crosses a poll window polls
     /// cancellation and the wall clock where the interpreter would have (JSD-0035 section 7).
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=6EA938
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=5E6619
     // Broiler-Falsified-If: a debt is charged other than through Charge, or a zero debt charges or polls anything
     // Broiler-Human:        PENDING
-    internal void ChargeDebt(long debt)
+    /// <param name="debt">The instructions emitted code executed since it last came here.</param>
+    /// <param name="call">What the call that brings it here costs, charged with the debt; zero for none.</param>
+    internal void ChargeDebt(long debt, long call = 0)
     {
         if (debt < 0)
         {
             throw new JsAbort(JsAbortKind.InternalDefect, "value-form emitted code handed back a negative debt");
         }
 
-        if (debt > 0)
+        if (debt + call > 0)
         {
-            Charge((ulong)debt);
+            if (counts is not null)
+            {
+                counts.CountEmitted((ulong)debt);
+
+                if (call != 0)
+                {
+                    counts.CountRoutine((byte)Broiler.VM.Profile.JavaScript.Format.JsOpcode.Call);
+                }
+            }
+
+            Charge((ulong)(debt + call));
         }
     }
 
@@ -307,5 +319,33 @@ internal sealed partial class JsEngine
     {
         var error = Realm.CreateError(kind, message);
         return new JsThrow(error, kind + ": " + message);
+    }
+
+    /// <summary>What counts who executes each instruction, or null when nobody asked.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E79184
+    // Broiler-Human:        PENDING
+    private readonly Broiler.VM.Ubc.UbcInstructionCounts? counts;
+
+    /// <summary>Counts an instruction this engine is about to run by reading it, or ends the operation where that is refused.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4E248B
+    // Broiler-Human:        PENDING
+    private void CountDispatched(byte code)
+    {
+        var opcode = (Broiler.VM.Profile.JavaScript.Format.JsOpcode)code;
+        var common = JsUniversal.CommonOf(opcode);
+
+        if (!counts!.CountDispatched(common is null, common is { } shared ? (byte)shared : code))
+        {
+            throw new JsAbort(JsAbortKind.NotNative, "an instruction would have been dispatched in a run that may dispatch none");
+        }
+    }
+
+    /// <summary>Takes back the count the composed form's loop made of an instruction it handed over to be run here.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EF37F8
+    // Broiler-Human:        PENDING
+    private void TakeBackDispatched(byte code)
+    {
+        var common = JsUniversal.CommonOf((Broiler.VM.Profile.JavaScript.Format.JsOpcode)code);
+        counts?.TakeBackDispatched(common is null, common is { } shared ? (byte)shared : code);
     }
 }

@@ -324,10 +324,11 @@ internal static unsafe class JsNativeExecution
     /// pretending to be.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=9F6FE5
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=F1ACFA
     // Broiler-Falsified-If: a value is reported that the emitted code did not leave in the frame's first operand slot
     // Broiler-Human:        PENDING
-    internal static VmExecutionStep Invoke(VmProfileId profileId, JsNativeInstance instance, in VmInvocationRequest request)
+    internal static VmExecutionStep Invoke(VmProfileId profileId, JsNativeInstance instance, in VmInvocationRequest request,
+        Broiler.VM.Ubc.UbcInstructionCounts? counts = null)
     {
         var name = Encoding.UTF8.GetString(request.EntryPoint.Utf8);
 
@@ -396,6 +397,7 @@ internal static unsafe class JsNativeExecution
         }
 
         var spent = (ulong)(JsNativeInstance.FuelPerInvocation - instance.Fuel[0]);
+        counts?.CountEmitted(spent);
 
         if (!instance.Environment.Meter.TryCharge(VmBudgetDimension.Fuel, spent))
         {

@@ -697,7 +697,7 @@ public static class JavaScriptProfile
     /// names.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=31ED75
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=7EBED9
     // Broiler-Falsified-If: a descriptor built here admits the internationalization surface without its data, or builds an Intl from data it was not handed
     // Broiler-Human:        PENDING
     public static VmProfileDescriptor DescriptorComposing(JsComposition composition)
@@ -714,7 +714,8 @@ public static class JavaScriptProfile
             composition.HostSurface,
             composition.HandleStress,
             composition.SweepsFinalization,
-            composition.IntlData);
+            composition.IntlData,
+            composition.Counts);
     }
 
     /// <summary>
@@ -854,7 +855,7 @@ public static class JavaScriptProfile
     /// identity: an image composes one container for it. A source provider the host registers answers with
     /// the same container and form, <c>eval</c> and <c>import()</c> included.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2DFBA6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=FBBD6B
     // Broiler-Falsified-If: an artifact runs in a form other than the one named
     // Broiler-Human:        PENDING
     public static VmProfileDescriptor DescriptorOverUniversalBytecode(Broiler.VM.Ubc.UbcForm form, JsComposition? composition = null)
@@ -862,9 +863,9 @@ public static class JavaScriptProfile
         ArgumentNullException.ThrowIfNull(form);
         composition ??= new JsComposition();
 
-        if (composition.NativeEmitter is not null || composition.HandleStress)
+        if (composition.NativeEmitter is not null || composition.HandleStress || composition.Counts is not null)
         {
-            throw new ArgumentException("a native emitter and handle stress belong to the profile's own container", nameof(composition));
+            throw new ArgumentException("a native emitter, handle stress and counts given here belong to the profile's own container", nameof(composition));
         }
 
         var names = composition.Surfaces is { } surfaces
@@ -884,7 +885,7 @@ public static class JavaScriptProfile
             threadAffinity: rows.ThreadAffinity,
             cancellationPollBound: rows.CancellationPollBound,
             abandonBudget: rows.AbandonBudget,
-            limitDefaults: UniversalDefaults(),
+            limitDefaults: UniversalDefaults(form.FormVerifier is not null),
             profileHardMaxima: rows.ProfileHardMaxima,
             budgetDeclarationMatrix: rows.BudgetDeclarationMatrix,
             hostCapabilityDescriptors: rows.HostCapabilityDescriptors,
@@ -945,11 +946,11 @@ public static class JavaScriptProfile
     /// drift between a record and a construction, and this paragraph is what closes it.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=89CF7B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=EAF339
     // Broiler-Falsified-If: a row here disagrees with decision JSD-0004 or JSD-0008 without a dated record of the correction
     // Broiler-Human:        PENDING
     private static VmProfileDescriptor Build(ImmutableArray<string> admittedSurfaces, IJsNativeEmitter? emitter = null,
-        IJsHostSurface? hostSurface = null, bool handleStress = false, bool sweepsFinalization = false, IJsIntlData? intl = null)
+        IJsHostSurface? hostSurface = null, bool handleStress = false, bool sweepsFinalization = false, IJsIntlData? intl = null, Broiler.VM.Ubc.UbcInstructionCounts? counts = null)
     {
         VmDiagnosticsIdentity.TryCreate(Id, "broiler.javascript.diagnostics", out var diagnostics);
 
@@ -1011,7 +1012,7 @@ public static class JavaScriptProfile
             supportedFormatVersions: new VmFormatVersionRange(JavaScriptFormat.MinimumFormatVersion, JsFormat.FormatVersion),
             acceptedFeatureManifests: accepted,
             verifier: new JavaScriptVerifier(Id, SliceManifest, admittedSurfaces, emitter),
-            executorFactory: environment => new JavaScriptExecutor(Id, environment, hostSurface, handleStress, sweepsFinalization, intlTables),
+            executorFactory: environment => new JavaScriptExecutor(Id, environment, hostSurface, handleStress, sweepsFinalization, intlTables, instructionCounts: counts),
             artifactRepresentationKind: VmArtifactRepresentationKind.Decoded,
             artifactLifetimeKind: VmArtifactLifetimeKind.Managed,
             supportsConcurrentVerification: true,
@@ -1159,10 +1160,10 @@ public static class JavaScriptProfile
     /// itself and once for everything it loads, and is not to be refused for the container it is in.
     /// The hard maximum is the same, and a host that states a ceiling gets the one it states.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=63DF31
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=DB6726
     // Broiler-Falsified-If: a dimension other than AllocatedBytes, VerifierWork, ArtifactBytes and NestedLoadBytes differs from the profile's own defaults, or a default exceeds its maximum
     // Broiler-Human:        PENDING
-    private static VmLimitVector UniversalDefaults()
+    private static VmLimitVector UniversalDefaults(bool native)
     {
         var own = Defaults();
         var values = new ulong[VmBudgetDimensions.Count];
@@ -1176,6 +1177,16 @@ public static class JavaScriptProfile
         values[(int)VmBudgetDimension.VerifierWork] *= 4;
         values[(int)VmBudgetDimension.ArtifactBytes] *= 4;
         values[(int)VmBudgetDimension.NestedLoadBytes] *= 4;
+
+        // THE NATIVE FORM'S CODE IS WRITTEN BY ITS VERIFIER, which charges for it, and its artifact names the form in
+        // a few bytes more. A program that runs in the bytecode form is not to be refused in this one for either.
+        if (native)
+        {
+            values[(int)VmBudgetDimension.AllocatedBytes] += values[(int)VmBudgetDimension.AllocatedBytes] / 2;
+            values[(int)VmBudgetDimension.VerifierWork] += values[(int)VmBudgetDimension.VerifierWork] / 2;
+            values[(int)VmBudgetDimension.ArtifactBytes] += 1024 * 1024;
+        }
+
         VmLimitVector.TryCreate(values, out var vector);
         return vector;
     }

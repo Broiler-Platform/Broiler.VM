@@ -59,7 +59,9 @@ internal static class NativeChecks
 
         yield return ProgramCorpus();
         yield return FuelParityOverTheCorpus();
-        yield return AnotherConventionIsNotRun();
+        yield return UnrunnableIsRefused();
+        yield return DeferredRunsWhatItsVerifierWrote();
+        yield return CountsAddUp();
         yield return PrimitivesAgree();
         yield return RandomProgramsAgree(seeds: 3000);
     }
@@ -191,15 +193,136 @@ internal static class NativeChecks
         return ("native-fuel-parity", true, $"{compared} runs at ceilings from 1 to 5000 gave one verdict in both forms");
     }
 
-    private static (string, bool, string) AnotherConventionIsNotRun()
+    /// <summary>
+    /// A program this process cannot run natively is refused when it is instantiated, by the name of the reason,
+    /// and before anything of it runs: code of the other convention, and memory that may not be made executable.
+    /// </summary>
+    private static (string, bool, string) UnrunnableIsRefused()
     {
+        const string Refusal = "instantiation ProfileFault UnsatisfiedHostAssumption";
         var other = string.Equals(Host, UbcX86Emitter.Windows, StringComparison.Ordinal) ? UbcX86Emitter.SystemV : UbcX86Emitter.Windows;
-        var program = TallyPrograms.Named("sum");
-        var descriptor = UbcDescriptors.Build(TallyProfile.Registration, TallyProfile.Declaration, UbcEmitterSet.Create(Form(other)));
-        using var runtime = FixtureHost.Runtime(descriptor: descriptor);
-        var answer = FixtureHost.Transcript(runtime, Compile(program, other)!, program.Entry);
-        return ("native-other-convention-not-run", string.Equals(answer, "ProfileFault ProfileContractViolation", StringComparison.Ordinal),
-            $"{other} verified here and answered '{answer}'");
+        var convention = Answer(Form(other), other);
+        var memory = Answer(UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(Host, static _ => null)), Host);
+        return ("native-unrunnable-refused",
+            string.Equals(convention, Refusal, StringComparison.Ordinal) && string.Equals(memory, Refusal, StringComparison.Ordinal),
+            $"{other} verified here and answered '{convention}'; with no executable memory {Host} answered '{memory}'");
+
+        static string Answer(UbcForm form, string identity)
+        {
+            var program = TallyPrograms.Named("sum");
+            var descriptor = UbcDescriptors.Build(TallyProfile.Registration, TallyProfile.Declaration, UbcEmitterSet.Create(form));
+            using var runtime = FixtureHost.Runtime(descriptor: descriptor);
+            return FixtureHost.Transcript(runtime, Compile(program, identity)!, program.Entry);
+        }
+    }
+
+    private static byte[]? Defer(ReadOnlySpan<byte> artifact) =>
+        UbcX86Emitter.TryDefer(artifact, Host, out var deferred, out _) ? deferred : null;
+
+    /// <summary>An artifact that names the form and carries no code runs the code its verifier wrote, and one that carries a part of some is refused.</summary>
+    private static (string, bool, string) DeferredRunsWhatItsVerifierWrote()
+    {
+        var guest = Defer(TallyPrograms.Guest.AsSpan());
+        var ran = 0;
+
+        foreach (var program in TallyPrograms.All)
+        {
+            // One the walk refuses goes on under the form's name, and is refused by the runtime for its own fault.
+            if (Defer(program.Artifact.AsSpan()) is not { } deferred)
+            {
+                continue;
+            }
+
+            using var runtime = FixtureHost.Runtime(descriptor: Tally, guest: guest);
+            var transcript = FixtureHost.Transcript(runtime, deferred, program.Entry);
+            ran++;
+
+            if (!string.Equals(transcript, program.Expected, StringComparison.Ordinal))
+            {
+                return ("native-deferred", false, $"{program.Name}: expected '{program.Expected}', got '{transcript}'");
+            }
+        }
+
+        var sum = TallyPrograms.Named("sum");
+        var whole = Defer(sum.Artifact.AsSpan())!;
+        var bytecode = sum.Artifact.Length;
+        var tried = 0;
+
+        for (var at = bytecode + 16; at < whole.Length; at++)
+        {
+            var damaged = (byte[])whole.Clone();
+            damaged[at] ^= 0x10;
+            tried++;
+            using var runtime = FixtureHost.Runtime(descriptor: Tally);
+            var answer = FixtureHost.Transcript(runtime, damaged, sum.Entry);
+
+            if (!answer.StartsWith("refused InvalidArtifact", StringComparison.Ordinal))
+            {
+                return ("native-deferred", false, $"byte {at} of {whole.Length} changed and the artifact answered '{answer}'");
+            }
+        }
+
+        return ("native-deferred", ran > 0 && tried > 0, $"{ran} programs with their code left to the verifier answered their transcripts; {tried} one-bit changes refused");
+    }
+
+    /// <summary>
+    /// What emitted code and the loop execute between them is what the loop executes alone, and a run that may
+    /// dispatch nothing ends at the first instruction that would be, by name.
+    /// </summary>
+    private static (string, bool, string) CountsAddUp()
+    {
+        var emitted = 0L;
+        var dispatched = 0L;
+        var refused = 0;
+        var clean = 0;
+
+        foreach (var program in TallyPrograms.All)
+        {
+            if (Compile(program, Host) is not { } native)
+            {
+                continue;
+            }
+
+            var alone = new UbcInstructionCounts();
+            var both = new UbcInstructionCounts();
+            var strict = new UbcInstructionCounts(refusesDispatched: true);
+            var one = Run(program.Artifact.ToArray(), program.Entry, UbcBytecodeEmitter.Counting(alone), TallyPrograms.Guest.ToArray());
+            _ = Run(native, program.Entry, UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(Host, Map), both), Guest());
+            var three = Run(native, program.Entry, UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(Host, Map), strict), Guest());
+
+            if (alone.Emitted != 0 || alone.Dispatched != both.Emitted + both.Dispatched)
+            {
+                return ("native-counts", false,
+                    $"{program.Name}: {alone.Dispatched} instructions in the loop, {both.Emitted} emitted and {both.Dispatched} dispatched in the native form");
+            }
+
+            // The strict run ends early exactly where the counted one dispatched something, and names one of those.
+            var table = TallyProfile.Registration.Tables[0];
+
+            if (strict.HasRefused != (both.Dispatched != 0) ||
+                (!strict.HasRefused && !string.Equals(one, three, StringComparison.Ordinal)) ||
+                (strict.HasRefused && (!both.ByName(table).Any(row => row.Dispatched && string.Equals(row.Name, strict.RefusedName(table), StringComparison.Ordinal)) ||
+                    strict.Dispatched != 0)))
+            {
+                return ("native-counts", false, $"{program.Name}: {both.Dispatched} dispatched, and the run that may dispatch none answered '{three}'");
+            }
+
+            emitted += both.Emitted;
+            dispatched += both.Dispatched;
+            refused += strict.HasRefused ? 1 : 0;
+            clean += strict.HasRefused ? 0 : 1;
+        }
+
+        return ("native-counts", emitted > 0 && dispatched > 0 && refused > 0,
+            $"{emitted} emitted and {dispatched} dispatched add up to the loop's own count, program by program; " +
+            $"{refused} programs refused by name where nothing may be dispatched, {clean} not");
+
+        static string Run(byte[] artifact, string entry, UbcForm form, byte[] guest)
+        {
+            var descriptor = UbcDescriptors.Build(TallyProfile.Registration, TallyProfile.Declaration, UbcEmitterSet.Create(form));
+            using var runtime = FixtureHost.Runtime(descriptor: descriptor, guest: guest);
+            return FixtureHost.Transcript(runtime, artifact, entry);
+        }
     }
 
     // ---- primitives and random programs --------------------------------------------------------------

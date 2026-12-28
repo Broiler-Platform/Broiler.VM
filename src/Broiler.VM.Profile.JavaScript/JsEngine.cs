@@ -106,7 +106,7 @@ internal sealed partial class JsEngine
     /// and one handle table rooted by it, the table under handle-stress when the composition asked for it
     /// (JSD-0035 sections 3 and 4). Every other engine allocates neither.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=8BF70E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=9369D3
     // Broiler-Human:        PENDING
     internal JsEngine(
         IVmMeter contractMeter,
@@ -118,8 +118,10 @@ internal sealed partial class JsEngine
         bool handleStress = false,
         bool sweepsFinalization = false,
         JsIntlTables? intl = null,
-        Broiler.VM.Ubc.IUbcUnitRunner? universalRunner = null)
+        Broiler.VM.Ubc.IUbcUnitRunner? universalRunner = null,
+        Broiler.VM.Ubc.UbcInstructionCounts? counts = null)
     {
+        this.counts = counts;
         this.universalRunner = universalRunner;
         meter = contractMeter;
         Intl = intl;

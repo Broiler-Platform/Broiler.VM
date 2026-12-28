@@ -570,10 +570,12 @@ def invoke(binary, form, shape, arguments, check, environment, fuel=None):
     """One child process. Every timed child carries `--runtime` (rule 7)."""
     command = [str(binary), "--runtime"]
 
+    # Both arms are the profile's own container's: `--native` alone has been the universal one's form since
+    # 2026-12-28 too (JSC-342).
+    command += own_container([str(binary)])
+
     if form == "native":
         command += ["--native", arguments.backend]
-    else:
-        command += own_container([str(binary)])
 
     command += ["--fuel", str(arguments.fuel if fuel is None else fuel), "--wall", str(arguments.wall)]
 

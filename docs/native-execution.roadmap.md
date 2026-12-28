@@ -3,7 +3,9 @@
 
 # Everything native when native is asked for — roadmap
 
-**Date:** 2026-12-28. **State:** a plan. No stage below is started, and nothing here is accepted.
+**Date:** 2026-12-28. **State:** a plan; nothing here is accepted, and
+[its ledger](native-execution.status.md) says what has happened to each stage *(corrected later the same day, when
+the owner had NAT-0 and NAT-1 started: this read "No stage below is started")*.
 **Asked for by** the repository owner on that date: a roadmap to execute everything as native code, if native code
 is requested. **Owner:** the Broiler.VM architecture owner; every role named below is held by that one person
 (EX-30).
@@ -67,7 +69,9 @@ hide it.
 
 ## 2. Where it stands
 
-What runs when each form is asked for, read from the code on this document's date:
+What ran when each form was asked for, read from the code before stage NAT-0 began. NAT-1 has since closed the smaller
+gaps at the end of this section, and [the ledger](native-execution.status.md) says how; the table's last column has
+not changed, except that `--native` alone now names the form in its first row.
 
 | Asked for | Emitted | Dispatched |
 |---|---|---|
@@ -146,7 +150,8 @@ stage lands on its own and leaves every other form working, and the bytecode for
 *Why first: today nobody can see from outside whether a native run was native.*
 
 - Count each executed instruction as emitted, routine or dispatched, per instruction kind, in every form.
-  `--runtime` prints the totals.
+  `--count` prints the totals *(corrected 2026-12-28, as it was built: this said "`--runtime`", which every timed run
+  of the measuring scripts passes, so counting under it would have changed what they time)*.
 - Add `--require-native`: the run ends with a named refusal at the first dispatched instruction. It fails for nearly
   every program at first, which is the point.
 - Retain a census - Octane, a slice of test262, the numeric kernels, the WebAssembly suite - and let it order the
@@ -155,8 +160,8 @@ stage lands on its own and leaves every other form working, and the bytecode for
   threshold. It compares against the loop the native form replaces today.
 - Open this programme's ledger, `docs/native-execution.status.md`.
 
-**Done when** the three counts of a run add up to the instructions the bytecode form executes for the same program; a
-planted dispatch is reported by `--require-native`; the census and the rule are in a bundle.
+**Done when** the three counts of a run add up to the instructions the bytecode form executes for the same program *(the
+older numeric form excepted, whose fuel is not one unit an instruction)*; a planted dispatch is reported by `--require-native`; the census and the rule are in a bundle.
 
 ### NAT-1 — One native form, asked for one way
 

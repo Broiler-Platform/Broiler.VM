@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   30
-// Annotated:        30/30
+// Relevant units:   32
+// Annotated:        32/32
 // Exempt:           14
-// Human-reviewed:   0/30
+// Human-reviewed:   0/32
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         26/26
+// Criteria:         28/28
 // Resource impact:  3/10 max
-// Unverified:       30
+// Unverified:       32
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -310,6 +310,66 @@ internal sealed class X86UnitEmitter
 
         return spans;
     }
+
+    /// <summary>A length no emission of <paramref name="program"/> passes, found without writing it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=205348
+    // Broiler-Falsified-If: an emission is longer than it
+    // Broiler-Human:        PENDING
+    internal static ulong Bound(UbcVerifiedProgram program)
+    {
+        // The entering routine and a unit's alignment; one call into the loop, or one test of the fuel, with what
+        // surrounds it; and one slot moved, for the instructions that move as many as they are told.
+        const ulong Routine = 128, Site = 64, Moved = 24;
+        var bound = Routine;
+
+        foreach (var unit in program.Units)
+        {
+            var spans = Spans(unit);
+            var targeted = Targets(program, unit);
+            var left = 0;
+            var cost = 0UL;
+            bound += 16;
+
+            for (var index = 0; index < spans.Length; index++)
+            {
+                ref readonly var ins = ref unit.Instructions.ItemRef(index);
+
+                if (spans[index] != 0)
+                {
+                    left = spans[index];
+                    bound += Site;
+                }
+                else if (left > 0)
+                {
+                    bound += targeted[index] || Returns(in unit.Instructions.ItemRef(index - 1)) ? Site : 0;
+                }
+                else
+                {
+                    bound += Longest(in ins) + (Moved * (ulong)ins.WordPushes);
+                    cost += ins.Row?.Cost ?? 1UL;
+                }
+
+                left--;
+            }
+
+            // A run with no jump in it is tested each time it has cost the threshold.
+            bound += Site * ((cost / DebtThreshold) + 1);
+        }
+
+        return bound;
+    }
+
+    /// <summary>The longest sequence an inline instruction is written as, its stubs with it, but for the slots it moves.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DD326C
+    // Broiler-Falsified-If: an instruction is written longer than it
+    // Broiler-Human:        PENDING
+    private static ulong Longest(in UbcInstruction ins) => ins.Row is { } row
+        ? row.Primitive is
+            UbcPrimitive.F32Add or UbcPrimitive.F32Sub or UbcPrimitive.F32Mul or UbcPrimitive.F32Div or UbcPrimitive.F32Sqrt or
+            UbcPrimitive.F64Add or UbcPrimitive.F64Sub or UbcPrimitive.F64Mul or UbcPrimitive.F64Div or UbcPrimitive.F64Sqrt
+            ? 112UL
+            : 48UL
+        : (UbcOpcode)ins.Opcode is UbcOpcode.Jump or UbcOpcode.JumpIfZero or UbcOpcode.JumpIfNonZero ? 80UL : 40UL;
 
     /// <summary>Writes a span: one call at its start, and one at each instruction in it something else transfers to.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=0AB547

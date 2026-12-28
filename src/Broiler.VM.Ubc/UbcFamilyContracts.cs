@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   63
-// Annotated:        63/63
-// Exempt:           82
-// Human-reviewed:   0/63
+// Relevant units:   64
+// Annotated:        64/64
+// Exempt:           84
+// Human-reviewed:   0/64
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         13/12
+// Criteria:         14/13
 // Resource impact:  2/10 max
-// Unverified:       63
+// Unverified:       64
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -509,7 +509,7 @@ public readonly struct UbcStatus : System.IEquatable<UbcStatus>
 }
 
 /// <summary>How a unit an <see cref="IUbcUnitRunner"/> ran came to an end.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1756A7
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FE1D98
 // Broiler-Human:        PENDING
 public enum UbcRunEnd : byte
 {
@@ -524,6 +524,9 @@ public enum UbcRunEnd : byte
 
     /// <summary>The run ended in a way a hosted unit may not: a return, a trap, an escaped exception, or a defect.</summary>
     Defect = 3,
+
+    /// <summary>The run's counts refuse an instruction that would be dispatched (<see cref="UbcInstructionCounts.RefusesDispatched"/>).</summary>
+    NotNative = 4,
 }
 
 /// <summary>
@@ -563,6 +566,20 @@ public interface IUbcUnitRunner
     // Broiler-Falsified-If: an instruction is executed without its row's cost being charged first
     // Broiler-Human:        PENDING
     UbcRunEnd Run(UbcVerifiedProgram program, int unit, int index, object instanceState, IUbcValuePlane values);
+
+    /// <summary>The counts of what executes the operation's instructions, or null when nobody asked.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5BBFD7
+    // Broiler-Human:        PENDING
+    UbcInstructionCounts? Counts { get; }
+
+    /// <summary>
+    /// Whether this process can run <paramref name="program"/> in the form it is in, made ready to run if it can.
+    /// A family asks before anything of the program runs.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=431282
+    // Broiler-Falsified-If: it answers true and a run of the program then finds no code to enter
+    // Broiler-Human:        PENDING
+    bool Prepare(UbcVerifiedProgram program);
 }
 
 /// <summary>

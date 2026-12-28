@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   18
 // Annotated:        18/18
-// Exempt:           22
+// Exempt:           23
 // Human-reviewed:   0/18
 // IP risk:          Low
 // Security risk:    High
@@ -259,9 +259,9 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
     // Broiler-Human:        PENDING
     private readonly bool sweepsFinalization;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=18BDEF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=BA22A6
     // Broiler-Human:        PENDING
-    internal JavaScriptExecutor(VmProfileId profileId, IVmExecutionEnvironment executionEnvironment, IJsHostSurface? surface = null, bool stress = false, bool sweeps = false, JsIntlTables? intl = null, Broiler.VM.Ubc.IUbcUnitRunner? runner = null)
+    internal JavaScriptExecutor(VmProfileId profileId, IVmExecutionEnvironment executionEnvironment, IJsHostSurface? surface = null, bool stress = false, bool sweeps = false, JsIntlTables? intl = null, Broiler.VM.Ubc.IUbcUnitRunner? runner = null, Broiler.VM.Ubc.UbcInstructionCounts? instructionCounts = null)
     {
         ProfileId = profileId;
         environment = executionEnvironment;
@@ -270,7 +270,13 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
         sweepsFinalization = sweeps;
         intlTables = intl;
         universalRunner = runner;
+        counts = instructionCounts;
     }
+
+    /// <summary>What counts the instructions of a program in the profile's own container, when the composition asked.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E79184
+    // Broiler-Human:        PENDING
+    private readonly Broiler.VM.Ubc.UbcInstructionCounts? counts;
 
     /// <summary>What runs units of universal bytecode, when the descriptor is of that container.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=53EDAB
@@ -288,7 +294,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
     public VmProfileId ProfileId { get; }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2231AA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=F59881
     // Broiler-Falsified-If: a handle this profile did not verify produces an instance
     // Broiler-Human:        PENDING
     public VmExecutionStep Instantiate(VmVerifiedArtifact artifact, CancellationToken cancellationToken)
@@ -314,7 +320,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
                     wideProgram.ManifestId, JsNumericManifest.ManifestId, System.StringComparison.Ordinal)
                 ? JsNativeExecution.Instantiate(wideProgram, environment)
                 : JsExecution.Instantiate(
-                    wideProgram, environment, hostSurface, cancellationToken, handleStress, sweepsFinalization, intlTables, universalRunner);
+                    wideProgram, environment, hostSurface, cancellationToken, handleStress, sweepsFinalization, intlTables, universalRunner, counts);
         }
 
         if (!artifact.TryGetState(out var state) || state is not JavaScriptProgram program)
@@ -341,7 +347,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=8FE15E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=80552B
     // Broiler-Falsified-If: an unknown entry point is reported as anything but a language fault, or a foreign instance state runs
     // Broiler-Human:        PENDING
     public VmExecutionStep Invoke(IVmInstanceState state, in VmInvocationRequest request, CancellationToken cancellationToken)
@@ -357,7 +363,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
         // handed the other's state and run it half-way.
         if (state is JsNativeInstance emitted)
         {
-            return JsNativeExecution.Invoke(ProfileId, emitted, in request);
+            return JsNativeExecution.Invoke(ProfileId, emitted, in request, counts);
         }
 
         if (state is not JavaScriptInstance instance)

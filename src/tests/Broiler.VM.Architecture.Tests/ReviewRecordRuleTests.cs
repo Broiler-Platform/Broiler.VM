@@ -1440,7 +1440,10 @@ public sealed class ReviewRecordRuleTests
         // AND ONE STEP FOR EVERY OPCODE (2026-12-28, JSC-341) TOOK ONE AWAY: the JavaScript profile's
         // JsUniversalSteps.cs, a table of one step an opcode, whose place one mode of the dispatch body takes. The
         // count read 331 before.
-        Assert.Equal(330, AssuranceSources.Files.Count);
+        //
+        // AND WHAT EXECUTED THE INSTRUCTIONS (2026-12-28, stage NAT-0 of docs/native-execution.roadmap.md) ADDED
+        // ONE: the universal bytecode's UbcInstructionCounts.cs, which every form counts in. The count read 330 before.
+        Assert.Equal(331, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

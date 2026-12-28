@@ -238,8 +238,9 @@ internal static class Program
         }
 
         // THE UNIVERSAL CONTAINER IS THE DEFAULT, by the owner's decision of 2026-12-28 (JSC-341), for a run that
-        // names no form: `--native`, `--value`, `--numeric` and `--slice` each still mean what they name, over
-        // the profile's own container, and `--no-ubc` asks for that container in its bytecode form.
+        // names no form, AND `--native` IS ITS MACHINE-CODE FORM, by his decision of the same date (JSC-342):
+        // `--value`, `--numeric` and `--slice` each still mean what they name, over the profile's own container.
+        // `--no-ubc` asks for that container in its bytecode form, and with `--native` in its baseline one.
         UniversalForm? universal = null;
         var asked = args.Contains("--ubc", StringComparer.Ordinal);
         var declined = args.Contains("--no-ubc", StringComparer.Ordinal);
@@ -250,12 +251,24 @@ internal static class Program
             return ExitCodes.Usage;
         }
 
-        if (!asked && !declined && !slice && !handleStress && request.Manifest == JsFeatureManifest.Wide && request.Form == JsOutputForm.Bytecode)
+        var counting = new Counting(args.Contains("--count", StringComparer.Ordinal), args.Contains("--require-native", StringComparer.Ordinal));
+
+        if (slice && (counting.Counts || counting.RequiresNative))
         {
-            universal = UniversalForm.Bytecode;
+            Console.Error.WriteLine("broiler-js: --count and --require-native are of the wide and numeric surfaces, and --slice is neither");
+            return ExitCodes.Usage;
         }
 
-        if (asked)
+        if (request.Form == JsOutputForm.Native && request.Backend.Length == 0)
+        {
+            Console.Error.WriteLine("broiler-js: --native: " + UniversalForm.Unrunnable(string.Empty));
+            return ExitCodes.RefusedArtifact;
+        }
+
+        // HANDLE-STRESS IS THE VALUE FORM'S, so beside it a run that names no form stays where it always was.
+        if (asked ||
+            (!declined && !slice && request.Manifest == JsFeatureManifest.Wide &&
+                (request.Form == JsOutputForm.Native || (request.Form == JsOutputForm.Bytecode && !handleStress))))
         {
             if (slice || handleStress || request.Manifest != JsFeatureManifest.Wide || request.Form is not (JsOutputForm.Bytecode or JsOutputForm.Native))
             {
@@ -320,7 +333,7 @@ internal static class Program
         for (var index = 0; index < args.Length; index++)
         {
             if (string.Equals(args[index], "--fuel", StringComparison.Ordinal) ||
-                string.Equals(args[index], "--native", StringComparison.Ordinal) ||
+                (string.Equals(args[index], "--native", StringComparison.Ordinal) && NamesBackend(args, index + 1)) ||
                 string.Equals(args[index], "--value", StringComparison.Ordinal) ||
                 string.Equals(args[index], "--value-flat", StringComparison.Ordinal) ||
                 string.Equals(args[index], "--wall", StringComparison.Ordinal) ||
@@ -402,15 +415,24 @@ internal static class Program
                 request,
                 handleStress,
                 loads,
-                universal);
+                universal,
+                counting);
             Report(string.Join(' ', files), joined, single: true, all, quiet);
             return ExitCodes.For(joined.Status);
         }
 
         return Run(
             files, module, checkOnly, all, quiet, fuel, wall, depth, callDepth, liveBytes,
-            missing.Count, slice, forceStrict, request, handleStress, loads, universal);
+            missing.Count, slice, forceStrict, request, handleStress, loads, universal, counting);
     }
+
+    /// <summary>Whether the argument at <paramref name="index"/> is the name of a backend.</summary>
+    /// <remarks>
+    /// <c>--native</c> takes one or does without: a process can run the code of one convention only, so a name is
+    /// needed to emit for another, and a file is not called by a backend's name.
+    /// </remarks>
+    private static bool NamesBackend(string[] args, int index) =>
+        index < args.Length && JsNativeBackends.Names.Contains(args[index], StringComparer.Ordinal);
 
     /// <summary>Reads the feature manifest and output form the arguments ask for.</summary>
     /// <remarks>
@@ -489,6 +511,13 @@ internal static class Program
                 continue;
             }
 
+            // THIS PROCESS'S OWN BACKEND WHERE NONE IS NAMED, or none at all, which the caller refuses by name.
+            if (form == JsOutputForm.Native && !NamesBackend(args, index + 1))
+            {
+                request = new JsCompileRequest(manifest, form, UniversalForm.Host ?? string.Empty);
+                return true;
+            }
+
             if (index + 1 >= args.Length)
             {
                 complaint =
@@ -523,7 +552,8 @@ internal static class Program
         JsCompileRequest request,
         bool handleStress,
         LoadAllowances loads,
-        UniversalForm? universal)
+        UniversalForm? universal,
+        Counting counting)
     {
         // ONE FILE AND MANY FILES ARE REPORTED DIFFERENTLY, on purpose. Asked to run one program a
         // host should print what the program produced and nothing else, so its output can be piped.
@@ -547,7 +577,7 @@ internal static class Program
                 ? Host.Run(source, asModule, checkOnly, fuel, depth)
                 : WideHost.Run(
                     [source], asModule, checkOnly, forceStrict, fuel, wall, depth, callDepth,
-                    liveBytes, request, handleStress, loads, universal);
+                    liveBytes, request, handleStress, loads, universal, counting);
 
             counts[result.Status] = counts.TryGetValue(result.Status, out var seen) ? seen + 1 : 1;
 
@@ -571,6 +601,20 @@ internal static class Program
     private static void Report(string path, RunResult result, bool single, bool all, bool quiet)
     {
         var shown = path.Replace('\\', '/');
+
+        if (result.Counts is { } executed)
+        {
+            // TO STANDARD ERROR, like the configuration `--runtime` prints: a caller that hashes what the program
+            // wrote gets the same bytes with the counts and without them.
+            Console.Error.WriteLine(
+                $"broiler-js: instructions emitted={Host.Number(executed.Emitted)} routine={Host.Number(executed.Routines)} " +
+                $"dispatched={Host.Number(executed.Dispatched)}{(single ? string.Empty : " " + shown)}");
+
+            foreach (var (name, dispatched, times) in executed.ByName(JsUniversal.Table))
+            {
+                Console.Error.WriteLine($"broiler-js:   {(dispatched ? "dispatched" : "routine")} {name} {Host.Number(times)}");
+            }
+        }
 
         if (single)
         {
@@ -844,7 +888,7 @@ internal static class Program
         "--module", "--check", "--all", "--quiet", "--fuel", "--max-depth", "--closure",
         "--slice", "--strict", "--sweep", "--wall", "--call-depth", "--live-bytes", "--help",
         "--version", "--numeric", "--native", "--host-surface", "--runtime", "--value", "--value-flat",
-        "--handle-stress", "--artifact-bytes", "--nested-load-bytes", "--ubc", "--no-ubc",
+        "--handle-stress", "--artifact-bytes", "--nested-load-bytes", "--ubc", "--no-ubc", "--count", "--require-native",
     ];
 
     /// <summary>
@@ -1021,8 +1065,16 @@ internal static class Program
         Console.WriteLine($"              {JavaScriptProfile.WideManifest}, which every other run uses");
         Console.WriteLine($"  --numeric   use the {JavaScriptProfile.NumericManifest} surface instead of");
         Console.WriteLine($"              {JavaScriptProfile.WideManifest}");
-        Console.WriteLine("  --native <backend>");
-        Console.WriteLine("              emit machine code beside the bytecode with the named backend.");
+        Console.WriteLine("  --native [<backend>]");
+        Console.WriteLine("              run as machine code, with the backend of this process's own platform");
+        Console.WriteLine("              unless one is named. Over the wide surface it is the universal");
+        Console.WriteLine("              container's x86-64 form. WHAT IT EMITS TODAY IS LITTLE: a function");
+        Console.WriteLine("              whose loops are nearly all arithmetic, and nothing of any other;");
+        Console.WriteLine("              the rest is dispatched as in the bytecode form, and --count says");
+        Console.WriteLine("              how much. A machine that cannot run the form refuses it by name.");
+        Console.WriteLine("              With --numeric it is that surface's own form, and with --no-ubc the");
+        Console.WriteLine("              baseline form over the wide one, which --native alone meant until");
+        Console.WriteLine("              2026-12-28.");
         Console.WriteLine($"              This build names three - {string.Join(", ", JsNativeBackends.Names)} -");
         Console.WriteLine("              and they are not equal. Both x86-64 conventions ENCODE REAL");
         Console.WriteLine("              INSTRUCTIONS, and the arming path takes exactly the one this");
@@ -1036,7 +1088,7 @@ internal static class Program
         Console.WriteLine("              its bytes are compared against a retained expectation rather");
         Console.WriteLine("              than run, and it admits a narrower set of instructions than");
         Console.WriteLine("              either x86-64 backend and refuses the rest at compile time.");
-        Console.WriteLine("              Without --numeric it asks for the baseline form over the wide");
+        Console.WriteLine("              The baseline form, under --no-ubc, is over the wide");
         Console.WriteLine("              surface: every unit emitted, each block of instructions one call");
         Console.WriteLine("              into the interpreter's own dispatch, the control flow between");
         Console.WriteLine("              blocks emitted, and eval and import() compiled the same way. The");
@@ -1065,13 +1117,21 @@ internal static class Program
         Console.WriteLine("              DEFAULT for a run that names no other form: the same front end and");
         Console.WriteLine("              engine as the profile's own container, translated onto the one");
         Console.WriteLine("              bytecode every language here shares. Alone it asks for what a plain");
-        Console.WriteLine("              run gets, that container's bytecode form; with --native x86-64-sysv or x86-64-win64 its machine-code");
-        Console.WriteLine("              form, which the verifier admits only if it is byte for byte what the");
+        Console.WriteLine("              run gets, that container's bytecode form; with --native its machine-code");
+        Console.WriteLine("              form, as --native alone does, which the verifier admits only if it is byte for byte what the");
         Console.WriteLine("              emitter writes for the bytecode beside it. An instruction over a");
         Console.WriteLine("              JavaScript value is a call into the engine in either form.");
         Console.WriteLine("  --no-ubc    run the wide surface in the profile's own container, interpreted, which");
-        Console.WriteLine("              was the default until 2026-12-28. --native, --value, --numeric and");
-        Console.WriteLine("              --slice use that container without being told to");
+        Console.WriteLine("              was the default until 2026-12-28; with --native, in its baseline form.");
+        Console.WriteLine("              --value, --numeric and --slice use that container unasked");
+        Console.WriteLine("  --count     say on standard error what executed the program's instructions: machine");
+        Console.WriteLine("              code (emitted), one runtime routine that machine code called for the");
+        Console.WriteLine("              operation (routine), or something that read the instruction to find");
+        Console.WriteLine("              out what to do (dispatched), with the kinds of the last two");
+        Console.WriteLine("  --require-native");
+        Console.WriteLine("              end the run, by name and with exit 4, at the first instruction that");
+        Console.WriteLine("              would be dispatched. Nearly every program of the wide surface is");
+        Console.WriteLine("              refused by it today");
         Console.WriteLine("  --handle-stress");
         Console.WriteLine("              run a value-form program with its handle table compacting at every");
         Console.WriteLine("              helper call, so a word that names a handle nothing roots is an");

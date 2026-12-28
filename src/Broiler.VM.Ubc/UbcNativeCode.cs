@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   7
-// Annotated:        7/7
+// Relevant units:   8
+// Annotated:        8/8
 // Exempt:           13
-// Human-reviewed:   0/7
+// Human-reviewed:   0/8
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         6/6
-// Resource impact:  1/10 max
-// Unverified:       7
+// Criteria:         7/7
+// Resource impact:  2/10 max
+// Unverified:       8
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -99,6 +99,12 @@ public abstract class UbcCodeRunner
     // Broiler-Falsified-If: it returns while the operation still goes on
     // Broiler-Human:        PENDING
     public abstract void Run(UbcMachine machine);
+
+    /// <summary>Whether this process can run <paramref name="program"/>, its code made ready to enter if it can.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=55D3E6
+    // Broiler-Falsified-If: it answers true for a program whose code this process cannot call into
+    // Broiler-Human:        PENDING
+    public abstract bool Prepare(UbcVerifiedProgram program);
 }
 
 /// <summary>

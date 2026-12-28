@@ -146,6 +146,58 @@ jobs:
           name: differential-${{ matrix.os }}
           path: artifacts/differential/smoke.json
 
+  # THE MACHINE-CODE FORM OF UNIVERSAL BYTECODE, EXECUTED, ON BOTH CONVENTIONS IT IS EMITTED FOR (stage NAT-1 of
+  # docs/native-execution.roadmap.md). Until this job the Windows form had been emitted and verified and never
+  # entered: the two calling conventions differ in their argument registers, their saved registers and the space a
+  # caller leaves, and code that is right for one can corrupt a process under the other with nothing to show for it
+  # until later. So it runs on every lane, on a hosted machine of each kind, and not only before a release.
+  #
+  # IT RUNS THE BUILD'S OUTPUT AND NOT A PUBLISHED IMAGE. What is asked here is what emitted code does on this
+  # machine, and that does not depend on how the host around it was compiled; the publish jobs answer for that.
+  native-form:
+    name: native form (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.4xx'
+      - name: Build the roots that carry the form
+        run: |
+          dotnet build src/compositions/Broiler.VM.Composition.Ubc.Fixture -c Release --nologo
+          dotnet build src/compositions/Broiler.VM.Composition.WebAssembly.Harness -c Release --nologo
+          dotnet build src/compositions/Broiler.VM.Composition.JavaScript.Cli -c Release --nologo
+          dotnet build src/compositions/Broiler.VM.Composition.JavaScript.Conformance -c Release --nologo
+
+      # WHETHER THIS MACHINE ENFORCES A SHADOW STACK IS PRINTED AND NOT ASSERTED. The runtime asks for it and the
+      # processor and the system decide; where it is on, a return in emitted code that does not match its call ends
+      # the process, so the steps below would fail. A log that says `OFF` says the machine did not ask the question.
+      - name: Say whether the process runs under a hardware shadow stack
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $exe = 'src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli.exe'
+          $host1 = Start-Process $exe -ArgumentList '--native', '--fuel', '100000000000', 'src/tests/cli/limits/a-loop-that-does-not-end.js' -PassThru -WindowStyle Hidden
+          Start-Sleep -Seconds 3
+          (Get-ProcessMitigation -Id $host1.Id).UserShadowStack | Format-List
+          Stop-Process -Id $host1.Id -Force -ErrorAction SilentlyContinue
+      - name: The universal bytecode's own family
+        run: python eng/check-native-form.py fixture
+      - name: WebAssembly, and its pinned suite in both forms
+        run: python eng/check-native-form.py wasm wasm-spec
+      - name: The JavaScript command line, every row that names no form
+        run: python eng/check-native-form.py cli
+      - name: A selection of the pinned JavaScript suite in both forms
+        run: python eng/check-native-form.py test262
+
   # Everything that is a property of the source rather than of the machine. It runs once, because
   # running it per platform would multiply the cost without multiplying the evidence: a rule about
   # the project graph has the same answer everywhere.

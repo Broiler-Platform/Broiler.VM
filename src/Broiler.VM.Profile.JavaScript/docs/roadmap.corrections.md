@@ -184,6 +184,7 @@ rather than a decision record.
 | [JSC-339](#jsc-339) | the backend roadmap's sentence that the JavaScript migration to the universal bytecode is unfinished; the diagnostic registry and the retained corpus | The profile declares a universal bytecode family, opt-in, beside its own container | The owner's direction of 2026-12-28 |
 | [JSC-340](#jsc-340) | JSC-339's account of how the universal form runs an untyped body, a call and a property access | An untyped body runs in the engine's own loop, with guest calls as frames; objects share layouts, and an instruction remembers the way to a property | The owner's direction of 2026-12-28 |
 | [JSC-341](#jsc-341) | what the command line runs when no form is named, and the defaults of the descriptor over universal bytecode | The universal container in its bytecode form; larger defaults for artifacts, for what a program loads and for verifying both | The owner's decision of 2026-12-28 |
+| [JSC-342](#jsc-342) | what `--native` names on the command line, and when a machine that cannot run a form says so | The universal container's x86-64 form; a refusal by name before the program starts | The owner's decision D1 of 2026-12-28 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14570,3 +14571,30 @@ retained closure was collected before and does not list it, and is to be collect
 **What it is not.** Not decision UBC-D-1: nothing is retired, and no support claim or figure follows.
 
 **Authority and date.** The owner's decision, 2026-12-28.
+
+### JSC-342
+
+**Where:** [JSC-341](#jsc-341), on what `--native` alone means; [`roadmap.backends.md`](roadmap.backends.md)'s execution-mode table;
+[JSC-339](#jsc-339), on what carries an emission.
+
+**What they said.** "`--native` alone is still the baseline native form over the profile's own container, and `--ubc --native` the universal one's."
+
+**What replaced it.** `--native` over the wide surface is the universal container's x86-64 form, with or without `--ubc`. The name of a backend may follow it
+and need not: without one it is this process's own. `--no-ubc --native` is the baseline form, and `--numeric --native` the numeric one. The compile request
+and every other root are as they were.
+
+**A form this process cannot run is refused before the program starts,** when the artifact is instantiated and by the reason `UnsatisfiedHostAssumption`:
+another processor, the other calling convention, or memory that may not be made executable. The universal form found the second and third out only when the
+program was entered, and answered them as a violation of the contract. An `eval` in such an instance is held to the same.
+
+**The code of a program this process compiles is written once.** Its artifact names the form and carries no code, and the verifier, which writes the code of
+every artifact and runs only that, has nothing to compare. An artifact that carries code is compared as before. What the verifier charges for writing is a
+bound found from the program, where it was an estimate for the longest instruction there is, and the descriptor's defaults for this form allow for it.
+
+**What can now be asked.** `--count` says what executed a program's instructions, and `--require-native` ends a run at the first that emitted code did not
+execute or call one routine for. Both are of [the native execution roadmap](../../../docs/native-execution.roadmap.md)'s stage NAT-0.
+
+**What it does not change.** What the form emits. Most functions are still run by the engine's loop in it, and `--count` shows it. No support claim and no
+figure follows, and the older forms stay: UBC-D-1 is open.
+
+**Authority and date.** The owner's decision on the roadmap's question D1, 2026-12-28.

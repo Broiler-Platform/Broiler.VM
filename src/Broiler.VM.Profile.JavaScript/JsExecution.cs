@@ -248,11 +248,11 @@ internal sealed class JsInstance : IVmInstanceState
 internal static class JsExecution
 {
     /// <summary>Builds an instance and its realm.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=85E852
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A36949
     // Broiler-Human:        PENDING
     internal static VmExecutionStep Instantiate(JsProgram program, IVmExecutionEnvironment environment, IJsHostSurface? hostSurface,
         CancellationToken cancellationToken, bool handleStress = false, bool sweepsFinalization = false, JsIntlTables? intl = null,
-        Broiler.VM.Ubc.IUbcUnitRunner? universalRunner = null)
+        Broiler.VM.Ubc.IUbcUnitRunner? universalRunner = null, Broiler.VM.Ubc.UbcInstructionCounts? counts = null)
     {
         // A BASELINE ARTIFACT THIS PROCESS CANNOT ENTER IS REFUSED BEFORE ANYTHING IS CHARGED, and it
         // is a refusal and not a fallback. The bytecode is in the same artifact and this arm will not
@@ -268,13 +268,19 @@ internal static class JsExecution
             return VmExecutionStep.ContractViolation(VmReason.UnsatisfiedHostAssumption);
         }
 
+        // The same refusal at the same place for a native form of universal bytecode.
+        if (universalRunner is not null && !universalRunner.Prepare(program.Universal!.Verified))
+        {
+            return VmExecutionStep.ContractViolation(VmReason.UnsatisfiedHostAssumption);
+        }
+
         if (!environment.Meter.TryCharge(VmBudgetDimension.Fuel, 1))
         {
             return VmExecutionStep.ContractViolation(VmReason.AllowanceExhausted);
         }
 
         var engine = new JsEngine(universalRunner?.Meter ?? environment.Meter, cancellationToken, environment.Capabilities, program.AdmittedSurfaces, nativeForm: native,
-            valueForm: native && program.NativeValueForm, handleStress: handleStress, sweepsFinalization: sweepsFinalization, intl: intl, universalRunner: universalRunner);
+            valueForm: native && program.NativeValueForm, handleStress: handleStress, sweepsFinalization: sweepsFinalization, intl: intl, universalRunner: universalRunner, counts: universalRunner?.Counts ?? counts);
 
         // THE PAGE IS MAPPED NOW AND NOT AT THE FIRST CALL, so a process that may not make memory
         // executable refuses the instance instead of faulting its first invocation.
@@ -478,7 +484,7 @@ internal static class JsExecution
     /// told there is nothing left without having to ask first — and so that a program with no jobs
     /// at all never creates a suspension.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=FDED98
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=550BBB
     // Broiler-Falsified-If: a step parks with an empty queue, or completes with a job still due
     // Broiler-Human:        PENDING
     private static VmExecutionStep StepJobs(VmProfileId profileId, JsInstance instance, int turn)
@@ -505,6 +511,7 @@ internal static class JsExecution
             {
                 JsAbortKind.Cancelled => VmExecutionStep.ContractViolation(VmReason.Cancelled),
                 JsAbortKind.Exhausted => VmExecutionStep.ContractViolation(VmReason.AllowanceExhausted),
+                JsAbortKind.NotNative => VmExecutionStep.ContractViolation(VmReason.UnsatisfiedHostAssumption),
                 _ => VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation),
             };
         }
@@ -586,7 +593,7 @@ internal static class JsExecution
     }
 
     /// <summary>Runs every due job on the guest stack and reports what happened.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=66824B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=54AE8E
     // Broiler-Human:        PENDING
     private static VmExecutionStep DrainJobs(VmProfileId profileId, JsInstance instance)
     {
@@ -610,6 +617,7 @@ internal static class JsExecution
             {
                 JsAbortKind.Cancelled => VmExecutionStep.ContractViolation(VmReason.Cancelled),
                 JsAbortKind.Exhausted => VmExecutionStep.ContractViolation(VmReason.AllowanceExhausted),
+                JsAbortKind.NotNative => VmExecutionStep.ContractViolation(VmReason.UnsatisfiedHostAssumption),
                 _ => VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation),
             };
         }
@@ -624,7 +632,7 @@ internal static class JsExecution
     }
 
     /// <summary>Runs one entry point against an existing realm.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F653F7
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=454EE0
     // Broiler-Human:        PENDING
     internal static VmExecutionStep Invoke(VmProfileId profileId, JsInstance instance, in VmInvocationRequest request)
     {
@@ -724,6 +732,7 @@ internal static class JsExecution
             {
                 JsAbortKind.Cancelled => VmExecutionStep.ContractViolation(VmReason.Cancelled),
                 JsAbortKind.Exhausted => VmExecutionStep.ContractViolation(VmReason.AllowanceExhausted),
+                JsAbortKind.NotNative => VmExecutionStep.ContractViolation(VmReason.UnsatisfiedHostAssumption),
                 _ => VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation),
             };
         }

@@ -12,9 +12,9 @@ step each bytecode instruction. What happens inside that invocation depends on t
 
 | Compile request / CLI option | What executes | Current limitation |
 |---|---|---|
-| The universal container / the command line's default since 2026-12-28, or `--ubc`; with `--native <x86-64 backend>`, its machine-code form ([JSC-341](roadmap.corrections.md#jsc-341)) | The engine's loop over the family's own instructions; a typed body's arithmetic as word instructions, which the machine-code form emits | An access to a language value is the engine's work in either form |
+| The universal container / the command line's default since 2026-12-28, or `--ubc`; with `--native`, its machine-code form ([JSC-341](roadmap.corrections.md#jsc-341), [JSC-342](roadmap.corrections.md#jsc-342)) | The engine's loop over the family's own instructions; a typed body's arithmetic as word instructions, which the machine-code form emits | An access to a language value is the engine's work in either form |
 | `JsOutputForm.Bytecode` / `--no-ubc` *(the command line's default until 2026-12-28; still the compile request's)* | The bytecode interpreter | No guest machine-code emission |
-| `JsOutputForm.Native`, wide / `--native <backend>` | Emitted control flow calls managed interpreter handlers for blocks of instructions, including instructions that must run alone | The instruction semantics still execute through interpreter dispatch |
+| `JsOutputForm.Native`, wide / `--no-ubc --native <backend>` *(`--native` alone until 2026-12-28)* | Emitted control flow calls managed interpreter handlers for blocks of instructions, including instructions that must run alone | The instruction semantics still execute through interpreter dispatch |
 | `JsOutputForm.Native`, numeric / `--numeric --native <backend>` | Emitted code computes directly over numeric slabs | Only the backend's restricted numeric subset is admitted; unsupported constructs are refused at compilation |
 | `JsOutputForm.Value` / `--value <backend>` | Selected operations execute inline over NaN-boxed words; other operations call helpers that execute interpreter arms | Partial native semantics; unadopted and opt-in under JSD-0035 |
 | `JsOutputForm.ValueFlat` / `--value-flat <backend>` | The value form with bindings kept in managed environments | A control for the value form, with the same remaining interpreter involvement |
@@ -39,7 +39,7 @@ compatible with compiled execution; helpers that re-enter the opcode dispatcher 
 distinction here. The current value form is partial work toward that requirement, not its completion.
 *(Noted 2026-12-28, [JSC-339](roadmap.corrections.md#jsc-339): an emitter and an opt-in JavaScript family now exist; the migration has not happened.)*
 *(Noted later on 2026-12-28.)* [The native execution roadmap](../../../docs/native-execution.roadmap.md) plans how that requirement would be met, for this
-profile and for WebAssembly, in stages of its own. It starts none of them and moves no row here.
+profile and for WebAssembly, in stages of its own and moves no row here; [its ledger](../../../docs/native-execution.status.md) says which have begun.
 The planned universal-bytecode native emitter and JavaScript migration are also unfinished, as
 their [ledger](../../../docs/universal-bytecode.status.md) records; naming them establishes no
 additional execution path.

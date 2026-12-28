@@ -3,6 +3,7 @@
 
 using Broiler.VM.Abstractions;
 using Broiler.VM.Profile.JavaScript;
+using Broiler.VM.Ubc;
 using Broiler.VM.Profile.JavaScript.Compiler;
 using System.Collections.Immutable;
 
@@ -45,7 +46,8 @@ internal static class WideHost
         JsCompileRequest? request = null,
         bool handleStress = false,
         LoadAllowances loads = default,
-        UniversalForm? universal = null)
+        UniversalForm? universal = null,
+        Counting counting = default)
     {
         // THE FORM AND THE MANIFEST ARE INPUTS AND THEY DEFAULT TO WHAT THIS HOST ALWAYS DID.
         // A caller that names neither gets the wide surface in bytecode, byte for byte the artifact
@@ -128,8 +130,9 @@ internal static class WideHost
             return new RunResult(RunStatus.HostDefect, string.Empty, "the artifact does not go into the universal container: " + refusal, []);
         }
 
+        var counts = counting.Counts || counting.RequiresNative ? new UbcInstructionCounts(counting.RequiresNative) : null;
         var created = VmRuntime.Create(
-            Catalog(handleStress, universal), Options(fuel, wallClock, callDepth, liveBytes, asked, loads, universal));
+            Catalog(handleStress, universal, counts), Options(fuel, wallClock, callDepth, liveBytes, asked, loads, universal));
 
         if (!created.TryGetRuntime(out var runtime))
         {
@@ -142,14 +145,28 @@ internal static class WideHost
 
         using (runtime)
         {
-            return Run(
+            var result = Run(
                 runtime,
                 artifact,
                 scripts.Count,
                 modules.Count != 0,
                 checkOnly,
                 asked.Manifest,
+                universal is null ? asked.Backend : universal.Name,
                 universal);
+
+            // THE REFUSAL IS NAMED WHATEVER THE CORE CALLS THE STEP IT ENDED: the guest cannot have caught it, and
+            // the count of what ran before it is not the program's.
+            if (counts is { HasRefused: true })
+            {
+                return new RunResult(
+                    RunStatus.RefusedArtifact,
+                    string.Empty,
+                    $"--require-native: `{counts.RefusedName(JsUniversal.Table)}` would have been dispatched and not run as native code",
+                    []);
+            }
+
+            return counting.Counts ? result with { Counts = counts } : result;
         }
     }
 
@@ -160,6 +177,7 @@ internal static class WideHost
         bool hasModules,
         bool checkOnly,
         JsFeatureManifest manifest,
+        string backend,
         UniversalForm? universal)
     {
         var count = scripts + (hasModules ? 1 : 0);
@@ -223,6 +241,7 @@ internal static class WideHost
                 RunStatus.RefusedArtifact,
                 string.Empty,
                 "the artifact verified and would not instantiate: " +
+                    (instantiated.Reason == VmReason.UnsatisfiedHostAssumption ? UniversalForm.Unrunnable(backend) + " " : string.Empty) +
                     $"({instantiated.Outcome}/{instantiated.Reason})",
                 []);
         }
@@ -319,8 +338,10 @@ internal static class WideHost
     /// <b>This host's realms sweep their finalization registries</b> (phase F4, JSD-0029 D03-a), so a
     /// cleanup callback arrives at the drain this host invokes after its last script.
     /// </remarks>
-    private static VmCatalog Catalog(bool handleStress, UniversalForm? universal) => VmCatalog.CreateBuilder()
-        .Add(universal?.Descriptor() ?? JavaScriptProfile.DescriptorSweepingFinalization(null, handleStress))
+    private static VmCatalog Catalog(bool handleStress, UniversalForm? universal, UbcInstructionCounts? counts) => VmCatalog.CreateBuilder()
+        .Add(universal?.Descriptor(counts) ?? (counts is null
+            ? JavaScriptProfile.DescriptorSweepingFinalization(null, handleStress)
+            : JavaScriptProfile.DescriptorComposing(new JsComposition { HandleStress = handleStress, SweepsFinalization = true, Counts = counts })))
         .Build();
 
     /// <summary>
@@ -424,3 +445,8 @@ internal static class WideHost
 /// <param name="ArtifactBytes">The artifact-bytes ceiling, or the profile's default.</param>
 /// <param name="NestedLoadBytes">The nested-load-bytes ceiling, or the profile's default.</param>
 internal readonly record struct LoadAllowances(ulong? ArtifactBytes, ulong? NestedLoadBytes);
+
+/// <summary>What a caller asked to know about who executes the instructions.</summary>
+/// <param name="Counts">Whether the counts are reported.</param>
+/// <param name="RequiresNative">Whether the run ends at the first instruction that would be dispatched.</param>
+internal readonly record struct Counting(bool Counts, bool RequiresNative);
