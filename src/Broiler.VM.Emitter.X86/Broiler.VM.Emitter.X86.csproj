@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Broiler.VM.Emitter.X86</RootNamespace>
+    <AssemblyName>Broiler.VM.Emitter.X86</AssemblyName>
+    <Description>The universal bytecode's x86-64 emitter: machine code for the word-plane instructions of any family, under the System V and Windows conventions, a verifier that re-emits and compares, and the runner that executes it over the bytecode emitter's loop. It names no family and no language.</Description>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsPackable>true</IsPackable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <!--
+    FOUR EDGES, ALL DOWN, and never a profile. The bytecode emitter is one of them because every
+    instruction this emitter does not write inline is executed by that emitter's loop, which is what
+    keeps the two forms from disagreeing. The executable pages come from a mapper the composition
+    supplies, so this assembly maps nothing itself.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\Broiler.VM.Abstractions\Broiler.VM.Abstractions.csproj" />
+    <ProjectReference Include="..\Broiler.VM.Binary\Broiler.VM.Binary.csproj" />
+    <ProjectReference Include="..\Broiler.VM.Ubc\Broiler.VM.Ubc.csproj" />
+    <ProjectReference Include="..\Broiler.VM.Emitter.Bytecode\Broiler.VM.Emitter.Bytecode.csproj" />
+  </ItemGroup>
+
+</Project>

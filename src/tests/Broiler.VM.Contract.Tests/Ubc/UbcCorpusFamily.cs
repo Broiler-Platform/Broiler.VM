@@ -394,6 +394,9 @@ internal struct UbcCorpusHandlers : IUbcFamily
 /// </summary>
 internal sealed class UbcCorpusExecutorFactory : IUbcExecutorFactory
 {
+    public IUbcUnitRunner CreateRunner<TFamily>(UbcFamilyDeclaration declaration, IVmExecutionEnvironment environment)
+        where TFamily : struct, IUbcFamily => throw new System.NotSupportedException();
+
     internal Type? RequestedFamily { get; private set; }
 
     internal UbcFamilyDeclaration? RequestedDeclaration { get; private set; }

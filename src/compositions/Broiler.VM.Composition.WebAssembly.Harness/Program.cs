@@ -1,5 +1,6 @@
 using Broiler.VM.Abstractions;
 using Broiler.VM.Emitter.Bytecode;
+using Broiler.VM.Emitter.X86;
 using Broiler.VM.Profile.WebAssembly;
 using Broiler.VM.Ubc;
 using System.Collections.Immutable;
@@ -103,6 +104,20 @@ internal static class Program
     {
         var verbose = args.Contains("--verbose", StringComparer.Ordinal);
 
+        // THE FORM IS CHOSEN ONCE, before any descriptor exists, and every lane after it runs in it.
+        if (args.Contains("--native", StringComparer.Ordinal))
+        {
+            ModuleVerification.Native = UbcX86Emitter.HostForm;
+
+            if (ModuleVerification.Native is null)
+            {
+                Console.WriteLine("broiler-wasm-harness: --native asks for the x86-64 form, and this process is not x86-64");
+                return 1;
+            }
+
+            Console.WriteLine($"# form {ModuleVerification.Native}");
+        }
+
         try
         {
             if (args.Contains("--closure", StringComparer.Ordinal))
@@ -166,7 +181,17 @@ internal static class Program
             ModuleVerification.Recorded = determinism ? [] : null;
 
             failed += ExecutionChecks.Report(runtime, verbose);
-            failed += HookChecks.Report(runtime, verbose);
+
+            if (ModuleVerification.Native is null)
+            {
+                failed += HookChecks.Report(runtime, verbose);
+            }
+            else
+            {
+                // Its artifacts are written by hand in the bytecode form, which this image does not compose.
+                Console.WriteLine("# hook: not run - its artifacts are of the bytecode form, and this run composes the native one alone");
+            }
+
             failed += OutcomeChecks.Report(runtime, verbose);
             failed += DifferentialChecks.Report(runtime, verbose);
             failed += ProportionalityChecks.Report(verbose);

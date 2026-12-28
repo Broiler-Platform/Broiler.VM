@@ -76,6 +76,13 @@ public sealed class UbcVerifiedProgram : IVmVerifiedState
     /// <summary>What the family hook answered from the FamilyData section, for the family's runtime.</summary>
     public object? FamilyState { get; }
 
+    /// <summary>What the form's verifier answered beside its admission, for the form's executor; null in the bytecode form.</summary>
+    /// <remarks>Written once, by the walk, before the program is handed to anyone.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it is written after the walk answered the program
+    // Broiler-Human:        PENDING
+    public object? FormState { get; internal set; }
+
     /// <summary>The form the artifact names.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=347DA4
     // Broiler-Human:        PENDING

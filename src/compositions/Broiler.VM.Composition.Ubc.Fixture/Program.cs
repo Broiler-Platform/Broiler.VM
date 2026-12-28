@@ -89,6 +89,8 @@ internal static class Program
                 ProbeChecks.StartUnit(),
             };
 
+            checks.AddRange(NativeChecks.All());
+
             var failed = 0;
 
             foreach (var (name, passed, detail) in checks)

@@ -226,6 +226,15 @@ public enum UbcDiagnosticCode
     /// <summary>The bytecode form carries an Emission section.</summary>
     EmissionUnexpected = 3701,
 
+    /// <summary>The header names a native form and the artifact carries no Emission section.</summary>
+    EmissionMissing = 3702,
+
+    /// <summary>The Emission section names another form than the header does.</summary>
+    EmissionFormMismatch = 3703,
+
+    /// <summary>The form's verifier refused the emitted bytes: they are not what the form writes for the bytecode beside them.</summary>
+    EmissionRefused = 3704,
+
     // ---- 3900: the bounded reader and the verifier itself -----------------------------------
 
     /// <summary>A read ran past the end of the payload.</summary>

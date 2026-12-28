@@ -129,7 +129,10 @@ public static class UbcFormat
 /// surface. Version 2, at milestone UBC-4, adds the signature effect form, gives the trapping
 /// truncations two distinct traps, adds the family members that resolve an entry, admit an
 /// instance and name its start unit, and gives an emitter's form the two version integers a family
-/// registration carries. The version is minted by a dated record in the core's ADR set
+/// registration carries. Version 3 admits native forms, each behind the verifier it names
+/// (<see cref="IUbcFormVerifier"/>), and families that drive their own lifecycle and run one unit at a
+/// time (<see cref="UbcDescriptors.BuildHosted"/>, <see cref="IUbcUnitRunner"/>,
+/// <see cref="UbcStatusKind.Leave"/>). The version is minted by a dated record in the core's ADR set
 /// (the programme's route UBC-R9, at milestone UBC-9); until that record exists its number is this
 /// assembly's alone, and what holds a family or an emitter to it is the comparison the descriptor
 /// factory makes.
@@ -141,7 +144,7 @@ public static class UbcContract
     /// <summary>The universal bytecode contract version this assembly implements.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4172D3
     // Broiler-Human:        PENDING
-    public const int Version = 2;
+    public const int Version = 3;
 }
 
 /// <summary>The kinds of section a container may carry, in the order they must appear.</summary>

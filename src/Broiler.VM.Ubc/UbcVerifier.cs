@@ -331,12 +331,23 @@ internal sealed class UbcWalk
             return false;
         }
 
-        // The form layer. At this contract version an image composes the bytecode form alone, and the
-        // header's form was checked against the composed set before anything else; the one thing left
-        // to refuse is emitted code the bytecode form has no verifier for.
-        if (artifact.HasSection(UbcSectionKind.Emission))
+        var emission = artifact.Emission;
+        _ = forms.TryGetForm(artifact.Header.FormIdentity, out var form);
+
+        // The form layer, last: emitted bytes are judged only beside bytecode the walk admitted.
+        if (form.FormVerifier is null && artifact.HasSection(UbcSectionKind.Emission))
         {
             return Invalid(UbcDiagnosticCode.EmissionUnexpected, VmReason.InconsistentStructure, UbcRefusal.InSection(UbcSectionKind.Emission, 0));
+        }
+
+        if (form.FormVerifier is not null && emission is null)
+        {
+            return Invalid(UbcDiagnosticCode.EmissionMissing, VmReason.InconsistentStructure, UbcRefusal.InHeader(0));
+        }
+
+        if (emission is not null && !string.Equals(emission.Form, form.Identity, System.StringComparison.Ordinal))
+        {
+            return Invalid(UbcDiagnosticCode.EmissionFormMismatch, VmReason.InconsistentStructure, UbcRefusal.InSection(UbcSectionKind.Emission, 0));
         }
 
         program = new UbcVerifiedProgram(
@@ -347,6 +358,20 @@ internal sealed class UbcWalk
             System.Runtime.InteropServices.ImmutableCollectionsMarshal.AsImmutableArray(decoded),
             System.Runtime.InteropServices.ImmutableCollectionsMarshal.AsImmutableArray(jumpTargets),
             entryOrder);
+
+        if (emission is not null)
+        {
+            if (!form.FormVerifier!.TryAdmit(program, emission, new HookMeter(this), out var formState, out var exhausted))
+            {
+                program = null;
+                return exhausted is { } dimension
+                    ? Hook(UbcHookAnswer.Exhaust(dimension), UbcRefusal.InSection(UbcSectionKind.Emission, 0))
+                    : Invalid(UbcDiagnosticCode.EmissionRefused, VmReason.InconsistentStructure, UbcRefusal.InSection(UbcSectionKind.Emission, 0));
+            }
+
+            program.FormState = formState;
+        }
+
         return true;
     }
 

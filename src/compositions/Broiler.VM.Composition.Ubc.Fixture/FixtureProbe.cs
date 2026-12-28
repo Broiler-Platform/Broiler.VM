@@ -54,6 +54,10 @@ internal sealed class FixtureProbe : IUbcExecutorFactory
     /// <summary>True when a poll the core answered returned false after the operation's token was cancelled.</summary>
     internal bool CancellationObserved { get; private set; }
 
+    /// <summary>The fixture family drives nothing itself, so no runner of single units is ever asked for.</summary>
+    public IUbcUnitRunner CreateRunner<TFamily>(UbcFamilyDeclaration declaration, IVmExecutionEnvironment environment)
+        where TFamily : struct, IUbcFamily => throw new NotSupportedException();
+
     /// <summary>The fixture family's descriptor over this probe as its one form.</summary>
     internal VmProfileDescriptor Descriptor() => UbcDescriptors.Build(
         TallyProfile.Registration,

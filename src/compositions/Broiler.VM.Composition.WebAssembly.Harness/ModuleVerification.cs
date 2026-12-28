@@ -1,5 +1,7 @@
 using Broiler.VM.Abstractions;
 using Broiler.VM.Emitter.Bytecode;
+using Broiler.VM.Emitter.X86;
+using Broiler.VM.Profile.MachineCode;
 using Broiler.VM.Profile.WebAssembly;
 using Broiler.VM.Ubc;
 
@@ -137,11 +139,38 @@ internal sealed class VerifiedModule
 /// </remarks>
 internal static class ModuleVerification
 {
-    /// <summary>The family's descriptor over the bytecode emitter: the one profile row this root composes.</summary>
-    internal static VmProfileDescriptor Descriptor { get; } = UbcDescriptors.Build(
+    /// <summary>
+    /// The x86-64 form every module is compiled to and run in, or null for the bytecode form. Chosen by
+    /// <c>--native</c>, once, before anything is verified.
+    /// </summary>
+    internal static string? Native { get; set; }
+
+    /// <summary>The family's descriptor over the chosen form: the one profile row this root composes.</summary>
+    internal static VmProfileDescriptor Descriptor => descriptor ??= UbcDescriptors.Build(
         WebAssemblyProfile.Registration,
         WebAssemblyProfile.Declaration,
-        UbcEmitterSet.Create(UbcBytecodeEmitter.Form));
+        UbcEmitterSet.Create(Native is { } form ? UbcX86Emitter.Form(form, Map) : UbcBytecodeEmitter.Form));
+
+    private static VmProfileDescriptor? descriptor;
+
+    /// <summary>The arming path this image links.</summary>
+    private static UbcMappedCode? Map(ReadOnlySpan<byte> code)
+    {
+        var page = VmNativePage.TryMap(code);
+
+        if (page is null)
+        {
+            return null;
+        }
+
+        if (page.Arm())
+        {
+            return new UbcMappedCode(page, page.At(0));
+        }
+
+        page.Dispose();
+        return null;
+    }
 
     /// <summary>
     /// Where every module verified is written down when a lane that re-reads them asked for it, with the
@@ -194,7 +223,16 @@ internal static class ModuleVerification
             return VerifiedModule.Refused(translation);
         }
 
-        var verified = runtime.Verify(in descriptor, translation.Artifact.AsSpan(), CancellationToken.None);
+        var artifact = translation.Artifact.ToArray();
+
+        // An artifact the walk refuses is handed on as it is, so the core gives the answer it always gave.
+        if (Native is { } form &&
+            UbcX86Emitter.TryCompile(WebAssemblyProfile.Registration, WebAssemblyProfile.SliceManifest, artifact, form, out var compiled, out _))
+        {
+            artifact = compiled;
+        }
+
+        var verified = runtime.Verify(in descriptor, artifact, CancellationToken.None);
         return VerifiedModule.Answered(translation, in verified);
     }
 }

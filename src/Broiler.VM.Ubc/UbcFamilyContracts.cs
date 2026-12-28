@@ -405,6 +405,12 @@ public enum UbcStatusKind : byte
 
     /// <summary>The family found an internal defect; the step ends as a contract violation.</summary>
     Defect = 6,
+
+    /// <summary>
+    /// The unit's run is over and its outcome is the family's to read from its own state. Only a run an
+    /// <see cref="IUbcUnitRunner"/> started may end so; anywhere else it is a contract violation.
+    /// </summary>
+    Leave = 7,
 }
 
 /// <summary>A handler's answer: a kind, and for a trap the family's code.</summary>
@@ -460,6 +466,11 @@ public readonly struct UbcStatus : System.IEquatable<UbcStatus>
     // Broiler-Human:        PENDING
     public static UbcStatus Defect => new(UbcStatusKind.Defect, 0);
 
+    /// <summary>End the run of the unit an <see cref="IUbcUnitRunner"/> started.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static UbcStatus Leave => new(UbcStatusKind.Leave, 0);
+
     /// <summary>A trap of the family's code <paramref name="code"/>.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=92636E
     // Broiler-Human:        PENDING
@@ -483,6 +494,54 @@ public readonly struct UbcStatus : System.IEquatable<UbcStatus>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=047A46
     // Broiler-Human:        PENDING
     public static bool operator !=(UbcStatus left, UbcStatus right) => !left.Equals(right);
+}
+
+/// <summary>How a unit an <see cref="IUbcUnitRunner"/> ran came to an end.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+// Broiler-Human:        PENDING
+public enum UbcRunEnd : byte
+{
+    /// <summary>A handler answered <see cref="UbcStatusKind.Leave"/>; the outcome is in the family's state.</summary>
+    Left = 0,
+
+    /// <summary>A charge was refused.</summary>
+    Exhausted = 1,
+
+    /// <summary>A poll was refused.</summary>
+    Cancelled = 2,
+
+    /// <summary>The run ended in a way a hosted unit may not: a return, a trap, an escaped exception, or a defect.</summary>
+    Defect = 3,
+}
+
+/// <summary>
+/// Runs one unit of a program on a value plane the family owns, for a family that keeps its own
+/// activations: a language whose library calls back into guest code, or whose frames outlive a step.
+/// </summary>
+/// <remarks>
+/// <para>
+/// A runner may be entered again from inside a handler it called, to any depth the family allows; each
+/// run is its own, with its own word plane, over the plane it was given.
+/// </para>
+/// <para>
+/// The common <c>call</c> and <c>return</c> have no caller to return to here and end the run as a
+/// defect. An exception a handler throws passes through the runner to whoever started the run.
+/// </para>
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+// Broiler-Falsified-If: two nested runs share a word plane, a frame or an end
+// Broiler-Human:        PENDING
+public interface IUbcUnitRunner
+{
+    /// <summary>
+    /// Runs <paramref name="unit"/> of <paramref name="program"/> from the instruction at
+    /// <paramref name="index"/>, whose value height <paramref name="values"/> already holds, until a
+    /// handler leaves.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-Falsified-If: an instruction is executed without its row's cost being charged first
+    // Broiler-Human:        PENDING
+    UbcRunEnd Run(UbcVerifiedProgram program, int unit, int index, object instanceState, IUbcValuePlane values);
 }
 
 /// <summary>

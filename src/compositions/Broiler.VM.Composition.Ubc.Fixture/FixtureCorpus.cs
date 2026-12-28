@@ -294,7 +294,7 @@ internal static class FixtureCorpus
         0x0020_0000_2000_0001, 0x8000_0080_0000_0001, 0x8000_0000_0000_0401,
     ];
 
-    private static ulong[] EdgesOf(UbcSlotType type) => type switch
+    internal static ulong[] EdgesOf(UbcSlotType type) => type switch
     {
         UbcSlotType.I32 => I32Edges,
         UbcSlotType.I64 => I64Edges,
@@ -310,7 +310,7 @@ internal static class FixtureCorpus
         _ => [],
     };
 
-    private static string PrimitiveCorpus()
+    internal static string PrimitiveCorpus()
     {
         var text = new StringBuilder();
         text.Append("# primitive|a|b|answer|answer-with-nan-canonicalised - operands and answers as hexadecimal word bits,\n");

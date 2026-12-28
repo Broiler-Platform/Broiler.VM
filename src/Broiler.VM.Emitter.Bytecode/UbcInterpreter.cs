@@ -151,6 +151,119 @@ internal sealed class UbcLoopMeter : IVmMeter
 }
 
 /// <summary>
+/// One operation as a native form sees it: the frame on top, its words, and the two things emitted code
+/// asks of managed code - execute an instruction, and settle the fuel it has run up.
+/// </summary>
+/// <remarks>
+/// <b>Everything a native form does not emit inline is this loop's own execution of that instruction</b>,
+/// so the two forms cannot disagree about a call, a trap, an unwinding, a suspension or a handler's
+/// answer: there is one implementation of each.
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+// Broiler-Falsified-If: Execute gives an instruction another effect than the loop gives it
+// Broiler-Human:        PENDING
+public abstract class UbcMachine
+{
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private protected UbcMachine()
+    {
+    }
+
+    /// <summary>The program of the frame on top.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public abstract UbcVerifiedProgram Program { get; }
+
+    /// <summary>The unit of the frame on top.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public abstract int Unit { get; }
+
+    /// <summary>The instruction the frame on top continues at.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public abstract int Index { get; }
+
+    /// <summary>How many frames stand.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public abstract int Depth { get; }
+
+    /// <summary>The word plane, pinned for a native form; replaced when it grows.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public abstract ulong[] Words { get; }
+
+    /// <summary>The index in <see cref="Words"/> of the first word local of the frame on top.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public abstract int WordBase { get; }
+
+    /// <summary>
+    /// Executes the instruction at <paramref name="index"/> of the frame on top, charging it first, and
+    /// answers whether the operation goes on; if it does, <see cref="Program"/>, <see cref="Unit"/> and
+    /// <see cref="Index"/> say where.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: it answers that the operation goes on after a step that ended it
+    // Broiler-Human:        PENDING
+    public abstract bool Execute(int index);
+
+    /// <summary>
+    /// Charges <paramref name="fuel"/> for instructions already executed, and answers whether the
+    /// operation goes on.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: it answers that the operation goes on after a refused charge or poll
+    // Broiler-Human:        PENDING
+    public abstract bool Settle(ulong fuel);
+}
+
+/// <summary>Runs an operation on emitted code: a native form's executing half.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=TBF
+// Broiler-Falsified-If: Run returns while the operation still goes on, or executes code no form verifier admitted
+// Broiler-Human:        PENDING
+public abstract class UbcCodeRunner
+{
+    /// <summary>Runs <paramref name="machine"/> until one of its members answers that the operation is over.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: it returns while the operation still goes on
+    // Broiler-Human:        PENDING
+    public abstract void Run(UbcMachine machine);
+}
+
+/// <summary>Whether the loop runs on, or stops after one instruction for emitted code to continue.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+// Broiler-Human:        PENDING
+internal interface IUbcPace
+{
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    static abstract bool OneInstruction { get; }
+}
+
+/// <summary>The bytecode form's pace.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+// Broiler-Human:        PENDING
+internal struct UbcWholeRun : IUbcPace
+{
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static bool OneInstruction => false;
+}
+
+/// <summary>A native form's pace.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+// Broiler-Human:        PENDING
+internal struct UbcOneInstruction : IUbcPace
+{
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public static bool OneInstruction => true;
+}
+
+/// <summary>
 /// The dispatch loop: one per operation, generic over the family so the loop specialises per family
 /// and reaches the family's handlers through static members with no interface dispatch.
 /// </summary>
@@ -181,7 +294,7 @@ internal sealed class UbcLoopMeter : IVmMeter
 // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=5; Fingerprint=2D9DF7
 // Broiler-Falsified-If: an instruction's effect happens before its fuel is charged, a frame is pushed without CallDepth being charged, or a slot is read or written outside the heights the walk proved
 // Broiler-Human:        PENDING
-internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
+internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struct, IUbcFamily
 {
     // The bytes one heap frame occupies: a program reference and five integers, padded.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=37D7BA
@@ -200,12 +313,44 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
     // asks the family for no completion payload, which nobody would read.
     private bool starting;
 
+    // The native form's emitted code, or null for the loop itself.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private readonly UbcCodeRunner? code;
+
+    // Whether an operation a native form drives goes on, and the step it ended with when it does not.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private bool running;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private VmExecutionStep ended;
+
+    // Set for a run an IUbcUnitRunner started, the only one a handler may leave.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private bool hosted;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private bool left;
+
+
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=FD4A38
     // Broiler-Human:        PENDING
-    internal UbcInterpreter(UbcInstance instance, IVmMeter meter, IVmHostCapabilityInvoker capabilities, uint pollBound)
+    internal UbcInterpreter(UbcInstance instance, IVmMeter meter, IVmHostCapabilityInvoker capabilities, uint pollBound, UbcCodeRunner? code)
+        : this(instance, new UbcLoopMeter(meter, pollBound), capabilities, code)
     {
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal UbcInterpreter(UbcInstance instance, UbcLoopMeter meter, IVmHostCapabilityInvoker capabilities, UbcCodeRunner? code)
+    {
+        this.code = code;
         this.instance = instance;
-        this.meter = new UbcLoopMeter(meter, pollBound);
+        this.meter = meter;
         this.capabilities = capabilities;
     }
 
@@ -351,13 +496,121 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
         return Run();
     }
 
+    /// <summary>Runs one unit from <paramref name="index"/> on <paramref name="plane"/> until a handler leaves.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=TBF
+    // Broiler-Falsified-If: a run that ended any other way answers that a handler left it
+    // Broiler-Human:        PENDING
+    internal UbcRunEnd RunHosted(UbcVerifiedProgram program, int unit, int index, IUbcValuePlane plane)
+    {
+        var top = program.Units[unit];
+        hosted = true;
+        values = plane;
+        frames = new UbcFrame[1];
+        depth = 1;
+        frames[0] = new UbcFrame { Program = program, Unit = unit, Index = index };
+
+        // No depth is charged: how deep a hosted family may nest its runs is the family's to bound.
+        if (!Grow(top.WordLocals + (int)top.Unit.MaxWordHeight + 1, top.ValueLocals + (int)top.Unit.MaxValueHeight + 1))
+        {
+            return Ended();
+        }
+
+        _ = Run();
+        depth = 0;
+        return left ? UbcRunEnd.Left : meterRefused ? Ended() : UbcRunEnd.Defect;
+
+        UbcRunEnd Ended() => meter.Stopped ? UbcRunEnd.Cancelled : UbcRunEnd.Exhausted;
+    }
+
+    /// <summary>Runs the operation on the loop, or on the native form's emitted code.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-Falsified-If: a native form's run is answered with a step no instruction of it ended with
+    // Broiler-Human:        PENDING
+    private VmExecutionStep Run()
+    {
+        if (code is null)
+        {
+            return RunLoop<UbcWholeRun>();
+        }
+
+        running = true;
+        ended = VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation);
+        code.Run(this);
+        return running ? Finish(VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation)) : ended;
+    }
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public override UbcVerifiedProgram Program => frames[depth - 1].Program;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public override int Unit => frames[depth - 1].Unit;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public override int Index => frames[depth - 1].Index;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public override int Depth => depth;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public override ulong[] Words => words;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public override int WordBase => frames[depth - 1].WordBase;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-Falsified-If: it executes more than one instruction, or answers that the operation goes on after a step that ended it
+    // Broiler-Human:        PENDING
+    public override bool Execute(int index)
+    {
+        frames[depth - 1].Index = index;
+        running = false;
+        var step = RunLoop<UbcOneInstruction>();
+
+        if (!running)
+        {
+            ended = step;
+        }
+
+        return running;
+    }
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: it answers true after a refused charge or poll
+    // Broiler-Human:        PENDING
+    public override bool Settle(ulong fuel)
+    {
+        if (meter.Spend(fuel))
+        {
+            return true;
+        }
+
+        running = false;
+        ended = Finish(Stop());
+        return false;
+    }
+
     /// <summary>The loop.</summary>
     // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=5; Fingerprint=DB4E30
     // Broiler-Falsified-If: a common row is executed with another meaning than Appendix A gives it, or a family status its row's kind does not admit is acted on rather than answered as a contract violation
     // Broiler-Human:        PENDING
-    private VmExecutionStep Run()
+    private VmExecutionStep RunLoop<TPace>() where TPace : struct, IUbcPace
     {
         var activation = Activation();
+        var executed = false;
 
     Reload:
         var frame = frames[depth - 1];
@@ -371,6 +624,18 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
 
         while (true)
         {
+            if (TPace.OneInstruction)
+            {
+                if (executed)
+                {
+                    frames[depth - 1].Index = index;
+                    running = true;
+                    return default;
+                }
+
+                executed = true;
+            }
+
             ref readonly var ins = ref instructions.ItemRef(index);
             var row = ins.Row;
 
@@ -432,7 +697,7 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
                         index = ins.Target;
                         continue;
 
-                    case UbcStatusKind.Request when row.Kind == UbcInstructionKind.Call && !row.IsTerminal:
+                    case UbcStatusKind.Request when row.Kind == UbcInstructionKind.Call && !row.IsTerminal && !hosted:
                         {
                             var callee = activation.CallRequest.Unit;
                             var calleeProgram = activation.CallRequest.Program ?? program;
@@ -471,7 +736,7 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
                             goto Reload;
                         }
 
-                    case UbcStatusKind.Suspend when row.Kind == UbcInstructionKind.Suspend && !row.IsTerminal:
+                    case UbcStatusKind.Suspend when row.Kind == UbcInstructionKind.Suspend && !row.IsTerminal && !hosted:
                         frames[depth - 1].Index = index;
                         return Suspend(ref activation, ins.Next);
 
@@ -487,6 +752,10 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
                         }
 
                         goto Reload;
+
+                    case UbcStatusKind.Leave when hosted:
+                        left = true;
+                        return default;
 
                     case UbcStatusKind.Trap when program.Table.DefinesTrap(status.Code):
                         return Finish(VmExecutionStep.Faulted(TFamily.Fault(ref activation, program.FamilySlot, status.Code)));
@@ -551,6 +820,11 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
                         }
 
                         Discard(toValues + resultValues, valueTop - (toValues + resultValues));
+                        if (hosted)
+                        {
+                            return VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation);
+                        }
+
                         depth--;
                         meter.ReportReleased(VmBudgetDimension.CallDepth, 1);
 
@@ -575,6 +849,9 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
                         caller.Index = caller.Program.Units[caller.Unit].Instructions[caller.Index].Next;
                         goto Reload;
                     }
+
+                case UbcOpcode.Call when hosted:
+                    return VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation);
 
                 case UbcOpcode.Call:
                     {
@@ -847,7 +1124,17 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
                 return false;
             }
 
-            Array.Resize(ref words, length);
+            if (code is null)
+            {
+                Array.Resize(ref words, length);
+            }
+            else
+            {
+                // Emitted code holds the plane's address between two calls into managed code.
+                var pinned = GC.AllocateArray<ulong>(length, pinned: true);
+                Array.Copy(words, pinned, words.Length);
+                words = pinned;
+            }
         }
 
         if (valueCapacity > values.Capacity)
@@ -922,7 +1209,11 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
 
             Discard(frame.ValueBase, live - frame.ValueBase);
             depth--;
-            meter.ReportReleased(VmBudgetDimension.CallDepth, 1);
+
+            if (!hosted)
+            {
+                meter.ReportReleased(VmBudgetDimension.CallDepth, 1);
+            }
         }
 
         activation.WordArgs = 0;
@@ -1086,7 +1377,16 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
     /// <summary>The step a refused charge or a false poll ends in; the core names what happened from its latches.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A02F9E
     // Broiler-Human:        PENDING
-    private VmExecutionStep Stop() => VmExecutionStep.ContractViolation(meter.Stopped ? VmReason.Cancelled : VmReason.AllowanceExhausted);
+    private VmExecutionStep Stop()
+    {
+        meterRefused = true;
+        return VmExecutionStep.ContractViolation(meter.Stopped ? VmReason.Cancelled : VmReason.AllowanceExhausted);
+    }
+
+    // Set once a charge or a poll was refused, so a hosted run can say which of its ends that was.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private bool meterRefused;
 
     /// <summary>Releases the depth of every frame still standing, for a step that ends the operation.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B31EE6
@@ -1109,7 +1409,11 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
     {
         if (depth > 0)
         {
-            meter.ReportReleased(VmBudgetDimension.CallDepth, (ulong)depth);
+            if (!hosted)
+            {
+                meter.ReportReleased(VmBudgetDimension.CallDepth, (ulong)depth);
+            }
+
             depth = 0;
         }
     }
