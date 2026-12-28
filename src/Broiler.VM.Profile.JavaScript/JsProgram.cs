@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   21
 // Annotated:        21/21
-// Exempt:           49
+// Exempt:           50
 // Human-reviewed:   0/21
 // IP risk:          Low
 // Security risk:    Critical
@@ -505,7 +505,7 @@ internal sealed class JsProgram : IVmVerifiedState
     internal JsNativeSymbolRow[] NativeSymbols { get; }
 
     /// <summary>The program's universal half, when it came in the universal container; null otherwise.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=EF5CBB
     // Broiler-Human:        PENDING
     internal JsUniversalProgram? Universal { get; set; }
 

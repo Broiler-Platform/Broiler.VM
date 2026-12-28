@@ -1,5 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
+//
+// Broiler Code Assurance
+// ----------------------
+// Relevant units:   13
+// Annotated:        13/13
+// Exempt:           13
+// Human-reviewed:   0/13
+// IP risk:          Low
+// Security risk:    Critical
+// Criteria:         12/19
+// Resource impact:  2/10 max
+// Unverified:       13
+//
+// GENERATED - DO NOT EDIT MANUALLY
 
 using System;
 using System.Runtime.CompilerServices;
@@ -13,42 +27,42 @@ namespace Broiler.VM.Emitter.X86;
 /// <summary>Executable memory holding exactly the bytes it was mapped from.</summary>
 /// <param name="owner">What releases the memory when disposed.</param>
 /// <param name="address">The address of the first byte.</param>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=B5F0D0
 // Broiler-Falsified-If: the memory is writable while it is executable, or is released while this is reachable and in use
 // Broiler-Human:        PENDING
 public sealed class UbcMappedCode(IDisposable owner, nint address) : IDisposable
 {
     /// <summary>The address of the first byte.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=1B64CC
     // Broiler-Falsified-If: it is read after the memory was released
     // Broiler-Human:        PENDING
     public nint Address { get; } = address;
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6157E8
     // Broiler-Human:        PENDING
     public void Dispose() => owner.Dispose();
 }
 
 /// <summary>Maps code into armed executable memory, or answers null when the host cannot.</summary>
 /// <remarks>The composition supplies it, so this assembly names no operating-system call.</remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=C33B85
 // Broiler-Falsified-If: it answers memory whose bytes are not the ones it was given
 // Broiler-Human:        PENDING
 public delegate UbcMappedCode? UbcCodeMapper(ReadOnlySpan<byte> code);
 
 /// <summary>The admitted code of one program, mapped once, when it first runs.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=A23866
 // Broiler-Human:        PENDING
 internal sealed class UbcX86Program(X86Code code)
 {
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B67D12
     // Broiler-Falsified-If: it holds a mapping of bytes other than this program's
     // Broiler-Human:        PENDING
     private UbcMappedCode? mapped;
 
     /// <summary>The address of the entering routine, or zero when the code cannot be mapped.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=E2B8D9
     // Broiler-Human:        PENDING
     internal nint Map(UbcCodeMapper mapper)
     {
@@ -72,32 +86,32 @@ internal sealed class UbcX86Program(X86Code code)
     }
 
     /// <summary>The offset execution may enter an instruction at, or minus one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F8EC97
     // Broiler-Human:        PENDING
     internal int Entry(int unit, int index) => code.Entries[unit][index];
 }
 
 /// <summary>What emitted code reads through <c>r12</c>. The emitter writes these offsets.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=B8260A
 // Broiler-Falsified-If: a field sits at another offset than X86UnitEmitter reads it at
 // Broiler-Human:        PENDING
 [StructLayout(LayoutKind.Explicit)]
 internal unsafe struct UbcX86Context
 {
     /// <summary>Executes one instruction.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=53065C
     // Broiler-Human:        PENDING
     [FieldOffset(0)]
     internal delegate* unmanaged<int, long, long, nint> Execute;
 
     /// <summary>Charges fuel.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=3D7AAF
     // Broiler-Human:        PENDING
     [FieldOffset(8)]
     internal delegate* unmanaged<int, long, nint> Settle;
 
     /// <summary>The first word of the frame on top.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=3B436B
     // Broiler-Falsified-If: it is stale when emitted code reads it
     // Broiler-Human:        PENDING
     [FieldOffset(16)]
@@ -116,20 +130,20 @@ internal unsafe struct UbcX86Context
 /// left, and it is thrown again from here.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=B091EC
 // Broiler-Falsified-If: emitted code is entered for a program another verifier admitted, or an exception unwinds through an emitted frame
 // Broiler-Human:        PENDING
 internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper) : UbcCodeRunner
 {
     // The run whose emitted code this thread is in. A run entered from a handler of another saves it.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=1CE1C5
     // Broiler-Falsified-If: it names a run other than the innermost one on this thread while emitted code is entered
     // Broiler-Human:        PENDING
     [ThreadStatic]
     private static Pass? current;
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=9395D5
     // Broiler-Human:        PENDING
     public override void Run(UbcMachine machine)
     {
@@ -184,7 +198,7 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
     /// the one after its last in the high half: one when execution goes on right after the span, an address
     /// when it goes on elsewhere, zero to leave.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=CB2FC8
     // Broiler-Falsified-If: it answers one when execution goes on anywhere but right after the span in the same frame
     // Broiler-Human:        PENDING
     [UnmanagedCallersOnly]
@@ -222,7 +236,7 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
     }
 
     /// <summary>Emitted code's call to charge the fuel it has run up: zero to leave.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=0546ED
     // Broiler-Falsified-If: it answers anything but zero after a refused charge
     // Broiler-Human:        PENDING
     [UnmanagedCallersOnly]
@@ -243,41 +257,41 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
     }
 
     /// <summary>One run's state between two calls out of emitted code.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=F1B546
     // Broiler-Human:        PENDING
     private sealed class Pass(UbcMachine machine, UbcCodeMapper mapper, UbcX86Context* context)
     {
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8C45DA
         // Broiler-Human:        PENDING
         internal UbcMachine Machine { get; } = machine;
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EA1150
         // Broiler-Human:        PENDING
         internal bool Over { get; set; }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BD201E
         // Broiler-Human:        PENDING
         internal bool Unmapped { get; private set; }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BDE025
         // Broiler-Human:        PENDING
         internal Exception? Failure { get; set; }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D15229
         // Broiler-Falsified-If: it is the entering routine of another program's code than the one Locate answered an address in
         // Broiler-Human:        PENDING
         internal nint Enter { get; private set; }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C83D4C
         // Broiler-Human:        PENDING
         private UbcVerifiedProgram? located;
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1F1E41
         // Broiler-Human:        PENDING
         private UbcX86Program? program;
 
         /// <summary>The address the operation goes on at, with the context's words brought up to date, or zero.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=TBF
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=D1F7CE
         // Broiler-Falsified-If: it answers an address outside the program of the frame on top, or leaves the context naming another frame's words
         // Broiler-Human:        PENDING
         internal nint Locate()

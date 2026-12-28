@@ -378,7 +378,7 @@ internal sealed partial class JsEngine
     /// Anything else - a classic script compiled from the same text, a program with no such entry -
     /// is refused, so a module payload never runs under the script goal.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=5D98BF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=025D72
     // Broiler-Falsified-If: a module request is answered by an artifact whose root is not a module body
     // Broiler-Human:        PENDING
     private (JsProgram Program, int Index) MediatedModule(string referrer, string specifier)

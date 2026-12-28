@@ -1,5 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
+//
+// Broiler Code Assurance
+// ----------------------
+// Relevant units:   54
+// Annotated:        27/54
+// Exempt:           28
+// Human-reviewed:   0/54
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         10/13
+// Resource impact:  4/10 max
+// Unverified:       54
+//
+// GENERATED - DO NOT EDIT MANUALLY
 
 using System;
 using System.Collections.Generic;
@@ -10,7 +24,7 @@ using Broiler.VM.Ubc;
 namespace Broiler.VM.Profile.JavaScript;
 
 /// <summary>What a slot of a typed body holds: a JavaScript value, a binary64 word, or a truth value as a word.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4D8975
 // Broiler-Human:        PENDING
 internal enum JsWordType : byte
 {
@@ -43,7 +57,7 @@ internal enum JsWordType : byte
 /// Both are in the artifact and both are the same function; nothing is recompiled or observed over time.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=233469
 // Broiler-Falsified-If: a word instruction runs on a slot that could hold a value other than a Number, or a binding is read before it is stored without the ReferenceError the language gives
 // Broiler-Human:        PENDING
 internal sealed class JsUniversalTyping
@@ -80,7 +94,7 @@ internal sealed class JsUniversalTyping
     internal const byte ComputedFirst = 0xE8;
 
     /// <summary>The opcodes whose arithmetic on two Numbers no word primitive states.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=82BE43
     // Broiler-Human:        PENDING
     internal static readonly JsOpcode[] Computed =
     [
@@ -88,58 +102,58 @@ internal sealed class JsUniversalTyping
         JsOpcode.ShiftLeft, JsOpcode.ShiftRight, JsOpcode.ShiftRightUnsigned,
     ];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BA8A1A
     // Broiler-Human:        PENDING
     private readonly record struct Variable(int Scope, int Slot);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C35C9A
     // Broiler-Human:        PENDING
     private readonly record struct Cell(JsWordType Type, int[] Producers);
 
     /// <summary>What is known before one instruction.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=ECF8BC
     // Broiler-Human:        PENDING
     private sealed record State(Cell[] Stack, int[] Scopes, HashSet<Variable> Stored);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B51671
     // Broiler-Human:        PENDING
     private readonly byte[] code;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=726530
     // Broiler-Human:        PENDING
     private readonly JsFunctionRow row;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4F0D0F
     // Broiler-Human:        PENDING
     private readonly IReadOnlyList<byte[]> constants;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=73C789
     // Broiler-Human:        PENDING
     private readonly int start;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=24D103
     // Broiler-Human:        PENDING
     private readonly int end;
 
     // The fixed point: each only ever grows.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=270D70
     // Broiler-Falsified-If: an entry is weakened once it was set
     // Broiler-Human:        PENDING
     private readonly Dictionary<Variable, JsWordType> variables = [];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=56054F
     // Broiler-Human:        PENDING
     private readonly HashSet<int> boxed = [];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2DBFB4
     // Broiler-Human:        PENDING
     private readonly HashSet<int> numbers;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=AC6749
     // Broiler-Human:        PENDING
     private readonly SortedDictionary<int, State> states = [];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6B2084
     // Broiler-Human:        PENDING
     private JsUniversalTyping(JsArtifactImage image, int unit, HashSet<int> assumed)
     {
@@ -152,7 +166,7 @@ internal sealed class JsUniversalTyping
     }
 
     /// <summary>A typed body, ready to be written, and the parameters it assumes to be Numbers.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=C7D964
     // Broiler-Human:        PENDING
     internal static bool TryType(JsArtifactImage image, int unit, int[] heights, out JsUniversalTyping body)
     {
@@ -193,13 +207,13 @@ internal sealed class JsUniversalTyping
     }
 
     /// <summary>The parameters the body may only run with when they are Numbers.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9AAFB9
     // Broiler-Human:        PENDING
     internal IEnumerable<int> Assumed => numbers.Order();
 
     // ---- what qualifies ------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=CCB182
     // Broiler-Falsified-If: a function whose own scope records something outside the activation can reach qualifies
     // Broiler-Human:        PENDING
     private static bool Qualifies(JsArtifactImage image, JsFunctionRow row, int[] heights, out bool computes)
@@ -249,7 +263,7 @@ internal sealed class JsUniversalTyping
     }
 
     /// <summary>The instructions whose arm touches nothing of the scope list but what this file translates.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=142956
     // Broiler-Falsified-If: an instruction whose arm reads, captures or replaces the activation's scope list is admitted
     // Broiler-Human:        PENDING
     private static bool Admits(JsOpcode opcode) => opcode is
@@ -273,7 +287,7 @@ internal sealed class JsUniversalTyping
     // ---- the fixed point -----------------------------------------------------------------------------
 
     /// <summary>Interprets until nothing changes, or answers false for a unit whose scopes do not nest statically.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=B57349
     // Broiler-Human:        PENDING
     private bool Solve()
     {
@@ -331,7 +345,7 @@ internal sealed class JsUniversalTyping
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F040E8
     // Broiler-Human:        PENDING
     private enum Answer : byte
     {
@@ -342,7 +356,7 @@ internal sealed class JsUniversalTyping
     }
 
     /// <summary>Merges what one path knows into what is known at <paramref name="target"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=9AF175
     // Broiler-Falsified-If: two paths that disagree about a slot's type or about a binding's having been stored are merged into the stronger claim
     // Broiler-Human:        PENDING
     private Answer Join(int target, State state)
@@ -392,7 +406,7 @@ internal sealed class JsUniversalTyping
     }
 
     /// <summary>Has whatever made a word box it; nothing to do for a value.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=652D3F
     // Broiler-Human:        PENDING
     private bool Demand(Cell cell)
     {
@@ -406,7 +420,7 @@ internal sealed class JsUniversalTyping
     }
 
     /// <summary>Widens a binding's type, and answers whether that changed it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8A86C5
     // Broiler-Human:        PENDING
     private bool Raise(Variable variable, JsWordType type)
     {
@@ -428,13 +442,13 @@ internal sealed class JsUniversalTyping
         return true;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=248E0A
     // Broiler-Human:        PENDING
     private uint Operand(int at) =>
         JsOpcodes.Shape((JsOpcode)code[at]) == JsOperandShape.None ? 0 : JsValueWindows.Operand(code, at, (JsOpcode)code[at]);
 
     /// <summary>The binding a scoped instruction names, or false when it is outside the function.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D7788D
     // Broiler-Falsified-If: a binding of an enclosing function is answered as this one's
     // Broiler-Human:        PENDING
     private bool TryVariable(int at, int[] scopes, out Variable variable)
@@ -453,7 +467,7 @@ internal sealed class JsUniversalTyping
     }
 
     /// <summary>What an instruction leaves, given what stands before it, with the paths out of it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=B7BD60
     // Broiler-Falsified-If: a result is given the type Number for some operands that make it anything else
     // Broiler-Human:        PENDING
     private Answer Interpret(int at, State state, out List<(int Target, State State)> next)
@@ -620,7 +634,7 @@ internal sealed class JsUniversalTyping
     }
 
     /// <summary>Has every slot the instruction pops or reads in place be a value, and answers whether one was not.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=74C5DF
     // Broiler-Falsified-If: a slot the instruction's arm reads is left a word
     // Broiler-Human:        PENDING
     private bool DemandWindow(int at, Cell[] stack)
@@ -636,7 +650,7 @@ internal sealed class JsUniversalTyping
     }
 
     /// <summary>How an instruction is written, given the types on its stack.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=934020
     // Broiler-Human:        PENDING
     private enum Shape : byte
     {
@@ -672,7 +686,7 @@ internal sealed class JsUniversalTyping
     }
 
     /// <summary>Decides an instruction's shape from its opcode and the types before it, the same way each time it is asked.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=A69EB5
     // Broiler-Falsified-If: two passes over one state are answered differently
     // Broiler-Human:        PENDING
     private Shape Kind(int at, JsOpcode opcode, Cell[] stack)
@@ -737,7 +751,7 @@ internal sealed class JsUniversalTyping
     }
 
     /// <summary>Whether some instruction computes with the parameter as a word.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=FC3AC0
     // Broiler-Human:        PENDING
     private bool Computes(int parameter)
     {
@@ -754,7 +768,7 @@ internal sealed class JsUniversalTyping
         return false;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=7CE620
     // Broiler-Human:        PENDING
     private bool Worthwhile() => states.Any(entry =>
         Kind(entry.Key, (JsOpcode)code[entry.Key], entry.Value.Stack) is Shape.Number or Shape.Truth && (JsOpcode)code[entry.Key] is not
@@ -763,12 +777,12 @@ internal sealed class JsUniversalTyping
     // ---- writing -------------------------------------------------------------------------------------
 
     /// <summary>The body's locals: one per binding it uses, words and values each under their own type.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=887C28
     // Broiler-Human:        PENDING
     internal UbcLocalRun[] Locals() =>
         [.. Order().Select(variable => new UbcLocalRun(1, variables[variable] == JsWordType.Number ? UbcSlotType.F64 : UbcSlotType.V))];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=385672
     // Broiler-Human:        PENDING
     private IEnumerable<Variable> Order() => variables.Keys.OrderBy(static variable => variable.Scope).ThenBy(static variable => variable.Slot);
 
@@ -776,7 +790,7 @@ internal sealed class JsUniversalTyping
     /// Writes the body at the end of <paramref name="target"/>: the parameters into their locals, then every
     /// instruction. <paramref name="sources"/> receives the JavaScript offset each instruction is of.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=323B49
     // Broiler-Falsified-If: an instruction is written for other types than the fixed point holds before it
     // Broiler-Human:        PENDING
     internal int Write(List<byte> target, List<int> sources)

@@ -5,11 +5,11 @@
 // ----------------------
 // Relevant units:   9
 // Annotated:        9/9
-// Exempt:           29
+// Exempt:           32
 // Human-reviewed:   0/9
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         24/24
+// Criteria:         25/25
 // Resource impact:  5/10 max
 // Unverified:       9
 //
@@ -199,18 +199,18 @@ internal sealed unsafe class JsNativeActivation
     /// Whether whoever drives this activation has charged each instruction before it runs, as the universal
     /// loop does; the dispatch body then does not charge it again.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8F2832
     // Broiler-Falsified-If: an instruction of an activation this is true for runs uncharged
     // Broiler-Human:        PENDING
     internal bool Prepaid;
 
     /// <summary>Whether a call in tail position may leave the activation for its caller to make.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B497C1
     // Broiler-Human:        PENDING
     internal bool TailCalls;
 
     /// <summary>The activation's entry in the engine's call sites, whose offset a stack trace reads.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=83AB93
     // Broiler-Human:        PENDING
     internal JsStackSite? Site;
 

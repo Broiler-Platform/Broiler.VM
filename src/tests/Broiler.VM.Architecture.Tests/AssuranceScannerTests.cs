@@ -530,7 +530,11 @@ public sealed class AssuranceScannerTests
         // The eleventh is the JavaScript family's internationalization data,
         // Broiler.VM.Profile.JavaScript.Intl, at F7 (JSD-0043): an assembly a composition hands to
         // the profile, packed with the family, whose tables are generated but whose reader is code.
-        Assert.Equal(11, onDisk.Length);
+        //
+        // The twelfth is the universal bytecode's x86-64 emitter, Broiler.VM.Emitter.X86, at UBC-5:
+        // it writes the machine code a family's word instructions run as, and verifies it, so it is
+        // product code whose every byte a process may execute.
+        Assert.Equal(12, onDisk.Length);
 
         // The covered list is exactly those projects...
         Assert.Equal(

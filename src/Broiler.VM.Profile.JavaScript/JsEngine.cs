@@ -106,7 +106,7 @@ internal sealed partial class JsEngine
     /// and one handle table rooted by it, the table under handle-stress when the composition asked for it
     /// (JSD-0035 sections 3 and 4). Every other engine allocates neither.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=4316D1
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=8BF70E
     // Broiler-Human:        PENDING
     internal JsEngine(
         IVmMeter contractMeter,

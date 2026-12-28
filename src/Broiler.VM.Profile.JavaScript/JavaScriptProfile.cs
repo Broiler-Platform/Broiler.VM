@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   30
-// Annotated:        30/30
+// Relevant units:   33
+// Annotated:        33/33
 // Exempt:           18
-// Human-reviewed:   0/30
+// Human-reviewed:   0/33
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         15/15
+// Criteria:         16/16
 // Resource impact:  3/10 max
-// Unverified:       30
+// Unverified:       33
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -854,7 +854,7 @@ public static class JavaScriptProfile
     /// identity: an image composes one container for it. A source provider the host registers answers with
     /// the same container and form, <c>eval</c> and <c>import()</c> included.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=6F6DC9
     // Broiler-Falsified-If: an artifact runs in a form other than the one named
     // Broiler-Human:        PENDING
     public static VmProfileDescriptor DescriptorOverUniversalBytecode(Broiler.VM.Ubc.UbcForm form, JsComposition? composition = null)
@@ -911,11 +911,11 @@ public static class JavaScriptProfile
     }
 
     /// <summary>The family a tool that lowers universal bytecode further reads artifacts with, every surface admitted.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=F15873
     // Broiler-Human:        PENDING
     public static Broiler.VM.Ubc.UbcFamilyRegistration UniversalRegistration => Universal([.. JsSurfaces.All]);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F7D845
     // Broiler-Human:        PENDING
     private static Broiler.VM.Ubc.UbcFamilyRegistration<JsFamily> Universal(ImmutableArray<string> surfaces) =>
         new(Id.ToString(), [JsUniversal.Table], new JsUniversalVerifier(surfaces), authoredUbcContractVersion: 3);

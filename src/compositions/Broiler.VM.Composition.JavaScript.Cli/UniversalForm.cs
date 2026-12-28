@@ -54,8 +54,12 @@ internal sealed class UniversalForm
             return false;
         }
 
-        return native is null || UbcX86Emitter.TryCompile(
-            JavaScriptProfile.UniversalRegistration, JavaScriptProfile.WideManifest, wrapped, native, out wrapped, out refusal);
+        // A program its own verifier refuses - a module graph the language does not link - goes on as the
+        // emitter answers it, and the runtime refuses it in the words it uses for it in the other forms.
+        return native is null ||
+            UbcX86Emitter.TryCompile(
+                JavaScriptProfile.UniversalRegistration, JavaScriptProfile.WideManifest, wrapped, native, out wrapped, out refusal) ||
+            wrapped.Length != 0;
     }
 
     /// <summary>The arming path this image links.</summary>

@@ -145,7 +145,7 @@ public static class WebAssemblyProfile
     /// descriptor the profile built itself over bare modules once the roots translated first.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=1; Fingerprint=9322B9
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=1; Fingerprint=FC9508
     // Broiler-Falsified-If: the registration carries a table of another identity or manifest, or a contract version other than the one the family was written for
     // Broiler-Human:        PENDING
     public static UbcFamilyRegistration<WasmFamily> Registration { get; } =

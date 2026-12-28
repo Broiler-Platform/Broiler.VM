@@ -5,11 +5,11 @@
 // ----------------------
 // Relevant units:   12
 // Annotated:        12/12
-// Exempt:           44
+// Exempt:           45
 // Human-reviewed:   0/12
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         6/4
+// Criteria:         7/5
 // Resource impact:  0/10 max
 // Unverified:       12
 //
@@ -78,7 +78,7 @@ public sealed class UbcVerifiedProgram : IVmVerifiedState
 
     /// <summary>What the form's verifier answered beside its admission, for the form's executor; null in the bytecode form.</summary>
     /// <remarks>Written once, by the walk, before the program is handed to anyone.</remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8CF691
     // Broiler-Falsified-If: it is written after the walk answered the program
     // Broiler-Human:        PENDING
     public object? FormState { get; internal set; }

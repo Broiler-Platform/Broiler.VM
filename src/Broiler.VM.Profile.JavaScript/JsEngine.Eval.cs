@@ -152,7 +152,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Sends one program request, already charged, and runs the program it answers as an indirect evaluation's.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=5D2C5D
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=8B60DC
     // Broiler-Falsified-If: an answer runs that is not a program of this profile, checked by the core, with a main entry, or a provider's refusal is answered other than as a SyntaxError
     // Broiler-Human:        PENDING
     private JsValue RunProgramRequest(byte[] bytes)
@@ -366,7 +366,7 @@ internal sealed partial class JsEngine
     /// OTHER marks; a guest <c>eval</c> inside the script is still an eval request.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=98EC79
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=962452
     // Broiler-Falsified-If: a host script's source becomes executable bytes without passing through the mediator, or an answer that is not a script compiled under the requested strictness runs
     // Broiler-Human:        PENDING
     internal JsValue EvaluateScript(string text, string sourceName, bool strict)
@@ -452,7 +452,7 @@ internal sealed partial class JsEngine
     /// name before its first instruction.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=84AA48
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=EB738C
     // Broiler-Falsified-If: guest source becomes executable bytes without passing through the mediator, or an answer that is not eval code compiled under the requested flags is returned
     // Broiler-Human:        PENDING
     // (Revised 2026-11-30, at SJL-15.3's window 1, row PN1: a call inside a class body sends the private names the

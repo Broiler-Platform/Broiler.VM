@@ -5,7 +5,7 @@
     <AssemblyName>Broiler.VM.Emitter.X86</AssemblyName>
     <Description>The universal bytecode's x86-64 emitter: machine code for the word-plane instructions of any family, under the System V and Windows conventions, a verifier that re-emits and compares, and the runner that executes it over the bytecode emitter's loop. It names no family and no language.</Description>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <IsPackable>true</IsPackable>
+    <IsPackable>false</IsPackable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>

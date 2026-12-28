@@ -1,5 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
+//
+// Broiler Code Assurance
+// ----------------------
+// Relevant units:   5
+// Annotated:        5/5
+// Exempt:           1
+// Human-reviewed:   0/5
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/4
+// Resource impact:  1/10 max
+// Unverified:       5
+//
+// GENERATED - DO NOT EDIT MANUALLY
 
 using Broiler.VM.Profile.JavaScript.Format;
 
@@ -10,33 +24,33 @@ namespace Broiler.VM.Profile.JavaScript;
 /// The steps are the ones the value form instantiates, one instruction each, so an instruction has one
 /// implementation whichever container it was read from.
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B46DAC
 // Broiler-Falsified-If: an opcode's entry runs the step of another
 // Broiler-Human:        PENDING
 internal static unsafe class JsUniversalSteps
 {
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4CABE9
     // Broiler-Human:        PENDING
     private static readonly delegate*<JsNativeActivation, void>[] Steps = Build();
 
     /// <summary>Runs the instruction <paramref name="act"/> stands at; a throw nothing in the unit catches escapes.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B46C29
     // Broiler-Human:        PENDING
     internal static void Run(JsOpcode opcode, JsNativeActivation act) => Steps[(int)opcode](act);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=9E3C00
     // Broiler-Human:        PENDING
     private static void Step<TMode>(JsNativeActivation act)
         where TMode : struct, IJsExecutionMode =>
         _ = act.Engine.ExecuteCore<TMode>(
             act.Program, act.UnitIndex, act.Environment, act.ThisValue, act.Arguments, act.Self, act.NewTarget, act.ThisBinding, act.Frame, act);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=373982
     // Broiler-Human:        PENDING
     private static void Undefined(JsNativeActivation act) =>
         throw new JsAbort(JsAbortKind.InternalDefect, "the universal family ran an instruction its table does not define");
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=0BFC74
     // Broiler-Human:        PENDING
     private static delegate*<JsNativeActivation, void>[] Build()
     {

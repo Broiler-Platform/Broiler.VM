@@ -1,5 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
+//
+// Broiler Code Assurance
+// ----------------------
+// Relevant units:   21
+// Annotated:        21/21
+// Exempt:           1
+// Human-reviewed:   0/21
+// IP risk:          Low
+// Security risk:    Critical
+// Criteria:         3/8
+// Resource impact:  4/10 max
+// Unverified:       21
+//
+// GENERATED - DO NOT EDIT MANUALLY
 
 using System;
 using System.Collections.Generic;
@@ -22,33 +36,33 @@ namespace Broiler.VM.Emitter.X86;
 /// form on every machine. Whether this process can run a form is asked when it is composed to run.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=BC7E0A
 // Broiler-Falsified-If: code of one convention is executed under the other
 // Broiler-Human:        PENDING
 public static class UbcX86Emitter
 {
     /// <summary>The emitter's semantic version: it moves whenever a program's emission does.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4AD700
     // Broiler-Human:        PENDING
     public const int SemanticVersion = 1;
 
     /// <summary>The form under the System V convention.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B1C913
     // Broiler-Human:        PENDING
     public const string SystemV = "x86-64-sysv";
 
     /// <summary>The form under the Windows convention.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9B7FAE
     // Broiler-Human:        PENDING
     public const string Windows = "x86-64-win64";
 
     /// <summary>The alignment of a unit's code.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C4DCDF
     // Broiler-Human:        PENDING
     private const int Alignment = 16;
 
     /// <summary>The form this process can call into, or null when it is not an x86-64 one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C654BC
     // Broiler-Falsified-If: it names a form of another architecture or convention than this process's
     // Broiler-Human:        PENDING
     public static string? HostForm =>
@@ -60,7 +74,7 @@ public static class UbcX86Emitter
     /// The form <paramref name="identity"/>, run on pages <paramref name="mapper"/> maps. The descriptor of
     /// a form this process cannot call into verifies its artifacts and refuses to run them.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=215FE8
     // Broiler-Human:        PENDING
     public static UbcForm Form(string identity, UbcCodeMapper mapper)
     {
@@ -70,7 +84,7 @@ public static class UbcX86Emitter
     }
 
     /// <summary>Writes <paramref name="program"/>'s Emission section in the form <paramref name="identity"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=FE4587
     // Broiler-Human:        PENDING
     public static UbcEmission Emit(UbcVerifiedProgram program, string identity)
     {
@@ -82,7 +96,13 @@ public static class UbcX86Emitter
     /// Compiles a bytecode-form artifact of <paramref name="family"/> into the same artifact in the form
     /// <paramref name="identity"/>, its bytecode still beside the code, or says why not.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=TBF
+    /// <remarks>
+    /// A program its family refuses is no artifact to compile, and still one a host may be asked to load: a
+    /// module graph the language does not link, say. For one that decodes, <paramref name="compiled"/> is then
+    /// the program under the form's name with no emission. Every verifier refuses that, and for the program's
+    /// own fault, because it reaches the family's verdict before it looks for an emission.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=6463E4
     // Broiler-Human:        PENDING
     public static bool TryCompile(
         UbcFamilyRegistration family,
@@ -100,26 +120,32 @@ public static class UbcX86Emitter
             return false;
         }
 
-        if (!UbcProgramReader.TryRead(family, manifest, artifact, out var program, out refusal))
+        if (!UbcProgramReader.TryRead(family, manifest, artifact, out var program, out var decoded, out refusal))
         {
+            compiled = decoded is null ? [] : Under(identity, decoded, null);
             return false;
         }
 
-        var a = program.Artifact;
-        var header = new UbcHeader(
-            a.Header.FormatVersion, a.Header.ProfileIdentity, a.Header.ManifestIdentity, identity, a.Header.TranslatorIdentity, a.Header.TranslatorVersion);
-        compiled = UbcArtifactWriter.Write(new UbcArtifact(
-            header, a.Families, a.Types, a.Units, a.Code, a.JumpTables, a.Regions, a.Entries, a.Positions, a.FamilyData,
-            Emit(program, identity), a.PresentSections | (1u << (int)UbcSectionKind.Emission)));
+        compiled = Under(identity, program.Artifact, Emit(program, identity));
         return true;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=TBF
+    /// <summary>The artifact <paramref name="a"/> under the form's name, with <paramref name="emission"/> as its emission.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static byte[] Under(string identity, UbcArtifact a, UbcEmission? emission) =>
+        UbcArtifactWriter.Write(new UbcArtifact(
+            new UbcHeader(
+                a.Header.FormatVersion, a.Header.ProfileIdentity, a.Header.ManifestIdentity, identity, a.Header.TranslatorIdentity, a.Header.TranslatorVersion),
+            a.Families, a.Types, a.Units, a.Code, a.JumpTables, a.Regions, a.Entries, a.Positions, a.FamilyData, emission,
+            emission is null ? a.PresentSections : a.PresentSections | (1u << (int)UbcSectionKind.Emission)));
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=A1902A
     // Broiler-Human:        PENDING
     internal static X86Code Write(UbcVerifiedProgram program, string identity) =>
         X86UnitEmitter.Emit(program, string.Equals(identity, Windows, StringComparison.Ordinal), Alignment);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=0FB967
     // Broiler-Human:        PENDING
     internal static UbcEmission Section(UbcVerifiedProgram program, string identity, X86Code code)
     {
@@ -135,7 +161,7 @@ public static class UbcX86Emitter
             System.Runtime.InteropServices.ImmutableCollectionsMarshal.AsImmutableArray(code.Bytes), symbols.MoveToImmutable());
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0B2014
     // Broiler-Human:        PENDING
     private static string Known(string identity) => identity is SystemV or Windows
         ? identity
@@ -143,7 +169,7 @@ public static class UbcX86Emitter
 
     /// <summary>The hash of what the emission depends on in the family's table: each row's opcode, kind, cost and primitive.</summary>
     /// <remarks>FNV-1a, sixty-four bits: it names a mismatch early and proves nothing, because the comparison of the bytes does.</remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=89FCBD
     // Broiler-Human:        PENDING
     private static ulong Shape(UbcInstructionTable table)
     {
@@ -173,22 +199,22 @@ public static class UbcX86Emitter
 }
 
 /// <summary>Admits an Emission section that is, byte for byte, what this assembly writes for the program.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=DF3C00
 // Broiler-Falsified-If: a section that differs in any byte, symbol or header field from the emitter's is admitted
 // Broiler-Human:        PENDING
 internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
 {
     // What writing one instruction again costs in work, and what it may allocate: an estimate of the
     // longest sequence an instruction is written as, with its stubs, held twice while it is compared.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3D06BD
     // Broiler-Human:        PENDING
     private const ulong WorkPerInstruction = 32;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E87839
     // Broiler-Human:        PENDING
     private const ulong BytesPerInstruction = 512;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=551A52
     // Broiler-Human:        PENDING
     public bool TryAdmit(
         UbcVerifiedProgram program,
@@ -239,27 +265,27 @@ internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
 /// A family's bytecode compiled to one x86-64 form through the core's seam: the same profile in and out,
 /// and the same artifact with its code beside its bytecode.
 /// </summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=3AE7F5
 // Broiler-Human:        PENDING
 public sealed class UbcX86Compiler(UbcFamilyRegistration family) : IVmNativeCompiler
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CE3FAB
     // Broiler-Human:        PENDING
     public VmProfileId InputProfileId { get; } = VmProfileId.Parse(family.Identity);
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9480A0
     // Broiler-Human:        PENDING
     public VmProfileId OutputProfileId => InputProfileId;
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D1E74B
     // Broiler-Human:        PENDING
     public bool CanCompile(VmFeatureManifestId manifestId) => family.TryGetTable(manifestId, out _);
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=946049
     // Broiler-Human:        PENDING
     public bool TryCompile(
         in VmArtifactDescriptor inputDescriptor,

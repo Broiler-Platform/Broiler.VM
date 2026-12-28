@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   58
-// Annotated:        58/58
-// Exempt:           74
-// Human-reviewed:   0/58
+// Relevant units:   63
+// Annotated:        63/63
+// Exempt:           82
+// Human-reviewed:   0/63
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         10/9
-// Resource impact:  0/10 max
-// Unverified:       58
+// Criteria:         13/12
+// Resource impact:  2/10 max
+// Unverified:       63
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -381,7 +381,7 @@ public readonly struct UbcInstanceAnswer
 }
 
 /// <summary>What a handler answers.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=46CB28
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=370321
 // Broiler-Human:        PENDING
 public enum UbcStatusKind : byte
 {
@@ -474,12 +474,12 @@ public readonly struct UbcStatus : System.IEquatable<UbcStatus>
     public static UbcStatus Defect => new(UbcStatusKind.Defect, 0);
 
     /// <summary>End the run of the unit an <see cref="IUbcUnitRunner"/> started.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=58CC86
     // Broiler-Human:        PENDING
     public static UbcStatus Leave => new(UbcStatusKind.Leave, 0);
 
     /// <summary>Continue at the handler <see cref="UbcActivation.Pc"/> names.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AE698E
     // Broiler-Human:        PENDING
     public static UbcStatus Landed => new(UbcStatusKind.Landed, 0);
 
@@ -509,7 +509,7 @@ public readonly struct UbcStatus : System.IEquatable<UbcStatus>
 }
 
 /// <summary>How a unit an <see cref="IUbcUnitRunner"/> ran came to an end.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1756A7
 // Broiler-Human:        PENDING
 public enum UbcRunEnd : byte
 {
@@ -540,7 +540,7 @@ public enum UbcRunEnd : byte
 /// defect. An exception a handler throws passes through the runner to whoever started the run.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=7A176D
 // Broiler-Falsified-If: two nested runs share a word plane, a frame or an end
 // Broiler-Human:        PENDING
 public interface IUbcUnitRunner
@@ -549,7 +549,7 @@ public interface IUbcUnitRunner
     /// The operation's meter as this runner counts it. A family charges through it, so that its own work and
     /// the loop's are one count toward the bound at which the profile owes the core a poll.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=48E8D5
     // Broiler-Falsified-If: fuel charged through it is not counted toward the runner's next poll
     // Broiler-Human:        PENDING
     IVmMeter Meter { get; }
@@ -559,7 +559,7 @@ public interface IUbcUnitRunner
     /// <paramref name="index"/>, whose value height <paramref name="values"/> already holds, until a
     /// handler leaves.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=7DC5C8
     // Broiler-Falsified-If: an instruction is executed without its row's cost being charged first
     // Broiler-Human:        PENDING
     UbcRunEnd Run(UbcVerifiedProgram program, int unit, int index, object instanceState, IUbcValuePlane values);
@@ -809,7 +809,7 @@ public sealed class UbcHookArtifact
     /// null when a tool reads an artifact outside a runtime. Work is charged to <see cref="Meter"/> and not
     /// to the meter this carries.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=879529
     // Broiler-Human:        PENDING
     public IVmVerificationContext? Context { get; }
 

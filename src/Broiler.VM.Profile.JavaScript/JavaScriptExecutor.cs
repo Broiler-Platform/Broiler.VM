@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   18
 // Annotated:        18/18
-// Exempt:           21
+// Exempt:           22
 // Human-reviewed:   0/18
 // IP risk:          Low
 // Security risk:    High
@@ -259,7 +259,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
     // Broiler-Human:        PENDING
     private readonly bool sweepsFinalization;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=6BB511
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=18BDEF
     // Broiler-Human:        PENDING
     internal JavaScriptExecutor(VmProfileId profileId, IVmExecutionEnvironment executionEnvironment, IJsHostSurface? surface = null, bool stress = false, bool sweeps = false, JsIntlTables? intl = null, Broiler.VM.Ubc.IUbcUnitRunner? runner = null)
     {
@@ -273,7 +273,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
     }
 
     /// <summary>What runs units of universal bytecode, when the descriptor is of that container.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=53EDAB
     // Broiler-Human:        PENDING
     private readonly Broiler.VM.Ubc.IUbcUnitRunner? universalRunner;
 
@@ -288,7 +288,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
     public VmProfileId ProfileId { get; }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=841DDA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2231AA
     // Broiler-Falsified-If: a handle this profile did not verify produces an instance
     // Broiler-Human:        PENDING
     public VmExecutionStep Instantiate(VmVerifiedArtifact artifact, CancellationToken cancellationToken)

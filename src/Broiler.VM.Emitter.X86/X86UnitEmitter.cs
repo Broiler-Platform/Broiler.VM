@@ -1,5 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
+//
+// Broiler Code Assurance
+// ----------------------
+// Relevant units:   30
+// Annotated:        30/30
+// Exempt:           14
+// Human-reviewed:   0/30
+// IP risk:          Low
+// Security risk:    Critical
+// Criteria:         17/26
+// Resource impact:  3/10 max
+// Unverified:       30
+//
+// GENERATED - DO NOT EDIT MANUALLY
 
 using System;
 using System.Collections.Generic;
@@ -8,17 +22,17 @@ using Broiler.VM.Ubc;
 namespace Broiler.VM.Emitter.X86;
 
 /// <summary>The emitted bytes of a program, and where in them execution may enter.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=ECEB86
 // Broiler-Human:        PENDING
 internal sealed class X86Code(byte[] bytes, int[] units, int[][] entries)
 {
     /// <summary>The bytes. Offset zero is the routine managed code enters through.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=245A48
     // Broiler-Human:        PENDING
     internal byte[] Bytes { get; } = bytes;
 
     /// <summary>Per unit, where its code begins.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=660F3B
     // Broiler-Human:        PENDING
     internal int[] Units { get; } = units;
 
@@ -26,7 +40,7 @@ internal sealed class X86Code(byte[] bytes, int[] units, int[][] entries)
     /// Per unit and instruction, the offset execution may enter that instruction at, or minus one where
     /// the code before it left fuel uncounted or a slot cached in a register.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D2E263
     // Broiler-Falsified-If: an offset is recorded for an instruction whose code relies on anything the instruction before it left behind
     // Broiler-Human:        PENDING
     internal int[][] Entries { get; } = entries;
@@ -56,67 +70,67 @@ internal sealed class X86Code(byte[] bytes, int[] units, int[][] entries)
 /// the bytes again and compare.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=BBAE22
 // Broiler-Falsified-If: an instruction written inline has another effect on the frame than the loop gives it, or an address outside the frame's own slots is written
 // Broiler-Human:        PENDING
 internal sealed class X86UnitEmitter
 {
     /// <summary>The uncharged fuel a jump lets stand before it is charged.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=28193C
     // Broiler-Human:        PENDING
     private const int DebtThreshold = 1024;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4A831C
     // Broiler-Human:        PENDING
     private readonly X86Assembler asm = new();
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=79E32F
     // Broiler-Human:        PENDING
     private readonly bool windows;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6AB63E
     // Broiler-Human:        PENDING
     private readonly int leave;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2BDC2C
     // Broiler-Human:        PENDING
     private readonly int elsewhere;
 
     // The unit being written.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=107B26
     // Broiler-Human:        PENDING
     private UbcUnitCode code = null!;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C5F0A8
     // Broiler-Human:        PENDING
     private int[] labels = [];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=920134
     // Broiler-Human:        PENDING
     private readonly List<Action> stubs = [];
 
     // Fuel of instructions written since r13 was last brought up to date, and since a test of it.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=0346FA
     // Broiler-Falsified-If: it differs from the cost of the instructions written since the last addition to r13
     // Broiler-Human:        PENDING
     private int pending;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=43E154
     // Broiler-Human:        PENDING
     private int untested;
 
     // The slot rax or xmm0 holds, or minus one.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D40012
     // Broiler-Falsified-If: it names a slot whose bits rax does not hold
     // Broiler-Human:        PENDING
     private int raxSlot = -1;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=692AA2
     // Broiler-Falsified-If: it names a slot whose binary64 xmm0 does not hold
     // Broiler-Human:        PENDING
     private int xmmSlot = -1;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=15DA90
     // Broiler-Human:        PENDING
     private X86UnitEmitter(bool windows)
     {
@@ -145,7 +159,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>Writes every unit of <paramref name="program"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=E82683
     // Broiler-Falsified-If: two calls over one program answer different bytes
     // Broiler-Human:        PENDING
     internal static X86Code Emit(UbcVerifiedProgram program, bool windows, int alignment)
@@ -164,7 +178,7 @@ internal sealed class X86UnitEmitter
         return new X86Code(emitter.asm.Finish(), units, entries);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=BB0A0B
     // Broiler-Human:        PENDING
     private int[] Unit(UbcVerifiedProgram program, UbcUnitCode unit)
     {
@@ -232,7 +246,7 @@ internal sealed class X86UnitEmitter
     /// instructions emitted code cannot write is one call, the jumps among them included, and a run of one or
     /// two that it could write is left to the loop when the loop is on either side of it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=897034
     // Broiler-Falsified-If: an instruction is in no span and is not one Instruction writes inline
     // Broiler-Human:        PENDING
     private static int[] Spans(UbcUnitCode unit)
@@ -296,7 +310,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>Writes a span: one call at its start, and one at each instruction in it something else transfers to.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=0AB547
     // Broiler-Falsified-If: execution can arrive at an instruction of the span with no code for it to arrive at
     // Broiler-Human:        PENDING
     private int Span(int from, int to, bool[] targeted, int[] entries)
@@ -342,14 +356,14 @@ internal sealed class X86UnitEmitter
         return to;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=619E40
     // Broiler-Human:        PENDING
     private static bool Returns(in UbcInstruction ins) => ins.Row is { } row
         ? row.Kind is UbcInstructionKind.Call or UbcInstructionKind.Suspend
         : (UbcOpcode)ins.Opcode == UbcOpcode.Call;
 
     /// <summary>The instructions control reaches by anything but falling into them.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=A1470C
     // Broiler-Falsified-If: an instruction some jump, table or region reaches is not marked
     // Broiler-Human:        PENDING
     private static bool[] Targets(UbcVerifiedProgram program, UbcUnitCode unit)
@@ -381,7 +395,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>Writes one instruction, and answers how many after it were written with it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=3A60CB
     // Broiler-Human:        PENDING
     private int Instruction(int index, in UbcInstruction ins, bool[] targeted)
     {
@@ -510,7 +524,7 @@ internal sealed class X86UnitEmitter
 
     // ---- fuel and calls into the loop --------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C10BAC
     // Broiler-Human:        PENDING
     private void Cost(int fuel)
     {
@@ -519,7 +533,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>Brings <c>r13</c> up to date.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=8135F8
     // Broiler-Falsified-If: the flags or registers an instruction already written relies on are lost here
     // Broiler-Human:        PENDING
     private void Flush()
@@ -533,7 +547,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>Charges the fuel run up when it has passed the threshold; written before every jump.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=9D6A60
     // Broiler-Falsified-If: a cycle of the unit exists on which this is never executed
     // Broiler-Human:        PENDING
     private void Test(int index)
@@ -558,7 +572,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>Calls the context's routine at <paramref name="routine"/> with the instruction and all fuel run up.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=CCFBF7
     // Broiler-Falsified-If: the call is made with arguments the process's convention does not read
     // Broiler-Human:        PENDING
     private void Call(int index, int uncounted, byte routine, long span = 0)
@@ -579,11 +593,11 @@ internal sealed class X86UnitEmitter
 
     // ---- slots and the two scratch registers -------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7D9442
     // Broiler-Human:        PENDING
     private void Forget() => raxSlot = xmmSlot = -1;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=A37ADB
     // Broiler-Falsified-If: a register is still taken to hold a slot written since
     // Broiler-Human:        PENDING
     private void Overwritten(int slot)
@@ -599,7 +613,7 @@ internal sealed class X86UnitEmitter
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=CF4197
     // Broiler-Human:        PENDING
     private void Load(int slot)
     {
@@ -610,7 +624,7 @@ internal sealed class X86UnitEmitter
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C9C61A
     // Broiler-Human:        PENDING
     private void Store(int slot)
     {
@@ -619,7 +633,7 @@ internal sealed class X86UnitEmitter
         raxSlot = slot;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=FCF351
     // Broiler-Human:        PENDING
     private void Move(int from, int to)
     {
@@ -638,11 +652,11 @@ internal sealed class X86UnitEmitter
     // ---- primitives --------------------------------------------------------------------------------
 
     /// <summary>How an integer or ordered floating comparison is written: the compare, and the condition it leaves.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=86F1ED
     // Broiler-Human:        PENDING
     private readonly record struct Compare(byte[] Load, byte[] Against, bool Swapped, X86Condition Condition);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2ED13D
     // Broiler-Human:        PENDING
     private static Compare Integer(bool wide, X86Condition condition) => wide
         ? new([0x48, 0x8B], [0x48, 0x3B], false, condition)
@@ -650,13 +664,13 @@ internal sealed class X86UnitEmitter
 
     // `above` and `above or equal` are false when an operand is a NaN, so `less` is asked as `greater`
     // with its operands exchanged and no parity test is needed.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=497DB3
     // Broiler-Human:        PENDING
     private static Compare Floating(bool wide, bool swapped, X86Condition condition) => wide
         ? new([0xF2, 0x0F, 0x10], [0x66, 0x0F, 0x2E], swapped, condition)
         : new([0xF3, 0x0F, 0x10], [0x0F, 0x2E], swapped, condition);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=5BA049
     // Broiler-Falsified-If: a comparison is given a condition that differs from the primitive's meaning for some operands
     // Broiler-Human:        PENDING
     private static Compare? Comparison(UbcPrimitive primitive) => primitive switch
@@ -693,7 +707,7 @@ internal sealed class X86UnitEmitter
     };
 
     /// <summary>Whether the instruction after <paramref name="index"/> is a conditional jump only this one reaches.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=97F1E5
     // Broiler-Falsified-If: it answers true for a jump some other instruction transfers to
     // Broiler-Human:        PENDING
     private bool Fuses(int index, bool[] targeted)
@@ -704,7 +718,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>Writes the compare; the flags are the answer.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E3B175
     // Broiler-Human:        PENDING
     private void Compared(Compare comparison, int args)
     {
@@ -716,7 +730,7 @@ internal sealed class X86UnitEmitter
     /// Writes a comparison and the jump after it as one compare and branch. The word the comparison would
     /// have pushed is popped by the jump, so nothing can read the slot it is left out of.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=BB20A5
     // Broiler-Human:        PENDING
     private void CompareAndJump(int index, in UbcInstruction ins, Compare comparison, int args)
     {
@@ -732,7 +746,7 @@ internal sealed class X86UnitEmitter
         asm.Jump(condition, labels[jump.Target]);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=4A01DE
     // Broiler-Human:        PENDING
     private void Boolean(X86Condition condition, int slot)
     {
@@ -742,7 +756,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>Whether <see cref="Primitive"/> writes the primitive inline.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=F4C1DD
     // Broiler-Falsified-If: it differs from what Primitive answers
     // Broiler-Human:        PENDING
     private static bool Writes(UbcPrimitive primitive) =>
@@ -761,7 +775,7 @@ internal sealed class X86UnitEmitter
             UbcPrimitive.F32ConvertI32S or UbcPrimitive.F32ConvertI32U or UbcPrimitive.F32ConvertI64S;
 
     /// <summary>Writes a primitive inline, or answers false for one the loop executes.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=380778
     // Broiler-Falsified-If: the word it leaves differs from UbcPrimitives.Evaluate's in any bit for some operands
     // Broiler-Human:        PENDING
     private bool Primitive(int index, UbcPrimitive primitive, int args, int cost)

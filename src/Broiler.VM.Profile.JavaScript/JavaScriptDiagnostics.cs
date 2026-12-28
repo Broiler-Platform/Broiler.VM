@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   7
 // Annotated:        7/7
-// Exempt:           73
+// Exempt:           74
 // Human-reviewed:   0/7
 // IP risk:          Low
 // Security risk:    High
@@ -49,7 +49,7 @@ namespace Broiler.VM.Profile.JavaScript;
 /// predicate's own record calls a worse record than one block on the vocabulary.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=684362
+// Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=B3DB61
 // Broiler-Human:        PENDING
 public enum JavaScriptDiagnosticCode
 {

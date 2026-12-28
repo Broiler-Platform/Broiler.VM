@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   62
 // Annotated:        62/62
-// Exempt:           43
+// Exempt:           44
 // Human-reviewed:   0/62
 // IP risk:          Low
 // Security risk:    Critical
@@ -85,7 +85,7 @@ public sealed class UbcVerifier : IVmProfileVerifier
     public int VerifierSemanticVersion => WalkVersion;
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=6; Fingerprint=6FF557
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=6; Fingerprint=127CF5
     // Broiler-Falsified-If: a refusal of the reader or the walk is answered as anything but its one outcome, or a stop for cancellation is answered as an exhaustion
     // Broiler-Human:        PENDING
     public VmVerifierOutcome Verify(
@@ -224,7 +224,7 @@ internal sealed class UbcWalk
     private byte slot;
     private object? familyState;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8CE9AD
     // Broiler-Human:        PENDING
     private readonly IVmVerificationContext? context;
 
@@ -252,7 +252,7 @@ internal sealed class UbcWalk
     internal UbcRefusal Refusal { get; private set; }
 
     /// <summary>Runs every stage in order; answers the verified program, or false with <see cref="Refusal"/> set.</summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=4; Fingerprint=163230
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=4; Fingerprint=64938B
     // Broiler-Falsified-If: the stages run in another order than the concept's, or a program is answered after any stage refused
     // Broiler-Human:        PENDING
     internal bool Run(out UbcVerifiedProgram? program)

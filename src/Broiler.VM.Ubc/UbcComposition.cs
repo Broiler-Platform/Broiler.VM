@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   16
-// Annotated:        16/16
-// Exempt:           48
-// Human-reviewed:   0/16
+// Relevant units:   21
+// Annotated:        21/21
+// Exempt:           49
+// Human-reviewed:   0/21
 // IP risk:          Low
-// Security risk:    High
-// Criteria:         8/8
-// Resource impact:  1/10 max
-// Unverified:       16
+// Security risk:    Critical
+// Criteria:         12/11
+// Resource impact:  3/10 max
+// Unverified:       21
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -305,7 +305,7 @@ public interface IUbcExecutorFactory
         where TFamily : struct, IUbcFamily;
 
     /// <summary>The form's runner of single units, for a family that drives its own lifecycle.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=1661A0
     // Broiler-Human:        PENDING
     IUbcUnitRunner CreateRunner<TFamily>(UbcFamilyDeclaration declaration, IVmExecutionEnvironment environment)
         where TFamily : struct, IUbcFamily;
@@ -338,7 +338,7 @@ public interface IUbcExecutorFactory
 public sealed class UbcForm
 {
     /// <summary>A form, its emitter written for <paramref name="authoredUbcContractVersion"/>.</summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Medium; Resources=0; Fingerprint=835A89
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Medium; Resources=0; Fingerprint=0C3066
     // Broiler-Human:        PENDING
     public UbcForm(
         string identity,
@@ -363,7 +363,7 @@ public sealed class UbcForm
     public int SemanticVersion { get; }
 
     /// <summary>What judges the form's emitted bytes; null for the bytecode form, which has none.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=20901E
     // Broiler-Falsified-If: a native form is composed with none
     // Broiler-Human:        PENDING
     public IUbcFormVerifier? FormVerifier { get; }
@@ -386,7 +386,7 @@ public sealed class UbcForm
 /// emitter would have written for that bytecode. How it decides is the form's; that it decides, and that
 /// nothing runs unjudged, is this contract's.
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=369024
 // Broiler-Falsified-If: an emission this answers false for reaches an executor
 // Broiler-Human:        PENDING
 public interface IUbcFormVerifier
@@ -399,7 +399,7 @@ public interface IUbcFormVerifier
     /// Work and memory are charged to <paramref name="meter"/> before they are spent; a refused charge is
     /// answered through <paramref name="exhausted"/>.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=BAE5A5
     // Broiler-Falsified-If: it admits a byte its own emitter would not have written for the program
     // Broiler-Human:        PENDING
     bool TryAdmit(
@@ -425,7 +425,7 @@ public sealed class UbcEmitterSet
     /// A set of <paramref name="forms"/>. Throws <see cref="UbcCompositionException"/> when the set is
     /// empty, names one identity twice, or names a form this contract version does not admit.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=0; Fingerprint=843C4C
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=0; Fingerprint=62EF19
     // Broiler-Falsified-If: a native form identity is admitted into a set
     // Broiler-Human:        PENDING
     public static UbcEmitterSet Create(params UbcForm[] forms)
@@ -563,7 +563,7 @@ public static class UbcDescriptors
     /// universal bytecode contract version, when the declaration's identity is not the family's, or
     /// when the family registers more tables than a descriptor accepts.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=1; Fingerprint=1395B9
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=1; Fingerprint=E42AF9
     // Broiler-Falsified-If: a family or an emitter of a mismatched contract version, or a mismatched identity, yields a descriptor rather than an exception
     // Broiler-Human:        PENDING
     public static VmProfileDescriptor Build<TFamily>(
@@ -586,7 +586,7 @@ public static class UbcDescriptors
     /// For a language whose invocations are more than one unit's run - jobs, modules, generators,
     /// callbacks from a library - and that already owns that part. It throws as <see cref="Build"/> does.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7C00C5
     // Broiler-Falsified-If: the executor is handed a runner of a form other than the one the verifier admits
     // Broiler-Human:        PENDING
     public static VmProfileDescriptor BuildHosted<TFamily>(
@@ -603,7 +603,7 @@ public static class UbcDescriptors
             family, declaration, forms, environment => executor(environment, factory.CreateRunner<TFamily>(declaration, environment)));
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4D1FFC
     // Broiler-Human:        PENDING
     private static VmProfileDescriptor Describe(
         UbcFamilyRegistration family,

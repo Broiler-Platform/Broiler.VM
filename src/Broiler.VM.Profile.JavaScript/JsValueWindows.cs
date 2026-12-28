@@ -412,7 +412,7 @@ internal static class JsValueWindows
             : throw new JsAbort(JsAbortKind.InternalDefect, "a value helper ran an undefined opcode");
 
     /// <summary>The instruction's operand, decoded as the verifier decodes it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B4C746
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F7D4AE
     // Broiler-Falsified-If: for some operand shape it answers other than the verifier's decoding of the same bytes
     // Broiler-Human:        PENDING
     internal static uint Operand(byte[] code, int pc, JsOpcode opcode) =>

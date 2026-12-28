@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   11
-// Annotated:        11/11
-// Exempt:           20
-// Human-reviewed:   0/11
+// Relevant units:   16
+// Annotated:        16/16
+// Exempt:           27
+// Human-reviewed:   0/16
 // IP risk:          Low
-// Security risk:    High
-// Criteria:         6/6
+// Security risk:    Critical
+// Criteria:         10/9
 // Resource impact:  2/10 max
-// Unverified:       11
+// Unverified:       16
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -47,7 +47,7 @@ public static class UbcBytecodeEmitter
     /// integer overflow rather than an invalid conversion, charges one fuel unit before it resolves an
     /// invocation's entry point, and runs a family's admission and start unit in the instantiation step.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B84AAF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=150F93
     // Broiler-Human:        PENDING
     public const int SemanticVersion = 3;
 
@@ -56,7 +56,7 @@ public static class UbcBytecodeEmitter
     /// executor, written for universal bytecode contract version 2 and carrying the version this
     /// assembly was compiled against, which the descriptor factory compares with its own.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=798ACE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=32A09C
     // Broiler-Human:        PENDING
     public static UbcForm Form { get; } = new(UbcFormat.BytecodeForm, SemanticVersion, new UbcBytecodeExecutorFactory(), authoredUbcContractVersion: 3);
 
@@ -64,7 +64,7 @@ public static class UbcBytecodeEmitter
     /// A native form over this loop: <paramref name="code"/> runs the bytes <paramref name="verifier"/>
     /// admitted, and comes back here for every instruction it did not emit.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=708CC8
     // Broiler-Falsified-If: an operation of the form is run by anything but the runner it names
     // Broiler-Human:        PENDING
     public static UbcForm NativeForm(string identity, int semanticVersion, IUbcFormVerifier verifier, UbcCodeRunner code, int authoredUbcContractVersion)
@@ -77,19 +77,19 @@ public static class UbcBytecodeEmitter
 }
 
 /// <summary>Makes the interpreter's executor for one family.</summary>
-// Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Medium; Resources=0; Fingerprint=C91D05
+// Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Medium; Resources=0; Fingerprint=6CD2D4
 // Broiler-Human:        PENDING
 internal sealed class UbcBytecodeExecutorFactory(UbcCodeRunner? code = null) : IUbcExecutorFactory
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=CBC2CA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=9A197E
     // Broiler-Falsified-If: the executor made here runs a family other than the type argument, or one registration's executor serves another's programs
     // Broiler-Human:        PENDING
     public IVmProfileExecutor Create<TFamily>(UbcFamilyRegistration<TFamily> family, UbcFamilyDeclaration declaration, IVmExecutionEnvironment environment)
         where TFamily : struct, IUbcFamily => new UbcExecutor<TFamily>(family, declaration, environment, code);
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=334A92
     // Broiler-Human:        PENDING
     public IUbcUnitRunner CreateRunner<TFamily>(UbcFamilyDeclaration declaration, IVmExecutionEnvironment environment)
         where TFamily : struct, IUbcFamily => new UbcUnitRunner<TFamily>(declaration, environment, code);
@@ -194,7 +194,7 @@ internal sealed class UbcExecutor<TFamily> : IVmProfileExecutor where TFamily : 
 {
     private readonly UbcFamilyRegistration<TFamily> family;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=76F839
     // Broiler-Human:        PENDING
     private readonly UbcCodeRunner? code;
     private readonly UbcFamilyDeclaration declaration;
@@ -229,7 +229,7 @@ internal sealed class UbcExecutor<TFamily> : IVmProfileExecutor where TFamily : 
     /// violation; a cancellation is passed on to the core once the state is abandoned.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=2; Fingerprint=122155
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=2; Fingerprint=235084
     // Broiler-Falsified-If: a handle this executor's family did not verify is instantiated, an instance is published whose admission was not ready or whose start unit did not complete, a unit the program does not have is entered, or a state this executor does not answer as instantiated outlives the step without being abandoned
     // Broiler-Human:        PENDING
     public VmExecutionStep Instantiate(VmVerifiedArtifact artifact, CancellationToken cancellationToken)
@@ -340,7 +340,7 @@ internal sealed class UbcExecutor<TFamily> : IVmProfileExecutor where TFamily : 
     /// invocation asks for before any frame stands to pay for it. A unit the family names is entered
     /// only when the program has it and it is flagged as an entry.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=2; Fingerprint=DFCD44
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=2; Fingerprint=9D914A
     // Broiler-Falsified-If: an entry point starts a unit the program does not have or one not flagged as an entry, an answer of no kind starts anything, the family resolves before the fuel unit is charged, or another executor's instance is run
     // Broiler-Human:        PENDING
     public VmExecutionStep Invoke(IVmInstanceState state, in VmInvocationRequest request, CancellationToken cancellationToken)
@@ -385,7 +385,7 @@ internal sealed class UbcExecutor<TFamily> : IVmProfileExecutor where TFamily : 
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=8A4945
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=CBD5F8
     // Broiler-Falsified-If: a continuation is resumed twice, or into an instance it was not captured from
     // Broiler-Human:        PENDING
     public VmExecutionStep Resume(IVmInstanceState state, IVmProfileContinuation continuation, CancellationToken cancellationToken)
@@ -414,36 +414,36 @@ internal sealed class UbcExecutor<TFamily> : IVmProfileExecutor where TFamily : 
 }
 
 /// <summary>Runs single units of a hosted family: one loop, or one entry into emitted code, per run.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=9BE97D
 // Broiler-Falsified-If: a run reads or writes state of another run
 // Broiler-Human:        PENDING
 internal sealed class UbcUnitRunner<TFamily> : IUbcUnitRunner
     where TFamily : struct, IUbcFamily
 {
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BA6FC7
     // Broiler-Human:        PENDING
     private readonly IVmHostCapabilityInvoker capabilities;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=76F839
     // Broiler-Human:        PENDING
     private readonly UbcCodeRunner? code;
 
     // One meter for every run, so that short runs in a row still reach the poll their total owes.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6BE675
     // Broiler-Human:        PENDING
     private readonly UbcLoopMeter meter;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B6BC3F
     // Broiler-Human:        PENDING
     private int nested;
 
     // One machine per depth a run has nested to.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=9367DE
     // Broiler-Falsified-If: two runs that overlap are given one machine
     // Broiler-Human:        PENDING
     private readonly System.Collections.Generic.List<UbcInterpreter<TFamily>> machines = [];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6B1549
     // Broiler-Human:        PENDING
     internal UbcUnitRunner(UbcFamilyDeclaration declaration, IVmExecutionEnvironment environment, UbcCodeRunner? code)
     {
@@ -453,12 +453,12 @@ internal sealed class UbcUnitRunner<TFamily> : IUbcUnitRunner
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2111F0
     // Broiler-Human:        PENDING
     public IVmMeter Meter => meter;
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=89438A
     // Broiler-Falsified-If: it runs a unit the program does not have
     // Broiler-Human:        PENDING
     public UbcRunEnd Run(UbcVerifiedProgram program, int unit, int index, object instanceState, IUbcValuePlane values)

@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   1
 // Annotated:        1/1
-// Exempt:           57
+// Exempt:           60
 // Human-reviewed:   0/1
 // IP risk:          Low
 // Security risk:    High
@@ -41,7 +41,7 @@ namespace Broiler.VM.Ubc;
 /// thing.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=0; Fingerprint=6E0ADC
+// Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=0; Fingerprint=579B97
 // Broiler-Falsified-If: a member is emitted with two different core reasons, or a refusal of the walk carries no member of this vocabulary
 // Broiler-Human:        PENDING
 public enum UbcDiagnosticCode

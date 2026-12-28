@@ -1,5 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
+//
+// Broiler Code Assurance
+// ----------------------
+// Relevant units:   5
+// Annotated:        5/5
+// Exempt:           6
+// Human-reviewed:   0/5
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         4/4
+// Resource impact:  5/10 max
+// Unverified:       5
+//
+// GENERATED - DO NOT EDIT MANUALLY
 
 using System;
 using System.Collections.Generic;
@@ -10,17 +24,17 @@ using Broiler.VM.Ubc;
 
 namespace Broiler.VM.Profile.JavaScript;
 
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=7BBE7E
 // Broiler-Human:        PENDING
 internal sealed partial class JsEngine
 {
     /// <summary>What runs a unit of a universal bytecode program, or null for an instance of any other form.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C9E01D
     // Broiler-Human:        PENDING
     private readonly IUbcUnitRunner? universalRunner;
 
     /// <summary>The activation the universal runner is running, which the family's handlers step.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=98125F
     // Broiler-Falsified-If: it is not the activation of the innermost run while a handler of that run executes
     // Broiler-Human:        PENDING
     internal JsNativeActivation? UniversalActivation { get; private set; }
@@ -30,7 +44,7 @@ internal sealed partial class JsEngine
     /// A throw no region of the unit catches leaves the runner as the exception it is and unwinds through
     /// here, as it unwinds through the interpreter's own frames.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=285538
     // Broiler-Falsified-If: an activation is entered at another instruction, height or scope than the interpreter would enter it at
     // Broiler-Human:        PENDING
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -108,7 +122,7 @@ internal sealed partial class JsEngine
     /// Each arm calls what the dispatch body's arm for the opcode calls, in its order. What needs the body's
     /// own state - a suspension, a scope walk that finds nothing, a name through an eval view - is left to it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=551DED
     // Broiler-Falsified-If: an arm answers another value, another order of effects or another strictness than the dispatch body's arm
     // Broiler-Human:        PENDING
     internal JsQuickAnswer Quick(JsNativeActivation act, JsOpcode opcode, int pc, int at)
@@ -295,7 +309,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Runs one of the family's own instructions, whose words are Numbers and truth values.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=4D65BE
     // Broiler-Falsified-If: a row answers another value than the JavaScript instruction it was written for gives the same operands
     // Broiler-Human:        PENDING
     internal UbcStatus Typed(JsNativeActivation act, ref UbcActivation activation, byte row, ulong operand, int pc)
@@ -415,7 +429,7 @@ internal sealed partial class JsEngine
 }
 
 /// <summary>What <see cref="JsEngine.Quick"/> answered.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AEF077
 // Broiler-Human:        PENDING
 internal enum JsQuickAnswer : byte
 {
