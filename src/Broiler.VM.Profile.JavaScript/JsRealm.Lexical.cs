@@ -71,8 +71,13 @@ internal sealed partial class JsRealm
     /// <summary>Creates or replaces an uninitialised binding.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=308072
     // Broiler-Human:        PENDING
-    internal void DeclareLexical(string name, bool mutable) =>
+    internal void DeclareLexical(string name, bool mutable)
+    {
         lexicals[name] = new JsLexicalBinding(mutable);
+
+        // It stands before a property of the global object that a lookup may have remembered.
+        JsShape.Advance();
+    }
 
     /// <summary>The binding <paramref name="name"/> stands for, if this half has one.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=B22AF3

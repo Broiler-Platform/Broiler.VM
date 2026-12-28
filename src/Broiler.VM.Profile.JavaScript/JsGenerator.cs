@@ -445,6 +445,11 @@ internal sealed class JsReturnSignal : Exception
 // Broiler-Human:        PENDING
 internal sealed class JsGenerator : JsObject
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
+
     /// <summary>Creates a generator object over a frame that has not started.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=4; Fingerprint=98E438
     // Broiler-Human:        PENDING

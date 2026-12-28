@@ -160,6 +160,17 @@ internal readonly struct JsValue : System.IEquatable<JsValue>
     // Broiler-Human:        PENDING
     internal static JsValue String(string value) => new(JsType.String, 0, value);
 
+    /// <summary>What an accessor property's slot holds. It is never a value a program can reach.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: one is pushed, stored in a binding or answered by a lookup
+    // Broiler-Human:        PENDING
+    internal static JsValue Accessor(JsAccessorPair pair) => new(JsType.Empty, 0, pair);
+
+    /// <summary>The pair in an accessor property's slot.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal JsAccessorPair AsAccessor() => (JsAccessorPair)reference!;
+
     /// <summary>An object.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=830888
     // Broiler-Human:        PENDING

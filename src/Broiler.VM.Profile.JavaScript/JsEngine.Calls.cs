@@ -152,6 +152,15 @@ internal sealed partial class JsEngine
             throw StackBackstopReached();
         }
 
+        DeepenCall();
+    }
+
+    /// <summary>One level more, for a call that takes no host stack: refused where a host call would be.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: a call past the guest's ceiling or the host's is let through
+    // Broiler-Human:        PENDING
+    private void DeepenCall()
+    {
         if (depth >= MaximumCallDepth && !reportingDepth)
         {
             // THE REPORT NEEDS FRAMES OF ITS OWN, and refusing them is what turned this bound into
@@ -172,12 +181,64 @@ internal sealed partial class JsEngine
             }
         }
 
-        if (!meter.TryCharge(VmBudgetDimension.CallDepth, 1))
+        ChargeDepth();
+        depth++;
+    }
+
+    /// <summary>What a frame of a run is charged on entry: a call, less the check of a stack it does not use.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private void EnterFrame()
+    {
+        owed += (long)CallCharge;
+        DeepenCall();
+    }
+
+    // Levels charged to the call-depth dimension and levels in use. A level just left is kept for the next
+    // call, a few at most, so that a loop of calls does not go to the meter twice for each.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it is above the levels in use when the engine is not running
+    // Broiler-Human:        PENDING
+    private int depthHeld;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private int depthUsed;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private const int DepthKept = 32;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: a level the meter refuses is entered
+    // Broiler-Human:        PENDING
+    private void ChargeDepth()
+    {
+        if (depthUsed == depthHeld)
         {
-            throw new JsAbort(JsAbortKind.Exhausted, "the call-depth ceiling was reached");
+            if (!meter.TryCharge(VmBudgetDimension.CallDepth, 1))
+            {
+                throw new JsAbort(JsAbortKind.Exhausted, "the call-depth ceiling was reached");
+            }
+
+            depthHeld++;
         }
 
-        depth++;
+        depthUsed++;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: a level is given back twice, or kept once no call stands
+    // Broiler-Human:        PENDING
+    private void ReleaseDepth()
+    {
+        depthUsed--;
+
+        if (depthUsed == 0 || depthHeld - depthUsed > DepthKept)
+        {
+            meter.ReportReleased(VmBudgetDimension.CallDepth, (ulong)(depthHeld - depthUsed));
+            depthHeld = depthUsed;
+        }
     }
 
     /// <summary>Gives back the depth <see cref="EnterCall"/> took, however the call ended.</summary>
@@ -188,7 +249,7 @@ internal sealed partial class JsEngine
     private void LeaveCall()
     {
         depth--;
-        meter.ReportReleased(VmBudgetDimension.CallDepth, 1);
+        ReleaseDepth();
     }
 
     /// <summary>Constructs with <paramref name="callee"/>, which is also the <c>new.target</c>.</summary>
@@ -371,11 +432,7 @@ internal sealed partial class JsEngine
             }
         }
 
-        if (!meter.TryCharge(VmBudgetDimension.CallDepth, 1))
-        {
-            throw new JsAbort(JsAbortKind.Exhausted, "the call-depth ceiling was reached");
-        }
-
+        ChargeDepth();
         depth++;
 
         try
@@ -417,7 +474,7 @@ internal sealed partial class JsEngine
         finally
         {
             depth--;
-            meter.ReportReleased(VmBudgetDimension.CallDepth, 1);
+            ReleaseDepth();
         }
     }
 
@@ -559,7 +616,7 @@ internal sealed partial class JsEngine
                 newTarget, binding, null, tailCalls: true);
         }
 
-        legacyFrames.Add(new LegacyFrame(function, arguments, environment, depth));
+        legacyFrames.Add(new LegacyFrame(function, arguments, arguments.Length, environment, depth));
 
         try
         {
@@ -575,7 +632,7 @@ internal sealed partial class JsEngine
     /// <summary>One running call of a sloppy plain function, and the depth it runs at.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=927B5B
     // Broiler-Human:        PENDING
-    private readonly record struct LegacyFrame(JsScriptFunction Function, JsValue[] Arguments, JsEnvironment Environment, int Depth);
+    private readonly record struct LegacyFrame(JsScriptFunction Function, JsValue[]? Arguments, int Count, JsEnvironment Environment, int Depth);
 
     /// <summary>The legacy <c>caller</c> of <paramref name="function"/>'s latest running call.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=68336F
@@ -623,7 +680,7 @@ internal sealed partial class JsEngine
 
             return JsValue.Object(
                 Realm.CreateArguments(
-                    frame.Arguments,
+                    frame.Arguments ?? frame.Environment.Slots.AsSpan(0, frame.Count).ToArray(),
                     function,
                     false,
                     unit.BindsParameters ? null : frame.Environment,
@@ -710,7 +767,7 @@ internal sealed partial class JsEngine
     // Broiler-Falsified-If: a unit with a simple parameter list is entered with a parameter slot that is not its argument or undefined, or a unit that binds its own parameters with a slot that is not empty
     // Broiler-Human:        PENDING
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static JsEnvironment CallEnvironment(JsScriptFunction function, JsCodeUnit unit, JsValue[] arguments)
+    private static JsEnvironment CallEnvironment(JsScriptFunction function, JsCodeUnit unit, ReadOnlySpan<JsValue> arguments)
     {
         var environment = new JsEnvironment((int)unit.ScopeSlots, function.Environment);
 

@@ -54,21 +54,16 @@ internal sealed partial class JsEngine
         var universal = program.Universal!;
         var shape = universal.Verified.Units[unitIndex];
         var height = shape.ValueLocals + (int)shape.Unit.MaxValueHeight + 1;
-        var act = new JsNativeActivation(
-            this, program, unitIndex, environment, thisValue, actualArguments, self, newTarget, thisBinding, frame)
-        {
-            Prepaid = true,
-            TailCalls = tailCalls,
-            Site = TopSite,
-        };
+        var act = frame is null
+            ? Rent(program, unitIndex, height, environment, thisValue, actualArguments, self, newTarget, thisBinding)
+            : new JsNativeActivation(
+                this, program, unitIndex, environment, thisValue, actualArguments, self, newTarget, thisBinding, frame) { Prepaid = true };
 
-        if (frame is null)
-        {
-            act.Stack = new JsValue[height];
-            act.Scopes = new List<JsEnvironment>(4) { environment! };
-            act.Pc = (int)program.Functions[unitIndex].CodeOffset;
-        }
-        else
+        act.TailCalls = tailCalls;
+        act.Site = TopSite;
+        act.Site.Running = act;
+
+        if (frame is not null)
         {
             _ = ExecuteCore<JsNativeEntry>(
                 program, unitIndex, environment, thisValue, actualArguments, self, newTarget, thisBinding, frame, act);
@@ -89,7 +84,7 @@ internal sealed partial class JsEngine
                 try
                 {
                     return universalRunner!.Run(
-                        universal.Verified, unitIndex, universal.Code.IndexOf[act.Pc], this, new JsUniversalPlane(act.Stack)) switch
+                        universal.Verified, unitIndex, universal.Code.IndexOf[act.Pc], this, act.Plane()) switch
                     {
                         UbcRunEnd.Left => act.Result,
                         UbcRunEnd.Exhausted => throw new JsAbort(JsAbortKind.Exhausted, "the instruction allowance is spent"),
@@ -111,6 +106,11 @@ internal sealed partial class JsEngine
         finally
         {
             UniversalActivation = outer;
+
+            if (frame is null)
+            {
+                Return(act, height);
+            }
         }
     }
 
@@ -270,11 +270,11 @@ internal sealed partial class JsEngine
                 return JsQuickAnswer.Next;
 
             case JsOpcode.GetProperty:
-                stack[at] = GetProperty(stack[at], act.Program.Names[U16(code, pc)]);
+                stack[at] = GetNamed(in stack[at], act.Program, pc, act.Program.Names[U16(code, pc)]);
                 return JsQuickAnswer.Next;
 
             case JsOpcode.SetProperty:
-                SetProperty(stack[at], act.Program.Names[U16(code, pc)], stack[at + 1], act.Program.Functions[act.UnitIndex].IsStrictAt(pc));
+                SetNamed(in stack[at], act.Program, pc, act.Program.Names[U16(code, pc)], in stack[at + 1], act.Program.Functions[act.UnitIndex].IsStrictAt(pc));
                 stack[at] = stack[at + 1];
                 return JsQuickAnswer.Next;
 
@@ -285,6 +285,14 @@ internal sealed partial class JsEngine
             case JsOpcode.SetIndex:
                 SetIndexed(stack[at], stack[at + 1], stack[at + 2], act.Program.Functions[act.UnitIndex].IsStrictAt(pc));
                 stack[at] = stack[at + 2];
+                return JsQuickAnswer.Next;
+
+            case JsOpcode.LoadGlobal:
+                stack[at] = GetGlobal(act.Program, pc, act.Program.Names[U16(code, pc)], orUndefined: false);
+                return JsQuickAnswer.Next;
+
+            case JsOpcode.StoreGlobal:
+                SetGlobal(act.Program, pc, act.Program.Names[U16(code, pc)], stack[at], act.Program.Functions[act.UnitIndex].IsStrictAt(pc));
                 return JsQuickAnswer.Next;
 
             case JsOpcode.NewObject:
@@ -322,7 +330,6 @@ internal sealed partial class JsEngine
         if (pc >= 0)
         {
             act.Pc = pc;
-            act.Site!.Pc = pc;
         }
 
         double Number(int below) => BitConverter.UInt64BitsToDouble(words[word + below]);

@@ -256,6 +256,11 @@ internal delegate JsValue JsNativeBody(JsEngine engine, JsValue thisValue, JsVal
 // Broiler-Human:        PENDING
 internal sealed class JsNativeFunction : JsFunction
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
+
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=43F43F
     // Broiler-Human:        PENDING
     private readonly JsNativeBody body;
@@ -356,6 +361,11 @@ internal sealed class JsNativeFunction : JsFunction
 // Broiler-Human:        PENDING
 internal sealed class JsScriptFunction : JsFunction
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Function;
+
     /// <summary>Creates a closure over <paramref name="environment"/>.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=55A16D
     // Broiler-Human:        PENDING

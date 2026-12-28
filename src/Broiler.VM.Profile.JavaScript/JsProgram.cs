@@ -509,6 +509,15 @@ internal sealed class JsProgram : IVmVerifiedState
     // Broiler-Human:        PENDING
     internal JsUniversalProgram? Universal { get; set; }
 
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static int serials;
+
+    /// <summary>A number that spreads the instructions of different programs over a table.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal int Serial { get; } = System.Threading.Interlocked.Add(ref serials, 7919) & 0x3FFFFFFF;
+
     /// <summary>The armed mapping of <see cref="NativeCode"/>, once an engine of the baseline form mapped it.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Critical; Resources=4; Fingerprint=F05E06
     // Broiler-Falsified-If: this is written more than once for one program, or holds a mapping that is not armed

@@ -43,6 +43,11 @@ namespace Broiler.VM.Profile.JavaScript;
 // Broiler-Human:        PENDING
 internal sealed class JsArray : JsObject
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Array;
+
     /// <summary>How far past the dense end a write may reach before the Array goes sparse.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=72848B
     // Broiler-Human:        PENDING

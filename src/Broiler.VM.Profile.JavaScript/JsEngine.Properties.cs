@@ -779,6 +779,18 @@ internal sealed partial class JsEngine
             }
         }
 
+        if (target.AsObjectOrNull() is JsTypedArray read && key.Type == JsType.Number)
+        {
+            var number = key.AsNumber();
+            var at = (int)number;
+
+            // An element is all an index can name here: past the end there is nothing, whatever the chain has.
+            if (at == number && at >= 0)
+            {
+                return read.ElementAt(at);
+            }
+        }
+
         if (target.IsString && key.Type == JsType.Number)
         {
             var text = target.AsString();
@@ -1032,6 +1044,18 @@ internal sealed partial class JsEngine
                     array.SetIndex((uint)at, value);
                     return;
                 }
+            }
+        }
+
+        if (target.AsObjectOrNull() is JsTypedArray written && key.Type == JsType.Number)
+        {
+            var number = key.AsNumber();
+            var at = (int)number;
+
+            if (at == number && at >= 0)
+            {
+                _ = written.TryWriteAt(at, ToElementValue(written.Kind, value));
+                return;
             }
         }
 

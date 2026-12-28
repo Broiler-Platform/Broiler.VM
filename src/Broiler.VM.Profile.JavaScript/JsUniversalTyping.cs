@@ -309,6 +309,7 @@ internal sealed class JsUniversalTyping
     private static bool Qualifies(JsArtifactImage image, JsFunctionRow row, int[] heights, out bool computes)
     {
         computes = false;
+        var loops = false;
 
         const JsFormat.FunctionFlags Excluded =
             JsFormat.FunctionFlags.Generator | JsFormat.FunctionFlags.Async | JsFormat.FunctionFlags.ClassConstructor |
@@ -345,10 +346,14 @@ internal sealed class JsUniversalTyping
                 return false;
             }
 
+            // Straight-line code is over before the test and the copying in have paid for themselves, and a call
+            // of it is cheaper as a frame of the caller's run.
+            loops |= JsOpcodes.HasCodeTarget(opcode) && JsValueWindows.Operand(image.Code, at, opcode) <= (uint)at;
             computes |= opcode is JsOpcode.Subtract or JsOpcode.Multiply or JsOpcode.Divide or JsOpcode.Add or JsOpcode.Increment or
                 JsOpcode.Decrement or JsOpcode.LessThan or JsOpcode.LessThanOrEqual or JsOpcode.GreaterThan or JsOpcode.GreaterThanOrEqual;
         }
 
+        computes &= loops;
         return true;
     }
 

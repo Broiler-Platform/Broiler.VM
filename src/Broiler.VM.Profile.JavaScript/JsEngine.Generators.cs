@@ -98,10 +98,7 @@ internal sealed partial class JsEngine
             return ThrowRangeError("Maximum call stack size exceeded");
         }
 
-        if (!meter.TryCharge(VmBudgetDimension.CallDepth, 1))
-        {
-            throw new JsAbort(JsAbortKind.Exhausted, "the call-depth ceiling was reached");
-        }
+        ChargeDepth();
 
         depth++;
         var frame = generator.Frame;
@@ -161,7 +158,7 @@ internal sealed partial class JsEngine
             }
 
             depth--;
-            meter.ReportReleased(VmBudgetDimension.CallDepth, 1);
+            ReleaseDepth();
         }
     }
 

@@ -113,6 +113,7 @@ internal sealed partial class JsEngine
         site.OuterRealm = null;
         site.Program = null;
         site.Function = null;
+        site.Running = null;
         site.Referrer = string.Empty;
     }
 
@@ -313,7 +314,20 @@ internal sealed class JsStackSite
     /// <summary>The instruction the interpreter is running in this frame.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=4E6E02
     // Broiler-Human:        PENDING
-    internal int Pc;
+    internal int Pc
+    {
+        get => Running?.Pc ?? pc;
+        set => pc = value;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private int pc;
+
+    /// <summary>The activation that keeps the offset itself, for a call that has one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal JsNativeActivation? Running;
 
     /// <summary>The realm that was running when the frame began, which runs again when it ends.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=97FC6A
@@ -340,6 +354,11 @@ internal readonly record struct JsStackFrame(string Name, string Referrer, uint 
 // Broiler-Human:        PENDING
 internal sealed class JsErrorObject : JsObject
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
+
     /// <summary>Creates an error on <paramref name="prototype"/>, with no stack yet.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=8B1649
     // Broiler-Human:        PENDING

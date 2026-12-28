@@ -131,6 +131,7 @@ public static class JsUniversal
         Array.Fill(heights, -1);
         var entered = new bool[image.Functions.Count];
         var pads = new List<JsUniversalPad>();
+        var rowsFrom = new int[image.Functions.Count];
 
         foreach (var (_, function) in image.Entries)
         {
@@ -190,6 +191,8 @@ public static class JsUniversal
 
                 if (misses.Count == 0)
                 {
+                    rowsFrom[unit] = int.MaxValue;
+
                     // Nothing is assumed, so nothing can miss, and an untyped body would be reached by nothing.
                     units.Add(new UbcUnit(
                         0, Slot, [.. locals], (uint)highest, (uint)highest, (uint)from, (uint)(code.Count - from),
@@ -203,6 +206,8 @@ public static class JsUniversal
                         System.Runtime.InteropServices.CollectionsMarshal.AsSpan(code)[miss..], (uint)code.Count);
                 }
             }
+
+            rowsFrom[unit] = code.Count;
 
             for (var at = start; at < end; at++)
             {
@@ -302,7 +307,7 @@ public static class JsUniversal
         }
 
         translated = new JsUniversalCode(
-            [.. code], units.MoveToImmutable(), regions.ToImmutable(), entries.MoveToImmutable(), indexOf, offsetOf, [.. sourceOf], [.. pads]);
+            [.. code], units.MoveToImmutable(), regions.ToImmutable(), entries.MoveToImmutable(), indexOf, offsetOf, [.. sourceOf], [.. pads], rowsFrom);
         refusal = string.Empty;
         return true;
     }
@@ -571,7 +576,7 @@ public static class JsUniversal
             program = family.Program;
 
             // Written with one value whoever writes it: the family state belongs to this one program.
-            program.Universal = new JsUniversalProgram(verified, family.Code);
+            program.Universal = new JsUniversalProgram(verified, family.Code, program.Functions, program.Code);
             return true;
         }
 
@@ -589,6 +594,7 @@ public static class JsUniversal
 /// <param name="OffsetOf">Per offset of the JavaScript code, the instruction's universal offset, or minus one.</param>
 /// <param name="SourceOf">Per offset of the universal code, the JavaScript offset it was written from, or minus one.</param>
 /// <param name="Pads">The landing pads.</param>
+/// <param name="RowsFrom">Per unit, the offset from which every instruction is the family's own, or past any offset for a unit with none.</param>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=61C635
 // Broiler-Human:        PENDING
 internal sealed record JsUniversalCode(
@@ -599,7 +605,8 @@ internal sealed record JsUniversalCode(
     int[] IndexOf,
     int[] OffsetOf,
     int[] SourceOf,
-    JsUniversalPad[] Pads);
+    JsUniversalPad[] Pads,
+    int[] RowsFrom);
 
 /// <summary>A landing pad: where a region whose declared height its code does not keep lands instead.</summary>
 /// <param name="Start">The first covered offset of the JavaScript code.</param>
@@ -620,7 +627,61 @@ internal sealed record JsUniversalState(JsProgram Program, JsUniversalCode Code)
 /// <summary>A program's universal half, for the engine that runs it.</summary>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E1BAD7
 // Broiler-Human:        PENDING
-internal sealed record JsUniversalProgram(UbcVerifiedProgram Verified, JsUniversalCode Code);
+internal sealed record JsUniversalProgram(UbcVerifiedProgram Verified, JsUniversalCode Code, JsCodeUnit[] Functions, byte[] JsCode)
+{
+    /// <summary>Per unit, how a run may enter it as a frame of its own.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: a unit with a typed body, a generator, an async function or a derived constructor has a flag set
+    // Broiler-Human:        PENDING
+    internal JsEntered[] Entered { get; } = Enters(Verified, Functions, JsCode);
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static JsEntered[] Enters(UbcVerifiedProgram verified, JsCodeUnit[] functions, byte[] code)
+    {
+        var entered = new JsEntered[functions.Length];
+
+        for (var unit = 0; unit < entered.Length; unit++)
+        {
+            var row = functions[unit];
+
+            if (row.IsGenerator || row.IsAsync || verified.Units[unit].Unit.Locals.Length != 0)
+            {
+                continue;
+            }
+
+            entered[unit] = (ReadsArguments(row, code) ? JsEntered.Arguments : JsEntered.None) |
+                (row.IsClassConstructor ? JsEntered.None : JsEntered.Called) |
+                ((row.Flags & (JsFormat.FunctionFlags.Constructible | JsFormat.FunctionFlags.DerivedConstructor)) == JsFormat.FunctionFlags.Constructible
+                    ? JsEntered.Constructed : JsEntered.None);
+        }
+
+        return entered;
+    }
+
+    /// <summary>Whether the unit has an instruction that reads the call's own argument list.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: it answers false for a unit whose code reads an argument other than from its environment
+    // Broiler-Human:        PENDING
+    private static bool ReadsArguments(JsCodeUnit row, byte[] code)
+    {
+        if (row.BindsParameters || row.UsesArguments)
+        {
+            return true;
+        }
+
+        for (var at = (int)row.CodeOffset; at < (int)(row.CodeOffset + row.CodeLength); at += JsOpcodes.InstructionWidth((JsOpcode)code[at]))
+        {
+            if ((JsOpcode)code[at] is JsOpcode.LoadArgument or JsOpcode.RestArguments or JsOpcode.NewArguments or JsOpcode.CallEval or JsOpcode.CallEvalSpread ||
+                !JsOpcodes.IsDefined(code[at]))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
 
 /// <summary>
 /// The family's verifier hook: this profile's own verifier over the artifact in FamilyData, and the
@@ -822,8 +883,16 @@ internal readonly struct JsFamily : IUbcFamily
 
         var code = act.Code;
         var opcode = (JsOpcode)code[pc];
+
+        // FROM HERE ON EVERY INSTRUCTION IS THIS FAMILY'S: it runs them, to the end of the activation.
+        if (activation.Pc >= map.RowsFrom[act.UnitIndex])
+        {
+            engine.RunRows(act, pc, activation.ValueArgs +
+                (opcode == JsOpcode.YieldDelegate && act.Frame is { Delegating: true } ? 0 : JsValueWindows.Pops(code, pc)));
+            return UbcStatus.Leave;
+        }
+
         act.Pc = pc;
-        act.Site!.Pc = pc;
 
         // MOST INSTRUCTIONS ARE ONE CALL OF WHAT THEIR ARM CALLS. A throw out of one leaves the loop, and the
         // engine lands it and enters the loop again at the handler (JsEngine.RunUniversal).

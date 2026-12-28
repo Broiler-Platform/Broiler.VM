@@ -86,10 +86,7 @@ internal sealed partial class JsEngine
 
         Charge(4);
 
-        if (!meter.TryCharge(VmBudgetDimension.CallDepth, 1))
-        {
-            throw new JsAbort(JsAbortKind.Exhausted, "the call-depth ceiling was reached");
-        }
+        ChargeDepth();
 
         depth++;
         call.Running = true;
@@ -149,7 +146,7 @@ internal sealed partial class JsEngine
         {
             call.Running = false;
             depth--;
-            meter.ReportReleased(VmBudgetDimension.CallDepth, 1);
+            ReleaseDepth();
         }
 
         if (settled)
@@ -372,10 +369,7 @@ internal sealed partial class JsEngine
 
             Charge(4);
 
-            if (!meter.TryCharge(VmBudgetDimension.CallDepth, 1))
-            {
-                throw new JsAbort(JsAbortKind.Exhausted, "the call-depth ceiling was reached");
-            }
+            ChargeDepth();
 
             depth++;
             generator.Running = true;
@@ -446,7 +440,7 @@ internal sealed partial class JsEngine
             {
                 generator.Running = false;
                 depth--;
-                meter.ReportReleased(VmBudgetDimension.CallDepth, 1);
+                ReleaseDepth();
             }
 
             if (finished)

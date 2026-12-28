@@ -365,6 +365,11 @@ internal sealed class JsKeyedTable
 // Broiler-Human:        PENDING
 internal sealed class JsMapObject : JsObject
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
+
     /// <summary>Creates an empty Map.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=E76CEA
     // Broiler-Human:        PENDING
@@ -393,6 +398,11 @@ internal sealed class JsMapObject : JsObject
 // Broiler-Human:        PENDING
 internal sealed class JsSetObject : JsObject
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
+
     /// <summary>Creates an empty Set.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=D2DBB3
     // Broiler-Human:        PENDING
@@ -471,6 +481,11 @@ internal sealed class JsValueBox
 // Broiler-Human:        PENDING
 internal sealed class JsWeakMapObject : JsObject
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
+
     /// <summary>Creates an empty WeakMap.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=D87AC1
     // Broiler-Human:        PENDING
@@ -1204,6 +1219,11 @@ internal sealed class JsPromiseLatch
 // Broiler-Human:        PENDING
 internal sealed class JsPromiseObject : JsObject
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
+
     /// <summary>Creates a pending promise.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=CCEF43
     // Broiler-Human:        PENDING

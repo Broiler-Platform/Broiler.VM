@@ -451,7 +451,7 @@ internal sealed partial class JsEngine
                 // can fail with the record taken; `EndDirectCall` gives it back (JSC-257).
                 if (function.LegacyReflective)
                 {
-                    legacyFrames.Add(new LegacyFrame(function, arguments, environment, depth));
+                    legacyFrames.Add(new LegacyFrame(function, arguments, arguments.Length, environment, depth));
                     callee.LegacyRecorded = true;
                 }
 
