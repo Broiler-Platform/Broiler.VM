@@ -1080,6 +1080,24 @@
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JavaScriptOpcodes.OperandWidth(Broiler.VM.Profile.JavaScript.Format.JavaScriptOpcode opcode) : static System.Int32
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JavaScriptOpcodes.PopCount(Broiler.VM.Profile.JavaScript.Format.JavaScriptOpcode opcode) : static System.Int32
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JavaScriptOpcodes.PushCount(Broiler.VM.Profile.JavaScript.Format.JavaScriptOpcode opcode) : static System.Int32
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage..ctor(System.String ManifestId, System.UInt32 MaximumOperandStack, System.UInt32 MaximumScopeSlots, System.Collections.Generic.IReadOnlyList<System.Byte[]> Constants, System.Byte[] Code, System.Collections.Generic.IReadOnlyList<Broiler.VM.Profile.JavaScript.Format.JsFunctionRow> Functions, System.Collections.Generic.IReadOnlyList<Broiler.VM.Profile.JavaScript.Format.JsExceptionRegionRow> ExceptionRegions, System.Collections.Generic.IReadOnlyList<System.ValueTuple<System.String, System.UInt32>> Entries) : void
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage.<Clone>$() : Broiler.VM.Profile.JavaScript.Format.JsArtifactImage
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage.Code : System.Byte[] { get; set; }
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage.Constants : System.Collections.Generic.IReadOnlyList<System.Byte[]> { get; set; }
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage.Deconstruct(out System.String ManifestId, out System.UInt32 MaximumOperandStack, out System.UInt32 MaximumScopeSlots, out System.Collections.Generic.IReadOnlyList<System.Byte[]> Constants, out System.Byte[] Code, out System.Collections.Generic.IReadOnlyList<Broiler.VM.Profile.JavaScript.Format.JsFunctionRow> Functions, out System.Collections.Generic.IReadOnlyList<Broiler.VM.Profile.JavaScript.Format.JsExceptionRegionRow> ExceptionRegions, out System.Collections.Generic.IReadOnlyList<System.ValueTuple<System.String, System.UInt32>> Entries) : System.Void
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage.Entries : System.Collections.Generic.IReadOnlyList<System.ValueTuple<System.String, System.UInt32>> { get; set; }
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage.Equals(Broiler.VM.Profile.JavaScript.Format.JsArtifactImage other) : System.Boolean
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage.Equals(System.Object obj) : virtual System.Boolean
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage.ExceptionRegions : System.Collections.Generic.IReadOnlyList<Broiler.VM.Profile.JavaScript.Format.JsExceptionRegionRow> { get; set; }
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage.Functions : System.Collections.Generic.IReadOnlyList<Broiler.VM.Profile.JavaScript.Format.JsFunctionRow> { get; set; }
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage.GetHashCode() : virtual System.Int32
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage.ManifestId : System.String { get; set; }
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage.MaximumOperandStack : System.UInt32 { get; set; }
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage.MaximumScopeSlots : System.UInt32 { get; set; }
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage.ToString() : virtual System.String
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage.op_Equality(Broiler.VM.Profile.JavaScript.Format.JsArtifactImage left, Broiler.VM.Profile.JavaScript.Format.JsArtifactImage right) : static System.Boolean
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage.op_Inequality(Broiler.VM.Profile.JavaScript.Format.JsArtifactImage left, Broiler.VM.Profile.JavaScript.Format.JsArtifactImage right) : static System.Boolean
+  Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactReader.TryRead(System.ReadOnlySpan<System.Byte> artifact, out Broiler.VM.Profile.JavaScript.Format.JsArtifactImage image, out System.String refusal) : static System.Boolean
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactWriter.BigIntConstant(System.Boolean negative, System.Byte[] magnitude) : static System.Byte[]
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactWriter.BooleanConstant(System.Boolean value) : static System.Byte[]
   Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactWriter.ClassCode(System.ValueTuple<System.UInt32, System.UInt32, System.UInt32>[] rows) : static System.Byte[]
@@ -2156,6 +2174,8 @@ type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.J
 type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JavaScriptFormat.SectionKind : enum
 type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JavaScriptOpcode : enum
 type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JavaScriptOpcodes : static class
+type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactImage : sealed class System.IEquatable<Broiler.VM.Profile.JavaScript.Format.JsArtifactImage>
+type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactReader : static class
 type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsArtifactWriter : static class
 type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsBaselineAbi : static class
 type Broiler.VM.Profile.JavaScript.Format Broiler.VM.Profile.JavaScript.Format.JsBaselineBlock : struct System.IEquatable<Broiler.VM.Profile.JavaScript.Format.JsBaselineBlock>

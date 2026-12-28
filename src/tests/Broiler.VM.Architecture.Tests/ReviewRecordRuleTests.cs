@@ -1416,7 +1416,12 @@ public sealed class ReviewRecordRuleTests
         // AND THE SLICE PATH'S OWN FRONT END'S DELETION (SJL-15.4's window 2, 2026-12-05, JSD-0088) TOOK THREE AWAY: the
         // compiler's SliceTokenizer.cs, SliceParser.cs and SliceSyntax.cs, the slice path's tokenizer, parser and tree,
         // whose place the shared library's parse and its tree take. The count read 319 before.
-        Assert.Equal(316, AssuranceSources.Files.Count);
+        //
+        // AND THE BMC PIPELINE'S REPAIR (2026-12-28, JSC-338) ADDED TWO: the format assembly's JsArtifactReader.cs,
+        // which reads back what the writer beside it writes, and the MachineCode profile's MachineCodePayloads.cs,
+        // the completion and the fault its executor answers. Each is covered on the same terms as every other
+        // product file, and nothing in them has been read by a human. The count read 316 before.
+        Assert.Equal(318, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

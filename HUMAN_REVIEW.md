@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 5938 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 5974 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -78,13 +78,13 @@ date, any annotation is malformed or any generated artefact is stale.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 316 |
-| Code units | 10478 |
-| Relevant | 5938 |
-| Exempt | 4540 |
-| Assessed | 5938 of 5938 (100%) |
-| Human reviewed | 0 of 5938 (0%) |
-| Unverified | 5938 |
+| Files scanned | 318 |
+| Code units | 10520 |
+| Relevant | 5974 |
+| Exempt | 4546 |
+| Assessed | 5974 of 5974 (100%) |
+| Human reviewed | 0 of 5974 (0%) |
+| Unverified | 5974 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 5938 |
+| HUMAN_PENDING | 5974 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 4540 |
+| EXEMPT | 4546 |
 
 ## 5. Aliases In The Tree
 
@@ -175,7 +175,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsJsonModule.cs` | 5 | 5 | 0 | 5 | None | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` | 54 | 28 | 26 | 28 | None | High | 10/9 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsNativeBackend.cs` | 23 | 12 | 11 | 12 | None | Medium | 4/0 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/JsNativeCompiler.cs` | 9 | 7 | 2 | 7 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Profile.JavaScript.Compiler/JsNativeCompiler.cs` | 8 | 6 | 2 | 6 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsNumericAdmission.cs` | 16 | 14 | 2 | 14 | None | High | 5/5 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsRegularExpressionValidator.cs` | 7 | 6 | 1 | 6 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsTreeFacts.cs` | 53 | 50 | 3 | 50 | Low | High | 14/13 |
@@ -199,6 +199,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript.Format/JavaScriptArtifactWriter.cs` | 20 | 17 | 3 | 17 | None | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JavaScriptFormat.cs` | 26 | 14 | 12 | 14 | None | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JavaScriptOpcode.cs` | 40 | 10 | 30 | 10 | None | High | 5/5 |
+| `src/Broiler.VM.Profile.JavaScript.Format/JsArtifactReader.cs` | 18 | 16 | 2 | 16 | None | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JsArtifactWriter.cs` | 43 | 43 | 0 | 43 | None | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` | 76 | 46 | 30 | 46 | Low | High | 19/17 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineFrame.cs` | 17 | 9 | 8 | 9 | None | Critical | 8/8 |
@@ -355,12 +356,13 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsWordCodec.cs` | 5 | 5 | 0 | 5 | Low | Critical | 5/5 |
 | `src/Broiler.VM.Profile.MachineCode/AssemblyMarker.cs` | 1 | 1 | 0 | 1 | None | None | 0/0 |
 | `src/Broiler.VM.Profile.MachineCode/MachineCodeArtifactWriter.cs` | 2 | 2 | 0 | 2 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` | 19 | 9 | 10 | 9 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.MachineCode/MachineCodeFormat.cs` | 13 | 6 | 7 | 6 | Low | Low | 0/0 |
-| `src/Broiler.VM.Profile.MachineCode/MachineCodeProfile.cs` | 9 | 5 | 4 | 5 | Low | Low | 0/0 |
+| `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` | 22 | 13 | 9 | 13 | Low | Critical | 9/9 |
+| `src/Broiler.VM.Profile.MachineCode/MachineCodeFormat.cs` | 15 | 8 | 7 | 8 | Low | High | 1/1 |
+| `src/Broiler.VM.Profile.MachineCode/MachineCodePayloads.cs` | 8 | 4 | 4 | 4 | Low | Low | 0/0 |
+| `src/Broiler.VM.Profile.MachineCode/MachineCodeProfile.cs` | 14 | 8 | 6 | 8 | Low | Critical | 1/1 |
 | `src/Broiler.VM.Profile.MachineCode/MachineCodeProgram.cs` | 10 | 3 | 7 | 3 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.MachineCode/MachineCodeReadAdapter.cs` | 8 | 5 | 3 | 5 | Low | Low | 0/0 |
-| `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` | 8 | 3 | 5 | 3 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` | 15 | 11 | 4 | 11 | Low | Critical | 4/4 |
 | `src/Broiler.VM.Profile.MachineCode/VmNativeFrame.cs` | 17 | 3 | 14 | 3 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` | 12 | 11 | 1 | 11 | Low | Critical | 12/12 |
 | `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` | 13 | 13 | 0 | 13 | Low | Critical | 13/13 |
@@ -3478,6 +3480,36 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a word TryDecode refuses answers a value here rather than a defect
 - `Broiler.VM.Profile.JavaScript.JsWordCodec.TryDecodeSpecial(ulong, out JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsWordCodec.cs` - Security=High, Spec=none cited, `D684DB`, PENDING
   - Falsified if: a payload at or past SpecialCount answers a value
+- `Broiler.VM.Profile.MachineCode.MachineCodeInstance` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=Critical, Spec=none cited, `1C3E1C`, PENDING
+  - Falsified if: a slab is moved, or is shorter than the largest displacement a scan admits past its declared slots
+- `Broiler.VM.Profile.MachineCode.MachineCodeInstance.OperandSlots` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=High, Spec=none cited, `9EE135`, PENDING
+  - Falsified if: a unit is entered when fewer operand slots remain than its region needs
+- `Broiler.VM.Profile.MachineCode.MachineCodeInstance.MachineCodeInstance(MachineCodeProgram, VmNativePage)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=High, Spec=none cited, `389961`, PENDING
+  - Falsified if: a binding slot emitted code tests for initialisation starts out holding another pattern
+- `Broiler.VM.Profile.MachineCode.MachineCodeInstance.Slab(int)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=High, Spec=none cited, `464190`, PENDING
+  - Falsified if: a displacement the composed scan admits reaches past the end of the array this returns
+- `Broiler.VM.Profile.MachineCode.MachineCodeExecutor` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=Critical, Spec=none cited, `918783`, PENDING
+  - Falsified if: code emitted for an architecture or convention this process is not is called
+- `Broiler.VM.Profile.MachineCode.MachineCodeExecutor.FuelPerInvocation` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=High, Spec=none cited, `6042B2`, PENDING
+  - Falsified if: one call spends more than this without returning
+- `Broiler.VM.Profile.MachineCode.MachineCodeExecutor.HostArchitecture` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=High, Spec=none cited, `5C87D8`, PENDING
+  - Falsified if: it names an architecture or convention this process cannot call
+- `Broiler.VM.Profile.MachineCode.MachineCodeExecutor.Instantiate(VmVerifiedArtifact, CancellationToken)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=Critical, Spec=none cited, `5E4671`, PENDING
+  - Falsified if: an instance is published over a mapping that is not armed, or for another architecture
+- `Broiler.VM.Profile.MachineCode.MachineCodeExecutor.Invoke(IVmInstanceState, in VmInvocationRequest, CancellationToken)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=Critical, Spec=none cited, `E0DCFC`, PENDING
+  - Falsified if: fuel the counter says was spent is not charged, or a refused charge is followed by a completion
+- `Broiler.VM.Profile.MachineCode.MachineCodeFormat.CeilingDisplacementSlots` in `src/Broiler.VM.Profile.MachineCode/MachineCodeFormat.cs` - Security=High, Spec=none cited, `E29AC0`, PENDING
+  - Falsified if: the JavaScript scan admits a slab displacement of more slots than this
+- `Broiler.VM.Profile.MachineCode.MachineCodeProfile.DescriptorScanningWith(MachineCodeScan)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeProfile.cs` - Security=Critical, Spec=none cited, `EDCB44`, PENDING
+  - Falsified if: the descriptor it answers admits code the scan gave a reason to refuse
+- `Broiler.VM.Profile.MachineCode.MachineCodeScan` in `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` - Security=Critical, Spec=none cited, `60D246`, PENDING
+  - Falsified if: a payload this delegate answers a reason for is executed
+- `Broiler.VM.Profile.MachineCode.MachineCodeVerifier.Verify(in VmArtifactDescriptor, ReadOnlySpan<byte>, IVmVerificationContext, CancellationToken)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` - Security=Critical, Spec=none cited, `9228C2`, PENDING
+  - Falsified if: some payload makes this method throw, allocate without a reservation, or admit code no scan accepted
+- `Broiler.VM.Profile.MachineCode.MachineCodeVerifier.ReadSymbols(ReadOnlySpan<byte>, int, out MachineCodeSymbol[])` in `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` - Security=High, Spec=none cited, `51C6D2`, PENDING
+  - Falsified if: a symbol table that leaves a byte of the code outside every unit, or puts one in two, is accepted
+- `Broiler.VM.Profile.MachineCode.MachineCodeVerifier.TryCount(ReadOnlySpan<byte>, uint, bool, out int)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` - Security=High, Spec=none cited, `A78CD8`, PENDING
+  - Falsified if: a count is answered whose rows would not fit in the section's bytes
 - `Broiler.VM.Profile.MachineCode.VmNativePage` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, Spec=none cited, `BDA384`, PENDING
   - Falsified if: this half is reached on a system it was not written for
 - `Broiler.VM.Profile.MachineCode.VmNativePage.ProtReadWrite` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, Spec=none cited, `A3E0E6`, PENDING
@@ -4256,7 +4288,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 5799 of the 5938 assessed units declare
+That is not a figure of speech. 5835 of the 5974 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

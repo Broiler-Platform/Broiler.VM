@@ -62,7 +62,8 @@ internal static class Program
             {
                 return RunChecks(
                     args.Contains("--verbose", StringComparer.Ordinal),
-                    args.Contains("--value-only", StringComparer.Ordinal));
+                    args.Contains("--value-only", StringComparer.Ordinal),
+                    args.Contains("--pipeline-only", StringComparer.Ordinal));
             }
 
             // WHAT THE REALM ADMITS, ASKED OF THE REALM. A document's list of absent globals is
@@ -525,7 +526,7 @@ internal static class Program
     /// <b><c>--value-only</c> runs the value form's own rows and nothing else</b>, for a change to that form;
     /// a green run of them is not a green run of the checks, and the summary line says which it was.
     /// </remarks>
-    private static int RunChecks(bool verbose, bool valueOnly = false)
+    private static int RunChecks(bool verbose, bool valueOnly = false, bool pipelineOnly = false)
     {
         // THE ROWS ARE PRODUCED ONE AT A TIME, AND EACH IS TIMED *(added 2026-10-19)*. Every group
         // below yields its rows as it computes them, and a group is not started until the one before
@@ -545,7 +546,9 @@ internal static class Program
         // checks, which live in the profile and are computed whole, are one such helper. The two
         // helpers that took most of a run when this was written - the fuel-parity twins and the
         // smallest completing allowance - yield their rows one at a time.
-        Func<IEnumerable<(string Name, bool Passed, string Detail)>>[] groups = valueOnly
+        Func<IEnumerable<(string Name, bool Passed, string Detail)>>[] groups = pipelineOnly
+            ? [MachineCodePipelineChecks.Run]
+            : valueOnly
             ? [JsWordChecks.Run, ValueFormChecks.Run]
             :
             [
@@ -562,6 +565,7 @@ internal static class Program
                 NativeAbiChecks.Run,
                 JsArm64GoldenChecks.Run,
                 NativeTemplateScanChecks.Run,
+                MachineCodePipelineChecks.Run,
                 CloneChecks.Run,
                 WeakMapChecks.Run,
                 FinalizationChecks.Run,
@@ -635,7 +639,8 @@ internal static class Program
             ? string.Empty
             : $", {notRun} not run on this machine and claimed by nothing";
 
-        var scope = valueOnly ? " (the value form's rows only)" : string.Empty;
+        var scope = pipelineOnly ? " (the machine-code pipeline's rows only)"
+            : valueOnly ? " (the value form's rows only)" : string.Empty;
 
         Console.WriteLine(
             failed == 0

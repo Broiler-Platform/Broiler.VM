@@ -13,14 +13,14 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 316 |
-| Files carrying an annotation | 316 |
-| Code units | 10478 |
-| Relevant | 5938 |
-| Exempt by predicate | 4540 |
-| Annotated | 5938 of 5938 (100%) |
-| Human reviewed | 0 of 5938 (0%) |
-| Unverified | 5938 |
+| Files scanned | 318 |
+| Files carrying an annotation | 318 |
+| Code units | 10520 |
+| Relevant | 5974 |
+| Exempt by predicate | 4546 |
+| Annotated | 5974 of 5974 (100%) |
+| Human reviewed | 0 of 5974 (0%) |
+| Unverified | 5974 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 5938 |
+| HUMAN_PENDING | 5974 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 4540 |
+| EXEMPT | 4546 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
-| None | 1372 |
-| Low | 5877 |
+| None | 1390 |
+| Low | 5911 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -50,10 +50,10 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1330 |
-| Medium | 4054 |
-| High | 1641 |
-| Critical | 253 |
+| Low | 1342 |
+| Medium | 4079 |
+| High | 1649 |
+| Critical | 260 |
 | *not annotated* | 0 |
 
 ## Resource impact
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.6 / 10 |
-| Units scored | 5938 |
+| Units scored | 5974 |
 
 ## High-security review areas
 
@@ -1582,6 +1582,21 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsWordCodec.TryDecode(ulong, JsHandleTable, out JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsWordCodec.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsWordCodec.Decode(ulong, JsHandleTable)` in `src/Broiler.VM.Profile.JavaScript/JsWordCodec.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsWordCodec.TryDecodeSpecial(ulong, out JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsWordCodec.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.MachineCode.MachineCodeInstance` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Profile.MachineCode.MachineCodeInstance.OperandSlots` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.MachineCode.MachineCodeInstance.MachineCodeInstance(MachineCodeProgram, VmNativePage)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.MachineCode.MachineCodeInstance.Slab(int)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.MachineCode.MachineCodeExecutor` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Profile.MachineCode.MachineCodeExecutor.FuelPerInvocation` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.MachineCode.MachineCodeExecutor.HostArchitecture` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.MachineCode.MachineCodeExecutor.Instantiate(VmVerifiedArtifact, CancellationToken)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Profile.MachineCode.MachineCodeExecutor.Invoke(IVmInstanceState, in VmInvocationRequest, CancellationToken)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Profile.MachineCode.MachineCodeFormat.CeilingDisplacementSlots` in `src/Broiler.VM.Profile.MachineCode/MachineCodeFormat.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.MachineCode.MachineCodeProfile.DescriptorScanningWith(MachineCodeScan)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeProfile.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Profile.MachineCode.MachineCodeScan` in `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Profile.MachineCode.MachineCodeVerifier.Verify(in VmArtifactDescriptor, ReadOnlySpan<byte>, IVmVerificationContext, CancellationToken)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Profile.MachineCode.MachineCodeVerifier.ReadSymbols(ReadOnlySpan<byte>, int, out MachineCodeSymbol[])` in `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.MachineCode.MachineCodeVerifier.TryCount(ReadOnlySpan<byte>, uint, bool, out int)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.MachineCode.VmNativePage` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.MachineCode.VmNativePage.ProtReadWrite` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.MachineCode.VmNativePage.ProtReadExecute` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, human line PENDING
@@ -1965,8 +1980,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 2047 |
-| Units required to carry one | 1894 |
+| Units carrying a criterion | 2062 |
+| Units required to carry one | 1909 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -1993,13 +2008,13 @@ that the rule is reviewable in one place rather than in several hundred.
 
 | Case | Units |
 |---|---:|
-| TrivialPropertyOrAccessor | 1525 |
-| ParameterAssigningConstructor | 148 |
-| TrivialExpressionBodiedMember | 64 |
+| TrivialPropertyOrAccessor | 1529 |
+| ParameterAssigningConstructor | 147 |
+| TrivialExpressionBodiedMember | 66 |
 | CompilerSuppliedRecordOrEnumMember | 27 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 759 |
+| FieldDeclaringStorage | 760 |
 | EnumMemberOfADeclaredVocabulary | 1834 |
 | DeclaredInSource | 63 |
 
@@ -2082,7 +2097,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-10478 of them, exempt and relevant alike - with the fingerprint of its declaration.
+10520 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in
@@ -2090,7 +2105,7 @@ this component has moved off `PENDING`. What the manifest adds is that a unit th
 predicate treats as trivial is no longer invisible: a semantic change to one moves a value
 in a generated file the gate compares byte for byte. Rule J7 holds the manifest to the tree.
 
-Beside the units it lists **every covered file** - 316 of them - with a
+Beside the units it lists **every covered file** - 318 of them - with a
 fingerprint over the complete token stream of its compilation unit. A unit entry exists only
 for a declaration kind the scanner enumerates, and an enumeration is a whitelist: an
 `[assembly: ...]` attribute is a member of nothing and can be in no unit at all.

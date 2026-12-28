@@ -25,7 +25,7 @@ namespace Broiler.VM.Profile.MachineCode;
 // Broiler-Human:        PENDING
 public static class MachineCodeArtifactWriter
 {
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F178C2
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=657DAC
     // Broiler-Human:        PENDING
     public static byte[] Write(
         VmNativeArchitecture architecture,
@@ -46,9 +46,10 @@ public static class MachineCodeArtifactWriter
 
         // Section 1: Limits
         writer.Write((uint)MachineCodeFormat.SectionKind.Limits);
-        writer.Write(8u); // 2 * sizeof(uint)
+        writer.Write(16u); // two counts and the uninitialised pattern
         writer.Write(limits.MaximumOperandStack);
         writer.Write(limits.MaximumScopeSlots);
+        writer.Write(limits.UninitialisedBits);
 
         // Section 2: Constants
         writer.Write((uint)MachineCodeFormat.SectionKind.Constants);

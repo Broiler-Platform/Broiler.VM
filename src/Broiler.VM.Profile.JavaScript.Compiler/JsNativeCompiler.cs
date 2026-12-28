@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   7
-// Annotated:        7/7
+// Relevant units:   6
+// Annotated:        6/6
 // Exempt:           2
-// Human-reviewed:   0/7
+// Human-reviewed:   0/6
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  3/10 max
-// Unverified:       7
+// Unverified:       6
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -26,29 +26,42 @@ using Broiler.VM.Profile.JavaScript.Format;
 namespace Broiler.VM.Profile.JavaScript.Compiler;
 
 /// <summary>
-/// Compiles JavaScript bytecode artifacts into Broiler MachineCode profile artifacts.
+/// Compiles a <c>broiler.javascript.numeric</c> bytecode artifact into a Broiler MachineCode artifact.
 /// </summary>
+/// <remarks>
+/// <para>
+/// <b>The numeric manifest is all it admits.</b> Its emitted code is self-contained: it computes over
+/// doubles and calls nothing. The wide manifest's emitted code calls the engine's handlers, which a
+/// MachineCode instance does not have, so that manifest is refused here and compiled through
+/// <see cref="JsOutputForm"/> instead, which keeps the code inside the JavaScript artifact.
+/// </para>
+/// <para>
+/// <b>The result carries no bytecode</b>, so nothing downstream can re-emit it and compare. It is a
+/// weaker kind of artifact than the JavaScript profile's own native form, and the MachineCode profile
+/// admits one only through the code scan its composition supplies.
+/// </para>
+/// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4899B6
 // Broiler-Human:        PENDING
 public sealed class JsNativeCompiler : IVmNativeCompiler
 {
+    /// <summary>The MachineCode container version this compiler writes.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DC301D
+    // Broiler-Human:        PENDING
+    private const uint OutputFormatVersion = 2;
+
     /// <summary>The profile ID this compiler lowers from: broiler.javascript.</summary>
     public VmProfileId InputProfileId { get; } = VmProfileId.Parse("broiler.javascript");
 
     /// <summary>The profile ID this compiler emits: broiler.machinecode.</summary>
     public VmProfileId OutputProfileId { get; } = VmProfileId.Parse("broiler.machinecode");
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F3BEAA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=68F866
     // Broiler-Human:        PENDING
-    public bool CanCompile(VmFeatureManifestId manifestId)
-    {
-        var val = manifestId.ToString();
-        return val == "broiler.javascript" ||
-               val == "broiler.javascript.slice" ||
-               val == "broiler.javascript.numeric";
-    }
+    public bool CanCompile(VmFeatureManifestId manifestId) =>
+        string.Equals(manifestId.ToString(), JsNumericManifest.ManifestId, StringComparison.Ordinal);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=576F97
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5BBBDB
     // Broiler-Human:        PENDING
     public bool TryCompile(
         in VmArtifactDescriptor inputDescriptor,
@@ -59,64 +72,47 @@ public sealed class JsNativeCompiler : IVmNativeCompiler
         out string refusal)
     {
         outputDescriptor = default;
-        outputMachineCode = Array.Empty<byte>();
+        outputMachineCode = [];
 
-        var backendName = ResolveBackendName(targetArchitecture);
-        if (!JsNativeBackends.TryFind(backendName, out var backend))
+        // THE TARGET IS NAMED AND NEVER PROBED: a default read off the running machine would compile one
+        // source to two artifacts on two machines.
+        if (string.IsNullOrEmpty(targetArchitecture) || !JsNativeBackends.TryFind(targetArchitecture, out var backend))
         {
-            refusal = $"Unsupported native backend for architecture '{targetArchitecture}'.";
+            refusal =
+                $"the target `{targetArchitecture}` names no backend; name one of {string.Join(", ", JsNativeBackends.Names)}";
             return false;
         }
 
-        if (!TryExtractSections(
-            inputBytecode.Span,
-            out var maxOperandStack,
-            out var maxScopeSlots,
-            out var constants,
-            out var code,
-            out var functions,
-            out var regions,
-            out var entries,
-            out var existingEmission,
+        if (!JsArtifactReader.TryRead(inputBytecode.Span, out var image, out refusal))
+        {
+            return false;
+        }
+
+        if (!string.Equals(image.ManifestId, JsNumericManifest.ManifestId, StringComparison.Ordinal))
+        {
+            refusal = $"the artifact names `{image.ManifestId}`, and only `{JsNumericManifest.ManifestId}` compiles to a MachineCode artifact";
+            return false;
+        }
+
+        // ALWAYS EMITTED AND NEVER REUSED. An emission the input already carries was written by whoever
+        // wrote the input; copying it out would launder bytes nothing here checked.
+        if (!backend.TryEmit(
+            new JsAssembledProgram(
+                image.ManifestId, image.Code, image.Functions, image.ExceptionRegions, image.Constants,
+                image.MaximumOperandStack, image.MaximumScopeSlots),
+            out var emission,
             out refusal))
         {
             return false;
         }
 
-        JsNativeEmission emission;
-        if (existingEmission is not null && existingEmission.Architecture == backend.Architecture)
-        {
-            emission = existingEmission;
-        }
-        else
-        {
-            var manifestId = inputDescriptor.FeatureManifestId.ToString();
-            var assembled = new JsAssembledProgram(
-                manifestId,
-                code,
-                functions,
-                regions,
-                constants,
-                maxOperandStack,
-                maxScopeSlots);
-
-            if (!backend.TryEmit(assembled, out emission, out refusal))
-            {
-                return false;
-            }
-        }
-
-        // Emit the BMC\0 binary artifact
-        outputMachineCode = EmitBmcArtifact(backend.Architecture, maxOperandStack, maxScopeSlots, constants, emission, entries);
-
-        var outputManifest = backend.Architecture == JsNativeArchitecture.Arm64
-            ? VmFeatureManifestId.Parse("broiler.machinecode.arm64")
-            : VmFeatureManifestId.Parse("broiler.machinecode.x86_64");
-
+        outputMachineCode = EmitBmcArtifact(image, emission);
         outputDescriptor = new VmArtifactDescriptor(
             OutputProfileId,
-            1,
-            outputManifest,
+            (int)OutputFormatVersion,
+            VmFeatureManifestId.Parse(backend.Architecture == JsNativeArchitecture.Arm64
+                ? "broiler.machinecode.arm64"
+                : "broiler.machinecode.x86-64"),
             inputDescriptor.RequestedLimits,
             inputDescriptor.CallerIdentity);
 
@@ -124,397 +120,85 @@ public sealed class JsNativeCompiler : IVmNativeCompiler
         return true;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AA2F72
+    /// <summary>Frames the emission as the MachineCode profile's container.</summary>
+    /// <remarks>
+    /// The container's own writer is in the MachineCode assembly, which this one may not reference; the
+    /// slice-compiler root sees both and holds this method's bytes to that writer's.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=07B992
     // Broiler-Human:        PENDING
-    private static string ResolveBackendName(string targetArchitecture)
-    {
-        if (string.Equals(targetArchitecture, "arm64", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(targetArchitecture, JsNativeBackends.Arm64, StringComparison.OrdinalIgnoreCase))
-        {
-            return JsNativeBackends.Arm64;
-        }
-
-        if (string.Equals(targetArchitecture, "x86-64-sysv", StringComparison.OrdinalIgnoreCase))
-        {
-            return JsNativeBackends.X64SystemV;
-        }
-
-        if (string.Equals(targetArchitecture, "x86-64-win64", StringComparison.OrdinalIgnoreCase))
-        {
-            return JsNativeBackends.X64Windows;
-        }
-
-        // Default based on host OS
-        return OperatingSystem.IsWindows() ? JsNativeBackends.X64Windows : JsNativeBackends.X64SystemV;
-    }
-
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E58012
-    // Broiler-Human:        PENDING
-    private static bool TryExtractSections(
-        ReadOnlySpan<byte> artifact,
-        out uint maxOperandStack,
-        out uint maxScopeSlots,
-        out List<byte[]> constants,
-        out byte[] code,
-        out List<JsFunctionRow> functions,
-        out List<JsExceptionRegionRow> regions,
-        out List<(string Name, uint FunctionIndex)> entries,
-        out JsNativeEmission? existingEmission,
-        out string refusal)
-    {
-        maxOperandStack = 1024;
-        maxScopeSlots = 256;
-        constants = [];
-        code = [];
-        functions = [];
-        regions = [];
-        entries = [];
-        existingEmission = null;
-
-        if (artifact.Length < 4)
-        {
-            refusal = "Artifact payload too short.";
-            return false;
-        }
-
-        if (!artifact[..4].SequenceEqual(JavaScriptFormat.Magic))
-        {
-            refusal = "Invalid JavaScript artifact magic bytes.";
-            return false;
-        }
-
-        var offset = 4;
-        if (!TryReadVarUInt(artifact, ref offset, out var formatVersion))
-        {
-            refusal = "Could not read format version.";
-            return false;
-        }
-
-        if (!TryReadVarUInt(artifact, ref offset, out var manifestLen))
-        {
-            refusal = "Could not read manifest ID length.";
-            return false;
-        }
-
-        offset += (int)manifestLen;
-
-        if (!TryReadVarUInt(artifact, ref offset, out var sectionCount))
-        {
-            refusal = "Could not read section count.";
-            return false;
-        }
-
-        byte[]? nativeCode = null;
-        JsNativeSymbolRow[]? nativeSymbols = null;
-        JsNativeArchitecture nativeArch = JsNativeArchitecture.None;
-
-        for (var s = 0ul; s < sectionCount; s++)
-        {
-            if (!TryReadVarUInt(artifact, ref offset, out var kindVal))
-            {
-                refusal = "Could not read section kind.";
-                return false;
-            }
-
-            if (!TryReadVarUInt(artifact, ref offset, out var sectionLen))
-            {
-                refusal = "Could not read section length.";
-                return false;
-            }
-
-            if (offset + (int)sectionLen > artifact.Length)
-            {
-                refusal = "Section length exceeds payload.";
-                return false;
-            }
-
-            var sectionBody = artifact.Slice(offset, (int)sectionLen);
-            offset += (int)sectionLen;
-
-            var kind = (JsFormat.SectionKind)kindVal;
-            switch (kind)
-            {
-                case JsFormat.SectionKind.Limits:
-                    var limOff = 0;
-                    if (TryReadVarUInt(sectionBody, ref limOff, out var opStack) &&
-                        TryReadVarUInt(sectionBody, ref limOff, out var scSlots))
-                    {
-                        maxOperandStack = (uint)opStack;
-                        maxScopeSlots = (uint)scSlots;
-                    }
-                    break;
-
-                case JsFormat.SectionKind.Constants:
-                    var constOff = 0;
-                    if (TryReadVarUInt(sectionBody, ref constOff, out var constCount))
-                    {
-                        for (var c = 0ul; c < constCount; c++)
-                        {
-                            if (constOff >= sectionBody.Length) break;
-                            var tag = (JsFormat.ConstantTag)sectionBody[constOff++];
-                            var start = constOff - 1;
-                            switch (tag)
-                            {
-                                case JsFormat.ConstantTag.Undefined:
-                                case JsFormat.ConstantTag.Null:
-                                    constants.Add(sectionBody.Slice(start, 1).ToArray());
-                                    break;
-                                case JsFormat.ConstantTag.Boolean:
-                                    constOff += 1;
-                                    constants.Add(sectionBody.Slice(start, 2).ToArray());
-                                    break;
-                                case JsFormat.ConstantTag.Number:
-                                    constOff += 8;
-                                    constants.Add(sectionBody.Slice(start, 9).ToArray());
-                                    break;
-                                case JsFormat.ConstantTag.InternedName:
-                                case JsFormat.ConstantTag.String:
-                                    if (TryReadVarUInt(sectionBody, ref constOff, out var strLen))
-                                    {
-                                        constOff += (int)strLen;
-                                        constants.Add(sectionBody.Slice(start, constOff - start).ToArray());
-                                    }
-                                    break;
-
-                                // A sign byte and a length-prefixed magnitude (JSD-0033). Stepped
-                                // over whole, or every constant after it would be read misaligned.
-                                case JsFormat.ConstantTag.BigInt:
-                                    constOff += 1;
-                                    if (TryReadVarUInt(sectionBody, ref constOff, out var magnitudeLength))
-                                    {
-                                        constOff += (int)magnitudeLength;
-                                        constants.Add(sectionBody.Slice(start, constOff - start).ToArray());
-                                    }
-                                    break;
-                            }
-                        }
-                    }
-                    break;
-
-                case JsFormat.SectionKind.Code:
-                    code = sectionBody.ToArray();
-                    break;
-
-                case JsFormat.SectionKind.Entries:
-                    var entryOff = 0;
-                    if (TryReadVarUInt(sectionBody, ref entryOff, out var entCount))
-                    {
-                        for (var e = 0ul; e < entCount; e++)
-                        {
-                            if (TryReadVarUInt(sectionBody, ref entryOff, out var fnIdx) &&
-                                TryReadVarUInt(sectionBody, ref entryOff, out var nameLen))
-                            {
-                                var name = Encoding.UTF8.GetString(sectionBody.Slice(entryOff, (int)nameLen));
-                                entryOff += (int)nameLen;
-                                entries.Add((name, (uint)fnIdx));
-                            }
-                        }
-                    }
-                    break;
-
-                case JsFormat.SectionKind.Functions:
-                    var fnOff = 0;
-                    if (TryReadVarUInt(sectionBody, ref fnOff, out var fnCount))
-                    {
-                        for (var f = 0ul; f < fnCount; f++)
-                        {
-                            if (TryReadVarUInt(sectionBody, ref fnOff, out var name) &&
-                                TryReadVarUInt(sectionBody, ref fnOff, out var par) &&
-                                TryReadVarUInt(sectionBody, ref fnOff, out var sc) &&
-                                TryReadVarUInt(sectionBody, ref fnOff, out var op) &&
-                                TryReadVarUInt(sectionBody, ref fnOff, out var off) &&
-                                TryReadVarUInt(sectionBody, ref fnOff, out var len) &&
-                                TryReadVarUInt(sectionBody, ref fnOff, out var flg))
-                            {
-                                functions.Add(new JsFunctionRow(
-                                    (uint)name, (uint)par, (uint)sc, (uint)op, (uint)off, (uint)len, (uint)flg));
-                            }
-                        }
-                    }
-                    break;
-
-                case JsFormat.SectionKind.ExceptionRegions:
-                    var regOff = 0;
-                    if (TryReadVarUInt(sectionBody, ref regOff, out var regCount))
-                    {
-                        for (var r = 0ul; r < regCount; r++)
-                        {
-                            if (TryReadVarUInt(sectionBody, ref regOff, out var fnIdx) &&
-                                TryReadVarUInt(sectionBody, ref regOff, out var start) &&
-                                TryReadVarUInt(sectionBody, ref regOff, out var end) &&
-                                TryReadVarUInt(sectionBody, ref regOff, out var hOff) &&
-                                TryReadVarUInt(sectionBody, ref regOff, out var depth) &&
-                                TryReadVarUInt(sectionBody, ref regOff, out var height))
-                            {
-                                var hKind = (JsFormat.HandlerKind)sectionBody[regOff++];
-                                regions.Add(new JsExceptionRegionRow(
-                                    (uint)fnIdx, (uint)start, (uint)end, (uint)hOff, (uint)depth, (uint)height, hKind));
-                            }
-                        }
-                    }
-                    break;
-
-                case JsFormat.SectionKind.NativeCode:
-                    var nOff = 0;
-                    if (TryReadVarUInt(sectionBody, ref nOff, out var archVal) &&
-                        TryReadVarUInt(sectionBody, ref nOff, out var semVer) &&
-                        TryReadVarUInt(sectionBody, ref nOff, out var align) &&
-                        TryReadVarUInt(sectionBody, ref nOff, out var codeLen))
-                    {
-                        nativeArch = (JsNativeArchitecture)archVal;
-                        nativeCode = sectionBody.Slice(nOff, (int)codeLen).ToArray();
-                    }
-                    break;
-
-                case JsFormat.SectionKind.NativeSymbols:
-                    var sOff = 0;
-                    if (TryReadVarUInt(sectionBody, ref sOff, out var sCount))
-                    {
-                        var symList = new List<JsNativeSymbolRow>((int)sCount);
-                        for (var i = 0ul; i < sCount; i++)
-                        {
-                            if (TryReadVarUInt(sectionBody, ref sOff, out var sFnIdx) &&
-                                TryReadVarUInt(sectionBody, ref sOff, out var sOffVal))
-                            {
-                                symList.Add(new JsNativeSymbolRow((uint)sFnIdx, (uint)sOffVal));
-                            }
-                        }
-                        nativeSymbols = symList.ToArray();
-                    }
-                    break;
-            }
-        }
-
-        if (nativeCode is not null && nativeSymbols is not null)
-        {
-            existingEmission = new JsNativeEmission(nativeArch, 1, 16, nativeCode, nativeSymbols);
-        }
-
-        refusal = string.Empty;
-        return true;
-    }
-
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=551B8C
-    // Broiler-Human:        PENDING
-    private static byte[] EmitBmcArtifact(
-        JsNativeArchitecture arch,
-        uint maxOperandStack,
-        uint maxScopeSlots,
-        List<byte[]> encodedConstants,
-        JsNativeEmission emission,
-        List<(string Name, uint FunctionIndex)> entries)
+    private static byte[] EmitBmcArtifact(JsArtifactImage image, JsNativeEmission emission)
     {
         using var stream = new MemoryStream();
         using var writer = new BinaryWriter(stream, Encoding.UTF8, leaveOpen: true);
 
-        // BMC\0 magic
-        writer.Write((byte)'B');
-        writer.Write((byte)'M');
-        writer.Write((byte)'C');
-        writer.Write((byte)'\0');
+        writer.Write("BMC\0"u8);
+        writer.Write(OutputFormatVersion);
+        writer.Write((uint)emission.Architecture);
+        writer.Write(5u);
 
-        writer.Write(1u); // FormatVersion 1
-        var vmArch = arch switch
+        // Limits, with the pattern a binding nobody has initialised holds: the emitted code tests for it.
+        writer.Write(1u);
+        writer.Write(16u);
+        writer.Write(image.MaximumOperandStack);
+        writer.Write(image.MaximumScopeSlots);
+        writer.Write(JsNativeValues.UninitialisedBits);
+
+        // Constants. A name holds no number, and its slot is where the binding it names lives.
+        writer.Write(2u);
+        writer.Write(4u + ((uint)image.Constants.Count * 8));
+        writer.Write((uint)image.Constants.Count);
+
+        foreach (var constant in image.Constants)
         {
-            JsNativeArchitecture.X64Windows => 1u,
-            JsNativeArchitecture.X64SystemV => 2u,
-            JsNativeArchitecture.Arm64 => 3u,
-            _ => 1u,
-        };
-        writer.Write(vmArch);
-        writer.Write(5u); // 5 sections
-
-        // 1. Limits
-        writer.Write(1u); // SectionKind.Limits
-        writer.Write(8u);
-        writer.Write(maxOperandStack);
-        writer.Write(maxScopeSlots);
-
-        // 2. Constants (extract doubles)
-        var doubleList = new List<double>();
-        foreach (var c in encodedConstants)
-        {
-            if (c.Length == 9 && c[0] == (byte)JsFormat.ConstantTag.Number)
-            {
-                doubleList.Add(BinaryPrimitives.ReadDoubleLittleEndian(c.AsSpan(1, 8)));
-            }
-            else
-            {
-                doubleList.Add(0.0);
-            }
+            writer.Write(constant[0] == (byte)JsFormat.ConstantTag.Number
+                ? BinaryPrimitives.ReadDoubleLittleEndian(constant.AsSpan(1))
+                : 0.0);
         }
 
-        writer.Write(2u); // SectionKind.Constants
-        var constBytesLen = 4u + (uint)(doubleList.Count * 8);
-        writer.Write(constBytesLen);
-        writer.Write((uint)doubleList.Count);
-        foreach (var d in doubleList)
-        {
-            writer.Write(d);
-        }
-
-        // 3. NativeCode
-        writer.Write(3u); // SectionKind.NativeCode
+        writer.Write(3u);
         writer.Write((uint)emission.Code.Length);
         writer.Write(emission.Code);
 
-        // 4. NativeSymbols
-        writer.Write(4u); // SectionKind.NativeSymbols
-        var symBytesLen = 4u + (uint)(emission.Symbols.Length * 12);
-        writer.Write(symBytesLen);
+        writer.Write(4u);
+        writer.Write(4u + ((uint)emission.Symbols.Length * 12));
         writer.Write((uint)emission.Symbols.Length);
-        for (var i = 0; i < emission.Symbols.Length; i++)
+
+        for (var index = 0; index < emission.Symbols.Length; index++)
         {
-            var s = emission.Symbols[i];
-            var nextOffset = (i + 1 < emission.Symbols.Length) ? emission.Symbols[i + 1].Offset : (uint)emission.Code.Length;
-            var len = nextOffset >= s.Offset ? nextOffset - s.Offset : 0u;
-            writer.Write(s.FunctionIndex);
-            writer.Write(s.Offset);
-            writer.Write(len);
+            var symbol = emission.Symbols[index];
+            var end = index + 1 < emission.Symbols.Length
+                ? emission.Symbols[index + 1].Offset
+                : (uint)emission.Code.Length;
+            writer.Write(symbol.FunctionIndex);
+            writer.Write(symbol.Offset);
+            writer.Write(end - symbol.Offset);
         }
 
-        // 5. Entries
-        using var entryStream = new MemoryStream();
-        using var entryWriter = new BinaryWriter(entryStream, Encoding.UTF8, leaveOpen: true);
-        entryWriter.Write((uint)entries.Count);
-        foreach (var (name, fnIdx) in entries)
+        var entries = new List<byte>();
+        Append(entries, (uint)image.Entries.Count);
+
+        foreach (var (name, function) in image.Entries)
         {
-            entryWriter.Write(fnIdx);
-            var utf8 = Encoding.UTF8.GetBytes(name);
-            entryWriter.Write((uint)utf8.Length);
-            entryWriter.Write(utf8);
+            var text = Encoding.UTF8.GetBytes(name);
+            Append(entries, function);
+            Append(entries, (uint)text.Length);
+            entries.AddRange(text);
         }
-        entryWriter.Flush();
-        var entryBytes = entryStream.ToArray();
 
-        writer.Write(5u); // SectionKind.Entries
-        writer.Write((uint)entryBytes.Length);
-        writer.Write(entryBytes);
-
+        writer.Write(5u);
+        writer.Write((uint)entries.Count);
+        writer.Write(entries.ToArray());
         writer.Flush();
         return stream.ToArray();
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FF412B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=8D31EC
     // Broiler-Human:        PENDING
-    private static bool TryReadVarUInt(ReadOnlySpan<byte> span, ref int offset, out ulong value)
+    private static void Append(List<byte> buffer, uint value)
     {
-        value = 0;
-        var shift = 0;
-        while (offset < span.Length)
-        {
-            var b = span[offset++];
-            value |= (ulong)(b & 0x7F) << shift;
-            if ((b & 0x80) == 0)
-            {
-                return true;
-            }
-            shift += 7;
-            if (shift >= 64)
-            {
-                return false;
-            }
-        }
-        return false;
+        Span<byte> bytes = stackalloc byte[4];
+        BinaryPrimitives.WriteUInt32LittleEndian(bytes, value);
+        buffer.AddRange(bytes);
     }
 }

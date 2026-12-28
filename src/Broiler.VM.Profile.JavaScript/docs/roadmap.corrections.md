@@ -180,6 +180,7 @@ rather than a decision record.
 | [JSC-335](#jsc-335) | the support table's rows on locale-sensitive and on calendar and time-zone behaviour | Each names the shared library its algorithms are in, as the number row does since JSC-297 | the shared JavaScript libraries programme's SJL-16.3; [JSD-0085](decisions/0085-the-profile-on-the-shared-intl-library.md), [JSD-0077](decisions/0077-the-profile-on-the-shared-time-zones-and-calendars.md) |
 | [JSC-336](#jsc-336) | the artifact format's section kinds, the diagnostic registry and the retained corpus | A class's superclass expression and computed keys are strict in a sloppy unit, by an optional section, kind 17 | [JSD-0091](decisions/0091-class-code-is-strict-in-a-sloppy-unit.md) |
 | [JSC-337](#jsc-337) | the plan's references to the shared JavaScript libraries programme as work to come, and two rows of the release gate | The programme's work is done, a System V native floor is filed, and a security policy exists | The programme's [exit reading](../../../docs/javascript-shared-libraries/milestones/sjl-16-exit-reading.md) |
+| [JSC-338](#jsc-338) | the backend roadmap's paragraph on the `BMC` compiler, and its repair-or-retire task | `JsNativeCompiler` and the MachineCode profile are repaired, for the numeric manifest alone | The owner's direction of 2026-12-28 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14477,3 +14478,15 @@ and the rows `G9-wide-native-ratchet` and `G13-no-security-intake` of [`release-
 open until the owner has switched private reporting on.
 
 **Authority and date.** The programme's [exit reading](../../../docs/javascript-shared-libraries/milestones/sjl-16-exit-reading.md) and the owner's answers 245a and 246a. 2026-12-27.
+
+### JSC-338
+
+**Where:** [`roadmap.backends.md`](roadmap.backends.md), "Current execution behavior", its paragraph on `JsNativeCompiler`.
+
+**What they said.** "The separate `JsNativeCompiler` / `VmRuntime.CompileToMachineCode` path targeting a `BMC` artifact is broken and is not the CLI path above."
+
+**What replaced it.** The path compiles a `broiler.javascript.numeric` artifact, and the MachineCode profile verifies it through a scan its composition supplies, arms it and
+answers what the interpreter answers. It is still not the CLI path, it refuses `broiler.javascript.wide`, and its artifact carries no bytecode to re-emit. The
+[task](../../../docs/tasks/repair-or-retire-js-native-compiler.md) records what was wrong, including an out-of-bounds binding slab it had not named. No support claim follows.
+
+**Authority and date.** The owner's direction to repair what is defunct. 2026-12-28.

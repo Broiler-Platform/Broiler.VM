@@ -41,7 +41,7 @@ their [ledger](../../../docs/universal-bytecode.status.md) records; naming them 
 additional execution path.
 
 The separate `JsNativeCompiler` / `VmRuntime.CompileToMachineCode` path targeting a `BMC` artifact
-is broken and is not the CLI path above. Its [repair-or-retire task](../../../docs/tasks/repair-or-retire-js-native-compiler.md)
+compiles the numeric manifest alone and is not the CLI path above *(corrected: [JSC-338](roadmap.corrections.md#jsc-338); it was broken until 2026-12-28)*. Its [repair-or-retire task](../../../docs/tasks/repair-or-retire-js-native-compiler.md)
 records the defects and the focused reproduction. These implementation observations advance no
 milestone, issue no support claim and establish no performance result.
 
