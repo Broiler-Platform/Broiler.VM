@@ -14553,6 +14553,9 @@ does, because its artifact carries the JavaScript one whole and verifying it doe
 instruction the engine's loop has no arm for is stepped through the dispatch body in one mode for all of them and not one for each, which had a short program
 wait for that body to be compiled once for every such opcode it used.
 
+**What the default costs.** Every program, and every source an `eval` or an `import()` loads, is translated before it runs and verified in both of the
+shapes its artifact carries, so a program that mostly loads code does more work than under `--no-ubc`.
+
 **What it is not.** Not decision UBC-D-1: nothing is retired, and no support claim or figure follows.
 
 **Authority and date.** The owner's decision, 2026-12-28.
