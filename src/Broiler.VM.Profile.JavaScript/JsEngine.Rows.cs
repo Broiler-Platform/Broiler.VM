@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using Broiler.VM.Abstractions;
 using Broiler.VM.Profile.JavaScript.Format;
 
 namespace Broiler.VM.Profile.JavaScript;
@@ -110,11 +111,14 @@ internal sealed partial class JsEngine
         }
     }
 
-    /// <summary>Whether a frame of this run has a handler for a throw out of the one on top.</summary>
+    /// <summary>
+    /// Whether a frame of this run has a handler for a throw out of the one on top. Where none has, what the run
+    /// owes is charged.
+    /// </summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
     // Broiler-Falsified-If: it answers false while a handler of the run covers the instruction its frame stands at
     // Broiler-Human:        PENDING
-    private static bool Handled(JsNativeActivation root, JsNativeActivation top)
+    private bool Handled(JsNativeActivation root, JsNativeActivation top)
     {
         while (true)
         {
@@ -125,6 +129,9 @@ internal sealed partial class JsEngine
 
             if (ReferenceEquals(top, root))
             {
+                // The throw leaves the run, and this is a filter: a refusal is the meter's to remember.
+                _ = meter.TryCharge(VmBudgetDimension.Fuel, (ulong)Math.Max(owed, 0));
+                owed = 0;
                 return false;
             }
 
@@ -765,6 +772,7 @@ internal sealed partial class JsEngine
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-Falsified-If: it answers another truth value, or charges another amount, than the dispatch body's arm for the opcode
     // Broiler-Human:        PENDING
     private bool ComparedSlowly(JsOpcode opcode, JsValue left, JsValue right)
     {

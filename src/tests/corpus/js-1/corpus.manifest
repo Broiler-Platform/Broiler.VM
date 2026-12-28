@@ -189,5 +189,5 @@ class-code-runs-out-of-order|2e9abde4e9f6e43cacebd43d3f46648cd078c910924acd851bd
 class-code-sound-rows-that-verify|5aaa20e9d6fc180d77b0f56e6fcf6f13bba5877df962bd1d45132050bc680916|wide|Normal|NormalCompleted|0|1|-|-|-
 class-code-writes-the-lowering-marked|2749a7a7df95fa10278f6ace2f892e626f2b6eda885166103d13fb671a050560|wide|Normal|NormalCompleted|0|0TTR0|-|-|-
 class-code-across-a-yield-and-a-catch|e1933cb7812d84f751705932bf1cf2a7dd743ec829691bb7e819db49ec287181|wide|Normal|NormalCompleted|0|T1|-|-|-
-universal-a-program-in-both-bodies|fba449b5c2b6f510d46d14436b53b7d07dbe699de4ea00a339134ca2a8010d21|universal|Normal|NormalCompleted|0|50|-|-|-
-universal-code-that-is-not-the-translation|22d680dcb1484a5863f4e696838f3c2c42fac91911a69888178ea2865c44cd09|universal|InvalidArtifact|InconsistentStructure|1635|-|-|-|-
+universal-a-program-in-both-bodies|387506a1c52ed03513a7923af1ef0eadcfb58214fa92ef00fd16d6614f8dab8f|universal|Normal|NormalCompleted|0|4202222|-|-|-
+universal-code-that-is-not-the-translation|eea075bcad1e9bdbdb5741e8ac5a84bb5d619a8111f0dda83bf708cc8421a653|universal|InvalidArtifact|InconsistentStructure|1635|-|-|-|-

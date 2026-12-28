@@ -26,11 +26,11 @@ internal static class UniversalCorpus
     /// <summary>Every entry of the container.</summary>
     internal static CorpusEntry[] Build()
     {
-        var sound = Translated("function area(w, h) { return w * h; } area(6, 7) + area('2', 4);");
+        var sound = Translated("function area(w, h) { var s = 0; for (var i = 0; i < h; i++) { s += w; } return s; } area(6, 7) + area('2', 4);");
 
         return
         [
-            new("universal-a-program-in-both-bodies", Mode, "Normal", "NormalCompleted", 0, "50", "-", "-", "-", Written(sound, sound.Code.ToArray())),
+            new("universal-a-program-in-both-bodies", Mode, "Normal", "NormalCompleted", 0, "4202222", "-", "-", "-", Written(sound, sound.Code.ToArray())),
             new(
                 "universal-code-that-is-not-the-translation", Mode, "InvalidArtifact", "InconsistentStructure",
                 (int)JavaScriptDiagnosticCode.UniversalCodeNotTheTranslation, "-", "-", "-", "-", Written(sound, Damaged(sound))),

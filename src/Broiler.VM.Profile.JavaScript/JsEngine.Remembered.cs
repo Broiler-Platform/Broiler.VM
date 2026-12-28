@@ -14,25 +14,30 @@ internal struct JsPath
 {
     /// <summary>The shape of the object the lookup began at.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it is the shape of another object than the one the path was walked from
     // Broiler-Human:        PENDING
     internal JsShape? Shape;
 
     /// <summary>The object up its prototype chain that has the property, or null for the object itself.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the property the path was walked to is another object's
     // Broiler-Human:        PENDING
     internal JsObject? Holder;
 
     /// <summary>For a write that adds the property, the shape it leads to.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: adding the property to an object of the first shape leads to another shape
     // Broiler-Human:        PENDING
     internal JsShape? Next;
 
     /// <summary>The epoch the path up the chain was walked in.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it is later than the walk it dates
     // Broiler-Human:        PENDING
     internal long Epoch;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the holder keeps another property in that slot
     // Broiler-Human:        PENDING
     internal int Slot;
 }
@@ -52,18 +57,22 @@ internal struct JsRemembered
     internal int Pc;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it is a path another instruction walked
     // Broiler-Human:        PENDING
     internal JsPath First;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it is a path another instruction walked
     // Broiler-Human:        PENDING
     internal JsPath Second;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: a later declaration of the name replaced it and the epoch did not move
     // Broiler-Human:        PENDING
     internal JsLexicalBinding? Binding;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it is not the realm the global name was looked up in
     // Broiler-Human:        PENDING
     internal JsRealm? Realm;
 }
@@ -233,6 +242,7 @@ internal sealed partial class JsEngine
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: the entry it writes keeps a binding or a realm of a global lookup beside the path
     // Broiler-Human:        PENDING
     private void Remember(JsProgram program, int pc, in JsPath path)
     {
@@ -243,6 +253,8 @@ internal sealed partial class JsEngine
             entry.Second = entry.First;
         }
 
+        entry.Binding = null;
+        entry.Realm = null;
         entry.First = path;
     }
 
@@ -434,6 +446,7 @@ internal sealed partial class JsEngine
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: the entry it writes is dated before the lookup it records
     // Broiler-Human:        PENDING
     private void RememberGlobal(JsProgram program, int pc, JsLexicalBinding? binding, JsPath path)
     {

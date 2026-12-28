@@ -74,6 +74,11 @@ internal sealed partial class JsEngine
     // Broiler-Human:        PENDING
     internal JsValue Bitwise(JsOpcode opcode, JsValue leftValue, JsValue rightValue)
     {
+        if (leftValue.IsNumber && rightValue.IsNumber)
+        {
+            return Bits(opcode, leftValue.AsNumber(), rightValue.AsNumber());
+        }
+
         var left = ToNumeric(leftValue);
         var right = ToNumeric(rightValue);
 
@@ -82,18 +87,34 @@ internal sealed partial class JsEngine
             return BigIntBinary(opcode, left, right);
         }
 
-        var a = left.AsNumber();
-        var b = right.AsNumber();
+        return Bits(opcode, left.AsNumber(), right.AsNumber());
+    }
 
-        return opcode switch
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static JsValue Bits(JsOpcode opcode, double left, double right)
+    {
+        var a = Int32Of(left);
+        var b = Int32Of(right);
+
+        return JsValue.Number(opcode switch
         {
-            JsOpcode.BitwiseOr => JsValue.Number(IntegerConversions.ToInt32(a) | IntegerConversions.ToInt32(b)),
-            JsOpcode.BitwiseAnd => JsValue.Number(IntegerConversions.ToInt32(a) & IntegerConversions.ToInt32(b)),
-            JsOpcode.BitwiseXor => JsValue.Number(IntegerConversions.ToInt32(a) ^ IntegerConversions.ToInt32(b)),
-            JsOpcode.ShiftLeft => JsValue.Number(IntegerConversions.ToInt32(a) << (int)(IntegerConversions.ToUint32(b) & 31)),
-            JsOpcode.ShiftRight => JsValue.Number(IntegerConversions.ToInt32(a) >> (int)(IntegerConversions.ToUint32(b) & 31)),
-            _ => JsValue.Number(IntegerConversions.ToUint32(a) >> (int)(IntegerConversions.ToUint32(b) & 31)),
-        };
+            JsOpcode.BitwiseOr => a | b,
+            JsOpcode.BitwiseAnd => a & b,
+            JsOpcode.BitwiseXor => a ^ b,
+            JsOpcode.ShiftLeft => a << (b & 31),
+            JsOpcode.ShiftRight => a >> (b & 31),
+            _ => (double)((uint)a >> (b & 31)),
+        });
+    }
+
+    /// <summary>ToInt32, which most operands of a bit operation are already.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static int Int32Of(double value)
+    {
+        var whole = (int)value;
+        return whole == value ? whole : IntegerConversions.ToInt32(value);
     }
 
     /// <summary>

@@ -187,6 +187,7 @@ internal sealed partial class JsEngine
 
     /// <summary>What a frame of a run is charged on entry: a call, less the check of a stack it does not use.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: a guest call that is a frame is charged otherwise than one through the host
     // Broiler-Human:        PENDING
     private void EnterFrame()
     {
@@ -202,6 +203,7 @@ internal sealed partial class JsEngine
     private int depthHeld;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it is not the number of calls that stand
     // Broiler-Human:        PENDING
     private int depthUsed;
 

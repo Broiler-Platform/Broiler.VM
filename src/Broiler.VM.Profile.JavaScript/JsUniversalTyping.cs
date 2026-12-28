@@ -855,11 +855,54 @@ internal sealed class JsUniversalTyping
         return false;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=7CE620
+    /// <summary>Whether the unit's loops are arithmetic nearly throughout.</summary>
+    /// <remarks>
+    /// An instruction of the engine's costs a typed body a call out of it, which is worth several of the engine's
+    /// own steps, where the untyped body stays in the engine's loop. So a loop has to have many word instructions
+    /// for each of the engine's before typing it is a saving.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
     // Broiler-Human:        PENDING
-    private bool Worthwhile() => states.Any(entry =>
-        Kind(entry.Key, (JsOpcode)code[entry.Key], entry.Value.Stack) is Shape.Number or Shape.Truth && (JsOpcode)code[entry.Key] is not
-            (JsOpcode.LoadConstant or JsOpcode.LoadTrue or JsOpcode.LoadFalse) && !boxed.Contains(entry.Key));
+    private bool Worthwhile()
+    {
+        const int WordsForEach = 12;
+        var looped = new bool[end - start];
+
+        foreach (var at in states.Keys)
+        {
+            if (JsOpcodes.HasCodeTarget((JsOpcode)code[at]) && Operand(at) is var target && target <= (uint)at)
+            {
+                looped.AsSpan((int)target - start, at - (int)target + 1).Fill(true);
+            }
+        }
+
+        int words = 0, engine = 0;
+
+        foreach (var (at, state) in states)
+        {
+            if (!looped[at - start])
+            {
+                continue;
+            }
+
+            switch (Kind(at, (JsOpcode)code[at], state.Stack))
+            {
+                case Shape.Engine or Shape.NumberFromValues or Shape.IndexNumber:
+                    engine++;
+                    break;
+
+                case Shape.Scoped when !TryVariable(at, state.Scopes, out _):
+                    engine++;
+                    break;
+
+                case Shape.Number or Shape.Truth or Shape.Words when !boxed.Contains(at):
+                    words++;
+                    break;
+            }
+        }
+
+        return words != 0 && engine * WordsForEach <= words;
+    }
 
     // ---- writing -------------------------------------------------------------------------------------
 

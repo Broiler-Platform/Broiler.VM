@@ -330,6 +330,7 @@ internal class JsObject
 
     /// <summary>The shape now, or null for an object that has none a lookup may have seen.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it is a shape the object had before its last change of layout
     // Broiler-Human:        PENDING
     internal JsShape? Shape => shape;
 
@@ -365,6 +366,7 @@ internal class JsObject
 
     /// <summary>Where an own data property is, and whether it may be written, or minus one for none and minus two for an accessor.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: it answers a slot for an accessor, or says a read-only property may be written
     // Broiler-Human:        PENDING
     internal int FindData(string key, out bool writable)
     {
@@ -397,6 +399,7 @@ internal class JsObject
 
     /// <summary>The empty shape of an object of this one's kind and prototype, or null where it has to own its table.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: the shape answered is of another kind or prototype than the object's
     // Broiler-Human:        PENDING
     private JsShape? Rooted()
     {
@@ -410,6 +413,7 @@ internal class JsObject
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: it answers a slot whose key is another, or a slot past the object's own count
     // Broiler-Human:        PENDING
     private int Find(string key, out JsPropertyAttributes attributes)
     {
@@ -450,6 +454,7 @@ internal class JsObject
 
     /// <summary>Leaves the shared shapes for a table of this object's own.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-Falsified-If: the table shares an array with the shape the object leaves
     // Broiler-Human:        PENDING
     private void TakeTable()
     {

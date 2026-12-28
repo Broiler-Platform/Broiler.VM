@@ -537,6 +537,19 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
         return false;
     }
 
+    /// <summary>The most fuel the loop runs up before it charges it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private const ulong FuelLot = 64;
+
+    /// <summary>Whether everything before the instruction is charged before it runs.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: an instruction whose effect outlasts a refused charge, or that leaves the frame, is answered false
+    // Broiler-Human:        PENDING
+    private static bool Observed(UbcInstructionRow? row, byte opcode) => row is not null
+        ? row.Kind != UbcInstructionKind.Primitive || row.Primitive is not { } primitive || UbcPrimitives.IsRegionAccess(primitive)
+        : (UbcOpcode)opcode is UbcOpcode.Return or UbcOpcode.Call or UbcOpcode.Trap;
+
     /// <summary>The loop.</summary>
     // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=5; Fingerprint=2EF17C
     // Broiler-Falsified-If: a common row is executed with another meaning than Appendix A gives it, or a family status its row's kind does not admit is acted on rather than answered as a contract violation
@@ -545,6 +558,7 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
     {
         var activation = Activation();
         var executed = false;
+        var due = 0UL;
 
     Reload:
         var frame = frames[depth - 1];
@@ -570,6 +584,12 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
                 if (executed && (index < spanFrom || index >= spanTo))
                 {
                     frames[depth - 1].Index = index;
+
+                    if (due != 0 && !meter.Spend(due))
+                    {
+                        return Finish(Stop());
+                    }
+
                     running = true;
                     return default;
                 }
@@ -580,9 +600,19 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
             ref readonly var ins = ref instructions.ItemRef(index);
             var row = ins.Row;
 
-            if (!meter.Spend(row?.Cost ?? 1U))
+            // CHARGED IN SMALL LOTS, and always before an instruction whose effect outlives a refusal or can be
+            // seen from outside the operation: a family's own, a region's, a call, a return and a trap. The verdict
+            // is the one a charge for each instruction would give, as it is for emitted code.
+            due += row?.Cost ?? 1U;
+
+            if (due >= FuelLot || Observed(row, ins.Opcode))
             {
-                return Finish(Stop());
+                if (!meter.Spend(due))
+                {
+                    return Finish(Stop());
+                }
+
+                due = 0;
             }
 
             var wordTop = stackWords + ins.WordHeight;
@@ -607,6 +637,11 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
 
                     if (result.Trap != UbcTrapCode.None)
                     {
+                        if (due != 0 && !meter.Spend(due))
+                        {
+                            return Finish(Stop());
+                        }
+
                         return Finish(Trapped(ref activation, program, row, result.Trap));
                     }
 

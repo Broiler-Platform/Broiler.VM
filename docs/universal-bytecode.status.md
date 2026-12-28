@@ -108,8 +108,10 @@ JavaScript family; both product families and the fixture family run in the bytec
 Four rows move to `In progress` under update rule 4, because each owns code, and **none claims a clause**: no
 bundle is collected, and the emitter's design departs from the one UBC-5 plans, as
 [ADR 0013](adr/0013-the-universal-bytecode-extraction-record.md)'s section of that date records. Nothing is
-retired, decision UBC-D-1 stays open, and no speed is claimed: in the universal container a program that is
-mostly property access and calls does the same engine work as in the profile's own, with a translation before it.
+retired, decision UBC-D-1 stays open, and no speed is claimed. *(Corrected later on 2026-12-28: this said that in the
+universal container a program that is mostly property access and calls does the same engine work as in the
+profile's own. It no longer does: the engine runs an untyped body in a loop of its own there, by the profile's
+correction JSC-340.)*
 
 ## 1. Reading this ledger
 

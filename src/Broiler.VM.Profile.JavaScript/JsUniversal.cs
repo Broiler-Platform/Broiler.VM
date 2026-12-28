@@ -54,6 +54,12 @@ public static class JsUniversal
     // Broiler-Human:        PENDING
     internal const uint TableVersion = 1;
 
+    /// <summary>The translator's version: it moves whenever a program's translation does.</summary>
+    /// <remarks>Version 2 writes a typed body only for a function that loops.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private const uint TranslatorVersion = 2;
+
     // Three JavaScript instructions have an effect their operand decides otherwise than by counting, and
     // one effect to a row is the table's rule: the other effect is a row under a byte no opcode takes.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C13523
@@ -97,7 +103,7 @@ public static class JsUniversal
 
         universal = UbcArtifactWriter.Write(new UbcArtifact(
             new UbcHeader(
-                UbcFormat.FormatVersion, JavaScriptProfile.Id.ToString(), JsFormat.ManifestId, UbcFormat.BytecodeForm, "broiler.javascript.translator", 1),
+                UbcFormat.FormatVersion, JavaScriptProfile.Id.ToString(), JsFormat.ManifestId, UbcFormat.BytecodeForm, "broiler.javascript.translator", TranslatorVersion),
             [new UbcFamilyEntry(Slot, JavaScriptProfile.Id.ToString(), TableVersion, JsFormat.ManifestId)],
             [new UbcSignature([], [])],
             code.Units,
@@ -846,12 +852,13 @@ internal sealed class JsUniversalPlane(JsValue[] stack) : IUbcValuePlane
     public void Clear(int start, int count) => Array.Clear(Stack, start, count);
 }
 
-/// <summary>The family's handlers: each instruction is the engine's own arm for it, one step at a time.</summary>
+/// <summary>The family's handlers: each instruction is the engine's own arm for it.</summary>
 /// <remarks>
 /// <b>The engine keeps its activations.</b> A call, a generator's resumption, a module's evaluation and a
 /// callback out of the library all start a unit through <see cref="JsEngine"/>, which runs it on the
 /// composed form's runner; so this family is hosted, and the members a family that owns no lifecycle would
-/// need are never asked for.
+/// need are never asked for. In a typed body it is handed one instruction at a time. An untyped one is all this
+/// family's, so its first instruction takes the run to the end of the activation (<see cref="JsEngine.RunRows"/>).
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=307270
 // Broiler-Falsified-If: an instruction is given another meaning than the interpreter's arm for it

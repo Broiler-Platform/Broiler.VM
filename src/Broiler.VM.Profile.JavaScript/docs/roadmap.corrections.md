@@ -182,6 +182,7 @@ rather than a decision record.
 | [JSC-337](#jsc-337) | the plan's references to the shared JavaScript libraries programme as work to come, and two rows of the release gate | The programme's work is done, a System V native floor is filed, and a security policy exists | The programme's [exit reading](../../../docs/javascript-shared-libraries/milestones/sjl-16-exit-reading.md) |
 | [JSC-338](#jsc-338) | the backend roadmap's paragraph on the `BMC` compiler, and its repair-or-retire task | `JsNativeCompiler` and the MachineCode profile are repaired, for the numeric manifest alone | The owner's direction of 2026-12-28 |
 | [JSC-339](#jsc-339) | the backend roadmap's sentence that the JavaScript migration to the universal bytecode is unfinished; the diagnostic registry and the retained corpus | The profile declares a universal bytecode family, opt-in, beside its own container | The owner's direction of 2026-12-28 |
+| [JSC-340](#jsc-340) | JSC-339's account of how the universal form runs an untyped body, a call and a property access | An untyped body runs in the engine's own loop, with guest calls as frames; objects share layouts, and an instruction remembers the way to a property | The owner's direction of 2026-12-28 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14509,3 +14510,27 @@ form, the baseline native form and the value form are unchanged, and the migrati
 support claim and no claim about speed follows.
 
 **Authority and date.** The owner's direction to implement the universal bytecode fully. 2026-12-28.
+
+### JSC-340
+
+**Where:** [JSC-339](#jsc-339), its sentences on what runs a universal activation.
+
+**What they said.** "The engine keeps its own activations and is handed instructions one at a time by the composed form's loop." And: "Everything else -
+property access, calls, strings, objects - runs in the engine in either form."
+
+**What replaced it.** The second sentence stands. The first holds of a typed body alone. An untyped body is the family's from end to end, so the loop
+hands over its first instruction and hears of it again when the activation is over. In between, the engine runs the instructions in one loop, from the
+JavaScript code the universal code was proved to be the translation of, and an ordinary guest function it calls or constructs by is a frame of that run
+and not a call of the host's. A function gets a typed body only where it loops. Fuel is still one unit an instruction, charged in lots of at most
+sixty-four, ahead of anything that is not the engine's own work. A level of call depth just left is kept for the next call, thirty-two at most while a
+call stands and none once none does, so the ceiling refuses the same call it refused before.
+
+**In every form,** an object's keys and attributes are a layout that objects built alike under one prototype share, or a table of its own once it is
+changed otherwise; what a program can see of an object is unchanged. **In the universal container alone,** an instruction that names a property, a
+method or a global remembers the way it went, and goes by it while the layouts on the way are the same.
+
+**What it does not change.** Emitted code still holds words and no language value, so a property access and a call are the engine's work in the x86-64
+form too, and that form gains on the bytecode one only where a typed body does arithmetic. The profile's own container and its native and value forms
+run calls and accesses as they did. No support claim and no figure follows.
+
+**Authority and date.** The owner's direction to speed up object access and calls in the universal form. 2026-12-28.

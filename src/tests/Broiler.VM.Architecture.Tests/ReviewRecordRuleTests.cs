@@ -1429,7 +1429,14 @@ public sealed class ReviewRecordRuleTests
         // the translation with its hook and handlers, the table of dispatch arms, the engine's half, and the typed
         // bodies. The emitter writes bytes a process executes, which is a reason to read it first. Nothing in the
         // ten has been read by a human. The count read 318 before.
-        Assert.Equal(328, AssuranceSources.Files.Count);
+        //
+        // AND THE LAYOUTS, THE REMEMBERED LOOKUPS AND THE RUN OF THE FAMILY'S OWN INSTRUCTIONS (2026-12-28, JSC-340)
+        // ADDED THREE, in the JavaScript profile: JsShape.cs, what objects built alike share; JsEngine.Remembered.cs,
+        // which answers a property by the way an instruction went before, so that a change it does not notice is a
+        // wrong answer; and JsEngine.Rows.cs, the loop an untyped universal body runs in with the guest calls it makes.
+        // They are covered on the same terms as every other product file, and nothing in them has been read by a human.
+        // The count read 328 before.
+        Assert.Equal(331, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(
