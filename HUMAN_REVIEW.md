@@ -634,7 +634,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: emitted code is entered for a program another verifier admitted, or an exception unwinds through an emitted frame
 - `Broiler.VM.Emitter.X86.UbcX86Runner.current` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `1CE1C5`, PENDING
   - Falsified if: it names a run other than the innermost one on this thread while emitted code is entered
-- `Broiler.VM.Emitter.X86.UbcX86Runner.Run(UbcMachine)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `9395D5`, PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Run(UbcMachine)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `D9D7D6`, PENDING
   - Falsified if: emitted code is entered with a context, a frame or an address that is not of the operation on top, or an exception crosses an emitted frame
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Execute(int, long, long)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `CB2FC8`, PENDING
   - Falsified if: it answers one when execution goes on anywhere but right after the span in the same frame

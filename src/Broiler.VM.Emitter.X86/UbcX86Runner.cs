@@ -147,7 +147,7 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
     private static Pass? current;
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=9395D5
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=D9D7D6
     // Broiler-Falsified-If: emitted code is entered with a context, a frame or an address that is not of the operation on top, or an exception crosses an emitted frame
     // Broiler-Human:        PENDING
     public override void Run(UbcMachine machine)
@@ -188,7 +188,10 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
                 if (run.Failure is { } failure)
                 {
                     run.Failure = null;
-                    System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw(failure);
+
+                    // Thrown anew and not with its trace kept: a hosted engine nests a run per guest call, and
+                    // a trace that grows by every level makes unwinding cost the square of the depth.
+                    throw failure;
                 }
             }
         }
