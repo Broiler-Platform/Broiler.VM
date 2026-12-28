@@ -56,7 +56,7 @@ internal sealed partial class JsEngine
     /// can never run again.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=80C159
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=AFA905
     // Broiler-Falsified-If: an async call whose body is already on the interpreter's stack is resumed again, or a program that awaits without end is a hang rather than an exhaustion
     // Broiler-Human:        PENDING
     private void ResumeAsync(JsAsyncCall call, JsResumeMode mode, JsValue carried)
@@ -344,7 +344,7 @@ internal sealed partial class JsEngine
     /// left unanswered is a promise pending for ever.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=3FCF57
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=97634E
     // Broiler-Falsified-If: an async generator whose body is on the interpreter's stack is resumed again, or an `await` inside an async generator body settles a request the way a `yield` does
     // Broiler-Human:        PENDING
     private void ResumeAsyncGenerator(JsAsyncGenerator generator, JsResumeMode mode, JsValue carried)

@@ -14521,7 +14521,7 @@ property access, calls, strings, objects - runs in the engine in either form."
 **What replaced it.** The second sentence stands. The first holds of a typed body alone. An untyped body is the family's from end to end, so the loop
 hands over its first instruction and hears of it again when the activation is over. In between, the engine runs the instructions in one loop, from the
 JavaScript code the universal code was proved to be the translation of, and an ordinary guest function it calls or constructs by is a frame of that run
-and not a call of the host's. A function gets a typed body only where it loops. Fuel is still one unit an instruction, charged in lots of at most
+and not a call of the host's. A function gets a typed body only where it loops and its loops are arithmetic nearly throughout. Fuel is still one unit an instruction, charged in lots of at most
 sixty-four, ahead of anything that is not the engine's own work. A level of call depth just left is kept for the next call, thirty-two at most while a
 call stands and none once none does, so the ceiling refuses the same call it refused before.
 

@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   21
 // Annotated:        21/21
-// Exempt:           50
+// Exempt:           52
 // Human-reviewed:   0/21
 // IP risk:          Low
 // Security risk:    Critical
@@ -509,12 +509,12 @@ internal sealed class JsProgram : IVmVerifiedState
     // Broiler-Human:        PENDING
     internal JsUniversalProgram? Universal { get; set; }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E43854
     // Broiler-Human:        PENDING
     private static int serials;
 
     /// <summary>A number that spreads the instructions of different programs over a table.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1AB97D
     // Broiler-Human:        PENDING
     internal int Serial { get; } = System.Threading.Interlocked.Add(ref serials, 7919) & 0x3FFFFFFF;
 

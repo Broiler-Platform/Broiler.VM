@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   17
-// Annotated:        17/17
+// Relevant units:   18
+// Annotated:        18/18
 // Exempt:           53
-// Human-reviewed:   0/17
-// IP risk:          None
+// Human-reviewed:   0/18
+// IP risk:          Low
 // Security risk:    High
 // Criteria:         5/5
 // Resource impact:  4/10 max
-// Unverified:       17
+// Unverified:       18
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -446,7 +446,7 @@ internal sealed class JsReturnSignal : Exception
 internal sealed class JsGenerator : JsObject
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E4212B
     // Broiler-Human:        PENDING
     internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
 

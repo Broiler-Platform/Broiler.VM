@@ -44,7 +44,7 @@ internal sealed partial class JsEngine
     /// A throw no region of the unit catches leaves the runner as the exception it is and unwinds through
     /// here, as it unwinds through the interpreter's own frames.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=285538
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=24D90D
     // Broiler-Falsified-If: an activation is entered at another instruction, height or scope than the interpreter would enter it at
     // Broiler-Human:        PENDING
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -122,7 +122,7 @@ internal sealed partial class JsEngine
     /// Each arm calls what the dispatch body's arm for the opcode calls, in its order. What needs the body's
     /// own state - a suspension, a scope walk that finds nothing, a name through an eval view - is left to it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=551DED
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=E0B702
     // Broiler-Falsified-If: an arm answers another value, another order of effects or another strictness than the dispatch body's arm
     // Broiler-Human:        PENDING
     internal JsQuickAnswer Quick(JsNativeActivation act, JsOpcode opcode, int pc, int at)
@@ -317,7 +317,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Runs one of the family's own instructions, whose words are Numbers and truth values.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=4D65BE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=03B3D6
     // Broiler-Falsified-If: a row answers another value than the JavaScript instruction it was written for gives the same operands
     // Broiler-Human:        PENDING
     internal UbcStatus Typed(JsNativeActivation act, ref UbcActivation activation, byte row, ulong operand, int pc)

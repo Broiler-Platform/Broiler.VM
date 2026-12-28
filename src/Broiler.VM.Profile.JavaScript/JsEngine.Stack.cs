@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   13
-// Annotated:        13/13
-// Exempt:           12
-// Human-reviewed:   0/13
+// Relevant units:   15
+// Annotated:        15/15
+// Exempt:           13
+// Human-reviewed:   0/15
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         1/0
 // Resource impact:  3/10 max
-// Unverified:       13
+// Unverified:       15
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -104,7 +104,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Gives back the innermost site, keeping no reference to the frame that held it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=152CEB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=68AF00
     // Broiler-Human:        PENDING
     internal void PopSite()
     {
@@ -312,7 +312,7 @@ internal sealed class JsStackSite
     internal bool Construct;
 
     /// <summary>The instruction the interpreter is running in this frame.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=4E6E02
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F2C8ED
     // Broiler-Human:        PENDING
     internal int Pc
     {
@@ -320,12 +320,12 @@ internal sealed class JsStackSite
         set => pc = value;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D6EF10
     // Broiler-Human:        PENDING
     private int pc;
 
     /// <summary>The activation that keeps the offset itself, for a call that has one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F5EAF0
     // Broiler-Human:        PENDING
     internal JsNativeActivation? Running;
 
@@ -355,7 +355,7 @@ internal readonly record struct JsStackFrame(string Name, string Referrer, uint 
 internal sealed class JsErrorObject : JsObject
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E4212B
     // Broiler-Human:        PENDING
     internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
 

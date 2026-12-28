@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   42
-// Annotated:        42/42
-// Exempt:           10
-// Human-reviewed:   0/42
+// Relevant units:   45
+// Annotated:        45/45
+// Exempt:           11
+// Human-reviewed:   0/45
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         11/10
+// Criteria:         13/12
 // Resource impact:  3/10 max
-// Unverified:       42
+// Unverified:       45
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -55,8 +55,8 @@ public static class JsUniversal
     internal const uint TableVersion = 1;
 
     /// <summary>The translator's version: it moves whenever a program's translation does.</summary>
-    /// <remarks>Version 2 writes a typed body only for a function that loops.</remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    /// <remarks>Version 2 writes a typed body only for a function whose loops are arithmetic nearly throughout.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2D8A9B
     // Broiler-Human:        PENDING
     private const uint TranslatorVersion = 2;
 
@@ -79,7 +79,7 @@ public static class JsUniversal
     /// Translates a <c>broiler.javascript.wide</c> bytecode artifact into universal bytecode in the bytecode
     /// form, or says why not.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=4A5623
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=0E650D
     // Broiler-Human:        PENDING
     public static bool TryTranslate(ReadOnlySpan<byte> artifact, out byte[] universal, out string refusal)
     {
@@ -118,7 +118,7 @@ public static class JsUniversal
     }
 
     /// <summary>The code, units, regions and entries an artifact translates to, and the map between the two codes.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=2F1C92
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=FF8B6D
     // Broiler-Falsified-If: two calls over one image answer different code, or a reachable instruction is left out
     // Broiler-Human:        PENDING
     internal static bool TryTranslate(JsArtifactImage image, out JsUniversalCode translated, out string refusal)
@@ -572,7 +572,7 @@ public static class JsUniversal
     }
 
     /// <summary>The JavaScript program behind a verified artifact of either container, or false when it is neither.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=AE1B67
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D8DE36
     // Broiler-Falsified-If: it answers a program for a state this family's hook did not make
     // Broiler-Human:        PENDING
     internal static bool TryGetProgram(IVmVerifiedState? state, out JsProgram program)
@@ -601,7 +601,7 @@ public static class JsUniversal
 /// <param name="SourceOf">Per offset of the universal code, the JavaScript offset it was written from, or minus one.</param>
 /// <param name="Pads">The landing pads.</param>
 /// <param name="RowsFrom">Per unit, the offset from which every instruction is the family's own, or past any offset for a unit with none.</param>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=61C635
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=2FA72D
 // Broiler-Human:        PENDING
 internal sealed record JsUniversalCode(
     ImmutableArray<byte> Code,
@@ -631,17 +631,17 @@ internal sealed record JsUniversalPad(int Start, int End, int Handler, int Offse
 internal sealed record JsUniversalState(JsProgram Program, JsUniversalCode Code);
 
 /// <summary>A program's universal half, for the engine that runs it.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E1BAD7
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8AD404
 // Broiler-Human:        PENDING
 internal sealed record JsUniversalProgram(UbcVerifiedProgram Verified, JsUniversalCode Code, JsCodeUnit[] Functions, byte[] JsCode)
 {
     /// <summary>Per unit, how a run may enter it as a frame of its own.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BC34BF
     // Broiler-Falsified-If: a unit with a typed body, a generator, an async function or a derived constructor has a flag set
     // Broiler-Human:        PENDING
     internal JsEntered[] Entered { get; } = Enters(Verified, Functions, JsCode);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=9DCC39
     // Broiler-Human:        PENDING
     private static JsEntered[] Enters(UbcVerifiedProgram verified, JsCodeUnit[] functions, byte[] code)
     {
@@ -666,7 +666,7 @@ internal sealed record JsUniversalProgram(UbcVerifiedProgram Verified, JsUnivers
     }
 
     /// <summary>Whether the unit has an instruction that reads the call's own argument list.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=508634
     // Broiler-Falsified-If: it answers false for a unit whose code reads an argument other than from its environment
     // Broiler-Human:        PENDING
     private static bool ReadsArguments(JsCodeUnit row, byte[] code)
@@ -866,7 +866,7 @@ internal sealed class JsUniversalPlane(JsValue[] stack) : IUbcValuePlane
 internal readonly struct JsFamily : IUbcFamily
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=989985
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=B29EF0
     // Broiler-Falsified-If: it answers that control goes on at an instruction other than the one the engine stopped at
     // Broiler-Human:        PENDING
     public static UbcStatus Handle(ref UbcActivation activation, byte familyOpcode, ulong operand)

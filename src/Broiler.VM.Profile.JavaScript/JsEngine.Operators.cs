@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   16
-// Annotated:        16/16
+// Relevant units:   18
+// Annotated:        18/18
 // Exempt:           0
-// Human-reviewed:   0/16
+// Human-reviewed:   0/18
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         7/7
 // Resource impact:  5/10 max
-// Unverified:       16
+// Unverified:       18
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -70,7 +70,7 @@ internal sealed partial class JsEngine
     /// The six bitwise and shift operators: <c>ToNumeric</c> on both operands, left first, then the
     /// 32-bit Number operation or the BigInt one.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=5E48B7
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=B56861
     // Broiler-Human:        PENDING
     internal JsValue Bitwise(JsOpcode opcode, JsValue leftValue, JsValue rightValue)
     {
@@ -90,7 +90,7 @@ internal sealed partial class JsEngine
         return Bits(opcode, left.AsNumber(), right.AsNumber());
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=FDBA62
     // Broiler-Human:        PENDING
     private static JsValue Bits(JsOpcode opcode, double left, double right)
     {
@@ -109,7 +109,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>ToInt32, which most operands of a bit operation are already.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=852338
     // Broiler-Human:        PENDING
     private static int Int32Of(double value)
     {

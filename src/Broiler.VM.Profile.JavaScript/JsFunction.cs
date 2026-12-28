@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   38
-// Annotated:        38/38
+// Relevant units:   40
+// Annotated:        40/40
 // Exempt:           38
-// Human-reviewed:   0/38
+// Human-reviewed:   0/40
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         3/3
 // Resource impact:  2/10 max
-// Unverified:       38
+// Unverified:       40
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -257,7 +257,7 @@ internal delegate JsValue JsNativeBody(JsEngine engine, JsValue thisValue, JsVal
 internal sealed class JsNativeFunction : JsFunction
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E4212B
     // Broiler-Human:        PENDING
     internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
 
@@ -362,7 +362,7 @@ internal sealed class JsNativeFunction : JsFunction
 internal sealed class JsScriptFunction : JsFunction
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=60E45F
     // Broiler-Human:        PENDING
     internal override JsShapeKind LayoutKind => JsShapeKind.Function;
 

@@ -1,5 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
+//
+// Broiler Code Assurance
+// ----------------------
+// Relevant units:   15
+// Annotated:        15/15
+// Exempt:           14
+// Human-reviewed:   0/15
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         21/21
+// Resource impact:  3/10 max
+// Unverified:       15
+//
+// GENERATED - DO NOT EDIT MANUALLY
 
 using System;
 using System.Threading;
@@ -7,100 +21,101 @@ using System.Threading;
 namespace Broiler.VM.Profile.JavaScript;
 
 /// <summary>Where one lookup went for an object of one shape.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=872BFF
 // Broiler-Falsified-If: Shape is set while Holder, Slot and Next are of another lookup
 // Broiler-Human:        PENDING
 internal struct JsPath
 {
     /// <summary>The shape of the object the lookup began at.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=0EF8D3
     // Broiler-Falsified-If: it is the shape of another object than the one the path was walked from
     // Broiler-Human:        PENDING
     internal JsShape? Shape;
 
     /// <summary>The object up its prototype chain that has the property, or null for the object itself.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F956F5
     // Broiler-Falsified-If: the property the path was walked to is another object's
     // Broiler-Human:        PENDING
     internal JsObject? Holder;
 
     /// <summary>For a write that adds the property, the shape it leads to.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6F4CF0
     // Broiler-Falsified-If: adding the property to an object of the first shape leads to another shape
     // Broiler-Human:        PENDING
     internal JsShape? Next;
 
     /// <summary>The epoch the path up the chain was walked in.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=92FCD7
     // Broiler-Falsified-If: it is later than the walk it dates
     // Broiler-Human:        PENDING
     internal long Epoch;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=9A2C93
     // Broiler-Falsified-If: the holder keeps another property in that slot
     // Broiler-Human:        PENDING
     internal int Slot;
 }
 
 /// <summary>What one instruction that names a property remembers: its last two paths, or the lexical binding it read.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=35C579
 // Broiler-Falsified-If: it is read for an instruction other than the one it was written for
 // Broiler-Human:        PENDING
 internal struct JsRemembered
 {
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7896B7
     // Broiler-Human:        PENDING
     internal JsProgram? Program;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4E6E02
     // Broiler-Human:        PENDING
     internal int Pc;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=5D3DF7
     // Broiler-Falsified-If: it is a path another instruction walked
     // Broiler-Human:        PENDING
     internal JsPath First;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C4F834
     // Broiler-Falsified-If: it is a path another instruction walked
     // Broiler-Human:        PENDING
     internal JsPath Second;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=CBBE77
     // Broiler-Falsified-If: a later declaration of the name replaced it and the epoch did not move
     // Broiler-Human:        PENDING
     internal JsLexicalBinding? Binding;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
-    // Broiler-Falsified-If: it is not the realm the global name was looked up in
+    /// <summary>For a global name, the global object it was looked up on. It is compared and never read from.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C68C50
+    // Broiler-Falsified-If: it is not the global object of the realm the name was looked up in
     // Broiler-Human:        PENDING
-    internal JsRealm? Realm;
+    internal JsObject? Global;
 }
 
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=7BBE7E
 // Broiler-Human:        PENDING
 internal sealed partial class JsEngine
 {
     // One table for every program this engine runs, indexed by instruction. Two that fall together take
     // turns, and the table grows when that happens often.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=E31E6B
     // Broiler-Human:        PENDING
     private JsRemembered[] remembered = new JsRemembered[256];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=060821
     // Broiler-Human:        PENDING
     private int displaced;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=0E9DB9
     // Broiler-Human:        PENDING
     private const int MostRemembered = 16384;
 
     /// <summary>What a lookup that found nothing holds: a slot with <c>undefined</c> in it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=D1E1B2
     // Broiler-Human:        PENDING
     private readonly JsObject absent = Absent();
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=63B181
     // Broiler-Human:        PENDING
     private static JsObject Absent()
     {
@@ -110,7 +125,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>The entry of an instruction, taken from another one if it is not this one's yet.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=63A886
     // Broiler-Falsified-If: the entry answered still holds a path another instruction walked
     // Broiler-Human:        PENDING
     private ref JsRemembered Entry(JsProgram program, int pc)
@@ -137,7 +152,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Reads the property <paramref name="name"/>, by the path the instruction took before where it still holds.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=5F2ABB
     // Broiler-Falsified-If: it answers another value than GetProperty
     // Broiler-Human:        PENDING
     internal JsValue GetNamed(in JsValue target, JsProgram program, int pc, string name)
@@ -182,7 +197,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Whether an object's slots alone say whether it has <paramref name="name"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C098FF
     // Broiler-Falsified-If: an object answers the name from anywhere but a slot and this answers true
     // Broiler-Human:        PENDING
     private static bool InSlots(JsObject subject, string name) => subject.LayoutKind switch
@@ -194,7 +209,7 @@ internal sealed partial class JsEngine
     };
 
     /// <summary>Walks to a data property the way <see cref="GetProperty"/> will, and remembers the way there.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=6AD334
     // Broiler-Falsified-If: it remembers a path past an object that answers the name, or that has no slots to go by
     // Broiler-Human:        PENDING
     private void RememberRead(JsObject subject, JsProgram program, int pc, string name)
@@ -241,8 +256,8 @@ internal sealed partial class JsEngine
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
-    // Broiler-Falsified-If: the entry it writes keeps a binding or a realm of a global lookup beside the path
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C7A8A1
+    // Broiler-Falsified-If: the entry it writes keeps the binding or the global object of a global lookup beside the path
     // Broiler-Human:        PENDING
     private void Remember(JsProgram program, int pc, in JsPath path)
     {
@@ -254,12 +269,12 @@ internal sealed partial class JsEngine
         }
 
         entry.Binding = null;
-        entry.Realm = null;
+        entry.Global = null;
         entry.First = path;
     }
 
     /// <summary>Writes the property <paramref name="name"/>, by the path the instruction took before where it still holds.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=7D8534
     // Broiler-Falsified-If: it leaves the object otherwise than SetProperty would
     // Broiler-Human:        PENDING
     internal void SetNamed(in JsValue target, JsProgram program, int pc, string name, in JsValue value, bool strict)
@@ -327,7 +342,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Whether no object up the chain has a setter or a read-only property of this name, or could answer for one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=15C495
     // Broiler-Falsified-If: it answers true where a write would call a setter, reach a proxy, or be refused
     // Broiler-Human:        PENDING
     private static bool NothingRefuses(JsObject subject, string name)
@@ -351,7 +366,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Reads a global name: a lexical binding, or a property of the global object, or a ReferenceError unless <paramref name="orUndefined"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=383E92
     // Broiler-Falsified-If: it answers another value than the dispatch body's LoadGlobal
     // Broiler-Human:        PENDING
     internal JsValue GetGlobal(JsProgram program, int pc, string name, bool orUndefined)
@@ -359,7 +374,7 @@ internal sealed partial class JsEngine
         ref var entry = ref remembered[(program.Serial + pc) & (remembered.Length - 1)];
         var global = Realm.GlobalObject;
 
-        if (entry.Pc == pc && ReferenceEquals(entry.Program, program) && entry.First.Epoch == JsShape.Epoch && ReferenceEquals(entry.Realm, Realm))
+        if (entry.Pc == pc && ReferenceEquals(entry.Program, program) && entry.First.Epoch == JsShape.Epoch && ReferenceEquals(entry.Global, global))
         {
             if (entry.Binding is { } held)
             {
@@ -392,7 +407,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Writes a global name.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=F3DBE0
     // Broiler-Falsified-If: it writes otherwise than the dispatch body's StoreGlobal
     // Broiler-Human:        PENDING
     internal void SetGlobal(JsProgram program, int pc, string name, JsValue value, bool strict)
@@ -400,7 +415,7 @@ internal sealed partial class JsEngine
         ref var entry = ref remembered[(program.Serial + pc) & (remembered.Length - 1)];
         var global = Realm.GlobalObject;
 
-        if (entry.Pc == pc && ReferenceEquals(entry.Program, program) && entry.First.Epoch == JsShape.Epoch && ReferenceEquals(entry.Realm, Realm))
+        if (entry.Pc == pc && ReferenceEquals(entry.Program, program) && entry.First.Epoch == JsShape.Epoch && ReferenceEquals(entry.Global, global))
         {
             if (entry.Binding is { Initialised: true, Mutable: true } held)
             {
@@ -445,14 +460,14 @@ internal sealed partial class JsEngine
         SetProperty(JsValue.Object(global), name, value, strict);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=2F8260
     // Broiler-Falsified-If: the entry it writes is dated before the lookup it records
     // Broiler-Human:        PENDING
     private void RememberGlobal(JsProgram program, int pc, JsLexicalBinding? binding, JsPath path)
     {
         ref var entry = ref Entry(program, pc);
         entry.Binding = binding;
-        entry.Realm = Realm;
+        entry.Global = Realm.GlobalObject;
         entry.First = path;
         entry.First.Epoch = JsShape.Epoch;
     }

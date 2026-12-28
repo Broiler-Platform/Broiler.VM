@@ -388,7 +388,7 @@ internal sealed partial class JsEngine
     /// <param name="height">The operand height before it, whose top words the window decoded.</param>
     /// <param name="function">The callee, as <see cref="TryDirectCallee"/> answered it.</param>
     /// <param name="context">The callee context the call site reserved.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=7D26BD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=BC458B
     // Broiler-Falsified-If: a direct call charges, checks, binds or opens other than the interpreter's call of the same function would, fills an entry other than the callee unit's in the caller's own payload, or a failure leaves a depth, a referrer or a region taken
     // Broiler-Human:        PENDING
     internal unsafe JsNativeActivation BeginDirectCall(JsNativeActivation caller, int pc, int height, JsScriptFunction function, JsValueFrame* context)

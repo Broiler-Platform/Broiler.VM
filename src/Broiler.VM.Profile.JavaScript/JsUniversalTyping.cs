@@ -303,7 +303,7 @@ internal sealed class JsUniversalTyping
 
     // ---- what qualifies ------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=CCB182
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=40B0CC
     // Broiler-Falsified-If: a function whose own scope records something outside the activation can reach qualifies
     // Broiler-Human:        PENDING
     private static bool Qualifies(JsArtifactImage image, JsFunctionRow row, int[] heights, out bool computes)
@@ -861,7 +861,7 @@ internal sealed class JsUniversalTyping
     /// own steps, where the untyped body stays in the engine's loop. So a loop has to have many word instructions
     /// for each of the engine's before typing it is a saving.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=E556DE
     // Broiler-Human:        PENDING
     private bool Worthwhile()
     {

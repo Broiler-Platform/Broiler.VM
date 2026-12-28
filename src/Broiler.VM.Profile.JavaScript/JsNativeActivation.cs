@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   9
-// Annotated:        9/9
-// Exempt:           32
-// Human-reviewed:   0/9
+// Relevant units:   10
+// Annotated:        10/10
+// Exempt:           34
+// Human-reviewed:   0/10
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         25/25
+// Criteria:         27/27
 // Resource impact:  5/10 max
-// Unverified:       9
+// Unverified:       10
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -100,17 +100,17 @@ internal sealed unsafe class JsNativeActivation
     internal readonly JsEngine Engine;
 
     /// <summary>The verified program the unit belongs to.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=265750
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=DBB148
     // Broiler-Human:        PENDING
     internal JsProgram Program;
 
     /// <summary>Which unit of <see cref="Program"/> is running.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=33D420
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=C451B6
     // Broiler-Human:        PENDING
     internal int UnitIndex;
 
     /// <summary>The program's code, which a handler reads its expected opcode from.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=975847
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=FC891D
     // Broiler-Falsified-If: this is any array other than the program's own code section
     // Broiler-Human:        PENDING
     internal byte[] Code;
@@ -122,32 +122,32 @@ internal sealed unsafe class JsNativeActivation
     internal readonly long Cookie;
 
     /// <summary>The environment the unit was entered with.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=081A05
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=BFC025
     // Broiler-Human:        PENDING
     internal JsEnvironment? Environment;
 
     /// <summary>The receiver the unit was entered with.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=C3E680
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=120678
     // Broiler-Human:        PENDING
     internal JsValue ThisValue;
 
     /// <summary>The actual arguments the unit was entered with.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=A48201
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=3A2AB5
     // Broiler-Human:        PENDING
     internal JsValue[] Arguments;
 
     /// <summary>The closure being run, or nothing for a program body.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=F9A1B5
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=B5F0E3
     // Broiler-Human:        PENDING
     internal JsScriptFunction? Self;
 
     /// <summary>The <c>new.target</c> the unit was entered with.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=6546DB
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=6AAA50
     // Broiler-Human:        PENDING
     internal JsValue NewTarget;
 
     /// <summary>The box a construction holds its <c>this</c> in, or nothing.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=51EA57
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=4CCDB1
     // Broiler-Human:        PENDING
     internal JsCell? ThisBinding;
 
@@ -215,17 +215,17 @@ internal sealed unsafe class JsNativeActivation
     internal JsStackSite? Site;
 
     /// <summary>For a frame that constructs, the object it is given, which is its answer unless it returns another.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=AF1B46
     // Broiler-Falsified-If: a call that is not a construction answers it
     // Broiler-Human:        PENDING
     internal JsObject? Made;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=CA4A90
     // Broiler-Human:        PENDING
     private JsUniversalPlane? plane;
 
     /// <summary>The operand stack as the value plane of a run.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=DE3496
     // Broiler-Falsified-If: it is a plane over a stack this activation had before
     // Broiler-Human:        PENDING
     internal JsUniversalPlane Plane() =>

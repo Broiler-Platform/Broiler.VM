@@ -69,7 +69,7 @@ internal sealed partial class JsRealm
     internal bool HasLexicals => lexicals.Count != 0;
 
     /// <summary>Creates or replaces an uninitialised binding.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=308072
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=FFBE46
     // Broiler-Human:        PENDING
     internal void DeclareLexical(string name, bool mutable)
     {

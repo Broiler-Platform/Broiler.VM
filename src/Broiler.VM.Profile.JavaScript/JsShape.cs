@@ -1,5 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
+//
+// Broiler Code Assurance
+// ----------------------
+// Relevant units:   20
+// Annotated:        20/20
+// Exempt:           17
+// Human-reviewed:   0/20
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         7/7
+// Resource impact:  2/10 max
+// Unverified:       20
+//
+// GENERATED - DO NOT EDIT MANUALLY
 
 using System;
 using System.Collections.Generic;
@@ -8,7 +22,7 @@ using System.Threading;
 namespace Broiler.VM.Profile.JavaScript;
 
 /// <summary>What an object is to a remembered lookup. Two objects of different kinds never have one shape.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=037822
 // Broiler-Human:        PENDING
 internal enum JsShapeKind : byte
 {
@@ -34,40 +48,40 @@ internal enum JsShapeKind : byte
 /// line of growth keep one table between them. A table one object owns alone may also change an entry or take
 /// one out.
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B75B8F
 // Broiler-Falsified-If: two live entries below one count have one key, or an entry a shape counts is changed while another object has that shape
 // Broiler-Human:        PENDING
 internal sealed class JsNameTable
 {
     /// <summary>Above this many entries a key is found by its hash.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=ABDAE9
     // Broiler-Human:        PENDING
     private const int Scanned = 8;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=9363F9
     // Broiler-Human:        PENDING
     internal string?[] Keys = new string?[4];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=53A0AA
     // Broiler-Human:        PENDING
     internal JsPropertyAttributes[] Attributes = new JsPropertyAttributes[4];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=206A6E
     // Broiler-Human:        PENDING
     private Dictionary<string, int>? index;
 
     /// <summary>How many entries were ever added, those taken out included.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0B106B
     // Broiler-Human:        PENDING
     internal int Used;
 
     /// <summary>How many stand.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F90E71
     // Broiler-Human:        PENDING
     internal int Live;
 
     /// <summary>The slot of <paramref name="key"/> below <paramref name="limit"/>, or minus one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=70F631
     // Broiler-Falsified-If: it answers a slot whose key is another, or minus one for a key that stands below the limit
     // Broiler-Human:        PENDING
     internal int Find(string key, int limit)
@@ -90,7 +104,7 @@ internal sealed class JsNameTable
         return -1;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5F6797
     // Broiler-Human:        PENDING
     private Dictionary<string, int> Index()
     {
@@ -110,7 +124,7 @@ internal sealed class JsNameTable
         return index;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F891BC
     // Broiler-Human:        PENDING
     internal int Add(string key, JsPropertyAttributes attributes)
     {
@@ -128,7 +142,7 @@ internal sealed class JsNameTable
     }
 
     /// <summary>Takes an entry out, leaving its slot empty. For a table one object owns.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D44AE1
     // Broiler-Human:        PENDING
     internal void Remove(int at)
     {
@@ -139,7 +153,7 @@ internal sealed class JsNameTable
     }
 
     /// <summary>The first <paramref name="count"/> entries in a table of their own.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=D48DD6
     // Broiler-Human:        PENDING
     internal JsNameTable Copy(int count)
     {
@@ -181,44 +195,44 @@ internal sealed class JsNameTable
 /// that has served as a prototype changes its layout, and whenever a global lexical binding is declared.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E9CC73
 // Broiler-Falsified-If: two objects with one shape differ in kind, in prototype, or in a key, an attribute or a slot
 // Broiler-Human:        PENDING
 internal sealed class JsShape
 {
     /// <summary>The most keys a shared shape has.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9FC0D0
     // Broiler-Human:        PENDING
     internal const int Largest = 48;
 
     /// <summary>The most keys one shape leads to, and the most shapes one prototype's objects may make.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=EF299D
     // Broiler-Human:        PENDING
     private const int MostTransitions = 64;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=6BB9F6
     // Broiler-Human:        PENDING
     private const int MostShapes = 2048;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=1C39E5
     // Broiler-Falsified-If: an object that has served as a prototype changes its layout and this does not move before the next lookup on the thread
     // Broiler-Human:        PENDING
     private static long epoch;
 
     // Shared by the shapes under one prototype: how many there are, and the most keys any of them has.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=4A40E5
     // Broiler-Human:        PENDING
     private readonly int[]? made;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=038E7B
     // Broiler-Human:        PENDING
     private Dictionary<(string Key, JsPropertyAttributes Attributes), JsShape>? transitions;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=59FC91
     // Broiler-Human:        PENDING
     private JsShape? only;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=1E076A
     // Broiler-Human:        PENDING
     private JsShape(JsNameTable names, int count, int[]? made)
     {
@@ -228,40 +242,40 @@ internal sealed class JsShape
     }
 
     /// <summary>The empty shape of the objects of one kind under one prototype.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=32604A
     // Broiler-Human:        PENDING
     internal static JsShape Root() => new(new JsNameTable(), 0, new int[2]);
 
     /// <summary>A shape no object but the one it is made for has, over the table that object owns.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=D8AEB7
     // Broiler-Human:        PENDING
     internal static JsShape Token(JsNameTable names) => new(names, names.Used, null);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B3BFA5
     // Broiler-Human:        PENDING
     internal JsNameTable Names { get; }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9734FA
     // Broiler-Human:        PENDING
     internal int Count { get; }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C8CA79
     // Broiler-Falsified-If: it reads a value older than the last change made on this thread
     // Broiler-Human:        PENDING
     internal static long Epoch => Volatile.Read(ref epoch);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=68592C
     // Broiler-Falsified-If: a change made on another thread at the same time is lost
     // Broiler-Human:        PENDING
     internal static void Advance() => Interlocked.Increment(ref epoch);
 
     /// <summary>How many slots an object of this line is given to start with.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=41DCEA
     // Broiler-Human:        PENDING
     internal int Likely => made is null ? 4 : Math.Clamp(made[1], 1, 6);
 
     /// <summary>The shape a default property <paramref name="key"/> led to, if it has been added before.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=83670B
     // Broiler-Human:        PENDING
     internal JsShape? Known(string key) =>
         only is not null && string.Equals(only.Names.Keys[Count], key) && only.Names.Attributes[Count] == JsPropertyAttributes.Default ? only
@@ -269,7 +283,7 @@ internal sealed class JsShape
         : null;
 
     /// <summary>The shape with <paramref name="key"/> added, or null where the object should own its table.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=041D1A
     // Broiler-Falsified-If: the shape answered has another key or attribute in the new slot, or loses one below it
     // Broiler-Human:        PENDING
     internal JsShape? With(string key, JsPropertyAttributes attributes)
@@ -312,6 +326,6 @@ internal sealed class JsShape
 }
 
 /// <summary>What the slot of an accessor property holds.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=BBC205
 // Broiler-Human:        PENDING
 internal sealed record JsAccessorPair(JsObject? Getter, JsObject? Setter);

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   39
-// Annotated:        39/39
-// Exempt:           32
-// Human-reviewed:   0/39
+// Relevant units:   52
+// Annotated:        52/52
+// Exempt:           30
+// Human-reviewed:   0/52
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         1/1
+// Criteria:         13/13
 // Resource impact:  2/10 max
-// Unverified:       39
+// Unverified:       52
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -138,26 +138,26 @@ internal class JsObject
 {
     // The layout: a shared shape, or a table this object owns, over which the shape is a token made when a
     // lookup first wants one. An object with neither has no property yet.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=0BF1C8
     // Broiler-Falsified-If: it is the shape of an object laid out otherwise, or stays after a change to a table this object owns
     // Broiler-Human:        PENDING
     private JsShape? shape;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B0924E
     // Broiler-Human:        PENDING
     private JsNameTable? own;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=737306
     // Broiler-Human:        PENDING
     private JsValue[] slots = [];
 
     // The empty shapes of the objects that inherit from this one, by kind, once one has a property.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=3C0FD3
     // Broiler-Human:        PENDING
     private JsShape?[]? heirs;
 
     // Whether an object inherits from this one or did, so that remembered lookups may have passed through it.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=1EF216
     // Broiler-Falsified-If: an object is another's prototype and this is not set
     // Broiler-Human:        PENDING
     private bool inherited;
@@ -190,7 +190,7 @@ internal class JsObject
     /// object starts with an ordinary prototype whether or not it is exotic, so the field is the
     /// right thing to write anyway.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=31356F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=709B8C
     // Broiler-Human:        PENDING
     internal JsObject(JsObject? prototype, string className = "Object")
     {
@@ -211,7 +211,7 @@ internal class JsObject
     /// because a derived type overriding the pair still needs somewhere for <c>base</c> to keep an
     /// ordinary answer.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=53CF20
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=295477
     // Broiler-Human:        PENDING
     internal virtual JsObject? Prototype
     {
@@ -295,12 +295,12 @@ internal class JsObject
     internal virtual bool IsHtmlDda => false;
 
     /// <summary>How many own properties this object has, indexed elements included.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=27D959
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=94178E
     // Broiler-Human:        PENDING
     internal virtual int OwnPropertyCount => own?.Live ?? shape?.Count ?? 0;
 
     /// <summary>Reads one own property.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=2A21C8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=DACA13
     // Broiler-Human:        PENDING
     internal virtual bool TryGetOwnProperty(string key, out JsProperty property)
     {
@@ -323,19 +323,19 @@ internal class JsObject
     /// A type that answers an own string key from anywhere but its slots has a kind of its own or is
     /// <see cref="JsShapeKind.Exotic"/>, which is what a type that says nothing here is.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C46855
     // Broiler-Falsified-If: a type whose own-property members are not this class's answers Plain
     // Broiler-Human:        PENDING
     internal virtual JsShapeKind LayoutKind => GetType() == typeof(JsObject) ? JsShapeKind.Plain : JsShapeKind.Exotic;
 
     /// <summary>The shape now, or null for an object that has none a lookup may have seen.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=617F87
     // Broiler-Falsified-If: it is a shape the object had before its last change of layout
     // Broiler-Human:        PENDING
     internal JsShape? Shape => shape;
 
     /// <summary>The shape for a lookup to remember, made if need be, or null for an object nothing is remembered about.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D69599
     // Broiler-Falsified-If: the shape answered is another object's of another layout
     // Broiler-Human:        PENDING
     internal JsShape? Seen()
@@ -349,7 +349,7 @@ internal class JsObject
     }
 
     /// <summary>A new ordinary object, already in the layout every such object under the prototype starts in.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=2F1CC7
     // Broiler-Human:        PENDING
     internal static JsObject Fresh(JsObject prototype)
     {
@@ -359,13 +359,13 @@ internal class JsObject
     }
 
     /// <summary>The value in a slot.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F13424
     // Broiler-Falsified-If: the slot is not one of the shape the caller compared
     // Broiler-Human:        PENDING
     internal ref JsValue Slot(int at) => ref slots[at];
 
     /// <summary>Where an own data property is, and whether it may be written, or minus one for none and minus two for an accessor.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F9C569
     // Broiler-Falsified-If: it answers a slot for an accessor, or says a read-only property may be written
     // Broiler-Human:        PENDING
     internal int FindData(string key, out bool writable)
@@ -376,7 +376,7 @@ internal class JsObject
     }
 
     /// <summary>Adds the property that leads from this object's shape to <paramref name="next"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=47C801
     // Broiler-Falsified-If: the object did not have the shape next was reached from, or could not take a property
     // Broiler-Human:        PENDING
     internal void Grow(JsShape next, JsValue value)
@@ -398,7 +398,7 @@ internal class JsObject
     }
 
     /// <summary>The empty shape of an object of this one's kind and prototype, or null where it has to own its table.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F29E9B
     // Broiler-Falsified-If: the shape answered is of another kind or prototype than the object's
     // Broiler-Human:        PENDING
     private JsShape? Rooted()
@@ -412,7 +412,7 @@ internal class JsObject
         return heirs[(int)LayoutKind] ??= JsShape.Root();
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=DDD625
     // Broiler-Falsified-If: it answers a slot whose key is another, or a slot past the object's own count
     // Broiler-Human:        PENDING
     private int Find(string key, out JsPropertyAttributes attributes)
@@ -434,7 +434,7 @@ internal class JsObject
         return -1;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=281C43
     // Broiler-Human:        PENDING
     private JsProperty Read(int at, JsPropertyAttributes attributes)
     {
@@ -447,13 +447,13 @@ internal class JsObject
         return JsProperty.Accessor(pair.Getter, pair.Setter, attributes);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=C5668B
     // Broiler-Human:        PENDING
     private static JsValue Held(in JsProperty property) =>
         property.IsAccessor ? JsValue.Accessor(new JsAccessorPair(property.Getter, property.Setter)) : property.Value;
 
     /// <summary>Leaves the shared shapes for a table of this object's own.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=9CD55B
     // Broiler-Falsified-If: the table shares an array with the shape the object leaves
     // Broiler-Human:        PENDING
     private void TakeTable()
@@ -463,7 +463,7 @@ internal class JsObject
     }
 
     /// <summary>After a change of layout: what was remembered about this object, or through it, is forgotten.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=CA2916
     // Broiler-Falsified-If: a remembered lookup still matches the object, or one that inherits from it
     // Broiler-Human:        PENDING
     private void Relaid()
@@ -715,7 +715,7 @@ internal class JsObject
     /// exposes is <c>Object.defineProperty</c>, which validates against the current descriptor
     /// first and then calls this.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=818A43
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=D5F0A8
     // Broiler-Human:        PENDING
     internal virtual void SetOwnProperty(string key, JsProperty property)
     {
@@ -764,7 +764,7 @@ internal class JsObject
     }
 
     /// <summary>Removes one own property.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=6B957D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=0E6F47
     // Broiler-Human:        PENDING
     internal virtual bool DeleteOwnProperty(string key)
     {
@@ -801,7 +801,7 @@ internal class JsObject
     }
 
     /// <summary>Drops the deleted entries and renumbers the slots, keeping the order.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=621DF9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=58760F
     // Broiler-Human:        PENDING
     private void Compact()
     {
@@ -836,7 +836,7 @@ internal class JsObject
     }
 
     /// <summary>Appends this object's stored keys, splitting index keys from the rest.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=05B65D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=03BC31
     // Broiler-Human:        PENDING
     private protected void CollectOwnNames(List<string> indices, List<string> rest)
     {

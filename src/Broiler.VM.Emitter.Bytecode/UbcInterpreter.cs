@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   39
-// Annotated:        39/39
+// Relevant units:   41
+// Annotated:        41/41
 // Exempt:           37
-// Human-reviewed:   0/39
+// Human-reviewed:   0/41
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         21/18
+// Criteria:         22/19
 // Resource impact:  5/10 max
-// Unverified:       39
+// Unverified:       41
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -538,12 +538,12 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
     }
 
     /// <summary>The most fuel the loop runs up before it charges it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6F3232
     // Broiler-Human:        PENDING
     private const ulong FuelLot = 64;
 
     /// <summary>Whether everything before the instruction is charged before it runs.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6B3B02
     // Broiler-Falsified-If: an instruction whose effect outlasts a refused charge, or that leaves the frame, is answered false
     // Broiler-Human:        PENDING
     private static bool Observed(UbcInstructionRow? row, byte opcode) => row is not null
@@ -551,7 +551,7 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
         : (UbcOpcode)opcode is UbcOpcode.Return or UbcOpcode.Call or UbcOpcode.Trap;
 
     /// <summary>The loop.</summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=5; Fingerprint=2EF17C
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=5; Fingerprint=4F0E13
     // Broiler-Falsified-If: a common row is executed with another meaning than Appendix A gives it, or a family status its row's kind does not admit is acted on rather than answered as a contract violation
     // Broiler-Human:        PENDING
     private VmExecutionStep RunLoop<TPace>() where TPace : struct, IUbcPace

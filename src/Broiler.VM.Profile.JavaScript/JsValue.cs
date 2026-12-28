@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   29
-// Annotated:        29/29
+// Relevant units:   31
+// Annotated:        31/31
 // Exempt:           21
-// Human-reviewed:   0/29
+// Human-reviewed:   0/31
 // IP risk:          Low
-// Security risk:    Medium
-// Criteria:         0/0
+// Security risk:    High
+// Criteria:         1/1
 // Resource impact:  1/10 max
-// Unverified:       29
+// Unverified:       31
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -161,13 +161,13 @@ internal readonly struct JsValue : System.IEquatable<JsValue>
     internal static JsValue String(string value) => new(JsType.String, 0, value);
 
     /// <summary>What an accessor property's slot holds. It is never a value a program can reach.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=CF117C
     // Broiler-Falsified-If: one is pushed, stored in a binding or answered by a lookup
     // Broiler-Human:        PENDING
     internal static JsValue Accessor(JsAccessorPair pair) => new(JsType.Empty, 0, pair);
 
     /// <summary>The pair in an accessor property's slot.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E8F5EE
     // Broiler-Human:        PENDING
     internal JsAccessorPair AsAccessor() => (JsAccessorPair)reference!;
 

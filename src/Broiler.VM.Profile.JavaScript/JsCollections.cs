@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   66
-// Annotated:        66/66
+// Relevant units:   70
+// Annotated:        70/70
 // Exempt:           44
-// Human-reviewed:   0/66
+// Human-reviewed:   0/70
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         2/2
 // Resource impact:  4/10 max
-// Unverified:       66
+// Unverified:       70
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -366,7 +366,7 @@ internal sealed class JsKeyedTable
 internal sealed class JsMapObject : JsObject
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E4212B
     // Broiler-Human:        PENDING
     internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
 
@@ -399,7 +399,7 @@ internal sealed class JsMapObject : JsObject
 internal sealed class JsSetObject : JsObject
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E4212B
     // Broiler-Human:        PENDING
     internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
 
@@ -482,7 +482,7 @@ internal sealed class JsValueBox
 internal sealed class JsWeakMapObject : JsObject
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E4212B
     // Broiler-Human:        PENDING
     internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
 
@@ -1220,7 +1220,7 @@ internal sealed class JsPromiseLatch
 internal sealed class JsPromiseObject : JsObject
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E4212B
     // Broiler-Human:        PENDING
     internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
 
