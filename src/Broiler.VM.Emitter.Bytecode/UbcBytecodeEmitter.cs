@@ -437,6 +437,12 @@ internal sealed class UbcUnitRunner<TFamily> : IUbcUnitRunner
     // Broiler-Human:        PENDING
     private int nested;
 
+    // One machine per depth a run has nested to.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: two runs that overlap are given one machine
+    // Broiler-Human:        PENDING
+    private readonly System.Collections.Generic.List<UbcInterpreter<TFamily>> machines = [];
+
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
     // Broiler-Human:        PENDING
     internal UbcUnitRunner(UbcFamilyDeclaration declaration, IVmExecutionEnvironment environment, UbcCodeRunner? code)
@@ -463,12 +469,18 @@ internal sealed class UbcUnitRunner<TFamily> : IUbcUnitRunner
             return UbcRunEnd.Cancelled;
         }
 
-        nested++;
+        // Runs nest strictly, so the machine at this depth is idle whenever a run at this depth begins, and a
+        // call costs no new frame array and no new pinned plane.
+        if (nested == machines.Count)
+        {
+            machines.Add(new UbcInterpreter<TFamily>(new UbcInstance(program, instanceState, this), meter, capabilities, code));
+        }
+
+        var machine = machines[nested++];
 
         try
         {
-            return new UbcInterpreter<TFamily>(new UbcInstance(program, instanceState, this), meter, capabilities, code)
-                .RunHosted(program, unit, index, values);
+            return machine.RunHosted(program, unit, index, values);
         }
         finally
         {

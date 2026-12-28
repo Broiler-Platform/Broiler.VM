@@ -263,11 +263,14 @@ def form_name(arguments):
     if arguments.value_flat:
         return "value-flat-stress" if arguments.handle_stress else "value-flat"
 
+    if arguments.ubc:
+        return "ubc-native" if arguments.native else "ubc"
+
     return "native" if arguments.native else "bytecode"
 
 
 def run(binary, checkout, name, fuel, wall, live_bytes, max_depth, native, value=None, stress=False,
-        artifact_bytes=None, nested_load_bytes=None, value_flat=None):
+        artifact_bytes=None, nested_load_bytes=None, value_flat=None, ubc=False):
     """One benchmark, one process, through the ordinary command line."""
     files = [str(checkout / "base.js")]
     files += [str(checkout / f) for f in COMPANIONS.get(name, [f"{name}.js"])]
@@ -291,6 +294,9 @@ def run(binary, checkout, name, fuel, wall, live_bytes, max_depth, native, value
 
     if stress:
         command += ["--handle-stress"]
+
+    if ubc:
+        command += ["--ubc"]
 
     if artifact_bytes:
         command += ["--artifact-bytes", str(artifact_bytes)]
@@ -461,6 +467,8 @@ def main():
     parser.add_argument("--value", default=None, metavar="BACKEND")
     parser.add_argument("--value-flat", default=None, metavar="BACKEND")
     parser.add_argument("--handle-stress", action="store_true")
+    parser.add_argument("--ubc", action="store_true",
+                        help="run in the universal bytecode container; with --native, in its machine-code form")
 
     # THE TWO ALLOWANCES AN ARTIFACT'S OWN SIZE IS CHARGED TO, passed to the host only when stated and
     # written into the report when they are. The value form calls a helper for every instruction it
@@ -563,7 +571,8 @@ def main():
             code, output, seconds = run(
                 binary, checkout, name, arguments.fuel, arguments.wall, arguments.live_bytes,
                 arguments.max_depth, arguments.native, arguments.value, arguments.handle_stress,
-                arguments.artifact_bytes, arguments.nested_load_bytes, arguments.value_flat)
+                arguments.artifact_bytes, arguments.nested_load_bytes, arguments.value_flat,
+                arguments.ubc)
             spent += seconds
             print(f"--- {name} (exit {code}, {seconds:.0f}s)")
 

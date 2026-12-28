@@ -88,7 +88,7 @@ internal unsafe struct UbcX86Context
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
     // Broiler-Human:        PENDING
     [FieldOffset(0)]
-    internal delegate* unmanaged<int, long, nint> Execute;
+    internal delegate* unmanaged<int, long, long, nint> Execute;
 
     /// <summary>Charges fuel.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
@@ -160,7 +160,7 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
                     }
 
                     // No entry point here: the loop takes one instruction and the place after it is tried.
-                    run.Over = !machine.Execute(machine.Index);
+                    run.Over = !machine.Execute(machine.Index, machine.Index, machine.Index + 1);
                     continue;
                 }
 
@@ -179,12 +179,16 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
         }
     }
 
-    /// <summary>Emitted code's call for one instruction: one for the next in line, an address elsewhere, zero to leave.</summary>
+    /// <summary>
+    /// Emitted code's call for a span of instructions, its first in the low half of <paramref name="span"/> and
+    /// the one after its last in the high half: one when execution goes on right after the span, an address
+    /// when it goes on elsewhere, zero to leave.
+    /// </summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=TBF
-    // Broiler-Falsified-If: it answers one when execution goes on anywhere but at the instruction after index in the same frame
+    // Broiler-Falsified-If: it answers one when execution goes on anywhere but right after the span in the same frame
     // Broiler-Human:        PENDING
     [UnmanagedCallersOnly]
-    private static nint Execute(int index, long fuel)
+    private static nint Execute(int index, long fuel, long span)
     {
         var run = current!;
 
@@ -200,13 +204,15 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
 
             var frame = machine.Depth;
 
-            if (!machine.Execute(index))
+            var to = (int)(span >> 32);
+
+            if (!machine.Execute(index, (int)span, to))
             {
                 run.Over = true;
                 return 0;
             }
 
-            return machine.Index == index + 1 && machine.Depth == frame ? 1 : run.Locate();
+            return machine.Index == to && machine.Depth == frame ? 1 : run.Locate();
         }
         catch (Exception failure)
         {

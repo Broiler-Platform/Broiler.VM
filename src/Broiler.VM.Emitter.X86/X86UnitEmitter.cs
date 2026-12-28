@@ -182,8 +182,16 @@ internal sealed class X86UnitEmitter
             entries[index] = -1;
         }
 
+        var spans = Spans(unit);
+
         for (var index = 0; index < instructions.Length; index++)
         {
+            if (spans[index] != 0)
+            {
+                index = Span(index, index + spans[index], targeted, entries) - 1;
+                continue;
+            }
+
             if (targeted[index])
             {
                 Flush();
@@ -214,6 +222,131 @@ internal sealed class X86UnitEmitter
         stubs.Clear();
         return entries;
     }
+
+    /// <summary>
+    /// Per instruction, the length of the span the loop is handed that begins there, or zero for one written
+    /// inline or inside a span.
+    /// </summary>
+    /// <remarks>
+    /// Going into managed code and back costs what several of the loop's instructions do. So a run of
+    /// instructions emitted code cannot write is one call, the jumps among them included, and a run of one or
+    /// two that it could write is left to the loop when the loop is on either side of it.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-Falsified-If: an instruction is in no span and is not one Instruction writes inline
+    // Broiler-Human:        PENDING
+    private static int[] Spans(UbcUnitCode unit)
+    {
+        const int WorthLeaving = 3;
+        var instructions = unit.Instructions;
+        var inline = new bool[instructions.Length];
+
+        for (var index = 0; index < inline.Length; index++)
+        {
+            ref readonly var ins = ref instructions.ItemRef(index);
+            inline[index] = ins.Row is { } row
+                ? row.Kind == UbcInstructionKind.Primitive && row.Primitive is { } primitive && Writes(primitive)
+                : ins.ValuePops == 0 && ins.ValuePushes == 0 && ins.Plane != UbcPlane.Value &&
+                    (UbcOpcode)ins.Opcode is not (UbcOpcode.Return or UbcOpcode.Call or UbcOpcode.JumpTable or UbcOpcode.Trap);
+        }
+
+        for (var index = 0; index < inline.Length;)
+        {
+            var end = index;
+
+            while (end < inline.Length && inline[end])
+            {
+                end++;
+            }
+
+            // A run that ends the unit or begins it borders the loop on one side alone and is judged alike.
+            var worth = end - index >= WorthLeaving;
+
+            for (; index < end; index++)
+            {
+                inline[index] = worth;
+            }
+
+            while (index < inline.Length && !inline[index])
+            {
+                index++;
+            }
+        }
+
+        var spans = new int[inline.Length];
+
+        for (var index = 0; index < inline.Length;)
+        {
+            var end = index;
+
+            while (end < inline.Length && !inline[end])
+            {
+                end++;
+            }
+
+            if (end != index)
+            {
+                spans[index] = end - index;
+            }
+
+            index = Math.Max(end, index + 1);
+        }
+
+        return spans;
+    }
+
+    /// <summary>Writes a span: one call at its start, and one at each instruction in it something else transfers to.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=TBF
+    // Broiler-Falsified-If: execution can arrive at an instruction of the span with no code for it to arrive at
+    // Broiler-Human:        PENDING
+    private int Span(int from, int to, bool[] targeted, int[] entries)
+    {
+        var instructions = code.Instructions;
+        var after = asm.Label();
+        var first = true;
+
+        for (var index = from; index < to; index++)
+        {
+            // After an instruction that enters another frame, the frame comes back to the one after it.
+            if (index != from && !targeted[index] && !Returns(in instructions.ItemRef(index - 1)))
+            {
+                continue;
+            }
+
+            if (!first)
+            {
+                asm.Jump(after);
+            }
+
+            if (first && targeted[index])
+            {
+                Flush();
+            }
+
+            first = false;
+            asm.Bind(labels[index]);
+
+            if (pending == 0)
+            {
+                entries[index] = asm.Position;
+            }
+
+            Call(index, pending, 0x00, ((long)to << 32) | (uint)from);
+            pending = untested = 0;
+            Forget();
+            asm.Raw(0x48, 0x83, 0xF8, 0x01);                            // cmp rax, 1
+            asm.Jump(X86Condition.NotEqual, elsewhere);
+        }
+
+        asm.Bind(after);
+        return to;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static bool Returns(in UbcInstruction ins) => ins.Row is { } row
+        ? row.Kind is UbcInstructionKind.Call or UbcInstructionKind.Suspend
+        : (UbcOpcode)ins.Opcode == UbcOpcode.Call;
 
     /// <summary>The instructions control reaches by anything but falling into them.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
@@ -270,15 +403,7 @@ internal sealed class X86UnitEmitter
                 }
             }
 
-            Loop(index);
-            return 0;
-        }
-
-        // A row that touches a value slot is the loop's: emitted code cannot see one.
-        if (ins.ValuePops != 0 || ins.ValuePushes != 0 || ins.Plane == UbcPlane.Value)
-        {
-            Loop(index);
-            return 0;
+            throw new InvalidOperationException("a family instruction outside every span has no inline form");
         }
 
         switch ((UbcOpcode)ins.Opcode)
@@ -376,8 +501,7 @@ internal sealed class X86UnitEmitter
                 break;
 
             default:
-                Loop(index);
-                return 0;
+                throw new InvalidOperationException("a common instruction outside every span has no inline form");
         }
 
         Cost(1);
@@ -433,25 +557,18 @@ internal sealed class X86UnitEmitter
         });
     }
 
-    /// <summary>Hands the instruction at <paramref name="index"/> to the loop.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=TBF
-    // Broiler-Falsified-If: fuel of an instruction already executed is not handed over with it
-    // Broiler-Human:        PENDING
-    private void Loop(int index)
-    {
-        Call(index, pending, 0x00);
-        pending = untested = 0;
-        Forget();
-        asm.Raw(0x48, 0x83, 0xF8, 0x01);                                // cmp rax, 1
-        asm.Jump(X86Condition.NotEqual, elsewhere);
-    }
-
     /// <summary>Calls the context's routine at <paramref name="routine"/> with the instruction and all fuel run up.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=TBF
     // Broiler-Falsified-If: the call is made with arguments the process's convention does not read
     // Broiler-Human:        PENDING
-    private void Call(int index, int uncounted, byte routine)
+    private void Call(int index, int uncounted, byte routine, long span = 0)
     {
+        if (routine == 0x00)
+        {
+            asm.Raw(windows ? [0x49, 0xB8] : [0x48, 0xBA]);             // mov r8 | rdx, imm64
+            asm.Imm64((ulong)span);
+        }
+
         asm.Raw(windows ? (byte)0xB9 : (byte)0xBF);                     // mov ecx | edi, imm32
         asm.Imm32(index);
         asm.Raw(windows ? [0x49, 0x8D, 0x95] : [0x49, 0x8D, 0xB5]);     // lea rdx | rsi, [r13+disp32]
@@ -623,6 +740,25 @@ internal sealed class X86UnitEmitter
         asm.Raw(0x0F, 0xB6, 0xC0);                                      // movzx eax, al
         Store(slot);
     }
+
+    /// <summary>Whether <see cref="Primitive"/> writes the primitive inline.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it differs from what Primitive answers
+    // Broiler-Human:        PENDING
+    private static bool Writes(UbcPrimitive primitive) =>
+        Comparison(primitive) is not null || primitive is
+            UbcPrimitive.I32Add or UbcPrimitive.I32Sub or UbcPrimitive.I32And or UbcPrimitive.I32Or or UbcPrimitive.I32Xor or UbcPrimitive.I32Mul or
+            UbcPrimitive.I64Add or UbcPrimitive.I64Sub or UbcPrimitive.I64And or UbcPrimitive.I64Or or UbcPrimitive.I64Xor or UbcPrimitive.I64Mul or
+            UbcPrimitive.I32Shl or UbcPrimitive.I32ShrU or UbcPrimitive.I32ShrS or UbcPrimitive.I32Rotl or UbcPrimitive.I32Rotr or
+            UbcPrimitive.I64Shl or UbcPrimitive.I64ShrU or UbcPrimitive.I64ShrS or UbcPrimitive.I64Rotl or UbcPrimitive.I64Rotr or
+            UbcPrimitive.I32Eqz or UbcPrimitive.I64Eqz or UbcPrimitive.F32Eq or UbcPrimitive.F32Ne or UbcPrimitive.F64Eq or UbcPrimitive.F64Ne or
+            UbcPrimitive.F32Add or UbcPrimitive.F32Sub or UbcPrimitive.F32Mul or UbcPrimitive.F32Div or UbcPrimitive.F32Sqrt or
+            UbcPrimitive.F64Add or UbcPrimitive.F64Sub or UbcPrimitive.F64Mul or UbcPrimitive.F64Div or UbcPrimitive.F64Sqrt or
+            UbcPrimitive.F32Neg or UbcPrimitive.F32Abs or UbcPrimitive.F64Neg or UbcPrimitive.F64Abs or
+            UbcPrimitive.I32WrapI64 or UbcPrimitive.I64ExtendI32U or UbcPrimitive.I64ExtendI32S or
+            UbcPrimitive.I32ReinterpretF32 or UbcPrimitive.F32ReinterpretI32 or UbcPrimitive.I64ReinterpretF64 or UbcPrimitive.F64ReinterpretI64 or
+            UbcPrimitive.F64ConvertI32S or UbcPrimitive.F64ConvertI32U or UbcPrimitive.F64ConvertI64S or
+            UbcPrimitive.F32ConvertI32S or UbcPrimitive.F32ConvertI32U or UbcPrimitive.F32ConvertI64S;
 
     /// <summary>Writes a primitive inline, or answers false for one the loop executes.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=TBF
@@ -850,7 +986,7 @@ internal sealed class X86UnitEmitter
             stubs.Add(() =>
             {
                 asm.Bind(nan);
-                Call(index, before, 0x00);
+                Call(index, before, 0x00, ((long)(index + 1) << 32) | (uint)index);
                 asm.Raw(0x48, 0x83, 0xF8, 0x01);                        // cmp rax, 1
                 asm.Jump(X86Condition.NotEqual, elsewhere);
 

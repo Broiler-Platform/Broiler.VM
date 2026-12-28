@@ -201,14 +201,15 @@ public abstract class UbcMachine
     public abstract int WordBase { get; }
 
     /// <summary>
-    /// Executes the instruction at <paramref name="index"/> of the frame on top, charging it first, and
-    /// answers whether the operation goes on; if it does, <see cref="Program"/>, <see cref="Unit"/> and
-    /// <see cref="Index"/> say where.
+    /// Executes from the instruction at <paramref name="index"/> of the frame on top, charging each before it,
+    /// for as long as execution stays in that frame and between <paramref name="from"/> and
+    /// <paramref name="to"/>, and answers whether the operation goes on; if it does, <see cref="Program"/>,
+    /// <see cref="Unit"/> and <see cref="Index"/> say where. At least one instruction is executed.
     /// </summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
     // Broiler-Falsified-If: it answers that the operation goes on after a step that ended it
     // Broiler-Human:        PENDING
-    public abstract bool Execute(int index);
+    public abstract bool Execute(int index, int from, int to);
 
     /// <summary>
     /// Charges <paramref name="fuel"/> for instructions already executed, and answers whether the
@@ -233,14 +234,14 @@ public abstract class UbcCodeRunner
     public abstract void Run(UbcMachine machine);
 }
 
-/// <summary>Whether the loop runs on, or stops after one instruction for emitted code to continue.</summary>
+/// <summary>Whether the loop runs to the operation's end, or stops where emitted code continues.</summary>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
 // Broiler-Human:        PENDING
 internal interface IUbcPace
 {
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
     // Broiler-Human:        PENDING
-    static abstract bool OneInstruction { get; }
+    static abstract bool Stops { get; }
 }
 
 /// <summary>The bytecode form's pace.</summary>
@@ -250,17 +251,17 @@ internal struct UbcWholeRun : IUbcPace
 {
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
     // Broiler-Human:        PENDING
-    public static bool OneInstruction => false;
+    public static bool Stops => false;
 }
 
 /// <summary>A native form's pace.</summary>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
 // Broiler-Human:        PENDING
-internal struct UbcOneInstruction : IUbcPace
+internal struct UbcSpan : IUbcPace
 {
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
     // Broiler-Human:        PENDING
-    public static bool OneInstruction => true;
+    public static bool Stops => true;
 }
 
 /// <summary>
@@ -317,6 +318,15 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
     // Broiler-Human:        PENDING
     private readonly UbcCodeRunner? code;
+
+    // The instructions the loop may stay among before it hands the operation back to emitted code.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private int spanFrom;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private int spanTo;
 
     // Whether an operation a native form drives goes on, and the step it ended with when it does not.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
@@ -504,8 +514,14 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
     {
         var top = program.Units[unit];
         hosted = true;
+        left = meterRefused = false;
         values = plane;
-        frames = new UbcFrame[1];
+
+        if (frames.Length == 0)
+        {
+            frames = new UbcFrame[1];
+        }
+
         depth = 1;
         frames[0] = new UbcFrame { Program = program, Unit = unit, Index = index };
 
@@ -571,13 +587,15 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
 
     /// <inheritdoc/>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
-    // Broiler-Falsified-If: it executes more than one instruction, or answers that the operation goes on after a step that ended it
+    // Broiler-Falsified-If: it executes an instruction outside the span, or answers that the operation goes on after a step that ended it
     // Broiler-Human:        PENDING
-    public override bool Execute(int index)
+    public override bool Execute(int index, int from, int to)
     {
         frames[depth - 1].Index = index;
+        spanFrom = from;
+        spanTo = to;
         running = false;
-        var step = RunLoop<UbcOneInstruction>();
+        var step = RunLoop<UbcSpan>();
 
         if (!running)
         {
@@ -622,11 +640,18 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
         var stackValues = frame.ValueBase + code.ValueLocals;
         var index = frame.Index;
 
+        // Another frame is on top, or a landing moved this one: emitted code finds its own way on.
+        if (TPace.Stops && executed)
+        {
+            running = true;
+            return default;
+        }
+
         while (true)
         {
-            if (TPace.OneInstruction)
+            if (TPace.Stops)
             {
-                if (executed)
+                if (executed && (index < spanFrom || index >= spanTo))
                 {
                     frames[depth - 1].Index = index;
                     running = true;
@@ -1395,7 +1420,8 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
     // Broiler-Human:        PENDING
     private void Discard(int start, int count)
     {
-        if (count > 0)
+        // A hosted family owns the plane and what it keeps alive; the walk has proved nothing reads what is above.
+        if (count > 0 && !hosted)
         {
             values.Clear(start, count);
         }

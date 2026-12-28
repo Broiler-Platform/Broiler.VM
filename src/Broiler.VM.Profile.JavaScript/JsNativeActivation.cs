@@ -209,6 +209,11 @@ internal sealed unsafe class JsNativeActivation
     // Broiler-Human:        PENDING
     internal bool TailCalls;
 
+    /// <summary>The activation's entry in the engine's call sites, whose offset a stack trace reads.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal JsStackSite? Site;
+
     /// <summary>The value-form segment this activation's region is in, or nothing outside the value form.</summary>
     /// <remarks>
     /// <b>Set by the value form's entry for exactly the life of its region</b>, and cleared when the region

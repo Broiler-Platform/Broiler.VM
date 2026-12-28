@@ -147,6 +147,48 @@ public static class JsUniversal
             var from = code.Count;
             var fixes = new List<(int At, int Target)>();
             var count = 0;
+            UbcLocalRun[] locals = [];
+
+            // THE TYPED BODY COMES FIRST, behind a test of the parameters it assumes to be Numbers, and the
+            // untyped one after it for a call that brings anything else. Nothing resumes into or lands in a
+            // function that has one, so the only way in is its first instruction.
+            if (JsUniversalTyping.TryType(image, unit, heights, out var typed))
+            {
+                locals = typed.Locals();
+                var misses = new List<int>();
+
+                foreach (var parameter in typed.Assumed)
+                {
+                    code.AddRange([UbcFormat.FamilyPrefixBase + Slot, JsUniversalTyping.IsNumberParameter, (byte)parameter, (byte)(parameter >> 8)]);
+                    code.Add((byte)UbcOpcode.JumpIfZero);
+                    misses.Add(code.Count);
+                    code.AddRange([0, 0, 0, 0]);
+                }
+
+                while (sourceOf.Count < code.Count)
+                {
+                    sourceOf.Add(-1);
+                }
+
+                _ = typed.Write(code, sourceOf);
+                indexOf[start] = 0;
+                highest += 3;
+
+                if (misses.Count == 0)
+                {
+                    // Nothing is assumed, so nothing can miss, and an untyped body would be reached by nothing.
+                    units.Add(new UbcUnit(
+                        0, Slot, [.. locals], (uint)highest, (uint)highest, (uint)from, (uint)(code.Count - from),
+                        entered[unit] ? UbcUnitFlags.Entry : UbcUnitFlags.None, []));
+                    continue;
+                }
+
+                foreach (var miss in misses)
+                {
+                    System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(
+                        System.Runtime.InteropServices.CollectionsMarshal.AsSpan(code)[miss..], (uint)code.Count);
+                }
+            }
 
             for (var at = start; at < end; at++)
             {
@@ -155,7 +197,8 @@ public static class JsUniversal
                     continue;
                 }
 
-                indexOf[at] = count++;
+                indexOf[at] = locals.Length != 0 && at == start ? 0 : count;
+                count++;
                 offsetOf[at] = code.Count;
                 var first = code.Count;
                 Write(source, at, code, fixes);
@@ -233,7 +276,7 @@ public static class JsUniversal
             }
 
             units.Add(new UbcUnit(
-                0, Slot, [], 0, (uint)highest, (uint)from, (uint)(code.Count - from),
+                0, Slot, [.. locals], locals.Length == 0 ? 0 : (uint)highest, (uint)highest, (uint)from, (uint)(code.Count - from),
                 entered[unit] ? UbcUnitFlags.Entry : UbcUnitFlags.None, [.. landings]));
         }
 
@@ -403,6 +446,54 @@ public static class JsUniversal
 
         rows.Add(Row(NewDerivedClass, JsOpcode.NewClass, JsOpcodes.ClassIsDerived));
         rows.Add(Row(DisposeEndCompleting, JsOpcode.DisposeEnd, 1));
+
+        ImmutableArray<UbcSlotType> none = [];
+        ImmutableArray<UbcSlotType> v = [UbcSlotType.V];
+        ImmutableArray<UbcSlotType> f64 = [UbcSlotType.F64];
+        ImmutableArray<UbcSlotType> i32 = [UbcSlotType.I32];
+        ImmutableArray<UbcSlotType> pair = [UbcSlotType.F64, UbcSlotType.F64];
+
+        void Word(byte value, string name, ImmutableArray<UbcSlotType> pops, ImmutableArray<UbcSlotType> pushes, UbcPrimitive primitive) =>
+            rows.Add(new UbcInstructionRow(
+                value, name, UbcOperandShape.None, UbcEffect.Listed(pops, pushes), UbcTarget.None, UbcInstructionKind.Primitive, primitive: primitive));
+
+        void Own(byte value, string name, UbcOperandShape shape, ImmutableArray<UbcSlotType> pops, ImmutableArray<UbcSlotType> pushes, bool terminal = false) =>
+            rows.Add(new UbcInstructionRow(
+                value, name, shape, UbcEffect.Listed(pops, pushes), UbcTarget.None, UbcInstructionKind.Dynamic, isTerminal: terminal));
+
+        Word(JsUniversalTyping.F64Add, "js.number.add", pair, f64, UbcPrimitive.F64Add);
+        Word(JsUniversalTyping.F64Sub, "js.number.subtract", pair, f64, UbcPrimitive.F64Sub);
+        Word(JsUniversalTyping.F64Mul, "js.number.multiply", pair, f64, UbcPrimitive.F64Mul);
+        Word(JsUniversalTyping.F64Div, "js.number.divide", pair, f64, UbcPrimitive.F64Div);
+        Word(JsUniversalTyping.F64Neg, "js.number.negate", f64, f64, UbcPrimitive.F64Neg);
+        Word(JsUniversalTyping.F64Lt, "js.number.less", pair, i32, UbcPrimitive.F64Lt);
+        Word(JsUniversalTyping.F64Le, "js.number.lessorequal", pair, i32, UbcPrimitive.F64Le);
+        Word(JsUniversalTyping.F64Gt, "js.number.greater", pair, i32, UbcPrimitive.F64Gt);
+        Word(JsUniversalTyping.F64Ge, "js.number.greaterorequal", pair, i32, UbcPrimitive.F64Ge);
+        Word(JsUniversalTyping.F64Eq, "js.number.equal", pair, i32, UbcPrimitive.F64Eq);
+        Word(JsUniversalTyping.F64Ne, "js.number.notequal", pair, i32, UbcPrimitive.F64Ne);
+        Word(JsUniversalTyping.I32Eqz, "js.truth.not", i32, i32, UbcPrimitive.I32Eqz);
+        Own(JsUniversalTyping.IsNumberParameter, "js.parameter.isnumber", UbcOperandShape.U16, none, i32);
+        Own(JsUniversalTyping.NumberParameter, "js.parameter.number", UbcOperandShape.U16, none, f64);
+        Own(JsUniversalTyping.Parameter, "js.parameter", UbcOperandShape.U16, none, v);
+        Own(JsUniversalTyping.BoxNumber, "js.number.box", UbcOperandShape.None, f64, v);
+        Own(JsUniversalTyping.BoxTruth, "js.truth.box", UbcOperandShape.None, i32, v);
+        Own(JsUniversalTyping.UnboxNumber, "js.number.unbox", UbcOperandShape.None, v, f64);
+        Own(JsUniversalTyping.LoadOuter, "js.outer.load", UbcOperandShape.U8U16, none, v);
+        Own(JsUniversalTyping.StoreOuter, "js.outer.store", UbcOperandShape.U8U16, v, none);
+        Own(JsUniversalTyping.InitialiseOuter, "js.outer.initialise", UbcOperandShape.U8U16, v, none);
+        Own(JsUniversalTyping.LoadEmpty, "js.binding.empty", UbcOperandShape.None, none, v);
+        Own(JsUniversalTyping.RequireInitialised, "js.binding.require", UbcOperandShape.None, v, v);
+        Own(JsUniversalTyping.ReturnNumber, "js.number.return", UbcOperandShape.None, f64, none, terminal: true);
+        Own(JsUniversalTyping.GetIndexNumber, "js.number.getindex", UbcOperandShape.None, [UbcSlotType.V, UbcSlotType.F64], v);
+        Own(JsUniversalTyping.SetIndexNumber, "js.number.setindex", UbcOperandShape.None, [UbcSlotType.V, UbcSlotType.F64, UbcSlotType.V], v);
+
+        for (var index = 0; index < JsUniversalTyping.Computed.Length; index++)
+        {
+            Own(
+                (byte)(JsUniversalTyping.ComputedFirst + index), "js.number." + JsUniversalTyping.Computed[index].ToString().ToLowerInvariant(),
+                UbcOperandShape.None, pair, f64);
+        }
 
         return UbcInstructionTable.TryCreate(
             JavaScriptProfile.Id.ToString(), TableVersion, JavaScriptProfile.WideManifest, rows,
@@ -700,6 +791,11 @@ internal readonly struct JsFamily : IUbcFamily
         var map = act.Program.Universal!.Code;
         var pc = map.SourceOf[activation.Pc];
 
+        if (familyOpcode is >= JsUniversalTyping.IsNumberParameter and < JsUniversalTyping.ComputedFirst + 8 and not (JsUniversal.NewDerivedClass or JsUniversal.DisposeEndCompleting))
+        {
+            return engine.Typed(act, ref activation, familyOpcode, operand, pc);
+        }
+
         if (pc < 0)
         {
             // Only a landing pad has an instruction no JavaScript one was the source of.
@@ -710,6 +806,17 @@ internal readonly struct JsFamily : IUbcFamily
         var code = act.Code;
         var opcode = (JsOpcode)code[pc];
         act.Pc = pc;
+        act.Site!.Pc = pc;
+
+        // MOST INSTRUCTIONS ARE ONE CALL OF WHAT THEIR ARM CALLS. A throw out of one leaves the loop, and the
+        // engine lands it and enters the loop again at the handler (JsEngine.RunUniversal).
+        switch (engine.Quick(act, opcode, pc, activation.ValueArgs))
+        {
+            case JsQuickAnswer.Next: return UbcStatus.Next;
+            case JsQuickAnswer.Taken: return UbcStatus.Taken;
+            case JsQuickAnswer.Leave: return UbcStatus.Leave;
+        }
+
         act.Sp = activation.ValueArgs + JsValueWindows.Pops(code, pc);
         act.Landed = false;
         JsUniversalSteps.Run(opcode, act);
