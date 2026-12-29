@@ -7,8 +7,9 @@
 this component owns, entered, left and read by emitted code, and collected by a collector of its own.
 
 **What it says first: the rule refused the stage, three times.** Under [the rule](../nat-0-001/decision-rule.md) a refused stage is reworked and measured again whole, or it does
-not land. What refused it is clause 3, about the bytecode form, each time; clause 2, about the native form, held for all sixteen programs each time. Whether it lands is
-decision D8 of [the ledger](../../native-execution.status.md), which is the owner's and is open.
+not land. What refused it is clause 3, about the bytecode form, each time; clause 2, about the native form, held for all sixteen programs each time. Whether the
+stage lands is the owner's to decide, and nothing here decides it. *(Added 2026-12-29, after the bundle was made: the owner decided that it lands, as D8 of
+[the ledger](../../native-execution.status.md). No verdict here changes by that.)*
 
 **What it is not.** Not a support claim, not accepted, and nothing here has been reviewed.
 

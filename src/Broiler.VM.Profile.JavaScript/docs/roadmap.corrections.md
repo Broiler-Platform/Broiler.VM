@@ -14690,4 +14690,5 @@ built of it.
 **What it does not change.** The bytecode form and the older native forms, whose scopes and frames are where they were; any artifact's meaning; what a program answers. Rule N25 holds: nothing here
 declares a finalizer. The departure JSC-343 records stands. No support claim and no figure follows.
 
-**Authority and date.** The owner's decision D5 of 2026-12-29, and stage NAT-6, started by the owner the same day.
+**Authority and date.** The owner's decision D5 of 2026-12-29, and stage NAT-6, started by the owner the same day. Its rule refused it, and the owner decided that it lands
+(D8 of [the ledger](../../../docs/native-execution.status.md)).
