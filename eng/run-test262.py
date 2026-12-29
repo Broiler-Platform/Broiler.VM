@@ -266,9 +266,11 @@ def shard(binary, suite, arguments, index, count, reports, logs):
     if arguments.digest_cache:
         command += ["--digest-cache", str(arguments.digest_cache)]
 
-    done = subprocess.run(command, cwd=str(ROOT), capture_output=True, text=True)
+    # The harness writes UTF-8 wherever it runs. Python would read it by the machine's code page, which on Windows has no
+    # character for some of the bytes: the first whole run there ended on one.
+    done = subprocess.run(command, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
     transcript = logs / f"shard-{index:04d}.log"
-    transcript.write_text(done.stdout + done.stderr)
+    transcript.write_text(done.stdout + done.stderr, encoding="utf-8")
     return index, done.returncode, transcript
 
 
@@ -426,9 +428,11 @@ def main():
         cwd=str(ROOT),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
 
-    (out / "merge.log").write_text(done.stdout + done.stderr)
+    (out / "merge.log").write_text(done.stdout + done.stderr, encoding="utf-8")
     print(done.stdout.rstrip())
 
     if done.stderr.strip():
@@ -466,8 +470,8 @@ def main():
         if arguments.admit_floor:
             floor.append("--admit")
 
-        ratchet = subprocess.run(floor, cwd=str(ROOT), capture_output=True, text=True)
-        (out / "floor.log").write_text(ratchet.stdout + ratchet.stderr)
+        ratchet = subprocess.run(floor, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
+        (out / "floor.log").write_text(ratchet.stdout + ratchet.stderr, encoding="utf-8")
         print(ratchet.stdout.rstrip())
 
         if ratchet.stderr.strip():

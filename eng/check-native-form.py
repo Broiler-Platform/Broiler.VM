@@ -56,7 +56,9 @@ def built(name):
 
 def run(command, show):
     """Runs a command, prints the lines `show` picks and answers its exit code and its output."""
-    done = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    # Whatever the machine's code page is, the scripts run here write and read UTF-8.
+    done = subprocess.run(
+        command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONUTF8": "1"})
     output = (done.stdout or "") + (done.stderr or "")
 
     for line in output.splitlines():
@@ -190,6 +192,7 @@ def test262_whole():
 
 
 def main():
+    sys.stdout.reconfigure(errors="replace")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("steps", nargs="*", metavar="step", help="which of " + ", ".join(STEPS + ALONE) + " to run; all but the last when none is named")
     arguments = parser.parse_args()
