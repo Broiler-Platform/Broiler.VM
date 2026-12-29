@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   47
-// Annotated:        47/47
-// Exempt:           93
-// Human-reviewed:   0/47
+// Relevant units:   64
+// Annotated:        64/64
+// Exempt:           118
+// Human-reviewed:   0/64
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         5/5
+// Criteria:         6/6
 // Resource impact:  0/10 max
-// Unverified:       47
+// Unverified:       64
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -63,7 +63,7 @@ public sealed class UbcCellLayout
     public required byte EnterTag { get; init; }
 
     /// <summary>The tag of a value that names a laid block (<see cref="UbcBlock.Plain"/>, <see cref="UbcBlock.Listed"/>).</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=30581B
     // Broiler-Human:        PENDING
     public required byte LaidTag { get; init; }
 
@@ -71,13 +71,13 @@ public sealed class UbcCellLayout
     public required int EnterCost { get; init; }
 
     /// <summary>What a construction costs beside the instruction that does it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0E822E
     // Broiler-Human:        PENDING
     public required int ConstructCost { get; init; }
 }
 
 /// <summary>What one step of a cell unit does.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FE0049
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B7AADF
 // Broiler-Human:        PENDING
 public enum UbcCellKind : byte
 {
@@ -184,6 +184,12 @@ public enum UbcCellKind : byte
 
     /// <summary>The destination becomes whether the left cell's being one of the two values that are none is <see cref="UbcCellStep.Sense"/>.</summary>
     IsNone = 26,
+
+    /// <summary>
+    /// The destination becomes a new block that is entered through the row at the word of the unit's site, stands in the frame's record, and is of the frame's domain; if
+    /// <see cref="UbcCellStep.Sense"/> its own receiver is the frame's, which only a frame has that nothing is kept beside and that made nothing. The routine makes one everywhere else.
+    /// </summary>
+    MakeEntered = 27,
 }
 
 /// <summary>Something a step takes that is not always a cell.</summary>
@@ -207,7 +213,7 @@ public readonly record struct UbcCellPlace(int Cell, byte Tag = 0, ulong Bits = 
     public const int Receiver = -3;
 
     /// <summary>For <see cref="Cell"/>: the receiver every frame shares.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B3E3DA
     // Broiler-Human:        PENDING
     public const int Shared = -4;
 }
@@ -543,8 +549,13 @@ public static class UbcBlock
     // Broiler-Human:        PENDING
     public const int Row = 8, Around = 16, Domain = 24, Own = 32;
 
+    /// <summary>The kind of such a block, and the bytes of one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2D39D2
+    // Broiler-Human:        PENDING
+    public const int Entered = 2, EnteredBytes = 48;
+
     /// <summary>The kinds of a block that is laid out: one with fields, one with elements too, and one whose elements are numbers in memory the family keeps.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DB164D
     // Broiler-Human:        PENDING
     public const int Plain = 3, Listed = 4, Raw = 6;
 
@@ -552,29 +563,29 @@ public static class UbcBlock
     /// A laid block's: the number of its layout with four bytes that are the family's after it, the address of its first field, how many fields emitted code may
     /// let it come to have, and how many there is space for, which is the family's.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3FC719
     // Broiler-Human:        PENDING
-    public const int Layout = 8, LaidOwn = 12, Fields = 16, FieldRoom = 24, FieldSpace = 28;
+    public const int Form = 8, LaidOwn = 12, Fields = 16, FieldRoom = 24, FieldSpace = 28;
 
     /// <summary>
     /// A listed block's: the address of its first element, how many there are, the length it has, how many elements emitted code may let it come to have, and how many
     /// there is space for, which is the family's.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=08EF01
     // Broiler-Human:        PENDING
     public const int Elements = 32, Filled = 40, Length = 44, ElementRoom = 48, ElementSpace = 52;
 
     /// <summary>A raw block's, where a listed one has <see cref="ElementSpace"/>: what its elements are, a <see cref="UbcRaw"/>. The rest lies as a listed block's does.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C0BDD7
     // Broiler-Human:        PENDING
     public const int ElementKind = 52;
 
     /// <summary>The bytes before the cells a plain and a listed block carry within themselves.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E67C38
     // Broiler-Human:        PENDING
     public const int PlainHead = 32, ListedHead = 64;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3D9D6C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5F0B21
     // Broiler-Human:        PENDING
     private static readonly int[] sizes = [48, 64, 80, 96, 128, 160, 192, 256, 384, 512, 768, 1024, 1536, 2048, 4096, 8192, 16384, 32768, 65536, 1 << 17, 1 << 18, 1 << 19, 1 << 20, 1 << 21,
         1 << 22, 1 << 23, 1 << 24, 1 << 25, 1 << 26, 1 << 27, 1 << 28, 1 << 29, 1 << 30];
@@ -583,7 +594,7 @@ public static class UbcBlock
     public static System.ReadOnlySpan<int> Sizes => sizes;
 
     /// <summary>The index of the smallest size that holds <paramref name="bytes"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F1CC20
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=2D5B83
     // Broiler-Falsified-If: the size it names is smaller than what was asked for
     // Broiler-Human:        PENDING
     public static int SizeOf(int bytes)
@@ -605,7 +616,7 @@ public static class UbcBlock
 }
 
 /// <summary>What a raw block's elements are: numbers of the machine, lowest byte first.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9B818A
 // Broiler-Human:        PENDING
 public enum UbcRaw
 {
@@ -644,48 +655,48 @@ public enum UbcRaw
 /// <remarks>
 /// <para>
 /// <b>A site knows two layouts</b>, and for each where the field is. How it says so is by its sign: zero or more is the offset of a field of the block's own; <see cref="Away"/>, that it is the
-/// cell at the site's word; <see cref="Long"/>, that the answer is the block's length; and anything else, for a write, that the field is added at the offset in its low bits and the block has the
+/// cell at the site's word; <see cref="Long"/>, that the answer is the block's length, which costs the site's word; and anything else, for a write, that the field is added at the offset in its low bits and the block has the
 /// layout in the site's word afterwards.
 /// </para>
 /// <para>
 /// <b>What is not the block's own is so for an epoch</b>, a number the family keeps and moves whenever something a site may have looked past has changed.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=FADFAE
 // Broiler-Falsified-If: two of the offsets overlap, or one lies past the site
 // Broiler-Human:        PENDING
 public static class UbcSite
 {
     /// <summary>The offsets of one of the two: the layout, how the field is found, the word, and the epoch.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4E527E
     // Broiler-Human:        PENDING
-    public const int Layout = 0, How = 4, Word = 8, Epoch = 16;
+    public const int Form = 0, How = 4, Word = 8, Epoch = 16;
 
     /// <summary>
     /// A site's that makes blocks: the layout is that of the first, <see cref="How"/> is how many fields there is space for, and the word is the domain it is for, or the reference
     /// a construction enters through. These two are the offset of the list free blocks of their size are on, from the start of what frames share, and that size.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F85784
     // Broiler-Human:        PENDING
     public const int List = 52, Size = 56;
 
     /// <summary>The bytes from the first to the second, and of a site. The four at forty-eight are the family's.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=74410D
     // Broiler-Human:        PENDING
     public const int Way = 24, Bytes = 64;
 
     /// <summary>What a site that knows nothing has for a layout: no block has it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4FEACF
     // Broiler-Human:        PENDING
     public const int Nothing = -1;
 
     /// <summary>For <see cref="How"/>: the cell at the word, and the block's length.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=711FF0
     // Broiler-Human:        PENDING
     public const int Away = -1, Long = -2;
 
     /// <summary>For <see cref="How"/>: the bit beside the offset of a field that is added.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C5829F
     // Broiler-Human:        PENDING
     public const int Added = int.MinValue;
 }
@@ -701,12 +712,12 @@ public static class UbcUnitRow
     public const int Code = 0, Held = 8, First = 16;
 
     /// <summary>The address of the unit's sites.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D3E44A
     // Broiler-Human:        PENDING
     public const int Sites = 32;
 
     /// <summary>The bytes of a row. Those from twenty-four to thirty-two are the family's.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AC6564
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F09502
     // Broiler-Human:        PENDING
     public const int Bytes = 48;
 }
@@ -768,7 +779,7 @@ public static class UbcShared
     public const int NumberTag = 80;
 
     /// <summary>The address of the epoch.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A68C2A
     // Broiler-Human:        PENDING
     public const int EpochAt = 88;
 
@@ -784,7 +795,7 @@ public static class UbcShared
 }
 
 /// <summary>The addresses of a program's code that are no unit's: what <see cref="IUbcUnitRunner.CellAddress"/> answers for unit minus one.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DA9127
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=88417A
 // Broiler-Human:        PENDING
 public enum UbcCellStub
 {

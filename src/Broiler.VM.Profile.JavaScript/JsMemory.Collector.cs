@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   25
-// Annotated:        25/25
-// Exempt:           10
-// Human-reviewed:   0/25
+// Relevant units:   37
+// Annotated:        37/37
+// Exempt:           13
+// Human-reviewed:   0/37
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         15/15
-// Resource impact:  0/10 max
-// Unverified:       25
+// Criteria:         23/23
+// Resource impact:  2/10 max
+// Unverified:       37
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -57,7 +57,7 @@ internal sealed unsafe partial class JsMemory
     private readonly Queue<object> keeping = new();
 
     // The stand-ins the table lets go of once all of them have been gone through.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0DF668
     // Broiler-Human:        PENDING
     private readonly List<int> loosened = [];
 
@@ -127,7 +127,7 @@ internal sealed unsafe partial class JsMemory
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=301C3B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B95B2B
     // Broiler-Falsified-If: it is called while a routine holds a cell's word that no root names
     // Broiler-Human:        PENDING
     internal void Collect()
@@ -165,16 +165,16 @@ internal sealed unsafe partial class JsMemory
     private bool Many(int faint) => faint > (2L * faintThen) + 1000;
 
     // How many collections under stress are still to be left out.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F81A55
     // Broiler-Human:        PENDING
     private long waiting;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=82B791
     // Broiler-Human:        PENDING
     private const int EachWait = 4096;
 
     // One collection. It answers how many blocks their stand-ins alone keep.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=569D2B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B99196
     // Broiler-Falsified-If: a block or a handle the guest or managed code reaches is given back
     // Broiler-Human:        PENDING
     private int Once()
@@ -272,7 +272,7 @@ internal sealed unsafe partial class JsMemory
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=86DC73
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0BD48B
     // Broiler-Human:        PENDING
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void Mark(JsValueCell* cell)
@@ -292,7 +292,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     // Whether a cell held the handle of an object that has moved into a block since, whose reference it holds now.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=85FFFB
     // Broiler-Falsified-If: the cell names another object afterwards, or a block emitted code may not read yet
     // Broiler-Human:        PENDING
     private bool Heal(JsValueCell* cell)
@@ -316,7 +316,7 @@ internal sealed unsafe partial class JsMemory
             ? at : throw new JsAbort(JsAbortKind.InternalDefect, "a cell the guest reaches holds a handle that was given back");
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=A04134
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=CA24C2
     // Broiler-Falsified-If: a reference in a marked block is not followed
     // Broiler-Human:        PENDING
     private void Drain()
@@ -353,7 +353,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     // What a laid block the guest reaches leads to: its values, its layout, and through that what it inherits from.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=30707A
     // Broiler-Falsified-If: a value of the object is not followed, or a cell a remembered lookup reads is no root
     // Broiler-Human:        PENDING
     private void Laid(byte* block)
@@ -376,7 +376,7 @@ internal sealed unsafe partial class JsMemory
             }
         }
 
-        var layout = *(int*)(block + UbcBlock.Layout);
+        var layout = *(int*)(block + UbcBlock.Form);
 
         if (layout == 0 || (layoutStates[layout] & Reached) != 0)
         {
@@ -397,7 +397,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     // The blocks of cells a laid block names are kept with it.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B718F2
     // Broiler-Falsified-If: a block of cells is given back while a laid block names it
     // Broiler-Human:        PENDING
     private static void Stored(byte* block)
@@ -420,7 +420,7 @@ internal sealed unsafe partial class JsMemory
     /// <b>What a stand-in only managed code holds leads to is mirrored in managed memory</b>, all of it, and that is much work for the top of a tree nobody has held for long. So the .NET collector is
     /// asked first, about those that another could stand in for: one that is gone leaves its block as if it never had one.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=8529FC
     // Broiler-Falsified-If: a stand-in somebody could tell from another is let go of, or one that lives is taken for gone
     // Broiler-Human:        PENDING
     private void Inquire(int least, int generation)
@@ -469,12 +469,12 @@ internal sealed unsafe partial class JsMemory
         loosened.Clear();
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7C544B
     // Broiler-Human:        PENDING
     private const int LeastAsked = 512, MostMirrored = 2048;
 
     // Whether a stand-in is held by the table alone as far as is known, and could be made again.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1319FE
     // Broiler-Human:        PENDING
     private bool Unreached(int index) =>
         blockOf[index] != 0 && strong[index] is { } what && (KindOf(Block(blockOf[index])) & Marked) == 0 &&
@@ -486,7 +486,7 @@ internal sealed unsafe partial class JsMemory
         };
 
     /// <summary>Goes through the stand-ins: those of blocks that were met are held, and the blocks of the others that somebody holds are kept by them.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=517C03
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DEECD6
     // Broiler-Falsified-If: the table goes on holding a stand-in whose block only managed code reaches
     // Broiler-Human:        PENDING
     private int Stand(int most)
@@ -547,12 +547,12 @@ internal sealed unsafe partial class JsMemory
     }
 
     // The blocks kept so far, and whether each was before, to take it back.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9512A5
     // Broiler-Human:        PENDING
     private readonly List<(ulong Block, bool Before)> claimed = [];
 
     /// <summary>Has everything be as it was before the first stand-in was kept. Those that were made since stay, and the table holds all of them.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=504F6B
     // Broiler-Falsified-If: a block is taken for one that was kept, or for one that was not, wrongly
     // Broiler-Human:        PENDING
     private void Unkeep()
@@ -577,7 +577,7 @@ internal sealed unsafe partial class JsMemory
         loosened.Clear();
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6DCA06
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F4DB8B
     // Broiler-Falsified-If: a block the guest reaches is made faint
     // Broiler-Human:        PENDING
     private bool Claim(ulong reference, out byte* block)
@@ -649,7 +649,7 @@ internal sealed unsafe partial class JsMemory
         return 1;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=33C0F2
     // Broiler-Falsified-If: something a faint block names is held by nobody
     // Broiler-Human:        PENDING
     private int Keep(JsObject subject)
@@ -662,7 +662,7 @@ internal sealed unsafe partial class JsMemory
         }
 
         Stored(block);
-        var layout = *(int*)(block + UbcBlock.Layout);
+        var layout = *(int*)(block + UbcBlock.Form);
 
         if (layout != 0)
         {
@@ -691,7 +691,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     // What a cell of a faint block names, for its stand-in to hold; null where the guest reaches it or it names nothing.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=48A61E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F56D37
     // Broiler-Falsified-If: something a faint block names is held by nobody
     // Broiler-Human:        PENDING
     private object? Keep(JsValueCell* cell, object? before = null)
@@ -741,7 +741,7 @@ internal sealed unsafe partial class JsMemory
         return held[at] ?? before ?? throw new JsAbort(JsAbortKind.InternalDefect, "what a scope kept is gone");
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=8957A5
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=CE9D00
     // Broiler-Human:        PENDING
     private void Again(object what)
     {
@@ -759,7 +759,7 @@ internal sealed unsafe partial class JsMemory
 
     /// <summary>Has the table hold again what a faint block and all it reaches name, because it is about to be read.</summary>
     /// <remarks>The caller holds the block's stand-in, and through it all of them.</remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=61829A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=562348
     // Broiler-Falsified-If: a faint block is read while the table does not hold what it names
     // Broiler-Human:        PENDING
     private void Firm(ulong reference)
@@ -787,7 +787,7 @@ internal sealed unsafe partial class JsMemory
             {
                 var subject = Unsafe.As<JsObject>(what);
                 var place = subject.Laid!;
-                var layout = *(int*)(block + UbcBlock.Layout);
+                var layout = *(int*)(block + UbcBlock.Form);
 
                 if (layout != 0)
                 {
@@ -888,7 +888,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     // Where a block of a kind has the number of its stand-in.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DC4B28
     // Broiler-Falsified-If: it is an offset emitted code writes something else to
     // Broiler-Human:        PENDING
     private static int StandInOf(uint kind) => kind switch
@@ -899,7 +899,7 @@ internal sealed unsafe partial class JsMemory
     };
 
     // The numbers of shapes no block has are taken back, once no instruction remembers one.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=5747E8
     // Broiler-Falsified-If: a number is given out again while a block or an instruction names it
     // Broiler-Human:        PENDING
     private void Layouts()
@@ -954,11 +954,11 @@ internal sealed unsafe partial class JsMemory
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4FDC6A
     // Broiler-Human:        PENDING
     internal const byte Gone = 8;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=86E368
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=0B4610
     // Broiler-Falsified-If: a marked block is given back
     // Broiler-Human:        PENDING
     private long Sweep()
@@ -1006,7 +1006,7 @@ internal sealed unsafe partial class JsMemory
         return live;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=172A04
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=399982
     // Broiler-Falsified-If: a generation is used again
     // Broiler-Human:        PENDING
     private void Release(byte* block, uint kind, int size)

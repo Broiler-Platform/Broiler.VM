@@ -53,7 +53,7 @@ internal sealed partial class JsEngine
         OverCells && program.Universal is { } universal && universal.Entry(universalRunner!) != 0 ? universal.Cells(unit) : null;
 
     /// <summary>Everything a run needs to know of a program's units, where emitted code can read it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=33C91C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6D92DA
     // Broiler-Falsified-If: a row holds another unit's address, or an offset of arguments its cells do not have
     // Broiler-Human:        PENDING
     internal unsafe JsProgramRows RowsOf(JsMemory memory, JsProgram program, int index)

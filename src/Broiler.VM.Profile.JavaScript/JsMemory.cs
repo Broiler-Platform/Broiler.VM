@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   63
-// Annotated:        63/63
-// Exempt:           47
-// Human-reviewed:   0/63
+// Relevant units:   67
+// Annotated:        67/67
+// Exempt:           48
+// Human-reviewed:   0/67
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         18/18
+// Criteria:         19/19
 // Resource impact:  1/10 max
-// Unverified:       63
+// Unverified:       67
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -41,17 +41,17 @@ internal struct JsValueCell
     internal const int Bytes = 16;
 
     /// <summary>The tag of a function whose block emitted code can enter: an object like any other to everything else.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3777B0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=34BF4E
     // Broiler-Human:        PENDING
     internal const JsType Enterable = (JsType)10;
 
     /// <summary>The tag of an ordinary object or an array that lies in a block.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3405FB
     // Broiler-Human:        PENDING
     internal const JsType Laid = (JsType)11;
 
     /// <summary>The tag of the getter and setter of an accessor property, which only a field of a laid object holds. It is a handle.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A1B250
     // Broiler-Human:        PENDING
     internal const JsType Pair = (JsType)9;
 
@@ -123,12 +123,12 @@ internal sealed unsafe class JsUnitRow
 }
 
 /// <summary>What an instance keeps for a program it runs: the rows of its units and the cells of its constants.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=277E80
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=52D9EF
 // Broiler-Human:        PENDING
 internal sealed unsafe class JsProgramRows(JsProgram program, JsUnitRow?[] units, byte[] memory, JsValueCell* held, byte* sites, int count)
 {
     /// <summary>Has every instruction forget a layout whose number is taken back.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=627D1A
     // Broiler-Falsified-If: an instruction remembers such a number afterwards
     // Broiler-Human:        PENDING
     internal void Forget(byte[] states)
@@ -136,9 +136,10 @@ internal sealed unsafe class JsProgramRows(JsProgram program, JsUnitRow?[] units
         for (var site = 0; site < 2 * count; site++)
         {
             var way = sites + ((long)(site >> 1) * UbcSite.Bytes) + ((site & 1) * UbcSite.Way);
-            var layout = *(int*)(way + UbcSite.Layout);
+            var layout = *(int*)(way + UbcSite.Form);
 
-            if (layout == UbcSite.Nothing)
+            // Zero is what a site has that is about no layout.
+            if (layout is UbcSite.Nothing or 0)
             {
                 continue;
             }
@@ -149,7 +150,7 @@ internal sealed unsafe class JsProgramRows(JsProgram program, JsUnitRow?[] units
 
             if ((states[layout] & states[next] & JsMemory.Reached) == 0)
             {
-                *(int*)(way + UbcSite.Layout) = UbcSite.Nothing;
+                *(int*)(way + UbcSite.Form) = UbcSite.Nothing;
             }
         }
     }
@@ -189,9 +190,9 @@ internal sealed unsafe class JsProgramRows(JsProgram program, JsUnitRow?[] units
 internal sealed unsafe partial class JsMemory
 {
     // The family's own kind of block, and what the collector notes in the word a kind is in.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C16A4B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EBF1CF
     // Broiler-Human:        PENDING
-    private const uint Function = 2, Marked = 0x80000000, Faint = 0x40000000, KindBits = 0xFF;
+    private const uint Function = UbcBlock.Entered, Marked = 0x80000000, Faint = 0x40000000, KindBits = 0xFF;
 
     // Where a block's stand-in is noted: bytes emitted code writes zero to, and bytes of a cell that no value uses.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C6171B
@@ -223,7 +224,7 @@ internal sealed unsafe partial class JsMemory
     /// <summary>Whether every routine and every block collects, and what is given back is written over.</summary>
     internal bool Stress { get; }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=0D4C59
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1B73C6
     // Broiler-Falsified-If: emitted code finds a free block, a domain or a receiver of another instance's there
     // Broiler-Human:        PENDING
     internal JsMemory(JsEngine engine, IVmMeter meter, bool stress)
@@ -294,7 +295,7 @@ internal sealed unsafe partial class JsMemory
     private static ulong Refer(byte* block) => ((ulong)block << (UbcBlock.AddressShift - 4)) | *(uint*)block;
 
     /// <summary>A block of at least <paramref name="bytes"/>, whose kind is still that of a free one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F74876
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=1032F3
     // Broiler-Falsified-If: a block is answered that somebody else has
     // Broiler-Human:        PENDING
     private byte* Take(int bytes)
@@ -314,7 +315,7 @@ internal sealed unsafe partial class JsMemory
         return block;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F6B20B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=1B6A2A
     // Broiler-Falsified-If: memory is taken that neither allowance was asked for, or a block's address does not fit a reference
     // Broiler-Human:        PENDING
     private void Chunk(int list)
@@ -423,7 +424,7 @@ internal sealed unsafe partial class JsMemory
 
     // ---- handles -----------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=87EED8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=182707
     // Broiler-Human:        PENDING
     internal const byte Allocated = 1, Reached = 2, Kept = 4;
 
@@ -442,15 +443,15 @@ internal sealed unsafe partial class JsMemory
     private long weight;
 
     // The long texts among them have an allowance of their own: a program that makes one longer and longer has made much at each step and little that there is to go through.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=072AD5
     // Broiler-Human:        PENDING
     private long longWeight;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=956CC1
     // Broiler-Human:        PENDING
     private const long MostLong = 32 << 20;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=54518C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=44752B
     // Broiler-Falsified-If: the handle names an entry that is still another's
     // Broiler-Human:        PENDING
     private ulong Enlist(object what, int bytes)
@@ -527,7 +528,7 @@ internal sealed unsafe partial class JsMemory
         ReadOther(cell, out value);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9B4035
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=47B404
     // Broiler-Human:        PENDING
     private void ReadOther(JsValueCell* cell, out JsValue value)
     {
@@ -566,7 +567,7 @@ internal sealed unsafe partial class JsMemory
         cell->Put(WordOf(in value, out var tag), tag);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=104545
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=56F455
     // Broiler-Human:        PENDING
     private ulong WordOf(in JsValue value, out JsType tag)
     {
@@ -942,7 +943,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     /// <summary>Memory for a program's rows and constants, which is the program's as long as something here names it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B9652F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F9C99D
     // Broiler-Human:        PENDING
     internal static byte[] RowMemory(int units, int constants, int sites, out byte* rows, out JsValueCell* cells, out byte* remembered)
     {
@@ -953,8 +954,8 @@ internal sealed unsafe partial class JsMemory
 
         for (var site = 0; site < sites; site++)
         {
-            *(int*)(remembered + (site * UbcSite.Bytes) + UbcSite.Layout) = UbcSite.Nothing;
-            *(int*)(remembered + (site * UbcSite.Bytes) + UbcSite.Way + UbcSite.Layout) = UbcSite.Nothing;
+            *(int*)(remembered + (site * UbcSite.Bytes) + UbcSite.Form) = UbcSite.Nothing;
+            *(int*)(remembered + (site * UbcSite.Bytes) + UbcSite.Way + UbcSite.Form) = UbcSite.Nothing;
         }
 
         return memory;

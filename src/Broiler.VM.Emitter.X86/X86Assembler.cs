@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   19
 // Annotated:        19/19
-// Exempt:           19
+// Exempt:           20
 // Human-reviewed:   0/19
 // IP risk:          Low
 // Security risk:    Critical
@@ -21,7 +21,7 @@ using System.Collections.Generic;
 namespace Broiler.VM.Emitter.X86;
 
 /// <summary>The condition nibble of <c>jcc</c> and <c>setcc</c>.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=36C0C1
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=68F3DE
 // Broiler-Human:        PENDING
 internal enum X86Condition : byte
 {

@@ -41,9 +41,9 @@ namespace Broiler.VM.Emitter.X86;
 public static class UbcX86Emitter
 {
     /// <summary>The emitter's semantic version: it moves whenever a program's emission does.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=CD10CC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=89D1F5
     // Broiler-Human:        PENDING
-    public const int SemanticVersion = 4;
+    public const int SemanticVersion = 5;
 
     /// <summary>The form under the System V convention.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B1C913
@@ -74,14 +74,14 @@ public static class UbcX86Emitter
     /// a composition joins it to the bytecode emitter's loop. The descriptor of a form this process cannot
     /// call into verifies its artifacts and refuses to run them.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=CD2728
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=43511C
     // Broiler-Falsified-If: it joins one form's verifier to another convention's runner
     // Broiler-Human:        PENDING
     public static UbcNativeCode Code(string identity, UbcCodeMapper mapper)
     {
         ArgumentNullException.ThrowIfNull(mapper);
         return new UbcNativeCode(
-            Known(identity), SemanticVersion, new UbcX86Verifier(identity), new UbcX86Runner(identity, mapper), authoredUbcContractVersion: 6);
+            Known(identity), SemanticVersion, new UbcX86Verifier(identity), new UbcX86Runner(identity, mapper), authoredUbcContractVersion: 7);
     }
 
     /// <summary>Writes <paramref name="program"/>'s Emission section in the form <paramref name="identity"/>.</summary>

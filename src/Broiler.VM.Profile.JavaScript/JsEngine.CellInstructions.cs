@@ -225,7 +225,7 @@ internal sealed unsafe partial class JsEngine
         }
 
         /// <summary>An array literal.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=2; Fingerprint=8D21B0
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=2; Fingerprint=91AA9E
         // Broiler-Human:        PENDING
         internal nint NewArray(long fuel, long at, long operands)
         {
@@ -271,7 +271,7 @@ internal sealed unsafe partial class JsEngine
         }
 
         /// <summary>A named member of an object literal.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=F0A76F
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=39BC4E
         // Broiler-Human:        PENDING
         internal nint DefineField(long fuel, long at, long operands)
         {
@@ -407,7 +407,7 @@ internal sealed unsafe partial class JsEngine
         }
 
         /// <summary>A function made of a unit where it stands.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E2BD58
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F0C0A2
         // Broiler-Falsified-If: the function sees another scope, this, new.target or home object than the one that made it has
         // Broiler-Human:        PENDING
         internal nint Closure(long fuel, long at, long operands)
@@ -420,6 +420,11 @@ internal sealed unsafe partial class JsEngine
                 memory.TryClosure(
                     act.Program, told[0], act.Scope, (JsValueCell*)(act.At + UbcCellFrame.Receiver), *(uint*)(act.At + UbcCellFrame.Origin), (JsValueCell*)act.At + (int)(at >> 32)))
             {
+                if (SiteOf(act, told[1]) is var site && site != null)
+                {
+                    Tell(site, 0, 0, (ulong)memory.RowOf(act.Program, told[0])!.At);
+                }
+
                 return 1;
             }
 

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   86
-// Annotated:        86/86
-// Exempt:           177
-// Human-reviewed:   0/86
+// Relevant units:   91
+// Annotated:        91/91
+// Exempt:           179
+// Human-reviewed:   0/91
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         28/28
 // Resource impact:  3/10 max
-// Unverified:       86
+// Unverified:       91
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -239,13 +239,13 @@ internal enum JsCellLoadKind : byte
 /// The first cells are the operand stack as every other form has it, then one that is scratch, then the bindings no closure
 /// reaches. A step that leaves for the dispatch body, a handler or another activation finds its operands in the first.
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8DCABF
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B8D7A7
 // Broiler-Falsified-If: a step names a cell past Cells, or a binding something outside the activation reaches is one of them
 // Broiler-Human:        PENDING
 internal sealed class JsCellUnit(UbcCellUnit written, JsCellLoad[] loads, int[][] operands, int[] sites, int[] stepOf, int first, int bindings, bool flat)
 {
     /// <summary>Per site of the unit's: the index of the name its instruction has, or minus one for an element's.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=32B5F4
     // Broiler-Human:        PENDING
     internal int[] Sites { get; } = sites;
 
@@ -480,7 +480,7 @@ internal sealed class JsCellLowering
     }
 
     /// <summary>The unit over cells, or null for one whose layout has no plan.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=3AFAD1
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2F7374
     // Broiler-Falsified-If: it depends on anything but the program
     // Broiler-Human:        PENDING
     internal static JsCellUnit? Lower(JsNativeProgramImage image, int unit, ReadOnlySpan<uint> handlers, int handsOver, JsTypedCosts? typed)
@@ -949,7 +949,7 @@ internal sealed class JsCellLowering
     }
 
     // How many members the object literal that was just begun is given by name one after another, as far as can be seen without following its values.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=BAA64C
     // Broiler-Human:        PENDING
     private int Members(int pc)
     {
@@ -972,7 +972,7 @@ internal sealed class JsCellLowering
     }
 
     /// <summary>A site for an instruction with a name, or for one with an index, whose name is minus one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3A70F4
     // Broiler-Human:        PENDING
     private int Site(int name)
     {
@@ -999,7 +999,7 @@ internal sealed class JsCellLowering
         });
 
     /// <summary>Puts the value at <paramref name="place"/> into <paramref name="cell"/>, which no operand stands in any more.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4E9E22
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C737E3
     // Broiler-Falsified-If: the cell holds another value afterwards than the place stood for
     // Broiler-Human:        PENDING
     private void Assign(int cell, int place, int pc)
@@ -1096,12 +1096,12 @@ internal sealed class JsCellLowering
     }
 
     /// <summary>Whether the place may hold an object, as far as is known here.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=744C6E
     // Broiler-Human:        PENDING
     private static bool Names(int place) => place >= 0 || JsPlace.KindOf(place) == JsPlace.This;
 
     /// <summary>Whether the place may hold the index of an element, as far as is known here.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=12F800
     // Broiler-Human:        PENDING
     private bool Counts(int place) =>
         place >= 0 || (Plain(place, out var tag, out var bits) && tag == (byte)JsType.Number && BitConverter.UInt64BitsToDouble(bits) is >= 0 and < int.MaxValue and var number && number == Math.Floor(number));
@@ -1217,7 +1217,7 @@ internal sealed class JsCellLowering
     }
 
     /// <summary>Makes the loads the lowest <paramref name="count"/> operands stand for, in their order.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BA39E6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=81ADAE
     // Broiler-Falsified-If: a load is made after something that can be seen and stood behind it
     // Broiler-Human:        PENDING
     private void LoadLate(int count, int pc)
@@ -1394,7 +1394,7 @@ internal sealed class JsCellLowering
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4D213D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=66052F
     // Broiler-Falsified-If: an instruction is written as another, or its operands are taken in another order
     // Broiler-Human:        PENDING
     private void Instruction(int pc, ref int next)
@@ -1629,6 +1629,7 @@ internal sealed class JsCellLowering
             case JsOpcode.LoadArgument: Made(pc, ref next, JsCellRoutine.LoadArgument, 0, Operand(pc)); return;
             case JsOpcode.NewObject:
                 {
+                    LoadLate(places.Count, pc);
                     var aim = Towards(pc, ref next, places.Count);
                     var site = Site(-1);
                     Emit(new UbcCellStep
@@ -1812,7 +1813,20 @@ internal sealed class JsCellLowering
             case JsOpcode.SpreadObject: Does(pc, ref next, JsCellRoutine.SpreadObject, 1, 1, 0); return;
             case JsOpcode.DeleteProperty: Does(pc, ref next, JsCellRoutine.DeleteProperty, 1, 0, 1, Operand(pc)); return;
             case JsOpcode.DeleteIndex: Does(pc, ref next, JsCellRoutine.DeleteIndex, 2, 0, 1); return;
-            case JsOpcode.Closure: Does(pc, ref next, JsCellRoutine.Closure, 0, 0, 1, Operand(pc)); return;
+            case JsOpcode.Closure:
+                {
+                    LoadLate(places.Count, pc);
+                    var aim = Towards(pc, ref next, places.Count);
+                    var site = Site(-1);
+                    operands.Add([Operand(pc), site]);
+                    Emit(new UbcCellStep
+                    {
+                        Kind = UbcCellKind.MakeEntered, Destination = aim.Cell, Slot = site, Sense = ((JsFormat.FunctionFlags)image.Functions[Operand(pc)].Flags & JsFormat.FunctionFlags.Arrow) != 0,
+                        Routine = (int)JsCellRoutine.Closure, At = Pair(pc, aim.Cell), Operands = Pair(operands.Count - 1, JsPlace.None),
+                    });
+                    Made(aim);
+                    return;
+                }
             case JsOpcode.DefineMethod: Does(pc, ref next, JsCellRoutine.DefineMethod, 2, 1, 0, code[pc + 1]); return;
             case JsOpcode.LoadSuperProperty: Does(pc, ref next, JsCellRoutine.LoadSuperProperty, 1, 0, 1); return;
             case JsOpcode.LoadSuperPropertyKeepKey: Does(pc, ref next, JsCellRoutine.LoadSuperPropertyKeepKey, 1, 0, 2); return;
@@ -1930,7 +1944,7 @@ internal sealed class JsCellLowering
     }
 
     /// <summary>A call that emitted code makes itself: its operands stand in cells or are known when it is made, and nothing is read on the way.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8CFD6A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=AC9879
     // Broiler-Falsified-If: an operand is read after another one's reading could have changed it
     // Broiler-Human:        PENDING
     private void Entered(int pc, ref int next, int count, bool constructs = false)
@@ -2020,7 +2034,7 @@ internal sealed class JsCellLowering
     /// Whether the two operands on top are to be computed with here, each then a cell or a number known here. Otherwise the
     /// routine has them where they stand.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=AAED9A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=3F3CCD
     // Broiler-Falsified-If: the operands are called numbers known here and are not
     // Broiler-Human:        PENDING
     private bool Computes(int pc, UbcCellOperation operation)
@@ -2137,7 +2151,7 @@ internal sealed class JsCellLowering
         return true;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=0D8B62
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BF3EF9
     // Broiler-Falsified-If: the jump or the value has the sense of another comparison than the instruction's
     // Broiler-Human:        PENDING
     private void Compared(int pc, ref int next, UbcCellOperation operation, JsCellRoutine routine)
@@ -2188,7 +2202,7 @@ internal sealed class JsCellLowering
     }
 
     /// <summary>A comparison with <c>undefined</c> or <c>null</c> that takes the one for the other.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=CDADCA
     // Broiler-Human:        PENDING
     private void None(int pc, ref int next, JsCellRoutine routine)
     {

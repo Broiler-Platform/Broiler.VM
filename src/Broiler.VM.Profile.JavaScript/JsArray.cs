@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   15
-// Annotated:        15/15
-// Exempt:           5
-// Human-reviewed:   0/15
+// Relevant units:   23
+// Annotated:        23/23
+// Exempt:           4
+// Human-reviewed:   0/23
 // IP risk:          Low
-// Security risk:    Medium
-// Criteria:         0/0
+// Security risk:    High
+// Criteria:         2/2
 // Resource impact:  3/10 max
-// Unverified:       15
+// Unverified:       23
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -53,7 +53,7 @@ internal sealed class JsArray : JsObject
     // Broiler-Human:        PENDING
     private const int DenseGrowthSlack = 1024;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=98A5C2
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=EE9D73
     // Broiler-Human:        PENDING
     private List<JsValue> elements = [];
 
@@ -79,17 +79,17 @@ internal sealed class JsArray : JsObject
     internal JsArray(JsObject? prototype) : base(prototype, "Array") { }
 
     /// <summary>The Array's <c>length</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=F4AC04
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=8A61F5
     // Broiler-Human:        PENDING
     internal uint Length => laid is null ? length : JsMemory.LengthOf(laid.Block);
 
     /// <summary>The elements of an array that has them here, or null for a laid one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=FBE401
     // Broiler-Human:        PENDING
     internal List<JsValue>? NearElements => elements;
 
     // The same, for this type to change.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=573ECC
     // Broiler-Human:        PENDING
     private void Reach(uint value)
     {
@@ -113,17 +113,17 @@ internal sealed class JsArray : JsObject
     internal bool LengthWritable => lengthWritable;
 
     /// <summary>How many elements the dense part holds.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=FB598E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=471EF6
     // Broiler-Human:        PENDING
     internal int DenseCount => laid is null ? elements.Count : JsMemory.FilledOf(laid.Block);
 
     /// <summary>Reads the dense element at <paramref name="at"/>, which may be a hole.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=5DD9AB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=26E792
     // Broiler-Human:        PENDING
     internal JsValue DenseAt(int at) => laid is null ? elements[at] : laid.Memory.ReadElement(laid.Block, at);
 
     // Writes an element that is there, puts one behind the last, and drops those from one on.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DB0515
     // Broiler-Falsified-If: an element of another array, or one past those there are, is written
     // Broiler-Human:        PENDING
     private void SetDense(int at, in JsValue value)
@@ -137,7 +137,7 @@ internal sealed class JsArray : JsObject
         laid.Memory.WriteElement(laid.Block, at, in value);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=CC0C34
     // Broiler-Human:        PENDING
     private void Append(in JsValue value)
     {
@@ -150,7 +150,7 @@ internal sealed class JsArray : JsObject
         laid.Memory.AddElement(this, in value);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6CE36F
     // Broiler-Human:        PENDING
     private void Cut(int from)
     {
@@ -164,12 +164,12 @@ internal sealed class JsArray : JsObject
     }
 
     /// <summary>The array as the stand-in of a block that was made without one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=93498A
     // Broiler-Human:        PENDING
     internal JsArray(JsObject? prototype, JsLaid laid) : base(prototype, laid, "Array") => elements = null!;
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=92E834
     // Broiler-Falsified-If: an element was not copied, or a value is still read from here
     // Broiler-Human:        PENDING
     internal override void Move(JsLaid place)
@@ -179,7 +179,7 @@ internal sealed class JsArray : JsObject
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=B2758E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=5F2F85
     // Broiler-Human:        PENDING
     internal override int OwnPropertyCount
     {
@@ -202,7 +202,7 @@ internal sealed class JsArray : JsObject
     }
 
     /// <summary>Appends one element.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=502981
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=699CD0
     // Broiler-Human:        PENDING
     internal void Push(JsValue value)
     {
@@ -249,7 +249,7 @@ internal sealed class JsArray : JsObject
     /// the walk would have stopped; everything above it goes, and the result is the same.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=6BEEB9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=7DEBBD
     // Broiler-Human:        PENDING
     internal bool TrySetLength(uint value)
     {
@@ -308,7 +308,7 @@ internal sealed class JsArray : JsObject
     }
 
     /// <summary>Writes one indexed element.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=89F663
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=C06620
     // Broiler-Human:        PENDING
     internal void SetIndex(uint at, JsValue value)
     {
@@ -349,7 +349,7 @@ internal sealed class JsArray : JsObject
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=AF68DC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=6D8FBA
     // Broiler-Human:        PENDING
     internal override bool TryGetOwnProperty(string key, out JsProperty property)
     {
@@ -382,7 +382,7 @@ internal sealed class JsArray : JsObject
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=544E8C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=491F23
     // Broiler-Human:        PENDING
     internal override void SetOwnProperty(string key, JsProperty property)
     {
@@ -449,7 +449,7 @@ internal sealed class JsArray : JsObject
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=45912A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=99EFE8
     // Broiler-Human:        PENDING
     internal override bool DeleteOwnProperty(string key)
     {
@@ -479,7 +479,7 @@ internal sealed class JsArray : JsObject
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=011422
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=8A4CB4
     // Broiler-Human:        PENDING
     internal override List<string> OwnPropertyNames()
     {

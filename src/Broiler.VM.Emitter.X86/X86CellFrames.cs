@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   32
-// Annotated:        32/32
+// Relevant units:   33
+// Annotated:        33/33
 // Exempt:           3
-// Human-reviewed:   0/32
+// Human-reviewed:   0/33
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         11/11
+// Criteria:         12/12
 // Resource impact:  0/10 max
-// Unverified:       32
+// Unverified:       33
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -51,7 +51,7 @@ internal sealed partial class X86CellEmitter
     /// <summary>The offsets of the stubs, by <see cref="UbcCellStub"/>.</summary>
     internal int[] StubAt { get; } = new int[7];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B58CAC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D0E9D2
     // Broiler-Falsified-If: a stub goes on with another frame than the context names
     // Broiler-Human:        PENDING
     private void Stubs(IUbcCellSource source)
@@ -264,7 +264,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>Where a place's cell is; that of a cell the program holds is left in a register.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9E57B9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=AC19A0
     // Broiler-Human:        PENDING
     private (int From, int Offset) Where(in UbcCellPlace place, int into)
     {
@@ -358,7 +358,7 @@ internal sealed partial class X86CellEmitter
     // Broiler-Human:        PENDING
     private int FrameBytes => checked((cells * layout.Size) + UbcCellFrame.Bytes);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=06B12F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=5E4361
     // Broiler-Falsified-If: a frame is entered with a cell the unit's front does not empty, past the stack's limit or the depth given, or in another domain than the block's
     // Broiler-Human:        PENDING
     private void Enter(UbcCellStep step)
@@ -405,7 +405,7 @@ internal sealed partial class X86CellEmitter
             asm.Raw(0xE8);                                              // call making
             asm.Relative(making);
             asm.Jump(X86Condition.Equal, deep);
-            Named();
+            Named(layout.LaidTag);
             WriteCell(R10, UbcCellFrame.Receiver);
             WriteCell(R10, UbcCellFrame.Made);
         }
@@ -463,7 +463,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>A place's cell in xmm0, as one piece. It changes rax and xmm1.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=4645DD
     // Broiler-Falsified-If: xmm0 holds another value than the place, or half of one
     // Broiler-Human:        PENDING
     private void Whole(in UbcCellPlace place)
@@ -491,7 +491,7 @@ internal sealed partial class X86CellEmitter
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=AB1191
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=E09B97
     // Broiler-Falsified-If: a frame returns to another frame's address, or a constructor's answer that is no object is taken
     // Broiler-Human:        PENDING
     private void Leave(in UbcCellPlace place)
@@ -529,7 +529,7 @@ internal sealed partial class X86CellEmitter
         unit.Front is null ? 0 : 400 + (4 * Stub) + (16 * (ulong)WrittenOut) + (32 * (ulong)WrittenOut);
 
     /// <summary>Writes what stands in front of a unit whose steps were just written, and answers where it is.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=FFF04E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=10B893
     // Broiler-Falsified-If: a routine that may collect is called while a cell of the frame was never written
     // Broiler-Human:        PENDING
     internal int Write(UbcCellFront front)

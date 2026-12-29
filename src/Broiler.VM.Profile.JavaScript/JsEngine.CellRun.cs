@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   95
-// Annotated:        95/95
-// Exempt:           35
-// Human-reviewed:   0/95
+// Relevant units:   96
+// Annotated:        96/96
+// Exempt:           36
+// Human-reviewed:   0/96
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         15/15
 // Resource impact:  0/10 max
-// Unverified:       95
+// Unverified:       96
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -746,7 +746,7 @@ internal sealed unsafe partial class JsEngine
             return 1;
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C4F49F
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=88063F
         // Broiler-Human:        PENDING
         internal nint LoadGlobal(long fuel, long at, long operands)
         {
@@ -793,7 +793,7 @@ internal sealed unsafe partial class JsEngine
             return 1;
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=189226
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9DF34C
         // Broiler-Human:        PENDING
         internal nint StoreGlobal(long fuel, long at, long operands)
         {
@@ -846,7 +846,7 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, index < act.Arguments.Length ? act.Arguments[index] : JsValue.Undefined);
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=90FFD7
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=8ECC66
         // Broiler-Human:        PENDING
         internal nint NewObject(long fuel, long at, long operands)
         {
@@ -859,7 +859,7 @@ internal sealed unsafe partial class JsEngine
             return 1;
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0CB1E1
         // Broiler-Human:        PENDING
         private static void Made(View act, long at, ulong reference) => ((JsValueCell*)act.At + (int)(at >> 32))->Put(reference, JsValueCell.Laid);
 
@@ -975,7 +975,7 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, JsValue.Boolean(engine.Contains(left, Read(act, (int)(operands >> 32)))));
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6A4D9A
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=55E33F
         // Broiler-Human:        PENDING
         internal nint GetProperty(long fuel, long at, long operands)
         {
@@ -992,7 +992,7 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, engine.GetNamed(in target, act.Program, act.Pc, name));
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4C0C71
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=080AD4
         // Broiler-Human:        PENDING
         internal nint SetProperty(long fuel, long at, long operands)
         {
@@ -1014,7 +1014,7 @@ internal sealed unsafe partial class JsEngine
             return 1;
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=34CF8E
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=41783A
         // Broiler-Human:        PENDING
         internal nint GetIndex(long fuel, long at, long operands)
         {
@@ -1025,7 +1025,7 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, engine.GetIndexed(target, key));
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=28FB42
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E8F80D
         // Broiler-Human:        PENDING
         internal nint SetIndex(long fuel, long at, long operands)
         {
@@ -1077,7 +1077,7 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, engine.Call(callee, receiver, arguments));
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=437625
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A156E5
         // Broiler-Human:        PENDING
         internal nint Construct(long fuel, long at, long operands, nint after)
         {
@@ -1112,7 +1112,7 @@ internal sealed unsafe partial class JsEngine
         }
 
         // The object a construction makes, before its function runs.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=55F030
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=5AD4CC
         // Broiler-Human:        PENDING
         private ulong Make(View act, in JsValue callee, int site)
         {
@@ -1135,7 +1135,7 @@ internal sealed unsafe partial class JsEngine
         /// Enters a guest function in a frame above the one on top, and answers where that begins; zero for one of another realm or that finds no room, which
         /// a run of its own is begun for.
         /// </summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=535960
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DF9170
         // Broiler-Falsified-If: guest code runs between the first argument written and the frame's being entered
         // Broiler-Human:        PENDING
         private nint Enter(View act, JsScriptFunction function, in JsValue receiver, int[] places, int from, in JsValue? constructs, nint back, int site = 0)
@@ -1163,7 +1163,7 @@ internal sealed unsafe partial class JsEngine
             return Entered(act, function, row, reference, frame, in receiver, arguments, made, back);
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=0686E9
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C808E0
         // Broiler-Falsified-If: a frame is entered with another receiver, scope, realm, referrer, depth or charge than a call through the host gives it
         // Broiler-Human:        PENDING
         private nint Entered(
@@ -1236,7 +1236,7 @@ internal sealed unsafe partial class JsEngine
             ++*(int*)(shared + UbcShared.Depth);
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=4799FB
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=596E72
         // Broiler-Falsified-If: the frame given up is returned to, or its caller is not
         // Broiler-Human:        PENDING
         private nint CallInPlace(View act, JsScriptFunction function, JsValue receiver, JsValue[] arguments, bool enters)
@@ -1310,7 +1310,7 @@ internal sealed unsafe partial class JsEngine
         private JsFrameBeside? BesideOf(byte* frame) => *(int*)(frame + UbcCellFrame.Beside) is var index and not 0 ? besides[index - 1] : null;
 
         /// <summary>Shows the run's frames, the one on top first, as <see cref="JsEngine.Walk"/> does; false once it was told to stop.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DAEA9F
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=CF2A72
         // Broiler-Human:        PENDING
         internal bool Walk(JsStackSite began, Func<JsScriptFunction?, JsProgram, int, int, string, bool, bool> visit)
         {
@@ -1384,7 +1384,7 @@ internal sealed unsafe partial class JsEngine
             // Broiler-Human:        PENDING
             internal void Forget() => Expected = null;
 
-            // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D62009
+            // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9BB4FA
             // Broiler-Human:        PENDING
             internal void Move(byte* frame)
             {
@@ -1406,7 +1406,7 @@ internal sealed unsafe partial class JsEngine
 
             internal int[][] Operands = null!;
 
-            // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+            // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D1DC4E
             // Broiler-Human:        PENDING
             internal int[] Sites = null!;
 
@@ -1447,7 +1447,7 @@ internal sealed unsafe partial class JsEngine
             // Broiler-Human:        PENDING
             internal JsScriptFunction? Self => Beside?.Self ?? (*(ulong*)(At + UbcCellFrame.Block) is var block and not 0 ? memory.FunctionOf(block) : null);
 
-            // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=542531
+            // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=CCD4EB
             // Broiler-Human:        PENDING
             internal JsValue NewTarget =>
                 Beside is { Self: not null } or { Frame: not null } || *(byte**)(At + UbcCellFrame.Before) == null ? Beside!.NewTarget

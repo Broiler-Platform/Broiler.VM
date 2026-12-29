@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   15
-// Annotated:        15/15
+// Relevant units:   16
+// Annotated:        16/16
 // Exempt:           14
-// Human-reviewed:   0/15
+// Human-reviewed:   0/16
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         21/21
+// Criteria:         22/22
 // Resource impact:  3/10 max
-// Unverified:       15
+// Unverified:       16
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -152,7 +152,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Reads the property <paramref name="name"/>, by the path the instruction took before where it still holds.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=5F2ABB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=BEF549
     // Broiler-Falsified-If: it answers another value than GetProperty
     // Broiler-Human:        PENDING
     internal JsValue GetNamed(in JsValue target, JsProgram program, int pc, string name)
@@ -202,7 +202,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>The way an instruction took before for an object laid out as this one is, which lies in a block; one with a slot below zero for none.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=9994CA
     // Broiler-Falsified-If: the way is one of another shape
     // Broiler-Human:        PENDING
     private JsPath LaidPath(JsObject subject, JsProgram program, int pc)
@@ -226,7 +226,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Whether an object's slots alone say whether it has <paramref name="name"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C098FF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C20E72
     // Broiler-Falsified-If: an object answers the name from anywhere but a slot and this answers true
     // Broiler-Human:        PENDING
     private static bool InSlots(JsObject subject, string name) => subject.LayoutKind switch
@@ -234,7 +234,7 @@ internal sealed partial class JsEngine
         JsShapeKind.Plain or JsShapeKind.Slotted => true,
         JsShapeKind.Array => name != "length" && !JsObject.IsArrayIndex(name, out _),
         JsShapeKind.Function => name is not ("caller" or "arguments"),
-        JsShapeKind.Typed => !JsTypedArray.IsNumericKey(name),
+        JsShapeKind.Raw => !JsTypedArray.IsNumericKey(name),
         _ => false,
     };
 
@@ -304,7 +304,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Writes the property <paramref name="name"/>, by the path the instruction took before where it still holds.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=7D8534
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=AF9852
     // Broiler-Falsified-If: it leaves the object otherwise than SetProperty would
     // Broiler-Human:        PENDING
     internal void SetNamed(in JsValue target, JsProgram program, int pc, string name, in JsValue value, bool strict)
@@ -411,7 +411,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Reads a global name: a lexical binding, or a property of the global object, or a ReferenceError unless <paramref name="orUndefined"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=383E92
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=19FF54
     // Broiler-Falsified-If: it answers another value than the dispatch body's LoadGlobal
     // Broiler-Human:        PENDING
     internal JsValue GetGlobal(JsProgram program, int pc, string name, bool orUndefined)
@@ -457,7 +457,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Writes a global name.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=F3DBE0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=9CADB7
     // Broiler-Falsified-If: it writes otherwise than the dispatch body's StoreGlobal
     // Broiler-Human:        PENDING
     internal void SetGlobal(JsProgram program, int pc, string name, JsValue value, bool strict)

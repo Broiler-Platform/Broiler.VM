@@ -1,5 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
+//
+// Broiler Code Assurance
+// ----------------------
+// Relevant units:   44
+// Annotated:        44/44
+// Exempt:           13
+// Human-reviewed:   0/44
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         26/26
+// Resource impact:  4/10 max
+// Unverified:       44
+//
+// GENERATED - DO NOT EDIT MANUALLY
 
 using System;
 using System.Collections.Generic;
@@ -9,27 +23,27 @@ using Broiler.VM.Ubc;
 namespace Broiler.VM.Profile.JavaScript;
 
 /// <summary>Where the slots of an object are that lies in a block of the instance's own memory, and what they name while only that object keeps it.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=CB41F9
 // Broiler-Falsified-If: two objects have one, or an object has the place of a block that was given back
 // Broiler-Human:        PENDING
 internal sealed class JsLaid(JsMemory memory, ulong block)
 {
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C40ED2
     // Broiler-Human:        PENDING
     internal JsMemory Memory { get; } = memory;
 
     /// <summary>The reference to the block.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2C189E
     // Broiler-Human:        PENDING
     internal ulong Block { get; } = block;
 
     /// <summary>What the fields and then the elements of a block only this object keeps name in managed memory, held here so that the .NET collector sees it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9DF515
     // Broiler-Human:        PENDING
     internal object?[]? Kept { get; set; }
 
     /// <summary>The shape of such a block, held here meanwhile.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DCA16E
     // Broiler-Human:        PENDING
     internal JsShape? Shape { get; set; }
 }
@@ -49,43 +63,45 @@ internal sealed class JsLaid(JsMemory memory, ulong block)
 /// <b>Everything else an object has stays with the stand-in</b>: its symbols, its private names, a table of its own. A block without a stand-in has none of them.
 /// </para>
 /// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E05D48
+// Broiler-Human:        PENDING
 internal sealed unsafe partial class JsMemory
 {
     // A block of cells some laid block names, and where its cells begin.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3EAB2B
     // Broiler-Human:        PENDING
     private const uint Storage = 5;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=80F1CB
     // Broiler-Human:        PENDING
     private const int StorageHead = 16;
 
     // ---- layouts -----------------------------------------------------------------------------------
 
     // Per number: the shape while a block the guest reaches has it, and what finds the shape while only stand-ins hold it.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7E5AAA
     // Broiler-Falsified-If: a number names another shape than the blocks that carry it were given
     // Broiler-Human:        PENDING
     private JsShape?[] layouts = new JsShape?[64];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=07BFCD
     // Broiler-Human:        PENDING
     private WeakReference<JsShape>?[] faintLayouts = new WeakReference<JsShape>?[64];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7CF6FB
     // Broiler-Human:        PENDING
     private byte[] layoutStates = new byte[64];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=774659
     // Broiler-Human:        PENDING
     private readonly Stack<int> freeLayouts = new();
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7ECA74
     // Broiler-Human:        PENDING
     private int layoutCount = 1;
 
     /// <summary>The number of a shape, given to it if it has none.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=159FF7
     // Broiler-Falsified-If: two shapes have one number
     // Broiler-Human:        PENDING
     internal int NumberOf(JsShape shape)
@@ -113,14 +129,14 @@ internal sealed unsafe partial class JsMemory
         return number;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9FCCD9
     // Broiler-Human:        PENDING
     private JsShape? ShapeAt(int number) => number == 0 ? null : layouts[number] ?? throw new JsAbort(JsAbortKind.InternalDefect, "a block has a layout nobody holds");
 
     // ---- objects -----------------------------------------------------------------------------------
 
     /// <summary>The block of a laid object, with all it names held again if only its stand-in kept it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=EB0C9E
     // Broiler-Falsified-If: a cell of a faint block is read
     // Broiler-Human:        PENDING
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -137,7 +153,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     /// <summary>The reference to an object's block, or zero for an object that does not lie in one. One that can is moved there.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=0CB08C
     // Broiler-Falsified-If: the object is laid as another kind than it is, or a value of its is lost
     // Broiler-Human:        PENDING
     internal ulong ReferenceTo(JsObject subject)
@@ -150,22 +166,22 @@ internal sealed unsafe partial class JsMemory
 
         return subject.LayoutKind switch
         {
-            JsShapeKind.Plain => Lay(subject, null),
-            JsShapeKind.Array => Lay(subject, Unsafe.As<JsArray>(subject)),
-            JsShapeKind.Typed when Unsafe.As<JsTypedArray>(subject) is { Stands: true } typed => LayRaw(typed),
+            JsShapeKind.Plain => MoveIn(subject, null),
+            JsShapeKind.Array => MoveIn(subject, Unsafe.As<JsArray>(subject)),
+            JsShapeKind.Raw when Unsafe.As<JsTypedArray>(subject) is { Stands: true } typed => MoveInRaw(typed),
             _ => 0,
         };
     }
 
     // How deep in moving an object into its block we are: what its slots name is not moved with it.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=8F3BF1
     // Broiler-Human:        PENDING
     private int laying;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=2600A1
     // Broiler-Falsified-If: a slot or an element is not where the object finds it afterwards
     // Broiler-Human:        PENDING
-    private ulong Lay(JsObject subject, JsArray? array)
+    private ulong MoveIn(JsObject subject, JsArray? array)
     {
         var shape = subject.Shape;
         var fields = subject.SlotCount;
@@ -207,16 +223,16 @@ internal sealed unsafe partial class JsMemory
     }
 
     // A typed array keeps its elements where they are, which is where they stay from now on, and has its named properties move.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=79DB11
     // Broiler-Falsified-If: the block names bytes that are not the array's, or more of them than it has
     // Broiler-Human:        PENDING
-    private ulong LayRaw(JsTypedArray subject)
+    private ulong MoveInRaw(JsTypedArray subject)
     {
         var shape = subject.Shape;
         var fields = subject.SlotCount;
         var block = Take(UbcBlock.ListedHead);
         KindOf(block) = UbcBlock.Raw;
-        new Span<byte>(block + UbcBlock.Layout, UbcBlock.ListedHead - UbcBlock.Layout).Clear();
+        new Span<byte>(block + UbcBlock.Form, UbcBlock.ListedHead - UbcBlock.Form).Clear();
         var reference = Refer(block);
         var place = new JsLaid(this, reference);
         laying++;
@@ -253,13 +269,13 @@ internal sealed unsafe partial class JsMemory
         return reference;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=08AC66
     // Broiler-Human:        PENDING
     private static byte* Start(byte[] pinned, int at) =>
         (byte*)Unsafe.AsPointer(ref System.Runtime.InteropServices.MemoryMarshal.GetArrayDataReference(pinned)) + at;
 
     /// <summary>Has a typed array's block have no element any more, because its buffer was detached. The block may be gone.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=242903
     // Broiler-Falsified-If: emitted code reads an element of it afterwards
     // Broiler-Human:        PENDING
     internal void Empty(ulong reference)
@@ -274,12 +290,12 @@ internal sealed unsafe partial class JsMemory
     }
 
     /// <summary>A new object that has nothing yet, and which managed code has not met.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7D2F8C
     // Broiler-Human:        PENDING
     internal ulong NewPlain(JsShape shape, int room) => Refer(Plain(room, NumberOf(shape)));
 
     /// <summary>A new array of so many elements, which the caller writes before anything else is done, and which managed code has not met.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=CC0F5E
     // Broiler-Falsified-If: an element is left unwritten
     // Broiler-Human:        PENDING
     internal ulong NewListed(JsShape shape, int elements, out JsValueCell* cells)
@@ -291,7 +307,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     /// <summary>A block for an object with room for so many fields, all of them empty.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C87D94
     // Broiler-Falsified-If: a field holds what the block held before
     // Broiler-Human:        PENDING
     private byte* Plain(int room, int layout)
@@ -299,7 +315,7 @@ internal sealed unsafe partial class JsMemory
         var size = UbcBlock.Sizes[UbcBlock.SizeOf(UbcBlock.PlainHead + (JsValueCell.Bytes * room))];
         var block = Take(size);
         KindOf(block) = UbcBlock.Plain;
-        *(ulong*)(block + UbcBlock.Layout) = (uint)layout;
+        *(ulong*)(block + UbcBlock.Form) = (uint)layout;
         *(byte**)(block + UbcBlock.Fields) = block + UbcBlock.PlainHead;
         room = (size - UbcBlock.PlainHead) / JsValueCell.Bytes;
         *(int*)(block + UbcBlock.FieldRoom) = *(int*)(block + UbcBlock.FieldSpace) = room;
@@ -308,7 +324,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     /// <summary>A block for an array with room for so many elements, none of which it has yet.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=336D6F
     // Broiler-Falsified-If: it has an element nobody wrote
     // Broiler-Human:        PENDING
     private byte* Listed(int room, int layout)
@@ -318,7 +334,7 @@ internal sealed unsafe partial class JsMemory
         var size = UbcBlock.Sizes[UbcBlock.SizeOf(UbcBlock.ListedHead + (JsValueCell.Bytes * within))];
         var block = Take(size);
         KindOf(block) = UbcBlock.Listed;
-        *(ulong*)(block + UbcBlock.Layout) = (uint)layout;
+        *(ulong*)(block + UbcBlock.Form) = (uint)layout;
         *(ulong*)(block + UbcBlock.Fields) = 0;
         *(ulong*)(block + UbcBlock.FieldRoom) = 0;
         *(byte**)(block + UbcBlock.Elements) = block + UbcBlock.ListedHead;
@@ -334,11 +350,11 @@ internal sealed unsafe partial class JsMemory
         return block;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5F0596
     // Broiler-Human:        PENDING
     internal const int MostWithin = 12;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=235480
     // Broiler-Human:        PENDING
     private static void Clear(JsValueCell* cells, int count)
     {
@@ -349,7 +365,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     // A block of cells: its first one, and how many there are.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=2C339A
     // Broiler-Falsified-If: more cells are said to be there than are
     // Broiler-Human:        PENDING
     private JsValueCell* Cells(long least, out int count)
@@ -369,7 +385,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     // The fields move to a block of cells with space for more.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=145F79
     // Broiler-Falsified-If: a field is lost, or the block still names its old cells
     // Broiler-Human:        PENDING
     private void Spread(byte* block, int least, int used)
@@ -388,7 +404,7 @@ internal sealed unsafe partial class JsMemory
         *(int*)(block + UbcBlock.FieldSpace) = count;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4B7F72
     // Broiler-Falsified-If: an element is lost, or the block still names its old cells
     // Broiler-Human:        PENDING
     private void Extend(byte* block, long least, int used)
@@ -401,7 +417,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     /// <summary>The object a reference names, as managed code knows it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F57C37
     // Broiler-Falsified-If: one block has two stand-ins, or its stand-in another prototype or kind than its layout says
     // Broiler-Human:        PENDING
     internal JsObject ObjectOf(ulong reference)
@@ -413,7 +429,7 @@ internal sealed unsafe partial class JsMemory
             return Unsafe.As<JsObject>(StandIn(index))!;
         }
 
-        var prototype = ShapeAt(*(int*)(block + UbcBlock.Layout))!.Prototype;
+        var prototype = ShapeAt(*(int*)(block + UbcBlock.Form))!.Prototype;
         var place = new JsLaid(this, reference);
         var subject = (KindOf(block) & KindBits) == UbcBlock.Listed ? new JsArray(prototype, place) : new JsObject(prototype, place);
         Stand(block, UbcBlock.LaidOwn, reference, subject);
@@ -421,27 +437,27 @@ internal sealed unsafe partial class JsMemory
     }
 
     /// <summary>The shape a laid object has, or null for one that has none a lookup may have seen.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1399A5
     // Broiler-Human:        PENDING
-    internal JsShape? ShapeOf(ulong reference) => ShapeAt(*(int*)(Open(reference) + UbcBlock.Layout));
+    internal JsShape? ShapeOf(ulong reference) => ShapeAt(*(int*)(Open(reference) + UbcBlock.Form));
 
     /// <summary>Has a laid object be of another shape, or of none that is known.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BF4CB7
     // Broiler-Falsified-If: emitted code may add a field by itself to an object that does not grow alone
     // Broiler-Human:        PENDING
     internal void Reshape(JsObject subject, JsShape? next)
     {
         var block = Open(subject.Laid!.Block);
-        *(int*)(block + UbcBlock.Layout) = next is null ? 0 : NumberOf(next);
+        *(int*)(block + UbcBlock.Form) = next is null ? 0 : NumberOf(next);
         Rooms(subject, block);
     }
 
     /// <summary>Hears that an object has become one that does not grow without its stand-in.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4D1792
     // Broiler-Human:        PENDING
     internal void Close(JsObject subject) => Rooms(subject, Block(subject.Laid!.Block));
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=21B5D5
     // Broiler-Falsified-If: emitted code may add a field or an element to an object that does not take one, or that others inherit from
     // Broiler-Human:        PENDING
     private static void Rooms(JsObject subject, byte* block)
@@ -454,7 +470,7 @@ internal sealed unsafe partial class JsMemory
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D24986
     // Broiler-Falsified-If: a field behind the last is written where there is no space for one
     // Broiler-Human:        PENDING
     internal void Room(ulong reference, int at, int first)
@@ -467,18 +483,18 @@ internal sealed unsafe partial class JsMemory
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=041BE1
     // Broiler-Falsified-If: a field of another object is read
     // Broiler-Human:        PENDING
     internal JsValue ReadField(ulong reference, int at) => Read(*(JsValueCell**)(Open(reference) + UbcBlock.Fields) + at);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=30A213
     // Broiler-Falsified-If: a field of another object is written
     // Broiler-Human:        PENDING
     internal void WriteField(ulong reference, int at, in JsValue value) => WriteSlot(*(JsValueCell**)(Open(reference) + UbcBlock.Fields) + at, in value);
 
     // A field may hold what no variable does: the two functions of an accessor.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=18EE1D
     // Broiler-Human:        PENDING
     private void WriteSlot(JsValueCell* cell, in JsValue value)
     {
@@ -494,17 +510,17 @@ internal sealed unsafe partial class JsMemory
     // ---- what instructions remember ----------------------------------------------------------------
 
     /// <summary>The address of a field, which is good until the object's layout changes.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=642636
     // Broiler-Falsified-If: the field is another
     // Broiler-Human:        PENDING
     internal JsValueCell* FieldAt(ulong reference, int at) => *(JsValueCell**)(Open(reference) + UbcBlock.Fields) + at;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=61234A
     // Broiler-Human:        PENDING
-    internal int LayoutOf(ulong reference) => *(int*)(Open(reference) + UbcBlock.Layout);
+    internal int LayoutOf(ulong reference) => *(int*)(Open(reference) + UbcBlock.Form);
 
     /// <summary>A cell that holds <c>undefined</c> for good: what a lookup that found nothing reads.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=DA6D82
     // Broiler-Human:        PENDING
     internal JsValueCell* Nothing
     {
@@ -520,17 +536,17 @@ internal sealed unsafe partial class JsMemory
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5A3F41
     // Broiler-Human:        PENDING
     private JsValueCell* nothing;
 
     // The records of one slot that hold the values of global lexical bindings emitted code reads. A binding is its realm's, and that is the engine's.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7348F2
     // Broiler-Human:        PENDING
     private readonly List<ulong> bindings = [];
 
     /// <summary>The cell the value of a global lexical binding is in, from here on.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1CB420
     // Broiler-Falsified-If: the binding and the cell hold different values afterwards
     // Broiler-Human:        PENDING
     internal JsValueCell* CellOf(JsLexicalBinding binding)
@@ -548,12 +564,12 @@ internal sealed unsafe partial class JsMemory
     }
 
     // How many operands were found to hold the handle of an object that lies in a block.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0CBDEE
     // Broiler-Human:        PENDING
     private long healed;
 
     /// <summary>Notes such an operand. Where it came from holds the handle still, and is given the reference by the next collection, which many of them make due.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3507DF
     // Broiler-Human:        PENDING
     internal void Healed()
     {
@@ -564,42 +580,42 @@ internal sealed unsafe partial class JsMemory
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=603A62
     // Broiler-Human:        PENDING
     private const int LeastHealed = 4096;
 
     // ---- elements ----------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=72D5DB
     // Broiler-Human:        PENDING
     internal static uint LengthOf(ulong reference) => *(uint*)(Block(reference) + UbcBlock.Length);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=8BE07E
     // Broiler-Human:        PENDING
     internal static int FilledOf(ulong reference) => *(int*)(Block(reference) + UbcBlock.Filled);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C7CD7B
     // Broiler-Human:        PENDING
     internal static void Stretch(ulong reference, uint length) => *(uint*)(Block(reference) + UbcBlock.Length) = length;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=EA708C
     // Broiler-Falsified-If: an element past those there are is read
     // Broiler-Human:        PENDING
     internal JsValue ReadElement(ulong reference, int at) => Read(ElementOf(Open(reference), at));
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=9388C3
     // Broiler-Falsified-If: an element past those there are is written
     // Broiler-Human:        PENDING
     internal void WriteElement(ulong reference, int at, in JsValue value) => Write(ElementOf(Open(reference), at), in value);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=731FEE
     // Broiler-Falsified-If: it answers a cell that is no element of the array
     // Broiler-Human:        PENDING
     private static JsValueCell* ElementOf(byte* block, int at) =>
         (uint)at < *(uint*)(block + UbcBlock.Filled) ? *(JsValueCell**)(block + UbcBlock.Elements) + at : throw new ArgumentOutOfRangeException(nameof(at));
 
     /// <summary>Puts an element behind the last.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=97D995
     // Broiler-Falsified-If: the element is not the last afterwards, or an earlier one changed
     // Broiler-Human:        PENDING
     internal void AddElement(JsArray array, in JsValue value)
@@ -617,7 +633,7 @@ internal sealed unsafe partial class JsMemory
         filled++;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A48951
     // Broiler-Human:        PENDING
     internal static void CutElements(ulong reference, int from) => *(int*)(Block(reference) + UbcBlock.Filled) = from;
 }

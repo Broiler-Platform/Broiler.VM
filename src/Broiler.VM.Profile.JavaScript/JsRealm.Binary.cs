@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   38
 // Annotated:        38/38
-// Exempt:           7
+// Exempt:           8
 // Human-reviewed:   0/38
 // IP risk:          Low
 // Security risk:    High
@@ -92,7 +92,7 @@ internal sealed partial class JsRealm
     internal JsObject DataViewPrototype { get; private set; } = null!;
 
     /// <summary>What answers the length of a typed array, while nobody has put another in its place.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E055DE
     // Broiler-Human:        PENDING
     internal JsObject TypedArrayLength { get; private set; } = null!;
 
@@ -583,7 +583,7 @@ internal sealed partial class JsRealm
     /// the exception and still answers the buffer, because the detached buffer is precisely what a
     /// caller in that state needs to name.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=EFDA8A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=94C87A
     // Broiler-Human:        PENDING
     private void SetupTypedArrayAccessors()
     {

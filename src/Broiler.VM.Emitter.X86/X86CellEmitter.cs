@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   31
-// Annotated:        31/31
+// Relevant units:   36
+// Annotated:        36/36
 // Exempt:           11
-// Human-reviewed:   0/31
+// Human-reviewed:   0/36
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         15/15
+// Criteria:         20/20
 // Resource impact:  2/10 max
-// Unverified:       31
+// Unverified:       36
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -67,7 +67,7 @@ internal sealed partial class X86CellEmitter
     private int pending;
     private int untested;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=FE9871
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F7E9FE
     // Broiler-Human:        PENDING
     internal X86CellEmitter(X86Assembler asm, IUbcCellSource source, bool windows, int leave)
     {
@@ -90,7 +90,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>A length no code of <paramref name="unit"/> passes.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=8F7973
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7F5ADB
     // Broiler-Human:        PENDING
     internal static ulong Bound(UbcCellUnit unit)
     {
@@ -119,7 +119,7 @@ internal sealed partial class X86CellEmitter
                 UbcCellKind.Put => (LinkBytes * ((ulong)step.Links + 1)) + 48 + PlaceBytes + Stub,
                 UbcCellKind.Enter => EnterBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
                 UbcCellKind.Leave => LeaveBytes + PlaceBytes,
-                UbcCellKind.Field or UbcCellKind.SetField or UbcCellKind.Element or UbcCellKind.SetElement or UbcCellKind.Make => LaidBytes + Stub,
+                UbcCellKind.Field or UbcCellKind.SetField or UbcCellKind.Element or UbcCellKind.SetElement or UbcCellKind.Make or UbcCellKind.MakeEntered => LaidBytes + Stub,
                 UbcCellKind.MakeListed => LaidBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
                 UbcCellKind.Construct => LaidBytes + EnterBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
                 _ => Stub,
@@ -198,7 +198,7 @@ internal sealed partial class X86CellEmitter
         return entries;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=34BF21
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=2DD2E6
     // Broiler-Falsified-If: a step does something other than its kind says
     // Broiler-Human:        PENDING
     private void Step(in UbcCellStep step, int next)
@@ -345,6 +345,10 @@ internal sealed partial class X86CellEmitter
 
             case UbcCellKind.Make:
                 Make(copy);
+                return;
+
+            case UbcCellKind.MakeEntered:
+                MakeEntered(copy);
                 return;
 
             case UbcCellKind.MakeListed:
@@ -800,7 +804,7 @@ internal sealed partial class X86CellEmitter
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=0DFD82
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=42FF61
     // Broiler-Falsified-If: a comparison with a NaN is true, or goes the way of a true one
     // Broiler-Human:        PENDING
     private void Compare(UbcCellStep step, int next)
@@ -886,7 +890,7 @@ internal sealed partial class X86CellEmitter
     /// Stands beside a comparison for sameness what answers it for two values that are blocks, or a block and a value that is none, and goes one way or the other; anything else goes on to where
     /// the label it answers with is bound.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B24675
     // Broiler-Falsified-If: two values are taken for the same that are not, or the other way round
     // Broiler-Human:        PENDING
     private int Same(UbcCellStep step, int unlike, int same, int other)
@@ -917,7 +921,7 @@ internal sealed partial class X86CellEmitter
         return entry;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=E2DBFB
     // Broiler-Falsified-If: as above, or the truth is written the wrong way round
     // Broiler-Human:        PENDING
     private int SameValue(UbcCellStep step, int unlike, int written, bool sense)
@@ -942,7 +946,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>Sets the flags to equal if the two cells hold one block, and to not equal if one holds a block and the other a value that is none. It changes rax and rcx.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=885E9F
     // Broiler-Falsified-If: the flags say anything of two other values
     // Broiler-Human:        PENDING
     private void Alike(in UbcCellStep step, int routine)
@@ -971,7 +975,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>Whether a cell holds a value that is none, which one kind of reference can also be said to be: the routine is asked about those.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6F106E
     // Broiler-Falsified-If: another value than the two that are none is taken for one
     // Broiler-Human:        PENDING
     private void None(UbcCellStep step, int next)
@@ -1045,7 +1049,7 @@ internal sealed partial class X86CellEmitter
         Tag(cell, layout.TruthTag);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=9B1005
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8ABE19
     // Broiler-Falsified-If: a NaN, a zero or an absent value is true
     // Broiler-Human:        PENDING
     private void Truth(UbcCellStep step, int next)
@@ -1134,7 +1138,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>Has the value whose tag is in al go to <paramref name="truth"/> if it is a block, which is always true, and on to where the label answered is bound if it is not.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B9B7E1
     // Broiler-Falsified-If: a value that is not a block is taken for true
     // Broiler-Human:        PENDING
     private int Holds(int slow, int truth, int routine)

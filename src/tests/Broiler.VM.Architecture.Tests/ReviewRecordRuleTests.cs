@@ -1453,7 +1453,10 @@ public sealed class ReviewRecordRuleTests
         //
         // AND THE MEMORY GUEST SCOPES, FUNCTIONS AND FRAMES LIE IN (2026-12-29, stage NAT-6) ADDED FOUR: the emitter's X86CellFrames.cs, and the profile's
         // JsMemory.cs, JsMemory.Collector.cs and JsEngine.CellRun.cs. The count read 338 before.
-        Assert.Equal(342, AssuranceSources.Files.Count);
+        //
+        // AND OBJECTS AND ARRAYS IN THAT MEMORY (2026-12-29, stage NAT-7) ADDED THREE: the emitter's X86CellFields.cs, and the profile's JsMemory.Laid.cs and
+        // JsEngine.CellSites.cs. The count read 342 before.
+        Assert.Equal(345, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

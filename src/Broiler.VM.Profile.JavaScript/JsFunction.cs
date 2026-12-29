@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   50
-// Annotated:        50/50
+// Relevant units:   51
+// Annotated:        51/51
 // Exempt:           41
-// Human-reviewed:   0/50
+// Human-reviewed:   0/51
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         4/4
+// Criteria:         5/5
 // Resource impact:  2/10 max
-// Unverified:       50
+// Unverified:       51
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -206,7 +206,7 @@ internal sealed class JsEnvironment
     }
 
     /// <summary>Whether a stand-in of the same block, made when this one is gone, would be as good.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=5985AD
     // Broiler-Falsified-If: it says so of a record that has more than its slots and what is around it
     // Broiler-Human:        PENDING
     internal bool IsReplaceable => place is not null && special is null && EvalVariables is null;

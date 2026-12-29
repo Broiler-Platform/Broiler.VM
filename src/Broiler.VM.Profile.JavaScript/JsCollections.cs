@@ -847,7 +847,7 @@ internal sealed class JsWeakRefObject : JsObject
     private object? kept;
 
     /// <summary>Creates a reference to <paramref name="value"/>: an object, or an unregistered Symbol.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=C4328A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=F04DBF
     // Broiler-Human:        PENDING
     internal JsWeakRefObject(JsObject? prototype, object value)
         : base(prototype, "WeakRef")
@@ -882,7 +882,7 @@ internal sealed class JsWeakRefObject : JsObject
 internal sealed class JsFinalizationRecord
 {
     /// <summary>Records one <c>register</c> call.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=2DEDE8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=1A2D28
     // Broiler-Human:        PENDING
     internal JsFinalizationRecord(object target, JsValue held, object? token)
     {
