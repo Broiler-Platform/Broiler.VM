@@ -48,10 +48,10 @@ internal sealed unsafe partial class JsMemory
     // Broiler-Human:        PENDING
     private const long LeastBetween = 4 << 20, LeastManaged = 32 << 20;
 
-    // What going through a handle or a stand-in is taken to cost, in bytes of blocks; and how many bytes of managed memory go with one block only managed code reaches.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B65425
+    // What going through a handle or a stand-in is taken to cost, in bytes of blocks.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=97BDF1
     // Broiler-Human:        PENDING
-    private const long EachHandle = 64, EachStandIn = 128, ManagedToFaint = 4096;
+    private const long EachHandle = 64, EachStandIn = 128;
 
     private readonly List<ulong> marking = [];
     private readonly Queue<object> keeping = new();
@@ -122,14 +122,14 @@ internal sealed unsafe partial class JsMemory
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7E5D66
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=301C3B
     // Broiler-Falsified-If: it is called while a routine holds a cell's word that no root names
     // Broiler-Human:        PENDING
     internal void Collect()
     {
         var faint = Once();
 
-        if (faint <= Many())
+        if (!Many(faint))
         {
             return;
         }
@@ -139,7 +139,7 @@ internal sealed unsafe partial class JsMemory
         GC.Collect(1);
         faint = Once();
 
-        if (faint > Many())
+        if (Many(faint))
         {
             GC.Collect();
             faint = Once();
@@ -148,10 +148,10 @@ internal sealed unsafe partial class JsMemory
         faintThen = faint;
     }
 
-    // How many blocks kept by their stand-ins alone are more than the other collector's work is worth: that is more where it has more to go through.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=01FE8F
+    // Whether so many blocks kept by their stand-ins alone are worth the other collector's work.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1AF9D4
     // Broiler-Human:        PENDING
-    private long Many() => (2L * faintThen) + 1000 + (GC.GetTotalMemory(forceFullCollection: false) / ManagedToFaint);
+    private bool Many(int faint) => faint > (2L * faintThen) + 1000;
 
     // One collection. It answers how many blocks their stand-ins alone keep.
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=569D2B
