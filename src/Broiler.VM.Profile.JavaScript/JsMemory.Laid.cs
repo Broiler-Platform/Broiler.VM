@@ -1,0 +1,550 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+
+using System;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using Broiler.VM.Ubc;
+
+namespace Broiler.VM.Profile.JavaScript;
+
+/// <summary>Where the slots of an object are that lies in a block of the instance's own memory, and what they name while only that object keeps it.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+// Broiler-Falsified-If: two objects have one, or an object has the place of a block that was given back
+// Broiler-Human:        PENDING
+internal sealed class JsLaid(JsMemory memory, ulong block)
+{
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal JsMemory Memory { get; } = memory;
+
+    /// <summary>The reference to the block.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal ulong Block { get; } = block;
+
+    /// <summary>What the fields and then the elements of a block only this object keeps name in managed memory, held here so that the .NET collector sees it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal object?[]? Kept { get; set; }
+}
+
+/// <summary>The part of the memory ordinary objects and arrays lie in.</summary>
+/// <remarks>
+/// <para>
+/// <b>An object is a block with the number of its shape</b>, and its values are cells: a few within the block and more in a block of cells of their own, which it alone names. Emitted
+/// code compares the number with the one an instruction saw, and reads or writes the cell.
+/// </para>
+/// <para>
+/// <b>What managed code calls the object is its stand-in</b>, the one <see cref="JsObject"/> or <see cref="JsArray"/> there is for it while anything holds that one, as with functions and
+/// scopes. An object managed code made moves into a block when it is first written to a cell; what its slots name moves when that is met itself, and is a handle until then. The
+/// collector puts the reference in the place of such a handle.
+/// </para>
+/// <para>
+/// <b>Everything else an object has stays with the stand-in</b>: its symbols, its private names, a table of its own. A block without a stand-in has none of them.
+/// </para>
+/// </remarks>
+internal sealed unsafe partial class JsMemory
+{
+    // A block of cells some laid block names, and where its cells begin.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private const uint Storage = 5;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private const int StorageHead = 16;
+
+    // ---- layouts -----------------------------------------------------------------------------------
+
+    // Per number: the shape while a block the guest reaches has it, and what finds the shape while only stand-ins hold it.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: a number names another shape than the blocks that carry it were given
+    // Broiler-Human:        PENDING
+    private JsShape?[] layouts = new JsShape?[64];
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private WeakReference<JsShape>?[] faintLayouts = new WeakReference<JsShape>?[64];
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private byte[] layoutStates = new byte[64];
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private readonly Stack<int> freeLayouts = new();
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private int layoutCount = 1;
+
+    /// <summary>The number of a shape, given to it if it has none.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: two shapes have one number
+    // Broiler-Human:        PENDING
+    internal int NumberOf(JsShape shape)
+    {
+        if (shape.Number is var known and not 0)
+        {
+            layouts[known] ??= shape;
+            return known;
+        }
+
+        if (!freeLayouts.TryPop(out var number))
+        {
+            number = layoutCount++;
+
+            if (number == layouts.Length)
+            {
+                Array.Resize(ref layouts, number * 2);
+                Array.Resize(ref faintLayouts, number * 2);
+                Array.Resize(ref layoutStates, number * 2);
+            }
+        }
+
+        layouts[number] = shape;
+        shape.Number = number;
+        return number;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private JsShape? ShapeAt(int number) => number == 0 ? null : layouts[number] ?? throw new JsAbort(JsAbortKind.InternalDefect, "a block has a layout nobody holds");
+
+    // ---- objects -----------------------------------------------------------------------------------
+
+    /// <summary>The block of a laid object, with all it names held again if only its stand-in kept it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: a cell of a faint block is read
+    // Broiler-Human:        PENDING
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private byte* Open(ulong reference)
+    {
+        var block = Block(reference);
+
+        if ((KindOf(block) & Faint) != 0)
+        {
+            Firm(reference);
+        }
+
+        return block;
+    }
+
+    /// <summary>The reference to an object's block, or zero for an object that does not lie in one. One that can is moved there.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: the object is laid as another kind than it is, or a value of its is lost
+    // Broiler-Human:        PENDING
+    internal ulong ReferenceTo(JsObject subject)
+    {
+        if (subject.Laid is { } place)
+        {
+            _ = Open(place.Block);
+            return place.Block;
+        }
+
+        return subject.LayoutKind switch
+        {
+            JsShapeKind.Plain => Lay(subject, null),
+            JsShapeKind.Array => Lay(subject, Unsafe.As<JsArray>(subject)),
+            _ => 0,
+        };
+    }
+
+    // How deep in moving an object into its block we are: what its slots name is not moved with it.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private int laying;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: a slot or an element is not where the object finds it afterwards
+    // Broiler-Human:        PENDING
+    private ulong Lay(JsObject subject, JsArray? array)
+    {
+        var shape = subject.Shape;
+        var fields = subject.SlotCount;
+        var elements = array?.DenseCount ?? 0;
+        var block = array is null ? Plain(Math.Max(fields, 2), 0) : Listed(elements, 0);
+        var reference = Refer(block);
+        laying++;
+
+        if (array is not null)
+        {
+            if (fields > 0)
+            {
+                Spread(block, fields, 0);
+            }
+
+            var cells = *(JsValueCell**)(block + UbcBlock.Elements);
+
+            for (var at = 0; at < elements; at++)
+            {
+                Write(cells + at, array.DenseAt(at));
+            }
+
+            *(int*)(block + UbcBlock.Filled) = elements;
+            *(uint*)(block + UbcBlock.Length) = array.Length;
+        }
+
+        var slots = *(JsValueCell**)(block + UbcBlock.Fields);
+
+        for (var at = 0; at < fields; at++)
+        {
+            WriteSlot(slots + at, subject.Slot(at));
+        }
+
+        laying--;
+        subject.Move(new JsLaid(this, reference));
+        Stand(block, UbcBlock.LaidOwn, reference, subject);
+        Reshape(subject, shape);
+        return reference;
+    }
+
+    /// <summary>A new object that has nothing yet, and which managed code has not met.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal ulong NewPlain(JsShape shape, int room) => Refer(Plain(room, NumberOf(shape)));
+
+    /// <summary>A new array of so many elements, which the caller writes before anything else is done, and which managed code has not met.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-Falsified-If: an element is left unwritten
+    // Broiler-Human:        PENDING
+    internal ulong NewListed(JsShape shape, int elements, out JsValueCell* cells)
+    {
+        var block = Listed(elements, NumberOf(shape));
+        *(int*)(block + UbcBlock.Filled) = *(int*)(block + UbcBlock.Length) = elements;
+        cells = *(JsValueCell**)(block + UbcBlock.Elements);
+        return Refer(block);
+    }
+
+    /// <summary>A block for an object with room for so many fields, all of them empty.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: a field holds what the block held before
+    // Broiler-Human:        PENDING
+    private byte* Plain(int room, int layout)
+    {
+        var size = UbcBlock.Sizes[UbcBlock.SizeOf(UbcBlock.PlainHead + (JsValueCell.Bytes * room))];
+        var block = Take(size);
+        KindOf(block) = UbcBlock.Plain;
+        *(ulong*)(block + UbcBlock.Layout) = (uint)layout;
+        *(byte**)(block + UbcBlock.Fields) = block + UbcBlock.PlainHead;
+        room = (size - UbcBlock.PlainHead) / JsValueCell.Bytes;
+        *(int*)(block + UbcBlock.FieldRoom) = *(int*)(block + UbcBlock.FieldSpace) = room;
+        Clear((JsValueCell*)(block + UbcBlock.PlainHead), room);
+        return block;
+    }
+
+    /// <summary>A block for an array with room for so many elements, none of which it has yet.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: it has an element nobody wrote
+    // Broiler-Human:        PENDING
+    private byte* Listed(int room, int layout)
+    {
+        // Few elements lie in the block, and more in one of their own, which is all that changes when there are yet more.
+        var within = room <= MostWithin ? Math.Max(room, 4) : 0;
+        var size = UbcBlock.Sizes[UbcBlock.SizeOf(UbcBlock.ListedHead + (JsValueCell.Bytes * within))];
+        var block = Take(size);
+        KindOf(block) = UbcBlock.Listed;
+        *(ulong*)(block + UbcBlock.Layout) = (uint)layout;
+        *(ulong*)(block + UbcBlock.Fields) = 0;
+        *(ulong*)(block + UbcBlock.FieldRoom) = 0;
+        *(byte**)(block + UbcBlock.Elements) = block + UbcBlock.ListedHead;
+        *(ulong*)(block + UbcBlock.Filled) = 0;
+        within = (size - UbcBlock.ListedHead) / JsValueCell.Bytes;
+        *(int*)(block + UbcBlock.ElementRoom) = *(int*)(block + UbcBlock.ElementSpace) = within;
+
+        if (room > within)
+        {
+            Extend(block, room, 0);
+        }
+
+        return block;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal const int MostWithin = 12;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static void Clear(JsValueCell* cells, int count)
+    {
+        for (var at = 0; at < count; at++)
+        {
+            cells[at].Tag = JsType.Empty;
+        }
+    }
+
+    // A block of cells: its first one, and how many there are.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: more cells are said to be there than are
+    // Broiler-Human:        PENDING
+    private JsValueCell* Cells(long least, out int count)
+    {
+        var bytes = StorageHead + (JsValueCell.Bytes * least);
+
+        if (bytes > UbcBlock.Sizes[^1])
+        {
+            throw new JsAbort(JsAbortKind.Exhausted, "an object has more values than a block of this memory holds");
+        }
+
+        var size = UbcBlock.Sizes[UbcBlock.SizeOf((int)bytes)];
+        var block = Take(size);
+        KindOf(block) = Storage;
+        count = (size - StorageHead) / JsValueCell.Bytes;
+        return (JsValueCell*)(block + StorageHead);
+    }
+
+    // The fields move to a block of cells with space for more.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: a field is lost, or the block still names its old cells
+    // Broiler-Human:        PENDING
+    private void Spread(byte* block, int least, int used)
+    {
+        var cells = Cells(least, out var count);
+        var before = *(JsValueCell**)(block + UbcBlock.Fields);
+
+        for (var at = 0; at < used; at++)
+        {
+            cells[at] = before[at];
+        }
+
+        Clear(cells + used, count - used);
+        *(JsValueCell**)(block + UbcBlock.Fields) = cells;
+        *(int*)(block + UbcBlock.FieldRoom) = *(int*)(block + UbcBlock.FieldRoom) == 0 ? 0 : count;
+        *(int*)(block + UbcBlock.FieldSpace) = count;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: an element is lost, or the block still names its old cells
+    // Broiler-Human:        PENDING
+    private void Extend(byte* block, long least, int used)
+    {
+        var cells = Cells(least, out var count);
+        new ReadOnlySpan<JsValueCell>(*(JsValueCell**)(block + UbcBlock.Elements), used).CopyTo(new Span<JsValueCell>(cells, count));
+        *(JsValueCell**)(block + UbcBlock.Elements) = cells;
+        *(int*)(block + UbcBlock.ElementRoom) = *(int*)(block + UbcBlock.ElementRoom) == 0 ? 0 : count;
+        *(int*)(block + UbcBlock.ElementSpace) = count;
+    }
+
+    /// <summary>The object a reference names, as managed code knows it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: one block has two stand-ins, or its stand-in another prototype or kind than its layout says
+    // Broiler-Human:        PENDING
+    internal JsObject ObjectOf(ulong reference)
+    {
+        var block = Block(reference);
+
+        if (*(int*)(block + UbcBlock.LaidOwn) is var index and not 0)
+        {
+            return Unsafe.As<JsObject>(StandIn(index))!;
+        }
+
+        var prototype = ShapeAt(*(int*)(block + UbcBlock.Layout))!.Prototype;
+        var place = new JsLaid(this, reference);
+        var subject = (KindOf(block) & KindBits) == UbcBlock.Listed ? new JsArray(prototype, place) : new JsObject(prototype, place);
+        Stand(block, UbcBlock.LaidOwn, reference, subject);
+        return subject;
+    }
+
+    /// <summary>The shape a laid object has, or null for one that has none a lookup may have seen.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal JsShape? ShapeOf(ulong reference) => ShapeAt(*(int*)(Open(reference) + UbcBlock.Layout));
+
+    /// <summary>Has a laid object be of another shape, or of none that is known.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: emitted code may add a field by itself to an object that does not grow alone
+    // Broiler-Human:        PENDING
+    internal void Reshape(JsObject subject, JsShape? next)
+    {
+        var block = Open(subject.Laid!.Block);
+        *(int*)(block + UbcBlock.Layout) = next is null ? 0 : NumberOf(next);
+        Rooms(subject, block);
+    }
+
+    /// <summary>Hears that an object has become one that does not grow without its stand-in.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal void Close(JsObject subject) => Rooms(subject, Block(subject.Laid!.Block));
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: emitted code may add a field or an element to an object that does not take one, or that others inherit from
+    // Broiler-Human:        PENDING
+    private static void Rooms(JsObject subject, byte* block)
+    {
+        *(int*)(block + UbcBlock.FieldRoom) = subject.GrowsAlone ? *(int*)(block + UbcBlock.FieldSpace) : 0;
+
+        if (subject is JsArray array)
+        {
+            *(int*)(block + UbcBlock.ElementRoom) = array.GrowsAlone && array.LengthWritable ? *(int*)(block + UbcBlock.ElementSpace) : 0;
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: a field behind the last is written where there is no space for one
+    // Broiler-Human:        PENDING
+    internal void Room(ulong reference, int at, int first)
+    {
+        var block = Open(reference);
+
+        if (at >= *(int*)(block + UbcBlock.FieldSpace))
+        {
+            Spread(block, Math.Max(first, at * 2), at);
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: a field of another object is read
+    // Broiler-Human:        PENDING
+    internal JsValue ReadField(ulong reference, int at) => Read(*(JsValueCell**)(Open(reference) + UbcBlock.Fields) + at);
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: a field of another object is written
+    // Broiler-Human:        PENDING
+    internal void WriteField(ulong reference, int at, in JsValue value) => WriteSlot(*(JsValueCell**)(Open(reference) + UbcBlock.Fields) + at, in value);
+
+    // A field may hold what no variable does: the two functions of an accessor.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private void WriteSlot(JsValueCell* cell, in JsValue value)
+    {
+        if (value.IsEmpty && value.Reference is JsAccessorPair pair)
+        {
+            cell->Put(Enlist(pair, 64), JsValueCell.Pair);
+            return;
+        }
+
+        Write(cell, in value);
+    }
+
+    // ---- what instructions remember ----------------------------------------------------------------
+
+    /// <summary>The address of a field, which is good until the object's layout changes.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the field is another
+    // Broiler-Human:        PENDING
+    internal JsValueCell* FieldAt(ulong reference, int at) => *(JsValueCell**)(Open(reference) + UbcBlock.Fields) + at;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal int LayoutOf(ulong reference) => *(int*)(Open(reference) + UbcBlock.Layout);
+
+    /// <summary>A cell that holds <c>undefined</c> for good: what a lookup that found nothing reads.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal JsValueCell* Nothing
+    {
+        get
+        {
+            if (nothing == null)
+            {
+                nothing = (JsValueCell*)Aligned(JsValueCell.Bytes, clear: true);
+                nothing->Tag = JsType.Undefined;
+            }
+
+            return nothing;
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private JsValueCell* nothing;
+
+    // The records of one slot that hold the values of global lexical bindings emitted code reads. A binding is its realm's, and that is the engine's.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private readonly List<ulong> bindings = [];
+
+    /// <summary>The cell the value of a global lexical binding is in, from here on.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: the binding and the cell hold different values afterwards
+    // Broiler-Human:        PENDING
+    internal JsValueCell* CellOf(JsLexicalBinding binding)
+    {
+        if (binding.Cell == null)
+        {
+            var reference = Refer(Record(1, 0));
+            var cell = (JsValueCell*)(Block(reference) + UbcBlock.Slots);
+            Write(cell, binding.Value);
+            bindings.Add(reference);
+            binding.Move(this, cell);
+        }
+
+        return (JsValueCell*)binding.Cell;
+    }
+
+    // How many operands were found to hold the handle of an object that lies in a block.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private long healed;
+
+    /// <summary>Notes such an operand. Where it came from holds the handle still, and is given the reference by the next collection, which many of them make due.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal void Healed()
+    {
+        if (++healed > LeastHealed + handles)
+        {
+            healed = 0;
+            Ask(due: true);
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private const int LeastHealed = 4096;
+
+    // ---- elements ----------------------------------------------------------------------------------
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal static uint LengthOf(ulong reference) => *(uint*)(Block(reference) + UbcBlock.Length);
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal static int FilledOf(ulong reference) => *(int*)(Block(reference) + UbcBlock.Filled);
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal static void Stretch(ulong reference, uint length) => *(uint*)(Block(reference) + UbcBlock.Length) = length;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: an element past those there are is read
+    // Broiler-Human:        PENDING
+    internal JsValue ReadElement(ulong reference, int at) => Read(ElementOf(Open(reference), at));
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: an element past those there are is written
+    // Broiler-Human:        PENDING
+    internal void WriteElement(ulong reference, int at, in JsValue value) => Write(ElementOf(Open(reference), at), in value);
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it answers a cell that is no element of the array
+    // Broiler-Human:        PENDING
+    private static JsValueCell* ElementOf(byte* block, int at) =>
+        (uint)at < *(uint*)(block + UbcBlock.Filled) ? *(JsValueCell**)(block + UbcBlock.Elements) + at : throw new ArgumentOutOfRangeException(nameof(at));
+
+    /// <summary>Puts an element behind the last.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=TBF
+    // Broiler-Falsified-If: the element is not the last afterwards, or an earlier one changed
+    // Broiler-Human:        PENDING
+    internal void AddElement(JsArray array, in JsValue value)
+    {
+        var block = Open(array.Laid!.Block);
+        ref var filled = ref *(int*)(block + UbcBlock.Filled);
+
+        if (filled == *(int*)(block + UbcBlock.ElementSpace))
+        {
+            Extend(block, Math.Max(16L, (long)filled * 2), filled);
+        }
+
+        // Before the element is counted, so that a collection made for want of memory finds none that was not written.
+        Write(*(JsValueCell**)(block + UbcBlock.Elements) + filled, in value);
+        filled++;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal static void CutElements(ulong reference, int from) => *(int*)(Block(reference) + UbcBlock.Filled) = from;
+}

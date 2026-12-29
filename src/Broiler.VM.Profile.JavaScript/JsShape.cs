@@ -217,12 +217,33 @@ internal sealed class JsShape
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=1C39E5
     // Broiler-Falsified-If: an object that has served as a prototype changes its layout and this does not move before the next lookup on the thread
     // Broiler-Human:        PENDING
-    private static long epoch;
+    private static readonly long[] epoch = GC.AllocateArray<long>(1, pinned: true);
 
-    // Shared by the shapes under one prototype: how many there are, and the most keys any of them has.
+    /// <summary>Where the epoch is, which never moves: emitted code compares it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the array it points into may move or be let go of
+    // Broiler-Human:        PENDING
+    internal static unsafe long* EpochAt { get; } = (long*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref epoch[0]);
+
+    /// <summary>What the shapes under one prototype share: which that is, how many of them there are, and the most keys any has.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private sealed class Line(JsShapeKind kind)
+    {
+        internal JsShapeKind Kind { get; } = kind;
+
+        internal int Shapes;
+
+        internal int Most;
+
+        // The most fields somebody was told an object of this line will have.
+        internal int Told;
+    }
+
+    // Null for a shape one object has alone.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=4A40E5
     // Broiler-Human:        PENDING
-    private readonly int[]? made;
+    private readonly Line? made;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=038E7B
     // Broiler-Human:        PENDING
@@ -234,22 +255,42 @@ internal sealed class JsShape
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=1E076A
     // Broiler-Human:        PENDING
-    private JsShape(JsNameTable names, int count, int[]? made)
+    private JsShape(JsNameTable names, int count, JsObject? prototype, Line? made)
     {
         Names = names;
         Count = count;
+        Prototype = prototype;
         this.made = made;
     }
 
     /// <summary>The empty shape of the objects of one kind under one prototype.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=32604A
     // Broiler-Human:        PENDING
-    internal static JsShape Root() => new(new JsNameTable(), 0, new int[2]);
+    internal static JsShape Root(JsObject prototype, JsShapeKind kind) => new(new JsNameTable(), 0, prototype, new Line(kind));
 
     /// <summary>A shape no object but the one it is made for has, over the table that object owns.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=D8AEB7
     // Broiler-Human:        PENDING
-    internal static JsShape Token(JsNameTable names) => new(names, names.Used, null);
+    internal static JsShape Token(JsNameTable names, JsObject? prototype) => new(names, names.Used, prototype, null);
+
+    /// <summary>The prototype its objects have.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal JsObject? Prototype { get; }
+
+    /// <summary>Whether objects built alike have it, and their kind if they do.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal bool IsShared(out JsShapeKind kind)
+    {
+        kind = made?.Kind ?? JsShapeKind.Exotic;
+        return made is not null;
+    }
+
+    /// <summary>The number blocks of the instance's memory name it by, or zero while none does. <see cref="JsMemory"/> gives it and takes it back.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal int Number;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B3BFA5
     // Broiler-Human:        PENDING
@@ -262,17 +303,34 @@ internal sealed class JsShape
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C8CA79
     // Broiler-Falsified-If: it reads a value older than the last change made on this thread
     // Broiler-Human:        PENDING
-    internal static long Epoch => Volatile.Read(ref epoch);
+    internal static long Epoch => Volatile.Read(ref epoch[0]);
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=68592C
     // Broiler-Falsified-If: a change made on another thread at the same time is lost
     // Broiler-Human:        PENDING
-    internal static void Advance() => Interlocked.Increment(ref epoch);
+    internal static void Advance() => Interlocked.Increment(ref epoch[0]);
 
     /// <summary>How many slots an object of this line is given to start with.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=41DCEA
     // Broiler-Human:        PENDING
-    internal int Likely => made is null ? 4 : Math.Clamp(made[1], 1, 6);
+    internal int Likely => made is null ? 4 : Math.Clamp(made.Most, 1, 6);
+
+    /// <summary>How many fields there should be space for in a block made with this shape. When more turn out to be usual, the epoch moves.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal int Expect(int least)
+    {
+        if (made is null)
+        {
+            return Math.Max(least, 4);
+        }
+
+        return made.Told = Math.Max(least, Room(made.Most));
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static int Room(int most) => Math.Clamp(most, 2, 14);
 
     /// <summary>The shape a default property <paramref name="key"/> led to, if it has been added before.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=83670B
@@ -298,18 +356,25 @@ internal sealed class JsShape
             return known;
         }
 
-        if (Count >= Largest || transitions is { Count: >= MostTransitions } || made is null || made[0] >= MostShapes)
+        if (Count >= Largest || transitions is { Count: >= MostTransitions } || made is null || made.Shapes >= MostShapes)
         {
             return null;
         }
 
-        made[0]++;
-        made[1] = Math.Max(made[1], Count + 1);
+        made.Shapes++;
+        made.Most = Math.Max(made.Most, Count + 1);
+
+        if (made.Told != 0 && Room(made.Most) > made.Told)
+        {
+            // Emitted code makes these with too little space, and asks again once the epoch has moved.
+            made.Told = 0;
+            Advance();
+        }
 
         // The line that grew first goes on in the table it has; one that branches off takes a copy.
         var names = Names.Used == Count ? Names : Names.Copy(Count);
         names.Add(key, attributes);
-        var next = new JsShape(names, Count + 1, made);
+        var next = new JsShape(names, Count + 1, Prototype, made);
 
         if (only is null)
         {

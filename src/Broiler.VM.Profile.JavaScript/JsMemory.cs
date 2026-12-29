@@ -43,7 +43,17 @@ internal struct JsValueCell
     /// <summary>The tag of a function whose block emitted code can enter: an object like any other to everything else.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3777B0
     // Broiler-Human:        PENDING
-    internal const JsType Enterable = (JsType)9;
+    internal const JsType Enterable = (JsType)10;
+
+    /// <summary>The tag of an ordinary object or an array that lies in a block.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal const JsType Laid = (JsType)11;
+
+    /// <summary>The tag of the getter and setter of an accessor property, which only a field of a laid object holds. It is a handle.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal const JsType Pair = (JsType)9;
 
     [FieldOffset(0)]
     internal double Number;
@@ -65,7 +75,7 @@ internal struct JsValueCell
     {
         Size = Bytes, Number = 0, Tag = 8, NumberTag = (byte)JsType.Number, TruthTag = (byte)JsType.Boolean, LastPlain = (byte)JsType.Number,
         EmptyTag = (byte)JsType.Empty, MissingTag = (byte)JsType.Undefined, NoReceiverTag = (byte)JsType.Null, ObjectTag = (byte)JsType.Object,
-        EnterTag = (byte)Enterable, EnterCost = JsEngine.EnterCost,
+        EnterTag = (byte)Enterable, LaidTag = (byte)Laid, EnterCost = JsEngine.EnterCost, ConstructCost = 8,
     };
 
     /// <summary>Whether a cell lies in this process as <see cref="Shape"/> says.</summary>
@@ -115,8 +125,35 @@ internal sealed unsafe class JsUnitRow
 /// <summary>What an instance keeps for a program it runs: the rows of its units and the cells of its constants.</summary>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=277E80
 // Broiler-Human:        PENDING
-internal sealed unsafe class JsProgramRows(JsProgram program, JsUnitRow?[] units, byte[] memory, JsValueCell* held)
+internal sealed unsafe class JsProgramRows(JsProgram program, JsUnitRow?[] units, byte[] memory, JsValueCell* held, byte* sites, int count)
 {
+    /// <summary>Has every instruction forget a layout whose number is taken back.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: an instruction remembers such a number afterwards
+    // Broiler-Human:        PENDING
+    internal void Forget(byte[] states)
+    {
+        for (var site = 0; site < 2 * count; site++)
+        {
+            var way = sites + ((long)(site >> 1) * UbcSite.Bytes) + ((site & 1) * UbcSite.Way);
+            var layout = *(int*)(way + UbcSite.Layout);
+
+            if (layout == UbcSite.Nothing)
+            {
+                continue;
+            }
+
+            // A write that adds a field gives the block another layout, which has to be one that is held too.
+            var how = *(int*)(way + UbcSite.How);
+            var next = how >= 0 || how is UbcSite.Away or UbcSite.Long ? layout : (int)*(long*)(way + UbcSite.Word);
+
+            if ((states[layout] & states[next] & JsMemory.Reached) == 0)
+            {
+                *(int*)(way + UbcSite.Layout) = UbcSite.Nothing;
+            }
+        }
+    }
+
     internal JsProgram Program { get; } = program;
 
     internal JsUnitRow?[] Units { get; } = units;
@@ -180,7 +217,7 @@ internal sealed unsafe partial class JsMemory
     private readonly byte* shared;
     private readonly ulong* lists;
     private readonly List<byte[]> kept = [];
-    private readonly List<(nint At, int Size, int Count, int List)> chunks = [];
+    private readonly List<(nint At, int Size, int Count, int List, byte[]? Alone)> chunks = [];
     private long chunkBytes;
 
     /// <summary>Whether every routine and every block collects, and what is given back is written over.</summary>
@@ -198,6 +235,7 @@ internal sealed unsafe partial class JsMemory
         lists = (ulong*)(shared + UbcShared.Lists);
         *(ulong*)(shared + UbcShared.NumberTag) = (byte)JsType.Number;
         *(uint*)(shared + UbcShared.Domain) = Nowhere;
+        *(long**)(shared + UbcShared.EpochAt) = JsShape.EpochAt;
 
         if (stress)
         {
@@ -270,7 +308,9 @@ internal sealed unsafe partial class JsMemory
 
         var block = (byte*)lists[list];
         lists[list] = *(ulong*)(block + UbcBlock.NextFree);
-        *(long*)(shared + UbcShared.Given) += UbcBlock.Sizes[list];
+        ref var given = ref *(long*)(shared + UbcShared.Given);
+        given += UbcBlock.Sizes[list];
+        Ask(given - givenThen >= limitOfBlocks);
         return block;
     }
 
@@ -283,7 +323,10 @@ internal sealed unsafe partial class JsMemory
         var bytes = Math.Max(size, (int)Math.Clamp(chunkBytes / 4, SmallestChunk, LargestChunk) / size * size);
 
         Charge(bytes);
-        var at = Aligned(bytes, clear: true);
+
+        // One that is a block alone is let go of with it.
+        var alone = size >= LargestChunk ? GC.AllocateArray<byte>(bytes + 16, pinned: true) : null;
+        var at = alone is null ? Aligned(bytes, clear: true) : Start(alone);
 
         if ((ulong)at + (ulong)bytes >= 1UL << 47)
         {
@@ -291,7 +334,7 @@ internal sealed unsafe partial class JsMemory
         }
 
         chunkBytes += bytes;
-        chunks.Add(((nint)at, size, bytes / size, list));
+        chunks.Add(((nint)at, size, bytes / size, list, alone));
 
         for (var block = at + bytes - size; block >= at; block -= size)
         {
@@ -382,7 +425,7 @@ internal sealed unsafe partial class JsMemory
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=87EED8
     // Broiler-Human:        PENDING
-    private const byte Allocated = 1, Reached = 2, Kept = 4;
+    internal const byte Allocated = 1, Reached = 2, Kept = 4;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BE2854
     // Broiler-Human:        PENDING
@@ -470,13 +513,24 @@ internal sealed unsafe partial class JsMemory
     // Broiler-Human:        PENDING
     private void ReadOther(JsValueCell* cell, out JsValue value)
     {
-        if (cell->Tag == JsValueCell.Enterable)
+        switch (cell->Tag)
         {
-            JsValue.Make(out value, JsType.Object, FunctionOf(cell->Word));
-            return;
-        }
+            case JsValueCell.Laid:
+                JsValue.Make(out value, JsType.Object, ObjectOf(cell->Word));
+                return;
 
-        JsValue.Make(out value, cell->Tag, Held(cell->Word));
+            case JsValueCell.Enterable:
+                JsValue.Make(out value, JsType.Object, FunctionOf(cell->Word));
+                return;
+
+            case JsValueCell.Pair:
+                value = JsValue.Accessor(Unsafe.As<JsAccessorPair>(Held(cell->Word)));
+                return;
+
+            default:
+                JsValue.Make(out value, cell->Tag, Held(cell->Word));
+                return;
+        }
     }
 
     /// <summary>Has a cell hold a value.</summary>
@@ -508,6 +562,16 @@ internal sealed unsafe partial class JsMemory
 
         // An object keeps the last handle it was given, which is good while the table says so. A function with a block has none.
         var subject = Unsafe.As<JsObject>(what);
+
+        if (subject.Laid is not null || laying == 0)
+        {
+            if (ReferenceTo(subject) is var laid and not 0)
+            {
+                tag = JsValueCell.Laid;
+                return laid;
+            }
+        }
+
         var known = subject.Listed;
 
         if ((uint)known < (uint)held.Length && ReferenceEquals(held[known], subject))
@@ -862,11 +926,19 @@ internal sealed unsafe partial class JsMemory
     /// <summary>Memory for a program's rows and constants, which is the program's as long as something here names it.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B9652F
     // Broiler-Human:        PENDING
-    internal static byte[] RowMemory(int units, int constants, out byte* rows, out JsValueCell* cells)
+    internal static byte[] RowMemory(int units, int constants, int sites, out byte* rows, out JsValueCell* cells, out byte* remembered)
     {
-        var memory = GC.AllocateArray<byte>((UbcUnitRow.Bytes * units) + (JsValueCell.Bytes * constants) + 16, pinned: true);
+        var memory = GC.AllocateArray<byte>((UbcUnitRow.Bytes * units) + (JsValueCell.Bytes * constants) + (UbcSite.Bytes * sites) + 16, pinned: true);
         rows = Start(memory);
         cells = (JsValueCell*)(rows + (UbcUnitRow.Bytes * units));
+        remembered = (byte*)(cells + constants);
+
+        for (var site = 0; site < sites; site++)
+        {
+            *(int*)(remembered + (site * UbcSite.Bytes) + UbcSite.Layout) = UbcSite.Nothing;
+            *(int*)(remembered + (site * UbcSite.Bytes) + UbcSite.Way + UbcSite.Layout) = UbcSite.Nothing;
+        }
+
         return memory;
     }
 

@@ -143,6 +143,17 @@ internal class JsObject
     // Broiler-Human:        PENDING
     private JsShape? shape;
 
+    /// <summary>Where the slots are once they are in a block of the instance's own memory, or null while they are here.</summary>
+    /// <remarks>
+    /// A native run moves the ordinary objects and arrays it works with there (stage NAT-7), and this object goes on as the block's stand-in. <see cref="slots"/> is empty from
+    /// then on, and the shape is the block's to say: emitted code adds properties without telling this object. <c>shape</c> then holds what it was when nothing but this object
+    /// kept the block, and is read by nobody but the collector.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it is set while a slot of this object still holds a value, or is another object's
+    // Broiler-Human:        PENDING
+    private protected JsLaid? laid;
+
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B0924E
     // Broiler-Human:        PENDING
     private JsNameTable? own;
@@ -202,7 +213,7 @@ internal class JsObject
 
         if (prototype is not null)
         {
-            prototype.inherited = true;
+            prototype.Inherit();
         }
     }
 
@@ -227,7 +238,7 @@ internal class JsObject
             }
 
             // A shape says which prototype its objects have.
-            if (own is null && shape is { Count: > 0 })
+            if (own is null && Shape is { Count: > 0 })
             {
                 TakeTable();
             }
@@ -236,7 +247,7 @@ internal class JsObject
 
             if (value is not null)
             {
-                value.inherited = true;
+                value.Inherit();
             }
 
             Relaid();
@@ -254,7 +265,11 @@ internal class JsObject
     internal virtual bool Extensible
     {
         get => extensible;
-        set => extensible = value;
+        set
+        {
+            extensible = value;
+            laid?.Memory.Close(this);
+        }
     }
 
     /// <summary>
@@ -300,7 +315,7 @@ internal class JsObject
     /// <summary>How many own properties this object has, indexed elements included.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=94178E
     // Broiler-Human:        PENDING
-    internal virtual int OwnPropertyCount => own?.Live ?? shape?.Count ?? 0;
+    internal virtual int OwnPropertyCount => own?.Live ?? Shape?.Count ?? 0;
 
     /// <summary>Reads one own property.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=DACA13
@@ -335,7 +350,107 @@ internal class JsObject
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=617F87
     // Broiler-Falsified-If: it is a shape the object had before its last change of layout
     // Broiler-Human:        PENDING
-    internal JsShape? Shape => shape;
+    internal JsShape? Shape => laid is null ? shape : laid.Memory.ShapeOf(laid.Block);
+
+    /// <summary>The place of a laid object, or null for one whose slots are here.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal JsLaid? Laid => laid;
+
+    /// <summary>For a laid object: the shape held while nothing but this object keeps its block.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal JsShape? HeldShape
+    {
+        get => shape;
+        set => shape = value;
+    }
+
+    /// <summary>The prototype as it is stored, asked of nobody.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal JsObject? StoredPrototype => prototype;
+
+    /// <summary>Whether a property may be added to the object without anybody else having to hear of it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it says so of a prototype, or of an object that takes no property
+    // Broiler-Human:        PENDING
+    internal bool GrowsAlone => extensible && !inherited && own is null;
+
+    /// <summary>How many slots are in use, those of deleted properties among them.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal int SlotCount => own?.Used ?? Shape?.Count ?? 0;
+
+    /// <summary>Moves the epoch if another object may have found something, or nothing, here.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: an object that has served as a prototype has changed and the epoch stands
+    // Broiler-Human:        PENDING
+    private protected void Inherited()
+    {
+        if (inherited)
+        {
+            JsShape.Advance();
+        }
+    }
+
+    // Notes that another object has this one for its prototype.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: emitted code may still add a property to a prototype by itself
+    // Broiler-Human:        PENDING
+    private void Inherit()
+    {
+        if (!inherited)
+        {
+            inherited = true;
+            laid?.Memory.Close(this);
+        }
+    }
+
+    /// <summary>The object as the stand-in of a block that was made without one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal JsObject(JsObject? prototype, JsLaid laid, string className = "Object") : this(prototype, className) => this.laid = laid;
+
+    /// <summary>Has the slots be where they were copied to.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: a slot was not copied, or a value is still read from here
+    // Broiler-Human:        PENDING
+    internal virtual void Move(JsLaid place)
+    {
+        laid = place;
+        shape = null;
+        slots = [];
+    }
+
+    // Has the object be of another shape, or of none that is known.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private void Reshape(JsShape? next)
+    {
+        if (laid is null)
+        {
+            shape = next;
+            return;
+        }
+
+        laid.Memory.Reshape(this, next);
+    }
+
+    // Makes room for the slot behind the last.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private void Room(int at, int first)
+    {
+        if (laid is not null)
+        {
+            laid.Memory.Room(laid.Block, at, first);
+        }
+        else if (at == slots.Length)
+        {
+            Array.Resize(ref slots, at == 0 ? first : at * 2);
+        }
+    }
 
     /// <summary>The shape for a lookup to remember, made if need be, or null for an object nothing is remembered about.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D69599
@@ -348,7 +463,14 @@ internal class JsObject
             return null;
         }
 
-        return shape ??= own is not null ? JsShape.Token(own) : Rooted();
+        if (Shape is { } known)
+        {
+            return known;
+        }
+
+        var made = own is not null ? JsShape.Token(own, prototype) : Rooted();
+        Reshape(made);
+        return made;
     }
 
     /// <summary>A new ordinary object, already in the layout every such object under the prototype starts in.</summary>
@@ -365,7 +487,49 @@ internal class JsObject
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F13424
     // Broiler-Falsified-If: the slot is not one of the shape the caller compared
     // Broiler-Human:        PENDING
-    internal ref JsValue Slot(int at) => ref slots[at];
+    internal JsValue Slot(int at) => laid is null ? slots[at] : laid.Memory.ReadField(laid.Block, at);
+
+    /// <summary>Has the epoch move when a slot of this object is next written.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal void Watch() => watched = true;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private bool watched;
+
+    /// <summary>The empty shape of the objects of a kind under a prototype.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
+    // Broiler-Falsified-If: the shape answered is of another kind or prototype
+    // Broiler-Human:        PENDING
+    internal static JsShape RootUnder(JsObject prototype, JsShapeKind kind)
+    {
+        prototype.Inherit();
+        var heirs = prototype.heirs ??= new JsShape?[(int)JsShapeKind.Exotic + 1];
+        return heirs[(int)kind] ??= JsShape.Root(prototype, kind);
+    }
+
+    /// <summary>Writes a slot the caller knows the object to have.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the slot is not one of the shape the caller compared
+    // Broiler-Human:        PENDING
+    internal void Put(int at, in JsValue value)
+    {
+        if (watched)
+        {
+            // What an instruction remembers of a slot's value is over.
+            watched = false;
+            JsShape.Advance();
+        }
+
+        if (laid is null)
+        {
+            slots[at] = value;
+            return;
+        }
+
+        laid.Memory.WriteField(laid.Block, at, in value);
+    }
 
     /// <summary>Where an own data property is, and whether it may be written, or minus one for none and minus two for an accessor.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F9C569
@@ -386,13 +550,9 @@ internal class JsObject
     {
         var at = next.Count - 1;
 
-        if (at == slots.Length)
-        {
-            Array.Resize(ref slots, at == 0 ? next.Likely : at * 2);
-        }
-
-        slots[at] = value;
-        shape = next;
+        Room(at, next.Likely);
+        Put(at, in value);
+        Reshape(next);
 
         if (inherited)
         {
@@ -412,7 +572,7 @@ internal class JsObject
         }
 
         var heirs = prototype.heirs ??= new JsShape?[(int)JsShapeKind.Exotic + 1];
-        return heirs[(int)LayoutKind] ??= JsShape.Root();
+        return heirs[(int)LayoutKind] ??= JsShape.Root(prototype, LayoutKind);
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=DDD625
@@ -420,11 +580,12 @@ internal class JsObject
     // Broiler-Human:        PENDING
     private int Find(string key, out JsPropertyAttributes attributes)
     {
-        var names = own ?? shape?.Names;
+        var known = own is null ? Shape : null;
+        var names = own ?? known?.Names;
 
         if (names is not null)
         {
-            var at = names.Find(key, own is null ? shape!.Count : own.Used);
+            var at = names.Find(key, known?.Count ?? own!.Used);
 
             if (at >= 0)
             {
@@ -443,10 +604,10 @@ internal class JsObject
     {
         if ((attributes & JsPropertyAttributes.Accessor) == 0)
         {
-            return JsProperty.Data(slots[at], attributes);
+            return JsProperty.Data(Slot(at), attributes);
         }
 
-        var pair = slots[at].AsAccessor();
+        var pair = Slot(at).AsAccessor();
         return JsProperty.Accessor(pair.Getter, pair.Setter, attributes);
     }
 
@@ -461,8 +622,9 @@ internal class JsObject
     // Broiler-Human:        PENDING
     private void TakeTable()
     {
-        own = shape is null ? new JsNameTable() : shape.Names.Copy(shape.Count);
-        shape = null;
+        var known = Shape;
+        own = known is null ? new JsNameTable() : known.Names.Copy(known.Count);
+        Reshape(null);
     }
 
     /// <summary>After a change of layout: what was remembered about this object, or through it, is forgotten.</summary>
@@ -471,7 +633,7 @@ internal class JsObject
     // Broiler-Human:        PENDING
     private void Relaid()
     {
-        shape = null;
+        Reshape(null);
 
         if (inherited)
         {
@@ -737,13 +899,13 @@ internal class JsObject
                 Relaid();
             }
 
-            slots[at] = Held(in property);
+            Put(at, Held(in property));
             return;
         }
 
         if (own is null)
         {
-            if ((shape ?? Rooted())?.With(key, property.Attributes) is { } next)
+            if ((Shape ?? Rooted())?.With(key, property.Attributes) is { } next)
             {
                 Grow(next, Held(in property));
                 return;
@@ -757,12 +919,8 @@ internal class JsObject
         // took its old place back, and `Object.keys` and `for … in` listed it there (JSC-247).
         at = own!.Add(key, property.Attributes);
 
-        if (at == slots.Length)
-        {
-            Array.Resize(ref slots, at == 0 ? 4 : at * 2);
-        }
-
-        slots[at] = Held(in property);
+        Room(at, 4);
+        Put(at, Held(in property));
         Relaid();
     }
 
@@ -789,7 +947,7 @@ internal class JsObject
         }
 
         own!.Remove(at);
-        slots[at] = default;
+        Put(at, default);
 
         // The tombstones are dropped once they outnumber the live entries, so that deleting and
         // defining one key again and again holds memory in proportion to the object, not to the
@@ -815,12 +973,23 @@ internal class JsObject
         {
             if (own.Keys[at] is { } key)
             {
-                values[kept.Add(key, own.Attributes[at])] = slots[at];
+                values[kept.Add(key, own.Attributes[at])] = Slot(at);
             }
         }
 
+        var used = own.Used;
         own = kept;
-        slots = values;
+
+        if (laid is null)
+        {
+            slots = values;
+            return;
+        }
+
+        for (var at = 0; at < used; at++)
+        {
+            Put(at, at < kept.Used ? values[at] : default);
+        }
     }
 
     /// <summary>
@@ -843,12 +1012,14 @@ internal class JsObject
     // Broiler-Human:        PENDING
     private protected void CollectOwnNames(List<string> indices, List<string> rest)
     {
-        if ((own ?? shape?.Names) is not { } names)
+        var known = own is null ? Shape : null;
+
+        if ((own ?? known?.Names) is not { } names)
         {
             return;
         }
 
-        var count = own?.Used ?? shape!.Count;
+        var count = own?.Used ?? known!.Count;
 
         for (var at = 0; at < count; at++)
         {

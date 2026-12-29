@@ -49,7 +49,7 @@ internal sealed partial class X86CellEmitter
     private readonly int leave;
 
     /// <summary>The offsets of the stubs, by <see cref="UbcCellStub"/>.</summary>
-    internal int[] StubAt { get; } = new int[4];
+    internal int[] StubAt { get; } = new int[5];
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B58CAC
     // Broiler-Falsified-If: a stub goes on with another frame than the context names
@@ -73,6 +73,10 @@ internal sealed partial class X86CellEmitter
         StubAt[(int)UbcCellStub.Resume] = asm.Position;
         ReadCell(R15, UbcShared.Answer);
         M(0, false, 4, R15, UbcShared.Back, 0xFF);                      // jmp [r15+Back]
+
+        StubAt[(int)UbcCellStub.Make] = asm.Position;
+        asm.Bind(making);
+        Making();
     }
 
     // ---- encodings ---------------------------------------------------------------------------------
@@ -264,6 +268,9 @@ internal sealed partial class X86CellEmitter
             case UbcCellPlace.Receiver:
                 return (Rbx, UbcCellFrame.Receiver);
 
+            case UbcCellPlace.Shared:
+                return (R15, UbcShared.Receiver);
+
             case UbcCellPlace.Held:
                 Read64(into, Rbx, UbcCellFrame.Row);
                 Read64(into, into, UbcUnitRow.Held);
@@ -354,13 +361,24 @@ internal sealed partial class X86CellEmitter
         var over = asm.Label();
         var callee = step.Left * layout.Size;
         var places = step.Places!;
+        var makes = step.Kind == UbcCellKind.Construct;
+        var first = makes ? 0 : 1;
 
         // What has run up is in r13 from here on, and stays there: the unit entered goes on counting in it.
         Test();
         CompareTag(Rbx, callee, layout.EnterTag);
         asm.Jump(X86Condition.NotEqual, slow);
-        Read64(R8, Rbx, callee);
         Deref(Rbx, callee, Rax, slow);
+
+        if (makes)
+        {
+            Maker(step, slow);
+            Epoch(0, slow);
+            Read64(R8, Rbx, callee);
+            M(0, true, R8, Rcx, UbcSite.Word, 0x3B);                    // cmp r8, [rcx+Word]
+            asm.Jump(X86Condition.NotEqual, slow);
+        }
+
         Read64(R9, Rax, UbcBlock.Domain);
         M(0, false, R9, R15, UbcShared.Domain, 0x3B);                   // cmp r9d, [r15+Domain]
         asm.Jump(X86Condition.NotEqual, slow);
@@ -373,33 +391,49 @@ internal sealed partial class X86CellEmitter
         R(true, 5, R9, 0xC1);                                           // shr r9, 32
         asm.Raw(32);
         Write32(R10, UbcCellFrame.Origin, R9);
+
+        if (makes)
+        {
+            asm.Raw(0xE8);                                              // call making
+            asm.Relative(making);
+            asm.Jump(X86Condition.Equal, deep);
+            Named();
+            WriteCell(R10, UbcCellFrame.Receiver);
+            WriteCell(R10, UbcCellFrame.Made);
+        }
+
         Read64(Rcx, Rax, UbcBlock.Row);
         Write64(R10, UbcCellFrame.Row, Rcx);
         Read64(R9, Rcx, UbcUnitRow.First);
         R(true, R10, R9, 0x01);                                         // add r9, r10
 
-        for (var argument = 1; argument < places.Length; argument++)
+        for (var argument = first; argument < places.Length; argument++)
         {
             var (from, offset) = Where(places[argument], Rdx);
-            Take(places[argument], from, offset, R9, (argument - 1) * layout.Size);
+            Take(places[argument], from, offset, R9, (argument - first) * layout.Size);
         }
 
-        var (receiver, at) = Where(places[0], Rdx);
-        Take(places[0], receiver, at, R10, UbcCellFrame.Receiver);
-        WriteTag(R10, UbcCellFrame.Made, layout.MissingTag);
+        if (!makes)
+        {
+            var (receiver, at) = Where(places[0], Rdx);
+            Take(places[0], receiver, at, R10, UbcCellFrame.Receiver);
+            WriteTag(R10, UbcCellFrame.Made, layout.MissingTag);
+        }
+
         asm.Raw(0x4C, 0x8D, 0x1D);                                      // lea r11, [rip+back]
         asm.Relative(back);
         Write64(R10, UbcCellFrame.Back, R11);
         Write64(R10, UbcCellFrame.Before, Rbx);
         Read64(R11, Rax, UbcBlock.Around);
         Write64(R10, UbcCellFrame.Scope, R11);
+        Read64(R8, Rbx, callee);
         Write64(R10, UbcCellFrame.Block, R8);
-        WriteImm32(R10, UbcCellFrame.Passed, places.Length - 1);
+        WriteImm32(R10, UbcCellFrame.Passed, places.Length - first);
         WriteImm32(R10, UbcCellFrame.From, (int)step.At);
         WriteImm32(R10, UbcCellFrame.Records, 1);
         WriteImm32(R10, UbcCellFrame.Beside, 0);
         M(0, true, 0, R15, UbcShared.Owed, 0x83);                       // add qword [r15+Owed], imm8
-        asm.Raw((byte)layout.EnterCost);
+        asm.Raw((byte)(makes ? layout.ConstructCost : layout.EnterCost));
         R(true, R10, Rbx, 0x89);                                        // mov rbx, r10
         asm.Raw(0xFF, 0x21);                                            // jmp [rcx]
         asm.Bind(back);
@@ -420,13 +454,12 @@ internal sealed partial class X86CellEmitter
         });
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=AB1191
-    // Broiler-Falsified-If: a frame returns to another frame's address, or a constructor's answer that is no object is taken
+    /// <summary>A place's cell in xmm0, as one piece. It changes rax and xmm1.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: xmm0 holds another value than the place, or half of one
     // Broiler-Human:        PENDING
-    private void Leave(in UbcCellPlace place)
+    private void Whole(in UbcCellPlace place)
     {
-        Flush();
-
         if (place.Cell == UbcCellPlace.Plain)
         {
             Word(Rax, place.Bits);
@@ -434,22 +467,34 @@ internal sealed partial class X86CellEmitter
             Word(Rax, place.Tag);
             asm.Raw(0x66, 0x48, 0x0F, 0x6E, 0xC8);                      // movq xmm1, rax
             asm.Raw(0x66, 0x0F, 0x6C, 0xC1);                            // punpcklqdq xmm0, xmm1
+            held = -1;
         }
         else if (place.Cell >= 0 && numbers.Contains(place.Cell))
         {
             Load(0, place.Cell, 0);
+            held = place.Cell;
             M(0x66, false, 0, R15, UbcShared.NumberTag, 0x0F, 0x16);    // movhpd xmm0, [r15+NumberTag]
         }
         else
         {
             var (from, offset) = Where(place, Rax);
             ReadCell(from, offset);
+            held = -1;
         }
+    }
 
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=AB1191
+    // Broiler-Falsified-If: a frame returns to another frame's address, or a constructor's answer that is no object is taken
+    // Broiler-Human:        PENDING
+    private void Leave(in UbcCellPlace place)
+    {
+        Flush();
+
+        Whole(place);
         var made = asm.Label();
         var go = asm.Label();
-        CompareTag(Rbx, UbcCellFrame.Made, layout.ObjectTag);
-        asm.Jump(X86Condition.Equal, made);
+        CompareTag(Rbx, UbcCellFrame.Made, layout.MissingTag);
+        asm.Jump(X86Condition.NotEqual, made);
         asm.Bind(go);
         M(0, false, 0, R15, UbcShared.Depth, 0x83);                     // add dword [r15+Depth], 1
         asm.Raw(1);
@@ -464,7 +509,7 @@ internal sealed partial class X86CellEmitter
             CompareTag(R15, UbcShared.Answer, layout.ObjectTag);
             asm.Jump(X86Condition.Equal, go);
             CompareTag(R15, UbcShared.Answer, layout.EnterTag);
-            asm.Jump(X86Condition.Equal, go);
+            asm.Jump(X86Condition.AboveOrEqual, go);
             ReadCell(Rbx, UbcCellFrame.Made);
             asm.Jump(go);
         });
@@ -582,8 +627,8 @@ internal sealed partial class X86CellEmitter
         {
             var plain = asm.Label();
             var on = asm.Label();
-            CompareTag(Rbx, UbcCellFrame.Receiver, layout.ObjectTag);
-            asm.Jump(X86Condition.NotEqual, plain);
+            CompareTag(Rbx, UbcCellFrame.Receiver, layout.EnterTag);
+            asm.Jump(X86Condition.Below, plain);
             asm.Bind(on);
             stubs.Add(() =>
             {
@@ -595,7 +640,7 @@ internal sealed partial class X86CellEmitter
                 WriteCell(Rbx, UbcCellFrame.Receiver);
                 asm.Jump(on);
                 asm.Bind(routine);
-                CompareTag(Rbx, UbcCellFrame.Receiver, layout.EnterTag);
+                CompareTag(Rbx, UbcCellFrame.Receiver, layout.ObjectTag);
                 asm.Jump(X86Condition.Equal, on);
                 Told(front.ReceiverRoutine, 0);
                 asm.Jump(on);

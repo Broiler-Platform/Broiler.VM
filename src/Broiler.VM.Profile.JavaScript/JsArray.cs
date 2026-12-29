@@ -55,7 +55,7 @@ internal sealed class JsArray : JsObject
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=98A5C2
     // Broiler-Human:        PENDING
-    private readonly List<JsValue> elements = [];
+    private List<JsValue> elements = [];
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=7CB409
     // Broiler-Human:        PENDING
@@ -81,7 +81,21 @@ internal sealed class JsArray : JsObject
     /// <summary>The Array's <c>length</c>.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=F4AC04
     // Broiler-Human:        PENDING
-    internal uint Length => length;
+    internal uint Length => laid is null ? length : JsMemory.LengthOf(laid.Block);
+
+    // The same, for this type to change.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private void Reach(uint value)
+    {
+        if (laid is null)
+        {
+            length = value;
+            return;
+        }
+
+        JsMemory.Stretch(laid.Block, value);
+    }
 
     /// <summary>Whether the length may still move.</summary>
     /// <remarks>
@@ -96,12 +110,68 @@ internal sealed class JsArray : JsObject
     /// <summary>How many elements the dense part holds.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=FB598E
     // Broiler-Human:        PENDING
-    internal int DenseCount => elements.Count;
+    internal int DenseCount => laid is null ? elements.Count : JsMemory.FilledOf(laid.Block);
 
     /// <summary>Reads the dense element at <paramref name="at"/>, which may be a hole.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=5DD9AB
     // Broiler-Human:        PENDING
-    internal JsValue DenseAt(int at) => elements[at];
+    internal JsValue DenseAt(int at) => laid is null ? elements[at] : laid.Memory.ReadElement(laid.Block, at);
+
+    // Writes an element that is there, puts one behind the last, and drops those from one on.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: an element of another array, or one past those there are, is written
+    // Broiler-Human:        PENDING
+    private void SetDense(int at, in JsValue value)
+    {
+        if (laid is null)
+        {
+            elements[at] = value;
+            return;
+        }
+
+        laid.Memory.WriteElement(laid.Block, at, in value);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private void Append(in JsValue value)
+    {
+        if (laid is null)
+        {
+            elements.Add(value);
+            return;
+        }
+
+        laid.Memory.AddElement(this, in value);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private void Cut(int from)
+    {
+        if (laid is null)
+        {
+            elements.RemoveRange(from, elements.Count - from);
+            return;
+        }
+
+        JsMemory.CutElements(laid.Block, from);
+    }
+
+    /// <summary>The array as the stand-in of a block that was made without one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal JsArray(JsObject? prototype, JsLaid laid) : base(prototype, laid, "Array") => elements = null!;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: an element was not copied, or a value is still read from here
+    // Broiler-Human:        PENDING
+    internal override void Move(JsLaid place)
+    {
+        base.Move(place);
+        elements = null!;
+    }
 
     /// <inheritdoc/>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=B2758E
@@ -112,9 +182,11 @@ internal sealed class JsArray : JsObject
         {
             var count = base.OwnPropertyCount + 1;
 
-            foreach (var element in elements)
+            var dense = DenseCount;
+
+            for (var at = 0; at < dense; at++)
             {
-                if (!element.IsEmpty)
+                if (!DenseAt(at).IsEmpty)
                 {
                     count++;
                 }
@@ -129,14 +201,16 @@ internal sealed class JsArray : JsObject
     // Broiler-Human:        PENDING
     internal void Push(JsValue value)
     {
-        if (length == elements.Count)
+        var reached = Length;
+
+        if (reached == DenseCount)
         {
-            elements.Add(value);
-            length++;
+            Append(in value);
+            Reach(reached + 1);
             return;
         }
 
-        SetIndex(length, value);
+        SetIndex(reached, value);
     }
 
     /// <summary>Sets the Array's length, dropping or extending as the specification requires.</summary>
@@ -167,9 +241,9 @@ internal sealed class JsArray : JsObject
     // Broiler-Human:        PENDING
     internal bool TrySetLength(uint value)
     {
-        if (value >= length)
+        if (value >= Length)
         {
-            length = value;
+            Reach(value);
             return true;
         }
 
@@ -184,7 +258,7 @@ internal sealed class JsArray : JsObject
 
         foreach (var key in keys)
         {
-            if (IsArrayIndex(key, out var at) && at >= value && at < length)
+            if (IsArrayIndex(key, out var at) && at >= value && at < Length)
             {
                 mapped.Add(at);
             }
@@ -212,12 +286,12 @@ internal sealed class JsArray : JsObject
             }
         }
 
-        if (elements.Count > reached)
+        if (DenseCount > reached)
         {
-            elements.RemoveRange((int)reached, elements.Count - (int)reached);
+            Cut((int)reached);
         }
 
-        length = reached;
+        Reach(reached);
         return reached == value;
     }
 
@@ -228,32 +302,37 @@ internal sealed class JsArray : JsObject
     {
         // THE SAME REFUSAL AS THE ONE ABOVE, on the fast path the engine reaches directly. A write
         // that would extend a length nobody may move is not a write.
-        if (!lengthWritable && at >= length)
+        if (!lengthWritable && at >= Length)
         {
             return;
         }
 
-        if (at < elements.Count)
+        var dense = DenseCount;
+
+        if (at < dense)
         {
-            elements[(int)at] = value;
+            SetDense((int)at, in value);
         }
-        else if (at <= (ulong)elements.Count + DenseGrowthSlack && at < int.MaxValue)
+        else if (at <= (ulong)dense + DenseGrowthSlack && at < int.MaxValue)
         {
-            while (elements.Count < at)
+            for (; dense < at; dense++)
             {
-                elements.Add(JsValue.Empty);
+                Append(JsValue.Empty);
             }
 
-            elements.Add(value);
+            Append(in value);
         }
         else
         {
             base.SetOwnProperty(JsNumberFormat.ToUintString(at), JsProperty.Data(value, JsPropertyAttributes.Default));
         }
 
-        if (at >= length)
+        // Emitted code puts an element behind the last while nothing an array inherits from has one, as far as the epoch says.
+        Inherited();
+
+        if (at >= Length)
         {
-            length = at + 1;
+            Reach(at + 1);
         }
     }
 
@@ -264,9 +343,9 @@ internal sealed class JsArray : JsObject
     {
         if (IsArrayIndex(key, out var at))
         {
-            if (at < elements.Count)
+            if (at < DenseCount)
             {
-                var element = elements[(int)at];
+                var element = DenseAt((int)at);
 
                 if (!element.IsEmpty)
                 {
@@ -283,7 +362,7 @@ internal sealed class JsArray : JsObject
         }
         else if (string.Equals(key, "length", System.StringComparison.Ordinal))
         {
-            property = JsProperty.Data(JsValue.Number(length), lengthWritable ? JsPropertyAttributes.Writable : JsPropertyAttributes.None);
+            property = JsProperty.Data(JsValue.Number(Length), lengthWritable ? JsPropertyAttributes.Writable : JsPropertyAttributes.None);
             return true;
         }
 
@@ -305,20 +384,21 @@ internal sealed class JsArray : JsObject
             // The checked path hands down whatever attributes the descriptor asked for, so losing
             // `Writable` is how a definition says so; an ordinary assignment carries the attributes
             // the property already had, which the caller read from `TryGetOwnProperty` above.
-            if (!lengthWritable && wanted != length)
+            if (!lengthWritable && wanted != Length)
             {
                 return;
             }
 
             SetLength(wanted);
             lengthWritable = (property.Attributes & JsPropertyAttributes.Writable) != 0;
+            laid?.Memory.Close(this);
             return;
         }
 
         // AN ELEMENT PAST A CLOSED LENGTH IS REFUSED, because writing it would move the length that
         // was just made immovable. An element INSIDE the length is unaffected: closing the length
         // says nothing about the elements, and freezing those is what `Object.freeze` is for.
-        if (!lengthWritable && IsArrayIndex(key, out var beyond) && beyond >= length)
+        if (!lengthWritable && IsArrayIndex(key, out var beyond) && beyond >= Length)
         {
             return;
         }
@@ -339,20 +419,20 @@ internal sealed class JsArray : JsObject
             return;
         }
 
-        if (IsArrayIndex(key, out var slot) && slot < elements.Count)
+        if (IsArrayIndex(key, out var slot) && slot < DenseCount)
         {
             // A descriptor an element cannot express - an accessor, or an element that is not
             // writable - moves the element out of the dense part and into the ordinary map, where
             // it can carry attributes. The hole it leaves behind is what makes the two halves
             // agree afterwards.
-            elements[(int)slot] = JsValue.Empty;
+            SetDense((int)slot, JsValue.Empty);
         }
 
         base.SetOwnProperty(key, property);
 
-        if (IsArrayIndex(key, out var reached) && reached >= length)
+        if (IsArrayIndex(key, out var reached) && reached >= Length)
         {
-            length = reached + 1;
+            Reach(reached + 1);
         }
     }
 
@@ -377,9 +457,9 @@ internal sealed class JsArray : JsObject
         // `true` for one of those reported the deletion of a FROZEN element, and left it in place -
         // so `delete frozen[0]` said `true` in sloppy code, threw nothing in strict code, and the
         // element read back afterwards.
-        if (IsArrayIndex(key, out var at) && at < elements.Count && !elements[(int)at].IsEmpty)
+        if (IsArrayIndex(key, out var at) && at < DenseCount && !DenseAt((int)at).IsEmpty)
         {
-            elements[(int)at] = JsValue.Empty;
+            SetDense((int)at, JsValue.Empty);
             return true;
         }
 
@@ -394,9 +474,11 @@ internal sealed class JsArray : JsObject
         var indices = new List<string>();
         var rest = new List<string>();
 
-        for (var at = 0; at < elements.Count; at++)
+        var dense = DenseCount;
+
+        for (var at = 0; at < dense; at++)
         {
-            if (!elements[at].IsEmpty)
+            if (!DenseAt(at).IsEmpty)
             {
                 indices.Add(JsNumberFormat.ToUintString((uint)at));
             }

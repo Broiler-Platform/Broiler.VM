@@ -67,7 +67,15 @@ internal sealed partial class JsEngine
 
         var count = program.Functions.Length;
         var constants = program.Constants;
-        var pinned = JsMemory.RowMemory(count, constants.Length, out var rows, out var held);
+        var sites = 0;
+
+        for (var unit = 0; unit < count; unit++)
+        {
+            sites += universal.Cells(unit)?.Sites.Length ?? 0;
+        }
+
+        var pinned = JsMemory.RowMemory(count, constants.Length, sites, out var rows, out var held, out var remembered);
+        var site = remembered;
         var units = new JsUnitRow?[count];
 
         for (var constant = 0; constant < constants.Length; constant++)
@@ -91,6 +99,8 @@ internal sealed partial class JsEngine
             *(nint*)(row + UbcUnitRow.Code) = front;
             *(JsValueCell**)(row + UbcUnitRow.Held) = held;
             *(long*)(row + UbcUnitRow.First) = cells.Flat ? cells.Bindings * JsValueCell.Bytes : 0;
+            *(byte**)(row + UbcUnitRow.Sites) = site;
+            site += cells.Sites.Length * UbcSite.Bytes;
             JsMemory.Name(row, index, unit);
             units[unit] = new JsUnitRow
             {
@@ -99,7 +109,7 @@ internal sealed partial class JsEngine
             };
         }
 
-        return new JsProgramRows(program, units, pinned, held);
+        return new JsProgramRows(program, units, pinned, held, remembered, sites);
     }
 
     /// <summary>Runs one activation over cells, from its beginning or from where its frame was suspended.</summary>

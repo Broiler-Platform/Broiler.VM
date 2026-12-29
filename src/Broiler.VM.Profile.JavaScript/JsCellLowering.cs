@@ -242,8 +242,13 @@ internal enum JsCellLoadKind : byte
 // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8DCABF
 // Broiler-Falsified-If: a step names a cell past Cells, or a binding something outside the activation reaches is one of them
 // Broiler-Human:        PENDING
-internal sealed class JsCellUnit(UbcCellUnit written, JsCellLoad[] loads, int[][] operands, int[] stepOf, int first, int bindings, bool flat)
+internal sealed class JsCellUnit(UbcCellUnit written, JsCellLoad[] loads, int[][] operands, int[] sites, int[] stepOf, int first, int bindings, bool flat)
 {
+    /// <summary>Per site of the unit's: the index of the name its instruction has, or minus one for an element's.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal int[] Sites { get; } = sites;
+
     private UbcCellUnit? unit = written;
 
     /// <summary>The steps, until the code is written from them.</summary>
@@ -415,6 +420,7 @@ internal sealed class JsCellLowering
     private readonly List<UbcCellStep> steps = [];
     private readonly List<JsCellLoad> loads = [];
     private readonly List<int[]> operands = [];
+    private readonly List<int> sites = [];
     private int[] stepOf;
     private readonly bool[] leads;
     private readonly List<int> places = [];
@@ -542,7 +548,7 @@ internal sealed class JsCellLowering
             ExcessRoutine = reflective ? (int)JsCellRoutine.Excess : -1,
         };
         return new JsCellUnit(
-            new UbcCellUnit([.. lowering.steps], cells, handsOver, front), [.. lowering.loads], [.. lowering.operands], lowering.stepOf, lowering.first,
+            new UbcCellUnit([.. lowering.steps], cells, handsOver, front), [.. lowering.loads], [.. lowering.operands], [.. lowering.sites], lowering.stepOf, lowering.first,
             lowering.bindings, flat);
     }
 
@@ -942,6 +948,38 @@ internal sealed class JsCellLowering
         stamps.Add(passed + own);
     }
 
+    // How many members the object literal that was just begun is given by name one after another, as far as can be seen without following its values.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private int Members(int pc)
+    {
+        var members = 0;
+
+        for (var steps = 0; pc < end && !leads[pc - first] && steps < 256; steps++, pc = Next(pc))
+        {
+            switch (At(pc))
+            {
+                case JsOpcode.DefineField:
+                    members++;
+                    break;
+
+                case JsOpcode.Return or JsOpcode.StoreScoped or JsOpcode.InitialiseScoped or JsOpcode.StoreGlobal or JsOpcode.Pop:
+                    return Math.Min(members, 14);
+            }
+        }
+
+        return Math.Min(members, 14);
+    }
+
+    /// <summary>A site for an instruction with a name, or for one with an index, whose name is minus one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private int Site(int name)
+    {
+        sites.Add(name);
+        return sites.Count - 1;
+    }
+
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=42F44E
     // Broiler-Human:        PENDING
     private static long Pair(int low, int high) => (uint)low | ((long)high << 32);
@@ -1010,7 +1048,14 @@ internal sealed class JsCellLowering
 
             if (load.Kind == JsCellLoadKind.Global)
             {
-                Load(JsCellRoutine.LoadGlobal, pc, Pair(load.Slot, load.Outward));
+                var site = Site(load.Slot);
+                Move(
+                    new UbcCellStep
+                    {
+                        Kind = UbcCellKind.Field, Destination = cell, Places = [new UbcCellPlace(UbcCellPlace.Shared)], Slot = site,
+                        Routine = (int)JsCellRoutine.LoadGlobal, At = Pair(pc, cell), Operands = Pair(load.Slot, site),
+                    },
+                    upTo);
                 return;
             }
         }
@@ -1049,6 +1094,17 @@ internal sealed class JsCellLowering
             _ => null,
         };
     }
+
+    /// <summary>Whether the place may hold an object, as far as is known here.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static bool Names(int place) => place >= 0 || JsPlace.KindOf(place) == JsPlace.This;
+
+    /// <summary>Whether the place may hold the index of an element, as far as is known here.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private bool Counts(int place) =>
+        place >= 0 || (Plain(place, out var tag, out var bits) && tag == (byte)JsType.Number && BitConverter.UInt64BitsToDouble(bits) is >= 0 and < int.MaxValue and var number && number == Math.Floor(number));
 
     /// <summary>Whether the place is a value that is no reference and is known here.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=57F7EE
@@ -1414,9 +1470,17 @@ internal sealed class JsCellLowering
                 }
 
             case JsOpcode.StoreGlobal:
-                LoadLate(places.Count - 1, pc);
-                Routine(JsCellRoutine.StoreGlobal, pc, one: Pop(), two: Operand(pc));
-                return;
+                {
+                    LoadLate(places.Count, pc);
+                    var site = Site(Operand(pc));
+                    var value = Pop();
+                    Emit(new UbcCellStep
+                    {
+                        Kind = UbcCellKind.SetField, Destination = -1, Places = [new UbcCellPlace(UbcCellPlace.Shared), Stands(value)!.Value], Slot = site,
+                        Routine = (int)JsCellRoutine.StoreGlobal, At = Pair(pc, site), Operands = Pair(value, Operand(pc)),
+                    });
+                    return;
+                }
 
             case JsOpcode.PushScope:
                 {
@@ -1524,7 +1588,6 @@ internal sealed class JsCellLowering
             case JsOpcode.ShiftRightUnsigned: Binary(pc, ref next, UbcCellOperation.ShiftRightUnsigned, JsCellRoutine.ShiftRightUnsigned); return;
             case JsOpcode.InstanceOf: Binary(pc, ref next, UbcCellOperation.None, JsCellRoutine.InstanceOf); return;
             case JsOpcode.In: Binary(pc, ref next, UbcCellOperation.None, JsCellRoutine.In); return;
-            case JsOpcode.GetIndex: Binary(pc, ref next, UbcCellOperation.None, JsCellRoutine.GetIndex); return;
             case JsOpcode.LessThan: Compared(pc, ref next, UbcCellOperation.Less, JsCellRoutine.LessThan); return;
             case JsOpcode.LessThanOrEqual: Compared(pc, ref next, UbcCellOperation.LessOrEqual, JsCellRoutine.LessThanOrEqual); return;
             case JsOpcode.GreaterThan: Compared(pc, ref next, UbcCellOperation.Greater, JsCellRoutine.GreaterThan); return;
@@ -1535,51 +1598,115 @@ internal sealed class JsCellLowering
             case JsOpcode.LooseNotEquals: Compared(pc, ref next, UbcCellOperation.NotEqual, JsCellRoutine.LooseNotEquals); return;
 
             case JsOpcode.TypeOf: Made(pc, ref next, JsCellRoutine.TypeOf, 1); return;
-            case JsOpcode.GetProperty: Made(pc, ref next, JsCellRoutine.GetProperty, 1, Operand(pc)); return;
+            case JsOpcode.GetProperty:
+                {
+                    LoadLate(places.Count, pc);
+                    var site = Site(Operand(pc));
+
+                    if (!Names(places[^1]))
+                    {
+                        Made(pc, ref next, JsCellRoutine.GetProperty, 1, site);
+                        return;
+                    }
+
+                    var aim = Towards(pc, ref next, places.Count - 1);
+                    var target = Pop();
+                    Emit(new UbcCellStep
+                    {
+                        Kind = UbcCellKind.Field, Destination = aim.Cell, Places = [Stands(target)!.Value], Slot = site,
+                        Routine = (int)JsCellRoutine.GetProperty, At = Pair(pc, aim.Cell), Operands = Pair(target, site),
+                    });
+                    Made(aim);
+                    return;
+                }
             case JsOpcode.LoadArgument: Made(pc, ref next, JsCellRoutine.LoadArgument, 0, Operand(pc)); return;
-            case JsOpcode.NewObject: Made(pc, ref next, JsCellRoutine.NewObject, 0); return;
+            case JsOpcode.NewObject:
+                {
+                    var aim = Towards(pc, ref next, places.Count);
+                    var site = Site(-1);
+                    Emit(new UbcCellStep
+                    {
+                        Kind = UbcCellKind.Make, Destination = aim.Cell, Slot = site, Routine = (int)JsCellRoutine.NewObject, At = Pair(pc, aim.Cell),
+                        Operands = Pair(site, Members(next)),
+                    });
+                    Made(aim);
+                    return;
+                }
 
             case JsOpcode.SetProperty:
                 {
                     // The value is the answer, so it stays where it is, and has to be somewhere.
-                    LoadLate(places.Count - 2, pc);
-
-                    if (JsPlace.IsLate(places[^1]) && !Follows(next, JsOpcode.Pop))
+                    LoadLate(places.Count, pc);
+                    var site = Site(Operand(pc));
+                    var value = Pop();
+                    var target = Pop();
+                    var step = new UbcCellStep
                     {
-                        LoadLate(places.Count, pc);
+                        Kind = UbcCellKind.Call, Routine = (int)JsCellRoutine.SetProperty, At = Pair(pc, site), Operands = Pair(target, value), Destination = -1,
+                    };
+
+                    if (Names(target))
+                    {
+                        step.Kind = UbcCellKind.SetField;
+                        step.Places = [Stands(target)!.Value, Stands(value)!.Value];
+                        step.Slot = site;
                     }
 
-                    var value = Pop();
+                    Emit(step);
+                    Push(value);
+                    return;
+                }
+
+            case JsOpcode.GetIndex:
+                {
+                    LoadLate(places.Count, pc);
+
+                    if (!Names(places[^2]) || !Counts(places[^1]))
+                    {
+                        Binary(pc, ref next, UbcCellOperation.None, JsCellRoutine.GetIndex);
+                        return;
+                    }
+
+                    var aim = Towards(pc, ref next, places.Count - 2);
+                    var key = Pop();
                     var target = Pop();
                     Emit(new UbcCellStep
                     {
-                        Kind = UbcCellKind.Call, Routine = (int)JsCellRoutine.SetProperty, At = Pair(pc, Operand(pc)), Operands = Pair(target, value), Destination = -1,
+                        Kind = UbcCellKind.Element, Destination = aim.Cell, Places = [Stands(target)!.Value, Stands(key)!.Value],
+                        Routine = (int)JsCellRoutine.GetIndex, At = Pair(pc, aim.Cell), Operands = Pair(target, key),
                     });
-                    Push(JsPlace.IsLate(value) ? JsPlace.Of(JsPlace.Undefined) : value);
+                    Made(aim);
                     return;
                 }
 
             case JsOpcode.SetIndex:
                 {
-                    LoadLate(places.Count - 3, pc);
-
-                    if (JsPlace.IsLate(places[^1]) && !Follows(next, JsOpcode.Pop))
-                    {
-                        LoadLate(places.Count, pc);
-                    }
-
+                    LoadLate(places.Count, pc);
+                    var site = Site(-1);
                     var value = Pop();
                     var key = Pop();
                     var target = Pop();
                     operands.Add([target, key, value]);
-                    Routine(JsCellRoutine.SetIndex, pc, one: operands.Count - 1);
-                    Push(JsPlace.IsLate(value) ? JsPlace.Of(JsPlace.Undefined) : value);
+                    var step = new UbcCellStep
+                    {
+                        Kind = UbcCellKind.Call, Routine = (int)JsCellRoutine.SetIndex, At = Pair(pc, JsPlace.None), Operands = Pair(operands.Count - 1, site), Destination = -1,
+                    };
+
+                    if (Names(target) && Counts(key))
+                    {
+                        step.Kind = UbcCellKind.SetElement;
+                        step.Places = [Stands(target)!.Value, Stands(key)!.Value, Stands(value)!.Value];
+                        step.Slot = site;
+                    }
+
+                    Emit(step);
+                    Push(value);
                     return;
                 }
 
             case JsOpcode.Call when !InTailPosition(pc): Entered(pc, ref next, code[pc + 1] + 2); return;
             case JsOpcode.Call: Called(pc, ref next, JsCellRoutine.Call, code[pc + 1] + 2); return;
-            case JsOpcode.Construct: Called(pc, ref next, JsCellRoutine.Construct, code[pc + 1] + 1); return;
+            case JsOpcode.Construct: Entered(pc, ref next, code[pc + 1] + 1, constructs: true); return;
 
             case JsOpcode.Return:
                 LoadLate(places.Count, pc);
@@ -1614,10 +1741,60 @@ internal sealed class JsCellLowering
             case JsOpcode.WithBaseObject: Does(pc, ref next, JsCellRoutine.WithBaseObject, 1, 0, 1); return;
             case JsOpcode.StoreEvalVariable: Does(pc, ref next, JsCellRoutine.StoreEvalVariable, 1, 0, 0, code[pc + 1], Short(pc + 1)); return;
             case JsOpcode.SetEvalVariable: Does(pc, ref next, JsCellRoutine.SetEvalVariable, 1, 0, 0, code[pc + 1], Short(pc + 1)); return;
-            case JsOpcode.NewArray: Does(pc, ref next, JsCellRoutine.NewArray, Operand(pc), 0, 1); return;
+            case JsOpcode.NewArray:
+                {
+                    var count = Operand(pc);
+                    LoadLate(places.Count, pc);
+                    var aim = Towards(pc, ref next, places.Count - count);
+                    var site = Site(-1);
+                    var taken = new int[count];
+
+                    for (var at = count - 1; at >= 0; at--)
+                    {
+                        taken[at] = Pop();
+                    }
+
+                    operands.Add(taken);
+                    var step = new UbcCellStep
+                    {
+                        Kind = UbcCellKind.Call, Destination = aim.Cell, Routine = (int)JsCellRoutine.NewArray, At = Pair(pc, aim.Cell), Operands = Pair(operands.Count - 1, site),
+                    };
+
+                    if (count <= JsMemory.MostWithin)
+                    {
+                        step.Kind = UbcCellKind.MakeListed;
+                        step.Places = Array.ConvertAll(taken, place => Stands(place)!.Value);
+                        step.Slot = site;
+                    }
+
+                    Emit(step);
+                    Made(aim);
+                    return;
+                }
             case JsOpcode.GetObjectBinding: Does(pc, ref next, JsCellRoutine.GetObjectBinding, 1, 0, 1, Operand(pc)); return;
             case JsOpcode.SetObjectBinding: Does(pc, ref next, JsCellRoutine.SetObjectBinding, 2, 0, 1, Operand(pc)); return;
-            case JsOpcode.DefineField: Does(pc, ref next, JsCellRoutine.DefineField, 1, 1, 0, Operand(pc)); return;
+            case JsOpcode.DefineField:
+                {
+                    LoadLate(places.Count, pc);
+                    var site = Site(Operand(pc));
+                    var value = Pop();
+                    var target = places[^1];
+                    operands.Add([target, value, Operand(pc), site]);
+                    var step = new UbcCellStep
+                    {
+                        Kind = UbcCellKind.Call, Routine = (int)JsCellRoutine.DefineField, At = Pair(pc, JsPlace.None), Operands = Pair(operands.Count - 1, JsPlace.None), Destination = -1,
+                    };
+
+                    if (Names(target))
+                    {
+                        step.Kind = UbcCellKind.SetField;
+                        step.Places = [Stands(target)!.Value, Stands(value)!.Value];
+                        step.Slot = site;
+                    }
+
+                    Emit(step);
+                    return;
+                }
             case JsOpcode.DefineIndexed: Does(pc, ref next, JsCellRoutine.DefineIndexed, 2, 1, 0); return;
             case JsOpcode.SetPrototypeLiteral: Does(pc, ref next, JsCellRoutine.SetPrototypeLiteral, 1, 1, 0); return;
             case JsOpcode.DefineGetter: Does(pc, ref next, JsCellRoutine.DefineAccessor, 1, 1, 0, Operand(pc), 1); return;
@@ -1749,7 +1926,7 @@ internal sealed class JsCellLowering
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8CFD6A
     // Broiler-Falsified-If: an operand is read after another one's reading could have changed it
     // Broiler-Human:        PENDING
-    private void Entered(int pc, ref int next, int count)
+    private void Entered(int pc, ref int next, int count, bool constructs = false)
     {
         LoadLate(places.Count, pc);
 
@@ -1767,10 +1944,12 @@ internal sealed class JsCellLowering
         }
 
         operands.Add(taken);
+        var site = constructs ? Site(-1) : 0;
         Emit(new UbcCellStep
         {
-            Kind = UbcCellKind.Enter, Left = taken[0], Destination = aim.Cell, Places = Array.ConvertAll(taken[1..], place => Stands(place)!.Value),
-            Routine = (int)JsCellRoutine.Call, At = Pair(pc, aim.Cell), Operands = Pair(operands.Count - 1, plan.HeightAt(pc) - count), Continues = true,
+            Kind = constructs ? UbcCellKind.Construct : UbcCellKind.Enter, Left = taken[0], Destination = aim.Cell, Slot = site,
+            Places = Array.ConvertAll(taken[1..], place => Stands(place)!.Value), Routine = (int)(constructs ? JsCellRoutine.Construct : JsCellRoutine.Call), At = Pair(pc, aim.Cell),
+            Operands = Pair(operands.Count - 1, constructs ? site : plan.HeightAt(pc) - count), Continues = true,
         });
         Made(aim);
     }
@@ -1842,8 +2021,7 @@ internal sealed class JsCellLowering
         LoadLate(places.Count - 2, pc);
         var cells = 0;
 
-        // Two loads would be two calls and then the operation; the routine makes both and does it in one.
-        if (operation == UbcCellOperation.None || (JsPlace.IsLate(places[^1]) && JsPlace.IsLate(places[^2])))
+        if (operation == UbcCellOperation.None)
         {
             return false;
         }

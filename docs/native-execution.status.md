@@ -22,7 +22,8 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | NAT-4 All of JavaScript | `In progress` | **Every clause met on retained evidence; not accepted.** The whole of test262 gives the bytecode form's verdict on every variant on Linux and Windows, no instruction is dispatched in any program counted, and nothing in the form can dispatch one. Regular expressions are the exception decision D4 names | [bundle nat-4-001](evidence/nat-4-001/README.md) |
 | NAT-5 Decide where guest data lives | `In progress` | **Every clause met on retained evidence; not accepted.** The rule's verdict is to move it, and [JSD-0092](../src/Broiler.VM.Profile.JavaScript/docs/decisions/0092-guest-data-in-memory-this-component-owns.md) adopts the change by the owner's decision D5. The prototype is a patch in the bundle and in no product file | [bundle nat-5-001](evidence/nat-5-001/README.md) |
 | NAT-6 Variables, frames and calls | `In progress` | Built, and **refused by [the rule](evidence/nat-0-001/decision-rule.md) three times, and landed by the owner's decision D8**; not accepted. Each refusal is of clause 3, that the bytecode form has not moved, and each names other programs; no function a bytecode loop is in changed between the last two. **That clause stays unmet.** Clause 2, that the native form is not slower, held for every program each time. Every other clause is met on retained evidence: the whole of test262 under the stress mode, both loops within a fixed live-memory allowance, and the default allowances | [bundle nat-6-001](evidence/nat-6-001/README.md) |
-| NAT-7 to NAT-9 | `Not started` | all | none |
+| NAT-7 Objects and arrays | `In progress` | Started 2026-12-29; nothing is met yet | none |
+| NAT-8, NAT-9 | `Not started` | all | none |
 | NAT-10, NAT-11 | `Not started` | optional; NAT-10 waits on D4 | none |
 
 ## Decisions

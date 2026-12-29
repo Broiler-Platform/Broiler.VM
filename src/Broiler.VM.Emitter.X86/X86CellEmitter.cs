@@ -76,6 +76,7 @@ internal sealed partial class X86CellEmitter
         layout = source.CellShape;
         settle = source.SettleRoutine;
         this.leave = leave;
+        making = asm.Label();
         again = asm.Label();
         asm.Bind(again);
         asm.Raw(0x48, 0x85, 0xC0);                                      // test rax, rax
@@ -115,6 +116,9 @@ internal sealed partial class X86CellEmitter
                 UbcCellKind.Put => (LinkBytes * ((ulong)step.Links + 1)) + 48 + PlaceBytes + Stub,
                 UbcCellKind.Enter => EnterBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
                 UbcCellKind.Leave => LeaveBytes + PlaceBytes,
+                UbcCellKind.Field or UbcCellKind.SetField or UbcCellKind.Element or UbcCellKind.SetElement or UbcCellKind.Make => LaidBytes + Stub,
+                UbcCellKind.MakeListed => LaidBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
+                UbcCellKind.Construct => LaidBytes + EnterBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
                 _ => Stub,
             };
         }
@@ -313,6 +317,34 @@ internal sealed partial class X86CellEmitter
 
             case UbcCellKind.Leave:
                 Leave(copy.Places![0]);
+                return;
+
+            case UbcCellKind.Field:
+                Field(copy);
+                return;
+
+            case UbcCellKind.SetField:
+                SetField(copy);
+                return;
+
+            case UbcCellKind.Element:
+                Element(copy);
+                return;
+
+            case UbcCellKind.SetElement:
+                SetElement(copy);
+                return;
+
+            case UbcCellKind.Make:
+                Make(copy);
+                return;
+
+            case UbcCellKind.MakeListed:
+                MakeListed(copy);
+                return;
+
+            case UbcCellKind.Construct:
+                Enter(copy);
                 return;
 
             default:

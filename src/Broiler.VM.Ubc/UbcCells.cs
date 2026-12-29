@@ -59,11 +59,21 @@ public sealed class UbcCellLayout
     /// <summary>The tag of a value a constructor may answer, and of what it made.</summary>
     public required byte ObjectTag { get; init; }
 
-    /// <summary>The tag of a value that names a block which can be entered. A constructor may answer one too.</summary>
+    /// <summary>The tag of a value that names a block which can be entered. It and every higher one are of values that name a block, and a constructor may answer any of them.</summary>
     public required byte EnterTag { get; init; }
+
+    /// <summary>The tag of a value that names a laid block (<see cref="UbcBlock.Plain"/>, <see cref="UbcBlock.Listed"/>).</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public required byte LaidTag { get; init; }
 
     /// <summary>What entering a unit costs beside the instruction that does it.</summary>
     public required int EnterCost { get; init; }
+
+    /// <summary>What a construction costs beside the instruction that does it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public required int ConstructCost { get; init; }
 }
 
 /// <summary>What one step of a cell unit does.</summary>
@@ -133,6 +143,39 @@ public enum UbcCellKind : byte
 
     /// <summary>Leaves the frame, answering the first place.</summary>
     Leave = 17,
+
+    /// <summary>
+    /// The destination becomes the field of the block the first place names that the unit's site <see cref="UbcCellStep.Slot"/> remembers; the routine answers where the block's
+    /// layout is not one the site knows, and has it remember.
+    /// </summary>
+    Field = 18,
+
+    /// <summary>The field becomes a copy of the second place, and is added if the site says so. The routine does it where the site does not know.</summary>
+    SetField = 19,
+
+    /// <summary>
+    /// The destination becomes the element of the block the first place names that the number in the second is the index of; the routine answers where there is no such block, index or
+    /// element.
+    /// </summary>
+    Element = 20,
+
+    /// <summary>
+    /// The element becomes a copy of the third place. One behind the last is added where the unit's site <see cref="UbcCellStep.Slot"/> knows the layout and the epoch; the routine does
+    /// it everywhere else.
+    /// </summary>
+    SetElement = 21,
+
+    /// <summary>The destination becomes a new plain block of the layout the unit's site <see cref="UbcCellStep.Slot"/> has, all its fields empty; the routine makes one where it has none.</summary>
+    Make = 22,
+
+    /// <summary>The destination becomes a new listed block of the site's layout whose elements are the places; the routine makes one where it has none.</summary>
+    MakeListed = 23,
+
+    /// <summary>
+    /// Enters the unit the left cell names with a new plain block as its receiver and the places as its arguments, if the site knows the one and has the layout of the other. The destination
+    /// becomes what it answers, or the block where that is none of the values a constructor may answer.
+    /// </summary>
+    Construct = 24,
 }
 
 /// <summary>Something a step takes that is not always a cell.</summary>
@@ -154,6 +197,11 @@ public readonly record struct UbcCellPlace(int Cell, byte Tag = 0, ulong Bits = 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=92FBCB
     // Broiler-Human:        PENDING
     public const int Receiver = -3;
+
+    /// <summary>For <see cref="Cell"/>: the receiver every frame shares.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public const int Shared = -4;
 }
 
 /// <summary>An operation on two numbers. Those on words take each number as a language's thirty-two bits of it.</summary>
@@ -487,9 +535,36 @@ public static class UbcBlock
     // Broiler-Human:        PENDING
     public const int Row = 8, Around = 16, Domain = 24, Own = 32;
 
+    /// <summary>The kinds of a block that is laid out: one with fields, and one with elements too.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public const int Plain = 3, Listed = 4;
+
+    /// <summary>
+    /// A laid block's: the number of its layout with four bytes that are the family's after it, the address of its first field, how many fields emitted code may
+    /// let it come to have, and how many there is space for, which is the family's.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public const int Layout = 8, LaidOwn = 12, Fields = 16, FieldRoom = 24, FieldSpace = 28;
+
+    /// <summary>
+    /// A listed block's: the address of its first element, how many there are, the length it has, how many elements emitted code may let it come to have, and how many
+    /// there is space for, which is the family's.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public const int Elements = 32, Filled = 40, Length = 44, ElementRoom = 48, ElementSpace = 52;
+
+    /// <summary>The bytes before the cells a plain and a listed block carry within themselves.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public const int PlainHead = 32, ListedHead = 64;
+
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3D9D6C
     // Broiler-Human:        PENDING
-    private static readonly int[] sizes = [48, 64, 80, 96, 128, 160, 192, 256, 384, 512, 768, 1024, 1536, 2048, 4096, 8192, 16384, 32768, 65536, 1 << 17, 1 << 18, 1 << 19, 1 << 20, 1 << 21];
+    private static readonly int[] sizes = [48, 64, 80, 96, 128, 160, 192, 256, 384, 512, 768, 1024, 1536, 2048, 4096, 8192, 16384, 32768, 65536, 1 << 17, 1 << 18, 1 << 19, 1 << 20, 1 << 21,
+        1 << 22, 1 << 23, 1 << 24, 1 << 25, 1 << 26, 1 << 27, 1 << 28, 1 << 29, 1 << 30];
 
     /// <summary>The sizes blocks have. A list of free ones is kept for each.</summary>
     public static System.ReadOnlySpan<int> Sizes => sizes;
@@ -500,9 +575,70 @@ public static class UbcBlock
     // Broiler-Human:        PENDING
     public static int SizeOf(int bytes)
     {
-        var at = System.Array.FindIndex(sizes, size => size >= bytes);
-        return at >= 0 ? at : throw new System.ArgumentOutOfRangeException(nameof(bytes));
+        if (bytes <= sizes[0])
+        {
+            return 0;
+        }
+
+        var at = 1;
+
+        while (at < sizes.Length && sizes[at] < bytes)
+        {
+            at++;
+        }
+
+        return at < sizes.Length ? at : throw new System.ArgumentOutOfRangeException(nameof(bytes));
     }
+}
+
+/// <summary>What one instruction remembers of the blocks it met: a piece of a unit's memory the family fills and emitted code reads.</summary>
+/// <remarks>
+/// <para>
+/// <b>A site knows two layouts</b>, and for each where the field is. How it says so is by its sign: zero or more is the offset of a field of the block's own; <see cref="Away"/>, that it is the
+/// cell at the site's word; <see cref="Long"/>, that the answer is the block's length; and anything else, for a write, that the field is added at the offset in its low bits and the block has the
+/// layout in the site's word afterwards.
+/// </para>
+/// <para>
+/// <b>What is not the block's own is so for an epoch</b>, a number the family keeps and moves whenever something a site may have looked past has changed.
+/// </para>
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+// Broiler-Falsified-If: two of the offsets overlap, or one lies past the site
+// Broiler-Human:        PENDING
+public static class UbcSite
+{
+    /// <summary>The offsets of one of the two: the layout, how the field is found, the word, and the epoch.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public const int Layout = 0, How = 4, Word = 8, Epoch = 16;
+
+    /// <summary>
+    /// A site's that makes blocks: the layout is that of the first, <see cref="How"/> is how many fields there is space for, and the word is the domain it is for, or the reference
+    /// a construction enters through. These two are the offset of the list free blocks of their size are on, from the start of what frames share, and that size.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public const int List = 52, Size = 56;
+
+    /// <summary>The bytes from the first to the second, and of a site. The four at forty-eight are the family's.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public const int Way = 24, Bytes = 64;
+
+    /// <summary>What a site that knows nothing has for a layout: no block has it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public const int Nothing = -1;
+
+    /// <summary>For <see cref="How"/>: the cell at the word, and the block's length.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public const int Away = -1, Long = -2;
+
+    /// <summary>For <see cref="How"/>: the bit beside the offset of a field that is added.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public const int Added = int.MinValue;
 }
 
 /// <summary>What is known of a unit wherever it is entered from: a row of a table the family keeps for each program.</summary>
@@ -515,10 +651,15 @@ public static class UbcUnitRow
     // Broiler-Human:        PENDING
     public const int Code = 0, Held = 8, First = 16;
 
-    /// <summary>The bytes of a row. The last eight are the family's.</summary>
+    /// <summary>The address of the unit's sites.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public const int Sites = 32;
+
+    /// <summary>The bytes of a row. Those from twenty-four to thirty-two are the family's.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AC6564
     // Broiler-Human:        PENDING
-    public const int Bytes = 32;
+    public const int Bytes = 48;
 }
 
 /// <summary>What lies below a frame's first cell. The frame of a unit it enters begins behind its last.</summary>
@@ -577,6 +718,11 @@ public static class UbcShared
     // Broiler-Human:        PENDING
     public const int NumberTag = 80;
 
+    /// <summary>The address of the epoch.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public const int EpochAt = 88;
+
     /// <summary>The first free block of each size.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F348CE
     // Broiler-Human:        PENDING
@@ -604,4 +750,7 @@ public enum UbcCellStub
 
     /// <summary>Goes to <see cref="UbcShared.Back"/> with the shared answer, as a frame that is left does.</summary>
     Resume = 3,
+
+    /// <summary>Makes the block the site in the first scratch register says. It is called by emitted code and by nobody else.</summary>
+    Make = 4,
 }

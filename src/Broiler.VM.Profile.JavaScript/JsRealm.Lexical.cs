@@ -115,5 +115,48 @@ internal sealed class JsLexicalBinding
     /// <summary>What the binding holds once it has been initialised.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=1A2922
     // Broiler-Human:        PENDING
-    internal JsValue Value { get; set; }
+    internal unsafe JsValue Value
+    {
+        get => cell == null ? value : memory!.Read((JsValueCell*)cell);
+        set
+        {
+            if (cell == null)
+            {
+                this.value = value;
+                return;
+            }
+
+            memory!.Write((JsValueCell*)cell, in value);
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private JsValue value;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private JsMemory? memory;
+
+    // Where the value is once emitted code reads it there, or null.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the cell is another binding's, or in a block that was given back
+    // Broiler-Human:        PENDING
+    private unsafe void* cell;
+
+    /// <summary>Where the value is, or null while it is here.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal unsafe void* Cell => cell;
+
+    /// <summary>Has the value be in a cell from here on, which the caller has written it to.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the cell is written before it holds the value
+    // Broiler-Human:        PENDING
+    internal unsafe void Move(JsMemory memory, void* cell)
+    {
+        this.memory = memory;
+        this.cell = cell;
+        value = default;
+    }
 }

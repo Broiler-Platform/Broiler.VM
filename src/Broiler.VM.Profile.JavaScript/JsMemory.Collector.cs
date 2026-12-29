@@ -56,6 +56,11 @@ internal sealed unsafe partial class JsMemory
     private readonly List<ulong> marking = [];
     private readonly Queue<object> keeping = new();
 
+    // The stand-ins the table lets go of once all of them have been gone through.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private readonly List<int> loosened = [];
+
     // What was given out and what handles were guessed to weigh when a collection was last made, and what makes the next one due.
     private long givenThen;
     private long limitOfBlocks = LeastBetween;
@@ -165,9 +170,16 @@ internal sealed unsafe partial class JsMemory
         }
 
         Mark((JsValueCell*)(shared + UbcShared.Receiver));
+
+        foreach (var binding in bindings)
+        {
+            Mark(binding);
+        }
+
         Drain();
         var faint = Stand();
         Tables();
+        Layouts();
         var live = Sweep();
         Handles();
         givenThen = *(long*)(shared + UbcShared.Given);
@@ -244,13 +256,29 @@ internal sealed unsafe partial class JsMemory
             return;
         }
 
-        if (cell->Tag == JsValueCell.Enterable)
+        if (cell->Tag >= JsValueCell.Enterable || Heal(cell))
         {
             Mark(cell->Word);
             return;
         }
 
         states[Checked(cell->Word)] |= Reached;
+    }
+
+    // Whether a cell held the handle of an object that has moved into a block since, whose reference it holds now.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the cell names another object afterwards, or a block emitted code may not read yet
+    // Broiler-Human:        PENDING
+    private bool Heal(JsValueCell* cell)
+    {
+        if (cell->Tag != JsType.Object || held[Checked(cell->Word)] is not JsObject { Laid: { } place })
+        {
+            return false;
+        }
+
+        _ = Open(place.Block);
+        cell->Put(place.Block, JsValueCell.Laid);
+        return true;
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B62E3A
@@ -273,6 +301,12 @@ internal sealed unsafe partial class JsMemory
             marking.RemoveAt(marking.Count - 1);
             var block = Block(reference);
 
+            if ((KindOf(block) & KindBits) is UbcBlock.Plain or UbcBlock.Listed)
+            {
+                Laid(block);
+                continue;
+            }
+
             if ((KindOf(block) & KindBits) == UbcBlock.Record)
             {
                 Mark(*(ulong*)(block + UbcBlock.Outer));
@@ -289,6 +323,67 @@ internal sealed unsafe partial class JsMemory
             Mark(*(ulong*)(block + UbcBlock.Around));
             Mark((JsValueCell*)(block + UbcBlock.Own));
             tables[*(int*)(*(byte**)(block + UbcBlock.Row) + RowProgram)]!.Marked = true;
+        }
+    }
+
+    // What a laid block the guest reaches leads to: its values, its layout, and through that what it inherits from.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: a value of the object is not followed, or a cell a remembered lookup reads is no root
+    // Broiler-Human:        PENDING
+    private void Laid(byte* block)
+    {
+        Stored(block);
+        var fields = *(JsValueCell**)(block + UbcBlock.Fields);
+
+        for (var at = *(int*)(block + UbcBlock.FieldSpace) - 1; at >= 0; at--)
+        {
+            Mark(fields + at);
+        }
+
+        if ((KindOf(block) & KindBits) == UbcBlock.Listed)
+        {
+            var elements = *(JsValueCell**)(block + UbcBlock.Elements);
+
+            for (var at = *(int*)(block + UbcBlock.Filled) - 1; at >= 0; at--)
+            {
+                Mark(elements + at);
+            }
+        }
+
+        var layout = *(int*)(block + UbcBlock.Layout);
+
+        if (layout == 0 || (layoutStates[layout] & Reached) != 0)
+        {
+            return;
+        }
+
+        layoutStates[layout] |= Reached;
+
+        // EMITTED CODE READS A PROPERTY THAT IS INHERITED WHERE IT LIES, and nothing the guest holds names that object. So the blocks up the chain are the guest's too.
+        for (var above = ShapeAt(layout)!.Prototype; above is not null; above = above.StoredPrototype)
+        {
+            if (above.Laid is { } place)
+            {
+                _ = Open(place.Block);
+                Mark(place.Block);
+            }
+        }
+    }
+
+    // The blocks of cells a laid block names are kept with it.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: a block of cells is given back while a laid block names it
+    // Broiler-Human:        PENDING
+    private static void Stored(byte* block)
+    {
+        if (*(byte**)(block + UbcBlock.Fields) is var fields && fields != null && fields != block + UbcBlock.PlainHead)
+        {
+            KindOf(fields - StorageHead) |= Marked;
+        }
+
+        if ((KindOf(block) & KindBits) == UbcBlock.Listed && *(byte**)(block + UbcBlock.Elements) is var elements && elements != block + UbcBlock.ListedHead)
+        {
+            KindOf(elements - StorageHead) |= Marked;
         }
     }
 
@@ -316,11 +411,10 @@ internal sealed unsafe partial class JsMemory
                 continue;
             }
 
-            // FROM HERE ON ONLY WHAT SOMEBODY ELSE HOLDS KEEPS IT.
-            strong[index] = null;
-
             if (what is not null)
             {
+                strong[index] = what;
+                loosened.Add(index);
                 keeping.Enqueue(what);
             }
         }
@@ -329,8 +423,22 @@ internal sealed unsafe partial class JsMemory
 
         while (keeping.TryDequeue(out var what))
         {
-            kept += what is JsEnvironment environment ? Keep(environment) : Keep((JsScriptFunction)what);
+            kept += what switch
+            {
+                JsEnvironment environment => Keep(environment),
+                JsScriptFunction function => Keep(function),
+                _ => Keep(Unsafe.As<JsObject>(what)),
+            };
         }
+
+        // FROM HERE ON ONLY WHAT SOMEBODY ELSE HOLDS KEEPS THEM. Not before: the .NET collector may run at any moment, and one stand-in that was gone through could be named by a
+        // block that was not, which holds it from the moment it has been.
+        foreach (var index in loosened)
+        {
+            strong[index] = null;
+        }
+
+        loosened.Clear();
 
         return kept;
     }
@@ -406,6 +514,47 @@ internal sealed unsafe partial class JsMemory
         return 1;
     }
 
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: something a faint block names is held by nobody
+    // Broiler-Human:        PENDING
+    private int Keep(JsObject subject)
+    {
+        var place = subject.Laid!;
+
+        if (!Claim(place.Block, out var block))
+        {
+            return 0;
+        }
+
+        Stored(block);
+        var layout = *(int*)(block + UbcBlock.Layout);
+
+        if (layout != 0)
+        {
+            layoutStates[layout] |= Kept;
+            subject.HeldShape = layouts[layout] ?? subject.HeldShape ?? throw new JsAbort(JsAbortKind.InternalDefect, "the shape of a kept object is gone");
+        }
+
+        // What it inherits from is its own field, which holds that.
+        var fields = *(int*)(block + UbcBlock.FieldSpace);
+        var elements = (KindOf(block) & KindBits) == UbcBlock.Listed ? *(int*)(block + UbcBlock.Filled) : 0;
+        var named = place.Kept;
+
+        if (named is null || named.Length != fields + elements)
+        {
+            named = fields + elements == 0 ? [] : new object?[fields + elements];
+        }
+
+        for (var at = 0; at < named.Length; at++)
+        {
+            // As with a scope: what was kept for this cell is what it still names.
+            named[at] = Keep(at < fields ? *(JsValueCell**)(block + UbcBlock.Fields) + at : *(JsValueCell**)(block + UbcBlock.Elements) + (at - fields), named[at]);
+        }
+
+        place.Kept = named;
+        return 1;
+    }
+
     // What a cell of a faint block names, for its stand-in to hold; null where the guest reaches it or it names nothing.
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=48A61E
     // Broiler-Falsified-If: something a faint block names is held by nobody
@@ -429,6 +578,23 @@ internal sealed unsafe partial class JsMemory
             return function;
         }
 
+        if (cell->Tag == JsType.Object && (held[Checked(cell->Word)] ?? before) is JsObject { Laid: { } place })
+        {
+            cell->Put(place.Block, JsValueCell.Laid);
+        }
+
+        if (cell->Tag == JsValueCell.Laid)
+        {
+            if ((KindOf(Block(cell->Word)) & (Marked | Faint)) == Marked)
+            {
+                return null;
+            }
+
+            var subject = ObjectOf(cell->Word);
+            Again(subject);
+            return subject;
+        }
+
         var at = Checked(cell->Word);
 
         if ((states[at] & Reached) != 0)
@@ -445,8 +611,14 @@ internal sealed unsafe partial class JsMemory
     private void Again(object what)
     {
         // It may have been made just now, and then the table holds it.
-        var index = what is JsEnvironment environment ? *(int*)(Block(environment.Block) + RecordStandIn) : *(int*)(Block(((JsScriptFunction)what).Block) + FunctionStandIn);
-        strong[index] = null;
+        var index = what switch
+        {
+            JsEnvironment environment => *(int*)(Block(environment.Block) + RecordStandIn),
+            JsScriptFunction function => *(int*)(Block(function.Block) + FunctionStandIn),
+            _ => *(int*)(Block(Unsafe.As<JsObject>(what).Laid!.Block) + UbcBlock.LaidOwn),
+        };
+        strong[index] = what;
+        loosened.Add(index);
         keeping.Enqueue(what);
     }
 
@@ -470,10 +642,35 @@ internal sealed unsafe partial class JsMemory
             }
 
             KindOf(block) &= ~Faint;
-            var record = (KindOf(block) & KindBits) == UbcBlock.Record;
-            var index = *(int*)(block + (record ? RecordStandIn : FunctionStandIn));
+            var kind = KindOf(block) & KindBits;
+            var record = kind == UbcBlock.Record;
+            var index = *(int*)(block + StandInOf(kind));
             var what = StandIn(index) ?? throw new JsAbort(JsAbortKind.InternalDefect, "a block outlived the stand-in that kept it");
             strong[index] = what;
+
+            if (kind is UbcBlock.Plain or UbcBlock.Listed)
+            {
+                var subject = Unsafe.As<JsObject>(what);
+                var place = subject.Laid!;
+                var layout = *(int*)(block + UbcBlock.Layout);
+
+                if (layout != 0)
+                {
+                    layouts[layout] ??= subject.HeldShape;
+                    subject.HeldShape = null;
+                }
+
+                var fields = *(int*)(block + UbcBlock.FieldSpace);
+                var elements = kind == UbcBlock.Listed ? *(int*)(block + UbcBlock.Filled) : 0;
+
+                for (var at = fields + elements - 1; at >= 0; at--)
+                {
+                    Name(at < fields ? *(JsValueCell**)(block + UbcBlock.Fields) + at : *(JsValueCell**)(block + UbcBlock.Elements) + (at - fields), place.Kept?[at]);
+                }
+
+                place.Kept = null;
+                continue;
+            }
 
             if (!record)
             {
@@ -509,7 +706,7 @@ internal sealed unsafe partial class JsMemory
                 return;
             }
 
-            if (cell->Tag == JsValueCell.Enterable)
+            if (cell->Tag >= JsValueCell.Enterable)
             {
                 Push(cell->Word);
                 return;
@@ -555,6 +752,77 @@ internal sealed unsafe partial class JsMemory
         }
     }
 
+    // Where a block of a kind has the number of its stand-in.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it is an offset emitted code writes something else to
+    // Broiler-Human:        PENDING
+    private static int StandInOf(uint kind) => kind switch
+    {
+        UbcBlock.Record => RecordStandIn,
+        Function => FunctionStandIn,
+        _ => UbcBlock.LaidOwn,
+    };
+
+    // The numbers of shapes no block has are taken back, once no instruction remembers one.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: a number is given out again while a block or an instruction names it
+    // Broiler-Human:        PENDING
+    private void Layouts()
+    {
+        var gone = false;
+
+        for (var layout = 1; layout < layoutCount; layout++)
+        {
+            switch (layoutStates[layout])
+            {
+                case 0 when layouts[layout] is not null || faintLayouts[layout] is not null:
+                    if ((layouts[layout] ?? (faintLayouts[layout]!.TryGetTarget(out var known) ? known : null)) is { } shape)
+                    {
+                        shape.Number = 0;
+                    }
+
+                    (layouts[layout], faintLayouts[layout]) = (null, null);
+                    layoutStates[layout] = Gone;
+                    gone = true;
+                    break;
+
+                case Kept:
+                    // From here on only the objects that have it hold it. An instruction that remembered it could give it to another.
+                    gone = true;
+
+                    if (layouts[layout] is { } held)
+                    {
+                        faintLayouts[layout] ??= new WeakReference<JsShape>(held);
+                        layouts[layout] = null;
+                    }
+
+                    break;
+            }
+        }
+
+        if (gone)
+        {
+            foreach (var table in tables)
+            {
+                table?.Forget(layoutStates);
+            }
+        }
+
+        for (var layout = 1; layout < layoutCount; layout++)
+        {
+            if (layoutStates[layout] == Gone)
+            {
+                freeLayouts.Push(layout);
+            }
+
+            layoutStates[layout] = 0;
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal const byte Gone = 8;
+
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=86E368
     // Broiler-Falsified-If: a marked block is given back
     // Broiler-Human:        PENDING
@@ -565,7 +833,16 @@ internal sealed unsafe partial class JsMemory
 
         for (var index = chunks.Count - 1; index >= 0; index--)
         {
-            var (at, size, count, list) = chunks[index];
+            var (at, size, count, list, alone) = chunks[index];
+
+            if (alone is not null && (KindOf((byte*)at) & Marked) == 0)
+            {
+                // A large block is given back whole. Only a laid block named it, and that one is gone too.
+                chunks.RemoveAt(index);
+                chunkBytes -= size;
+                meter.ReportReleased(Abstractions.VmBudgetDimension.LiveBytes, (ulong)size);
+                continue;
+            }
 
             for (var block = (byte*)at + ((long)(count - 1) * size); block >= (byte*)at; block -= size)
             {
@@ -599,7 +876,7 @@ internal sealed unsafe partial class JsMemory
     // Broiler-Human:        PENDING
     private void Release(byte* block, uint kind, int size)
     {
-        if (*(int*)(block + (kind == UbcBlock.Record ? RecordStandIn : FunctionStandIn)) is var index and not 0)
+        if (kind != Storage && *(int*)(block + StandInOf(kind)) is var index and not 0)
         {
             strong[index] = null;
             weak[index].SetTarget(null!);

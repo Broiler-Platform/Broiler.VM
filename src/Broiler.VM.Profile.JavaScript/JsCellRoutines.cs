@@ -436,7 +436,7 @@ internal static unsafe class JsCellRoutines
 
         try
         {
-            return run.NewObject(fuel, at);
+            return run.NewObject(fuel, at, operands);
         }
         catch (Exception raised)
         {

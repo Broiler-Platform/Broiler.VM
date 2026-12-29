@@ -298,7 +298,7 @@ internal sealed partial class JsEngine
                 {
                     if (path.Next is null)
                     {
-                        subject.Slot(path.Slot) = value;
+                        subject.Put(path.Slot, in value);
                         return;
                     }
 
@@ -425,7 +425,7 @@ internal sealed partial class JsEngine
 
             if (entry.First.Shape is { } shape && ReferenceEquals(shape, global.Shape))
             {
-                global.Slot(entry.First.Slot) = value;
+                global.Put(entry.First.Slot, in value);
                 return;
             }
         }

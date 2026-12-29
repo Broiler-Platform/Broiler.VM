@@ -1,0 +1,404 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+
+using Broiler.VM.Ubc;
+
+namespace Broiler.VM.Emitter.X86;
+
+/// <summary>The part that reads and writes laid blocks: their fields, by what the instruction's site remembers, and their elements.</summary>
+/// <remarks>
+/// <b>Everything is compared before it is used</b>: the tag, the generation, the layout, and for what lies elsewhere the epoch. A miss of any of them is the step's routine's, which does the whole
+/// of what the step stands for and may have the site remember. Nothing is written before the last comparison.
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+// Broiler-Falsified-If: a cell is read or written that is not the one the family's routine would, or a block that was given back is
+// Broiler-Human:        PENDING
+internal sealed partial class X86CellEmitter
+{
+    // More than the longest of the sequences here takes with all that stands beside it.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private const ulong LaidBytes = 640;
+
+    /// <summary>The address of the laid block a place names, in rax. It changes r9 and r10.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: rax is the address of a block of another kind, or one that was given back
+    // Broiler-Human:        PENDING
+    private void Laid(in UbcCellPlace place, int slow)
+    {
+        var (from, offset) = Where(place, R10);
+        CompareTag(from, offset, layout.LaidTag);
+        asm.Jump(X86Condition.NotEqual, slow);
+        Deref(from, offset, Rax, slow);
+    }
+
+    /// <summary>The address of the step's site, in rcx.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private int Site(in UbcCellStep step)
+    {
+        Read64(Rcx, Rbx, UbcCellFrame.Row);
+        Read64(Rcx, Rcx, UbcUnitRow.Sites);
+        return checked(step.Slot * UbcSite.Bytes);
+    }
+
+    /// <summary>Goes the slow way unless the epoch is still the one of the site at rcx. It changes r8.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: an older epoch passes
+    // Broiler-Human:        PENDING
+    private void Epoch(int site, int slow)
+    {
+        Read64(R8, R15, UbcShared.EpochAt);
+        Read64(R8, R8, 0);
+        M(0, true, R8, Rcx, site + UbcSite.Epoch, 0x3B);                // cmp r8, [rcx+Epoch]
+        asm.Jump(X86Condition.NotEqual, slow);
+    }
+
+    /// <summary>
+    /// Finds which of the site's two layouts is the block's, and leaves in rdx how the field is found: here for a field of the block's own, and at <paramref name="other"/>, with rcx at
+    /// that one of the two, for anything else.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: rdx is how a field of another layout is found
+    // Broiler-Human:        PENDING
+    private int Known(in UbcCellStep step, int other, int slow)
+    {
+        var second = asm.Label();
+        var own = asm.Label();
+        var site = Site(step);
+        Read32(Rdx, Rax, UbcBlock.Layout);
+        M(0, false, Rdx, Rcx, site + UbcSite.Layout, 0x3B);             // cmp edx, [rcx+Layout]
+        asm.Jump(X86Condition.NotEqual, second);
+        M(0, true, Rdx, Rcx, site + UbcSite.How, 0x63);                 // movsxd rdx, [rcx+How]
+        R(true, Rdx, Rdx, 0x85);                                        // test rdx, rdx
+        asm.Jump(X86Condition.Sign, other);
+        asm.Bind(own);
+        M(0, true, Rdx, Rax, UbcBlock.Fields, 0x03);                    // add rdx, [rax+Fields]
+        stubs.Add(() =>
+        {
+            asm.Bind(second);
+            asm.Raw(0x48, 0x83, 0xC1, UbcSite.Way);                     // add rcx, Way
+            M(0, false, Rdx, Rcx, site + UbcSite.Layout, 0x3B);
+            asm.Jump(X86Condition.NotEqual, slow);
+            M(0, true, Rdx, Rcx, site + UbcSite.How, 0x63);
+            R(true, Rdx, Rdx, 0x85);
+            asm.Jump(X86Condition.Sign, other);
+            asm.Jump(own);
+        });
+        return site;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the destination holds another field, or one of an epoch that is over
+    // Broiler-Human:        PENDING
+    private void Field(UbcCellStep step)
+    {
+        var slow = asm.Label();
+        var other = asm.Label();
+        var done = asm.Label();
+        Laid(step.Places![0], slow);
+        var site = Known(step, other, slow);
+        ReadCell(Rdx, 0);
+        asm.Bind(done);
+        WriteCell(Rbx, step.Destination * layout.Size);
+        Written(step.Destination);
+        stubs.Add(() =>
+        {
+            var length = asm.Label();
+            asm.Bind(other);
+            asm.Raw(0x83, 0xFA, unchecked((byte)UbcSite.Long));         // cmp edx, Long
+            asm.Jump(X86Condition.Equal, length);
+            Epoch(site, slow);
+            Read64(Rdx, Rcx, site + UbcSite.Word);
+            ReadCell(Rdx, 0);
+            asm.Jump(done);
+            asm.Bind(length);
+            Read32(Rdx, Rax, UbcBlock.Length);
+            asm.Raw(0xF2, 0x48, 0x0F, 0x2A, 0xC2);                      // cvtsi2sd xmm0, rdx
+            M(0x66, false, 0, R15, UbcShared.NumberTag, 0x0F, 0x16);    // movhpd xmm0, [r15+NumberTag]
+            asm.Jump(done);
+        });
+        Beside(step, slow);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: a field is written that the site does not say, or one is added to a block that takes none
+    // Broiler-Human:        PENDING
+    private void SetField(UbcCellStep step)
+    {
+        var slow = asm.Label();
+        var other = asm.Label();
+        var write = asm.Label();
+        Laid(step.Places![0], slow);
+        var site = Known(step, other, slow);
+        asm.Bind(write);
+        Whole(step.Places[1]);
+        WriteCell(Rdx, 0);
+        stubs.Add(() =>
+        {
+            var away = asm.Label();
+            asm.Bind(other);
+            Epoch(site, slow);
+            asm.Raw(0x83, 0xFA, unchecked((byte)UbcSite.Away));         // cmp edx, Away
+            asm.Jump(X86Condition.Equal, away);
+            asm.Raw(0x81, 0xE2);                                        // and edx, the offset's bits
+            asm.Imm32(int.MaxValue);
+            R(false, Rdx, R8, 0x89);                                    // mov r8d, edx
+            R(false, 5, R8, 0xC1);                                      // shr r8d, 4
+            asm.Raw(4);
+            M(0, false, R8, Rax, UbcBlock.FieldRoom, 0x3B);             // cmp r8d, [rax+FieldRoom]
+            asm.Jump(X86Condition.AboveOrEqual, slow);
+            Read64(R8, Rcx, site + UbcSite.Word);
+            Write32(Rax, UbcBlock.Layout, R8);
+            M(0, true, Rdx, Rax, UbcBlock.Fields, 0x03);
+            asm.Jump(write);
+            asm.Bind(away);
+            Read64(Rdx, Rcx, site + UbcSite.Word);
+            asm.Jump(write);
+        });
+        Beside(step, slow);
+    }
+
+    /// <summary>The index in the number at a place, in edx, or the slow way for anything that is none. It changes xmm0 and xmm1.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: edx is not the whole number the place holds
+    // Broiler-Human:        PENDING
+    private void Index(in UbcCellPlace place, int slow)
+    {
+        if (place.Cell == UbcCellPlace.Plain)
+        {
+            var number = System.BitConverter.UInt64BitsToDouble(place.Bits);
+            var whole = (int)number;
+
+            if (place.Tag != layout.NumberTag || whole != number || whole < 0)
+            {
+                asm.Jump(slow);
+            }
+
+            asm.Raw(0xBA);                                              // mov edx, imm32
+            asm.Imm32(whole);
+            return;
+        }
+
+        if (!numbers.Contains(place.Cell))
+        {
+            CompareTag(Rbx, place.Cell * layout.Size, layout.NumberTag);
+            asm.Jump(X86Condition.NotEqual, slow);
+        }
+
+        Load(0, place.Cell, 0);
+        held = place.Cell;
+        asm.Raw(0xF2, 0x0F, 0x2C, 0xD0);                                // cvttsd2si edx, xmm0
+        asm.Raw(0xF2, 0x0F, 0x2A, 0xCA);                                // cvtsi2sd xmm1, edx
+        asm.Raw(0x66, 0x0F, 0x2E, 0xC8);                                // ucomisd xmm1, xmm0
+        asm.Jump(X86Condition.NotEqual, slow);
+        asm.Jump(X86Condition.Parity, slow);
+    }
+
+    /// <summary>The address of the element edx is the index of, in rdx, once it is one of the listed block's at rax.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: rdx is the address of a cell that is no element
+    // Broiler-Human:        PENDING
+    private void Indexed(int behind, int slow)
+    {
+        M(0, false, 7, Rax, UbcBlock.Kind, 0x83);                       // cmp dword [rax+Kind], Listed
+        asm.Raw(UbcBlock.Listed);
+        asm.Jump(X86Condition.NotEqual, slow);
+        M(0, false, Rdx, Rax, UbcBlock.Filled, 0x3B);                   // cmp edx, [rax+Filled]
+        asm.Jump(X86Condition.AboveOrEqual, behind);
+        asm.Raw(0x48, 0xC1, 0xE2, 0x04);                                // shl rdx, 4
+        M(0, true, Rdx, Rax, UbcBlock.Elements, 0x03);                  // add rdx, [rax+Elements]
+        CompareTag(Rdx, 0, layout.EmptyTag);
+        asm.Jump(X86Condition.Equal, slow);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the destination holds another element, or a hole
+    // Broiler-Human:        PENDING
+    private void Element(UbcCellStep step)
+    {
+        var slow = asm.Label();
+        Index(step.Places![1], slow);
+        Laid(step.Places[0], slow);
+        Indexed(slow, slow);
+        ReadCell(Rdx, 0);
+        WriteCell(Rbx, step.Destination * layout.Size);
+        Written(step.Destination);
+        Beside(step, slow);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: an element is written that is not there, or one is added where something the block inherits from may have it
+    // Broiler-Human:        PENDING
+    private void SetElement(UbcCellStep step)
+    {
+        var slow = asm.Label();
+        var behind = asm.Label();
+        var write = asm.Label();
+        Index(step.Places![1], slow);
+        Laid(step.Places[0], slow);
+        Indexed(behind, slow);
+        asm.Bind(write);
+        Whole(step.Places[2]);
+        WriteCell(Rdx, 0);
+        stubs.Add(() =>
+        {
+            asm.Bind(behind);
+            asm.Jump(X86Condition.NotEqual, slow);
+            M(0, false, Rdx, Rax, UbcBlock.Length, 0x3B);               // cmp edx, [rax+Length]
+            asm.Jump(X86Condition.NotEqual, slow);
+            M(0, false, Rdx, Rax, UbcBlock.ElementRoom, 0x3B);          // cmp edx, [rax+ElementRoom]
+            asm.Jump(X86Condition.AboveOrEqual, slow);
+            var site = Site(step);
+            Read32(R8, Rax, UbcBlock.Layout);
+            M(0, false, R8, Rcx, site + UbcSite.Layout, 0x3B);          // cmp r8d, [rcx+Layout]
+            asm.Jump(X86Condition.NotEqual, slow);
+            Epoch(site, slow);
+            M(0, false, 0, Rax, UbcBlock.Filled, 0x83);                 // add dword [rax+Filled], 1
+            asm.Raw(1);
+            M(0, false, 0, Rax, UbcBlock.Length, 0x83);                 // add dword [rax+Length], 1
+            asm.Raw(1);
+            asm.Raw(0x48, 0xC1, 0xE2, 0x04);                            // shl rdx, 4
+            M(0, true, Rdx, Rax, UbcBlock.Elements, 0x03);
+            asm.Jump(write);
+        });
+        Beside(step, slow);
+    }
+
+    // ---- making blocks -----------------------------------------------------------------------------
+
+    /// <summary>
+    /// Writes what makes the plain block the site at rcx says: the block in r11 and the flags for not zero, or the flags for zero where there is none free. It changes r8 and r9.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: a field of the block is not empty, or the block stays on the list
+    // Broiler-Human:        PENDING
+    private void Making()
+    {
+        var none = asm.Label();
+        var next = asm.Label();
+        Read32(R8, Rcx, UbcSite.List);
+        R(true, R15, R8, 0x01);                                         // add r8, r15
+        Read64(R11, R8, 0);
+        R(true, R11, R11, 0x85);                                        // test r11, r11
+        asm.Jump(X86Condition.Equal, none);
+        Read64(R9, R11, UbcBlock.NextFree);
+        Write64(R8, 0, R9);
+        Read32(R9, Rcx, UbcSite.Size);
+        M(0, true, R9, R15, UbcShared.Given, 0x01);                     // add [r15+Given], r9
+        WriteImm32(R11, UbcBlock.Kind, UbcBlock.Plain);
+        Read32(R9, Rcx, UbcSite.Layout);
+        Write64(R11, UbcBlock.Layout, R9);
+        M(0, true, R9, R11, UbcBlock.PlainHead, 0x8D);                  // lea r9, [r11+PlainHead]
+        Write64(R11, UbcBlock.Fields, R9);
+        Read32(R8, Rcx, UbcSite.How);
+        Write32(R11, UbcBlock.FieldRoom, R8);
+        Write32(R11, UbcBlock.FieldSpace, R8);
+        asm.Bind(next);
+        WriteTag(R9, 0, layout.EmptyTag);
+        R(true, 0, R9, 0x83);                                           // add r9, size
+        asm.Raw((byte)layout.Size);
+        R(false, 1, R8, 0xFF);                                          // dec r8d
+        asm.Jump(X86Condition.NotEqual, next);
+        R(true, R11, R11, 0x85);
+        asm.Bind(none);
+        asm.Raw(0xC3);                                                  // ret
+    }
+
+    /// <summary>The cell of a laid block at r11, in xmm0. It changes rdx, r9, r11 and xmm1.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: xmm0 is another reference, or has another tag
+    // Broiler-Human:        PENDING
+    private void Named()
+    {
+        Refer();
+        asm.Raw(0x66, 0x49, 0x0F, 0x6E, 0xC1);                          // movq xmm0, r9
+        asm.Raw(0xBA);                                                  // mov edx, imm32
+        asm.Imm32(layout.LaidTag);
+        asm.Raw(0x66, 0x48, 0x0F, 0x6E, 0xCA);                          // movq xmm1, rdx
+        asm.Raw(0x66, 0x0F, 0x6C, 0xC1);                                // punpcklqdq xmm0, xmm1
+    }
+
+    /// <summary>The step's site in rcx, itself and not the unit's first, or the slow way where it has no layout.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private void Maker(in UbcCellStep step, int slow)
+    {
+        var site = Site(step);
+        asm.Raw(0x48, 0x81, 0xC1);                                      // add rcx, imm32
+        asm.Imm32(site);
+        M(0, false, 7, Rcx, UbcSite.Layout, 0x83);                      // cmp dword [rcx+Layout], Nothing
+        asm.Raw(unchecked((byte)UbcSite.Nothing));
+        asm.Jump(X86Condition.Equal, slow);
+    }
+
+    /// <summary>Goes the slow way where the site at rcx is for another domain. It changes r8.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private void Within(int slow)
+    {
+        Read32(R8, R15, UbcShared.Domain);
+        M(0, true, R8, Rcx, UbcSite.Word, 0x3B);                        // cmp r8, [rcx+Word]
+        asm.Jump(X86Condition.NotEqual, slow);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the destination names a block somebody else has, or one that is not empty
+    // Broiler-Human:        PENDING
+    private void Make(UbcCellStep step)
+    {
+        var slow = asm.Label();
+        Maker(step, slow);
+        Within(slow);
+        Epoch(0, slow);
+        asm.Raw(0xE8);                                                  // call making
+        asm.Relative(making);
+        asm.Jump(X86Condition.Equal, slow);
+        Named();
+        WriteCell(Rbx, step.Destination * layout.Size);
+        Written(step.Destination);
+        Beside(step, slow);
+    }
+
+    // Where the code that makes a block for a site is.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private readonly int making;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the block says it has more elements than were written, or space it has not
+    // Broiler-Human:        PENDING
+    private void MakeListed(UbcCellStep step)
+    {
+        var slow = asm.Label();
+        var places = step.Places!;
+        var size = UbcBlock.Sizes[UbcBlock.SizeOf(UbcBlock.ListedHead + (System.Math.Max(places.Length, 4) * layout.Size))];
+        var room = (size - UbcBlock.ListedHead) / layout.Size;
+        Maker(step, slow);
+        Within(slow);
+        Allocate(size, slow);
+        WriteImm32(R11, UbcBlock.Kind, UbcBlock.Listed);
+        Read32(R9, Rcx, UbcSite.Layout);
+        Write64(R11, UbcBlock.Layout, R9);
+        R(false, R9, R9, 0x31);                                         // xor r9d, r9d
+        Write64(R11, UbcBlock.Fields, R9);
+        Write64(R11, UbcBlock.FieldRoom, R9);
+        M(0, true, R9, R11, UbcBlock.ListedHead, 0x8D);                 // lea r9, [r11+ListedHead]
+        Write64(R11, UbcBlock.Elements, R9);
+        WriteImm32(R11, UbcBlock.Filled, places.Length);
+        WriteImm32(R11, UbcBlock.Length, places.Length);
+        WriteImm32(R11, UbcBlock.ElementRoom, room);
+        WriteImm32(R11, UbcBlock.ElementSpace, room);
+
+        for (var element = 0; element < places.Length; element++)
+        {
+            Whole(places[element]);
+            WriteCell(R11, UbcBlock.ListedHead + (element * layout.Size));
+        }
+
+        Named();
+        WriteCell(Rbx, step.Destination * layout.Size);
+        Written(step.Destination);
+        Beside(step, slow);
+    }
+}

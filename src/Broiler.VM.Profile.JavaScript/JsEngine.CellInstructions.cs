@@ -232,7 +232,18 @@ internal sealed unsafe partial class JsEngine
             var act = Take(fuel, at, operands, out var told);
             var elements = Gather(act, told, 0);
             engine.Settle();
-            return Write(act, at, engine.ArrayOf(elements));
+            memory.Prepare(0);
+            var shape = JsObject.RootUnder(realm.ArrayPrototype, JsShapeKind.Array);
+            var made = memory.NewListed(shape, elements.Length, out var cells);
+
+            for (var element = 0; element < elements.Length; element++)
+            {
+                memory.Write(cells + element, in elements[element]);
+            }
+
+            Made(act, at, made);
+            RememberMaking(act, (int)(operands >> 32), memory.NumberOf(shape), 0, *(uint*)(shared + UbcShared.Domain));
+            return 1;
         }
 
         /// <summary>Reads a name out of a <c>with</c>'s object.</summary>
@@ -268,7 +279,16 @@ internal sealed unsafe partial class JsEngine
             var first = Read(act, told[0]);
             var second = Read(act, told[1]);
             engine.Settle();
-            DefineLiteralField(first, act.Names[told[2]], second);
+            var name = act.Names[told[2]];
+            var subject = Lies(act, told[0], in first);
+            var before = subject is null ? null : RememberWrite(act, told[3], subject, name, defines: true);
+            DefineLiteralField(first, name, second);
+
+            if (before is not null)
+            {
+                RememberAdded(act, told[3], subject!, before, name);
+            }
+
             return 1;
         }
 

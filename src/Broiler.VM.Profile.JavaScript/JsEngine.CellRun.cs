@@ -751,7 +751,9 @@ internal sealed unsafe partial class JsEngine
         internal nint LoadGlobal(long fuel, long at, long operands)
         {
             var act = Arrive(fuel, (int)at);
-            return Write(act, at, engine.GetGlobal(act.Program, act.Pc, act.Names[(int)operands], orUndefined: false));
+            var name = act.Names[(int)operands];
+            RememberGlobal(act, (int)(operands >> 32), name, writes: false);
+            return Write(act, at, engine.GetGlobal(act.Program, act.Pc, name, orUndefined: false));
         }
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=20592F
@@ -798,7 +800,9 @@ internal sealed unsafe partial class JsEngine
             var act = Arrive(fuel, (int)at);
             Read(act, (int)operands, out var value);
             var program = act.Program;
-            engine.SetGlobal(program, act.Pc, act.Names[(int)(operands >> 32)], value, act.Row.Code.IsStrictAt(act.Pc));
+            var name = act.Names[(int)(operands >> 32)];
+            engine.SetGlobal(program, act.Pc, name, value, act.Row.Code.IsStrictAt(act.Pc));
+            RememberGlobal(act, (int)(at >> 32), name, writes: true);
             return 1;
         }
 
@@ -844,7 +848,20 @@ internal sealed unsafe partial class JsEngine
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=90FFD7
         // Broiler-Human:        PENDING
-        internal nint NewObject(long fuel, long at) => Write(Arrive(fuel, (int)at), at, JsValue.Object(JsObject.Fresh(engine.Realm.ObjectPrototype)));
+        internal nint NewObject(long fuel, long at, long operands)
+        {
+            var act = Arrive(fuel, (int)at);
+            memory.Prepare(0);
+            var shape = JsObject.RootUnder(realm.ObjectPrototype, JsShapeKind.Plain);
+            var room = shape.Expect((int)(operands >> 32));
+            Made(act, at, memory.NewPlain(shape, room));
+            RememberMaking(act, (int)operands, memory.NumberOf(shape), room, *(uint*)(shared + UbcShared.Domain));
+            return 1;
+        }
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+        // Broiler-Human:        PENDING
+        private static void Made(View act, long at, ulong reference) => ((JsValueCell*)act.At + (int)(at >> 32))->Put(reference, JsValueCell.Laid);
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=60663B
         // Broiler-Human:        PENDING
@@ -964,7 +981,15 @@ internal sealed unsafe partial class JsEngine
         {
             var act = Arrive(fuel, (int)at);
             Read(act, (int)operands, out var target);
-            return Write(act, at, engine.GetNamed(in target, act.Program, act.Pc, act.Names[(int)(operands >> 32)]));
+            var site = (int)(operands >> 32);
+            var name = act.Names[act.Sites[site]];
+
+            if (Lies(act, (int)operands, in target) is { } subject)
+            {
+                RememberRead(act, site, subject, name);
+            }
+
+            return Write(act, at, engine.GetNamed(in target, act.Program, act.Pc, name));
         }
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4C0C71
@@ -975,7 +1000,17 @@ internal sealed unsafe partial class JsEngine
             Read(act, (int)operands, out var target);
             Read(act, (int)(operands >> 32), out var value);
             var program = act.Program;
-            engine.SetNamed(in target, program, act.Pc, act.Names[(int)(at >> 32)], in value, act.Row.Code.IsStrictAt(act.Pc));
+            var site = (int)(at >> 32);
+            var name = act.Names[act.Sites[site]];
+            var subject = Lies(act, (int)operands, in target);
+            var before = subject is null ? null : RememberWrite(act, site, subject, name);
+            engine.SetNamed(in target, program, act.Pc, name, in value, act.Row.Code.IsStrictAt(act.Pc));
+
+            if (before is not null)
+            {
+                RememberAdded(act, site, subject!, before, name);
+            }
+
             return 1;
         }
 
@@ -986,6 +1021,7 @@ internal sealed unsafe partial class JsEngine
             var act = Arrive(fuel, (int)at);
             Read(act, (int)operands, out var target);
             Read(act, (int)(operands >> 32), out var key);
+            _ = Lies(act, (int)operands, in target);
             return Write(act, at, engine.GetIndexed(target, key));
         }
 
@@ -998,6 +1034,12 @@ internal sealed unsafe partial class JsEngine
             Read(act, places[0], out var target);
             Read(act, places[1], out var key);
             Read(act, places[2], out var value);
+
+            if (Lies(act, places[0], in target) is JsArray array)
+            {
+                RememberAppend(act, (int)(operands >> 32), array);
+            }
+
             engine.SetIndexed(target, key, value, act.Row.Code.IsStrictAt(act.Pc));
             return 1;
         }
@@ -1044,7 +1086,7 @@ internal sealed unsafe partial class JsEngine
             Read(act, places[0], out var callee);
 
             if (callee.AsObjectOrNull() is JsScriptFunction { InstanceElements: null } function && Enters(function, constructing: true) &&
-                Enter(act, function, default, places, 1, callee, after) is var entry and not 0)
+                Enter(act, function, default, places, 1, callee, after, (int)(operands >> 32)) is var entry and not 0)
             {
                 return entry;
             }
@@ -1072,11 +1114,21 @@ internal sealed unsafe partial class JsEngine
         // The object a construction makes, before its function runs.
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=55F030
         // Broiler-Human:        PENDING
-        private JsObject Make(View act, in JsValue callee)
+        private ulong Make(View act, in JsValue callee, int site)
         {
             engine.owed += 8 - (long)CallCharge;
             var prototype = engine.GetNamed(in callee, act.Program, act.Pc, "prototype");
-            return JsObject.Fresh(prototype.IsObject ? prototype.AsObject() : engine.FunctionRealm(callee).ObjectPrototype);
+            var shape = JsObject.RootUnder(prototype.IsObject ? prototype.AsObject() : engine.FunctionRealm(callee).ObjectPrototype, JsShapeKind.Plain);
+            var room = shape.Expect(0);
+            var made = memory.NewPlain(shape, room);
+
+            if (prototype.IsObject && callee.AsObjectOrNull() is JsScriptFunction function && function.FindData("prototype", out _) >= 0)
+            {
+                function.Watch();
+                RememberMaking(act, site, memory.NumberOf(shape), room, memory.ReferenceTo(function));
+            }
+
+            return made;
         }
 
         /// <summary>
@@ -1086,7 +1138,7 @@ internal sealed unsafe partial class JsEngine
         // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=535960
         // Broiler-Falsified-If: guest code runs between the first argument written and the frame's being entered
         // Broiler-Human:        PENDING
-        private nint Enter(View act, JsScriptFunction function, in JsValue receiver, int[] places, int from, in JsValue? constructs, nint back)
+        private nint Enter(View act, JsScriptFunction function, in JsValue receiver, int[] places, int from, in JsValue? constructs, nint back, int site = 0)
         {
             // Its block comes first: a function that has none yet is given one, and with it its scope.
             var reference = memory.ReferenceTo(function);
@@ -1107,15 +1159,15 @@ internal sealed unsafe partial class JsEngine
 
             // Reading an operand may run guest code, whose frames begin where this one will: so every one is read before the first is written.
             var arguments = Gather(act, places, from);
-            var made = constructs is { } callee ? Make(act, in callee) : null;
-            return Entered(act, function, row, reference, frame, made is null ? receiver : JsValue.Object(made), arguments, made, back);
+            var made = constructs is { } callee ? Make(act, in callee, site) : 0;
+            return Entered(act, function, row, reference, frame, in receiver, arguments, made, back);
         }
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=0686E9
         // Broiler-Falsified-If: a frame is entered with another receiver, scope, realm, referrer, depth or charge than a call through the host gives it
         // Broiler-Human:        PENDING
         private nint Entered(
-            View act, JsScriptFunction function, JsUnitRow row, ulong reference, byte* frame, in JsValue receiver, JsValue[] arguments, JsObject? made, nint back)
+            View act, JsScriptFunction function, JsUnitRow row, ulong reference, byte* frame, in JsValue receiver, JsValue[] arguments, ulong made, nint back)
         {
             Deepen();
             engine.owed += (long)CallCharge;
@@ -1137,13 +1189,17 @@ internal sealed unsafe partial class JsEngine
             *(int*)(frame + UbcCellFrame.Beside) = 0;
             *(int*)(frame + UbcCellFrame.Records) = 1;
             *(uint*)(frame + UbcCellFrame.Origin) = known.Origin;
-            memory.Write((JsValueCell*)(frame + UbcCellFrame.Receiver), in receiver);
             var making = (JsValueCell*)(frame + UbcCellFrame.Made);
-            making->Tag = JsType.Undefined;
 
-            if (made is not null)
+            if (made != 0)
             {
-                *making = *(JsValueCell*)(frame + UbcCellFrame.Receiver);
+                making->Put(made, JsValueCell.Laid);
+                *(JsValueCell*)(frame + UbcCellFrame.Receiver) = *making;
+            }
+            else
+            {
+                making->Tag = JsType.Undefined;
+                memory.Write((JsValueCell*)(frame + UbcCellFrame.Receiver), in receiver);
             }
 
             if (row.KeepsArguments || (row.Code.IsArrow && !known.Fast))
@@ -1151,7 +1207,7 @@ internal sealed unsafe partial class JsEngine
                 Keep(frame, new JsFrameBeside
                 {
                     Arguments = arguments, ThisBinding = row.Code.IsArrow ? function.LexicalThisBinding : null,
-                    NewTarget = row.Code.IsArrow ? function.LexicalNewTarget : made is null ? JsValue.Undefined : JsValue.Object(function), Self = function,
+                    NewTarget = row.Code.IsArrow ? function.LexicalNewTarget : made == 0 ? JsValue.Undefined : JsValue.Object(function), Self = function,
                 });
             }
 
@@ -1202,7 +1258,7 @@ internal sealed unsafe partial class JsEngine
 
             if (reference != 0)
             {
-                return Entered(this.act, function, memory.RowOf(function.Program, function.Unit)!, reference, frame, in receiver, arguments, null, back);
+                return Entered(this.act, function, memory.RowOf(function.Program, function.Unit)!, reference, frame, in receiver, arguments, 0, back);
             }
 
             engine.Settle();
@@ -1266,7 +1322,7 @@ internal sealed unsafe partial class JsEngine
 
                 if (!visit(
                         BesideOf(frame)?.Self ?? memory.Known(*(ulong*)(frame + UbcCellFrame.Block)), row.Program, row.Unit, pc,
-                        memory.Origin(*(uint*)(frame + UbcCellFrame.Origin)), ((JsValueCell*)(frame + UbcCellFrame.Made))->Tag == JsType.Object))
+                        memory.Origin(*(uint*)(frame + UbcCellFrame.Origin)), ((JsValueCell*)(frame + UbcCellFrame.Made))->Tag >= JsType.Object))
                 {
                     return false;
                 }
@@ -1339,6 +1395,7 @@ internal sealed unsafe partial class JsEngine
                 Names = Program.Names;
                 Loads = Row.Cells.Loads;
                 Operands = Row.Cells.Operands;
+                Sites = Row.Cells.Sites;
             }
 
             internal JsProgram Program = null!;
@@ -1348,6 +1405,10 @@ internal sealed unsafe partial class JsEngine
             internal JsCellLoad[] Loads = null!;
 
             internal int[][] Operands = null!;
+
+            // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+            // Broiler-Human:        PENDING
+            internal int[] Sites = null!;
 
             // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=28279B
             // Broiler-Human:        PENDING
@@ -1390,7 +1451,7 @@ internal sealed unsafe partial class JsEngine
             // Broiler-Human:        PENDING
             internal JsValue NewTarget =>
                 Beside is { Self: not null } or { Frame: not null } || *(byte**)(At + UbcCellFrame.Before) == null ? Beside!.NewTarget
-                : ((JsValueCell*)(At + UbcCellFrame.Made))->Tag == JsType.Object ? JsValue.Object(Self!) : JsValue.Undefined;
+                : ((JsValueCell*)(At + UbcCellFrame.Made))->Tag >= JsType.Object ? JsValue.Object(Self!) : JsValue.Undefined;
 
             // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B58A32
             // Broiler-Human:        PENDING
