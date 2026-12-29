@@ -253,6 +253,7 @@ objects. Whether to change that is decided once, on a throwaway prototype and NA
 | Candidate | What is known |
 |---|---|
 | Keep managed cells | The state NAT-4 leaves. Nothing new to get wrong |
+| Managed cells in pinned arrays, whose address a cell carries *(added 2026-12-29, before anything was measured)* | Needs no collector of its own. Emitted code reads and writes numbers and truth values where they lie, and a routine still moves every reference, enters every function and allocates. Counted at this stage, and prototyped only if the count says it is enough |
 | Words and a handle table over managed objects | The value form's design; refused by measurement as it was built |
 | **Guest data in memory this component owns, with a collector of its own** | **Recommended for the prototype.** Emitted code reads, writes and allocates directly, and holds no managed reference. It costs a collector, and every library class that keeps a guest value has to say so |
 | Generate .NET IL and let the JIT compile it | Excluded: rule B5 forbids it, a Native AOT host cannot do it, and there would be no artifact to verify |

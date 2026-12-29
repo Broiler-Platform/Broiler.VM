@@ -20,7 +20,8 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | NAT-2 WebAssembly, wholly native | `In progress` | **Every clause met on retained evidence; not accepted.** On Linux and Windows the pinned suite gives every verdict the bytecode form gives with nothing dispatched, and random programs of several units stop at the same instruction, the same call and the same fuel | [bundle nat-2-001](evidence/nat-2-001/README.md) |
 | NAT-3 JavaScript's core | `In progress` | Built, **refused by [the rule](evidence/nat-0-001/decision-rule.md) three times, and landed by the owner's decision D7**; not accepted. Each refusal is of clause 3, that the bytecode form has not moved; the last is of one program, whose instructions did not change. **That clause stays unmet.** Clause 2, that the native form is not slower, held for every program each time, and every other clause is met on retained evidence | [bundle nat-3-001](evidence/nat-3-001/README.md) |
 | NAT-4 All of JavaScript | `In progress` | **Every clause met on retained evidence; not accepted.** The whole of test262 gives the bytecode form's verdict on every variant on Linux and Windows, no instruction is dispatched in any program counted, and nothing in the form can dispatch one. Regular expressions are the exception decision D4 names | [bundle nat-4-001](evidence/nat-4-001/README.md) |
-| NAT-5 to NAT-9 | `Not started` | all | none |
+| NAT-5 Decide where guest data lives | `In progress` | The rule it is decided by is committed; nothing is prototyped or measured yet | [bundle nat-5-001](evidence/nat-5-001/README.md) |
+| NAT-6 to NAT-9 | `Not started` | all | none |
 | NAT-10, NAT-11 | `Not started` | optional; NAT-10 waits on D4 | none |
 
 ## Decisions
