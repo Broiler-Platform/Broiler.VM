@@ -40,6 +40,9 @@ EVERY = DATA + ALLOCATION + BOUNDARY + REPORTED
 OCTANE = ["richards", "deltablue", "crypto", "raytrace", "earley-boyer", "regexp", "splay", "navier-stokes", "pdfjs", "gbemu", "code-load", "box2d",
           "typescript", "mandreel", "zlib"]
 WARM, RETAINED = 3, 7
+
+# The same for every arm. `cycle-through-library` spends the default in arm K: the profile charges a Map and never gives the charge back.
+LIVE = "4000000000"
 SHARES = re.compile(r"^broiler-js: entries all=(\d+) owned=(\d+) pinned=(\d+)$", re.MULTILINE)
 
 
@@ -72,7 +75,7 @@ def child(binary, program, *options, fuel="40000000000", stress=False):
     """One run: its exit code, its output, its errors, its milliseconds and its largest resident size."""
     environment = dict(os.environ, **({"BROILER_OWNED_STRESS": "1"} if stress else {}))
     began = time.perf_counter_ns()
-    process = subprocess.Popen([binary, "--native", "--fuel", str(fuel), "--wall", "600000", *options, str(program)], text=True, cwd=ROOT,
+    process = subprocess.Popen([binary, "--native", "--fuel", str(fuel), "--wall", "600000", "--live-bytes", LIVE, *options, str(program)], text=True, cwd=ROOT,
                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=environment)
     output, errors = process.stdout.read(), process.stderr.read()
     _, status, usage = os.wait4(process.pid, 0)
