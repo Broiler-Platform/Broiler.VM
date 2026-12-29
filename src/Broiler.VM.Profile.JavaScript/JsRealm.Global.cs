@@ -92,11 +92,11 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>Defines <c>parseInt</c>, <c>parseFloat</c>, <c>isNaN</c> and <c>isFinite</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=475E3E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=2C3935
     // Broiler-Human:        PENDING
     private void SetupGlobalNumericFunctions(JsObject host)
     {
-        Method(host, "parseInt", 2, static (engine, thisValue, arguments) =>
+        Direct(host, "parseInt", 2, static (engine, thisValue, arguments) =>
         {
             var text = engine.ToStringValue(ArgOfGlobal(arguments, 0));
             var radix = engine.ToInt32(ArgOfGlobal(arguments, 1));
@@ -108,7 +108,7 @@ internal sealed partial class JsRealm
             return JsValue.Number(NumberParsing.ParseInt(text, radix, engine.WorkCharge));
         });
 
-        Method(host, "parseFloat", 1, static (engine, thisValue, arguments) =>
+        Direct(host, "parseFloat", 1, static (engine, thisValue, arguments) =>
         {
             var text = engine.ToStringValue(ArgOfGlobal(arguments, 0));
             engine.Charge(1UL);
@@ -265,9 +265,9 @@ internal sealed partial class JsRealm
     internal JsObject Harness { get; private set; } = null!;
 
     /// <summary>Reads one argument, answering <c>undefined</c> past the end.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7DAE04
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=DB665E
     // Broiler-Human:        PENDING
-    private static JsValue ArgOfGlobal(JsValue[] arguments, int at) =>
+    private static JsValue ArgOfGlobal(System.ReadOnlySpan<JsValue> arguments, int at) =>
         at < arguments.Length ? arguments[at] : JsValue.Undefined;
 
     /// <summary>Defines a method on <paramref name="host"/> that refuses with a TypeError.</summary>

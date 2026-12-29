@@ -728,7 +728,7 @@ internal sealed class JsUniversalState(JsProgram program, JsUniversalCode code, 
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2A6581
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=581B88
     // Broiler-Falsified-If: two calls for one unit answer different steps
     // Broiler-Human:        PENDING
     private JsCellUnit? Lower(int unit)
@@ -744,7 +744,7 @@ internal sealed class JsUniversalState(JsProgram program, JsUniversalCode code, 
 
         var read = image ??= Image();
         var grouped = handlers ??= JsBaselineBlocks.GroupHandlerOffsets(read);
-        return JsCellLowering.Lower(read, unit, grouped.Of(unit), words ? Code.RowsFrom[unit] : -1, typed && !words ? Costs(unit) : null);
+        return JsCellLowering.Lower(read, Program.Names, unit, grouped.Of(unit), words ? Code.RowsFrom[unit] : -1, typed && !words ? Costs(unit) : null);
     }
 
     /// <summary>What the unit's instructions cost in its typed body.</summary>

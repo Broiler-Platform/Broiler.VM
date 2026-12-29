@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   22
-// Annotated:        22/22
+// Relevant units:   24
+// Annotated:        24/24
 // Exempt:           26
-// Human-reviewed:   0/22
+// Human-reviewed:   0/24
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  3/10 max
-// Unverified:       22
+// Unverified:       24
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -505,6 +505,23 @@ internal sealed partial class JsRealm
     // Broiler-Human:        PENDING
     internal void Method(JsObject host, string name, int arity, JsNativeBody body) =>
         host.SetOwnProperty(name, JsProperty.Data(JsValue.Object(Native(name, arity, body)), JsPropertyAttributes.Writable | JsPropertyAttributes.Configurable));
+
+    /// <summary>Defines a built-in method that calls the function it is called on.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=A655DD
+    // Broiler-Human:        PENDING
+    private void Forwarding(JsObject host, string name, int arity, JsForwards forwards, JsNativeBody body) =>
+        host.SetOwnProperty(
+            name,
+            JsProperty.Data(
+                JsValue.Object(new JsNativeFunction(this, FunctionPrototype, name, arity, body) { Forwards = forwards }), JsPropertyAttributes.Writable | JsPropertyAttributes.Configurable));
+
+    /// <summary>Defines a built-in method that keeps none of its arguments.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=185FA5
+    // Broiler-Human:        PENDING
+    internal void Direct(JsObject host, string name, int arity, JsDirectBody body, Broiler.VM.Ubc.UbcCellAct act = Broiler.VM.Ubc.UbcCellAct.None) =>
+        host.SetOwnProperty(
+            name,
+            JsProperty.Data(JsValue.Object(new JsNativeFunction(this, FunctionPrototype, name, arity, body) { Act = act }), JsPropertyAttributes.Writable | JsPropertyAttributes.Configurable));
 
     /// <summary>Defines a built-in constructor on the global object and links its prototype.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=1C829F

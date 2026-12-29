@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   51
-// Annotated:        51/51
-// Exempt:           41
-// Human-reviewed:   0/51
+// Relevant units:   59
+// Annotated:        59/59
+// Exempt:           47
+// Human-reviewed:   0/59
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         5/5
 // Resource impact:  2/10 max
-// Unverified:       51
+// Unverified:       59
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -334,6 +334,39 @@ internal abstract class JsFunction : JsObject
 // Broiler-Human:        PENDING
 internal delegate JsValue JsNativeBody(JsEngine engine, JsValue thisValue, JsValue[] arguments);
 
+/// <summary>The body of a built-in that keeps none of its arguments, so that nobody has to gather them in an array for it.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=160CAE
+// Broiler-Human:        PENDING
+internal delegate JsValue JsDirectBody(JsEngine engine, JsValue thisValue, System.ReadOnlySpan<JsValue> arguments);
+
+/// <summary>Whether a built-in calls the function it is itself called on, and where that one's arguments are.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5C2299
+// Broiler-Human:        PENDING
+internal enum JsForwards : byte
+{
+    None = 0,
+
+    /// <summary><c>Function.prototype.call</c>: behind the receiver.</summary>
+    Listed = 1,
+
+    /// <summary><c>Function.prototype.apply</c>: in an object like an array.</summary>
+    Gathered = 2,
+}
+
+/// <summary>A few values next to each other where they are needed, and in no array.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=35BB1D
+// Broiler-Human:        PENDING
+[System.Runtime.CompilerServices.InlineArray(Most)]
+internal struct JsOperands
+{
+    /// <summary>How many there are.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5FFC74
+    // Broiler-Human:        PENDING
+    internal const int Most = 4;
+
+    private JsValue first;
+}
+
 /// <summary>A built-in function: a delegate, with no bytecode behind it.</summary>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4274F1
 // Broiler-Human:        PENDING
@@ -344,9 +377,11 @@ internal sealed class JsNativeFunction : JsFunction
     // Broiler-Human:        PENDING
     internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=43F43F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5387B9
     // Broiler-Human:        PENDING
-    private readonly JsNativeBody body;
+    private readonly JsNativeBody? body;
+
+    private readonly JsDirectBody? direct;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=617886
     // Broiler-Human:        PENDING
@@ -410,11 +445,37 @@ internal sealed class JsNativeFunction : JsFunction
     // Broiler-Human:        PENDING
     internal override bool IsHtmlDda => EmulatesUndefined;
 
+    /// <summary>Creates a built-in whose arguments may be anywhere.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4248C5
+    // Broiler-Human:        PENDING
+    internal JsNativeFunction(JsRealm realm, JsObject? prototype, string name, int arity, JsDirectBody direct) : this(realm, prototype, name, arity, body: null!) =>
+        this.direct = direct;
+
+    /// <summary>Whether it is called with its arguments where they are.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7CF6B0
+    // Broiler-Human:        PENDING
+    internal bool IsDirect => direct is not null;
+
+    /// <summary>What emitted code does itself where this is called.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3B3A8F
+    // Broiler-Human:        PENDING
+    internal Broiler.VM.Ubc.UbcCellAct Act { get; init; }
+
+    /// <summary>What it does with the function it is called on.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D23412
+    // Broiler-Human:        PENDING
+    internal JsForwards Forwards { get; init; }
+
+    /// <summary>Runs such a built-in as a call.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3DC8CA
+    // Broiler-Human:        PENDING
+    internal JsValue CallDirect(JsEngine engine, JsValue thisValue, System.ReadOnlySpan<JsValue> arguments) => direct!(engine, thisValue, arguments);
+
     /// <summary>Runs the built-in as a call.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=73DC8E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A4F1AA
     // Broiler-Human:        PENDING
     internal JsValue Call(JsEngine engine, JsValue thisValue, JsValue[] arguments) =>
-        body(engine, thisValue, arguments);
+        direct is null ? body!(engine, thisValue, arguments) : direct(engine, thisValue, arguments);
 
     /// <summary>Runs the built-in as a construction.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E27AED

@@ -75,7 +75,7 @@ internal struct JsValueCell
     {
         Size = Bytes, Number = 0, Tag = 8, NumberTag = (byte)JsType.Number, TruthTag = (byte)JsType.Boolean, LastPlain = (byte)JsType.Number,
         EmptyTag = (byte)JsType.Empty, MissingTag = (byte)JsType.Undefined, NoReceiverTag = (byte)JsType.Null, ObjectTag = (byte)JsType.Object,
-        EnterTag = (byte)Enterable, LaidTag = (byte)Laid, EnterCost = JsEngine.EnterCost, ConstructCost = 8,
+        EnterTag = (byte)Enterable, LaidTag = (byte)Laid, TextTag = (byte)JsType.String, EnterCost = JsEngine.EnterCost, ConstructCost = 8,
     };
 
     /// <summary>Whether a cell lies in this process as <see cref="Shape"/> says.</summary>
@@ -128,7 +128,7 @@ internal sealed unsafe class JsUnitRow
 internal sealed unsafe class JsProgramRows(JsProgram program, JsUnitRow?[] units, byte[] memory, JsValueCell* held, byte* sites, int count)
 {
     /// <summary>Has every instruction forget a layout whose number is taken back.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=627D1A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=14792E
     // Broiler-Falsified-If: an instruction remembers such a number afterwards
     // Broiler-Human:        PENDING
     internal void Forget(byte[] states)
@@ -139,7 +139,7 @@ internal sealed unsafe class JsProgramRows(JsProgram program, JsUnitRow?[] units
             var layout = *(int*)(way + UbcSite.Form);
 
             // Zero is what a site has that is about no layout.
-            if (layout is UbcSite.Nothing or 0)
+            if (layout <= 0)
             {
                 continue;
             }
@@ -224,7 +224,7 @@ internal sealed unsafe partial class JsMemory
     /// <summary>Whether every routine and every block collects, and what is given back is written over.</summary>
     internal bool Stress { get; }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1B73C6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E3C5CB
     // Broiler-Falsified-If: emitted code finds a free block, a domain or a receiver of another instance's there
     // Broiler-Human:        PENDING
     internal JsMemory(JsEngine engine, IVmMeter meter, bool stress)
@@ -251,6 +251,10 @@ internal sealed unsafe partial class JsMemory
         held = new object?[256];
         ages = new uint[256];
         states = new byte[256];
+        Facts(256);
+        Notes(64);
+        ones = (JsValueCell*)Aligned(Ones * JsValueCell.Bytes, clear: true);
+        *(JsValueCell**)(shared + UbcShared.OnesAt) = ones;
     }
 
     internal byte* Shared => shared;
@@ -451,7 +455,7 @@ internal sealed unsafe partial class JsMemory
     // Broiler-Human:        PENDING
     private const long MostLong = 32 << 20;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=44752B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=21345B
     // Broiler-Falsified-If: the handle names an entry that is still another's
     // Broiler-Human:        PENDING
     private ulong Enlist(object what, int bytes)
@@ -465,11 +469,14 @@ internal sealed unsafe partial class JsMemory
                 Array.Resize(ref held, at * 2);
                 Array.Resize(ref ages, at * 2);
                 Array.Resize(ref states, at * 2);
+                Facts(at * 2);
             }
         }
 
         held[at] = what;
         states[at] = Allocated;
+        facts[at] = new JsHeldFacts { Length = what is string known ? known.Length : 0 };
+
         if (bytes < 2 * LongText)
         {
             weight += bytes;
@@ -528,7 +535,7 @@ internal sealed unsafe partial class JsMemory
         ReadOther(cell, out value);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=47B404
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=CCBD3A
     // Broiler-Human:        PENDING
     private void ReadOther(JsValueCell* cell, out JsValue value)
     {
@@ -547,7 +554,8 @@ internal sealed unsafe partial class JsMemory
                 return;
 
             default:
-                JsValue.Make(out value, cell->Tag, Held(cell->Word));
+                var what = Held(cell->Word);
+                JsValue.Make(out value, cell->Tag, what is JsJoinedText joined ? joined.Whole : what);
                 return;
         }
     }
@@ -567,7 +575,7 @@ internal sealed unsafe partial class JsMemory
         cell->Put(WordOf(in value, out var tag), tag);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=56F455
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=5FB86D
     // Broiler-Human:        PENDING
     private ulong WordOf(in JsValue value, out JsType tag)
     {
@@ -576,7 +584,12 @@ internal sealed unsafe partial class JsMemory
 
         if (tag != JsType.Object)
         {
-            return Enlist(what, what is string text ? WeightOf(text) : 64);
+            if (what is not string text)
+            {
+                return Enlist(what, 64);
+            }
+
+            return text.Length == 1 && text[0] < Ones ? One(text[0]) : Enlist(text, WeightOf(text));
         }
 
         // An object keeps the last handle it was given, which is good while the table says so. A function with a block has none.

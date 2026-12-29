@@ -358,7 +358,7 @@ internal sealed partial class X86CellEmitter
     // Broiler-Human:        PENDING
     private int FrameBytes => checked((cells * layout.Size) + UbcCellFrame.Bytes);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=5E4361
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=335476
     // Broiler-Falsified-If: a frame is entered with a cell the unit's front does not empty, past the stack's limit or the depth given, or in another domain than the block's
     // Broiler-Human:        PENDING
     private void Enter(UbcCellStep step)
@@ -375,7 +375,18 @@ internal sealed partial class X86CellEmitter
         // What has run up is in r13 from here on, and stays there: the unit entered goes on counting in it.
         Test();
         CompareTag(Rbx, callee, layout.EnterTag);
-        asm.Jump(X86Condition.NotEqual, slow);
+
+        if (step.Act == UbcCellAct.None)
+        {
+            asm.Jump(X86Condition.NotEqual, slow);
+        }
+        else
+        {
+            var act = asm.Label();
+            asm.Jump(X86Condition.NotEqual, act);
+            Act(step, act, back, slow);
+        }
+
         Deref(Rbx, callee, Rax, slow);
 
         if (makes)
@@ -439,6 +450,7 @@ internal sealed partial class X86CellEmitter
         WriteImm32(R10, UbcCellFrame.Passed, places.Length - first);
         WriteImm32(R10, UbcCellFrame.From, (int)step.At);
         WriteImm32(R10, UbcCellFrame.Records, 1);
+        WriteImm32(R10, UbcCellFrame.Levels, 1);
         WriteImm32(R10, UbcCellFrame.Beside, 0);
         M(0, true, 0, R15, UbcShared.Owed, 0x83);                       // add qword [r15+Owed], imm8
         asm.Raw((byte)(makes ? layout.ConstructCost : layout.EnterCost));
@@ -491,7 +503,7 @@ internal sealed partial class X86CellEmitter
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=E09B97
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=EC41C0
     // Broiler-Falsified-If: a frame returns to another frame's address, or a constructor's answer that is no object is taken
     // Broiler-Human:        PENDING
     private void Leave(in UbcCellPlace place)
@@ -504,8 +516,8 @@ internal sealed partial class X86CellEmitter
         CompareTag(Rbx, UbcCellFrame.Made, layout.MissingTag);
         asm.Jump(X86Condition.NotEqual, made);
         asm.Bind(go);
-        M(0, false, 0, R15, UbcShared.Depth, 0x83);                     // add dword [r15+Depth], 1
-        asm.Raw(1);
+        Read32(Rcx, Rbx, UbcCellFrame.Levels);
+        M(0, false, Rcx, R15, UbcShared.Depth, 0x01);                   // add [r15+Depth], ecx
         Read64(Rcx, Rbx, UbcCellFrame.Back);
         Read64(Rbx, Rbx, UbcCellFrame.Before);
         asm.Raw(0xFF, 0xE1);                                            // jmp rcx

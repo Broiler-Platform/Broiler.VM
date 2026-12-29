@@ -16,6 +16,7 @@
 // GENERATED - DO NOT EDIT MANUALLY
 
 using System;
+using Broiler.VM.Ubc;
 using System.Buffers.Binary;
 using System.Security.Cryptography;
 using Broiler.ECMAScript.Numbers;
@@ -88,7 +89,7 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>Builds <c>Math</c> and defines it on the global object.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=7EAAE2
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=F3009A
     // Broiler-Human:        PENDING
     private void SetupMath()
     {
@@ -112,74 +113,74 @@ internal sealed partial class JsRealm
         math.DefineFrozen("SQRT1_2", JsValue.Number(0.7071067811865476));
         math.DefineFrozen("SQRT2", JsValue.Number(1.4142135623730951));
 
-        Method(math, "abs", 1, static (engine, _, arguments) => JsValue.Number(Math.Abs(MathNumberAt(engine, arguments, 0))));
-        Method(math, "acos", 1, static (engine, _, arguments) => JsValue.Number(Math.Acos(MathNumberAt(engine, arguments, 0))));
-        Method(math, "acosh", 1, static (engine, _, arguments) => JsValue.Number(Math.Acosh(MathNumberAt(engine, arguments, 0))));
-        Method(math, "asin", 1, static (engine, _, arguments) => JsValue.Number(Math.Asin(MathNumberAt(engine, arguments, 0))));
-        Method(math, "asinh", 1, static (engine, _, arguments) => JsValue.Number(Math.Asinh(MathNumberAt(engine, arguments, 0))));
-        Method(math, "atan", 1, static (engine, _, arguments) => JsValue.Number(Math.Atan(MathNumberAt(engine, arguments, 0))));
-        Method(math, "atanh", 1, static (engine, _, arguments) => JsValue.Number(Math.Atanh(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "abs", 1, static (engine, _, arguments) => JsValue.Number(Math.Abs(MathNumberAt(engine, arguments, 0))), UbcCellAct.Magnitude);
+        Direct(math, "acos", 1, static (engine, _, arguments) => JsValue.Number(Math.Acos(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "acosh", 1, static (engine, _, arguments) => JsValue.Number(Math.Acosh(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "asin", 1, static (engine, _, arguments) => JsValue.Number(Math.Asin(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "asinh", 1, static (engine, _, arguments) => JsValue.Number(Math.Asinh(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "atan", 1, static (engine, _, arguments) => JsValue.Number(Math.Atan(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "atanh", 1, static (engine, _, arguments) => JsValue.Number(Math.Atanh(MathNumberAt(engine, arguments, 0))));
 
         // The arguments are coerced left to right, which is observable through a valueOf.
-        Method(math, "atan2", 2, static (engine, _, arguments) => JsValue.Number(Math.Atan2(MathNumberAt(engine, arguments, 0), MathNumberAt(engine, arguments, 1))));
+        Direct(math, "atan2", 2, static (engine, _, arguments) => JsValue.Number(Math.Atan2(MathNumberAt(engine, arguments, 0), MathNumberAt(engine, arguments, 1))));
 
         // CORRECTLY ROUNDED, so a perfect cube answers its own root: `Math.cbrt(27) === 3`, where
         // the platform's `3.0000000000000004` is conforming too but reads as a defect to a program
         // that compares a cube root against an integer.
-        Method(math, "cbrt", 1, static (engine, _, arguments) => JsValue.Number(MathKernels.Cbrt(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "cbrt", 1, static (engine, _, arguments) => JsValue.Number(MathKernels.Cbrt(MathNumberAt(engine, arguments, 0))));
 
-        Method(math, "ceil", 1, static (engine, _, arguments) => JsValue.Number(Math.Ceiling(MathNumberAt(engine, arguments, 0))));
-        Method(math, "clz32", 1, static (engine, _, arguments) => JsValue.Number(MathLeadingZeros(engine.ToUint32(ArgOfMath(arguments, 0)))));
-        Method(math, "cos", 1, static (engine, _, arguments) => JsValue.Number(Math.Cos(MathNumberAt(engine, arguments, 0))));
-        Method(math, "cosh", 1, static (engine, _, arguments) => JsValue.Number(Math.Cosh(MathNumberAt(engine, arguments, 0))));
-        Method(math, "exp", 1, static (engine, _, arguments) => JsValue.Number(Math.Exp(MathNumberAt(engine, arguments, 0))));
-        Method(math, "expm1", 1, static (engine, _, arguments) => JsValue.Number(MathKernels.Expm1(MathNumberAt(engine, arguments, 0))));
-        Method(math, "floor", 1, static (engine, _, arguments) => JsValue.Number(Math.Floor(MathNumberAt(engine, arguments, 0))));
-        Method(math, "fround", 1, static (engine, _, arguments) => JsValue.Number((double)(float)MathNumberAt(engine, arguments, 0)));
+        Direct(math, "ceil", 1, static (engine, _, arguments) => JsValue.Number(Math.Ceiling(MathNumberAt(engine, arguments, 0))), UbcCellAct.Ceiling);
+        Direct(math, "clz32", 1, static (engine, _, arguments) => JsValue.Number(MathLeadingZeros(engine.ToUint32(ArgOfMath(arguments, 0)))));
+        Direct(math, "cos", 1, static (engine, _, arguments) => JsValue.Number(Math.Cos(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "cosh", 1, static (engine, _, arguments) => JsValue.Number(Math.Cosh(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "exp", 1, static (engine, _, arguments) => JsValue.Number(Math.Exp(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "expm1", 1, static (engine, _, arguments) => JsValue.Number(MathKernels.Expm1(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "floor", 1, static (engine, _, arguments) => JsValue.Number(Math.Floor(MathNumberAt(engine, arguments, 0))), UbcCellAct.Floor);
+        Direct(math, "fround", 1, static (engine, _, arguments) => JsValue.Number((double)(float)MathNumberAt(engine, arguments, 0)));
 
         // HALF PRECISION, WHICH THE LANGUAGE ADDED FOR THE SAME REASON IT ADDED `fround`: a program
         // that stores numbers in a Float16Array wants to know what a value will become before it
         // stores it. So it is the SAME conversion the Float16Array and the DataView accessors
         // store through - the shared library's `Float16` - and a value this answers is exactly the
         // value a store would keep.
-        Method(math, "f16round", 1, static (engine, _, arguments) => JsValue.Number(Float16.Round(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "f16round", 1, static (engine, _, arguments) => JsValue.Number(Float16.Round(MathNumberAt(engine, arguments, 0))));
 
         // AN EXACTLY ROUNDED SUM, which is not what a loop of additions gives: adding left to right
         // rounds at every step and the errors accumulate, so `0.1 + 0.2 + 0.3` and
         // `0.3 + 0.2 + 0.1` differ. The shared library's `PreciseSum` carries the exact value and
         // rounds it once, at the end; the iteration is this file's.
-        Method(math, "sumPrecise", 1, static (engine, _, arguments) => JsValue.Number(MathSumPrecise(engine, MathArgumentAt(arguments, 0))));
+        Direct(math, "sumPrecise", 1, static (engine, _, arguments) => JsValue.Number(MathSumPrecise(engine, MathArgumentAt(arguments, 0))));
         Method(math, "hypot", 2, static (engine, _, arguments) => JsValue.Number(MathKernels.Hypot(MathHypotOperands(engine, arguments))));
-        Method(math, "imul", 2, static (engine, _, arguments) => JsValue.Number(MathIntegerProduct(engine, arguments)));
-        Method(math, "log", 1, static (engine, _, arguments) => JsValue.Number(Math.Log(MathNumberAt(engine, arguments, 0))));
-        Method(math, "log1p", 1, static (engine, _, arguments) => JsValue.Number(MathKernels.Log1p(MathNumberAt(engine, arguments, 0))));
-        Method(math, "log10", 1, static (engine, _, arguments) => JsValue.Number(Math.Log10(MathNumberAt(engine, arguments, 0))));
-        Method(math, "log2", 1, static (engine, _, arguments) => JsValue.Number(Math.Log2(MathNumberAt(engine, arguments, 0))));
-        Method(math, "max", 2, static (engine, _, arguments) => JsValue.Number(MathLargest(engine, arguments)));
-        Method(math, "min", 2, static (engine, _, arguments) => JsValue.Number(MathSmallest(engine, arguments)));
-        Method(math, "pow", 2, static (engine, _, arguments) => JsValue.Number(MathKernels.Power(MathNumberAt(engine, arguments, 0), MathNumberAt(engine, arguments, 1))));
+        Direct(math, "imul", 2, static (engine, _, arguments) => JsValue.Number(MathIntegerProduct(engine, arguments)));
+        Direct(math, "log", 1, static (engine, _, arguments) => JsValue.Number(Math.Log(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "log1p", 1, static (engine, _, arguments) => JsValue.Number(MathKernels.Log1p(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "log10", 1, static (engine, _, arguments) => JsValue.Number(Math.Log10(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "log2", 1, static (engine, _, arguments) => JsValue.Number(Math.Log2(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "max", 2, static (engine, _, arguments) => JsValue.Number(MathLargest(engine, arguments)), UbcCellAct.Greater);
+        Direct(math, "min", 2, static (engine, _, arguments) => JsValue.Number(MathSmallest(engine, arguments)), UbcCellAct.Lesser);
+        Direct(math, "pow", 2, static (engine, _, arguments) => JsValue.Number(MathKernels.Power(MathNumberAt(engine, arguments, 0), MathNumberAt(engine, arguments, 1))));
 
         // The only member that reads and writes realm state, so the only lambda that is not static.
         Method(math, "random", 0, (_, _, _) => JsValue.Number(MathNextRandom()));
-        Method(math, "round", 1, static (engine, _, arguments) => JsValue.Number(MathKernels.Round(MathNumberAt(engine, arguments, 0))));
-        Method(math, "sign", 1, static (engine, _, arguments) => JsValue.Number(MathSignOf(MathNumberAt(engine, arguments, 0))));
-        Method(math, "sin", 1, static (engine, _, arguments) => JsValue.Number(Math.Sin(MathNumberAt(engine, arguments, 0))));
-        Method(math, "sinh", 1, static (engine, _, arguments) => JsValue.Number(Math.Sinh(MathNumberAt(engine, arguments, 0))));
-        Method(math, "sqrt", 1, static (engine, _, arguments) => JsValue.Number(Math.Sqrt(MathNumberAt(engine, arguments, 0))));
-        Method(math, "tan", 1, static (engine, _, arguments) => JsValue.Number(Math.Tan(MathNumberAt(engine, arguments, 0))));
-        Method(math, "tanh", 1, static (engine, _, arguments) => JsValue.Number(Math.Tanh(MathNumberAt(engine, arguments, 0))));
-        Method(math, "trunc", 1, static (engine, _, arguments) => JsValue.Number(Math.Truncate(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "round", 1, static (engine, _, arguments) => JsValue.Number(MathKernels.Round(MathNumberAt(engine, arguments, 0))), UbcCellAct.Round);
+        Direct(math, "sign", 1, static (engine, _, arguments) => JsValue.Number(MathSignOf(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "sin", 1, static (engine, _, arguments) => JsValue.Number(Math.Sin(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "sinh", 1, static (engine, _, arguments) => JsValue.Number(Math.Sinh(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "sqrt", 1, static (engine, _, arguments) => JsValue.Number(Math.Sqrt(MathNumberAt(engine, arguments, 0))), UbcCellAct.Root);
+        Direct(math, "tan", 1, static (engine, _, arguments) => JsValue.Number(Math.Tan(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "tanh", 1, static (engine, _, arguments) => JsValue.Number(Math.Tanh(MathNumberAt(engine, arguments, 0))));
+        Direct(math, "trunc", 1, static (engine, _, arguments) => JsValue.Number(Math.Truncate(MathNumberAt(engine, arguments, 0))), UbcCellAct.Truncate);
     }
 
     /// <summary>The argument at <paramref name="at"/>, or <c>undefined</c> when there is none.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=760962
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=0A9DAA
     // Broiler-Human:        PENDING
-    private static JsValue ArgOfMath(JsValue[] arguments, int at) => at < arguments.Length ? arguments[at] : JsValue.Undefined;
+    private static JsValue ArgOfMath(ReadOnlySpan<JsValue> arguments, int at) => at < arguments.Length ? arguments[at] : JsValue.Undefined;
 
     /// <summary>The argument at <paramref name="at"/> as a Number, which may run guest code.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=F3B6A0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=518110
     // Broiler-Human:        PENDING
-    private static double MathNumberAt(JsEngine engine, JsValue[] arguments, int at) =>
+    private static double MathNumberAt(JsEngine engine, ReadOnlySpan<JsValue> arguments, int at) =>
         engine.ToNumber(ArgOfMath(arguments, at));
 
     /// <summary>The specification's <c>Math.sign</c>, which answers a signed zero for a signed zero.</summary>
@@ -205,9 +206,9 @@ internal sealed partial class JsRealm
     /// compares anything. The <c>-0</c> clause exists because <c>+0 &gt; -0</c> is false: the two
     /// compare equal and only their sign bits tell them apart.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=BFD5A1
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=00B660
     // Broiler-Human:        PENDING
-    private static double MathLargest(JsEngine engine, JsValue[] arguments)
+    private static double MathLargest(JsEngine engine, ReadOnlySpan<JsValue> arguments)
     {
         var largest = double.NegativeInfinity;
         var sawNotANumber = false;
@@ -237,9 +238,9 @@ internal sealed partial class JsRealm
     /// The specification's <c>Math.min</c>: <c>+&#8734;</c> for no arguments, <c>NaN</c> when any
     /// argument is <c>NaN</c>, and <c>-0</c> in preference to <c>+0</c>.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=2E49D7
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=3C0611
     // Broiler-Human:        PENDING
-    private static double MathSmallest(JsEngine engine, JsValue[] arguments)
+    private static double MathSmallest(JsEngine engine, ReadOnlySpan<JsValue> arguments)
     {
         var smallest = double.PositiveInfinity;
         var sawNotANumber = false;
@@ -312,9 +313,9 @@ internal sealed partial class JsRealm
     /// is written <c>unchecked</c> even though this assembly does not compile with overflow checks
     /// on. Someone turning them on later should not turn this into a throw.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=5FD3FE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=49E46D
     // Broiler-Human:        PENDING
-    private static double MathIntegerProduct(JsEngine engine, JsValue[] arguments)
+    private static double MathIntegerProduct(JsEngine engine, ReadOnlySpan<JsValue> arguments)
     {
         var left = engine.ToInt32(ArgOfMath(arguments, 0));
         var right = engine.ToInt32(ArgOfMath(arguments, 1));
@@ -350,9 +351,9 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>Reads one argument, which the caller may not have supplied.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=270320
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=BFCEF7
     // Broiler-Human:        PENDING
-    private static JsValue MathArgumentAt(JsValue[] arguments, int at) =>
+    private static JsValue MathArgumentAt(ReadOnlySpan<JsValue> arguments, int at) =>
         at < arguments.Length ? arguments[at] : JsValue.Undefined;
 
     /// <summary>The count of elements at which <c>Math.sumPrecise</c> stops: 2^53.</summary>

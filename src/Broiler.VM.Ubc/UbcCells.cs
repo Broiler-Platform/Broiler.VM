@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   64
-// Annotated:        64/64
-// Exempt:           118
-// Human-reviewed:   0/64
+// Relevant units:   72
+// Annotated:        72/72
+// Exempt:           136
+// Human-reviewed:   0/72
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         6/6
 // Resource impact:  0/10 max
-// Unverified:       64
+// Unverified:       72
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -66,6 +66,11 @@ public sealed class UbcCellLayout
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=30581B
     // Broiler-Human:        PENDING
     public required byte LaidTag { get; init; }
+
+    /// <summary>The tag of a text, which a handle names.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=869F51
+    // Broiler-Human:        PENDING
+    public required byte TextTag { get; init; }
 
     /// <summary>What entering a unit costs beside the instruction that does it.</summary>
     public required int EnterCost { get; init; }
@@ -367,6 +372,12 @@ public struct UbcCellStep
 
     /// <summary>The slot of the record.</summary>
     public int Slot;
+
+    /// <summary>What the call may be, and what it costs then beside its instruction.</summary>
+    public UbcCellAct Act;
+
+    /// <inheritdoc cref="Act"/>
+    public int Cost;
 
     /// <summary>What a step takes that has more than two operands, or one that is not always a cell.</summary>
     public UbcCellPlace[]? Places;
@@ -690,6 +701,14 @@ public static class UbcSite
     // Broiler-Human:        PENDING
     public const int Nothing = -1;
 
+    /// <summary>
+    /// What a site has for a layout that is about values which name no laid block: every text of the domain in <see cref="Word"/>, or the one value whose word that is, by a handle or by a
+    /// block that can be entered. <see cref="How"/> is the offset of a note (<see cref="UbcShared.NotesAt"/>), or <see cref="Long"/> for a text's length.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=849853
+    // Broiler-Human:        PENDING
+    public const int Text = -2, Handled = -3, Entered = -4;
+
     /// <summary>For <see cref="How"/>: the cell at the word, and the block's length.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=711FF0
     // Broiler-Human:        PENDING
@@ -699,6 +718,76 @@ public static class UbcSite
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C5829F
     // Broiler-Human:        PENDING
     public const int Added = int.MinValue;
+}
+
+/// <summary>
+/// What emitted code does itself where a call is of a function the family knows: the one whose word the table at <see cref="UbcShared.ActsAt"/> has for it. The operands behind the callee
+/// are the receiver and the arguments; the family's routine is asked for any it is not written for.
+/// </summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1F0A59
+// Broiler-Human:        PENDING
+public enum UbcCellAct : byte
+{
+    /// <summary>Nothing: the call is entered or asked of the routine.</summary>
+    None = 0,
+
+    /// <summary>The largest whole number that is not above the argument.</summary>
+    Floor,
+
+    /// <summary>The smallest that is not below it.</summary>
+    Ceiling,
+
+    /// <summary>The argument without its fraction.</summary>
+    Truncate,
+
+    /// <summary>The nearest whole number, the higher of two; with the argument's sign.</summary>
+    Round,
+
+    /// <summary>The square root.</summary>
+    Root,
+
+    /// <summary>The argument without its sign.</summary>
+    Magnitude,
+
+    /// <summary>The greater of two arguments, and zero above its negative.</summary>
+    Greater,
+
+    /// <summary>The lesser.</summary>
+    Lesser,
+
+    /// <summary>The unit of the text at the argument, as a number.</summary>
+    UnitAt,
+
+    /// <summary>The same as a text of one unit, from the cells at <see cref="UbcShared.OnesAt"/>.</summary>
+    TextAt,
+
+    /// <summary>The text of the one unit the argument is.</summary>
+    TextOf,
+
+    /// <summary>Puts the argument behind the last element of a listed block, and answers how many there are.</summary>
+    Push,
+
+    /// <summary>Takes the last away, and answers with it.</summary>
+    Pop,
+
+    /// <summary>How many there are of these.</summary>
+    Count,
+}
+
+/// <summary>What emitted code may know of a value that a handle names.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2923E0
+// Broiler-Human:        PENDING
+public static class UbcHeld
+{
+    /// <summary>For a text, the address of its units, sixteen bits each, or zero while they lie where no address holds; and how many there are.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B8A166
+    // Broiler-Human:        PENDING
+    public const int Units = 0, Length = 8;
+
+    /// <summary>The bytes of one. Those from twelve to sixteen are the family's.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9BDBD3
+    // Broiler-Human:        PENDING
+    public const int Bytes = 16;
 }
 
 /// <summary>What is known of a unit wherever it is entered from: a row of a table the family keeps for each program.</summary>
@@ -747,6 +836,11 @@ public static class UbcCellFrame
     // Broiler-Human:        PENDING
     public const int Beside = -84, Records = -88, Origin = -92;
 
+    /// <summary>How many levels of call depth the frame holds: one, unless what called it was itself called by the caller.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AC6895
+    // Broiler-Human:        PENDING
+    public const int Levels = -96;
+
     /// <summary>The bytes below the first cell.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CE75F7
     // Broiler-Human:        PENDING
@@ -784,9 +878,19 @@ public static class UbcShared
     public const int EpochAt = 88;
 
     /// <summary>The first free block of each size.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F348CE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0DDD80
     // Broiler-Human:        PENDING
-    public const int Lists = 96;
+    public const int Lists = 128;
+
+    /// <summary>The addresses of what is known of each handle (<see cref="UbcHeld"/>), by the low half of its word, and of the cells sites have notes in.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=AA8954
+    // Broiler-Human:        PENDING
+    public const int HeldAt = 96, NotesAt = 104;
+
+    /// <summary>The addresses of the words of the functions this domain has for each <see cref="UbcCellAct"/>, and of a cell for each text of one unit below 256.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3DA400
+    // Broiler-Human:        PENDING
+    public const int ActsAt = 112, OnesAt = 120;
 
     /// <summary>The bytes of all of it.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=523858

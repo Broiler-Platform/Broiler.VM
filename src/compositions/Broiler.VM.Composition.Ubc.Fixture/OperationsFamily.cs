@@ -31,7 +31,7 @@ internal struct OperationsFamily : IUbcFamily
     internal static VmFeatureManifestId Canonical { get; } = VmFeatureManifestId.Parse(Identity + ".canonical");
 
     internal static UbcFamilyRegistration<OperationsFamily> Registration { get; } =
-        new(Identity, [Table(Propagating, false), Table(Canonical, true)], new Admitting(), authoredUbcContractVersion: 7);
+        new(Identity, [Table(Propagating, false), Table(Canonical, true)], new Admitting(), authoredUbcContractVersion: 8);
 
     internal static VmProfileDescriptor Descriptor(UbcForm form) =>
         UbcDescriptors.Build(Registration, Declaration(), UbcEmitterSet.Create(form));

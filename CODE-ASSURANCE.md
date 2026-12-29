@@ -13,14 +13,14 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 345 |
-| Files carrying an annotation | 345 |
-| Code units | 12528 |
-| Relevant | 7265 |
-| Exempt by predicate | 5263 |
-| Annotated | 7265 of 7265 (100%) |
-| Human reviewed | 0 of 7265 (0%) |
-| Unverified | 7265 |
+| Files scanned | 347 |
+| Files carrying an annotation | 347 |
+| Code units | 12654 |
+| Relevant | 7337 |
+| Exempt by predicate | 5317 |
+| Annotated | 7337 of 7337 (100%) |
+| Human reviewed | 0 of 7337 (0%) |
+| Unverified | 7337 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 7265 |
+| HUMAN_PENDING | 7337 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5263 |
+| EXEMPT | 5317 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1390 |
-| Low | 7384 |
+| Low | 7462 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -50,10 +50,10 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1728 |
-| Medium | 4553 |
-| High | 2182 |
-| Critical | 340 |
+| Low | 1751 |
+| Medium | 4583 |
+| High | 2200 |
+| Critical | 347 |
 | *not annotated* | 0 |
 
 ## Resource impact
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.5 / 10 |
-| Units scored | 7265 |
+| Units scored | 7337 |
 
 ## High-security review areas
 
@@ -196,6 +196,20 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.X86Assembler.Offset(int)` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86Assembler.Relative(int)` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86Assembler.Finish()` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Act(UbcCellStep, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Argument(int, in UbcCellPlace, bool, int)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Address(in UbcCellPlace, int)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Copied(in UbcCellPlace, bool)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Common(ulong)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Common()` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Whole(UbcCellAct)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Between(bool)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Counted(int)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.UnitIn(int)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Text(int)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Pushing()` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Popping()` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Matching()` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Write(UbcCellUnit)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Step(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, human line PENDING
@@ -217,7 +231,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Truth(UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Holds(int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Laid(in UbcCellPlace, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Laid(in UbcCellPlace, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Epoch(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Known(in UbcCellStep, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Field(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
@@ -228,6 +242,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.X86CellEmitter.SetElement(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Raw(int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Reading()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Noting()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Writing()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Making()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Named(byte)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
@@ -910,7 +925,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsTypedCosts` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsTypedCosts.Read(JsUniversalCode, int, int, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
-- `Broiler.VM.Profile.JavaScript.JsCellLowering.Lower(JsNativeProgramImage, int, ReadOnlySpan<uint>, int, JsTypedCosts?)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Lower(JsNativeProgramImage, string[], int, ReadOnlySpan<uint>, int, JsTypedCosts?)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Typed(JsTypedCosts)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Begins()` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Bound(int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
@@ -927,6 +942,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Instruction(int, ref int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Require(int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Entered(int, ref int, int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Acts(string, int, out int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Computes(int, UbcCellOperation)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Take(bool, out int, out int, out ulong, out long)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Compared(int, ref int, UbcCellOperation, JsCellRoutine)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
@@ -1151,14 +1167,16 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Pop(byte*)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Beside(long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Keep(byte*, JsFrameBeside)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Forward(View, JsForwards, JsScriptFunction, int[], nint)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Enter(View, JsScriptFunction, in JsValue, int[], int, in JsValue?, nint, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
-- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Entered(View, JsScriptFunction, JsUnitRow, ulong, byte*, in JsValue, JsValue[], ulong, nint)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Entered(View, JsScriptFunction, JsUnitRow, ulong, byte*, in JsValue, JsValue[], ulong, nint, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Deepen()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.CallInPlace(View, JsScriptFunction, JsValue, JsValue[], bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.View.Beside` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Lies(View, int, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Tell(byte*, int, int, ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberRead(View, int, JsObject, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberNoted(View, int, in JsValue, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberWrite(View, int, JsObject, string, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberAdded(View, int, JsObject, JsShape, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberMaking(View, int, int, int, ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, human line PENDING
@@ -1451,6 +1469,13 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsMemory.WriteElement(JsArray, int, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsMemory.ElementOf(byte*, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsMemory.AddElement(JsArray, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Ask(JsValueCell*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Join(JsValueCell*, JsValueCell*, string)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.One(char)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Acts(JsNativeFunction)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Lasting()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Note(ulong, JsType, string, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Noted()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsValueCell.Lies()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsProgramRows.Forget(byte[])` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsMemory` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, human line PENDING
@@ -2593,8 +2618,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 2679 |
-| Units required to carry one | 2522 |
+| Units carrying a criterion | 2704 |
+| Units required to carry one | 2547 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -2621,14 +2646,14 @@ that the rule is reviewable in one place rather than in several hundred.
 
 | Case | Units |
 |---|---:|
-| TrivialPropertyOrAccessor | 1665 |
+| TrivialPropertyOrAccessor | 1673 |
 | ParameterAssigningConstructor | 149 |
 | TrivialExpressionBodiedMember | 82 |
 | CompilerSuppliedRecordOrEnumMember | 28 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 1059 |
-| EnumMemberOfADeclaredVocabulary | 2097 |
+| FieldDeclaringStorage | 1087 |
+| EnumMemberOfADeclaredVocabulary | 2115 |
 | DeclaredInSource | 63 |
 
 ## Per-unit exemptions
@@ -2710,7 +2735,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-12528 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12654 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in
@@ -2718,7 +2743,7 @@ this component has moved off `PENDING`. What the manifest adds is that a unit th
 predicate treats as trivial is no longer invisible: a semantic change to one moves a value
 in a generated file the gate compares byte for byte. Rule J7 holds the manifest to the tree.
 
-Beside the units it lists **every covered file** - 345 of them - with a
+Beside the units it lists **every covered file** - 347 of them - with a
 fingerprint over the complete token stream of its compilation unit. A unit entry exists only
 for a declaration kind the scanner enumerates, and an enumeration is a whitelist: an
 `[assembly: ...]` attribute is a member of nothing and can be in no unit at all.

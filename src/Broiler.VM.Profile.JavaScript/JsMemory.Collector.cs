@@ -174,7 +174,7 @@ internal sealed unsafe partial class JsMemory
     private const int EachWait = 4096;
 
     // One collection. It answers how many blocks their stand-ins alone keep.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B99196
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B7212C
     // Broiler-Falsified-If: a block or a handle the guest or managed code reaches is given back
     // Broiler-Human:        PENDING
     private int Once()
@@ -191,7 +191,9 @@ internal sealed unsafe partial class JsMemory
             Mark(binding);
         }
 
+        Lasting();
         Drain();
+        Noted();
         Inquire(LeastAsked, 1);
 
         if (Stand(MostMirrored) is not (>= 0 and var faint))
@@ -1043,7 +1045,7 @@ internal sealed unsafe partial class JsMemory
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C4CC9D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B10E49
     // Broiler-Falsified-If: a handle that was reached is given back
     // Broiler-Human:        PENDING
     private void Handles()
@@ -1054,6 +1056,7 @@ internal sealed unsafe partial class JsMemory
             {
                 case Allocated:
                     held[at] = null;
+                    Forget(at);
                     states[at] = 0;
 
                     // The age of a handle fills its upper half, and one whose ages are used up is never given out again.

@@ -67,7 +67,7 @@ internal sealed partial class X86CellEmitter
     private int pending;
     private int untested;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F7E9FE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A29690
     // Broiler-Human:        PENDING
     internal X86CellEmitter(X86Assembler asm, IUbcCellSource source, bool windows, int leave)
     {
@@ -77,6 +77,15 @@ internal sealed partial class X86CellEmitter
         settle = source.SettleRoutine;
         this.leave = leave;
         making = asm.Label();
+        noting = asm.Label();
+        uniting = asm.Label();
+        matching = asm.Label();
+
+        for (var act = 0; act < acts.Length; act++)
+        {
+            acts[act] = asm.Label();
+        }
+
         reading = asm.Label();
         writing = asm.Label();
         again = asm.Label();
@@ -90,7 +99,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>A length no code of <paramref name="unit"/> passes.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7F5ADB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7C0094
     // Broiler-Human:        PENDING
     internal static ulong Bound(UbcCellUnit unit)
     {
@@ -117,7 +126,7 @@ internal sealed partial class X86CellEmitter
                 UbcCellKind.Fetch => PlaceBytes,
                 UbcCellKind.Reach => (LinkBytes * ((ulong)step.Links + 1)) + 48 + Stub,
                 UbcCellKind.Put => (LinkBytes * ((ulong)step.Links + 1)) + 48 + PlaceBytes + Stub,
-                UbcCellKind.Enter => EnterBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
+                UbcCellKind.Enter => (step.Act == UbcCellAct.None ? 0 : ActBytes) + EnterBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
                 UbcCellKind.Leave => LeaveBytes + PlaceBytes,
                 UbcCellKind.Field or UbcCellKind.SetField or UbcCellKind.Element or UbcCellKind.SetElement or UbcCellKind.Make or UbcCellKind.MakeEntered => LaidBytes + Stub,
                 UbcCellKind.MakeListed => LaidBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
@@ -945,8 +954,11 @@ internal sealed partial class X86CellEmitter
         return entry;
     }
 
-    /// <summary>Sets the flags to equal if the two cells hold one block, and to not equal if one holds a block and the other a value that is none. It changes rax and rcx.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=885E9F
+    /// <summary>
+    /// Sets the flags to equal if the two cells hold one block or the same text, and to not equal if they hold two texts that differ, or one a block and the other a value that is none. It
+    /// changes rax, rcx, rdx and r8 to r10.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F2321F
     // Broiler-Falsified-If: the flags say anything of two other values
     // Broiler-Human:        PENDING
     private void Alike(in UbcCellStep step, int routine)
@@ -954,6 +966,7 @@ internal sealed partial class X86CellEmitter
         var first = asm.Label();
         var second = asm.Label();
         var done = asm.Label();
+        var texts = asm.Label();
         At(Rax, step.Left, layout.Tag, 0x0F, 0xB6);                     // movzx eax, byte [tag]
         At(Rcx, step.Right, layout.Tag, 0x0F, 0xB6);                    // movzx ecx, byte [tag]
         asm.Raw(0x3C, layout.EnterTag);                                 // cmp al, imm8
@@ -965,12 +978,24 @@ internal sealed partial class X86CellEmitter
         asm.Jump(done);
         asm.Bind(first);
         asm.Raw(0x80, 0xF9, layout.EnterTag);
-        asm.Jump(X86Condition.Below, routine);
+        asm.Jump(X86Condition.Below, texts);
         asm.Raw(0x88, 0xC1);                                            // mov cl, al
         asm.Bind(second);
         asm.Raw(0x80, 0xF9, layout.NoReceiverTag);                      // cmp cl, imm8
         asm.Jump(X86Condition.Above, routine);
         asm.Raw(0x48, 0x85, 0xE4);                                      // test rsp, rsp: not equal
+        asm.Jump(done);
+        asm.Bind(texts);
+        asm.Raw(0x38, 0xC8);                                            // cmp al, cl
+        asm.Jump(X86Condition.NotEqual, routine);
+        asm.Raw(0x3C, layout.TextTag);                                  // cmp al, imm8
+        asm.Jump(X86Condition.NotEqual, routine);
+        At(Rax, step.Left, layout.Number, 0x8B);                        // mov eax, [word]
+        At(Rcx, step.Right, layout.Number, 0x8B);                       // mov ecx, [word]
+        asm.Raw(0xE8);                                                  // call matching
+        asm.Relative(Part(Matches));
+        asm.Raw(0x85, 0xD2);                                            // test edx, edx
+        asm.Jump(X86Condition.Sign, routine);
         asm.Bind(done);
     }
 

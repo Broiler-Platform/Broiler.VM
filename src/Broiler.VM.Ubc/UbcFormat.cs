@@ -137,7 +137,8 @@ public static class UbcFormat
 /// the frames themselves (<see cref="UbcFrameRecord"/>). Version 5 takes back what let a native form have the loop execute an
 /// instruction for it: a program one of whose instructions has neither code nor a routine is refused. Version 6 gives a family blocks of memory
 /// that never move (<see cref="UbcBlock"/>), and emitted code the records, the frames and the entering of units over them (<see cref="UbcCellFrame"/>). Version 7 gives it blocks with a layout, fields and elements, and what an
-/// instruction remembers of them (<see cref="UbcSite"/>). The version is minted by a dated record in the core's ADR set
+/// instruction remembers of them (<see cref="UbcSite"/>). Version 8 gives it the functions a family knows (<see cref="UbcCellAct"/>), what is known of a handle
+/// (<see cref="UbcHeld"/>) and frames that hold more than one level of depth. The version is minted by a dated record in the core's ADR set
 /// (the programme's route UBC-R9, at milestone UBC-9); until that record exists its number is this
 /// assembly's alone, and what holds a family or an emitter to it is the comparison the descriptor
 /// factory makes.
@@ -147,9 +148,9 @@ public static class UbcFormat
 public static class UbcContract
 {
     /// <summary>The universal bytecode contract version this assembly implements.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B74412
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A40D99
     // Broiler-Human:        PENDING
-    public const int Version = 7;
+    public const int Version = 8;
 }
 
 /// <summary>The kinds of section a container may carry, in the order they must appear.</summary>

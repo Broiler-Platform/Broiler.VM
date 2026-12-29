@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   71
-// Annotated:        71/71
-// Exempt:           33
-// Human-reviewed:   0/71
+// Relevant units:   74
+// Annotated:        74/74
+// Exempt:           34
+// Human-reviewed:   0/74
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         23/23
 // Resource impact:  2/10 max
-// Unverified:       71
+// Unverified:       74
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -415,10 +415,10 @@ internal class JsObject
         (GetType() == typeof(JsObject) ? ReferenceEquals(className, "Object") : this is JsArray { LengthWritable: true });
 
     // Notes that another object has this one for its prototype.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=190E4A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=006CC9
     // Broiler-Falsified-If: emitted code may still add a property to a prototype by itself
     // Broiler-Human:        PENDING
-    private void Inherit()
+    internal void Inherit()
     {
         if (!inherited)
         {
@@ -535,6 +535,19 @@ internal class JsObject
     // Broiler-Human:        PENDING
     internal bool IsWatched => watched;
 
+    /// <summary>Whether it is worth being watched: an object that is written again and again would have everybody forget everything each time.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3E055D
+    // Broiler-Human:        PENDING
+    internal bool MayBeWatched => breaks < MostBreaks;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3F8292
+    // Broiler-Human:        PENDING
+    private const byte MostBreaks = 8;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=91584F
+    // Broiler-Human:        PENDING
+    private byte breaks;
+
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=82F8B1
     // Broiler-Human:        PENDING
     private bool watched;
@@ -551,7 +564,7 @@ internal class JsObject
     }
 
     /// <summary>Writes a slot the caller knows the object to have.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7619EC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=BBAA3E
     // Broiler-Falsified-If: the slot is not one of the shape the caller compared
     // Broiler-Human:        PENDING
     internal void Put(int at, in JsValue value)
@@ -559,7 +572,7 @@ internal class JsObject
         if (watched)
         {
             // What an instruction remembers of a slot's value is over.
-            watched = false;
+            Unwatch();
             JsShape.Advance();
         }
 
@@ -682,16 +695,28 @@ internal class JsObject
     }
 
     /// <summary>After a change of layout: what was remembered about this object, or through it, is forgotten.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6E58B0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=5A56FA
     // Broiler-Falsified-If: a remembered lookup still matches the object, or one that inherits from it
     // Broiler-Human:        PENDING
     private void Relaid()
     {
         Reshape(null);
 
-        if (inherited)
+        if (inherited || watched)
         {
+            Unwatch();
             JsShape.Advance();
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A956E4
+    // Broiler-Human:        PENDING
+    private void Unwatch()
+    {
+        if (watched)
+        {
+            watched = false;
+            breaks++;
         }
     }
 

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   96
-// Annotated:        96/96
+// Relevant units:   98
+// Annotated:        98/98
 // Exempt:           36
-// Human-reviewed:   0/96
+// Human-reviewed:   0/98
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         15/15
+// Criteria:         16/16
 // Resource impact:  0/10 max
-// Unverified:       96
+// Unverified:       98
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -120,7 +120,7 @@ internal sealed unsafe partial class JsEngine
 
         // ---- beginning and ending ------------------------------------------------------------------
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=1F52C5
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=E0FB96
         // Broiler-Falsified-If: the run shares the domain, the limit or the depth of the one around it, or its frame lies over another
         // Broiler-Human:        PENDING
         internal void Begin(JsProgram program, int unit, JsEnvironment environment, int records, JsValue thisValue, JsFrameBeside beside, JsValue[] operands, int height, bool flat)
@@ -170,6 +170,7 @@ internal sealed unsafe partial class JsEngine
             *(int*)(frame + UbcCellFrame.From) = 0;
             *(int*)(frame + UbcCellFrame.Beside) = besides.Count;
             *(int*)(frame + UbcCellFrame.Records) = records;
+            *(int*)(frame + UbcCellFrame.Levels) = 1;
             *(uint*)(frame + UbcCellFrame.Origin) = memory.OriginOf(engine.activeReferrer);
             ((JsValueCell*)(frame + UbcCellFrame.Made))->Tag = JsType.Undefined;
             memory.Write((JsValueCell*)(frame + UbcCellFrame.Receiver), in thisValue);
@@ -205,12 +206,13 @@ internal sealed unsafe partial class JsEngine
         }
 
         // It is written again and not put back: a handle that waited in a field of this object is one no collection would have found.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7170F2
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=90D487
         // Broiler-Human:        PENDING
         private void Share()
         {
             *(nint*)(shared + UbcShared.StackLimit) = limit;
             *(uint*)(shared + UbcShared.Domain) = memory.DomainOf(realm);
+            memory.Acting((int)memory.DomainOf(realm));
             memory.Write((JsValueCell*)(shared + UbcShared.Receiver), JsValue.Object(realm.GlobalObject));
         }
 
@@ -469,7 +471,7 @@ internal sealed unsafe partial class JsEngine
         }
 
         /// <summary>Lets go of a frame that somebody entered, and answers the one that did.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6CD435
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=941CB0
         // Broiler-Falsified-If: what is kept beside a frame outlives it, or another frame's goes with it
         // Broiler-Human:        PENDING
         private byte* Pop(byte* frame)
@@ -481,7 +483,7 @@ internal sealed unsafe partial class JsEngine
 
             var caller = *(byte**)(frame + UbcCellFrame.Before);
             Context[UbcCellContext.Cells] = (long)caller;
-            ++*(int*)(shared + UbcShared.Depth);
+            *(int*)(shared + UbcShared.Depth) += *(int*)(frame + UbcCellFrame.Levels);
             Moved(caller);
             return caller;
         }
@@ -919,11 +921,23 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, engine.Inverted(Read(act, (int)operands)));
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=59937B
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B7526C
         // Broiler-Human:        PENDING
         internal nint Add(long fuel, long at, long operands)
         {
             var act = Arrive(fuel, (int)at);
+
+            if (CellAt(act, (int)operands) is var cell && memory.Joins(cell))
+            {
+                Read(act, (int)(operands >> 32), out var behind);
+
+                if (behind.Type is JsType.String or JsType.Number)
+                {
+                    memory.Join((JsValueCell*)act.At + (int)(at >> 32), cell, engine.ToStringValue(behind));
+                    return 1;
+                }
+            }
+
             Read(act, (int)operands, out var left);
             Read(act, (int)(operands >> 32), out var right);
             return Write(act, at, left.IsNumber && right.IsNumber ? JsValue.Number(left.AsNumber() + right.AsNumber()) : engine.Add(left, right));
@@ -975,7 +989,7 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, JsValue.Boolean(engine.Contains(left, Read(act, (int)(operands >> 32)))));
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=55E33F
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=58762A
         // Broiler-Human:        PENDING
         internal nint GetProperty(long fuel, long at, long operands)
         {
@@ -987,6 +1001,10 @@ internal sealed unsafe partial class JsEngine
             if (Lies(act, (int)operands, in target) is { } subject)
             {
                 RememberRead(act, site, subject, name);
+            }
+            else if (target.Type is JsType.String or JsType.Object)
+            {
+                RememberNoted(act, site, in target, name);
             }
 
             return Write(act, at, engine.GetNamed(in target, act.Program, act.Pc, name));
@@ -1014,7 +1032,7 @@ internal sealed unsafe partial class JsEngine
             return 1;
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=41783A
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6E87CE
         // Broiler-Human:        PENDING
         internal nint GetIndex(long fuel, long at, long operands)
         {
@@ -1022,6 +1040,7 @@ internal sealed unsafe partial class JsEngine
             Read(act, (int)operands, out var target);
             Read(act, (int)(operands >> 32), out var key);
             _ = Lies(act, (int)operands, in target);
+            memory.Ask(CellAt(act, (int)operands));
             return Write(act, at, engine.GetIndexed(target, key));
         }
 
@@ -1047,7 +1066,7 @@ internal sealed unsafe partial class JsEngine
         // ---- calls ---------------------------------------------------------------------------------
 
         /// <summary>A call emitted code could not make itself: of the library's function, or of one that needs something kept beside its frame.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=8C5494
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=AFB7FA
         // Broiler-Human:        PENDING
         internal nint Call(long fuel, long at, long operands, nint after)
         {
@@ -1072,9 +1091,107 @@ internal sealed unsafe partial class JsEngine
                 }
             }
 
+            if (callee.AsObjectOrNull() is JsNativeFunction native && ReferenceEquals(native.Realm, engine.Realm))
+            {
+                if (native.Forwards != JsForwards.None && receiver.AsObjectOrNull() is JsScriptFunction target && Enters(target, constructing: false) &&
+                    Forward(act, native.Forwards, target, places, after) is var entry and not 0)
+                {
+                    return entry;
+                }
+
+                if (native.IsDirect && places.Length - 2 <= JsOperands.Most)
+                {
+                    if (native.Act != UbcCellAct.None)
+                    {
+                        memory.Acts(native);
+
+                        if (native.Act is UbcCellAct.UnitAt or UbcCellAct.TextAt)
+                        {
+                            memory.Ask(CellAt(act, places[1]));
+                        }
+                        else if (native.Act == UbcCellAct.Push && Lies(act, places[1], in receiver) is JsArray array &&
+                            act.Cells.CallSites.TryGetValue((int)operands, out var pushes))
+                        {
+                            RememberAppend(act, pushes, array);
+                        }
+                    }
+
+                    var operands4 = default(JsOperands);
+
+                    for (var index = 2; index < places.Length; index++)
+                    {
+                        Read(act, places[index], out operands4[index - 2]);
+                    }
+
+                    engine.Settle();
+                    return Write(act, at, engine.CallDirect(native, receiver, ((ReadOnlySpan<JsValue>)operands4)[..(places.Length - 2)]));
+                }
+            }
+
             var arguments = Gather(act, places, 2);
             engine.Settle();
             return Write(act, at, engine.Call(callee, receiver, arguments));
+        }
+
+        // The cell a place is, or null for one that is none.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=18F815
+        // Broiler-Human:        PENDING
+        private JsValueCell* CellAt(View act, int place) =>
+            place >= 0 ? (JsValueCell*)act.At + place
+            : JsPlace.KindOf(place) switch
+            {
+                JsPlace.This => (JsValueCell*)(act.At + UbcCellFrame.Receiver),
+                JsPlace.Constant => *(JsValueCell**)(act.RowAt + UbcUnitRow.Held) + JsPlace.PayloadOf(place),
+                _ => null,
+            };
+
+        /// <summary>
+        /// Enters the function that <c>call</c> or <c>apply</c> was called on, in a frame that holds the depth of both calls; zero for one a run of its own is begun for.
+        /// </summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=9FBFBE
+        // Broiler-Falsified-If: the function gets another receiver, argument, charge or depth than the built-in gives it, or a read of its arguments sees another depth
+        // Broiler-Human:        PENDING
+        private nint Forward(View act, JsForwards how, JsScriptFunction target, int[] places, nint back)
+        {
+            var reference = memory.ReferenceTo(target);
+            var frame = act.At + act.Row.FrameBytes;
+
+            if (reference == 0 || !ReferenceEquals(target.Realm, engine.Realm) || (nint)frame > *(nint*)(shared + UbcShared.StackLimit))
+            {
+                return 0;
+            }
+
+            // Every operand is read before the built-in is called, whose level the reads of the list are made at.
+            var given = Gather(act, places, 2);
+            var receiver = given.Length > 0 ? given[0] : JsValue.Undefined;
+            engine.owed += (long)CallCharge;
+            Deepen();
+            --*(int*)(shared + UbcShared.Depth);
+
+            try
+            {
+                Moved(act.At);
+                JsValue[] arguments;
+
+                if (how == JsForwards.Listed)
+                {
+                    arguments = given.Length > 1 ? given[1..] : [];
+                    engine.owed += arguments.Length;
+                }
+                else
+                {
+                    engine.Settle();
+                    arguments = JsRealm.FunctionSpreadArguments(engine, given.Length > 1 ? given[1] : JsValue.Undefined);
+                }
+
+                return Entered(act, target, memory.RowOf(target.Program, target.Unit)!, reference, frame, in receiver, arguments, 0, back, levels: 2);
+            }
+            catch
+            {
+                ++*(int*)(shared + UbcShared.Depth);
+                Moved(act.At);
+                throw;
+            }
         }
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A156E5
@@ -1163,14 +1280,16 @@ internal sealed unsafe partial class JsEngine
             return Entered(act, function, row, reference, frame, in receiver, arguments, made, back);
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C808E0
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=96700B
         // Broiler-Falsified-If: a frame is entered with another receiver, scope, realm, referrer, depth or charge than a call through the host gives it
         // Broiler-Human:        PENDING
         private nint Entered(
-            View act, JsScriptFunction function, JsUnitRow row, ulong reference, byte* frame, in JsValue receiver, JsValue[] arguments, ulong made, nint back)
+            View act, JsScriptFunction function, JsUnitRow row, ulong reference, byte* frame, in JsValue receiver, JsValue[] arguments, ulong made, nint back, int levels = 1)
         {
-            Deepen();
+            // The charge comes before the depth is asked for, as with any call: one that is refused for want of it has been paid for.
             engine.owed += (long)CallCharge;
+            Deepen();
+            *(int*)(frame + UbcCellFrame.Levels) = levels;
             var first = (JsValueCell*)(frame + *(long*)(row.At + UbcUnitRow.First));
 
             for (var index = 0; index < arguments.Length; index++)
@@ -1287,11 +1406,12 @@ internal sealed unsafe partial class JsEngine
         // ---- what others see of the frames ---------------------------------------------------------
 
         /// <summary>The run's frames, the one on top first and the one it began with last, each with its function.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DD201F
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=17C607
         // Broiler-Human:        PENDING
         internal List<JsFrameSeen> Seen()
         {
             var seen = new List<JsFrameSeen>();
+            var depth = depthThen + granted - *(int*)(shared + UbcShared.Depth);
 
             for (var frame = Top; frame != null; frame = *(byte**)(frame + UbcCellFrame.Before))
             {
@@ -1299,7 +1419,8 @@ internal sealed unsafe partial class JsEngine
                 var block = *(ulong*)(frame + UbcCellFrame.Block);
                 seen.Add(new JsFrameSeen(
                     memory.RowAt(*(byte**)(frame + UbcCellFrame.Row)), beside?.Self ?? (block == 0 ? null : memory.FunctionOf(block)),
-                    *(int*)(frame + UbcCellFrame.Passed), (nint)frame, beside));
+                    *(int*)(frame + UbcCellFrame.Passed), (nint)frame, beside, depth));
+                depth -= *(int*)(frame + UbcCellFrame.Levels);
             }
 
             return seen;

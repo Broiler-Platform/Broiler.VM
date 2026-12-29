@@ -33,7 +33,7 @@ internal struct ModuleFamily : IUbcFamily
         [.. Enum.GetValues<UbcPrimitive>().Where(static p => UbcPrimitives.IsDefined(p) && UbcPrimitives.IsRegionAccess(p) && p != UbcPrimitive.RegionSize)];
 
     internal static UbcFamilyRegistration<ModuleFamily> Registration { get; } =
-        new(Identity, [Table()], new Admitting(), authoredUbcContractVersion: 7);
+        new(Identity, [Table()], new Admitting(), authoredUbcContractVersion: 8);
 
     internal static VmProfileDescriptor Descriptor(UbcForm form) =>
         UbcDescriptors.Build(Registration, OperationsFamily.Declaration(Identity), UbcEmitterSet.Create(form));

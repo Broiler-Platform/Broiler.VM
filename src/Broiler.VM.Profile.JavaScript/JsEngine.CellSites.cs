@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   14
-// Annotated:        14/14
+// Relevant units:   15
+// Annotated:        15/15
 // Exempt:           2
-// Human-reviewed:   0/14
+// Human-reviewed:   0/15
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         9/9
+// Criteria:         10/10
 // Resource impact:  2/10 max
-// Unverified:       14
+// Unverified:       15
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -74,16 +74,17 @@ internal sealed unsafe partial class JsEngine
         }
 
         // The layout goes where it was, or else first, and what was first goes second.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=48620C
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C51501
         // Broiler-Falsified-If: the two ways of a site have one layout, or a way says what is not so of its layout
         // Broiler-Human:        PENDING
         private static void Tell(byte* site, int layout, int how, ulong word)
         {
-            if (*(int*)(site + UbcSite.Form) is var first && first != layout && first != UbcSite.Nothing)
+            // Two values that are remembered one by one are of one form.
+            if (*(int*)(site + UbcSite.Form) is var first && first != UbcSite.Nothing && (first != layout || (layout <= UbcSite.Handled && *(ulong*)(site + UbcSite.Word) != word)))
             {
                 new ReadOnlySpan<byte>(site, UbcSite.Way).CopyTo(new Span<byte>(site + UbcSite.Way, UbcSite.Way));
             }
-            else if (*(int*)(site + UbcSite.Way + UbcSite.Form) == layout)
+            else if (*(int*)(site + UbcSite.Way + UbcSite.Form) == layout && layout > UbcSite.Handled)
             {
                 *(int*)(site + UbcSite.Way + UbcSite.Form) = UbcSite.Nothing;
             }
@@ -152,6 +153,71 @@ internal sealed unsafe partial class JsEngine
                 }
 
                 current = next;
+            }
+        }
+
+        /// <summary>Remembers where a property of a text is, or of an object that lies in no laid block: a function, or one of the library's.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=198DEB
+        // Broiler-Falsified-If: a note is made of a value that may change, or be hidden, without the epoch moving
+        // Broiler-Human:        PENDING
+        private void RememberNoted(View act, int number, in JsValue target, string name)
+        {
+            const int Furthest = 8;
+            var text = target.Type == JsType.String;
+
+            if (SiteOf(act, number) is var site && site == null)
+            {
+                return;
+            }
+
+            if (text && name == "length")
+            {
+                Tell(site, UbcSite.Text, UbcSite.Long, *(uint*)(shared + UbcShared.Domain));
+                return;
+            }
+
+            var first = text ? realm.StringPrototype : target.AsObject();
+            var current = first;
+
+            for (var steps = 0; steps < Furthest; steps++)
+            {
+                if (ReferenceEquals(current, realm.StringPrototype) ? name == "length" || JsObject.IsArrayIndex(name, out _) : !InSlots(current, name))
+                {
+                    return;
+                }
+
+                var at = current.FindData(name, out _);
+
+                if (at == -1)
+                {
+                    if (current.Prototype is not { } next)
+                    {
+                        return;
+                    }
+
+                    next.Inherit();
+                    current = next;
+                    continue;
+                }
+
+                // Emitted code writes the fields of a laid object, and nobody hears of it.
+                if (at < 0 || current.Laid is not null || !current.MayBeWatched || !first.MayBeWatched)
+                {
+                    return;
+                }
+
+                first.Watch();
+                current.Watch();
+                var word = text ? *(uint*)(shared + UbcShared.Domain) : memory.Named(in target, out _);
+                var tag = JsType.String;
+
+                if (!text)
+                {
+                    _ = memory.Named(in target, out tag);
+                }
+
+                Tell(site, text ? UbcSite.Text : tag == JsValueCell.Enterable ? UbcSite.Entered : UbcSite.Handled, memory.Note(word, tag, name, current.Slot(at)), word);
+                return;
             }
         }
 

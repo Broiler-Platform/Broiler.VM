@@ -67,7 +67,7 @@ internal sealed partial class JsRealm
     internal JsObject LegacyArgumentsGetter { get; private set; } = null!;
 
     /// <summary>Builds <c>Function.prototype</c>'s members and the refused <c>Function</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A3C19C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=0F3B57
     // Broiler-Human:        PENDING
     private void SetupFunction()
     {
@@ -94,10 +94,10 @@ internal sealed partial class JsRealm
         functionPrototype.SetOwnProperty("caller", JsProperty.Accessor(restricted, restricted, JsPropertyAttributes.Configurable));
         functionPrototype.SetOwnProperty("arguments", JsProperty.Accessor(restricted, restricted, JsPropertyAttributes.Configurable));
 
-        Method(functionPrototype, "call", 1, static (engine, thisValue, arguments) =>
+        Forwarding(functionPrototype, "call", 1, JsForwards.Listed, static (engine, thisValue, arguments) =>
             engine.Call(thisValue, ArgOfFunction(arguments, 0), FunctionTailArguments(engine, arguments, 1)));
 
-        Method(functionPrototype, "apply", 2, static (engine, thisValue, arguments) =>
+        Forwarding(functionPrototype, "apply", 2, JsForwards.Gathered, static (engine, thisValue, arguments) =>
         {
             // THE CALLABILITY CHECK COMES BEFORE THE ARGUMENT LIST IS READ. Reading the list goes
             // through `length` and the index properties, either of which may be an accessor, and a
@@ -261,9 +261,9 @@ internal sealed partial class JsRealm
     /// and none is special-cased: the list is read through <c>length</c> and the index properties,
     /// which is the only reading that works for all three.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7CAE8E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5D3F8B
     // Broiler-Human:        PENDING
-    private static JsValue[] FunctionSpreadArguments(JsEngine engine, JsValue source)
+    internal static JsValue[] FunctionSpreadArguments(JsEngine engine, JsValue source)
     {
         if (source.IsNullish)
         {

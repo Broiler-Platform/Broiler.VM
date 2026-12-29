@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   23
-// Annotated:        23/23
+// Relevant units:   24
+// Annotated:        24/24
 // Exempt:           4
-// Human-reviewed:   0/23
+// Human-reviewed:   0/24
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         16/14
 // Resource impact:  5/10 max
-// Unverified:       23
+// Unverified:       24
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -260,6 +260,23 @@ internal sealed partial class JsEngine
     {
         depth--;
         ReleaseDepth();
+    }
+
+    /// <summary>Calls a built-in of the running realm that keeps none of its arguments, wherever they are.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=6CC6A7
+    // Broiler-Human:        PENDING
+    private JsValue CallDirect(JsNativeFunction native, JsValue thisValue, System.ReadOnlySpan<JsValue> arguments)
+    {
+        EnterCall();
+
+        try
+        {
+            return native.CallDirect(this, thisValue, arguments);
+        }
+        finally
+        {
+            LeaveCall();
+        }
     }
 
     /// <summary>Constructs with <paramref name="callee"/>, which is also the <c>new.target</c>.</summary>

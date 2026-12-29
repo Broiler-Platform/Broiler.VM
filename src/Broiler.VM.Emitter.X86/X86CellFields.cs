@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   23
-// Annotated:        23/23
-// Exempt:           2
-// Human-reviewed:   0/23
+// Relevant units:   24
+// Annotated:        24/24
+// Exempt:           3
+// Human-reviewed:   0/24
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         18/18
+// Criteria:         19/19
 // Resource impact:  0/10 max
-// Unverified:       23
+// Unverified:       24
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -35,14 +35,14 @@ internal sealed partial class X86CellEmitter
     private const ulong LaidBytes = 640;
 
     /// <summary>The address of the laid block a place names, in rax. It changes r9 and r10.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=FC228F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=95A049
     // Broiler-Falsified-If: rax is the address of a block of another kind, or one that was given back
     // Broiler-Human:        PENDING
-    private void Laid(in UbcCellPlace place, int slow)
+    private void Laid(in UbcCellPlace place, int slow, int other = -1)
     {
         var (from, offset) = Where(place, R10);
         CompareTag(from, offset, layout.LaidTag);
-        asm.Jump(X86Condition.NotEqual, slow);
+        asm.Jump(X86Condition.NotEqual, other < 0 ? slow : other);
         Deref(from, offset, Rax, slow);
     }
 
@@ -102,7 +102,7 @@ internal sealed partial class X86CellEmitter
         return site;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=0A6281
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=3ADCE4
     // Broiler-Falsified-If: the destination holds another field, or one of an epoch that is over
     // Broiler-Human:        PENDING
     private void Field(UbcCellStep step)
@@ -110,7 +110,8 @@ internal sealed partial class X86CellEmitter
         var slow = asm.Label();
         var other = asm.Label();
         var done = asm.Label();
-        Laid(step.Places![0], slow);
+        var elsewhere = asm.Label();
+        Laid(step.Places![0], slow, elsewhere);
         var site = Known(step, other, slow);
         ReadCell(Rdx, 0);
         asm.Bind(done);
@@ -141,6 +142,19 @@ internal sealed partial class X86CellEmitter
             Read32(Rdx, Rax, UbcBlock.Length);
             asm.Raw(0xF2, 0x48, 0x0F, 0x2A, 0xC2);                      // cvtsi2sd xmm0, rdx
             M(0x66, false, 0, R15, UbcShared.NumberTag, 0x0F, 0x16);    // movhpd xmm0, [r15+NumberTag]
+            asm.Jump(done);
+        });
+        stubs.Add(() =>
+        {
+            asm.Bind(elsewhere);
+            var (from, offset) = Where(step.Places![0], Rax);
+            M(0, true, Rax, from, offset, 0x8D);                        // lea rax, [cell]
+            var noted = Site(step);
+            asm.Raw(0x48, 0x81, 0xC1);                                  // add rcx, imm32
+            asm.Imm32(noted);
+            asm.Raw(0xE8);                                              // call noting
+            asm.Relative(Part(Notes));
+            asm.Jump(X86Condition.NotEqual, slow);
             asm.Jump(done);
         });
         Beside(step, slow);
@@ -237,14 +251,15 @@ internal sealed partial class X86CellEmitter
         asm.Jump(X86Condition.Equal, slow);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=6EBD23
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=52F546
     // Broiler-Falsified-If: the destination holds another element, or a hole
     // Broiler-Human:        PENDING
     private void Element(UbcCellStep step)
     {
         var slow = asm.Label();
+        var elsewhere = asm.Label();
         Index(step.Places![1], slow);
-        Laid(step.Places[0], slow);
+        Laid(step.Places[0], slow, elsewhere);
         var raw = asm.Label();
         var done = asm.Label();
         Indexed(slow, raw, slow);
@@ -257,6 +272,15 @@ internal sealed partial class X86CellEmitter
             asm.Bind(raw);
             asm.Raw(0xE8);                                              // call reading
             asm.Relative(reading);
+            asm.Jump(X86Condition.NotEqual, slow);
+            asm.Jump(done);
+        });
+        stubs.Add(() =>
+        {
+            asm.Bind(elsewhere);
+            Address(step.Places[0], slow);
+            asm.Raw(0xE8);                                              // call uniting
+            asm.Relative(Part(Units));
             asm.Jump(X86Condition.NotEqual, slow);
             asm.Jump(done);
         });
@@ -408,6 +432,76 @@ internal sealed partial class X86CellEmitter
             asm.Raw(load);
             asm.Jump(counts ? whole : done);
             asm.Bind(next);
+        }
+    }
+
+    /// <summary>
+    /// Writes what answers in xmm0 for the cell at rax by the site at rcx, where the cell names no laid block: with the zero flag, or without it where the site has nothing on it. It
+    /// changes rcx, rdx and r8.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=BDE920
+    // Broiler-Falsified-If: it answers with a note about another value, of an epoch that is over or of another domain, or with another text's length
+    // Broiler-Human:        PENDING
+    private void Noting()
+    {
+        var text = asm.Label();
+        var ask = asm.Label();
+        var hit = asm.Label();
+        var known = asm.Label();
+        var fail = asm.Label();
+        CompareTag(Rax, 0, layout.TextTag);
+        asm.Jump(X86Condition.Equal, text);
+        asm.Raw(0xBA);                                                  // mov edx, Handled
+        asm.Imm32(UbcSite.Handled);
+        CompareTag(Rax, 0, layout.ObjectTag);
+        asm.Jump(X86Condition.Equal, ask);
+        CompareTag(Rax, 0, layout.EnterTag);
+        asm.Jump(X86Condition.NotEqual, fail);
+        asm.Raw(0xBA);                                                  // mov edx, Entered
+        asm.Imm32(UbcSite.Entered);
+        asm.Bind(ask);
+        Read64(R8, Rax, layout.Number);
+        Either(known);
+        asm.Bind(text);
+        asm.Raw(0xBA);                                                  // mov edx, Text
+        asm.Imm32(UbcSite.Text);
+        Read32(R8, R15, UbcShared.Domain);
+        Either(hit);
+        asm.Bind(fail);
+        asm.Raw(0x48, 0x85, 0xE4, 0xC3);                                // test rsp, rsp; ret
+        asm.Bind(hit);
+        M(0, false, 7, Rcx, UbcSite.How, 0x83);                         // cmp dword [rcx+How], Long
+        asm.Raw(unchecked((byte)UbcSite.Long));
+        asm.Jump(X86Condition.NotEqual, known);
+        Read32(Rdx, Rax, layout.Number);
+        asm.Raw(0x48, 0xC1, 0xE2, 0x04);                                // shl rdx, 4
+        M(0, true, Rdx, R15, UbcShared.HeldAt, 0x03);                   // add rdx, [r15+HeldAt]
+        Read32(Rdx, Rdx, UbcHeld.Length);
+        asm.Raw(0xF2, 0x48, 0x0F, 0x2A, 0xC2);                          // cvtsi2sd xmm0, rdx
+        M(0x66, false, 0, R15, UbcShared.NumberTag, 0x0F, 0x16);        // movhpd xmm0, [r15+NumberTag]
+        asm.Raw(0x31, 0xC9, 0xC3);                                      // xor ecx, ecx; ret
+        asm.Bind(known);
+        Epoch(0, fail);
+        M(0, true, Rdx, Rcx, UbcSite.How, 0x63);                        // movsxd rdx, [rcx+How]
+        M(0, true, Rdx, R15, UbcShared.NotesAt, 0x03);                  // add rdx, [r15+NotesAt]
+        ReadCell(Rdx, 0);
+        asm.Raw(0x31, 0xC9, 0xC3);                                      // xor ecx, ecx; ret
+
+        // Whichever of the two is of the kind in edx and about the word in r8.
+        void Either(int found)
+        {
+            var second = asm.Label();
+            M(0, false, Rdx, Rcx, UbcSite.Form, 0x3B);                  // cmp edx, [rcx+Form]
+            asm.Jump(X86Condition.NotEqual, second);
+            M(0, true, R8, Rcx, UbcSite.Word, 0x3B);                    // cmp r8, [rcx+Word]
+            asm.Jump(X86Condition.Equal, found);
+            asm.Bind(second);
+            asm.Raw(0x48, 0x83, 0xC1, UbcSite.Way);                     // add rcx, Way
+            M(0, false, Rdx, Rcx, UbcSite.Form, 0x3B);
+            asm.Jump(X86Condition.NotEqual, fail);
+            M(0, true, R8, Rcx, UbcSite.Word, 0x3B);
+            asm.Jump(X86Condition.Equal, found);
+            asm.Jump(fail);
         }
     }
 
@@ -578,6 +672,8 @@ internal sealed partial class X86CellEmitter
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F95F95
     // Broiler-Human:        PENDING
     private readonly int making;
+
+    private readonly int noting;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=2A7906
     // Broiler-Falsified-If: the block says it has more elements than were written, or space it has not

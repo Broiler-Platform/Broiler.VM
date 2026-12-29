@@ -339,16 +339,16 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>A frame as somebody who looks at it from outside is told of it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7A3E70
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F53B08
     // Broiler-Human:        PENDING
-    internal readonly record struct JsFrameSeen(JsUnitRow Row, JsScriptFunction? Function, int Passed, nint At, JsFrameBeside? Beside);
+    internal readonly record struct JsFrameSeen(JsUnitRow Row, JsScriptFunction? Function, int Passed, nint At, JsFrameBeside? Beside, int Depth);
 
     /// <summary>Every sloppy plain function's frame that stands now, the innermost first: those the host's calls recorded, and those a run over cells has.</summary>
     /// <remarks>
     /// A frame over cells is not recorded when it is entered, because only the legacy <c>caller</c> and <c>arguments</c> ever ask. Those of a run stand above the record of the
     /// activation the run began in.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B72A44
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DB2705
     // Broiler-Human:        PENDING
     private List<LegacyFrame> LegacyFrames()
     {
@@ -367,7 +367,7 @@ internal sealed partial class JsEngine
             {
                 if (seen[above] is { Function: { LegacyReflective: true } function } frame)
                 {
-                    frames.Add(new LegacyFrame(function, frame.Beside?.Arguments, frame.Passed, run.Record(in frame), run.DepthOfRoot + seen.Count - 1 - above));
+                    frames.Add(new LegacyFrame(function, frame.Beside?.Arguments, frame.Passed, run.Record(in frame), frame.Depth));
                 }
             }
 

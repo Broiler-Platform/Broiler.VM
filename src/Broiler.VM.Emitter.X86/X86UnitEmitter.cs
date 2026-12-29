@@ -227,7 +227,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>Writes every unit of <paramref name="program"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=B0E51C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=029B3F
     // Broiler-Falsified-If: two calls over one program answer different bytes
     // Broiler-Human:        PENDING
     internal static X86Code? Emit(UbcVerifiedProgram program, bool windows, int alignment, ulong bound = 0, Predicate<ulong>? pays = null)
@@ -260,6 +260,7 @@ internal sealed class X86UnitEmitter
             }
         }
 
+        cells?.Common();
         emitter.End();
 
         // The finished code is a second array, of a length that is known now.
@@ -513,7 +514,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>A length no emission of <paramref name="program"/> passes, found without writing it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=6A7F73
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=E53C5E
     // Broiler-Falsified-If: an emission is longer than it
     // Broiler-Human:        PENDING
     internal static ulong Bound(UbcVerifiedProgram program)
@@ -525,6 +526,7 @@ internal sealed class X86UnitEmitter
         var called = Called(program, out var indirectly);
 
         var source = program.FamilyState as IUbcCellSource;
+        var uses = 0UL;
 
         if (source is not null)
         {
@@ -536,6 +538,7 @@ internal sealed class X86UnitEmitter
             if (source?.Unit(unit.Index) is { } written)
             {
                 bound += 16 + X86CellEmitter.Bound(written);
+                uses |= X86CellEmitter.Uses(written);
 
                 if (!written.Beside)
                 {
@@ -563,7 +566,7 @@ internal sealed class X86UnitEmitter
             bound += Site * ((cost / DebtThreshold) + 1);
         }
 
-        return bound + (indirectly ? 8 + (8UL * (ulong)program.Units.Length) : 0);
+        return bound + (indirectly ? 8 + (8UL * (ulong)program.Units.Length) : 0) + X86CellEmitter.Common(uses);
     }
 
     /// <summary>The longest sequence an inline instruction is written as, its stubs with it, but for the slots it moves.</summary>

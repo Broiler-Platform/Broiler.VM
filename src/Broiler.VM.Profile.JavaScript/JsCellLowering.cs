@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   91
-// Annotated:        91/91
-// Exempt:           179
-// Human-reviewed:   0/91
+// Relevant units:   93
+// Annotated:        93/93
+// Exempt:           183
+// Human-reviewed:   0/93
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         28/28
+// Criteria:         29/29
 // Resource impact:  3/10 max
-// Unverified:       91
+// Unverified:       93
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -239,15 +239,21 @@ internal enum JsCellLoadKind : byte
 /// The first cells are the operand stack as every other form has it, then one that is scratch, then the bindings no closure
 /// reaches. A step that leaves for the dispatch body, a handler or another activation finds its operands in the first.
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B8D7A7
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C6F10A
 // Broiler-Falsified-If: a step names a cell past Cells, or a binding something outside the activation reaches is one of them
 // Broiler-Human:        PENDING
-internal sealed class JsCellUnit(UbcCellUnit written, JsCellLoad[] loads, int[][] operands, int[] sites, int[] stepOf, int first, int bindings, bool flat)
+internal sealed class JsCellUnit(
+    UbcCellUnit written, JsCellLoad[] loads, int[][] operands, int[] sites, Dictionary<int, int> callSites, int[] stepOf, int first, int bindings, bool flat)
 {
     /// <summary>Per site of the unit's: the index of the name its instruction has, or minus one for an element's.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=32B5F4
     // Broiler-Human:        PENDING
     internal int[] Sites { get; } = sites;
+
+    /// <summary>The site of a call that has one, by the number of its operands.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B6CFAE
+    // Broiler-Human:        PENDING
+    internal Dictionary<int, int> CallSites { get; } = callSites;
 
     private UbcCellUnit? unit = written;
 
@@ -460,10 +466,11 @@ internal sealed class JsCellLowering
 
     private readonly List<long> stamps = [];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4BA315
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7EF503
     // Broiler-Human:        PENDING
-    private JsCellLowering(JsNativeProgramImage image, JsValueUnitPlan plan, int cellsFrom)
+    private JsCellLowering(JsNativeProgramImage image, string[] names, JsValueUnitPlan plan, int cellsFrom)
     {
+        this.names = names;
         this.image = image;
         this.plan = plan;
         this.cellsFrom = cellsFrom;
@@ -480,10 +487,10 @@ internal sealed class JsCellLowering
     }
 
     /// <summary>The unit over cells, or null for one whose layout has no plan.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2F7374
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=59203F
     // Broiler-Falsified-If: it depends on anything but the program
     // Broiler-Human:        PENDING
-    internal static JsCellUnit? Lower(JsNativeProgramImage image, int unit, ReadOnlySpan<uint> handlers, int handsOver, JsTypedCosts? typed)
+    internal static JsCellUnit? Lower(JsNativeProgramImage image, string[] names, int unit, ReadOnlySpan<uint> handlers, int handsOver, JsTypedCosts? typed)
     {
         var row = image.Functions[unit];
 
@@ -512,7 +519,7 @@ internal sealed class JsCellLowering
             }
         }
 
-        var lowering = new JsCellLowering(image, plan, from);
+        var lowering = new JsCellLowering(image, names, plan, from);
         lowering.Leaders();
         lowering.Bound((int)row.ParameterCount, ((JsFormat.FunctionFlags)row.Flags & JsFormat.FunctionFlags.BindsParameters) != 0);
 
@@ -548,7 +555,7 @@ internal sealed class JsCellLowering
             ExcessRoutine = reflective ? (int)JsCellRoutine.Excess : -1,
         };
         return new JsCellUnit(
-            new UbcCellUnit([.. lowering.steps], cells, handsOver, front), [.. lowering.loads], [.. lowering.operands], [.. lowering.sites], lowering.stepOf, lowering.first,
+            new UbcCellUnit([.. lowering.steps], cells, handsOver, front), [.. lowering.loads], [.. lowering.operands], [.. lowering.sites], lowering.callSites, lowering.stepOf, lowering.first,
             lowering.bindings, flat);
     }
 
@@ -1394,7 +1401,7 @@ internal sealed class JsCellLowering
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=66052F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E4C7BB
     // Broiler-Falsified-If: an instruction is written as another, or its operands are taken in another order
     // Broiler-Human:        PENDING
     private void Instruction(int pc, ref int next)
@@ -1623,6 +1630,7 @@ internal sealed class JsCellLowering
                         Kind = UbcCellKind.Field, Destination = aim.Cell, Places = [Stands(target)!.Value], Slot = site,
                         Routine = (int)JsCellRoutine.GetProperty, At = Pair(pc, aim.Cell), Operands = Pair(target, site),
                     });
+                    fetched[aim.Cell] = names[Operand(pc)];
                     Made(aim);
                     return;
                 }
@@ -1944,7 +1952,7 @@ internal sealed class JsCellLowering
     }
 
     /// <summary>A call that emitted code makes itself: its operands stand in cells or are known when it is made, and nothing is read on the way.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=AC9879
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C31DA8
     // Broiler-Falsified-If: an operand is read after another one's reading could have changed it
     // Broiler-Human:        PENDING
     private void Entered(int pc, ref int next, int count, bool constructs = false)
@@ -1965,17 +1973,60 @@ internal sealed class JsCellLowering
         }
 
         operands.Add(taken);
-        var site = constructs ? Site(-1) : 0;
+        var act = !constructs && fetched.TryGetValue(taken[0], out var name) ? Acts(name, count - 2, out var cost) : Acts(string.Empty, 0, out cost);
+        var site = constructs || act == UbcCellAct.Push ? Site(-1) : 0;
+
+        if (act == UbcCellAct.Push)
+        {
+            callSites.Add(operands.Count - 1, site);
+        }
+
         Emit(new UbcCellStep
         {
-            Kind = constructs ? UbcCellKind.Construct : UbcCellKind.Enter, Left = taken[0], Destination = aim.Cell, Slot = site,
+            Kind = constructs ? UbcCellKind.Construct : UbcCellKind.Enter, Left = taken[0], Destination = aim.Cell, Slot = site, Act = act, Cost = cost,
             Places = Array.ConvertAll(taken[1..], place => Stands(place)!.Value), Routine = (int)(constructs ? JsCellRoutine.Construct : JsCellRoutine.Call), At = Pair(pc, aim.Cell),
             Operands = Pair(operands.Count - 1, constructs ? site : plan.HeightAt(pc) - count), Continues = true,
         });
         Made(aim);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=53F797
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=218538
+    // Broiler-Human:        PENDING
+    private readonly string[] names;
+
+    // The name a cell's value was last read by, which is all that is known of what it may be. Emitted code asks before it relies on it.
+    private readonly Dictionary<int, string> fetched = [];
+
+    private readonly Dictionary<int, int> callSites = [];
+
+    /// <summary>What a call by a name with so many arguments may be of, and what that costs beside the instruction: the call, and what the function charges.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C7F4DC
+    // Broiler-Falsified-If: the cost is another than the call and the built-in charge
+    // Broiler-Human:        PENDING
+    private static UbcCellAct Acts(string name, int count, out int cost)
+    {
+        var (act, takes, charges) = name switch
+        {
+            "floor" => (UbcCellAct.Floor, 1, 0),
+            "ceil" => (UbcCellAct.Ceiling, 1, 0),
+            "trunc" => (UbcCellAct.Truncate, 1, 0),
+            "round" => (UbcCellAct.Round, 1, 0),
+            "sqrt" => (UbcCellAct.Root, 1, 0),
+            "abs" => (UbcCellAct.Magnitude, 1, 0),
+            "max" => (UbcCellAct.Greater, 2, 2),
+            "min" => (UbcCellAct.Lesser, 2, 2),
+            "charCodeAt" => (UbcCellAct.UnitAt, 1, 1),
+            "charAt" => (UbcCellAct.TextAt, 1, 1),
+            "fromCharCode" => (UbcCellAct.TextOf, 1, 1),
+            "push" => (UbcCellAct.Push, 1, 1),
+            "pop" => (UbcCellAct.Pop, 0, 0),
+            _ => (UbcCellAct.None, count, 0),
+        };
+        cost = JsEngine.EnterCost + charges;
+        return takes == count ? act : UbcCellAct.None;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=53F797
     // Broiler-Human:        PENDING
     private void Called(int pc, ref int next, JsCellRoutine routine, int count)
     {
@@ -2151,7 +2202,7 @@ internal sealed class JsCellLowering
         return true;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BF3EF9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=929799
     // Broiler-Falsified-If: the jump or the value has the sense of another comparison than the instruction's
     // Broiler-Human:        PENDING
     private void Compared(int pc, ref int next, UbcCellOperation operation, JsCellRoutine routine)
@@ -2167,6 +2218,13 @@ internal sealed class JsCellLowering
         {
             None(pc, ref next, routine);
             return;
+        }
+
+        // A text that is a constant is compared in a cell, like any other.
+        if (operation == UbcCellOperation.Equal && (Text(places[^1]) || Text(places[^2])) && !(Text(places[^1]) && Text(places[^2])))
+        {
+            LoadLate(places.Count, pc);
+            Home(places.Count - (Text(places[^1]) ? 1 : 2), pc);
         }
 
         var computes = Computes(pc, operation);
@@ -2200,6 +2258,10 @@ internal sealed class JsCellLowering
             Made(aim);
         }
     }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3F2DA9
+    // Broiler-Human:        PENDING
+    private bool Text(int place) => place < 0 && place != JsPlace.None && JsPlace.KindOf(place) == JsPlace.Constant && !image.ConstantIsNumber[JsPlace.PayloadOf(place)];
 
     /// <summary>A comparison with <c>undefined</c> or <c>null</c> that takes the one for the other.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=CDADCA

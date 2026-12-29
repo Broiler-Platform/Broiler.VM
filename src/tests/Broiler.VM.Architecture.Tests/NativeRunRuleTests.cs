@@ -24,7 +24,7 @@ public sealed class NativeRunRuleTests
     [
         "src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs", "src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs",
         "src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs", "src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs",
-        "src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs", "src/Broiler.VM.Profile.JavaScript/JsMemory.cs", "src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs", "src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs",
+        "src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs", "src/Broiler.VM.Profile.JavaScript/JsMemory.cs", "src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs", "src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs", "src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs",
         "src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs",
     ];
 
