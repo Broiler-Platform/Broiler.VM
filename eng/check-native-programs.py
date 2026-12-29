@@ -564,7 +564,7 @@ def objects(r):
         if kind == 21:
             return f"log(weak.has({target}), show(weak.get({target})), show(new WeakRef({target}).deref()));"
         if kind == 22:
-            return f"attempt(() => {{ const b = {target}.buffer; if (b) structuredClone(b, {{ transfer: [b] }}); }});"
+            return f"attempt(() => {{ const b = {target}.buffer; if (b) b.transfer(); }});"
         if kind == 23:
             return f"if (Array.isArray({target})) log({target}.{r.choice(['push(n, 1)', 'pop()', 'splice(1, 1).length', 'reverse().length', 'concat([n]).length', 'map(show).join()', 'fill(n).length', 'shift()', 'unshift(3)', 'sort().length'])});"
         if kind == 24:
@@ -572,6 +572,36 @@ def objects(r):
         if kind == 25:
             return f"Object.defineProperty(globalThis, 'g_{r.choice('xyz')}', {{ {r.choice(['get() { return tick(1); }, set(v) { tick(2); }', 'value: 4, writable: true', 'value: 5, writable: false'])}, configurable: true }});"
         return f"attempt(() => {{ const s = Symbol.for('q'); {target}[s] = {plain()}; log(show({target}[s])); }});"
+
+    def story():
+        """An instruction gets used to something, that something changes, and the instruction is met again."""
+        key, warm, kind = r.choice(keys), r.choice([2, 3, 5]), r.randrange(9)
+        again = f"for (let w = 0; w < {warm}; w++) "
+
+        if kind == 0:
+            turn = r.choice([f"q.{key} = {plain()}", f"p.{key} = {plain()}", f"delete p.{key}", f"Object.setPrototypeOf(q, {{ {key}: {plain()} }})", "Object.setPrototypeOf(o, null)",
+                             f"Object.defineProperty(q, '{key}', {{ get() {{ return tick('q'); }} }})", f"o.{key} = {plain()}", f"Object.prototype.{key} = 6; delete p.{key}"])
+            return f"{{ const p = {{ {r.choice([key, 'z'])}: {plain()} }}, q = Object.create(p), o = Object.create(q); o.y = 1; {again}log(get_{key}(o)); {turn}; {again}log(get_{key}(o)); delete Object.prototype.{key}; }}"
+        if kind == 1:
+            closed = r.choice(["Object.freeze", "Object.seal", "Object.preventExtensions"])
+            return f"{{ {again}set_{key}({{ y: w }}, w); const o = {closed}({{ y: 1 }}); set_{key}(o, 2); log(Object.keys(o).join(), o.{key}); }}"
+        if kind == 2:
+            return f"{{ const p = {{ y: 1 }}, o = Object.create(p); {again}set_{key}({{ y: w }}, w); {again}log(get_{key}(o)); set_{key}(p, 7); log(get_{key}(o)); }}"
+        if kind == 3:
+            define = r.choice(["Object.defineProperty(Array.prototype, warm + late, { set(v) { tick(1); }, configurable: true })", "Object.defineProperty(Array.prototype, warm + late, { value: 1, writable: false, configurable: true })",
+                               "Object.preventExtensions(a)", "Object.defineProperty(a, 'length', { writable: false })", "a.length = 9", "Object.setPrototypeOf(a, new Proxy([], { set() { tick(2); return true; } }))"])
+            return f"{{ const a = [], warm = {warm}, late = {r.randrange(3)}; for (let w = 0; w < warm; w++) put(a, w, w); {define}; put(a, warm, 9); put(a, warm + 1, 8); put(a, warm + 2, 7); log(a.length, a.map(show).join(), ticks); delete Array.prototype[warm + late]; }}"
+        if kind == 4:
+            of = r.choice(["Uint8Array", "Float64Array", "Int32Array"])
+            return f"{{ const b = new ArrayBuffer(16), u = new {of}(b); u[1] = 5; {again}log(at(u, 1), long(u)); b.transfer(); junk = new {of}(2); log(at(u, 1), long(u)); put(u, 1, 3); log(at(u, 1)); }}"
+        if kind == 5:
+            return f"{{ function K(a) {{ this.a = a; }} K.prototype.b = 1; {again}log(new K(w).b); {again}held[w % 5] = born(K, w); K.prototype = {r.choice(['{ b: 2 }', 'null', 'One.prototype'])}; log(born(K, 1).b, born(K, 2) instanceof One); }}"
+        if kind == 6:
+            return f"{{ const o = {{ y: 0, {key}: 1 }}; {again}set_{key}(o, w); Object.defineProperty(o, '{key}', {{ writable: false }}); set_{key}(o, 9); log(o.{key}); {again}{{ const n = {{ y: 0, {key}: 1 }}; set_{key}(n, w); log(n.{key}); }} }}"
+        if kind == 7:
+            return f"{{ const c = new Uint8ClampedArray(3); {again}{{ put(c, w % 3, w + {r.choice(['0.5', '1.5', '253.5', '-1.2', '1e10'])}); log(at(c, w % 3)); }} }}"
+        # Only the library holds it, by what is above it, while enough is made for a collection.
+        return f"(() => {{ const s = Symbol('s'), o = {{ y: {{ z: 1 }} }}; o.y[s] = 5; o.y.w = o; table.set('deep', o); }})(); if (n < 2) for (let w = 0; w < {r.choice([3, 90])}; w++) junk = [new Array(400).fill(w).map(x => ({{ x }})), junk && 1]; {{ const o = table.get('deep'), s = Object.getOwnPropertySymbols(o.y)[0]; log(show(table.get('deep').y[s]), table.get('deep').y.w === o); }}"
 
     text = [
         "var g_x = 1, g_y = 2, g_z; let l_u = 3; const l_k = 'k'; let lines = 0, ticks = 0, junk = null; const held = [], table = new Map(), weak = new WeakMap(), shared = new ArrayBuffer(16);",
@@ -583,6 +613,7 @@ def objects(r):
         "function Two(a) { this.c = a; if (a) this.d = 1; else this.e = 2; } Two.prototype = Object.create(One.prototype); Two.prototype.b = 'up';",
         "class Kind { a = 1; constructor(b) { this.b = b; } get c() { return this.b; } set c(v) { this.b = v; } m() { return this.a; } } class Sub extends Kind { d = 4; m() { return super.m(); } }",
         "function make(v, w) { const o = { a: v, b: w }; o.c = v; if (w) o.d = w; return o; }",
+        "function born(K, a) { return new K(a); }",
         "function at(o, i) { return o[i]; } function put(o, i, v) { try { o[i] = v; } catch (e) { log(e.name); } } function long(o) { return o.length; }",
         "function way(o) { try { return o.m ? o.m() : 'none'; } catch (e) { return e.name; } } function same(o, p) { return o === p; } function none(o) { return o == null; }",
         "function total(o) { let t = 0; for (let i = 0; i < o.length && i < 50; i++) t += o[i]; return t; } function fill(o, k) { try { for (let i = 0; i < k; i++) o[i] = i; } catch (e) { log(e.name); } return o; }",
@@ -599,7 +630,7 @@ def objects(r):
 
         for _ in range(r.randrange(8, 22)):
             target = some()
-            lines.append(change() if r.random() < 0.35 else access(target))
+            lines.append(story() if r.random() < 0.15 else change() if r.random() < 0.35 else access(target))
             if r.random() < 0.2:
                 lines.append(f"for (const o of pool) {{ {access('o')} }}")
 

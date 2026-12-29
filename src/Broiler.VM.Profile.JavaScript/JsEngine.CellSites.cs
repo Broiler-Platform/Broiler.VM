@@ -3,18 +3,19 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   15
-// Annotated:        15/15
-// Exempt:           3
-// Human-reviewed:   0/15
+// Relevant units:   14
+// Annotated:        14/14
+// Exempt:           2
+// Human-reviewed:   0/14
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         9/9
 // Resource impact:  2/10 max
-// Unverified:       15
+// Unverified:       14
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
+using System;
 using Broiler.VM.Ubc;
 
 namespace Broiler.VM.Profile.JavaScript;
@@ -73,14 +74,14 @@ internal sealed unsafe partial class JsEngine
         }
 
         // The layout goes where it was, or else first, and what was first goes second.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=A2DF48
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=48620C
         // Broiler-Falsified-If: the two ways of a site have one layout, or a way says what is not so of its layout
         // Broiler-Human:        PENDING
         private static void Tell(byte* site, int layout, int how, ulong word)
         {
             if (*(int*)(site + UbcSite.Form) is var first && first != layout && first != UbcSite.Nothing)
             {
-                *(UbcWay*)(site + UbcSite.Way) = *(UbcWay*)site;
+                new ReadOnlySpan<byte>(site, UbcSite.Way).CopyTo(new Span<byte>(site + UbcSite.Way, UbcSite.Way));
             }
             else if (*(int*)(site + UbcSite.Way + UbcSite.Form) == layout)
             {
@@ -91,14 +92,6 @@ internal sealed unsafe partial class JsEngine
             *(int*)(site + UbcSite.How) = how;
             *(ulong*)(site + UbcSite.Word) = word;
             *(long*)(site + UbcSite.Epoch) = JsEpoch.Now;
-        }
-
-        // The bytes of one of a site's two, to copy it whole.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A95CAE
-        // Broiler-Human:        PENDING
-        private struct UbcWay
-        {
-            internal ulong Form, Word, Epoch;
         }
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=3F4F9C

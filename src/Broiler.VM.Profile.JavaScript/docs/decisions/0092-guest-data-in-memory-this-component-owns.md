@@ -6,6 +6,8 @@
 **Status:** **Decided 2026-12-29 by the owner, as decision D5** of [the native execution roadmap](../../../../docs/native-execution.roadmap.md#7-decisions-the-owner-takes), on
 [bundle `nat-5-001`](../../../../docs/evidence/nat-5-001/README.md), whose rule was committed before its prototype and whose verdict is `OWNED`. **Rows 1 and 2 of
 [JSD-0011](0011-the-value-frame-and-call-abi.md) stand as they are until stage NAT-6 lands**, and then for every form but the native one. Nothing here is built yet; NAT-6 was started the same day.
+*(Added 2026-12-29: scopes, functions and frames were built by NAT-6, [JSC-345](../roadmap.corrections.md#jsc-345), and ordinary objects and arrays by NAT-7,
+[JSC-346](../roadmap.corrections.md#jsc-346).)*
 
 **Date:** 2026-12-29.
 

@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 7266 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 7265 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 345 |
-| Code units | 12530 |
-| Relevant | 7266 |
-| Exempt | 5264 |
-| Assessed | 7266 of 7266 (100%) |
-| Human reviewed | 0 of 7266 (0%) |
-| Unverified | 7266 |
+| Code units | 12528 |
+| Relevant | 7265 |
+| Exempt | 5263 |
+| Assessed | 7265 of 7265 (100%) |
+| Human reviewed | 0 of 7265 (0%) |
+| Unverified | 7265 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 7266 |
+| HUMAN_PENDING | 7265 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5264 |
+| EXEMPT | 5263 |
 
 ## 5. Aliases In The Tree
 
@@ -254,7 +254,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` | 27 | 23 | 4 | 23 | Low | High | 16/14 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` | 84 | 84 | 0 | 84 | Low | Critical | 23/23 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` | 132 | 96 | 36 | 96 | Low | High | 15/15 |
-| `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` | 18 | 15 | 3 | 15 | Low | High | 9/9 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` | 16 | 14 | 2 | 14 | Low | High | 9/9 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` | 27 | 18 | 9 | 18 | Low | High | 5/5 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Classes.cs` | 18 | 18 | 0 | 18 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Conversions.cs` | 21 | 21 | 0 | 21 | Low | High | 9/9 |
@@ -2657,7 +2657,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: the frame returns anywhere but where it was entered from
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Lies(View, int, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `D90010`, PENDING
   - Falsified if: the operand names another object afterwards
-- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Tell(byte*, int, int, ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `A2DF48`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Tell(byte*, int, int, ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `48620C`, PENDING
   - Falsified if: the two ways of a site have one layout, or a way says what is not so of its layout
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberRead(View, int, JsObject, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `3F4F9C`, PENDING
   - Falsified if: emitted code reads another value than the lookup would find, or none where a getter answers
@@ -5541,7 +5541,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 7127 of the 7266 assessed units declare
+That is not a figure of speech. 7126 of the 7265 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

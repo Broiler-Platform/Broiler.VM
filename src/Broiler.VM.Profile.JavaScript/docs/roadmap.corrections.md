@@ -188,6 +188,7 @@ rather than a decision record.
 | [JSC-343](#jsc-343) | what the universal container's x86-64 form emits | Every ordinary function: its control flow, numbers, tests and frame variables as machine code, and one routine an operation for the rest of the core | Stage NAT-3 of the native execution roadmap, started by the owner on 2026-12-28 |
 | [JSC-344](#jsc-344) | what the universal container's x86-64 form dispatches | Nothing: every instruction is machine code or one routine, and a program with one that is neither is refused by name | Stage NAT-4 of the native execution roadmap, started by the owner on 2026-12-28 |
 | [JSC-345](#jsc-345) | where the x86-64 form's scopes, functions and frames are, and what enters a function | In memory of the instance's own, under a collector of its own; emitted code enters and leaves a function and reaches a captured variable itself | Decision D5 of the native execution roadmap (JSD-0092), taken by the owner on 2026-12-29 |
+| [JSC-346](#jsc-346) | where the x86-64 form's objects and arrays are, and what reads a property | In the instance's own memory; emitted code reads and writes a field, an element and a length by the layout it met before, and makes objects, arrays and closures | Stage NAT-7 of the native execution roadmap, started by the owner on 2026-12-29, under decision D5 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14692,3 +14693,35 @@ declares a finalizer. The departure JSC-343 records stands. No support claim and
 
 **Authority and date.** The owner's decision D5 of 2026-12-29, and stage NAT-6, started by the owner the same day. Its rule refused it, and the owner decided that it lands
 (D8 of [the ledger](../../../docs/native-execution.status.md)).
+
+### JSC-346
+
+**Where:** [JSC-345](#jsc-345), on what stays managed; [JSC-343](#jsc-343), on what is a routine; and rows 1 and 2 of [JSD-0011](decisions/0011-the-value-frame-and-call-abi.md), on where guest values are.
+
+**What they said.** JSC-345: "Objects, strings, symbols and BigInts stay managed, and a cell names one by a handle." JSC-343: that reading or writing a property or an element is a routine.
+
+**What replaced it, in the x86-64 form of the universal container and in no other.** [JSD-0092](decisions/0092-guest-data-in-memory-this-component-owns.md) is the decision; this is what stage NAT-7 built of it.
+
+- **An ordinary object, an array and a typed array lie in a block**: the number of its layout, its fields and, for an array, its elements. Every other kind of object, and strings, symbols and
+  BigInts, are named by a handle as before. A typed array's bytes stay in its buffer, which from then on does not move; detaching it empties the blocks that name it.
+- **An instruction remembers two layouts** and where the field is for each: in the object, up its prototype chain, or added to it. Emitted code compares, and reads or writes the cell. What was
+  found elsewhere than in the object holds for an epoch, which moves when an object others inherit from changes. A miss is a routine, which does the whole of it and has the instruction remember.
+- **A global name is read and written the same way**, a property of the global object or the cell of a global `let`.
+- **`{}`, an array literal of few elements, a closure and `new` of a function met before are made by emitted code**, and so are the answers to `===` between two objects, to whether an object
+  is true, and to `== null`.
+- **The library works on the same objects through the interface it had.** What it names is the block's one stand-in, a `JsObject` or `JsArray`, as with functions and scopes. An object the library
+  made moves into a block when emitted code first meets it.
+- **A stand-in that nobody holds is not made up for.** Where many are in question the .NET collector is asked first, about those that another could replace; one with symbols, private names, a table
+  of its own, or a `WeakRef` to it is never let go of and made again.
+- **`WeakRef`, `WeakMap` and `FinalizationRegistry` keep asking about the stand-in**, which lives as long as this collector finds the guest to reach its block, or managed code holds it. So it is
+  this collector that decides for an object only the guest holds.
+- **The bytecode form's own way to a property is what it was**, over objects whose values are where they were.
+- **The universal bytecode's contract is at version 7**: laid blocks, sites and the steps over them are the contract's words.
+
+**A fault of JSC-345's build that this one ends.** While stand-ins were gone through one by one, each was let go of as soon as it had been. The .NET collector, which may run at any moment, could take one that
+a block not yet gone through named, and the run ended as an internal defect. They are held until all have been gone through.
+
+**What it does not change.** Any other form; any artifact's meaning; what a program answers, how many instructions it executes and what fuel it needs. The departure JSC-343 records stands. No support claim
+and no figure follows.
+
+**Authority and date.** The owner started stage NAT-7 on 2026-12-29, under decision D5 of the same day.

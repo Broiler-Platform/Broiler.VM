@@ -15,12 +15,12 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 345 |
 | Files carrying an annotation | 345 |
-| Code units | 12530 |
-| Relevant | 7266 |
-| Exempt by predicate | 5264 |
-| Annotated | 7266 of 7266 (100%) |
-| Human reviewed | 0 of 7266 (0%) |
-| Unverified | 7266 |
+| Code units | 12528 |
+| Relevant | 7265 |
+| Exempt by predicate | 5263 |
+| Annotated | 7265 of 7265 (100%) |
+| Human reviewed | 0 of 7265 (0%) |
+| Unverified | 7265 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 7266 |
+| HUMAN_PENDING | 7265 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5264 |
+| EXEMPT | 5263 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1390 |
-| Low | 7385 |
+| Low | 7384 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -50,7 +50,7 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1729 |
+| Low | 1728 |
 | Medium | 4553 |
 | High | 2182 |
 | Critical | 340 |
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.5 / 10 |
-| Units scored | 7266 |
+| Units scored | 7265 |
 
 ## High-security review areas
 
@@ -2627,7 +2627,7 @@ that the rule is reviewable in one place rather than in several hundred.
 | CompilerSuppliedRecordOrEnumMember | 28 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 1060 |
+| FieldDeclaringStorage | 1059 |
 | EnumMemberOfADeclaredVocabulary | 2097 |
 | DeclaredInSource | 63 |
 
@@ -2710,7 +2710,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-12530 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12528 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in
