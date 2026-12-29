@@ -348,6 +348,7 @@ Linux is the open question. It starts when that has an answer for each platform 
 | D5 | Does guest data move into owned memory? | Yes, on NAT-5's measurement, by the rule committed before it *(filled in 2026-12-29; this said "Decide on NAT-5's measurement")* | NAT-6 |
 | D6 | Do the older native forms go? This is decision UBC-D-1 of [the universal bytecode programme](universal-bytecode.status.md#decision-points), which is open | After NAT-4, when one form does all they do | NAT-9 |
 | D7 | Does NAT-3 land though NAT-0's rule refused it? *(Added 2026-12-28, when it did.)* | Yes: what is unmet is the bytecode form's time on one program that executes the same instructions | NAT-4 |
+| D8 | Does NAT-6 land though NAT-0's rule refused it? *(Added 2026-12-29, when it did.)* | Yes, for the reason of D7: what is unmet is the bytecode form's time on programs whose instructions did not change | NAT-7 |
 
 ## 8. Records and rules that have to move
 

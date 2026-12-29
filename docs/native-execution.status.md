@@ -3,7 +3,7 @@
 
 # Everything native when native is asked for — status ledger
 
-**Last updated:** 2026-12-29 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision; NAT-4 evidenced; NAT-5 measured and decided; NAT-6 started).
+**Last updated:** 2026-12-29 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision; NAT-4 evidenced; NAT-5 measured and decided; NAT-6 built and refused by its rule).
 
 This file records what has happened to the stages of [the native execution roadmap](native-execution.roadmap.md),
 which says what each is and what would count. It carries no figure and makes no claim about speed. The words in the
@@ -21,7 +21,7 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | NAT-3 JavaScript's core | `In progress` | Built, **refused by [the rule](evidence/nat-0-001/decision-rule.md) three times, and landed by the owner's decision D7**; not accepted. Each refusal is of clause 3, that the bytecode form has not moved; the last is of one program, whose instructions did not change. **That clause stays unmet.** Clause 2, that the native form is not slower, held for every program each time, and every other clause is met on retained evidence | [bundle nat-3-001](evidence/nat-3-001/README.md) |
 | NAT-4 All of JavaScript | `In progress` | **Every clause met on retained evidence; not accepted.** The whole of test262 gives the bytecode form's verdict on every variant on Linux and Windows, no instruction is dispatched in any program counted, and nothing in the form can dispatch one. Regular expressions are the exception decision D4 names | [bundle nat-4-001](evidence/nat-4-001/README.md) |
 | NAT-5 Decide where guest data lives | `In progress` | **Every clause met on retained evidence; not accepted.** The rule's verdict is to move it, and [JSD-0092](../src/Broiler.VM.Profile.JavaScript/docs/decisions/0092-guest-data-in-memory-this-component-owns.md) adopts the change by the owner's decision D5. The prototype is a patch in the bundle and in no product file | [bundle nat-5-001](evidence/nat-5-001/README.md) |
-| NAT-6 Variables, frames and calls | `In progress` | Started 2026-12-29; nothing is met yet | none |
+| NAT-6 Variables, frames and calls | `In progress` | Built, and **refused by [the rule](evidence/nat-0-001/decision-rule.md) three times; whether it lands is D8, which is open**. Each refusal is of clause 3, that the bytecode form has not moved, and each names other programs; no function a bytecode loop is in changed between the last two. **That clause is unmet.** Clause 2, that the native form is not slower, held for every program each time. Every other clause is met on retained evidence: the whole of test262 under the stress mode, both loops within a fixed live-memory allowance, and the default allowances | [bundle nat-6-001](evidence/nat-6-001/README.md) |
 | NAT-7 to NAT-9 | `Not started` | all | none |
 | NAT-10, NAT-11 | `Not started` | optional; NAT-10 waits on D4 | none |
 
@@ -36,6 +36,7 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | D5 where guest data lives | **taken 2026-12-29** by the owner, on NAT-5's measurement: in memory this component owns ([JSD-0092](../src/Broiler.VM.Profile.JavaScript/docs/decisions/0092-guest-data-in-memory-this-component-owns.md)) |
 | D6 the older native forms (UBC-D-1) | open |
 | D7 whether NAT-3 lands though the rule refused it | **taken 2026-12-28** by the owner: it lands, on [bundle nat-3-001](evidence/nat-3-001/README.md). The verdict stays a refusal and the rule stays as it is for the stages after it |
+| D8 whether NAT-6 lands though the rule refused it | **open**, on [bundle nat-6-001](evidence/nat-6-001/README.md). It is on the branch of an unmerged pull request |
 
 ## Readings and departures
 
@@ -60,8 +61,7 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
   became routines.
 - **An operand may be named to a routine by where it is**, a variable in a record or a global among them, so that `a.b` is one call. The
   routine reads a place, whose kind was chosen when the code was written, and no instruction. A load made so is counted as a routine's.
-- **A copy of a reference between two cells is a routine too**, because emitted code may not move one. It is counted with the instruction
-  it serves, so `--count` shows fewer calls out of emitted code than there are.
+- **A copy of a reference between two cells was a routine too** until NAT-6, because emitted code might not move one. A cell now holds a word that is copied whole.
 - **One departure from the bytecode form's answers is known**, about a running sloppy function's legacy `arguments` property
   ([JSC-343](../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-343)).
 - **The rule's script was committed after a candidate existed**, though before any was: the rule asks for the script first. What it computes is
@@ -69,6 +69,14 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 - **Clause 3 of the rule may be narrower than its measure.** Builds of one commit that differ in code that never runs differ on `property-loop` by more than
   the clause allows ([bundle nat-3-001](evidence/nat-3-001/README.md)). NAT-6, NAT-7 and NAT-8 are judged by the same rule, and
   may change it only by a dated file committed before the first candidate of theirs is timed.
+- **The contract moved at NAT-6.** `UbcContract.Version` is 6: blocks, records, frames, the entering and leaving of a unit and the memory emitted code shares with a family are its
+  words, and which of them stands for what is the family's to say.
+- **The rule's clause 3 was looked into again at NAT-6.** Two builds have the same instructions in every function a bytecode loop is in, 32 bytes apart, and the same loops pass the clause in one and
+  fail it by far in the other. That is a reason to doubt the clause and not a pass; NAT-7 and NAT-8 may change it only as said above.
+- **test262 and the sixteen programs met no program the first NAT-6 build could not finish; Octane's TypeScript was one.** Reading a long text made a collection due each time.
+  The command line's acceptance rows hold the shape of it now.
+- **The memory this form keeps its data in is charged, and the other forms' is not**, so a host that states a ceiling for live memory may meet it here first
+  ([JSC-345](../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-345)).
 - **NAT-5 weighed a candidate its table did not have**, managed cells in pinned arrays, and added it before anything was measured. It was counted and not built.
 - **No instruction beyond baseline x86-64 is used.** Rounding, bit counts and the conversions of unsigned words are written as
   sequences of older ones, so the form states no requirement on the processor.

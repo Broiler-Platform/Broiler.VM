@@ -1,0 +1,19 @@
+# the rule: docs/evidence/nat-0-001/decision-rule.md; milliseconds, medians of the retained repetitions
+# program | Q(C) | Q(N) | Q(N-again) | Q(B) | noise floor | not slower | reference
+array-loop | 708.3 | 594.1 | 632.5 | 733.6 | 38.3 | holds | holds
+call-loop | 1396.3 | 426.5 | 433.0 | 1436.1 | 6.4 | holds | holds
+closure-loop | 1347.2 | 412.0 | 478.9 | 1397.5 | 66.9 | holds | holds
+fib | 1495.2 | 332.6 | 328.7 | 1701.5 | 3.9 | holds | FAILS
+generator-loop | 3042.4 | 2752.8 | 2705.7 | 2897.0 | 47.1 | holds | holds
+numeric-loop | 645.5 | 499.8 | 562.0 | 662.7 | 62.2 | holds | holds
+property-loop | 815.6 | 780.8 | 812.5 | 881.0 | 31.7 | holds | holds
+string-loop | 919.4 | 903.1 | 923.6 | 943.1 | 20.5 | holds | holds
+throw-loop | 8390.0 | 1182.3 | 1173.6 | 8494.7 | 8.7 | holds | holds
+try-loop | 813.0 | 509.5 | 580.3 | 997.1 | 70.8 | holds | FAILS
+branch-chain | 155.0 | 9.0 | 8.9 | 168.7 | 0.0 | holds | FAILS
+call-flat | 198.8 | 25.4 | 24.8 | 261.7 | 0.5 | holds | FAILS
+call-recursive | 69.3 | 16.0 | 15.9 | 67.7 | 0.1 | holds | holds
+float-mix | 138.1 | 9.1 | 9.0 | 151.2 | 0.0 | holds | FAILS
+loop-integer | 103.5 | 9.9 | 9.7 | 120.2 | 0.1 | holds | FAILS
+loop-nested | 152.6 | 9.8 | 10.0 | 157.0 | 0.2 | holds | holds
+REFUSE: fib: clause 3; try-loop: clause 3; branch-chain: clause 3; call-flat: clause 3; float-mix: clause 3; loop-integer: clause 3

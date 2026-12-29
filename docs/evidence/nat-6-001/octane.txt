@@ -1,0 +1,27 @@
+# Octane beside the verdict, which the rule judges by no clause. One run each and no repetition, on a machine that was not kept quiet: differences of a tenth or two say nothing.
+# ctl is the control's bytecode form, n4 the native form as NAT-4 left it, n6h the native form of the tree shortly before 533fb886.
+richards       ctl 256 (2s)  n4 274 (2s)  n6h 337 (2s)
+deltablue      ctl 260 (2s)  n4 320 (2s)  n6h 405 (2s)
+crypto         ctl 236 (20s)  n4 1033 (8s)  n6h 695 (9s)
+raytrace       ctl 484 (6s)  n4 401 (8s)  n6h 305 (10s)
+earley-boyer   ctl 721 (18s)  n4 933 (12s)  n6h 941 (13s)
+regexp         ctl 198 (10s)  n4 196 (10s)  n6h 148 (12s)
+splay          ctl 718 (4s)  n4 837 (3s)  n6h 887 (4s)
+navier-stokes  ctl 476 (7s)  n4 978 (4s)  n6h 1149 (3s)
+pdfjs          ctl 616 (14s)  n4 786 (14s)  n6h 500 (17s)
+gbemu          ctl 1356 (10s)  n4 2519 (6s)  n6h 2372 (7s)
+code-load      ctl 919 (6s)  n4 770 (8s)  n6h 698 (8s)
+box2d          ctl 1193 (5s)  n4 1687 (4s)  n6h 1282 (5s)
+mandreel       ctl 435 (93s)  n4 849 (59s)  n6h 855 (62s)
+
+# TypeScript: seconds until it finished, and score. a956fa72 was stopped after 585 seconds.
+typescript     n4 44 s, 3713   n6h 45 s, 3564   533fb886 43 s, 3633   the tree of 97391afc 44 s, 3524
+
+# Three programs three times more, scores, native form. n6i is the tree of 533fb886, whose collector asks .NET for its young objects first,
+# and n6k, in a second sitting, that of 97391afc, which asks as soon as before.
+box2d     n4 1343 1362 1617   n6h 1113 1157 1163   n6i 1216 1218 999
+crypto    n4 1083 530 999   n6h 613 803 882   n6i 572 706 898
+raytrace  n4 397 426 537   n6h 178 204 298   n6i 292 365 373
+box2d     533fb886 1203 1226 1255   n6k 1232 1285 1257
+raytrace  533fb886 349 386 389   n6k 352 384 382
+splay     533fb886 902 836 818   n6k 835 834 833
