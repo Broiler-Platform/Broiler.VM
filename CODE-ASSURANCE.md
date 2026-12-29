@@ -15,12 +15,12 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 342 |
 | Files carrying an annotation | 342 |
-| Code units | 12289 |
-| Relevant | 7090 |
-| Exempt by predicate | 5199 |
-| Annotated | 7090 of 7090 (100%) |
-| Human reviewed | 0 of 7090 (0%) |
-| Unverified | 7090 |
+| Code units | 12291 |
+| Relevant | 7093 |
+| Exempt by predicate | 5198 |
+| Annotated | 7093 of 7093 (100%) |
+| Human reviewed | 0 of 7093 (0%) |
+| Unverified | 7093 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 7090 |
+| HUMAN_PENDING | 7093 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5199 |
+| EXEMPT | 5198 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1390 |
-| Low | 7175 |
+| Low | 7178 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -51,8 +51,8 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | None | 9 |
 | Low | 1696 |
-| Medium | 4465 |
-| High | 2111 |
+| Medium | 4467 |
+| High | 2112 |
 | Critical | 322 |
 | *not annotated* | 0 |
 
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.5 / 10 |
-| Units scored | 7090 |
+| Units scored | 7093 |
 
 ## High-security review areas
 
@@ -1388,6 +1388,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsMemory.Room(byte*, int, out nint)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsMemory.Enlist(object, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsMemory.Read(JsValueCell*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.StandIn(int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsMemory.Stand(byte*, int, ulong, object)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsMemory.ReferenceTo(JsScriptFunction)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsMemory.TryClosure(JsProgram, int, ulong, JsValueCell*, uint, JsValueCell*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, human line PENDING
@@ -2504,8 +2505,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 2590 |
-| Units required to carry one | 2433 |
+| Units carrying a criterion | 2591 |
+| Units required to carry one | 2434 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -2538,7 +2539,7 @@ that the rule is reviewable in one place rather than in several hundred.
 | CompilerSuppliedRecordOrEnumMember | 28 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 1029 |
+| FieldDeclaringStorage | 1028 |
 | EnumMemberOfADeclaredVocabulary | 2072 |
 | DeclaredInSource | 63 |
 
@@ -2621,7 +2622,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-12289 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12291 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in

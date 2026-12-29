@@ -135,10 +135,16 @@ limits/a-chain-inside-the-bound.js|0|5000
 # it; the second is the same program under an allowance the caller chose; the third is the option
 # refusing a value that is not one. Octane's `zlib` is why the option exists: it printed its score
 # and THEN met the default, so the process exited non-zero on a run that had produced exactly what
-# was asked of it (JSC-90).
---fuel 2000000000 limits/a-working-set-past-the-allowance.js|5|CeilingReached on LiveBytes
+# was asked of it (JSC-90). The first names the profile's own container, whose default it is: the x86-64 form's is larger, because
+# that form counts the memory its scopes and functions lie in and the others do not (JSC-345).
+--no-ubc --fuel 2000000000 limits/a-working-set-past-the-allowance.js|5|CeilingReached on LiveBytes
 --fuel 2000000000 --live-bytes 268435456 limits/a-working-set-past-the-allowance.js|0|held 40
 --live-bytes 0 runs/a-product.js|2|is not a positive byte count
+
+# WHAT A PROGRAM LETS GO OF IS NOT COUNTED AGAINST IT FOR EVER (stage NAT-6 of docs/native-execution.roadmap.md). Each of these makes and drops
+# several times what its allowance holds: closures with the variables they keep, and circles over both of the memories guest values lie in.
+--fuel 2000000000 --live-bytes 8000000 limits/a-closure-made-on-every-pass.js|0|15000
+--fuel 2000000000 --live-bytes 8000000 limits/a-circle-through-a-closure-is-let-go.js|0|840003
 
 # A byte-order mark is format-control whitespace a source text may open with, so an ordinary file
 # saved by an ordinary editor runs.

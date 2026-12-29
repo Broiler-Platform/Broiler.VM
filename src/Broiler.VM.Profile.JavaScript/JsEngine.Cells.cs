@@ -124,7 +124,7 @@ internal sealed partial class JsEngine
         return RunCells(program, unit, frame.Scopes[^1], frame.Scopes.Count, thisValue, beside, act.Stack, act.Sp, act.Pc, flat: false);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F13B77
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=3A9DAF
     // Broiler-Falsified-If: a frame of the run stands after it
     // Broiler-Human:        PENDING
     private JsValue RunCells(JsProgram program, int unit, JsEnvironment environment, int records, JsValue thisValue, JsFrameBeside beside, JsValue[] operands, int height, int pc,
@@ -139,6 +139,9 @@ internal sealed partial class JsEngine
         {
             run.Begin(program, unit, environment, records, thisValue, beside, operands, height, flat);
             JsCellRoutines.Run(run, universalRunner!, run.At(pc));
+
+            // A frame that suspended was not left the way that adds this.
+            owed += run.Entering();
 
             if (run.Failure is { } failure)
             {

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   59
-// Annotated:        59/59
+// Relevant units:   61
+// Annotated:        61/61
 // Exempt:           46
-// Human-reviewed:   0/59
+// Human-reviewed:   0/61
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         17/17
+// Criteria:         18/18
 // Resource impact:  1/10 max
-// Unverified:       59
+// Unverified:       61
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -186,7 +186,7 @@ internal sealed unsafe partial class JsMemory
     /// <summary>Whether every routine and every block collects, and what is given back is written over.</summary>
     internal bool Stress { get; }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D228BC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=0D4C59
     // Broiler-Falsified-If: emitted code finds a free block, a domain or a receiver of another instance's there
     // Broiler-Human:        PENDING
     internal JsMemory(JsEngine engine, IVmMeter meter, bool stress)
@@ -207,7 +207,7 @@ internal sealed unsafe partial class JsMemory
         }
 
         strong = new object?[16];
-        weak = new GCHandle[16];
+        weak = new WeakReference<object>[16];
         blockOf = new ulong[16];
         held = new object?[256];
         ages = new uint[256];
@@ -274,7 +274,7 @@ internal sealed unsafe partial class JsMemory
         return block;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=76B6F0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F6B20B
     // Broiler-Falsified-If: memory is taken that neither allowance was asked for, or a block's address does not fit a reference
     // Broiler-Human:        PENDING
     private void Chunk(int list)
@@ -282,11 +282,7 @@ internal sealed unsafe partial class JsMemory
         var size = UbcBlock.Sizes[list];
         var bytes = Math.Max(size, (int)Math.Clamp(chunkBytes / 4, SmallestChunk, LargestChunk) / size * size);
 
-        if (!meter.TryCharge(VmBudgetDimension.LiveBytes, (ulong)bytes) || !meter.TryCharge(VmBudgetDimension.AllocatedBytes, (ulong)bytes))
-        {
-            throw new JsAbort(JsAbortKind.Exhausted, "the memory guest scopes and functions lie in is spent");
-        }
-
+        Charge(bytes);
         var at = Aligned(bytes, clear: true);
 
         if ((ulong)at + (ulong)bytes >= 1UL << 47)
@@ -301,6 +297,16 @@ internal sealed unsafe partial class JsMemory
         {
             *(uint*)block = 1;
             Link(block, list);
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=241D99
+    // Broiler-Human:        PENDING
+    private void Charge(int bytes)
+    {
+        if (!meter.TryCharge(VmBudgetDimension.LiveBytes, (ulong)bytes) || !meter.TryCharge(VmBudgetDimension.AllocatedBytes, (ulong)bytes))
+        {
+            throw new JsAbort(JsAbortKind.Exhausted, "the memory guest scopes, functions and frames lie in is spent");
         }
     }
 
@@ -322,7 +328,7 @@ internal sealed unsafe partial class JsMemory
 
     /// <summary>Where a frame that no frame entered begins, behind <paramref name="above"/>, and the highest address one it enters may.</summary>
     /// <remarks>Beyond the limit there is room for one frame of any unit's arguments, which are written before the frame is known to fit.</remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D84BCB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=1863D9
     // Broiler-Falsified-If: a frame is placed over one that still stands, or past the end of its segment
     // Broiler-Human:        PENDING
     internal byte* Room(byte* above, int bytes, out nint limit)
@@ -359,6 +365,13 @@ internal sealed unsafe partial class JsMemory
         }
 
         var size = Math.Max(segments.Count == 0 ? FirstSegment : (int)Math.Min(1L << 26, (segments[^1].Limit - segments[^1].From) * 4), (bytes * 2) + (2 * SegmentSlack));
+
+        // The first is part of what an instance is counted with from the start.
+        if (segments.Count != 0)
+        {
+            Charge(size);
+        }
+
         var from = Aligned(size, clear: false);
         limit = (nint)from + size - (2 * SegmentSlack);
         segments.Add(((nint)from, limit));
@@ -503,12 +516,17 @@ internal sealed unsafe partial class JsMemory
 
     // Per stand-in: what holds it while the guest reaches its block, what finds it while only managed code holds it, and its block.
     private object?[] strong;
-    private GCHandle[] weak;
+    private WeakReference<object>[] weak;
     private ulong[] blockOf;
     private readonly Stack<int> freeStandIns = new();
     private int standIns = 1;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DB4DEF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B44ACD
+    // Broiler-Falsified-If: two stand-ins stand for one block
+    // Broiler-Human:        PENDING
+    private object? StandIn(int index) => strong[index] ?? (weak[index].TryGetTarget(out var what) ? what : null);
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=3C7D69
     // Broiler-Falsified-If: two stand-ins stand for one block
     // Broiler-Human:        PENDING
     private void Stand(byte* block, int at, ulong reference, object what)
@@ -524,11 +542,11 @@ internal sealed unsafe partial class JsMemory
                 Array.Resize(ref blockOf, index * 2);
             }
 
-            weak[index] = GCHandle.Alloc(what, GCHandleType.Weak);
+            weak[index] = new WeakReference<object>(what);
         }
         else
         {
-            weak[index].Target = what;
+            weak[index].SetTarget(what);
         }
 
         strong[index] = what;
@@ -617,7 +635,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     /// <summary>The function a reference names, as managed code knows it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=377437
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=AA8AD8
     // Broiler-Falsified-If: managed code is given another object for a block than the one that stands for it
     // Broiler-Human:        PENDING
     internal JsScriptFunction FunctionOf(ulong reference)
@@ -626,7 +644,7 @@ internal sealed unsafe partial class JsMemory
 
         if (*(int*)(block + FunctionStandIn) is var index and not 0)
         {
-            return Unsafe.As<JsScriptFunction>(strong[index] ?? weak[index].Target)!;
+            return Unsafe.As<JsScriptFunction>(StandIn(index))!;
         }
 
         var row = RowAt(*(byte**)(block + UbcBlock.Row));
@@ -639,10 +657,10 @@ internal sealed unsafe partial class JsMemory
     }
 
     /// <summary>The function a reference names if managed code knows it already, or null.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=8C9E72
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=31BD9D
     // Broiler-Human:        PENDING
     internal JsScriptFunction? Known(ulong reference) =>
-        *(int*)(Block(reference) + FunctionStandIn) is var index and not 0 ? Unsafe.As<JsScriptFunction>(strong[index] ?? weak[index].Target) : null;
+        *(int*)(Block(reference) + FunctionStandIn) is var index and not 0 ? Unsafe.As<JsScriptFunction>(StandIn(index)) : null;
 
     /// <summary>What the frame of a function takes from its block, and whether emitted code could have entered it.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=667E8B
@@ -750,7 +768,7 @@ internal sealed unsafe partial class JsMemory
     internal static int SlotsOf(ulong reference) => *(int*)(Block(reference) + UbcBlock.Count);
 
     /// <summary>The scope a reference names, as managed code knows it, or null for none.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=994187
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B866ED
     // Broiler-Falsified-If: managed code is given another object for a record than the one that stands for it
     // Broiler-Human:        PENDING
     internal JsEnvironment? EnvironmentOf(ulong reference)
@@ -764,7 +782,7 @@ internal sealed unsafe partial class JsMemory
 
         if (*(int*)(block + RecordStandIn) is var index and not 0)
         {
-            return Unsafe.As<JsEnvironment>(strong[index] ?? weak[index].Target)!;
+            return Unsafe.As<JsEnvironment>(StandIn(index))!;
         }
 
         var environment = new JsEnvironment(this, reference);

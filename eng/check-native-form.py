@@ -12,8 +12,9 @@ the emitted code of THIS machine's calling convention and of no other: a Linux r
   wasm-spec    the pinned WebAssembly suite in both forms, whose verdicts have to be the same line for line
   cli          the command line's acceptance rows, with `--native` before each that names no form of its own
   programs     JavaScript programs made at random, in both forms: what they print, how many instructions they execute and the
-               smallest fuel they complete on (eng/check-native-programs.py)
-  test262      a selection of the pinned JavaScript suite in both forms, whose verdicts have to be the same
+               smallest fuel they complete on; and each once more under that stress (eng/check-native-programs.py)
+  test262      a selection of the pinned JavaScript suite in both forms, whose verdicts have to be the same, and once more in the native
+               form with the instance's memory collected wherever it may be and what it gives back written over
 
 Every project is built already, by `dotnet build Broiler.VM.slnx -c Release`; nothing here builds one.
 """
@@ -31,7 +32,10 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STEPS = ("fixture", "wasm", "wasm-spec", "cli", "programs", "test262")
 
-# Run only when named: the whole suite in both forms is the better part of an hour.
+# The forms the suite is run in: the bytecode form, whose verdicts the others are held to, first.
+FORMS = ("ubc", "ubc-native", "ubc-native-stress")
+
+# Run only when named: the whole suite in every form is more than an hour.
 ALONE = ("test262-whole",)
 
 # WHAT OF THE SUITE IS RUN IN BOTH FORMS. A selection, chosen for what leaves the loop and comes back to it:
@@ -177,18 +181,18 @@ def test262(whole=False):
         # The whole archive, because the driver holds the checkout to its pin before it runs any of it.
         suite = next(os.path.join(scratch, name) for name in os.listdir(scratch))
 
-        for form in ("ubc", "ubc-native"):
+        for form in FORMS:
             verdicts[form] = verdicts_of(suite, form, os.path.join(results, form), 60000, () if whole else SUBTREES)
 
             if verdicts[form] is None:
                 return False
 
         def differing():
-            return sorted(key for key in verdicts["ubc"].keys() | verdicts["ubc-native"].keys()
-                          if verdicts["ubc"].get(key) != verdicts["ubc-native"].get(key))
+            return sorted({key for form in FORMS[1:] for key in verdicts[FORMS[0]].keys() | verdicts[form].keys()
+                           if verdicts[FORMS[0]].get(key) != verdicts[form].get(key)})
 
-        # THE CLOCK DOES NOT JUDGE. A variant it ended in one form and not in the other says how busy the machine was, so its
-        # folder is taken again in both with an hour, and the file's answers there are the ones compared.
+        # THE CLOCK DOES NOT JUDGE. A variant it ended in one form and not in another says how busy the machine was, or how much there was to
+        # collect, so its folder is taken again in every form with an hour, and the file's answers there are the ones compared.
         clocked = sorted({key[0] for key in differing()
                           if any(verdicts[form].get(key) == ("Exhausted", "WallClock") for form in verdicts)})
 
@@ -205,12 +209,12 @@ def test262(whole=False):
                 verdicts[form].update({key: verdict for key, verdict in again.items() if key[0] in clocked})
 
     left = differing()
-    print(f"  {len(verdicts['ubc-native'])} variants, {len(left)} differ between the forms")
+    print(f"  {len(verdicts['ubc'])} variants, {len(left)} differ between the forms")
 
     for key in left[:20]:
-        print(f"  {'|'.join(key)}: {' '.join(verdicts['ubc'].get(key, ('missing',)))} as bytecode, {' '.join(verdicts['ubc-native'].get(key, ('missing',)))} as machine code")
+        print(f"  {'|'.join(key)}: " + ", ".join(f"{' '.join(verdicts[form].get(key, ('missing',)))} as {form}" for form in FORMS))
 
-    return not left and len(verdicts["ubc-native"]) != 0
+    return not left and len(verdicts["ubc"]) != 0
 
 
 

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   94
-// Annotated:        94/94
-// Exempt:           36
-// Human-reviewed:   0/94
+// Relevant units:   95
+// Annotated:        95/95
+// Exempt:           35
+// Human-reviewed:   0/95
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         15/15
 // Resource impact:  0/10 max
-// Unverified:       94
+// Unverified:       95
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -72,9 +72,10 @@ internal sealed unsafe partial class JsEngine
         private int usedThen;
         private int floorThen;
         private int leftThen;
-        private nint limitThen;
-        private uint domainThen;
-        private JsValueCell receiverThen;
+
+        // What the frames of this run share and those of another do not: how far the stack goes, and whose code runs.
+        private nint limit;
+        private JsRealm realm = null!;
 
         // How many instructions a late load's step counted that come after the load.
         private int ahead;
@@ -119,7 +120,7 @@ internal sealed unsafe partial class JsEngine
 
         // ---- beginning and ending ------------------------------------------------------------------
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=511561
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=1F52C5
         // Broiler-Falsified-If: the run shares the domain, the limit or the depth of the one around it, or its frame lies over another
         // Broiler-Human:        PENDING
         internal void Begin(JsProgram program, int unit, JsEnvironment environment, int records, JsValue thisValue, JsFrameBeside beside, JsValue[] operands, int height, bool flat)
@@ -192,22 +193,29 @@ internal sealed unsafe partial class JsEngine
             usedThen = engine.depthUsed;
             floorThen = engine.depthFloor;
             leftThen = *(int*)(shared + UbcShared.Depth);
-            limitThen = *(nint*)(shared + UbcShared.StackLimit);
-            domainThen = *(uint*)(shared + UbcShared.Domain);
-            receiverThen = *(JsValueCell*)(shared + UbcShared.Receiver);
+            this.limit = limit;
+            realm = engine.Realm;
             granted = Math.Max(0, Math.Min(engine.depthHeld - usedThen, engine.MaximumCallDepth - depthThen));
             engine.depthFloor = usedThen + granted;
             *(int*)(shared + UbcShared.Depth) = granted;
-            *(nint*)(shared + UbcShared.StackLimit) = limit;
-            *(uint*)(shared + UbcShared.Domain) = memory.DomainOf(engine.Realm);
-            memory.Write((JsValueCell*)(shared + UbcShared.Receiver), JsValue.Object(engine.Realm.GlobalObject));
+            Share();
             act.Forget();
             site = engine.TopSite;
             site.Run = this;
         }
 
+        // It is written again and not put back: a handle that waited in a field of this object is one no collection would have found.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7170F2
+        // Broiler-Human:        PENDING
+        private void Share()
+        {
+            *(nint*)(shared + UbcShared.StackLimit) = limit;
+            *(uint*)(shared + UbcShared.Domain) = memory.DomainOf(realm);
+            memory.Write((JsValueCell*)(shared + UbcShared.Receiver), JsValue.Object(realm.GlobalObject));
+        }
+
         /// <summary>Lets go of every frame, however the run ended.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=2DC565
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7DF3B5
         // Broiler-Falsified-If: the run around this one goes on with what this one shared
         // Broiler-Human:        PENDING
         internal void End()
@@ -219,17 +227,16 @@ internal sealed unsafe partial class JsEngine
                 engine.depthUsed = usedThen;
                 engine.depthFloor = floorThen;
                 *(int*)(shared + UbcShared.Depth) = leftThen;
-                *(nint*)(shared + UbcShared.StackLimit) = limitThen;
-                *(uint*)(shared + UbcShared.Domain) = domainThen;
-                *(JsValueCell*)(shared + UbcShared.Receiver) = receiverThen;
                 *(long*)(shared + UbcShared.Owed) = 0;
                 memory.Running = Outer;
+                Outer?.Share();
                 site.Run = null;
             }
 
             besides.Clear();
             root = null;
             site = null!;
+            realm = null!;
             Outer = null;
             Failure = null;
             Result = default;
@@ -318,9 +325,9 @@ internal sealed unsafe partial class JsEngine
         internal void Look() => act.Forget();
 
         // What entering frames has cost since it was last taken.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=80643E
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=430D3F
         // Broiler-Human:        PENDING
-        private long Entering()
+        internal long Entering()
         {
             var cost = *(long*)(shared + UbcShared.Owed);
             *(long*)(shared + UbcShared.Owed) = 0;

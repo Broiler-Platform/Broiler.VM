@@ -49,6 +49,10 @@ public sealed class N26FixedRealmRuleTests
         // still the built-in running, so it keeps the built-in's realm as a frame keeps its function's.
         "JsDisposalRun.realm",
 
+        // A run over cells is the frames of one realm. When a run it began ends, what emitted code reads of the realm is written
+        // again from this, as a frame's saved realm is; it is let go of when the run ends.
+        "JsCellRun.realm",
+
         // A ShadowRealm instance's [[ShadowRealm]] slot: the realm its `evaluate` runs source in.
         "JsShadowRealmObject.Inner",
     ];

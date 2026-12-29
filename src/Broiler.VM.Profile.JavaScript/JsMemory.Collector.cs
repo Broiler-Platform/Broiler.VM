@@ -267,7 +267,7 @@ internal sealed unsafe partial class JsMemory
     // ---- what managed code keeps -------------------------------------------------------------------
 
     /// <summary>Goes through the stand-ins: those of blocks that were met are held, and the blocks of the others that somebody holds are kept by them.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=47B228
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=517C03
     // Broiler-Falsified-If: the table goes on holding a stand-in whose block only managed code reaches
     // Broiler-Human:        PENDING
     private int Stand()
@@ -279,7 +279,7 @@ internal sealed unsafe partial class JsMemory
                 continue;
             }
 
-            var what = strong[index] ?? weak[index].Target;
+            var what = StandIn(index);
 
             if ((KindOf(Block(blockOf[index])) & Marked) != 0)
             {
@@ -424,7 +424,7 @@ internal sealed unsafe partial class JsMemory
 
     /// <summary>Has the table hold again what a faint block and all it reaches name, because it is about to be read.</summary>
     /// <remarks>The caller holds the block's stand-in, and through it all of them.</remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=4EBB11
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=61829A
     // Broiler-Falsified-If: a faint block is read while the table does not hold what it names
     // Broiler-Human:        PENDING
     private void Firm(ulong reference)
@@ -444,7 +444,7 @@ internal sealed unsafe partial class JsMemory
             KindOf(block) &= ~Faint;
             var record = (KindOf(block) & KindBits) == UbcBlock.Record;
             var index = *(int*)(block + (record ? RecordStandIn : FunctionStandIn));
-            var what = weak[index].Target ?? throw new JsAbort(JsAbortKind.InternalDefect, "a block outlived the stand-in that kept it");
+            var what = StandIn(index) ?? throw new JsAbort(JsAbortKind.InternalDefect, "a block outlived the stand-in that kept it");
             strong[index] = what;
 
             if (!record)
@@ -566,7 +566,7 @@ internal sealed unsafe partial class JsMemory
         return live;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D49D08
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=172A04
     // Broiler-Falsified-If: a generation is used again
     // Broiler-Human:        PENDING
     private void Release(byte* block, uint kind, int size)
@@ -574,7 +574,7 @@ internal sealed unsafe partial class JsMemory
         if (*(int*)(block + (kind == UbcBlock.Record ? RecordStandIn : FunctionStandIn)) is var index and not 0)
         {
             strong[index] = null;
-            weak[index].Target = null;
+            weak[index].SetTarget(null!);
             blockOf[index] = 0;
             freeStandIns.Push(index);
         }

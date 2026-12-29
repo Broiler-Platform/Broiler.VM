@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 7090 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 7093 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 342 |
-| Code units | 12289 |
-| Relevant | 7090 |
-| Exempt | 5199 |
-| Assessed | 7090 of 7090 (100%) |
-| Human reviewed | 0 of 7090 (0%) |
-| Unverified | 7090 |
+| Code units | 12291 |
+| Relevant | 7093 |
+| Exempt | 5198 |
+| Assessed | 7093 of 7093 (100%) |
+| Human reviewed | 0 of 7093 (0%) |
+| Unverified | 7093 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 7090 |
+| HUMAN_PENDING | 7093 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5199 |
+| EXEMPT | 5198 |
 
 ## 5. Aliases In The Tree
 
@@ -252,7 +252,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Bindings.cs` | 19 | 13 | 6 | 13 | Low | High | 5/5 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` | 27 | 23 | 4 | 23 | Low | High | 16/14 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` | 84 | 84 | 0 | 84 | Low | Critical | 23/23 |
-| `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` | 130 | 94 | 36 | 94 | Low | High | 15/15 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` | 130 | 95 | 35 | 95 | Low | High | 15/15 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` | 27 | 18 | 9 | 18 | Low | High | 5/5 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Classes.cs` | 18 | 18 | 0 | 18 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Conversions.cs` | 21 | 21 | 0 | 21 | Low | High | 9/9 |
@@ -289,7 +289,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsIntlDataSet.cs` | 5 | 2 | 3 | 2 | Low | Low | 1/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsIntlTables.cs` | 18 | 9 | 9 | 9 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` | 33 | 23 | 10 | 23 | Low | High | 15/15 |
-| `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` | 105 | 59 | 46 | 59 | Low | High | 17/17 |
+| `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` | 107 | 61 | 46 | 61 | Low | High | 18/18 |
 | `src/Broiler.VM.Profile.JavaScript/JsModule.cs` | 51 | 15 | 36 | 15 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsNativeAbi.cs` | 4 | 4 | 0 | 4 | Low | Critical | 4/4 |
 | `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` | 44 | 10 | 34 | 10 | Low | Critical | 27/27 |
@@ -2572,9 +2572,9 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a frame is left standing when the run ends, or an exception crosses emitted code
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.JsCellRun(JsEngine)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `1CA3CF`, PENDING
   - Falsified if: a frame is left standing when the run ends, or an exception crosses emitted code
-- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Begin(JsProgram, int, JsEnvironment, int, JsValue, JsFrameBeside, JsValue[], int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `511561`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Begin(JsProgram, int, JsEnvironment, int, JsValue, JsFrameBeside, JsValue[], int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `1F52C5`, PENDING
   - Falsified if: the run shares the domain, the limit or the depth of the one around it, or its frame lies over another
-- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.End()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `2DC565`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.End()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `7DF3B5`, PENDING
   - Falsified if: the run around this one goes on with what this one shared
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Moved(byte*)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `39EA70`, PENDING
   - Falsified if: the engine counts another depth than there are frames, or runs under another function's referrer
@@ -2602,7 +2602,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a row holds another unit's address, or an offset of arguments its cells do not have
 - `Broiler.VM.Profile.JavaScript.JsEngine.RunOverCells(JsProgram, int, JsCellUnit, JsEnvironment?, JsValue, JsValue[], JsScriptFunction?, JsValue, JsCell?, JsFrame?, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, Spec=none cited, `C903F8`, PENDING
   - Falsified if: an activation is entered at another instruction, height or scope than the bytecode form would enter it at
-- `Broiler.VM.Profile.JavaScript.JsEngine.RunCells(JsProgram, int, JsEnvironment, int, JsValue, JsFrameBeside, JsValue[], int, int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, Spec=none cited, `F13B77`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.RunCells(JsProgram, int, JsEnvironment, int, JsValue, JsFrameBeside, JsValue[], int, int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, Spec=none cited, `3A9DAF`, PENDING
   - Falsified if: a frame of the run stands after it
 - `Broiler.VM.Profile.JavaScript.JsEngine.Resume(JsNativeActivation, JsFrame)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, Spec=none cited, `905FA3`, PENDING
   - Falsified if: a frame goes on anywhere but after the instruction it left at, or at the handler around that
@@ -3078,7 +3078,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: something met is not marked, or a faint block is taken for one the guest reaches
 - `Broiler.VM.Profile.JavaScript.JsMemory.Drain()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `A04134`, PENDING
   - Falsified if: a reference in a marked block is not followed
-- `Broiler.VM.Profile.JavaScript.JsMemory.Stand()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `47B228`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Stand()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `517C03`, PENDING
   - Falsified if: the table goes on holding a stand-in whose block only managed code reaches
 - `Broiler.VM.Profile.JavaScript.JsMemory.Claim(ulong, out byte*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `6DCA06`, PENDING
   - Falsified if: a block the guest reaches is made faint
@@ -3088,13 +3088,13 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: something a faint block names is held by nobody
 - `Broiler.VM.Profile.JavaScript.JsMemory.Keep(JsValueCell*, object?)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `48A61E`, PENDING
   - Falsified if: something a faint block names is held by nobody
-- `Broiler.VM.Profile.JavaScript.JsMemory.Firm(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `4EBB11`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Firm(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `61829A`, PENDING
   - Falsified if: a faint block is read while the table does not hold what it names
 - `Broiler.VM.Profile.JavaScript.JsMemory.Tables()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `558304`, PENDING
   - Falsified if: the rows of a program a frame or a block names are let go of
 - `Broiler.VM.Profile.JavaScript.JsMemory.Sweep()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `86E368`, PENDING
   - Falsified if: a marked block is given back
-- `Broiler.VM.Profile.JavaScript.JsMemory.Release(byte*, uint, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `D49D08`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Release(byte*, uint, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `172A04`, PENDING
   - Falsified if: a generation is used again
 - `Broiler.VM.Profile.JavaScript.JsMemory.Handles()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `C4CC9D`, PENDING
   - Falsified if: a handle that was reached is given back
@@ -3102,27 +3102,29 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: it answers true in a process where emitted code would find a cell's number or tag elsewhere
 - `Broiler.VM.Profile.JavaScript.JsMemory` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `E05D48`, PENDING
   - Falsified if: a block or a handle something can still reach is given back
-- `Broiler.VM.Profile.JavaScript.JsMemory.JsMemory(JsEngine, IVmMeter, bool)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `D228BC`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.JsMemory(JsEngine, IVmMeter, bool)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `0D4C59`, PENDING
   - Falsified if: emitted code finds a free block, a domain or a receiver of another instance's there
 - `Broiler.VM.Profile.JavaScript.JsMemory.Aligned(int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `71481D`, PENDING
   - Falsified if: the address is one the .NET collector may move, or the array can be let go of before the instance is
 - `Broiler.VM.Profile.JavaScript.JsMemory.Take(int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `F74876`, PENDING
   - Falsified if: a block is answered that somebody else has
-- `Broiler.VM.Profile.JavaScript.JsMemory.Chunk(int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `76B6F0`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Chunk(int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `F6B20B`, PENDING
   - Falsified if: memory is taken that neither allowance was asked for, or a block's address does not fit a reference
-- `Broiler.VM.Profile.JavaScript.JsMemory.Room(byte*, int, out nint)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `D84BCB`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Room(byte*, int, out nint)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `1863D9`, PENDING
   - Falsified if: a frame is placed over one that still stands, or past the end of its segment
 - `Broiler.VM.Profile.JavaScript.JsMemory.Enlist(object, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `54518C`, PENDING
   - Falsified if: the handle names an entry that is still another's
 - `Broiler.VM.Profile.JavaScript.JsMemory.Read(JsValueCell*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `A460D0`, PENDING
   - Falsified if: a cell is read as another value than was written to it
-- `Broiler.VM.Profile.JavaScript.JsMemory.Stand(byte*, int, ulong, object)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `DB4DEF`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.StandIn(int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `B44ACD`, PENDING
+  - Falsified if: two stand-ins stand for one block
+- `Broiler.VM.Profile.JavaScript.JsMemory.Stand(byte*, int, ulong, object)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `3C7D69`, PENDING
   - Falsified if: two stand-ins stand for one block
 - `Broiler.VM.Profile.JavaScript.JsMemory.ReferenceTo(JsScriptFunction)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `1BF292`, PENDING
   - Falsified if: a function or a scope gets a second block, or a faint one is answered
 - `Broiler.VM.Profile.JavaScript.JsMemory.TryClosure(JsProgram, int, ulong, JsValueCell*, uint, JsValueCell*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `0E9DB6`, PENDING
   - Falsified if: a function is made without a managed object that needs more than its block holds
-- `Broiler.VM.Profile.JavaScript.JsMemory.FunctionOf(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `377437`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.FunctionOf(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `AA8AD8`, PENDING
   - Falsified if: managed code is given another object for a block than the one that stands for it
 - `Broiler.VM.Profile.JavaScript.JsMemory.ReferenceTo(JsEnvironment)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `79BA4E`, PENDING
   - Falsified if: a function or a scope gets a second block, or a faint one is answered
@@ -3130,7 +3132,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a slot of the new record is left as the block was found
 - `Broiler.VM.Profile.JavaScript.JsMemory.SlotOf(ulong, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `B84D31`, PENDING
   - Falsified if: a cell outside the record is answered
-- `Broiler.VM.Profile.JavaScript.JsMemory.EnvironmentOf(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `994187`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.EnvironmentOf(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `B866ED`, PENDING
   - Falsified if: managed code is given another object for a record than the one that stands for it
 - `Broiler.VM.Profile.JavaScript.JsNativeAbiObservation` in `src/Broiler.VM.Profile.JavaScript/JsNativeAbi.cs` - Security=High, Spec=none cited, `AB829C`, PENDING
   - Falsified if: a field here reports something the trampoline did not record
@@ -5360,7 +5362,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6951 of the 7090 assessed units declare
+That is not a figure of speech. 6954 of the 7093 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

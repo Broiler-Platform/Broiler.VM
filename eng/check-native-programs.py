@@ -399,7 +399,7 @@ def closures(r):
         lines, scope, calls = [], list(scope), list(calls)
 
         for _ in range(r.randrange(2, 6)):
-            kind = r.randrange(17)
+            kind = r.randrange(18)
 
             if kind < 4:
                 name = fresh("v")
@@ -430,6 +430,10 @@ def closures(r):
                 lines.append(f"try {{ log({value(scope, calls, 2)}); throw {value(scope, calls, 1)}; }} catch (e) {{ later.push(() => e); }} finally {{ log({value(scope, calls, 1)}); }}")
             elif kind == 12 and scope:
                 lines.append(f"later.push(() => {{ {r.choice(scope)} = {value(scope, [], 1)}; return {r.choice(scope)}; }});")
+            elif kind == 14:
+                # Only the library holds the way to it, and it stands in scopes that nothing else names.
+                name = fresh("h")
+                lines.append(f"{{ let {name} = deep({value(scope, calls, 1)})({value(scope, calls, 1)}); later.push(() => {name}()); }}")
             elif kind == 13:
                 lines.append(f"for (const g of spill({value(scope, calls, 1)})) log(g());")
             else:
@@ -447,6 +451,7 @@ def closures(r):
         "function call(g, a, b, c) { return --budget < 0 ? 0 : typeof g === 'function' ? attempt(() => g(a, b, c)) : 'no'; }",
         "function keep(x) { kept.push(() => x); if (kept.length > 20) kept.shift(); return kept[0](); }",
         "function down(n, g) { return n === 0 ? g() : down(n - 1, g); }",
+        "function deep(a) { let b = [a]; return function (c) { let d = [c, b]; return () => show(a) + show(b[0]) + show(c) + show(d[1][0]); }; }",
         "function* spill(x) { let n = 0; const up = () => { n++; return x; }; yield up; yield () => n; try { yield up; } finally { log(n); } }",
         "function Maker(a, b) { let hidden = a; this.get = function (c) { const old = hidden; hidden = c; return b === undefined ? old : b; }; if (a === 0) return { get: () => 'other' }; }",
     ]
@@ -454,7 +459,9 @@ def closures(r):
     for index in range(r.randrange(2, 5)):
         strict = r.random() < 0.4
         parameters = ["a", "b", "c"][:r.randrange(4)]
-        text.append(f"function F{index}({', '.join(parameters)}) {{ {chr(39) + 'use strict' + chr(39) + ';' if strict else ''} {body(parameters, [f'F{at}' for at in range(index)], 2, strict)} }}")
+        # The legacy members a sloppy function answers while it runs, more arguments than it names among them.
+        legacy = "'use strict';" if strict else f"log(F{index}.arguments.length, F{index}.arguments[0], F{index}.arguments[3], F{index}.caller);" if r.random() < 0.6 else ""
+        text.append(f"function F{index}({', '.join(parameters)}) {{ {legacy} {body(parameters, [f'F{at}' for at in range(index)], 2, strict)} }}")
         for _ in range(3):
             text.append(f"budget = 300; log(attempt(() => {r.choice(['', 'new '])}F{index}({', '.join(value([], [], 1) for _ in range(r.randrange(5)))})));")
 

@@ -187,6 +187,7 @@ rather than a decision record.
 | [JSC-342](#jsc-342) | what `--native` names on the command line, and when a machine that cannot run a form says so | The universal container's x86-64 form; a refusal by name before the program starts | The owner's decision D1 of 2026-12-28 |
 | [JSC-343](#jsc-343) | what the universal container's x86-64 form emits | Every ordinary function: its control flow, numbers, tests and frame variables as machine code, and one routine an operation for the rest of the core | Stage NAT-3 of the native execution roadmap, started by the owner on 2026-12-28 |
 | [JSC-344](#jsc-344) | what the universal container's x86-64 form dispatches | Nothing: every instruction is machine code or one routine, and a program with one that is neither is refused by name | Stage NAT-4 of the native execution roadmap, started by the owner on 2026-12-28 |
+| [JSC-345](#jsc-345) | where the x86-64 form's scopes, functions and frames are, and what enters a function | In memory of the instance's own, under a collector of its own; emitted code enters and leaves a function and reaches a captured variable itself | Decision D5 of the native execution roadmap (JSD-0092), taken by the owner on 2026-12-29 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14661,3 +14662,30 @@ instruction does.
 [JSC-343](#jsc-343) records stands. No support claim and no figure follows.
 
 **Authority and date.** The owner started stage NAT-4 on 2026-12-28, with regular expressions as its named exception.
+
+### JSC-345
+
+**Where:** [JSC-343](#jsc-343), on what is a routine, and rows 1 and 2 of [JSD-0011](decisions/0011-the-value-frame-and-call-abi.md), on where guest values are and what keeps them.
+
+**What they said.** JSC-343: that a call, a return and a load or store of a variable a closure shares are each a routine. JSD-0011: "Every value-holding region is a managed array of the
+value struct", and "**No manual rooting, no handle table, no finalizer, no `GCHandle`.**"
+
+**What replaced it, in the x86-64 form of the universal container and in no other.** [JSD-0092](decisions/0092-guest-data-in-memory-this-component-owns.md) is the decision; this is what stage NAT-6
+built of it.
+
+- **A scope, a function and a frame lie in blocks and in a stack of the instance's own**: pinned arrays the instance holds, which go with it. Objects, strings, symbols and BigInts stay
+  managed, and a cell names one by a handle.
+- **Emitted code enters a guest function, leaves it, and reads and writes the variables closures share**, with the depth and the fuel accounted for as before. A routine does it where the function
+  is the library's or another realm's, needs its arguments kept, gives up its caller's frame, or is a generator or an async one.
+- **A reference is an address and a generation**, compared at every use in emitted code and out of it. A stale one ends the run as an internal defect by name.
+- **The blocks are marked and swept** where a routine begins and nowhere else. `--handle-stress` beside `--native` does it at every one, and writes over what it gives back.
+- **Managed code names a scope or a function by one stand-in**, which is the `JsEnvironment` or the `JsScriptFunction` it always was. A weak reference is how the collector
+  finds one that nothing of ours holds any more. The stand-in holds what its block names in managed memory while only managed code reaches the block, so that a circle over both is let go of.
+- **The memory counts**, against the live and the allocated allowance, when it is taken. The other forms leave their scopes to the .NET collector and count nothing for them, so this form's
+  default for live memory is larger. A host that states a ceiling gets the one it states, and a program that keeps very many closures meets it here and not there.
+- **The universal bytecode's contract is at version 6**: blocks, records, frames and the entering of units are the contract's words, and the emitter knows no more of JavaScript than before.
+
+**What it does not change.** The bytecode form and the older native forms, whose scopes and frames are where they were; any artifact's meaning; what a program answers. Rule N25 holds: nothing here
+declares a finalizer. The departure JSC-343 records stands. No support claim and no figure follows.
+
+**Authority and date.** The owner's decision D5 of 2026-12-29, and stage NAT-6, started by the owner the same day.
