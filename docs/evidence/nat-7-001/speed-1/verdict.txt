@@ -1,0 +1,26 @@
+# the rule: docs/evidence/nat-0-001/decision-rule.md; milliseconds, medians of the retained repetitions
+# clause 3 as docs/evidence/nat-6-002/proposed-clause-3.md has it: W is work, and Q(B) decides nothing
+# program | Q(C) | Q(N) | Q(N-again) | Q(B) | noise floor | not slower | W(C) | W(B) | reference
+array-loop | 713.9 | 128.6 | 128.4 | 938.3 | 0.2 | holds | 20534047 | 21094785 | holds
+call-loop | 1654.7 | 108.0 | 107.3 | 1474.9 | 0.6 | holds | 18679008 | 18840041 | holds
+closure-loop | 1411.1 | 117.7 | 118.0 | 1398.6 | 0.4 | holds | 18476487 | 18633067 | holds
+fib | 1543.4 | 124.6 | 127.9 | 1882.9 | 3.3 | holds | 7575346 | 7609322 | holds
+generator-loop | 3238.5 | 2493.6 | 2566.6 | 3192.1 | 73.0 | holds | 64875942 | 61918075 | holds
+numeric-loop | 648.9 | 140.7 | 141.7 | 659.8 | 1.0 | holds | 8349123 | 8469596 | holds
+property-loop | 847.2 | 121.3 | 119.3 | 833.6 | 2.0 | holds | 13632147 | 13907613 | holds
+string-loop | 946.0 | 619.8 | 608.8 | 984.7 | 11.0 | holds | 12410065 | 12552470 | holds
+throw-loop | 8857.8 | 771.0 | 881.7 | 10260.5 | 110.7 | holds | 40687152 | 39784386 | holds
+try-loop | 797.6 | 145.2 | 145.2 | 851.9 | 0.0 | holds | 12909146 | 13077266 | holds
+branch-chain | 143.8 | 8.9 | 8.9 | 151.4 | 0.0 | holds | 8217861 | 8155262 | holds
+call-flat | 200.9 | 19.4 | 19.3 | 202.2 | 0.1 | holds | 8264156 | 8268250 | holds
+call-recursive | 69.7 | 8.5 | 9.4 | 69.2 | 0.9 | holds | 7498137 | 7525223 | holds
+float-mix | 136.8 | 9.6 | 9.7 | 139.3 | 0.0 | holds | 7098559 | 7035147 | holds
+loop-integer | 103.6 | 9.7 | 9.6 | 107.4 | 0.1 | holds | 7502534 | 7452000 | holds
+loop-nested | 143.2 | 9.9 | 10.4 | 144.8 | 0.5 | holds | 12342369 | 12221876 | holds
+# the time of the bytecode form moved: array-loop, Q(B) / Q(C) 1.314, W(B) / W(C) 1.027
+# the time of the bytecode form moved: call-loop, Q(B) / Q(C) 0.891, W(B) / W(C) 1.009
+# the time of the bytecode form moved: fib, Q(B) / Q(C) 1.220, W(B) / W(C) 1.004
+# the time of the bytecode form moved: throw-loop, Q(B) / Q(C) 1.158, W(B) / W(C) 0.978
+# the time of the bytecode form moved: try-loop, Q(B) / Q(C) 1.068, W(B) / W(C) 1.013
+# the time of the bytecode form moved: branch-chain, Q(B) / Q(C) 1.053, W(B) / W(C) 0.992
+ACCEPT
