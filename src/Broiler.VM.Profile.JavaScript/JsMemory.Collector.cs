@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   23
-// Annotated:        23/23
+// Relevant units:   25
+// Annotated:        25/25
 // Exempt:           10
-// Human-reviewed:   0/23
+// Human-reviewed:   0/25
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         15/15
 // Resource impact:  0/10 max
-// Unverified:       23
+// Unverified:       25
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -47,6 +47,11 @@ internal sealed unsafe partial class JsMemory
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7A0E06
     // Broiler-Human:        PENDING
     private const long LeastBetween = 4 << 20, LeastManaged = 32 << 20;
+
+    // What going through a handle or a stand-in is taken to cost, in bytes of blocks; and how many bytes of managed memory go with one block only managed code reaches.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B65425
+    // Broiler-Human:        PENDING
+    private const long EachHandle = 64, EachStandIn = 128, ManagedToFaint = 4096;
 
     private readonly List<ulong> marking = [];
     private readonly Queue<object> keeping = new();
@@ -117,21 +122,39 @@ internal sealed unsafe partial class JsMemory
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=96B497
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7E5D66
     // Broiler-Falsified-If: it is called while a routine holds a cell's word that no root names
     // Broiler-Human:        PENDING
     internal void Collect()
     {
-        if (Once() is var faint && faint > (2 * faintThen) + 1000)
+        var faint = Once();
+
+        if (faint <= Many())
         {
-            // MANY BLOCKS HAVE ONLY THEIR STAND-INS LEFT, and whether anybody holds those is the other collector's to find out.
-            GC.Collect();
-            faintThen = Once();
+            return;
         }
+
+        // MANY BLOCKS HAVE ONLY THEIR STAND-INS LEFT, and whether anybody holds those is the other collector's to find out. Most were made since it last ran, so it
+        // is asked for the young ones first, and to go through all it has only where that leaves many.
+        GC.Collect(1);
+        faint = Once();
+
+        if (faint > Many())
+        {
+            GC.Collect();
+            faint = Once();
+        }
+
+        faintThen = faint;
     }
 
+    // How many blocks kept by their stand-ins alone are more than the other collector's work is worth: that is more where it has more to go through.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=01FE8F
+    // Broiler-Human:        PENDING
+    private long Many() => (2L * faintThen) + 1000 + (GC.GetTotalMemory(forceFullCollection: false) / ManagedToFaint);
+
     // One collection. It answers how many blocks their stand-ins alone keep.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=002556
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=569D2B
     // Broiler-Falsified-If: a block or a handle the guest or managed code reaches is given back
     // Broiler-Human:        PENDING
     private int Once()
@@ -148,9 +171,14 @@ internal sealed unsafe partial class JsMemory
         var live = Sweep();
         Handles();
         givenThen = *(long*)(shared + UbcShared.Given);
-        limitOfBlocks = Math.Max(LeastBetween, live);
+
+        // WHAT A COLLECTION GOES THROUGH IS WHAT HAS TO BE GIVEN OUT BEFORE THE NEXT ONE, whichever of the three there is much of. Measured by its own kind alone, a
+        // program that keeps very many functions and makes objects would go through all of the functions for every few of the objects.
+        // It is counted by what is left and not by how long the tables are: they are as long as the most there ever was, and would grow at every collection.
+        var walked = live + (EachHandle * (handles - spare.Count)) + (EachStandIn * (standIns - freeStandIns.Count));
+        limitOfBlocks = Math.Max(LeastBetween, walked);
         weight = 0;
-        limitOfWeight = Math.Max(LeastBetween, 64L * handles);
+        limitOfWeight = Math.Max(LeastBetween, walked);
         managedThen = -1;
         managedRuns = GC.CollectionCount(1);
         Due = Stress;

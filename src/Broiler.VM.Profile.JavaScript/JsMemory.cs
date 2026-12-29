@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   61
-// Annotated:        61/61
-// Exempt:           46
-// Human-reviewed:   0/61
+// Relevant units:   63
+// Annotated:        63/63
+// Exempt:           47
+// Human-reviewed:   0/63
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         18/18
 // Resource impact:  1/10 max
-// Unverified:       61
+// Unverified:       63
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -384,10 +384,17 @@ internal sealed unsafe partial class JsMemory
     // Broiler-Human:        PENDING
     private const byte Allocated = 1, Reached = 2, Kept = 4;
 
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BE2854
+    // Broiler-Human:        PENDING
+    private const int LongText = 1024;
+
     private object?[] held;
     private uint[] ages;
     private byte[] states;
     private readonly Stack<int> spare = new();
+
+    // The long texts that were weighed. It holds none of them.
+    private readonly ConditionalWeakTable<string, object> weighed = [];
     private int handles = 1;
     private long weight;
 
@@ -414,6 +421,13 @@ internal sealed unsafe partial class JsMemory
         Ask(weight >= limitOfWeight);
         return ((ulong)ages[at] << 32) | (uint)at;
     }
+
+    // What a handle to a text may keep from being let go of. A handle is made each time a text is met, and most name one that was there already: a long one is weighed
+    // when it is first met and never again, or a program that reads a long text piece by piece would have everything it keeps gone through for each.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=10FE19
+    // Broiler-Human:        PENDING
+    private int WeightOf(string text) =>
+        text.Length < LongText || weighed.TryAdd(text, this) ? (int)Math.Min(40 + (2L * text.Length), int.MaxValue) : 64;
 
     /// <summary>What a handle stands for.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=475137
@@ -480,7 +494,7 @@ internal sealed unsafe partial class JsMemory
         cell->Put(WordOf(in value, out var tag), tag);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9630B9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=104545
     // Broiler-Human:        PENDING
     private ulong WordOf(in JsValue value, out JsType tag)
     {
@@ -489,7 +503,7 @@ internal sealed unsafe partial class JsMemory
 
         if (tag != JsType.Object)
         {
-            return Enlist(what, what is string text ? 40 + (2 * text.Length) : 64);
+            return Enlist(what, what is string text ? WeightOf(text) : 64);
         }
 
         // An object keeps the last handle it was given, which is good while the table says so. A function with a block has none.

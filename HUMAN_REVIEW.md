@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 7093 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 7097 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 342 |
-| Code units | 12291 |
-| Relevant | 7093 |
-| Exempt | 5198 |
-| Assessed | 7093 of 7093 (100%) |
-| Human reviewed | 0 of 7093 (0%) |
-| Unverified | 7093 |
+| Code units | 12296 |
+| Relevant | 7097 |
+| Exempt | 5199 |
+| Assessed | 7097 of 7097 (100%) |
+| Human reviewed | 0 of 7097 (0%) |
+| Unverified | 7097 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 7093 |
+| HUMAN_PENDING | 7097 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5198 |
+| EXEMPT | 5199 |
 
 ## 5. Aliases In The Tree
 
@@ -288,8 +288,8 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsHostValue.cs` | 135 | 56 | 79 | 56 | Low | High | 9/9 |
 | `src/Broiler.VM.Profile.JavaScript/JsIntlDataSet.cs` | 5 | 2 | 3 | 2 | Low | Low | 1/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsIntlTables.cs` | 18 | 9 | 9 | 9 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` | 33 | 23 | 10 | 23 | Low | High | 15/15 |
-| `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` | 107 | 61 | 46 | 61 | Low | High | 18/18 |
+| `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` | 35 | 25 | 10 | 25 | Low | High | 15/15 |
+| `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` | 110 | 63 | 47 | 63 | Low | High | 18/18 |
 | `src/Broiler.VM.Profile.JavaScript/JsModule.cs` | 51 | 15 | 36 | 15 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsNativeAbi.cs` | 4 | 4 | 0 | 4 | Low | Critical | 4/4 |
 | `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` | 44 | 10 | 34 | 10 | Low | Critical | 27/27 |
@@ -3068,9 +3068,9 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a request settles its promise twice, or settles it outside a step of its own realm
 - `Broiler.VM.Profile.JavaScript.IJsHostModuleLoader` in `src/Broiler.VM.Profile.JavaScript/JsHostValue.cs` - Security=High, Spec=none cited, `F28A83`, PENDING
   - Falsified if: a deferred import reaches the realm without the artifact provider and the core's verification
-- `Broiler.VM.Profile.JavaScript.JsMemory.Collect()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `96B497`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Collect()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `7E5D66`, PENDING
   - Falsified if: it is called while a routine holds a cell's word that no root names
-- `Broiler.VM.Profile.JavaScript.JsMemory.Once()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `002556`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Once()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `569D2B`, PENDING
   - Falsified if: a block or a handle the guest or managed code reaches is given back
 - `Broiler.VM.Profile.JavaScript.JsMemory.Frames(byte*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `ACA1D6`, PENDING
   - Falsified if: a frame that stands is not visited, or a cell of one is not
@@ -5362,7 +5362,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6954 of the 7093 assessed units declare
+That is not a figure of speech. 6958 of the 7097 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

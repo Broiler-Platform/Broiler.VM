@@ -14679,6 +14679,8 @@ built of it.
   is the library's or another realm's, needs its arguments kept, gives up its caller's frame, or is a generator or an async one.
 - **A reference is an address and a generation**, compared at every use in emitted code and out of it. A stale one ends the run as an internal defect by name.
 - **The blocks are marked and swept** where a routine begins and nowhere else. `--handle-stress` beside `--native` does it at every one, and writes over what it gives back.
+- **One collection is due when as much was given out as the last one left to go through**, blocks, handles and stand-ins together. A long text is weighed when it is first met and not at
+  every mention: the first build weighed it each time, and a program that reads a long text beside many functions then did little but collect.
 - **Managed code names a scope or a function by one stand-in**, which is the `JsEnvironment` or the `JsScriptFunction` it always was. A weak reference is how the collector
   finds one that nothing of ours holds any more. The stand-in holds what its block names in managed memory while only managed code reaches the block, so that a circle over both is let go of.
 - **The memory counts**, against the live and the allocated allowance, when it is taken. The other forms leave their scopes to the .NET collector and count nothing for them, so this form's

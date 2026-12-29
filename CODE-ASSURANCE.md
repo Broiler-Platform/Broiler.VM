@@ -15,12 +15,12 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 342 |
 | Files carrying an annotation | 342 |
-| Code units | 12291 |
-| Relevant | 7093 |
-| Exempt by predicate | 5198 |
-| Annotated | 7093 of 7093 (100%) |
-| Human reviewed | 0 of 7093 (0%) |
-| Unverified | 7093 |
+| Code units | 12296 |
+| Relevant | 7097 |
+| Exempt by predicate | 5199 |
+| Annotated | 7097 of 7097 (100%) |
+| Human reviewed | 0 of 7097 (0%) |
+| Unverified | 7097 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 7093 |
+| HUMAN_PENDING | 7097 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5198 |
+| EXEMPT | 5199 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1390 |
-| Low | 7178 |
+| Low | 7182 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -50,8 +50,8 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1696 |
-| Medium | 4467 |
+| Low | 1699 |
+| Medium | 4468 |
 | High | 2112 |
 | Critical | 322 |
 | *not annotated* | 0 |
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.5 / 10 |
-| Units scored | 7093 |
+| Units scored | 7097 |
 
 ## High-security review areas
 
@@ -2539,7 +2539,7 @@ that the rule is reviewable in one place rather than in several hundred.
 | CompilerSuppliedRecordOrEnumMember | 28 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 1028 |
+| FieldDeclaringStorage | 1029 |
 | EnumMemberOfADeclaredVocabulary | 2072 |
 | DeclaredInSource | 63 |
 
@@ -2622,7 +2622,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-12291 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12296 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in

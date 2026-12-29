@@ -146,6 +146,9 @@ limits/a-chain-inside-the-bound.js|0|5000
 --fuel 2000000000 --live-bytes 8000000 limits/a-closure-made-on-every-pass.js|0|15000
 --fuel 2000000000 --live-bytes 8000000 limits/a-circle-through-a-closure-is-let-go.js|0|840003
 
+# WHAT IS THERE ALREADY IS NOT TAKEN FOR NEW: a long text read piece by piece beside very many functions, within the clock's default allowance.
+--fuel 2000000000 limits/a-long-text-read-beside-many-functions.js|0|139939
+
 # A byte-order mark is format-control whitespace a source text may open with, so an ordinary file
 # saved by an ordinary editor runs.
 encoding/with-a-byte-order-mark.js|0|7
