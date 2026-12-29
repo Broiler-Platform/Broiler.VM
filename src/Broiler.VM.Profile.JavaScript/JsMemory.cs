@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   67
-// Annotated:        67/67
+// Relevant units:   69
+// Annotated:        69/69
 // Exempt:           48
-// Human-reviewed:   0/67
+// Human-reviewed:   0/69
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         19/19
-// Resource impact:  1/10 max
-// Unverified:       67
+// Resource impact:  2/10 max
+// Unverified:       69
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -772,6 +772,26 @@ internal sealed unsafe partial class JsMemory
     // Broiler-Human:        PENDING
     internal JsScriptFunction? Known(ulong reference) =>
         *(int*)(Block(reference) + FunctionStandIn) is var index and not 0 ? Unsafe.As<JsScriptFunction>(StandIn(index)) : null;
+
+    /// <summary>The word of an `undefined` that stands for an `arguments` nobody has needed yet. Every other one has zero, and nobody but the call that is handed it asks.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0496B7
+    // Broiler-Human:        PENDING
+    internal const ulong Unmade = 0x5EED;
+
+    /// <summary>The values in a record, as an array.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=52B896
+    // Broiler-Human:        PENDING
+    internal JsValue[] Values(ulong record)
+    {
+        var values = new JsValue[SlotsOf(record)];
+
+        for (var slot = 0; slot < values.Length; slot++)
+        {
+            Read(SlotOf(record, 0, slot), out values[slot]);
+        }
+
+        return values;
+    }
 
     /// <summary>What the frame of a function takes from its block, and whether emitted code could have entered it.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=667E8B

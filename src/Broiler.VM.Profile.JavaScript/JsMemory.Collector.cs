@@ -174,7 +174,7 @@ internal sealed unsafe partial class JsMemory
     private const int EachWait = 4096;
 
     // One collection. It answers how many blocks their stand-ins alone keep.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B7212C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=88BE30
     // Broiler-Falsified-If: a block or a handle the guest or managed code reaches is given back
     // Broiler-Human:        PENDING
     private int Once()
@@ -182,6 +182,7 @@ internal sealed unsafe partial class JsMemory
         for (var run = Running; run is not null; run = run.Outer)
         {
             Frames(run.Top);
+            run.Passed();
         }
 
         Mark((JsValueCell*)(shared + UbcShared.Receiver));
@@ -250,10 +251,10 @@ internal sealed unsafe partial class JsMemory
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=4B9A9C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=37BC24
     // Broiler-Falsified-If: something met is not marked, or a faint block is taken for one the guest reaches
     // Broiler-Human:        PENDING
-    private void Mark(ulong reference)
+    internal void Mark(ulong reference)
     {
         if (reference == 0)
         {

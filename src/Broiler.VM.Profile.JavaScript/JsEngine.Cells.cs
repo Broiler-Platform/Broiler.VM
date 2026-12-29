@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   18
-// Annotated:        18/18
-// Exempt:           9
-// Human-reviewed:   0/18
+// Relevant units:   19
+// Annotated:        19/19
+// Exempt:           11
+// Human-reviewed:   0/19
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         5/5
 // Resource impact:  2/10 max
-// Unverified:       18
+// Unverified:       19
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -320,7 +320,21 @@ internal sealed partial class JsEngine
     // Broiler-Human:        PENDING
     internal sealed class JsFrameBeside
     {
-        internal JsValue[] Arguments = [];
+        /// <summary>The arguments, which are made values of when somebody asks for them so.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=D799A8
+        // Broiler-Human:        PENDING
+        internal JsValue[] Arguments
+        {
+            get => arguments ??= Passed == 0 ? [] : Memory!.Values(Passed);
+            init => arguments = value;
+        }
+
+        /// <summary>The record they were passed in, or zero: nothing was passed, or it was passed as values.</summary>
+        internal ulong Passed { get; init; }
+
+        internal JsMemory? Memory { get; init; }
+
+        private JsValue[]? arguments;
 
         internal JsCell? ThisBinding;
 

@@ -685,7 +685,7 @@ def texts(r):
         if kind < 3:
             return f"{owner[name]}.{name} = {r.choice(['mine', 'old.' + name, '5', 'old.' + r.choice(list(owner))])}; try {{ {'; '.join(ask() for _ in range(2))} }} finally {{ {owner[name]}.{name} = old.{name}; }}"
         if kind < 6:
-            return f"{r.choice(['long', 'long', 's', 'u'])} += {r.choice([text(), number(), 'long', any()])}; if (long.length > 3000) long = long.slice(0, 280);"
+            return f"{r.choice(['long', 'long', 's', 'u'])} += {r.choice([text(), number(), 'long', any()])}; if (long.length > 3000) long = long.slice(0, 280); if (s.length + u.length > 3000) s = u = 'abc';"
         if kind == 6:
             return f"pool.push({text()}); if (pool.length > 9) pool.shift(); t = pool[0];"
         if kind == 7:

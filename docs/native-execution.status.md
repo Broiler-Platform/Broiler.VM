@@ -80,7 +80,8 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
   The command line's acceptance rows hold the shape of it now.
 - **The memory this form keeps its data in is charged, and the other forms' is not**, so a host that states a ceiling for live memory may meet it here first
   ([JSC-345](../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-345)).
-- **The contract moved again at NAT-7.** `UbcContract.Version` is 7: laid blocks, what an instruction remembers of them, and the steps over them.
+- **The contract moved again at NAT-7 and at NAT-8.** `UbcContract.Version` 7 was laid blocks, what an instruction remembers of them, and the steps over them. It is 8: the functions a family knows, what is
+  known of a handle, and frames that hold more than one level of call depth.
 - **`WeakRef`, `WeakMap` and `FinalizationRegistry` did not move to this collector; it decides for them.** They ask after the object that stands for a block, and that one lives as long as this collector finds
   the guest to reach the block or managed code holds it ([JSC-346](../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-346)).
 - **A fault of two collectors needs the other one to run between two instructions.** NAT-6's torture ran it at every entry to managed code and met nothing; a hosted machine met one in a whole run of

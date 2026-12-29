@@ -276,7 +276,7 @@ threw/a-class-called-without-new.js|1|cannot be invoked without 'new'
 #
 # The counts are pinned rather than left open. A sweep that silently stopped reading half the tree
 # would still exit 0, and a row asserting only the exit code would pass over it.
-runs|0|# Completed: 153
+runs|0|# Completed: 155
 threw|1|# Faulted: 3
 
 # THE CLASS BODY ITSELF, which moved from refused-by-name to admitted on 2026-09-04. Every value
@@ -1334,6 +1334,8 @@ runs/the-universal-container.js|0|delegated a outer b!|out
 --native --count runs/a-built-in-replaced-halfway.js|0|dispatched=0|err
 --native runs/an-apply-of-very-many-arguments.js|0|4 3:2 4 32386 255:254 32386 32641 256:255 32641 799980001 40000:39999 799980001 200|out
 --native runs/a-very-large-array-is-let-go.js|0|200000:199999|out
+--native runs/arguments-handed-on.js|0|mine1zmine0undefined / object.back.undefined.1 / 3000RangeError|out
+--native runs/a-caller-through-an-evaluation.js|0|null,null,evaluates,evaluates,evaluates,null,nested,nested,null,nested|out
 [elsewhere]
 --native runs/a-product.js|4|this build's native forms are for x86-64|err
 --native --check runs/a-product.js|4|this build's native forms are for x86-64|err
@@ -1346,3 +1348,7 @@ runs/an-apply-of-very-many-arguments.js|0|4 3:2 4 32386 255:254 32386 32641 256:
 --ubc runs/an-apply-of-very-many-arguments.js|0|4 3:2 4 32386 255:254 32386 32641 256:255 32641 799980001 40000:39999 799980001 200|out
 runs/a-very-large-array-is-let-go.js|0|200000:199999|out
 --ubc runs/a-very-large-array-is-let-go.js|0|200000:199999|out
+runs/arguments-handed-on.js|0|mine1zmine0undefined / object.back.undefined.1 / 3000RangeError|out
+--ubc runs/arguments-handed-on.js|0|mine1zmine0undefined / object.back.undefined.1 / 3000RangeError|out
+runs/a-caller-through-an-evaluation.js|0|null,null,evaluates,evaluates,evaluates,null,nested,nested,null,nested|out
+--ubc runs/a-caller-through-an-evaluation.js|0|null,null,evaluates,evaluates,evaluates,null,nested,nested,null,nested|out

@@ -189,6 +189,7 @@ rather than a decision record.
 | [JSC-344](#jsc-344) | what the universal container's x86-64 form dispatches | Nothing: every instruction is machine code or one routine, and a program with one that is neither is refused by name | Stage NAT-4 of the native execution roadmap, started by the owner on 2026-12-28 |
 | [JSC-345](#jsc-345) | where the x86-64 form's scopes, functions and frames are, and what enters a function | In memory of the instance's own, under a collector of its own; emitted code enters and leaves a function and reaches a captured variable itself | Decision D5 of the native execution roadmap (JSD-0092), taken by the owner on 2026-12-29 |
 | [JSC-346](#jsc-346) | where the x86-64 form's objects and arrays are, and what reads a property | In the instance's own memory; emitted code reads and writes a field, an element and a length by the layout it met before, and makes objects, arrays and closures | Stage NAT-7 of the native execution roadmap, started by the owner on 2026-12-29, under decision D5 |
+| [JSC-347](#jsc-347) | what the x86-64 form does itself of texts and of the library, and what `call`, `apply` and `arguments` cost it | Units, lengths and sameness of texts and thirteen built-ins in emitted code; `call` and `apply` enter the function; `arguments` only handed on is not made | Stage NAT-8 of the native execution roadmap, started by the owner on 2026-12-29, under decision D2 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14727,3 +14728,33 @@ of test262 under the stress mode; with .NET collections at irregular moments it 
 and no figure follows.
 
 **Authority and date.** The owner started stage NAT-7 on 2026-12-29, under decision D5 of the same day.
+
+### JSC-347
+
+**Where:** [JSC-346](#jsc-346), on what is a routine; [JSC-343](#jsc-343), on a call of the library; and [JSD-0011](decisions/0011-the-value-frame-and-call-abi.md), on how arguments are passed.
+
+**What they said.** That a call of a built-in is a routine which gathers its arguments in an array, that a text is only ever reached through a handle, and that an instruction remembers a property of an object that
+lies in a block.
+
+**What replaced it, in the x86-64 form of the universal container and in no other.** This is what stage NAT-8 built.
+
+- **Emitted code does itself** `Math.floor`, `ceil`, `trunc`, `round`, `sqrt`, `abs`, and `max` and `min` of two numbers; `charCodeAt`, `charAt` and `String.fromCharCode` of one; and `push` of one and `pop`. The
+  compiler goes by the name a function was read by and knows no more; emitted code compares the callee with the running realm's own function each time. A program that replaces one gets its own at the next call.
+- **A handle says how long its text is, and where its units lie** once a second one was asked for. Emitted code reads a unit by its index, a length, and whether two texts are the same, and charges for that
+  comparison what the bytecode form does. A text of one unit below 256 is always the same handle.
+- **An instruction remembers a property of a text and of a function** or another object that lies in no block: its value is noted in a cell, for an epoch. An object whose property was noted moves the epoch when it
+  changes, and one that did so eight times is not noted again.
+- **A text joined to a long one is not a copy of both.** The units stand in a buffer that only grows, a text is the beginning of one, and a string is made when managed code asks for it. The bytecode form copies.
+- **`call` and `apply` enter the function they are called on**, in a frame that holds the depth of both calls, as the bytecode form counts them. More arguments than an instruction can pass go through the host.
+- **`arguments` is not made for a function that only hands it to calls as the second of two operands.** The real `apply` passes on what the frame was passed. For anything else the object is made then: the same one
+  from there on, and as it would have been, because such a function writes no parameter and nobody else reaches the binding.
+- **A built-in that keeps none of its arguments is called without an array**, in the native form alone. Its body is the one the other forms run.
+- **The universal bytecode's contract is at version 8.**
+
+**What it repairs of the stages before.** A call refused for want of call depth was not charged for, four units each, since NAT-6. An array of 65536 elements or more that the library had made was given back without what
+stood for it, since NAT-7, and a later collection ended the run.
+
+**What it does not change.** Any other form; any artifact's meaning; what a program answers, how many instructions it executes and what fuel it needs. The departure JSC-343 records stands. No support claim and no
+figure follows.
+
+**Authority and date.** The owner started stage NAT-8 on 2026-12-29. That a direct call of a compiled routine counts as native is decision D2.
