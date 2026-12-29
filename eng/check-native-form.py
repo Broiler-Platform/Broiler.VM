@@ -144,6 +144,10 @@ def programs():
     return code == 0
 
 
+# What a run said of each variant, by form, for the ones that turn out to differ: the machine it differed on may be gone when somebody asks.
+REASONS = {}
+
+
 def verdicts_of(suite, form, out, wall, trees):
     """Runs the suite, or some of it, in one form: a row for each variant, with its verdict and what ended it, or None."""
     code, output = run(
@@ -165,7 +169,8 @@ def verdicts_of(suite, form, out, wall, trees):
         return None
 
     print("  " + next(line for line in lines if line.startswith("total|")))
-    rows = (line.split("|") for line in lines if line.startswith("result|"))
+    rows = [line.split("|") for line in lines if line.startswith("result|")]
+    REASONS.update({(form, row[1], row[2]): " ".join("|".join(row[4:]).split())[:300] for row in rows})
     return {(row[1], row[2]): (row[3], row[5] if row[3] == "Exhausted" else "") for row in rows}
 
 
@@ -213,6 +218,10 @@ def test262(whole=False):
 
     for key in left[:20]:
         print(f"  {'|'.join(key)}: " + ", ".join(f"{' '.join(verdicts[form].get(key, ('missing',)))} as {form}" for form in FORMS))
+
+        for form in FORMS:
+            if verdicts[form].get(key) != verdicts["ubc"].get(key):
+                print(f"    {form} said: {REASONS.get((form, *key), 'nothing')}")
 
     return not left and len(verdicts["ubc"]) != 0
 

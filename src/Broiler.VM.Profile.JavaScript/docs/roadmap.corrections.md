@@ -14719,7 +14719,9 @@ declares a finalizer. The departure JSC-343 records stands. No support claim and
 - **The universal bytecode's contract is at version 7**: laid blocks, sites and the steps over them are the contract's words.
 
 **A fault of JSC-345's build that this one ends.** While stand-ins were gone through one by one, each was let go of as soon as it had been. The .NET collector, which may run at any moment, could take one that
-a block not yet gone through named, and the run ended as an internal defect. They are held until all have been gone through.
+a block not yet gone through named, and the run ended as an internal defect. They are held until all have been gone through. Nor was a stand-in held while its block was made ready to be read
+again: whoever asked might be done with it, and what it kept was let go of before the table held that. Both are held now until the table does. GitHub's Windows machine met this once in a whole run
+of test262 under the stress mode; with .NET collections at irregular moments it is met at will.
 
 **What it does not change.** Any other form; any artifact's meaning; what a program answers, how many instructions it executes and what fuel it needs. The departure JSC-343 records stands. No support claim
 and no figure follows.

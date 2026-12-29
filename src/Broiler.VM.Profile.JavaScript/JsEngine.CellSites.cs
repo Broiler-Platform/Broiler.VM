@@ -94,7 +94,7 @@ internal sealed unsafe partial class JsEngine
             *(long*)(site + UbcSite.Epoch) = JsEpoch.Now;
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=3F4F9C
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D51551
         // Broiler-Falsified-If: emitted code reads another value than the lookup would find, or none where a getter answers
         // Broiler-Human:        PENDING
         private void RememberRead(View act, int number, JsObject subject, string name)
@@ -106,7 +106,7 @@ internal sealed unsafe partial class JsEngine
                 return;
             }
 
-            var layout = memory.LayoutOf(subject.Laid!.Block);
+            var layout = memory.LayoutOf(subject);
 
             if (subject is JsArray && name == "length")
             {
@@ -137,9 +137,9 @@ internal sealed unsafe partial class JsEngine
                     {
                         Tell(site, layout, at * JsValueCell.Bytes, 0);
                     }
-                    else if (memory.ReferenceTo(current) is var holder and not 0)
+                    else if (memory.ReferenceTo(current) != 0)
                     {
-                        Tell(site, layout, UbcSite.Away, (ulong)memory.FieldAt(holder, at));
+                        Tell(site, layout, UbcSite.Away, (ulong)memory.FieldAt(current, at));
                     }
 
                     return;
@@ -156,7 +156,7 @@ internal sealed unsafe partial class JsEngine
         }
 
         /// <summary>Remembers a write of a property the object has. For one it may be given, answers the shape it has before that.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=5445C0
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=98ECA8
         // Broiler-Falsified-If: emitted code writes a property that is read-only, or where a setter answers
         // Broiler-Human:        PENDING
         private JsShape? RememberWrite(View act, int number, JsObject subject, string name, bool defines = false)
@@ -176,7 +176,7 @@ internal sealed unsafe partial class JsEngine
             // A member of a literal that is there already is defined again, which is a write only where it has the attributes one is defined with.
             if (at >= 0 && writable && !defines && SiteOf(act, number) is var site && site != null)
             {
-                Tell(site, memory.LayoutOf(subject.Laid!.Block), at * JsValueCell.Bytes, 0);
+                Tell(site, memory.LayoutOf(subject), at * JsValueCell.Bytes, 0);
             }
 
             return null;
@@ -222,7 +222,7 @@ internal sealed unsafe partial class JsEngine
         private long cleanEpoch;
 
         /// <summary>Has the site know that an element behind the array's last is only the array's own affair.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=F1DCA5
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=5C055F
         // Broiler-Falsified-If: something up the chain has, or answers for, a property named by an index
         // Broiler-Human:        PENDING
         private void RememberAppend(View act, int number, JsArray array)
@@ -246,7 +246,7 @@ internal sealed unsafe partial class JsEngine
                 cleanEpoch = JsShape.Epoch;
             }
 
-            Tell(site, memory.LayoutOf(array.Laid!.Block), UbcSite.Away, (ulong)memory.Nothing);
+            Tell(site, memory.LayoutOf(array), UbcSite.Away, (ulong)memory.Nothing);
         }
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=C235A6
@@ -271,19 +271,19 @@ internal sealed unsafe partial class JsEngine
         }
 
         /// <summary>Remembers where a global name is: a lexical binding's cell, or a field of the global object.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=FF4C01
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=963708
         // Broiler-Falsified-If: emitted code reads or writes a binding in its dead zone, a constant, or a property that is not plain data
         // Broiler-Human:        PENDING
         private void RememberGlobal(View act, int number, string name, bool writes)
         {
             var global = realm.GlobalObject;
 
-            if (memory.ReferenceTo(global) is not (var reference and not 0) || global.Seen() is null || SiteOf(act, number) is var site && site == null)
+            if (memory.ReferenceTo(global) == 0 || global.Seen() is null || SiteOf(act, number) is var site && site == null)
             {
                 return;
             }
 
-            var layout = memory.LayoutOf(reference);
+            var layout = memory.LayoutOf(global);
 
             if (realm.HasLexicals && realm.TryLexical(name, out var bound))
             {

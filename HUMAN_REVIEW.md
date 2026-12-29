@@ -1693,7 +1693,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a wall-clock exhaustion during verification is reported as a cancellation, or a cancellation as a resource exhaustion
 - `Broiler.VM.Profile.JavaScript.JavaScriptVerifier.FromReader(ref VmBoundedReader, ulong)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptVerifier.cs` - Security=High, Spec=none cited, `B519B7`, PENDING
   - Falsified if: a ceiling breach is mapped onto an invalid artifact, or a framing failure onto a resource exhaustion
-- `Broiler.VM.Profile.JavaScript.JsArray.SetDense(int, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsArray.cs` - Security=High, Spec=none cited, `DB0515`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsArray.SetDense(int, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsArray.cs` - Security=High, Spec=none cited, `20FD84`, PENDING
   - Falsified if: an element of another array, or one past those there are, is written
 - `Broiler.VM.Profile.JavaScript.JsArray.Move(JsLaid)` in `src/Broiler.VM.Profile.JavaScript/JsArray.cs` - Security=High, Spec=none cited, `92E834`, PENDING
   - Falsified if: an element was not copied, or a value is still read from here
@@ -2659,19 +2659,19 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: the operand names another object afterwards
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Tell(byte*, int, int, ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `48620C`, PENDING
   - Falsified if: the two ways of a site have one layout, or a way says what is not so of its layout
-- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberRead(View, int, JsObject, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `3F4F9C`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberRead(View, int, JsObject, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `D51551`, PENDING
   - Falsified if: emitted code reads another value than the lookup would find, or none where a getter answers
-- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberWrite(View, int, JsObject, string, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `5445C0`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberWrite(View, int, JsObject, string, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `98ECA8`, PENDING
   - Falsified if: emitted code writes a property that is read-only, or where a setter answers
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberAdded(View, int, JsObject, JsShape, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `BBD95A`, PENDING
   - Falsified if: emitted code has an object be of a layout that does not say what was added to it
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberMaking(View, int, int, int, ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `FA2765`, PENDING
   - Falsified if: emitted code makes a block with more fields than its size has, or takes it off another size's list
-- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberAppend(View, int, JsArray)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `F1DCA5`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberAppend(View, int, JsArray)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `5C055F`, PENDING
   - Falsified if: something up the chain has, or answers for, a property named by an index
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.NamesNoIndex(JsObject)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `C235A6`, PENDING
   - Falsified if: it says so of an object that has an indexed property, or can come to have one without the epoch moving
-- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberGlobal(View, int, string, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `FF4C01`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberGlobal(View, int, string, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `963708`, PENDING
   - Falsified if: emitted code reads or writes a binding in its dead zone, a constant, or a property that is not plain data
 - `Broiler.VM.Profile.JavaScript.JsEngine.RowsOf(JsMemory, JsProgram, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, Spec=none cited, `6D92DA`, PENDING
   - Falsified if: a row holds another unit's address, or an offset of arguments its cells do not have
@@ -3155,11 +3155,11 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a frame that stands is not visited, or a cell of one is not
 - `Broiler.VM.Profile.JavaScript.JsMemory.Mark(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `4B9A9C`, PENDING
   - Falsified if: something met is not marked, or a faint block is taken for one the guest reaches
-- `Broiler.VM.Profile.JavaScript.JsMemory.Heal(JsValueCell*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `85FFFB`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Heal(JsValueCell*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `DF20D2`, PENDING
   - Falsified if: the cell names another object afterwards, or a block emitted code may not read yet
 - `Broiler.VM.Profile.JavaScript.JsMemory.Drain()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `CA24C2`, PENDING
   - Falsified if: a reference in a marked block is not followed
-- `Broiler.VM.Profile.JavaScript.JsMemory.Laid(byte*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `30707A`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Laid(byte*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `7E0C59`, PENDING
   - Falsified if: a value of the object is not followed, or a cell a remembered lookup reads is no root
 - `Broiler.VM.Profile.JavaScript.JsMemory.Stored(byte*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `B718F2`, PENDING
   - Falsified if: a block of cells is given back while a laid block names it
@@ -3179,7 +3179,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: something a faint block names is held by nobody
 - `Broiler.VM.Profile.JavaScript.JsMemory.Keep(JsValueCell*, object?)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `F56D37`, PENDING
   - Falsified if: something a faint block names is held by nobody
-- `Broiler.VM.Profile.JavaScript.JsMemory.Firm(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `562348`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Firm(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `781AF0`, PENDING
   - Falsified if: a faint block is read while the table does not hold what it names
 - `Broiler.VM.Profile.JavaScript.JsMemory.Tables()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `558304`, PENDING
   - Falsified if: the rows of a program a frame or a block names are let go of
@@ -3199,9 +3199,9 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a number names another shape than the blocks that carry it were given
 - `Broiler.VM.Profile.JavaScript.JsMemory.NumberOf(JsShape)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `159FF7`, PENDING
   - Falsified if: two shapes have one number
-- `Broiler.VM.Profile.JavaScript.JsMemory.Open(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `EB0C9E`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Open(JsObject)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `4B39E9`, PENDING
   - Falsified if: a cell of a faint block is read
-- `Broiler.VM.Profile.JavaScript.JsMemory.ReferenceTo(JsObject)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `0CB08C`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.ReferenceTo(JsObject)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `CF1684`, PENDING
   - Falsified if: the object is laid as another kind than it is, or a value of its is lost
 - `Broiler.VM.Profile.JavaScript.JsMemory.MoveIn(JsObject, JsArray?)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `2600A1`, PENDING
   - Falsified if: a slot or an element is not where the object finds it afterwards
@@ -3223,27 +3223,27 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an element is lost, or the block still names its old cells
 - `Broiler.VM.Profile.JavaScript.JsMemory.ObjectOf(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `F57C37`, PENDING
   - Falsified if: one block has two stand-ins, or its stand-in another prototype or kind than its layout says
-- `Broiler.VM.Profile.JavaScript.JsMemory.Reshape(JsObject, JsShape?)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `BF4CB7`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Reshape(JsObject, JsShape?)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `940385`, PENDING
   - Falsified if: emitted code may add a field by itself to an object that does not grow alone
 - `Broiler.VM.Profile.JavaScript.JsMemory.Rooms(JsObject, byte*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `21B5D5`, PENDING
   - Falsified if: emitted code may add a field or an element to an object that does not take one, or that others inherit from
-- `Broiler.VM.Profile.JavaScript.JsMemory.Room(ulong, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `D24986`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Room(JsObject, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `5E441E`, PENDING
   - Falsified if: a field behind the last is written where there is no space for one
-- `Broiler.VM.Profile.JavaScript.JsMemory.ReadField(ulong, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `041BE1`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.ReadField(JsObject, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `7E4A57`, PENDING
   - Falsified if: a field of another object is read
-- `Broiler.VM.Profile.JavaScript.JsMemory.WriteField(ulong, int, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `30A213`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.WriteField(JsObject, int, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `DA745E`, PENDING
   - Falsified if: a field of another object is written
-- `Broiler.VM.Profile.JavaScript.JsMemory.FieldAt(ulong, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `642636`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.FieldAt(JsObject, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `6070AE`, PENDING
   - Falsified if: the field is another
 - `Broiler.VM.Profile.JavaScript.JsMemory.CellOf(JsLexicalBinding)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `1CB420`, PENDING
   - Falsified if: the binding and the cell hold different values afterwards
-- `Broiler.VM.Profile.JavaScript.JsMemory.ReadElement(ulong, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `EA708C`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.ReadElement(JsArray, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `2EFE79`, PENDING
   - Falsified if: an element past those there are is read
-- `Broiler.VM.Profile.JavaScript.JsMemory.WriteElement(ulong, int, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `9388C3`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.WriteElement(JsArray, int, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `A348F6`, PENDING
   - Falsified if: an element past those there are is written
 - `Broiler.VM.Profile.JavaScript.JsMemory.ElementOf(byte*, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `731FEE`, PENDING
   - Falsified if: it answers a cell that is no element of the array
-- `Broiler.VM.Profile.JavaScript.JsMemory.AddElement(JsArray, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `97D995`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.AddElement(JsArray, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `D8E564`, PENDING
   - Falsified if: the element is not the last afterwards, or an earlier one changed
 - `Broiler.VM.Profile.JavaScript.JsValueCell.Lies()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `837C5A`, PENDING
   - Falsified if: it answers true in a process where emitted code would find a cell's number or tag elsewhere
@@ -3269,13 +3269,13 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: two stand-ins stand for one block
 - `Broiler.VM.Profile.JavaScript.JsMemory.Stand(byte*, int, ulong, object)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `3C7D69`, PENDING
   - Falsified if: two stand-ins stand for one block
-- `Broiler.VM.Profile.JavaScript.JsMemory.ReferenceTo(JsScriptFunction)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `1BF292`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.ReferenceTo(JsScriptFunction)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `8BD016`, PENDING
   - Falsified if: a function or a scope gets a second block, or a faint one is answered
 - `Broiler.VM.Profile.JavaScript.JsMemory.TryClosure(JsProgram, int, ulong, JsValueCell*, uint, JsValueCell*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `0E9DB6`, PENDING
   - Falsified if: a function is made without a managed object that needs more than its block holds
 - `Broiler.VM.Profile.JavaScript.JsMemory.FunctionOf(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `AA8AD8`, PENDING
   - Falsified if: managed code is given another object for a block than the one that stands for it
-- `Broiler.VM.Profile.JavaScript.JsMemory.ReferenceTo(JsEnvironment)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `79BA4E`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.ReferenceTo(JsEnvironment)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `FF9E5A`, PENDING
   - Falsified if: a function or a scope gets a second block, or a faint one is answered
 - `Broiler.VM.Profile.JavaScript.JsMemory.RecordFrom(int, ulong, JsValueCell*, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `2E6E7F`, PENDING
   - Falsified if: a slot of the new record is left as the block was found
@@ -3389,7 +3389,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an object is another's prototype and this is not set
 - `Broiler.VM.Profile.JavaScript.JsObject.LayoutKind` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `C46855`, PENDING
   - Falsified if: a type whose own-property members are not this class's answers Plain
-- `Broiler.VM.Profile.JavaScript.JsObject.Shape` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `AB5C2A`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsObject.Shape` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `D9AF3F`, PENDING
   - Falsified if: it is a shape the object had before its last change of layout
 - `Broiler.VM.Profile.JavaScript.JsObject.Near` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `58055C`, PENDING
   - Falsified if: it is not null for a laid object
@@ -3407,11 +3407,11 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a slot was not copied, or a value is still read from here
 - `Broiler.VM.Profile.JavaScript.JsObject.Seen()` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `775202`, PENDING
   - Falsified if: the shape answered is another object's of another layout
-- `Broiler.VM.Profile.JavaScript.JsObject.Slot(int)` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `D95C5D`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsObject.Slot(int)` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `728A75`, PENDING
   - Falsified if: the slot is not one of the shape the caller compared
 - `Broiler.VM.Profile.JavaScript.JsObject.RootUnder(JsObject, JsShapeKind)` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `8AC756`, PENDING
   - Falsified if: the shape answered is of another kind or prototype
-- `Broiler.VM.Profile.JavaScript.JsObject.Put(int, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `F9B7E4`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsObject.Put(int, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `7619EC`, PENDING
   - Falsified if: the slot is not one of the shape the caller compared
 - `Broiler.VM.Profile.JavaScript.JsObject.FindData(string, out bool)` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `F9C569`, PENDING
   - Falsified if: it answers a slot for an accessor, or says a read-only property may be written

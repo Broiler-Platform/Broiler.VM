@@ -118,12 +118,12 @@ internal sealed class JsArray : JsObject
     internal int DenseCount => laid is null ? elements.Count : JsMemory.FilledOf(laid.Block);
 
     /// <summary>Reads the dense element at <paramref name="at"/>, which may be a hole.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=26E792
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=65D7E1
     // Broiler-Human:        PENDING
-    internal JsValue DenseAt(int at) => laid is null ? elements[at] : laid.Memory.ReadElement(laid.Block, at);
+    internal JsValue DenseAt(int at) => laid is null ? elements[at] : laid.Memory.ReadElement(this, at);
 
     // Writes an element that is there, puts one behind the last, and drops those from one on.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DB0515
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=20FD84
     // Broiler-Falsified-If: an element of another array, or one past those there are, is written
     // Broiler-Human:        PENDING
     private void SetDense(int at, in JsValue value)
@@ -134,7 +134,7 @@ internal sealed class JsArray : JsObject
             return;
         }
 
-        laid.Memory.WriteElement(laid.Block, at, in value);
+        laid.Memory.WriteElement(this, at, in value);
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=CC0C34

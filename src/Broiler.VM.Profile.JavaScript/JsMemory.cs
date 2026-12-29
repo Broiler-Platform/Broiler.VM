@@ -654,7 +654,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     /// <summary>The reference to a function's block, made if it has none yet, or zero for one no frame is entered through.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=1BF292
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8BD016
     // Broiler-Falsified-If: a function or a scope gets a second block, or a faint one is answered
     // Broiler-Human:        PENDING
     internal ulong ReferenceTo(JsScriptFunction function)
@@ -664,6 +664,7 @@ internal sealed unsafe partial class JsMemory
             if ((KindOf(Block(function.Block)) & Faint) != 0)
             {
                 Firm(function.Block);
+                GC.KeepAlive(function);
             }
 
             return function.Block;
@@ -769,7 +770,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     /// <summary>The reference to a scope's block. A scope that was made by managed code moves into one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=79BA4E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=FF9E5A
     // Broiler-Falsified-If: a function or a scope gets a second block, or a faint one is answered
     // Broiler-Human:        PENDING
     internal ulong ReferenceTo(JsEnvironment environment)
@@ -779,6 +780,7 @@ internal sealed unsafe partial class JsMemory
             if ((KindOf(Block(environment.Block)) & Faint) != 0)
             {
                 Firm(environment.Block);
+                GC.KeepAlive(environment);
             }
 
             return environment.Block;

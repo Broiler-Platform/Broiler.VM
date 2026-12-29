@@ -292,17 +292,17 @@ internal sealed unsafe partial class JsMemory
     }
 
     // Whether a cell held the handle of an object that has moved into a block since, whose reference it holds now.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=85FFFB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DF20D2
     // Broiler-Falsified-If: the cell names another object afterwards, or a block emitted code may not read yet
     // Broiler-Human:        PENDING
     private bool Heal(JsValueCell* cell)
     {
-        if (cell->Tag != JsType.Object || held[Checked(cell->Word)] is not JsObject { Laid: { } place })
+        if (cell->Tag != JsType.Object || held[Checked(cell->Word)] is not JsObject { Laid: { } place } subject)
         {
             return false;
         }
 
-        _ = Open(place.Block);
+        _ = Open(subject);
         cell->Put(place.Block, JsValueCell.Laid);
         return true;
     }
@@ -353,7 +353,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     // What a laid block the guest reaches leads to: its values, its layout, and through that what it inherits from.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=30707A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7E0C59
     // Broiler-Falsified-If: a value of the object is not followed, or a cell a remembered lookup reads is no root
     // Broiler-Human:        PENDING
     private void Laid(byte* block)
@@ -390,7 +390,7 @@ internal sealed unsafe partial class JsMemory
         {
             if (above.Laid is { } place)
             {
-                _ = Open(place.Block);
+                _ = Open(above);
                 Mark(place.Block);
             }
         }
@@ -758,14 +758,17 @@ internal sealed unsafe partial class JsMemory
     }
 
     /// <summary>Has the table hold again what a faint block and all it reaches name, because it is about to be read.</summary>
-    /// <remarks>The caller holds the block's stand-in, and through it all of them.</remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=562348
+    /// <remarks>The caller holds the block's stand-in until this is done, by <see cref="GC.KeepAlive"/>, and through it all of them.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=781AF0
     // Broiler-Falsified-If: a faint block is read while the table does not hold what it names
     // Broiler-Human:        PENDING
     private void Firm(ulong reference)
     {
         var waiting = new Stack<ulong>();
         waiting.Push(reference);
+
+        // What stands for a block that still waits is held by nothing but the list it was kept in, and the .NET collector may run at any moment.
+        var kept = new List<object?[]>();
 
         while (waiting.TryPop(out reference))
         {
@@ -803,6 +806,7 @@ internal sealed unsafe partial class JsMemory
                     Name(at < fields ? *(JsValueCell**)(block + UbcBlock.Fields) + at : *(JsValueCell**)(block + UbcBlock.Elements) + (at - fields), place.Kept?[at]);
                 }
 
+                Release(place.Kept);
                 place.Kept = null;
                 continue;
             }
@@ -823,7 +827,18 @@ internal sealed unsafe partial class JsMemory
                 Name((JsValueCell*)(block + UbcBlock.Slots) + slot, named?[slot]);
             }
 
+            Release(named);
             environment.Kept = null;
+        }
+
+        GC.KeepAlive(kept);
+
+        void Release(object?[]? named)
+        {
+            if (named is not null)
+            {
+                kept.Add(named);
+            }
         }
 
         void Push(ulong next)

@@ -346,10 +346,10 @@ internal class JsObject
     internal virtual JsShapeKind LayoutKind => GetType() == typeof(JsObject) ? JsShapeKind.Plain : JsShapeKind.Exotic;
 
     /// <summary>The shape now, or null for an object that has none a lookup may have seen.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=AB5C2A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D9AF3F
     // Broiler-Falsified-If: it is a shape the object had before its last change of layout
     // Broiler-Human:        PENDING
-    internal JsShape? Shape => laid is null ? shape : laid.Memory.ShapeOf(laid.Block);
+    internal JsShape? Shape => laid is null ? shape : laid.Memory.ShapeOf(this);
 
     /// <summary>The place of a laid object, or null for one whose slots are here.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F0CB50
@@ -458,13 +458,13 @@ internal class JsObject
     }
 
     // Makes room for the slot behind the last.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=9682E3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=277912
     // Broiler-Human:        PENDING
     private void Room(int at, int first)
     {
         if (laid is not null)
         {
-            laid.Memory.Room(laid.Block, at, first);
+            laid.Memory.Room(this, at, first);
         }
         else if (at == slots.Length)
         {
@@ -504,10 +504,10 @@ internal class JsObject
     }
 
     /// <summary>The value in a slot.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D95C5D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=728A75
     // Broiler-Falsified-If: the slot is not one of the shape the caller compared
     // Broiler-Human:        PENDING
-    internal JsValue Slot(int at) => laid is null ? slots[at] : laid.Memory.ReadField(laid.Block, at);
+    internal JsValue Slot(int at) => laid is null ? slots[at] : laid.Memory.ReadField(this, at);
 
     /// <summary>Has the epoch move when a slot of this object is next written.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=964AEC
@@ -551,7 +551,7 @@ internal class JsObject
     }
 
     /// <summary>Writes a slot the caller knows the object to have.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F9B7E4
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7619EC
     // Broiler-Falsified-If: the slot is not one of the shape the caller compared
     // Broiler-Human:        PENDING
     internal void Put(int at, in JsValue value)
@@ -569,7 +569,7 @@ internal class JsObject
             return;
         }
 
-        laid.Memory.WriteField(laid.Block, at, in value);
+        laid.Memory.WriteField(this, at, in value);
     }
 
     /// <summary>Where an own data property is, and whether it may be written, or minus one for none and minus two for an accessor.</summary>
