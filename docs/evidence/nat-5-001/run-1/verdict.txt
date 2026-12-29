@@ -1,0 +1,19 @@
+# the rule: docs/evidence/nat-5-001/decision-rule.md; milliseconds and KiB, medians of the retained repetitions
+# group|program|Q(K)|Q(P)|Q(P-again)|noise floor|Q(P)/Q(K)|M(K)|M(P)|clause
+data|property-loop|795.1|108.9|109.3|0.4|0.137|18424|18424|worth it
+data|closure-loop|1007.3|103.6|103.6|0.0|0.103|18424|18424|worth it
+data|call-loop|937.7|98.2|97.3|0.9|0.105|18424|18424|worth it
+data|array-loop|532.9|119.2|119.8|0.5|0.224|18424|18424|worth it
+data|fib|819.5|113.7|113.7|0.0|0.139|18424|18424|worth it
+data|call-flat|69.8|15.4|15.5|0.1|0.220|18424|18424|worth it
+data|call-recursive|32.5|8.3|8.5|0.2|0.255|18424|18424|worth it
+allocation|object-churn|1300.1|90.4|91.3|0.9|0.070|274820|26160|holds
+allocation|tree-churn|971.7|121.9|121.5|0.4|0.125|282756|38424|holds
+allocation|closure-churn|1818.1|142.6|143.0|0.4|0.078|274688|25984|holds
+allocation|live-heap|1555.2|245.0|247.4|2.5|0.158|385092|68112|holds
+boundary|string-loop|809.7|683.6|681.8|1.7|0.844|274560|285908|holds
+boundary|map-objects|389.7|304.3|307.8|3.4|0.781|65440|98416|holds
+boundary|map-callback|464.6|178.7|178.5|0.2|0.385|213724|113164|holds
+reported|cycle-through-library|609.1|787.4|774.1|13.3|1.293|274756|56224|-
+shares|median of the fifteen|OWNED 0.911|PINNED 0.354
+OWNED

@@ -268,7 +268,10 @@ refusal ends step B and leaves NAT-4's result standing; NAT-9 follows either way
   stale one stops the run and never reads another object.
 - **The collector.** It marks precisely, on the instance's own thread, only while emitted code stands at a call. It
   starts from the frames, the realm and whatever managed code still holds. **A managed object that library code holds
-  keeps its guest data alive**, so a class nobody has converted yet costs memory and not safety.
+  keeps its guest data alive**, so a class nobody has converted yet costs memory and not safety. *(Added 2026-12-29, from
+  NAT-5's prototype: that alone never frees a guest object and a library object that hold each other. The managed object
+  has to hold what its block reaches in managed memory as well, and the .NET collector has to be asked for where only such
+  objects are left.)*
 - **A stress mode** collects at every call and overwrites what it frees, so a missed root fails a test by name.
 - Frames, arguments and the variables closures share move there. A call of a guest function, its return and its
   depth and fuel accounting stay in emitted code.
@@ -276,7 +279,8 @@ refusal ends step B and leaves NAT-4's result standing; NAT-9 follows either way
   hook for that today, so this stage says how.
 
 **Done when** the whole of test262 passes under the stress mode; a long loop over short-lived closures
-stays within a fixed live-memory allowance; NAT-0's rule holds.
+stays within a fixed live-memory allowance, and so does one over circles between guest and library objects; the larger
+machine code fits the default allowances *(both added 2026-12-29)*; NAT-0's rule holds.
 
 ### NAT-7 — Objects and arrays
 
@@ -341,7 +345,7 @@ Linux is the open question. It starts when that has an answer for each platform 
 | D2 | Does a direct call of a compiled runtime routine count as native? | Yes. Otherwise the whole library would have to be rewritten as emitted code, and NAT-4 has no end | NAT-0 |
 | D3 | What happens on a machine with no backend? | Refuse by name. A fallback would make "native" mean "perhaps" again | NAT-1 |
 | D4 | Are regular expressions part of "everything"? | A named exception until NAT-4, then decide on NAT-10 | NAT-4 |
-| D5 | Does guest data move into owned memory? | Decide on NAT-5's measurement | NAT-6 |
+| D5 | Does guest data move into owned memory? | Yes, on NAT-5's measurement, by the rule committed before it *(filled in 2026-12-29; this said "Decide on NAT-5's measurement")* | NAT-6 |
 | D6 | Do the older native forms go? This is decision UBC-D-1 of [the universal bytecode programme](universal-bytecode.status.md#decision-points), which is open | After NAT-4, when one form does all they do | NAT-9 |
 | D7 | Does NAT-3 land though NAT-0's rule refused it? *(Added 2026-12-28, when it did.)* | Yes: what is unmet is the bytecode form's time on one program that executes the same instructions | NAT-4 |
 
