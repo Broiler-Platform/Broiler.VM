@@ -1,0 +1,20 @@
+# Six changes planted in scratch copies of the tree, one at a time, and what 60 programs of eng/check-native-programs.py said, no smallest fuel looked for.
+# None is in the tree. A run was stopped after 100 seconds, so the number that differ is of the programs reached by then.
+
+return-skips-finally: a frame left by a return does not go on at the finally around it
+  5 differ; first: seed 7: exit 0 and 0; `s:closed` in bytecode, `s:sent b:true` in native
+closes-quietly: an iterator that is left early is closed as if nothing it throws mattered
+  11 differ; first: seed 3: exit 0 and 0; `s:TypeError null b:false n:2` in bytecode, `s:sent u:undefined` in native
+arrow-is-itself: an arrow is taken for the function whose home object super starts from
+  2 differ; first: seed 7: exit 0 and 0; `s:sent u:undefined` in bytecode, `s:TypeError s:next b:false n:2` in native
+tail-in-handler: a call inside a try is written as one in tail position
+  1 differ; first: seed 37: 36581 instructions in bytecode, 36578 in native
+kept-in-the-way: an instruction that leaves two values does not move an operand out of the second's cell
+  1 differ; first: seed 34: exit 0 and 0; `s:n:1,s:n:1,s:s n:1 b:false n:2` in bytecode, `s:n:1,s:s:t,s:s n:1 b:false n:2` in native
+
+Three of these were met only after the generator was widened: iterators whose `return` misbehaves, `super` inside an arrow, and a
+constant key of `super[key] += value` beside an assignment used as a value.
+
+operands-not-home: a yield does not first bring the operands below it into their own cells
+  0 differ, and rightly: an instruction a frame can come back to begins with every operand in its own cell, so the two lines
+  planted out did nothing. They were taken out of the tree.

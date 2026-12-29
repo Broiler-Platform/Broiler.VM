@@ -3,7 +3,7 @@
 
 # Everything native when native is asked for — status ledger
 
-**Last updated:** 2026-12-28 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision; NAT-4 owns code).
+**Last updated:** 2026-12-29 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision; NAT-4 evidenced).
 
 This file records what has happened to the stages of [the native execution roadmap](native-execution.roadmap.md),
 which says what each is and what would count. It carries no figure and makes no claim about speed. The words in the
@@ -19,7 +19,7 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | NAT-1 One native form | `In progress` | **Every clause met on retained evidence; not accepted.** The Windows form was executed for the first time. No whole run of test262 was made on Windows, and the stage does not ask for one | [bundle nat-1-001](evidence/nat-1-001/README.md) |
 | NAT-2 WebAssembly, wholly native | `In progress` | **Every clause met on retained evidence; not accepted.** On Linux and Windows the pinned suite gives every verdict the bytecode form gives with nothing dispatched, and random programs of several units stop at the same instruction, the same call and the same fuel | [bundle nat-2-001](evidence/nat-2-001/README.md) |
 | NAT-3 JavaScript's core | `In progress` | Built, **refused by [the rule](evidence/nat-0-001/decision-rule.md) three times, and landed by the owner's decision D7**; not accepted. Each refusal is of clause 3, that the bytecode form has not moved; the last is of one program, whose instructions did not change. **That clause stays unmet.** Clause 2, that the native form is not slower, held for every program each time, and every other clause is met on retained evidence | [bundle nat-3-001](evidence/nat-3-001/README.md) |
-| NAT-4 All of JavaScript | `In progress` | Built. No instruction is dispatched, and nothing in the form can dispatch one. **Open:** the whole of test262 on Windows, which the stage asks for on both platforms, and a bundle | none yet |
+| NAT-4 All of JavaScript | `In progress` | **Every clause met on retained evidence; not accepted.** The whole of test262 gives the bytecode form's verdict on every variant on Linux and Windows, no instruction is dispatched in any program counted, and nothing in the form can dispatch one. Regular expressions are the exception decision D4 names | [bundle nat-4-001](evidence/nat-4-001/README.md) |
 | NAT-5 to NAT-9 | `Not started` | all | none |
 | NAT-10, NAT-11 | `Not started` | optional; NAT-10 waits on D4 | none |
 

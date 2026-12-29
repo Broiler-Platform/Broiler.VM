@@ -71,7 +71,7 @@ hide it.
 
 What ran when each form was asked for, read from the code before stage NAT-0 began. NAT-1 has since closed the smaller
 gaps at the end of this section, NAT-2 has emptied the WebAssembly row's last column, and NAT-3 was refused by its
-rule and landed by the owner's decision D7; [the ledger](native-execution.status.md) says how each stands. `--native` alone now names the form in the
+rule and landed by the owner's decision D7, and NAT-4 has emptied the first row's; [the ledger](native-execution.status.md) says how each stands. `--native` alone now names the form in the
 table's first row.
 
 | Asked for | Emitted | Dispatched |
@@ -353,7 +353,7 @@ Linux is the open question. It starts when that has an answer for each platform 
 | Rules X2 and X3 | Which frames hold no reference; which files declare entry points from native code | NAT-2 and NAT-3, by name |
 | Route MVP-8 | The wide manifest's native form calls the interpreter per block | NAT-1, when that form stops being what `--native` means |
 | JSD-0011, rows 1 and 2 | Every guest value is in a managed array the collector traces | NAT-6, only by NAT-5's record, with the security owner |
-| A new rule | - | NAT-4: nothing that runs a native program can reach its bytecode |
+| A new rule | - | NAT-4: nothing that runs a native program can reach its bytecode. *(Minted 2026-12-28 as X5, which holds that nothing such a run is in names a dispatcher; the byte of an instruction is still read to say what was run)* |
 
 **What does not move:** no managed reference in emitted code; memory is written or executed and never both, through
 the one arming path; an artifact is native whole or not at all; nothing is recompiled at run time; an emission is
