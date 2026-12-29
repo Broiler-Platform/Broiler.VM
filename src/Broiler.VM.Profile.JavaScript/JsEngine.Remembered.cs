@@ -164,7 +164,7 @@ internal sealed partial class JsEngine
 
         ref var entry = ref remembered[(program.Serial + pc) & (remembered.Length - 1)];
 
-        if (subject.Shape is { } shape && entry.Pc == pc && ReferenceEquals(entry.Program, program))
+        if (subject.Near is { } shape && entry.Pc == pc && ReferenceEquals(entry.Program, program))
         {
             ref var path = ref entry.First;
 
@@ -177,7 +177,7 @@ internal sealed partial class JsEngine
             {
                 if (path.Holder is not { } holder)
                 {
-                    return subject.Slot(path.Slot);
+                    return subject.NearSlot(path.Slot);
                 }
 
                 if (path.Epoch == JsShape.Epoch)
@@ -192,8 +192,37 @@ internal sealed partial class JsEngine
             return JsValue.Number(array.Length);
         }
 
+        if (subject.Laid is not null && LaidPath(subject, program, pc) is { Slot: >= 0 } known && (known.Holder is null || known.Epoch == JsShape.Epoch))
+        {
+            return (known.Holder ?? subject).Slot(known.Slot);
+        }
+
         RememberRead(subject, program, pc, name);
         return GetProperty(target, name);
+    }
+
+    /// <summary>The way an instruction took before for an object laid out as this one is, which lies in a block; one with a slot below zero for none.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the way is one of another shape
+    // Broiler-Human:        PENDING
+    private JsPath LaidPath(JsObject subject, JsProgram program, int pc)
+    {
+        ref var entry = ref remembered[(program.Serial + pc) & (remembered.Length - 1)];
+
+        if (entry.Pc == pc && ReferenceEquals(entry.Program, program) && subject.Shape is { } shape)
+        {
+            if (ReferenceEquals(entry.First.Shape, shape))
+            {
+                return entry.First;
+            }
+
+            if (ReferenceEquals(entry.Second.Shape, shape))
+            {
+                return entry.Second;
+            }
+        }
+
+        return new JsPath { Slot = -1 };
     }
 
     /// <summary>Whether an object's slots alone say whether it has <paramref name="name"/>.</summary>
@@ -205,6 +234,7 @@ internal sealed partial class JsEngine
         JsShapeKind.Plain or JsShapeKind.Slotted => true,
         JsShapeKind.Array => name != "length" && !JsObject.IsArrayIndex(name, out _),
         JsShapeKind.Function => name is not ("caller" or "arguments"),
+        JsShapeKind.Typed => !JsTypedArray.IsNumericKey(name),
         _ => false,
     };
 
@@ -281,7 +311,7 @@ internal sealed partial class JsEngine
     {
         var subject = target.AsObjectOrNull();
 
-        if (subject?.Shape is { } shape)
+        if (subject?.Near is { } shape)
         {
             ref var entry = ref remembered[(program.Serial + pc) & (remembered.Length - 1)];
 
@@ -298,7 +328,7 @@ internal sealed partial class JsEngine
                 {
                     if (path.Next is null)
                     {
-                        subject.Put(path.Slot, in value);
+                        subject.NearSlot(path.Slot) = value;
                         return;
                     }
 
@@ -308,6 +338,21 @@ internal sealed partial class JsEngine
                         return;
                     }
                 }
+            }
+        }
+
+        if (subject?.Laid is not null && LaidPath(subject, program, pc) is { Slot: >= 0 } known)
+        {
+            if (known.Next is null)
+            {
+                subject.Put(known.Slot, in value);
+                return;
+            }
+
+            if (known.Epoch == JsShape.Epoch && subject.Extensible)
+            {
+                subject.Grow(known.Next, value);
+                return;
             }
         }
 
@@ -322,7 +367,7 @@ internal sealed partial class JsEngine
 
         if (at >= 0)
         {
-            if (writable)
+            if (writable && !subject.IsWatched)
             {
                 Remember(program, pc, new JsPath { Shape = before, Slot = at });
             }
@@ -381,7 +426,12 @@ internal sealed partial class JsEngine
                 return ReadLexical(name, held);
             }
 
-            if (entry.First.Shape is { } shape && ReferenceEquals(shape, global.Shape))
+            if (entry.First.Shape is { } shape && ReferenceEquals(shape, global.Near))
+            {
+                return global.NearSlot(entry.First.Slot);
+            }
+
+            if (entry.First.Shape is { } laid && global.Laid is not null && ReferenceEquals(laid, global.Shape))
             {
                 return global.Slot(entry.First.Slot);
             }
@@ -423,7 +473,13 @@ internal sealed partial class JsEngine
                 return;
             }
 
-            if (entry.First.Shape is { } shape && ReferenceEquals(shape, global.Shape))
+            if (entry.First.Shape is { } shape && ReferenceEquals(shape, global.Near))
+            {
+                global.NearSlot(entry.First.Slot) = value;
+                return;
+            }
+
+            if (entry.First.Shape is { } laid && global.Laid is not null && ReferenceEquals(laid, global.Shape))
             {
                 global.Put(entry.First.Slot, in value);
                 return;

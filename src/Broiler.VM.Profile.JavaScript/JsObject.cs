@@ -146,8 +146,7 @@ internal class JsObject
     /// <summary>Where the slots are once they are in a block of the instance's own memory, or null while they are here.</summary>
     /// <remarks>
     /// A native run moves the ordinary objects and arrays it works with there (stage NAT-7), and this object goes on as the block's stand-in. <see cref="slots"/> is empty from
-    /// then on, and the shape is the block's to say: emitted code adds properties without telling this object. <c>shape</c> then holds what it was when nothing but this object
-    /// kept the block, and is read by nobody but the collector.
+    /// then on and <see cref="shape"/> null, and the shape is the block's to say: emitted code adds properties without telling this object.
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
     // Broiler-Falsified-If: it is set while a slot of this object still holds a value, or is another object's
@@ -357,14 +356,18 @@ internal class JsObject
     // Broiler-Human:        PENDING
     internal JsLaid? Laid => laid;
 
-    /// <summary>For a laid object: the shape held while nothing but this object keeps its block.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    /// <summary>The shape of an object whose slots are here, or null: for one that has none, and for every laid one.</summary>
+    /// <remarks>What the bytecode form compares, so that where the slots of an object are is no question it asks.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it is not null for a laid object
     // Broiler-Human:        PENDING
-    internal JsShape? HeldShape
-    {
-        get => shape;
-        set => shape = value;
-    }
+    internal JsShape? Near => shape;
+
+    /// <summary>A slot of an object whose slots are here.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the caller did not find the shape by Near
+    // Broiler-Human:        PENDING
+    internal ref JsValue NearSlot(int at) => ref slots[at];
 
     /// <summary>The prototype as it is stored, asked of nobody.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
@@ -393,6 +396,23 @@ internal class JsObject
             JsShape.Advance();
         }
     }
+
+    /// <summary>Notes that something holds this object weakly, and has to find this one and no other as long as the guest's object lives.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal void Identify() => identified = true;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private bool identified;
+
+    /// <summary>Whether a stand-in of the same block, made when this one is gone, would be as good: it has nothing the block has not, and nobody would tell.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it says so of an object with a state of its own, or whose identity somebody who does not hold it remembers
+    // Broiler-Human:        PENDING
+    internal bool IsReplaceable =>
+        laid is not null && Shape is { } known && known.IsShared(out _) && ReferenceEquals(known.Prototype, prototype) && own is null && symbols is null && privates is null && WeakEntries is null && heirs is null && !identified && !inherited && !watched && extensible &&
+        (GetType() == typeof(JsObject) ? ReferenceEquals(className, "Object") : this is JsArray { LengthWritable: true });
 
     // Notes that another object has this one for its prototype.
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
@@ -492,7 +512,28 @@ internal class JsObject
     /// <summary>Has the epoch move when a slot of this object is next written.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
     // Broiler-Human:        PENDING
-    internal void Watch() => watched = true;
+    internal void Watch()
+    {
+        if (!watched)
+        {
+            // Nobody else has its shape from here on, so that no write takes a way an instruction remembers from before.
+            if (own is null)
+            {
+                TakeTable();
+            }
+            else
+            {
+                Reshape(null);
+            }
+
+            watched = true;
+        }
+    }
+
+    /// <summary>Whether a write of a slot has to be seen, and must not be remembered.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal bool IsWatched => watched;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
     // Broiler-Human:        PENDING
@@ -550,9 +591,22 @@ internal class JsObject
     {
         var at = next.Count - 1;
 
-        Room(at, next.Likely);
-        Put(at, in value);
-        Reshape(next);
+        if (laid is null)
+        {
+            if (at == slots.Length)
+            {
+                Array.Resize(ref slots, at == 0 ? next.Likely : at * 2);
+            }
+
+            slots[at] = value;
+            shape = next;
+        }
+        else
+        {
+            Room(at, next.Likely);
+            Put(at, in value);
+            Reshape(next);
+        }
 
         if (inherited)
         {

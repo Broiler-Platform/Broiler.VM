@@ -205,6 +205,12 @@ internal sealed class JsEnvironment
         place = new Place(memory, block);
     }
 
+    /// <summary>Whether a stand-in of the same block, made when this one is gone, would be as good.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: it says so of a record that has more than its slots and what is around it
+    // Broiler-Human:        PENDING
+    internal bool IsReplaceable => place is not null && special is null && EvalVariables is null;
+
     /// <summary>How many slots the record has, wherever they are.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D47C84
     // Broiler-Human:        PENDING

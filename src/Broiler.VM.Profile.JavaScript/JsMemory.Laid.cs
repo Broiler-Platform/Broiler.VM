@@ -27,6 +27,11 @@ internal sealed class JsLaid(JsMemory memory, ulong block)
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
     // Broiler-Human:        PENDING
     internal object?[]? Kept { get; set; }
+
+    /// <summary>The shape of such a block, held here meanwhile.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal JsShape? Shape { get; set; }
 }
 
 /// <summary>The part of the memory ordinary objects and arrays lie in.</summary>
@@ -147,6 +152,7 @@ internal sealed unsafe partial class JsMemory
         {
             JsShapeKind.Plain => Lay(subject, null),
             JsShapeKind.Array => Lay(subject, Unsafe.As<JsArray>(subject)),
+            JsShapeKind.Typed when Unsafe.As<JsTypedArray>(subject) is { Stands: true } typed => LayRaw(typed),
             _ => 0,
         };
     }
@@ -198,6 +204,73 @@ internal sealed unsafe partial class JsMemory
         Stand(block, UbcBlock.LaidOwn, reference, subject);
         Reshape(subject, shape);
         return reference;
+    }
+
+    // A typed array keeps its elements where they are, which is where they stay from now on, and has its named properties move.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=TBF
+    // Broiler-Falsified-If: the block names bytes that are not the array's, or more of them than it has
+    // Broiler-Human:        PENDING
+    private ulong LayRaw(JsTypedArray subject)
+    {
+        var shape = subject.Shape;
+        var fields = subject.SlotCount;
+        var block = Take(UbcBlock.ListedHead);
+        KindOf(block) = UbcBlock.Raw;
+        new Span<byte>(block + UbcBlock.Layout, UbcBlock.ListedHead - UbcBlock.Layout).Clear();
+        var reference = Refer(block);
+        var place = new JsLaid(this, reference);
+        laying++;
+
+        if (fields > 0)
+        {
+            Spread(block, fields, 0);
+        }
+
+        for (var at = 0; at < fields; at++)
+        {
+            WriteSlot(*(JsValueCell**)(block + UbcBlock.Fields) + at, subject.Slot(at));
+        }
+
+        laying--;
+        *(byte**)(block + UbcBlock.Elements) = Start(subject.Buffer.Pin(place), subject.ByteOffset);
+        *(int*)(block + UbcBlock.Filled) = *(int*)(block + UbcBlock.Length) = subject.Length;
+        *(int*)(block + UbcBlock.ElementKind) = (int)(subject.Kind switch
+        {
+            JsElementKind.Uint8 => UbcRaw.Byte,
+            JsElementKind.Uint8Clamped => UbcRaw.ClampedByte,
+            JsElementKind.Int8 => UbcRaw.SignedByte,
+            JsElementKind.Uint16 => UbcRaw.Half,
+            JsElementKind.Int16 => UbcRaw.SignedHalf,
+            JsElementKind.Uint32 => UbcRaw.Word,
+            JsElementKind.Int32 => UbcRaw.SignedWord,
+            JsElementKind.Float32 => UbcRaw.Single,
+            JsElementKind.Float64 => UbcRaw.Double,
+            _ => UbcRaw.Other,
+        });
+        subject.Move(place);
+        Stand(block, UbcBlock.LaidOwn, reference, subject);
+        Reshape(subject, shape);
+        return reference;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static byte* Start(byte[] pinned, int at) =>
+        (byte*)Unsafe.AsPointer(ref System.Runtime.InteropServices.MemoryMarshal.GetArrayDataReference(pinned)) + at;
+
+    /// <summary>Has a typed array's block have no element any more, because its buffer was detached. The block may be gone.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: emitted code reads an element of it afterwards
+    // Broiler-Human:        PENDING
+    internal void Empty(ulong reference)
+    {
+        var block = (byte*)(reference >> UbcBlock.AddressShift << 4);
+
+        if (*(uint*)block == ((uint)reference & UbcBlock.Generations))
+        {
+            *(int*)(block + UbcBlock.Filled) = *(int*)(block + UbcBlock.Length) = 0;
+            *(ulong*)(block + UbcBlock.Elements) = 0;
+        }
     }
 
     /// <summary>A new object that has nothing yet, and which managed code has not met.</summary>

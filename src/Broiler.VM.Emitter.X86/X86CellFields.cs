@@ -106,9 +106,9 @@ internal sealed partial class X86CellEmitter
         {
             var length = asm.Label();
             asm.Bind(other);
+            Epoch(site, slow);
             asm.Raw(0x83, 0xFA, unchecked((byte)UbcSite.Long));         // cmp edx, Long
             asm.Jump(X86Condition.Equal, length);
-            Epoch(site, slow);
             Read64(Rdx, Rcx, site + UbcSite.Word);
             ReadCell(Rdx, 0);
             asm.Jump(done);
@@ -199,11 +199,11 @@ internal sealed partial class X86CellEmitter
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
     // Broiler-Falsified-If: rdx is the address of a cell that is no element
     // Broiler-Human:        PENDING
-    private void Indexed(int behind, int slow)
+    private void Indexed(int behind, int raw, int slow)
     {
         M(0, false, 7, Rax, UbcBlock.Kind, 0x83);                       // cmp dword [rax+Kind], Listed
         asm.Raw(UbcBlock.Listed);
-        asm.Jump(X86Condition.NotEqual, slow);
+        asm.Jump(X86Condition.NotEqual, raw);
         M(0, false, Rdx, Rax, UbcBlock.Filled, 0x3B);                   // cmp edx, [rax+Filled]
         asm.Jump(X86Condition.AboveOrEqual, behind);
         asm.Raw(0x48, 0xC1, 0xE2, 0x04);                                // shl rdx, 4
@@ -220,10 +220,21 @@ internal sealed partial class X86CellEmitter
         var slow = asm.Label();
         Index(step.Places![1], slow);
         Laid(step.Places[0], slow);
-        Indexed(slow, slow);
+        var raw = asm.Label();
+        var done = asm.Label();
+        Indexed(slow, raw, slow);
         ReadCell(Rdx, 0);
+        asm.Bind(done);
         WriteCell(Rbx, step.Destination * layout.Size);
         Written(step.Destination);
+        stubs.Add(() =>
+        {
+            asm.Bind(raw);
+            asm.Raw(0xE8);                                              // call reading
+            asm.Relative(reading);
+            asm.Jump(X86Condition.NotEqual, slow);
+            asm.Jump(done);
+        });
         Beside(step, slow);
     }
 
@@ -237,10 +248,46 @@ internal sealed partial class X86CellEmitter
         var write = asm.Label();
         Index(step.Places![1], slow);
         Laid(step.Places[0], slow);
-        Indexed(behind, slow);
+        var raw = asm.Label();
+        var done = asm.Label();
+        Indexed(behind, raw, slow);
+        var value = step.Places[2];
+        var known = value.Cell >= 0 ? numbers.Contains(value.Cell) : value.Cell == UbcCellPlace.Plain && value.Tag == layout.NumberTag;
         asm.Bind(write);
-        Whole(step.Places[2]);
+        Whole(value);
         WriteCell(Rdx, 0);
+        asm.Bind(done);
+        stubs.Add(() =>
+        {
+            asm.Bind(raw);
+
+            if (value.Cell < 0 && !known)
+            {
+                asm.Jump(slow);
+                return;
+            }
+
+            if (value.Cell < 0)
+            {
+                Word(R8, value.Bits);
+                asm.Raw(0x66, 0x49, 0x0F, 0x6E, 0xC0);                  // movq xmm0, r8
+            }
+            else
+            {
+                if (!known)
+                {
+                    CompareTag(Rbx, value.Cell * layout.Size, layout.NumberTag);
+                    asm.Jump(X86Condition.NotEqual, slow);
+                }
+
+                M(0xF2, false, 0, Rbx, (value.Cell * layout.Size) + layout.Number, 0x0F, 0x10); // movsd xmm0, [number]
+            }
+
+            asm.Raw(0xE8);                                              // call writing
+            asm.Relative(writing);
+            asm.Jump(X86Condition.NotEqual, slow);
+            asm.Jump(done);
+        });
         stubs.Add(() =>
         {
             asm.Bind(behind);
@@ -263,6 +310,148 @@ internal sealed partial class X86CellEmitter
             asm.Jump(write);
         });
         Beside(step, slow);
+    }
+
+    // ---- numbers of the machine --------------------------------------------------------------------
+
+    // Where the code that reads and writes an element of a raw block is.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private readonly int reading, writing;
+
+    /// <summary>What both begin with: the address of the block's elements in r8 and their kind in r9d, once edx is the index of one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: an index past the last element passes
+    // Broiler-Human:        PENDING
+    private void Raw(int other)
+    {
+        M(0, false, 7, Rax, UbcBlock.Kind, 0x83);                       // cmp dword [rax+Kind], Raw
+        asm.Raw(UbcBlock.Raw);
+        asm.Jump(X86Condition.NotEqual, other);
+        M(0, false, Rdx, Rax, UbcBlock.Filled, 0x3B);                   // cmp edx, [rax+Filled]
+        asm.Jump(X86Condition.AboveOrEqual, other);
+        Read64(R8, Rax, UbcBlock.Elements);
+        Read32(R9, Rax, UbcBlock.ElementKind);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private void Case(UbcRaw kind, int next)
+    {
+        asm.Raw(0x41, 0x83, 0xF9, (byte)kind);                          // cmp r9d, kind
+        asm.Jump(X86Condition.NotEqual, next);
+    }
+
+    /// <summary>
+    /// Writes what reads element edx of the block at rax: its cell in xmm0 and the flags for zero, or the flags for not zero where the family's routine has to. It changes rcx, r8 and r9.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: xmm0 holds another number than the family's routine would answer
+    // Broiler-Human:        PENDING
+    private void Reading()
+    {
+        var other = asm.Label();
+        var whole = asm.Label();
+        var done = asm.Label();
+        Raw(other);
+        One(UbcRaw.Double, false, 0xF2, 0x41, 0x0F, 0x10, 0x04, 0xD0);  // movsd xmm0, [r8+rdx*8]
+        One(UbcRaw.Byte, true, 0x41, 0x0F, 0xB6, 0x0C, 0x10);           // movzx ecx, byte [r8+rdx]
+        One(UbcRaw.SignedWord, true, 0x41, 0x8B, 0x0C, 0x90);           // mov ecx, [r8+rdx*4]
+        One(UbcRaw.Single, false, 0xF3, 0x41, 0x0F, 0x5A, 0x04, 0x90);  // cvtss2sd xmm0, [r8+rdx*4]
+        One(UbcRaw.Half, true, 0x41, 0x0F, 0xB7, 0x0C, 0x50);           // movzx ecx, word [r8+rdx*2]
+        One(UbcRaw.SignedHalf, true, 0x41, 0x0F, 0xBF, 0x0C, 0x50);     // movsx ecx, word [r8+rdx*2]
+        One(UbcRaw.SignedByte, true, 0x41, 0x0F, 0xBE, 0x0C, 0x10);     // movsx ecx, byte [r8+rdx]
+        One(UbcRaw.ClampedByte, true, 0x41, 0x0F, 0xB6, 0x0C, 0x10);
+
+        // A word without a sign is the one kind that is not whole in thirty-two bits with one.
+        Case(UbcRaw.Word, other);
+        asm.Raw(0x41, 0x8B, 0x0C, 0x90);
+        asm.Raw(0xF2, 0x48, 0x0F, 0x2A, 0xC1);                          // cvtsi2sd xmm0, rcx
+        asm.Jump(done);
+        asm.Bind(whole);
+        asm.Raw(0xF2, 0x0F, 0x2A, 0xC1);                                // cvtsi2sd xmm0, ecx
+        asm.Bind(done);
+        M(0x66, false, 0, R15, UbcShared.NumberTag, 0x0F, 0x16);        // movhpd xmm0, [r15+NumberTag]
+        asm.Raw(0x31, 0xC9, 0xC3);                                      // xor ecx, ecx; ret
+        asm.Bind(other);
+        asm.Raw(0x48, 0x85, 0xE4, 0xC3);                                // test rsp, rsp; ret
+
+        void One(UbcRaw kind, bool counts, params System.ReadOnlySpan<byte> load)
+        {
+            var next = asm.Label();
+            Case(kind, next);
+            asm.Raw(load);
+            asm.Jump(counts ? whole : done);
+            asm.Bind(next);
+        }
+    }
+
+    /// <summary>Writes what puts the number in xmm0 into element edx of the block at rax, with the flags as <see cref="Reading"/> has them. It changes rcx, r8, r9 and xmm1.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the element holds other bytes than the family's routine would write
+    // Broiler-Human:        PENDING
+    private void Writing()
+    {
+        var other = asm.Label();
+        var done = asm.Label();
+        var clamped = asm.Label();
+        var whole = asm.Label();
+        Raw(other);
+        var single = asm.Label();
+        Case(UbcRaw.Double, single);
+        asm.Raw(0xF2, 0x41, 0x0F, 0x11, 0x04, 0xD0);                    // movsd [r8+rdx*8], xmm0
+        asm.Jump(done);
+        asm.Bind(single);
+        Case(UbcRaw.Single, clamped);
+        asm.Raw(0xF2, 0x0F, 0x5A, 0xC8);                                // cvtsd2ss xmm1, xmm0
+        asm.Raw(0xF3, 0x41, 0x0F, 0x11, 0x0C, 0x90);                    // movss [r8+rdx*4], xmm1
+        asm.Jump(done);
+
+        // The nearest whole number, an even one of two that are as near, and then the nearest the element can be.
+        asm.Bind(clamped);
+        Case(UbcRaw.ClampedByte, whole);
+        var positive = asm.Label();
+        var fits = asm.Label();
+        asm.Raw(0xF2, 0x0F, 0x2D, 0xC8);                                // cvtsd2si ecx, xmm0
+        asm.Raw(0x83, 0xF9, 0x01);                                      // cmp ecx, 1: only the least of all overflows
+        asm.Jump(X86Condition.Overflow, other);
+        asm.Raw(0x85, 0xC9);                                            // test ecx, ecx
+        asm.Jump(X86Condition.NoSign, positive);
+        asm.Raw(0x31, 0xC9);                                            // xor ecx, ecx
+        asm.Bind(positive);
+        asm.Raw(0x81, 0xF9);                                            // cmp ecx, 255
+        asm.Imm32(255);
+        asm.Jump(X86Condition.BelowOrEqual, fits);
+        asm.Raw(0xB9);                                                  // mov ecx, 255
+        asm.Imm32(255);
+        asm.Bind(fits);
+        asm.Raw(0x41, 0x88, 0x0C, 0x10);                                // mov [r8+rdx], cl
+        asm.Jump(done);
+
+        // The low bits of the whole part. What sixty-four of them do not hold, and what is no number, is the routine's.
+        asm.Bind(whole);
+        asm.Raw(0xF2, 0x48, 0x0F, 0x2C, 0xC8);                          // cvttsd2si rcx, xmm0
+        asm.Raw(0x48, 0x83, 0xF9, 0x01);                                // cmp rcx, 1
+        asm.Jump(X86Condition.Overflow, other);
+        One(UbcRaw.Byte, 0x41, 0x88, 0x0C, 0x10);
+        One(UbcRaw.SignedWord, 0x41, 0x89, 0x0C, 0x90);                 // mov [r8+rdx*4], ecx
+        One(UbcRaw.Word, 0x41, 0x89, 0x0C, 0x90);
+        One(UbcRaw.Half, 0x66, 0x41, 0x89, 0x0C, 0x50);                 // mov [r8+rdx*2], cx
+        One(UbcRaw.SignedHalf, 0x66, 0x41, 0x89, 0x0C, 0x50);
+        One(UbcRaw.SignedByte, 0x41, 0x88, 0x0C, 0x10);
+        asm.Bind(other);
+        asm.Raw(0x48, 0x85, 0xE4, 0xC3);                                // test rsp, rsp; ret
+        asm.Bind(done);
+        asm.Raw(0x31, 0xC9, 0xC3);                                      // xor ecx, ecx; ret
+
+        void One(UbcRaw kind, params System.ReadOnlySpan<byte> store)
+        {
+            var next = asm.Label();
+            Case(kind, next);
+            asm.Raw(store);
+            asm.Jump(done);
+            asm.Bind(next);
+        }
     }
 
     // ---- making blocks -----------------------------------------------------------------------------

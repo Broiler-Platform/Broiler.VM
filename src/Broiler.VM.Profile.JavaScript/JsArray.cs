@@ -83,6 +83,11 @@ internal sealed class JsArray : JsObject
     // Broiler-Human:        PENDING
     internal uint Length => laid is null ? length : JsMemory.LengthOf(laid.Block);
 
+    /// <summary>The elements of an array that has them here, or null for a laid one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal List<JsValue>? NearElements => elements;
+
     // The same, for this type to change.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
     // Broiler-Human:        PENDING
@@ -201,6 +206,13 @@ internal sealed class JsArray : JsObject
     // Broiler-Human:        PENDING
     internal void Push(JsValue value)
     {
+        if (elements is not null && length == elements.Count)
+        {
+            elements.Add(value);
+            length++;
+            return;
+        }
+
         var reached = Length;
 
         if (reached == DenseCount)

@@ -77,6 +77,8 @@ internal sealed partial class X86CellEmitter
         settle = source.SettleRoutine;
         this.leave = leave;
         making = asm.Label();
+        reading = asm.Label();
+        writing = asm.Label();
         again = asm.Label();
         asm.Bind(again);
         asm.Raw(0x48, 0x85, 0xC0);                                      // test rax, rax
@@ -103,12 +105,13 @@ internal sealed partial class X86CellEmitter
                 UbcCellKind.Plain => 32,
                 UbcCellKind.Copy => 24,
                 UbcCellKind.Compute => step.Operation == UbcCellOperation.Remainder ? 176 + Stub : 112 + Stub,
-                UbcCellKind.CompareJump => 104 + Stub,
-                UbcCellKind.Compare => 128 + Stub,
-                UbcCellKind.TestJump => 80 + Stub,
-                UbcCellKind.Test => 112 + Stub,
+                UbcCellKind.CompareJump => 208 + Stub,
+                UbcCellKind.Compare => 224 + Stub,
+                UbcCellKind.TestJump => 104 + Stub,
+                UbcCellKind.Test => 144 + Stub,
                 UbcCellKind.TagJump => 24,
                 UbcCellKind.IsTag => 56,
+                UbcCellKind.NoneJump or UbcCellKind.IsNone => 80 + Stub,
                 UbcCellKind.Jump => 8,
                 UbcCellKind.Guard => 16 + Stub,
                 UbcCellKind.Fetch => PlaceBytes,
@@ -228,6 +231,11 @@ internal sealed partial class X86CellEmitter
             case UbcCellKind.TestJump:
             case UbcCellKind.Test:
                 Truth(copy, next);
+                return;
+
+            case UbcCellKind.NoneJump:
+            case UbcCellKind.IsNone:
+                None(copy, next);
                 return;
 
             case UbcCellKind.TagJump:
@@ -842,7 +850,7 @@ internal sealed partial class X86CellEmitter
 
             if (asks)
             {
-                BesideJump(step, slow, next);
+                BesideJump(step, equality ? Same(step, slow, sense ? labels[step.Target] : next, sense ? next : labels[step.Target]) : slow, next);
             }
 
             // Something other than the step before may arrive at the next one.
@@ -864,12 +872,141 @@ internal sealed partial class X86CellEmitter
             asm.Raw(0x34, 0x01);                                        // xor al, 1
         }
 
+        var written = asm.Label();
+        asm.Bind(written);
         Truth(step.Destination);
 
         if (asks)
         {
-            Beside(step, slow);
+            Beside(step, equality ? SameValue(step, slow, written, sense) : slow);
         }
+    }
+
+    /// <summary>
+    /// Stands beside a comparison for sameness what answers it for two values that are blocks, or a block and a value that is none, and goes one way or the other; anything else goes on to where
+    /// the label it answers with is bound.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: two values are taken for the same that are not, or the other way round
+    // Broiler-Human:        PENDING
+    private int Same(UbcCellStep step, int unlike, int same, int other)
+    {
+        var entry = asm.Label();
+        stubs.Add(() =>
+        {
+            var routine = asm.Label();
+            asm.Bind(unlike);
+
+            if (step.Left != UbcCellStep.Immediate && step.Right != UbcCellStep.Immediate)
+            {
+                Alike(step, routine);
+
+                if (step.Then != 0 && step.Kind == UbcCellKind.CompareJump)
+                {
+                    asm.Raw(0x4D, 0x8D, 0xAD);                          // lea r13, [r13+disp32], which leaves the flags
+                    asm.Imm32(step.Then);
+                }
+
+                asm.Jump(X86Condition.Equal, same);
+                asm.Jump(other);
+            }
+
+            asm.Bind(routine);
+            asm.Jump(entry);
+        });
+        return entry;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: as above, or the truth is written the wrong way round
+    // Broiler-Human:        PENDING
+    private int SameValue(UbcCellStep step, int unlike, int written, bool sense)
+    {
+        var entry = asm.Label();
+        stubs.Add(() =>
+        {
+            asm.Bind(unlike);
+
+            if (step.Left != UbcCellStep.Immediate && step.Right != UbcCellStep.Immediate)
+            {
+                var routine = asm.Label();
+                Alike(step, routine);
+                asm.Raw(0x0F, sense ? (byte)0x94 : (byte)0x95, 0xC0);   // sete | setne al
+                asm.Jump(written);
+                asm.Bind(routine);
+            }
+
+            asm.Jump(entry);
+        });
+        return entry;
+    }
+
+    /// <summary>Sets the flags to equal if the two cells hold one block, and to not equal if one holds a block and the other a value that is none. It changes rax and rcx.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the flags say anything of two other values
+    // Broiler-Human:        PENDING
+    private void Alike(in UbcCellStep step, int routine)
+    {
+        var first = asm.Label();
+        var second = asm.Label();
+        var done = asm.Label();
+        At(Rax, step.Left, layout.Tag, 0x0F, 0xB6);                     // movzx eax, byte [tag]
+        At(Rcx, step.Right, layout.Tag, 0x0F, 0xB6);                    // movzx ecx, byte [tag]
+        asm.Raw(0x3C, layout.EnterTag);                                 // cmp al, imm8
+        asm.Jump(X86Condition.Below, first);
+        asm.Raw(0x80, 0xF9, layout.EnterTag);                           // cmp cl, imm8
+        asm.Jump(X86Condition.Below, second);
+        At(Rax, step.Left, layout.Number, 0x48, 0x8B);                  // mov rax, [word]
+        At(Rax, step.Right, layout.Number, 0x48, 0x3B);                 // cmp rax, [word]
+        asm.Jump(done);
+        asm.Bind(first);
+        asm.Raw(0x80, 0xF9, layout.EnterTag);
+        asm.Jump(X86Condition.Below, routine);
+        asm.Raw(0x88, 0xC1);                                            // mov cl, al
+        asm.Bind(second);
+        asm.Raw(0x80, 0xF9, layout.NoReceiverTag);                      // cmp cl, imm8
+        asm.Jump(X86Condition.Above, routine);
+        asm.Raw(0x48, 0x85, 0xE4);                                      // test rsp, rsp: not equal
+        asm.Bind(done);
+    }
+
+    /// <summary>Whether a cell holds a value that is none, which one kind of reference can also be said to be: the routine is asked about those.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: another value than the two that are none is taken for one
+    // Broiler-Human:        PENDING
+    private void None(UbcCellStep step, int next)
+    {
+        var slow = asm.Label();
+        var jumps = step.Kind == UbcCellKind.NoneJump;
+
+        if (jumps)
+        {
+            Flush();
+        }
+
+        At(Rax, step.Left, layout.Tag, 0x0F, 0xB6);                     // movzx eax, byte [tag]
+        asm.Raw(0x3C, layout.ObjectTag);                                // cmp al, imm8
+        asm.Jump(X86Condition.Equal, slow);
+        asm.Raw(0x2C, layout.MissingTag);                               // sub al, imm8
+        asm.Raw(0x3C, (byte)(layout.NoReceiverTag - layout.MissingTag)); // cmp al, imm8
+
+        if (jumps)
+        {
+            if (step.Then != 0)
+            {
+                asm.Raw(0x4D, 0x8D, 0xAD);                              // lea r13, [r13+disp32], which leaves the flags
+                asm.Imm32(step.Then);
+            }
+
+            asm.Jump(step.Sense ? X86Condition.BelowOrEqual : X86Condition.Above, labels[step.Target]);
+            BesideJump(step, slow, next);
+            Forget();
+            return;
+        }
+
+        asm.Raw(0x0F, step.Sense ? (byte)0x96 : (byte)0x97, 0xC0);      // setbe | seta al
+        Truth(step.Destination);
+        Beside(step, slow);
     }
 
     /// <summary>Stands a jump's routine beside it: which of the two ways it goes is the answer.</summary>
@@ -956,7 +1093,7 @@ internal sealed partial class X86CellEmitter
                     });
                 }
 
-                BesideJump(step, slow, next);
+                BesideJump(step, Holds(slow, step.Sense ? target : next, asm.Label()), next);
             }
 
             Forget();
@@ -979,11 +1116,36 @@ internal sealed partial class X86CellEmitter
             asm.Raw(0x34, 0x01);                                        // xor al, 1
         }
 
+        var turned = asm.Label();
+        asm.Bind(turned);
         Truth(step.Destination);
 
         if (!known)
         {
-            Beside(step, slow);
+            var truth = asm.Label();
+            Beside(step, Holds(slow, truth, asm.Label()));
+            stubs.Add(() =>
+            {
+                asm.Bind(truth);
+                asm.Raw(0xB0, step.Sense ? (byte)1 : (byte)0);          // mov al, imm8
+                asm.Jump(turned);
+            });
         }
+    }
+
+    /// <summary>Has the value whose tag is in al go to <paramref name="truth"/> if it is a block, which is always true, and on to where the label answered is bound if it is not.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: a value that is not a block is taken for true
+    // Broiler-Human:        PENDING
+    private int Holds(int slow, int truth, int routine)
+    {
+        stubs.Add(() =>
+        {
+            asm.Bind(slow);
+            asm.Raw(0x3C, layout.EnterTag);                             // cmp al, imm8
+            asm.Jump(X86Condition.AboveOrEqual, truth);
+            asm.Jump(routine);
+        });
+        return routine;
     }
 }

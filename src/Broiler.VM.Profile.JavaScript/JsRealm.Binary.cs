@@ -91,6 +91,11 @@ internal sealed partial class JsRealm
     // Broiler-Human:        PENDING
     internal JsObject DataViewPrototype { get; private set; } = null!;
 
+    /// <summary>What answers the length of a typed array, while nobody has put another in its place.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal JsObject TypedArrayLength { get; private set; } = null!;
+
     /// <summary>
     /// <c>%TypedArray%.prototype</c>: the object the element prototypes inherit from.
     /// </summary>
@@ -598,6 +603,8 @@ internal sealed partial class JsRealm
         {
             return JsValue.Number(BinaryThisTypedArray(engine, thisValue, "length").Length);
         });
+
+        TypedArrayLength = TypedArrayPrototype.TryGetOwnProperty("length", out var length) ? length.Getter! : null!;
 
         // `[Symbol.toStringTag]` IS A GETTER THAT NEVER THROWS: the view's constructor name, and
         // `undefined` for anything that is not a typed array - the receiver test itself is the

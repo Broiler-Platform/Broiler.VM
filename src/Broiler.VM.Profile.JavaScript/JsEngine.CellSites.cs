@@ -72,7 +72,7 @@ internal sealed unsafe partial class JsEngine
             *(int*)(site + UbcSite.Layout) = layout;
             *(int*)(site + UbcSite.How) = how;
             *(ulong*)(site + UbcSite.Word) = word;
-            *(long*)(site + UbcSite.Epoch) = JsShape.Epoch;
+            *(long*)(site + UbcSite.Epoch) = JsEpoch.Now;
         }
 
         // The bytes of one of a site's two, to copy it whole.
@@ -111,6 +111,12 @@ internal sealed unsafe partial class JsEngine
 
                 if (at == -2)
                 {
+                    // The one getter emitted code answers for.
+                    if (subject is JsTypedArray && name == "length" && current.TryGetOwnProperty(name, out var length) && ReferenceEquals(length.Getter, realm.TypedArrayLength))
+                    {
+                        Tell(site, layout, UbcSite.Long, 0);
+                    }
+
                     return;
                 }
 

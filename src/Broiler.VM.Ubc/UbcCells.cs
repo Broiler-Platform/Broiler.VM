@@ -176,6 +176,14 @@ public enum UbcCellKind : byte
     /// becomes what it answers, or the block where that is none of the values a constructor may answer.
     /// </summary>
     Construct = 24,
+
+    /// <summary>
+    /// Goes to the target if the left cell's being one of the two values that are none is <see cref="UbcCellStep.Sense"/>; the routine answers for a reference that is no block.
+    /// </summary>
+    NoneJump = 25,
+
+    /// <summary>The destination becomes whether the left cell's being one of the two values that are none is <see cref="UbcCellStep.Sense"/>.</summary>
+    IsNone = 26,
 }
 
 /// <summary>Something a step takes that is not always a cell.</summary>
@@ -535,10 +543,10 @@ public static class UbcBlock
     // Broiler-Human:        PENDING
     public const int Row = 8, Around = 16, Domain = 24, Own = 32;
 
-    /// <summary>The kinds of a block that is laid out: one with fields, and one with elements too.</summary>
+    /// <summary>The kinds of a block that is laid out: one with fields, one with elements too, and one whose elements are numbers in memory the family keeps.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
     // Broiler-Human:        PENDING
-    public const int Plain = 3, Listed = 4;
+    public const int Plain = 3, Listed = 4, Raw = 6;
 
     /// <summary>
     /// A laid block's: the number of its layout with four bytes that are the family's after it, the address of its first field, how many fields emitted code may
@@ -555,6 +563,11 @@ public static class UbcBlock
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
     // Broiler-Human:        PENDING
     public const int Elements = 32, Filled = 40, Length = 44, ElementRoom = 48, ElementSpace = 52;
+
+    /// <summary>A raw block's, where a listed one has <see cref="ElementSpace"/>: what its elements are, a <see cref="UbcRaw"/>. The rest lies as a listed block's does.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    public const int ElementKind = 52;
 
     /// <summary>The bytes before the cells a plain and a listed block carry within themselves.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
@@ -589,6 +602,42 @@ public static class UbcBlock
 
         return at < sizes.Length ? at : throw new System.ArgumentOutOfRangeException(nameof(bytes));
     }
+}
+
+/// <summary>What a raw block's elements are: numbers of the machine, lowest byte first.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+// Broiler-Human:        PENDING
+public enum UbcRaw
+{
+    /// <summary>Something only the family's routine reads and writes.</summary>
+    Other = 0,
+
+    /// <summary>Eight bits without a sign.</summary>
+    Byte = 1,
+
+    /// <summary>Eight bits without a sign, a number beyond them written as the nearest of them.</summary>
+    ClampedByte = 2,
+
+    /// <summary>Eight bits with a sign.</summary>
+    SignedByte = 3,
+
+    /// <summary>Sixteen bits without a sign.</summary>
+    Half = 4,
+
+    /// <summary>Sixteen bits with a sign.</summary>
+    SignedHalf = 5,
+
+    /// <summary>Thirty-two bits without a sign.</summary>
+    Word = 6,
+
+    /// <summary>Thirty-two bits with a sign.</summary>
+    SignedWord = 7,
+
+    /// <summary>A binary number of thirty-two bits.</summary>
+    Single = 8,
+
+    /// <summary>A binary number of sixty-four bits.</summary>
+    Double = 9,
 }
 
 /// <summary>What one instruction remembers of the blocks it met: a piece of a unit's memory the family fills and emitted code reads.</summary>
@@ -753,4 +802,10 @@ public enum UbcCellStub
 
     /// <summary>Makes the block the site in the first scratch register says. It is called by emitted code and by nobody else.</summary>
     Make = 4,
+
+    /// <summary>Reads an element of a raw block. It is called by emitted code and by nobody else, as the next is.</summary>
+    ReadRaw = 5,
+
+    /// <summary>Writes one.</summary>
+    WriteRaw = 6,
 }

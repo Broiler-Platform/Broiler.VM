@@ -850,7 +850,11 @@ internal sealed class JsWeakRefObject : JsObject
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=C4328A
     // Broiler-Human:        PENDING
     internal JsWeakRefObject(JsObject? prototype, object value)
-        : base(prototype, "WeakRef") => target = new WeakReference<object>(value);
+        : base(prototype, "WeakRef")
+    {
+        target = new WeakReference<object>(value);
+        (value as JsObject)?.Identify();
+    }
 
     /// <summary>The target while it lives, or nothing once it is gone.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=D4ECBE
@@ -883,8 +887,10 @@ internal sealed class JsFinalizationRecord
     internal JsFinalizationRecord(object target, JsValue held, object? token)
     {
         Target = new WeakReference<object>(target);
+        (target as JsObject)?.Identify();
         Held = held;
         Token = token is null ? null : new WeakReference<object>(token);
+        (token as JsObject)?.Identify();
     }
 
     /// <summary>

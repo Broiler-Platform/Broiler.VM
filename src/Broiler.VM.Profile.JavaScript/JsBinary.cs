@@ -727,9 +727,38 @@ internal sealed class JsArrayBuffer : JsObject
             return null;
         }
 
+        foreach (var place in views ?? [])
+        {
+            place.Memory.Empty(place.Block);
+        }
+
+        views = null;
         var released = data;
         data = null;
         return released;
+    }
+
+    // The blocks of typed arrays that hold the address of the bytes, once those lie where they do not move.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private System.Collections.Generic.List<JsLaid>? views;
+
+    /// <summary>Has the bytes lie where they do not move, for a block that is told where that is and is emptied when they are taken away.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=TBF
+    // Broiler-Falsified-If: a block goes on naming bytes this buffer has let go of
+    // Broiler-Human:        PENDING
+    internal byte[] Pin(JsLaid place)
+    {
+        if (views is null)
+        {
+            views = [];
+            var pinned = System.GC.AllocateUninitializedArray<byte>(data!.Length, pinned: true);
+            data.CopyTo(pinned, 0);
+            data = pinned;
+        }
+
+        views.Add(place);
+        return data!;
     }
 
     /// <summary>
@@ -1022,6 +1051,16 @@ internal sealed class JsDataView : JsObject
 // Broiler-Human:        PENDING
 internal sealed class JsTypedArray : JsObject
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Typed;
+
+    /// <summary>Whether its elements are where they are for good, and nobody else's thread writes them.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal bool Stands => IsFixedLength && !Buffer.IsShared && !IsOutOfBounds;
+
     /// <summary>The element count the view was given, which <see cref="TracksLength"/> makes meaningless.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=F54BE1
     // Broiler-Human:        PENDING

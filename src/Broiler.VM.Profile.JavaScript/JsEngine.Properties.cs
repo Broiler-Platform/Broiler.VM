@@ -765,9 +765,9 @@ internal sealed partial class JsEngine
             var number = key.AsNumber();
             var at = (int)number;
 
-            if (at == number && at >= 0 && at < array.DenseCount)
+            if (at == number && at >= 0 && at < (array.NearElements?.Count ?? array.DenseCount))
             {
-                var element = array.DenseAt(at);
+                var element = array.NearElements is { } near ? near[at] : array.DenseAt(at);
 
                 // A HOLE IS NOT AN ANSWER. It may be a hole, or it may be a slot the array vacated
                 // when the element was given attributes it could not carry, in which case the value
@@ -1017,6 +1017,12 @@ internal sealed partial class JsEngine
             // fast path too, and only while the array is extensible.
             if (at == number && at >= 0)
             {
+                if (array.NearElements is { } near && at < near.Count && !near[at].IsEmpty)
+                {
+                    near[at] = value;
+                    return;
+                }
+
                 // A CLOSED LENGTH REFUSES BEFORE EITHER FAST PATH IS TAKEN, and in strict code the
                 // refusal is a TypeError. The object model drops such a write silently because it
                 // cannot know the mode; this is where the mode is known.

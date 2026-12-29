@@ -33,6 +33,7 @@ internal enum X86Condition : byte
     BelowOrEqual = 0x6,
     Above = 0x7,
     Sign = 0x8,
+    NoSign = 0x9,
     Parity = 0xA,
     NoParity = 0xB,
     Less = 0xC,

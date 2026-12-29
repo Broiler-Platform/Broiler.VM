@@ -235,7 +235,7 @@ internal sealed unsafe partial class JsMemory
         lists = (ulong*)(shared + UbcShared.Lists);
         *(ulong*)(shared + UbcShared.NumberTag) = (byte)JsType.Number;
         *(uint*)(shared + UbcShared.Domain) = Nowhere;
-        *(long**)(shared + UbcShared.EpochAt) = JsShape.EpochAt;
+        *(long**)(shared + UbcShared.EpochAt) = JsEpoch.At;
 
         if (stress)
         {
@@ -441,6 +441,15 @@ internal sealed unsafe partial class JsMemory
     private int handles = 1;
     private long weight;
 
+    // The long texts among them have an allowance of their own: a program that makes one longer and longer has made much at each step and little that there is to go through.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private long longWeight;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private const long MostLong = 32 << 20;
+
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=54518C
     // Broiler-Falsified-If: the handle names an entry that is still another's
     // Broiler-Human:        PENDING
@@ -460,8 +469,17 @@ internal sealed unsafe partial class JsMemory
 
         held[at] = what;
         states[at] = Allocated;
-        weight += bytes;
-        Ask(weight >= limitOfWeight);
+        if (bytes < 2 * LongText)
+        {
+            weight += bytes;
+            Ask(weight >= limitOfWeight);
+        }
+        else
+        {
+            longWeight += bytes;
+            Ask(longWeight >= Math.Max(MostLong, limitOfWeight));
+        }
+
         return ((ulong)ages[at] << 32) | (uint)at;
     }
 

@@ -1222,6 +1222,13 @@ internal sealed class JsCellLowering
     // Broiler-Human:        PENDING
     private void LoadLate(int count, int pc)
     {
+        // What emitted code loads by itself is loaded here, and not by the routine that takes it. A `this` that may have no value is a routine's either way, and keeps
+        // the loads behind it waiting with it.
+        while (count < places.Count && (!JsPlace.IsLate(places[count]) || loads[JsPlace.PayloadOf(places[count])].Kind is JsCellLoadKind.Global or JsCellLoadKind.Scoped))
+        {
+            count++;
+        }
+
         for (var at = homed; at < count; at++)
         {
             if (JsPlace.IsLate(places[at]))
@@ -2142,6 +2149,12 @@ internal sealed class JsCellLowering
             return;
         }
 
+        if (routine is JsCellRoutine.LooseEquals or JsCellRoutine.LooseNotEquals && Constant(places[^1], out _))
+        {
+            None(pc, ref next, routine);
+            return;
+        }
+
         var computes = Computes(pc, operation);
         var sense = true;
 
@@ -2172,6 +2185,49 @@ internal sealed class JsCellLowering
             Count(Rest() + after);
             Made(aim);
         }
+    }
+
+    /// <summary>A comparison with <c>undefined</c> or <c>null</c> that takes the one for the other.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private void None(int pc, ref int next, JsCellRoutine routine)
+    {
+        LoadLate(places.Count, pc);
+        var with = Pop();
+
+        if (places[^1] < 0)
+        {
+            Home(places.Count - 1, pc);
+        }
+
+        // The routine answers what the operator does, and the step whether the value is one of the two.
+        var sense = true;
+        var turned = routine == JsCellRoutine.LooseNotEquals;
+        var jumps = Jumps(ref next, ref sense, out var target, out var after);
+        Add(Rest());
+
+        if (jumps)
+        {
+            HomeAll(places.Count - 1, pc);
+            var left = Pop();
+            Emit(
+                new UbcCellStep
+                {
+                    Kind = UbcCellKind.NoneJump, Left = left, Sense = sense != turned, Destination = -1, Then = after, Routine = (int)routine, At = Pair(pc, Answer(true, sense, 0)),
+                    Operands = Pair(left, with),
+                },
+                target);
+            return;
+        }
+
+        var aim = Towards(pc, ref next, places.Count - 1);
+        var cell = Pop();
+        Emit(new UbcCellStep
+        {
+            Kind = UbcCellKind.IsNone, Left = cell, Sense = sense != turned, Destination = aim.Cell, Routine = (int)routine, At = Pair(pc, Answer(false, sense, aim.Cell)), Operands = Pair(cell, with),
+        });
+        Count(after);
+        Made(aim);
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=757642

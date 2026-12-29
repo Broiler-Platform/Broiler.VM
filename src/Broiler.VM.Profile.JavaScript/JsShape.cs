@@ -38,8 +38,11 @@ internal enum JsShapeKind : byte
     /// <summary>Another type whose own string-keyed properties are all in its slots.</summary>
     Slotted = 3,
 
+    /// <summary>A typed array: a name that is a number is an element's, or nobody's.</summary>
+    Typed = 4,
+
     /// <summary>Anything else: nothing is remembered about it.</summary>
-    Exotic = 4,
+    Exotic = 5,
 }
 
 /// <summary>Keys and attributes in creation order: slot numbers for the values an object holds.</summary>
@@ -217,13 +220,7 @@ internal sealed class JsShape
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=1C39E5
     // Broiler-Falsified-If: an object that has served as a prototype changes its layout and this does not move before the next lookup on the thread
     // Broiler-Human:        PENDING
-    private static readonly long[] epoch = GC.AllocateArray<long>(1, pinned: true);
-
-    /// <summary>Where the epoch is, which never moves: emitted code compares it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
-    // Broiler-Falsified-If: the array it points into may move or be let go of
-    // Broiler-Human:        PENDING
-    internal static unsafe long* EpochAt { get; } = (long*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref epoch[0]);
+    private static long epoch;
 
     /// <summary>What the shapes under one prototype share: which that is, how many of them there are, and the most keys any has.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
@@ -303,12 +300,16 @@ internal sealed class JsShape
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C8CA79
     // Broiler-Falsified-If: it reads a value older than the last change made on this thread
     // Broiler-Human:        PENDING
-    internal static long Epoch => Volatile.Read(ref epoch[0]);
+    internal static long Epoch => Volatile.Read(ref epoch);
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=68592C
     // Broiler-Falsified-If: a change made on another thread at the same time is lost
     // Broiler-Human:        PENDING
-    internal static void Advance() => Interlocked.Increment(ref epoch[0]);
+    internal static void Advance()
+    {
+        Interlocked.Increment(ref epoch);
+        JsEpoch.Advance();
+    }
 
     /// <summary>How many slots an object of this line is given to start with.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=41DCEA
@@ -394,3 +395,29 @@ internal sealed class JsShape
 // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=BBC205
 // Broiler-Human:        PENDING
 internal sealed record JsAccessorPair(JsObject? Getter, JsObject? Setter);
+
+/// <summary>The epoch where emitted code reads it: beside <see cref="JsShape.Epoch"/>, which it moves with.</summary>
+/// <remarks>It is another number, and only ever compared with itself. It stands apart because a type whose fields are made when it is first met is asked whether they are at every use.</remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+// Broiler-Falsified-If: JsShape's epoch moves and this one does not, before the thread that moved it reads either
+// Broiler-Human:        PENDING
+internal static unsafe class JsEpoch
+{
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private static readonly long[] now = GC.AllocateArray<long>(1, pinned: true);
+
+    /// <summary>Where the number is, which never moves.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: the array it points into may move or be let go of
+    // Broiler-Human:        PENDING
+    internal static long* At { get; } = (long*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref now[0]);
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal static long Now => Volatile.Read(ref now[0]);
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    internal static void Advance() => Interlocked.Increment(ref now[0]);
+}

@@ -132,6 +132,12 @@ internal sealed unsafe partial class JsMemory
     // Broiler-Human:        PENDING
     internal void Collect()
     {
+        if (waiting > 0)
+        {
+            waiting--;
+            return;
+        }
+
         var faint = Once();
 
         if (!Many(faint))
@@ -158,6 +164,15 @@ internal sealed unsafe partial class JsMemory
     // Broiler-Human:        PENDING
     private bool Many(int faint) => faint > (2L * faintThen) + 1000;
 
+    // How many collections under stress are still to be left out.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private long waiting;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private const int EachWait = 4096;
+
     // One collection. It answers how many blocks their stand-ins alone keep.
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=569D2B
     // Broiler-Falsified-If: a block or a handle the guest or managed code reaches is given back
@@ -177,7 +192,15 @@ internal sealed unsafe partial class JsMemory
         }
 
         Drain();
-        var faint = Stand();
+        Inquire(LeastAsked, 1);
+
+        if (Stand(MostMirrored) is not (>= 0 and var faint))
+        {
+            // More is mirrored than anybody may be holding: it is asked about, thoroughly, and begun again.
+            Inquire(1, 2);
+            faint = Stand(int.MaxValue);
+        }
+
         Tables();
         Layouts();
         var live = Sweep();
@@ -189,11 +212,14 @@ internal sealed unsafe partial class JsMemory
         // It is counted by what is left and not by how long the tables are: they are as long as the most there ever was, and would grow at every collection.
         var walked = live + (EachHandle * (handles - spare.Count)) + (EachStandIn * (standIns - freeStandIns.Count));
         limitOfBlocks = Math.Max(LeastBetween, walked);
-        weight = 0;
+        weight = longWeight = 0;
         limitOfWeight = Math.Max(LeastBetween, walked);
         managedThen = -1;
         managedRuns = GC.CollectionCount(1);
         Due = Stress;
+
+        // Under stress the next routine collects again, unless very much is alive: then one in so many does, or a program that keeps much would never end.
+        waiting = Stress ? (walked >> 6) / EachWait : 0;
         return faint;
     }
 
@@ -301,7 +327,7 @@ internal sealed unsafe partial class JsMemory
             marking.RemoveAt(marking.Count - 1);
             var block = Block(reference);
 
-            if ((KindOf(block) & KindBits) is UbcBlock.Plain or UbcBlock.Listed)
+            if ((KindOf(block) & KindBits) is UbcBlock.Plain or UbcBlock.Listed or UbcBlock.Raw)
             {
                 Laid(block);
                 continue;
@@ -389,11 +415,81 @@ internal sealed unsafe partial class JsMemory
 
     // ---- what managed code keeps -------------------------------------------------------------------
 
+    /// <summary>Finds out which stand-ins of blocks the guest does not reach anybody holds, where there are many, before anything is done for them.</summary>
+    /// <remarks>
+    /// <b>What a stand-in only managed code holds leads to is mirrored in managed memory</b>, all of it, and that is much work for the top of a tree nobody has held for long. So the .NET collector is
+    /// asked first, about those that another could stand in for: one that is gone leaves its block as if it never had one.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=TBF
+    // Broiler-Falsified-If: a stand-in somebody could tell from another is let go of, or one that lives is taken for gone
+    // Broiler-Human:        PENDING
+    private void Inquire(int least, int generation)
+    {
+        var many = 0;
+
+        for (var index = 1; index < standIns; index++)
+        {
+            if (Unreached(index))
+            {
+                many++;
+            }
+        }
+
+        if (many < least)
+        {
+            return;
+        }
+
+        for (var index = 1; index < standIns; index++)
+        {
+            if (Unreached(index))
+            {
+                strong[index] = null;
+                loosened.Add(index);
+            }
+        }
+
+        // Those that lived through a collection before are only found by one that goes through everything.
+        GC.Collect(generation);
+
+        foreach (var index in loosened)
+        {
+            if (weak[index].TryGetTarget(out var what))
+            {
+                strong[index] = what;
+                continue;
+            }
+
+            var block = Block(blockOf[index]);
+            *(int*)(block + StandInOf(KindOf(block) & KindBits)) = 0;
+            blockOf[index] = 0;
+            freeStandIns.Push(index);
+        }
+
+        loosened.Clear();
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private const int LeastAsked = 512, MostMirrored = 2048;
+
+    // Whether a stand-in is held by the table alone as far as is known, and could be made again.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private bool Unreached(int index) =>
+        blockOf[index] != 0 && strong[index] is { } what && (KindOf(Block(blockOf[index])) & Marked) == 0 &&
+        what switch
+        {
+            JsEnvironment environment => environment.IsReplaceable,
+            JsScriptFunction => false,
+            _ => Unsafe.As<JsObject>(what).IsReplaceable,
+        };
+
     /// <summary>Goes through the stand-ins: those of blocks that were met are held, and the blocks of the others that somebody holds are kept by them.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=517C03
     // Broiler-Falsified-If: the table goes on holding a stand-in whose block only managed code reaches
     // Broiler-Human:        PENDING
-    private int Stand()
+    private int Stand(int most)
     {
         for (var index = 1; index < standIns; index++)
         {
@@ -420,9 +516,16 @@ internal sealed unsafe partial class JsMemory
         }
 
         var kept = 0;
+        var known = standIns - freeStandIns.Count;
 
         while (keeping.TryDequeue(out var what))
         {
+            if (standIns - freeStandIns.Count - known > most)
+            {
+                Unkeep();
+                return -1;
+            }
+
             kept += what switch
             {
                 JsEnvironment environment => Keep(environment),
@@ -439,8 +542,39 @@ internal sealed unsafe partial class JsMemory
         }
 
         loosened.Clear();
-
+        claimed.Clear();
         return kept;
+    }
+
+    // The blocks kept so far, and whether each was before, to take it back.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
+    // Broiler-Human:        PENDING
+    private readonly List<(ulong Block, bool Before)> claimed = [];
+
+    /// <summary>Has everything be as it was before the first stand-in was kept. Those that were made since stay, and the table holds all of them.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
+    // Broiler-Falsified-If: a block is taken for one that was kept, or for one that was not, wrongly
+    // Broiler-Human:        PENDING
+    private void Unkeep()
+    {
+        foreach (var (reference, before) in claimed)
+        {
+            KindOf(Block(reference)) &= before ? ~Marked : ~(Marked | Faint);
+        }
+
+        for (var at = 1; at < handles; at++)
+        {
+            states[at] &= unchecked((byte)~Kept);
+        }
+
+        for (var layout = 1; layout < layoutCount; layout++)
+        {
+            layoutStates[layout] &= unchecked((byte)~Kept);
+        }
+
+        claimed.Clear();
+        keeping.Clear();
+        loosened.Clear();
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6DCA06
@@ -455,6 +589,7 @@ internal sealed unsafe partial class JsMemory
             return false;
         }
 
+        claimed.Add((reference, (KindOf(block) & Faint) != 0));
         KindOf(block) |= Marked | Faint;
         return true;
     }
@@ -532,7 +667,7 @@ internal sealed unsafe partial class JsMemory
         if (layout != 0)
         {
             layoutStates[layout] |= Kept;
-            subject.HeldShape = layouts[layout] ?? subject.HeldShape ?? throw new JsAbort(JsAbortKind.InternalDefect, "the shape of a kept object is gone");
+            place.Shape = layouts[layout] ?? place.Shape ?? throw new JsAbort(JsAbortKind.InternalDefect, "the shape of a kept object is gone");
         }
 
         // What it inherits from is its own field, which holds that.
@@ -648,7 +783,7 @@ internal sealed unsafe partial class JsMemory
             var what = StandIn(index) ?? throw new JsAbort(JsAbortKind.InternalDefect, "a block outlived the stand-in that kept it");
             strong[index] = what;
 
-            if (kind is UbcBlock.Plain or UbcBlock.Listed)
+            if (kind is UbcBlock.Plain or UbcBlock.Listed or UbcBlock.Raw)
             {
                 var subject = Unsafe.As<JsObject>(what);
                 var place = subject.Laid!;
@@ -656,8 +791,8 @@ internal sealed unsafe partial class JsMemory
 
                 if (layout != 0)
                 {
-                    layouts[layout] ??= subject.HeldShape;
-                    subject.HeldShape = null;
+                    layouts[layout] ??= place.Shape;
+                    place.Shape = null;
                 }
 
                 var fields = *(int*)(block + UbcBlock.FieldSpace);

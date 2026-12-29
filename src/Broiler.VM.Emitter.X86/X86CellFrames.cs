@@ -49,7 +49,7 @@ internal sealed partial class X86CellEmitter
     private readonly int leave;
 
     /// <summary>The offsets of the stubs, by <see cref="UbcCellStub"/>.</summary>
-    internal int[] StubAt { get; } = new int[5];
+    internal int[] StubAt { get; } = new int[7];
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B58CAC
     // Broiler-Falsified-If: a stub goes on with another frame than the context names
@@ -77,6 +77,14 @@ internal sealed partial class X86CellEmitter
         StubAt[(int)UbcCellStub.Make] = asm.Position;
         asm.Bind(making);
         Making();
+
+        StubAt[(int)UbcCellStub.ReadRaw] = asm.Position;
+        asm.Bind(reading);
+        Reading();
+
+        StubAt[(int)UbcCellStub.WriteRaw] = asm.Position;
+        asm.Bind(writing);
+        Writing();
     }
 
     // ---- encodings ---------------------------------------------------------------------------------
