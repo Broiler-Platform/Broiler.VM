@@ -1,0 +1,18 @@
+# The smallest live-memory allowance (--live-bytes) with which the native form of 99d2085b completes each loop, to the nearest 64 KiB, and the process's largest resident size with it.
+# closures and circles are src/tests/cli/limits/a-closure-made-on-every-pass.js and a-circle-through-a-closure-is-let-go.js with another number of passes.
+# loop | passes | smallest allowance in bytes | resident MiB
+closures | 100000 | 5439488 | 22
+closures | 1000000 | 5439488 | 22
+closures | 4000000 | 5439488 | 22
+circles | 100000 | 6356992 | 24
+circles | 1000000 | 6356992 | 24
+circles | 4000000 | 6356992 | 24
+
+# Circles through objects: what completes, in MB, at 20000 passes and at 200000.
+# program | bytecode of 99d2085b | native of 97391afc | native of 99d2085b
+an object and an array that name each other      | 0.2  0.2  | 1.4  1.9   | 6.0  6.0
+new Map()                                        | 0.2  0.2  | 1.4  3.6   | 1.3  3.4
+new Map().set('self', 1)                         | 2.1  18.6 | 3.2  21.9  | 3.1  21.7
+an object, an array and a Map that name another  | 2.1  18.6 | 3.2  19.7  | 7.8  24.3
+# The last two grow in every form, the bytecode's among them: the profile charges an entry of a Map to the live-memory ceiling and never gives it back. The process does not grow
+# with them: 45 MiB resident at 100000 passes and at 1000000. Of new Map() alone the native form asks for more as it goes on, and why was not looked into.
