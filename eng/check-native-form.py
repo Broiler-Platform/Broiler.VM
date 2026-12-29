@@ -116,7 +116,7 @@ def wasm_spec():
                 verdicts["native" if form else "bytecode"] = file.read().splitlines()
 
     differing = [pair for pair in zip(verdicts["bytecode"], verdicts["native"]) if pair[0] != pair[1]]
-    print(f"  {len(verdicts['native'])} verdicts, {len(differing)} differ between the forms")
+    print(f"  {len(verdicts['native'])} verdicts, {len(left)} differ between the forms")
 
     for one, two in differing[:10]:
         print(f"  bytecode: {one}\n  native:   {two}")
@@ -140,6 +140,31 @@ def programs():
     return code == 0
 
 
+def verdicts_of(suite, form, out, wall, trees):
+    """Runs the suite, or some of it, in one form: a row for each variant, with its verdict and what ended it, or None."""
+    code, output = run(
+        [sys.executable, os.path.join("eng", "run-test262.py"), "--suite", suite,
+         "--form", form, "--wall", str(wall), "--jobs", str(os.cpu_count() or 2), "--out", out,
+         *[word for tree in trees for word in ("--dir", tree)]], lambda line: False)
+    report = os.path.join(out, "test262.report")
+
+    if not os.path.isfile(report):
+        print(f"  exit {code} and no report: {output[-2000:]}")
+        return None
+
+    with open(report, encoding="utf-8") as file:
+        lines = file.read().splitlines()
+
+    # THE FORM ROW IS ASSERTED: a run that had quietly used the other form would compare clean.
+    if not any(line.startswith(f"form|{form}|") for line in lines):
+        print(f"  the report does not say form|{form}")
+        return None
+
+    print("  " + next(line for line in lines if line.startswith("total|")))
+    rows = (line.split("|") for line in lines if line.startswith("result|"))
+    return {(row[1], row[2]): (row[3], row[5] if row[3] == "Exhausted" else "") for row in rows}
+
+
 def test262(whole=False):
     pins = os.path.join(ROOT, "src", "tests", "conformance", "pins")
     verdicts = {}
@@ -153,37 +178,39 @@ def test262(whole=False):
         suite = next(os.path.join(scratch, name) for name in os.listdir(scratch))
 
         for form in ("ubc", "ubc-native"):
-            out = os.path.join(results, form)
-            code, output = run(
-                [sys.executable, os.path.join("eng", "run-test262.py"), "--suite", suite,
-                 "--form", form, "--wall", "60000", "--jobs", str(os.cpu_count() or 2), "--out", out,
-                 *[word for tree in (() if whole else SUBTREES) for word in ("--dir", tree)]], lambda line: False)
-            report = os.path.join(out, "test262.report")
+            verdicts[form] = verdicts_of(suite, form, os.path.join(results, form), 60000, () if whole else SUBTREES)
 
-            if not os.path.isfile(report):
-                print(f"  exit {code} and no report: {output[-2000:]}")
+            if verdicts[form] is None:
                 return False
 
-            with open(report, encoding="utf-8") as file:
-                lines = file.read().splitlines()
+        def differing():
+            return sorted(key for key in verdicts["ubc"].keys() | verdicts["ubc-native"].keys()
+                          if verdicts["ubc"].get(key) != verdicts["ubc-native"].get(key))
 
-            # THE FORM ROW IS ASSERTED: a run that had quietly used the other form would compare clean.
-            if not any(line.startswith(f"form|{form}|") for line in lines):
-                print(f"  the report does not say form|{form}")
-                return False
+        # THE CLOCK DOES NOT JUDGE. A variant it ended in one form and not in the other says how busy the machine was, so its
+        # folder is taken again in both with an hour, and the file's answers there are the ones compared.
+        clocked = sorted({key[0] for key in differing()
+                          if any(verdicts[form].get(key) == ("Exhausted", "WallClock") for form in verdicts)})
 
-            verdicts[form] = {
-                tuple(line.split("|")[1:3]): line.split("|")[3] for line in lines if line.startswith("result|")}
-            print("  " + next(line for line in lines if line.startswith("total|")))
+        if clocked:
+            print(f"  the clock ended {', '.join(clocked[:5])} in one form alone; taken again with an hour each")
 
-    differing = sorted(key for key in verdicts["ubc"].keys() | verdicts["ubc-native"].keys()
-                       if verdicts["ubc"].get(key) != verdicts["ubc-native"].get(key))
-    print(f"  {len(verdicts['ubc-native'])} variants, {len(differing)} differ between the forms")
+            for form in verdicts:
+                again = verdicts_of(suite, form, os.path.join(results, form + "-again"), 3600000,
+                                    sorted({name.rpartition("/")[0] for name in clocked}))
 
-    for key in differing[:20]:
-        print(f"  {'|'.join(key)}: {verdicts['ubc'].get(key)} as bytecode, {verdicts['ubc-native'].get(key)} as machine code")
+                if again is None:
+                    return False
 
-    return not differing and len(verdicts["ubc-native"]) != 0
+                verdicts[form].update({key: verdict for key, verdict in again.items() if key[0] in clocked})
+
+    left = differing()
+    print(f"  {len(verdicts['ubc-native'])} variants, {len(left)} differ between the forms")
+
+    for key in left[:20]:
+        print(f"  {'|'.join(key)}: {' '.join(verdicts['ubc'].get(key, ('missing',)))} as bytecode, {' '.join(verdicts['ubc-native'].get(key, ('missing',)))} as machine code")
+
+    return not left and len(verdicts["ubc-native"]) != 0
 
 
 
