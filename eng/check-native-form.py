@@ -116,7 +116,7 @@ def wasm_spec():
                 verdicts["native" if form else "bytecode"] = file.read().splitlines()
 
     differing = [pair for pair in zip(verdicts["bytecode"], verdicts["native"]) if pair[0] != pair[1]]
-    print(f"  {len(verdicts['native'])} verdicts, {len(left)} differ between the forms")
+    print(f"  {len(verdicts['native'])} verdicts, {len(differing)} differ between the forms")
 
     for one, two in differing[:10]:
         print(f"  bytecode: {one}\n  native:   {two}")
