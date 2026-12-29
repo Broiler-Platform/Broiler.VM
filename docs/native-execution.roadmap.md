@@ -349,6 +349,7 @@ Linux is the open question. It starts when that has an answer for each platform 
 | D6 | Do the older native forms go? This is decision UBC-D-1 of [the universal bytecode programme](universal-bytecode.status.md#decision-points), which is open | After NAT-4, when one form does all they do | NAT-9 |
 | D7 | Does NAT-3 land though NAT-0's rule refused it? *(Added 2026-12-28, when it did.)* | Yes: what is unmet is the bytecode form's time on one program that executes the same instructions | NAT-4 |
 | D8 | Does NAT-6 land though NAT-0's rule refused it? *(Added 2026-12-29, when it did.)* | Yes, for the reason of D7: what is unmet is the bytecode form's time on programs whose instructions did not change | NAT-7 |
+| D9 | Is clause 3 of NAT-0's rule changed for NAT-7 and NAT-8? *(Added 2026-12-29.)* | Yes, as [proposed](evidence/nat-6-002/proposed-clause-3.md): the bytecode form's work, which can be counted, in place of its time, which where the loop lies can decide | NAT-7's first build is timed |
 
 ## 8. Records and rules that have to move
 

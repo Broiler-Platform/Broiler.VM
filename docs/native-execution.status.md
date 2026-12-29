@@ -37,6 +37,7 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | D6 the older native forms (UBC-D-1) | open |
 | D7 whether NAT-3 lands though the rule refused it | **taken 2026-12-28** by the owner: it lands, on [bundle nat-3-001](evidence/nat-3-001/README.md). The verdict stays a refusal and the rule stays as it is for the stages after it |
 | D8 whether NAT-6 lands though the rule refused it | **taken 2026-12-29** by the owner: it lands, on [bundle nat-6-001](evidence/nat-6-001/README.md). The verdict stays a refusal and the rule stays as it is for the stages after it |
+| D9 whether NAT-7 and NAT-8 are judged by another clause 3 | **open**. [The proposal](evidence/nat-6-002/proposed-clause-3.md) counts the bytecode form's work and not its time; until it is taken the rule stands as written |
 
 ## Readings and departures
 

@@ -1,0 +1,62 @@
+# W(B) against W(C) in hundredths, by eng/measure-bytecode-work.py: instructions of the guest's thread and what misses of the caches callgrind plays are taken to cost.
+# The control is 09a3b0ff throughout. Linux x64, Native AOT. counts/ holds every count; the figures are the lesser of two that agree.
+
+== Builds whose bytecode form does what the control does, or less
+program | e230f2b7 | a956fa72 | a956fa72-moved | 533fb886 | 97391afc
+array-loop | +0.00 | +0.00 | +0.00 | +0.01 | +0.00
+call-loop | +0.31 | +0.09 | +0.12 | +0.10 | +0.09
+closure-loop | +0.40 | +0.20 | +0.20 | +0.21 | +0.18
+fib | +0.77 | +0.33 | +0.30 | +0.34 | +0.33
+generator-loop | +1.86 | -7.19 | -8.48 | -5.74 | -4.48
+numeric-loop | +0.00 | +0.01 | +0.00 | +0.00 | -0.06
+property-loop | +0.00 | +0.00 | +0.00 | -0.03 | +0.01
+string-loop | -0.01 | +0.02 | +0.01 | -0.01 | +0.03
+throw-loop | +1.17 | -1.38 | -1.30 | -0.50 | -1.26
+try-loop | +0.00 | +0.01 | -0.04 | +0.04 | +0.04
+branch-chain | +0.06 | -0.77 | -0.70 | -0.70 | -0.77
+call-flat | +0.29 | +0.03 | +0.03 | +0.00 | -0.03
+call-recursive | +0.83 | +0.32 | +0.26 | +0.30 | +0.29
+float-mix | -0.06 | -0.89 | -0.91 | -0.92 | -0.90
+loop-integer | +0.17 | -0.70 | -0.62 | -0.70 | -0.76
+loop-nested | -0.14 | -1.01 | -1.02 | -1.04 | -0.98
+most over | +1.86 generator-loop | +0.33 fib | +0.30 fib | +0.34 fib | +0.33 fib
+
+== Builds known or made to be dearer
+program | 388d612c | abd62e66 | planted-work | planted-allocation | planted-miss
+array-loop | +0.01 | +0.00 | -0.01 | -0.01 | +0.01
+call-loop | +3.55 | +0.30 | +9.40 | +18.59 | +3.25
+closure-loop | +3.18 | +0.41 | +9.57 | +18.57 | +3.39
+fib | +5.82 | +0.76 | +15.95 | +31.19 | +5.74
+generator-loop | +4.08 | -8.19 | -4.03 | -4.54 | -4.04
+numeric-loop | +0.00 | -0.01 | +0.00 | +0.01 | +0.00
+property-loop | +0.00 | +0.00 | +0.00 | +0.00 | -0.04
+string-loop | +0.01 | -0.01 | -0.01 | +0.00 | -0.01
+throw-loop | +3.40 | -0.83 | +0.09 | +1.73 | -0.42
+try-loop | +0.03 | +0.00 | -0.01 | -0.01 | +0.00
+branch-chain | +0.12 | +1.99 | -0.77 | -0.76 | -0.77
+call-flat | +3.74 | +0.26 | +10.44 | +20.74 | +3.54
+call-recursive | +5.90 | +0.73 | +16.11 | +31.55 | +5.77
+float-mix | -0.07 | +1.54 | -0.98 | -0.88 | -0.98
+loop-integer | +0.29 | +2.03 | -0.68 | -0.75 | -0.71
+loop-nested | -0.13 | +1.45 | -1.03 | -1.02 | -1.05
+most over | +5.90 call-recursive | +2.03 loop-integer | +16.11 call-recursive | +31.55 call-recursive | +5.77 call-recursive
+
+# 388d612c        NAT-3's first candidate, whose bundle found its calls dearer by work only a run over cells needs
+# abd62e66        NAT-4, whose loop asked a field at every instruction whether it counts
+# a956fa72-moved  a956fa72 with 14 statements that never run between the primitives and the loop: the image of nat-6-001/placement.txt whose loops took longest
+# planted-work, planted-allocation, planted-miss   97391afc with 60 multiplications, an array of 256 bytes, or a read of one of 16 million words in no order, once a call
+
+== The same planted builds by the clock, whole runs of --ubc, the least of four in milliseconds, on a machine not kept quiet
+program | control | 97391afc | planted-work | planted-allocation | planted-miss
+fib | 1458 | 1517 | 1980 | 2004 | 1499
+call-flat | 196 | 197 | 235 | 309 | 214
+closure-loop | 1543 | 1501 | 1643 | 1500 | 1404
+loop-integer | 110 | 127 | 126 | 120 | 114
+
+== The geometric mean of Q(B) / Q(C) over the sixteen programs, from every run retained under the rule
+nat-3-001 speed-1 | 1.086 | 388d612c
+nat-3-001 speed-2 | 1.026 |
+nat-3-001 speed-3 | 1.014 |
+nat-6-001 speed-1 | 1.073 | a956fa72, on a noisy machine
+nat-6-001 speed-2 | 1.012 |
+nat-6-001 speed-3 | 1.045 |
