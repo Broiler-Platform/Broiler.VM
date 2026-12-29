@@ -7,7 +7,7 @@
 component owns, measured on a prototype that is thrown away, by [a rule](decision-rule.md) committed before the prototype existed.
 
 **What it says: OWNED.** Every clause of the rule holds, so the measurement recommends the move. [JSD-0092](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0092-guest-data-in-memory-this-component-owns.md)
-is the record that proposes it. **Decision D5 is the owner's, and nothing here takes it.**
+is the record that proposes it. **Decision D5 is the owner's, and nothing here takes it.** *(Added 2026-12-29, after the bundle was made: the owner took it, for the move.)*
 
 **What it is not.** Not a support claim, not accepted, and nothing here has been reviewed. The figures are of a prototype that leaves things out, listed below. They
 say that the design is worth building, and not how fast the finished form will be.

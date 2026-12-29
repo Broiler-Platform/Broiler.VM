@@ -3,9 +3,9 @@
 
 # JSD-0092 - Guest data in memory this component owns
 
-**Status:** **Proposed, 2026-12-29**, on [bundle `nat-5-001`](../../../../docs/evidence/nat-5-001/README.md), whose rule was committed before its prototype and whose verdict is `OWNED`. **It takes effect when
-the owner takes decision D5** of [the native execution roadmap](../../../../docs/native-execution.roadmap.md#7-decisions-the-owner-takes), and until then
-[JSD-0011](0011-the-value-frame-and-call-abi.md) stands as it is. Nothing here is built, and stage NAT-6 has not begun.
+**Status:** **Decided 2026-12-29 by the owner, as decision D5** of [the native execution roadmap](../../../../docs/native-execution.roadmap.md#7-decisions-the-owner-takes), on
+[bundle `nat-5-001`](../../../../docs/evidence/nat-5-001/README.md), whose rule was committed before its prototype and whose verdict is `OWNED`. **Rows 1 and 2 of
+[JSD-0011](0011-the-value-frame-and-call-abi.md) stand as they are until stage NAT-6 lands**, and then for every form but the native one. Nothing here is built yet; NAT-6 was started the same day.
 
 **Date:** 2026-12-29.
 

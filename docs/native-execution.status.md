@@ -3,7 +3,7 @@
 
 # Everything native when native is asked for — status ledger
 
-**Last updated:** 2026-12-29 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision; NAT-4 evidenced; NAT-5 measured, its decision the owner's).
+**Last updated:** 2026-12-29 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision; NAT-4 evidenced; NAT-5 measured and decided; NAT-6 started).
 
 This file records what has happened to the stages of [the native execution roadmap](native-execution.roadmap.md),
 which says what each is and what would count. It carries no figure and makes no claim about speed. The words in the
@@ -20,8 +20,9 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | NAT-2 WebAssembly, wholly native | `In progress` | **Every clause met on retained evidence; not accepted.** On Linux and Windows the pinned suite gives every verdict the bytecode form gives with nothing dispatched, and random programs of several units stop at the same instruction, the same call and the same fuel | [bundle nat-2-001](evidence/nat-2-001/README.md) |
 | NAT-3 JavaScript's core | `In progress` | Built, **refused by [the rule](evidence/nat-0-001/decision-rule.md) three times, and landed by the owner's decision D7**; not accepted. Each refusal is of clause 3, that the bytecode form has not moved; the last is of one program, whose instructions did not change. **That clause stays unmet.** Clause 2, that the native form is not slower, held for every program each time, and every other clause is met on retained evidence | [bundle nat-3-001](evidence/nat-3-001/README.md) |
 | NAT-4 All of JavaScript | `In progress` | **Every clause met on retained evidence; not accepted.** The whole of test262 gives the bytecode form's verdict on every variant on Linux and Windows, no instruction is dispatched in any program counted, and nothing in the form can dispatch one. Regular expressions are the exception decision D4 names | [bundle nat-4-001](evidence/nat-4-001/README.md) |
-| NAT-5 Decide where guest data lives | `In progress` | **Measured; the rule's verdict is to move it. The clause that is not met is the decision itself**: the record that adopts the change, [JSD-0092](../src/Broiler.VM.Profile.JavaScript/docs/decisions/0092-guest-data-in-memory-this-component-owns.md), is a proposal until the owner takes D5. The prototype is a patch in the bundle and in no product file | [bundle nat-5-001](evidence/nat-5-001/README.md) |
-| NAT-6 to NAT-9 | `Not started` | all | none |
+| NAT-5 Decide where guest data lives | `In progress` | **Every clause met on retained evidence; not accepted.** The rule's verdict is to move it, and [JSD-0092](../src/Broiler.VM.Profile.JavaScript/docs/decisions/0092-guest-data-in-memory-this-component-owns.md) adopts the change by the owner's decision D5. The prototype is a patch in the bundle and in no product file | [bundle nat-5-001](evidence/nat-5-001/README.md) |
+| NAT-6 Variables, frames and calls | `In progress` | Started 2026-12-29; nothing is met yet | none |
+| NAT-7 to NAT-9 | `Not started` | all | none |
 | NAT-10, NAT-11 | `Not started` | optional; NAT-10 waits on D4 | none |
 
 ## Decisions
@@ -32,7 +33,7 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | D2 whether a direct call of a compiled runtime routine counts as native | **taken 2026-12-28** by the owner: it does |
 | D3 a machine with no backend | open; the code refuses by name, as the roadmap recommends and as it did before |
 | D4 regular expressions | **taken 2026-12-28** by the owner, in starting NAT-4 on that question: a named exception for it. Whether they are compiled is NAT-10's |
-| D5 where guest data lives | open; NAT-5's measurement recommends memory this component owns ([JSD-0092](../src/Broiler.VM.Profile.JavaScript/docs/decisions/0092-guest-data-in-memory-this-component-owns.md)) |
+| D5 where guest data lives | **taken 2026-12-29** by the owner, on NAT-5's measurement: in memory this component owns ([JSD-0092](../src/Broiler.VM.Profile.JavaScript/docs/decisions/0092-guest-data-in-memory-this-component-owns.md)) |
 | D6 the older native forms (UBC-D-1) | open |
 | D7 whether NAT-3 lands though the rule refused it | **taken 2026-12-28** by the owner: it lands, on [bundle nat-3-001](evidence/nat-3-001/README.md). The verdict stays a refusal and the rule stays as it is for the stages after it |
 
