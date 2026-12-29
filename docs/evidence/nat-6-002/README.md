@@ -3,8 +3,8 @@
 
 # Bundle nat-6-002
 
-**What this is.** A proposal to change clause 3 of [the rule](../nat-0-001/decision-rule.md) stages NAT-7 and NAT-8 are judged by, and what it was tried on. **It is in force for nothing**: that is
-decision D9 of [the ledger](../../native-execution.status.md), which is the owner's and is open.
+**What this is.** The clause 3 stages NAT-7 and NAT-8 are judged by, in place of the one in [the rule](../nat-0-001/decision-rule.md), and what it was tried on. It was written as a proposal, and
+**the owner put it in force on 2026-12-29**, as decision D9 of [the ledger](../../native-execution.status.md).
 
 | File | What it holds |
 |---|---|

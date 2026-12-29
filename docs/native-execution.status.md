@@ -37,7 +37,7 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | D6 the older native forms (UBC-D-1) | open |
 | D7 whether NAT-3 lands though the rule refused it | **taken 2026-12-28** by the owner: it lands, on [bundle nat-3-001](evidence/nat-3-001/README.md). The verdict stays a refusal and the rule stays as it is for the stages after it |
 | D8 whether NAT-6 lands though the rule refused it | **taken 2026-12-29** by the owner: it lands, on [bundle nat-6-001](evidence/nat-6-001/README.md). The verdict stays a refusal and the rule stays as it is for the stages after it |
-| D9 whether NAT-7 and NAT-8 are judged by another clause 3 | **open**. [The proposal](evidence/nat-6-002/proposed-clause-3.md) counts the bytecode form's work and not its time; until it is taken the rule stands as written |
+| D9 whether NAT-7 and NAT-8 are judged by another clause 3 | **taken 2026-12-29** by the owner, before any build of NAT-7 existed: they are, by [the clause](evidence/nat-6-002/proposed-clause-3.md) that counts the bytecode form's work and not its time. The rest of the rule and every verdict given under it stand |
 
 ## Readings and departures
 
@@ -69,11 +69,11 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
   the rule's text, whose constants it reads, and no figure had been judged by it.
 - **Clause 3 of the rule may be narrower than its measure.** Builds of one commit that differ in code that never runs differ on `property-loop` by more than
   the clause allows ([bundle nat-3-001](evidence/nat-3-001/README.md)). NAT-6, NAT-7 and NAT-8 are judged by the same rule, and
-  may change it only by a dated file committed before the first candidate of theirs is timed.
+  may change it only by a dated file committed before the first candidate of theirs is timed. For the last two that was done, as D9.
 - **The contract moved at NAT-6.** `UbcContract.Version` is 6: blocks, records, frames, the entering and leaving of a unit and the memory emitted code shares with a family are its
   words, and which of them stands for what is the family's to say.
 - **The rule's clause 3 was looked into again at NAT-6.** Two builds have the same instructions in every function a bytecode loop is in, 32 bytes apart, and the same loops pass the clause in one and
-  fail it by far in the other. That is a reason to doubt the clause and not a pass; NAT-7 and NAT-8 may change it only as said above.
+  fail it by far in the other. That is a reason to doubt the clause and not a pass; for NAT-7 and NAT-8 the owner has put another in its place (D9).
 - **test262 and the sixteen programs met no program the first NAT-6 build could not finish; Octane's TypeScript was one.** Reading a long text made a collection due each time.
   The command line's acceptance rows hold the shape of it now.
 - **The memory this form keeps its data in is charged, and the other forms' is not**, so a host that states a ceiling for live memory may meet it here first

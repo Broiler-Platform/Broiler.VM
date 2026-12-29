@@ -13,7 +13,7 @@ A LENGTH IS ONE NUMBER OF THE PROGRAM, named below and required to stand in it o
 at the length it has. Every count is taken until two agree to within STEADY, and one that has not after MOST ends this too: about one in a thousand
 has been seen to miss a part of the thread, for no reason found. All of them are kept.
 
-What it finds is judged by nothing yet. It is the measure docs/evidence/nat-6-002/proposed-clause-3.md proposes, which only the owner can put in force.
+It judges nothing. eng/measure-native-speed.py does, for the stages whose clause 3 is the one in docs/evidence/nat-6-002/proposed-clause-3.md.
 
 NO FIGURE REACHES THE CONSOLE but how many programs were counted; `work.jsonl` and `work.txt` beside --out hold them.
 """

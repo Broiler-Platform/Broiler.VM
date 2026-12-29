@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 # SPDX-License-Identifier: Apache-2.0
-"""Judges a stage of the native form by the rule committed at NAT-0, docs/evidence/nat-0-001/decision-rule.md.
+"""Judges a stage of the native form by the rule committed at NAT-0, docs/evidence/nat-0-001/decision-rule.md, and NAT-7 and NAT-8 by it with
+clause 3 as docs/evidence/nat-6-002/proposed-clause-3.md has it, which the owner put in force as decision D9.
 
     python3 eng/measure-native-speed.py --control <dir> --candidate <dir> --stage nat-3 --out <dir>
 
@@ -14,6 +15,9 @@ candidate from the commit that completes the stage. What the rule says is what t
 Three warm-up repetitions and seven retained ones of every program, the arms in the order C, N, N-again, B, each timed run
 with a --check run beside it. Q is the median over the seven of the one less the other. The two constants are read out of
 the rule, and a rule that no longer has them where this expects them ends the run.
+
+FROM NAT-7 ON clause 3 is about the bytecode form's work and not its time. eng/measure-bytecode-work.py counts it, before anything is timed, and needs valgrind.
+B is timed as before and stands in the verdict, with each program whose time the clause as it was would have failed named beside its work; it decides nothing.
 
 Validity comes first, and nothing is timed if it fails: every arm answers the program's expected output; the candidate
 completes at the smallest allowance the control completes at and is refused at one less; every child reports one effective
@@ -34,6 +38,10 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RULE = os.path.join("docs", "evidence", "nat-0-001", "decision-rule.md")
+CLAUSE = os.path.join("docs", "evidence", "nat-6-002", "proposed-clause-3.md")
+
+# The stages whose clause 3 is the one in CLAUSE.
+BY_WORK = ("nat-7", "nat-8")
 WIDE = ["array-loop", "call-loop", "closure-loop", "fib", "generator-loop", "numeric-loop", "property-loop", "string-loop", "throw-loop", "try-loop"]
 KERNELS = ["branch-chain", "call-flat", "call-recursive", "float-mix", "loop-integer", "loop-nested"]
 WARM, RETAINED = 3, 7
@@ -51,7 +59,7 @@ js.tonumeric js.increment js.decrement js.pick""".split()
 
 # From NAT-4 on nothing at all may be dispatched, whatever it is called.
 EVERYTHING = None
-COVERS = {"nat-3": CORE, "nat-6": EVERYTHING}
+COVERS = {"nat-3": CORE, "nat-6": EVERYTHING, "nat-7": EVERYTHING, "nat-8": EVERYTHING}
 
 
 def programs():
@@ -82,6 +90,72 @@ def constants():
         sys.exit("the rule's clauses are not where this script reads them; nothing was judged")
 
     return float(slower.group(1)), float(moved.group(1))
+
+
+def dearer():
+    """How much more work the bytecode form may do, read from the clause, which has to say that it is in force."""
+    with open(os.path.join(ROOT, CLAUSE), encoding="utf-8") as file:
+        text = file.read()
+
+    limit = re.search(r"^3\. reference +W\(B\) <= (\d+\.\d+) \* W\(C\) ", text, re.M)
+
+    if limit is None or "**State:** in force" not in text:
+        sys.exit("the clause about the bytecode form's work is not where this script reads it, or is not in force; nothing was judged")
+
+    return float(limit.group(1))
+
+
+def worked(control, candidate, out):
+    """The bytecode form's work in both builds, program by program, or None where it could not be counted."""
+    ran = subprocess.run([sys.executable, os.path.join(ROOT, "eng", "measure-bytecode-work.py"),
+                          "--control", control, "--candidate", candidate, "--out", out], capture_output=True, text=True)
+
+    if ran.returncode != 0:
+        print((ran.stderr.strip() or ran.stdout.strip())[-600:])
+        return None
+
+    with open(os.path.join(out, "work.jsonl"), encoding="utf-8") as file:
+        counts = sum(1 for _ in file)
+
+    with open(os.path.join(out, "work.txt"), encoding="utf-8") as file:
+        rows = [line.rstrip("\n").split(" | ") for line in file if not line.startswith("#")]
+
+    print(f"{ran.stdout.strip()}, {counts} in all")
+    return {row[0]: (int(row[4]), int(row[5])) for row in rows}
+
+
+def judged(took, limits, work=None):
+    """The lines of the verdict, the last of them the verdict itself. `work` is given where clause 3 is about it."""
+    slower, moved, more = limits
+    lines = ["# the rule: docs/evidence/nat-0-001/decision-rule.md; milliseconds, medians of the retained repetitions"]
+    refused, watched = [], []
+
+    if work is None:
+        lines.append("# program | Q(C) | Q(N) | Q(N-again) | Q(B) | noise floor | not slower | reference")
+    else:
+        lines.append("# clause 3 as docs/evidence/nat-6-002/proposed-clause-3.md has it: W is work, and Q(B) decides nothing")
+        lines.append("# program | Q(C) | Q(N) | Q(N-again) | Q(B) | noise floor | not slower | W(C) | W(B) | reference")
+
+    for name, _ in programs():
+        c, n, again, b = (statistics.median(took[name, arm]) for arm in ("C", "N", "N-again", "B"))
+        noise = abs(n - again)
+        two = n <= slower * c + noise
+        three = abs(b - c) <= moved * c + noise
+        counted = ""
+
+        if work is not None:
+            before, after = work[name]
+            counted = f" | {before} | {after}"
+
+            if not three:
+                watched.append(f"# the time of the bytecode form moved: {name}, Q(B) / Q(C) {b / c:.3f}, W(B) / W(C) {after / before:.3f}")
+
+            three = after <= more * before
+
+        lines.append(f"{name} | {c:.1f} | {n:.1f} | {again:.1f} | {b:.1f} | {noise:.1f} | {'holds' if two else 'FAILS'}{counted} | {'holds' if three else 'FAILS'}")
+        refused += [f"{name}: clause 2"] * (not two) + [f"{name}: clause 3"] * (not three)
+
+    return lines + watched + ["ACCEPT" if not refused else "REFUSE: " + "; ".join(refused)]
 
 
 def smallest(binary, form, program, answer):
@@ -136,7 +210,8 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--jobs", type=int, default=2, help="how many programs are checked for validity at once; timing is always alone")
     arguments = parser.parse_args()
-    slower, moved = constants()
+    by_work = arguments.stage in BY_WORK
+    limits = (*constants(), dearer() if by_work else None)
     control, candidate = command(arguments.control), command(arguments.candidate)
     os.makedirs(arguments.out, exist_ok=True)
 
@@ -155,6 +230,12 @@ def main():
     if said:
         print("\n".join(said))
         print("nothing was timed and nothing is judged")
+        return 1
+
+    work = worked(os.path.abspath(arguments.control), os.path.abspath(arguments.candidate), os.path.abspath(arguments.out)) if by_work else None
+
+    if by_work and work is None:
+        print("the bytecode form's work was not counted; nothing was timed and nothing is judged")
         return 1
 
     arms = [("C", control, "--ubc"), ("N", candidate, "--native"), ("N-again", candidate, "--native"), ("B", candidate, "--ubc")]
@@ -181,25 +262,13 @@ def main():
 
             print(f"repetition {repetition + 1} of {WARM + RETAINED} {'retained' if repetition >= WARM else 'warm-up'}", flush=True)
 
-    refused = []
+    lines = judged(took, limits, work)
 
     with open(os.path.join(arguments.out, "verdict.txt"), "w", encoding="utf-8", newline="\n") as file:
-        file.write("# the rule: docs/evidence/nat-0-001/decision-rule.md; milliseconds, medians of the retained repetitions\n")
-        file.write("# program | Q(C) | Q(N) | Q(N-again) | Q(B) | noise floor | not slower | reference\n")
+        file.write("\n".join(lines) + "\n")
 
-        for name, _ in programs():
-            c, n, again, b = (statistics.median(took[name, arm]) for arm in ("C", "N", "N-again", "B"))
-            noise = abs(n - again)
-            two = n <= slower * c + noise
-            three = abs(b - c) <= moved * c + noise
-            file.write(f"{name} | {c:.1f} | {n:.1f} | {again:.1f} | {b:.1f} | {noise:.1f} | {'holds' if two else 'FAILS'} | {'holds' if three else 'FAILS'}\n")
-            refused += [f"{name}: clause 2"] * (not two) + [f"{name}: clause 3"] * (not three)
-
-        verdict = "ACCEPT" if not refused else "REFUSE: " + "; ".join(refused)
-        file.write(verdict + "\n")
-
-    print(verdict)
-    return 0 if not refused else 1
+    print(lines[-1])
+    return 0 if lines[-1] == "ACCEPT" else 1
 
 
 if __name__ == "__main__":

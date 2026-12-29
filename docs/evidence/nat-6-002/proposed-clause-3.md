@@ -3,8 +3,9 @@
 
 # A new clause 3 for the rule the native form's speed is judged by
 
-**Written:** 2026-12-29, after stage NAT-6 was judged and landed and before any code of NAT-7. **State:** proposed. It is in force for no stage until the owner takes decision D9 of
-[the ledger](../../native-execution.status.md). [The rule](../nat-0-001/decision-rule.md) stands as written until then, and no verdict given under it changes either way.
+**Written:** 2026-12-29, after stage NAT-6 was judged and landed and before any code of NAT-7. **State:** in force for NAT-7 and NAT-8. *(Proposed when written, and in force for no stage; the owner took
+decision D9 of [the ledger](../../native-execution.status.md) on 2026-12-29, before any build of NAT-7 existed. The text below is the proposal, unchanged.)* The rest of
+[the rule](../nat-0-001/decision-rule.md) stands as written, and no verdict given under it changes.
 
 ## What it would replace
 
