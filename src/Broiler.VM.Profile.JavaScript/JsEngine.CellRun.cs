@@ -1066,7 +1066,7 @@ internal sealed unsafe partial class JsEngine
         // ---- calls ---------------------------------------------------------------------------------
 
         /// <summary>A call emitted code could not make itself: of the library's function, or of one that needs something kept beside its frame.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=AFB7FA
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9ACDEF
         // Broiler-Human:        PENDING
         internal nint Call(long fuel, long at, long operands, nint after)
         {
@@ -1094,7 +1094,7 @@ internal sealed unsafe partial class JsEngine
             if (callee.AsObjectOrNull() is JsNativeFunction native && ReferenceEquals(native.Realm, engine.Realm))
             {
                 if (native.Forwards != JsForwards.None && receiver.AsObjectOrNull() is JsScriptFunction target && Enters(target, constructing: false) &&
-                    Forward(act, native.Forwards, target, places, after) is var entry and not 0)
+                    Forward(act, native.Forwards, target, places, at, after) is var entry and not 0)
                 {
                     return entry;
                 }
@@ -1146,12 +1146,13 @@ internal sealed unsafe partial class JsEngine
             };
 
         /// <summary>
-        /// Enters the function that <c>call</c> or <c>apply</c> was called on, in a frame that holds the depth of both calls; zero for one a run of its own is begun for.
+        /// Enters the function that <c>call</c> or <c>apply</c> was called on, in a frame that holds the depth of both calls; zero for one a run of its own is begun for. With more arguments
+        /// than an instruction can pass there is no room for them behind a frame, and the function runs before this answers.
         /// </summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=9FBFBE
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=BF14A5
         // Broiler-Falsified-If: the function gets another receiver, argument, charge or depth than the built-in gives it, or a read of its arguments sees another depth
         // Broiler-Human:        PENDING
-        private nint Forward(View act, JsForwards how, JsScriptFunction target, int[] places, nint back)
+        private nint Forward(View act, JsForwards how, JsScriptFunction target, int[] places, long at, nint back)
         {
             var reference = memory.ReferenceTo(target);
             var frame = act.At + act.Row.FrameBytes;
@@ -1182,6 +1183,15 @@ internal sealed unsafe partial class JsEngine
                 {
                     engine.Settle();
                     arguments = JsRealm.FunctionSpreadArguments(engine, given.Length > 1 ? given[1] : JsValue.Undefined);
+                }
+
+                if (arguments.Length > byte.MaxValue)
+                {
+                    engine.Settle();
+                    var answer = engine.Call(JsValue.Object(target), receiver, arguments);
+                    ++*(int*)(shared + UbcShared.Depth);
+                    Moved(act.At);
+                    return Write(act, at, answer);
                 }
 
                 return Entered(act, target, memory.RowOf(target.Program, target.Unit)!, reference, frame, in receiver, arguments, 0, back, levels: 2);

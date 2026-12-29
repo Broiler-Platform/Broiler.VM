@@ -40,6 +40,11 @@ four processors.
 bundle's predecessor used runs that collector at entries to managed code, and never between. It does now, and met the fault in about one run of thirty. A run under the rule had been begun of that
 build; it was stopped when this became known, and had written nothing.
 
+*(Added 2026-12-29, after the bundle was made.)* **The judged build has one more fault, which nothing here met.** An array of 65536 elements or more that the library made lies in memory of its own, which is
+given back whole; the table went on naming it, and a later collection ended the run as an internal defect. It was found while NAT-8 was built, by a program written for something else, and is repaired in that
+stage's commits; `src/tests/cli/runs/a-very-large-array-is-let-go.js` ends that way on every run of `99d2085b`. The repair is in the collector alone, which no program the rule times keeps such an array for,
+and the verdict was not taken again.
+
 **What it does not show.**
 
 - **That every program gained.** In `octane.txt` `raytrace`, `earley-boyer`, `pdfjs` and `code-load` read below NAT-4's form, and below the control's bytecode form

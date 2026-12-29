@@ -531,6 +531,10 @@ def objects(r):
 
     def change():
         target, other, key, kind = some(), some(), r.choice(keys), r.randrange(27)
+
+        # An array this long lies in memory of its own, and is let go of with it.
+        if r.random() < 0.01:
+            return f"if (n < 2) {{ junk = Array.from({{ length: {r.choice([65536, 70000, 200000])} }}, (_, i) => i); log(long(junk), at(junk, 65535)); junk = null; }}"
         spot = r.randrange(24)
 
         if kind < 4:
@@ -641,6 +645,81 @@ def objects(r):
     return "\n".join(text) + "\n"
 
 
+def texts(r):
+    """Texts made longer, cut, read by the unit and compared; the library's functions, called from places that got used to them while the program replaces them; and calls through `call` and `apply`."""
+    def text():
+        return r.choice(["'a'", "''", "'abc'", "'b'", "'\\u00e9'", "'\\u0100z'", "'\\ud83d\\ude00'", "s", "s", "t", "u", "u", "long", "long", "'ab' + s", "s.slice(1)", "String(n)", "pool[n % pool.length]"])
+
+    def number():
+        return r.choice(["0", "1", "-1", "2", "0.5", "-0.5", "1.5", "-2.5", "-0", "NaN", "1e10", "4503599627370495.5", "0.49999999999999994", "n", "n", "n / 2", "-n", "97 + n", "255", "256", "s.length", "Infinity"])
+
+    def any():
+        return r.choice([text(), number(), "undefined", "null", "'7'", "true", "[3]", "{ valueOf() { log('v'); return 2.5; } }", "{ toString() { log('w'); return 'b'; } }", "9n"])
+
+    places = {
+        "floor": "(a) => Math.floor(a)", "ceil": "(a) => Math.ceil(a)", "trunc": "(a) => Math.trunc(a)", "round": "(a) => Math.round(a)", "sqrt": "(a) => Math.sqrt(a)", "abs": "(a) => Math.abs(a)",
+        "max": "(a, b) => Math.max(a, b)", "min": "(a, b) => Math.min(a, b)", "max3": "(a, b) => Math.max(a, b, 1)", "min0": "() => Math.min()", "sin": "(a) => Math.sin(a) > 0",
+        "unit": "(a, b) => a.charCodeAt(b)", "one": "(a, b) => a.charAt(b)", "none": "(a) => a.charCodeAt()", "of": "(a) => String.fromCharCode(a)", "by": "(a, b) => a[b]", "long_": "(a) => a.length",
+        "same": "(a, b) => a === b", "other": "(a, b) => a !== b", "like": "(a, b) => a == b", "is": "(a) => a === 'abc' ? 1 : 2", "jump": "(a, b) => { if (a != b) return 'no'; return 'yes'; }",
+        "add": "(a, b) => a + b", "cut": "(a, b) => a.substring(b, b + 3)", "find": "(a, b) => a.indexOf(b)", "push": "(a, b) => list(a).push(b)", "pop": "(a) => list(a).pop()", "both": "(a, b) => list(a).push(b, a)",
+        "call": "(a, b) => on(a).call(b, a)", "call0": "(a) => on(a).call()", "apply": "(a, b) => on(a).apply(b, [a, b])", "apply1": "(a, b) => on(a).apply(b, { length: 2, 0: a, get 1() { return tick(); } })",
+        "pass": "function (a, b) { return on(a).apply(this, arguments); }", "own": "(a) => fs[a & 3].k", "up": "(a) => a.toUpperCase()",
+    }
+    first = {"unit", "one", "none", "by", "long_", "cut", "find", "up", "add", "same", "other", "like", "is", "jump"}
+    owner = {"floor": "Math", "ceil": "Math", "trunc": "Math", "round": "Math", "sqrt": "Math", "abs": "Math", "max": "Math", "min": "Math", "sin": "Math", "charCodeAt": "String.prototype", "charAt": "String.prototype",
+             "fromCharCode": "String", "push": "Array.prototype", "pop": "Array.prototype", "indexOf": "String.prototype", "call": "Function.prototype", "apply": "Function.prototype", "toUpperCase": "String.prototype"}
+
+    def ask():
+        name = r.choice(list(places))
+        left = (text() if r.random() < 0.85 else any()) if name in first else (number() if r.random() < 0.75 else any())
+        right = text() if name in ("same", "other", "like", "jump", "add", "find") and r.random() < 0.8 else number() if r.random() < 0.8 else any()
+        return f"log(attempt(() => {name}({left}, {right})));"
+
+    def change():
+        kind, name = r.randrange(13), r.choice(list(owner))
+
+        # More arguments than a call that is written out can pass.
+        if r.random() < 0.03:
+            return f"if (n < 2) log(attempt(() => on({r.randrange(4)}).apply(null, Array.from({{ length: {r.choice([255, 256, 3000, 40000])} }}, (_, i) => i))));"
+
+        if kind < 3:
+            return f"{owner[name]}.{name} = {r.choice(['mine', 'old.' + name, '5', 'old.' + r.choice(list(owner))])}; try {{ {'; '.join(ask() for _ in range(2))} }} finally {{ {owner[name]}.{name} = old.{name}; }}"
+        if kind < 6:
+            return f"{r.choice(['long', 'long', 's', 'u'])} += {r.choice([text(), number(), 'long', any()])}; if (long.length > 3000) long = long.slice(0, 280);"
+        if kind == 6:
+            return f"pool.push({text()}); if (pool.length > 9) pool.shift(); t = pool[0];"
+        if kind == 7:
+            return f"for (let i = 0; i < {r.choice(['4', '40', '300'])}; i++) {{ long += of(97 + i % 26); junk = [junk && 1, long]; }} log(long.length, unit(long, long.length - 2));"
+        if kind == 8:
+            return f"fs[{r.randrange(4)}].k = {any()}; log(own({r.randrange(4)}));"
+        if kind == 9:
+            return f"{{ const a = long + 'x', b = long + {text()}, c = long + 'x'; log(same(a, c), same(a, b), a.length - b.length, one(b, b.length - 1), one(a, a.length - 1)); }}"
+        if kind == 10:
+            return f"table.set({text()}, n); log(table.get({text()}), table.has(long));"
+        if kind == 11:
+            return f"{{ let deep = 0; const down = {r.choice(['() => { deep++; down(); }', '() => { deep++; down.call(null); }', '() => { deep++; down.apply(null, [1, 2]); }'])}; try {{ down(); }} catch (e) {{ log(e.name, deep); }} }}"
+        return f"let h{r.randrange(10 ** 6)} = 0; for (let i = 0; i < long.length; i++) h = (h * 31 + unit(long, i)) % 65521; log(h);"
+
+    text_ = [
+        "let lines = 0, ticks = 0, junk = null, h = 0, s = 'abc', t = 'q', u = '', long = 'x'.repeat(270); const pool = ['p', 'abc', 'ab'], table = new Map(), lists = [[], [1, 2], [1, , 3], Object.freeze([1])];",
+        "function show(x) { return x === null ? 'null' : typeof x === 'object' ? (Array.isArray(x) ? 'array' + x.length : 'object') : typeof x === 'function' ? 'function' : typeof x + ':' + (Object.is(x, -0) ? '-0' : typeof x === 'string' && x.length > 40 ? x.length + x.slice(-9) : String(x)); }",
+        "const join = Array.prototype.join, map = Array.prototype.map; function log(...xs) { if (lines++ < 500) print(xs.map(show).join(' ')); }",
+        "function attempt(g) { try { return g(); } catch (e) { return e instanceof Error ? e.name : e; } } function tick() { return ++ticks; } function mine(a, b) { return 'mine' + arguments.length + typeof a; }",
+        "function list(a) { return lists[(a >>> 0) % lists.length]; } const fs = [function (a, b) { return show(a) + show(b) + arguments.length; }, function (a) { 'use strict'; return show(this) + show(a); }, (a, b, c) => show(a) + show(c), class { static k = 1; }];",
+        "function on(a) { return fs[(a >>> 0) % 4]; }",
+        "const old = { " + ", ".join(f"{name}: {on}.{name}" for name, on in owner.items()) + " };",
+    ]
+    text_ += [f"const {name} = {body};" for name, body in places.items()]
+
+    for number_ in range(r.randrange(2, 5)):
+        lines = [change() if r.random() < 0.3 else ask() for _ in range(r.randrange(10, 26))]
+        text_.append(f"function round{number_}(n) {{\n  " + "\n  ".join(lines) + "\n}")
+        text_.append(f"for (let n = 0; n < {r.choice([2, 3, 6, 30])}; n++) attempt(() => round{number_}(n));")
+
+    text_.append("lines = 0; log(long.length, s, t, u, ticks); for (const a of lists) log(a.length, a[0], a[a.length - 1]);")
+    return "\n".join(text_) + "\n"
+
+
 def run(host, form, program, fuel=FUEL, *options):
     ran = subprocess.run(
         [*host, "--quiet", "--count", form, *options, "--fuel", str(fuel), "--wall", "60000", program],
@@ -651,7 +730,7 @@ def run(host, form, program, fuel=FUEL, *options):
 
 
 def compare(host, seed, folder, every, stress):
-    make = (numbers, scopes, language, closures, objects)[seed % 5]
+    make = (numbers, scopes, language, closures, objects, texts)[seed % 6]
     program = os.path.join(folder, f"{make.__name__}-{seed}.js")
     text = make(random.Random(seed))
 

@@ -975,7 +975,7 @@ internal sealed unsafe partial class JsMemory
     // Broiler-Human:        PENDING
     internal const byte Gone = 8;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=0B4610
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=41D13F
     // Broiler-Falsified-If: a marked block is given back
     // Broiler-Human:        PENDING
     private long Sweep()
@@ -989,7 +989,13 @@ internal sealed unsafe partial class JsMemory
 
             if (alone is not null && (KindOf((byte*)at) & Marked) == 0)
             {
-                // A large block is given back whole. Only a laid block named it, and that one is gone too.
+                // A large block is given back whole. Most are the storage of a laid one, which is gone too; an object that was moved in with very many cells is one itself, and what
+                // stands for it is let go of first.
+                if ((KindOf((byte*)at) & KindBits) is var large and not UbcBlock.Free)
+                {
+                    Release((byte*)at, large, size);
+                }
+
                 chunks.RemoveAt(index);
                 chunkBytes -= size;
                 meter.ReportReleased(Abstractions.VmBudgetDimension.LiveBytes, (ulong)size);
