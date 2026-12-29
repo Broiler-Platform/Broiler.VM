@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   131
-// Annotated:        131/131
+// Relevant units:   135
+// Annotated:        135/135
 // Exempt:           1
-// Human-reviewed:   0/131
+// Human-reviewed:   0/135
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         132/132
+// Criteria:         136/136
 // Resource impact:  4/10 max
-// Unverified:       131
+// Unverified:       135
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -65,7 +65,7 @@ internal static unsafe class JsCellRoutines
     }
 
     /// <summary>A new context: a pinned array with every routine's address in its place.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=CB2245
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=4F9FEB
     // Broiler-Falsified-If: a routine's address stands in another's place, or the array may move
     // Broiler-Human:        PENDING
     internal static long[] Table()
@@ -124,7 +124,6 @@ internal static unsafe class JsCellRoutines
         Set(JsCellRoutine.SetIndex, &SetIndex);
         Set(JsCellRoutine.Call, &Call);
         Set(JsCellRoutine.Construct, &Construct);
-        Set(JsCellRoutine.Return, &Return);
         Set(JsCellRoutine.Throw, &Throw);
         Set(JsCellRoutine.NewArguments, &NewArguments);
         Set(JsCellRoutine.LoadNewTarget, &LoadNewTarget);
@@ -203,6 +202,11 @@ internal static unsafe class JsCellRoutines
         Set(JsCellRoutine.YieldDelegate, &YieldDelegate);
         Set(JsCellRoutine.Yield, &Yield);
         Set(JsCellRoutine.Await, &Await);
+        Set(JsCellRoutine.Record, &Record);
+        Set(JsCellRoutine.Receiver, &Receiver);
+        Set(JsCellRoutine.Excess, &Excess);
+        Set(JsCellRoutine.Beside, &Beside);
+        Set(JsCellRoutine.Exit, &Exit);
         return context;
     }
 
@@ -1081,24 +1085,6 @@ internal static unsafe class JsCellRoutines
         try
         {
             return run.Construct(fuel, at, operands, after);
-        }
-        catch (Exception raised)
-        {
-            return run.Raise(raised);
-        }
-    }
-
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=565293
-    // Broiler-Falsified-If: an exception leaves it
-    // Broiler-Human:        PENDING
-    [UnmanagedCallersOnly]
-    private static nint Return(long fuel, long at, long operands, nint after)
-    {
-        var run = current!;
-
-        try
-        {
-            return run.Return(fuel, at, operands);
         }
         catch (Exception raised)
         {
@@ -2503,6 +2489,96 @@ internal static unsafe class JsCellRoutines
         try
         {
             return run.Suspend(fuel, at, operands, JsSuspension.Await);
+        }
+        catch (Exception raised)
+        {
+            return run.Raise(raised);
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=793D09
+    // Broiler-Falsified-If: an exception leaves it
+    // Broiler-Human:        PENDING
+    [UnmanagedCallersOnly]
+    private static nint Record(long fuel, long at, long operands, nint after)
+    {
+        var run = current!;
+
+        try
+        {
+            return run.Record(fuel);
+        }
+        catch (Exception raised)
+        {
+            return run.Raise(raised);
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=DDAE49
+    // Broiler-Falsified-If: an exception leaves it
+    // Broiler-Human:        PENDING
+    [UnmanagedCallersOnly]
+    private static nint Receiver(long fuel, long at, long operands, nint after)
+    {
+        var run = current!;
+
+        try
+        {
+            return run.Receiver(fuel);
+        }
+        catch (Exception raised)
+        {
+            return run.Raise(raised);
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=B19C9D
+    // Broiler-Falsified-If: an exception leaves it
+    // Broiler-Human:        PENDING
+    [UnmanagedCallersOnly]
+    private static nint Excess(long fuel, long at, long operands, nint after)
+    {
+        var run = current!;
+
+        try
+        {
+            return run.Excess(fuel);
+        }
+        catch (Exception raised)
+        {
+            return run.Raise(raised);
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=614D4D
+    // Broiler-Falsified-If: an exception leaves it
+    // Broiler-Human:        PENDING
+    [UnmanagedCallersOnly]
+    private static nint Beside(long fuel, long at, long operands, nint after)
+    {
+        var run = current!;
+
+        try
+        {
+            return run.Beside(fuel);
+        }
+        catch (Exception raised)
+        {
+            return run.Raise(raised);
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=60B859
+    // Broiler-Falsified-If: an exception leaves it
+    // Broiler-Human:        PENDING
+    [UnmanagedCallersOnly]
+    private static nint Exit(long fuel, long at, long operands, nint after)
+    {
+        var run = current!;
+
+        try
+        {
+            return run.Exit(fuel);
         }
         catch (Exception raised)
         {

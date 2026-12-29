@@ -234,10 +234,10 @@ internal sealed partial class JsEngine
     /// program to evaluate, so there is nothing about the calling scope to get wrong.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=0D529B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=14E72F
     // Broiler-Falsified-If: a direct eval with no site row at a module's top level, or in a script body whose current record is not its entry record, evaluates the source instead of throwing an EvalError
     // Broiler-Human:        PENDING
-    private JsValue EvaluateDirect(JsProgram program, int unitIndex, int site, List<JsEnvironment> scopes, JsValue[] arguments,
+    private JsValue EvaluateDirect(JsProgram program, int unitIndex, int site, JsEnvironment innermost, int records, JsValue[] arguments,
         JsValue thisValue, JsCell? thisBinding, JsValue newTarget, JsScriptFunction? active)
     {
         if (arguments.Length == 0 || !arguments[0].IsString)
@@ -251,7 +251,7 @@ internal sealed partial class JsEngine
         if (program.EvalMap is { } map && map.TryFindSite((uint)site, out var described))
         {
             return EvaluateAtSite(
-                program, described, scopes[^1], arguments[0].AsString(),
+                program, described, innermost, arguments[0].AsString(),
                 thisValue, thisBinding, newTarget, active);
         }
 
@@ -268,7 +268,7 @@ internal sealed partial class JsEngine
                     "eval - (0, eval)(source) - evaluates in the global scope and is admitted");
             }
 
-            if (scopes.Count != 1)
+            if (records != 1)
             {
                 throw Error(
                     "EvalError",
@@ -607,12 +607,12 @@ internal sealed partial class JsEngine
     /// that wrote the verified program - the verifier admits these instructions only in eval code -
     /// so the answer is an internal defect and never a lookup somewhere else.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=D545DD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=46ECBC
     // Broiler-Falsified-If: it answers a record that was not entered as an eval boundary
     // Broiler-Human:        PENDING
-    private static JsEnvironment EvalBoundary(List<JsEnvironment> scopes, int hops)
+    private static JsEnvironment EvalBoundary(JsEnvironment innermost, int hops)
     {
-        var boundary = scopes[^1].Ancestor(hops);
+        var boundary = innermost.Ancestor(hops);
 
         if (boundary?.EvalView is null)
         {

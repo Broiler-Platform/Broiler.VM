@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   66
-// Annotated:        66/66
-// Exempt:           20
-// Human-reviewed:   0/66
+// Relevant units:   69
+// Annotated:        69/69
+// Exempt:           18
+// Human-reviewed:   0/69
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         21/20
+// Criteria:         19/18
 // Resource impact:  3/10 max
-// Unverified:       66
+// Unverified:       69
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -659,19 +659,10 @@ internal sealed class JsUniversalState(JsProgram program, JsUniversalCode code, 
 
     internal JsUniversalCode Code { get; } = code;
 
-    /// <summary>How a <see cref="JsValue"/> lies, which <see cref="JsValue.Lies"/> holds this process to.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=8471F3
-    // Broiler-Falsified-If: it differs from how a value lies in a process that runs the emission
-    // Broiler-Human:        PENDING
-    internal static UbcCellLayout ValueLayout { get; } = new()
-    {
-        Size = 24, Number = 8, Tag = 16, NumberTag = (byte)JsType.Number, TruthTag = (byte)JsType.Boolean, LastPlain = (byte)JsType.Number,
-    };
-
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2364F6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BD3CB2
     // Broiler-Human:        PENDING
-    public UbcCellLayout CellShape => ValueLayout;
+    public UbcCellLayout CellShape => JsValueCell.Shape;
 
     /// <inheritdoc/>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0AF642
@@ -682,6 +673,16 @@ internal sealed class JsUniversalState(JsProgram program, JsUniversalCode code, 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C9130F
     // Broiler-Human:        PENDING
     public int SettleRoutine => (int)JsCellRoutine.Settle;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=EDBBD9
+    // Broiler-Human:        PENDING
+    public int ExitRoutine => (int)JsCellRoutine.Exit;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=30103F
+    // Broiler-Human:        PENDING
+    public int BesideRoutine => (int)JsCellRoutine.Beside;
 
     /// <inheritdoc/>
     /// <remarks>An instruction is a step or none, and one that is written twice or needs a second is longer than a byte.</remarks>
@@ -812,15 +813,13 @@ internal sealed record JsUniversalProgram(UbcVerifiedProgram Verified, JsUnivers
 {
     private nint entry = -1;
 
-    private nint[] starts = [];
-
     /// <summary>The unit over cells, or null.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=376910
     // Broiler-Human:        PENDING
     internal JsCellUnit? Cells(int unit) => State.Cells(unit);
 
     /// <summary>The address of the routine that enters the program's machine code, or zero in a form that has none.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=07BFD6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BAB820
     // Broiler-Falsified-If: it answers an address of another program's code
     // Broiler-Human:        PENDING
     internal nint Entry(IUbcUnitRunner runner)
@@ -828,7 +827,6 @@ internal sealed record JsUniversalProgram(UbcVerifiedProgram Verified, JsUnivers
         if (entry == -1)
         {
             var found = runner.CellAddress(Verified, -1, 0);
-            starts = new nint[Functions.Length];
             State.Written();
             entry = found;
 
@@ -842,15 +840,15 @@ internal sealed record JsUniversalProgram(UbcVerifiedProgram Verified, JsUnivers
         return entry;
     }
 
-    /// <summary>The address of a unit's first instruction.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=4D16A9
-    // Broiler-Falsified-If: it is another unit's address
+    /// <summary>The address of what stands in front of a unit, where a call enters it, or zero for one no frame enters.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=851A46
     // Broiler-Human:        PENDING
-    internal nint Start(IUbcUnitRunner runner, int unit)
-    {
-        var start = starts[unit];
-        return start != 0 ? start : starts[unit] = AddressOf(runner, unit, (int)Functions[unit].CodeOffset);
-    }
+    internal nint Front(IUbcUnitRunner runner, int unit) => runner.CellAddress(Verified, unit, -1);
+
+    /// <summary>The address of the program's code that is no unit's.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=72607B
+    // Broiler-Human:        PENDING
+    internal nint Stub(IUbcUnitRunner runner, UbcCellStub stub) => runner.CellAddress(Verified, -1, (int)stub);
 
     /// <summary>The address of an instruction something may arrive at, or zero.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=0AD7C1
@@ -1185,7 +1183,7 @@ internal readonly struct JsFamily : IUbcFamily
     /// The routine of the instruction a unit written in words hands over at: the unit goes on in its cells, to its end. Emitted code asks for it at
     /// no other, and a unit with no cells has none.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=37555E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=F3B59D
     // Broiler-Falsified-If: it runs for a unit whose arguments were not what its words assume and answers anything but the end of that unit
     // Broiler-Human:        PENDING
     internal static UbcStatus GoOnOverCells(ref UbcActivation activation, ulong operand)
@@ -1193,7 +1191,7 @@ internal readonly struct JsFamily : IUbcFamily
         var engine = (JsEngine)activation.InstanceState!;
         var act = engine.UniversalActivation!;
 
-        if (act.Cells is not { } cells)
+        if (engine.CellsOf(act.Program, act.UnitIndex) is not { } cells)
         {
             return UbcStatus.Defect;
         }

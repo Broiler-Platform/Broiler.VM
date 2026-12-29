@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   84
-// Annotated:        84/84
-// Exempt:           173
-// Human-reviewed:   0/84
+// Relevant units:   86
+// Annotated:        86/86
+// Exempt:           177
+// Human-reviewed:   0/86
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         26/26
+// Criteria:         28/28
 // Resource impact:  3/10 max
-// Unverified:       84
+// Unverified:       86
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -24,7 +24,7 @@ using Broiler.VM.Ubc;
 namespace Broiler.VM.Profile.JavaScript;
 
 /// <summary>The routines cell code calls, by the number a step names one by.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AD41FD
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1E8BE4
 // Broiler-Human:        PENDING
 internal enum JsCellRoutine
 {
@@ -77,7 +77,6 @@ internal enum JsCellRoutine
     SetIndex,
     Call,
     Construct,
-    Return,
     Throw,
     NewArguments,
     LoadNewTarget,
@@ -156,6 +155,21 @@ internal enum JsCellRoutine
     YieldDelegate,
     Yield,
     Await,
+
+    /// <summary>A record a unit begins with, where emitted code had no block for it.</summary>
+    Record,
+
+    /// <summary>A primitive receiver of a sloppy function.</summary>
+    Receiver,
+
+    /// <summary>More arguments than a function names, which its legacy <c>arguments</c> still answers.</summary>
+    Excess,
+
+    /// <summary>A frame that something is kept beside was left.</summary>
+    Beside,
+
+    /// <summary>The frame nobody entered was left.</summary>
+    Exit,
     Count,
 }
 
@@ -460,7 +474,7 @@ internal sealed class JsCellLowering
     }
 
     /// <summary>The unit over cells, or null for one whose layout has no plan.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=E09897
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=3AFAD1
     // Broiler-Falsified-If: it depends on anything but the program
     // Broiler-Human:        PENDING
     internal static JsCellUnit? Lower(JsNativeProgramImage image, int unit, ReadOnlySpan<uint> handlers, int handsOver, JsTypedCosts? typed)
@@ -514,9 +528,22 @@ internal sealed class JsCellLowering
             lowering.Begins();
         }
 
+        // A frame's arguments are in its variables, or in its first cells if a record is made of them.
+        var flat = from == 0;
+        var parameters = ((JsFormat.FunctionFlags)row.Flags & JsFormat.FunctionFlags.BindsParameters) != 0 ? 0 : (int)row.ParameterCount;
+        var cells = Math.Max(lowering.cells, parameters);
+        var strict = ((JsFormat.FunctionFlags)row.Flags & JsFormat.FunctionFlags.Strict) != 0;
+        var arrow = ((JsFormat.FunctionFlags)row.Flags & JsFormat.FunctionFlags.Arrow) != 0;
+        var reflective = !strict && ((JsFormat.FunctionFlags)row.Flags & (JsFormat.FunctionFlags.Constructible | JsFormat.FunctionFlags.ClassConstructor)) == JsFormat.FunctionFlags.Constructible;
+        var front = suspends ? null : new UbcCellFront
+        {
+            Step = lowering.stepOf[0], First = flat ? lowering.bindings : 0, Parameters = parameters, Record = flat ? -1 : (int)row.ScopeSlots,
+            RecordRoutine = (int)JsCellRoutine.Record, OwnReceiver = arrow, ReceiverRoutine = strict || arrow ? -1 : (int)JsCellRoutine.Receiver,
+            ExcessRoutine = reflective ? (int)JsCellRoutine.Excess : -1,
+        };
         return new JsCellUnit(
-            new UbcCellUnit([.. lowering.steps], lowering.cells, handsOver), [.. lowering.loads], [.. lowering.operands], lowering.stepOf, lowering.first,
-            lowering.bindings, from == 0);
+            new UbcCellUnit([.. lowering.steps], cells, handsOver, front), [.. lowering.loads], [.. lowering.operands], lowering.stepOf, lowering.first,
+            lowering.bindings, flat);
     }
 
     // The tests a unit with a typed body begins with, whose misses go to the body that assumes nothing.
@@ -934,7 +961,7 @@ internal sealed class JsCellLowering
         });
 
     /// <summary>Puts the value at <paramref name="place"/> into <paramref name="cell"/>, which no operand stands in any more.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=7170B1
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4E9E22
     // Broiler-Falsified-If: the cell holds another value afterwards than the place stood for
     // Broiler-Human:        PENDING
     private void Assign(int cell, int place, int pc)
@@ -969,17 +996,58 @@ internal sealed class JsCellLowering
             upTo = stamps[JsPlace.PayloadOf(place)];
             pc = load.Pc;
 
-            if (load.Kind is JsCellLoadKind.Scoped or JsCellLoadKind.Global)
+            if (load.Kind == JsCellLoadKind.Scoped)
             {
-                Load(load.Kind == JsCellLoadKind.Scoped ? JsCellRoutine.LoadScoped : JsCellRoutine.LoadGlobal, pc, Pair(load.Slot, load.Outward));
+                Move(
+                    new UbcCellStep
+                    {
+                        Kind = UbcCellKind.Reach, Destination = cell, Links = load.Outward, Slot = load.Slot,
+                        Routine = (int)JsCellRoutine.LoadScoped, At = Pair(pc, cell), Operands = Pair(load.Slot, load.Outward),
+                    },
+                    upTo);
                 return;
             }
+
+            if (load.Kind == JsCellLoadKind.Global)
+            {
+                Load(JsCellRoutine.LoadGlobal, pc, Pair(load.Slot, load.Outward));
+                return;
+            }
+        }
+        else if (Stands(place) is { } stands)
+        {
+            Move(new UbcCellStep { Kind = UbcCellKind.Fetch, Destination = cell, Places = [stands] });
+            return;
         }
 
         Load(JsCellRoutine.Load, pc, Pair(place, JsPlace.None));
 
         void Load(JsCellRoutine routine, int at, long told) =>
             Move(new UbcCellStep { Kind = UbcCellKind.Call, Routine = (int)routine, At = Pair(at, cell), Operands = told, Destination = cell }, upTo);
+    }
+
+    /// <summary>The place as a step takes it, or null for one only a routine can read.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6A38DD
+    // Broiler-Falsified-If: a place only a routine can read is answered as one a step can
+    // Broiler-Human:        PENDING
+    private UbcCellPlace? Stands(int place)
+    {
+        if (place >= 0)
+        {
+            return new UbcCellPlace(place);
+        }
+
+        if (Plain(place, out var tag, out var bits))
+        {
+            return new UbcCellPlace(UbcCellPlace.Plain, tag, bits);
+        }
+
+        return JsPlace.KindOf(place) switch
+        {
+            JsPlace.This => new UbcCellPlace(UbcCellPlace.Receiver),
+            JsPlace.Constant => new UbcCellPlace(UbcCellPlace.Held, 0, (ulong)JsPlace.PayloadOf(place)),
+            _ => null,
+        };
     }
 
     /// <summary>Whether the place is a value that is no reference and is known here.</summary>
@@ -1263,7 +1331,7 @@ internal sealed class JsCellLowering
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=58580C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4D213D
     // Broiler-Falsified-If: an instruction is written as another, or its operands are taken in another order
     // Broiler-Human:        PENDING
     private void Instruction(int pc, ref int next)
@@ -1316,10 +1384,16 @@ internal sealed class JsCellLowering
 
                     if (cell < 0)
                     {
-                        LoadLate(places.Count - 1, pc);
+                        LoadLate(places.Count, pc);
                         Loads(JsCellLoadKind.Scoped, pc, Outward(pc), Operand(pc) & 0xFFFF);
-                        Routine(
-                            opcode == JsOpcode.StoreScoped ? JsCellRoutine.StoreScoped : JsCellRoutine.InitialiseScoped, pc, one: Pop(), two: loads.Count - 1);
+                        var stored = Pop();
+                        Emit(new UbcCellStep
+                        {
+                            Kind = UbcCellKind.Put, Destination = -1, Links = Outward(pc), Slot = Operand(pc) & 0xFFFF, Sense = opcode == JsOpcode.StoreScoped,
+                            Places = [Stands(stored)!.Value],
+                            Routine = (int)(opcode == JsOpcode.StoreScoped ? JsCellRoutine.StoreScoped : JsCellRoutine.InitialiseScoped),
+                            At = Pair(pc, JsPlace.None), Operands = Pair(stored, loads.Count - 1),
+                        });
                         return;
                     }
 
@@ -1503,17 +1577,18 @@ internal sealed class JsCellLowering
                     return;
                 }
 
+            case JsOpcode.Call when !InTailPosition(pc): Entered(pc, ref next, code[pc + 1] + 2); return;
             case JsOpcode.Call: Called(pc, ref next, JsCellRoutine.Call, code[pc + 1] + 2); return;
             case JsOpcode.Construct: Called(pc, ref next, JsCellRoutine.Construct, code[pc + 1] + 1); return;
 
             case JsOpcode.Return:
-                LoadLate(places.Count - 1, pc);
-                Routine(JsCellRoutine.Return, pc, one: Pop(), ends: true);
+                LoadLate(places.Count, pc);
+                Emit(new UbcCellStep { Kind = UbcCellKind.Leave, Places = [Stands(Pop())!.Value], Destination = -1, Ends = true });
                 return;
 
             case JsOpcode.ReturnUndefined:
                 LoadLate(places.Count, pc);
-                Routine(JsCellRoutine.Return, pc, one: JsPlace.Of(JsPlace.Undefined), ends: true);
+                Emit(new UbcCellStep { Kind = UbcCellKind.Leave, Places = [Stands(JsPlace.Of(JsPlace.Undefined))!.Value], Destination = -1, Ends = true });
                 return;
 
             case JsOpcode.Throw:
@@ -1667,6 +1742,36 @@ internal sealed class JsCellLowering
         var aim = Towards(pc, ref next, places.Count - count);
         var one = count > 0 ? Pop() : JsPlace.None;
         Routine(routine, pc, aim.Cell, one, says);
+        Made(aim);
+    }
+
+    /// <summary>A call that emitted code makes itself: its operands stand in cells or are known when it is made, and nothing is read on the way.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8CFD6A
+    // Broiler-Falsified-If: an operand is read after another one's reading could have changed it
+    // Broiler-Human:        PENDING
+    private void Entered(int pc, ref int next, int count)
+    {
+        LoadLate(places.Count, pc);
+
+        if (places[^count] < 0)
+        {
+            Home(places.Count - count, pc);
+        }
+
+        var aim = Towards(pc, ref next, places.Count - count);
+        var taken = new int[count];
+
+        for (var at = count - 1; at >= 0; at--)
+        {
+            taken[at] = Pop();
+        }
+
+        operands.Add(taken);
+        Emit(new UbcCellStep
+        {
+            Kind = UbcCellKind.Enter, Left = taken[0], Destination = aim.Cell, Places = Array.ConvertAll(taken[1..], place => Stands(place)!.Value),
+            Routine = (int)JsCellRoutine.Call, At = Pair(pc, aim.Cell), Operands = Pair(operands.Count - 1, plan.HeightAt(pc) - count), Continues = true,
+        });
         Made(aim);
     }
 

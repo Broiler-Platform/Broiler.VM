@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   28
-// Annotated:        28/28
+// Relevant units:   30
+// Annotated:        30/30
 // Exempt:           23
-// Human-reviewed:   0/28
+// Human-reviewed:   0/30
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         28/28
 // Resource impact:  3/10 max
-// Unverified:       28
+// Unverified:       30
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -93,8 +93,18 @@ internal sealed class UbcX86Program(X86Code code)
     internal int Entry(int unit, int index) => code.Entries[unit] is { } entries ? entries[index] : -1;
 
     /// <summary>The address of a step written over cells, or zero.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=35DFA8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=14BD60
     // Broiler-Falsified-If: an address is answered while the code is not mapped
+    // Broiler-Human:        PENDING
+    /// <summary>The address of a unit's front, or zero for one emitted code does not enter.</summary>
+    internal nint Front(int unit) => mapped is { } ready && code.Fronts[unit] > 0 ? ready.Address + code.Fronts[unit] : 0;
+
+    /// <summary>The address of code that is no unit's.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C288EE
+    // Broiler-Human:        PENDING
+    internal nint Stub(int stub) => mapped is { } ready && (uint)stub < (uint)code.Stubs.Length ? ready.Address + code.Stubs[stub] : 0;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=35DFA8
     // Broiler-Human:        PENDING
     internal nint Step(int unit, int step) =>
         mapped is { } ready && code.Steps[unit] is { } steps && (uint)step < (uint)steps.Length && steps[step] >= 0 ? ready.Address + steps[step] : 0;
@@ -193,11 +203,12 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
         program.FormState is UbcX86Program code && code.Map(mapper) != 0;
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D9DB49
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7BFE69
     // Broiler-Falsified-If: it answers an address in another program's code, or of a step nothing may arrive at
     // Broiler-Human:        PENDING
     public override nint CellAddress(UbcVerifiedProgram program, int unit, int step) =>
-        program.FormState is not UbcX86Program code ? 0 : unit < 0 ? code.Map(mapper) : code.Step(unit, step);
+        program.FormState is not UbcX86Program code || code.Map(mapper) == 0 ? 0
+            : unit < 0 ? code.Stub(step) : step < 0 ? code.Front(unit) : code.Step(unit, step);
 
     /// <inheritdoc/>
     /// <remarks>No exception crosses emitted code: a routine keeps its own and leaves, and the family throws it again.</remarks>

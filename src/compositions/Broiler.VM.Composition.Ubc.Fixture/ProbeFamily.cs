@@ -93,7 +93,7 @@ internal static class ProbeProfile
 
     /// <summary>The registration, written for and compiled against this build's contract version.</summary>
     internal static UbcFamilyRegistration<ProbeFamily> Registration { get; } =
-        new(Identity, [Table], new ProbeVerifier(), authoredUbcContractVersion: 5);
+        new(Identity, [Table], new ProbeVerifier(), authoredUbcContractVersion: 6);
 
     /// <summary>The descriptor over the bytecode emitter, as this root builds every family's.</summary>
     internal static VmProfileDescriptor Descriptor { get; } =

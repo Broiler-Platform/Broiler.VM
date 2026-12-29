@@ -328,7 +328,7 @@ internal static class WideHost
     /// cleanup callback arrives at the drain this host invokes after its last script.
     /// </remarks>
     private static VmCatalog Catalog(bool handleStress, UniversalForm? universal, UbcInstructionCounts? counts) => VmCatalog.CreateBuilder()
-        .Add(universal?.Descriptor(counts) ?? (counts is null
+        .Add(universal?.Descriptor(counts, handleStress) ?? (counts is null
             ? JavaScriptProfile.DescriptorSweepingFinalization(null, handleStress)
             : JavaScriptProfile.DescriptorComposing(new JsComposition { HandleStress = handleStress, SweepsFinalization = true, Counts = counts })))
         .Build();

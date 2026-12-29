@@ -56,17 +56,17 @@ public static class UbcBytecodeEmitter
     /// executor, written for universal bytecode contract version 2 and carrying the version this
     /// assembly was compiled against, which the descriptor factory compares with its own.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=56F9FB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C4A42B
     // Broiler-Human:        PENDING
-    public static UbcForm Form { get; } = new(UbcFormat.BytecodeForm, SemanticVersion, new UbcBytecodeExecutorFactory(), authoredUbcContractVersion: 5);
+    public static UbcForm Form { get; } = new(UbcFormat.BytecodeForm, SemanticVersion, new UbcBytecodeExecutorFactory(), authoredUbcContractVersion: 6);
 
     /// <summary>The bytecode form, every instruction of whose runs is counted in <paramref name="counts"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B2039A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AE91FC
     // Broiler-Human:        PENDING
     public static UbcForm Counting(UbcInstructionCounts counts)
     {
         ArgumentNullException.ThrowIfNull(counts);
-        return new UbcForm(UbcFormat.BytecodeForm, SemanticVersion, new UbcBytecodeExecutorFactory(null, counts), authoredUbcContractVersion: 5);
+        return new UbcForm(UbcFormat.BytecodeForm, SemanticVersion, new UbcBytecodeExecutorFactory(null, counts), authoredUbcContractVersion: 6);
     }
 
     /// <summary>

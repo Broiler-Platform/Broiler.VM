@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   22
-// Annotated:        22/22
-// Exempt:           3
-// Human-reviewed:   0/22
+// Relevant units:   23
+// Annotated:        23/23
+// Exempt:           4
+// Human-reviewed:   0/23
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         16/14
 // Resource impact:  5/10 max
-// Unverified:       22
+// Unverified:       23
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -207,6 +207,9 @@ internal sealed partial class JsEngine
     // Broiler-Human:        PENDING
     private int depthUsed;
 
+    // The levels a run over cells was given to enter frames with by itself, which are kept while it runs.
+    private int depthFloor;
+
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D56F40
     // Broiler-Human:        PENDING
     private const int DepthKept = 32;
@@ -229,7 +232,7 @@ internal sealed partial class JsEngine
         depthUsed++;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=A588BF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F1A138
     // Broiler-Falsified-If: a level is given back twice, or kept once no call stands
     // Broiler-Human:        PENDING
     private void ReleaseDepth()
@@ -238,8 +241,13 @@ internal sealed partial class JsEngine
 
         if (depthUsed == 0 || depthHeld - depthUsed > DepthKept)
         {
-            meter.ReportReleased(VmBudgetDimension.CallDepth, (ulong)(depthHeld - depthUsed));
-            depthHeld = depthUsed;
+            var kept = Math.Max(depthUsed, depthFloor);
+
+            if (depthHeld > kept)
+            {
+                meter.ReportReleased(VmBudgetDimension.CallDepth, (ulong)(depthHeld - kept));
+                depthHeld = kept;
+            }
         }
     }
 
@@ -632,9 +640,24 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>One running call of a sloppy plain function, and the depth it runs at.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=1B7490
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=FFF91E
     // Broiler-Human:        PENDING
-    private readonly record struct LegacyFrame(JsScriptFunction Function, JsValue[]? Arguments, int Count, object Holder, int Depth);
+    // The arguments of a frame that kept none: its parameters, as they are now.
+    private static JsValue[] Passed(JsEnvironment record, int count)
+    {
+        var arguments = new JsValue[count];
+
+        for (var at = 0; at < count; at++)
+        {
+            arguments[at] = record[at];
+        }
+
+        return arguments;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=46A13B
+    // Broiler-Human:        PENDING
+    private readonly record struct LegacyFrame(JsScriptFunction Function, JsValue[]? Arguments, int Count, JsEnvironment Holder, int Depth);
 
     /// <summary>The legacy <c>caller</c> of <paramref name="function"/>'s latest running call.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=9915D3
@@ -665,7 +688,7 @@ internal sealed partial class JsEngine
     /// The legacy <c>arguments</c> of <paramref name="function"/>'s latest running call: an
     /// arguments object for it, or <c>null</c> when it is not running.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=21DBF8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=CCBA64
     // Broiler-Falsified-If: it answers an object for a function that is not running, or for a call other than its latest
     // Broiler-Human:        PENDING
     internal JsValue LegacyArguments(JsScriptFunction function)
@@ -680,11 +703,11 @@ internal sealed partial class JsEngine
             }
 
             var unit = function.Program.Functions[function.Unit];
-            var record = RecordOf(in frame);
+            var record = frame.Holder;
 
             return JsValue.Object(
                 Realm.CreateArguments(
-                    frame.Arguments ?? record.Slots.AsSpan(0, frame.Count).ToArray(),
+                    frame.Arguments ?? Passed(record, frame.Count),
                     function,
                     false,
                     unit.BindsParameters ? null : record,

@@ -1450,7 +1450,10 @@ public sealed class ReviewRecordRuleTests
         //
         // AND THE REST OF JAVASCRIPT IN THAT FORM (2026-12-28, stage NAT-4) ADDED TWO: the profile's JsEngine.Instructions.cs, what single
         // instructions do for both forms, and JsEngine.CellInstructions.cs, their routines. The count read 336 before.
-        Assert.Equal(338, AssuranceSources.Files.Count);
+        //
+        // AND THE MEMORY GUEST SCOPES, FUNCTIONS AND FRAMES LIE IN (2026-12-29, stage NAT-6) ADDED FOUR: the emitter's X86CellFrames.cs, and the profile's
+        // JsMemory.cs, JsMemory.Collector.cs and JsEngine.CellRun.cs. The count read 338 before.
+        Assert.Equal(342, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

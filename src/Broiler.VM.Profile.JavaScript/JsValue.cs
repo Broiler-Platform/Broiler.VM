@@ -5,11 +5,11 @@
 // ----------------------
 // Relevant units:   34
 // Annotated:        34/34
-// Exempt:           22
+// Exempt:           23
 // Human-reviewed:   0/34
 // IP risk:          Low
-// Security risk:    Critical
-// Criteria:         4/4
+// Security risk:    High
+// Criteria:         1/1
 // Resource impact:  1/10 max
 // Unverified:       34
 //
@@ -213,47 +213,16 @@ internal readonly struct JsValue : System.IEquatable<JsValue>
     // Broiler-Human:        PENDING
     internal bool IsEmpty => Type == JsType.Empty;
 
-    /// <summary>
-    /// The value without what native code may have left beside a number or a truth: it writes a cell's number and tag, and never
-    /// its reference.
-    /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DCB5B6
-    // Broiler-Falsified-If: a plain value comes out of it with a reference
+    /// <summary>Whether a value lies in this process as <see cref="Make(out JsValue, JsType, ulong)"/> writes one: the reference, the number, the type, eight bytes each.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7018FB
     // Broiler-Human:        PENDING
-    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-    internal JsValue Sound() => Type > JsType.Number ? this : new(Type, number, null);
-
-    /// <summary>
-    /// Writes the value into a cell native code reads. A plain one is written as native code writes it, its number and its
-    /// tag and nothing else, which costs no barrier; what lies beside them means nothing.
-    /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=A0E87C
-    // Broiler-Falsified-If: a value that is a reference is written without it
-    // Broiler-Human:        PENDING
-    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-    internal static void Put(ref JsValue cell, in JsValue value)
+    internal static bool Lies()
     {
-        if (value.Type > JsType.Number)
-        {
-            cell = value;
-            return;
-        }
-
-        System.Runtime.CompilerServices.Unsafe.AsRef(in cell.number) = value.number;
-        System.Runtime.CompilerServices.Unsafe.AsRef(in cell.type) = value.Type;
-    }
-
-    /// <summary>Whether a value lies in memory as <paramref name="layout"/> says, which native code was written for.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=3362D0
-    // Broiler-Falsified-If: it answers true where the number or the tag lies elsewhere
-    // Broiler-Human:        PENDING
-    internal static unsafe bool Lies(Broiler.VM.Ubc.UbcCellLayout layout)
-    {
-        var value = Number(1.5);
+        var value = String("lies");
         ref var start = ref System.Runtime.CompilerServices.Unsafe.As<JsValue, byte>(ref value);
-        return sizeof(double) == 8 && System.Runtime.CompilerServices.Unsafe.SizeOf<JsValue>() == layout.Size &&
-            System.Runtime.CompilerServices.Unsafe.ReadUnaligned<double>(ref System.Runtime.CompilerServices.Unsafe.Add(ref start, layout.Number)) == 1.5 &&
-            System.Runtime.CompilerServices.Unsafe.Add(ref start, layout.Tag) == (byte)JsType.Number;
+        var size = System.Runtime.CompilerServices.Unsafe.SizeOf<JsValue>();
+        return size == 24 && System.Runtime.CompilerServices.Unsafe.Add(ref start, 16) == (byte)JsType.String &&
+            ReferenceEquals(System.Runtime.CompilerServices.Unsafe.As<byte, object>(ref start), value.reference);
     }
 
     /// <summary>Whether this is <c>undefined</c> or <c>null</c>.</summary>
@@ -295,6 +264,38 @@ internal readonly struct JsValue : System.IEquatable<JsValue>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=61AE29
     // Broiler-Human:        PENDING
     internal JsObject AsObject() => (JsObject)reference!;
+
+    /// <summary>Makes a value that is no reference where it is wanted: in a variable, and nowhere the collector would have to be told of.</summary>
+    /// <remarks>
+    /// <b>It is written in the pieces it is read in.</b> A value is copied sixteen bytes and then eight, and a processor waits for a copy of what it was just given in
+    /// smaller ones. <see cref="Lies"/> says that the reference, the number and the type lie in that order.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F56B1D
+    // Broiler-Human:        PENDING
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    internal static void Make(out JsValue value, JsType type, ulong bits)
+    {
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out value);
+        ref var start = ref System.Runtime.CompilerServices.Unsafe.As<JsValue, byte>(ref value);
+        System.Runtime.CompilerServices.Unsafe.WriteUnaligned(ref start, System.Runtime.Intrinsics.Vector128.Create(0UL, bits));
+        System.Runtime.CompilerServices.Unsafe.WriteUnaligned(ref System.Runtime.CompilerServices.Unsafe.Add(ref start, 16), (ulong)type);
+    }
+
+    /// <summary>Makes a value that is a reference where it is wanted.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C1BF9B
+    // Broiler-Human:        PENDING
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    internal static void Make(out JsValue value, JsType type, object reference)
+    {
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out value);
+        System.Runtime.CompilerServices.Unsafe.AsRef(in value.reference) = reference;
+        System.Runtime.CompilerServices.Unsafe.AsRef(in value.number) = 0;
+        System.Runtime.CompilerServices.Unsafe.WriteUnaligned(
+            ref System.Runtime.CompilerServices.Unsafe.Add(ref System.Runtime.CompilerServices.Unsafe.As<JsValue, byte>(ref value), 16), (ulong)type);
+    }
+
+    /// <summary>What the value refers to, or null for one that is the value alone.</summary>
+    internal object? Reference => reference;
 
     /// <summary>The object this holds, or <see langword="null"/> when it is not an object.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=4FBABA

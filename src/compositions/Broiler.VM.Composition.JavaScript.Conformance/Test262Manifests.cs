@@ -91,6 +91,12 @@ internal sealed class Test262Manifest
     /// <summary>The universal bytecode container in this host's x86-64 form.</summary>
     internal const string UniversalNative = "ubc-native";
 
+    /// <summary>
+    /// The same form with the instance's memory collected wherever it may be, and what is given back written over (stage NAT-6): a run of its own, as
+    /// <see cref="ValueStress"/> is, because what it shows is that nothing the guest reaches was forgotten.
+    /// </summary>
+    internal const string UniversalNativeStress = "ubc-native-stress";
+
     private Test262Manifest(
         VmFeatureManifestId id,
         uint formatVersion,
@@ -147,14 +153,14 @@ internal sealed class Test262Manifest
         {
             Surfaces = surfaces,
             HostSurface = host,
-            HandleStress = string.Equals(form, ValueStress, StringComparison.Ordinal),
+            HandleStress = form is ValueStress or UniversalNativeStress,
             SweepsFinalization = true,
             IntlData = Broiler.VM.Profile.JavaScript.Intl.JsCldrData.Instance,
         };
 
         return !IsUniversalForm(form) ? JavaScriptProfile.DescriptorComposing(composition)
             : JavaScriptProfile.DescriptorOverUniversalBytecode(
-                string.Equals(form, UniversalNative, StringComparison.Ordinal)
+                IsUniversalNative(form)
                     ? UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(UbcX86Emitter.HostForm!, Map))
                     : UbcBytecodeEmitter.Form,
                 composition);
@@ -162,7 +168,9 @@ internal sealed class Test262Manifest
 
     /// <summary>Whether <paramref name="form"/> is a form of the universal container rather than of the profile's own.</summary>
     internal static bool IsUniversalForm(string form) =>
-        string.Equals(form, Universal, StringComparison.Ordinal) || string.Equals(form, UniversalNative, StringComparison.Ordinal);
+        string.Equals(form, Universal, StringComparison.Ordinal) || IsUniversalNative(form);
+
+    private static bool IsUniversalNative(string form) => form is UniversalNative or UniversalNativeStress;
 
     /// <summary>
     /// The artifact in the container this run verifies: as the front end wrote it, or translated and, for the
@@ -182,7 +190,7 @@ internal sealed class Test262Manifest
 
         // This process runs what it compiles, so its verifier writes the code. A program the language refuses at
         // link time - a circular export, say - is refused there for its own fault, and that is the test's answer.
-        if (string.Equals(Form, UniversalNative, StringComparison.Ordinal))
+        if (IsUniversalNative(Form))
         {
             if (!UbcX86Emitter.TryDefer(translated, UbcX86Emitter.HostForm!, out translated, out refusal))
             {
@@ -390,7 +398,7 @@ internal sealed class Test262Manifest
         {
             failure =
                 $"`{chosenForm}` is not an output form; --form takes `{Bytecode}`, `{Native}`, " +
-                $"`{Value}`, `{ValueStress}`, `{ValueFlat}`, `{Universal}` or `{UniversalNative}`";
+                $"`{Value}`, `{ValueStress}`, `{ValueFlat}`, `{Universal}`, `{UniversalNative}` or `{UniversalNativeStress}`";
 
             return false;
         }
@@ -409,7 +417,7 @@ internal sealed class Test262Manifest
 
         if (IsUniversalForm(chosenForm) &&
             (!string.Equals(name, Default, StringComparison.Ordinal) ||
-                (string.Equals(chosenForm, UniversalNative, StringComparison.Ordinal) && UbcX86Emitter.HostForm is null)))
+                (IsUniversalNative(chosenForm) && UbcX86Emitter.HostForm is null)))
         {
             failure = $"the universal container carries {Default} alone, and its native form runs on an x86-64 process alone";
             return false;

@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   27
 // Annotated:        27/27
-// Exempt:           28
+// Exempt:           29
 // Human-reviewed:   0/27
 // IP risk:          Low
 // Security risk:    High
@@ -100,13 +100,16 @@ internal sealed partial class JsEngine
     // Broiler-Human:        PENDING
     private readonly bool valueForm;
 
+    /// <summary>Whether what guest values lie in is collected at every chance, so that a root the engine forgot is met.</summary>
+    private readonly bool handleStress;
+
     /// <summary>Creates an engine over a fresh realm.</summary>
     /// <remarks>
     /// <b>A value-form engine owns its instance's words and handles from the start</b>: one value stack
     /// and one handle table rooted by it, the table under handle-stress when the composition asked for it
     /// (JSD-0035 sections 3 and 4). Every other engine allocates neither.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=9369D3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=AAAC13
     // Broiler-Human:        PENDING
     internal JsEngine(
         IVmMeter contractMeter,
@@ -129,6 +132,7 @@ internal sealed partial class JsEngine
         capabilities = invoker;
         this.nativeForm = nativeForm || valueForm;
         this.valueForm = valueForm;
+        this.handleStress = handleStress;
         SweepsFinalization = sweepsFinalization;
 
         if (valueForm)

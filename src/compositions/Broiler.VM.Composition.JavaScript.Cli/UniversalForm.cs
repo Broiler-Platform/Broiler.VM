@@ -51,11 +51,11 @@ internal sealed class UniversalForm
     internal string Name => native ?? string.Empty;
 
     /// <summary>The profile's descriptor over this form.</summary>
-    internal VmProfileDescriptor Descriptor(UbcInstructionCounts? counts) => JavaScriptProfile.DescriptorOverUniversalBytecode(
+    internal VmProfileDescriptor Descriptor(UbcInstructionCounts? counts, bool stress) => JavaScriptProfile.DescriptorOverUniversalBytecode(
         native is not null ? UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(native, Map), counts)
             : counts is not null ? UbcBytecodeEmitter.Counting(counts)
             : UbcBytecodeEmitter.Form,
-        new JsComposition { SweepsFinalization = true });
+        new JsComposition { SweepsFinalization = true, HandleStress = stress });
 
     /// <summary>The descriptor an artifact of this container is verified under.</summary>
     internal static VmArtifactDescriptor Artifact(string caller) => new(

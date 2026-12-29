@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   7
-// Annotated:        7/7
-// Exempt:           7
-// Human-reviewed:   0/7
+// Relevant units:   5
+// Annotated:        5/5
+// Exempt:           6
+// Human-reviewed:   0/5
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         6/6
+// Criteria:         4/4
 // Resource impact:  5/10 max
-// Unverified:       7
+// Unverified:       5
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -44,13 +44,20 @@ internal sealed partial class JsEngine
     /// A throw no region of the unit catches leaves the runner as the exception it is and unwinds through
     /// here, as it unwinds through the interpreter's own frames.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=C7D0D3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=8C8D40
     // Broiler-Falsified-If: an activation is entered at another instruction, height or scope than the interpreter would enter it at
     // Broiler-Human:        PENDING
     [MethodImpl(MethodImplOptions.NoInlining)]
     private JsValue RunUniversal(JsProgram program, int unitIndex, JsEnvironment? environment, JsValue thisValue, JsValue[] actualArguments,
         JsScriptFunction? self, JsValue newTarget, JsCell? thisBinding, JsFrame? frame, bool tailCalls)
     {
+        // A FUNCTION WRITTEN OVER CELLS is run by its machine code from here to its end, and so are the ones it calls. One with
+        // a typed body begins in that, and comes to its cells only if its arguments are not what the body assumes.
+        if (OverCells && CellsOf(program, unitIndex) is { } cells && (frame is not null || !cells.Beside))
+        {
+            return RunOverCells(program, unitIndex, cells, environment, thisValue, actualArguments, self, newTarget, thisBinding, frame, tailCalls);
+        }
+
         var universal = program.Universal!;
         var shape = universal.Verified.Units[unitIndex];
         var height = shape.ValueLocals + (int)shape.Unit.MaxValueHeight + 1;
@@ -65,15 +72,8 @@ internal sealed partial class JsEngine
 
         if (frame is not null)
         {
-            if (OverCells)
-            {
-                Resume(act, frame);
-            }
-            else
-            {
-                _ = ExecuteCore<JsNativeEntry>(
-                    program, unitIndex, environment, thisValue, actualArguments, self, newTarget, thisBinding, frame, act);
-            }
+            _ = ExecuteCore<JsNativeEntry>(
+                program, unitIndex, environment, thisValue, actualArguments, self, newTarget, thisBinding, frame, act);
 
             if (act.Stack.Length < height)
             {
@@ -83,25 +83,6 @@ internal sealed partial class JsEngine
 
         var outer = UniversalActivation;
         UniversalActivation = act;
-
-        // A FUNCTION WRITTEN OVER CELLS is run by its machine code from here to its end, and so are the ones it calls. One with
-        // a typed body begins in that, and comes to its cells only if its arguments are not what the body assumes.
-        if (CellsOf(program, unitIndex) is { } cells && (frame is not null || !cells.Beside))
-        {
-            try
-            {
-                return frame is null ? RunFlattened(act, cells, environment) : RunFrame(act, cells, frame);
-            }
-            finally
-            {
-                UniversalActivation = outer;
-
-                if (frame is null)
-                {
-                    Return(act, height);
-                }
-            }
-        }
 
         try
         {
@@ -139,62 +120,6 @@ internal sealed partial class JsEngine
             }
         }
     }
-
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=F31A3A
-    // Broiler-Falsified-If: a parameter's value is left in a record the unit does not read
-    // Broiler-Human:        PENDING
-    private JsValue RunFlattened(JsNativeActivation act, JsCellUnit cells, JsEnvironment? environment)
-    {
-        Flatten(act, cells);
-
-        // Whoever asks for this call's legacy `arguments` reads the parameters where they now are.
-        if (cells.Flat && legacyFrames.Count != 0 && ReferenceEquals(legacyFrames[^1].Holder, environment))
-        {
-            legacyFrames[^1] = legacyFrames[^1] with { Holder = act };
-        }
-
-        RunCells(act);
-        return act.Result;
-    }
-
-    /// <summary>Runs a generator's or an async function's frame, whose values are in a stack of native code's own for as long as it runs.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=2C674C
-    // Broiler-Falsified-If: a frame that suspends loses a value of its stack
-    // Broiler-Human:        PENDING
-    private JsValue RunFrame(JsNativeActivation act, JsCellUnit cells, JsFrame frame)
-    {
-        var kept = act.Stack;
-        var own = frameStacks.TryPop(out var spare) && spare.Length >= cells.Cells ? spare : GC.AllocateArray<JsValue>(Math.Max(cells.Cells, 64), pinned: true);
-        kept.AsSpan(0, act.Sp).CopyTo(own);
-        act.Cells = cells;
-        act.Pin(own);
-
-        try
-        {
-            RunCells(act);
-
-            if (frame.Suspended)
-            {
-                own.AsSpan(0, Math.Min(kept.Length, cells.Cells)).CopyTo(kept);
-            }
-
-            return act.Result;
-        }
-        finally
-        {
-            act.Stack = kept;
-            Array.Clear(own, 0, cells.Cells);
-
-            if (frameStacks.Count < SpareMost)
-            {
-                frameStacks.Push(own);
-            }
-        }
-    }
-
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=DC896A
-    // Broiler-Human:        PENDING
-    private readonly Stack<JsValue[]> frameStacks = new();
 
     /// <summary>
     /// Runs the instruction at <paramref name="pc"/> when it is one a few calls make, with its inputs from

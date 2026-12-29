@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   49
-// Annotated:        49/49
-// Exempt:           30
-// Human-reviewed:   0/49
+// Relevant units:   52
+// Annotated:        52/52
+// Exempt:           33
+// Human-reviewed:   0/52
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         35/32
 // Resource impact:  5/10 max
-// Unverified:       49
+// Unverified:       52
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -405,14 +405,14 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
     }
 
     /// <summary>Runs the operation on the loop, or on the native form's emitted code.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=6740C6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=CF6CE1
     // Broiler-Falsified-If: a native form's run is answered with a step no instruction of it ended with
     // Broiler-Human:        PENDING
     private VmExecutionStep Run()
     {
         if (code is null)
         {
-            return RunLoop();
+            return counts is null ? RunLoop<UbcUncounted>() : RunLoop<UbcCounted>();
         }
 
         running = true;
@@ -654,10 +654,10 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
         : (UbcOpcode)opcode is UbcOpcode.Return or UbcOpcode.Call or UbcOpcode.Trap;
 
     /// <summary>The loop.</summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=5; Fingerprint=87B633
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=5; Fingerprint=BA91F5
     // Broiler-Falsified-If: a common row is executed with another meaning than Appendix A gives it, or a family status its row's kind does not admit is acted on rather than answered as a contract violation
     // Broiler-Human:        PENDING
-    private VmExecutionStep RunLoop()
+    private VmExecutionStep RunLoop<TPace>() where TPace : struct, IUbcPace
     {
         var activation = Activation();
         var due = 0UL;
@@ -677,7 +677,10 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
             ref readonly var ins = ref instructions.ItemRef(index);
             var row = ins.Row;
 
-            counts?.CountDispatched(row is not null, ins.Opcode);
+            if (TPace.Counts)
+            {
+                counts!.CountDispatched(row is not null, ins.Opcode);
+            }
 
             // CHARGED IN SMALL LOTS, and always before an instruction whose effect outlives a refusal or can be
             // seen from outside the operation: a family's own, a region's, a call, a return and a trap. The verdict
@@ -1570,4 +1573,32 @@ internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struc
         Words = words,
         Values = values,
     };
+}
+
+/// <summary>Whether a loop counts what it executes, known when it is compiled.</summary>
+/// <remarks>The loop is one for each answer: a question asked of a field at every instruction costs the loop registers, and it is the bytecode form's whole loop.</remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2DC4CC
+// Broiler-Human:        PENDING
+internal interface IUbcPace
+{
+    /// <summary>Whether it counts.</summary>
+    static abstract bool Counts { get; }
+}
+
+/// <summary>A loop nobody asked to count.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=27D205
+// Broiler-Human:        PENDING
+internal struct UbcUncounted : IUbcPace
+{
+    /// <inheritdoc/>
+    public static bool Counts => false;
+}
+
+/// <summary>A loop that counts every instruction it executes.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A2A6E4
+// Broiler-Human:        PENDING
+internal struct UbcCounted : IUbcPace
+{
+    /// <inheritdoc/>
+    public static bool Counts => true;
 }

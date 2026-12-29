@@ -265,14 +265,14 @@ internal static class Program
             return ExitCodes.RefusedArtifact;
         }
 
-        // HANDLE-STRESS IS THE VALUE FORM'S, so beside it a run that names no form stays where it always was.
+        // HANDLE-STRESS IS THE VALUE FORM'S AND THE x86-64 FORM'S, so beside it a run that names no form stays where it always was.
         if (asked ||
             (!declined && !slice && request.Manifest == JsFeatureManifest.Wide &&
                 (request.Form == JsOutputForm.Native || (request.Form == JsOutputForm.Bytecode && !handleStress))))
         {
-            if (slice || handleStress || request.Manifest != JsFeatureManifest.Wide || request.Form is not (JsOutputForm.Bytecode or JsOutputForm.Native))
+            if (slice || (handleStress && request.Form != JsOutputForm.Native) || request.Manifest != JsFeatureManifest.Wide || request.Form is not (JsOutputForm.Bytecode or JsOutputForm.Native))
             {
-                Console.Error.WriteLine("broiler-js: --ubc is a container of the wide surface; it goes with --native and not with --slice, --numeric, --value or --handle-stress");
+                Console.Error.WriteLine("broiler-js: --ubc is a container of the wide surface; it goes with --native and not with --slice, --numeric or --value, and with --handle-stress only beside --native");
                 return ExitCodes.Usage;
             }
 
@@ -1133,7 +1133,8 @@ internal static class Program
         Console.WriteLine("              program; what no code can be written for is refused by name");
         Console.WriteLine("  --handle-stress");
         Console.WriteLine("              run a value-form program with its handle table compacting at every");
-        Console.WriteLine("              helper call, so a word that names a handle nothing roots is an");
+        Console.WriteLine("              helper call, and an x86-64 one with its memory collected at every");
+        Console.WriteLine("              routine and written over, so that whatever nothing roots is an");
         Console.WriteLine("              internal defect by name; it changes nothing for any other form");
         Console.WriteLine("  --check     compile and verify only; do not run");
         Console.WriteLine("  --all       report every refusal in a file rather than the first");

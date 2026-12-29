@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   14
-// Annotated:        14/14
-// Exempt:           63
-// Human-reviewed:   0/14
+// Relevant units:   47
+// Annotated:        47/47
+// Exempt:           93
+// Human-reviewed:   0/47
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         2/2
+// Criteria:         5/5
 // Resource impact:  0/10 max
-// Unverified:       14
+// Unverified:       47
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -21,12 +21,11 @@ namespace Broiler.VM.Ubc;
 
 /// <summary>How a family's value lies in a cell: where its number and its tag are, and what the tags mean that an emitter reads.</summary>
 /// <remarks>
-/// A cell may hold a managed reference beside the two, and no form reads or writes that part of one: the collector moves
-/// what it points at, and nothing tells it that emitted code is there. A tag up to <see cref="LastPlain"/> says the
-/// cell's reference means nothing, whatever is in it.
+/// A cell holds no managed reference: a value that is none of the plain ones is a word that names a block of the family's
+/// memory or an entry of a table of it, so that a cell may be copied whole wherever it stands.
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=1289D1
-// Broiler-Falsified-If: the number, the tag and the reference of a cell are not where it says, or a tag up to the last plain one comes with a reference that means something
+// Broiler-Falsified-If: the number and the tag of a cell are not where it says, or a cell copied whole means something else than the one it was copied from
 // Broiler-Human:        PENDING
 public sealed class UbcCellLayout
 {
@@ -47,10 +46,28 @@ public sealed class UbcCellLayout
 
     /// <summary>The highest tag of a value that is no reference; every one below the truth value's is false.</summary>
     public required byte LastPlain { get; init; }
+
+    /// <summary>The tag of a cell that holds no value yet.</summary>
+    public required byte EmptyTag { get; init; }
+
+    /// <summary>The tag an argument nobody passed has.</summary>
+    public required byte MissingTag { get; init; }
+
+    /// <summary>The highest tag of a receiver that a unit which asks for one of its own is given the shared one for.</summary>
+    public required byte NoReceiverTag { get; init; }
+
+    /// <summary>The tag of a value a constructor may answer, and of what it made.</summary>
+    public required byte ObjectTag { get; init; }
+
+    /// <summary>The tag of a value that names a block which can be entered. A constructor may answer one too.</summary>
+    public required byte EnterTag { get; init; }
+
+    /// <summary>What entering a unit costs beside the instruction that does it.</summary>
+    public required int EnterCost { get; init; }
 }
 
 /// <summary>What one step of a cell unit does.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BDD804
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FE0049
 // Broiler-Human:        PENDING
 public enum UbcCellKind : byte
 {
@@ -92,6 +109,51 @@ public enum UbcCellKind : byte
 
     /// <summary>Calls the routine if the left cell's tag is <see cref="UbcCellStep.Tag"/>.</summary>
     Guard = 12,
+
+    /// <summary>The destination becomes a copy of the first of <see cref="UbcCellStep.Places"/>.</summary>
+    Fetch = 13,
+
+    /// <summary>
+    /// The destination becomes slot <see cref="UbcCellStep.Slot"/> of the record <see cref="UbcCellStep.Links"/> out from the frame's own; the routine
+    /// answers where there is no such record or slot, or where the slot is empty.
+    /// </summary>
+    Reach = 14,
+
+    /// <summary>
+    /// The slot becomes a copy of the first place; the routine answers where there is no such record or slot, and if <see cref="UbcCellStep.Sense"/> where the slot
+    /// is empty.
+    /// </summary>
+    Put = 15,
+
+    /// <summary>
+    /// Enters the unit the left cell names with the first place as its receiver and the others as its arguments, and the destination becomes what it answers.
+    /// The routine does it where the cell names no block that can be entered here.
+    /// </summary>
+    Enter = 16,
+
+    /// <summary>Leaves the frame, answering the first place.</summary>
+    Leave = 17,
+}
+
+/// <summary>Something a step takes that is not always a cell.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=51EA9F
+// Broiler-Human:        PENDING
+public readonly record struct UbcCellPlace(int Cell, byte Tag = 0, ulong Bits = 0)
+{
+    /// <summary>For <see cref="Cell"/>: the plain value of the place's tag and number.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6E6D06
+    // Broiler-Human:        PENDING
+    public const int Plain = -1;
+
+    /// <summary>For <see cref="Cell"/>: a cell the program holds, by the index in <see cref="Bits"/>.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=79CD01
+    // Broiler-Human:        PENDING
+    public const int Held = -2;
+
+    /// <summary>For <see cref="Cell"/>: the frame's receiver.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=92FBCB
+    // Broiler-Human:        PENDING
+    public const int Receiver = -3;
 }
 
 /// <summary>An operation on two numbers. Those on words take each number as a language's thirty-two bits of it.</summary>
@@ -237,13 +299,60 @@ public struct UbcCellStep
 
     /// <summary>The routine's third argument.</summary>
     public long Operands;
+
+    /// <summary>How many records out from the frame's own.</summary>
+    public int Links;
+
+    /// <summary>The slot of the record.</summary>
+    public int Slot;
+
+    /// <summary>What a step takes that has more than two operands, or one that is not always a cell.</summary>
+    public UbcCellPlace[]? Places;
+}
+
+/// <summary>What stands in front of a unit that can be entered from emitted code.</summary>
+/// <remarks>
+/// The arguments passed are in the unit's cells from <see cref="First"/> on, and how many there are is in the frame. Nothing else of the frame's
+/// cells has been written, so that all of them are emptied here: whatever reads a frame finds a value or none.
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=AA2738
+// Broiler-Falsified-If: a cell of the frame is read before anything was written to it
+// Broiler-Human:        PENDING
+public sealed class UbcCellFront
+{
+    /// <summary>The step the unit begins at.</summary>
+    public required int Step { get; init; }
+
+    /// <summary>The cell of the first argument.</summary>
+    public required int First { get; init; }
+
+    /// <summary>How many arguments the unit names.</summary>
+    public required int Parameters { get; init; }
+
+    /// <summary>How many slots the record has that the unit begins with, the arguments in the first of them, or minus one for a unit without one.</summary>
+    public required int Record { get; init; }
+
+    /// <summary>The routine that makes the record where emitted code cannot.</summary>
+    public required int RecordRoutine { get; init; }
+
+    /// <summary>Whether the receiver is the block's own and not the one passed.</summary>
+    public required bool OwnReceiver { get; init; }
+
+    /// <summary>The routine a receiver goes to that is plain, or minus one where any is taken as it is. One that is none at all becomes the shared one.</summary>
+    public required int ReceiverRoutine { get; init; }
+
+    /// <summary>The routine that is told of more arguments than the unit names, or minus one.</summary>
+    public required int ExcessRoutine { get; init; }
 }
 
 /// <summary>A unit written over cells: its steps, and how many cells it uses.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=925A8B
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7B3C6D
 // Broiler-Human:        PENDING
-public sealed class UbcCellUnit(ImmutableArray<UbcCellStep> steps, int cells, int handsOver = -1)
+public sealed class UbcCellUnit(ImmutableArray<UbcCellStep> steps, int cells, int handsOver = -1, UbcCellFront? front = null)
 {
+    /// <summary>What stands in front of the unit, or null for one emitted code does not enter.</summary>
+    public UbcCellFront? Front { get; } = front;
+
     /// <summary>
     /// The code offset of the instruction at which the unit's own code hands over to its cells, or minus one for a unit that is cells
     /// and nothing else. The unit's instructions are written up to it, and an arrival at it is the routine the family has for it.
@@ -281,6 +390,12 @@ public interface IUbcCellSource
     /// <summary>The routine that charges what has run up and answers one, or leaves.</summary>
     int SettleRoutine { get; }
 
+    /// <summary>The routine that charges the same where a frame nobody entered is left.</summary>
+    int ExitRoutine { get; }
+
+    /// <summary>The routine that is told that a frame something is kept beside was left, and answers where it goes on.</summary>
+    int BesideRoutine { get; }
+
     /// <summary>
     /// The unit over cells, or null for one a native form is to write from its instructions. It is a function of the
     /// program alone, because the emission is.
@@ -309,8 +424,184 @@ public static class UbcCellContext
     // Broiler-Human:        PENDING
     public const int Cells = 1;
 
-    /// <summary>The first routine's address; the others follow in order.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CBD4FC
+    /// <summary>The address of what every frame of the instance shares, laid out by <see cref="UbcShared"/>.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5613F0
     // Broiler-Human:        PENDING
-    public const int FirstRoutine = 12;
+    public const int Shared = 12;
+
+    /// <summary>The first routine's address; the others follow in order.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9167A6
+    // Broiler-Human:        PENDING
+    public const int FirstRoutine = 13;
+}
+
+/// <summary>How a block of a family's memory lies, and what names it.</summary>
+/// <remarks>
+/// <para>
+/// <b>A reference is an address and a generation</b>: the address, which is a multiple of sixteen and below two to the forty-seventh, shifted left by
+/// <see cref="AddressShift"/> less four, and the generation below it. The block's own is in its first word, and every use compares the two. A block that is
+/// given back gets another, and one whose generations are used up is never given out again, so that no reference to what a block was ever names what it became.
+/// </para>
+/// <para><b>A block never moves</b>, and its memory is the instance's until the instance ends.</para>
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=2D4C45
+// Broiler-Falsified-If: a reference is made of an address that is no multiple of sixteen or does not fit, or a stale one compares equal to a block's generation
+// Broiler-Human:        PENDING
+public static class UbcBlock
+{
+    /// <summary>How far down a reference its address is, once the address is shifted right by four.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BDCDC5
+    // Broiler-Human:        PENDING
+    public const int AddressShift = 21;
+
+    /// <summary>The bits of a generation, and the highest there is.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BB26BC
+    // Broiler-Human:        PENDING
+    public const uint Generations = (1U << AddressShift) - 1;
+
+    /// <summary>The offsets every block has: its generation and what it is.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=143962
+    // Broiler-Human:        PENDING
+    public const int Generation = 0, Kind = 4;
+
+    /// <summary>The kinds emitted code makes: nothing's, and a record.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C466AA
+    // Broiler-Human:        PENDING
+    public const int Free = 0, Record = 1;
+
+    /// <summary>A free block's: the one after it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6A1E2A
+    // Broiler-Human:        PENDING
+    public const int NextFree = 8;
+
+    /// <summary>A record's: the record outside it, how many slots it has with four bytes that are zero after them, and the slots.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=10BD8A
+    // Broiler-Human:        PENDING
+    public const int Outer = 8, Count = 16, Slots = 32;
+
+    /// <summary>
+    /// A block's that can be entered: its unit's row, the record around it, the domain it can be entered in with four bytes the frame is given after it, and
+    /// the receiver of its own.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D3A1BE
+    // Broiler-Human:        PENDING
+    public const int Row = 8, Around = 16, Domain = 24, Own = 32;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3D9D6C
+    // Broiler-Human:        PENDING
+    private static readonly int[] sizes = [48, 64, 80, 96, 128, 160, 192, 256, 384, 512, 768, 1024, 1536, 2048, 4096, 8192, 16384, 32768, 65536, 1 << 17, 1 << 18, 1 << 19, 1 << 20, 1 << 21];
+
+    /// <summary>The sizes blocks have. A list of free ones is kept for each.</summary>
+    public static System.ReadOnlySpan<int> Sizes => sizes;
+
+    /// <summary>The index of the smallest size that holds <paramref name="bytes"/>.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F1CC20
+    // Broiler-Falsified-If: the size it names is smaller than what was asked for
+    // Broiler-Human:        PENDING
+    public static int SizeOf(int bytes)
+    {
+        var at = System.Array.FindIndex(sizes, size => size >= bytes);
+        return at >= 0 ? at : throw new System.ArgumentOutOfRangeException(nameof(bytes));
+    }
+}
+
+/// <summary>What is known of a unit wherever it is entered from: a row of a table the family keeps for each program.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=FF9961
+// Broiler-Human:        PENDING
+public static class UbcUnitRow
+{
+    /// <summary>The address of the unit's front, that of the cells the program holds, and the offset of the first argument from the frame's first cell.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1612AD
+    // Broiler-Human:        PENDING
+    public const int Code = 0, Held = 8, First = 16;
+
+    /// <summary>The bytes of a row. The last eight are the family's.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AC6564
+    // Broiler-Human:        PENDING
+    public const int Bytes = 32;
+}
+
+/// <summary>What lies below a frame's first cell. The frame of a unit it enters begins behind its last.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=278412
+// Broiler-Human:        PENDING
+public static class UbcCellFrame
+{
+    /// <summary>Where the frame returns to, the first cell of the frame that entered it, the record it stands in and the block it was entered through.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3A4D3C
+    // Broiler-Human:        PENDING
+    public const int Back = -8, Before = -16, Scope = -24, Block = -32;
+
+    /// <summary>The receiver's cell, and that of what a constructor made.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E74C82
+    // Broiler-Human:        PENDING
+    public const int Receiver = -48, Made = -64;
+
+    /// <summary>The unit's row, how many arguments were passed, and the low half of the entering step's second word.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=00E2F3
+    // Broiler-Human:        PENDING
+    public const int Row = -72, Passed = -76, From = -80;
+
+    /// <summary>What a family keeps beside a frame, zero for nothing; how many records it stands in; and the four bytes of the block's behind its domain.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C9BB94
+    // Broiler-Human:        PENDING
+    public const int Beside = -84, Records = -88, Origin = -92;
+
+    /// <summary>The bytes below the first cell.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CE75F7
+    // Broiler-Human:        PENDING
+    public const int Bytes = 96;
+}
+
+/// <summary>What all frames of an instance share.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=97B3BE
+// Broiler-Human:        PENDING
+public static class UbcShared
+{
+    /// <summary>How many frames may still be entered, what entering has cost that nobody was charged for yet, and the bytes of the blocks given out.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E1C0B0
+    // Broiler-Human:        PENDING
+    public const int Depth = 0, Owed = 8, Given = 16;
+
+    /// <summary>The highest address a frame may begin at, the domain emitted code runs in, and where <see cref="UbcCellStub.Resume"/> goes.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=139180
+    // Broiler-Human:        PENDING
+    public const int StackLimit = 24, Domain = 32, Back = 40;
+
+    /// <summary>The cell a frame's answer waits in, and the shared receiver.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=606749
+    // Broiler-Human:        PENDING
+    public const int Answer = 48, Receiver = 64;
+
+    /// <summary>Eight bytes whose lowest is the tag of a number: the upper half of a cell with one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AAF9EE
+    // Broiler-Human:        PENDING
+    public const int NumberTag = 80;
+
+    /// <summary>The first free block of each size.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F348CE
+    // Broiler-Human:        PENDING
+    public const int Lists = 96;
+
+    /// <summary>The bytes of all of it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=523858
+    // Broiler-Human:        PENDING
+    public static int Bytes => Lists + (8 * UbcBlock.Sizes.Length);
+}
+
+/// <summary>The addresses of a program's code that are no unit's: what <see cref="IUbcUnitRunner.CellAddress"/> answers for unit minus one.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DA9127
+// Broiler-Human:        PENDING
+public enum UbcCellStub
+{
+    /// <summary>The routine that enters the code.</summary>
+    Entry = 0,
+
+    /// <summary>Where a frame nobody entered returns to: its answer is kept and the run ends.</summary>
+    Exit = 1,
+
+    /// <summary>Where a frame returns to that something is kept beside: a routine is told, and answers where the frame goes on.</summary>
+    Beside = 2,
+
+    /// <summary>Goes to <see cref="UbcShared.Back"/> with the shared answer, as a frame that is left does.</summary>
+    Resume = 3,
 }

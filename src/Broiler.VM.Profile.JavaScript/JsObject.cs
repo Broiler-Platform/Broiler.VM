@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   52
 // Annotated:        52/52
-// Exempt:           30
+// Exempt:           31
 // Human-reviewed:   0/52
 // IP risk:          Low
 // Security risk:    High
@@ -181,6 +181,9 @@ internal class JsObject
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=75767A
     // Broiler-Human:        PENDING
     internal JsWeakEntries? WeakEntries;
+
+    /// <summary>The entry of <see cref="JsMemory"/>'s table this object was last given, which may be another's by now, or zero.</summary>
+    internal int Listed;
 
     /// <summary>Creates an object with the given prototype.</summary>
     /// <remarks>
@@ -970,18 +973,18 @@ internal sealed class JsMappedArguments : JsObject
     /// It is a separate step so the construction's own writes of the actual arguments are ordinary
     /// writes, and cannot touch a slot the frame has already filled with the same value.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=81C8DD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=33FFED
     // Broiler-Human:        PENDING
     internal void Connect()
     {
-        for (var at = 0; at < mapped.Length && at < parameters.Slots.Length; at++)
+        for (var at = 0; at < mapped.Length && at < parameters.Count; at++)
         {
             mapped[at] = true;
         }
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=41ED81
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=362735
     // Broiler-Human:        PENDING
     internal override bool TryGetOwnProperty(string key, out JsProperty property)
     {
@@ -992,14 +995,14 @@ internal sealed class JsMappedArguments : JsObject
 
         if (IsMapped(key, out var at))
         {
-            property.Value = parameters.Slots[at];
+            property.Value = parameters[at];
         }
 
         return true;
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=31184C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=AAACF0
     // Broiler-Human:        PENDING
     internal override void SetOwnProperty(string key, JsProperty property)
     {
@@ -1022,7 +1025,7 @@ internal sealed class JsMappedArguments : JsObject
             return;
         }
 
-        parameters.Slots[at] = property.Value;
+        parameters[at] = property.Value;
 
         if (!property.Writable)
         {

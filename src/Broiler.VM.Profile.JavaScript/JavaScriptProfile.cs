@@ -855,7 +855,7 @@ public static class JavaScriptProfile
     /// identity: an image composes one container for it. A source provider the host registers answers with
     /// the same container and form, <c>eval</c> and <c>import()</c> included.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=FBBD6B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=63BDB3
     // Broiler-Falsified-If: an artifact runs in a form other than the one named
     // Broiler-Human:        PENDING
     public static VmProfileDescriptor DescriptorOverUniversalBytecode(Broiler.VM.Ubc.UbcForm form, JsComposition? composition = null)
@@ -863,9 +863,11 @@ public static class JavaScriptProfile
         ArgumentNullException.ThrowIfNull(form);
         composition ??= new JsComposition();
 
-        if (composition.NativeEmitter is not null || composition.HandleStress || composition.Counts is not null)
+        if (composition.NativeEmitter is not null || composition.Counts is not null || (composition.HandleStress && form.FormVerifier is null))
         {
-            throw new ArgumentException("a native emitter, handle stress and counts given here belong to the profile's own container", nameof(composition));
+            throw new ArgumentException(
+                "a native emitter and counts given here belong to the profile's own container, and handle stress to a form that keeps guest values in memory of its own",
+                nameof(composition));
         }
 
         var names = composition.Surfaces is { } surfaces
@@ -908,7 +910,7 @@ public static class JavaScriptProfile
             declaration,
             Broiler.VM.Ubc.UbcEmitterSet.Create(form),
             (environment, runner) => new JavaScriptExecutor(
-                Id, environment, composition.HostSurface, stress: false, composition.SweepsFinalization, intlTables, runner));
+                Id, environment, composition.HostSurface, composition.HandleStress, composition.SweepsFinalization, intlTables, runner));
     }
 
     /// <summary>The family a tool that lowers universal bytecode further reads artifacts with, every surface admitted.</summary>
@@ -916,10 +918,10 @@ public static class JavaScriptProfile
     // Broiler-Human:        PENDING
     public static Broiler.VM.Ubc.UbcFamilyRegistration UniversalRegistration => Universal([.. JsSurfaces.All]);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=2EB340
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=10297C
     // Broiler-Human:        PENDING
     private static Broiler.VM.Ubc.UbcFamilyRegistration<JsFamily> Universal(ImmutableArray<string> surfaces) =>
-        new(Id.ToString(), [JsUniversal.Table], new JsUniversalVerifier(surfaces), authoredUbcContractVersion: 5);
+        new(Id.ToString(), [JsUniversal.Table], new JsUniversalVerifier(surfaces), authoredUbcContractVersion: 6);
 
     /// <summary>
     /// The one full-arity construction, with every row filled and the language-shaped ones marked.
@@ -1160,8 +1162,8 @@ public static class JavaScriptProfile
     /// itself and once for everything it loads, and is not to be refused for the container it is in.
     /// The hard maximum is the same, and a host that states a ceiling gets the one it states.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D4DF20
-    // Broiler-Falsified-If: a dimension other than AllocatedBytes, VerifierWork, ArtifactBytes and NestedLoadBytes differs from the profile's own defaults, or a default exceeds its maximum
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=616957
+    // Broiler-Falsified-If: a dimension other than AllocatedBytes, LiveBytes, VerifierWork, ArtifactBytes and NestedLoadBytes differs from the profile's own defaults, or a default exceeds its maximum
     // Broiler-Human:        PENDING
     private static VmLimitVector UniversalDefaults(bool native)
     {
@@ -1185,6 +1187,10 @@ public static class JavaScriptProfile
             values[(int)VmBudgetDimension.AllocatedBytes] *= 2;
             values[(int)VmBudgetDimension.VerifierWork] += values[(int)VmBudgetDimension.VerifierWork] * 2;
             values[(int)VmBudgetDimension.ArtifactBytes] += 1024 * 1024;
+
+            // ITS SCOPES, FUNCTIONS AND FRAMES LIE IN MEMORY OF ITS OWN, which is charged as it is taken. The other forms leave theirs to
+            // the .NET collector and charge nothing for them.
+            values[(int)VmBudgetDimension.LiveBytes] *= 16;
         }
 
         VmLimitVector.TryCreate(values, out var vector);

@@ -3,25 +3,26 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   83
-// Annotated:        83/83
+// Relevant units:   84
+// Annotated:        84/84
 // Exempt:           0
-// Human-reviewed:   0/83
+// Human-reviewed:   0/84
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         24/24
+// Criteria:         23/23
 // Resource impact:  5/10 max
-// Unverified:       83
+// Unverified:       84
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 using Broiler.VM.Profile.JavaScript.Format;
+using Broiler.VM.Ubc;
 
 namespace Broiler.VM.Profile.JavaScript;
 
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7BBE7E
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4AD97C
 // Broiler-Human:        PENDING
-internal sealed partial class JsEngine
+internal sealed unsafe partial class JsEngine
 {
     /// <summary>The routines of the instructions that are neither control flow nor arithmetic: one each, and none that asks which it is.</summary>
     /// <remarks>
@@ -30,30 +31,30 @@ internal sealed partial class JsEngine
     /// bytecode form too. What the instruction names - a name, a flag, a count - was read when the code was written and stands behind the
     /// operands.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4AA50F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0BE0F6
     // Broiler-Human:        PENDING
-    internal sealed partial class JsCellRun
+    internal sealed unsafe partial class JsCellRun
     {
         /// <summary>What such a routine begins with: the activation, and what its step was told.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=49AD26
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E9FAEA
         // Broiler-Human:        PENDING
-        private JsNativeActivation Take(long fuel, long at, long operands, out int[] told)
+        private View Take(long fuel, long at, long operands, out int[] told)
         {
             var act = Arrive(fuel, (int)at);
-            told = act.Cells!.Operands[(int)operands];
+            told = act.Operands[(int)operands];
             return act;
         }
 
         /// <summary>The <c>arguments</c> object, joined to the parameters where the language joins them.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=AB4B50
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=5442E4
         // Broiler-Human:        PENDING
         internal nint NewArguments(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
-            var unit = act.Program.Functions[act.UnitIndex];
+            var unit = act.Row.Code;
             engine.Settle();
             return Write(act, at, JsValue.Object(engine.Realm.CreateArguments(
-                act.Arguments, act.Self, unit.IsStrict, unit.IsStrict || unit.BindsParameters ? null : act.Scopes[0], (int)unit.ParameterCount)));
+                act.Arguments, act.Self, unit.IsStrict, unit.IsStrict || unit.BindsParameters ? null : act.Own, (int)unit.ParameterCount)));
         }
 
         /// <summary><c>new.target</c>.</summary>
@@ -77,113 +78,114 @@ internal sealed partial class JsEngine
         }
 
         /// <summary>Declares a global <c>var</c> or function.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=D2AAEE
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=5D52DA
         // Broiler-Human:        PENDING
         internal nint DeclareGlobal(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             engine.Settle();
-            engine.DeclareGlobalVariable(act.Program.Names[told[0]]);
+            engine.DeclareGlobalVariable(act.Names[told[0]]);
             return 1;
         }
 
         /// <summary>Declares a global <c>let</c>, <c>const</c> or class.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=730EF0
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=C71C5B
         // Broiler-Human:        PENDING
         internal nint DeclareLexical(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             engine.Settle();
-            engine.Realm.DeclareLexical(act.Program.Names[told[0]], mutable: told[1] != 0);
+            engine.Realm.DeclareLexical(act.Names[told[0]], mutable: told[1] != 0);
             return 1;
         }
 
         /// <summary>Gives a global <c>let</c>, <c>const</c> or class its value.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=45BC34
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=92D451
         // Broiler-Human:        PENDING
         internal nint InitialiseLexical(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             var first = Read(act, told[0]);
             engine.Settle();
-            engine.InitialiseLexical(act.Program.Names[told[1]], first);
+            engine.InitialiseLexical(act.Names[told[1]], first);
             return 1;
         }
 
         /// <summary><c>delete</c> of a name nothing declares.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=F1646C
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=050C9A
         // Broiler-Human:        PENDING
         internal nint DeleteGlobal(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             engine.Settle();
-            return Write(act, at, engine.DeleteGlobal(act.Program.Names[told[0]]));
+            return Write(act, at, engine.DeleteGlobal(act.Names[told[0]]));
         }
 
         /// <summary>Enters a <c>with</c>.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=3F5EC0
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=D984E5
         // Broiler-Human:        PENDING
         internal nint PushObjectScope(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             var first = Read(act, told[0]);
             engine.Settle();
-            act.Scopes.Add(engine.ObjectScope(first, act.Scopes[^1]));
+            act.Scope = memory.ReferenceTo(engine.ObjectScope(first, act.Innermost));
+            act.Records++;
             return 1;
         }
 
         /// <summary>The object a name is found in at run time.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=2405DB
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=3D9097
         // Broiler-Human:        PENDING
         internal nint ResolveName(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             engine.Settle();
-            return Write(act, at, engine.ResolveName(act.Scopes, told[0], act.Program.Names[told[1]]));
+            return Write(act, at, engine.ResolveName(act.Innermost, told[0], act.Names[told[1]]));
         }
 
         /// <summary>Reads a name found at run time.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A078BC
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=DBF416
         // Broiler-Human:        PENDING
         internal nint LoadEvalName(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             engine.Settle();
-            return Write(act, at, engine.ReadEvalName(EvalBoundary(act.Scopes, told[0]), act.Program.Names[told[1]], told[2] != 0));
+            return Write(act, at, engine.ReadEvalName(EvalBoundary(act.Innermost, told[0]), act.Names[told[1]], told[2] != 0));
         }
 
         /// <summary>Writes a name found at run time.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=611A84
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=CBA999
         // Broiler-Human:        PENDING
         internal nint StoreEvalName(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             var first = Read(act, told[0]);
             engine.Settle();
-            engine.WriteEvalName(EvalBoundary(act.Scopes, told[1]), act.Program.Names[told[2]], first, act.Program.Functions[act.UnitIndex].IsStrictAt(act.Pc));
+            engine.WriteEvalName(EvalBoundary(act.Innermost, told[1]), act.Names[told[2]], first, act.Row.Code.IsStrictAt(act.Pc));
             return 1;
         }
 
         /// <summary>Reads a name found at run time and what a call through it has for a receiver, into two cells.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=E94012
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=72E1C3
         // Broiler-Human:        PENDING
         internal nint LoadEvalNameWithBase(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             engine.Settle();
-            var value = engine.EvalNameWithBase(EvalBoundary(act.Scopes, told[0]), act.Program.Names[told[1]], out var receiver);
-            JsValue.Put(ref act.Stack[(int)(at >> 32) + 1], in receiver);
+            var value = engine.EvalNameWithBase(EvalBoundary(act.Innermost, told[0]), act.Names[told[1]], out var receiver);
+            memory.Write((JsValueCell*)act.At + (int)(at >> 32) + 1, in receiver);
             return Write(act, at, value);
         }
 
         /// <summary><c>delete</c> of a name found at run time.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=86FD5E
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=AD28CA
         // Broiler-Human:        PENDING
         internal nint DeleteEvalName(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             engine.Settle();
-            return Write(act, at, engine.DeleteEvalName(EvalBoundary(act.Scopes, told[0]), act.Program.Names[told[1]], act.Program.Functions[act.UnitIndex].IsStrictAt(act.Pc)));
+            return Write(act, at, engine.DeleteEvalName(EvalBoundary(act.Innermost, told[0]), act.Names[told[1]], act.Row.Code.IsStrictAt(act.Pc)));
         }
 
         /// <summary>The receiver of a call through a name that was found.</summary>
@@ -199,26 +201,26 @@ internal sealed partial class JsEngine
         }
 
         /// <summary>Writes a variable eval code declared.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=77CF6E
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=16269E
         // Broiler-Human:        PENDING
         internal nint StoreEvalVariable(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             var first = Read(act, told[0]);
             engine.Settle();
-            engine.WriteEvalVariable(EvalBoundary(act.Scopes, told[1]), act.Program.Names[told[2]], first);
+            engine.WriteEvalVariable(EvalBoundary(act.Innermost, told[1]), act.Names[told[2]], first);
             return 1;
         }
 
         /// <summary>Sets a variable eval code declares.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=8937F5
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=8F683C
         // Broiler-Human:        PENDING
         internal nint SetEvalVariable(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             var first = Read(act, told[0]);
             engine.Settle();
-            engine.SetEvalVariableOf(act.Scopes[^1], told[1], act.Program.Names[told[2]], first);
+            engine.SetEvalVariableOf(act.Innermost, told[1], act.Names[told[2]], first);
             return 1;
         }
 
@@ -234,18 +236,18 @@ internal sealed partial class JsEngine
         }
 
         /// <summary>Reads a name out of a <c>with</c>'s object.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=24D18A
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=9FA523
         // Broiler-Human:        PENDING
         internal nint GetObjectBinding(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             var first = Read(act, told[0]);
             engine.Settle();
-            return Write(act, at, engine.ReadObjectBinding(first, act.Program.Names[told[1]], act.Program.Functions[act.UnitIndex].IsStrictAt(act.Pc)));
+            return Write(act, at, engine.ReadObjectBinding(first, act.Names[told[1]], act.Row.Code.IsStrictAt(act.Pc)));
         }
 
         /// <summary>Writes a name into a <c>with</c>'s object.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=02D0ED
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=869D46
         // Broiler-Human:        PENDING
         internal nint SetObjectBinding(long fuel, long at, long operands)
         {
@@ -253,12 +255,12 @@ internal sealed partial class JsEngine
             var first = Read(act, told[0]);
             var second = Read(act, told[1]);
             engine.Settle();
-            engine.WriteObjectBinding(first, act.Program.Names[told[2]], second, act.Program.Functions[act.UnitIndex].IsStrictAt(act.Pc));
+            engine.WriteObjectBinding(first, act.Names[told[2]], second, act.Row.Code.IsStrictAt(act.Pc));
             return Write(act, at, second);
         }
 
         /// <summary>A named member of an object literal.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=555433
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=F0A76F
         // Broiler-Human:        PENDING
         internal nint DefineField(long fuel, long at, long operands)
         {
@@ -266,7 +268,7 @@ internal sealed partial class JsEngine
             var first = Read(act, told[0]);
             var second = Read(act, told[1]);
             engine.Settle();
-            DefineLiteralField(first, act.Program.Names[told[2]], second);
+            DefineLiteralField(first, act.Names[told[2]], second);
             return 1;
         }
 
@@ -298,7 +300,7 @@ internal sealed partial class JsEngine
         }
 
         /// <summary>A getter or a setter of an object literal.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=A95EA6
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=054C1A
         // Broiler-Human:        PENDING
         internal nint DefineAccessor(long fuel, long at, long operands)
         {
@@ -306,7 +308,7 @@ internal sealed partial class JsEngine
             var first = Read(act, told[0]);
             var second = Read(act, told[1]);
             engine.Settle();
-            DefineLiteralAccessor(first, act.Program.Names[told[2]], second, getter: told[3] != 0);
+            DefineLiteralAccessor(first, act.Names[told[2]], second, getter: told[3] != 0);
             return 1;
         }
 
@@ -362,18 +364,18 @@ internal sealed partial class JsEngine
         }
 
         /// <summary><c>delete base.name</c>.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=C6652D
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=43CA7D
         // Broiler-Human:        PENDING
         internal nint DeleteProperty(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             var first = Read(act, told[0]);
             engine.Settle();
-            return Write(act, at, engine.DeleteNamed(first, act.Program.Names[told[1]], act.Program.Functions[act.UnitIndex].IsStrictAt(act.Pc)));
+            return Write(act, at, engine.DeleteNamed(first, act.Names[told[1]], act.Row.Code.IsStrictAt(act.Pc)));
         }
 
         /// <summary><c>delete base[key]</c>.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=A7354D
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=C3FA63
         // Broiler-Human:        PENDING
         internal nint DeleteIndex(long fuel, long at, long operands)
         {
@@ -381,19 +383,29 @@ internal sealed partial class JsEngine
             var first = Read(act, told[0]);
             var second = Read(act, told[1]);
             engine.Settle();
-            return Write(act, at, engine.DeleteIndexed(first, second, act.Program.Functions[act.UnitIndex].IsStrictAt(act.Pc)));
+            return Write(act, at, engine.DeleteIndexed(first, second, act.Row.Code.IsStrictAt(act.Pc)));
         }
 
         /// <summary>A function made of a unit where it stands.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=9D88A9
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E2BD58
         // Broiler-Falsified-If: the function sees another scope, this, new.target or home object than the one that made it has
         // Broiler-Human:        PENDING
         internal nint Closure(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
+            memory.Prepare(0);
+
+            // MOST CLOSURES ARE ONLY EVER CALLED, and one that is has no managed object. An arrow that may ask for more than `this` begins as one.
+            if ((!act.Program.Functions[told[0]].IsArrow || act.MakesPlainArrows) &&
+                memory.TryClosure(
+                    act.Program, told[0], act.Scope, (JsValueCell*)(act.At + UbcCellFrame.Receiver), *(uint*)(act.At + UbcCellFrame.Origin), (JsValueCell*)act.At + (int)(at >> 32)))
+            {
+                return 1;
+            }
+
             engine.Settle();
             return Write(act, at, JsValue.Object(engine.Realm.CreateClosure(
-                act.Program, told[0], act.Scopes[^1], act.ThisValue, act.ThisBinding, act.NewTarget, Active(act), engine.activeReferrer)));
+                act.Program, told[0], act.Innermost, act.ThisValue, act.ThisBinding, act.NewTarget, Active(act), engine.activeReferrer)));
         }
 
         /// <summary>A method, a getter or a setter of a literal or a class.</summary>
@@ -423,7 +435,7 @@ internal sealed partial class JsEngine
         }
 
         /// <summary><c>super[key]</c> that is then written: the converted key, and the value in the cell above it.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=ACA71F
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4618BC
         // Broiler-Falsified-If: the key is converted before the this binding or the home object is read
         // Broiler-Human:        PENDING
         internal nint LoadSuperPropertyKeepKey(long fuel, long at, long operands)
@@ -432,12 +444,12 @@ internal sealed partial class JsEngine
             var first = Read(act, told[0]);
             engine.Settle();
             var value = engine.ReadSuper(Active(act), act.ThisValue, act.ThisBinding, ref first);
-            JsValue.Put(ref act.Stack[(int)(at >> 32) + 1], in value);
+            memory.Write((JsValueCell*)act.At + (int)(at >> 32) + 1, in value);
             return Write(act, at, first);
         }
 
         /// <summary><c>super[key] = value</c>.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=740090
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C2FA75
         // Broiler-Falsified-If: the key is converted before the this binding or the home object is read
         // Broiler-Human:        PENDING
         internal nint StoreSuperProperty(long fuel, long at, long operands)
@@ -446,7 +458,7 @@ internal sealed partial class JsEngine
             var first = Read(act, told[0]);
             var second = Read(act, told[1]);
             engine.Settle();
-            engine.WriteSuper(Active(act), act.ThisValue, act.ThisBinding, first, second, act.Program.Functions[act.UnitIndex].IsStrictAt(act.Pc));
+            engine.WriteSuper(Active(act), act.ThisValue, act.ThisBinding, first, second, act.Row.Code.IsStrictAt(act.Pc));
             return Write(act, at, second);
         }
 
@@ -579,14 +591,14 @@ internal sealed partial class JsEngine
         }
 
         /// <summary>Refuses to destructure <c>undefined</c> and <c>null</c>.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6DBB02
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=300594
         // Broiler-Human:        PENDING
         internal nint RequireCoercible(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             var first = Read(act, told[0]);
             engine.Settle();
-            engine.RequireCoercible(first, act.Program.Names[told[1]]);
+            engine.RequireCoercible(first, act.Names[told[1]]);
             return 1;
         }
 
@@ -760,14 +772,14 @@ internal sealed partial class JsEngine
         }
 
         /// <summary>An assignment to a constant.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=189005
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=E0CA51
         // Broiler-Human:        PENDING
         internal nint ThrowImmutable(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             _ = Read(act, told[0]);
             engine.Settle();
-            engine.ThrowTypeError("Assignment to constant variable '" + act.Program.Names[told[1]] + "'");
+            engine.ThrowTypeError("Assignment to constant variable '" + act.Names[told[1]] + "'");
             return 0;
         }
 
@@ -784,7 +796,7 @@ internal sealed partial class JsEngine
         }
 
         /// <summary>A dynamic <c>import()</c>.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F648EA
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=10A645
         // Broiler-Human:        PENDING
         internal nint ImportCall(long fuel, long at, long operands)
         {
@@ -792,7 +804,7 @@ internal sealed partial class JsEngine
             var first = Read(act, told[0]);
             var second = Read(act, told[1]);
             engine.Settle();
-            return Write(act, at, engine.ImportDynamically(act.Program, act.Program.Names[told[2]], first, second));
+            return Write(act, at, engine.ImportDynamically(act.Program, act.Names[told[2]], first, second));
         }
 
         /// <summary><c>import.meta</c>.</summary>
@@ -931,7 +943,7 @@ internal sealed partial class JsEngine
         /// the instruction's own and not the next one's, so a resumption that arrives abruptly raises its throw or its return at a point the
         /// enclosing exception regions actually cover; where a normal one goes on is kept beside it.
         /// </remarks>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=83F1F0
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D3295D
         // Broiler-Falsified-If: a value of the frame's own is not in its cell when it comes back
         // Broiler-Human:        PENDING
         internal nint Suspend(long fuel, long at, long operands, JsSuspension kind)
@@ -942,25 +954,48 @@ internal sealed partial class JsEngine
             var frame = act.Frame!;
             Leave(act, frame, (int)(operands >> 32), act.Pc, (int)(at >> 32));
             frame.Suspension = kind;
-            act.Exit(value);
+            Result = value;
             return 0;
         }
 
-        /// <summary>Leaves in a suspended frame where it stands, and nothing in its cells that their tags say is not there.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=EBB00B
-        // Broiler-Falsified-If: a value of the frame's own is not in its cell when it comes back
+        // Puts the operands and the scopes where the frame keeps them, and notes where it goes on.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=EA718C
         // Broiler-Human:        PENDING
-        private static void Leave(JsNativeActivation act, JsFrame frame, int height, int pc, int after)
+        private void Leave(View act, JsFrame frame, int height, int pc, int after)
         {
-            for (var cell = 0; cell < height; cell++)
-            {
-                act.Stack[cell] = act.Stack[cell].Sound();
-            }
-
+            Save(act, frame, height);
             frame.Sp = height;
             frame.Pc = pc;
             frame.After = after;
             frame.Suspended = true;
+        }
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=FFAFEC
+        // Broiler-Human:        PENDING
+        private void Save(View act, JsFrame frame, int height)
+        {
+            for (var cell = 0; cell < height; cell++)
+            {
+                frame.Stack[cell] = memory.Read((JsValueCell*)act.At + cell);
+            }
+
+            var scopes = frame.Scopes;
+            var innermost = act.Innermost;
+
+            if (scopes.Count == act.Records && ReferenceEquals(scopes[^1], innermost))
+            {
+                return;
+            }
+
+            scopes.Clear();
+
+            for (var record = 0; record < act.Records; record++)
+            {
+                scopes.Add(innermost);
+                innermost = innermost.Parent!;
+            }
+
+            scopes.Reverse();
         }
 
         /// <summary>The end of a generator's parameters, where it stops until somebody asks for its first value.</summary>
@@ -968,7 +1003,7 @@ internal sealed partial class JsEngine
         /// THE OFFSET IS LEFT PAST THIS INSTRUCTION AND NOT AT IT, which is the opposite of what <see cref="Suspend"/> does and for the opposite
         /// reason: a yield is RE-ENTERED so that an abrupt resumption raises inside the regions covering it, and this is not re-entered at all.
         /// </remarks>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4E5425
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F5C12A
         // Broiler-Falsified-If: a body begins before its first value is asked for, or runs its parameters twice
         // Broiler-Human:        PENDING
         internal nint EnterBody(long fuel, long at, long operands)
@@ -983,7 +1018,7 @@ internal sealed partial class JsEngine
 
             frame.BindingParameters = false;
             Leave(act, frame, (int)operands, (int)(at >> 32), (int)(at >> 32));
-            act.Exit(JsValue.Undefined);
+            Result = JsValue.Undefined;
             return 0;
         }
 
@@ -992,7 +1027,7 @@ internal sealed partial class JsEngine
         /// TWO DELEGATION LOOPS AND ONE INSTRUCTION, chosen by the unit's own flag rather than by anything on the stack, which cannot change at run
         /// time.
         /// </remarks>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=72116D
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=91EEAE
         // Broiler-Falsified-If: a resumption reaches another iterator than the one delegated to
         // Broiler-Human:        PENDING
         internal nint YieldDelegate(long fuel, long at, long operands)
@@ -1002,40 +1037,35 @@ internal sealed partial class JsEngine
             var frame = act.Frame!;
             var height = (int)operands;
 
-            for (var cell = 0; cell < height; cell++)
-            {
-                act.Stack[cell] = act.Stack[cell].Sound();
-            }
-
-            // One that is resumed took its operand when it began.
+            Save(act, frame, height);
             var sp = frame.Delegating ? height - 1 : height;
-            var step = act.Program.Functions[act.UnitIndex].IsAsync
-                ? engine.DelegateAsync(frame, act.Stack, ref sp, act.Pc)
-                : engine.Delegate(frame, act.Stack, ref sp, act.Pc);
+            var step = act.Row.Code.IsAsync
+                ? engine.DelegateAsync(frame, frame.Stack, ref sp, act.Pc)
+                : engine.Delegate(frame, frame.Stack, ref sp, act.Pc);
 
             if (frame.Suspended)
             {
-                act.Exit(step);
+                Result = step;
                 return 0;
             }
 
-            JsValue.Put(ref act.Stack[height - 1], in step);
+            memory.Write((JsValueCell*)act.At + height - 1, in step);
             return 1;
         }
 
         /// <summary>The function whose home object and private names the code in <paramref name="act"/> has: an arrow's is the one around it.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=642795
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=4BE145
         // Broiler-Falsified-If: an arrow answers itself
         // Broiler-Human:        PENDING
-        private static JsScriptFunction? Active(JsNativeActivation act) =>
-            act.Self is not { } self ? null : act.Program.Functions[act.UnitIndex].IsArrow ? self.LexicalActiveFunction : self;
+        private static JsScriptFunction? Active(View act) =>
+            act.Self is not { } self ? null : act.Row.Code.IsArrow ? self.LexicalActiveFunction : self;
 
         /// <summary>The function a call in tail position is to run in the caller's place, or null when it is to be called like any other.</summary>
         /// <remarks>That the call is in tail position was found when it was written; what it calls and how this frame was entered is known here.</remarks>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DD4224
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D3C62B
         // Broiler-Falsified-If: a frame is given up for a class constructor, a generator or an async function, or by one that constructs
         // Broiler-Human:        PENDING
-        private static JsScriptFunction? Replaces(JsNativeActivation act, JsValue callee)
+        private static JsScriptFunction? Replaces(View act, JsValue callee)
         {
             if (!act.TailCalls || act.NewTarget.Type != JsType.Undefined || act.Frame is not null ||
                 callee.AsObjectOrNull() is not JsScriptFunction { IsClassConstructor: false } function)
@@ -1052,16 +1082,16 @@ internal sealed partial class JsEngine
         /// THE SPELLING SAYS DIRECT; THE VALUE DECIDES WHETHER IT IS. A program may assign to the global <c>eval</c>, and a call to whatever it now
         /// holds is an ordinary call however it is written - in tail position too.
         /// </remarks>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=E7F81E
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=8D4445
         // Broiler-Falsified-If: a call of anything but the intrinsic is evaluated in the caller's scope, or a call of it is not
         // Broiler-Human:        PENDING
-        private nint Evaluates(JsNativeActivation act, long at, JsValue callee, JsValue receiver, JsValue[] arguments, bool last)
+        private nint Evaluates(View act, long at, JsValue callee, JsValue receiver, JsValue[] arguments, bool last)
         {
             if (engine.Realm.IsEvalIntrinsic(callee))
             {
                 engine.Settle();
                 return Write(act, at, engine.EvaluateDirect(
-                    act.Program, act.UnitIndex, act.Pc, act.Scopes, arguments, act.ThisValue, act.ThisBinding, act.NewTarget, Active(act)));
+                    act.Program, act.UnitIndex, act.Pc, act.Innermost, act.Records, arguments, act.ThisValue, act.ThisBinding, act.NewTarget, Active(act)));
             }
 
             if (last && Replaces(act, callee) is { } function)

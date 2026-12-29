@@ -134,7 +134,7 @@ internal sealed partial class JsEngine
     /// instruction pointer are integers and are handed back when the step stops.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=E48C60
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=24A3ED
     // Broiler-Falsified-If: an instantiation over a per-opcode step mode runs more or fewer than one charged instruction per call, the block instantiation stops anywhere but at the first boundary after its first instruction at which JsBaselineBlocks.StopsAfter holds, or the interpreted instantiation behaves differently from the loop before it was made generic
     // Broiler-Human:        PENDING
     internal JsValue ExecuteCore<TMode>(JsProgram program, int unitIndex, JsEnvironment? environment, JsValue thisValue, JsValue[] actualArguments, JsScriptFunction? self,
@@ -578,7 +578,7 @@ internal sealed partial class JsEngine
 
 
                         case JsOpcode.ResolveName:
-                            stack[sp++] = ResolveName(scopes, code[pc + 1], names[U16(code, pc + 1)]);
+                            stack[sp++] = ResolveName(scopes[^1], code[pc + 1], names[U16(code, pc + 1)]);
                             pc += 4;
                             break;
 
@@ -588,21 +588,21 @@ internal sealed partial class JsEngine
                         // the boundary is the caller's, described by the caller's verified map.
                         case JsOpcode.LoadEvalName:
                             stack[sp++] = ReadEvalName(
-                                EvalBoundary(scopes, code[pc + 1]), names[U16(code, pc + 1)], false);
+                                EvalBoundary(scopes[^1], code[pc + 1]), names[U16(code, pc + 1)], false);
 
                             pc += 4;
                             break;
 
                         case JsOpcode.LoadEvalNameOrUndefined:
                             stack[sp++] = ReadEvalName(
-                                EvalBoundary(scopes, code[pc + 1]), names[U16(code, pc + 1)], true);
+                                EvalBoundary(scopes[^1], code[pc + 1]), names[U16(code, pc + 1)], true);
 
                             pc += 4;
                             break;
 
                         case JsOpcode.StoreEvalName:
                             WriteEvalName(
-                                EvalBoundary(scopes, code[pc + 1]),
+                                EvalBoundary(scopes[^1], code[pc + 1]),
                                 names[U16(code, pc + 1)],
                                 stack[--sp],
                                 unit.IsStrictAt(current));
@@ -611,7 +611,7 @@ internal sealed partial class JsEngine
                             break;
 
                         case JsOpcode.LoadEvalNameWithBase:
-                            stack[sp] = EvalNameWithBase(EvalBoundary(scopes, code[pc + 1]), names[U16(code, pc + 1)], out stack[sp + 1]);
+                            stack[sp] = EvalNameWithBase(EvalBoundary(scopes[^1], code[pc + 1]), names[U16(code, pc + 1)], out stack[sp + 1]);
                             sp += 2;
                             pc += 4;
                             break;
@@ -619,7 +619,7 @@ internal sealed partial class JsEngine
 
                         case JsOpcode.DeleteEvalName:
                             stack[sp++] = DeleteEvalName(
-                                EvalBoundary(scopes, code[pc + 1]), names[U16(code, pc + 1)], unit.IsStrictAt(current));
+                                EvalBoundary(scopes[^1], code[pc + 1]), names[U16(code, pc + 1)], unit.IsStrictAt(current));
 
                             pc += 4;
                             break;
@@ -629,7 +629,7 @@ internal sealed partial class JsEngine
                         // catch parameter of the same name between the call and it.
                         case JsOpcode.StoreEvalVariable:
                             WriteEvalVariable(
-                                EvalBoundary(scopes, code[pc + 1]), names[U16(code, pc + 1)], stack[--sp]);
+                                EvalBoundary(scopes[^1], code[pc + 1]), names[U16(code, pc + 1)], stack[--sp]);
 
                             pc += 4;
                             break;
@@ -1027,7 +1027,7 @@ internal sealed partial class JsEngine
 
                                 stack[sp++] = Realm.IsEvalIntrinsic(callee)
                                     ? EvaluateDirect(
-                                        program, unitIndex, current, scopes, arguments,
+                                        program, unitIndex, current, scopes[^1], scopes.Count, arguments,
                                         thisValue, thisBinding, newTarget, active)
                                     : Call(callee, receiver, arguments);
 
@@ -1046,7 +1046,7 @@ internal sealed partial class JsEngine
 
                                 stack[sp++] = Realm.IsEvalIntrinsic(callee)
                                     ? EvaluateDirect(
-                                        program, unitIndex, current, scopes, spread,
+                                        program, unitIndex, current, scopes[^1], scopes.Count, spread,
                                         thisValue, thisBinding, newTarget, active)
                                     : Call(callee, receiver, spread);
 

@@ -48,7 +48,10 @@ js.multiply js.divide js.remainder js.exponent js.negate js.tonumber js.not js.b
 js.greaterthan js.greaterthanorequal js.strictequals js.strictnotequals js.looseequals js.loosenotequals js.bitwiseor
 js.bitwiseand js.bitwisexor js.shiftleft js.shiftright js.shiftrightunsigned js.typeof js.jumpiffalse js.jumpiftrue
 js.tonumeric js.increment js.decrement js.pick""".split()
-COVERS = {"nat-3": CORE}
+
+# From NAT-4 on nothing at all may be dispatched, whatever it is called.
+EVERYTHING = None
+COVERS = {"nat-3": CORE, "nat-6": EVERYTHING}
 
 
 def programs():
@@ -117,7 +120,7 @@ def valid(name, program, control, candidate, covers):
         said.append(f"{name}: the native form completed at one less than the smallest allowance")
 
     _, _, counts, _ = child(candidate, "--native", program, "--count")
-    left = [kind for kind in re.findall(r"dispatched (\S+) \d+", counts) if kind in covers]
+    left = [kind for kind in re.findall(r"dispatched (\S+) \d+", counts) if covers is EVERYTHING or kind in covers]
 
     if left or "instructions emitted=" not in counts:
         said.append(f"{name}: dispatched, though the stage covers them: {' '.join(left) or 'no count was printed'}")

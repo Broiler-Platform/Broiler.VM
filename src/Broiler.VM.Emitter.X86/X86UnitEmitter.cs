@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   59
 // Annotated:        59/59
-// Exempt:           22
+// Exempt:           24
 // Human-reviewed:   0/59
 // IP risk:          Low
 // Security risk:    Critical
@@ -23,10 +23,16 @@ using Broiler.VM.Ubc;
 namespace Broiler.VM.Emitter.X86;
 
 /// <summary>The emitted bytes of a program, and where in them execution may enter.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=475E67
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=B42150
 // Broiler-Human:        PENDING
-internal sealed class X86Code(byte[] bytes, int[] units, int[][] entries, int[][] steps)
+internal sealed class X86Code(byte[] bytes, int[] units, int[][] entries, int[][] steps, int[] fronts, int[] stubs)
 {
+    /// <summary>Per unit written over cells, where a call from emitted code enters, or minus one.</summary>
+    internal int[] Fronts { get; } = fronts;
+
+    /// <summary>The offsets of the code that is no unit's, by <see cref="UbcCellStub"/>.</summary>
+    internal int[] Stubs { get; } = stubs;
+
     /// <summary>Per unit written over cells, the offset execution may arrive at a step, or minus one.</summary>
     internal int[][] Steps { get; } = steps;
 
@@ -60,9 +66,9 @@ internal static class X86Layout
     // Broiler-Human:        PENDING
     internal const int Settle = 0, Words = Broiler.VM.Ubc.UbcCellContext.Cells * 8, Call = 16, Return = 24, Trap = 32, Routine = 40, Top = 48;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BD9E07
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4A14F5
     // Broiler-Human:        PENDING
-    internal const int FrameLimit = 56, WordsStart = 64, WordLimit = 72, Code = 80, FrameFuel = 88, Regions = Broiler.VM.Ubc.UbcCellContext.FirstRoutine * 8;
+    internal const int FrameLimit = 56, WordsStart = 64, WordLimit = 72, Code = 80, FrameFuel = 88, Regions = Broiler.VM.Ubc.UbcCellContext.Shared * 8;
 
     /// <summary>How many regions the context holds, by index: each an address and a count of elements.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B1FAE8
@@ -221,7 +227,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>Writes every unit of <paramref name="program"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=F7DE10
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=B0E51C
     // Broiler-Falsified-If: two calls over one program answer different bytes
     // Broiler-Human:        PENDING
     internal static X86Code? Emit(UbcVerifiedProgram program, bool windows, int alignment, ulong bound = 0, Predicate<ulong>? pays = null)
@@ -231,6 +237,7 @@ internal sealed class X86UnitEmitter
         var units = new int[program.Units.Length];
         var entries = new int[units.Length][];
         var steps = new int[units.Length][];
+        var fronts = new int[units.Length];
         emitter.Begin(program);
         var source = program.FamilyState as IUbcCellSource;
         var cells = source is null ? null : new X86CellEmitter(emitter.asm, source, windows, emitter.leave);
@@ -249,6 +256,7 @@ internal sealed class X86UnitEmitter
             if (written is not null)
             {
                 steps[unit] = cells!.Write(written);
+                fronts[unit] = written.Front is { } front ? cells.Write(front) : -1;
             }
         }
 
@@ -260,7 +268,7 @@ internal sealed class X86UnitEmitter
             return null;
         }
 
-        return new X86Code(emitter.asm.Finish(), units, entries, steps);
+        return new X86Code(emitter.asm.Finish(), units, entries, steps, fronts, cells?.StubAt ?? []);
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=4DF65D

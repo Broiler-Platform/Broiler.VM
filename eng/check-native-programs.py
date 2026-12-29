@@ -7,7 +7,8 @@
 
 Each program runs once in either form. The two have to print the same, end the same way and execute the same number of
 instructions. For every third program that ends, the smallest allowance of fuel the bytecode form completes on is found, and the
-native form has to complete on it and be refused on one less (`--fuel-every`).
+native form has to complete on it and be refused on one less (`--fuel-every`). Each runs once more with the instance's memory collected at
+every routine and written over (`--stress-every`), and has to say the same.
 
 A program that differs is written to --keep, and its seed says how to make it again. No program is kept otherwise.
 """
@@ -349,17 +350,129 @@ def language(r):
     return "\n".join(text) + "\n"
 
 
-def run(host, form, program, fuel=FUEL):
+def closures(r):
+    """Functions that keep each other's variables, are kept by objects and the library, and are called with too few and too many arguments, deep and through throws."""
+    names = [0]
+
+    def fresh(prefix):
+        names[0] += 1
+        return f"{prefix}{names[0]}"
+
+    def value(scope, calls, depth):
+        def v():
+            return value(scope, calls, depth - 1)
+
+        kind = r.randrange(5) if depth <= 0 else r.randrange(26)
+
+        if kind < 3 and scope:
+            return r.choice(scope)
+        if kind < 5:
+            return r.choice(["0", "1", "-2", "0.5", "'s'", "undefined", "null", "true", "[1, 2]", "7n"])
+        if kind < 8:
+            return f"({v()} {r.choice(['+', '-', '*', '===', '<', '&&', '||', ','])} {v()})"
+        if kind < 14 and calls:
+            return f"call({r.choice(calls)}, {', '.join(v() for _ in range(r.randrange(4)))})"
+        if kind < 16 and calls:
+            return f"{r.choice(calls)}({', '.join(v() for _ in range(r.randrange(5)))})"
+        if kind == 16:
+            name = fresh("p")
+            return f"(({name}, {name}b) => tag({value(scope + [name, name + 'b'], calls, depth - 1)}))({v()})"
+        if kind == 17:
+            return f"[{v()}, {v()}, {v()}].map(function (x, i) {{ return tag({value(scope + ['x', 'i'], calls, depth - 1)}); }}).map(show).join()"
+        if kind == 18:
+            return f"new Maker({v()}, {v()}).get({v()})"
+        if kind == 19:
+            return f"keep({v()})"
+        if kind == 20:
+            return f"[3, 1, 2].sort((x, y) => (tag({v()}), x - y)).join()"
+        if kind == 21:
+            return f"table.get({v()} === 1 ? 'a' : 'b')({v()})"
+        if kind == 22:
+            return f"attempt(() => {v()})"
+        if kind == 23:
+            return f"down({r.randrange(1, 60)}, () => {v()})"
+        if kind == 24:
+            return f"attempt(() => {{ throw {v()}; }})"
+        return v()
+
+    def body(scope, calls, depth, strict):
+        lines, scope, calls = [], list(scope), list(calls)
+
+        for _ in range(r.randrange(2, 6)):
+            kind = r.randrange(17)
+
+            if kind < 4:
+                name = fresh("v")
+                lines.append(f"{r.choice(['let', 'var', 'let'])} {name} = {value(scope, calls, 2)};")
+                scope.append(name)
+            elif kind < 7 and depth > 0:
+                name, parameters = fresh("f"), [fresh("a") for _ in range(r.randrange(4))]
+                inner = body(scope + parameters, calls + ([name] if r.random() < 0.2 else []), depth - 1, strict)
+                shape = r.randrange(4)
+                if shape == 0:
+                    lines.append(f"function {name}({', '.join(parameters)}) {{ if (--budget < 0) return 0; {inner} }}")
+                elif shape == 1:
+                    lines.append(f"const {name} = ({', '.join(parameters)}) => {{ if (--budget < 0) return 0; {inner} }};")
+                elif shape == 2:
+                    lines.append(f"const {name} = function ({', '.join(parameters)}) {{ if (--budget < 0) return 0; log(show(this) , arguments.length); {inner} }};")
+                else:
+                    lines.append(f"const {name} = {{ m({', '.join(parameters)}) {{ if (--budget < 0) return 0; {inner} }} }}.m;")
+                calls.append(name)
+            elif kind < 9 and scope:
+                lines.append(f"{r.choice(scope)} {r.choice(['=', '+=', '='])} {value(scope, calls, 2)};" if r.random() < 0.8 else f"log({r.choice(scope)});")
+            elif kind == 9:
+                name = fresh("i")
+                lines.append(f"for (let {name} = 0; {name} < {r.randrange(1, 5)}; {name}++) {{ later.push(() => {name} + {value(scope, [], 1)}); {name} += {r.choice(['0', '0', '1'])}; }}")
+            elif kind == 10:
+                name = fresh("o")
+                lines.append(f"const {name} = {{ n: {value(scope, calls, 1)}, self: null, back: () => {name} }}; {name}.self = {name}; table.set({r.choice(['name', chr(39) + 'c' + chr(39)])}, {name}.back);".replace("name,", "'d',"))
+            elif kind == 11:
+                lines.append(f"try {{ log({value(scope, calls, 2)}); throw {value(scope, calls, 1)}; }} catch (e) {{ later.push(() => e); }} finally {{ log({value(scope, calls, 1)}); }}")
+            elif kind == 12 and scope:
+                lines.append(f"later.push(() => {{ {r.choice(scope)} = {value(scope, [], 1)}; return {r.choice(scope)}; }});")
+            elif kind == 13:
+                lines.append(f"for (const g of spill({value(scope, calls, 1)})) log(g());")
+            else:
+                lines.append(f"log({value(scope, calls, 2)});")
+
+        lines.append(f"return {r.choice(calls) if calls and r.random() < 0.3 else value(scope, calls, 2)};")
+        return " ".join(lines)
+
+    text = [
+        "let budget = 900, lines = 0; const later = [], kept = [], table = new Map([['a', x => x], ['b', (x, y) => y]]);",
+        "function show(x) { return x === null ? 'null' : typeof x === 'object' ? (Array.isArray(x) ? 'array' + x.length : 'object') : typeof x === 'function' ? 'function' + x.length : typeof x + ':' + String(x); }",
+        "function log(...xs) { if (lines++ < 400) print(xs.map(show).join(' ')); }",
+        "function tag(x) { return x; }",
+        "function attempt(g) { try { return g(); } catch (e) { return e instanceof Error ? e.name : e; } }",
+        "function call(g, a, b, c) { return --budget < 0 ? 0 : typeof g === 'function' ? attempt(() => g(a, b, c)) : 'no'; }",
+        "function keep(x) { kept.push(() => x); if (kept.length > 20) kept.shift(); return kept[0](); }",
+        "function down(n, g) { return n === 0 ? g() : down(n - 1, g); }",
+        "function* spill(x) { let n = 0; const up = () => { n++; return x; }; yield up; yield () => n; try { yield up; } finally { log(n); } }",
+        "function Maker(a, b) { let hidden = a; this.get = function (c) { const old = hidden; hidden = c; return b === undefined ? old : b; }; if (a === 0) return { get: () => 'other' }; }",
+    ]
+
+    for index in range(r.randrange(2, 5)):
+        strict = r.random() < 0.4
+        parameters = ["a", "b", "c"][:r.randrange(4)]
+        text.append(f"function F{index}({', '.join(parameters)}) {{ {chr(39) + 'use strict' + chr(39) + ';' if strict else ''} {body(parameters, [f'F{at}' for at in range(index)], 2, strict)} }}")
+        for _ in range(3):
+            text.append(f"budget = 300; log(attempt(() => {r.choice(['', 'new '])}F{index}({', '.join(value([], [], 1) for _ in range(r.randrange(5)))})));")
+
+    text.append("for (let i = 0; i < later.length && i < 40; i++) { budget = 50; log(attempt(later[i])); } log(kept.length, later.length);")
+    return "\n".join(text) + "\n"
+
+
+def run(host, form, program, fuel=FUEL, *options):
     ran = subprocess.run(
-        [*host, "--quiet", "--count", form, "--fuel", str(fuel), "--wall", "60000", program],
+        [*host, "--quiet", "--count", form, *options, "--fuel", str(fuel), "--wall", "60000", program],
         capture_output=True, text=True, encoding="utf-8", errors="replace")
     counted = re.search(r"instructions emitted=(\d+) routine=(\d+) dispatched=(\d+)", ran.stderr)
     said = re.sub(r"broiler-js:( +(routine|dispatched)| instructions emitted).*\n", "", ran.stderr)
     return ran.returncode, ran.stdout, said, sum(map(int, counted.groups())) if counted else -1
 
 
-def compare(host, seed, folder, every):
-    make = (numbers, scopes, language, language)[seed % 4]
+def compare(host, seed, folder, every, stress):
+    make = (numbers, scopes, language, closures)[seed % 4]
     program = os.path.join(folder, f"{make.__name__}-{seed}.js")
     text = make(random.Random(seed))
 
@@ -388,6 +501,15 @@ def compare(host, seed, folder, every):
             elif run(host, "--native", program, low - 1)[:2] == one[:2]:
                 why = f"native completed on less than {low}, the smallest fuel bytecode completes on"
 
+    if why is None and stress and seed % stress == 0:
+        # What nothing roots is collected at every routine and written over, and the program has to say the same.
+        three = run(host, "--native", program, FUEL, "--handle-stress")
+
+        # A program of many routines over much that lives is collected longer than it is given: that says nothing.
+        if ended and three != one[:3] + (two[3],) and not (three[0] == 5 and "WallClock" in three[2]):
+            lines = zip((one[1] + one[2]).split("\n"), (three[1] + three[2]).split("\n"))
+            why = f"under stress: exit {one[0]} and {three[0]}; " + next((f"`{a[:100]}` in bytecode, `{b[:100]}` in native" for a, b in lines if a != b), "one says more")
+
     return seed, text, why, one[1].count("\n"), "SyntaxError" in one[2][:200]
 
 
@@ -397,6 +519,7 @@ def main():
     parser.add_argument("--programs", type=int, default=300)
     parser.add_argument("--seed", type=int, default=1, help="the first program's; the others follow it")
     parser.add_argument("--fuel-every", type=int, default=3, help="of how many programs one has its smallest fuel looked for, which runs it forty times; 0 for none")
+    parser.add_argument("--stress-every", type=int, default=1, help="of how many programs one is run with its memory collected wherever it may be; 0 for none")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--keep", help="a folder for the programs that differ")
     arguments = parser.parse_args()
@@ -407,7 +530,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="broiler-native-programs-") as folder, \
             concurrent.futures.ThreadPoolExecutor(arguments.jobs) as pool:
         for seed, text, why, printed, syntax in pool.map(
-                lambda seed: compare(host, seed, folder, arguments.fuel_every), range(arguments.seed, arguments.seed + arguments.programs)):
+                lambda seed: compare(host, seed, folder, arguments.fuel_every, arguments.stress_every), range(arguments.seed, arguments.seed + arguments.programs)):
             lines += printed
             refused += syntax
 
