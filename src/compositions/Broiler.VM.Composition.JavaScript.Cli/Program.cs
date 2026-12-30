@@ -260,18 +260,19 @@ internal static class Program
             return ExitCodes.Usage;
         }
 
-        if (request.Form == JsOutputForm.Native && request.Backend.Length == 0)
-        {
-            Console.Error.WriteLine("broiler-js: --native: " + UniversalForm.Unrunnable(string.Empty));
-            return ExitCodes.RefusedArtifact;
-        }
-
         var wide = !slice && request.Manifest == JsFeatureManifest.Wide;
 
+        // WHAT WAS ASKED IS JUDGED BEFORE THE MACHINE IS, so that a request no machine serves is answered alike on all of them.
         if (declined && wide && request.Form == JsOutputForm.Native)
         {
             Console.Error.WriteLine("broiler-js: --no-ubc names the profile's own container, which has no machine code for the wide surface; --native alone runs it as machine code");
             return ExitCodes.Usage;
+        }
+
+        if (request.Form == JsOutputForm.Native && request.Backend.Length == 0)
+        {
+            Console.Error.WriteLine("broiler-js: --native: " + UniversalForm.Unrunnable(string.Empty));
+            return ExitCodes.RefusedArtifact;
         }
 
         if (handleStress && !(wide && request.Form == JsOutputForm.Native))
