@@ -197,6 +197,25 @@ jobs:
           Start-Sleep -Seconds 3
           (Get-ProcessMitigation -Id $host1.Id).UserShadowStack | Format-List
           Stop-Process -Id $host1.Id -Force -ErrorAction SilentlyContinue
+
+      # AND THEN IT IS ENFORCED STRICTLY, for the one program that runs emitted code here: the system ends the process
+      # at the first return that does not go back to the call it answers, in emitted code as anywhere. The programs run in
+      # both forms, so a runtime that did not live with it would end in the bytecode form as well.
+      - name: JavaScript programs under a shadow stack that forgives nothing
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $name = 'Broiler.VM.Composition.JavaScript.Cli.exe'
+          $exe = "src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/$name"
+          Set-ProcessMitigation -Name $name -Enable UserShadowStack, UserShadowStackStrictMode
+          $host1 = Start-Process $exe -ArgumentList '--ubc', '--fuel', '100000000000', 'src/tests/cli/limits/a-loop-that-does-not-end.js' -PassThru -WindowStyle Hidden
+          Start-Sleep -Seconds 3
+          (Get-ProcessMitigation -Id $host1.Id).UserShadowStack | Format-List
+          Stop-Process -Id $host1.Id -Force -ErrorAction SilentlyContinue
+          python eng/check-native-programs.py --programs 48 --fuel-every 0 --jobs 4
+          $code = $LASTEXITCODE
+          Set-ProcessMitigation -Name $name -Remove
+          exit $code
       - name: The universal bytecode's own family
         run: python eng/check-native-form.py fixture
       - name: WebAssembly, and its pinned suite in both forms

@@ -350,6 +350,7 @@ internal static class NativeChecks
         }
 
         int walks = 0, through = 0, least = int.MaxValue;
+        var first = string.Empty;
         var probe = new FixtureProbe
         {
             Inner = form,
@@ -367,6 +368,12 @@ internal static class NativeChecks
 
                 walks++;
 
+                if (first.Length == 0)
+                {
+                    var known = !OperatingSystem.IsWindows() ? "not asked" : RtlLookupFunctionEntry((ulong)start + 64, out var begins, 0) == 0 ? "no" : begins == (ulong)start ? "yes" : "as another's";
+                    first = $"the first gave {places.Count} places, the emitted one at {inside}; an entry for the code is known: {known}";
+                }
+
                 if (own && inside >= 0 && places.Count - inside > 3 && !places.Skip(inside + 1).Any(place => place > start && place < end))
                 {
                     through++;
@@ -379,7 +386,7 @@ internal static class NativeChecks
         using var runtime = FixtureHost.Runtime(limits => limits[(int)VmBudgetDimension.Fuel] = 200_000, descriptor: probe.Descriptor());
         var answer = FixtureHost.Transcript(runtime, Compile(program, Host)!, program.Entry);
         return (Name, through > 0 && (through == walks || OperatingSystem.IsWindows()),
-            $"{through} of {walks} walks out of a charge of fuel came through one emitted frame to its callers, {(through > 0 ? least : 0)} of them at the least; the run answered '{answer}'");
+            $"{through} of {walks} walks out of a charge of fuel came through one emitted frame to its callers, {(through > 0 ? least : 0)} of them at the least; {first}; the run answered '{answer}'");
 
         static List<nint> Unwound()
         {
@@ -429,6 +436,9 @@ internal static class NativeChecks
 
     [DllImport("kernel32.dll", ExactSpelling = true)]
     private static extern ushort RtlCaptureStackBackTrace(uint skipped, uint wanted, [Out] nint[] places, nint hash);
+
+    [DllImport("kernel32.dll", ExactSpelling = true)]
+    private static extern nint RtlLookupFunctionEntry(ulong at, out ulong start, nint history);
 
     // ---- primitives and random programs --------------------------------------------------------------
 

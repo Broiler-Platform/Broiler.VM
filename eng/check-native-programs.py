@@ -583,7 +583,7 @@ def objects(r):
 
     def story():
         """An instruction gets used to something, that something changes, and the instruction is met again."""
-        key, warm, kind = r.choice(keys), r.choice([2, 3, 5]), r.randrange(9)
+        key, warm, kind = r.choice(keys), r.choice([2, 3, 5]), r.randrange(10)
         again = f"for (let w = 0; w < {warm}; w++) "
 
         if kind == 0:
@@ -608,6 +608,10 @@ def objects(r):
             return f"{{ const o = {{ y: 0, {key}: 1 }}; {again}set_{key}(o, w); Object.defineProperty(o, '{key}', {{ writable: false }}); set_{key}(o, 9); log(o.{key}); {again}{{ const n = {{ y: 0, {key}: 1 }}; set_{key}(n, w); log(n.{key}); }} }}"
         if kind == 7:
             return f"{{ const c = new Uint8ClampedArray(3); {again}{{ put(c, w % 3, w + {r.choice(['0.5', '1.5', '253.5', '-1.2', '1e10'])}); log(at(c, w % 3)); }} }}"
+        if kind == 8:
+            # A field is added so often that the instruction knows where to, and then something up the chain answers for its name.
+            answers = r.choice(["set(v) { tick(show(v)); }", "get() { return 5; }", "value: 1, writable: false", "value: 2, writable: true"])
+            return f"{{ const p = {{ {r.choice(['', 'x: 1'])} }}; {again}{{ const o = Object.create(p); o.y = w; set_{key}(o, w); log(Object.keys(o).join()); }} Object.defineProperty(p, '{key}', {{ {answers}, configurable: true }}); {again}{{ const o = Object.create(p); o.y = w; set_{key}(o, 9); log(Object.keys(o).join(), o.{key}, ticks); }} }}"
         # Only the library holds it, by what is above it, while enough is made for a collection.
         return f"(() => {{ const s = Symbol('s'), o = {{ y: {{ z: 1 }} }}; o.y[s] = 5; o.y.w = o; table.set('deep', o); }})(); if (n < 2) for (let w = 0; w < {r.choice([3, 90])}; w++) junk = [new Array(400).fill(w).map(x => ({{ x }})), junk && 1]; {{ const o = table.get('deep'), s = Object.getOwnPropertySymbols(o.y)[0]; log(show(table.get('deep').y[s]), table.get('deep').y.w === o); }}"
 
@@ -837,7 +841,14 @@ def told(host, name):
 
     for form in ("--ubc", "--native"):
         began = time.monotonic()
-        ran = subprocess.run([*host, form, "--fuel", "1000000000000", "--wall", "400" if endless else "60000", program], capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+        try:
+            ran = subprocess.run(
+                [*host, form, "--fuel", "1000000000000", "--wall", "400" if endless else "60000", program],
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90)
+        except subprocess.TimeoutExpired:
+            return f"still running after 90 s in {'bytecode' if form == '--ubc' else 'native'}"
+
         answers.append(((ran.returncode, ran.stdout, ran.stderr), time.monotonic() - began))
 
     (one, slow), (two, fast) = answers
