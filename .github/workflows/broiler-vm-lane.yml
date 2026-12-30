@@ -214,7 +214,7 @@ jobs:
           Stop-Process -Id $host1.Id -Force -ErrorAction SilentlyContinue
           python eng/check-native-programs.py --programs 48 --fuel-every 0 --jobs 4
           $code = $LASTEXITCODE
-          Set-ProcessMitigation -Name $name -Remove
+          Set-ProcessMitigation -Name $name -Disable UserShadowStackStrictMode
           exit $code
       - name: The universal bytecode's own family
         run: python eng/check-native-form.py fixture
