@@ -23,8 +23,8 @@ See the [execution-mode table](roadmap.backends.md#current-execution-behavior-20
 compile options and platform limits. A single host invocation and a Native AOT host are neither
 evidence of general JavaScript execution without interpreter dispatch nor a support claim.
 *(Revised 2026-12-30.)* Since 2026-12-28 the command line's default is the universal container in its bytecode form, and `--native` names that
-container's machine code, x86-64 and since [JSC-350](roadmap.corrections.md#jsc-350) arm64, in which every guest instruction is machine code or a call of one compiled routine, the matching of regular
-expressions excepted. The paragraph above is about the profile's own container, whose forms are as it says.
+container's machine code, x86-64 and since [JSC-350](roadmap.corrections.md#jsc-350) arm64, in which every guest instruction is machine code or a call of one compiled routine, and a pattern has code of its own
+([JSC-351](roadmap.corrections.md#jsc-351)). The paragraph above is about the profile's own container, whose forms are as it says.
 
 **Its vocabulary never reads as a bare yes.** A row is one of: **Implemented** (the checkout does it,
 and the evidence cell names what shows it), **Implemented, partly** (with what is missing named),

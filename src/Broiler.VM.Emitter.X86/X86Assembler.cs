@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   32
-// Annotated:        32/32
+// Relevant units:   33
+// Annotated:        33/33
 // Exempt:           25
-// Human-reviewed:   0/32
+// Human-reviewed:   0/33
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         13/13
 // Resource impact:  2/10 max
-// Unverified:       32
+// Unverified:       33
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -266,6 +266,11 @@ internal sealed class X86Assembler
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=ACCDDE
     // Broiler-Human:        PENDING
     internal int Mark => named;
+
+    /// <summary>Where <paramref name="label"/> was bound.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=27A2DF
+    // Broiler-Human:        PENDING
+    internal int At(int label) => labels[label];
 
     // Fills in the distances whose labels are both bound.
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=66ECB5

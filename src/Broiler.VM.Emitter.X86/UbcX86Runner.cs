@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   30
-// Annotated:        30/30
+// Relevant units:   31
+// Annotated:        31/31
 // Exempt:           23
-// Human-reviewed:   0/30
+// Human-reviewed:   0/31
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         28/28
+// Criteria:         29/29
 // Resource impact:  3/10 max
-// Unverified:       30
+// Unverified:       31
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -232,6 +232,23 @@ internal sealed unsafe class UbcX86Runner(UbcMachineForm form, UbcCodeMapper map
         {
             ((delegate* unmanaged<long*, nint, void>)(nint)laid[UbcCellContext.Entry])(laid, address);
         }
+    }
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=EF8174
+    // Broiler-Falsified-If: code is written or mapped for a form this process does not run
+    // Broiler-Human:        PENDING
+    public override UbcPatternCode? Write(UbcPattern pattern)
+    {
+        ArgumentNullException.ThrowIfNull(pattern);
+
+        if (!form.Runs)
+        {
+            return null;
+        }
+
+        var code = form.Write(pattern);
+        return mapper(code.Bytes.AsSpan(0, code.Length)) is { } mapped ? new UbcX86Pattern(pattern, code, mapped) : null;
     }
 
     /// <inheritdoc/>

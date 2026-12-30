@@ -43,8 +43,8 @@ SJL-9.4: it read "but three", before `Broiler.ECMAScript.Intl` joined the list; 
 it read "but four", before `Broiler.ECMAScript.Frontend` joined it; revised 2026-12-24, at SJL-11.4: it read "but five", before
 `Broiler.Regex` joined it)*:
 
-- `Broiler.Regex`, the regular-expression library, which `Broiler.VM.Profile.JavaScript` and `.Compiler` declare at `0.1.0-preview.6` since
-  2026-12-24, published to nuget.org from Broiler.Regex `df5cfc2c`; it depends on `Broiler.Unicode.Algorithms` alone and carries no
+- `Broiler.Regex`, the regular-expression library, which `Broiler.VM.Profile.JavaScript` and `.Compiler` declare at `0.1.0-preview.6.1` since
+  2026-12-30, packed from Broiler.Regex `38c7bf9f` and not yet published ([JSD-0093](decisions/0093-a-patterns-own-machine-code.md)), and declared at `0.1.0-preview.6` before; it depends on `Broiler.Unicode.Algorithms` alone and carries no
   Unicode data ([JSD-0090](decisions/0090-the-profile-on-broiler-regex.md));
 - `Broiler.ECMAScript.Algorithms`, the shared JavaScript libraries' algorithms package, which
   `Broiler.VM.Profile.JavaScript` and `.Compiler` declare at `0.1.0-preview.14` since 2026-12-27, published to

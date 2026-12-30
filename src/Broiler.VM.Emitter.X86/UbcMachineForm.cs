@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   9
-// Annotated:        9/9
+// Relevant units:   10
+// Annotated:        10/10
 // Exempt:           4
-// Human-reviewed:   0/9
+// Human-reviewed:   0/10
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         5/5
 // Resource impact:  4/10 max
-// Unverified:       9
+// Unverified:       10
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -129,6 +129,11 @@ internal abstract class UbcMachineForm(string identity, uint semanticVersion, ui
                 a.Header.FormatVersion, a.Header.ProfileIdentity, a.Header.ManifestIdentity, Identity, a.Header.TranslatorIdentity, a.Header.TranslatorVersion),
             a.Families, a.Types, a.Units, a.Code, a.JumpTables, a.Regions, a.Entries, a.Positions, a.FamilyData, emission,
             emission is null ? a.PresentSections : a.PresentSections | (1u << (int)UbcSectionKind.Emission)));
+
+    /// <summary>Writes a pattern's code, for this process to run and nobody to keep.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=826EB4
+    // Broiler-Human:        PENDING
+    internal abstract X86PatternBytes Write(UbcPattern pattern);
 
     /// <summary>
     /// Writes the code into room for <paramref name="bound"/> bytes, or answers null when <paramref name="pays"/> refuses its length, or when the program has a unit this form has no code for, which <paramref name="refusal"/>

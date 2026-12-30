@@ -1,0 +1,9 @@
+# Packed locally with `dotnet pack Broiler.Regex -c Release -p:VersionSuffix=preview.6.1` and .NET SDK 10.0.400, and not on nuget.org.
+# It leaves this folder when 0.1.0-preview.7 is published (eng/packages/README.md).
+id Broiler.Regex
+version 0.1.0-preview.6.1
+content-hash NqgaTUdhJk4gKkBRUta7wbt6EK+tweTl4ej/p8pWVDW1Yuup0ZTLhxVU+MUHg+in5jO7XgI9wFPJzx0yE2gIsA==
+archive-hash NqgaTUdhJk4gKkBRUta7wbt6EK+tweTl4ej/p8pWVDW1Yuup0ZTLhxVU+MUHg+in5jO7XgI9wFPJzx0yE2gIsA==
+sha256 c203a55ec37579062694ad84bc4b861335975084c146fc4031a645fd184dc37a
+source https://github.com/Broiler-Platform/Broiler.Regex
+commit 38c7bf9f78e197cd6c503a737a0cf4d19d0ca500

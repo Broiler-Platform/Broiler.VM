@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   17
 // Annotated:        17/17
-// Exempt:           88
+// Exempt:           90
 // Human-reviewed:   0/17
 // IP risk:          Low
 // Security risk:    High
@@ -21,7 +21,7 @@ using System.Buffers.Binary;
 namespace Broiler.VM.Emitter.X86;
 
 /// <summary>What an instruction of the x86-64 emission does.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DCC00A
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C27752
 // Broiler-Human:        PENDING
 internal enum X64Op : byte
 {
@@ -33,7 +33,7 @@ internal enum X64Op : byte
     // One operand, and flags.
     Inc, Dec, Neg, Not, Shl, Shr, Sar, Rol, Ror,
 
-    Mov, Lea, ZeroExtend, SignExtend, SetIf, MoveIf,
+    Mov, Swap, Lea, ZeroExtend, SignExtend, SetIf, MoveIf,
     SetBit, ClearBit, FlipBit, LowestBit, HighestBit,
     Multiply, Divide, DivideSigned, SignInto,
 
@@ -80,6 +80,9 @@ internal struct X64Instruction
 
     /// <summary>Whether the constant is where something lies in the code, which another rendering has elsewhere.</summary>
     internal bool Place;
+
+    /// <summary>Whether that is so of <see cref="Offset"/>, over a register that holds where the code begins.</summary>
+    internal bool OffsetPlace;
 
     internal int Offset;
 
@@ -203,7 +206,7 @@ internal static class X64Reader
             return opcode == 0x0F ? Two(ref ins) : repeat == 0 && One(opcode, ref ins);
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=79092F
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8E68DD
         // Broiler-Falsified-If: an opcode or a prefix the emitter does not write is read as one it does
         // Broiler-Human:        PENDING
         private bool One(byte opcode, ref X64Instruction ins)
@@ -282,6 +285,14 @@ internal static class X64Reader
                     ins.Op = X64Op.Lea;
                     ins.Size = Word;
                     return Operands(ref ins) && (ins.Memory || ins.Target >= 0);
+
+                case >= 0x91 and <= 0x97:
+                    // The first register for another.
+                    ins.Op = X64Op.Swap;
+                    ins.Size = Word;
+                    ins.Register = 0;
+                    ins.Other = (sbyte)((opcode & 7) | end);
+                    return ins.Size >= 4;
 
                 case 0x99:
                     ins.Op = X64Op.SignInto;

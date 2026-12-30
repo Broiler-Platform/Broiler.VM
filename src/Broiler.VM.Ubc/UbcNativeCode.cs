@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   16
-// Annotated:        16/16
+// Relevant units:   17
+// Annotated:        17/17
 // Exempt:           23
-// Human-reviewed:   0/16
+// Human-reviewed:   0/17
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         16/16
 // Resource impact:  3/10 max
-// Unverified:       16
+// Unverified:       17
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -204,6 +204,11 @@ public abstract class UbcCodeRunner
     // Broiler-Falsified-If: it returns while emitted code still stands
     // Broiler-Human:        PENDING
     public abstract void RunCells(long[] context, nint address);
+
+    /// <summary>What <see cref="IUbcUnitRunner.Write"/> does in this form.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=ABB398
+    // Broiler-Human:        PENDING
+    public abstract UbcPatternCode? Write(UbcPattern pattern);
 }
 
 /// <summary>

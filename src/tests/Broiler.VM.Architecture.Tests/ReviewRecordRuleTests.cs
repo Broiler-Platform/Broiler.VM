@@ -1473,7 +1473,11 @@ public sealed class ReviewRecordRuleTests
         // instruction; and in Arm the reader of the emission's instructions, the renderer, the assembler it writes
         // with, the form, and the list of all forms. The renderer writes bytes a process executes, and a wrong rule in
         // it is a wrong answer. Nothing in the seven has been read by a human. The count read 332 before.
-        Assert.Equal(339, AssuranceSources.Files.Count);
+        //
+        // AND A PATTERN'S OWN CODE (2026-12-30, stage NAT-10) ADDED FOUR: the contract's UbcPatterns.cs, the emitter's
+        // X86PatternEmitter.cs and UbcX86Pattern.cs, and the profile's JsPattern.cs. The first emitter writes bytes a
+        // process executes. Nothing in the four has been read by a human. The count read 339 before.
+        Assert.Equal(343, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

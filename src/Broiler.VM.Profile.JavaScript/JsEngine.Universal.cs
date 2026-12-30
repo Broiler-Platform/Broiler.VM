@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   6
-// Annotated:        6/6
+// Relevant units:   9
+// Annotated:        9/9
 // Exempt:           6
-// Human-reviewed:   0/6
+// Human-reviewed:   0/9
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         5/5
+// Criteria:         6/6
 // Resource impact:  5/10 max
-// Unverified:       6
+// Unverified:       9
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -32,6 +32,22 @@ internal sealed partial class JsEngine
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C9E01D
     // Broiler-Human:        PENDING
     private readonly IUbcUnitRunner? universalRunner;
+
+    /// <summary>Whether the instance's form writes a pattern as machine code, and runs no other machine for one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D7B2F9
+    // Broiler-Falsified-If: it answers no in an instance whose units are run as machine code
+    // Broiler-Human:        PENDING
+    internal bool WritesPatterns => OverCells;
+
+    /// <summary>Writes a pattern in the instance's form, or answers null where there is no memory for it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=8B5AA8
+    // Broiler-Human:        PENDING
+    internal UbcPatternCode? WritePattern(UbcPattern pattern) => universalRunner!.Write(pattern);
+
+    /// <summary>Counts a look for a pattern, by who made it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=FD6409
+    // Broiler-Human:        PENDING
+    internal void CountPattern(bool emitted) => counts?.CountPattern(emitted);
 
     /// <summary>The activation the universal runner is running, which the family's handlers step.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=378D29

@@ -193,6 +193,7 @@ rather than a decision record.
 | [JSC-348](#jsc-348) | what loading a program costs, and what the universal container's x86-64 form writes for each instruction | A source text encoded once, no analysis whose answer is known before it, shorter code written into room that is paid for as it is needed; a stack walk goes through emitted code | Stage NAT-9 of the native execution roadmap |
 | [JSC-349](#jsc-349) | that the wide manifest has a baseline native form and a value form in the profile's own container | Both are removed, and `JsNativeCompiler` with them: the wide manifest's machine code is the universal container's alone, and an artifact that carries another is refused | The owner's decision D6 of the native execution roadmap, 2026-12-30 |
 | [JSC-350](#jsc-350) | which processors the universal container's machine code is for, and that arm64 code cannot be run here | arm64 as well as x86-64: the same code rendered for it, made visible to the processor by a call each system has | Stage NAT-11 of the native execution roadmap, started by the owner on 2026-12-30 |
+| [JSC-351](#jsc-351) | that the machine-code form leaves the matching of regular expressions to a library | The form writes a pattern's own code, from the program that library compiles it to ([JSD-0093](decisions/0093-a-patterns-own-machine-code.md)) | Stage NAT-10 of the native execution roadmap, started by the owner on 2026-12-30 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14844,3 +14845,20 @@ component can call.
 No support claim and no figure follows.
 
 **Authority and date.** The owner started stage NAT-11 on 2026-12-30.
+
+### JSC-351
+
+**Where:** [JSC-344](#jsc-344) and every later entry that says nothing is dispatched in the universal container's machine-code form "the matching of regular expressions excepted".
+
+**What they said.** That a native run leaves one thing to a machine that reads a program: a pattern, which `Broiler.Regex` matches.
+
+**What replaced it.** Nothing is excepted. In that form a pattern is matched by machine code of its own, on x86-64 and on arm64, written the first time the pattern is used ([JSD-0093](decisions/0093-a-patterns-own-machine-code.md)).
+
+- **`--count` says how often a pattern was looked for and by what**: `patterns emitted=` and `dispatched=`, on a line of its own and only where there was one. In the bytecode form every look is dispatched, by the library's machine, and in the machine-code form none is.
+- **A program is charged the same fuel for a look**, at the same points, and either ceiling ends a match where it did.
+- **The code is charged to the instance's live memory** while a realm keeps it, so a host that states a ceiling for that may meet it with fewer patterns in this form.
+- The profile and its compiler name `Broiler.Regex` `0.1.0-preview.6.1`, which is not published.
+
+**What it does not change.** What a pattern matches or refuses; how a literal is validated and what an artifact holds of it; every form but the machine-code one. No support claim and no figure follows.
+
+**Authority and date.** The owner started stage NAT-10 on 2026-12-30.

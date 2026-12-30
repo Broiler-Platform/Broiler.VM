@@ -1338,6 +1338,10 @@ runs/the-universal-container.js|0|delegated a outer b!|out
 --native --count runs/a-product.js|0|dispatched=0|err
 --native --count runs/a-class-with-methods-and-accessors.js|0|dispatched=0|err
 --native --count runs/a-generator-default-runs-at-the-call.js|0|dispatched=0|err
+# A pattern is matched by code of its own (stage NAT-10), and by the library's machine in the bytecode form.
+--native --count runs/regexp-corrections-of-the-shared-library.js|0|patterns emitted=|err
+--native --count runs/regexp-corrections-of-the-shared-library.js|0|!patterns emitted=0 |err
+--native --count runs/the-v-flag.js|0|!patterns emitted=0 |err
 --native runs/what-an-instruction-remembered-of-an-object.js|0|1 2 1 3 4 undefined 1 2 set9 4 8 undefined 3 2 255 undefined 4 undefined 0 6 true 7 true|out
 --native --count runs/what-an-instruction-remembered-of-an-object.js|0|dispatched=0|err
 --native runs/a-built-in-replaced-halfway.js|0|floor -2/mine/-2 ceil -0/mine/-0 trunc -1/mine/-1 round 3/mine/3 sqrt 3/mine/3 abs 4/mine/4 max 2/mine/2 min 1/mine/1 charCodeAt 98/mine/98 charAt b/mine/b fromCharCode b/mine/b push 2/mine/2 pop 8/mine/8 call 3/mine/3 apply 4/mine/4 undefined 4 false true|out

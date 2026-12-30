@@ -139,7 +139,8 @@ public static class UbcFormat
 /// that never move (<see cref="UbcBlock"/>), and emitted code the records, the frames and the entering of units over them (<see cref="UbcCellFrame"/>). Version 7 gives it blocks with a layout, fields and elements, and what an
 /// instruction remembers of them (<see cref="UbcSite"/>). Version 8 gives it the functions a family knows (<see cref="UbcCellAct"/>), what is known of a handle
 /// (<see cref="UbcHeld"/>) and frames that hold more than one level of depth. Version 9 gives the address in a reference to a block forty-eight bits, which is what a process on
-/// arm64 may be given, and its generation one fewer. The version is minted by a dated record in the core's ADR set
+/// arm64 may be given, and its generation one fewer. Version 10 gives it patterns: what a text is looked
+/// through for, as steps no language is named in (<see cref="UbcPattern"/>), and the code a runner writes for one (<see cref="UbcPatternCode"/>). The version is minted by a dated record in the core's ADR set
 /// (the programme's route UBC-R9, at milestone UBC-9); until that record exists its number is this
 /// assembly's alone, and what holds a family or an emitter to it is the comparison the descriptor
 /// factory makes.
@@ -149,9 +150,9 @@ public static class UbcFormat
 public static class UbcContract
 {
     /// <summary>The universal bytecode contract version this assembly implements.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9346FD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B7E9A9
     // Broiler-Human:        PENDING
-    public const int Version = 9;
+    public const int Version = 10;
 }
 
 /// <summary>The kinds of section a container may carry, in the order they must appear.</summary>

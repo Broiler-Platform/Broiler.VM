@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   25
-// Annotated:        25/25
+// Relevant units:   26
+// Annotated:        26/26
 // Exempt:           1
-// Human-reviewed:   0/25
+// Human-reviewed:   0/26
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         7/7
 // Resource impact:  4/10 max
-// Unverified:       25
+// Unverified:       26
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -80,7 +80,7 @@ public static class UbcX86Emitter
     /// a composition joins it to the bytecode emitter's loop. The descriptor of a form this process cannot
     /// call into verifies its artifacts and refuses to run them.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=0CF81C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=32B761
     // Broiler-Falsified-If: it joins one form's verifier to another convention's runner
     // Broiler-Human:        PENDING
     public static UbcNativeCode Code(string identity, UbcCodeMapper mapper)
@@ -88,7 +88,7 @@ public static class UbcX86Emitter
         ArgumentNullException.ThrowIfNull(mapper);
         var form = Form(identity);
         return new UbcNativeCode(
-            form.Identity, SemanticVersion, new UbcX86Verifier(form), new UbcX86Runner(form, mapper), authoredUbcContractVersion: 9);
+            form.Identity, SemanticVersion, new UbcX86Verifier(form), new UbcX86Runner(form, mapper), authoredUbcContractVersion: 10);
     }
 
     /// <summary>Writes <paramref name="program"/>'s Emission section in the form <paramref name="identity"/>.</summary>
@@ -145,8 +145,12 @@ public static class UbcX86Emitter
         // Broiler-Human:        PENDING
         internal override bool Runs => string.Equals(HostForm, Identity, StringComparison.Ordinal);
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=80791C
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=E0BDFE
         // Broiler-Falsified-If: the bytes written depend on the bound or on what pays
+        // Broiler-Human:        PENDING
+        internal override X86PatternBytes Write(UbcPattern pattern) => X86PatternEmitter.Emit(pattern, string.Equals(Identity, Windows, StringComparison.Ordinal));
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=80791C
         // Broiler-Human:        PENDING
         internal override X86Code? Write(UbcVerifiedProgram program, ulong bound, Predicate<ulong>? pays, out string? refusal)
         {

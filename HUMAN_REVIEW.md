@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6617 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6754 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -78,13 +78,13 @@ date, any annotation is malformed or any generated artefact is stale.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 339 |
-| Code units | 11864 |
-| Relevant | 6617 |
-| Exempt | 5247 |
-| Assessed | 6617 of 6617 (100%) |
-| Human reviewed | 0 of 6617 (0%) |
-| Unverified | 6617 |
+| Files scanned | 343 |
+| Code units | 12093 |
+| Relevant | 6754 |
+| Exempt | 5339 |
+| Assessed | 6754 of 6754 (100%) |
+| Human reviewed | 0 of 6754 (0%) |
+| Unverified | 6754 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6617 |
+| HUMAN_PENDING | 6754 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5247 |
+| EXEMPT | 5339 |
 
 ## 5. Aliases In The Tree
 
@@ -141,22 +141,24 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Binary/VmBoundedReader.cs` | 36 | 22 | 14 | 22 | Low | High | 20/19 |
 | `src/Broiler.VM.Binary/VmReadBounds.cs` | 11 | 3 | 8 | 3 | Low | Low | 0/0 |
 | `src/Broiler.VM.Binary/VmSectionFrame.cs` | 10 | 3 | 7 | 3 | Low | Low | 0/0 |
-| `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` | 50 | 20 | 30 | 20 | Low | High | 13/12 |
+| `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` | 51 | 21 | 30 | 21 | Low | High | 13/12 |
 | `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` | 85 | 52 | 33 | 52 | Low | Critical | 35/32 |
 | `src/Broiler.VM.Emitter.X86/Arm/ArmAssembler.cs` | 93 | 68 | 25 | 68 | Low | High | 5/5 |
-| `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` | 74 | 47 | 27 | 47 | Low | High | 20/20 |
-| `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` | 17 | 16 | 1 | 16 | Low | High | 3/3 |
+| `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` | 77 | 50 | 27 | 50 | Low | High | 20/20 |
+| `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` | 18 | 17 | 1 | 17 | Low | High | 3/3 |
 | `src/Broiler.VM.Emitter.X86/Arm/UbcNativeForms.cs` | 8 | 7 | 1 | 7 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` | 105 | 17 | 88 | 17 | Low | High | 6/6 |
-| `src/Broiler.VM.Emitter.X86/UbcMachineForm.cs` | 13 | 9 | 4 | 9 | Low | Critical | 5/5 |
-| `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` | 26 | 25 | 1 | 25 | Low | Critical | 7/7 |
-| `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` | 53 | 30 | 23 | 30 | Low | Critical | 28/28 |
-| `src/Broiler.VM.Emitter.X86/X86Assembler.cs` | 57 | 32 | 25 | 32 | Low | Critical | 13/13 |
+| `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` | 107 | 17 | 90 | 17 | Low | High | 6/6 |
+| `src/Broiler.VM.Emitter.X86/UbcMachineForm.cs` | 14 | 10 | 4 | 10 | Low | Critical | 5/5 |
+| `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` | 27 | 26 | 1 | 26 | Low | Critical | 7/7 |
+| `src/Broiler.VM.Emitter.X86/UbcX86Pattern.cs` | 18 | 18 | 0 | 18 | Low | High | 4/4 |
+| `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` | 54 | 31 | 23 | 31 | Low | Critical | 29/29 |
+| `src/Broiler.VM.Emitter.X86/X86Assembler.cs` | 58 | 33 | 25 | 33 | Low | Critical | 13/13 |
 | `src/Broiler.VM.Emitter.X86/X86CellActs.cs` | 24 | 22 | 2 | 22 | Low | Critical | 14/14 |
 | `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` | 97 | 66 | 31 | 66 | Low | Critical | 35/32 |
 | `src/Broiler.VM.Emitter.X86/X86CellFields.cs` | 39 | 37 | 2 | 37 | Low | Critical | 24/24 |
 | `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` | 41 | 38 | 3 | 38 | Low | High | 16/15 |
 | `src/Broiler.VM.Emitter.X86/X86Marks.cs` | 9 | 5 | 4 | 5 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` | 97 | 61 | 36 | 61 | Low | High | 13/13 |
 | `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` | 87 | 63 | 24 | 63 | Low | Critical | 42/42 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/AssemblyMarker.cs` | 1 | 1 | 0 | 1 | None | None | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/CompilationStack.cs` | 3 | 3 | 0 | 3 | Low | High | 2/2 |
@@ -268,7 +270,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs` | 35 | 35 | 0 | 35 | Low | High | 5/5 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Iteration.cs` | 9 | 9 | 0 | 9 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Jobs.cs` | 6 | 6 | 0 | 6 | Low | High | 3/3 |
-| `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` | 22 | 18 | 4 | 18 | Low | High | 7/7 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` | 24 | 20 | 4 | 20 | Low | High | 8/8 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Modules.cs` | 15 | 15 | 0 | 15 | Low | High | 8/8 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Operators.cs` | 18 | 18 | 0 | 18 | Low | High | 7/7 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Properties.cs` | 22 | 22 | 0 | 22 | Low | Medium | 0/0 |
@@ -278,7 +280,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.ShadowRealm.cs` | 7 | 7 | 0 | 7 | Low | High | 6/6 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Stack.cs` | 30 | 16 | 14 | 16 | Low | Medium | 1/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Templates.cs` | 3 | 3 | 0 | 3 | Low | High | 2/2 |
-| `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` | 12 | 6 | 6 | 6 | Low | Critical | 5/5 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` | 15 | 9 | 6 | 9 | Low | Critical | 6/6 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` | 47 | 25 | 22 | 25 | Low | High | 11/11 |
 | `src/Broiler.VM.Profile.JavaScript/JsEvalMap.cs` | 34 | 16 | 18 | 16 | Low | High | 3/3 |
 | `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` | 44 | 26 | 18 | 26 | Low | High | 12/12 |
@@ -300,6 +302,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsNumberFormat.cs` | 6 | 6 | 0 | 6 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsObject.cs` | 108 | 74 | 34 | 74 | Low | High | 23/23 |
 | `src/Broiler.VM.Profile.JavaScript/JsOperandReads.cs` | 9 | 9 | 0 | 9 | Low | Critical | 9/9 |
+| `src/Broiler.VM.Profile.JavaScript/JsPattern.cs` | 15 | 15 | 0 | 15 | Low | High | 4/4 |
 | `src/Broiler.VM.Profile.JavaScript/JsProgram.cs` | 67 | 20 | 47 | 20 | Low | Medium | 1/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsProxy.cs` | 44 | 37 | 7 | 37 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Array.cs` | 39 | 38 | 1 | 38 | Low | Medium | 0/0 |
@@ -337,7 +340,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Promise.cs` | 36 | 30 | 6 | 30 | Low | High | 3/3 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Proxy.cs` | 8 | 6 | 2 | 6 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Reflect.cs` | 6 | 6 | 0 | 6 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs` | 30 | 24 | 6 | 24 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs` | 40 | 29 | 11 | 29 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.cs` | 59 | 47 | 12 | 47 | Medium | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.RelativeTimeFormat.cs` | 11 | 8 | 3 | 8 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Segmenter.cs` | 24 | 13 | 11 | 13 | Low | Medium | 0/0 |
@@ -440,13 +443,14 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Ubc/UbcComposition.cs` | 70 | 21 | 49 | 21 | Low | Critical | 12/11 |
 | `src/Broiler.VM.Ubc/UbcDiagnostics.cs` | 61 | 1 | 60 | 1 | Low | High | 1/1 |
 | `src/Broiler.VM.Ubc/UbcEffects.cs` | 24 | 11 | 13 | 11 | Low | High | 5/3 |
-| `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` | 152 | 67 | 85 | 67 | Low | Critical | 17/16 |
+| `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` | 153 | 68 | 85 | 68 | Low | Critical | 17/16 |
 | `src/Broiler.VM.Ubc/UbcFamilyRegistrationOfT.cs` | 3 | 3 | 0 | 3 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Ubc/UbcFormat.cs` | 33 | 17 | 16 | 17 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Ubc/UbcInstructionCounts.cs` | 17 | 12 | 5 | 12 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Ubc/UbcInstructionCounts.cs` | 22 | 15 | 7 | 15 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Ubc/UbcInstructionTable.cs` | 80 | 24 | 56 | 24 | Low | High | 7/7 |
-| `src/Broiler.VM.Ubc/UbcNativeCode.cs` | 39 | 16 | 23 | 16 | Low | Critical | 16/16 |
+| `src/Broiler.VM.Ubc/UbcNativeCode.cs` | 40 | 17 | 23 | 17 | Low | Critical | 16/16 |
 | `src/Broiler.VM.Ubc/UbcOpcodes.cs` | 60 | 11 | 49 | 11 | Low | High | 3/2 |
+| `src/Broiler.VM.Ubc/UbcPatterns.cs` | 66 | 19 | 47 | 19 | Low | High | 2/2 |
 | `src/Broiler.VM.Ubc/UbcPrimitives.cs` | 190 | 34 | 156 | 34 | Low | Critical | 18/10 |
 | `src/Broiler.VM.Ubc/UbcProgramReader.cs` | 13 | 9 | 4 | 9 | Low | Medium | 1/0 |
 | `src/Broiler.VM.Ubc/UbcRefusal.cs` | 26 | 17 | 9 | 17 | Low | High | 5/4 |
@@ -647,11 +651,11 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an offset the form cannot hold is written as though it could
 - `Broiler.VM.Emitter.X86.ArmAssembler.Logical(long, bool, out uint)` in `src/Broiler.VM.Emitter.X86/Arm/ArmAssembler.cs` - Security=High, Spec=none cited, `30602E`, PENDING
   - Falsified if: a constant is given fields that stand for another
-- `Broiler.VM.Emitter.X86.ArmRenderer.Render(X86Code, X86Marks, Predicate<ulong>?, out string?)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `87FE57`, PENDING
+- `Broiler.VM.Emitter.X86.ArmRenderer.Render(X86Code, X86Marks, Predicate<ulong>?, out string?)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `DC5044`, PENDING
   - Falsified if: a program is rendered though one of its instructions has no rule, or the code rendered of one emission differs from one time to the next
-- `Broiler.VM.Emitter.X86.ArmRenderer.Read(ReadOnlySpan<byte>, X86Marks, out int[])` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `DC301D`, PENDING
+- `Broiler.VM.Emitter.X86.ArmRenderer.Read(ReadOnlySpan<byte>, X86Marks, out int[], out int)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `2C27E4`, PENDING
   - Falsified if: an instruction is read across a table, or a jump into the middle of one is let through
-- `Broiler.VM.Emitter.X86.ArmRenderer.Known(X86Code)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `7FC20A`, PENDING
+- `Broiler.VM.Emitter.X86.ArmRenderer.Known(X86Code)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `D0BB3A`, PENDING
   - Falsified if: flags or a place are reached by a way the emission has and this does not follow
 - `Broiler.VM.Emitter.X86.ArmRenderer.Pushed(Routine, int)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `3212C2`, PENDING
   - Falsified if: what a chain of routines pushes at the most is more than this answers
@@ -663,9 +667,9 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a condition answers otherwise than on the other processor after the same instruction over the same values, one of them a NaN
 - `Broiler.VM.Emitter.X86.ArmRenderer.Write()` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `DC883F`, PENDING
   - Falsified if: an entry leaves a register changed that the caller keeps, or the stack pointer off a multiple of sixteen
-- `Broiler.VM.Emitter.X86.ArmRenderer.Read(in X64Instruction, bool, int, int)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `6FA8F0`, PENDING
+- `Broiler.VM.Emitter.X86.ArmRenderer.Read(in X64Instruction, bool, int, int)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `5442CA`, PENDING
   - Falsified if: an instruction is read across a table, or a jump into the middle of one is let through
-- `Broiler.VM.Emitter.X86.ArmRenderer.One(int, in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `6A4C03`, PENDING
+- `Broiler.VM.Emitter.X86.ArmRenderer.One(int, in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `F3BCF8`, PENDING
   - Falsified if: an instruction does something else than the one it is rendered of
 - `Broiler.VM.Emitter.X86.ArmRenderer.Table(in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `9DCDD4`, PENDING
   - Falsified if: a word of a table that says no distance is changed
@@ -675,7 +679,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a byte written changes what is above it, or two bytes are compared with what is above them
 - `Broiler.VM.Emitter.X86.ArmRenderer.Shift(in X64Instruction, bool)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `AB3C56`, PENDING
   - Falsified if: a shift by the bits of a register or more differs from the other processor's
-- `Broiler.VM.Emitter.X86.ArmRenderer.Move(in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `C57DE2`, PENDING
+- `Broiler.VM.Emitter.X86.ArmRenderer.Move(in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `854F7C`, PENDING
   - Falsified if: a constant or a move differs in any bit, or four bytes moved leave something above them
 - `Broiler.VM.Emitter.X86.ArmRenderer.Divide(int, in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `C60100`, PENDING
   - Falsified if: a quotient is written whose dividend had a high half other than its sign or nothing
@@ -685,19 +689,19 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a number differs in any bit from what the processor makes of the same operation, or a high half that is looked at is lost
 - `Broiler.VM.Emitter.X86.ArmRenderer.ToInteger(in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `7E68E1`, PENDING
   - Falsified if: a number no whole number of the size stands for, or a NaN, is answered as anything but the least one
-- `Broiler.VM.Emitter.X86.ArmRenderer.Placed(X86Code, out string?)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `6DE977`, PENDING
+- `Broiler.VM.Emitter.X86.ArmRenderer.Placed(X86Code, out string?)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `583D3A`, PENDING
   - Falsified if: an entry, a step, a table's distance or a place in a constant is not where its instruction was rendered to
 - `Broiler.VM.Emitter.X86.UbcArmEmitter.HostForm` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, Spec=none cited, `036C31`, PENDING
   - Falsified if: it names the form in a process that is not arm64
-- `Broiler.VM.Emitter.X86.UbcArmEmitter.Code(UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, Spec=none cited, `E64641`, PENDING
+- `Broiler.VM.Emitter.X86.UbcArmEmitter.Code(UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, Spec=none cited, `457E0C`, PENDING
   - Falsified if: the arm64 verifier is joined to another form's runner
-- `Broiler.VM.Emitter.X86.UbcArmEmitter.ArmForm.Write(UbcVerifiedProgram, ulong, Predicate<ulong>?, out string?)` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, Spec=none cited, `A22D48`, PENDING
+- `Broiler.VM.Emitter.X86.UbcArmEmitter.ArmForm.Write(UbcPattern)` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, Spec=none cited, `2BBBEA`, PENDING
   - Falsified if: the bytes written depend on the bound, on what pays or on the machine
 - `Broiler.VM.Emitter.X86.X64Reader.TryRead(ReadOnlySpan<byte>, int, out X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `65E49D`, PENDING
   - Falsified if: bytes are read as an instruction other than the one a disassembler reads there
 - `Broiler.VM.Emitter.X86.X64Reader.Reader.Read(ref X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `65DF80`, PENDING
   - Falsified if: bytes are read as an instruction other than the one a disassembler reads there
-- `Broiler.VM.Emitter.X86.X64Reader.Reader.One(byte, ref X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `79092F`, PENDING
+- `Broiler.VM.Emitter.X86.X64Reader.Reader.One(byte, ref X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `8E68DD`, PENDING
   - Falsified if: an opcode or a prefix the emitter does not write is read as one it does
 - `Broiler.VM.Emitter.X86.X64Reader.Reader.Two(ref X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `429115`, PENDING
   - Falsified if: an opcode or a prefix the emitter does not write is read as one it does
@@ -719,16 +723,24 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: code of one convention is executed under the other
 - `Broiler.VM.Emitter.X86.UbcX86Emitter.HostForm` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `C654BC`, PENDING
   - Falsified if: it names a form of another architecture or convention than this process's
-- `Broiler.VM.Emitter.X86.UbcX86Emitter.Code(string, UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `0CF81C`, PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Emitter.Code(string, UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `32B761`, PENDING
   - Falsified if: it joins one form's verifier to another convention's runner
 - `Broiler.VM.Emitter.X86.UbcX86Emitter.X86Form.Runs` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `F64CED`, PENDING
   - Falsified if: it answers yes in a process of another architecture or convention
-- `Broiler.VM.Emitter.X86.UbcX86Emitter.X86Form.Write(UbcVerifiedProgram, ulong, Predicate<ulong>?, out string?)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `80791C`, PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Emitter.X86Form.Write(UbcPattern)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `E0BDFE`, PENDING
   - Falsified if: the bytes written depend on the bound or on what pays
 - `Broiler.VM.Emitter.X86.UbcX86Verifier` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `948E10`, PENDING
   - Falsified if: a section that differs in any byte, symbol or header field from the emitter's is admitted
 - `Broiler.VM.Emitter.X86.UbcX86Verifier.TryAdmit(UbcVerifiedProgram, UbcEmission, IVmMeter, out object?, out VmBudgetDimension?)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `96F2C3`, PENDING
   - Falsified if: it admits an emission one byte of which this assembly would not have written for the program
+- `Broiler.VM.Emitter.X86.UbcX86Pattern.Look(ReadOnlySpan<char>, int, bool, Span<int>, ulong, UbcPatternRoom)` in `src/Broiler.VM.Emitter.X86/UbcX86Pattern.cs` - Security=High, Spec=none cited, `2D4B1E`, PENDING
+  - Falsified if: a text or a stack moves while the code runs, or an exception crosses it
+- `Broiler.VM.Emitter.X86.UbcX86Pattern.Stacks(ref X86PatternContext, UbcPatternRoom)` in `src/Broiler.VM.Emitter.X86/UbcX86Pattern.cs` - Security=High, Spec=none cited, `58CDFC`, PENDING
+  - Falsified if: the top of a stack is not as far from its bottom as it was
+- `Broiler.VM.Emitter.X86.UbcX86Pattern.Pay(ref X86PatternContext, UbcPatternRoom, ref bool)` in `src/Broiler.VM.Emitter.X86/UbcX86Pattern.cs` - Security=High, Spec=none cited, `FEC1C6`, PENDING
+  - Falsified if: a look is charged other sums, or at other points, than the library's own machine charges
+- `Broiler.VM.Emitter.X86.UbcX86Pattern.Routine(ref X86PatternContext, UbcPatternRoom, ReadOnlySpan<char>, ref bool)` in `src/Broiler.VM.Emitter.X86/UbcX86Pattern.cs` - Security=High, Spec=none cited, `FBDDEF`, PENDING
+  - Falsified if: a step that is done here answers otherwise than the contract says of it
 - `Broiler.VM.Emitter.X86.UbcMappedCode` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `B5F0D0`, PENDING
   - Falsified if: the memory is writable while it is executable, or is released while this is reachable and in use
 - `Broiler.VM.Emitter.X86.UbcMappedCode.Address` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `1B64CC`, PENDING
@@ -757,6 +769,8 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: it answers an address in another program's code, or of a step nothing may arrive at
 - `Broiler.VM.Emitter.X86.UbcX86Runner.RunCells(long[], nint)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `287BE8`, PENDING
   - Falsified if: the context is not pinned while emitted code reads it
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Write(UbcPattern)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `EF8174`, PENDING
+  - Falsified if: code is written or mapped for a form this process does not run
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Run(UbcMachine)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `BDDABA`, PENDING
   - Falsified if: emitted code is entered with a context, a frame or an address that is not of the operation on top, or an exception crosses an emitted frame
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Settle(int, long)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `CE5AFE`, PENDING
@@ -981,6 +995,32 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a routine that may collect is called while a cell of the frame was never written
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Empty(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `AD6104`, PENDING
   - Falsified if: a cell between the two is left as it was found
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Emit(UbcPattern, bool, X86Marks?)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `ABD7BD`, PENDING
+  - Falsified if: two patterns that are the same get other bytes under one convention
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.All(bool)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `C504CE`, PENDING
+  - Falsified if: a step's code stands anywhere but where a jump to the step goes
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Enter(bool)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `83CA12`, PENDING
+  - Falsified if: a register the caller keeps is changed when the code comes back, or a frame of its own stands between two calls
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Search()` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `B8E091`, PENDING
+  - Falsified if: a start is passed over that the first test holds at, or one is charged for a test twice
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.One(int)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `99A51D`, PENDING
+  - Falsified if: a step does something else than the contract says of it
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Plain(int)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `DBF13F`, PENDING
+  - Falsified if: a step does something else than the contract says of it
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Run(int, int)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `A58238`, PENDING
+  - Falsified if: a run gives back a character it did not take, or takes one more than it may
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Leave(int, int?)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `2FF6F7`, PENDING
+  - Falsified if: a way is written where there is no room for it
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Set(int, int?)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `C63072`, PENDING
+  - Falsified if: a register's write is not undone when the way it was made on fails
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Holds(UbcPatternStep, int, bool, bool)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `4902D7`, PENDING
+  - Falsified if: a character passes a test it does not pass, or one is read that lies outside the text
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Plain(UbcPatternStep)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `904510`, PENDING
+  - Falsified if: a step does something else than the contract says of it
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Character(bool)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `2CA903`, PENDING
+  - Falsified if: half a pair is read as a character where the pattern takes pairs whole, or a pair the start splits as one
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Afford(int)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `145A0B`, PENDING
+  - Falsified if: work is done before its charge is paid for
 - `Broiler.VM.Emitter.X86.X86Code.Entries` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `D2E263`, PENDING
   - Falsified if: an offset is recorded for an instruction whose code relies on anything the instruction before it left behind
 - `Broiler.VM.Emitter.X86.X86Layout` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `353290`, PENDING
@@ -2289,6 +2329,8 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a crossing of the host surface completes without charging HostCalls
 - `Broiler.VM.Profile.JavaScript.JsEngine.RetainOrAbort(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` - Security=High, Spec=none cited, `13932D`, PENDING
   - Falsified if: a retention the LiveBytes ceiling refuses returns normally or leaves the allocation to happen
+- `Broiler.VM.Profile.JavaScript.JsEngine.GiveBack(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` - Security=High, Spec=none cited, `2EE0F1`, PENDING
+  - Falsified if: bytes are given back that nothing retained
 - `Broiler.VM.Profile.JavaScript.JsEngine.RunModuleGraph(JsProgram, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Modules.cs` - Security=High, Spec=none cited, `6350BB`, PENDING
   - Falsified if: a module body runs twice in one realm, or a module body runs before every module's declarations are initialised
 - `Broiler.VM.Profile.JavaScript.JsEngine.Evaluated(JsProgram, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Modules.cs` - Security=High, Spec=none cited, `7F2D10`, PENDING
@@ -2415,6 +2457,8 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: two evaluations of one site answer different objects, two sites answer one object, or the answer is observably not frozen
 - `Broiler.VM.Profile.JavaScript.JsEngine.TemplateObject(JsProgram, int, ReadOnlySpan<JsValue>, ReadOnlySpan<JsValue>)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Templates.cs` - Security=High, Spec=none cited, `21AFAD`, PENDING
   - Falsified if: two evaluations of one site answer different objects, two sites answer one object, or the answer is observably not frozen
+- `Broiler.VM.Profile.JavaScript.JsEngine.WritesPatterns` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` - Security=High, Spec=none cited, `D7B2F9`, PENDING
+  - Falsified if: it answers no in an instance whose units are run as machine code
 - `Broiler.VM.Profile.JavaScript.JsEngine.UniversalActivation` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` - Security=High, Spec=none cited, `378D29`, PENDING
   - Falsified if: it is not the activation of the innermost run while a handler of that run executes
 - `Broiler.VM.Profile.JavaScript.JsEngine.RunUniversal(JsProgram, int, JsEnvironment?, JsValue, JsValue[], JsScriptFunction?, JsValue, JsCell?, JsFrame?, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` - Security=High, Spec=none cited, `007065`, PENDING
@@ -2869,6 +2913,14 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: it answers a count for an opcode TryDescribe does not describe
 - `Broiler.VM.Profile.JavaScript.JsOperandReads.Operand(byte[], int, JsOpcode)` in `src/Broiler.VM.Profile.JavaScript/JsOperandReads.cs` - Security=High, Spec=none cited, `F7D4AE`, PENDING
   - Falsified if: for some operand shape it answers other than the verifier's decoding of the same bytes
+- `Broiler.VM.Profile.JavaScript.JsPattern.Read(RegexProgram, Action?)` in `src/Broiler.VM.Profile.JavaScript/JsPattern.cs` - Security=High, Spec=none cited, `FFACC6`, PENDING
+  - Falsified if: a step of the library's program becomes one that matches or costs otherwise
+- `Broiler.VM.Profile.JavaScript.JsPattern.Read(RegexStrings)` in `src/Broiler.VM.Profile.JavaScript/JsPattern.cs` - Security=High, Spec=none cited, `75BDCA`, PENDING
+  - Falsified if: a step of the library's program becomes one that matches or costs otherwise
+- `Broiler.VM.Profile.JavaScript.JsPattern.Ignoring(ReadOnlySpan<int>, bool, bool)` in `src/Broiler.VM.Profile.JavaScript/JsPattern.cs` - Security=High, Spec=none cited, `9E181C`, PENDING
+  - Falsified if: a character passes that no character of the set is the same as, or one does not pass that is
+- `Broiler.VM.Profile.JavaScript.JsPattern.OfCanonical(ReadOnlySpan<int>, bool)` in `src/Broiler.VM.Profile.JavaScript/JsPattern.cs` - Security=High, Spec=none cited, `E34BC6`, PENDING
+  - Falsified if: a character passes whose canonical one is not in the set
 - `Broiler.VM.Profile.JavaScript.JsRealm.GetAsyncIterator(JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.AsyncGenerator.cs` - Security=High, Spec=none cited, `EFF362`, PENDING
   - Falsified if: a `for await` over an object carrying `Symbol.asyncIterator` reaches the synchronous wrapper, or one over an Array of promises answers the promises rather than their values
 - `Broiler.VM.Profile.JavaScript.JsRealm.BigIntWrap(JsEngine, JsValue[], bool)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.BigInt.cs` - Security=High, Spec=none cited, `C9DF6D`, PENDING
@@ -2953,6 +3005,10 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a host promise is built from a prototype a guest assignment to Promise can replace
 - `Broiler.VM.Profile.JavaScript.JsRealm.AwaitOn(JsEngine, JsValue, Action<JsEngine, JsValue, bool>)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Promise.cs` - Security=High, Spec=none cited, `10914B`, PENDING
   - Falsified if: an `await` of a value that is not a promise continues without yielding to the job queue
+- `Broiler.VM.Profile.JavaScript.JsRealm.RegExpLook(JsEngine, RegExpProgram, string, int, bool, int[])` in `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs` - Security=High, Spec=none cited, `FD39A9`, PENDING
+  - Falsified if: a look in the machine-code form is made by a machine that reads the pattern
+- `Broiler.VM.Profile.JavaScript.JsRealm.RegExpWrite(JsEngine, RegExpProgram)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs` - Security=High, Spec=none cited, `DC92B9`, PENDING
+  - Falsified if: code is let go of while a look runs in it, or the instance goes on paying for code it let go of
 - `Broiler.VM.Profile.JavaScript.JsRealm` in `src/Broiler.VM.Profile.JavaScript/JsRealm.ShadowRealm.cs` - Security=High, Spec=none cited, `60DD8D`, PENDING
   - Falsified if: a function runs in a ShadowRealm with a host member, or anything but a primitive or a wrapper crosses its boundary
 - `Broiler.VM.Profile.JavaScript.JsRealm.SetupShadowRealm()` in `src/Broiler.VM.Profile.JavaScript/JsRealm.ShadowRealm.cs` - Security=High, Spec=none cited, `91450B`, PENDING
@@ -3647,7 +3703,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a trap reaches a caller as a CLR exception rather than as one of these
 - `Broiler.VM.Profile.WebAssembly.WebAssemblyProfile.MaxUnchargedWork` in `src/Broiler.VM.Profile.WebAssembly/WebAssemblyProfile.cs` - Security=High, Spec=none cited, `D58353`, PENDING
   - Falsified if: the declaration's uncharged-work row and this constant disagree
-- `Broiler.VM.Profile.WebAssembly.WebAssemblyProfile.Registration` in `src/Broiler.VM.Profile.WebAssembly/WebAssemblyProfile.cs` - Security=High, Spec=ADR-0013, `DB507A`, PENDING
+- `Broiler.VM.Profile.WebAssembly.WebAssemblyProfile.Registration` in `src/Broiler.VM.Profile.WebAssembly/WebAssemblyProfile.cs` - Security=High, Spec=ADR-0013, `50A890`, PENDING
   - Falsified if: the registration carries a table of another identity or manifest, or a contract version other than the one the family was written for
 - `Broiler.VM.Profile.WebAssembly.WebAssemblyProfile.Declaration` in `src/Broiler.VM.Profile.WebAssembly/WebAssemblyProfile.cs` - Security=High, Spec=ADR-0013, `B55BAA`, PENDING
   - Falsified if: a row here differs from the same row of the retired bare-module descriptor, other than the revision
@@ -3849,6 +3905,10 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a common row's width or effect is stated anywhere in this assembly outside this table
 - `Broiler.VM.Ubc.UbcOpcodes.TryDescribe(byte, out UbcCommonRow)` in `src/Broiler.VM.Ubc/UbcOpcodes.cs` - Security=High, Spec=none cited, `3E1C8B`, PENDING
   - Falsified if: a byte in the prefix range or an undefined byte answers true
+- `Broiler.VM.Ubc.UbcPattern.Wrong()` in `src/Broiler.VM.Ubc/UbcPatterns.cs` - Security=High, Spec=none cited, `F911BC`, PENDING
+  - Falsified if: a step whose operand lies outside the pattern is let through
+- `Broiler.VM.Ubc.UbcPatternCode.Look(ReadOnlySpan<char>, int, bool, Span<int>, ulong, UbcPatternRoom)` in `src/Broiler.VM.Ubc/UbcPatterns.cs` - Security=High, Spec=none cited, `B75D20`, PENDING
+  - Falsified if: it answers a match where there is none, or passes a ceiling
 - `Broiler.VM.Ubc.UbcPrimitives` in `src/Broiler.VM.Ubc/UbcPrimitives.cs` - Security=High, Spec=ADR-0013, `523F94`, PENDING
   - Falsified if: an entry answers a result bit pattern IEEE-754 or two's complement does not give for some input, or fails to trap where the entry's trap set says it must
 - `Broiler.VM.Ubc.UbcPrimitives.TrapsOf(UbcPrimitive)` in `src/Broiler.VM.Ubc/UbcPrimitives.cs` - Security=High, Spec=none cited, `00EC9F`, PENDING
@@ -3981,7 +4041,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6478 of the 6617 assessed units declare
+That is not a figure of speech. 6615 of the 6754 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

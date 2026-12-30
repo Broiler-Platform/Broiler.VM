@@ -65,7 +65,7 @@ routines in the table above and not guest instructions.
 
 **One exception is open: regular expressions.** A pattern is interpreted by a separate package, and whether that counts
 is decision [D4](#7-decisions-the-owner-takes). Until it is taken, a native run names it as an exception and does not
-hide it.
+hide it. *(Closed 2026-12-30 by NAT-10: a pattern has machine code of its own.)*
 
 ## 2. Where it stands
 
@@ -142,7 +142,7 @@ leaving.
 | **NAT-7** Objects and arrays | Property, element and allocation fast paths stay in emitted code | very large | NAT-6 |
 | **NAT-8** Strings and library | Common string, `Math` and array operations no longer build argument lists | medium | NAT-7; `Math` after NAT-3 |
 | **NAT-9** Finish | Loading cost, diagnostics, support records; the older native forms go, if the owner says so | medium | NAT-4, for what it finishes |
-| *NAT-10* Regular expressions | *Patterns are emitted too - optional* | large | NAT-4 |
+| **NAT-10** Regular expressions | Patterns are emitted too *(optional; started 2026-12-30)* | large | NAT-4 |
 | **NAT-11** `arm64` | The same on `arm64` *(optional; started 2026-12-30)* | large | NAT-9 |
 
 Sizes compare the stages with each other and are not estimates of time. NAT-2 and NAT-3 can run side by side. Each
@@ -324,6 +324,12 @@ NAT-0's rule holds.
 **NAT-10, regular expressions.** A pattern is a guest program too, and `Broiler.Regex` interprets it. Emitting
 patterns needs that package to hand over its compiled program. Until then a native run reports pattern matching as a
 named exception (decision D4).
+
+*(Started 2026-12-30.)* `Broiler.Regex` hands its program over since its pull request 34, and stays the one place that says what a pattern means and what a step of it costs. The profile turns that program into steps no language is
+named in, and the emitter writes them ([JSD-0093](../src/Broiler.VM.Profile.JavaScript/docs/decisions/0093-a-patterns-own-machine-code.md)).
+
+**Done when** no pattern is matched by a machine that reads it in any native run counted; the whole of test262 gives the bytecode form's verdict on every variant, under the stress mode too; random patterns give the same match, groups,
+charges and ceilings as the library's machine, and random programs the same output, count and smallest fuel; faults planted in each part are met; and the library's version is a published one.
 
 **NAT-11, `arm64`.** Emitting-only by route MVP-4, because written code must be made visible to the processor's
 instruction stream and there was no call for that this component could name. Windows and Apple systems export one;

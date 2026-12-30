@@ -37,6 +37,9 @@ public sealed class EmittedFrameRuleTests
     /// <summary>That context, by its full name.</summary>
     internal const string ContextType = "Broiler.VM.Emitter.X86.UbcX86Context";
 
+    /// <summary>The context a pattern's code reads and writes, by its full name.</summary>
+    internal const string PatternContextType = "Broiler.VM.Emitter.X86.X86PatternContext";
+
     /// <summary>The assembly of the frame emitted code writes.</summary>
     internal const string RecordAssembly = "Broiler.VM.Ubc";
 
@@ -68,6 +71,14 @@ public sealed class EmittedFrameRuleTests
         Assert.Contains("Regions", contextFields);
         Assert.Contains("Top", contextFields);
         Assert.Empty(contextViolations);
+
+        // And what a pattern's code is handed (stage NAT-10).
+        var (patternViolations, patternFields) = InspectFrame(
+            context => context.LoadFromAssemblyPath(BuildOutput(ContextAssembly)), PatternContextType);
+
+        Assert.Contains("Resume", patternFields);
+        Assert.Contains("Ways", patternFields);
+        Assert.Empty(patternViolations);
 
         var (recordViolations, recordFields) = InspectFrame(
             context => context.LoadFromAssemblyPath(BuildOutput(RecordAssembly)), RecordType);

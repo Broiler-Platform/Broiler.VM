@@ -598,6 +598,12 @@ internal static class Program
                 $"broiler-js: instructions emitted={Host.Number(executed.Emitted)} routine={Host.Number(executed.Routines)} " +
                 $"dispatched={Host.Number(executed.Dispatched)}{(single ? string.Empty : " " + shown)}");
 
+            // A pattern is no instruction, and is counted by how often it was looked for.
+            if (executed.PatternsEmitted + executed.PatternsDispatched != 0)
+            {
+                Console.Error.WriteLine($"broiler-js: patterns emitted={Host.Number(executed.PatternsEmitted)} dispatched={Host.Number(executed.PatternsDispatched)}");
+            }
+
             foreach (var (name, dispatched, times) in executed.ByName(JsUniversal.Table))
             {
                 Console.Error.WriteLine($"broiler-js:   {(dispatched ? "dispatched" : "routine")} {name} {Host.Number(times)}");
@@ -1059,9 +1065,9 @@ internal static class Program
         Console.WriteLine("              container's machine code, for x86-64 and, since 2026-12-30, for");
         Console.WriteLine("              arm64, by the names below. NOTHING IN IT IS INTERPRETED: an");
         Console.WriteLine("              instruction is machine code or a call of the one compiled routine");
-        Console.WriteLine("              for it, code loaded at run time included. The one exception is the");
-        Console.WriteLine("              matching of regular expressions, which a library does. A machine");
-        Console.WriteLine("              that cannot run the form refuses it by name.");
+        Console.WriteLine("              for it, code loaded at run time included, and a regular expression is");
+        Console.WriteLine("              matched by machine code of its own. A machine that cannot run the form");
+        Console.WriteLine("              refuses it by name.");
         Console.WriteLine("              With --numeric it is that surface's own form, and what follows is");
         Console.WriteLine("              about that one.");
         Console.WriteLine($"              This build names three - {string.Join(", ", JsNativeBackends.Names)} -");

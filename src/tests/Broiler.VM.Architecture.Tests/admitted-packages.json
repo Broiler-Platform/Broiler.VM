@@ -88,8 +88,8 @@
     },
     {
       "id": "Broiler.Regex",
-      "version": "0.1.0-preview.6",
-      "contentHash": "yifGq4CtrwWwMcT1ALnJwb1MKINRMsxnDuOY9Kog4lCuGpM1JyP+4POvDl0M9wI9YJcXGcWvlsy7hgq6zQeBIg==",
+      "version": "0.1.0-preview.6.1",
+      "contentHash": "NqgaTUdhJk4gKkBRUta7wbt6EK+tweTl4ej/p8pWVDW1Yuup0ZTLhxVU+MUHg+in5jO7XgI9wFPJzx0yE2gIsA==",
       "use": "product",
       "projects": [
         "Broiler.VM.Profile.JavaScript",
@@ -99,9 +99,9 @@
         "committed-feed",
         "nuget.org"
       ],
-      "pin": "eng/packages/Broiler.Regex.0.1.0-preview.6.pin",
-      "admittedBy": "Admitted on 2026-12-24, at SJL-11.4 (JSD-0081, decisions D13 and D15; the owner's answer 234a), at the published 0.1.0-preview.6, from Broiler.Regex df5cfc2cc7d71cf0824aa8963dcdb956ac7fca9e, downloaded from nuget.org twice, the copies byte-identical and the archive hashing to the SHA-512 nuget.org's catalog publishes for it, and its content hash the one a restore into an empty package cache recorded. The regular-expression library: the runtime compiles and matches a script's patterns with it, and the compiler validates a script's literals. Its nuspec depends on Broiler.Unicode.Algorithms 0.1.0-preview.6 alone, the version this list admits, and it carries no Unicode data.",
-      "archiveHash": "L305/2UnpKJ2Z5etheRYfKhQ33bA9ZfXSVhOuIbbfGF9WcoFPgF9pWiUJu9Qj+7/yjofcPjz+RwykU8mgsbn1A=="
+      "pin": "eng/packages/Broiler.Regex.0.1.0-preview.6.1.pin",
+      "admittedBy": "Moved on 2026-12-30, at stage NAT-10 of docs/native-execution.roadmap.md, to 0.1.0-preview.6.1, which is packed locally from Broiler.Regex 38c7bf9f78e197cd6c503a737a0cf4d19d0ca500 and is not on nuget.org: the commit of its pull request 34, which lets an engine read the program a pattern was compiled to. Its number is one nuget.org will not get, so that no cache can take it for the release that follows, 0.1.0-preview.7, which this entry moves to once it is published; a release of this component is refused until then (eng/verify-feed.ps1). It is on the committed feed with its pin. Nothing a pattern matches, refuses or charges differs from 0.1.0-preview.6, which was admitted on 2026-12-24, at SJL-11.4 (JSD-0081, decisions D13 and D15; the owner's answer 234a). The regular-expression library: the runtime compiles a script's patterns with it, and matches them with it in every form but the machine-code one, and the compiler validates a script's literals. Its nuspec depends on Broiler.Unicode.Algorithms 0.1.0-preview.6 alone, the version this list admits, and it carries no Unicode data.",
+      "archiveHash": "NqgaTUdhJk4gKkBRUta7wbt6EK+tweTl4ej/p8pWVDW1Yuup0ZTLhxVU+MUHg+in5jO7XgI9wFPJzx0yE2gIsA=="
     },
     {
       "id": "Broiler.Unicode.Algorithms",

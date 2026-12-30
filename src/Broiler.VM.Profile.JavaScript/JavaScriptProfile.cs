@@ -861,10 +861,10 @@ public static class JavaScriptProfile
     // Broiler-Human:        PENDING
     public static Broiler.VM.Ubc.UbcFamilyRegistration UniversalRegistration => Universal([.. JsSurfaces.All]);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=3741C4
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=FDA150
     // Broiler-Human:        PENDING
     private static Broiler.VM.Ubc.UbcFamilyRegistration<JsFamily> Universal(ImmutableArray<string> surfaces) =>
-        new(Id.ToString(), [JsUniversal.Table], new JsUniversalVerifier(surfaces), authoredUbcContractVersion: 9);
+        new(Id.ToString(), [JsUniversal.Table], new JsUniversalVerifier(surfaces), authoredUbcContractVersion: 10);
 
     /// <summary>
     /// The one full-arity construction, with every row filled and the language-shaped ones marked.

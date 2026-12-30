@@ -739,16 +739,79 @@ def texts(r):
         f"try {{ log(attempt(() => {uses[name]})); }} finally {{ {on}.{name} = old.{name}; }} }}" for name, on in owner.items()]
     return "\n".join(text_) + "\n"
 
+def patterns(r):
+    """Regular expressions, whose code the native form writes itself: every way the library asks one, over one another and with functions that ask others."""
+    atoms = ["a", "b", "c", "x", r"\d", r"\w", r"\s", "[a-c]", "[^b]", ".", r"\b", r"\B", "ab", r"[\w-]", "\u00e9", r"\W", "K", "\u00df", "[^\\d\\s]", r"\u{1F600}", "[k\u017f]", "^", "$"]
+
+    def one(depth=0):
+        kind = r.random()
+
+        if depth > 3 or kind < .4:
+            return r.choice(atoms)
+
+        inner = lambda: one(depth + 1)
+
+        if kind < .55:
+            return inner() + inner()
+        if kind < .65:
+            return f"(?:{inner()}|{inner()})"
+        if kind < .75:
+            return f"({inner()})"
+        if kind < .9:
+            return f"(?:{inner()}){r.choice(['*', '+', '?', '{1,3}', '*?', '+?', '{2}', '{0,2}?'])}"
+        if kind < .95:
+            return f"{r.choice(['(?=', '(?!', '(?<=', '(?<!'])}{inner()})"
+
+        return f"({inner()})\\1"
+
+    many = r.randrange(2, 7)
+    made = []
+
+    for number in range(many):
+        flags = "".join(sorted({r.choice(["", "g", "i", "m", "s", "y", "u", "d"]) for _ in range(3)}))
+        pattern = one() + one()
+
+        # What says a character by its number needs the flag that reads it so, and may then not escape what has no meaning.
+        if "u{" in pattern and "u" not in flags:
+            flags += "u"
+
+        made.append(f"const r{number} = /{pattern}/{flags};")
+
+    subject = "".join(r.choice(["a", "b", "c", "x", "1", "2", " ", "-", "\u00e9", "K", "k", "\u00df", "\\n", "\U0001f600", "ab", "abc", "\\ud83d"]) for _ in range(r.randrange(5, 120)))
+    lines = [*made, f'let s = "{subject}";', "const names = [" + ", ".join(f"r{number}" for number in range(many)) + "];",
+             "function each(r, t) { r.lastIndex = 0; let n = 0, m; if (r.global || r.sticky) { while (n < 40 && (m = r.exec(t))) { n++; console.log(m.index, m.length, m.join('|'), r.lastIndex); if (m[0] === '') r.lastIndex++; } }"
+             " else { m = r.exec(t); console.log(m ? m.index + ':' + m.join('|') : 'none'); } return n; }",
+             f"for (let k = 0; k < {r.randrange(2, 7)}; k++) {{", "  console.log('turn', k);"]
+
+    for _ in range(r.randrange(4, 10)):
+        name = f"r{r.randrange(many)}"
+        other = f"r{r.randrange(many)}"
+        lines.append("  " + r.choice([
+            f"each({name}, s);", f"console.log({name}.test(s), {name}.lastIndex);", f"console.log(s.replace({name}, '[$&$1$`]').length, s.replace({name}, '<$&>'));", f"console.log(s.split({name}).join('/'));",
+            f"console.log(s.search({name}));", f"console.log(s.replace({name}, (m, ...rest) => {{ each({other}, m + s.slice(0, 9)); return typeof rest[0]; }}));",
+            f"try {{ s.replace({name}, (m) => {{ if (k > 1) throw new Error('at ' + m); return m; }}); }} catch (e) {{ console.log(e.message); }}", "s = s.slice(1) + s[0];",
+            f"console.log([...s.matchAll(new RegExp({name}.source, 'g' + ({name}.unicode ? 'u' : '')))].length);", f"for (let i = 0; i < 300; i++) if (new RegExp('a{{' + i + '}}|b').test(s) !== /[ab]/.test(s) && i < 2) console.log('kept', i);",
+            f"for (const r of names) {{ r.lastIndex = {r.randrange(5)}; console.log(r.test(s), r.lastIndex); }}", f"console.log(JSON.stringify(s.match({name})));"]))
+
+    lines += ["}", "console.log('over');"]
+    return "\n".join(lines) + "\n"
+
 def run(host, form, program, fuel=FUEL, *options):
     ran = subprocess.run(
         [*host, *(() if program.startswith(FRAMES) else ("--quiet",)), "--count", form, *options, "--fuel", str(fuel), "--wall", "60000", program],
         capture_output=True, text=True, encoding="utf-8", errors="replace")
     counted = re.search(r"instructions emitted=(\d+) routine=(\d+) dispatched=(\d+)", ran.stderr)
-    said = re.sub(r"broiler-js:( +(routine|dispatched)| instructions emitted).*\n", "", ran.stderr)
-    return ran.returncode, ran.stdout, said, sum(map(int, counted.groups())) if counted else -1
+    said = re.sub(r"broiler-js:( +(routine|dispatched)| instructions emitted| patterns emitted).*\n", "", ran.stderr)
+    looked = re.search(r"patterns emitted=(\d+) dispatched=(\d+)", ran.stderr)
+
+    # A pattern looked for is counted with the instructions, and one that a native run left to a machine that reads it is no count at all.
+    if counted is None or (form == "--native" and looked and int(looked[2])):
+        return ran.returncode, ran.stdout, said, -1
+
+    return ran.returncode, ran.stdout, said, sum(map(int, counted.groups())) + (sum(map(int, looked.groups())) if looked else 0)
 
 def compare(host, seed, folder, every, stress):
-    makes = (numbers, scopes, language, closures, objects, texts)
+    makes = (numbers, scopes, language, closures, objects, texts, patterns)
     make = makes[seed % len(makes)]
 
     # Of each kind one in so many, and not of the kinds whose turn it happens to be.

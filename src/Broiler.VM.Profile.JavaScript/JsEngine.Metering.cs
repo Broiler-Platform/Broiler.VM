@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   18
-// Annotated:        18/18
+// Relevant units:   20
+// Annotated:        20/20
 // Exempt:           4
-// Human-reviewed:   0/18
+// Human-reviewed:   0/20
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         7/7
+// Criteria:         8/8
 // Resource impact:  5/10 max
-// Unverified:       18
+// Unverified:       20
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -253,6 +253,21 @@ internal sealed partial class JsEngine
         {
             throw new JsAbort(JsAbortKind.Exhausted, "the live-bytes ceiling does not admit the allocation");
         }
+    }
+
+    /// <summary>Gives back bytes that were retained and are no longer.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=2EE0F1
+    // Broiler-Falsified-If: bytes are given back that nothing retained
+    // Broiler-Human:        PENDING
+    internal void GiveBack(ulong bytes) => meter.ReportReleased(VmBudgetDimension.LiveBytes, bytes);
+
+    /// <summary>Ends the operation if its time is over or somebody has cancelled it, for work that is long and charged elsewhere.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=FAD1E2
+    // Broiler-Human:        PENDING
+    internal void PollNow()
+    {
+        sinceLastPoll = PollWindow;
+        ChargeOnce(0);
     }
 
     // ---- throwing ------------------------------------------------------------------------------

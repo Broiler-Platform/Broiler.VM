@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   20
-// Annotated:        20/20
+// Relevant units:   21
+// Annotated:        21/21
 // Exempt:           30
-// Human-reviewed:   0/20
+// Human-reviewed:   0/21
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         13/12
 // Resource impact:  3/10 max
-// Unverified:       20
+// Unverified:       21
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -56,17 +56,17 @@ public static class UbcBytecodeEmitter
     /// executor, written for universal bytecode contract version 2 and carrying the version this
     /// assembly was compiled against, which the descriptor factory compares with its own.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B41CE5
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=83C7CA
     // Broiler-Human:        PENDING
-    public static UbcForm Form { get; } = new(UbcFormat.BytecodeForm, SemanticVersion, new UbcBytecodeExecutorFactory(), authoredUbcContractVersion: 9);
+    public static UbcForm Form { get; } = new(UbcFormat.BytecodeForm, SemanticVersion, new UbcBytecodeExecutorFactory(), authoredUbcContractVersion: 10);
 
     /// <summary>The bytecode form, every instruction of whose runs is counted in <paramref name="counts"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=117279
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=79A2A8
     // Broiler-Human:        PENDING
     public static UbcForm Counting(UbcInstructionCounts counts)
     {
         ArgumentNullException.ThrowIfNull(counts);
-        return new UbcForm(UbcFormat.BytecodeForm, SemanticVersion, new UbcBytecodeExecutorFactory(null, counts), authoredUbcContractVersion: 9);
+        return new UbcForm(UbcFormat.BytecodeForm, SemanticVersion, new UbcBytecodeExecutorFactory(null, counts), authoredUbcContractVersion: 10);
     }
 
     /// <summary>
@@ -514,6 +514,11 @@ internal sealed class UbcUnitRunner<TFamily> : IUbcUnitRunner
 
         code.RunCells(context, address);
     }
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A86326
+    // Broiler-Human:        PENDING
+    public UbcPatternCode? Write(UbcPattern pattern) => code?.Write(pattern);
 
     /// <inheritdoc/>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=A5819D

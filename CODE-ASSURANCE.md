@@ -13,14 +13,14 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 339 |
-| Files carrying an annotation | 339 |
-| Code units | 11864 |
-| Relevant | 6617 |
-| Exempt by predicate | 5247 |
-| Annotated | 6617 of 6617 (100%) |
-| Human reviewed | 0 of 6617 (0%) |
-| Unverified | 6617 |
+| Files scanned | 343 |
+| Files carrying an annotation | 343 |
+| Code units | 12093 |
+| Relevant | 6754 |
+| Exempt by predicate | 5339 |
+| Annotated | 6754 of 6754 (100%) |
+| Human reviewed | 0 of 6754 (0%) |
+| Unverified | 6754 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6617 |
+| HUMAN_PENDING | 6754 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5247 |
+| EXEMPT | 5339 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1095 |
-| Low | 7016 |
+| Low | 7153 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -50,9 +50,9 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1764 |
-| Medium | 4631 |
-| High | 1506 |
+| Low | 1778 |
+| Medium | 4726 |
+| High | 1534 |
 | Critical | 239 |
 | *not annotated* | 0 |
 
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.4 / 10 |
-| Units scored | 6617 |
+| Units scored | 6754 |
 
 ## High-security review areas
 
@@ -156,7 +156,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.ArmAssembler.Memory(bool, bool, int, int, int, int, bool)` in `src/Broiler.VM.Emitter.X86/Arm/ArmAssembler.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.ArmAssembler.Logical(long, bool, out uint)` in `src/Broiler.VM.Emitter.X86/Arm/ArmAssembler.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.ArmRenderer.Render(X86Code, X86Marks, Predicate<ulong>?, out string?)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, human line PENDING
-- `Broiler.VM.Emitter.X86.ArmRenderer.Read(ReadOnlySpan<byte>, X86Marks, out int[])` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.ArmRenderer.Read(ReadOnlySpan<byte>, X86Marks, out int[], out int)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.ArmRenderer.Known(X86Code)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.ArmRenderer.Pushed(Routine, int)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.ArmRenderer.Halves(in X64Instruction, ushort)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, human line PENDING
@@ -177,7 +177,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.ArmRenderer.Placed(X86Code, out string?)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcArmEmitter.HostForm` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcArmEmitter.Code(UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, human line PENDING
-- `Broiler.VM.Emitter.X86.UbcArmEmitter.ArmForm.Write(UbcVerifiedProgram, ulong, Predicate<ulong>?, out string?)` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.UbcArmEmitter.ArmForm.Write(UbcPattern)` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X64Reader.TryRead(ReadOnlySpan<byte>, int, out X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X64Reader.Reader.Read(ref X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X64Reader.Reader.One(byte, ref X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, human line PENDING
@@ -193,9 +193,13 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.UbcX86Emitter.HostForm` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Emitter.Code(string, UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Emitter.X86Form.Runs` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, human line PENDING
-- `Broiler.VM.Emitter.X86.UbcX86Emitter.X86Form.Write(UbcVerifiedProgram, ulong, Predicate<ulong>?, out string?)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Emitter.X86Form.Write(UbcPattern)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Verifier` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Verifier.TryAdmit(UbcVerifiedProgram, UbcEmission, IVmMeter, out object?, out VmBudgetDimension?)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Pattern.Look(ReadOnlySpan<char>, int, bool, Span<int>, ulong, UbcPatternRoom)` in `src/Broiler.VM.Emitter.X86/UbcX86Pattern.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Pattern.Stacks(ref X86PatternContext, UbcPatternRoom)` in `src/Broiler.VM.Emitter.X86/UbcX86Pattern.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Pattern.Pay(ref X86PatternContext, UbcPatternRoom, ref bool)` in `src/Broiler.VM.Emitter.X86/UbcX86Pattern.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Pattern.Routine(ref X86PatternContext, UbcPatternRoom, ReadOnlySpan<char>, ref bool)` in `src/Broiler.VM.Emitter.X86/UbcX86Pattern.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcMappedCode` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcMappedCode.Address` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcCodeMapper` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, human line PENDING
@@ -210,6 +214,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Prepare(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Runner.CellAddress(UbcVerifiedProgram, int, int)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Runner.RunCells(long[], nint)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Write(UbcPattern)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Run(UbcMachine)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Settle(int, long)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Call(int, long, int)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, human line PENDING
@@ -322,6 +327,19 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Leave(in UbcCellPlace)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Write(UbcCellFront)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Empty(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Emit(UbcPattern, bool, X86Marks?)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.All(bool)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Enter(bool)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Search()` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.One(int)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Plain(int)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Run(int, int)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Leave(int, int?)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Set(int, int?)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Holds(UbcPatternStep, int, bool, bool)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Plain(UbcPatternStep)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Character(bool)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Afford(int)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86Code.Entries` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86Layout` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, human line PENDING
@@ -976,6 +994,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsEngine.SegmentationCharge` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.ChargeHostCrossing(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.RetainOrAbort(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.GiveBack(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.RunModuleGraph(JsProgram, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Modules.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.Evaluated(JsProgram, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Modules.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.Instantiate(JsProgram)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Modules.cs` - Security=High, human line PENDING
@@ -1039,6 +1058,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsEngine.ShadowRealmImportValue(JsRealm, string, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.ShadowRealm.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.TemplateObject(JsProgram, int, JsValue[], int, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Templates.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.TemplateObject(JsProgram, int, ReadOnlySpan<JsValue>, ReadOnlySpan<JsValue>)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Templates.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.WritesPatterns` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.UniversalActivation` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.RunUniversal(JsProgram, int, JsEnvironment?, JsValue, JsValue[], JsScriptFunction?, JsValue, JsCell?, JsFrame?, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.Quick(JsActivation, JsOpcode, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` - Security=High, human line PENDING
@@ -1266,6 +1286,10 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsOperandReads.BuildFixed(bool)` in `src/Broiler.VM.Profile.JavaScript/JsOperandReads.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsOperandReads.Pops(JsOpcode, uint)` in `src/Broiler.VM.Profile.JavaScript/JsOperandReads.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsOperandReads.Operand(byte[], int, JsOpcode)` in `src/Broiler.VM.Profile.JavaScript/JsOperandReads.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsPattern.Read(RegexProgram, Action?)` in `src/Broiler.VM.Profile.JavaScript/JsPattern.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsPattern.Read(RegexStrings)` in `src/Broiler.VM.Profile.JavaScript/JsPattern.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsPattern.Ignoring(ReadOnlySpan<int>, bool, bool)` in `src/Broiler.VM.Profile.JavaScript/JsPattern.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsPattern.OfCanonical(ReadOnlySpan<int>, bool)` in `src/Broiler.VM.Profile.JavaScript/JsPattern.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsRealm.GetAsyncIterator(JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.AsyncGenerator.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsRealm.BigIntWrap(JsEngine, JsValue[], bool)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.BigInt.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsRealm.BinaryResizeBuffer(JsEngine, JsArrayBuffer, int)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Binary.cs` - Security=High, human line PENDING
@@ -1308,6 +1332,8 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsRealm.PromiseSchedule(JsEngine, JsPromiseReaction, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Promise.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsRealm.NewHostPromise(JsEngine)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Promise.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsRealm.AwaitOn(JsEngine, JsValue, Action<JsEngine, JsValue, bool>)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Promise.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsRealm.RegExpLook(JsEngine, RegExpProgram, string, int, bool, int[])` in `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsRealm.RegExpWrite(JsEngine, RegExpProgram)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsRealm` in `src/Broiler.VM.Profile.JavaScript/JsRealm.ShadowRealm.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsRealm.SetupShadowRealm()` in `src/Broiler.VM.Profile.JavaScript/JsRealm.ShadowRealm.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsRealm` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Shared.cs` - Security=High, human line PENDING
@@ -1756,6 +1782,8 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Ubc.UbcNativeCode` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, human line PENDING
 - `Broiler.VM.Ubc.UbcOpcodes` in `src/Broiler.VM.Ubc/UbcOpcodes.cs` - Security=High, human line PENDING
 - `Broiler.VM.Ubc.UbcOpcodes.TryDescribe(byte, out UbcCommonRow)` in `src/Broiler.VM.Ubc/UbcOpcodes.cs` - Security=High, human line PENDING
+- `Broiler.VM.Ubc.UbcPattern.Wrong()` in `src/Broiler.VM.Ubc/UbcPatterns.cs` - Security=High, human line PENDING
+- `Broiler.VM.Ubc.UbcPatternCode.Look(ReadOnlySpan<char>, int, bool, Span<int>, ulong, UbcPatternRoom)` in `src/Broiler.VM.Ubc/UbcPatterns.cs` - Security=High, human line PENDING
 - `Broiler.VM.Ubc.UbcPrimitives` in `src/Broiler.VM.Ubc/UbcPrimitives.cs` - Security=High, human line PENDING
 - `Broiler.VM.Ubc.UbcPrimitives.TrapsOf(UbcPrimitive)` in `src/Broiler.VM.Ubc/UbcPrimitives.cs` - Security=High, human line PENDING
 - `Broiler.VM.Ubc.UbcPrimitives.TryGetSignature(UbcPrimitive, out ImmutableArray<UbcSlotType>, out ImmutableArray<UbcSlotType>)` in `src/Broiler.VM.Ubc/UbcPrimitives.cs` - Security=High, human line PENDING
@@ -1816,8 +1844,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 1901 |
-| Units required to carry one | 1745 |
+| Units carrying a criterion | 1929 |
+| Units required to carry one | 1773 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -1844,14 +1872,14 @@ that the rule is reviewable in one place rather than in several hundred.
 
 | Case | Units |
 |---|---:|
-| TrivialPropertyOrAccessor | 1666 |
+| TrivialPropertyOrAccessor | 1681 |
 | ParameterAssigningConstructor | 147 |
 | TrivialExpressionBodiedMember | 78 |
 | CompilerSuppliedRecordOrEnumMember | 22 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 1076 |
-| EnumMemberOfADeclaredVocabulary | 2075 |
+| FieldDeclaringStorage | 1116 |
+| EnumMemberOfADeclaredVocabulary | 2112 |
 | DeclaredInSource | 63 |
 
 ## Per-unit exemptions
@@ -1933,7 +1961,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-11864 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12093 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in
@@ -1941,7 +1969,7 @@ this component has moved off `PENDING`. What the manifest adds is that a unit th
 predicate treats as trivial is no longer invisible: a semantic change to one moves a value
 in a generated file the gate compares byte for byte. Rule J7 holds the manifest to the tree.
 
-Beside the units it lists **every covered file** - 339 of them - with a
+Beside the units it lists **every covered file** - 343 of them - with a
 fingerprint over the complete token stream of its compilation unit. A unit entry exists only
 for a declaration kind the scanner enumerates, and an enumeration is a whitelist: an
 `[assembly: ...]` attribute is a member of nothing and can be in no unit at all.

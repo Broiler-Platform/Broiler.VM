@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   67
-// Annotated:        67/67
+// Relevant units:   68
+// Annotated:        68/68
 // Exempt:           85
-// Human-reviewed:   0/67
+// Human-reviewed:   0/68
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         17/16
 // Resource impact:  3/10 max
-// Unverified:       67
+// Unverified:       68
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -622,6 +622,13 @@ public interface IUbcUnitRunner
     // Broiler-Falsified-If: it returns while emitted code still stands, or runs an address of code that is no longer mapped
     // Broiler-Human:        PENDING
     void RunCells(long[] context, nint address);
+
+    /// <summary>
+    /// Writes <paramref name="pattern"/> as code this process can run, or answers null in a form that writes none and where the process may not make memory executable.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=5A515C
+    // Broiler-Human:        PENDING
+    UbcPatternCode? Write(UbcPattern pattern);
 }
 
 /// <summary>

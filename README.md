@@ -35,7 +35,7 @@ reference.
 **Current implementation, checked 2026-10-07:** a JavaScript program can run through one host
 invocation. *(Revised 2026-12-28.)* The command line's default is the universal bytecode container
 (`--ubc`), run in its bytecode form; `--native` runs its machine code, for x86-64 or arm64, in which every instruction is machine code or a call of
-one compiled routine, the matching of regular expressions excepted, and `--count` says how much of a run was which. Errors, stacks, the smallest fuel
+one compiled routine, a regular expression's matching among it since 2026-12-30, and `--count` says how much of a run was which. Errors, stacks, the smallest fuel
 a program completes on and the clock's ending are the same in both, and a debugger or profiler can walk the machine's stack through emitted code. `--no-ubc` runs the profile's own
 container, interpreted, which was the default before and has no machine code for the whole language since 2026-12-30.
 `--numeric --native` executes supported numeric programs directly as machine code, but refuses

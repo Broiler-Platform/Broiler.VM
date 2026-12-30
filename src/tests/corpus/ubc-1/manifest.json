@@ -35,7 +35,7 @@
   ],
   "milestone": "UBC-1",
   "coreContractVersion": 1,
-  "ubcContractVersion": 9,
+  "ubcContractVersion": 10,
   "ubcFormatVersion": 1,
   "walkVersion": 2,
   "profile": "com.example.ubccorpus",

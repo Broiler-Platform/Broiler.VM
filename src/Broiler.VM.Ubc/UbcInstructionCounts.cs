@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   12
-// Annotated:        12/12
-// Exempt:           5
-// Human-reviewed:   0/12
+// Relevant units:   15
+// Annotated:        15/15
+// Exempt:           7
+// Human-reviewed:   0/15
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  1/10 max
-// Unverified:       12
+// Unverified:       15
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -56,6 +56,10 @@ public sealed class UbcInstructionCounts
     // Broiler-Human:        PENDING
     private long emitted;
 
+    private long patternsEmitted;
+
+    private long patternsDispatched;
+
     /// <summary>The instructions emitted code executed.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=01E760
     // Broiler-Human:        PENDING
@@ -70,6 +74,21 @@ public sealed class UbcInstructionCounts
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6458CD
     // Broiler-Human:        PENDING
     public long Dispatched => Sum(common) + Sum(family);
+
+    /// <summary>The looks for a pattern that the pattern's own machine code made.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=611C4C
+    // Broiler-Human:        PENDING
+    public long PatternsEmitted => Volatile.Read(ref patternsEmitted);
+
+    /// <summary>The looks for a pattern that a machine made which reads the pattern's steps.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BDC624
+    // Broiler-Human:        PENDING
+    public long PatternsDispatched => Volatile.Read(ref patternsDispatched);
+
+    /// <summary>Counts a look for a pattern, made by its own machine code or by a machine that reads its steps.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D001FB
+    // Broiler-Human:        PENDING
+    public void CountPattern(bool emitted) => Interlocked.Increment(ref emitted ? ref patternsEmitted : ref patternsDispatched);
 
     /// <summary>Counts <paramref name="fuel"/> as instructions emitted code executed.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4998DF

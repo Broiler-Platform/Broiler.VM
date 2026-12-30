@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   47
-// Annotated:        47/47
+// Relevant units:   50
+// Annotated:        50/50
 // Exempt:           27
-// Human-reviewed:   0/47
+// Human-reviewed:   0/50
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         20/20
 // Resource impact:  0/10 max
-// Unverified:       47
+// Unverified:       50
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -104,7 +104,7 @@ internal sealed class ArmRenderer
 
     private readonly int length;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D8F7A3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D954DE
     // Broiler-Human:        PENDING
     private ArmRenderer(X64Instruction[] all, int[] starts, X86Marks marks, int length, Predicate<ulong>? pays)
     {
@@ -119,12 +119,13 @@ internal sealed class ArmRenderer
         reached = new bool[all.Length];
         jumped = new bool[all.Length];
 
-        // A label per instruction, and one more per instruction that is called.
-        asm = new ArmAssembler(checked(length + (length / 2) + 256), all.Length * 2, pays);
+        // A label per instruction, one more per instruction that is called, and one for the first byte.
+        asm = new ArmAssembler(checked(length + (length / 2) + 256), (all.Length * 2) + 1, pays);
+        asm.Bind(Beginning);
     }
 
     /// <summary>Renders <paramref name="code"/>, or answers null: with a reason where it cannot be, and without one where <paramref name="pays"/> refused.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=87FE57
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DC5044
     // Broiler-Falsified-If: a program is rendered though one of its instructions has no rule, or the code rendered of one emission differs from one time to the next
     // Broiler-Human:        PENDING
     internal static X86Code? Render(X86Code code, X86Marks marks, Predicate<ulong>? pays, out string? reason)
@@ -138,9 +139,9 @@ internal sealed class ArmRenderer
             return null;
         }
 
-        if (Read(bytes, marks, out var starts) is not { } all)
+        if (Read(bytes, marks, out var starts, out var stopped) is not { } all)
         {
-            reason = "an instruction of the emission is none the arm64 renderer knows";
+            reason = $"an instruction of the emission is none the arm64 renderer knows: {Convert.ToHexString(bytes.Slice(stopped, Math.Min(bytes.Length - stopped, 8)))} at {stopped}";
             return null;
         }
 
@@ -159,19 +160,22 @@ internal sealed class ArmRenderer
 
     // ---- reading -----------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DC301D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=2C27E4
     // Broiler-Falsified-If: an instruction is read across a table, or a jump into the middle of one is let through
     // Broiler-Human:        PENDING
-    private static X64Instruction[]? Read(ReadOnlySpan<byte> bytes, X86Marks marks, out int[] starts)
+    private static X64Instruction[]? Read(ReadOnlySpan<byte> bytes, X86Marks marks, out int[] starts, out int stopped)
     {
         var all = new List<X64Instruction>(bytes.Length / 4);
         starts = new int[bytes.Length + 1];
         Array.Fill(starts, -1);
         var table = 0;
         var place = 0;
+        stopped = 0;
 
         for (var at = 0; at < bytes.Length;)
         {
+            stopped = at;
+
             if (table < marks.Tables.Count && marks.Tables[table].From == at)
             {
                 starts[at] = all.Count;
@@ -193,12 +197,20 @@ internal sealed class ArmRenderer
 
             if (place < marks.Places.Count && marks.Places[place].At < ins.End)
             {
-                if (!ins.HasConstant || marks.Places[place].At != ins.End - 4 || marks.Places[place].From != 0)
+                if (marks.Places[place].From != 0)
                 {
                     return null;
                 }
 
-                ins.Place = true;
+                // The offset lies before the constant, which has one byte in the only instruction that has both and a place in the offset.
+                ins.OffsetPlace = ins.Memory && marks.Places[place].At == ins.End - (ins.HasConstant ? 5 : 4) && marks.Word(marks.Places[place].At) == ins.Offset;
+                ins.Place = !ins.OffsetPlace;
+
+                if (ins.Place && (!ins.HasConstant || marks.Places[place].At != ins.End - 4))
+                {
+                    return null;
+                }
+
                 ins.Target = marks.Places[place].To;
             }
 
@@ -209,8 +221,9 @@ internal sealed class ArmRenderer
 
         foreach (ref readonly var ins in CollectionsMarshal.AsSpan(all))
         {
-            if (ins.Target >= 0 && ins.Op != X64Op.None && ((uint)ins.Target >= (uint)starts.Length || starts[ins.Target] < 0))
+            if (ins.Target >= 0 && ins.Op != X64Op.None && ((uint)ins.Target >= (uint)starts.Length || (starts[ins.Target] < 0 && !ins.OffsetPlace)))
             {
+                stopped = ins.Start;
                 return null;
             }
         }
@@ -252,7 +265,7 @@ internal sealed class ArmRenderer
     private static bool Ends(in X64Instruction ins) => ins.Op is X64Op.Jump or X64Op.JumpTo or X64Op.Return or X64Op.Halt or X64Op.None;
 
     // Goes over every way through the code from every place it is entered, until nothing new is known anywhere.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7FC20A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D0BB3A
     // Broiler-Falsified-If: flags or a place are reached by a way the emission has and this does not follow
     // Broiler-Human:        PENDING
     private void Known(X86Code code)
@@ -351,7 +364,7 @@ internal sealed class ArmRenderer
 
                     break;
 
-                case X64Op.Lea when ins.Target >= 0:
+                case X64Op.Lea when ins.Target >= 0 && !ins.OffsetPlace:
                     // An address that is handed on, and jumped to from anywhere.
                     if (all[To(in ins)].Op != X64Op.None)
                     {
@@ -672,6 +685,10 @@ internal sealed class ArmRenderer
     // Broiler-Human:        PENDING
     private int Entry(int index) => all.Length + index;
 
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=5081CE
+    // Broiler-Human:        PENDING
+    private int Beginning => all.Length * 2;
+
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=288224
     // Broiler-Human:        PENDING
     private static int G(int register) => Registers[register];
@@ -755,11 +772,24 @@ internal sealed class ArmRenderer
     }
 
     // Where a memory operand is, as a register and an offset any size of access can hold. It may change x16.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E874B0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=44E7DA
     // Broiler-Human:        PENDING
     private (int From, int Offset) At(in X64Instruction ins, int bytes)
     {
         var from = G(ins.Base);
+
+        if (ins.OffsetPlace)
+        {
+            PlaceIn(Address, ins.Target);
+            asm.Add(true, false, false, Address, Address, from);
+
+            if (ins.Index >= 0)
+            {
+                asm.Add(true, false, false, Address, Address, G(ins.Index), System.Numerics.BitOperations.Log2(ins.Scale));
+            }
+
+            return (Address, 0);
+        }
 
         if (ins.Index >= 0)
         {
@@ -797,12 +827,12 @@ internal sealed class ArmRenderer
         asm.Add(true, false, false, d, n, Fourth);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6FA8F0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=5442CA
     // Broiler-Falsified-If: an instruction is read across a table, or a jump into the middle of one is let through
     // Broiler-Human:        PENDING
     private void Read(in X64Instruction ins, bool vector, int bytes, int into)
     {
-        if (ins.Index >= 0 && ins.Offset == 0 && (ins.Scale == bytes || ins.Scale == 1))
+        if (ins.Index >= 0 && ins.Offset == 0 && !ins.OffsetPlace && (ins.Scale == bytes || ins.Scale == 1))
         {
             asm.Memory(true, vector, bytes, into, G(ins.Base), G(ins.Index), ins.Scale != 1);
             return;
@@ -812,11 +842,11 @@ internal sealed class ArmRenderer
         asm.Memory(true, vector, bytes, into, from, offset);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6A5CC8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=05114F
     // Broiler-Human:        PENDING
     private void Put(in X64Instruction ins, bool vector, int bytes, int value)
     {
-        if (ins.Index >= 0 && ins.Offset == 0 && (ins.Scale == bytes || ins.Scale == 1))
+        if (ins.Index >= 0 && ins.Offset == 0 && !ins.OffsetPlace && (ins.Scale == bytes || ins.Scale == 1))
         {
             asm.Memory(false, vector, bytes, value, G(ins.Base), G(ins.Index), ins.Scale != 1);
             return;
@@ -854,7 +884,7 @@ internal sealed class ArmRenderer
         return V31;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6A4C03
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F3BCF8
     // Broiler-Falsified-If: an instruction does something else than the one it is rendered of
     // Broiler-Human:        PENDING
     private bool One(int index, in X64Instruction ins)
@@ -910,6 +940,12 @@ internal sealed class ArmRenderer
 
             case X64Op.Mov:
                 Move(in ins);
+                return true;
+
+            case X64Op.Swap:
+                asm.Move(wide, Value, G(ins.Register));
+                asm.Move(wide, G(ins.Register), G(ins.Other));
+                asm.Move(wide, G(ins.Other), Value);
                 return true;
 
             case X64Op.Lea:
@@ -1370,7 +1406,7 @@ internal sealed class ArmRenderer
         return true;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C57DE2
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=854F7C
     // Broiler-Falsified-If: a constant or a move differs in any bit, or four bytes moved leave something above them
     // Broiler-Human:        PENDING
     private void Move(in X64Instruction ins)
@@ -1379,10 +1415,7 @@ internal sealed class ArmRenderer
 
         if (ins.Place)
         {
-            // Where it lies in this code is known at the end, so this has the same length whatever that is.
-            places.Add((asm.Position, ins.Target));
-            asm.Word(0x5280_0000 | Value);                                                                  // movz w17, #0
-            asm.Word(0x72A0_0000 | Value);                                                                  // movk w17, #0, lsl #16
+            PlaceIn(Value, ins.Target);
 
             if (ins.Memory)
             {
@@ -1456,20 +1489,38 @@ internal sealed class ArmRenderer
         }
     }
 
+    // d = where something lies in the code, which is known at the end, so this has the same length whatever that is.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=281DE5
+    // Broiler-Human:        PENDING
+    private void PlaceIn(int d, int target)
+    {
+        places.Add((asm.Position, target));
+        asm.Word(0x5280_0000 | (uint)d);                                                                    // movz d, #0
+        asm.Word(0x72A0_0000 | (uint)d);                                                                    // movk d, #0, lsl #16
+    }
+
     // Constants that say where something lies in the code, and words of tables that say how far something is from something else. Both are filled in at the end.
     private readonly List<(int At, int To)> places = [];
 
     private readonly List<(int At, int To, int From)> distances = [];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C31927
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=CE8891
     // Broiler-Human:        PENDING
     private void Lea(in X64Instruction ins)
     {
         var into = G(ins.Register);
 
+        if (ins.OffsetPlace)
+        {
+            var (at, _) = At(in ins, 1);
+            asm.Move(true, into, at);
+            return;
+        }
+
         if (ins.Target >= 0)
         {
-            asm.Address(into, To(in ins), Far(in ins));
+            // The first byte is the first byte, which here is before the first instruction.
+            asm.Address(into, ins.Target == 0 ? Beginning : To(in ins), Far(in ins));
             return;
         }
 
@@ -1760,7 +1811,23 @@ internal sealed class ArmRenderer
 
     // ---- places ------------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6DE977
+    // A place in the middle of a table, whose words lie one behind the other here as well.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6E0B69
+    // Broiler-Human:        PENDING
+    private int Within(int offset)
+    {
+        foreach (var (from, to) in marks.Tables)
+        {
+            if (offset > from && offset < to)
+            {
+                return asm.At(starts[from]) + (offset - from);
+            }
+        }
+
+        throw new InvalidOperationException("the emission names a place in the middle of an instruction");
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=583D3A
     // Broiler-Falsified-If: an entry, a step, a table's distance or a place in a constant is not where its instruction was rendered to
     // Broiler-Human:        PENDING
     private X86Code? Placed(X86Code code, out string? reason)
@@ -1768,7 +1835,7 @@ internal sealed class ArmRenderer
         reason = null;
 
         // The first byte is where the code is entered in both, and in some lists it says that there is nothing.
-        int There(int offset) => offset <= 0 ? offset : offset == length ? asm.Position : asm.At(starts[offset]);
+        int There(int offset) => offset <= 0 ? offset : offset == length ? asm.Position : starts[offset] >= 0 ? asm.At(starts[offset]) : Within(offset);
 
         int[] All(int[] offsets)
         {

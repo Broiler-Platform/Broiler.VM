@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   16
-// Annotated:        16/16
+// Relevant units:   17
+// Annotated:        17/17
 // Exempt:           1
-// Human-reviewed:   0/16
+// Human-reviewed:   0/17
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         3/3
 // Resource impact:  0/10 max
-// Unverified:       16
+// Unverified:       17
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -58,13 +58,13 @@ public static class UbcArmEmitter
     /// <summary>
     /// The native half of the form, run on pages <paramref name="mapper"/> maps; a composition joins it to the bytecode emitter's loop. In a process of another processor it verifies artifacts and refuses to run them.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=E64641
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=457E0C
     // Broiler-Falsified-If: the arm64 verifier is joined to another form's runner
     // Broiler-Human:        PENDING
     public static UbcNativeCode Code(UbcCodeMapper mapper)
     {
         ArgumentNullException.ThrowIfNull(mapper);
-        return new UbcNativeCode(Arm64, SemanticVersion, new UbcX86Verifier(Form), new UbcX86Runner(Form, mapper), authoredUbcContractVersion: 9);
+        return new UbcNativeCode(Arm64, SemanticVersion, new UbcX86Verifier(Form), new UbcX86Runner(Form, mapper), authoredUbcContractVersion: 10);
     }
 
     /// <summary>Compiles a bytecode-form artifact of <paramref name="family"/> into the same artifact in this form, its bytecode still beside the code, or says why not.</summary>
@@ -107,8 +107,28 @@ public static class UbcArmEmitter
         // Broiler-Human:        PENDING
         internal override bool Runs => HostForm is not null;
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=A22D48
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=2BBBEA
         // Broiler-Falsified-If: the bytes written depend on the bound, on what pays or on the machine
+        // Broiler-Human:        PENDING
+        internal override X86PatternBytes Write(UbcPattern pattern)
+        {
+            var marks = new X86Marks();
+            var code = X86PatternEmitter.Emit(pattern, windows: false, marks);
+            int[] steps = [.. code.Again.Keys];
+            var rendered = ArmRenderer.Render(
+                new X86Code(code.Bytes, code.Length, [code.Search, code.Once, code.Fail], [], [], Array.ConvertAll(steps, step => code.Again[step]), []), marks, null, out var reason) ??
+                throw new InvalidOperationException(reason);
+            var again = new System.Collections.Generic.Dictionary<int, int>();
+
+            for (var at = 0; at < steps.Length; at++)
+            {
+                again[steps[at]] = rendered.Fronts[at];
+            }
+
+            return new X86PatternBytes(rendered.Bytes.ToArray(), rendered.Bytes.Length, rendered.Units[0], rendered.Units[1], rendered.Units[2], again);
+        }
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A22D48
         // Broiler-Human:        PENDING
         internal override X86Code? Write(UbcVerifiedProgram program, ulong bound, Predicate<ulong>? pays, out string? refusal)
         {
