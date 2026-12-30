@@ -14739,8 +14739,9 @@ lies in a block.
 **What replaced it, in the x86-64 form of the universal container and in no other.** This is what stage NAT-8 built.
 
 - **Emitted code does itself** `Math.floor`, `ceil`, `trunc`, `round`, `sqrt`, `abs`, and `max` and `min` of two numbers; `charCodeAt`, `charAt` and `String.fromCharCode` of one; and `push` of one and `pop`. The
-  compiler goes by the name a function was read by and knows no more; emitted code compares the callee with the running realm's own function each time. A program that replaces one gets its own at the next call.
-- **A handle says how long its text is, and where its units lie** once a second one was asked for. Emitted code reads a unit by its index, a length, and whether two texts are the same, and charges for that
+  compiler goes by the name a function was read by and knows no more; emitted code compares the callee with the running realm's own function each time. A program that replaces one gets its own at the next call. Each is
+  done only where one more call would be let through, so a routine that made such a call leaves emitted code a level of depth that is held already.
+- **A handle says how long its text is, and where its units lie** once a second one was asked for, or it was compared a second time with a text as long. Emitted code reads a unit by its index, a length, and whether two texts are the same, and charges for that
   comparison what the bytecode form does. A text of one unit below 256 is always the same handle.
 - **An instruction remembers a property of a text and of a function** or another object that lies in no block: its value is noted in a cell, for an epoch. An object whose property was noted moves the epoch when it
   changes, and one that did so eight times is not noted again.

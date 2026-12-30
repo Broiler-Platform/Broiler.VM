@@ -15,12 +15,12 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 347 |
 | Files carrying an annotation | 347 |
-| Code units | 12670 |
-| Relevant | 7347 |
+| Code units | 12672 |
+| Relevant | 7349 |
 | Exempt by predicate | 5323 |
-| Annotated | 7347 of 7347 (100%) |
-| Human reviewed | 0 of 7347 (0%) |
-| Unverified | 7347 |
+| Annotated | 7349 of 7349 (100%) |
+| Human reviewed | 0 of 7349 (0%) |
+| Unverified | 7349 |
 
 ## Review states
 
@@ -28,7 +28,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 7347 |
+| HUMAN_PENDING | 7349 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
@@ -39,7 +39,7 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 1390 |
-| Low | 7473 |
+| Low | 7475 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -51,8 +51,8 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | None | 9 |
 | Low | 1752 |
-| Medium | 4587 |
-| High | 2206 |
+| Medium | 4588 |
+| High | 2207 |
 | Critical | 347 |
 | *not annotated* | 0 |
 
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.5 / 10 |
-| Units scored | 7347 |
+| Units scored | 7349 |
 
 ## High-security review areas
 
@@ -1176,6 +1176,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Entered(View, JsScriptFunction, JsUnitRow, ulong, byte*, in JsValue, JsValue[], ulong, nint, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Entered(View, JsScriptFunction, JsUnitRow, ulong, byte*, int, ReadOnlySpan<int>, JsValueCell*, JsValue[]?, int, ulong, nint, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Deepen()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Spare()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.CallInPlace(View, JsScriptFunction, JsValue, JsValue[], bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Passed()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.View.Beside` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, human line PENDING
@@ -2624,8 +2625,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 2710 |
-| Units required to carry one | 2553 |
+| Units carrying a criterion | 2711 |
+| Units required to carry one | 2554 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -2741,7 +2742,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-12670 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12672 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in

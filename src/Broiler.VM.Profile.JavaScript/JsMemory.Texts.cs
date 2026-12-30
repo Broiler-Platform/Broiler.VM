@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   22
-// Annotated:        22/22
+// Relevant units:   23
+// Annotated:        23/23
 // Exempt:           20
-// Human-reviewed:   0/22
+// Human-reviewed:   0/23
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         7/7
 // Resource impact:  3/10 max
-// Unverified:       22
+// Unverified:       23
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -116,6 +116,18 @@ internal sealed unsafe partial class JsMemory
         if (known.Units == null && known.Length != 0 && ++known.Asked > 1)
         {
             LayOut((int)(uint)cell->Word);
+        }
+    }
+
+    /// <summary>Notes that two cells were compared. Texts of two lengths are told apart without their units, and are not asked for.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=ABCD96
+    // Broiler-Human:        PENDING
+    internal void AskBoth(JsValueCell* left, JsValueCell* right)
+    {
+        if (left != null && right != null && left->Tag == JsType.String && right->Tag == JsType.String && facts[Checked(left->Word)].Length == facts[Checked(right->Word)].Length)
+        {
+            Ask(left);
+            Ask(right);
         }
     }
 

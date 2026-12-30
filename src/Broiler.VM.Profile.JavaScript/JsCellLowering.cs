@@ -2311,7 +2311,7 @@ internal sealed class JsCellLowering
         return true;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=929799
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=9AA7BA
     // Broiler-Falsified-If: the jump or the value has the sense of another comparison than the instruction's
     // Broiler-Human:        PENDING
     private void Compared(int pc, ref int next, UbcCellOperation operation, JsCellRoutine routine)
@@ -2330,7 +2330,7 @@ internal sealed class JsCellLowering
         }
 
         // A text that is a constant is compared in a cell, like any other.
-        if (operation == UbcCellOperation.Equal && (Text(places[^1]) || Text(places[^2])) && !(Text(places[^1]) && Text(places[^2])))
+        if (operation is UbcCellOperation.Equal or UbcCellOperation.NotEqual && (Text(places[^1]) || Text(places[^2])) && !(Text(places[^1]) && Text(places[^2])))
         {
             LoadLate(places.Count, pc);
             Home(places.Count - (Text(places[^1]) ? 1 : 2), pc);

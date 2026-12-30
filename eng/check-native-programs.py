@@ -771,6 +771,36 @@ def compare(host, seed, folder, every, stress):
     return seed, text, why, one[1].count("\n"), "SyntaxError" in one[2][:200]
 
 
+# What a loop may do a hundred thousand times over without a routine being called for each: the functions emitted code acts for itself, and the lengths it reads. That the forms agree
+# says nothing of this, for the routine gives the same answer. The loop stands in the deepest frame the program has been in, where no call before it left anything behind.
+KEPT = [
+    "Math.floor(i + 0.5)", "Math.ceil(i + 0.5)", "Math.trunc(i + 0.5)", "Math.round(i + 0.5)", "Math.sqrt(i)", "Math.abs(-i)", "Math.max(i, 3)", "Math.min(i, 3)", "text.charCodeAt(i & 3)",
+    "text.charAt(i & 3)", "String.fromCharCode(65 + i % 26)", "list.push(i)", "(list.push(i), list.pop())", "text.length", "list.length", "bytes.length", "text.charAt(i & 3) === 'b'", "text === other", "text == other", "text !== 'abcx'",
+]
+
+
+def kept(host, folder):
+    """Prints which of the loops above called a routine as often as they went round, or nearly."""
+    turns, most = 100_000, 10_000
+    leaving = 0
+
+    for number, body in enumerate(KEPT):
+        program = os.path.join(folder, f"kept-{number}.js")
+
+        with open(program, "w", encoding="utf-8", newline="\n") as file:
+            file.write(f"function turn() {{ let last; const text = 'abcd', other = ['ab', 'cd'].join(''), list = [], bytes = new Uint8Array(9); for (let i = 0; i < {turns}; i++) last = {body}; return last; }}\nturn();\n")
+
+        ran = subprocess.run([*host, "--quiet", "--count", "--native", "--fuel", "1000000000", "--wall", "60000", program], capture_output=True, text=True, encoding="utf-8", errors="replace")
+        counted = re.search(r"instructions emitted=(\d+) routine=(\d+) dispatched=(\d+)", ran.stderr)
+
+        if ran.returncode != 0 or counted is None or int(counted[1]) < turns or int(counted[2]) > most:
+            leaving += 1
+            print(f"differs from what is said of it: `{body}` {turns} times: exit {ran.returncode}, {counted[2] if counted else 'no'} routines were called", flush=True)
+
+    print(f"{len(KEPT)} loops of what emitted code does itself, {leaving} leave it")
+    return leaving
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--binary-directory", default=os.path.join(ROOT, "src", "compositions", CLI, "bin", "Release", "net10.0"))
@@ -783,7 +813,7 @@ def main():
     arguments = parser.parse_args()
     own = os.path.join(arguments.binary_directory, CLI + (".exe" if os.name == "nt" else ""))
     host = [own] if os.path.isfile(own) else ["dotnet", os.path.join(arguments.binary_directory, CLI + ".dll")]
-    differing = lines = refused = 0
+    differing = lines = refused = leaving = 0
 
     with tempfile.TemporaryDirectory(prefix="broiler-native-programs-") as folder, \
             concurrent.futures.ThreadPoolExecutor(arguments.jobs) as pool:
@@ -802,6 +832,8 @@ def main():
                     with open(os.path.join(arguments.keep, f"{seed}.js"), "w", encoding="utf-8", newline="\n") as file:
                         file.write(text)
 
+        leaving = kept(host, folder)
+
     print(f"{arguments.programs} programs, {lines} lines printed by them, {differing} differ between the forms")
 
     # Programs that print nothing would agree about nothing.
@@ -809,7 +841,7 @@ def main():
         print(f"the programs are not worth comparing: {refused} do not parse")
         return 1
 
-    return 1 if differing else 0
+    return 1 if differing or leaving else 0
 
 
 if __name__ == "__main__":

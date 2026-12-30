@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   104
-// Annotated:        104/104
+// Relevant units:   105
+// Annotated:        105/105
 // Exempt:           36
-// Human-reviewed:   0/104
+// Human-reviewed:   0/105
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         21/21
+// Criteria:         22/22
 // Resource impact:  3/10 max
-// Unverified:       104
+// Unverified:       105
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -961,13 +961,19 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, engine.Bitwise(opcode, left, Read(act, (int)(operands >> 32))));
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=979E61
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=02C6D7
         // Broiler-Human:        PENDING
         internal nint Compare(long fuel, long at, long operands, JsOpcode opcode)
         {
             var act = Arrive(fuel, (int)at);
             Read(act, (int)operands, out var left);
             Read(act, (int)(operands >> 32), out var right);
+
+            if (opcode is JsOpcode.StrictEquals or JsOpcode.StrictNotEquals or JsOpcode.LooseEquals or JsOpcode.LooseNotEquals)
+            {
+                memory.AskBoth(CellAt(act, (int)operands), CellAt(act, (int)(operands >> 32)));
+            }
+
             return Answer(act, at, engine.Compared(opcode, in left, in right));
         }
 
@@ -989,7 +995,7 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, JsValue.Boolean(engine.Contains(left, Read(act, (int)(operands >> 32)))));
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=58762A
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=36C701
         // Broiler-Human:        PENDING
         internal nint GetProperty(long fuel, long at, long operands)
         {
@@ -1007,7 +1013,9 @@ internal sealed unsafe partial class JsEngine
                 RememberNoted(act, site, in target, name);
             }
 
-            return Write(act, at, engine.GetNamed(in target, act.Program, act.Pc, name));
+            var value = engine.GetNamed(in target, act.Program, act.Pc, name);
+            Spare();
+            return Write(act, at, in value);
         }
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=080AD4
@@ -1066,7 +1074,7 @@ internal sealed unsafe partial class JsEngine
         // ---- calls ---------------------------------------------------------------------------------
 
         /// <summary>A call emitted code could not make itself: of the library's function, or of one that needs something kept beside its frame.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=88A8A5
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DF2F63
         // Broiler-Human:        PENDING
         internal nint Call(long fuel, long at, long operands, nint after)
         {
@@ -1135,7 +1143,9 @@ internal sealed unsafe partial class JsEngine
                     }
 
                     engine.Settle();
-                    return Write(act, at, engine.CallDirect(native, receiver, ((ReadOnlySpan<JsValue>)operands4)[..(places.Length - 2)]));
+                    var answer = engine.CallDirect(native, receiver, ((ReadOnlySpan<JsValue>)operands4)[..(places.Length - 2)]);
+                    Spare();
+                    return Write(act, at, in answer);
                 }
             }
 
@@ -1502,6 +1512,19 @@ internal sealed unsafe partial class JsEngine
             granted++;
             engine.depthFloor++;
             ++*(int*)(shared + UbcShared.Depth);
+        }
+
+        // Leaves emitted code a level in hand after a call of the library's: it does such a call itself only where one more would be let through, and
+        // in the frame that stands deepest nothing else would ever give it one. What that call was given is still held, so nothing is charged here.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=501B20
+        // Broiler-Falsified-If: a level is asked for that is not held already, or one past the guest's ceiling
+        // Broiler-Human:        PENDING
+        private void Spare()
+        {
+            if (*(int*)(shared + UbcShared.Depth) <= 0 && engine.depthHeld > engine.depthUsed && engine.depth < engine.MaximumCallDepth)
+            {
+                Deepen();
+            }
         }
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=596E72
