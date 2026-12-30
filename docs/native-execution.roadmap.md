@@ -98,7 +98,8 @@ counted ran a single emitted instruction. NAT-0 repeats that count and keeps it.
 - the Windows form is emitted and verified, and has never been executed.
 
 *(Noted 2026-12-30.)* None of the five is left. NAT-0 and NAT-1 closed the first three and the last, and NAT-9 the fourth: the native form
-may load code about as often as the bytecode form under each form's default allowances.
+may load code about as often as the bytecode form under each form's default allowances. The table's second and third rows are gone
+altogether, by decision D6 of the same day: the profile's own container has no machine code for the whole language any more.
 
 ## 3. What makes it hard, and what has been learned
 
@@ -170,7 +171,7 @@ older numeric form excepted, whose fuel is not one unit an instruction)*; a plan
 ### NAT-1 — One native form, asked for one way
 
 - `--native` alone means the universal x86-64 form, with this machine's convention (decision
-  [D1](#7-decisions-the-owner-takes)). The baseline form keeps working under a name of its own.
+  [D1](#7-decisions-the-owner-takes)). The baseline form keeps working under a name of its own *(until 2026-12-30, when D6 removed it)*.
 - Refuse before the program starts, by name, on every host that offers a native form: another processor, the other
   convention, memory that cannot be made executable.
 - Bring the cost of checking an emission down, and the allowances to what is left, so that no program runs in bytecode
@@ -314,7 +315,7 @@ NAT-0's rule holds.
 - **Diagnostics.** Stack traces, positions, pausing and cancellation as in the bytecode form; unwind information, so
   that a debugger or profiler can walk through emitted frames.
 - **Records.** The support table, the composition register, the read-me, and the older plans this overtakes.
-- **The older forms.** Retire the baseline form, the value form and `JsNativeCompiler`, or keep them: decision D6.
+- **The older forms.** Retire the baseline form, the value form and `JsNativeCompiler`, or keep them: decision D6. *(Taken 2026-12-30: retired.)*
 
 **Done when** the records say what the bundles show, and D6 is taken.
 
@@ -349,7 +350,7 @@ Linux is the open question. It starts when that has an answer for each platform 
 | D3 | What happens on a machine with no backend? | Refuse by name. A fallback would make "native" mean "perhaps" again | NAT-1 |
 | D4 | Are regular expressions part of "everything"? | A named exception until NAT-4, then decide on NAT-10 | NAT-4 |
 | D5 | Does guest data move into owned memory? | Yes, on NAT-5's measurement, by the rule committed before it *(filled in 2026-12-29; this said "Decide on NAT-5's measurement")* | NAT-6 |
-| D6 | Do the older native forms go? This is decision UBC-D-1 of [the universal bytecode programme](universal-bytecode.status.md#decision-points), which is open | After NAT-4, when one form does all they do | NAT-9 |
+| D6 | Do the older native forms go? This is decision UBC-D-1 of [the universal bytecode programme](universal-bytecode.status.md#decision-points), which was open | After NAT-4, when one form does all they do *(taken 2026-12-30: they go)* | NAT-9 |
 | D7 | Does NAT-3 land though NAT-0's rule refused it? *(Added 2026-12-28, when it did.)* | Yes: what is unmet is the bytecode form's time on one program that executes the same instructions | NAT-4 |
 | D8 | Does NAT-6 land though NAT-0's rule refused it? *(Added 2026-12-29, when it did.)* | Yes, for the reason of D7: what is unmet is the bytecode form's time on programs whose instructions did not change | NAT-7 |
 | D9 | Is clause 3 of NAT-0's rule changed for NAT-7 and NAT-8? *(Added 2026-12-29.)* | Yes, as [proposed](evidence/nat-6-002/proposed-clause-3.md): the bytecode form's work, which can be counted, in place of its time, which where the loop lies can decide | NAT-7's first build is timed |
@@ -361,7 +362,7 @@ Linux is the open question. It starts when that has an answer for each platform 
 | Route MVP-13 | Emitted code never touches a value slot | NAT-3: it reads and writes a cell's number and tag, and never its reference |
 | `UbcContract.Version`, the instruction-table schema | A row is a word operation or the family's | NAT-2 *(corrected 2026-12-28, when it moved: this said NAT-3)*: a row states what it does with a region, and a family hands its regions over. NAT-3: a row may be a guarded word operation with a routine beside it, and a family declares its cell |
 | Rules X2 and X3 | Which frames hold no reference; which files declare entry points from native code | NAT-2 and NAT-3, by name |
-| Route MVP-8 | The wide manifest's native form calls the interpreter per block | NAT-1, when that form stops being what `--native` means |
+| Route MVP-8 | The wide manifest's native form calls the interpreter per block | NAT-1, when that form stops being what `--native` means *(ended 2026-12-30 at D6, when the form went)* |
 | JSD-0011, rows 1 and 2 | Every guest value is in a managed array the collector traces | NAT-6, only by NAT-5's record, with the security owner |
 | A new rule | - | NAT-4: nothing that runs a native program can reach its bytecode. *(Minted 2026-12-28 as X5, which holds that nothing such a run is in names a dispatcher; the byte of an instruction is still read to say what was run)* |
 

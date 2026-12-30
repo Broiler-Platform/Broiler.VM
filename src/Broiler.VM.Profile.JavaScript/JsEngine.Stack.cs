@@ -27,7 +27,7 @@ namespace Broiler.VM.Profile.JavaScript;
 /// <para>
 /// <b>One site per running activation, reused by depth.</b> <see cref="Execute"/> takes a site for
 /// every frame it runs - a call, a construction, a generator's or an async function's resumption, a
-/// script or a module body - and a value-form direct call takes one too, because it enters a frame
+/// script or a module body - and a call the universal form makes within a run takes one too, because it enters a frame
 /// without <see cref="Execute"/>. The array grows to the deepest call the instance has made and is
 /// never shrunk; a site whose frame has ended keeps no reference to that frame's program or function.
 /// </para>
@@ -35,10 +35,7 @@ namespace Broiler.VM.Profile.JavaScript;
 /// <b>Every instruction the dispatch loop runs writes itself into its frame's site</b>, next to the
 /// fuel charge every instruction already pays; that is what lets a frame that called out - through a
 /// call, a getter, a <c>valueOf</c>, a proxy trap - be placed at the instruction that called. The
-/// emitted forms run their instructions through the same loop, one step or one block at a time, for
-/// the innermost frame, so the innermost site is theirs; the one instruction emitted code runs
-/// without the loop that can leave the frame, a value-form direct call, places the caller's site
-/// itself.
+/// universal form writes the offset where it leaves its own code for anything that can look at it.
 /// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=7BBE7E
@@ -357,9 +354,9 @@ internal sealed class JsStackSite
     private int pc;
 
     /// <summary>The activation that keeps the offset itself, for a call that has one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F5EAF0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A7A281
     // Broiler-Human:        PENDING
-    internal JsNativeActivation? Running;
+    internal JsActivation? Running;
 
     /// <summary>The run over cells the activation is one of, or null in every other form.</summary>
     internal JsEngine.JsCellRun? Run;
@@ -368,7 +365,6 @@ internal sealed class JsStackSite
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=97FC6A
     // Broiler-Human:        PENDING
     internal JsRealm? OuterRealm;
-
 }
 
 /// <summary>One captured frame of an error's stack: its name, its place and how it was entered.</summary>

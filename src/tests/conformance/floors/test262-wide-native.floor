@@ -5,48 +5,33 @@
 # machine was doing, not what the engine does. A revision or manifest change
 # re-bases with --admit and retires the old rows here with their reason.
 #
-# THIS IS THE WIDE MANIFEST'S FLOOR IN THE BASELINE NATIVE FORM, AND IT IS A
-# SECOND FILE RATHER THAN A SECOND SET OF ROWS IN test262-wide.floor BECAUSE A
-# FLOOR NAMES ONE FORM. It was set on 2026-09-15 with --admit from one merged
-# whole-suite run of the conformance composition in the native form
-# (JSD-0025), under broiler.javascript.wide with the suite's harness loaded, on
-# one win-x64 workstation, from a build of commit 444f9c9, at the SAME
-# allowances the bytecode floor beside it was set under: fuel 100000000 and a
-# wall clock of 5000 ms per variant. That run's report is retained, compressed,
-# in bundle jsb-11-001 (src/Broiler.VM.Profile.JavaScript/docs/evidence/
-# jsb-11-001), together with the per-variant comparison against the bytecode
-# run it was held to; the bundle, not this header, is where what the run showed
-# and what it did not show is written down.
+# THIS IS THE WIDE MANIFEST'S FLOOR IN THE NATIVE FORM OF UNIVERSAL BYTECODE, AND
+# IT IS A SECOND FILE RATHER THAN A SECOND SET OF ROWS IN test262-wide.floor
+# BECAUSE A FLOOR NAMES ONE FORM. It was set on 2026-12-30 with --admit from one
+# merged whole-suite run of the conformance composition with --form ubc-native,
+# under broiler.javascript.wide with the suite's harness loaded, on one linux-x64
+# machine under the JIT, from the tree of the change that set it, at the
+# allowances eng/collect-js-release-candidate.py runs at: fuel 100000000 and a
+# wall clock of 5000 ms per variant. A slower machine ends more variants by that
+# clock, and passes fewer.
 #
-# THE FORM LINE NAMES A CALLING CONVENTION, AND THAT IS DELIBERATE. It reads
-# `x86-64-win64`, so a run in the System V convention (`x86-64-sysv`, which is
-# what a Linux runner emits) is a different form to this file: without --admit
-# the ratchet refuses and says the output form moved, and with --admit it
-# re-bases onto that run rather than comparing against these rows. No System V
-# run has been admitted here or taken on the machine this floor came from. (Since
-# 2026-12-27 that convention has a floor of its own, test262-wide-native-sysv.floor.)
+# IT HOLDS FOR BOTH CALLING CONVENTIONS, because the form names none: it is the
+# host's. The two floors it replaces, this file and test262-wide-native-sysv.floor,
+# were the baseline form's under one convention each, and went with that form
+# (JSC-349); their rows are in this repository's history and are not retired
+# below, because they were another form's.
 #
-# WHAT READS THIS FILE: NOTHING AUTOMATIC. No workflow passes it to --floor on
-# the day it was set; the lane's floors are the ones broiler-vm-lane.yml names,
-# and the test262 profile workflow measures but compares nothing and holds no
-# floor itself. It is held by hand, by running the conformance composition with
-# --floor against a merged native report, and a run that nobody holds to it
-# moves nothing.
-#
-# WHAT THIS FLOOR IS NOT. It is not acceptance of the native form and not a
-# support claim for any runtime identifier; nothing in it has been reviewed.
-# It says nothing about speed. Its rows are totals, not per-variant verdicts,
-# so a run that holds them can still disagree with the bytecode form variant by
-# variant; eng/compare-test262-forms.py is what reads that, not this file. And
-# exhaustions are not held here, for the reason stated at the top.
+# ITS ROWS ARE TOTALS, not per-variant verdicts, so a run that holds them can
+# still disagree with the bytecode form variant by variant; eng/check-native-form.py
+# and eng/compare-test262-forms.py are what read that. No workflow of the lane
+# passes this file to --floor; the two collectors do.
 suite test262
 revision 46d54f57ae3a4803c6ebc5f4625dd4b417254ed65058836732f182801e1cfe93
 manifest broiler.javascript.wide
-form native x86-64-win64
+form ubc-native -
 atLeast files 53469
-atLeast variants 94545
-atLeast passed 70834
-atMost failed 13315
+atLeast variants 101761
+atLeast passed 100450
+atMost failed 130
 atMost unsupported 0
-atMost skipped 8346
-retired 2026-11-12 atMost unsupported 1990 - set on 2026-09-15 with --admit from the native run of 444f9c9, before BigInt was admitted, and counting exactly the variants the BigInt literal refusal named, the row the bytecode floor retired by hand on 2026-09-21 when JSeal B05 implemented and admitted BigInt (JSD-0033 section 7); re-set by hand to the bytecode floor's row, 0, as decision D13 of JSD-0083 as revised and bundle sjl-13-001's rule say it is in SJL-13 step 1's after commit, which left it as it was (a8d8398, that bundle's finding 1), so late, after step 1 and before step 2's base; --admit re-bases only on a suite, manifest or form move.
+atMost skipped 1115

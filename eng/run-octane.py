@@ -62,19 +62,15 @@
 # teaches a reader to ignore the next line too. `--quiet` suppresses the completion value and
 # nothing else: the driver's own `print` calls are the write capability and are untouched.
 #
-# `--native <backend>` RUNS THE WORKLOAD IN THE BASELINE NATIVE FORM, added 2026-09-23. The host has
-# taken `--native` since 2026-09-15 and this script had no way to pass it, so every Octane report
-# this repository retains is a bytecode run and no benchmark had ever been driven through emitted
-# code. The backend is handed to the host unchanged - `x86-64-sysv` on Linux and macOS, `x86-64-win64`
-# on Windows - and a backend this machine does not arm is the host's refusal to print, not this
-# script's. *(Noted 2026-12-28.)* On a host whose `--native` is the universal container's x86-64 form that is what
-# runs, and what the report says; `--no-ubc --native <backend>` is the baseline form there. The form is written into
-# the report, because a bytecode score and a native score of the
-# same benchmark are two numbers about two configurations and a reader must never have to guess which.
+# `--native <backend>` RUNS THE WORKLOAD AS MACHINE CODE, in the universal container's x86-64 form. The
+# backend is handed to the host unchanged - `x86-64-sysv` on Linux and macOS, `x86-64-win64` on Windows -
+# and a backend this machine does not arm is the host's refusal to print, not this script's. On a host
+# built before 2026-12-28 the same option is the baseline form, and the report says which ran: a bytecode
+# score and a native score of the same benchmark are two numbers about two configurations and a reader
+# must never have to guess which. `--handle-stress` runs it with its memory collected at every routine.
 #
-# `--value <backend>` RUNS IT IN THE WIDE MANIFEST'S VALUE FORM (JSD-0035), added 2026-09-24, and
-# `--handle-stress` runs that form with its handle table compacting at every helper call. The two are
-# passed to the host unchanged and written into the report's `form`, for the reason above.
+# The baseline and the value form of the profile's own container could be asked for here until 2026-12-30,
+# when decision D6 of docs/native-execution.roadmap.md removed both.
 
 import argparse
 import hashlib
@@ -259,25 +255,19 @@ def whole_or_partial(wanted, skipped, missing):
 
 def form_name(arguments):
     """The form a run is written into its report as."""
-    if arguments.value:
-        return "value-stress" if arguments.handle_stress else "value"
-
-    if arguments.value_flat:
-        return "value-flat-stress" if arguments.handle_stress else "value-flat"
-
     if arguments.ubc:
-        return "ubc-native" if arguments.native else "ubc"
+        return "ubc" if not arguments.native else "ubc-native-stress" if arguments.handle_stress else "ubc-native"
 
     # `--native` alone is the universal container's form on a host whose help knows `--count` (JSC-342), and the
     # baseline form on one built before it.
     if arguments.native:
-        return "ubc-native" if arguments.host_native_is_ubc and not arguments.no_ubc else "native"
+        return "native" if not arguments.host_native_is_ubc else "ubc-native-stress" if arguments.handle_stress else "ubc-native"
 
     return "bytecode" if arguments.no_ubc or not arguments.host_defaults_to_ubc else "ubc"
 
 
-def run(binary, checkout, name, fuel, wall, live_bytes, max_depth, native, value=None, stress=False,
-        artifact_bytes=None, nested_load_bytes=None, value_flat=None, ubc=False, no_ubc=False):
+def run(binary, checkout, name, fuel, wall, live_bytes, max_depth, native, stress=False,
+        artifact_bytes=None, nested_load_bytes=None, ubc=False, no_ubc=False):
     """One benchmark, one process, through the ordinary command line."""
     files = [str(checkout / "base.js")]
     files += [str(checkout / f) for f in COMPANIONS.get(name, [f"{name}.js"])]
@@ -292,12 +282,6 @@ def run(binary, checkout, name, fuel, wall, live_bytes, max_depth, native, value
 
     if native:
         command += ["--native", native]
-
-    if value:
-        command += ["--value", value]
-
-    if value_flat:
-        command += ["--value-flat", value_flat]
 
     if stress:
         command += ["--handle-stress"]
@@ -379,7 +363,7 @@ def report(path, fields, binary, rows, components, total, coverage, skipped, spe
         "host": host(binary),
         "form": {
             "form": form_name(arguments),
-            "backend": arguments.native or arguments.value or arguments.value_flat,
+            "backend": arguments.native,
         },
         "allowances": {
             "fuel": arguments.fuel,
@@ -474,8 +458,6 @@ def main():
 
     # THE OUTPUT FORM, passed to the host unchanged. See the header for why it exists.
     parser.add_argument("--native", default=None, metavar="BACKEND")
-    parser.add_argument("--value", default=None, metavar="BACKEND")
-    parser.add_argument("--value-flat", default=None, metavar="BACKEND")
     parser.add_argument("--handle-stress", action="store_true")
     parser.add_argument("--no-ubc", action="store_true",
                         help="run in the profile's own container, interpreted, which the host defaulted to before 2026-12-28")
@@ -483,10 +465,9 @@ def main():
                         help="run in the universal bytecode container; with --native, in its machine-code form")
 
     # THE TWO ALLOWANCES AN ARTIFACT'S OWN SIZE IS CHARGED TO, passed to the host only when stated and
-    # written into the report when they are. The value form calls a helper for every instruction it
-    # does not run inline, so its artifacts are several times their bytecode's size and mandreel's
-    # meets the profile's default artifact ceiling; raising it is a stated allowance, like --wall, and
-    # not a property of the form.
+    # written into the report when they are. A form whose artifact carries machine code beside its
+    # bytecode meets a ceiling the other does not; raising it is a stated allowance, like --wall, and not a
+    # property of the form.
     parser.add_argument("--artifact-bytes", type=int, default=None)
     parser.add_argument("--nested-load-bytes", type=int, default=None)
 
@@ -499,11 +480,11 @@ def main():
     parser.add_argument("--report", default=None, metavar="PATH")
     arguments = parser.parse_args()
 
-    if sum(1 for named in (arguments.native, arguments.value, arguments.value_flat) if named) > 1:
-        raise SystemExit("# --native, --value and --value-flat name three forms, and a run has one")
+    if arguments.no_ubc and arguments.native:
+        raise SystemExit("# --no-ubc is the profile's own container, which has no machine code for the wide surface")
 
-    if arguments.handle_stress and not (arguments.value or arguments.value_flat):
-        raise SystemExit("# --handle-stress applies to the value form alone, and this run names no --value")
+    if arguments.handle_stress and not arguments.native:
+        raise SystemExit("# --handle-stress applies to a run in machine code, and this run names no --native")
 
     # A NAME THAT IS NOT A BENCHMARK IS REFUSED HERE, before the archive is even read. A lane
     # passes this selection through a shell, and a typo in one that ran what it could and said
@@ -563,7 +544,7 @@ def main():
         print(f"# octane {fields['upstream']} at {fields['revision']}")
         print(f"# {fields['files']} files, content {fields['content-sha256']}")
         print(f"# judging {binary}")
-        backend = arguments.native or arguments.value or arguments.value_flat
+        backend = arguments.native
         print("# form " + (f"{form_name(arguments)} ({backend})" if backend else form_name(arguments)))
 
         # AN ALLOWANCE THE CALLER MOVED IS PRINTED WHERE THE FORM IS, so a transcript read without its
@@ -589,9 +570,8 @@ def main():
         for name in wanted:
             code, output, seconds = run(
                 binary, checkout, name, arguments.fuel, arguments.wall, arguments.live_bytes,
-                arguments.max_depth, arguments.native, arguments.value, arguments.handle_stress,
-                arguments.artifact_bytes, arguments.nested_load_bytes, arguments.value_flat,
-                arguments.ubc, arguments.no_ubc)
+                arguments.max_depth, arguments.native, arguments.handle_stress,
+                arguments.artifact_bytes, arguments.nested_load_bytes, arguments.ubc, arguments.no_ubc)
             spent += seconds
             print(f"--- {name} (exit {code}, {seconds:.0f}s)")
 

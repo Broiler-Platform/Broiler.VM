@@ -6,20 +6,16 @@
 #
 #   bytecode      the ordinary artifact, under `broiler.javascript.wide` with the suite's harness
 #                 prelude loaded. This is the run eng/run-test262.py takes by default.
-#   machinecode   the native form, under `broiler.javascript.wide` with the harness prelude loaded
-#                 exactly as the bytecode run loads it. Every unit of the wide artifact is emitted
-#                 as x86-64 machine code for this runner's calling convention (x86-64-sysv on
-#                 ubuntu-24.04). Each block of instructions is one call into the interpreter's own
-#                 dispatch, and the control flow between blocks is emitted.
+#   machinecode   the native form of universal bytecode, under `broiler.javascript.wide` with the harness
+#                 prelude loaded exactly as the bytecode run loads it. Every unit of the program is
+#                 emitted as x86-64 machine code for this runner's calling convention (x86-64-sysv on
+#                 ubuntu-24.04), and nothing in it is interpreted.
 #
 # WHAT A machinecode RUN WILL SAY, SO NOBODY READS IT AS A REGRESSION. Its verdicts are expected to
-# equal the bytecode run's over the same checkout, variant by variant, except in three named
-# classes: a variant that spends the wall clock in the native form where bytecode answered, because
-# every call between emitted code and the interpreter costs wall time the bytecode run does not
-# spend; a variant that loads a guest program (eval, Function,
-# import()) and spends fuel at a different point, because the loaded program's larger native
-# payload is verified under the same allowance; and a variant refused because its emitted code
-# would exceed the format's native-code ceiling. eng/compare-test262-forms.py sorts a per-variant
+# equal the bytecode run's over the same checkout, variant by variant, except in two named
+# classes: a variant that spends the wall clock in one form where the other answered; and a variant
+# that loads a guest program (eval, Function, import()) and spends an allowance at a different point,
+# because the loaded program's larger native payload is verified under the same one. eng/compare-test262-forms.py sorts a per-variant
 # diff of the two merged reports into exactly those classes. This workflow compares nothing itself.
 #
 # WHY A MATRIX AND NOT eng/run-test262.py IN ONE JOB. A whole run of the wide manifest was 56 shards
@@ -112,8 +108,8 @@ jobs:
         run: |
           set -euo pipefail
           case "$PROFILE" in
-            bytecode)    form=bytecode; manifest=broiler.javascript.wide ;;
-            machinecode) form=native;   manifest=broiler.javascript.wide ;;
+            bytecode)    form=bytecode;   manifest=broiler.javascript.wide ;;
+            machinecode) form=ubc-native; manifest=broiler.javascript.wide ;;
             *)
               echo "::error::profile must be bytecode or machinecode, and was '$PROFILE'"
               exit 1

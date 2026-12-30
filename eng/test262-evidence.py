@@ -55,16 +55,15 @@ import subprocess
 import sys
 
 # The allowances eng/collect-js-release-candidate.py and bundle sjl-0-001's collector state, and the
-# runs they take: one per form under the wide manifest, each with its floor.
+# runs they take: one per form under the wide manifest, each with its floor. `native` is the universal
+# container's x86-64 form since 2026-12-30, when decision D6 of docs/native-execution.roadmap.md removed
+# the baseline form; a commit from before that is taken with the script of its own time.
 FUEL = 100_000_000
 WALL = 5_000
 
-# A floor names one form, and the native form's name holds the calling convention: win64 on Windows, System V elsewhere.
-NATIVE_FLOOR = "test262-wide-native.floor" if os.name == "nt" else "test262-wide-native-sysv.floor"
-
 RUNS = {
     "bytecode": ("wide-bytecode", [], "test262-wide.floor"),
-    "native": ("wide-native", ["--form", "native"], NATIVE_FLOOR),
+    "native": ("wide-native", ["--form", "ubc-native"], "test262-wide-native.floor"),
 }
 
 FLOORS = pathlib.Path("src", "tests", "conformance", "floors")
@@ -137,8 +136,8 @@ def runner_configuration(module, binary, tree):
     """What the bundle records about the machine: the image, the processors, the SDK, the backend."""
     code, out, err = run(["dotnet", "--version"], tree)
     limits = run([str(binary), "--effective-limits", "--fuel", str(FUEL), "--wall", str(WALL),
-                  "--form", "native"], tree)
-    backend = next((line for line in limits[1].splitlines() if " form native " in f" {line} "), "(not reported)")
+                  "--form", "ubc-native"], tree)
+    backend = next((line for line in limits[1].splitlines() if " form ubc-native" in f" {line} "), "(not reported)")
     lines = [
         f"image {os.environ.get('ImageOS', '(unknown)')} {os.environ.get('ImageVersion', '(unknown)')}",
         f"runner {os.environ.get('RUNNER_NAME', '(unknown)')} {os.environ.get('RUNNER_OS', '(unknown)')} "
@@ -168,7 +167,7 @@ def shards(arguments):
 
     # The namespace run-test262.py's main() hands shard(), with the bundles' allowances and its own
     # defaults for everything they do not set.
-    namespace = argparse.Namespace(manifest=module.WIDE_MANIFEST, form=arguments.form, backend=None,
+    namespace = argparse.Namespace(manifest=module.WIDE_MANIFEST, form=extra[1] if extra else arguments.form, backend=None,
                                    decline=[], dir=[], fuel=FUEL, wall=WALL, digest_cache=None)
     indices = list(range(arguments.first, arguments.first + arguments.count))
     print(f"# {name}: shards {indices[0]}..{indices[-1]} of {arguments.shards}, suite content {digest}", flush=True)

@@ -60,31 +60,6 @@ internal sealed class Test262Manifest
     /// <summary>The output form whose artifact carries emitted machine code beside its bytecode.</summary>
     internal const string Native = "native";
 
-    /// <summary>The output form whose artifact carries the wide manifest's value form (JSD-0035).</summary>
-    internal const string Value = "value";
-
-    /// <summary>
-    /// The value form, run under handle-stress: every helper call compacts the instance's handle table
-    /// and every decoded word is compared with the interpreter's value (JSD-0035 section 4).
-    /// </summary>
-    /// <remarks>
-    /// <b>It is named as a form of its own because a report has to say it</b>: a stress run's totals and
-    /// a plain run's are two runs, the merge refuses shards that disagree about the form, and the stage's
-    /// exit gate compares each against bytecode separately.
-    /// </remarks>
-    internal const string ValueStress = "value-stress";
-
-    /// <summary>
-    /// The value form with every binding classed non-resident: the control run stage JSV-2's residency
-    /// analysis is held to (JSD-0035 section 10).
-    /// </summary>
-    /// <remarks>
-    /// <b>It is a form of its own for the stress run's reason</b>: its totals are a third run, compared
-    /// against bytecode on its own, and a difference only it or only the resident run shows names the
-    /// residency analysis rather than the templates.
-    /// </remarks>
-    internal const string ValueFlat = "value-flat";
-
     /// <summary>The universal bytecode container in its bytecode form.</summary>
     internal const string Universal = "ubc";
 
@@ -93,7 +68,7 @@ internal sealed class Test262Manifest
 
     /// <summary>
     /// The same form with the instance's memory collected wherever it may be, and what is given back written over (stage NAT-6): a run of its own, as
-    /// <see cref="ValueStress"/> is, because what it shows is that nothing the guest reaches was forgotten.
+    /// a report has to say it, because what it shows is that nothing the guest reaches was forgotten.
     /// </summary>
     internal const string UniversalNativeStress = "ubc-native-stress";
 
@@ -153,7 +128,7 @@ internal sealed class Test262Manifest
         {
             Surfaces = surfaces,
             HostSurface = host,
-            HandleStress = form is ValueStress or UniversalNativeStress,
+            HandleStress = form is UniversalNativeStress,
             SweepsFinalization = true,
             IntlData = Broiler.VM.Profile.JavaScript.Intl.JsCldrData.Instance,
         };
@@ -294,18 +269,6 @@ internal sealed class Test262Manifest
 
     internal bool IsNative => string.Equals(Form, Native, StringComparison.Ordinal);
 
-    /// <summary>
-    /// Whether the run compiles every variant in the value form, under handle-stress, with no resident
-    /// binding, or plainly.
-    /// </summary>
-    internal bool IsValue => IsValueForm(Form);
-
-    /// <summary>Whether a form name is one of the three value-form runs.</summary>
-    internal static bool IsValueForm(string form) =>
-        string.Equals(form, Value, StringComparison.Ordinal) ||
-        string.Equals(form, ValueStress, StringComparison.Ordinal) ||
-        string.Equals(form, ValueFlat, StringComparison.Ordinal);
-
     internal bool IsNumeric => Id == JavaScriptProfile.NumericManifest;
 
     /// <summary>
@@ -318,10 +281,7 @@ internal sealed class Test262Manifest
     /// <summary>What the compiler is asked for, which is the only place a form is ever chosen.</summary>
     internal JsCompileRequest CompileRequest => new(
         IsNumeric ? JsFeatureManifest.Numeric : JsFeatureManifest.Wide,
-        IsNative ? JsOutputForm.Native
-            : string.Equals(Form, ValueFlat, StringComparison.Ordinal) ? JsOutputForm.ValueFlat
-            : IsValue ? JsOutputForm.Value
-            : JsOutputForm.Bytecode,
+        IsNative ? JsOutputForm.Native : JsOutputForm.Bytecode,
         Backend);
 
     /// <summary>
@@ -359,15 +319,11 @@ internal sealed class Test262Manifest
     /// <summary>Reads a manifest and an output form, refusing a pairing the compiler would refuse.</summary>
     /// <remarks>
     /// <para>
-    /// <b>THE NATIVE FORM IS ADMITTED UNDER THE WIDE AND NUMERIC MANIFESTS, and a native run naming
-    /// neither defaults to the wide one.</b> The compiler emits every unit of a wide artifact in
-    /// the baseline form and every unit of a numeric artifact in the computing form, and both are
-    /// whole-artifact forms. The wide manifest is the default for the reason <see cref="Default"/>
-    /// gives: a native run that defaulted to the narrow surface would report an
-    /// <c>unsupported</c> column about the default rather than about the form. The slice manifest
-    /// has no native form, and naming it is refused here rather than per variant, because a run
-    /// that scored every variant as the same refusal would report it as a family of the suite,
-    /// which it is not.
+    /// <b>THE NATIVE FORM IS ADMITTED UNDER THE NUMERIC MANIFEST ALONE, and a run naming none of them asks for the
+    /// wide one and is refused.</b> The wide manifest had two native forms in this container until decision D6 of
+    /// the native execution roadmap; its machine code is the universal container's, which is a form of its own here.
+    /// It is refused for the run rather than per variant, because a run that scored every variant as the same
+    /// refusal would report it as a family of the suite, which it is not.
     /// </para>
     /// <para>
     /// <b>The form and the backend reach the manifest on every branch that admits them.</b> A
@@ -394,12 +350,11 @@ internal sealed class Test262Manifest
 
         if (!string.Equals(chosenForm, Bytecode, StringComparison.Ordinal) &&
             !string.Equals(chosenForm, Native, StringComparison.Ordinal) &&
-            !IsUniversalForm(chosenForm) &&
-            !IsValueForm(chosenForm))
+            !IsUniversalForm(chosenForm))
         {
             failure =
                 $"`{chosenForm}` is not an output form; --form takes `{Bytecode}`, `{Native}`, " +
-                $"`{Value}`, `{ValueStress}`, `{ValueFlat}`, `{Universal}`, `{UniversalNative}` or `{UniversalNativeStress}`";
+                $"`{Universal}`, `{UniversalNative}` or `{UniversalNativeStress}`";
 
             return false;
         }
@@ -424,24 +379,14 @@ internal sealed class Test262Manifest
             return false;
         }
 
-        if (IsValueForm(chosenForm) &&
-            !string.Equals(name, JavaScriptProfile.WideManifest.ToString(), StringComparison.Ordinal))
-        {
-            failure =
-                $"the value output form is admitted by {JavaScriptProfile.WideManifest} alone, and this " +
-                $"run names `{name}`";
-
-            return false;
-        }
-
         if (native)
         {
-            if (!string.Equals(name, JavaScriptProfile.WideManifest.ToString(), StringComparison.Ordinal) &&
-                !string.Equals(name, JavaScriptProfile.NumericManifest.ToString(), StringComparison.Ordinal))
+            if (!string.Equals(name, JavaScriptProfile.NumericManifest.ToString(), StringComparison.Ordinal))
             {
                 failure =
-                    $"the native output form is admitted by {JavaScriptProfile.WideManifest} and " +
-                    $"{JavaScriptProfile.NumericManifest}, and this run names `{name}`";
+                    $"the native output form of this container is admitted by {JavaScriptProfile.NumericManifest} " +
+                    $"alone, and this run names `{name}`; machine code for {JavaScriptProfile.WideManifest} is " +
+                    $"--form {UniversalNative}";
 
                 return false;
             }

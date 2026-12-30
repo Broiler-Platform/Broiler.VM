@@ -229,7 +229,7 @@
 2304|ConstructTheLoweringHasNoArmFor|embedder-seam|-|lowering|defensive|no entry of the retained source corpus reaches it: the lowering's default arms answer it, for a construct the front end admitted and no arm compiles, and the slice lowering answers it for a using binding, which the parse corpus's T051350 reaches (see the note of 2026-12-05 below)|19
 2305|TemplateTooManyStrings|embedder-seam|-|lowering|defensive|no source reaches it: nothing produces it, because a template literal of 2^32 strings is past every source length this build reads, in both engines|19
 2306|EvalScopeTooDeep|embedder-seam|-|lowering|defensive|no source reaches it: eval code reaches it only past the eval nesting bound no public request can raise|19
-2307|CompileRequestNotServed|embedder-seam|-|lowering|source|refuse-the-value-form-under-the-numeric-manifest|19
+2307|CompileRequestNotServed|embedder-seam|-|lowering|source|refuse-the-native-form-under-the-wide-manifest|19
 2407|DuplicateImportAttributeKey|embedder-seam|-|parser|source|refuse-an-import-attribute-given-twice|19
 2408|DuplicateModuleKey|embedder-seam|-|lowering|source|refuse-two-modules-under-one-key|19
 #

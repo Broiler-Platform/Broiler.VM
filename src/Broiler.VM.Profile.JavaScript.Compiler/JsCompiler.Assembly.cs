@@ -26,10 +26,9 @@ namespace Broiler.VM.Profile.JavaScript.Compiler;
 // Broiler-Human:        PENDING
 public sealed partial class JsCompiler
 {
-
     // ---- assembly ------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=55B3E5
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=668605
     // Broiler-Human:        PENDING
     private byte[] Assemble()
     {
@@ -209,7 +208,7 @@ public sealed partial class JsCompiler
 
         JsNativeEmission? emission = null;
 
-        if (request.Form is JsOutputForm.Native or JsOutputForm.Value or JsOutputForm.ValueFlat && diagnostics.Count == 0)
+        if (request.Form is JsOutputForm.Native && diagnostics.Count == 0)
         {
             emission = Emit(assembled);
         }
@@ -303,7 +302,7 @@ public sealed partial class JsCompiler
             sections.Add(new JavaScriptArtifactWriter.Section(
                 (JavaScriptFormat.SectionKind)JsFormat.SectionKind.NativeCode,
                 JsArtifactWriter.NativeCode(
-                    JsNativeCodeHeader.Pack(emission.Architecture, emission.ValueForm, emission.ResidentBindings),
+                    (uint)emission.Architecture,
                     emission.BackendSemanticVersion,
                     emission.CodeAlignment,
                     emission.Code)));
@@ -452,49 +451,33 @@ public sealed partial class JsCompiler
     /// <summary>Asks the named backend for machine code, or records why there is none.</summary>
     /// <remarks>
     /// <para>
-    /// <b>BOTH MANIFESTS HAVE A NATIVE FORM, AND EVERY UNIT OF AN ARTIFACT HAS THE ONE FORM.</b>
+    /// <b>ONE MANIFEST HAS A NATIVE FORM HERE, AND EVERY UNIT OF AN ARTIFACT HAS THE ONE FORM.</b>
     /// Under the numeric manifest a backend computes: values are doubles in slabs and the emitted
-    /// code does the arithmetic. Under the wide manifest a backend emits the baseline form: each block
-    /// of instructions is one call into the interpreter's own dispatch and the control flow between
-    /// blocks is emitted, so no construct the wide lowering writes is
-    /// outside it. Either way the backend answers for the whole artifact or refuses it, which is
-    /// why there is still no mixed form for this method to be asked for.
+    /// code does the arithmetic. The backend answers for the whole artifact or refuses it, which is
+    /// why there is no mixed form for this method to be asked for. The wide manifest's machine code is a
+    /// form of the universal container, written by another emitter from another artifact.
     /// </para>
     /// <para>
     /// <b>THREE REFUSALS AND THEY NAME THREE DIFFERENT MISTAKES.</b> Asking for machine code under
     /// a manifest with no native form is asking for something this profile does not define;
     /// naming a backend this build does not carry is naming something that does not exist; and a
-    /// backend that will not emit has its own sentence to say - an arm64 backend asked for the
-    /// wide manifest, or a baseline emission past the format's native-code ceiling. An author told
+    /// backend that will not emit has its own sentence to say. An author told
     /// the wrong one of the three looks in the wrong place, which is the whole reason a refusal
     /// names a construct rather than a stage.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=8F2366
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=A278B2
     // Broiler-Human:        PENDING
     private JsNativeEmission? Emit(JsAssembledProgram assembled)
     {
-        if (request.Manifest != JsFeatureManifest.Numeric && request.Manifest != JsFeatureManifest.Wide)
+        if (request.Manifest != JsFeatureManifest.Numeric)
         {
             Refuse(
                 default,
                 SliceSourceDiagnosticCode.CompileRequestNotServed,
-                "the native output form is admitted by the `" + JsNumericManifest.ManifestId +
-                "` and `" + JsFormat.ManifestId + "` feature manifests, and every unit of an " +
-                "artifact has the one form");
-
-            return null;
-        }
-
-        // THE VALUE FORM IS THE WIDE MANIFEST'S ALONE (JSD-0035 section 1), and asking for it under the
-        // numeric manifest is asking for something this profile does not define there.
-        if (request.Form is JsOutputForm.Value or JsOutputForm.ValueFlat && request.Manifest != JsFeatureManifest.Wide)
-        {
-            Refuse(
-                default,
-                SliceSourceDiagnosticCode.CompileRequestNotServed,
-                "the value output form is admitted by the `" + JsFormat.ManifestId + "` feature " +
-                "manifest alone");
+                "the native output form of this container is the `" + JsNumericManifest.ManifestId +
+                "` feature manifest's; machine code for `" + JsFormat.ManifestId + "` is a form of the " +
+                "universal container");
 
             return null;
         }
@@ -511,11 +494,7 @@ public sealed partial class JsCompiler
         }
 
         if (!backend.TryEmit(
-                assembled with
-                {
-                    ValueForm = request.Form is JsOutputForm.Value or JsOutputForm.ValueFlat,
-                    ResidentBindings = request.Form != JsOutputForm.ValueFlat,
-                },
+                assembled,
                 out var emission,
                 out var refusal))
         {

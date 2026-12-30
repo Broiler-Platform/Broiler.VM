@@ -899,7 +899,10 @@ public sealed class DiagnosticRegistryRuleTests
         // remark above names went with SliceTokenizer.cs, and the reserved-name list with the old slice static
         // semantics; the scan still finds the static declarations of the files that stay, which it correctly does not
         // report. The count read 55 before.
-        Assert.Equal(52, lowering.Length);
+        //
+        // AND THREE MORE ARE GONE (2026-12-30, decision D6 of docs/native-execution.roadmap.md): JsX64BaselineEmitter.cs,
+        // JsX64ValueEmitter.cs and JsNativeCompiler.cs. The count read 52 before.
+        Assert.Equal(49, lowering.Length);
         Assert.Contains(
             ArchitectureRules.N12([], filesScanned: 0),
             violation => violation.Contains(

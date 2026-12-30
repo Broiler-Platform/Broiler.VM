@@ -54,7 +54,12 @@ public sealed class JsComposition
     // Broiler-Human:        PENDING
     public IJsNativeEmitter? NativeEmitter { get; init; }
 
-    /// <summary>Whether value-form instances run under handle-stress, as <see cref="JavaScriptProfile.DescriptorUnderHandleStress"/>.</summary>
+    /// <summary>Whether instances run under handle-stress, for a lane that holds the rooting of a native form's memory to a corpus.</summary>
+    /// <remarks>
+    /// <b>An instance's memory is collected at every routine its emitted code calls</b>, and what is given back is written over, so a
+    /// rooting mistake fails the program it happens in, by name. It changes nothing for an instance that has no such memory, and it never
+    /// changes a JavaScript answer.
+    /// </remarks>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=ADFC37
     // Broiler-Human:        PENDING
     public bool HandleStress { get; init; }

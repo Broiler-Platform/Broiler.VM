@@ -350,7 +350,10 @@ public sealed class RuleRegisterTests
         // for, without which routing by name routes nothing. Because the wrappers and slots are read as
         // text, the names they are read by are held to the declarations they mean, and the table's static
         // constructor is read whole, so no write beside a slot assignment goes unread. Neither the Vacuous
-        // nor the Deferred count moves.
+        // nor the Deferred count moves. X4 IS GONE SINCE 2026-12-30, with the handlers, the step and the
+        // partition it read: decision D6 of docs/native-execution.roadmap.md removed the baseline and the
+        // value form, X2 and X3 are about the universal form's two structures and two files alone since, and
+        // the Active count falls by one.
         // The Unicode tables add N22 and N23 (JSeal F07 U2, decision JSD-0031). N22 holds the
         // generated tables to what the generator writes from the pinned UCD archive, and the archive
         // to its pin - hashes, version headers, and the cross-check between the specification's
@@ -443,10 +446,10 @@ public sealed class RuleRegisterTests
         // them moves the Active count by four, and no other count moves.
         // Stage NAT-4 of docs/native-execution.roadmap.md adds X5: what runs a program in the universal x86-64 form reaches
         // nothing that dispatches (2026-12-28). Active when minted; no other count moves.
-        Assert.Equal(130, byStatus["Active"]);
+        Assert.Equal(129, byStatus["Active"]);
         Assert.Equal(0, byStatus.GetValueOrDefault("Vacuous"));
         Assert.Equal(1, byStatus["Deferred"]);
-        Assert.Equal(131, Loaded.Rules.Count);
+        Assert.Equal(130, Loaded.Rules.Count);
     }
 
     private static Register Load()

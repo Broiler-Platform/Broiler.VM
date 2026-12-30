@@ -242,7 +242,9 @@ trimming, and Native AOT gates for the core boundary.
   native form, over `broiler.javascript.wide`, whose emitted code calls this profile's own interpreter
   dispatch per block, including instructions that run alone *(corrected:
   [JSC-289](roadmap.corrections.md#jsc-289))*. The [current execution table](roadmap.backends.md#current-execution-behavior-2026-10-07)
-  distinguishes this baseline from the direct numeric form and the partial value form. **Every refusal of this
+  distinguished this baseline from the direct numeric form and the partial value form *(both removed on
+  2026-12-30: [JSC-349](roadmap.corrections.md#jsc-349); the wide manifest's machine code is the universal
+  container's, which keeps every refusal named here)*. **Every refusal of this
   paragraph stands**: no IL, no expression tree, no delegate compiled at run time, no tier, no
   promotion, no deoptimization, no on-stack replacement, and no path that picks a form from run-time
   observation. **What changes is two things**: a form is one per instance as well as one per handle,

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   34
-// Annotated:        34/34
+// Relevant units:   33
+// Annotated:        33/33
 // Exempt:           18
-// Human-reviewed:   0/34
+// Human-reviewed:   0/33
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         17/17
+// Criteria:         16/16
 // Resource impact:  3/10 max
-// Unverified:       34
+// Unverified:       33
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -158,19 +158,10 @@ public static class JavaScriptProfile
     /// form.</b> This profile's non-goals fix an artifact's form when it is compiled and pin it
     /// when it is verified - one executor, one form per handle, no promotion - so a form that
     /// compiled some units and interpreted the rest is refused however it is spelled. A language
-    /// every program of which is compilable in whole is the only shape that rule admits, and this
-    /// is that language. The cost is stated where the manifest is defined: what it admits is small
+    /// every program of which is compilable in whole is one shape that rule admits, and this
+    /// is that language; the other is the universal container's form, whose emitted code calls a
+    /// routine for what it does not compute. The cost is stated where the manifest is defined: what it admits is small
     /// and it is not JavaScript.
-    /// <i>(Corrected 2026-09-15. "The only shape that rule admits" is true of a native form whose
-    /// emitted code computes, and it was read as true of any native form. JSD-0025 admits a second
-    /// one, the baseline form over <see cref="WideManifest"/>, which is whole-artifact without a small
-    /// language because each instruction it emits is a call into the interpreter's own dispatch for
-    /// that instruction.)</i>
-    /// <i>(Corrected 2026-09-17. "Each instruction it emits is a call into the interpreter's own
-    /// dispatch for that instruction" stopped being true when the baseline form began calling that
-    /// dispatch at block heads, a block of instructions at a time. The form is whole-artifact without a
-    /// small language for the same reason as before: the code it emits calls into the interpreter's own
-    /// dispatch to run every instruction.)</i>
     /// </para>
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=077BB9
@@ -319,17 +310,9 @@ public static class JavaScriptProfile
     /// gets.
     /// </para>
     /// <para>
-    /// <b>Admitting it is not a claim that this build can run the bytes, and this build cannot.</b>
-    /// No composition here maps a page, arms one or calls into emitted code, and no backend encodes
-    /// an instruction of any architecture. Refusing a payload because an image has no backend for
-    /// the architecture it names is a second refusal that does not exist yet; this surface is the
-    /// question about executable memory, asked before there is anything to run.
-    /// <i>(Corrected 2026-09-15. Every factual clause of this paragraph was overtaken on 2026-09-07,
-    /// when this profile gained x86-64 encoders, an arming type, an executor for emitted code and a
-    /// refusal at instantiation for an architecture the host does not arm; it is marked rather than
-    /// deleted. What survives is the point of its first sentence: this surface is the question about
-    /// executable memory, and it is the same question for the numeric form and for the wide manifest's
-    /// baseline form that JSD-0025 decides, which carries its emitted code in the same section.)</i>
+    /// <b>Admitting it is not a claim that this build can run the bytes.</b> A payload for an
+    /// architecture the host does not arm is refused at instantiation; this surface is the question
+    /// about executable memory, asked before that one.
     /// </para>
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=ECCED9
@@ -623,10 +606,8 @@ public static class JavaScriptProfile
     /// carries, which is the only sense in which machine code is VERIFIABLE at all: a wrong
     /// backend produces a well-framed sequence of the wrong instructions, and no framing check ever
     /// written catches that. An image built without one checks the framing and runs the
-    /// template-closure scan, which holds every instruction to this build's table and, for the x86-64
-    /// baseline form alone, every unit body to the layout of the artifact's own partition; outside
-    /// that form it does not say which instructions a unit should hold, and within it the padding's
-    /// length and the declared alignment are left to re-emission. For those what it is trusting is
+    /// template-closure scan, which holds every instruction to this build's table and does not say which
+    /// instructions a unit should hold. For that what it is trusting is
     /// PROVENANCE - that whoever produced the artifact ran a backend it has no way to re-run - rather
     /// than verification. That distinction belongs in what a composition tells its users and is
     /// stated here so that the two doors cannot be confused.
@@ -752,43 +733,6 @@ public static class JavaScriptProfile
         return Build(names.Length == 0 ? EverySurface : names, emitter: null, hostSurface: surface);
     }
 
-    /// <summary>Projects a completion value out of an invocation result.</summary>
-    /// <remarks>
-    /// The profile-owned projection the contract specifies: the core hands back an opaque payload
-    /// whose identity it has already checked, and this accessor is what turns it into a type the
-    /// caller can read. A core-side generic projection would need the core to name a profile type.
-    /// </remarks>
-    /// <summary>
-    /// A descriptor whose value-form instances run under handle-stress, for a conformance or check lane
-    /// that holds the value form's rooting to a corpus (JSD-0035 section 4).
-    /// </summary>
-    /// <remarks>
-    /// <para>
-    /// <b>Under handle-stress a value-form instance's handle table compacts at every helper call</b>,
-    /// releasing and re-generationing every entry no live word roots, and every word a helper decodes is
-    /// also compared with the value the interpreter's stack holds for it. A rooting or codec mistake
-    /// therefore fails the variant it happens in, by name. It changes nothing for an instance of any
-    /// other form, and it never changes a JavaScript answer: a run under it either gives the answers of a
-    /// run without it or reports an internal defect.
-    /// </para>
-    /// <para>
-    /// <b>A fourth door and not a property</b>, for the reason <see cref="DescriptorHostingRealms"/>
-    /// gives. <paramref name="surface"/> is the realm embedder when there is one, exactly as that door
-    /// takes it, and nothing otherwise.
-    /// </para>
-    /// </remarks>
-    /// <param name="surface">The realm embedder, or nothing.</param>
-    /// <param name="surfaces">The optional surfaces admitted; none means every one.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=A66C15
-    // Broiler-Falsified-If: a descriptor built here runs a value-form instance whose table does not compact at every safepoint, or changes anything for an instance of another form
-    // Broiler-Human:        PENDING
-    public static VmProfileDescriptor DescriptorUnderHandleStress(IJsHostSurface? surface, params VmFeatureManifestId[] surfaces)
-    {
-        var names = Named(surfaces);
-
-        return Build(names.Length == 0 ? EverySurface : names, emitter: null, hostSurface: surface, handleStress: true);
-    }
-
     /// <summary>
     /// A descriptor whose instances' host drains sweep their <c>FinalizationRegistry</c>s, so cleanup
     /// callbacks arrive (JSD-0029 D03-a, phase F4).
@@ -803,23 +747,22 @@ public static class JavaScriptProfile
     /// never sweeps, and a guest cannot make a sweep happen.
     /// </para>
     /// <para>
-    /// <b>A fifth door and not a property</b>, for the reason <see cref="DescriptorHostingRealms"/>
+    /// <b>A door of its own and not a property</b>, for the reason <see cref="DescriptorHostingRealms"/>
     /// gives: whether a realm's registries tell is fixed before the realm exists. Every other door
     /// builds the inert registry. The sweep never collects: a composition that wants cleanup prompt
     /// collects before it drains, which is a process-wide cost it accepts for itself.
     /// </para>
     /// </remarks>
     /// <param name="surface">The realm embedder, or nothing.</param>
-    /// <param name="handleStress">Whether value-form instances run under handle-stress, as <see cref="DescriptorUnderHandleStress"/>.</param>
     /// <param name="surfaces">The optional surfaces admitted; none means every one.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=96FEE8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C32B6B
     // Broiler-Falsified-If: a descriptor built here sweeps anywhere but at a host drain or step, or a descriptor built by any other door sweeps at all
     // Broiler-Human:        PENDING
-    public static VmProfileDescriptor DescriptorSweepingFinalization(IJsHostSurface? surface, bool handleStress = false, params VmFeatureManifestId[] surfaces)
+    public static VmProfileDescriptor DescriptorSweepingFinalization(IJsHostSurface? surface, params VmFeatureManifestId[] surfaces)
     {
         var names = Named(surfaces);
 
-        return Build(names.Length == 0 ? EverySurface : names, emitter: null, hostSurface: surface, handleStress: handleStress, sweepsFinalization: true);
+        return Build(names.Length == 0 ? EverySurface : names, emitter: null, hostSurface: surface, sweepsFinalization: true);
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=50E921

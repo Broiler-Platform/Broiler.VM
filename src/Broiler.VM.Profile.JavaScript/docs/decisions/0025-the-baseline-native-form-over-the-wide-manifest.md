@@ -3,7 +3,11 @@
 
 # JSD-0025 - The baseline native form over the wide manifest, and where its references are rooted
 
-**Status:** Taken. 2026-09-15.
+**Status:** Taken, 2026-09-15; **superseded 2026-12-30.** The owner's decision D6 of
+[the native execution roadmap](../../../../docs/native-execution.roadmap.md) removed the form this record decides
+([JSC-349](../roadmap.corrections.md#jsc-349)). The wide manifest's machine code is the universal container's x86-64 form, in
+which nothing calls the interpreter. The rooting argument lives on in rules X2 and X3, which hold that form's structures and
+entry points to it. The text below is kept as it was.
 
 **Implementation note, 2026-10-07:** the per-instruction granularity in section 2 and the
 alternative table in section 3 describe the original decision, not the current execution path.

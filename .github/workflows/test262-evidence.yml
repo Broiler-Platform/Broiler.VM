@@ -1,7 +1,7 @@
 # AN EVIDENCE BUNDLE'S TEST262 RUNS, BOTH FORMS, ON GITHUB'S HOSTED RUNNERS. A button that only measures.
 #
 # WHAT IT IS FOR. The shared JavaScript libraries programme's bundles take the pinned suite in both
-# forms, bytecode and native, through bundle sjl-0-001's procedure, which is
+# forms, bytecode and the native form of universal bytecode, through bundle sjl-0-001's procedure, which is
 # eng/collect-js-release-candidate.py's: eng/run-test262.py at the pin, the wide manifest, 100,000,000
 # fuel and 5,000 ms per variant, each form held to its floor, and every file of the run retained. On
 # one machine an area's after arm holds that machine for the length of its runs. This workflow takes

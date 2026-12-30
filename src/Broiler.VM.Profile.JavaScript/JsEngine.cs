@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   27
-// Annotated:        27/27
-// Exempt:           29
-// Human-reviewed:   0/27
+// Relevant units:   25
+// Annotated:        25/25
+// Exempt:           22
+// Human-reviewed:   0/25
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         16/16
+// Criteria:         11/11
 // Resource impact:  5/10 max
-// Unverified:       27
+// Unverified:       25
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -75,49 +75,17 @@ internal sealed partial class JsEngine
     // Broiler-Human:        PENDING
     private readonly IVmHostCapabilityInvoker? capabilities;
 
-    /// <summary>Whether every program this engine runs carries the baseline native form.</summary>
-    /// <remarks>
-    /// <b>ONE FORM PER INSTANCE, FIXED WHEN THE INSTANCE IS BUILT.</b> The instance's own artifact
-    /// decided it, and a program a guest loads later must carry the same form or the load is a
-    /// defect: an engine that ran one program interpreted and the next one emitted would be choosing
-    /// an execution form per program, which is the per-unit choice this profile's non-goals refuse.
-    /// It is checked three times - at instantiation, at every nested load, and on every entry into
-    /// the dispatch loop - because each check is one comparison and each catches a different route.
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=05B362
-    // Broiler-Falsified-If: an engine built for one form runs a program of the other form
-    // Broiler-Human:        PENDING
-    private readonly bool nativeForm;
-
-    /// <summary>Whether the native form every program of this engine carries is the value form.</summary>
-    /// <remarks>
-    /// <b>Fixed with <see cref="nativeForm"/> and checked where it is</b>: the value form is a native form
-    /// of its own (JSD-0035 section 1), so a baseline program reaching a value-form engine, or the reverse,
-    /// is the same defect as a bytecode program reaching a native one.
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=921708
-    // Broiler-Falsified-If: an engine built for the value form runs a baseline program's emitted code, or the reverse
-    // Broiler-Human:        PENDING
-    private readonly bool valueForm;
-
     /// <summary>Whether what guest values lie in is collected at every chance, so that a root the engine forgot is met.</summary>
     private readonly bool handleStress;
 
     /// <summary>Creates an engine over a fresh realm.</summary>
-    /// <remarks>
-    /// <b>A value-form engine owns its instance's words and handles from the start</b>: one value stack
-    /// and one handle table rooted by it, the table under handle-stress when the composition asked for it
-    /// (JSD-0035 sections 3 and 4). Every other engine allocates neither.
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=AAAC13
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=BEC200
     // Broiler-Human:        PENDING
     internal JsEngine(
         IVmMeter contractMeter,
         CancellationToken token,
         IVmHostCapabilityInvoker? invoker = null,
         ImmutableArray<string> admittedSurfaces = default,
-        bool nativeForm = false,
-        bool valueForm = false,
         bool handleStress = false,
         bool sweepsFinalization = false,
         JsIntlTables? intl = null,
@@ -130,16 +98,8 @@ internal sealed partial class JsEngine
         Intl = intl;
         cancellation = token;
         capabilities = invoker;
-        this.nativeForm = nativeForm || valueForm;
-        this.valueForm = valueForm;
         this.handleStress = handleStress;
         SweepsFinalization = sweepsFinalization;
-
-        if (valueForm)
-        {
-            ValueStack = new JsValueStack();
-            ValueHandles = new JsHandleTable(ValueStack, handleStress);
-        }
 
         // THE SURFACE SET IS ASSIGNED BEFORE THE REALM IS BUILT AND NOT AFTER, because the realm's
         // constructor is what decides which intrinsics exist. A realm handed the set afterwards
@@ -267,7 +227,6 @@ internal sealed partial class JsEngine
     // Broiler-Falsified-If: an abort latched at the seam is dropped when the step ends
     // Broiler-Human:        PENDING
     internal JsAbort? EndHostStep() => hostRealm?.EndStep();
-
 
     /// <summary>Whatever the host wired to <c>print</c>, or nothing.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=C44B64
@@ -404,21 +363,6 @@ internal sealed partial class JsEngine
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=176597
     // Broiler-Human:        PENDING
     private const ulong CallCharge = 4;
-
-    /// <summary>
-    /// What a value-form direct call charges before it enters its callee, in one charge: the pure instructions
-    /// before it, the <c>Call</c> instruction and the call itself.
-    /// </summary>
-    /// <remarks>
-    /// <b>One charge where the interpreter makes three, and the same verdict at every ceiling</b>: nothing
-    /// between the three is observable, and a charge is all-or-nothing, so an allowance that cannot take the
-    /// sum ends the operation before anything the interpreter would have run past its own exhaustion is seen
-    /// (JSD-0035 section 7).
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=5DBA5E
-    // Broiler-Falsified-If: a direct call is charged other than the instruction's unit and the call's four over its debt
-    // Broiler-Human:        PENDING
-    internal const long DirectCallCharge = FuelPerInstruction + (long)CallCharge;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=F1D824
     // Broiler-Human:        PENDING
@@ -696,78 +640,27 @@ internal sealed partial class JsEngine
 /// <b>A MODE IS A VALUE TYPE SO THAT EACH ONE GETS ITS OWN COMPILED LOOP.</b> The runtime compiles a
 /// generic method separately for every value-type argument, and a comparison of the argument's type
 /// token against a mode's is a constant in that compilation - so the interpreter's instantiation
-/// carries no trace of the native form's branches, and no inlining decision is needed to remove them.
-/// </para>
-/// <para>
-/// <b>The opcode is a static member so a per-opcode mode can name its instruction as a constant.</b>
-/// A step built for one opcode switches over a constant, which lets the compiler keep only that arm;
-/// the modes that read the opcode from the code - the interpreter and the block step - answer
-/// <c>default</c> and never have it asked, and the entry runs no instruction to ask it for.
+/// carries no trace of the other modes' branches, and no inlining decision is needed to remove them.
 /// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=7F0A56
-// Broiler-Falsified-If: a mode's opcode is read by the dispatch loop for a mode that reads its opcode from the code
+// Broiler-Falsified-If: two modes share one compiled loop
 // Broiler-Human:        PENDING
 internal interface IJsExecutionMode
 {
-    /// <summary>The instruction a per-opcode step runs; <c>default</c> for every other mode.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=A70DF0
-    // Broiler-Falsified-If: a per-opcode step answers an opcode other than the one its handler was installed for
-    // Broiler-Human:        PENDING
-    static abstract JsOpcode Opcode { get; }
 }
 
 /// <summary>The interpreter: the whole loop, from entry to return or suspension.</summary>
-// Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=7881B9
+// Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=C77696
 // Broiler-Falsified-If: the loop instantiated over this mode stops before a return, a suspension or an escaping exception
 // Broiler-Human:        PENDING
-internal readonly struct JsInterpreted : IJsExecutionMode
-{
-    /// <summary>Never asked: the interpreter reads each opcode from the code.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=AA45B6
-    // Broiler-Human:        PENDING
-    public static JsOpcode Opcode => default;
-}
+internal readonly struct JsInterpreted : IJsExecutionMode;
 
-/// <summary>The baseline form's entry: the prologue, an abrupt resumption's raise and landing, and nothing more.</summary>
-// Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=9020C2
+/// <summary>An activation's entry: the prologue, an abrupt resumption's raise and landing, and nothing more.</summary>
+// Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=1EFA23
 // Broiler-Falsified-If: the loop instantiated over this mode charges for or runs an instruction
 // Broiler-Human:        PENDING
-internal readonly struct JsNativeEntry : IJsExecutionMode
-{
-    /// <summary>Never asked: the entry runs no instruction.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=AA45B6
-    // Broiler-Human:        PENDING
-    public static JsOpcode Opcode => default;
-}
-
-/// <summary>A block of instructions read from the code: from a head until the baseline partition stops the step.</summary>
-/// <remarks>
-/// <para>
-/// <b>IT RUNS THE INTERPRETER'S OWN LOOP AND ONLY MOVES THE BOUNDARY.</b> Every instruction is charged,
-/// dispatched, filtered and landed exactly as the interpreted instantiation does it; the step hands back
-/// to emitted code where <see cref="JsBaselineBlocks.StopsAfter"/> holds, which is the same function the
-/// emitter's tails are laid out from. Entered at an instruction that runs alone it runs exactly that
-/// instruction, since a block ends after one, and that is what lets a run-alone handler run here when
-/// <see cref="JsBaselineHandlers.PerOpcodeSteps"/> is false.
-/// </para>
-/// <para>
-/// <b>Its frame holds every arm</b>, so a guest call nested under an instruction it runs sits under a frame
-/// the size of the interpreter's, not a per-opcode one. The instructions that nest a call on their common
-/// path run alone, so a call one of them makes sits under this frame only while per-opcode steps are off;
-/// a call an accessor, a Proxy trap or a coercion makes from inside a block sits under it always.
-/// </para>
-/// </remarks>
-// Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=0FD013
-// Broiler-Falsified-If: the loop instantiated over this mode stops at its first boundary, runs an instruction after a later boundary at which JsBaselineBlocks.StopsAfter holds, or stops at a later boundary at which it does not
-// Broiler-Human:        PENDING
-internal readonly struct JsStepBlock : IJsExecutionMode
-{
-    /// <summary>Never asked: a block step reads each opcode from the code.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=AA45B6
-    // Broiler-Human:        PENDING
-    public static JsOpcode Opcode => default;
-}
+internal readonly struct JsEntryMode : IJsExecutionMode;
 
 /// <summary>The mode that runs the one instruction the activation stands at, whichever it is.</summary>
 /// <remarks>
@@ -775,13 +668,7 @@ internal readonly struct JsStepBlock : IJsExecutionMode
 /// for. One mode serves them all: a mode for each opcode would have the whole body compiled again the first
 /// time a program used that opcode, which a short program pays for and never earns back.
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4A6F77
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=7C71EA
 // Broiler-Falsified-If: the loop instantiated over this mode runs more than one instruction, or another than the one at the activation's offset
 // Broiler-Human:        PENDING
-internal readonly struct JsStepOne : IJsExecutionMode
-{
-    /// <summary>Never asked: the step reads the opcode from the code.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AA45B6
-    // Broiler-Human:        PENDING
-    public static JsOpcode Opcode => default;
-}
+internal readonly struct JsStepOne : IJsExecutionMode;

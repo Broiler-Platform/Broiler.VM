@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   27
 // Annotated:        27/27
-// Exempt:           50
+// Exempt:           48
 // Human-reviewed:   0/27
 // IP risk:          Low
 // Security risk:    High
@@ -190,7 +190,7 @@ public enum JsFeatureManifest
 /// byte, and a form that maps executable memory is something a caller has to ask for by name.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=62A179
+// Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=9CB116
 // Broiler-Human:        PENDING
 public enum JsOutputForm
 {
@@ -205,23 +205,6 @@ public enum JsOutputForm
     /// re-emission-equality verification both read it, and neither is an execution path.
     /// </remarks>
     Native = 1,
-
-    /// <summary>
-    /// Machine code beside the bytecode in the wide manifest's value form, emitted for one x86-64
-    /// convention by one named backend (JSD-0035).
-    /// </summary>
-    /// <remarks>
-    /// It is a form of its own and not an option of <see cref="Native"/>, because it is fixed when the
-    /// artifact is compiled and recorded in the artifact, exactly as the other two are: nothing chooses
-    /// it from a run.
-    /// </remarks>
-    Value = 2,
-
-    /// <summary>
-    /// The value form with every binding left in its managed environment: the control JSD-0035 names for
-    /// its residency analysis, recorded in the artifact's form byte so the verifier re-plans it that way.
-    /// </summary>
-    ValueFlat = 3,
 }
 
 /// <summary>What a caller asks a compilation for beside its sources.</summary>
@@ -457,7 +440,6 @@ public sealed partial class JsCompiler
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=989AE3
     // Broiler-Human:        PENDING
     private bool strict;
-
 
     /// <summary>
     /// The unit's view of the shared library's semantic model (SJL-15.3, window 1): what each scope declares, the Annex
@@ -920,17 +902,15 @@ public sealed partial class JsCompiler
     /// second execution arm this profile's non-goals refuse, wearing a different hat.
     /// </para>
     /// <para>
-    /// <b>The native form is a whole-artifact form under either manifest.</b> Every unit is
-    /// emitted or the compilation is refused. Under the numeric manifest the emitted code computes
-    /// over doubles; under the wide manifest it is the baseline form, whose emitted code calls into
-    /// the interpreter's own dispatch at every block head, so every program the wide
-    /// front end lowers can be emitted. There is no mixed artifact for a request to ask for.
+    /// <b>The native form is a whole-artifact form, and the numeric manifest's.</b> Every unit is
+    /// emitted or the compilation is refused; there is no mixed artifact for a request to ask for. A request
+    /// for it under the wide manifest is refused by name: that manifest's machine code is a form of the
+    /// universal container, which this compiler does not write.
     /// </para>
     /// <para>
     /// <b>A native request is answered by the backend it names.</b> The manifest is checked, the
     /// backend is looked up by name, the assembled program is handed over, and a refusal becomes a
-    /// diagnostic naming what the backend declined - the arm64 backend declines the wide manifest,
-    /// and the x86-64 backend declines a baseline emission past the format's native-code ceiling.
+    /// diagnostic naming what the backend declined.
     /// </para>
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=106931
@@ -944,7 +924,6 @@ public sealed partial class JsCompiler
             var compiler = new JsCompiler(request);
             return compiler.Run(scripts, modules);
         });
-
 
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=379ED9
     // Broiler-Human:        PENDING

@@ -156,6 +156,17 @@ internal static partial class Hosts
                 VmCallerIdentity.FromCanonicalIdentity("js-execution-only://corpus"));
         }
 
+        // The numeric manifest, whose artifacts are the only ones of format version 2 that carry machine code.
+        if (string.Equals(mode, "numeric", StringComparison.Ordinal))
+        {
+            return new VmArtifactDescriptor(
+                JavaScriptProfile.Id,
+                Broiler.VM.Profile.JavaScript.Format.JsFormat.FormatVersion,
+                JavaScriptProfile.NumericManifest,
+                default,
+                VmCallerIdentity.FromCanonicalIdentity("js-execution-only://corpus"));
+        }
+
         if (string.Equals(mode, "wide", StringComparison.Ordinal) ||
             string.Equals(mode, "wide-declining", StringComparison.Ordinal) ||
             mode.StartsWith(ModuleMode, StringComparison.Ordinal))

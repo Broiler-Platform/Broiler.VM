@@ -309,7 +309,7 @@ internal sealed class JsUniversalTyping
 
     // ---- what qualifies ------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=20B3C3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=660453
     // Broiler-Falsified-If: a function whose own scope records something outside the activation can reach qualifies
     // Broiler-Human:        PENDING
     private static bool Qualifies(JsArtifactImage image, JsFunctionRow row, int[] heights)
@@ -346,7 +346,7 @@ internal sealed class JsUniversalTyping
 
             // Straight-line code is over before the test and the copying in have paid for themselves, and a call
             // of it is cheaper as a frame of the caller's run.
-            loops |= JsOpcodes.HasCodeTarget(opcode) && JsValueWindows.Operand(image.Code, at, opcode) <= (uint)at;
+            loops |= JsOpcodes.HasCodeTarget(opcode) && JsOperandReads.Operand(image.Code, at, opcode) <= (uint)at;
             computes |= opcode is JsOpcode.Subtract or JsOpcode.Multiply or JsOpcode.Divide or JsOpcode.Add or JsOpcode.Increment or
                 JsOpcode.Decrement or JsOpcode.LessThan or JsOpcode.LessThanOrEqual or JsOpcode.GreaterThan or JsOpcode.GreaterThanOrEqual;
         }
@@ -372,7 +372,7 @@ internal sealed class JsUniversalTyping
     /// It is <see cref="Worthwhile"/> with the most words and the fewest calls into the engine any types could give, so it answers false for no body
     /// that one would keep.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7BD9B4
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=DDFFDB
     // Broiler-Falsified-If: it answers false for a unit whose solved body is worthwhile
     // Broiler-Human:        PENDING
     private static bool Hopeful(JsArtifactImage image, JsFunctionRow row, int[] heights)
@@ -384,7 +384,7 @@ internal sealed class JsUniversalTyping
         for (var at = start; at < end; at++)
         {
             if (heights[at] >= 0 && JsOpcodes.HasCodeTarget((JsOpcode)image.Code[at]) &&
-                JsValueWindows.Operand(image.Code, at, (JsOpcode)image.Code[at]) is var target && target <= (uint)at)
+                JsOperandReads.Operand(image.Code, at, (JsOpcode)image.Code[at]) is var target && target <= (uint)at)
             {
                 opened[(int)target - start]++;
                 opened[at - start + 1]--;
@@ -606,10 +606,10 @@ internal sealed class JsUniversalTyping
         widened = true;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=248E0A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F9F525
     // Broiler-Human:        PENDING
     private uint Operand(int at) =>
-        JsOpcodes.Shape((JsOpcode)code[at]) == JsOperandShape.None ? 0 : JsValueWindows.Operand(code, at, (JsOpcode)code[at]);
+        JsOpcodes.Shape((JsOpcode)code[at]) == JsOperandShape.None ? 0 : JsOperandReads.Operand(code, at, (JsOpcode)code[at]);
 
     /// <summary>The binding a scoped instruction names, or false when it is outside the function.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D7788D
@@ -794,12 +794,12 @@ internal sealed class JsUniversalTyping
     }
 
     /// <summary>Has every slot the instruction pops or reads in place be a value.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=039774
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=87F8AA
     // Broiler-Falsified-If: a slot the instruction's arm reads is left a word
     // Broiler-Human:        PENDING
     private void DemandWindow(int at, Cell[] stack)
     {
-        var depth = Math.Min(JsValueWindows.ReadDepth(code, at), stack.Length);
+        var depth = Math.Min(JsOperandReads.ReadDepth(code, at), stack.Length);
 
         for (var below = 0; below < depth; below++)
         {

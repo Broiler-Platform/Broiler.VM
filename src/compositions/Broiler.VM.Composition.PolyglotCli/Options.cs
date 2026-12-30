@@ -235,12 +235,8 @@ internal sealed record Options
 
         // THE WIDE SURFACE'S NATIVE FORM IS NOT WIRED IN THIS COMPOSITION, AND THE HOST SAYS SO
         // RATHER THAN LETTING A LATER STAGE SAY IT. `--native` without `--numeric` asks for the
-        // baseline form over the wide manifest. This root's source provider compiles every
-        // guest-loaded program to bytecode, and an instance of one form refuses a guest-loaded
-        // program of the other as a defect, so admitting the pair here would turn every `eval` and
-        // `import()` into an internal defect that reads as a fault of the program. The
-        // whole-artifact rule means there is no per-unit fallback either, so the refusal is decided
-        // before a byte is read.
+        // machine code of the universal container, which this root does not compose. There is no
+        // per-unit fallback, so the refusal is decided before a byte is read.
         if (backend.Length != 0 && !numeric)
         {
             complaint =

@@ -272,6 +272,9 @@ bundle JSB-11-001 - holds a native run over the wide manifest passing 70,834 of
 94,545 variants of the whole pinned suite, so what changed on 2026-09-18 was the
 wiring and not the profile.
 
+*(Noted 2026-12-30: the wide-manifest form those runs were of is removed; what the two hosts arm is the universal
+container's form and the numeric one, through the same page. No cell moves.)*
+
 **What this change does.** It restores the pre-2026-09-18 state for those two
 roots and for no others: each names
 `Broiler.VM.Profile.MachineCode` in its own project file and installs the mapper

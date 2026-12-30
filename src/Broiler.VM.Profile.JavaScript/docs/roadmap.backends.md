@@ -6,8 +6,8 @@
 ## Current execution behavior (2026-10-07)
 
 *(Revised 2026-12-30: the heading's sentence said that general JavaScript execution without interpreter dispatch is not available. The universal container's machine-code form has been
-that since stage NAT-4 of [the native execution roadmap](../../../docs/native-execution.roadmap.md), the matching of regular expressions excepted. The rows of the profile's own container below are as
-they were.)*
+that since stage NAT-4 of [the native execution roadmap](../../../docs/native-execution.roadmap.md), the matching of regular expressions excepted. The rows of the profile's own container below were
+as they had been until later that day, when decision D6 removed three of them: [JSC-349](roadmap.corrections.md#jsc-349).)*
 
 **One host invocation is available, and general JavaScript execution without interpreter dispatch is in one form:
 the universal container's, with `--native`.** The CLI compiles and verifies a source artifact, instantiates it, and invokes its entry.
@@ -18,10 +18,7 @@ step each bytecode instruction. What happens inside that invocation depends on t
 |---|---|---|
 | The universal container / the command line's default since 2026-12-28, or `--ubc`; with `--native`, its machine-code form ([JSC-341](roadmap.corrections.md#jsc-341), [JSC-342](roadmap.corrections.md#jsc-342)) | The engine's loop over the family's own instructions; a typed body's arithmetic as word instructions. The machine-code form emits both, an ordinary function over its value cells ([JSC-343](roadmap.corrections.md#jsc-343)) | In the machine-code form a cell's number and tag are read and written in place, guest calls and captured variables stay in emitted code ([JSC-345](roadmap.corrections.md#jsc-345)), and so do the properties and elements of ordinary objects and arrays an instruction has met before ([JSC-346](roadmap.corrections.md#jsc-346)), what is asked of texts and some of the library's functions ([JSC-347](roadmap.corrections.md#jsc-347)); every other instruction is one direct routine ([JSC-344](roadmap.corrections.md#jsc-344)). The matching of regular expressions is interpreted, by a package of its own |
 | `JsOutputForm.Bytecode` / `--no-ubc` *(the command line's default until 2026-12-28; still the compile request's)* | The bytecode interpreter | No guest machine-code emission |
-| `JsOutputForm.Native`, wide / `--no-ubc --native <backend>` *(`--native` alone until 2026-12-28)* | Emitted control flow calls managed interpreter handlers for blocks of instructions, including instructions that must run alone | The instruction semantics still execute through interpreter dispatch |
 | `JsOutputForm.Native`, numeric / `--numeric --native <backend>` | Emitted code computes directly over numeric slabs | Only the backend's restricted numeric subset is admitted; unsupported constructs are refused at compilation |
-| `JsOutputForm.Value` / `--value <backend>` | Selected operations execute inline over NaN-boxed words; other operations call helpers that execute interpreter arms | Partial native semantics; unadopted and opt-in under JSD-0035 |
-| `JsOutputForm.ValueFlat` / `--value-flat <backend>` | The value form with bindings kept in managed environments | A control for the value form, with the same remaining interpreter involvement |
 
 The x86-64 backend names are `x86-64-win64` and `x86-64-sysv`; execution requires the process's
 matching convention and an installed native page mapper. `arm64-aapcs64` emits only the numeric
@@ -29,18 +26,16 @@ form, with narrower admission, and cannot execute here. Native AOT describes com
 host and is independent of the guest's output form.
 
 The implementation anchors are `JsCompileRequest` and `JsCompiler.Compile` in
-[`JsCompiler.cs`](../../Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.cs), the block planner used
-by [`JsX64BaselineEmitter`](../../Broiler.VM.Profile.JavaScript.Compiler/JsX64BaselineEmitter.cs),
-[`JsNativeActivation.Step` and `StepValue`](../JsNativeActivation.cs), and the direct numeric entry
-in [`JsNativeExecution.Invoke`](../JsNativeExecution.cs). **Whole-artifact emission means every
-code unit has emitted code; it does not mean every instruction's semantics execute without the
-interpreter.** Retaining bytecode for verification is separate from executing it.
+[`JsCompiler.cs`](../../Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.cs), the direct numeric entry
+in [`JsNativeExecution.Invoke`](../JsNativeExecution.cs), and, for the universal container, the lowering in
+[`JsCellLowering.cs`](../JsCellLowering.cs) and the emitter's `UbcX86Emitter`. A request for machine code
+under the wide manifest is refused by the compiler, and an artifact that carries it by the verifier.
 
 To meet the broader requirement, a wide-language backend must replace the remaining interpreter
 dispatch with emitted operations and appropriate runtime helpers, while preserving JavaScript
 semantics, rooting, exceptions, suspension and resource accounting. Ordinary runtime helpers are
 compatible with compiled execution; helpers that re-enter the opcode dispatcher are the remaining
-distinction here. The current value form is partial work toward that requirement, not its completion.
+distinction here.
 *(Noted 2026-12-30: the universal container's machine-code form meets it, on x86-64 and with regular expressions excepted; its records are [the native execution ledger](../../../docs/native-execution.status.md)'s bundles.)*
 *(Noted 2026-12-28, [JSC-339](roadmap.corrections.md#jsc-339): an emitter and an opt-in JavaScript family now exist; the migration has not happened.)*
 *(Noted later on 2026-12-28.)* [The native execution roadmap](../../../docs/native-execution.roadmap.md) plans how that requirement would be met, for this
@@ -49,13 +44,15 @@ The planned universal-bytecode native emitter and JavaScript migration are also 
 their [ledger](../../../docs/universal-bytecode.status.md) records; naming them establishes no
 additional execution path.
 
-The separate `JsNativeCompiler` / `VmRuntime.CompileToMachineCode` path targeting a `BMC` artifact
-compiles the numeric manifest alone and is not the CLI path above *(corrected: [JSC-338](roadmap.corrections.md#jsc-338); it was broken until 2026-12-28)*. Its [repair-or-retire task](../../../docs/tasks/repair-or-retire-js-native-compiler.md)
-records the defects and the focused reproduction. These implementation observations advance no
-milestone, issue no support claim and establish no performance result.
+The core's separate `VmRuntime.CompileToMachineCode` path, targeting a `BMC` artifact, has no JavaScript
+compiler since 2026-12-30: `JsNativeCompiler`, which served the numeric manifest, went with the older forms, as
+[its task](../../../docs/tasks/repair-or-retire-js-native-compiler.md) notes. These implementation observations
+advance no milestone, issue no support claim and establish no performance result.
 
 **Correction scope:** older per-instruction descriptions below describe the original baseline
-design. The current emitter uses blocks, and the value form additionally emits selected semantics.
+design, whose emitter came to use blocks, beside a value form that emitted selected semantics. **Both forms are
+removed since 2026-12-30** ([JSC-349](roadmap.corrections.md#jsc-349)), so what is said below of the wide
+manifest's baseline form, of stage JSB-11 and of stage JSB-12 is history and no plan.
 [JSC-289](roadmap.corrections.md#jsc-289) records this correction; JSD-0025's dated implementation
 note distinguishes its original decision from the current code.
 

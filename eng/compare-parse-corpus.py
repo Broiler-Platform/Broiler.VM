@@ -152,17 +152,14 @@ S3_CODES = {"2104", "2301", "2302", "2303", "2405", "2406", "2201"}
 
 Result = collections.namedtuple("Result", "outcome diagnostics sha256 length note")
 
-
 def refuse(message):
     """Stops with the input-could-not-be-read code, which is not the comparison's own 1."""
     print("compare-parse-corpus: refused: " + message, file=sys.stderr)
     raise SystemExit(2)
 
-
 def read_bytes(path):
     data = pathlib.Path(path).read_bytes()
     return gzip.decompress(data) if data[:2] == b"\x1f\x8b" else data
-
 
 class Report:
     """One `--parse-corpus` report, held to format 1."""
@@ -259,7 +256,6 @@ class Report:
         if self.header.get("populations") not in (",".join(run) for run in WHOLE):
             refuse(f"{self.path}: covers {self.header.get('populations')}, not every sub-population")
 
-
 def specifier_list(note):
     """The specifiers an accepted B5 row's note holds, or None when it is not the mode's JSON array."""
     if not note.isascii():
@@ -271,7 +267,6 @@ def specifier_list(note):
     if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
         return None
     return value
-
 
 def write_specifiers(specifiers):
     """
@@ -295,7 +290,6 @@ def write_specifiers(specifiers):
         out.append('"' + "".join(text) + '"')
     return "[" + ",".join(out) + "]"
 
-
 def specifier_note_fault(result):
     """Why an accepted B5 result's note is not the one its sha256 and length are of, or None."""
     if specifier_list(result.note) is None:
@@ -305,7 +299,6 @@ def specifier_note_fault(result):
         return (f"has a note whose UTF-8 bytes have the SHA-256 {hashlib.sha256(data).hexdigest()} and the "
                 f"length {len(data)}, not the row's {result.sha256} and {result.length}")
     return None
-
 
 def owed(manifest_path, populations=POPULATIONS):
     """
@@ -336,7 +329,6 @@ def owed(manifest_path, populations=POPULATIONS):
         fixture = origin == "test262" and "_FIXTURE" in path
         for variant in variants:
             every[(row_id, "B1", variant, "bytecode")] = None
-            every[(row_id, "B1", variant, "native")] = None
             if origin == "test262":
                 every[(row_id, "B2", variant, "bytecode")] = "fixture" if fixture else None
         if eval_family == "yes":
@@ -349,7 +341,6 @@ def owed(manifest_path, populations=POPULATIONS):
             every[(row_id, REQUESTS, goal, "requests")] = None
     return hashlib.sha256(data).hexdigest(), every
 
-
 def held_to(report, manifest_path, digest, every):
     """Refuses a report that does not name the manifest or does not hold exactly what it owes."""
     if report.manifest_sha256 != digest:
@@ -361,20 +352,16 @@ def held_to(report, manifest_path, digest, every):
         refuse(f"{report.path}: {len(missing)} compilation(s) the manifest owes are missing and "
                f"{len(extra)} it does not owe are present, the first {' '.join(sample)}")
 
-
 def incomplete(result, admitted):
     """Whether a result has no outcome the rule knows: crashed, or not compiled outside reading 2."""
     return result.outcome == "crashed" or (result.outcome == "not-compiled" and result.note != admitted)
 
-
 def entries(diagnostics):
     return [] if diagnostics == "-" else diagnostics.split(";")
-
 
 def position(entry):
     _, line, column = entry.split(":")
     return int(line), int(column)
-
 
 def diagnostic_shape(base, after):
     """The mechanical shape of a difference between two refusals' lists, or `-` when it has none."""
@@ -401,7 +388,6 @@ def diagnostic_shape(base, after):
         shapes.append("S4?")
     return "+".join(sorted(set(shapes), key=shapes.index)) or "-"
 
-
 def first_entry(result, population=None):
     if result.outcome == "accepted" and population == REQUESTS:
         return "accepted " + result.sha256 + " " + result.length + " " + result.note
@@ -410,7 +396,6 @@ def first_entry(result, population=None):
     if result.outcome == "refused":
         return "refused " + result.diagnostics
     return result.outcome + " " + result.note
-
 
 def compare(key, base, after):
     """What differs between two results under one key, as (what, base, after, shape), or None."""
@@ -453,20 +438,17 @@ def compare(key, base, after):
         found = found[:3] + ("B4",)
     return found
 
-
 def emit(out, lines):
     text = "".join(line + "\n" for line in lines)
     if out:
         pathlib.Path(out).write_text(text, encoding="utf-8", newline="\n")
     sys.stdout.write(text if not out else "".join(line + "\n" for line in lines if line.startswith("#")))
 
-
 def read_census(path):
     try:
         return read_bytes(path)
     except (OSError, EOFError, gzip.BadGzipFile) as failure:
         refuse(f"{path}: {failure}")
-
 
 def identity(args):
     base, after = Report(args.base), Report(args.after)
@@ -549,7 +531,6 @@ def identity(args):
         return 2
     return 1 if differences or census_differs else 0
 
-
 def determinism(args):
     runs = [Report(path) for path in (args.run1, args.run2, args.run3)]
     population_report = Report(args.population)
@@ -612,11 +593,9 @@ def determinism(args):
     emit(args.out, lines)
     return 1 if differing else 0
 
-
 def ends_in_letter(specifier):
     """Whether a specifier's last character is an ASCII letter, which the mode writes as itself."""
     return specifier[-1:].isascii() and specifier[-1:].isalpha()
-
 
 def control(args):
     data = read_bytes(args.base).decode("utf-8")
@@ -702,7 +681,6 @@ def control(args):
     print(note)
     return 0
 
-
 def main():
     parser = argparse.ArgumentParser(description="Compare parse-corpus reports (bundle sjl-12-001).")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -744,7 +722,6 @@ def main():
 
     args = parser.parse_args()
     return args.run(args)
-
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -247,7 +247,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
     // Broiler-Human:        PENDING
     private readonly IJsHostSurface? hostSurface;
 
-    /// <summary>Whether a value-form instance's handle table compacts at every safepoint.</summary>
+    /// <summary>Whether an instance's memory is collected wherever it may be, and what is given back written over.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A942D9
     // Broiler-Falsified-If: an instance of this executor runs with a stress setting other than the one its descriptor was built with
     // Broiler-Human:        PENDING
@@ -294,7 +294,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
     public VmProfileId ProfileId { get; }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=F59881
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=6DAF13
     // Broiler-Falsified-If: a handle this profile did not verify produces an instance
     // Broiler-Human:        PENDING
     public VmExecutionStep Instantiate(VmVerifiedArtifact artifact, CancellationToken cancellationToken)
@@ -309,15 +309,10 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
             // never acquires it - which is the whole of this profile's one-form-per-handle
             // non-goal, written as a single `if`.
             //
-            // THE MANIFEST PICKS WHICH NATIVE ARM, BECAUSE THE TWO NATIVE FORMS ARE RUN BY DIFFERENT
-            // THINGS. A numeric artifact's code computes over slabs of doubles and is run by its own
-            // arm, which has no realm. A wide artifact's code is the baseline form - every block of
-            // instructions a call into the dispatch loop - and needs the engine, the realm and the
-            // guest stack, so it is instantiated by the same arm as bytecode and that arm enters the
-            // emitted code.
-            return JsNativeExecution.CarriesEmittedCode(wideProgram) &&
-                string.Equals(
-                    wideProgram.ManifestId, JsNumericManifest.ManifestId, System.StringComparison.Ordinal)
+            // MACHINE CODE IN THIS CONTAINER IS THE NUMERIC MANIFEST'S, which the verifier holds: it computes
+            // over slabs of doubles and is run by its own arm, which has no realm. The wide manifest's is
+            // the universal container's, and goes through the engine with its runner.
+            return JsNativeExecution.CarriesEmittedCode(wideProgram)
                 ? JsNativeExecution.Instantiate(wideProgram, environment)
                 : JsExecution.Instantiate(
                     wideProgram, environment, hostSurface, cancellationToken, handleStress, sweepsFinalization, intlTables, universalRunner, counts);

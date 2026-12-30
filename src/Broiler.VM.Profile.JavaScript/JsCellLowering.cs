@@ -720,12 +720,12 @@ internal sealed class JsCellLowering
     // Broiler-Human:        PENDING
     private int Next(int pc) => pc + JsOpcodes.InstructionWidth(At(pc));
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=95D431
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0F800B
     // Broiler-Human:        PENDING
-    private int Operand(int pc) => (int)JsValueWindows.Operand(code, pc, At(pc));
+    private int Operand(int pc) => (int)JsOperandReads.Operand(code, pc, At(pc));
 
     /// <summary>Marks every instruction something may arrive at other than by falling into it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=0D194C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=AA1DF9
     // Broiler-Human:        PENDING
     private void Leaders()
     {
@@ -753,7 +753,7 @@ internal sealed class JsCellLowering
             }
 
             // A frame may come back to an instruction that suspended, or to the one after it.
-            if (JsValueLayout.IsSuspension(At(pc)))
+            if (JsUnitLayout.IsSuspension(At(pc)))
             {
                 Lead(pc);
                 Lead(Next(pc));

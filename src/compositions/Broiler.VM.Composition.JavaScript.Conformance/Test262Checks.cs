@@ -49,7 +49,7 @@ internal static class Test262Checks
         AWholeRunFloorHoldsAndRegressesInBothDirections(),
         AWholeRunFloorIsNeverComparedAcrossARevisionOrAManifest(),
         ARunTakenWithoutAPinMayNotBeRetainedOrSetAFloor(),
-        ANativeRunNamingNoManifestIsTakenUnderTheWideManifestWithTheHarness(),
+        ANativeRunIsTakenUnderTheNumericManifestAndRefusedUnderTheWideOne(),
         ANativeRunNamingTheSliceManifestIsRefused(),
         AReportOfTheNativeFormRoundTripsItsFormRow(),
         AWholeRunFloorIsNeverComparedAcrossAnOutputForm(),
@@ -221,18 +221,13 @@ internal static class Test262Checks
         }
     }
 
-    private static (string, bool, string) ANativeRunNamingNoManifestIsTakenUnderTheWideManifestWithTheHarness()
+    private static (string, bool, string) ANativeRunIsTakenUnderTheNumericManifestAndRefusedUnderTheWideOne()
     {
-        // THE SILENT-BYTECODE TRAP, CHECKED WHERE IT WAS SET. The wide branch once built its manifest
-        // without the form and the backend, so a native run under the wide manifest would have
-        // compiled every variant to bytecode and been compared as though it were native. The
-        // backend is named rather than defaulted, so the row answers alike on a host that arms none.
-        var parsed = Test262Manifest.TryParse(
-            null, [], Test262Manifest.Native, JsNativeBackends.X64SystemV, out var manifest, out var failure);
+        // MACHINE CODE BESIDE THE WIDE MANIFEST IS THE UNIVERSAL CONTAINER'S, so a run that asks for it in this
+        // container is refused by name rather than compiled to something else and compared as though it were
+        // native. The backend is named rather than defaulted, so the row answers alike on a host that arms none.
+        var wide = Test262Manifest.TryParse(null, [], Test262Manifest.Native, JsNativeBackends.X64SystemV, out _, out var failure);
 
-        var request = parsed ? manifest.CompileRequest : null;
-
-        // And the numeric manifest's native run is the one it was: no harness, the numeric request.
         var numeric = Test262Manifest.TryParse(
             JavaScriptProfile.NumericManifest.ToString(),
             [],
@@ -241,27 +236,23 @@ internal static class Test262Checks
             out var narrow,
             out _);
 
-        var held = parsed && manifest.IsWide && manifest.IsNative && manifest.LoadsHarness &&
-            string.Equals(manifest.Backend, JsNativeBackends.X64SystemV, StringComparison.Ordinal) &&
-            request is { Manifest: JsFeatureManifest.Wide, Form: JsOutputForm.Native } &&
-            string.Equals(request.Backend, JsNativeBackends.X64SystemV, StringComparison.Ordinal) &&
-            manifest.Describe().EndsWith("; form native (x86-64-sysv)", StringComparison.Ordinal) &&
+        var held = !wide && failure.Contains(Test262Manifest.UniversalNative, StringComparison.Ordinal) &&
             numeric && narrow.IsNumeric && narrow.IsNative && !narrow.LoadsHarness &&
-            narrow.CompileRequest is { Manifest: JsFeatureManifest.Numeric, Form: JsOutputForm.Native };
+            string.Equals(narrow.Backend, JsNativeBackends.X64SystemV, StringComparison.Ordinal) &&
+            narrow.Describe().EndsWith("; form native (x86-64-sysv)", StringComparison.Ordinal) &&
+            narrow.CompileRequest is { Manifest: JsFeatureManifest.Numeric, Form: JsOutputForm.Native, Backend: JsNativeBackends.X64SystemV };
 
         return (
-            "a-native-run-naming-no-manifest-is-taken-under-the-wide-manifest-with-the-harness-loaded",
+            "a-native-run-is-taken-under-the-numeric-manifest-and-refused-under-the-wide-one",
             held,
-            parsed
-                ? "--form native with no --manifest reads as: " + manifest.Describe()
-                : "--form native with no --manifest was refused: " + failure);
+            wide ? "--form native with no --manifest was admitted" : "refused: " + failure);
     }
 
     private static (string, bool, string) ANativeRunNamingTheSliceManifestIsRefused()
     {
         // THE SLICE MANIFEST HAS NO NATIVE FORM, and a run that asked for one is refused before it
         // scores a variant rather than reporting every variant as the same refusal. The refusal
-        // names both manifests that do admit the form, so the reader learns what to ask for.
+        // names the manifest that does admit the form and the one whose machine code is elsewhere.
         var refused = !Test262Manifest.TryParse(
             JavaScriptProfile.SliceManifest.ToString(),
             [],
@@ -356,6 +347,14 @@ internal static class Test262Checks
                 string.Equals(read.Form, Test262Manifest.Native, StringComparison.Ordinal) &&
                 string.Equals(read.Backend, JsNativeBackends.X64Windows, StringComparison.Ordinal) &&
                 read.Render().Contains("\nform native x86-64-win64\n", StringComparison.Ordinal);
+
+            // The universal container's native form names no backend: it is the host's, and one floor holds both.
+            var universal = Test262Floor.From(run with { Form = Test262Manifest.UniversalNative, Backend = string.Empty });
+            File.WriteAllText(round, universal.Render());
+            read = Test262Floor.Read(round);
+            trip = trip && read.Render().Contains("\nform ubc-native -\n", StringComparison.Ordinal) &&
+                read.Compare(run with { Form = Test262Manifest.UniversalNative, Backend = string.Empty }, out _) == Floor.Verdict.Held &&
+                read.Compare(run with { Form = Test262Manifest.Universal, Backend = string.Empty }, out _) == Floor.Verdict.Rebased;
         }
         finally
         {

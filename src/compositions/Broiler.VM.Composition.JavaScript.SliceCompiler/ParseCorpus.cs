@@ -30,8 +30,9 @@ namespace Broiler.VM.Composition.JavaScript.SliceCompiler;
 /// </para>
 /// <para>
 /// <b>The four sub-populations.</b>
-/// B1, each input alone under its goal and each of its variants, in the bytecode form and in the
-/// native form under <c>x86-64-sysv</c>: a script is one unit named <c>test</c> whose referrer is
+/// B1, each input alone under its goal and each of its variants, in the bytecode form (and until
+/// 2026-12-30 in the wide manifest's native form as well, which decision D6 of the native execution
+/// roadmap removed): a script is one unit named <c>test</c> whose referrer is
 /// its fixed name, strict by the unit's <c>ForceStrict</c> with its text unchanged; a module is the
 /// graph the conformance root's resolution reaches from it; a JSON input is a JSON module.
 /// B2, each test262 input as the conformance root composes it - <c>assert.js</c>, <c>sta.js</c>,
@@ -118,9 +119,6 @@ internal static class ParseCorpus
     /// manifest naming another one is refused.
     /// </summary>
     private const string StrictPrologue = "\"use strict\";\n";
-
-    /// <summary>The backend B1's native form is emitted by, as the rule names it.</summary>
-    private const string NativeBackend = JsNativeBackends.X64SystemV;
 
     /// <summary>The conformance root's cap on the modules one graph may reach (Test262Modules).</summary>
     private const int MaximumModules = 256;
@@ -892,7 +890,6 @@ internal static class ParseCorpus
                         foreach (var variant in row.Variants)
                         {
                             items.Add(new Item(row.Index, population, variant, "bytecode"));
-                            items.Add(new Item(row.Index, population, variant, "native"));
                         }
 
                         break;
@@ -1092,9 +1089,7 @@ internal static class ParseCorpus
                 case "B1":
                     return Wide(
                         inputs, row, item, writeBytes, suffix, Alone(inputs, row, text, item.Variant),
-                        item.Form == "native"
-                            ? new JsCompileRequest(JsFeatureManifest.Wide, JsOutputForm.Native, NativeBackend)
-                            : new JsCompileRequest(JsFeatureManifest.Wide, JsOutputForm.Bytecode));
+                        new JsCompileRequest(JsFeatureManifest.Wide, JsOutputForm.Bytecode));
                 case "B2":
                     return Wide(
                         inputs, row, item, writeBytes, suffix, Composed(inputs, row, text, item.Variant),
@@ -1555,10 +1550,9 @@ internal static class ParseCorpus
         Line("#% compilations\t" + items.Count.ToString(CultureInfo.InvariantCulture));
         Line("#% twice-concurrent\t" + (second is null ? "no" : "yes"));
         Line("#% workers\t" + options.Workers.ToString(CultureInfo.InvariantCulture));
-        Line("#% native-backend\t" + NativeBackend);
         Line(
-            "# B1 each input alone, under each variant (strict: ForceStrict, text unchanged), bytecode " +
-            "and native; B2 the conformance root's composition, bytecode; B3 eval code under E0-E7, " +
+            "# B1 each input alone, under each variant (strict: ForceStrict, text unchanged), " +
+            "bytecode; B2 the conformance root's composition, bytecode; B3 eval code under E0-E7, " +
             "bytecode; B4 the slice front end, once per input, under its goal, text unchanged.");
 
         // B5'S LINE ONLY WHEN B5 RAN, so that a run of B1 to B4 writes the header it wrote before B5.

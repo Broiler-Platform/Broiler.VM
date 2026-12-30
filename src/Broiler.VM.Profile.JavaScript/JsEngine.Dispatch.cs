@@ -27,7 +27,6 @@ namespace Broiler.VM.Profile.JavaScript;
 // Broiler-Human:        PENDING
 internal sealed partial class JsEngine
 {
-
     // ---- the loop ------------------------------------------------------------------------------
 
     /// <summary>
@@ -49,15 +48,14 @@ internal sealed partial class JsEngine
     /// native-only branch the importer removes; the native arm is a call that is never inlined.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=5; Fingerprint=F3111B
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=5; Fingerprint=69B28F
     // Broiler-Falsified-If: a program whose form differs from the engine's reaches ExecuteCore or emitted code
     // Broiler-Human:        PENDING
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private JsValue Execute(JsProgram program, int unitIndex, JsEnvironment? environment, JsValue thisValue, JsValue[] actualArguments, JsScriptFunction? self,
         JsValue newTarget, JsCell? thisBinding, JsFrame? frame, string? referrer = null, bool tailCalls = false)
     {
-        if ((program.NativeCode.Length != 0) != nativeForm || program.NativeValueForm != valueForm ||
-            (program.Universal is null) != (universalRunner is null))
+        if (program.NativeCode.Length != 0 || (program.Universal is null) != (universalRunner is null))
         {
             throw new JsAbort(JsAbortKind.InternalDefect, "a program of the other output form reached this engine");
         }
@@ -75,14 +73,6 @@ internal sealed partial class JsEngine
             return universalRunner is not null
                 ? RunUniversal(
                     program, unitIndex, environment, thisValue, actualArguments, self, newTarget, thisBinding, frame, tailCalls)
-                : nativeForm
-                ? valueForm
-                    ? RunValue(
-                        program, unitIndex, environment, thisValue, actualArguments, self, newTarget,
-                        thisBinding, frame)
-                    : RunNative(
-                        program, unitIndex, environment, thisValue, actualArguments, self, newTarget,
-                        thisBinding, frame)
                 : ExecuteCore<JsInterpreted>(
                     program, unitIndex, environment, thisValue, actualArguments, self, newTarget,
                     thisBinding, frame, null, tailCalls);
@@ -117,15 +107,13 @@ internal sealed partial class JsEngine
     /// <b>ONE BODY, SPECIALISED OVER A MODE, AND THE MODE ONLY DECIDES HOW MUCH OF IT RUNS.</b>
     /// <see cref="JsInterpreted"/> is the loop as it always was: every test of the mode below is a
     /// comparison of two type tokens the importer folds, so that instantiation carries none of them.
-    /// <see cref="JsNativeEntry"/> runs the prologue - including an abrupt resumption's raise and
-    /// landing - and stops at the first instruction without charging for it. A per-opcode mode runs
-    /// exactly one charged instruction and stops at the next; <see cref="JsStepBlock"/> runs charged
-    /// instructions until <see cref="JsBaselineBlocks.StopsAfter"/> holds, which is what one call from
-    /// emitted code into the handler table asks for. Stopping is the one statement at the top of the
-    /// inner loop, which every way back to an instruction passes through: a <c>break</c> out of an
-    /// arm, a caught throw and a caught forced return all land there. So a step runs the same arm
-    /// text, the same charge, the same filter and the same landing as the interpreter, because it is
-    /// the interpreter; the block mode only moves the boundary at which it hands back to emitted code.
+    /// <see cref="JsEntryMode"/> runs the prologue - including an abrupt resumption's raise and
+    /// landing - and stops at the first instruction without charging for it, and
+    /// <see cref="JsStepOne"/> runs exactly one instruction and stops at the next. Stopping is the one
+    /// statement at the top of the inner loop, which every way back to an instruction passes through: a
+    /// <c>break</c> out of an arm, a caught throw and a caught forced return all land there. So a step runs
+    /// the same arm text, the same charge, the same filter and the same landing as the interpreter, because
+    /// it is the interpreter.
     /// </para>
     /// <para>
     /// <b>A step reads its state from the activation and writes it back only at the boundary.</b>
@@ -134,11 +122,11 @@ internal sealed partial class JsEngine
     /// instruction pointer are integers and are handed back when the step stops.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=24A3ED
-    // Broiler-Falsified-If: an instantiation over a per-opcode step mode runs more or fewer than one charged instruction per call, the block instantiation stops anywhere but at the first boundary after its first instruction at which JsBaselineBlocks.StopsAfter holds, or the interpreted instantiation behaves differently from the loop before it was made generic
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=051390
+    // Broiler-Falsified-If: the entry instantiation runs an instruction, the one-step instantiation runs more or fewer than one, or the interpreted instantiation behaves differently from the loop before it was made generic
     // Broiler-Human:        PENDING
     internal JsValue ExecuteCore<TMode>(JsProgram program, int unitIndex, JsEnvironment? environment, JsValue thisValue, JsValue[] actualArguments, JsScriptFunction? self,
-        JsValue newTarget, JsCell? thisBinding, JsFrame? frame, JsNativeActivation? act, bool tailCalls = false) where TMode : struct, IJsExecutionMode
+        JsValue newTarget, JsCell? thisBinding, JsFrame? frame, JsActivation? act, bool tailCalls = false) where TMode : struct, IJsExecutionMode
     {
         var unit = program.Functions[unitIndex];
         var code = program.Code;
@@ -150,7 +138,7 @@ internal sealed partial class JsEngine
         int pc;
         var abrupt = false;
 
-        if (typeof(TMode) == typeof(JsInterpreted) || typeof(TMode) == typeof(JsNativeEntry))
+        if (typeof(TMode) == typeof(JsInterpreted) || typeof(TMode) == typeof(JsEntryMode))
         {
             stack = frame is null ? new JsValue[unit.MaxOperandStack + 1] : frame.Stack;
 
@@ -185,7 +173,7 @@ internal sealed partial class JsEngine
 
             // THE ENTRY HANDS THE ACTIVATION THE OBJECTS IT BUILT OR BORROWED, so every step after
             // it mutates the same stack and the same scope list the interpreter would have.
-            if (typeof(TMode) == typeof(JsNativeEntry))
+            if (typeof(TMode) == typeof(JsEntryMode))
             {
                 act!.Stack = stack;
                 act.Scopes = scopes;
@@ -215,12 +203,9 @@ internal sealed partial class JsEngine
         // rather than from `self`.
         var active = self is null ? null : unit.IsArrow ? self.LexicalActiveFunction : self;
 
-        // AN ENTRY RUNS NO INSTRUCTION, A PER-OPCODE STEP RUNS ONE, AND A BLOCK STEP RUNS UNTIL THE
-        // PARTITION STOPS IT. The flag starts set for the entry, so the first boundary it reaches
-        // stops it; a step clears the boundary once and runs its first instruction, so the stop rule
-        // is first asked about an instruction that has run, never about the value `current` starts
-        // with.
-        var stepped = typeof(TMode) == typeof(JsNativeEntry);
+        // An entry runs no instruction and a step runs one. The flag starts set for the entry, so the first
+        // boundary it reaches stops it; a step lets the boundary past once.
+        var stepped = typeof(TMode) == typeof(JsEntryMode);
 
         // THE FRAME'S SITE, which every instruction run here writes itself into (JSD-0038). The
         // interpreter's is the one `Execute` took just before entering it; a step of emitted code
@@ -247,23 +232,12 @@ internal sealed partial class JsEngine
 
                 while (true)
                 {
-                    // THE STEP BOUNDARY. Every route back to an instruction reaches this line - an
-                    // arm's `break`, a landed throw and a landed forced return - so a step stops here
-                    // with the pointer the interpreter would run next: an entry at once, a per-opcode
-                    // step after its one instruction, and a block step where the baseline partition
-                    // says its block ends, which is the function the emitted unit's tails are laid out
-                    // from.
+                    // THE STEP BOUNDARY. Every route back to an instruction reaches this line - an arm's `break`, a
+                    // landed throw and a landed forced return - so an entry stops here at once and a step
+                    // after its one instruction, with the pointer the interpreter would run next.
                     if (typeof(TMode) != typeof(JsInterpreted))
                     {
-                        // THE UNIT'S END IS READ WHERE IT IS ASKED FOR, AND BY A BLOCK STEP ALONE.
-                        // The mode comparison in front of it folds, so no other instantiation carries
-                        // the read; holding it in a local instead would put it, and the two field
-                        // reads behind it, in every instantiation's prologue, including the
-                        // interpreter's.
-                        if (stepped &&
-                            (typeof(TMode) != typeof(JsStepBlock) ||
-                                JsBaselineBlocks.StopsAfter(
-                                    code, current, pc, (int)(unit.CodeOffset + unit.CodeLength))))
+                        if (stepped)
                         {
                             act!.Sp = sp;
                             act.Pc = pc;
@@ -289,9 +263,7 @@ internal sealed partial class JsEngine
 
                     site.Pc = current;
 
-                    var opcode = typeof(TMode) == typeof(JsInterpreted) || typeof(TMode) == typeof(JsStepBlock) || typeof(TMode) == typeof(JsStepOne)
-                        ? (JsOpcode)code[pc]
-                        : TMode.Opcode;
+                    var opcode = (JsOpcode)code[pc];
 
                     switch (opcode)
                     {
@@ -381,7 +353,6 @@ internal sealed partial class JsEngine
                             stack[sp++] = RestOf(actualArguments, U16(code, pc));
                             pc += 3;
                             break;
-
 
                         case JsOpcode.LoadScoped:
                             {
@@ -543,7 +514,6 @@ internal sealed partial class JsEngine
                             pc += 3;
                             break;
 
-
                         case JsOpcode.DeclareGlobalLet:
                             Realm.DeclareLexical(names[U16(code, pc)], mutable: true);
                             pc += 3;
@@ -559,12 +529,10 @@ internal sealed partial class JsEngine
                             pc += 3;
                             break;
 
-
                         case JsOpcode.DeclareGlobal:
                             DeclareGlobalVariable(names[U16(code, pc)]);
                             pc += 3;
                             break;
-
 
                         case JsOpcode.PushScope:
                             scopes.Add(new JsEnvironment(U16(code, pc), scopes[^1]));
@@ -575,7 +543,6 @@ internal sealed partial class JsEngine
                             scopes.Add(ObjectScope(stack[--sp], scopes[^1]));
                             pc++;
                             break;
-
 
                         case JsOpcode.ResolveName:
                             stack[sp++] = ResolveName(scopes[^1], code[pc + 1], names[U16(code, pc + 1)]);
@@ -616,7 +583,6 @@ internal sealed partial class JsEngine
                             pc += 4;
                             break;
 
-
                         case JsOpcode.DeleteEvalName:
                             stack[sp++] = DeleteEvalName(
                                 EvalBoundary(scopes[^1], code[pc + 1]), names[U16(code, pc + 1)], unit.IsStrictAt(current));
@@ -643,7 +609,6 @@ internal sealed partial class JsEngine
                             pc += 4;
                             break;
 
-
                         // THE RECEIVER OF A CALL THROUGH A NAME A SEARCH ANSWERED: the object for a
                         // `with` record, `undefined` for a function's eval variables, which no guest
                         // code may hold (JSeal V15).
@@ -651,7 +616,6 @@ internal sealed partial class JsEngine
                             stack[sp - 1] = BaseOfName(stack[sp - 1]);
                             pc++;
                             break;
-
 
                         case JsOpcode.PopScope:
                             scopes.RemoveAt(scopes.Count - 1);
@@ -677,7 +641,6 @@ internal sealed partial class JsEngine
                                 pc += 3;
                                 break;
                             }
-
 
                         case JsOpcode.GetProperty:
                             {
@@ -706,14 +669,12 @@ internal sealed partial class JsEngine
                             pc += 3;
                             break;
 
-
                         case JsOpcode.SetObjectBinding:
                             WriteObjectBinding(stack[sp - 2], names[U16(code, pc)], stack[sp - 1], unit.IsStrictAt(current));
                             stack[sp - 2] = stack[sp - 1];
                             sp--;
                             pc += 3;
                             break;
-
 
                         case JsOpcode.GetIndex:
                             {
@@ -741,7 +702,6 @@ internal sealed partial class JsEngine
                             pc += 3;
                             break;
 
-
                         case JsOpcode.DefineIndexed:
                             {
                                 var value = stack[--sp];
@@ -757,7 +717,6 @@ internal sealed partial class JsEngine
                             pc++;
                             break;
 
-
                         case JsOpcode.DefineGetter:
                         case JsOpcode.DefineSetter:
                             DefineLiteralAccessor(stack[sp - 2], names[U16(code, pc)], stack[sp - 1], opcode == JsOpcode.DefineGetter);
@@ -765,26 +724,22 @@ internal sealed partial class JsEngine
                             pc += 3;
                             break;
 
-
                         case JsOpcode.ArrayAppend:
                             AppendElement(stack[sp - 2], stack[sp - 1]);
                             sp--;
                             pc++;
                             break;
 
-
                         case JsOpcode.ArrayHoles:
                             AppendHoles(stack[sp - 1], U16(code, pc));
                             pc += 3;
                             break;
-
 
                         case JsOpcode.SpreadArray:
                             AppendSpread(stack[sp - 2], stack[sp - 1]);
                             sp--;
                             pc++;
                             break;
-
 
                         case JsOpcode.SpreadObject:
                             {
@@ -799,7 +754,6 @@ internal sealed partial class JsEngine
                             pc += 3;
                             break;
 
-
                         // A COMPUTED DELETE OBEYS THE SAME STRICT RULE THE STATIC ONE DOES, and it
                         // did not: `delete o.frozen` threw in strict code and `delete o["frozen"]`
                         // answered `false` and went on. The two are one operator written two ways,
@@ -810,7 +764,6 @@ internal sealed partial class JsEngine
                             sp--;
                             pc++;
                             break;
-
 
                         case JsOpcode.Closure:
                             stack[sp++] = JsValue.Object(
@@ -837,7 +790,6 @@ internal sealed partial class JsEngine
                             pc += 2;
                             break;
 
-
                         // THE ORDER OF THE THREE STEPS IS OBSERVABLE AND IS THE SPECIFICATION'S:
                         // the this binding is read, then the base is taken from the home object,
                         // and only then is the key converted. A key whose `toString` re-points the
@@ -849,14 +801,12 @@ internal sealed partial class JsEngine
                             pc++;
                             break;
 
-
                         case JsOpcode.StoreSuperProperty:
                             WriteSuper(active, thisValue, thisBinding, stack[sp - 2], stack[sp - 1], unit.IsStrictAt(current));
                             stack[sp - 2] = stack[sp - 1];
                             sp--;
                             pc++;
                             break;
-
 
                         // THE READ HALF OF A `super[k]` THAT IS READ AND THEN WRITTEN, in the order
                         // LoadSuperProperty keeps - this binding, base, key - and leaving the key it
@@ -869,7 +819,6 @@ internal sealed partial class JsEngine
                             sp++;
                             pc++;
                             break;
-
 
                         case JsOpcode.NewClass:
                             {
@@ -912,7 +861,6 @@ internal sealed partial class JsEngine
                             pc += 3;
                             break;
 
-
                         case JsOpcode.LoadPrivate:
                             {
                                 var name = stack[--sp].AsSymbol();
@@ -944,7 +892,6 @@ internal sealed partial class JsEngine
                             sp--;
                             pc++;
                             break;
-
 
                         case JsOpcode.SuperCall:
                             {
@@ -1295,7 +1242,6 @@ internal sealed partial class JsEngine
                             pc += 3;
                             break;
 
-
                         // ONLY AN OBJECT KEY IS CONVERTED HERE, because only an object can run code
                         // on its way to becoming a key; the read and the write after this see the
                         // String or Symbol it produced and convert nothing observable. The base is
@@ -1304,7 +1250,6 @@ internal sealed partial class JsEngine
                             stack[sp - 1] = KeyOf(stack[sp - 2], stack[sp - 1]);
                             pc++;
                             break;
-
 
                         case JsOpcode.Jump:
                             pc = (int)U32(code, pc);
@@ -1393,7 +1338,6 @@ internal sealed partial class JsEngine
                             CloseIterator((JsIteratorRecord)stack[--sp].AsObject(), quietly: code[pc + 1] != 0);
                             pc += 2;
                             break;
-
 
                         case JsOpcode.Yield:
                             {
@@ -1484,7 +1428,6 @@ internal sealed partial class JsEngine
                             pc += 3;
                             break;
 
-
                         // AND `import.meta` LEAVES THE ONE OBJECT THE MODULE HAS, built the first
                         // time it is asked for. Building it in the module's initialiser instead
                         // would have made an object for every module of every graph, whether or not
@@ -1493,7 +1436,6 @@ internal sealed partial class JsEngine
                             stack[sp++] = MetaOf(program, U16(code, pc));
                             pc += 3;
                             break;
-
 
                         case JsOpcode.Await:
                             {
@@ -1546,7 +1488,6 @@ internal sealed partial class JsEngine
                             pc++;
                             break;
 
-
                         case JsOpcode.IterateAwaitStep:
                             sp -= 2;
 
@@ -1561,7 +1502,6 @@ internal sealed partial class JsEngine
                             }
 
                             break;
-
 
                         case JsOpcode.IterateCloseAsync:
                             sp--;
@@ -1578,12 +1518,10 @@ internal sealed partial class JsEngine
 
                             break;
 
-
                         case JsOpcode.IterateCloseCheck:
                             CheckClosed(stack[--sp]);
                             pc++;
                             break;
-
 
                         case JsOpcode.DisposeScope:
                             Charge(1);
@@ -1684,7 +1622,6 @@ internal sealed partial class JsEngine
                             sp--;
                             pc++;
                             break;
-
 
                         default:
                             throw new JsAbort(

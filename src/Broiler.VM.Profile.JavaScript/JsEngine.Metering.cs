@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   19
-// Annotated:        19/19
+// Relevant units:   18
+// Annotated:        18/18
 // Exempt:           4
-// Human-reviewed:   0/19
+// Human-reviewed:   0/18
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         8/8
+// Criteria:         7/7
 // Resource impact:  5/10 max
-// Unverified:       19
+// Unverified:       18
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -25,7 +25,6 @@ namespace Broiler.VM.Profile.JavaScript;
 // Broiler-Human:        PENDING
 internal sealed partial class JsEngine
 {
-
     /// <summary>
     /// Ends the operation when the runtime's stack probe refuses, naming the dimension it refused
     /// on.
@@ -197,40 +196,6 @@ internal sealed partial class JsEngine
         }
 
         ChargeOnce(units);
-    }
-
-    /// <summary>Charges the debt value-form emitted code ran up in pure instructions, or nothing for none.</summary>
-    /// <remarks>
-    /// <b>It is <see cref="Charge"/>, in the poll window's steps</b>, so a debt is charged with the existing
-    /// member only and never asks for fuel nothing has spent, and a debt that crosses a poll window polls
-    /// cancellation and the wall clock where the interpreter would have (JSD-0035 section 7).
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=7B3D0C
-    // Broiler-Falsified-If: a debt is charged other than through Charge, or a zero debt charges or polls anything
-    // Broiler-Human:        PENDING
-    /// <param name="debt">The instructions emitted code executed since it last came here.</param>
-    /// <param name="call">What the call that brings it here costs, charged with the debt; zero for none.</param>
-    internal void ChargeDebt(long debt, long call = 0)
-    {
-        if (debt < 0)
-        {
-            throw new JsAbort(JsAbortKind.InternalDefect, "value-form emitted code handed back a negative debt");
-        }
-
-        if (debt + call > 0)
-        {
-            if (counts is not null)
-            {
-                counts.CountEmitted((ulong)debt);
-
-                if (call != 0)
-                {
-                    counts.CountRoutine(true, (byte)Broiler.VM.Profile.JavaScript.Format.JsOpcode.Call);
-                }
-            }
-
-            Charge((ulong)(debt + call));
-        }
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=8CD7C8

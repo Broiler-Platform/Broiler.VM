@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   5
-// Annotated:        5/5
+// Relevant units:   6
+// Annotated:        6/6
 // Exempt:           6
-// Human-reviewed:   0/5
+// Human-reviewed:   0/6
 // IP risk:          Low
-// Security risk:    High
-// Criteria:         4/4
+// Security risk:    Critical
+// Criteria:         5/5
 // Resource impact:  5/10 max
-// Unverified:       5
+// Unverified:       6
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -34,17 +34,17 @@ internal sealed partial class JsEngine
     private readonly IUbcUnitRunner? universalRunner;
 
     /// <summary>The activation the universal runner is running, which the family's handlers step.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=98125F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=378D29
     // Broiler-Falsified-If: it is not the activation of the innermost run while a handler of that run executes
     // Broiler-Human:        PENDING
-    internal JsNativeActivation? UniversalActivation { get; private set; }
+    internal JsActivation? UniversalActivation { get; private set; }
 
     /// <summary>Runs one activation of a universal program: the engine's own prologue, then the composed form's runner.</summary>
     /// <remarks>
     /// A throw no region of the unit catches leaves the runner as the exception it is and unwinds through
     /// here, as it unwinds through the interpreter's own frames.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=8C8D40
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=007065
     // Broiler-Falsified-If: an activation is entered at another instruction, height or scope than the interpreter would enter it at
     // Broiler-Human:        PENDING
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -63,7 +63,7 @@ internal sealed partial class JsEngine
         var height = shape.ValueLocals + (int)shape.Unit.MaxValueHeight + 1;
         var act = frame is null
             ? Rent(program, unitIndex, height, environment, thisValue, actualArguments, self, newTarget, thisBinding)
-            : new JsNativeActivation(
+            : new JsActivation(
                 this, program, unitIndex, environment, thisValue, actualArguments, self, newTarget, thisBinding, frame) { Prepaid = true };
 
         act.TailCalls = tailCalls;
@@ -72,7 +72,7 @@ internal sealed partial class JsEngine
 
         if (frame is not null)
         {
-            _ = ExecuteCore<JsNativeEntry>(
+            _ = ExecuteCore<JsEntryMode>(
                 program, unitIndex, environment, thisValue, actualArguments, self, newTarget, thisBinding, frame, act);
 
             if (act.Stack.Length < height)
@@ -129,10 +129,10 @@ internal sealed partial class JsEngine
     /// Each arm calls what the dispatch body's arm for the opcode calls, in its order. What needs the body's
     /// own state - a suspension, a scope walk that finds nothing, a name through an eval view - is left to it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=E0B702
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=99A610
     // Broiler-Falsified-If: an arm answers another value, another order of effects or another strictness than the dispatch body's arm
     // Broiler-Human:        PENDING
-    internal JsQuickAnswer Quick(JsNativeActivation act, JsOpcode opcode, int pc, int at)
+    internal JsQuickAnswer Quick(JsActivation act, JsOpcode opcode, int pc, int at)
     {
         var stack = act.Stack;
         var code = act.Code;
@@ -324,10 +324,10 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Runs one of the family's own instructions, whose words are Numbers and truth values.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=A29AD7
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=8A63FA
     // Broiler-Falsified-If: a row answers another value than the JavaScript instruction it was written for gives the same operands
     // Broiler-Human:        PENDING
-    internal UbcStatus Typed(JsNativeActivation act, ref UbcActivation activation, byte row, ulong operand, int pc)
+    internal UbcStatus Typed(JsActivation act, ref UbcActivation activation, byte row, ulong operand, int pc)
     {
         var words = activation.Words;
         var word = activation.WordArgs;
@@ -435,6 +435,34 @@ internal sealed partial class JsEngine
                     words[word] = BitConverter.DoubleToUInt64Bits(answer);
                     return UbcStatus.Next;
                 }
+        }
+    }
+
+    /// <summary>
+    /// Refuses a guest-loaded program whose output form is not this instance's, and maps one that is.
+    /// </summary>
+    /// <remarks>
+    /// <b>A NESTED LOAD IS THE ONE ROUTE BY WHICH A SECOND FORM COULD ENTER A RUNNING INSTANCE</b>,
+    /// because the composition's provider compiled it after instantiation checked the first. A
+    /// mismatch is this profile's defect or a provider's, never the guest's, so it is an internal
+    /// defect rather than a language error. The page is mapped here as well, so a program that
+    /// cannot be mapped is refused where it was loaded rather than at its first call.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Critical; Resources=3; Fingerprint=B0ABA7
+    // Broiler-Falsified-If: a guest-loaded program of the other form, or of the numeric manifest's machine code, runs in this instance
+    // Broiler-Human:        PENDING
+    private void RequireInstanceForm(JsProgram loaded)
+    {
+        if (JsNativeExecution.CarriesEmittedCode(loaded) || (loaded.Universal is null) != (universalRunner is null))
+        {
+            throw new JsAbort(
+                JsAbortKind.InternalDefect,
+                "a guest-loaded program's output form differs from its instance's form");
+        }
+
+        if (loaded.Universal is { } universal && (!universalRunner!.Prepare(universal.Verified) || !CellsLie(loaded, universalRunner)))
+        {
+            throw new JsAbort(JsAbortKind.InternalDefect, "emitted code could not be mapped");
         }
     }
 }

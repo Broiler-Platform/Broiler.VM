@@ -230,12 +230,10 @@ internal sealed class JsNativeInstance : IVmInstanceState, IDisposable
 /// counts a call or promotes anything, because a code path that selected a form from run-time
 /// observation would be the second execution arm this profile's non-goals refuse.
 /// <para>
-/// <b>THIS ARM RUNS THE NUMERIC MANIFEST'S EMITTED CODE AND NO OTHER.</b> An artifact compiled under
-/// <c>broiler.javascript.wide</c> with the native form carries the baseline form, whose emitted code
-/// calls into the engine's own dispatch loop; it needs a realm, a job queue and the guest
-/// stack, so the executor instantiates it through the engine's arm, and the engine enters its emitted
-/// code. What this arm says about slabs, a prepaid fuel counter and the one throw it knows is true of
-/// numeric artifacts only.
+/// <b>THIS ARM RUNS THE NUMERIC MANIFEST'S EMITTED CODE AND NO OTHER</b>, because no other artifact of this
+/// container carries any. The wide manifest's machine code is the universal container's: it needs a realm, a
+/// job queue and the guest stack, and the engine enters it. What this arm says about slabs, a prepaid fuel
+/// counter and the one throw it knows is true of numeric artifacts only.
 /// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=65CC7E

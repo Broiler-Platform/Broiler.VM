@@ -27,24 +27,17 @@
 # compares nothing against a baseline or an earlier run. Roadmap section 17 governs any figure that
 # is ever retained, and the ratchet is `--floor`'s and not this script's.
 #
-# THE OUTPUT FORM IS THE HARNESS'S TO CHECK AND NOT THIS SCRIPT'S. `--form native` compiles every
-# variant to emitted machine code beside its bytecode. A native run with no `--manifest` is taken
-# under the wide manifest, exactly as a bytecode run is: every unit is emitted in the baseline form,
-# each block of instructions one call into the interpreter's own dispatch, and the suite's harness
-# prelude is loaded. Naming the numeric manifest takes the run under that manifest's computing form
-# instead, with no prelude; naming the slice manifest is refused by every shard before it scores
-# anything, because that manifest has no native form. `--backend` defaults, in the harness, to the
+# THE OUTPUT FORM IS THE HARNESS'S TO CHECK AND NOT THIS SCRIPT'S. `bytecode` is the profile's own
+# container, interpreted. `ubc` and `ubc-native` are the universal container's two forms, bytecode and
+# x86-64 machine code, both under the wide manifest alone, and `ubc-native-stress` is the second with
+# the instance's memory collected wherever it may be, which is how a rooting mistake becomes a failing
+# variant rather than a rare wrong answer. `native` is the numeric manifest's machine code and has to
+# name it with `--manifest`; the harness's prelude is not loaded there. (Under the wide manifest it was
+# the baseline form until 2026-12-30, and `value`, `value-stress` and `value-flat` the value form; decision
+# D6 of docs/native-execution.roadmap.md removed them.) `--backend` defaults, in the harness, to the
 # calling convention this process arms. Two forms are two runs: the shard reports say which form
 # they were, the merge refuses shards that disagree, and eng/compare-test262-forms.py is what holds
 # a native run's per-variant verdicts to a bytecode run's.
-#
-# `--form value` compiles every variant to the wide manifest's value form (JSD-0035) instead: every
-# instruction one helper call over NaN-boxed words in a pinned slab, the control flow between them
-# emitted. `--form value-stress` is the same form with the instance's handle table compacting at every
-# helper call, which is how a rooting mistake becomes a failing variant rather than a rare wrong answer.
-# `--form value-flat` is the value form with every binding classed non-resident, the control run stage
-# JSV-2's residency analysis is held to. All three are admitted under the wide manifest alone, and each
-# is a run of its own to compare with bytecode.
 #
 # THE ALLOWANCES, AND WHY THEY ARE SMALL HERE. A variant gets a fuel ceiling and a wall-clock
 # ceiling, and both are allowances this script states rather than measurements it took. Fuel is the
@@ -91,7 +84,7 @@
 # code, because narrowing is what the caller asked for.
 #
 #   python3 eng/run-test262.py --suite <root> [--binary-directory <dir>] [--manifest <id>]
-#                              [--form bytecode|native] [--backend <name>]
+#                              [--form bytecode|native|ubc|ubc-native|ubc-native-stress] [--backend <name>]
 #                              [--decline <surface>]... [--jobs <n>] [--shards <n>]
 #                              [--fuel <n>] [--wall <ms>] [--out <dir>] [--dir <subtree>]...
 #                              [--digest-cache <file>] [--json <file>]
@@ -280,8 +273,8 @@ def main():
     parser.add_argument("--binary-directory", default=str(DEFAULT_BINARY_DIRECTORY))
     parser.add_argument(
         "--manifest", default=None,
-        help=f"defaults to {WIDE_MANIFEST} in either form; a native run may name {NUMERIC_MANIFEST}")
-    parser.add_argument("--form", choices=("bytecode", "native", "value", "value-stress", "value-flat", "ubc", "ubc-native", "ubc-native-stress"), default="bytecode")
+        help=f"defaults to {WIDE_MANIFEST}; --form native has to name {NUMERIC_MANIFEST}")
+    parser.add_argument("--form", choices=("bytecode", "native", "ubc", "ubc-native", "ubc-native-stress"), default="bytecode")
     parser.add_argument(
         "--backend", default=None, help="a native run's backend; the harness defaults it to the host's")
     parser.add_argument("--decline", action="append", default=[])
@@ -325,8 +318,8 @@ def main():
     if arguments.manifest is None:
         arguments.manifest = WIDE_MANIFEST
 
-    if arguments.backend and arguments.form in ("bytecode", "ubc", "ubc-native", "ubc-native-stress"):
-        parser.error("--backend names a native backend, and this run's form is bytecode")
+    if arguments.backend and arguments.form != "native":
+        parser.error("--backend names a backend of --form native, and this run's form is another")
 
     binary = pathlib.Path(arguments.binary_directory) / BINARY_NAME
 

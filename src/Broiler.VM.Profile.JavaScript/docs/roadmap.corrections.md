@@ -191,6 +191,7 @@ rather than a decision record.
 | [JSC-346](#jsc-346) | where the x86-64 form's objects and arrays are, and what reads a property | In the instance's own memory; emitted code reads and writes a field, an element and a length by the layout it met before, and makes objects, arrays and closures | Stage NAT-7 of the native execution roadmap, started by the owner on 2026-12-29, under decision D5 |
 | [JSC-347](#jsc-347) | what the x86-64 form does itself of texts and of the library, and what `call`, `apply` and `arguments` cost it | Units, lengths and sameness of texts and thirteen built-ins in emitted code; `call` and `apply` enter the function; `arguments` only handed on is not made | Stage NAT-8 of the native execution roadmap, started by the owner on 2026-12-29, under decision D2 |
 | [JSC-348](#jsc-348) | what loading a program costs, and what the universal container's x86-64 form writes for each instruction | A source text encoded once, no analysis whose answer is known before it, shorter code written into room that is paid for as it is needed; a stack walk goes through emitted code | Stage NAT-9 of the native execution roadmap |
+| [JSC-349](#jsc-349) | that the wide manifest has a baseline native form and a value form in the profile's own container | Both are removed, and `JsNativeCompiler` with them: the wide manifest's machine code is the universal container's alone, and an artifact that carries another is refused | The owner's decision D6 of the native execution roadmap, 2026-12-30 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14789,3 +14790,32 @@ analysis finds it worthwhile.
 version is 7: an artifact that carries the code of version 6 is refused, as any that is not what the verifier writes. The departure JSC-343 records stands. No support claim and no figure follows.
 
 **Authority and date.** The owner started stage NAT-9 on 2026-12-30.
+
+### JSC-349
+
+**Where:** [JSC-215](#jsc-215), [JSC-216](#jsc-216) and [JSD-0025](decisions/0025-the-baseline-native-form-over-the-wide-manifest.md), on the baseline form;
+[JSD-0035](decisions/0035-the-value-form-emitted-semantics-over-nan-boxed-values.md) and the owner's ruling of 2026-09-25 in it, on the value form;
+[JSC-338](#jsc-338), on `JsNativeCompiler`; and [JSC-342](#jsc-342), on what `--no-ubc --native` asks for.
+
+**What they said.** That an artifact of the wide manifest may carry machine code that calls the interpreter's own dispatch, or helpers that run its arms over
+words; that the value form stays in the tree though its measurement refused it; that a compiler to the core's `BMC` container exists; and that `--no-ubc --native`,
+`--value` and `--value-flat` name these forms.
+
+**What replaced it.** Nothing in their place: the universal container's x86-64 form does since stage NAT-4 what they did, for every program, and calls no interpreter.
+
+- **The two forms are removed**: their emitters, frames, layouts, handlers, helpers, slab, handle table and codec, the template tables and scan clauses that were only theirs, the
+  checks that entered them, and the scripts that measured them.
+- **Machine code in the profile's own container is the numeric manifest's alone.** The compiler refuses a request for it under the wide manifest by name. The verifier refuses an artifact that
+  carries it with `1623`, `NativeSectionOutsideManifest`, before it reads a byte of the code; that code now also means this. A header whose second byte names the value form names an
+  architecture no build knows, `1624`.
+- **The command line** refuses `--no-ubc --native` over the wide surface and does not know `--value` or `--value-flat`. `--handle-stress` goes with `--native` and is refused anywhere else, where it
+  was accepted and did nothing. `JavaScriptProfile.DescriptorUnderHandleStress` and the stress parameter of `DescriptorSweepingFinalization` are gone: `JsComposition.HandleStress` asks for it. The conformance root's `--form native` is the numeric manifest's.
+- **`JsNativeCompiler` is removed**, and the core's seam it implemented stays without one.
+- **The retained corpus** loses the five rows that pinned the baseline form's clauses, because the clauses are gone, and gains one for the refusal. The rows about the template scan
+  are under the numeric manifest now, whose code the scan is of, with the answers they had.
+- **The release collection** takes its native run of the wide manifest in the universal form, whose one ratchet holds for both calling conventions, set from a whole run on this date.
+
+**What it does not change.** The interpreter, whose loop loses two instantiations nothing else used; the numeric form, whose bytes and whose backend version are what they were; the universal container
+in either form; what any program answers in a form that is left, and what fuel it needs. The bundles that measured the removed forms are as they were. No support claim and no figure follows.
+
+**Authority and date.** The owner took decision D6 on 2026-12-30. It is decision UBC-D-1 of the universal bytecode programme too.

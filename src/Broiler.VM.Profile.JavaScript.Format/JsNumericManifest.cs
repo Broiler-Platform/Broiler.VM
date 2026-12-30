@@ -60,22 +60,9 @@ namespace Broiler.VM.Profile.JavaScript.Format;
 /// <para>
 /// <b>THE COST, STATED RATHER THAN HIDDEN: the admitted language is small and it is not
 /// JavaScript.</b> An artifact under this manifest runs numeric kernels and nothing else. The wide
-/// manifest stays the one that carries real programs, and the interpreter stays the only thing that
-/// runs them. Nothing here narrows what the wide manifest admits and nothing here is a step towards
-/// compiling it.
-/// <i>(Corrected 2026-09-15. The last clause was written when no native form of the wide manifest
-/// was proposed, and the first paragraph's "the only admissible answer" was read as true of any
-/// native form. JSD-0025 decides a second one, the baseline form over the wide manifest, and it is
-/// not a step from this manifest either: it emits every instruction as a call into the
-/// interpreter's own dispatch for that instruction, so it is whole-artifact without a small
-/// language, and this manifest stays exactly as small as it is. The interpreter's method body still
-/// runs every instruction of a wide program, in either form. What this manifest remains the only
-/// answer to is a native form whose emitted code computes.)</i>
-/// <i>(Corrected 2026-09-17. "It emits every instruction as a call into the interpreter's own dispatch
-/// for that instruction" stopped being true when the baseline form began calling that dispatch at the
-/// block heads of <see cref="JsBaselineBlocks"/>' partition, a block of instructions at a time. Its
-/// emitted code still calls into the interpreter's own dispatch to run every instruction, so it is
-/// still whole-artifact without a small language, and the rest of the note above stands.)</i>
+/// manifest stays the one that carries real programs, and its machine code is the universal
+/// container's, which computes without a small language. Nothing here narrows what the wide manifest
+/// admits and nothing here is a step towards compiling it.
 /// </para>
 /// <para>
 /// <b>UNDEFINED IS IN THE ADMITTED SET AND IT IS THE ONE VALUE HERE THAT IS NOT A NUMBER.</b> The

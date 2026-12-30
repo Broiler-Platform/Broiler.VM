@@ -26,7 +26,6 @@ namespace Broiler.VM.Profile.JavaScript;
 // Broiler-Human:        PENDING
 internal sealed partial class JsEngine
 {
-
     // ---- calling -------------------------------------------------------------------------------
 
     /// <summary>Calls <paramref name="callee"/>, whatever kind of callable it is.</summary>
@@ -106,11 +105,8 @@ internal sealed partial class JsEngine
     /// backstops, and the depth it takes.
     /// </summary>
     /// <remarks>
-    /// <b>ONE METHOD BECAUSE TWO PATHS MAKE A CALL</b>: <see cref="Call"/>, and the value form's direct call
-    /// (JSD-0035 section 6, stage JSV-3), which makes exactly this call's checks, in this order, before it
-    /// enters its callee's emitted code - so the charge, the stack probe, the <c>RangeError</c> at the
-    /// counted bound and the call-depth ceiling are one text for both, and a value-form recursion answers
-    /// the interpreter's error at the interpreter's depth.
+    /// <b>One text for every call the engine makes itself</b>: the charge, the stack probe, the
+    /// <c>RangeError</c> at the counted bound and the call-depth ceiling, in this order.
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=4854FB
     // Broiler-Falsified-If: a call that passes it has not been charged, has not been probed, is past the counted bound without a RangeError, or has not taken one depth that LeaveCall gives back
@@ -801,12 +797,8 @@ internal sealed partial class JsEngine
         return false;
     }
 
-
     /// <summary>The environment a call of <paramref name="function"/> enters with, its parameters copied in.</summary>
-    /// <remarks>
-    /// <b>SHARED WITH THE VALUE FORM'S DIRECT CALL</b> (stage JSV-3), which builds the callee's record exactly as
-    /// <see cref="Invoke"/> does before it opens the callee's region.
-    /// </remarks>
+    /// <remarks><b>Shared with the calls the universal form makes within a run</b>, so that both build one record.</remarks>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=08D4EC
     // Broiler-Falsified-If: a unit with a simple parameter list is entered with a parameter slot that is not its argument or undefined, or a unit that binds its own parameters with a slot that is not empty
     // Broiler-Human:        PENDING
@@ -839,7 +831,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>The receiver a call of <paramref name="function"/> runs with: its own, or the lexical one of an arrow.</summary>
-    /// <remarks><b>Shared with the value form's direct call</b>, for <see cref="CallEnvironment"/>'s reason.</remarks>
+    /// <remarks><b>Shared with the calls the universal form makes within a run</b>, for <see cref="CallEnvironment"/>'s reason.</remarks>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=89873B
     // Broiler-Falsified-If: a sloppy non-arrow function is entered with a primitive or nullish receiver, or a strict or arrow one with any receiver but the one the call supplied or the lexical one
     // Broiler-Human:        PENDING

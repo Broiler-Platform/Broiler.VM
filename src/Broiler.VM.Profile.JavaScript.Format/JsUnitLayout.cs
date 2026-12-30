@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   10
-// Annotated:        10/10
+// Relevant units:   14
+// Annotated:        14/14
 // Exempt:           11
-// Human-reviewed:   0/10
+// Human-reviewed:   0/14
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         10/10
+// Criteria:         11/11
 // Resource impact:  2/10 max
-// Unverified:       10
+// Unverified:       14
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -22,13 +22,34 @@ namespace Broiler.VM.Profile.JavaScript.Format;
 /// so that they need no scope record.
 /// </summary>
 /// <remarks>
-/// It says nothing of how any form writes an instruction. The value form's plan and the universal form's lowering over cells both begin with one.
+/// It says nothing of how any form writes an instruction. The universal form's lowering over cells begins with one.
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=5FD144
 // Broiler-Falsified-If: a height or depth it answers is not the verifier's at that instruction, or a binding it keeps out of the scope records can be reached from outside the activation
 // Broiler-Human:        PENDING
 public sealed class JsUnitLayout
 {
+    /// <summary>The most argument words a region holds; a <c>LoadArgument</c> past them is a helper.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=88864F
+    // Broiler-Human:        PENDING
+    public const int ArgumentCeiling = 256;
+
+    /// <summary>The most resident words a region holds; a unit that would need more has none.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BD1083
+    // Broiler-Human:        PENDING
+    public const int ResidentCeiling = 65536;
+
+    /// <summary>
+    /// Whether an instruction can suspend its frame: <c>Yield</c>, <c>YieldDelegate</c>, <c>Await</c>, and the
+    /// <c>EnterBody</c> seam a generator's parameter prologue stops at.
+    /// </summary>
+    /// <param name="opcode">An opcode.</param>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=BC9016
+    // Broiler-Falsified-If: an arm of the dispatch loop can suspend its frame and its opcode is not one of these
+    // Broiler-Human:        PENDING
+    public static bool IsSuspension(JsOpcode opcode) =>
+        opcode is JsOpcode.Yield or JsOpcode.YieldDelegate or JsOpcode.Await or JsOpcode.EnterBody;
+
     private readonly int[] heights;
     private readonly int[] depths;
     private readonly int[] residentBase;
@@ -124,7 +145,7 @@ public sealed class JsUnitLayout
     /// <param name="residentBindings">Whether any binding may stay out of the scope records.</param>
     /// <param name="layout">The layout, when the answer is <see langword="true"/>.</param>
     /// <param name="refusal">Why there is none, when the answer is <see langword="false"/>.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=C69835
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=94002A
     // Broiler-Falsified-If: a depth is resident that a closure, an eval, a with, a name search or a mapped arguments object can reach
     // Broiler-Human:        PENDING
     public static bool TryRead(JsNativeProgramImage image, int unitIndex, bool residentBindings, out JsUnitLayout layout, out string refusal)
@@ -162,7 +183,7 @@ public sealed class JsUnitLayout
         var flags = (JsFormat.FunctionFlags)row.Flags;
 
         // ---- residency ---------------------------------------------------------------------------
-        // A GENERATOR'S OR AN ASYNC FUNCTION'S BINDINGS ARE AS RESIDENT AS ANY OTHER UNIT'S since stage JSV-4:
+        // A GENERATOR'S OR AN ASYNC FUNCTION'S BINDINGS ARE AS RESIDENT AS ANY OTHER UNIT'S:
         // the frame codec carries the resident words into the frame's scope records when the frame
         // suspends, and back into the region when it resumes.
         var eligible = residentBindings &&
@@ -200,18 +221,18 @@ public sealed class JsUnitLayout
                     break;
 
                 case JsOpcode.PushScope when depth >= 0 && depth + 1 < slots.Length:
-                    slots[depth + 1] = System.Math.Max(slots[depth + 1], (int)JsValueLayout.Operand(code, at, opcode));
+                    slots[depth + 1] = System.Math.Max(slots[depth + 1], (int)Operand(code, at, opcode));
                     deepest = System.Math.Max(deepest, depth + 1);
                     break;
 
                 case JsOpcode.CopyScope when depth >= 0 && depth < slots.Length:
-                    slots[depth] = System.Math.Max(slots[depth], (int)JsValueLayout.Operand(code, at, opcode));
+                    slots[depth] = System.Math.Max(slots[depth], (int)Operand(code, at, opcode));
                     break;
 
                 case JsOpcode.LoadArgument when heights[at - first] >= 0:
-                    var argument = (int)JsValueLayout.Operand(code, at, opcode);
+                    var argument = (int)Operand(code, at, opcode);
 
-                    if (argument < JsValueLayout.ArgumentCeiling)
+                    if (argument < ArgumentCeiling)
                     {
                         arguments = System.Math.Max(arguments, argument + 1);
                     }
@@ -238,7 +259,7 @@ public sealed class JsUnitLayout
             }
         }
 
-        if (resident > JsValueLayout.ResidentCeiling)
+        if (resident > ResidentCeiling)
         {
             System.Array.Fill(residentBase, -1);
             resident = 0;
@@ -253,7 +274,7 @@ public sealed class JsUnitLayout
     // ---- the walk ----------------------------------------------------------------------------------
 
     /// <summary>The verifier's abstract pass over one unit: the operand height and scope depth at every instruction.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=1FCA78
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=7D275C
     // Broiler-Falsified-If: it answers a height or depth at an instruction other than the verifier's, or accepts a join of two different states
     // Broiler-Human:        PENDING
     private static bool Walk(
@@ -284,7 +305,7 @@ public sealed class JsUnitLayout
             {
                 var opcode = (JsOpcode)code[at];
                 var width = JsOpcodes.InstructionWidth(opcode);
-                var operand = JsValueLayout.Operand(code, at, opcode);
+                var operand = Operand(code, at, opcode);
                 var height = heights[at - first];
                 var depth = depths[at - first];
 
@@ -390,4 +411,20 @@ public sealed class JsUnitLayout
 
         return refusal.Length == 0;
     }
+
+    /// <summary>
+    /// An instruction's operand, as the verifier decodes it: a <c>U8U16</c> operand is its depth above the
+    /// sixteen bits of its index.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F7D4AE
+    // Broiler-Human:        PENDING
+    internal static uint Operand(byte[] code, int pc, JsOpcode opcode) =>
+        JsOpcodes.Shape(opcode) switch
+        {
+            JsOperandShape.U8 => code[pc + 1],
+            JsOperandShape.U16 => (uint)(code[pc + 1] | (code[pc + 2] << 8)),
+            JsOperandShape.U32 => (uint)(code[pc + 1] | (code[pc + 2] << 8) | (code[pc + 3] << 16) | (code[pc + 4] << 24)),
+            JsOperandShape.U8U16 => (uint)((code[pc + 1] << 16) | code[pc + 2] | (code[pc + 3] << 8)),
+            _ => 0,
+        };
 }

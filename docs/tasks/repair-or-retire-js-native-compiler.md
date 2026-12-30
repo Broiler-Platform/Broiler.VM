@@ -3,6 +3,12 @@
 **Status:** route A taken on the owner's direction of 2026-12-28 and done in the tree; what each step
 found is in [the last section](#done-2026-12-28-route-a). The description below is kept as it was written.
 
+**Superseded 2026-12-30:** the owner's decision D6 of [the native execution roadmap](../native-execution.roadmap.md) removed
+`JsNativeCompiler` after all, with the two older native forms, so route A's repair went with it. Of route B, steps 1 and 3 are
+done for the compiler alone: the `BMC` container, its verifier and its executor stay, and the core's seam
+`IVmNativeCompiler` with `VmRuntime.CompileToMachineCode` stays with no implementation in the repository but the contract
+tests' stub.
+
 *(Before that date this line read "suggested, not scheduled, no owner".)* Found 2026-09-25 while surveying the tree for
 [the universal bytecode concept](../universal-bytecode.md) (its section 2.3 describes the component).
 This document is the task written out so that a session starting from it alone has what it needs; it

@@ -113,7 +113,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Runs one activation over cells, from its beginning or from where its frame was suspended.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C903F8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=2C2E45
     // Broiler-Falsified-If: an activation is entered at another instruction, height or scope than the bytecode form would enter it at
     // Broiler-Human:        PENDING
     private JsValue RunOverCells(JsProgram program, int unit, JsCellUnit cells, JsEnvironment? environment, JsValue thisValue, JsValue[] arguments, JsScriptFunction? self,
@@ -129,7 +129,7 @@ internal sealed partial class JsEngine
             return RunCells(program, unit, environment!, 1, thisValue, beside, [], 0, (int)program.Functions[unit].CodeOffset, cells.Flat);
         }
 
-        var act = new JsNativeActivation(this, program, unit, environment, thisValue, arguments, self, newTarget, thisBinding, frame);
+        var act = new JsActivation(this, program, unit, environment, thisValue, arguments, self, newTarget, thisBinding, frame);
         Resume(act, frame);
         return RunCells(program, unit, frame.Scopes[^1], frame.Scopes.Count, thisValue, beside, act.Stack, act.Sp, act.Pc, flat: false);
     }
@@ -178,9 +178,9 @@ internal sealed partial class JsEngine
     /// Runs an activation that began in its unit's typed body from <paramref name="pc"/> to its end over cells. The instruction there was counted by
     /// the code that handed it over, and is counted again.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6C965D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=719694
     // Broiler-Human:        PENDING
-    internal void GoOnOverCells(JsNativeActivation act, JsCellUnit cells, int pc)
+    internal void GoOnOverCells(JsActivation act, JsCellUnit cells, int pc)
     {
         owed--;
         counts?.TakeBackRoutine(act.Code[pc]);
@@ -250,10 +250,10 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Puts a suspended frame back into its activation: the value or the throw it is resumed with, and where that goes on.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=905FA3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4E54DC
     // Broiler-Falsified-If: a frame goes on anywhere but after the instruction it left at, or at the handler around that
     // Broiler-Human:        PENDING
-    private void Resume(JsNativeActivation act, JsFrame frame)
+    private void Resume(JsActivation act, JsFrame frame)
     {
         act.Stack = frame.Stack;
         act.Scopes = frame.Scopes;
@@ -299,10 +299,10 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Goes on at the innermost <c>finally</c> around where <paramref name="act"/> stands, with what it then leaves with; false when there is none.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=AB0B25
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=43C9EC
     // Broiler-Falsified-If: a finally that does not cover the offset runs, or one that does is passed over
     // Broiler-Human:        PENDING
-    private static bool TryLand(JsNativeActivation act, JsReturnSignal forced)
+    private static bool TryLand(JsActivation act, JsReturnSignal forced)
     {
         if (!TryFindFinally(act.Program, act.UnitIndex, act.Pc, out var finaliser))
         {

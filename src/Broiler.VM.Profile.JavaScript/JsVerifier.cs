@@ -5,11 +5,11 @@
 // ----------------------
 // Relevant units:   65
 // Annotated:        65/65
-// Exempt:           52
+// Exempt:           49
 // Human-reviewed:   0/65
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         19/17
+// Criteria:         16/14
 // Resource impact:  3/10 max
 // Unverified:       65
 //
@@ -66,7 +66,6 @@ internal sealed class JsVerifier
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=5BDA1A
     // Broiler-Human:        PENDING
     private const int MaxScopeDepth = (int)JsFormat.CeilingScopeDepth;
-
 
     /// <summary>Verifies a version-2 payload and produces the program the executor runs.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=911381
@@ -1105,7 +1104,7 @@ internal sealed class JsVerifier
     /// producer, not this method.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=61C027
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=1CC3CF
     // Broiler-Falsified-If: a declared length that disagrees with the bytes present is accepted, or an architecture value this build cannot name is
     // Broiler-Human:        PENDING
     private static VmVerifierOutcome ReadNativeCode(
@@ -1131,12 +1130,12 @@ internal sealed class JsVerifier
         // ALIGNMENT AT ALL. Both would be rounded silently by anything that used them, and a
         // rounding a producer did not ask for is a producer and a consumer disagreeing about where
         // a code unit begins.
-        // THE FIRST FIELD IS AN ARCHITECTURE AND A FORM BYTE ABOVE IT (JSD-0035 section 9). A field
-        // this build cannot split - a nonzero upper half, or a form byte naming neither the manifest's
-        // own form nor the value form - is refused here as the malformed header it is.
-        if (!JsNativeCodeHeader.TryUnpack(field, out var architecture, out var valueForm, out var residentBindings) ||
-            architecture == JsNativeArchitecture.None ||
-            architecture > JsNativeArchitecture.Arm64 ||
+        // THE FIRST FIELD IS AN ARCHITECTURE AND NOTHING ELSE. Until decision D6 of the native execution
+        // roadmap its second byte could name the value form; a field that still does is an architecture
+        // this build does not know.
+        var architecture = (JsNativeArchitecture)field;
+
+        if (architecture is JsNativeArchitecture.None or > JsNativeArchitecture.Arm64 ||
             alignment == 0 ||
             alignment > JsFormat.CeilingNativeCodeAlignment ||
             (alignment & (alignment - 1)) != 0 ||
@@ -1154,8 +1153,6 @@ internal sealed class JsVerifier
         }
 
         state.NativeArchitecture = architecture;
-        state.NativeValueForm = valueForm;
-        state.NativeResidentBindings = residentBindings;
         state.NativeBackendVersion = backendVersion;
         state.NativeCodeAlignment = alignment;
         state.NativeCode = body;
@@ -1537,7 +1534,7 @@ internal sealed class JsVerifier
         return true;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=5E8861
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=03FA75
     // Broiler-Human:        PENDING
     private static VmVerifierOutcome Link(
         Sections state,
@@ -1855,9 +1852,7 @@ internal sealed class JsVerifier
             state.NativeSymbols ?? [],
             linkedEvalMap,
             linkedScripts,
-            linkedReferrers,
-            state.NativeValueForm,
-            state.NativeValueImage)
+            linkedReferrers)
         {
             SourceText = linkedSource,
             Positions = state.Positions,
@@ -2621,7 +2616,7 @@ internal sealed class JsVerifier
     /// question, and bytes with no symbols are a blob nothing can enter.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=F4A6EC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=1095FC
     // Broiler-Falsified-If: an artifact whose symbol table names fewer units than the function table is admitted, or a symbol offset outside the emitted blob is
     // Broiler-Human:        PENDING
     private static VmVerifierOutcome LinkNative(
@@ -2641,6 +2636,16 @@ internal sealed class JsVerifier
         if (!declared)
         {
             return Ok;
+        }
+
+        // MACHINE CODE BELONGS TO THE NUMERIC MANIFEST AND TO NO OTHER IN THIS CONTAINER. The wide manifest had two forms
+        // of its own until decision D6 of the native execution roadmap; its machine code is the universal container's.
+        if (state.ManifestId != JsNumericManifest.ManifestId)
+        {
+            return Invalid(
+                VmReason.UnknownFeature,
+                JavaScriptDiagnosticCode.NativeSectionOutsideManifest,
+                0);
         }
 
         if (state.NativeCode is not { Length: > 0 } blob || state.NativeSymbols is not { } symbols)
@@ -2692,51 +2697,8 @@ internal sealed class JsVerifier
         // composition that has no other check. It runs first for the same reason the version check
         // comes before the byte comparison: a payload that is not code at all should be refused as
         // that rather than as a difference from what this image would have emitted.
-        //
-        // THE TABLE IS CHOSEN BY THE MANIFEST THE ARTIFACT DECLARES AND BY NOTHING THE PAYLOAD
-        // SAYS. A numeric artifact carries computing templates and a wide one carries the baseline
-        // form, and the manifest has already been read and held to the descriptor; a field of the
-        // native section naming the form would be a second statement of that fact for a forged
-        // payload to contradict.
-        //
-        // FOR THE x86-64 BASELINE FORM THE SCAN ALSO HOLDS EVERY UNIT BODY TO THE PARTITION'S LAYOUT,
-        // so an image with no emitter refuses a baseline payload whose instructions are not the ones
-        // this build would emit, and what it still trusts is the encoder's agreement with the table -
-        // which the lane's closure and golden rows hold. Those clauses read the program, so the image
-        // is built once, here, and the scan and re-emission read one projection of the artifact. They
-        // hold instructions and not bytes: the padding's length is the padding clause's, and the
-        // declared alignment is compared with this build's by re-emission alone. A wide artifact
-        // declaring arm64 is judged against the arm64 numeric table and meets none of them; no host of
-        // this build arms it.
-        // THE VALUE FORM IS THE WIDE MANIFEST'S ALONE, AND x86-64'S ALONE (JSD-0035 section 1). A form
-        // byte naming it beside the numeric manifest or an arm64 architecture declares a form no
-        // backend of any build writes, so the header is refused as malformed before any table is
-        // chosen for it.
-        if (state.NativeValueForm &&
-            (state.ManifestId == JsNumericManifest.ManifestId ||
-                state.NativeArchitecture is not (JsNativeArchitecture.X64SystemV or JsNativeArchitecture.X64Windows)))
-        {
-            return Invalid(
-                VmReason.InconsistentStructure,
-                JavaScriptDiagnosticCode.MalformedNativeSection,
-                0);
-        }
-
-        var tier = state.ManifestId == JsNumericManifest.ManifestId
-            ? JsNativeTier.Numeric
-            : state.NativeValueForm ? JsNativeTier.Value : JsNativeTier.Baseline;
-
-        var image = NativeImage(state, tier);
-
-        // THE VALUE FORM'S ENGINE READS THE PLAN THE SCAN HELD THE PAYLOAD TO - heights, region and
-        // residency - so the program keeps the one image both were made from.
-        if (tier == JsNativeTier.Value)
-        {
-            state.NativeValueImage = image;
-        }
-
         var scan = JsNativeScan.Scan(
-            state.NativeArchitecture, tier, blob, symbols, state.NativeCodeAlignment, image);
+            state.NativeArchitecture, blob, symbols, state.NativeCodeAlignment);
 
         if (!scan.Accepted)
         {
@@ -2746,23 +2708,17 @@ internal sealed class JsVerifier
                 scan.Offset);
         }
 
-        return ReEmit(state, blob, symbols, emitter, image);
+        return ReEmit(state, blob, symbols, emitter, NativeImage(state));
     }
 
     /// <summary>
     /// The program an artifact's native payload was emitted from, projected from what this verifier read:
-    /// the code, the function rows, the constant pool, and for the baseline form the exception regions.
+    /// the code, the function rows and the constant pool.
     /// </summary>
-    /// <remarks>
-    /// <b>THE BASELINE FORM READS THE REGIONS AND THE NUMERIC FORM READS NONE</b>, so the image carries them
-    /// only for the tier that needs them - projected from the regions this verifier read, in the order the
-    /// artifact carries them, which is the order the lowering handed its backend. The scan's layout clauses
-    /// and re-emission both read this one image.
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=4CBD0B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=FE6CDF
     // Broiler-Falsified-If: the image differs from the artifact's own code, function rows, constant pool, or - for the baseline tier - exception regions in their order, or its tier differs from the one the manifest selects
     // Broiler-Human:        PENDING
-    private static JsNativeProgramImage NativeImage(Sections state, JsNativeTier tier)
+    private static JsNativeProgramImage NativeImage(Sections state)
     {
         var pool = state.Constants!;
         var values = new double[pool.Length];
@@ -2774,31 +2730,8 @@ internal sealed class JsVerifier
             values[index] = pool[index].IsNumber ? pool[index].AsNumber() : 0;
         }
 
-        var image = new JsNativeProgramImage(
+        return new JsNativeProgramImage(
             state.Code!, state.FunctionRows!, values, numbers, state.DeclaredOperandStack);
-
-        if (tier == JsNativeTier.Numeric)
-        {
-            return image;
-        }
-
-        var regions = new JsExceptionRegionRow[state.Regions.Length];
-
-        for (var index = 0; index < regions.Length; index++)
-        {
-            var region = state.Regions[index];
-
-            regions[index] = new JsExceptionRegionRow(
-                region.Unit,
-                region.TryStart,
-                region.TryEnd,
-                region.Handler,
-                region.ScopeDepth,
-                region.StackHeight,
-                region.Kind);
-        }
-
-        return image with { Tier = tier, Regions = regions, ResidentBindings = state.NativeResidentBindings };
     }
 
     /// <summary>
@@ -2808,7 +2741,7 @@ internal sealed class JsVerifier
     /// <remarks>
     /// <para>
     /// <b>THIS IS THE ONE CHECK THAT REACHES THE GENERATOR, AND EVERY OTHER CHECK IN THIS FILE REACHES
-    /// ONLY THE PAYLOAD.</b> Outside the x86-64 baseline form, a wrong backend produces a well-framed
+    /// ONLY THE PAYLOAD.</b> A wrong backend produces a well-framed
     /// sequence of the WRONG instructions: the length agrees, the alignment agrees, every symbol is
     /// inside the blob, every instruction is one the template table admits, and the artifact answers a
     /// different number from the one the language says. No structural check ever written catches that,
@@ -2823,10 +2756,7 @@ internal sealed class JsVerifier
     /// generator by construction - that absence is what makes it the composition it is - so it cannot
     /// re-emit anything. Such an image admits a native payload on its framing and on the
     /// template-closure scan that runs before this in every image, which holds every instruction to the
-    /// table and, for the x86-64 baseline form, every unit body to the layout of the artifact's own
-    /// partition, instruction for instruction. What that leaves is the generator: outside the baseline
-    /// form, which instructions a unit holds, and within it the padding's length and the declared
-    /// alignment. For those it is trusting PROVENANCE: that whoever produced the artifact ran a backend
+    /// table. What that leaves is the generator: which instructions a unit holds. For that it is trusting PROVENANCE: that whoever produced the artifact ran a backend
     /// it has no way to re-run. That is a weaker thing than verification, it is the honest description
     /// of what is happening, and a composition that runs emitted code in that position owes its users
     /// the sentence rather than a footnote.
@@ -3651,24 +3581,6 @@ internal sealed class JsVerifier
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=F49964
         // Broiler-Human:        PENDING
         internal uint NativeCodeAlignment { get; set; }
-
-        /// <summary>Whether the emitted code section's form byte named the value form.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=991AC8
-        // Broiler-Falsified-If: this is true for a section whose form byte was zero, or false for one whose form byte named the value form
-        // Broiler-Human:        PENDING
-        internal bool NativeValueForm { get; set; }
-
-        /// <summary>Whether a value-form payload's bindings may be resident, as its form byte says.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=765990
-        // Broiler-Falsified-If: it differs from the residency the value-form payload's form byte states
-        // Broiler-Human:        PENDING
-        internal bool NativeResidentBindings { get; set; } = true;
-
-        /// <summary>The image a value-form payload was scanned against, which the program keeps for its engine.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=AD9182
-        // Broiler-Falsified-If: it is set for any payload but a value-form one, or to an image other than the one that payload was scanned against
-        // Broiler-Human:        PENDING
-        internal JsNativeProgramImage? NativeValueImage { get; set; }
 
         /// <summary>The emitted machine code, or null when the artifact carries none.</summary>
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=4D540B

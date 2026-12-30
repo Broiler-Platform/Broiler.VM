@@ -698,22 +698,21 @@ jobs:
       # BUILD ARMS.
       #
       # The published image compiles every variant of `language/statements/class` and
-      # `built-ins/Promise` in the baseline native form over the wide manifest - every unit emitted
-      # as x86-64 for this cell's calling convention, each block of instructions one call into the
-      # interpreter's own dispatch - and scores it with the harness prelude loaded. That
-      # executes the whole baseline form under System V on linux-x64 and under Win64 on win-x64 on
-      # every lane run, which nothing else in the lane does over a suite. An arm64 cell has no
-      # backend it arms, so a native run there would score every variant as a refused
-      # instantiation and measure nothing; it is not run there rather than run and ignored.
+      # `built-ins/Promise` to the native form of universal bytecode - every unit emitted as x86-64 for
+      # this cell's calling convention - and scores it with the harness prelude loaded. The native-form
+      # job holds a build of the same source to the other form over more of the suite; what runs here is
+      # the image that is published. An arm64 cell has no such form, so it is not run there rather than
+      # run and ignored. (Until 2026-12-30 this was the baseline form of the profile's own container,
+      # which decision D6 of docs/native-execution.roadmap.md removed.)
       #
       # THE FORM ROW IS ASSERTED, NOT ASSUMED. A native run that had silently compiled to bytecode
       # would report the bytecode run's verdicts and compare clean, so the merged report must say
-      # `form|native` before the comparison means anything. eng/compare-test262-forms.py then holds
-      # every per-variant difference from the bytecode run above to the named classes: a code-size
-      # refusal, fuel spent differently on a guest-loading variant, and a wall-clock exhaustion that
+      # `form|ubc-native` before the comparison means anything. eng/compare-test262-forms.py then holds
+      # every per-variant difference from the bytecode run above to the named classes: fuel or
+      # nested-load bytes spent differently on a guest-loading variant, and a wall-clock exhaustion that
       # left one side without an answer - native out of wall where bytecode answered, bytecode out
       # of wall where native passed, or bytecode out of wall where native ran out of another
-      # allowance. The third is admitted because the bytecode run above is taken at the driver's
+      # allowance. The second is admitted because the bytecode run above is taken at the driver's
       # five-second wall and this one at sixty, so the two walls are not one question, and because
       # which allowance trips first in a variant that exhausts both ways is the runner's to decide;
       # a native failure against a bytecode wall exhaustion is still a defect. The script reads both
@@ -731,7 +730,7 @@ jobs:
           set +e
           "$py" eng/run-test262.py --suite "$suite" \
             --binary-directory artifacts/ci-aot-JavaScript.Conformance \
-            --jobs 2 --form native --wall 60000 --out artifacts/test262-rid-native \
+            --jobs 2 --form ubc-native --wall 60000 --out artifacts/test262-rid-native \
             --dir test/language/statements/class \
             --dir test/built-ins/Promise
           measured=$?
@@ -747,8 +746,8 @@ jobs:
             exit 1
           }
 
-          grep -q '^form|native' artifacts/test262-rid-native/test262.report || {
-            echo "the native run's merged report does not say form|native, so it is not a native run" >&2
+          grep -q '^form|ubc-native' artifacts/test262-rid-native/test262.report || {
+            echo "the native run's merged report does not say form|ubc-native, so it is not a native run" >&2
             exit 1
           }
 
@@ -970,12 +969,7 @@ jobs:
 
       # EVERY ROW BY NAME, NOT ONLY A COUNT. Without `--verbose` the image prints the rows
       # that failed or could not run on this machine, and then a total. A green cell
-      # therefore said how many rows passed and never which. That matters most for the
-      # `x86-64-sysv` rows. A Windows machine cannot enter a unit emitted for System V,
-      # so those rows run only on a cell whose machine uses that convention, and linux-x64
-      # is the one such cell both callers take. Bundle JSB-11-001 records that no retained
-      # transcript names them as passed: they were only absent from the rows named as not
-      # run. With `--verbose` every row prints its verdict, its name and its detail, so
+      # therefore said how many rows passed and never which. With `--verbose` every row prints its verdict, its name and its detail, so
       # this job's log is a transcript that names them.
       #
       # *Moved here from `publish` on 2026-10-19, with the step it explains.* Since that date each
@@ -983,14 +977,10 @@ jobs:
       # time goes to as well as which rows passed.
       #
       # AND THE NUMBER OF ROWS NOT RUN IS PINNED PER RUNTIME IDENTIFIER, because a row that cannot
-      # run here is reported and the process still exits zero. The numbers are what the code says
-      # each machine cannot do, and what the lane's runs have printed: on an x86-64 machine the rows
-      # that enter a unit emitted for the OTHER calling convention - three for Win64 on a System V
-      # machine, because only Win64 has a shadow space to lose, and two for System V on a Windows
-      # one - and on an arm64 machine sixteen: one row for the whole x86-64 obligation table, one for
-      # each of ten baseline execution rows, one for the value form's execution, and one for each of the
-      # four rows that run a program through the numeric machine-code pipeline, which JSC-338 repaired on
-      # 2026-12-28 and which emits x86-64 alone. The number was twelve before those four existed. A row that
+      # run here is reported and the process still exits zero. On an x86-64 machine nothing is left out, and
+      # on an arm64 machine one row is: the whole x86-64 obligation table of the numeric form. (The numbers
+      # were three, two and sixteen until 2026-12-30, when the baseline and the value form went, with the rows
+      # that entered a unit emitted for the other calling convention.) A row that
       # newly cannot run, or newly can, moves the number, and the number is moved here in front of a
       # reader rather than absorbed.
       - name: Run the slice compiler's checks, every row by name
@@ -1006,9 +996,8 @@ jobs:
           "$binary" --checks --verbose | tee artifacts/slice-checks.log
 
           case "$RID" in
-            linux-x64|osx-x64) expected=3 ;;
-            win-x64) expected=2 ;;
-            linux-arm64|win-arm64|osx-arm64) expected=16 ;;
+            linux-x64|osx-x64|win-x64) expected=0 ;;
+            linux-arm64|win-arm64|osx-arm64) expected=1 ;;
             *)
               echo "no count of rows not run is recorded for $RID; take it from a run of this job and add it here" >&2
               exit 1

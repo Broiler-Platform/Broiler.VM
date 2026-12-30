@@ -95,8 +95,8 @@ internal sealed class SourceProvider(VmFeatureManifestId manifest, uint formatVe
     /// <remarks>
     /// <para>
     /// <b>A native compilation can fail for a reason that is not the source's, and the answer must
-    /// not say otherwise.</b> The baseline form refuses an artifact whose emitted code would exceed
-    /// the format's native-code ceiling, and that refusal is a limit of the form. Answering it as
+    /// not say otherwise.</b> A backend refuses what it writes no code for, and that refusal is a
+    /// limit of the form. Answering it as
     /// <c>Refused(SemanticValidationFailed)</c> would tell the guest its program was not admitted,
     /// which a negative test would score as the early error it expects - a pass the bytecode run
     /// could not have earned.
@@ -112,7 +112,7 @@ internal sealed class SourceProvider(VmFeatureManifestId manifest, uint formatVe
     private VmArtifactProviderAnswer Unanswered(
         IReadOnlyList<JsScriptUnit> scripts, IReadOnlyList<JsModuleUnit> modules)
     {
-        if (compileRequest.Form is JsOutputForm.Native or JsOutputForm.Value or JsOutputForm.ValueFlat)
+        if (compileRequest.Form is JsOutputForm.Native)
         {
             var bytecode = JsCompiler.Compile(
                 scripts, modules, compileRequest with { Form = JsOutputForm.Bytecode, Backend = string.Empty });

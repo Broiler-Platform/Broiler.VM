@@ -26,7 +26,6 @@ namespace Broiler.VM.Profile.JavaScript;
 // Broiler-Human:        PENDING
 internal sealed partial class JsEngine
 {
-
     /// <summary>
     /// The innermost <c>finally</c> region of <paramref name="unit"/> covering <paramref name="pc"/>.
     /// </summary>
@@ -57,9 +56,8 @@ internal sealed partial class JsEngine
     /// <summary>A throw's landing in a region: the scopes the region is outside of dropped, the stack cut to its height and the value pushed there, and the region's handler next.</summary>
     /// <remarks>
     /// <b>ONE TEXT FOR THE TWO PLACES A THROW LANDS</b>: the dispatch loop's catch, where an instruction's own
-    /// exception meets its unit's region, and the value form's status chain, where an exception a direct call
-    /// answered meets the caller's region at the call without being thrown again (JSD-0035 section 8, stage
-    /// JSV-4).
+    /// exception meets its unit's region, and <see cref="TryLand(JsActivation, int, Exception)"/>, where an exception a call within a run of the
+    /// universal form ended with meets the caller's region at the call without being thrown again.
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C47FDB
     // Broiler-Falsified-If: a landing keeps a scope deeper than its region's, leaves the stack at any height but the region's plus the value, or resumes anywhere but the region's handler
@@ -78,18 +76,17 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>
-    /// Lands an exception at a value-form activation's instruction where the interpreter's filter would land
-    /// it, with no throw: the status chain's landing (JSD-0035 section 8, stage JSV-4).
+    /// Lands an exception at an activation's instruction where the interpreter's filter would land it, with no throw.
     /// </summary>
     /// <remarks>
     /// <b>THE SAME SEARCH AND THE SAME LANDING THE DISPATCH LOOP MAKES</b>: a guest exception only, the unit's
     /// innermost region covering the instruction, and <see cref="Land"/>. An exception it answers false for
-    /// lands nowhere in the unit, and goes on as a status.
+    /// lands nowhere in the unit, and goes on to the caller.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=7547F6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=8A33AB
     // Broiler-Falsified-If: it lands an exception the interpreter's filter would not land at the same instruction, or lands one elsewhere than the interpreter would
     // Broiler-Human:        PENDING
-    internal static bool TryLand(JsNativeActivation act, int pc, Exception raised)
+    internal static bool TryLand(JsActivation act, int pc, Exception raised)
     {
         if (raised is not JsThrow thrown || !TryFindHandler(act.Program, act.UnitIndex, pc, out var region))
         {

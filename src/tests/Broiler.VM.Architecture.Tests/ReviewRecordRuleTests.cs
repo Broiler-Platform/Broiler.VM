@@ -1025,7 +1025,7 @@ public sealed class ReviewRecordRuleTests
         // constants, JsBaselineFrame.cs, in the assembly both the emitter and the handlers
         // reference. The lowering's is the emitter that writes every unit of a wide artifact as
         // a handler call at every block head, JsX64BaselineEmitter.cs. The profile's three are the
-        // activation and the step that checks it, JsNativeActivation.cs; the table of entry points
+        // activation and the step that checks it, JsActivation.cs; the table of entry points
         // native code calls, JsBaselineHandlers.cs; and the engine's half that enters emitted code
         // and maps its page, JsEngine.Baseline.cs. They are covered on the same terms as every other
         // product file, and nothing in them has been read by a human.
@@ -1131,7 +1131,7 @@ public sealed class ReviewRecordRuleTests
         // JsValueStack.cs, the helper table native code calls one helper per instruction through,
         // JsValueHelpers.cs - the second file rule X3 lets carry an unmanaged entry point - and the
         // decoding and encoding of each instruction's words around the interpreter's arm,
-        // JsValueWindows.cs. They are covered on the same terms as every other product file, and
+        // JsOperandReads.cs. They are covered on the same terms as every other product file, and
         // nothing in them has been read by a human.
         //
         // AND THE TWO OF STAGE JSV-2 (the proposed JSD-0035, section 10), which let the value form
@@ -1462,7 +1462,12 @@ public sealed class ReviewRecordRuleTests
         //
         // AND WHAT A FORM HAS TO KNOW OF A UNIT FIRST (2026-12-30, stage NAT-9) ADDED ONE: the format's JsUnitLayout.cs, taken out of JsValueLayout.cs, so that the universal
         // form needs nothing of the value form's. The count read 347 before.
-        Assert.Equal(348, AssuranceSources.Files.Count);
+        //
+        // AND SIXTEEN ARE GONE (2026-12-30, decision D6 of docs/native-execution.roadmap.md): the baseline form's
+        // frame, partition, emitter, handlers and half of the engine, the value form's frame, word, layout,
+        // emitter, helpers, slab, stack, handle table, codec and word checks, and the pipeline compiler nothing
+        // but its own checks ran. The count read 348 before.
+        Assert.Equal(332, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

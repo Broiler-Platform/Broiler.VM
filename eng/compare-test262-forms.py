@@ -4,19 +4,17 @@
 #
 # HOLD A NATIVE-FORM TEST262 RUN TO THE BYTECODE RUN OF THE SAME CHECKOUT, VARIANT BY VARIANT.
 #
-# The baseline native form over `broiler.javascript.wide` runs every instruction through the
-# interpreter's own dispatch, a block of them at a time, so its verdicts are expected to be the bytecode
+# The native form of universal bytecode executes the same instructions as the bytecode form, so its
+# verdicts are expected to be the bytecode
 # form's verdicts. Expected is not checked, and a total is not a check at all: two runs can share a
 # pass count while disagreeing about hundreds of variants in both directions. So this script reads
 # the `result|` rows of two reports, joins them on (path, variant), and names every row whose verdict
 # or exhausted dimension differs.
 #
 # EVERY DIFFERENCE IS SORTED INTO A NAMED CLASS OR IT IS A DEFECT. The classes are the costs the form
-# declares, and nothing else:
+# declares, and nothing else. (A class (a), a refusal over the size of the code the baseline form
+# emitted, went with that form on 2026-12-30; the letters of the others are what the retained logs say.)
 #
-#   (a) the native run answered `Unsupported` with the refusal the baseline emitter gives for an
-#       artifact whose emitted code would exceed the format's native-code ceiling. That is a limit of
-#       the form, stated by the compiler, and the bytecode run has no such limit.
 #   (b) the native run spent `Fuel` - or `NestedLoadBytes` - on a GUEST-LOAD variant, one whose test
 #       source contains `eval(`, `Function(` or `import(`. A guest-loaded program is verified under
 #       the requesting operation's allowance and its native payload is larger, so fuel and the
@@ -44,19 +42,17 @@
 # instantiate, an internal defect - is UNCLASSIFIED and fails the comparison.
 #
 # `--same-form`: TWO REPORTS OF ONE FORM, FROM TWO BUILDS. The comparison above is asymmetric because
-# it knows which side is which: class (a) is a refusal only the compiler gives, class (b) is an
+# it knows which side is which: class (b) is an
 # allowance only the native form spends differently, and class (c) reads the native run as the slower
 # one. None of that holds when the two reports are the same form taken from two builds - a control
-# and a candidate - where either side may be the slower, and where a ceiling refusal or a guest-load
-# allowance can move in either direction because the emitted payload changed. Read that way the
-# script would call a control-side ceiling refusal that the candidate now passes UNCLASSIFIED, which
-# is a wrong verdict rather than a missing one. So `--same-form` states the classes symmetrically:
+# and a candidate - where either side may be the slower, and where a guest-load
+# allowance can move in either direction because the emitted payload changed. So `--same-form` states the classes symmetrically:
 #
 #   * it REFUSES two reports that do not name the same form, because the comparison it describes is
 #     one form against itself and nothing in the classes below would be true otherwise;
-#   * (a) and (b) are admitted on EITHER side, and only when both runs are native - the two classes
-#     are costs of the native form, and between two bytecode runs they cannot arise, so admitting
-#     them there would admit a difference nothing explains;
+#   * (b) is admitted on EITHER side, and only when both runs are native - it is a cost of the native
+#     form, and between two bytecode runs it cannot arise, so admitting it there would admit a
+#     difference nothing explains;
 #   * (c') is a WALL-CLOCK exhaustion on either side, against `Passed`, `Failed` or an exhaustion of
 #     another allowance. It is admitted AT ANY WALL ALLOWANCE, unlike class (c), and that is the
 #     whole reason this option exists: two builds differ in speed by construction, and they are run
@@ -97,9 +93,6 @@ HEADER_PREFIX = "# broiler-js-conformance test262 report "
 # harness's own default and the deterministic lane's `--wall`.
 DETERMINISTIC_WALL_MS = 60_000
 
-# The refusal text the baseline emitter gives for an artifact over the native-code ceiling.
-CEILING_REFUSAL = "would exceed the format's native-code ceiling"
-
 GUEST_LOADS = ("eval(", "Function(", "import(")
 LOADING_DIMENSIONS = ("Fuel", "NestedLoadBytes")
 
@@ -111,7 +104,6 @@ WALL_REFERENCES = ("Passed", "Failed", "Exhausted")
 Row = collections.namedtuple("Row", "verdict family dimension kind detail")
 
 CLASSES = (
-    ("a", "a code-size refusal of the baseline form", True),
     ("b", "fuel or nested-load bytes spent on a guest-load variant", True),
     ("c", "a wall-clock exhaustion under a realistic allowance", True),
     ("b-unexempted", "fuel or nested-load bytes spent on a guest-load variant, without --exempt-guest-loads",
@@ -235,9 +227,6 @@ def guest_loads(suite, path, cache):
 
 def classify(reference, candidate, loads, exempt, realistic):
     """The class one differing row belongs to."""
-    if is_ceiling_refusal(candidate):
-        return "a"
-
     if candidate.verdict == "Exhausted" and candidate.dimension in LOADING_DIMENSIONS and loads():
         return "b" if exempt else "b-unexempted"
 
@@ -266,12 +255,9 @@ def classify_same_form(before, after, loads, exempt, native):
     """The class one differing row belongs to, when the two reports are one form from two builds.
 
     Neither side is the reference here, so every class is read on both. `native` says whether both
-    runs were native: classes (a) and (b) are costs of the native form, and between two bytecode runs
-    they cannot arise, so admitting them there would admit a difference nothing explains.
+    runs were native: class (b) is a cost of the native form, and between two bytecode runs
+    it cannot arise, so admitting it there would admit a difference nothing explains.
     """
-    if native and any(is_ceiling_refusal(row) for row in (before, after)):
-        return "a"
-
     # (b) THE SIDE THAT DID NOT EXHAUST MUST HAVE GIVEN NO WRONG ANSWER. Class (b) exempts one
     # thing: a guest-loading variant costing a different allowance between two builds of this form.
     # A build that turned an exhaustion into `Failed` did not cost a different allowance, it
@@ -301,11 +287,6 @@ def classify_same_form(before, after, loads, exempt, native):
         return "c'"
 
     return "unclassified"
-
-
-def is_ceiling_refusal(row):
-    return row.verdict == "Unsupported" and (
-        CEILING_REFUSAL in row.detail or CEILING_REFUSAL in row.family)
 
 
 def is_wall(row):
@@ -362,9 +343,8 @@ def main():
         print("# NOTE the two reports were taken under different manifests, so their verdicts answer two "
               "questions and most differences below are that and not the form")
 
-    # THE VALUE FORM IS A NATIVE FORM for every class below: its emitted code has the baseline form's
-    # ceiling refusal and its guest loads are native payloads too (JSD-0035).
-    native_forms = ("native", "value", "value-stress", "value-flat")
+    # `native` is the numeric manifest's form, and the other two are the wide manifest's.
+    native_forms = ("native", "ubc-native", "ubc-native-stress")
     native = reference_header["name"] in native_forms and candidate_header["name"] in native_forms
 
     # Class (c)'s gate, which only the two-forms reading consults: `--same-form` admits (c') at any
@@ -378,12 +358,12 @@ def main():
 
         print(f"# same-form: two {reference_header['name']} runs, from two builds, read on either side - "
               "class (c') is admitted at any wall allowance, because two builds differ in speed by "
-              "construction and were run at different times; classes (a) and (b) are "
+              "construction and were run at different times; class (b) is "
               + ("read on either side" if native else "NOT read, because these are not two native runs")
               + "; class (b) is "
               + ("admitted" if arguments.exempt_guest_loads else "not admitted without --exempt-guest-loads"))
     else:
-        if not reference_header["form"].startswith("bytecode") or candidate_header["name"] not in native_forms:
+        if reference_header["name"] not in ("bytecode", "ubc") or candidate_header["name"] not in native_forms:
             print("# NOTE this is not a bytecode reference against a native candidate; the classes below "
                   "describe that comparison")
 

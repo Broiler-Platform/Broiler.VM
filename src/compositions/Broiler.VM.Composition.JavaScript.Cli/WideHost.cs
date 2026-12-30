@@ -329,8 +329,8 @@ internal static class WideHost
     /// </remarks>
     private static VmCatalog Catalog(bool handleStress, UniversalForm? universal, UbcInstructionCounts? counts) => VmCatalog.CreateBuilder()
         .Add(universal?.Descriptor(counts, handleStress) ?? (counts is null
-            ? JavaScriptProfile.DescriptorSweepingFinalization(null, handleStress)
-            : JavaScriptProfile.DescriptorComposing(new JsComposition { HandleStress = handleStress, SweepsFinalization = true, Counts = counts })))
+            ? JavaScriptProfile.DescriptorSweepingFinalization(null)
+            : JavaScriptProfile.DescriptorComposing(new JsComposition { SweepsFinalization = true, Counts = counts })))
         .Build();
 
     /// <summary>

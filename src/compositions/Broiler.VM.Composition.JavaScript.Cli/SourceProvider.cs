@@ -127,9 +127,8 @@ internal sealed class SourceProvider(JsCompileRequest compileRequest, UniversalF
 
     /// <summary>The answer for an input this provider's request would not compile.</summary>
     /// <remarks>
-    /// <b>A native compilation can fail for a reason that is not the source's</b> - the baseline
-    /// form refuses an artifact whose emitted code would exceed the format's native-code ceiling -
-    /// so the same input is compiled again in bytecode and only that answer decides. Bytecode
+    /// <b>A native compilation can fail for a reason that is not the source's</b> - a
+    /// backend refuses what it writes no code for - so the same input is compiled again in bytecode and only that answer decides. Bytecode
     /// admitting it means there is no artifact of this form for it, which is <c>NotFound</c>;
     /// bytecode refusing it too means the source was refused. The conformance harness's provider
     /// answers the same way, so the two roots give a guest the same answer for the same program.
@@ -137,7 +136,7 @@ internal sealed class SourceProvider(JsCompileRequest compileRequest, UniversalF
     private VmArtifactProviderAnswer Unanswered(
         IReadOnlyList<JsScriptUnit> scripts, IReadOnlyList<JsModuleUnit> modules)
     {
-        if (compileRequest.Form is JsOutputForm.Native or JsOutputForm.Value or JsOutputForm.ValueFlat)
+        if (compileRequest.Form is JsOutputForm.Native)
         {
             var bytecode = JsCompiler.Compile(
                 scripts, modules, compileRequest with { Form = JsOutputForm.Bytecode, Backend = string.Empty });

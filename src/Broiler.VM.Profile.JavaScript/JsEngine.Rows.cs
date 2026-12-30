@@ -64,9 +64,9 @@ internal sealed partial class JsEngine
     // Broiler-Human:        PENDING
     private long owed;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=BC9F6E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=8F81BF
     // Broiler-Human:        PENDING
-    private readonly Stack<JsNativeActivation> spare = new();
+    private readonly Stack<JsActivation> spare = new();
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=585425
     // Broiler-Falsified-If: an instruction run is charged twice or not at all
@@ -83,10 +83,10 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Runs <paramref name="root"/> from <paramref name="pc"/> to its end, its operands below <paramref name="sp"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=5D8FFA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=AD26FE
     // Broiler-Falsified-If: a frame this run pushed still stands when it returns or throws
     // Broiler-Human:        PENDING
-    internal void RunRows(JsNativeActivation root, int pc, int sp)
+    internal void RunRows(JsActivation root, int pc, int sp)
     {
         var top = root;
 
@@ -130,10 +130,10 @@ internal sealed partial class JsEngine
     /// Whether a frame of this run has a handler for a throw out of the one on top. Where none has, what the run
     /// owes is charged.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=6320BA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=EE5F31
     // Broiler-Falsified-If: it answers false while a handler of the run covers the instruction its frame stands at
     // Broiler-Human:        PENDING
-    private bool Handled(JsNativeActivation root, JsNativeActivation top)
+    private bool Handled(JsActivation root, JsActivation top)
     {
         while (true)
         {
@@ -155,14 +155,14 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>An activation to fill in.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=3148C3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=C52F1D
     // Broiler-Human:        PENDING
-    private JsNativeActivation Rent(JsProgram program, int unitIndex, int height, JsEnvironment? environment, JsValue thisValue, JsValue[] arguments,
+    private JsActivation Rent(JsProgram program, int unitIndex, int height, JsEnvironment? environment, JsValue thisValue, JsValue[] arguments,
         JsScriptFunction? self, JsValue newTarget, JsCell? thisBinding)
     {
         if (!spare.TryPop(out var act))
         {
-            var made = new JsNativeActivation(this, program, unitIndex, environment, thisValue, arguments, self, newTarget, thisBinding, null)
+            var made = new JsActivation(this, program, unitIndex, environment, thisValue, arguments, self, newTarget, thisBinding, null)
             {
                 Prepaid = true,
                 Scopes = new List<JsEnvironment>(4) { environment! },
@@ -201,10 +201,10 @@ internal sealed partial class JsEngine
     internal bool OverCells { get; init; }
 
     /// <summary>Takes an activation back. Nothing it held is kept alive by it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=80319B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=74DF32
     // Broiler-Falsified-If: an activation a frame still runs is given to another call
     // Broiler-Human:        PENDING
-    private void Return(JsNativeActivation act, int height)
+    private void Return(JsActivation act, int height)
     {
         if (spare.Count >= SpareMost || act.Stack.Length > 1024)
         {
@@ -231,10 +231,10 @@ internal sealed partial class JsEngine
     /// Enters a guest function as a frame over <paramref name="caller"/>: what <see cref="Call"/>, <see cref="Invoke"/> and
     /// <see cref="Execute"/> do between them for one.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=BDB28F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=52F858
     // Broiler-Falsified-If: the function is entered with another receiver, scope, realm, referrer, depth or charge than a call through the host gives it
     // Broiler-Human:        PENDING
-    private JsNativeActivation Push(JsNativeActivation caller, JsScriptFunction function, JsValue thisValue, ReadOnlySpan<JsValue> operands, JsValue newTarget, JsObject? made)
+    private JsActivation Push(JsActivation caller, JsScriptFunction function, JsValue thisValue, ReadOnlySpan<JsValue> operands, JsValue newTarget, JsObject? made)
     {
         EnterFrame();
 
@@ -272,10 +272,10 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Leaves the frame on top and answers the one below it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=68E80B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=53CA87
     // Broiler-Falsified-If: something Push set is left as it was during the call
     // Broiler-Human:        PENDING
-    private JsNativeActivation Pop(JsNativeActivation act)
+    private JsActivation Pop(JsActivation act)
     {
         var caller = act.Caller!;
         PopSite();
@@ -311,10 +311,10 @@ internal sealed partial class JsEngine
     /// stepped through that body. The offset is stored before an arm runs, so a throw, a stack trace and a
     /// handler search all find the frame at the instruction that threw.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=709DDE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=6A57C9
     // Broiler-Falsified-If: an arm answers another value, another order of effects or another strictness than the dispatch body's arm
     // Broiler-Human:        PENDING
-    private void Rows(JsNativeActivation root, ref JsNativeActivation top, int pc, int sp)
+    private void Rows(JsActivation root, ref JsActivation top, int pc, int sp)
     {
         var act = top;
         var counted = counts is not null;
@@ -750,20 +750,20 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Runs the instruction <paramref name="act"/> stands at in the dispatch body; a throw nothing in the unit catches escapes.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=7F8F82
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=67C965
     // Broiler-Falsified-If: it runs an instruction other than the one at the activation's offset
     // Broiler-Human:        PENDING
-    internal void StepOne(JsNativeActivation act) => _ = ExecuteCore<JsStepOne>(
+    internal void StepOne(JsActivation act) => _ = ExecuteCore<JsStepOne>(
         act.Program, act.UnitIndex, act.Environment, act.ThisValue, act.Arguments, act.Self, act.NewTarget, act.ThisBinding, act.Frame, act);
 
     /// <summary>
     /// Leaves a frame that asked for a call in its place, and makes that call for the frame below, whose operand
     /// it is.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=DB324A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=47F5EB
     // Broiler-Falsified-If: the answer of the call is pushed anywhere but where the frame's own would have been
     // Broiler-Human:        PENDING
-    private JsNativeActivation Unwound(JsNativeActivation act)
+    private JsActivation Unwound(JsActivation act)
     {
         var (callee, receiver, arguments) = tail;
         tail = default;

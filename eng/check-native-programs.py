@@ -10,7 +10,8 @@ instructions. For every third program that ends, the smallest allowance of fuel 
 native form has to complete on it and be refused on one less (`--fuel-every`). Each runs once more with the instance's memory collected at
 every routine and written over (`--stress-every`), and has to say the same.
 
-The programs of src/tests/forms/diagnostics run in both forms too: stacks and uncaught errors have to be the same, and the clock has to end what does
+The programs of src/tests/forms/frames are compared as those made at random are, what they come to included. The programs of
+src/tests/forms/diagnostics run in both forms too: stacks and uncaught errors have to be the same, and the clock has to end what does
 not end by itself.
 
 A program that differs is written to --keep, and its seed says how to make it again. No program is kept otherwise.
@@ -28,7 +29,6 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLI = "Broiler.VM.Composition.JavaScript.Cli"
 FUEL = 30_000_000
-
 
 CONST=['0','1','2','-1','0.5','1e21','-0','NaN','Infinity','4294967296','2147483648','3','7','255']
 ARGS=['0','1','-3','2.5','NaN','-0','1e10','"5"','"x"','undefined','null','true','5n','{valueOf(){return 4}}','[7]','()=>1']
@@ -80,7 +80,6 @@ def numbers(r):
             al=[r.choice(ARGS[:7]) if r.random()<.75 else r.choice(ARGS) for _ in range(r.randrange(n,n+2) if r.random()<.9 else 0)]
             calls.append(f"try {{ print('f{f}', show(f{f}({', '.join(al)}))); }} catch (e) {{ print('f{f}', e.name, e.message); }}")
     return '\n'.join(out+calls)
-
 
 def scopes(r):
     """Closures, scopes, loops whose variable is captured, handlers, calls in tail position, generators, `arguments`, dead zones."""
@@ -140,7 +139,6 @@ def scopes(r):
             else: out.append(f"left = 60; try {{ log('{nm}', {c if r.random()<.85 else 'new '+c}); }} catch (x) {{ log('E', x && x.name || x); }}")
     out.append("for (const f of fs.slice(0, 20)) { try { log(f()); } catch (x) { log(x.name); } }")
     return '\n'.join(out)
-
 
 def language(r):
     """Classes, literals, patterns, iterators left early, generators and async functions resumed every way, `with` and `eval`."""
@@ -353,7 +351,6 @@ def language(r):
 
     return "\n".join(text) + "\n"
 
-
 def closures(r):
     """Functions that keep each other's variables, are kept by objects and the library, and are called with too few and too many arguments, deep and through throws."""
     names = [0]
@@ -471,7 +468,6 @@ def closures(r):
 
     text.append("for (let i = 0; i < later.length && i < 40; i++) { budget = 50; log(attempt(later[i])); } log(kept.length, later.length);")
     return "\n".join(text) + "\n"
-
 
 def objects(r):
     """The same few instructions over objects of many layouts, whose prototypes, layouts, elements and attributes change between one access and the next."""
@@ -652,7 +648,6 @@ def objects(r):
     text.append("lines = 0; for (const o of pool) attempt(() => log(o, Object.getOwnPropertyNames(o).join(), o.a, o.b, o.length));")
     return "\n".join(text) + "\n"
 
-
 def texts(r):
     """Texts made longer, cut, read by the unit and compared; the library's functions, called from places that got used to them while the program replaces them; and calls through `call` and `apply`."""
     def text():
@@ -744,15 +739,13 @@ def texts(r):
         f"try {{ log(attempt(() => {uses[name]})); }} finally {{ {on}.{name} = old.{name}; }} }}" for name, on in owner.items()]
     return "\n".join(text_) + "\n"
 
-
 def run(host, form, program, fuel=FUEL, *options):
     ran = subprocess.run(
-        [*host, "--quiet", "--count", form, *options, "--fuel", str(fuel), "--wall", "60000", program],
+        [*host, *(() if program.startswith(FRAMES) else ("--quiet",)), "--count", form, *options, "--fuel", str(fuel), "--wall", "60000", program],
         capture_output=True, text=True, encoding="utf-8", errors="replace")
     counted = re.search(r"instructions emitted=(\d+) routine=(\d+) dispatched=(\d+)", ran.stderr)
     said = re.sub(r"broiler-js:( +(routine|dispatched)| instructions emitted).*\n", "", ran.stderr)
     return ran.returncode, ran.stdout, said, sum(map(int, counted.groups())) if counted else -1
-
 
 def compare(host, seed, folder, every, stress):
     makes = (numbers, scopes, language, closures, objects, texts)
@@ -766,6 +759,11 @@ def compare(host, seed, folder, every, stress):
     with open(program, "w", encoding="utf-8", newline="\n") as file:
         file.write(text)
 
+    why, one = judge(host, program, every and turn % every == 0, stress and turn % stress == 0)
+    return seed, text, why, one[1].count("\n"), "SyntaxError" in one[2][:200]
+
+def judge(host, program, smallest, stressed, most=4_000_000):
+    """Why the two forms do not agree about a program, or none; and what it is in bytecode."""
     one, two = run(host, "--ubc", program), run(host, "--native", program)
     why = None
     ended = one[0] != 5
@@ -775,8 +773,8 @@ def compare(host, seed, folder, every, stress):
         why = f"exit {one[0]} and {two[0]}; " + next((f"`{a[:100]}` in bytecode, `{b[:100]}` in native" for a, b in lines if a != b), "one says more")
     elif ended and one[3] != two[3]:
         why = f"{one[3]} instructions in bytecode, {two[3]} in native"
-    elif ended and every and turn % every == 0:
-        low, high = 1, 4_000_000
+    elif ended and smallest:
+        low, high = 1, most
 
         if run(host, "--ubc", program, high)[:2] == one[:2]:
             while low < high:
@@ -788,7 +786,7 @@ def compare(host, seed, folder, every, stress):
             elif run(host, "--native", program, low - 1)[:2] == one[:2]:
                 why = f"native completed on less than {low}, the smallest fuel bytecode completes on"
 
-    if why is None and stress and turn % stress == 0:
+    if why is None and stressed:
         # What nothing roots is collected at every routine and written over, and the program has to say the same.
         three = run(host, "--native", program, FUEL, "--handle-stress")
 
@@ -797,8 +795,7 @@ def compare(host, seed, folder, every, stress):
             lines = zip((one[1] + one[2]).split("\n"), (three[1] + three[2]).split("\n"))
             why = f"under stress: exit {one[0]} and {three[0]}; " + next((f"`{a[:100]}` in bytecode, `{b[:100]}` in native" for a, b in lines if a != b), "one says more")
 
-    return seed, text, why, one[1].count("\n"), "SyntaxError" in one[2][:200]
-
+    return why, one
 
 # What a loop may do a hundred thousand times over without a routine being called for each: the functions emitted code acts for itself, and the lengths it reads. That the forms agree
 # says nothing of this, for the routine gives the same answer. The loop stands in the deepest frame the program has been in, where no call before it left anything behind.
@@ -806,7 +803,6 @@ KEPT = [
     "Math.floor(i + 0.5)", "Math.ceil(i + 0.5)", "Math.trunc(i + 0.5)", "Math.round(i + 0.5)", "Math.sqrt(i)", "Math.abs(-i)", "Math.max(i, 3)", "Math.min(i, 3)", "text.charCodeAt(i & 3)",
     "text.charAt(i & 3)", "String.fromCharCode(65 + i % 26)", "list.push(i)", "(list.push(i), list.pop())", "text.length", "list.length", "bytes.length", "text.charAt(i & 3) === 'b'", "text === other", "text == other", "text !== 'abcx'",
 ]
-
 
 def kept(host, folder):
     """Prints which of the loops above called a routine as often as they went round, or nearly."""
@@ -829,9 +825,8 @@ def kept(host, folder):
     print(f"{len(KEPT)} loops of what emitted code does itself, {leaving} leave it")
     return leaving
 
-
 TOLD = os.path.join(ROOT, "src", "tests", "forms", "diagnostics")
-
+FRAMES = os.path.join(ROOT, "src", "tests", "forms", "frames")
 
 def told(host, name):
     """Why what one of the diagnostics programs says, or when it is stopped, depends on the form; or none."""
@@ -862,7 +857,6 @@ def told(host, name):
         return f"exit {one[0]}, after {slow:.1f} s in bytecode and {fast:.1f} s in native"
 
     return None
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -904,6 +898,18 @@ def main():
                 print(f"differs in what is said: {name}: {why}", flush=True)
 
         print(f"{len(names)} programs of stacks, uncaught errors and endless loops, compared between the forms")
+        names = sorted(name for name in os.listdir(FRAMES) if name.endswith((".js", ".mjs")) and name != "lib.mjs")
+
+        for name, (why, one) in zip(names, pool.map(lambda name: judge(host, os.path.join(FRAMES, name), arguments.fuel_every, arguments.stress_every, 200_000), names)):
+            # One that did not end, or that said nothing, compared nothing.
+            if why is None and (one[0] == 5 or not (one[1] + one[2]).strip() or name.startswith("recursion-") and "RangeError at depth " not in one[1]):
+                why = f"exit {one[0]} and `{(one[1] + one[2])[:100]}` in either form, which is not what it is there for"
+
+            if why:
+                differing += 1
+                print(f"differs in its frames: {name}: {why}", flush=True)
+
+        print(f"{len(names)} programs that enter, leave and resume frames in every way there is, compared between the forms")
 
     print(f"{arguments.programs} programs, {lines} lines printed by them, {differing} differ between the forms")
 
@@ -913,7 +919,6 @@ def main():
         return 1
 
     return 1 if differing or leaving else 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

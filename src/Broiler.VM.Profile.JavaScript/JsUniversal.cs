@@ -332,7 +332,7 @@ public static class JsUniversal
     }
 
     /// <summary>Marks every instruction some path reaches with its operand height, and finds the greatest.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=85A367
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=A192EA
     // Broiler-Falsified-If: an instruction control can reach keeps no height
     // Broiler-Human:        PENDING
     private static bool TryReach(
@@ -367,7 +367,7 @@ public static class JsUniversal
 
                     heights[at] = height;
                     var opcode = (JsOpcode)code[at];
-                    var operand = JsOpcodes.Shape(opcode) == JsOperandShape.None ? 0 : JsValueWindows.Operand(code, at, opcode);
+                    var operand = JsOpcodes.Shape(opcode) == JsOperandShape.None ? 0 : JsOperandReads.Operand(code, at, opcode);
                     JsOpcodes.TryDescribe(opcode, operand, out var pops, out var pushes);
 
                     if (height < pops)
@@ -428,7 +428,7 @@ public static class JsUniversal
     };
 
     /// <summary>Writes the instruction at <paramref name="at"/>, noting where a code target is to be patched.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=037FCF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1DD974
     // Broiler-Falsified-If: an instruction is written with another opcode or operand than the JavaScript instruction at its offset has
     // Broiler-Human:        PENDING
     private static void Write(byte[] source, int at, List<byte> code, List<(int At, int Target)> fixes)
@@ -456,7 +456,7 @@ public static class JsUniversal
 
         if (JsOpcodes.HasCodeTarget(opcode))
         {
-            fixes.Add((code.Count, (int)JsValueWindows.Operand(source, at, opcode)));
+            fixes.Add((code.Count, (int)JsOperandReads.Operand(source, at, opcode)));
         }
 
         for (var index = 1; index < JsOpcodes.InstructionWidth(opcode); index++)
@@ -1108,7 +1108,7 @@ internal sealed class JsUniversalPlane(JsValue[] stack) : IUbcValuePlane
 internal readonly struct JsFamily : IUbcFamily
 {
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2CC25C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=A82721
     // Broiler-Falsified-If: it answers that control goes on at an instruction other than the one the engine stopped at
     // Broiler-Human:        PENDING
     public static UbcStatus Handle(ref UbcActivation activation, byte familyOpcode, ulong operand)
@@ -1137,7 +1137,7 @@ internal readonly struct JsFamily : IUbcFamily
         if (activation.Pc >= map.RowsFrom[act.UnitIndex])
         {
             engine.RunRows(act, pc, activation.ValueArgs +
-                (opcode == JsOpcode.YieldDelegate && act.Frame is { Delegating: true } ? 0 : JsValueWindows.Pops(code, pc)));
+                (opcode == JsOpcode.YieldDelegate && act.Frame is { Delegating: true } ? 0 : JsOperandReads.Pops(code, pc)));
             return UbcStatus.Leave;
         }
 
@@ -1154,7 +1154,7 @@ internal readonly struct JsFamily : IUbcFamily
 
         // A `yield*` that is resumed took its operand when it began, and goes on below where it stood.
         act.Sp = activation.ValueArgs +
-            (opcode == JsOpcode.YieldDelegate && act.Frame is { Delegating: true } ? 0 : JsValueWindows.Pops(code, pc));
+            (opcode == JsOpcode.YieldDelegate && act.Frame is { Delegating: true } ? 0 : JsOperandReads.Pops(code, pc));
         act.Landed = false;
         engine.StepOne(act);
 
