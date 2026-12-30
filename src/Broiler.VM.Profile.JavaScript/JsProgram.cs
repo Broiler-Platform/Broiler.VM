@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   21
-// Annotated:        21/21
-// Exempt:           49
-// Human-reviewed:   0/21
+// Relevant units:   20
+// Annotated:        20/20
+// Exempt:           47
+// Human-reviewed:   0/20
 // IP risk:          Low
-// Security risk:    Critical
-// Criteria:         5/4
+// Security risk:    Medium
+// Criteria:         1/0
 // Resource impact:  2/10 max
-// Unverified:       21
+// Unverified:       20
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -251,7 +251,7 @@ internal readonly struct JsEntry(string name, uint unit)
 internal sealed class JsProgram : IVmVerifiedState
 {
     /// <summary>Creates a verified program.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=300E7C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=330BEB
     // Broiler-Human:        PENDING
     internal JsProgram(
         JsValue[] constants,
@@ -272,9 +272,7 @@ internal sealed class JsProgram : IVmVerifiedState
         JsNativeSymbolRow[]? nativeSymbols = null,
         JsEvalMap? evalMap = null,
         Dictionary<int, JsScriptDeclaration>? scriptDeclarations = null,
-        Dictionary<int, string>? scriptReferrers = null,
-        bool nativeValueForm = false,
-        JsNativeProgramImage? nativeValueImage = null)
+        Dictionary<int, string>? scriptReferrers = null)
     {
         Constants = constants;
         Names = names;
@@ -296,80 +294,7 @@ internal sealed class JsProgram : IVmVerifiedState
         EvalMap = evalMap;
         ScriptDeclarations = scriptDeclarations;
         ScriptReferrers = scriptReferrers;
-        NativeValueForm = nativeValueForm;
-        NativeValueImage = nativeValueImage;
-        valuePlans = nativeValueImage is null ? [] : new JsValueUnitPlan?[functions.Length];
     }
-
-    /// <summary>The value-form plans made so far, one slot per code unit, filled on a unit's first entry.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=186958
-    // Broiler-Human:        PENDING
-    private readonly JsValueUnitPlan?[] valuePlans;
-
-    /// <summary>The handler offsets of the value image, grouped once, on the first plan made.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=20E927
-    // Broiler-Human:        PENDING
-    private JsBaselineHandlerOffsets? valueHandlerOffsets;
-
-    /// <summary>The image a value-form payload was scanned against, or nothing for any other program.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=CD352E
-    // Broiler-Falsified-If: this differs from the image the verifier scanned and re-emitted the value-form payload against
-    // Broiler-Human:        PENDING
-    internal JsNativeProgramImage? NativeValueImage { get; }
-
-    /// <summary>
-    /// The value plan of one code unit - its heights, its region and its residency - made from the image the
-    /// payload was scanned against the first time the unit is entered, or nothing where there is none.
-    /// </summary>
-    /// <remarks>
-    /// <b>A PROGRAM IS SHARED, SO A PLAN IS PUBLISHED ONCE AND NEVER REPLACED.</b> Two threads that plan one
-    /// unit at once make two equal plans, because the plan is a pure function of the image, and the first
-    /// published is the one both read.
-    /// </remarks>
-    /// <param name="unitIndex">The code unit.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=F5F5D6
-    // Broiler-Falsified-If: it answers a plan other than the one the template scan held the unit's payload to, or replaces a published plan
-    // Broiler-Human:        PENDING
-    internal JsValueUnitPlan? ValuePlan(int unitIndex)
-    {
-        if (NativeValueImage is null || (uint)unitIndex >= (uint)valuePlans.Length)
-        {
-            return null;
-        }
-
-        var published = Volatile.Read(ref valuePlans[unitIndex]);
-
-        if (published is not null)
-        {
-            return published;
-        }
-
-        var offsets = Volatile.Read(ref valueHandlerOffsets);
-
-        if (offsets is null)
-        {
-            offsets = JsBaselineBlocks.GroupHandlerOffsets(NativeValueImage);
-            Interlocked.CompareExchange(ref valueHandlerOffsets, offsets, null);
-        }
-
-        if (!JsValueLayout.TryPlan(NativeValueImage, unitIndex, offsets.Of(unitIndex), NativeValueImage.ResidentBindings, out var plan, out _))
-        {
-            return null;
-        }
-
-        return Interlocked.CompareExchange(ref valuePlans[unitIndex], plan, null) ?? plan;
-    }
-
-    /// <summary>Whether the emitted code is the value form rather than the manifest's own native form.</summary>
-    /// <remarks>
-    /// <b>It is the emitted-code header's form byte, carried as the verifier read it</b>, so an instance
-    /// enters the value form's helpers exactly when the payload was scanned and re-emitted as the value
-    /// form (JSD-0035 section 9).
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=942D8A
-    // Broiler-Falsified-If: this differs from the form byte of the emitted code section the verifier scanned
-    // Broiler-Human:        PENDING
-    internal bool NativeValueForm { get; }
 
     /// <summary>The eval scope map the artifact carries, or nothing.</summary>
     /// <remarks>
@@ -504,11 +429,19 @@ internal sealed class JsProgram : IVmVerifiedState
     // Broiler-Human:        PENDING
     internal JsNativeSymbolRow[] NativeSymbols { get; }
 
-    /// <summary>The armed mapping of <see cref="NativeCode"/>, once an engine of the baseline form mapped it.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Critical; Resources=4; Fingerprint=F05E06
-    // Broiler-Falsified-If: this is written more than once for one program, or holds a mapping that is not armed
+    /// <summary>The program's universal half, when it came in the universal container; null otherwise.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=EF5CBB
     // Broiler-Human:        PENDING
-    internal JsNativePage? NativePage;
+    internal JsUniversalProgram? Universal { get; set; }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E43854
+    // Broiler-Human:        PENDING
+    private static int serials;
+
+    /// <summary>A number that spreads the instructions of different programs over a table.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1AB97D
+    // Broiler-Human:        PENDING
+    internal int Serial { get; } = System.Threading.Interlocked.Add(ref serials, 7919) & 0x3FFFFFFF;
 
     /// <summary>The module records, empty when the artifact carries none.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=68CF90

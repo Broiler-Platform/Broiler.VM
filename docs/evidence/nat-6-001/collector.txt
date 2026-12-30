@@ -1,0 +1,9 @@
+# The native form while collectors run, over programs of eng/check-native-programs.py, against the bytecode form left alone.
+# The build is 97391afc with collector.patch, which adds to each of the 132 entry points of managed code a forced, compacting .NET
+# collection, and a thread that makes such collections one after another. Compared: output, exit code, instructions executed.
+== a .NET collection at every crossing
+30 programs, 258532 crossings, 258638 collections, 0 differ
+== a thread that collects without pause
+12 programs, 95715 crossings, 1823022 collections, 0 differ
+== a .NET collection at every crossing, and the instance's own at every routine with what it gives back written over (--handle-stress)
+12 programs, 122640 crossings, 122688 collections, 0 differ

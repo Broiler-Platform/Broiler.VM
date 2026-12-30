@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   11
-// Annotated:        11/11
+// Relevant units:   12
+// Annotated:        12/12
 // Exempt:           3
-// Human-reviewed:   0/11
+// Human-reviewed:   0/12
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         6/6
+// Criteria:         7/7
 // Resource impact:  4/10 max
-// Unverified:       11
+// Unverified:       12
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -139,6 +139,12 @@ internal sealed class WasmMemoryInstance
     // Broiler-Falsified-If: a span taken here is held across a growth, or covers bytes outside the current array
     // Broiler-Human:        PENDING
     internal System.Span<byte> Bytes => bytes;
+
+    /// <summary>The pinned array itself, for emitted code, which is given it again after every routine it calls.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=56FFE7
+    // Broiler-Falsified-If: the array is not pinned, or is one a growth has replaced
+    // Broiler-Human:        PENDING
+    internal byte[] Held => bytes;
 
     /// <summary>How many pages the memory currently holds.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F46F93

@@ -1,0 +1,16 @@
+Six faults planted in scratch copies of the emitter or its runner, one at a time, and what the fixture composition's checks said.
+None is in the tree. Seeds are of the check `native-random-modules`; `|` parts the answers of an instance's first and second run.
+
+1. one-byte-past     the context's length of region zero is one more than the memory's
+   FAIL seed 822, Fuel 60000: a trap out of bounds as bytecode, an exhausted call depth in the native form
+2. stale-region      the region's address is not read again after a routine
+   FAIL seed 13, Fuel 60000: the memory's digest differs
+3. depth-free        a frame is pushed whether or not its depth is paid for
+   FAIL seed 4, Fuel 60000: 'CeilingReached CallDepth' as bytecode, 'AllowanceExhausted Fuel' in the native form
+4. any-type          a call through the table compares the type's index and not its class
+   FAIL seed 8, Fuel 60000: an exhausted call depth as bytecode, a trap of another type in the native form
+5. trap-elsewhere    a trap leaves with the index of the instruction before
+   FAIL seed 2, Fuel 60000: the same trap at 1:741 as bytecode and at 1:736 in the native form
+6. locals-kept       a unit with one local beside its parameters does not clear it
+   not met at first: no program made had such a unit. The generator was widened, and then:
+   FAIL seed 405, Fuel 60000: a global differs

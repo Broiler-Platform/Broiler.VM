@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   17
-// Annotated:        17/17
-// Exempt:           1
-// Human-reviewed:   0/17
+// Relevant units:   24
+// Annotated:        24/24
+// Exempt:           4
+// Human-reviewed:   0/24
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         10/8
+// Criteria:         16/14
 // Resource impact:  5/10 max
-// Unverified:       17
+// Unverified:       24
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -26,7 +26,6 @@ namespace Broiler.VM.Profile.JavaScript;
 // Broiler-Human:        PENDING
 internal sealed partial class JsEngine
 {
-
     // ---- calling -------------------------------------------------------------------------------
 
     /// <summary>Calls <paramref name="callee"/>, whatever kind of callable it is.</summary>
@@ -106,11 +105,8 @@ internal sealed partial class JsEngine
     /// backstops, and the depth it takes.
     /// </summary>
     /// <remarks>
-    /// <b>ONE METHOD BECAUSE TWO PATHS MAKE A CALL</b>: <see cref="Call"/>, and the value form's direct call
-    /// (JSD-0035 section 6, stage JSV-3), which makes exactly this call's checks, in this order, before it
-    /// enters its callee's emitted code - so the charge, the stack probe, the <c>RangeError</c> at the
-    /// counted bound and the call-depth ceiling are one text for both, and a value-form recursion answers
-    /// the interpreter's error at the interpreter's depth.
+    /// <b>One text for every call the engine makes itself</b>: the charge, the stack probe, the
+    /// <c>RangeError</c> at the counted bound and the call-depth ceiling, in this order.
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=4854FB
     // Broiler-Falsified-If: a call that passes it has not been charged, has not been probed, is past the counted bound without a RangeError, or has not taken one depth that LeaveCall gives back
@@ -126,7 +122,7 @@ internal sealed partial class JsEngine
     /// The two backstops and the depth a call takes, after its charge: the stack probe, the counted bound's
     /// <c>RangeError</c>, and the call-depth ceiling.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=015600
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=AB27F1
     // Broiler-Falsified-If: a call that passes it has not been probed, is past the counted bound without a RangeError, or has not taken one depth that LeaveCall gives back
     // Broiler-Human:        PENDING
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -152,6 +148,15 @@ internal sealed partial class JsEngine
             throw StackBackstopReached();
         }
 
+        DeepenCall();
+    }
+
+    /// <summary>One level more, for a call that takes no host stack: refused where a host call would be.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D76A32
+    // Broiler-Falsified-If: a call past the guest's ceiling or the host's is let through
+    // Broiler-Human:        PENDING
+    private void DeepenCall()
+    {
         if (depth >= MaximumCallDepth && !reportingDepth)
         {
             // THE REPORT NEEDS FRAMES OF ITS OWN, and refusing them is what turned this bound into
@@ -172,23 +177,102 @@ internal sealed partial class JsEngine
             }
         }
 
-        if (!meter.TryCharge(VmBudgetDimension.CallDepth, 1))
-        {
-            throw new JsAbort(JsAbortKind.Exhausted, "the call-depth ceiling was reached");
-        }
-
+        ChargeDepth();
         depth++;
     }
 
+    /// <summary>What a frame of a run is charged on entry: a call, less the check of a stack it does not use.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F2A7B7
+    // Broiler-Falsified-If: a guest call that is a frame is charged otherwise than one through the host
+    // Broiler-Human:        PENDING
+    private void EnterFrame()
+    {
+        owed += (long)CallCharge;
+        DeepenCall();
+    }
+
+    // Levels charged to the call-depth dimension and levels in use. A level just left is kept for the next
+    // call, a few at most, so that a loop of calls does not go to the meter twice for each.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B759FD
+    // Broiler-Falsified-If: it is above the levels in use when the engine is not running
+    // Broiler-Human:        PENDING
+    private int depthHeld;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=E3AEBB
+    // Broiler-Falsified-If: it is not the number of calls that stand
+    // Broiler-Human:        PENDING
+    private int depthUsed;
+
+    // The levels a run over cells was given to enter frames with by itself, which are kept while it runs.
+    private int depthFloor;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D56F40
+    // Broiler-Human:        PENDING
+    private const int DepthKept = 32;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=6CD031
+    // Broiler-Falsified-If: a level the meter refuses is entered
+    // Broiler-Human:        PENDING
+    private void ChargeDepth()
+    {
+        if (depthUsed == depthHeld)
+        {
+            if (!meter.TryCharge(VmBudgetDimension.CallDepth, 1))
+            {
+                throw new JsAbort(JsAbortKind.Exhausted, "the call-depth ceiling was reached");
+            }
+
+            depthHeld++;
+        }
+
+        depthUsed++;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F1A138
+    // Broiler-Falsified-If: a level is given back twice, or kept once no call stands
+    // Broiler-Human:        PENDING
+    private void ReleaseDepth()
+    {
+        depthUsed--;
+
+        if (depthUsed == 0 || depthHeld - depthUsed > DepthKept)
+        {
+            var kept = Math.Max(depthUsed, depthFloor);
+
+            if (depthHeld > kept)
+            {
+                meter.ReportReleased(VmBudgetDimension.CallDepth, (ulong)(depthHeld - kept));
+                depthHeld = kept;
+            }
+        }
+    }
+
     /// <summary>Gives back the depth <see cref="EnterCall"/> took, however the call ended.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=0C6441
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=5C07BD
     // Broiler-Falsified-If: it is run other than once for each EnterCall that returned
     // Broiler-Human:        PENDING
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void LeaveCall()
     {
         depth--;
-        meter.ReportReleased(VmBudgetDimension.CallDepth, 1);
+        ReleaseDepth();
+    }
+
+    /// <summary>Calls a built-in of the running realm that keeps none of its arguments, wherever they are.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=6CC6A7
+    // Broiler-Human:        PENDING
+    private JsValue CallDirect(JsNativeFunction native, JsValue thisValue, System.ReadOnlySpan<JsValue> arguments)
+    {
+        EnterCall();
+
+        try
+        {
+            return native.CallDirect(this, thisValue, arguments);
+        }
+        finally
+        {
+            LeaveCall();
+        }
     }
 
     /// <summary>Constructs with <paramref name="callee"/>, which is also the <c>new.target</c>.</summary>
@@ -212,7 +296,7 @@ internal sealed partial class JsEngine
     /// language promises rather than a half-built object.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=E11FE0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=3D3BFE
     // Broiler-Human:        PENDING
     internal JsValue Construct(JsValue callee, JsValue[] arguments, JsValue newTarget)
     {
@@ -371,11 +455,7 @@ internal sealed partial class JsEngine
             }
         }
 
-        if (!meter.TryCharge(VmBudgetDimension.CallDepth, 1))
-        {
-            throw new JsAbort(JsAbortKind.Exhausted, "the call-depth ceiling was reached");
-        }
-
+        ChargeDepth();
         depth++;
 
         try
@@ -417,7 +497,7 @@ internal sealed partial class JsEngine
         finally
         {
             depth--;
-            meter.ReportReleased(VmBudgetDimension.CallDepth, 1);
+            ReleaseDepth();
         }
     }
 
@@ -548,7 +628,7 @@ internal sealed partial class JsEngine
     /// Runs one ordinary call frame, recording it while it runs when it is a sloppy plain
     /// function's, for the legacy <c>caller</c> and <c>arguments</c> (JSC-257).
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=9A151E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=6BB327
     // Broiler-Falsified-If: a recorded frame outlives its call, or a frame that is not a sloppy plain function's is recorded
     // Broiler-Human:        PENDING
     private JsValue ExecuteCall(JsScriptFunction function, JsCodeUnit unit, JsEnvironment environment, JsValue receiver, JsValue[] arguments, JsValue newTarget, JsCell? binding)
@@ -559,7 +639,7 @@ internal sealed partial class JsEngine
                 newTarget, binding, null, tailCalls: true);
         }
 
-        legacyFrames.Add(new LegacyFrame(function, arguments, environment, depth));
+        legacyFrames.Add(new LegacyFrame(function, arguments, arguments.Length, environment, depth));
 
         try
         {
@@ -573,27 +653,44 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>One running call of a sloppy plain function, and the depth it runs at.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=927B5B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=FFF91E
     // Broiler-Human:        PENDING
-    private readonly record struct LegacyFrame(JsScriptFunction Function, JsValue[] Arguments, JsEnvironment Environment, int Depth);
+    // The arguments of a frame that kept none: its parameters, as they are now.
+    private static JsValue[] Passed(JsEnvironment record, int count)
+    {
+        var arguments = new JsValue[count];
+
+        for (var at = 0; at < count; at++)
+        {
+            arguments[at] = record[at];
+        }
+
+        return arguments;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=46A13B
+    // Broiler-Human:        PENDING
+    private readonly record struct LegacyFrame(JsScriptFunction Function, JsValue[]? Arguments, int Count, JsEnvironment Holder, int Depth);
 
     /// <summary>The legacy <c>caller</c> of <paramref name="function"/>'s latest running call.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=68336F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=9915D3
     // Broiler-Falsified-If: it answers a strict function, a built-in, or a function that did not make the call
     // Broiler-Human:        PENDING
     internal JsValue LegacyCaller(JsScriptFunction function)
     {
-        for (var at = legacyFrames.Count - 1; at >= 0; at--)
+        var frames = LegacyFrames();
+
+        for (var at = 0; at < frames.Count; at++)
         {
             Charge(1);
 
-            if (!ReferenceEquals(legacyFrames[at].Function, function))
+            if (!ReferenceEquals(frames[at].Function, function))
             {
                 continue;
             }
 
-            return at > 0 && legacyFrames[at - 1].Depth == legacyFrames[at].Depth - 1
-                ? JsValue.Object(legacyFrames[at - 1].Function)
+            return at + 1 < frames.Count && frames[at + 1].Depth == frames[at].Depth - 1
+                ? JsValue.Object(frames[at + 1].Function)
                 : JsValue.Null;
         }
 
@@ -604,15 +701,14 @@ internal sealed partial class JsEngine
     /// The legacy <c>arguments</c> of <paramref name="function"/>'s latest running call: an
     /// arguments object for it, or <c>null</c> when it is not running.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=A2A2A5
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=CCBA64
     // Broiler-Falsified-If: it answers an object for a function that is not running, or for a call other than its latest
     // Broiler-Human:        PENDING
     internal JsValue LegacyArguments(JsScriptFunction function)
     {
-        for (var at = legacyFrames.Count - 1; at >= 0; at--)
+        foreach (var frame in LegacyFrames())
         {
             Charge(1);
-            var frame = legacyFrames[at];
 
             if (!ReferenceEquals(frame.Function, function))
             {
@@ -620,13 +716,14 @@ internal sealed partial class JsEngine
             }
 
             var unit = function.Program.Functions[function.Unit];
+            var record = frame.Holder;
 
             return JsValue.Object(
                 Realm.CreateArguments(
-                    frame.Arguments,
+                    frame.Arguments ?? Passed(record, frame.Count),
                     function,
                     false,
-                    unit.BindsParameters ? null : frame.Environment,
+                    unit.BindsParameters ? null : record,
                     (int)unit.ParameterCount));
         }
 
@@ -700,17 +797,13 @@ internal sealed partial class JsEngine
         return false;
     }
 
-
     /// <summary>The environment a call of <paramref name="function"/> enters with, its parameters copied in.</summary>
-    /// <remarks>
-    /// <b>SHARED WITH THE VALUE FORM'S DIRECT CALL</b> (stage JSV-3), which builds the callee's record exactly as
-    /// <see cref="Invoke"/> does before it opens the callee's region.
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=032BA1
+    /// <remarks><b>Shared with the calls the universal form makes within a run</b>, so that both build one record.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=08D4EC
     // Broiler-Falsified-If: a unit with a simple parameter list is entered with a parameter slot that is not its argument or undefined, or a unit that binds its own parameters with a slot that is not empty
     // Broiler-Human:        PENDING
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static JsEnvironment CallEnvironment(JsScriptFunction function, JsCodeUnit unit, JsValue[] arguments)
+    private static JsEnvironment CallEnvironment(JsScriptFunction function, JsCodeUnit unit, ReadOnlySpan<JsValue> arguments)
     {
         var environment = new JsEnvironment((int)unit.ScopeSlots, function.Environment);
 
@@ -738,7 +831,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>The receiver a call of <paramref name="function"/> runs with: its own, or the lexical one of an arrow.</summary>
-    /// <remarks><b>Shared with the value form's direct call</b>, for <see cref="CallEnvironment"/>'s reason.</remarks>
+    /// <remarks><b>Shared with the calls the universal form makes within a run</b>, for <see cref="CallEnvironment"/>'s reason.</remarks>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=89873B
     // Broiler-Falsified-If: a sloppy non-arrow function is entered with a primitive or nullish receiver, or a strict or arrow one with any receiver but the one the call supplied or the lexical one
     // Broiler-Human:        PENDING

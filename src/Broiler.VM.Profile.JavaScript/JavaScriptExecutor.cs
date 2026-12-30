@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   18
 // Annotated:        18/18
-// Exempt:           21
+// Exempt:           23
 // Human-reviewed:   0/18
 // IP risk:          Low
 // Security risk:    High
@@ -247,7 +247,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
     // Broiler-Human:        PENDING
     private readonly IJsHostSurface? hostSurface;
 
-    /// <summary>Whether a value-form instance's handle table compacts at every safepoint.</summary>
+    /// <summary>Whether an instance's memory is collected wherever it may be, and what is given back written over.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A942D9
     // Broiler-Falsified-If: an instance of this executor runs with a stress setting other than the one its descriptor was built with
     // Broiler-Human:        PENDING
@@ -259,9 +259,9 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
     // Broiler-Human:        PENDING
     private readonly bool sweepsFinalization;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=6BB511
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=BA22A6
     // Broiler-Human:        PENDING
-    internal JavaScriptExecutor(VmProfileId profileId, IVmExecutionEnvironment executionEnvironment, IJsHostSurface? surface = null, bool stress = false, bool sweeps = false, JsIntlTables? intl = null)
+    internal JavaScriptExecutor(VmProfileId profileId, IVmExecutionEnvironment executionEnvironment, IJsHostSurface? surface = null, bool stress = false, bool sweeps = false, JsIntlTables? intl = null, Broiler.VM.Ubc.IUbcUnitRunner? runner = null, Broiler.VM.Ubc.UbcInstructionCounts? instructionCounts = null)
     {
         ProfileId = profileId;
         environment = executionEnvironment;
@@ -269,7 +269,19 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
         handleStress = stress;
         sweepsFinalization = sweeps;
         intlTables = intl;
+        universalRunner = runner;
+        counts = instructionCounts;
     }
+
+    /// <summary>What counts the instructions of a program in the profile's own container, when the composition asked.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E79184
+    // Broiler-Human:        PENDING
+    private readonly Broiler.VM.Ubc.UbcInstructionCounts? counts;
+
+    /// <summary>What runs units of universal bytecode, when the descriptor is of that container.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=53EDAB
+    // Broiler-Human:        PENDING
+    private readonly Broiler.VM.Ubc.IUbcUnitRunner? universalRunner;
 
     /// <summary>The internationalization tables this executor's descriptor was built with, or nothing (JSD-0043).</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=747049
@@ -282,12 +294,12 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
     public VmProfileId ProfileId { get; }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=841DDA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=6DAF13
     // Broiler-Falsified-If: a handle this profile did not verify produces an instance
     // Broiler-Human:        PENDING
     public VmExecutionStep Instantiate(VmVerifiedArtifact artifact, CancellationToken cancellationToken)
     {
-        if (artifact.TryGetState(out var wide) && wide is JsProgram wideProgram)
+        if (artifact.TryGetState(out var wide) && JsUniversal.TryGetProgram(wide, out var wideProgram))
         {
             // THE ARM IS CHOSEN FROM WHAT THE ARTIFACT CARRIED AND FROM NOTHING ELSE. The form was
             // fixed when the artifact was compiled and pinned when it was verified, so this test
@@ -297,18 +309,13 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
             // never acquires it - which is the whole of this profile's one-form-per-handle
             // non-goal, written as a single `if`.
             //
-            // THE MANIFEST PICKS WHICH NATIVE ARM, BECAUSE THE TWO NATIVE FORMS ARE RUN BY DIFFERENT
-            // THINGS. A numeric artifact's code computes over slabs of doubles and is run by its own
-            // arm, which has no realm. A wide artifact's code is the baseline form - every block of
-            // instructions a call into the dispatch loop - and needs the engine, the realm and the
-            // guest stack, so it is instantiated by the same arm as bytecode and that arm enters the
-            // emitted code.
-            return JsNativeExecution.CarriesEmittedCode(wideProgram) &&
-                string.Equals(
-                    wideProgram.ManifestId, JsNumericManifest.ManifestId, System.StringComparison.Ordinal)
+            // MACHINE CODE IN THIS CONTAINER IS THE NUMERIC MANIFEST'S, which the verifier holds: it computes
+            // over slabs of doubles and is run by its own arm, which has no realm. The wide manifest's is
+            // the universal container's, and goes through the engine with its runner.
+            return JsNativeExecution.CarriesEmittedCode(wideProgram)
                 ? JsNativeExecution.Instantiate(wideProgram, environment)
                 : JsExecution.Instantiate(
-                    wideProgram, environment, hostSurface, cancellationToken, handleStress, sweepsFinalization, intlTables);
+                    wideProgram, environment, hostSurface, cancellationToken, handleStress, sweepsFinalization, intlTables, universalRunner, counts);
         }
 
         if (!artifact.TryGetState(out var state) || state is not JavaScriptProgram program)
@@ -335,7 +342,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=8FE15E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=80552B
     // Broiler-Falsified-If: an unknown entry point is reported as anything but a language fault, or a foreign instance state runs
     // Broiler-Human:        PENDING
     public VmExecutionStep Invoke(IVmInstanceState state, in VmInvocationRequest request, CancellationToken cancellationToken)
@@ -351,7 +358,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
         // handed the other's state and run it half-way.
         if (state is JsNativeInstance emitted)
         {
-            return JsNativeExecution.Invoke(ProfileId, emitted, in request);
+            return JsNativeExecution.Invoke(ProfileId, emitted, in request, counts);
         }
 
         if (state is not JavaScriptInstance instance)

@@ -1,0 +1,8 @@
+# A guest object holds a Map, and the Map holds the object. Peak resident size, one run each, with --live-bytes raised for every form,
+# of programs/cycle-through-library.js (400,000 passes) and of the same with 1,600,000 passes. Read while the prototype was built, and
+# judged by no clause. The first and the last row are of the builds the judgment compares; the two between are of builds it passed through.
+# build | 400,000 passes | 1,600,000 passes
+today's native form | 268 MiB | 268 MiB
+a stand-in keeps its block, and nothing more | 504 MiB | 1821 MiB
+a stand-in also holds what its block reaches, each collector going its own way | 484 MiB | 2457 MiB
+the same, and the .NET collector is asked where many blocks have only a stand-in left | 55 MiB | 55 MiB

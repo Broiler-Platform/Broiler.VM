@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   27
-// Annotated:        27/27
-// Exempt:           23
-// Human-reviewed:   0/27
+// Relevant units:   52
+// Annotated:        52/52
+// Exempt:           33
+// Human-reviewed:   0/52
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         16/13
+// Criteria:         35/32
 // Resource impact:  5/10 max
-// Unverified:       27
+// Unverified:       52
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -21,33 +21,6 @@ using Broiler.VM.Abstractions;
 using Broiler.VM.Ubc;
 
 namespace Broiler.VM.Emitter.Bytecode;
-
-/// <summary>One heap frame: its unit, the instruction it is at, where its locals start, and where its results go.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C9372D
-// Broiler-Human:        PENDING
-internal struct UbcFrame
-{
-    /// <summary>The program the unit belongs to: the instance's, or one a guest load answered with.</summary>
-    internal UbcVerifiedProgram Program;
-
-    /// <summary>The unit.</summary>
-    internal int Unit;
-
-    /// <summary>The instruction the frame is at; for a caller, the instruction that called.</summary>
-    internal int Index;
-
-    /// <summary>The frame's first word local.</summary>
-    internal int WordBase;
-
-    /// <summary>The frame's first value local.</summary>
-    internal int ValueBase;
-
-    /// <summary>Where the frame's word results go when it returns.</summary>
-    internal int ReturnWords;
-
-    /// <summary>Where the frame's value results go when it returns.</summary>
-    internal int ReturnValues;
-}
 
 /// <summary>
 /// The meter the loop and the family's handlers charge through: fuel is counted toward the family's
@@ -156,7 +129,7 @@ internal sealed class UbcLoopMeter : IVmMeter
 /// </summary>
 /// <remarks>
 /// <para>
-/// <b>One CLR frame whatever the guest's depth.</b> Frames are <see cref="UbcFrame"/> values in an
+/// <b>One CLR frame whatever the guest's depth.</b> Frames are <see cref="UbcFrameRecord"/> values in an
 /// array the operation owns; a call pushes one and a return pops one, and <c>CallDepth</c> is charged
 /// per push and released per pop, so a guest recursion is refused by the meter and never by the
 /// process's stack.
@@ -178,34 +151,79 @@ internal sealed class UbcLoopMeter : IVmMeter
 /// continuation outside any step, where nothing could give it back.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=5; Fingerprint=2D9DF7
+// Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=5; Fingerprint=D44C3E
 // Broiler-Falsified-If: an instruction's effect happens before its fuel is charged, a frame is pushed without CallDepth being charged, or a slot is read or written outside the heights the walk proved
 // Broiler-Human:        PENDING
-internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
+internal sealed class UbcInterpreter<TFamily> : UbcMachine where TFamily : struct, IUbcFamily
 {
-    // The bytes one heap frame occupies: a program reference and five integers, padded.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=37D7BA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=914772
     // Broiler-Human:        PENDING
-    private const int FrameBytes = 32;
+    private const int FrameBytes = UbcFrameRecord.Bytes;
 
     private readonly UbcInstance instance;
     private readonly UbcLoopMeter meter;
     private readonly IVmHostCapabilityInvoker capabilities;
     private ulong[] words = [];
     private IUbcValuePlane values = null!;
-    private UbcFrame[] frames = [];
+    private UbcFrameRecord[] frames = [];
     private int depth;
+
+    // The frames' programs. A frame has its caller's number, or the next one when it is of another program, so the
+    // numbers in use are the ones up to the top frame's.
+    private UbcVerifiedProgram[] programs = new UbcVerifiedProgram[1];
+
+    // How many frames CallDepth is charged for: the frames that stand, and in a native form whatever emitted code has
+    // since returned from, which it may push again without asking.
+    private int paid;
 
     // Set for a start unit's run: its return at the bottom frame completes the instantiation step and
     // asks the family for no completion payload, which nobody would read.
     private bool starting;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=FD4A38
+    // The native form's emitted code, or null for the loop itself.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=76F839
     // Broiler-Human:        PENDING
-    internal UbcInterpreter(UbcInstance instance, IVmMeter meter, IVmHostCapabilityInvoker capabilities, uint pollBound)
+    private readonly UbcCodeRunner? code;
+
+    // What executes each instruction is counted here, or null when nobody asked.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D174AC
+    // Broiler-Human:        PENDING
+    private readonly UbcInstructionCounts? counts;
+
+    // Whether an operation a native form drives goes on, and the step it ended with when it does not.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1226B9
+    // Broiler-Human:        PENDING
+    private bool running;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=639A2B
+    // Broiler-Human:        PENDING
+    private VmExecutionStep ended;
+
+    // Set for a run an IUbcUnitRunner started, the only one a handler may leave.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0C56EC
+    // Broiler-Human:        PENDING
+    private bool hosted;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=40CA5C
+    // Broiler-Human:        PENDING
+    private bool left;
+
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=8E7542
+    // Broiler-Human:        PENDING
+    internal UbcInterpreter(UbcInstance instance, IVmMeter meter, IVmHostCapabilityInvoker capabilities, uint pollBound, UbcCodeRunner? code, UbcInstructionCounts? counts)
+        : this(instance, new UbcLoopMeter(meter, pollBound), capabilities, code, counts)
     {
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=846958
+    // Broiler-Human:        PENDING
+    internal UbcInterpreter(UbcInstance instance, UbcLoopMeter meter, IVmHostCapabilityInvoker capabilities, UbcCodeRunner? code, UbcInstructionCounts? counts)
+    {
+        this.code = code;
+        this.counts = counts;
         this.instance = instance;
-        this.meter = new UbcLoopMeter(meter, pollBound);
+        this.meter = meter;
         this.capabilities = capabilities;
     }
 
@@ -282,7 +300,7 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
     }
 
     /// <summary>Restores a suspended operation's frames and planes and continues after the suspending row.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=31764D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=B3D7C1
     // Broiler-Falsified-If: a resumption continues with a plane other than the one captured, at an instruction other than the one after the suspending row, or with a frame standing whose depth is not charged
     // Broiler-Human:        PENDING
     internal VmExecutionStep Resume(UbcContinuation continuation)
@@ -301,7 +319,8 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
             return Stop();
         }
 
-        depth = continuation.Depth;
+        depth = paid = continuation.Depth;
+        programs = (UbcVerifiedProgram[])continuation.Programs.Clone();
         var length = Math.Max(depth, 4);
 
         if (!meter.Inner.TryCharge(VmBudgetDimension.AllocatedBytes, (ulong)length * FrameBytes) || !meter.Spend((ulong)depth))
@@ -309,11 +328,12 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
             return Finish(Stop());
         }
 
-        frames = new UbcFrame[length];
+        frames = FrameArray(length);
         Array.Copy(continuation.Frames, frames, depth);
 
         var top = frames[depth - 1];
-        var code = top.Program.Units[top.Unit];
+        var program = programs[top.Program];
+        var code = program.Units[top.Unit];
         values = TFamily.CreateValuePlane(0);
 
         // Every frame's extent, not the top's alone: a caller below may reach higher than its callee
@@ -323,7 +343,7 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
 
         for (var frame = 0; frame < depth; frame++)
         {
-            var unit = frames[frame].Program.Units[frames[frame].Unit];
+            var unit = programs[frames[frame].Program].Units[frames[frame].Unit];
             wordExtent = Math.Max(wordExtent, frames[frame].WordBase + unit.WordLocals + (int)unit.Unit.MaxWordHeight + 1);
             valueExtent = Math.Max(valueExtent, frames[frame].ValueBase + unit.ValueLocals + (int)unit.Unit.MaxValueHeight + 1);
         }
@@ -337,7 +357,7 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
         TFamily.RestoreValues(values, 0, continuation.Values);
 
         var activation = Activation();
-        activation.Program = top.Program;
+        activation.Program = program;
         activation.Unit = top.Unit;
         activation.Pc = code.Instructions[top.Index].Pc;
         activation.WordBase = top.WordBase;
@@ -351,17 +371,300 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
         return Run();
     }
 
-    /// <summary>The loop.</summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=5; Fingerprint=DB4E30
-    // Broiler-Falsified-If: a common row is executed with another meaning than Appendix A gives it, or a family status its row's kind does not admit is acted on rather than answered as a contract violation
+    /// <summary>Runs one unit from <paramref name="index"/> on <paramref name="plane"/> until a handler leaves.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=8682CA
+    // Broiler-Falsified-If: a run that ended any other way answers that a handler left it
+    // Broiler-Human:        PENDING
+    internal UbcRunEnd RunHosted(UbcVerifiedProgram program, int unit, int index, IUbcValuePlane plane)
+    {
+        var top = program.Units[unit];
+        hosted = true;
+        left = meterRefused = false;
+        values = plane;
+
+        if (frames.Length == 0)
+        {
+            frames = FrameArray(1);
+        }
+
+        depth = 1;
+        programs[0] = program;
+        frames[0] = new UbcFrameRecord { Unit = unit, Index = index };
+
+        // No depth is charged: how deep a hosted family may nest its runs is the family's to bound.
+        if (!Grow(top.WordLocals + (int)top.Unit.MaxWordHeight + 1, top.ValueLocals + (int)top.Unit.MaxValueHeight + 1))
+        {
+            return Ended();
+        }
+
+        _ = Run();
+        depth = 0;
+        return left ? UbcRunEnd.Left : meterRefused ? Ended() : UbcRunEnd.Defect;
+
+        UbcRunEnd Ended() => meter.Stopped ? UbcRunEnd.Cancelled : UbcRunEnd.Exhausted;
+    }
+
+    /// <summary>Runs the operation on the loop, or on the native form's emitted code.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=CF6CE1
+    // Broiler-Falsified-If: a native form's run is answered with a step no instruction of it ended with
     // Broiler-Human:        PENDING
     private VmExecutionStep Run()
     {
+        if (code is null)
+        {
+            return counts is null ? RunLoop<UbcUncounted>() : RunLoop<UbcCounted>();
+        }
+
+        running = true;
+        ended = VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation);
+        code.Run(this);
+        return running ? Finish(VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation)) : ended;
+    }
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=26BF4D
+    // Broiler-Human:        PENDING
+    public override UbcVerifiedProgram Program => programs[frames[depth - 1].Program];
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8032C0
+    // Broiler-Human:        PENDING
+    public override int Unit => frames[depth - 1].Unit;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1C258C
+    // Broiler-Human:        PENDING
+    public override int Index => frames[depth - 1].Index;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2513D1
+    // Broiler-Human:        PENDING
+    public override int Depth
+    {
+        get => depth;
+        set => depth = value;
+    }
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9D3842
+    // Broiler-Human:        PENDING
+    public override ulong[] Words => words;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=886F9A
+    // Broiler-Human:        PENDING
+    public override int WordBase => frames[depth - 1].WordBase;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=82BC05
+    // Broiler-Falsified-If: emitted code is handed an array the collector may move
+    // Broiler-Human:        PENDING
+    public override UbcFrameRecord[] Frames => frames;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=278962
+    // Broiler-Falsified-If: it counts a frame whose depth was refused or never charged
+    // Broiler-Human:        PENDING
+    public override int PaidDepth => paid;
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F767EA
+    // Broiler-Falsified-If: it answers another instance's region
+    // Broiler-Human:        PENDING
+    public override Array? Region(byte region) => TFamily.Region(instance.FamilyState, region);
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=A07BB6
+    // Broiler-Falsified-If: a refused charge or a false poll lets the operation go on
+    // Broiler-Human:        PENDING
+    public override bool Settle(ulong fuel, ulong frames)
+    {
+        counts?.CountEmitted(fuel - frames);
+
+        if (meter.Spend(fuel))
+        {
+            return true;
+        }
+
+        return Over(Finish(Stop()));
+    }
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=6605FE
+    // Broiler-Falsified-If: the callee's frame differs from the one the loop pushes for the same call
+    // Broiler-Human:        PENDING
+    public override bool Call(int unit, int continuation)
+    {
+        ref var caller = ref frames[depth - 1];
+        var program = programs[caller.Program];
+        var code = program.Units[caller.Unit];
+        ref readonly var ins = ref code.Instructions.ItemRef(caller.Index);
+        var target = program.Units[unit];
+        var wordTop = caller.WordBase + code.WordLocals + ins.WordHeight;
+        var valueTop = caller.ValueBase + code.ValueLocals + ins.ValueHeight;
+        var family = ins.Row is not null;
+        var words = wordTop - (family ? ins.WordPops : target.ParameterWords);
+        var values = valueTop - (family ? ins.ValuePops : target.ParameterValues);
+        counts?.CountRoutine(family, ins.Opcode);
+
+        if (hosted)
+        {
+            return Over(VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation));
+        }
+
+        if (!Enter(program, unit, wordTop, valueTop, words, values, words, values, copyParameters: true))
+        {
+            return Over(Finish(Stop()));
+        }
+
+        frames[depth - 1].Continuation = continuation;
+        return true;
+    }
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1451E9
+    // Broiler-Falsified-If: the caller goes on at another instruction than after its call
+    // Broiler-Human:        PENDING
+    public override bool Return(int index)
+    {
+        var frame = frames[depth - 1];
+        var program = programs[frame.Program];
+        var code = program.Units[frame.Unit];
+        ref readonly var ins = ref code.Instructions.ItemRef(index);
         var activation = Activation();
+        counts?.CountRoutine(false, ins.Opcode);
+        return Returned(
+            ref activation, program, in frame, in ins, frame.WordBase + code.WordLocals + ins.WordHeight, frame.ValueBase + code.ValueLocals + ins.ValueHeight, out var step) || Over(step);
+    }
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=42F7B5
+    // Broiler-Falsified-If: the trap's position is another instruction's
+    // Broiler-Human:        PENDING
+    public override void Trap(int index, byte slot, ushort code)
+    {
+        var activation = ActivationAt(index);
+        Over(Finish(VmExecutionStep.Faulted(TFamily.Fault(ref activation, slot, code))));
+    }
+
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=5DF3E6
+    // Broiler-Falsified-If: the operation goes on after a routine that did not answer next
+    // Broiler-Human:        PENDING
+    public override bool Routine(int index)
+    {
+        // A routine may charge depth of its own, so nothing is held that no frame stands for.
+        Unpaid();
+        var activation = ActivationAt(index);
+        ref readonly var ins = ref activation.Program.Units[activation.Unit].Instructions.ItemRef(index);
+        counts?.CountRoutine(true, ins.Opcode);
+        var status = (routines[ins.Opcode] ??= TFamily.Routine(ins.Opcode))?.Invoke(ref activation, ins.Operand) ?? UbcStatus.Defect;
+
+        if (!ReferenceEquals(activation.Words, words) || !ReferenceEquals(activation.Values, values))
+        {
+            return Over(Finish(VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation)));
+        }
+
+        return status.Kind switch
+        {
+            UbcStatusKind.Next when !ins.Row!.IsTerminal => true,
+            UbcStatusKind.Leave when hosted => Left(),
+            UbcStatusKind.Trap when activation.Program.Table.DefinesTrap(status.Code) =>
+                Over(Finish(VmExecutionStep.Faulted(TFamily.Fault(ref activation, activation.Program.FamilySlot, status.Code)))),
+            _ => Over(Finish(VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation))),
+        };
+    }
+
+    // The family's routines by opcode, each asked for once.
+    private readonly UbcRoutine?[] routines = new UbcRoutine?[256];
+
+    /// <summary>Ends a hosted run a routine has left, and answers false.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=5A322B
+    // Broiler-Falsified-If: the operation goes on after it
+    // Broiler-Human:        PENDING
+    private bool Left()
+    {
+        left = true;
+        return Over(default);
+    }
+
+    /// <summary>Ends the operation a native form drives in <paramref name="step"/>, and answers false.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6E81C6
+    // Broiler-Falsified-If: the operation goes on after it, or ends in another step than it was handed
+    // Broiler-Human:        PENDING
+    private bool Over(VmExecutionStep step)
+    {
+        running = false;
+        ended = step;
+        return false;
+    }
+
+    /// <summary>What a member of the family is handed for the instruction <paramref name="index"/> of the frame on top.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=4A61D7
+    // Broiler-Falsified-If: the bases it names are not the ones the loop computes for the same instruction
+    // Broiler-Human:        PENDING
+    private UbcActivation ActivationAt(int index)
+    {
+        ref readonly var frame = ref frames[depth - 1];
+        var program = programs[frame.Program];
+        var code = program.Units[frame.Unit];
+        ref readonly var ins = ref code.Instructions.ItemRef(index);
+        var activation = Activation();
+        activation.Program = program;
+        activation.Unit = frame.Unit;
+        activation.Pc = ins.Pc;
+        activation.WordBase = frame.WordBase;
+        activation.ValueBase = frame.ValueBase;
+        activation.WordArgs = frame.WordBase + code.WordLocals + ins.WordHeight - ins.WordPops;
+        activation.ValueArgs = frame.ValueBase + code.ValueLocals + ins.ValueHeight - ins.ValuePops;
+        return activation;
+    }
+
+    /// <summary>Gives back the depth no frame stands for.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=4614D7
+    // Broiler-Falsified-If: depth is given back that a standing frame was charged for, or given back twice
+    // Broiler-Human:        PENDING
+    private void Unpaid()
+    {
+        if (paid > depth)
+        {
+            meter.ReportReleased(VmBudgetDimension.CallDepth, (ulong)(paid - depth));
+            paid = depth;
+        }
+    }
+
+    /// <summary>An array of frames, pinned where emitted code writes them.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=9908A9
+    // Broiler-Falsified-If: emitted code is given frames the collector may move
+    // Broiler-Human:        PENDING
+    private UbcFrameRecord[] FrameArray(int length) =>
+        code is null ? new UbcFrameRecord[length] : GC.AllocateArray<UbcFrameRecord>(length, pinned: true);
+
+    /// <summary>The most fuel the loop runs up before it charges it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6F3232
+    // Broiler-Human:        PENDING
+    private const ulong FuelLot = 64;
+
+    /// <summary>Whether everything before the instruction is charged before it runs.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6B3B02
+    // Broiler-Falsified-If: an instruction whose effect outlasts a refused charge, or that leaves the frame, is answered false
+    // Broiler-Human:        PENDING
+    private static bool Observed(UbcInstructionRow? row, byte opcode) => row is not null
+        ? row.Kind != UbcInstructionKind.Primitive || row.Primitive is not { } primitive || UbcPrimitives.IsRegionAccess(primitive)
+        : (UbcOpcode)opcode is UbcOpcode.Return or UbcOpcode.Call or UbcOpcode.Trap;
+
+    /// <summary>The loop.</summary>
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=5; Fingerprint=BA91F5
+    // Broiler-Falsified-If: a common row is executed with another meaning than Appendix A gives it, or a family status its row's kind does not admit is acted on rather than answered as a contract violation
+    // Broiler-Human:        PENDING
+    private VmExecutionStep RunLoop<TPace>() where TPace : struct, IUbcPace
+    {
+        var activation = Activation();
+        var due = 0UL;
 
     Reload:
         var frame = frames[depth - 1];
-        var program = frame.Program;
+        var program = programs[frame.Program];
         var units = program.Units;
         var code = units[frame.Unit];
         var instructions = code.Instructions;
@@ -374,9 +677,24 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
             ref readonly var ins = ref instructions.ItemRef(index);
             var row = ins.Row;
 
-            if (!meter.Spend(row?.Cost ?? 1U))
+            if (TPace.Counts)
             {
-                return Finish(Stop());
+                counts!.CountDispatched(row is not null, ins.Opcode);
+            }
+
+            // CHARGED IN SMALL LOTS, and always before an instruction whose effect outlives a refusal or can be
+            // seen from outside the operation: a family's own, a region's, a call, a return and a trap. The verdict
+            // is the one a charge for each instruction would give, as it is for emitted code.
+            due += row?.Cost ?? 1U;
+
+            if (due >= FuelLot || Observed(row, ins.Opcode))
+            {
+                if (!meter.Spend(due))
+                {
+                    return Finish(Stop());
+                }
+
+                due = 0;
             }
 
             var wordTop = stackWords + ins.WordHeight;
@@ -401,6 +719,11 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
 
                     if (result.Trap != UbcTrapCode.None)
                     {
+                        if (due != 0 && !meter.Spend(due))
+                        {
+                            return Finish(Stop());
+                        }
+
                         return Finish(Trapped(ref activation, program, row, result.Trap));
                     }
 
@@ -432,7 +755,7 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
                         index = ins.Target;
                         continue;
 
-                    case UbcStatusKind.Request when row.Kind == UbcInstructionKind.Call && !row.IsTerminal:
+                    case UbcStatusKind.Request when row.Kind == UbcInstructionKind.Call && !row.IsTerminal && !hosted:
                         {
                             var callee = activation.CallRequest.Unit;
                             var calleeProgram = activation.CallRequest.Program ?? program;
@@ -471,7 +794,7 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
                             goto Reload;
                         }
 
-                    case UbcStatusKind.Suspend when row.Kind == UbcInstructionKind.Suspend && !row.IsTerminal:
+                    case UbcStatusKind.Suspend when row.Kind == UbcInstructionKind.Suspend && !row.IsTerminal && !hosted:
                         frames[depth - 1].Index = index;
                         return Suspend(ref activation, ins.Next);
 
@@ -487,6 +810,20 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
                         }
 
                         goto Reload;
+
+                    case UbcStatusKind.Landed when hosted && HandlerAt(code, index, activation.Pc) is var landing and >= 0:
+                        {
+                            // What the instruction left above the landing's own height is dropped, so nothing dead is kept alive.
+                            var handler = instructions[landing];
+                            var live = stackValues + handler.ValueHeight;
+                            Discard(live, Math.Max(valueTop, activation.ValueArgs + ins.ValuePushes) - live);
+                            index = landing;
+                            continue;
+                        }
+
+                    case UbcStatusKind.Leave when hosted:
+                        left = true;
+                        return default;
 
                     case UbcStatusKind.Trap when program.Table.DefinesTrap(status.Code):
                         return Finish(VmExecutionStep.Faulted(TFamily.Fault(ref activation, program.FamilySlot, status.Code)));
@@ -538,43 +875,16 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
 
                 case UbcOpcode.Return:
                     {
-                        var resultWords = ins.WordPops;
-                        var resultValues = ins.ValuePops;
-                        var toWords = frame.ReturnWords;
-                        var toValues = frame.ReturnValues;
-
-                        System.Array.Copy(words, wordTop - resultWords, words, toWords, resultWords);
-
-                        for (var slot = 0; slot < resultValues; slot++)
+                        if (!Returned(ref activation, program, in frame, in ins, wordTop, valueTop, out var step))
                         {
-                            values.Copy(valueTop - resultValues + slot, toValues + slot);
+                            return step;
                         }
 
-                        Discard(toValues + resultValues, valueTop - (toValues + resultValues));
-                        depth--;
-                        meter.ReportReleased(VmBudgetDimension.CallDepth, 1);
-
-                        if (depth == 0)
-                        {
-                            if (starting)
-                            {
-                                return VmExecutionStep.Completed(null);
-                            }
-
-                            activation.Program = program;
-                            activation.Unit = frame.Unit;
-                            activation.Pc = ins.Pc;
-                            activation.WordArgs = toWords;
-                            activation.ValueArgs = toValues;
-                            activation.Words = words;
-                            activation.Values = values;
-                            return VmExecutionStep.Completed(TFamily.Completion(ref activation));
-                        }
-
-                        ref var caller = ref frames[depth - 1];
-                        caller.Index = caller.Program.Units[caller.Unit].Instructions[caller.Index].Next;
                         goto Reload;
                     }
+
+                case UbcOpcode.Call when hosted:
+                    return VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation);
 
                 case UbcOpcode.Call:
                     {
@@ -740,6 +1050,67 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
     }
 
     /// <summary>
+    /// Returns from the frame on top at the return <paramref name="ins"/>, and answers whether a caller goes on; if
+    /// none does, <paramref name="step"/> is what the operation ended with.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=080F45
+    // Broiler-Falsified-If: a result lands anywhere but in the caller's stack where the call's inputs began
+    // Broiler-Human:        PENDING
+    private bool Returned(ref UbcActivation activation, UbcVerifiedProgram program, in UbcFrameRecord frame, in UbcInstruction ins, int wordTop, int valueTop, out VmExecutionStep step)
+    {
+        var resultWords = ins.WordPops;
+        var resultValues = ins.ValuePops;
+        var toWords = frame.ReturnWords;
+        var toValues = frame.ReturnValues;
+
+        Array.Copy(words, wordTop - resultWords, words, toWords, resultWords);
+
+        for (var slot = 0; slot < resultValues; slot++)
+        {
+            values.Copy(valueTop - resultValues + slot, toValues + slot);
+        }
+
+        Discard(toValues + resultValues, valueTop - (toValues + resultValues));
+
+        if (hosted)
+        {
+            step = VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation);
+            return false;
+        }
+
+        depth--;
+
+        if (code is null || depth == 0)
+        {
+            Unpaid();
+        }
+
+        if (depth == 0)
+        {
+            if (starting)
+            {
+                step = VmExecutionStep.Completed(null);
+                return false;
+            }
+
+            activation.Program = program;
+            activation.Unit = frame.Unit;
+            activation.Pc = ins.Pc;
+            activation.WordArgs = toWords;
+            activation.ValueArgs = toValues;
+            activation.Words = words;
+            activation.Values = values;
+            step = VmExecutionStep.Completed(TFamily.Completion(ref activation));
+            return false;
+        }
+
+        ref var caller = ref frames[depth - 1];
+        caller.Index = programs[caller.Program].Units[caller.Unit].Instructions[caller.Index].Next;
+        step = default;
+        return true;
+    }
+
+    /// <summary>
     /// Pushes a frame for <paramref name="unit"/> whose locals start at the given bases, charging
     /// <c>CallDepth</c> and the unit's <see cref="UbcUnitCode.FrameFuel"/> first and growing the planes
     /// to the callee's declared extent.
@@ -754,14 +1125,22 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
     /// arguments finds them unchanged when it lands, whatever the callee did to its parameters. The
     /// entry unit's parameters are the family's to bind, and a start unit has none.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=9E1AE7
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=0E1797
     // Broiler-Falsified-If: a frame is pushed without its CallDepth and fuel charged first, the CallDepth charged for a frame that never stands is kept after Enter returns or throws, a callee's parameter local is the caller's own slot or another slot than the ones the caller named, or a callee's non-parameter locals start holding anything but zero and the family's empty value
     // Broiler-Human:        PENDING
     private bool Enter(UbcVerifiedProgram program, int unit, int wordBase, int valueBase, int returnWords, int returnValues, int wordParameters, int valueParameters, bool copyParameters)
     {
-        if (!meter.TryCharge(VmBudgetDimension.CallDepth, 1))
+        // Below what is paid for a native form asks nothing: the depth is still charged from the last frame that stood there.
+        var charges = depth == paid;
+
+        if (charges)
         {
-            return false;
+            if (!meter.TryCharge(VmBudgetDimension.CallDepth, 1))
+            {
+                return false;
+            }
+
+            paid++;
         }
 
         // Until the frame stands, the unit just charged is not one of the frames ReleaseDepth gives
@@ -788,7 +1167,9 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
                     return false;
                 }
 
-                Array.Resize(ref frames, length);
+                var grown = FrameArray(length);
+                Array.Copy(frames, grown, depth);
+                frames = grown;
             }
 
             if (!Grow(wordBase + code.WordLocals + (int)code.Unit.MaxWordHeight + 1,
@@ -810,9 +1191,9 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
             Array.Clear(words, wordBase + code.ParameterWords, code.WordLocals - code.ParameterWords);
             values.Clear(valueBase + code.ParameterValues, code.ValueLocals - code.ParameterValues);
 
-            frames[depth++] = new UbcFrame
+            frames[depth] = new UbcFrameRecord
             {
-                Program = program,
+                Program = Number(program),
                 Unit = unit,
                 Index = 0,
                 WordBase = wordBase,
@@ -820,20 +1201,44 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
                 ReturnWords = returnWords,
                 ReturnValues = returnValues,
             };
+            depth++;
             entered = true;
             return true;
         }
         finally
         {
-            if (!entered)
+            if (!entered && charges)
             {
+                paid--;
                 meter.ReportReleased(VmBudgetDimension.CallDepth, 1);
             }
         }
     }
 
+    /// <summary>The number of <paramref name="program"/> for a frame above the ones that stand.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=275E40
+    // Broiler-Falsified-If: a frame below is given another program than it was pushed with
+    // Broiler-Human:        PENDING
+    private int Number(UbcVerifiedProgram program)
+    {
+        var number = depth == 0 ? 0 : frames[depth - 1].Program;
+
+        if (depth != 0 && !ReferenceEquals(programs[number], program))
+        {
+            number++;
+
+            if (number == programs.Length)
+            {
+                Array.Resize(ref programs, number * 2);
+            }
+        }
+
+        programs[number] = program;
+        return number;
+    }
+
     /// <summary>Grows each plane to at least the given capacity, charging the bytes before allocating them.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=41B473
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=4E1448
     // Broiler-Falsified-If: a plane grows by bytes that were not charged to the allocated-bytes allowance first
     // Broiler-Human:        PENDING
     private bool Grow(int wordCapacity, int valueCapacity)
@@ -847,7 +1252,17 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
                 return false;
             }
 
-            Array.Resize(ref words, length);
+            if (code is null)
+            {
+                Array.Resize(ref words, length);
+            }
+            else
+            {
+                // Emitted code holds the plane's address between two calls into managed code.
+                var pinned = GC.AllocateArray<ulong>(length, pinned: true);
+                Array.Copy(words, pinned, words.Length);
+                words = pinned;
+            }
         }
 
         if (valueCapacity > values.Capacity)
@@ -870,7 +1285,7 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
     /// the first that covers the instruction, and otherwise pops the frame and searches its caller at
     /// the instruction that called. Answers false when no frame catches it.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=1; Fingerprint=3620FA
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=1; Fingerprint=20CB32
     // Broiler-Falsified-If: an outer region lands before an inner one covering the same instruction, or a landing leaves either plane above the region's entry height
     // Broiler-Human:        PENDING
     private Unwound Unwind(ref UbcActivation activation, object? pending)
@@ -878,7 +1293,8 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
         while (depth > 0)
         {
             ref var frame = ref frames[depth - 1];
-            var code = frame.Program.Units[frame.Unit];
+            var program = programs[frame.Program];
+            var code = program.Units[frame.Unit];
             var stackWords = frame.WordBase + code.WordLocals;
             var stackValues = frame.ValueBase + code.ValueLocals;
 
@@ -906,7 +1322,7 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
                 var valueTop = stackValues + region.ValueEntryHeight;
                 Discard(valueTop, live - valueTop);
 
-                activation.Program = frame.Program;
+                activation.Program = program;
                 activation.Unit = frame.Unit;
                 activation.Pc = code.Instructions[region.Handler].Pc;
                 activation.WordBase = frame.WordBase;
@@ -922,13 +1338,34 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
 
             Discard(frame.ValueBase, live - frame.ValueBase);
             depth--;
-            meter.ReportReleased(VmBudgetDimension.CallDepth, 1);
+
+            if (!hosted)
+            {
+                Unpaid();
+            }
         }
 
         activation.WordArgs = 0;
         activation.ValueArgs = 0;
         activation.Pending = pending;
         return Unwound.Uncaught;
+    }
+
+    /// <summary>The handler at <paramref name="pc"/> of a region covering <paramref name="index"/>, or minus one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1552AC
+    // Broiler-Falsified-If: it answers a handler of a region that does not cover the instruction
+    // Broiler-Human:        PENDING
+    private static int HandlerAt(UbcUnitCode code, int index, uint pc)
+    {
+        foreach (var region in code.Regions)
+        {
+            if (region.Covers(index) && code.Instructions[region.Handler].Pc == pc)
+            {
+                return region.Handler;
+            }
+        }
+
+        return -1;
     }
 
     /// <summary>How an unwinding ended.</summary>
@@ -947,7 +1384,7 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
     }
 
     /// <summary>Captures every frame and both planes below the suspending row's arguments, through the family's codec.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=779412
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=C399F6
     // Broiler-Falsified-If: a slot below the arguments is missing from the continuation, the capture's bytes are not charged, or a parked continuation still holds CallDepth
     // Broiler-Human:        PENDING
     private VmExecutionStep Suspend(ref UbcActivation activation, int resumeIndex)
@@ -972,11 +1409,11 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
 
         var savedWords = new ulong[wordCount];
         Array.Copy(words, savedWords, wordCount);
-        var savedFrames = new UbcFrame[depth];
+        var savedFrames = new UbcFrameRecord[depth];
         Array.Copy(frames, savedFrames, depth);
         var savedValues = TFamily.CaptureValues(values, 0, valueCount);
 
-        var continuation = new UbcContinuation(instance, savedFrames, depth, savedWords, savedValues, valueCount, resumeIndex, reason);
+        var continuation = new UbcContinuation(instance, savedFrames, programs, depth, savedWords, savedValues, valueCount, resumeIndex, reason);
         var projection = TFamily.SuspendProjection(ref activation);
 
         // The parked frames give their depth back now: the core may drop the continuation outside any
@@ -1073,20 +1510,30 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
     }
 
     /// <summary>Resets values the stack no longer holds, so the collector does not keep them.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9E24C3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7E8D6B
     // Broiler-Human:        PENDING
     private void Discard(int start, int count)
     {
-        if (count > 0)
+        // A hosted family owns the plane and what it keeps alive; the walk has proved nothing reads what is above.
+        if (count > 0 && !hosted)
         {
             values.Clear(start, count);
         }
     }
 
     /// <summary>The step a refused charge or a false poll ends in; the core names what happened from its latches.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A02F9E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=5FE16F
     // Broiler-Human:        PENDING
-    private VmExecutionStep Stop() => VmExecutionStep.ContractViolation(meter.Stopped ? VmReason.Cancelled : VmReason.AllowanceExhausted);
+    private VmExecutionStep Stop()
+    {
+        meterRefused = true;
+        return VmExecutionStep.ContractViolation(meter.Stopped ? VmReason.Cancelled : VmReason.AllowanceExhausted);
+    }
+
+    // Set once a charge or a poll was refused, so a hosted run can say which of its ends that was.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C77992
+    // Broiler-Human:        PENDING
+    private bool meterRefused;
 
     /// <summary>Releases the depth of every frame still standing, for a step that ends the operation.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B31EE6
@@ -1102,15 +1549,17 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
     /// Gives back the depth of every frame still standing: for a step that ends the operation, and for
     /// one a family member's exception ended before the loop could answer.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D12A5B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=8A65A3
     // Broiler-Falsified-If: depth is given back twice for one frame, or a frame's depth is kept once the operation has ended
     // Broiler-Human:        PENDING
     internal void ReleaseDepth()
     {
-        if (depth > 0)
+        depth = 0;
+
+        if (paid > 0)
         {
-            meter.ReportReleased(VmBudgetDimension.CallDepth, (ulong)depth);
-            depth = 0;
+            meter.ReportReleased(VmBudgetDimension.CallDepth, (ulong)paid);
+            paid = 0;
         }
     }
 
@@ -1124,4 +1573,32 @@ internal sealed class UbcInterpreter<TFamily> where TFamily : struct, IUbcFamily
         Words = words,
         Values = values,
     };
+}
+
+/// <summary>Whether a loop counts what it executes, known when it is compiled.</summary>
+/// <remarks>The loop is one for each answer: a question asked of a field at every instruction costs the loop registers, and it is the bytecode form's whole loop.</remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2DC4CC
+// Broiler-Human:        PENDING
+internal interface IUbcPace
+{
+    /// <summary>Whether it counts.</summary>
+    static abstract bool Counts { get; }
+}
+
+/// <summary>A loop nobody asked to count.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=27D205
+// Broiler-Human:        PENDING
+internal struct UbcUncounted : IUbcPace
+{
+    /// <inheritdoc/>
+    public static bool Counts => false;
+}
+
+/// <summary>A loop that counts every instruction it executes.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A2A6E4
+// Broiler-Human:        PENDING
+internal struct UbcCounted : IUbcPace
+{
+    /// <inheritdoc/>
+    public static bool Counts => true;
 }

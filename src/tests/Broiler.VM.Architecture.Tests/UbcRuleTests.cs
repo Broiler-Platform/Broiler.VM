@@ -634,14 +634,15 @@ public sealed class UbcRuleTests
     {
         Assert.Empty(UbcRules.U8Vocabulary(Registry, Vocabulary));
 
-        // Non-vacuous: both sides were read whole. Fifty-seven members from the 3000 range to the 3900
-        // one, and a row for each, at the registry's second revision - so a clean result is a comparison
+        // Non-vacuous: both sides were read whole. Sixty members from the 3000 range to the 3900
+        // one, and a row for each, at the registry's third revision - so a clean result is a comparison
         // of two real sets rather than of an empty one with another. The one row of the second
         // revision is the walk's refusal of a signature row naming no Types row, and it says so.
+        // The three of the third are the refusals of a form that carries an emission.
         Assert.Empty(Registry.Problems);
-        Assert.Equal(57, Vocabulary.Count);
+        Assert.Equal(60, Vocabulary.Count);
         Assert.Equal(Vocabulary.Count, Registry.Rows.Count);
-        Assert.Equal(2, Registry.Revision);
+        Assert.Equal(3, Registry.Revision);
         Assert.Contains(Vocabulary, static member => member is ("WrongMagic", 3001));
         Assert.Contains(Vocabulary, static member => member is ("VerifierDefect", 3904));
         Assert.Equal([3418], Registry.Rows.Where(static row => row.Since == 2).Select(static row => row.Code));
@@ -800,7 +801,7 @@ public sealed class UbcRuleTests
         // Non-vacuous, and the figures that matter: every row but one names an Exact entry of the
         // corpus, and the one is the row the rule lists - which is the count the rule fixes rather than
         // the registry.
-        Assert.Equal(56, Registry.Rows.Count(static row => row.Reachability == "corpus"));
+        Assert.Equal(59, Registry.Rows.Count(static row => row.Reachability == "corpus"));
         Assert.Equal(
             [3903],
             Registry.Rows.Where(static row => row.Reachability == "defensive").Select(static row => row.Code));

@@ -1,0 +1,13 @@
+--- jit: publish, exit 0
+--- jit: ExecutionOnly --corpus src/tests/corpus/js-1
+broiler-js-execution-only: 22 checks passed, core contract version 1
+exit 0; as expected
+--- trimmed: publish, exit 0
+--- trimmed: ExecutionOnly --corpus src/tests/corpus/js-1
+broiler-js-execution-only: 22 checks passed, core contract version 1
+exit 0; as expected
+--- aot: publish, exit 0
+--- aot: ExecutionOnly --corpus src/tests/corpus/js-1
+broiler-js-execution-only: 22 checks passed, core contract version 1
+exit 0; as expected
+--- catalog table identical in 3 modes: yes

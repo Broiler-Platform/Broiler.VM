@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   5
-// Annotated:        5/5
-// Exempt:           5
-// Human-reviewed:   0/5
-// IP risk:          None
-// Security risk:    Medium
-// Criteria:         0/0
+// Relevant units:   7
+// Annotated:        7/7
+// Exempt:           8
+// Human-reviewed:   0/7
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         2/2
 // Resource impact:  2/10 max
-// Unverified:       5
+// Unverified:       7
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -69,10 +69,15 @@ internal sealed partial class JsRealm
     internal bool HasLexicals => lexicals.Count != 0;
 
     /// <summary>Creates or replaces an uninitialised binding.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=308072
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=FFBE46
     // Broiler-Human:        PENDING
-    internal void DeclareLexical(string name, bool mutable) =>
+    internal void DeclareLexical(string name, bool mutable)
+    {
         lexicals[name] = new JsLexicalBinding(mutable);
+
+        // It stands before a property of the global object that a lookup may have remembered.
+        JsShape.Advance();
+    }
 
     /// <summary>The binding <paramref name="name"/> stands for, if this half has one.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=B22AF3
@@ -108,7 +113,50 @@ internal sealed class JsLexicalBinding
     internal bool Initialised { get; set; }
 
     /// <summary>What the binding holds once it has been initialised.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=1A2922
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=2; Fingerprint=46FAF6
     // Broiler-Human:        PENDING
-    internal JsValue Value { get; set; }
+    internal unsafe JsValue Value
+    {
+        get => cell == null ? value : memory!.Read((JsValueCell*)cell);
+        set
+        {
+            if (cell == null)
+            {
+                this.value = value;
+                return;
+            }
+
+            memory!.Write((JsValueCell*)cell, in value);
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=ECC3C8
+    // Broiler-Human:        PENDING
+    private JsValue value;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3D7D03
+    // Broiler-Human:        PENDING
+    private JsMemory? memory;
+
+    // Where the value is once emitted code reads it there, or null.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=3C5A74
+    // Broiler-Falsified-If: the cell is another binding's, or in a block that was given back
+    // Broiler-Human:        PENDING
+    private unsafe void* cell;
+
+    /// <summary>Where the value is, or null while it is here.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=35694C
+    // Broiler-Human:        PENDING
+    internal unsafe void* Cell => cell;
+
+    /// <summary>Has the value be in a cell from here on, which the caller has written it to.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C2CD72
+    // Broiler-Falsified-If: the cell is written before it holds the value
+    // Broiler-Human:        PENDING
+    internal unsafe void Move(JsMemory memory, void* cell)
+    {
+        this.memory = memory;
+        this.cell = cell;
+        value = default;
+    }
 }

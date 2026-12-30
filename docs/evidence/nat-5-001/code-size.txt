@@ -1,0 +1,16 @@
+# Bytes of machine code for the whole program, the runtime's fixed part included. The prototype refuses nothing by size and shrinks nothing.
+# program | today's native form | the prototype
+property-loop | 2047 | 5150
+closure-loop | 1857 | 5118
+call-loop | 1451 | 3571
+array-loop | 3193 | 6327
+string-loop | 1500 | 3359
+fib | 1229 | 3369
+call-flat | 1564 | 4026
+object-churn | 2826 | 8843
+tree-churn | 3765 | 10397
+closure-churn | 2019 | 5263
+live-heap | 3529 | 7569
+map-objects | 4191 | 9872
+map-callback | 3085 | 7493
+cycle-through-library | 2085 | 5906

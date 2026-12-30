@@ -1,0 +1,52 @@
+{
+  "admittedPackages": [
+    {
+      "id": "Broiler.ECMAScript.Algorithms",
+      "version": "0.1.0-preview.14",
+      "contentHash": "ScF/NJAEwmVL+DjxCbiLNzlclLTTV1oDrzCAV6u7vDfPr7HxSs4Mu4wmVwJlmh12nKKNnFdP8ZDE0yDbv9OA+w==",
+      "use": "product",
+      "archiveHash": "RCN2FJQ3ol6FGipQC6VukGWdyS9Mx3EB2uryaO4rgy721OY6cLuTt4CNoaX7nlj0yjNWUU8pxDUT+2ksJhm/VQ==",
+      "commit": "95f792a48680cdc0e764185c98227761cd7029be"
+    },
+    {
+      "id": "Broiler.ECMAScript.Frontend",
+      "version": "0.1.0-preview.14",
+      "contentHash": "IK/09UMdHAHmep+St+sqLJtyO6pymI26sn5mf3rKzNrlGjCTcSrZ3ZawHPq8FPz+h9kHxh99pA/aa/hXu/1NNw==",
+      "use": "product",
+      "archiveHash": "gOh4v+E8I6cmKGeA76DL3bQFEvOtppXFhQ7XSF0Bh65nwynWV4kWFeLaauOEPpLUoYXJMA/VU0Uovb7/+QT7fQ==",
+      "commit": "95f792a48680cdc0e764185c98227761cd7029be"
+    },
+    {
+      "id": "Broiler.ECMAScript.Intl",
+      "version": "0.1.0-preview.14",
+      "contentHash": "UX68zusnDdb5xzy0BeN5OSoD8PkCuRfzYAkAJu+lv3tw6vAAxiv+sj0o16N5OpiIFWQEN0DTOidcjDMtgNDrgQ==",
+      "use": "product",
+      "archiveHash": "q+7tWVicK/e3/eHWjCd608ELJ0lqlYbLggEXpCAKfitbU6jZTLE6wz/xM/pfGWhfNZCyQPyey9Ia2xZID9OQIQ==",
+      "commit": "95f792a48680cdc0e764185c98227761cd7029be"
+    },
+    {
+      "id": "Broiler.Regex",
+      "version": "0.1.0-preview.6",
+      "contentHash": "yifGq4CtrwWwMcT1ALnJwb1MKINRMsxnDuOY9Kog4lCuGpM1JyP+4POvDl0M9wI9YJcXGcWvlsy7hgq6zQeBIg==",
+      "use": "product",
+      "archiveHash": "L305/2UnpKJ2Z5etheRYfKhQ33bA9ZfXSVhOuIbbfGF9WcoFPgF9pWiUJu9Qj+7/yjofcPjz+RwykU8mgsbn1A==",
+      "commit": "df5cfc2cc7d71cf0824aa8963dcdb956ac7fca9e"
+    },
+    {
+      "id": "Broiler.Unicode.Algorithms",
+      "version": "0.1.0-preview.6",
+      "contentHash": "ix5d1rK49zNV7mWQLg780RV8VrTaAuGaerMbTwsR4g0Zgm8cOKCesB+MLQIfHojEMBpP8dAzOqn0PBnre1fmAQ==",
+      "use": "product",
+      "archiveHash": "uSv5c1Rd8z2WLI0VlkBe3JcwrRBMu2fQCKXsPh+NMGlv+zGa98xUk/ZXaG9WRMZ0L+kdEXcn2mlaOGix/iEkNg==",
+      "commit": "ccef653c8aa903f7eecf25faafb8bc5d458e6cc4"
+    },
+    {
+      "id": "Broiler.Unicode.Segmentation",
+      "version": "0.1.0-preview.6",
+      "contentHash": "II/4yvIeEjbMitmYV6HCv9iTKJEqGVQHutiHptOlowkm4JLFXR09JTP/TK3i86YRMDmQiX63L08NRKNEbngtOg==",
+      "use": "product",
+      "archiveHash": "/jF/PZuCxj2RANnCWEazB+nmfnRDChoQonbhJmnC6v5/TKXXoolnqaAmVfuLsOGPG6nmpw9kZR4rXX6hBmQkvg==",
+      "commit": "ccef653c8aa903f7eecf25faafb8bc5d458e6cc4"
+    }
+  ]
+}

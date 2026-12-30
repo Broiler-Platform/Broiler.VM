@@ -1,0 +1,40 @@
+--- jit: publish, exit 0
+--- jit: Cli --quiet program.js
+42 0222 a3,b3 3
+done
+exit 0; as expected
+--- jit: Cli --quiet program.js --ubc
+42 0222 a3,b3 3
+done
+exit 0; as expected
+--- jit: Cli --quiet program.js --ubc --native x86-64-sysv
+42 0222 a3,b3 3
+done
+exit 0; as expected
+--- trimmed: publish, exit 0
+--- trimmed: Cli --quiet program.js
+42 0222 a3,b3 3
+done
+exit 0; as expected
+--- trimmed: Cli --quiet program.js --ubc
+42 0222 a3,b3 3
+done
+exit 0; as expected
+--- trimmed: Cli --quiet program.js --ubc --native x86-64-sysv
+42 0222 a3,b3 3
+done
+exit 0; as expected
+--- aot: publish, exit 0
+--- aot: Cli --quiet program.js
+42 0222 a3,b3 3
+done
+exit 0; as expected
+--- aot: Cli --quiet program.js --ubc
+42 0222 a3,b3 3
+done
+exit 0; as expected
+--- aot: Cli --quiet program.js --ubc --native x86-64-sysv
+42 0222 a3,b3 3
+done
+exit 0; as expected
+--- catalog table identical in 3 modes: yes

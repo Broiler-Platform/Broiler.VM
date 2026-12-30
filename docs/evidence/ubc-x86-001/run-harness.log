@@ -1,0 +1,250 @@
+--- jit: publish, exit 0
+--- jit: Harness 
+# module: 99 bytes, hand-encoded in this root
+verification Normal/NormalCompleted
+types                  1
+functions              1
+tables                 1
+memories               1
+globals                1
+exports                2
+element segments       1
+data segments          1
+custom sections        1 (skipped)
+start function         -1
+declares data count    False
+total code bytes       6
+execution bounds       computed by validation
+  export[0]          "add" Function #0
+  export[1]          "mem" Memory #0
+  body[0]            0 locals, 6 code bytes
+instantiation          Normal/NormalCompleted
+invocation             Normal/NormalCompleted, add(2, 3) = 5
+
+# retained corpus: not replayed - no --corpus <directory> was given, and the retained one is at src/tests/wasm/corpus
+
+# execution: 171 checks
+# execution: 171 of 171 checks passed
+# hook: 15 checks
+# hook: 15 of 15 checks passed
+# outcomes: 7 checks
+# outcomes: 7 of 7 checks passed
+# differential: 43 checks
+# differential: 43 of 43 checks passed
+# proportionality: 1 checks
+# proportionality: 1 of 1 checks passed
+# proportionality, not declared: grow(1) from 1 page is charged 1 fuel, grow(1) from 256 pages is charged 1 fuel; the copy of the current contents is charged by no declared function
+# decoding: 2 checks
+# decoding: 2 of 2 checks passed
+# sharing: 3 checks
+# sharing: 3 of 3 checks passed
+broiler-wasm-harness: every check passed, core contract version 1
+exit 0; as expected
+--- jit: Harness --native
+# form x86-64-sysv
+# module: 99 bytes, hand-encoded in this root
+verification Normal/NormalCompleted
+types                  1
+functions              1
+tables                 1
+memories               1
+globals                1
+exports                2
+element segments       1
+data segments          1
+custom sections        1 (skipped)
+start function         -1
+declares data count    False
+total code bytes       6
+execution bounds       computed by validation
+  export[0]          "add" Function #0
+  export[1]          "mem" Memory #0
+  body[0]            0 locals, 6 code bytes
+instantiation          Normal/NormalCompleted
+invocation             Normal/NormalCompleted, add(2, 3) = 5
+
+# retained corpus: not replayed - no --corpus <directory> was given, and the retained one is at src/tests/wasm/corpus
+
+# execution: 171 checks
+# execution: 171 of 171 checks passed
+# hook: not run - its artifacts are of the bytecode form, and this run composes the native one alone
+# outcomes: 7 checks
+# outcomes: 7 of 7 checks passed
+# differential: 43 checks
+# differential: 43 of 43 checks passed
+# proportionality: 1 checks
+# proportionality: 1 of 1 checks passed
+# proportionality, not declared: grow(1) from 1 page is charged 1 fuel, grow(1) from 256 pages is charged 1 fuel; the copy of the current contents is charged by no declared function
+# decoding: 2 checks
+# decoding: 2 of 2 checks passed
+# sharing: 3 checks
+# sharing: 3 of 3 checks passed
+broiler-wasm-harness: every check passed, core contract version 1
+exit 0; as expected
+--- trimmed: publish, exit 0
+--- trimmed: Harness 
+# module: 99 bytes, hand-encoded in this root
+verification Normal/NormalCompleted
+types                  1
+functions              1
+tables                 1
+memories               1
+globals                1
+exports                2
+element segments       1
+data segments          1
+custom sections        1 (skipped)
+start function         -1
+declares data count    False
+total code bytes       6
+execution bounds       computed by validation
+  export[0]          "add" Function #0
+  export[1]          "mem" Memory #0
+  body[0]            0 locals, 6 code bytes
+instantiation          Normal/NormalCompleted
+invocation             Normal/NormalCompleted, add(2, 3) = 5
+
+# retained corpus: not replayed - no --corpus <directory> was given, and the retained one is at src/tests/wasm/corpus
+
+# execution: 171 checks
+# execution: 171 of 171 checks passed
+# hook: 15 checks
+# hook: 15 of 15 checks passed
+# outcomes: 7 checks
+# outcomes: 7 of 7 checks passed
+# differential: 43 checks
+# differential: 43 of 43 checks passed
+# proportionality: 1 checks
+# proportionality: 1 of 1 checks passed
+# proportionality, not declared: grow(1) from 1 page is charged 1 fuel, grow(1) from 256 pages is charged 1 fuel; the copy of the current contents is charged by no declared function
+# decoding: 2 checks
+# decoding: 2 of 2 checks passed
+# sharing: 3 checks
+# sharing: 3 of 3 checks passed
+broiler-wasm-harness: every check passed, core contract version 1
+exit 0; as expected
+--- trimmed: Harness --native
+# form x86-64-sysv
+# module: 99 bytes, hand-encoded in this root
+verification Normal/NormalCompleted
+types                  1
+functions              1
+tables                 1
+memories               1
+globals                1
+exports                2
+element segments       1
+data segments          1
+custom sections        1 (skipped)
+start function         -1
+declares data count    False
+total code bytes       6
+execution bounds       computed by validation
+  export[0]          "add" Function #0
+  export[1]          "mem" Memory #0
+  body[0]            0 locals, 6 code bytes
+instantiation          Normal/NormalCompleted
+invocation             Normal/NormalCompleted, add(2, 3) = 5
+
+# retained corpus: not replayed - no --corpus <directory> was given, and the retained one is at src/tests/wasm/corpus
+
+# execution: 171 checks
+# execution: 171 of 171 checks passed
+# hook: not run - its artifacts are of the bytecode form, and this run composes the native one alone
+# outcomes: 7 checks
+# outcomes: 7 of 7 checks passed
+# differential: 43 checks
+# differential: 43 of 43 checks passed
+# proportionality: 1 checks
+# proportionality: 1 of 1 checks passed
+# proportionality, not declared: grow(1) from 1 page is charged 1 fuel, grow(1) from 256 pages is charged 1 fuel; the copy of the current contents is charged by no declared function
+# decoding: 2 checks
+# decoding: 2 of 2 checks passed
+# sharing: 3 checks
+# sharing: 3 of 3 checks passed
+broiler-wasm-harness: every check passed, core contract version 1
+exit 0; as expected
+--- aot: publish, exit 0
+--- aot: Harness 
+# module: 99 bytes, hand-encoded in this root
+verification Normal/NormalCompleted
+types                  1
+functions              1
+tables                 1
+memories               1
+globals                1
+exports                2
+element segments       1
+data segments          1
+custom sections        1 (skipped)
+start function         -1
+declares data count    False
+total code bytes       6
+execution bounds       computed by validation
+  export[0]          "add" Function #0
+  export[1]          "mem" Memory #0
+  body[0]            0 locals, 6 code bytes
+instantiation          Normal/NormalCompleted
+invocation             Normal/NormalCompleted, add(2, 3) = 5
+
+# retained corpus: not replayed - no --corpus <directory> was given, and the retained one is at src/tests/wasm/corpus
+
+# execution: 171 checks
+# execution: 171 of 171 checks passed
+# hook: 15 checks
+# hook: 15 of 15 checks passed
+# outcomes: 7 checks
+# outcomes: 7 of 7 checks passed
+# differential: 43 checks
+# differential: 43 of 43 checks passed
+# proportionality: 1 checks
+# proportionality: 1 of 1 checks passed
+# proportionality, not declared: grow(1) from 1 page is charged 1 fuel, grow(1) from 256 pages is charged 1 fuel; the copy of the current contents is charged by no declared function
+# decoding: 2 checks
+# decoding: 2 of 2 checks passed
+# sharing: 3 checks
+# sharing: 3 of 3 checks passed
+broiler-wasm-harness: every check passed, core contract version 1
+exit 0; as expected
+--- aot: Harness --native
+# form x86-64-sysv
+# module: 99 bytes, hand-encoded in this root
+verification Normal/NormalCompleted
+types                  1
+functions              1
+tables                 1
+memories               1
+globals                1
+exports                2
+element segments       1
+data segments          1
+custom sections        1 (skipped)
+start function         -1
+declares data count    False
+total code bytes       6
+execution bounds       computed by validation
+  export[0]          "add" Function #0
+  export[1]          "mem" Memory #0
+  body[0]            0 locals, 6 code bytes
+instantiation          Normal/NormalCompleted
+invocation             Normal/NormalCompleted, add(2, 3) = 5
+
+# retained corpus: not replayed - no --corpus <directory> was given, and the retained one is at src/tests/wasm/corpus
+
+# execution: 171 checks
+# execution: 171 of 171 checks passed
+# hook: not run - its artifacts are of the bytecode form, and this run composes the native one alone
+# outcomes: 7 checks
+# outcomes: 7 of 7 checks passed
+# differential: 43 checks
+# differential: 43 of 43 checks passed
+# proportionality: 1 checks
+# proportionality: 1 of 1 checks passed
+# proportionality, not declared: grow(1) from 1 page is charged 1 fuel, grow(1) from 256 pages is charged 1 fuel; the copy of the current contents is charged by no declared function
+# decoding: 2 checks
+# decoding: 2 of 2 checks passed
+# sharing: 3 checks
+# sharing: 3 of 3 checks passed
+broiler-wasm-harness: every check passed, core contract version 1
+exit 0; as expected
+--- catalog table identical in 3 modes: yes

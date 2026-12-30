@@ -1,0 +1,8 @@
+# The bytecode form's time, beside speed-1/verdict.txt, which names six programs whose median moved by more than the clause as it was would have allowed.
+# The smallest of seven runs, milliseconds, the four builds in turn, on the same machine an hour later. Percent of the control's.
+# program | control | 99d2085b | 2f4f557f | 97391afc (NAT-6)
+array-loop | 652 | 663 (102) | 646 (99) | 646 (99)
+fib | 1437 | 1457 (101) | 1464 (102) | 1481 (103)
+throw-loop | 8393 | 8674 (103) | 8601 (102) | 8380 (100)
+try-loop | 748 | 755 (101) | 778 (104) | 753 (101)
+branch-chain | 148 | 152 (102) | 165 (111) | 169 (114)

@@ -1,0 +1,40 @@
+# Faults planted one at a time in the renderer (Broiler.VM at 96df0df0), each built for linux-arm64 and run under qemu-execve-aarch64 11.0.3:
+# the fixture's program corpus, primitives and 300 random programs of either kind, and eight JavaScript programs, whose output is held to that of the x86-64 form line for line.
+unfaulted against x64: 14 14 lines, 0 differ []
+-- a carry of a sum is read as one of a difference: NOT SEEN
+ok less of numbers takes the sign alone: seen in 2 of 14, first: FAIL native-primitives: F32Le|0000000000000000|000000007FC00000|0000000000000000|0000000000000000: the jumps on it answered 0000000000000001,000000000
+-- not equal holds for the unordered no more: NOT SEEN
+-- a comparison of numbers forgets the unordered: NOT SEEN
+-- high halves are not followed: NOT SEEN
+-- the least of two takes the second of two zeros the other way: NOT SEEN
+ok flags are not followed out of a routine: seen in 1 of 14, first: runs/a-built-in-replaced-halfway.js: 0 floor -2/mine/-2 ceil -0/mine/-0 trunc -1/mine/-1 round 3/mine/3 sqrt 3/mine/3 abs 4/mine/4 max 2/mine/2 min 1/
+-- flags are not followed into what is jumped to: NOT SEEN
+-- a byte written clears what is above it: NOT SEEN
+ok a wide conversion saturates: seen in 3 of 14, first: FAIL native-primitives: I64TruncF32S|000000007F7FFFFF|0000000000000000|trap:IntegerOverflow|trap:IntegerOverflow: answered 7FFFFFFFFFFFFFFF, NaN canon
+-- bytes are compared with what is above them: NOT SEEN
+-- a conversion saturates: NOT SEEN
+ok a turn to the left is one to the right: seen in 3 of 14, first: FAIL native-primitives: I32Rotl|0000000000000001|0000000000000001|0000000000000002|0000000000000002: answered 0000000080000000, NaN canonicalised Fals
+ok a sum in memory is not written back: seen in 3 of 14, first: FAIL native-random-modules: seed 128, Fuel 60000: 899 instructions in the loop, 902 in the native form, which answered ProfileFault ProfileContractVio
+ok the highest bit is counted from above: seen in 3 of 14, first: FAIL native-primitives: I32Clz|0000000000000001|0000000000000000|000000000000001F|000000000000001F: answered 0000000000000000, NaN canonicalised False
+ok a remainder is taken of the quotient: seen in 2 of 14, first: FAIL native-primitives: I32RemS|0000000000000001|0000000000000002|0000000000000001|0000000000000001: answered 0000000000000000, NaN canonicalised Fals
+ok a routine's answer stays where it is: seen in 9 of 14, first: native-exit 139
+ok a place in a constant is the other code's: seen in 9 of 14, first: native-exit 135
+ok a table keeps the other code's distances: seen in 9 of 14, first: native-exit 135
+-- a large offset loses its low part: NOT SEEN
+ok an offset of bytes is read without its sign: seen in 9 of 14, first: FAIL native-random-modules: seed 2, Fuel 60000: 'trap 1.8 at 3:1099 128:4D9B7AA467178D35:0/0/0/0/0/0 | trap 1.8 at 3:1099 128:4D9B7AA467178D35:0/0/0/0
+ok a run of ones is turned the wrong way: seen in 6 of 14, first: FAIL native-primitives: F32Add|0000000000000000|000000007FC00000|000000007FC00000|000000007FC00000: answered 000000007FC00400, NaN canonicalised False
+ok a constant that is mostly ones is short one part: seen in 5 of 14, first: FAIL native-random-programs: seed 2, fuel 1000000: '0000000000000000,0000000000000000,0000000000000000,FFFFFFFF00000040,000000007FC00000,000000007FC00
+ok a word moved is not cut to four bytes: seen in 2 of 14, first: FAIL native-primitives: I32TruncF32S|00000000BF800000|0000000000000000|00000000FFFFFFFF|00000000FFFFFFFF: answered FFFFFFFFFFFFFFFF, NaN canonicalised
+ok sixteen bytes are stored as eight: seen in 8 of 14, first: runs/what-an-instruction-remembered-of-an-object.js: 1 broiler-js: runs/what-an-instruction-remembered-of-an-object.js: uncaught TypeError: object is 
+
+# The ones none of that met, held to the retained list of renderings, which every machine checks:
+-- flags are not followed into what is jumped to: ok   arm-renderings: 163 forms of instruction came to the words retained for them; `cpuid` was refused: an instruction of the emission is none the arm64 renderer knows; and a jump on flags nothing had set: no arm64 form for JumpIf
+ok a comparison of numbers forgets the unordered: FAIL arm-renderings: `ucomisd xmm0, xmm1; je 1f; 1:` came to 1e612000 54000020 f840879e d65f03c0 and not to 1e612000 54000040 54000026 f840879e d65f03c0; `ucomiss xmm0, [rbx+8]; sete al` came to bd400a7f 1e3f2000 1a9f17f1 b3401e28
+ok a carry of a sum is read as one of a difference: FAIL arm-renderings: `add rax, rcx; jb 1f; 1:` came to ab030108 54000023 f840879e d65f03c0 and not to ab030108 54000022 f840879e d65f03c0
+ok not equal holds for the unordered no more: FAIL arm-renderings: `ucomisd xmm0, xmm1; jne 1f; 1:` came to 1e612000 54000021 f840879e d65f03c0 and not to 1e612000 54000040 54000027 f840879e d65f03c0; `ucomisd xmm0, xmm1; setne al` came to 1e612000 1a9f07f1 b3401e28 f840879e
+ok a byte written clears what is above it: FAIL arm-renderings: `and al, cl` came to 53001d11 53001c6c 0a0c0231 2a1103e8 f840879e d65f03c0 and not to 53001d11 53001c6c 0a0c0231 b3401e28 f840879e d65f03c0; `xor al, 1` came to 53001d11 d280002c 4a0c0231 2a1103e8 f840879e d65
+ok high halves are not followed: FAIL arm-renderings: `movups xmm0, [rbx]; addsd xmm0, xmm1; movups [rbx], xmm0` came to 3dc00260 1e612800 3d800260 f840879e d65f03c0 and not to 3dc00260 1e61281e 6e0807c0 3d800260 f840879e d65f03c0
+ok a conversion saturates: FAIL arm-renderings: `cvttsd2si edx, xmm0` came to 1e780011 d2b0000c 1e65c01e 1e62023d 1e7d23c0 2a1103e2 f840879e d65f03c0 and not to 1e780011 d2b0000c 1e65c01e 1e62023d 1e7d23c0 1a8c0222 f840879e d65f03c0; `cvttss2si eax, xmm0` c
+ok the least of two takes the second of two zeros the other way: FAIL arm-renderings: `minsd xmm0, xmm1` came to 1e612000 1e619c00 f840879e d65f03c0 and not to 1e612000 1e614c00 f840879e d65f03c0; `minss xmm0, xmm1` came to 1e212000 1e219c00 f840879e d65f03c0 and not to 1e212000 1e214c00 f84087
+ok bytes are compared with what is above them: FAIL arm-renderings: `sub al, 9` came to 2a0803f1 d280012c 4b0c0231 b3401e28 f840879e d65f03c0 and not to 53001d11 d280012c 4b0c0231 b3401e28 f840879e d65f03c0; `and al, cl` came to 2a0803f1 53001c6c 0a0c0231 b3401e28 f840879e d65
+ok a large offset loses its low part: FAIL arm-renderings: `mov eax, [rbx+rcx+100000]` came to 8b030270 91406210 b9400208 f840879e d65f03c0 and not to 8b030270 91406210 911a8210 b9400208 f840879e d65f03c0

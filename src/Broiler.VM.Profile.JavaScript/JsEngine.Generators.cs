@@ -50,7 +50,7 @@ internal sealed partial class JsEngine
     /// the difference between an answer and a terminated process.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=9607B1
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=EBE580
     // Broiler-Falsified-If: a generator resumed while its own body is running re-enters that body, or a completed generator runs any instruction
     // Broiler-Human:        PENDING
     internal JsValue ResumeGenerator(JsValue receiver, JsResumeMode mode, JsValue sent, string method)
@@ -98,10 +98,7 @@ internal sealed partial class JsEngine
             return ThrowRangeError("Maximum call stack size exceeded");
         }
 
-        if (!meter.TryCharge(VmBudgetDimension.CallDepth, 1))
-        {
-            throw new JsAbort(JsAbortKind.Exhausted, "the call-depth ceiling was reached");
-        }
+        ChargeDepth();
 
         depth++;
         var frame = generator.Frame;
@@ -161,7 +158,7 @@ internal sealed partial class JsEngine
             }
 
             depth--;
-            meter.ReportReleased(VmBudgetDimension.CallDepth, 1);
+            ReleaseDepth();
         }
     }
 

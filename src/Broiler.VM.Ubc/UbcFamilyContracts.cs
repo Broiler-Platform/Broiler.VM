@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   58
-// Annotated:        58/58
-// Exempt:           74
-// Human-reviewed:   0/58
+// Relevant units:   68
+// Annotated:        68/68
+// Exempt:           85
+// Human-reviewed:   0/68
 // IP risk:          Low
-// Security risk:    High
-// Criteria:         10/9
-// Resource impact:  0/10 max
-// Unverified:       58
+// Security risk:    Critical
+// Criteria:         17/16
+// Resource impact:  3/10 max
+// Unverified:       68
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -56,6 +56,28 @@ public interface IUbcFamily
     // Broiler-Falsified-If: a handler is reached for a row whose effect the walk did not apply, or its answer moves a plane's top
     // Broiler-Human:        PENDING
     static abstract UbcStatus Handle(ref UbcActivation activation, byte familyOpcode, ulong operand);
+
+    /// <summary>
+    /// The one routine that does the work of a row stated as <see cref="UbcInlineKind.Routine"/>, or null for a row
+    /// that is not. It does what <see cref="Handle"/> does for that opcode and reads no opcode to find out what.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3846FC
+    // Broiler-Human:        PENDING
+    static virtual UbcRoutine? Routine(byte familyOpcode) => null;
+
+    /// <summary>
+    /// The pinned array a declared region is held in now, of the elements its declaration says, or null where the
+    /// instance has none.
+    /// </summary>
+    /// <remarks>
+    /// An emitter that writes accesses inline asks again after every member of the family it calls, because that is
+    /// the only time a region may move. The array has to be one the collector does not move, and one the
+    /// instance keeps for as long as it answers it.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=E421D4
+    // Broiler-Falsified-If: a family answers an array the collector may move, or one the instance has let go
+    // Broiler-Human:        PENDING
+    static virtual System.Array? Region(object instanceState, byte region) => null;
 
     /// <summary>
     /// Places what a landing in a region of <paramref name="regionKind"/> pushes, at the argument bases,
@@ -203,6 +225,11 @@ public interface IUbcFamily
     // Broiler-Human:        PENDING
     static abstract void RestoreValues(IUbcValuePlane plane, int start, object captured);
 }
+
+/// <summary>One family instruction's work, compiled for it alone: what <see cref="IUbcFamily.Routine"/> answers.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=161755
+// Broiler-Human:        PENDING
+public delegate UbcStatus UbcRoutine(ref UbcActivation activation, ulong operand);
 
 /// <summary>A family's value plane: an array of the family's own value type, reached by index.</summary>
 /// <remarks>
@@ -381,7 +408,7 @@ public readonly struct UbcInstanceAnswer
 }
 
 /// <summary>What a handler answers.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=46CB28
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=370321
 // Broiler-Human:        PENDING
 public enum UbcStatusKind : byte
 {
@@ -405,6 +432,19 @@ public enum UbcStatusKind : byte
 
     /// <summary>The family found an internal defect; the step ends as a contract violation.</summary>
     Defect = 6,
+
+    /// <summary>
+    /// The unit's run is over and its outcome is the family's to read from its own state. Only a run an
+    /// <see cref="IUbcUnitRunner"/> started may end so; anywhere else it is a contract violation.
+    /// </summary>
+    Leave = 7,
+
+    /// <summary>
+    /// The family caught an exception itself, in the region of this instruction whose handler
+    /// <see cref="UbcActivation.Pc"/> now names, and has placed what the landing pushes. For a family whose
+    /// language has completions only some regions catch; admitted where <see cref="Leave"/> is.
+    /// </summary>
+    Landed = 8,
 }
 
 /// <summary>A handler's answer: a kind, and for a trap the family's code.</summary>
@@ -460,6 +500,16 @@ public readonly struct UbcStatus : System.IEquatable<UbcStatus>
     // Broiler-Human:        PENDING
     public static UbcStatus Defect => new(UbcStatusKind.Defect, 0);
 
+    /// <summary>End the run of the unit an <see cref="IUbcUnitRunner"/> started.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=58CC86
+    // Broiler-Human:        PENDING
+    public static UbcStatus Leave => new(UbcStatusKind.Leave, 0);
+
+    /// <summary>Continue at the handler <see cref="UbcActivation.Pc"/> names.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AE698E
+    // Broiler-Human:        PENDING
+    public static UbcStatus Landed => new(UbcStatusKind.Landed, 0);
+
     /// <summary>A trap of the family's code <paramref name="code"/>.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=92636E
     // Broiler-Human:        PENDING
@@ -483,6 +533,102 @@ public readonly struct UbcStatus : System.IEquatable<UbcStatus>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=047A46
     // Broiler-Human:        PENDING
     public static bool operator !=(UbcStatus left, UbcStatus right) => !left.Equals(right);
+}
+
+/// <summary>How a unit an <see cref="IUbcUnitRunner"/> ran came to an end.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1756A7
+// Broiler-Human:        PENDING
+public enum UbcRunEnd : byte
+{
+    /// <summary>A handler answered <see cref="UbcStatusKind.Leave"/>; the outcome is in the family's state.</summary>
+    Left = 0,
+
+    /// <summary>A charge was refused.</summary>
+    Exhausted = 1,
+
+    /// <summary>A poll was refused.</summary>
+    Cancelled = 2,
+
+    /// <summary>The run ended in a way a hosted unit may not: a return, a trap, an escaped exception, or a defect.</summary>
+    Defect = 3,
+}
+
+/// <summary>
+/// Runs one unit of a program on a value plane the family owns, for a family that keeps its own
+/// activations: a language whose library calls back into guest code, or whose frames outlive a step.
+/// </summary>
+/// <remarks>
+/// <para>
+/// A runner may be entered again from inside a handler it called, to any depth the family allows; each
+/// run is its own, with its own word plane, over the plane it was given.
+/// </para>
+/// <para>
+/// The common <c>call</c> and <c>return</c> have no caller to return to here and end the run as a
+/// defect. An exception a handler throws passes through the runner to whoever started the run.
+/// </para>
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=7A176D
+// Broiler-Falsified-If: two nested runs share a word plane, a frame or an end
+// Broiler-Human:        PENDING
+public interface IUbcUnitRunner
+{
+    /// <summary>
+    /// The operation's meter as this runner counts it. A family charges through it, so that its own work and
+    /// the loop's are one count toward the bound at which the profile owes the core a poll.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=48E8D5
+    // Broiler-Falsified-If: fuel charged through it is not counted toward the runner's next poll
+    // Broiler-Human:        PENDING
+    IVmMeter Meter { get; }
+
+    /// <summary>
+    /// Runs <paramref name="unit"/> of <paramref name="program"/> from the instruction at
+    /// <paramref name="index"/>, whose value height <paramref name="values"/> already holds, until a
+    /// handler leaves.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=7DC5C8
+    // Broiler-Falsified-If: an instruction is executed without its row's cost being charged first
+    // Broiler-Human:        PENDING
+    UbcRunEnd Run(UbcVerifiedProgram program, int unit, int index, object instanceState, IUbcValuePlane values);
+
+    /// <summary>The counts of what executes the operation's instructions, or null when nobody asked.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5BBFD7
+    // Broiler-Human:        PENDING
+    UbcInstructionCounts? Counts { get; }
+
+    /// <summary>
+    /// Whether this process can run <paramref name="program"/> in the form it is in, made ready to run if it can.
+    /// A family asks before anything of the program runs.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=431282
+    // Broiler-Falsified-If: it answers true and a run of the program then finds no code to enter
+    // Broiler-Human:        PENDING
+    bool Prepare(UbcVerifiedProgram program);
+
+    /// <summary>
+    /// The address of step <paramref name="step"/> of a unit written over cells, or zero in a form that emits none or for a
+    /// step execution may not arrive at from outside.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=0640DD
+    // Broiler-Falsified-If: an address is answered that relies on what the step before it left
+    // Broiler-Human:        PENDING
+    nint CellAddress(UbcVerifiedProgram program, int unit, int step);
+
+    /// <summary>
+    /// Goes on at <paramref name="address"/>, an address <see cref="CellAddress"/> answered, until a routine leaves, with
+    /// <paramref name="context"/> laid out as <see cref="UbcCellContext"/> says and pinned.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=6E582F
+    // Broiler-Falsified-If: it returns while emitted code still stands, or runs an address of code that is no longer mapped
+    // Broiler-Human:        PENDING
+    void RunCells(long[] context, nint address);
+
+    /// <summary>
+    /// Writes <paramref name="pattern"/> as code this process can run, or answers null in a form that writes none and where the process may not make memory executable.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=5A515C
+    // Broiler-Human:        PENDING
+    UbcPatternCode? Write(UbcPattern pattern);
 }
 
 /// <summary>
@@ -565,7 +711,7 @@ public readonly struct UbcCallRequest : System.IEquatable<UbcCallRequest>
 /// write its outputs in <see cref="Words"/> and <see cref="Values"/> at and above
 /// <see cref="WordArgs"/> and <see cref="ValueArgs"/>, within its row's effect; set
 /// <see cref="CallRequest"/> or <see cref="Pending"/> before answering the status that reads them. It
-/// may not write any other field, and a loop is free to check that it did not.
+/// may not write any other field, but for <see cref="Pc"/> where <see cref="UbcStatusKind.Landed"/> says so, and a loop is free to check that it did not.
 /// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=0; Fingerprint=BAFCB2
@@ -702,8 +848,9 @@ public interface IUbcFamilyVerifier
 public sealed class UbcHookArtifact
 {
     /// <summary>The hook's view of an artifact.</summary>
-    public UbcHookArtifact(UbcArtifact artifact, byte slot, UbcInstructionTable table, System.ReadOnlyMemory<byte> familyData, IVmMeter meter)
+    public UbcHookArtifact(UbcArtifact artifact, byte slot, UbcInstructionTable table, System.ReadOnlyMemory<byte> familyData, IVmMeter meter, IVmVerificationContext? context = null)
     {
+        Context = context;
         Artifact = artifact;
         Slot = slot;
         Table = table;
@@ -722,6 +869,15 @@ public sealed class UbcHookArtifact
 
     /// <summary>The family's FamilyData section, empty when absent.</summary>
     public System.ReadOnlyMemory<byte> FamilyData { get; }
+
+    /// <summary>
+    /// The core's context of the verification, for its ceilings and the capabilities the runtime registers;
+    /// null when a tool reads an artifact outside a runtime. Work is charged to <see cref="Meter"/> and not
+    /// to the meter this carries.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=879529
+    // Broiler-Human:        PENDING
+    public IVmVerificationContext? Context { get; }
 
     /// <summary>The verification meter the hook charges its work to.</summary>
     public IVmMeter Meter { get; }

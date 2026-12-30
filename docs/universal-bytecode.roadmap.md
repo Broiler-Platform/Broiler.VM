@@ -906,7 +906,9 @@ says so. No figure is stated: the fixture programs are not a workload and the bu
   UBC-D-1** (section 17): the owner's ruling of 2026-09-25 keeps the value form in the tree as an
   unadopted opt-in form, and retiring its substrate reverses that ruling. Until the ruling is given the
   old pipeline stays in the tree behind its opt-in roots and the milestone is `Blocked` on this clause
-  naming the owner as holder. *Done when* the retired files are gone and `HUMAN_REVIEW.md` is
+  naming the owner as holder. *(Noted 2026-12-30: the owner took it, and the baseline and value forms are removed - every
+  file this package names for them, and the options. What is left of the package is the container itself and the
+  numeric form.)* *Done when* the retired files are gone and `HUMAN_REVIEW.md` is
   regenerated.
 - **UBC-3.11 — Records.** JSD-0036 amended with what landed; `JSC-nn` entries for every plan sentence
   the milestone makes false (the profile's section 5 package boundaries, section 7 format, section 10
@@ -1232,6 +1234,9 @@ milestone's.
 ---
 
 ## 13. Milestone UBC-7 — the `arm64` emitter, emitting-only
+
+*(Overtaken 2026-12-30 by stage NAT-11 of [the native execution roadmap](native-execution.roadmap.md), which has an arm64 form that executes, and no
+assembly of its own. Nothing below was built as it is written.)*
 
 - **Objective.** A second architecture against a fixed contract, pinned without a run, admitting what
   it can emit and refusing the rest by name.
@@ -1565,7 +1570,7 @@ clause is `Blocked` naming the holder, and the rest of the milestone proceeds.
 
 | # | Decision | Alternatives | Taken by | Needed before |
 |---|---|---|---|---|
-| UBC-D-1 | Retire the value form's substrate together with the old JavaScript pipeline | (a) retire at UBC-3.10, reversing the ruling of 2026-09-25 that keeps the form in the tree as opt-in; (b) keep the old pipeline frozen behind its opt-in roots, doubling the profile's maintained code and its assurance surface until a later ruling | the JavaScript profile owner | UBC-3 clause 10 |
+| UBC-D-1 | Retire the value form's substrate together with the old JavaScript pipeline | (a) retire at UBC-3.10, reversing the ruling of 2026-09-25 that keeps the form in the tree as opt-in; (b) keep the old pipeline frozen behind its opt-in roots, doubling the profile's maintained code and its assurance surface until a later ruling | the JavaScript profile owner; **taken 2026-12-30: (a)**, ahead of the milestone | UBC-3 clause 10 |
 | UBC-D-2 | The WebAssembly memory representation a native form can address | (a) a pinned managed array reallocated on growth with the base republished; (b) native memory owned by a `SafeHandle`; either with growth invalidating every view | the WebAssembly profile owner with the security owner | UBC-4 clause 7 |
 | UBC-D-3 | Mint the WA-5 manifest (`broiler.webassembly.numeric1`) so that the family's tables are selected by the surface they admit | (a) mint it at UBC-4 with its own retained run; (b) keep the slice identity and record that the table admits more than the identity says, as the code does today | the WebAssembly profile owner | UBC-4 clause 7 |
 | UBC-D-4 | Whether the `arm64` emitter emits the handler-call form (the JavaScript wide table) | (a) emit it, pinned by golden bytes and the disassembler corpus like every other template; (b) refuse the wide table by name as the encoder does today | the core architecture owner | UBC-7 clause 6 |

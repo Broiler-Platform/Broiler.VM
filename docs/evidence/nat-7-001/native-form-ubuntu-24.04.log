@@ -1,0 +1,463 @@
+﻿2026-12-29T20:22:50.8620616Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {7a5c5b16-00fc-4273-9f2c-557bbab7d623}
+Region: southcentralus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261129.29.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+Download action repository 'actions/setup-dotnet@v6' (SHA:0f4a354dd5547a28c70b7853dbd95d5b67886e73)
+Uses: Broiler-Platform/Broiler.VM/.github/workflows/broiler-vm-lane.yml@refs/heads/claude/intelligent-fermat-68anmi (99d2085bc107238c2c9051b9cff44729f4dca762)
+##[group] Inputs
+  matrix: {"include":[
+ {"os":"ubuntu-24.04","rid":"linux-x64"},
+ {"os":"windows-latest","rid":"win-x64"},
+ {"os":"ubuntu-24.04-arm","rid":"linux-arm64"},
+ {"os":"windows-11-arm","rid":"win-arm64"},
+ {"os":"macos-latest","rid":"osx-arm64"},
+ {"os":"macos-15-intel","rid":"osx-x64"}
+]}
+  fuzz-iterations: 25000
+  android: true
+  whole-test262: true
+  octane-benchmarks: 
+##[endgroup]
+Complete job name: full / native form (ubuntu-24.04)
+##[group]Run actions/checkout@v7
+with:
+  repository: Broiler-Platform/Broiler.VM
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+##[endgroup]
+Syncing repository: Broiler-Platform/Broiler.VM
+##[group]Getting Git version info
+Working directory is '/home/runner/work/Broiler.VM/Broiler.VM'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/005a5865-d4e3-4597-b905-02124fe7ee9c' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/Broiler.VM/Broiler.VM
+Deleting the contents of '/home/runner/work/Broiler.VM/Broiler.VM'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/Broiler.VM/Broiler.VM
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/Broiler.VM/Broiler.VM/.git/
+[command]/usr/bin/git remote add origin https://github.com/Broiler-Platform/Broiler.VM
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-03ef5288-41ea-43b3-95f2-fa8c2fcf0fa9.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Broiler.VM/Broiler.VM/.git.path /home/runner/work/_temp/git-credentials-03ef5288-41ea-43b3-95f2-fa8c2fcf0fa9.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Broiler.VM/Broiler.VM/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-03ef5288-41ea-43b3-95f2-fa8c2fcf0fa9.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-03ef5288-41ea-43b3-95f2-fa8c2fcf0fa9.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-03ef5288-41ea-43b3-95f2-fa8c2fcf0fa9.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +99d2085bc107238c2c9051b9cff44729f4dca762:refs/remotes/origin/claude/intelligent-fermat-68anmi
+From https://github.com/Broiler-Platform/Broiler.VM
+ * [new ref]         99d2085bc107238c2c9051b9cff44729f4dca762 -> origin/claude/intelligent-fermat-68anmi
+[command]/usr/bin/git branch --list --remote origin/claude/intelligent-fermat-68anmi
+  origin/claude/intelligent-fermat-68anmi
+[command]/usr/bin/git rev-parse refs/remotes/origin/claude/intelligent-fermat-68anmi
+99d2085bc107238c2c9051b9cff44729f4dca762
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B claude/intelligent-fermat-68anmi refs/remotes/origin/claude/intelligent-fermat-68anmi
+Switched to a new branch 'claude/intelligent-fermat-68anmi'
+branch 'claude/intelligent-fermat-68anmi' set up to track 'origin/claude/intelligent-fermat-68anmi'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+99d2085bc107238c2c9051b9cff44729f4dca762
+##[group]Run actions/setup-python@v6
+with:
+  python-version: 3.12
+  check-latest: false
+  token: ***
+  update-environment: true
+  allow-prereleases: false
+  freethreaded: false
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+##[endgroup]
+##[group]Installed versions
+Successfully set up CPython (3.12.16)
+##[endgroup]
+##[group]Run actions/setup-dotnet@v6
+with:
+  dotnet-version: 10.0.4xx
+  skip-lts-prepass: false
+  cache: false
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+[command]/home/runner/work/_actions/actions/setup-dotnet/v6/externals/install-dotnet.sh --skip-non-versioned-files --runtime dotnet --channel LTS
+dotnet-install: Attempting to download using aka.ms link https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-linux-x64.tar.gz
+dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-linux-x64.tar.gz size is 36689690 bytes.
+dotnet-install: Extracting archive from https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-linux-x64.tar.gz
+dotnet-install: Downloaded file size is 36689690 bytes.
+dotnet-install: The remote and local file sizes are equal.
+dotnet-install: Installed version is 10.0.16
+dotnet-install: Adding to current process PATH: `/usr/share/dotnet`. Note: This change will be visible only when sourcing script.
+dotnet-install: Note that the script does not resolve dependencies during installation.
+dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+dotnet-install: Installation finished successfully.
+[command]/home/runner/work/_actions/actions/setup-dotnet/v6/externals/install-dotnet.sh --skip-non-versioned-files --channel 10.0.4xx
+dotnet-install: Attempting to download using aka.ms link https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-x64.tar.gz
+dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-x64.tar.gz size is 243163691 bytes.
+dotnet-install: Extracting archive from https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-x64.tar.gz
+dotnet-install: Downloaded file size is 243163691 bytes.
+dotnet-install: The remote and local file sizes are equal.
+dotnet-install: Installed version is 10.0.405
+dotnet-install: Adding to current process PATH: `/usr/share/dotnet`. Note: This change will be visible only when sourcing script.
+dotnet-install: Note that the script does not resolve dependencies during installation.
+dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+dotnet-install: Installation finished successfully.
+##[group]Run dotnet build src/compositions/Broiler.VM.Composition.Ubc.Fixture -c Release --nologo
+[36;1mdotnet build src/compositions/Broiler.VM.Composition.Ubc.Fixture -c Release --nologo[0m
+[36;1mdotnet build src/compositions/Broiler.VM.Composition.WebAssembly.Harness -c Release --nologo[0m
+[36;1mdotnet build src/compositions/Broiler.VM.Composition.JavaScript.Cli -c Release --nologo[0m
+[36;1mdotnet build src/compositions/Broiler.VM.Composition.JavaScript.Conformance -c Release --nologo[0m
+shell: /usr/bin/bash -e {0}
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  DOTNET_ROOT: /usr/share/dotnet
+##[endgroup]
+  Determining projects to restore...
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.MachineCode/Broiler.VM.Profile.MachineCode.csproj (in 118 ms).
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Runtime/Broiler.VM.Runtime.csproj (in 118 ms).
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Ubc/Broiler.VM.Ubc.csproj (in 943 ms).
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/tests/Com.Example.Ledger/Com.Example.Ledger.csproj (in 1.09 sec).
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Binary/Broiler.VM.Binary.csproj (in 2 ms).
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Abstractions/Broiler.VM.Abstractions.csproj (in 1 ms).
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/tests/Com.Example.Tally/Com.Example.Tally.csproj (in 1.14 sec).
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Emitter.X86/Broiler.VM.Emitter.X86.csproj (in 3 ms).
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Emitter.Bytecode/Broiler.VM.Emitter.Bytecode.csproj (in 7 ms).
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/compositions/Broiler.VM.Composition.Ubc.Fixture/Broiler.VM.Composition.Ubc.Fixture.csproj (in 1.54 sec).
+  Broiler.VM.Binary -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Binary/bin/Release/net10.0/Broiler.VM.Binary.dll
+  Broiler.VM.Abstractions -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Abstractions/bin/Release/net10.0/Broiler.VM.Abstractions.dll
+  Broiler.VM.Profile.MachineCode -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.MachineCode/bin/Release/net10.0/Broiler.VM.Profile.MachineCode.dll
+  Com.Example.Ledger -> /home/runner/work/Broiler.VM/Broiler.VM/src/tests/Com.Example.Ledger/bin/Release/net10.0/Com.Example.Ledger.dll
+  Broiler.VM.Ubc -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Ubc/bin/Release/net10.0/Broiler.VM.Ubc.dll
+  Broiler.VM.Runtime -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Runtime/bin/Release/net10.0/Broiler.VM.Runtime.dll
+  Broiler.VM.Emitter.Bytecode -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Emitter.Bytecode/bin/Release/net10.0/Broiler.VM.Emitter.Bytecode.dll
+  Broiler.VM.Emitter.X86 -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Emitter.X86/bin/Release/net10.0/Broiler.VM.Emitter.X86.dll
+  Com.Example.Tally -> /home/runner/work/Broiler.VM/Broiler.VM/src/tests/Com.Example.Tally/bin/Release/net10.0/Com.Example.Tally.dll
+  Broiler.VM.Composition.Ubc.Fixture -> /home/runner/work/Broiler.VM/Broiler.VM/src/compositions/Broiler.VM.Composition.Ubc.Fixture/bin/Release/net10.0/Broiler.VM.Composition.Ubc.Fixture.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:15.91
+  Determining projects to restore...
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.WebAssembly/Broiler.VM.Profile.WebAssembly.csproj (in 224 ms).
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/compositions/Broiler.VM.Composition.WebAssembly.Harness/Broiler.VM.Composition.WebAssembly.Harness.csproj (in 549 ms).
+  7 of 9 projects are up-to-date for restore.
+  Broiler.VM.Abstractions -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Abstractions/bin/Release/net10.0/Broiler.VM.Abstractions.dll
+  Broiler.VM.Binary -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Binary/bin/Release/net10.0/Broiler.VM.Binary.dll
+  Broiler.VM.Profile.MachineCode -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.MachineCode/bin/Release/net10.0/Broiler.VM.Profile.MachineCode.dll
+  Broiler.VM.Runtime -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Runtime/bin/Release/net10.0/Broiler.VM.Runtime.dll
+  Broiler.VM.Ubc -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Ubc/bin/Release/net10.0/Broiler.VM.Ubc.dll
+  Broiler.VM.Emitter.X86 -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Emitter.X86/bin/Release/net10.0/Broiler.VM.Emitter.X86.dll
+  Broiler.VM.Profile.WebAssembly -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.WebAssembly/bin/Release/net10.0/Broiler.VM.Profile.WebAssembly.dll
+  Broiler.VM.Emitter.Bytecode -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Emitter.Bytecode/bin/Release/net10.0/Broiler.VM.Emitter.Bytecode.dll
+  Broiler.VM.Composition.WebAssembly.Harness -> /home/runner/work/Broiler.VM/Broiler.VM/src/compositions/Broiler.VM.Composition.WebAssembly.Harness/bin/Release/net10.0/Broiler.VM.Composition.WebAssembly.Harness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.02
+  Determining projects to restore...
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.JavaScript.Format/Broiler.VM.Profile.JavaScript.Format.csproj (in 619 ms).
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.JavaScript.Compiler/Broiler.VM.Profile.JavaScript.Compiler.csproj (in 751 ms).
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.JavaScript/Broiler.VM.Profile.JavaScript.csproj (in 754 ms).
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/compositions/Broiler.VM.Composition.JavaScript.Cli/Broiler.VM.Composition.JavaScript.Cli.csproj (in 754 ms).
+  7 of 11 projects are up-to-date for restore.
+  Broiler.VM.Abstractions -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Abstractions/bin/Release/net10.0/Broiler.VM.Abstractions.dll
+  Broiler.VM.Binary -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Binary/bin/Release/net10.0/Broiler.VM.Binary.dll
+  Broiler.VM.Profile.JavaScript.Format -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.JavaScript.Format/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.Format.dll
+  Broiler.VM.Profile.JavaScript.Compiler -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.JavaScript.Compiler/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.Compiler.dll
+  Broiler.VM.Profile.MachineCode -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.MachineCode/bin/Release/net10.0/Broiler.VM.Profile.MachineCode.dll
+  Broiler.VM.Runtime -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Runtime/bin/Release/net10.0/Broiler.VM.Runtime.dll
+  Broiler.VM.Ubc -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Ubc/bin/Release/net10.0/Broiler.VM.Ubc.dll
+  Broiler.VM.Emitter.X86 -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Emitter.X86/bin/Release/net10.0/Broiler.VM.Emitter.X86.dll
+  Broiler.VM.Emitter.Bytecode -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Emitter.Bytecode/bin/Release/net10.0/Broiler.VM.Emitter.Bytecode.dll
+  Broiler.VM.Profile.JavaScript -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.JavaScript/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.dll
+  Broiler.VM.Composition.JavaScript.Cli -> /home/runner/work/Broiler.VM/Broiler.VM/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:21.03
+  Determining projects to restore...
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.JavaScript.Intl/Broiler.VM.Profile.JavaScript.Intl.csproj (in 550 ms).
+  Restored /home/runner/work/Broiler.VM/Broiler.VM/src/compositions/Broiler.VM.Composition.JavaScript.Conformance/Broiler.VM.Composition.JavaScript.Conformance.csproj (in 555 ms).
+  10 of 12 projects are up-to-date for restore.
+  Broiler.VM.Binary -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Binary/bin/Release/net10.0/Broiler.VM.Binary.dll
+  Broiler.VM.Abstractions -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Abstractions/bin/Release/net10.0/Broiler.VM.Abstractions.dll
+  Broiler.VM.Profile.JavaScript.Format -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.JavaScript.Format/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.Format.dll
+  Broiler.VM.Profile.MachineCode -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.MachineCode/bin/Release/net10.0/Broiler.VM.Profile.MachineCode.dll
+  Broiler.VM.Profile.JavaScript.Compiler -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.JavaScript.Compiler/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.Compiler.dll
+  Broiler.VM.Profile.JavaScript.Intl -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.JavaScript.Intl/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.Intl.dll
+  Broiler.VM.Runtime -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Runtime/bin/Release/net10.0/Broiler.VM.Runtime.dll
+  Broiler.VM.Ubc -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Ubc/bin/Release/net10.0/Broiler.VM.Ubc.dll
+  Broiler.VM.Emitter.Bytecode -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Emitter.Bytecode/bin/Release/net10.0/Broiler.VM.Emitter.Bytecode.dll
+  Broiler.VM.Profile.JavaScript -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Profile.JavaScript/bin/Release/net10.0/Broiler.VM.Profile.JavaScript.dll
+  Broiler.VM.Emitter.X86 -> /home/runner/work/Broiler.VM/Broiler.VM/src/Broiler.VM.Emitter.X86/bin/Release/net10.0/Broiler.VM.Emitter.X86.dll
+  Broiler.VM.Composition.JavaScript.Conformance -> /home/runner/work/Broiler.VM/Broiler.VM/src/compositions/Broiler.VM.Composition.JavaScript.Conformance/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Conformance.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.35
+##[group]Run python eng/check-native-form.py fixture
+[36;1mpython eng/check-native-form.py fixture[0m
+shell: /usr/bin/bash -e {0}
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  DOTNET_ROOT: /usr/share/dotnet
+##[endgroup]
+== fixture
+  ok   native-emission-deterministic: 30 emissions, each written twice alike
+  ok   native-damaged-emission-refused: 213 one-bit changes refused; without its emission the artifact answered 'refused InvalidArtifact InconsistentStructure 3702'
+  ok   native-program-corpus: 15 programs answered their transcripts as x86-64-sysv; 19 refused for an instruction with no native form, each by its name
+  ok   native-fuel-parity: 3000 runs at ceilings from 1 to 5000 gave one verdict in both forms
+  ok   native-unrunnable-refused: x86-64-win64 verified here and answered 'instantiation ProfileFault UnsatisfiedHostAssumption'; with no executable memory x86-64-sysv answered 'instantiation ProfileFault UnsatisfiedHostAssumption'
+  ok   native-deferred: 16 programs with their code left to the verifier answered their transcripts; 16 one-bit changes refused
+  ok   native-counts: 1001189 emitted and 99 routine add up to the loop's own count, program by program, and none was dispatched
+  ok   native-primitives: 85702 answers of 123 primitives are the table's, bit for bit
+  ok   native-random-programs: 3000 programs at three ceilings each: 2914 finished, 86 trapped, no answer differed
+  ok   native-random-modules: 4000 programs of several units under four ceilings each: 5268 ResourceExhaustion AllowanceExhausted Fuel, 6182 ResourceExhaustion CeilingReached CallDepth, 2530 finished, 204 trap 0.0, 78 trap 1.1, 57 trap 1.2, 106 trap 1.21, 68 trap 1.22, 141 trap 1.23, 264 trap 1.4, 1102 trap 1.8; 44624865 emitted, 1003641 routine, 0 dispatched
+  ok   native-writes-beside-references: 1362 times over 4096 values while 4897 collections ran: 0 lost an object, a number or a tag
+  broiler-vm-composition-ubc-fixture: 25 checks passed, core contract version 1, universal bytecode contract version 7
+== fixture passed in 13s
+the native form answered every check run
+##[group]Run python eng/check-native-form.py wasm wasm-spec
+[36;1mpython eng/check-native-form.py wasm wasm-spec[0m
+shell: /usr/bin/bash -e {0}
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  DOTNET_ROOT: /usr/share/dotnet
+##[endgroup]
+== wasm
+  # form x86-64-sysv
+  broiler-wasm-harness: every check passed, core contract version 1
+  # instructions emitted=1139994 routine=51975 dispatched=0
+== wasm passed in 1s
+== wasm-spec
+  # instructions emitted=0 routine=0 dispatched=9073824
+  # form x86-64-sysv
+  # instructions emitted=9049266 routine=24558 dispatched=0
+  19261 verdicts, 0 differ between the forms
+  9073824 instructions in the bytecode form, 9073824 in the native one
+  0 of the native form's were dispatched
+== wasm-spec passed in 2s
+the native form answered every check run
+##[group]Run python eng/check-native-form.py cli
+[36;1mpython eng/check-native-form.py cli[0m
+shell: /usr/bin/bash -e {0}
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  DOTNET_ROOT: /usr/share/dotnet
+##[endgroup]
+== cli
+  # --native put before 364 rows; 61 name a form or run nothing, and are left out
+  # judging /home/runner/work/Broiler.VM/Broiler.VM/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli
+  # over 364 command lines from src/tests/cli/expected.txt
+  # 364 of 364 command lines answered as declared
+== cli passed in 71s
+the native form answered every check run
+##[group]Run python eng/check-native-form.py programs
+[36;1mpython eng/check-native-form.py programs[0m
+shell: /usr/bin/bash -e {0}
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  DOTNET_ROOT: /usr/share/dotnet
+##[endgroup]
+== programs
+  240 programs, 64069 lines printed by them, 0 differ between the forms
+== programs passed in 505s
+the native form answered every check run
+##[group]Run python eng/check-native-form.py test262-whole
+[36;1mpython eng/check-native-form.py test262-whole[0m
+shell: /usr/bin/bash -e {0}
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  DOTNET_ROOT: /usr/share/dotnet
+##[endgroup]
+== test262-whole
+  total|53469|101761|100454|130|0|62|1115
+  total|53469|101761|100454|130|0|62|1115
+  total|53469|101761|100446|130|0|70|1115
+  the clock ended test/intl402/DateTimeFormat/prototype/formatToParts/compare-to-temporal.js, test/staging/sm/Array/toSpliced-dense.js, test/staging/sm/TypedArray/element-setting-converts-using-ToNumber.js, test/staging/sm/TypedArray/sort_large_countingsort.js, test/staging/sm/expressions/nullish-coalescing.js in one form alone; taken again with an hour each
+  total|267|513|507|3|0|2|1
+  total|267|513|507|3|0|2|1
+  total|267|513|507|3|0|2|1
+  101761 variants, 0 differ between the forms
+== test262-whole passed in 3005s
+the native form answered every check run
+Post job cleanup.
+Post job cleanup.
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/7be9fc19-bbbe-4b3b-84c4-c84b7eca4bd7' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/Broiler.VM/Broiler.VM
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/Broiler.VM/Broiler.VM/.git.path
+includeif.gitdir:/home/runner/work/Broiler.VM/Broiler.VM/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Broiler.VM/Broiler.VM/.git.path
+/home/runner/work/_temp/git-credentials-03ef5288-41ea-43b3-95f2-fa8c2fcf0fa9.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Broiler.VM/Broiler.VM/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-03ef5288\-41ea\-43b3\-95f2\-fa8c2fcf0fa9\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Broiler.VM/Broiler.VM/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-03ef5288-41ea-43b3-95f2-fa8c2fcf0fa9.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Broiler.VM/Broiler.VM/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-03ef5288\-41ea\-43b3\-95f2\-fa8c2fcf0fa9\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-03ef5288-41ea-43b3-95f2-fa8c2fcf0fa9.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-03ef5288\-41ea\-43b3\-95f2\-fa8c2fcf0fa9\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-03ef5288-41ea-43b3-95f2-fa8c2fcf0fa9.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-03ef5288\-41ea\-43b3\-95f2\-fa8c2fcf0fa9\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-03ef5288-41ea-43b3-95f2-fa8c2fcf0fa9.config'
+Cleaning up orphan processes

@@ -4,8 +4,9 @@
 # WHAT IT MEASURES. eng/measure-frame-cost.py bisects, one child process per trial, for the deepest
 # recursion that returns and the deepest that throws. It does that for one shape family (the route a
 # level nests through) in one output form. This workflow runs the script for every family the script
-# has, in both forms, on a hosted x86-64 Linux runner. There the native form is emitted for
-# `x86-64-sysv`, which a Windows workstation cannot enter. The stage bundle JSB-12-001 reads these
+# has, in both forms - bytecode in the profile's own container, and machine code in the universal one -
+# on a hosted x86-64 Linux runner. There the native form is emitted for `x86-64-sysv`, which a Windows
+# workstation cannot enter. The stage bundle JSB-12-001 reads these
 # logs for the linux-x64 half of its depth clause; a workstation measures the win-x64 half.
 #
 # WHY THE BOUNDS ARE LIFTED. A released build refuses a recursion at `JsEngine.MaximumCallDepth`
@@ -45,9 +46,8 @@
 #
 # EVERY JOB MEASURES THE SAME COMMIT. The plan job resolves the input ref once, and every other job
 # checks out that commit, so a branch that moves during the run cannot hand two families two builds.
-# Each job builds its own binary from its own tree. `--source-tree .` then prints the commit, whether
-# the tree was dirty (the patch makes it so) and `PerOpcodeSteps` from the tree the binary came from,
-# not from a copy.
+# Each job builds its own binary from its own tree. `--source-tree .` then prints the commit and whether
+# the tree was dirty (the patch makes it so) from the tree the binary came from, not from a copy.
 #
 # WHAT FAILS THIS WORKFLOW.
 #   - A ref without the patch when the lifted bounds are asked for, or a patch that does not apply.

@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   62
 // Annotated:        62/62
-// Exempt:           43
+// Exempt:           44
 // Human-reviewed:   0/62
 // IP risk:          Low
 // Security risk:    Critical
@@ -85,7 +85,7 @@ public sealed class UbcVerifier : IVmProfileVerifier
     public int VerifierSemanticVersion => WalkVersion;
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=6; Fingerprint=6FF557
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=6; Fingerprint=127CF5
     // Broiler-Falsified-If: a refusal of the reader or the walk is answered as anything but its one outcome, or a stop for cancellation is answered as an exhaustion
     // Broiler-Human:        PENDING
     public VmVerifierOutcome Verify(
@@ -113,7 +113,7 @@ public sealed class UbcVerifier : IVmProfileVerifier
             return Answer(refusal, cancellationToken);
         }
 
-        var walk = new UbcWalk(family, forms, artifact!, descriptor.ProfileId, descriptor.FeatureManifestId, meter, granularity);
+        var walk = new UbcWalk(family, forms, artifact!, descriptor.ProfileId, descriptor.FeatureManifestId, meter, granularity, context);
         var admitted = walk.Run(out var program);
         var settled = meter.Poll();
 
@@ -224,6 +224,10 @@ internal sealed class UbcWalk
     private byte slot;
     private object? familyState;
 
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8CE9AD
+    // Broiler-Human:        PENDING
+    private readonly IVmVerificationContext? context;
+
     internal UbcWalk(
         UbcFamilyRegistration family,
         UbcEmitterSet forms,
@@ -231,8 +235,10 @@ internal sealed class UbcWalk
         VmProfileId descriptorProfile,
         VmFeatureManifestId descriptorManifest,
         IVmMeter meter,
-        ulong granularity)
+        ulong granularity,
+        IVmVerificationContext? context = null)
     {
+        this.context = context;
         this.family = family;
         this.forms = forms;
         this.artifact = artifact;
@@ -246,7 +252,7 @@ internal sealed class UbcWalk
     internal UbcRefusal Refusal { get; private set; }
 
     /// <summary>Runs every stage in order; answers the verified program, or false with <see cref="Refusal"/> set.</summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=4; Fingerprint=163230
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=4; Fingerprint=64938B
     // Broiler-Falsified-If: the stages run in another order than the concept's, or a program is answered after any stage refused
     // Broiler-Human:        PENDING
     internal bool Run(out UbcVerifiedProgram? program)
@@ -274,7 +280,7 @@ internal sealed class UbcWalk
             familyData = data.Body.AsMemory();
         }
 
-        if (!Hook(family.Verifier.Begin(new UbcHookArtifact(artifact, slot, table, familyData, new HookMeter(this)), out familyState), UbcRefusal.InSection(slot == 0 ? UbcSectionKind.Families : (UbcSectionKind)UbcFormat.FamilyDataKind(slot), 0)))
+        if (!Hook(family.Verifier.Begin(new UbcHookArtifact(artifact, slot, table, familyData, new HookMeter(this), context), out familyState), UbcRefusal.InSection(slot == 0 ? UbcSectionKind.Families : (UbcSectionKind)UbcFormat.FamilyDataKind(slot), 0)))
         {
             return false;
         }
@@ -331,12 +337,23 @@ internal sealed class UbcWalk
             return false;
         }
 
-        // The form layer. At this contract version an image composes the bytecode form alone, and the
-        // header's form was checked against the composed set before anything else; the one thing left
-        // to refuse is emitted code the bytecode form has no verifier for.
-        if (artifact.HasSection(UbcSectionKind.Emission))
+        var emission = artifact.Emission;
+        _ = forms.TryGetForm(artifact.Header.FormIdentity, out var form);
+
+        // The form layer, last: emitted bytes are judged only beside bytecode the walk admitted.
+        if (form.FormVerifier is null && artifact.HasSection(UbcSectionKind.Emission))
         {
             return Invalid(UbcDiagnosticCode.EmissionUnexpected, VmReason.InconsistentStructure, UbcRefusal.InSection(UbcSectionKind.Emission, 0));
+        }
+
+        if (form.FormVerifier is not null && emission is null)
+        {
+            return Invalid(UbcDiagnosticCode.EmissionMissing, VmReason.InconsistentStructure, UbcRefusal.InHeader(0));
+        }
+
+        if (emission is not null && !string.Equals(emission.Form, form.Identity, System.StringComparison.Ordinal))
+        {
+            return Invalid(UbcDiagnosticCode.EmissionFormMismatch, VmReason.InconsistentStructure, UbcRefusal.InSection(UbcSectionKind.Emission, 0));
         }
 
         program = new UbcVerifiedProgram(
@@ -347,6 +364,20 @@ internal sealed class UbcWalk
             System.Runtime.InteropServices.ImmutableCollectionsMarshal.AsImmutableArray(decoded),
             System.Runtime.InteropServices.ImmutableCollectionsMarshal.AsImmutableArray(jumpTargets),
             entryOrder);
+
+        if (emission is not null)
+        {
+            if (!form.FormVerifier!.TryAdmit(program, emission, new HookMeter(this), out var formState, out var exhausted))
+            {
+                program = null;
+                return exhausted is { } dimension
+                    ? Hook(UbcHookAnswer.Exhaust(dimension), UbcRefusal.InSection(UbcSectionKind.Emission, 0))
+                    : Invalid(UbcDiagnosticCode.EmissionRefused, VmReason.InconsistentStructure, UbcRefusal.InSection(UbcSectionKind.Emission, 0));
+            }
+
+            program.FormState = formState;
+        }
+
         return true;
     }
 

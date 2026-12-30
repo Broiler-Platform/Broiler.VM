@@ -248,21 +248,15 @@ internal sealed class JsInstance : IVmInstanceState
 internal static class JsExecution
 {
     /// <summary>Builds an instance and its realm.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=2877C3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=570768
     // Broiler-Human:        PENDING
     internal static VmExecutionStep Instantiate(JsProgram program, IVmExecutionEnvironment environment, IJsHostSurface? hostSurface,
-        CancellationToken cancellationToken, bool handleStress = false, bool sweepsFinalization = false, JsIntlTables? intl = null)
+        CancellationToken cancellationToken, bool handleStress = false, bool sweepsFinalization = false, JsIntlTables? intl = null,
+        Broiler.VM.Ubc.IUbcUnitRunner? universalRunner = null, Broiler.VM.Ubc.UbcInstructionCounts? counts = null)
     {
-        // A BASELINE ARTIFACT THIS PROCESS CANNOT ENTER IS REFUSED BEFORE ANYTHING IS CHARGED, and it
-        // is a refusal and not a fallback. The bytecode is in the same artifact and this arm will not
-        // run it instead: the form was fixed when the artifact was compiled. The refusal precedes the
-        // charge so an artifact for another architecture answers the same way whatever allowance the
-        // operation had, which is the order the numeric arm answers in.
-        var native = JsNativeExecution.CarriesEmittedCode(program);
-
-        if (native &&
-            (program.NativeArchitecture != JsNativeExecution.HostArchitecture ||
-                (program.NativeValueForm ? JsValueHelpers.Table : JsBaselineHandlers.Table) == 0))
+        // A native form of universal bytecode this process cannot run is refused before anything is charged, and it is a refusal
+        // and not a fallback: the form was fixed when the artifact was compiled.
+        if (universalRunner is not null && (!universalRunner.Prepare(program.Universal!.Verified) || !JsEngine.CellsLie(program, universalRunner)))
         {
             return VmExecutionStep.ContractViolation(VmReason.UnsatisfiedHostAssumption);
         }
@@ -272,15 +266,10 @@ internal static class JsExecution
             return VmExecutionStep.ContractViolation(VmReason.AllowanceExhausted);
         }
 
-        var engine = new JsEngine(environment.Meter, cancellationToken, environment.Capabilities, program.AdmittedSurfaces, nativeForm: native,
-            valueForm: native && program.NativeValueForm, handleStress: handleStress, sweepsFinalization: sweepsFinalization, intl: intl);
-
-        // THE PAGE IS MAPPED NOW AND NOT AT THE FIRST CALL, so a process that may not make memory
-        // executable refuses the instance instead of faulting its first invocation.
-        if (native && JsEngine.NativePageOf(program) is null)
+        var engine = new JsEngine(universalRunner?.Meter ?? environment.Meter, cancellationToken, environment.Capabilities, program.AdmittedSurfaces, handleStress: handleStress, sweepsFinalization: sweepsFinalization, intl: intl, universalRunner: universalRunner, counts: universalRunner?.Counts ?? counts)
         {
-            return VmExecutionStep.ContractViolation(VmReason.UnsatisfiedHostAssumption);
-        }
+            OverCells = universalRunner is not null && program.Universal!.Entry(universalRunner) != 0,
+        };
 
         var instance = new JsInstance(program, engine, environment);
 

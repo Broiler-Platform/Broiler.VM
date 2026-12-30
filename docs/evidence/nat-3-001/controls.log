@@ -1,0 +1,17 @@
+# Six faults planted in scratch copies of the tree, one at a time, and what 48 programs of eng/check-native-programs.py said.
+# None is in the tree. A run was stopped after 70 seconds, so the number that differ is of the programs reached by then.
+
+stale-number: the emitter believes a cell it saw as a number still is one after an instruction the dispatch body ran
+  12 differ; first: seed 2: exit 0 and 0; `number:3 number:0` in bytecode, `number:3 number:4294967295` in native
+nan-jumps: a comparison's jump leaves out the test for operands that have no order
+  1 differ; first: seed 4: exit 0 and 0; `f9 number:0.25` in bytecode, `f9 number:2` in native
+late-kept: a load an operand stands for is not made before a new record is pushed
+  17 differ; first: seed 1: exit 0 and 7; `string:F0 undefined:undefined` in bytecode, `broiler-js: <temp>/scopes-1.js: the invocation answered ProfileFault/` in native
+fuel-behind: what an instruction still costs after a routine is not counted
+  27 differ; first: seed 2: 30814 instructions in bytecode, 30788 in native
+overwritten: a cell is written while an operand still stands in it
+  16 differ; first: seed 2: exit 0 and 0; `string:ReferenceError` in bytecode, `string:E string:TypeError` in native
+dead-zone: a binding is read without asking whether it has a value
+  16 differ; first: seed 4: exit 0 and -6; `f12 ReferenceError Cannot access a binding before initialisation` in bytecode, `Stack overflow.` in native
+
+late-kept was not met by the generator at first (0 of 48). An operand that waits while a class is made was added to it; the line above is of the run after.

@@ -1597,6 +1597,43 @@ internal static class UbcCorpus
             UbcDiagnosticCode.Truncated, VmReason.Truncated,
             InSection(UbcSectionKind.Emission, overrunBuilt.BodyOf(UbcSectionKind.Emission) + (ulong)lengthAt + 4),
             "An Emission section stating a thousand emitted bytes and carrying two. The reader refuses the run before allocating it."));
+
+        // The three refusals of a form that carries an emission, and the artifact each is one change from.
+        static UbcEmission Emission(string form, byte last) =>
+            new(form, 1, 16, 0x0123_4567_89AB_CDEF, [0x90, last], [new UbcSymbol(0, 0)]);
+
+        var emittingForm = new UbcCorpusConfiguration(hook: UbcCorpusHookMode.EmittingForm);
+
+        static UbcCorpusSpec Emitting(UbcEmission? carried)
+        {
+            var spec = Smallest();
+            spec.Form = UbcCorpusFamily.EmittingForm;
+            spec.Emission = carried;
+            return spec;
+        }
+
+        entries.Add(Verifies(
+            "an-emission-its-form-admits", "form", Emitting(Emission(UbcCorpusFamily.EmittingForm, 0xC3)).Bytes(),
+            "The emitting form's one emission beside a program the walk admits: the control the three after it vary.",
+            emittingForm));
+
+        entries.Add(Refused(
+            "an-emitting-form-without-its-emission", "form", Emitting(null).Bytes(),
+            UbcDiagnosticCode.EmissionMissing, VmReason.InconsistentStructure, InHeader(0),
+            "An artifact of a form that carries an emission, with no Emission section.",
+            emittingForm));
+
+        entries.Add(Refused(
+            "an-emission-naming-another-form", "form", Emitting(Emission("corpus-another", 0xC3)).Bytes(),
+            UbcDiagnosticCode.EmissionFormMismatch, VmReason.InconsistentStructure, InSection(UbcSectionKind.Emission, 0),
+            "An Emission section whose own form is not the header's.",
+            emittingForm));
+
+        entries.Add(Refused(
+            "an-emission-its-form-refuses", "form", Emitting(Emission(UbcCorpusFamily.EmittingForm, 0xCC)).Bytes(),
+            UbcDiagnosticCode.EmissionRefused, VmReason.InconsistentStructure, InSection(UbcSectionKind.Emission, 0),
+            "The control with its last emitted byte changed: the form's verifier refuses it, and nothing else would have.",
+            emittingForm));
     }
 
     // ---- the family hook ---------------------------------------------------------------------------------------

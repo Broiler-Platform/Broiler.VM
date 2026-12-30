@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   18
-// Annotated:        18/18
-// Exempt:           42
-// Human-reviewed:   0/18
+// Relevant units:   24
+// Annotated:        24/24
+// Exempt:           56
+// Human-reviewed:   0/24
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         6/6
+// Criteria:         7/7
 // Resource impact:  1/10 max
-// Unverified:       18
+// Unverified:       24
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -46,6 +46,79 @@ public enum UbcInstructionKind : byte
 
     /// <summary>The handler answers threw; the emitter unwinds.</summary>
     Throw = 5,
+}
+
+/// <summary>How an emitter may do the work of a row that is no primitive.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5D1764
+// Broiler-Human:        PENDING
+public enum UbcInlineKind : byte
+{
+    /// <summary>Calls the family's one routine for the row, <see cref="IUbcFamily.Routine"/>.</summary>
+    Routine = 0,
+
+    /// <summary>Pushes the word at the operand's index of a region of eight-byte elements.</summary>
+    WordRead = 1,
+
+    /// <summary>Pops a word into the operand's index of a region of eight-byte elements, a thirty-two-bit one zero-extended.</summary>
+    WordWrite = 2,
+
+    /// <summary>Pops an index into a region of four-byte unit indices and calls the unit there, of the operand's type.</summary>
+    TableCall = 3,
+}
+
+/// <summary>What a row that is no primitive does, stated so that an emitter can write it without knowing the language.</summary>
+/// <remarks>
+/// The handler stays the row's meaning, and a form that does not write the row inline calls it. What is stated here has
+/// to do exactly what the handler does, which the forms' comparison over programs holds it to.
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=804CD9
+// Broiler-Human:        PENDING
+public sealed class UbcInline
+{
+    private UbcInline(UbcInlineKind kind, byte region, ushort outOfBounds, ushort empty, ushort mismatch)
+    {
+        Kind = kind;
+        Region = region;
+        OutOfBounds = outOfBounds;
+        Empty = empty;
+        Mismatch = mismatch;
+    }
+
+    /// <summary>What the row does.</summary>
+    public UbcInlineKind Kind { get; }
+
+    /// <summary>The region it reads or writes, but for a routine.</summary>
+    public byte Region { get; }
+
+    /// <summary>For a table call, the trap of an index past the table.</summary>
+    public ushort OutOfBounds { get; }
+
+    /// <summary>For a table call, the trap of an entry that is minus one, which names no unit.</summary>
+    public ushort Empty { get; }
+
+    /// <summary>For a table call, the trap of a unit whose parameters or results are not the named type's.</summary>
+    public ushort Mismatch { get; }
+
+    /// <summary>One call of the family's routine for the row.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F1FF14
+    // Broiler-Human:        PENDING
+    public static UbcInline Routine { get; } = new(UbcInlineKind.Routine, 0, 0, 0, 0);
+
+    /// <summary>A read of the word at the operand's index of <paramref name="region"/>.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5780A4
+    // Broiler-Human:        PENDING
+    public static UbcInline WordRead(byte region) => new(UbcInlineKind.WordRead, region, 0, 0, 0);
+
+    /// <summary>A write of the word at the operand's index of <paramref name="region"/>.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C6B46E
+    // Broiler-Human:        PENDING
+    public static UbcInline WordWrite(byte region) => new(UbcInlineKind.WordWrite, region, 0, 0, 0);
+
+    /// <summary>A call through a table of units, with the family's codes for its three traps.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=437933
+    // Broiler-Human:        PENDING
+    public static UbcInline TableCall(byte region, ushort outOfBounds, ushort empty, ushort mismatch) =>
+        new(UbcInlineKind.TableCall, region, outOfBounds, empty, mismatch);
 }
 
 /// <summary>One universal trap a primitive row can raise, mapped to a code of the family's trap vocabulary.</summary>
@@ -99,7 +172,7 @@ public readonly struct UbcTrapMapping : System.IEquatable<UbcTrapMapping>
 public sealed class UbcInstructionRow
 {
     /// <summary>Describes one family instruction. <see cref="UbcInstructionTable.TryCreate"/> checks the whole row.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=EC4FFA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=92E5C1
     // Broiler-Human:        PENDING
     public UbcInstructionRow(
         byte opcode,
@@ -112,7 +185,8 @@ public sealed class UbcInstructionRow
         uint cost = 1,
         UbcPrimitive? primitive = null,
         byte region = 0,
-        ImmutableArray<UbcTrapMapping> traps = default)
+        ImmutableArray<UbcTrapMapping> traps = default,
+        UbcInline? inline = null)
     {
         Opcode = opcode;
         Mnemonic = mnemonic;
@@ -125,6 +199,7 @@ public sealed class UbcInstructionRow
         Primitive = primitive;
         Region = region;
         Traps = traps.IsDefault ? ImmutableArray<UbcTrapMapping>.Empty : traps;
+        Inline = inline;
     }
 
     /// <summary>The family's opcode byte.</summary>
@@ -159,6 +234,9 @@ public sealed class UbcInstructionRow
 
     /// <summary>For a primitive row, the family code of every universal trap the primitive can raise.</summary>
     public ImmutableArray<UbcTrapMapping> Traps { get; }
+
+    /// <summary>For a row that is no primitive, how an emitter may do its work without the handler, or null.</summary>
+    public UbcInline? Inline { get; }
 }
 
 /// <summary>A kind of handler region, and what landing in one pushes.</summary>
@@ -196,10 +274,12 @@ public sealed class UbcRegionKindRow
 public sealed class UbcRegionDeclaration
 {
     /// <summary>A region: its index, which primitive rows name, and its name.</summary>
-    public UbcRegionDeclaration(byte index, string name)
+    public UbcRegionDeclaration(byte index, string name, int elementBytes = 1, int sizeUnit = 0)
     {
         Index = index;
         Name = name;
+        ElementBytes = elementBytes;
+        SizeUnit = sizeUnit;
     }
 
     /// <summary>The index a region primitive row names.</summary>
@@ -207,6 +287,12 @@ public sealed class UbcRegionDeclaration
 
     /// <summary>The name, for diagnostics.</summary>
     public string Name { get; }
+
+    /// <summary>The bytes of one element of the array <see cref="IUbcFamily.Region"/> answers: one, four or eight.</summary>
+    public int ElementBytes { get; }
+
+    /// <summary>How many bytes <see cref="UbcPrimitive.RegionSize"/> counts as one, a power of two; or zero where only the family can say.</summary>
+    public int SizeUnit { get; }
 }
 
 /// <summary>One code of a family's trap vocabulary.</summary>
@@ -353,7 +439,7 @@ public sealed class UbcInstructionTable
     /// <summary>
     /// Builds a table, or answers the first schema violation as <paramref name="defect"/>, naming the row.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=1; Fingerprint=63FE0D
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=1; Fingerprint=98D375
     // Broiler-Falsified-If: a row that breaks one of the rules listed in the method body is accepted, or a missing list or element throws rather than answering a defect
     // Broiler-Human:        PENDING
     public static bool TryCreate(
@@ -425,6 +511,12 @@ public sealed class UbcInstructionTable
                 defect = $"region {region.Index} is declared twice";
                 return false;
             }
+
+            if (region.ElementBytes is not (1 or 4 or 8) || region.SizeUnit < 0 || (region.SizeUnit & (region.SizeUnit - 1)) != 0)
+            {
+                defect = $"region {region.Index} has elements of one, four or eight bytes, and a size unit that is zero or a power of two";
+                return false;
+            }
         }
 
         var kindList = System.Linq.Enumerable.ToArray(regionKinds);
@@ -467,7 +559,7 @@ public sealed class UbcInstructionTable
                 return false;
             }
 
-            var problem = CheckRow(row, trapCodes, regionIndices);
+            var problem = CheckRow(row, trapCodes, regionList);
 
             if (problem is not null)
             {
@@ -501,13 +593,13 @@ public sealed class UbcInstructionTable
         return true;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6BAE4A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=74D058
     // Broiler-Falsified-If: a primitive row's effect differs from its primitive's signature and the row is admitted, a non-primitive row carries a primitive or a trap mapping, or a signature effect is admitted on a row that is not a call or whose operand is not a U16 or U32
     // Broiler-Human:        PENDING
     private static string? CheckRow(
         UbcInstructionRow row,
         System.Collections.Generic.HashSet<ushort> trapCodes,
-        System.Collections.Generic.HashSet<byte> regions)
+        UbcRegionDeclaration[] regions)
     {
         if (string.IsNullOrEmpty(row.Mnemonic))
         {
@@ -595,20 +687,74 @@ public sealed class UbcInstructionTable
                 return "only a primitive row names a primitive, a region or trap codes";
             }
 
-            return null;
+            return row.Inline is { } inline ? CheckInline(row, inline, trapCodes, regions) : null;
         }
 
         return CheckPrimitive(row, trapCodes, regions);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=56F521
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=714ED4
+    // Broiler-Falsified-If: a row is admitted whose stated work moves other slots than its effect says, or addresses a region the table does not declare with that element size
+    // Broiler-Human:        PENDING
+    private static string? CheckInline(
+        UbcInstructionRow row,
+        UbcInline inline,
+        System.Collections.Generic.HashSet<ushort> trapCodes,
+        UbcRegionDeclaration[] regions)
+    {
+        // A routine may be a terminal row's, for a family that leaves its runs itself.
+        if (inline.Kind == UbcInlineKind.Routine)
+        {
+            return row.Kind == UbcInstructionKind.Dynamic ? null : "only a dynamic row is one call of a routine";
+        }
+
+        if (row.IsTerminal)
+        {
+            return "a row an emitter may write inline falls through";
+        }
+
+        var bytes = inline.Kind == UbcInlineKind.TableCall ? 4 : 8;
+
+        if (!System.Array.Exists(regions, region => region.Index == inline.Region && region.ElementBytes == bytes))
+        {
+            return $"what the row states needs a declared region with elements of {bytes} bytes";
+        }
+
+        if (row.Shape != UbcOperandShape.U32)
+        {
+            return "a row that names an element or a type carries it in a U32 operand";
+        }
+
+        var effect = row.Effect;
+
+        if (inline.Kind == UbcInlineKind.TableCall)
+        {
+            return row.Kind != UbcInstructionKind.Call || effect.Form != UbcEffectForm.Signature || effect.Pops.Length != 1 || effect.Pops[0] != UbcSlotType.I32
+                ? "a table call is a call row that pops a signature's parameters and one i32 index above them"
+                : trapCodes.Contains(inline.OutOfBounds) && trapCodes.Contains(inline.Empty) && trapCodes.Contains(inline.Mismatch)
+                    ? null
+                    : "a table call names three codes of the table's trap vocabulary";
+        }
+
+        var (moved, other) = inline.Kind == UbcInlineKind.WordRead ? (effect.Pushes, effect.Pops) : (effect.Pops, effect.Pushes);
+        return row.Kind == UbcInstructionKind.Dynamic && effect.Form == UbcEffectForm.Listed && other.Length == 0 && moved.Length == 1 && moved[0] != UbcSlotType.V
+            ? null
+            : "a word read pushes one word and a word write pops one, and neither does more";
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=CEC8DC
     // Broiler-Falsified-If: a primitive row is admitted without a mapping for a trap its primitive can raise, or with a region the table does not declare
     // Broiler-Human:        PENDING
     private static string? CheckPrimitive(
         UbcInstructionRow row,
         System.Collections.Generic.HashSet<ushort> trapCodes,
-        System.Collections.Generic.HashSet<byte> regions)
+        UbcRegionDeclaration[] regions)
     {
+        if (row.Inline is not null)
+        {
+            return "a primitive row says what it does by its primitive, and by nothing else";
+        }
+
         if (row.Primitive is not { } primitive || !UbcPrimitives.IsDefined(primitive))
         {
             return "a primitive row names an entry of the primitive table";
@@ -642,7 +788,7 @@ public sealed class UbcInstructionTable
 
         if (UbcPrimitives.IsRegionAccess(primitive))
         {
-            if (!regions.Contains(row.Region))
+            if (System.Array.TrueForAll(regions, region => region.Index != row.Region))
             {
                 return "a region primitive names a region the table declares";
             }

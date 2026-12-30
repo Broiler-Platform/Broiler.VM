@@ -2165,3 +2165,25 @@ names it from that change. That includes the compiler-free roots: a script makes
 is no part of a frontend, and rule I3 does not keep it out.
 
 **What is not edited.** Every revision above stands as written, read with this revision.
+
+### 2026-12-28 - the universal bytecode's x86-64 emitter, and the JavaScript family on the universal bytecode
+
+**What changes.** One project is added: `Broiler.VM.Emitter.X86`, at `src/Broiler.VM.Emitter.X86/`, a product
+project of the emitter family rule A11 names. It writes x86-64 code for the word instructions of any family's
+universal bytecode, judges an emission by writing it again, and enters it. It references
+`Broiler.VM.Abstractions`, `Broiler.VM.Binary` and `Broiler.VM.Ubc`, and **no other emitter**: what it does not
+write runs in the bytecode emitter's loop, which it reaches through a contract `Broiler.VM.Ubc` declares, and a
+composition root joins the two. It maps no memory: the root hands it `Broiler.VM.Profile.MachineCode`'s page, so
+rules B5c and X1 stand unrevised.
+
+`Broiler.VM.Profile.JavaScript` references `Broiler.VM.Ubc`, to declare the JavaScript family, and rule N1's set
+is revised for it, as the universal bytecode roadmap's UBC-3 plans. Six composition roots gain edges, which the
+composition register's dated paragraph lists.
+
+**The packable set does not grow.** `Broiler.VM.Emitter.X86` declares `IsPackable` false. No packable assembly
+references it, so nothing published depends on something unpublished; whether it becomes a package is the
+owner's decision and is not taken here.
+
+**What is now true.** The graph goes from 32 projects and 116 edges to 33 and 133.
+
+**What is not edited.** Every revision above stands as written.

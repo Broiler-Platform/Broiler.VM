@@ -60,9 +60,7 @@ internal static class Program
 
             if (args.Contains("--checks", StringComparer.Ordinal))
             {
-                return RunChecks(
-                    args.Contains("--verbose", StringComparer.Ordinal),
-                    args.Contains("--value-only", StringComparer.Ordinal));
+                return RunChecks(args.Contains("--verbose", StringComparer.Ordinal));
             }
 
             // WHAT THE REALM ADMITS, ASKED OF THE REALM. A document's list of absent globals is
@@ -117,20 +115,6 @@ internal static class Program
                 return CompileMeasurement.Run(args[1..]);
             }
 
-            // THE VALUE FORM'S WORD, TABLE AND SCAN, UNDER A LONGER SEEDED RUN THAN --checks TAKES
-            // (JSD-0035 stage JSV-0). The checks lane runs three fixed seeds; this is how a reader
-            // runs the same model for as long as they like, with or without handle-stress.
-            if (args.Contains("--fuzz-words", StringComparer.Ordinal))
-            {
-                var (name, passed, detail) = JsWordChecks.Fuzz(
-                    (int)Unsigned(Argument(args, "--seed"), 1),
-                    (int)Unsigned(Argument(args, "--iterations"), 200_000),
-                    args.Contains("--stress", StringComparer.Ordinal));
-
-                Console.WriteLine($"{(passed ? "ok  " : "FAIL")} {name}: {detail}");
-                return passed ? 0 : 1;
-            }
-
             // ONE FRESH REALM'S Math.random DRAWS, which the checks lane starts this root again to
             // read, so that two processes' sequences can be compared (IsolationChecks).
             if (args.Contains("--random-draws", StringComparer.Ordinal))
@@ -148,8 +132,7 @@ internal static class Program
                 "--fuzz <source directory> [--seed <n>] [--iterations <n>] | " +
                 "--fuzz-wide <parse corpus directory> --seeds <seed file> [--archive <archive>] " +
                 "[--registry <file>] [--findings <directory>] [--journal <file>] | " +
-                "--measure-compile <workloads directory> --arm <name> [--only <workload>] [--runtime] | " +
-                "--fuzz-words [--seed <n>] [--iterations <n>] [--stress]");
+                "--measure-compile <workloads directory> --arm <name> [--only <workload>] [--runtime]");
 
             return 2;
         }
@@ -521,11 +504,7 @@ internal static class Program
     }
 
     /// <summary>Runs the claims that need a neighbour profile, and the claims about the front end.</summary>
-    /// <remarks>
-    /// <b><c>--value-only</c> runs the value form's own rows and nothing else</b>, for a change to that form;
-    /// a green run of them is not a green run of the checks, and the summary line says which it was.
-    /// </remarks>
-    private static int RunChecks(bool verbose, bool valueOnly = false)
+    private static int RunChecks(bool verbose)
     {
         // THE ROWS ARE PRODUCED ONE AT A TIME, AND EACH IS TIMED *(added 2026-10-19)*. Every group
         // below yields its rows as it computes them, and a group is not started until the one before
@@ -545,33 +524,29 @@ internal static class Program
         // checks, which live in the profile and are computed whole, are one such helper. The two
         // helpers that took most of a run when this was written - the fuel-parity twins and the
         // smallest completing allowance - yield their rows one at a time.
-        Func<IEnumerable<(string Name, bool Passed, string Detail)>>[] groups = valueOnly
-            ? [JsWordChecks.Run, ValueFormChecks.Run]
-            :
-            [
-                CrossProfileChecks.Run,
-                SourceFrontEndChecks.Run,
-                SurfaceChecks.Run,
-                IsolationChecks.Run,
-                HostBoundaryChecks.Run,
-                ProportionalityChecks.Run,
-                SuspensionChecks.Run,
-                FinallyMatrixChecks.Run,
-                BinderChecks.Run,
-                TemplateChecks.Run,
-                NativeAbiChecks.Run,
-                JsArm64GoldenChecks.Run,
-                NativeTemplateScanChecks.Run,
-                CloneChecks.Run,
-                WeakMapChecks.Run,
-                FinalizationChecks.Run,
-                RealmChecks.Run,
-                SharedChecks.Run,
-                IntlChecks.Run,
-                BigIntChecks.Run,
-                JsWordChecks.Run,
-                ValueFormChecks.Run,
-            ];
+        Func<IEnumerable<(string Name, bool Passed, string Detail)>>[] groups =
+        [
+            CrossProfileChecks.Run,
+            SourceFrontEndChecks.Run,
+            SurfaceChecks.Run,
+            IsolationChecks.Run,
+            HostBoundaryChecks.Run,
+            ProportionalityChecks.Run,
+            SuspensionChecks.Run,
+            FinallyMatrixChecks.Run,
+            BinderChecks.Run,
+            TemplateChecks.Run,
+            NativeAbiChecks.Run,
+            JsArm64GoldenChecks.Run,
+            NativeTemplateScanChecks.Run,
+            CloneChecks.Run,
+            WeakMapChecks.Run,
+            FinalizationChecks.Run,
+            RealmChecks.Run,
+            SharedChecks.Run,
+            IntlChecks.Run,
+            BigIntChecks.Run,
+        ];
 
         var failed = 0;
         var notRun = 0;
@@ -635,12 +610,10 @@ internal static class Program
             ? string.Empty
             : $", {notRun} not run on this machine and claimed by nothing";
 
-        var scope = valueOnly ? " (the value form's rows only)" : string.Empty;
-
         Console.WriteLine(
             failed == 0
-                ? $"broiler-js-slice-compiler: {ran} checks passed{tail}{scope}"
-                : $"broiler-js-slice-compiler: {failed} of {ran} checks FAILED{tail}{scope}");
+                ? $"broiler-js-slice-compiler: {ran} checks passed{tail}"
+                : $"broiler-js-slice-compiler: {failed} of {ran} checks FAILED{tail}");
 
         return failed == 0 ? 0 : 1;
     }

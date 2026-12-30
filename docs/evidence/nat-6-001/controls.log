@@ -1,0 +1,38 @@
+# Thirteen faults planted in copies of the tree, one at a time, each built as Native AOT, and what 160 programs of eng/check-native-programs.py said of it: output, exit code, number of
+# instructions, smallest fuel for every eighth, and each once more under --handle-stress. None is in the tree.
+
+made-not-a-root: what a constructor made is no root while its frame stands
+  0 of 160 differ; first: -
+around-not-followed: a function's block does not lead to its scope
+  107 of 160 differ; first: seed 1: under stress: exit 0 and 7; `string:F0 undefined:undefined` in bytecode, `broiler-js: scopes-1.js: the invocation answered ProfileFault/` in native
+slots-not-kept: what a scope only managed code reaches names is given back
+  118 of 160 differ; first: seed 1: under stress: exit 0 and 7; `string:ReferenceError` in bytecode, `broiler-js: scopes-1.js: the invocation answered ProfileFault/` in native
+firm-forgets: a scope that is read again does not have its handles held again
+  110 of 160 differ; first: seed 1: under stress: exit 0 and 7; `string:c string:stringstringfunction,4294967295[object Object],1` in bytecode, `broiler-js: scopes-1.js: the invocation answered ProfileFault/` in native
+frames-stop-early: the frames of a run another was begun from are no roots
+  118 of 160 differ; first: seed 1: under stress: exit 0 and 7; `string:ReferenceError` in bytecode, `broiler-js: scopes-1.js: the invocation answered ProfileFault/` in native
+cells-not-emptied: a frame's variables begin as whatever lay there
+  153 of 160 differ; first: seed 1: under stress: exit 0 and 7; `string:ReferenceError` in bytecode, `broiler-js: scopes-1.js: the invocation answered ProfileFault/` in native
+missing-not-filled: an argument nobody passed is a variable without a value
+  118 of 160 differ; first: seed 1: exit 0 and -11; `string:ReferenceError` in bytecode, `string:E string:ReferenceError` in native
+depth-not-counted: a frame that is left gives no depth back
+  3 of 160 differ; first: seed 27: exit 0 and 1; `` in bytecode, `broiler-js: closures-27.js: uncaught RangeError: Maximum call ` in native
+entering-not-charged: what entering a function costs is not charged
+  15 of 160 differ; first: seed 16: native completed on less than 26753, the smallest fuel bytecode completes on
+scope-not-left: a handler goes on in the scope the throw came from
+  66 of 160 differ; first: seed 1: exit 0 and 7; `string:d` in bytecode, `broiler-js: scopes-1.js: the invocation answered ProfileFault/` in native
+made-not-answered: a constructor that answers no object answers that
+  76 of 160 differ; first: seed 1: exit 0 and 0; `string:F0 undefined:undefined` in bytecode, `string:E string:TypeError` in native
+
+Two were not met at first. The generator was then widened, by scopes that only the library leads to and by the legacy members a sloppy function answers while it runs, and with
+160 programs of the widened generator:
+
+outer-not-kept: a scope only managed code reaches does not keep the one outside it
+  0 of 160 at first; then 19 of 160 differ; first: seed 2019: under stress: exit 0 and 7
+excess-forgotten: more arguments than a function names are not kept
+  0 of 160 at first; then 24 of 160 differ; first: seed 2003: exit 0 and 7
+
+made-not-a-root was met by neither, and rightly: a constructor's frame names the object it makes twice, there and as its receiver, which is a root too and which no instruction
+writes. The line stays, so that the frame's cells are roots without a proof about their contents.
+
+The faults were planted in the tree as it was between c655ed42 and a956fa72.

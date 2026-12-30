@@ -1,0 +1,23 @@
+# how many times a program that loads new source in a loop did so before the host's default allowances ended it
+# program | form | loads | the allowance that ended it
+classes | --native | 777 | AllocatedBytes
+classes | --no-ubc | 368 | NestedLoadBytes
+classes | --ubc | 822 | AllocatedBytes
+functions | --native | 1045 | NestedLoadBytes
+functions | --no-ubc | 370 | NestedLoadBytes
+functions | --ubc | 1046 | NestedLoadBytes
+newfunction | --native | 1584 | AllocatedBytes
+newfunction | --no-ubc | 585 | NestedLoadBytes
+newfunction | --ubc | 1574 | AllocatedBytes
+numeric | --native | 531 | AllocatedBytes
+numeric | --no-ubc | 355 | NestedLoadBytes
+numeric | --ubc | 463 | AllocatedBytes
+statements | --native | 214 | AllocatedBytes
+statements | --no-ubc | 105 | NestedLoadBytes
+statements | --ubc | 241 | AllocatedBytes
+strings | --native | 3604 | NestedLoadBytes
+strings | --no-ubc | 999 | NestedLoadBytes
+strings | --ubc | 3610 | NestedLoadBytes
+tiny | --native | 4096 | NestedLoadFanOut
+tiny | --no-ubc | 4096 | NestedLoadFanOut
+tiny | --ubc | 4096 | NestedLoadFanOut

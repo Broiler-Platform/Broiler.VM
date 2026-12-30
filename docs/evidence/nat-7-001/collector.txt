@@ -1,0 +1,22 @@
+# The native form while the .NET collector runs, against the bytecode form left alone. The build has collector.patch, which adds to each of the 132 entry points of managed code
+# a forced, compacting .NET collection, and a thread that makes such collections without pause (STRESS_THREAD=1) or at irregular moments, every 32nd in the background (STRESS_THREAD=2).
+
+# 9e543c73, over programs of eng/check-native-programs.py: output, exit code, instructions executed. `both` is with the instance's own collection at every routine (--handle-stress).
+== every
+30 programs, 304594 crossings, 304683 collections, 0 differ
+== thread
+15 programs, 136758 crossings, 183943 collections, 0 differ
+== both
+15 programs, 632317 crossings, 632380 collections, 0 differ
+
+# AND YET IT WAS AT FAULT. GitHub's Windows machine met it in a whole run of test262 under the stress mode at 9e543c73 (native-form-windows-latest-9e543c73.log): one variant of 101761,
+# intl402/DurationFormat/constructor-locales-invalid.js, strict, Failed. The collections above come at every entry to managed code or so close together that little else runs; what it
+# takes is one between two instructions of managed code. That one file, 100 copies of it, both variants, again and again under the stress mode:
+#   9e543c73, no thread                       2400 runs     0 ended as an internal defect
+#   9e543c73, collections at irregular moments 800 runs    28
+#   the same, with where it ends printed       800 runs    27, each of them "a block outlived the stand-in that kept it"
+#   99d2085b, collections at irregular moments 1600 runs    0
+
+# 99d2085b with collections at irregular moments, against the bytecode form:
+#   200 random programs from seed 8000                     0 differ
+#   test262 in the native form, 286 folders              100649 variants, 0 differ (the files that lie in a folder beside other folders are not among them)

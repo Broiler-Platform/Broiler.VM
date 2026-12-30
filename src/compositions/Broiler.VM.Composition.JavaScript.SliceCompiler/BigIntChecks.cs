@@ -389,7 +389,7 @@ internal static class BigIntChecks
         {
             try
             {
-                var charge = EngineCharge(NewEngine(whole, whole.Token, null, [], false, false, false, false, null));
+                var charge = EngineCharge(NewEngine(whole, whole.Token, null, [], false, false, null, universalRunner: null, counts: null));
                 var start = whole.Fuel;
 
                 text = ToDecimalString(widest, units =>
@@ -420,7 +420,7 @@ internal static class BigIntChecks
 
         try
         {
-            var charge = EngineCharge(NewEngine(cancelled, cancelled.Token, null, [], false, false, false, false, null));
+            var charge = EngineCharge(NewEngine(cancelled, cancelled.Token, null, [], false, false, null, universalRunner: null, counts: null));
             var start = cancelled.Fuel;
             cancelled.RequestCancellationAt(start + (total / 2));
 
@@ -1269,11 +1269,11 @@ internal static class BigIntChecks
         System.Threading.CancellationToken cancellation,
         IVmHostCapabilityInvoker? invoker,
         ImmutableArray<string> admittedSurfaces,
-        bool nativeForm,
-        bool valueForm,
         bool handleStress,
         bool sweepsFinalization,
-        [UnsafeAccessorType(IntlTablesType)] object? intl);
+        [UnsafeAccessorType(IntlTablesType)] object? intl,
+        Broiler.VM.Ubc.IUbcUnitRunner? universalRunner,
+        Broiler.VM.Ubc.UbcInstructionCounts? counts);
 
     /// <summary>
     /// <c>JsEngine.WorkCharge</c>, the engine's own charge as the shared libraries' meter: fuel, and a

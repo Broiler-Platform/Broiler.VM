@@ -349,7 +349,7 @@ internal static class Test262Run
                 return Refused(relativePath, variant, compiled.Diagnostics, negative);
             }
 
-            artifact = compiled.Artifact;
+            artifact = manifest.Contained(compiled.Artifact);
         }
         else
         {
@@ -842,7 +842,7 @@ internal static class Test262Run
         // the run's own request, so a native run's `eval` is answered in the native form.
         capabilities.Add(VmCapabilityRegistration.ArtifactProvider(
             JavaScriptProfile.SourceProviderCapability,
-            new SourceProvider(manifest.Id, manifest.FormatVersion, manifest.CompileRequest)));
+            new SourceProvider(manifest.Id, manifest.FormatVersion, manifest.CompileRequest, manifest.Contained)));
 
         // THIS HARNESS ADMITS THE MODULE SURFACE, and registering the resolver is how it answers
         // the one question that surface asks. The rule is the suite's own convention: a module

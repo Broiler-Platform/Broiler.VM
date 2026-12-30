@@ -1,11 +1,16 @@
 <!-- SPDX-FileCopyrightText: 2026 Broiler Platform contributors -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# The wide shapes the baseline form's granularity is measured over
+# The wide shapes the native forms are measured over
 
-These compile under **`broiler.javascript.wide`**, which is the manifest this host runs by default,
-and they run in **both output forms**: the bytecode form, and the baseline native form over the same
-surface. `eng/measure-baseline-granularity.py` is the only thing that drives them.
+These compile under **`broiler.javascript.wide`**, which is the manifest this host runs by default, and run in every form it
+has. `eng/measure-native-speed.py` drives them.
+
+They were written for bundle `jsb-11-002`, which asked what the *step granularity* of the baseline native form costs, and the
+sections below are that bundle's argument for them. Decision D6 of
+[the native execution roadmap](../../../../docs/native-execution.roadmap.md) removed that form on 2026-12-30, and with it
+`eng/measure-baseline-granularity.py`, which drove these shapes for it; what is said here of the baseline form is said of the
+form the bundle measured.
 
 They are not the kernels beside them. `../README.md`'s six compile under
 `broiler.javascript.numeric` and drive the *numeric* native form, which refuses `%`, the bitwise

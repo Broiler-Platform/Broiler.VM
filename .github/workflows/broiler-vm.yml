@@ -132,6 +132,9 @@ jobs:
           {"os":"ubuntu-24.04","rid":"linux-x64"},
           {"os":"ubuntu-24.04-arm","rid":"linux-arm64"}
         ]}
+      # Both conventions of x86-64, and arm64 once: the three pieces of machine code there are. The other
+      # systems on arm64 run the same code and are the full lane's.
+      native-machines: '["ubuntu-24.04", "windows-latest", "ubuntu-24.04-arm"]'
       # Four sessions, short. A session is a total function of its seed and its seed corpus, so a
       # short one is a prefix of a long one and finds a subset of what the full lane finds - never
       # something different. It still fails if it never reaches the executor, so a lane that had

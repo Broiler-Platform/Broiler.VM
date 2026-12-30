@@ -3,19 +3,20 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   13
-// Annotated:        13/13
-// Exempt:           12
-// Human-reviewed:   0/13
+// Relevant units:   16
+// Annotated:        16/16
+// Exempt:           14
+// Human-reviewed:   0/16
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         1/0
 // Resource impact:  3/10 max
-// Unverified:       13
+// Unverified:       16
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 using System;
+using System.Collections.Generic;
 
 namespace Broiler.VM.Profile.JavaScript;
 
@@ -26,7 +27,7 @@ namespace Broiler.VM.Profile.JavaScript;
 /// <para>
 /// <b>One site per running activation, reused by depth.</b> <see cref="Execute"/> takes a site for
 /// every frame it runs - a call, a construction, a generator's or an async function's resumption, a
-/// script or a module body - and a value-form direct call takes one too, because it enters a frame
+/// script or a module body - and a call the universal form makes within a run takes one too, because it enters a frame
 /// without <see cref="Execute"/>. The array grows to the deepest call the instance has made and is
 /// never shrunk; a site whose frame has ended keeps no reference to that frame's program or function.
 /// </para>
@@ -34,10 +35,7 @@ namespace Broiler.VM.Profile.JavaScript;
 /// <b>Every instruction the dispatch loop runs writes itself into its frame's site</b>, next to the
 /// fuel charge every instruction already pays; that is what lets a frame that called out - through a
 /// call, a getter, a <c>valueOf</c>, a proxy trap - be placed at the instruction that called. The
-/// emitted forms run their instructions through the same loop, one step or one block at a time, for
-/// the innermost frame, so the innermost site is theirs; the one instruction emitted code runs
-/// without the loop that can leave the frame, a value-form direct call, places the caller's site
-/// itself.
+/// universal form writes the offset where it leaves its own code for anything that can look at it.
 /// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=7BBE7E
@@ -104,7 +102,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Gives back the innermost site, keeping no reference to the frame that held it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=152CEB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=61D029
     // Broiler-Human:        PENDING
     internal void PopSite()
     {
@@ -113,6 +111,8 @@ internal sealed partial class JsEngine
         site.OuterRealm = null;
         site.Program = null;
         site.Function = null;
+        site.Running = null;
+        site.Run = null;
         site.Referrer = string.Empty;
     }
 
@@ -130,50 +130,80 @@ internal sealed partial class JsEngine
     /// error a built-in raises is placed at the guest instruction that called it. Each frame is
     /// charged one unit of fuel.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=958C4C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=BE2CC8
     // Broiler-Human:        PENDING
     internal JsStackFrame[] CaptureStack()
     {
-        // THE FRAMES A `super()` CHAIN RAN IN ARE SKIPPED, the first time a capture is made after a
-        // built-in was constructed through one: every site down to the one running the function
-        // `new` named, which is skipped too. A chain whose `new.target` runs in no site - a bound
-        // function, a proxy - skips nothing.
-        var top = siteCount;
+        var skipped = 0;
 
         if (stackSkipUntil is { } skip)
         {
             stackSkipUntil = null;
+            var at = 0;
 
-            for (var at = siteCount - 1; at >= 0; at--)
+            Walk((function, _, _, _, _, _) =>
             {
-                if (ReferenceEquals(sites[at].Function, skip))
+                at++;
+
+                if (!ReferenceEquals(function, skip))
                 {
-                    top = at;
-                    break;
+                    return true;
                 }
+
+                skipped = at;
+                return false;
+            });
+        }
+
+        var frames = new List<JsStackFrame>(StackFrameLimit);
+
+        Walk((function, program, unit, pc, referrer, construct) =>
+        {
+            if (skipped-- > 0)
+            {
+                return true;
+            }
+
+            var placed = program.TryPositionOf(unit, pc, out var line, out var column);
+            frames.Add(new JsStackFrame(FrameName(function, program, unit), referrer, placed ? line : 0, placed ? column : 0, construct));
+            return frames.Count < StackFrameLimit;
+        });
+
+        if (frames.Count != 0)
+        {
+            Charge((ulong)frames.Count);
+        }
+
+        return [.. frames];
+    }
+
+    /// <summary>
+    /// Shows every activation that stands, the innermost first, until it is told to stop. A run over cells is one site and all of its frames, whose functions are
+    /// shown only where managed code has them already.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=793D6B
+    // Broiler-Human:        PENDING
+    private void Walk(Func<JsScriptFunction?, JsProgram, int, int, string, bool, bool> visit)
+    {
+        for (var at = siteCount - 1; at >= 0; at--)
+        {
+            var site = sites[at];
+
+            if (site.Run is not { } run)
+            {
+                if (!visit(site.Function, site.Program!, site.Unit, site.Pc, site.Referrer, site.Construct))
+                {
+                    return;
+                }
+
+                continue;
+            }
+
+            if (!run.Walk(site, visit))
+            {
+                return;
             }
         }
-
-        var count = System.Math.Min(top, StackFrameLimit);
-
-        if (count == 0)
-        {
-            return [];
-        }
-
-        Charge((ulong)count);
-        var frames = new JsStackFrame[count];
-
-        for (var at = 0; at < count; at++)
-        {
-            var site = sites[top - 1 - at];
-            var program = site.Program!;
-            var placed = program.TryPositionOf(site.Unit, site.Pc, out var line, out var column);
-
-            frames[at] = new JsStackFrame(FrameName(site), site.Referrer, placed ? line : 0, placed ? column : 0, site.Construct);
-        }
-
-        return frames;
     }
 
     /// <summary>
@@ -185,11 +215,11 @@ internal sealed partial class JsEngine
     /// called - so the name a program assigned by NamedEvaluation (<c>var f = function () {}</c>) is
     /// shown, and no capture can run guest code.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=638A5A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=742303
     // Broiler-Human:        PENDING
-    private static string FrameName(JsStackSite site)
+    private static string FrameName(JsScriptFunction? function, JsProgram program, int unit)
     {
-        if (site.Function is { } function &&
+        if (function is not null &&
             function.TryGetOwnProperty("name", out var property) &&
             !property.IsAccessor &&
             property.Value.Type == JsType.String)
@@ -197,7 +227,7 @@ internal sealed partial class JsEngine
             return property.Value.AsString();
         }
 
-        return site.Program!.Functions[site.Unit].Name;
+        return program.Functions[unit].Name;
     }
 
     /// <summary>
@@ -311,15 +341,30 @@ internal sealed class JsStackSite
     internal bool Construct;
 
     /// <summary>The instruction the interpreter is running in this frame.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=4E6E02
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F2C8ED
     // Broiler-Human:        PENDING
-    internal int Pc;
+    internal int Pc
+    {
+        get => Running?.Pc ?? pc;
+        set => pc = value;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D6EF10
+    // Broiler-Human:        PENDING
+    private int pc;
+
+    /// <summary>The activation that keeps the offset itself, for a call that has one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A7A281
+    // Broiler-Human:        PENDING
+    internal JsActivation? Running;
+
+    /// <summary>The run over cells the activation is one of, or null in every other form.</summary>
+    internal JsEngine.JsCellRun? Run;
 
     /// <summary>The realm that was running when the frame began, which runs again when it ends.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=97FC6A
     // Broiler-Human:        PENDING
     internal JsRealm? OuterRealm;
-
 }
 
 /// <summary>One captured frame of an error's stack: its name, its place and how it was entered.</summary>
@@ -340,6 +385,11 @@ internal readonly record struct JsStackFrame(string Name, string Referrer, uint 
 // Broiler-Human:        PENDING
 internal sealed class JsErrorObject : JsObject
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E4212B
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
+
     /// <summary>Creates an error on <paramref name="prototype"/>, with no stack yet.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=8B1649
     // Broiler-Human:        PENDING

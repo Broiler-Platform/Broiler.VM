@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Broiler.VM.Emitter.X86</RootNamespace>
+    <AssemblyName>Broiler.VM.Emitter.X86</AssemblyName>
+    <Description>The universal bytecode's machine-code emitter: x86-64 code for the word-plane instructions of any family, under the System V and Windows conventions, the same code rendered for arm64 instruction by instruction, a verifier that re-emits and compares, and the runner that executes it over the bytecode emitter's loop. It names no family and no language.</Description>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <!--
+    THREE EDGES, ALL DOWN, and never a profile or another emitter (rule A11). Every instruction this
+    emitter does not write inline runs in the bytecode emitter's loop, which it reaches through the
+    contract Broiler.VM.Ubc declares; the composition root joins the two. The executable pages come from
+    a mapper the root supplies as well, so this assembly maps nothing itself.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\Broiler.VM.Abstractions\Broiler.VM.Abstractions.csproj" />
+    <ProjectReference Include="..\Broiler.VM.Binary\Broiler.VM.Binary.csproj" />
+    <ProjectReference Include="..\Broiler.VM.Ubc\Broiler.VM.Ubc.csproj" />
+  </ItemGroup>
+
+</Project>

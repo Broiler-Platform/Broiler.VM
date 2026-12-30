@@ -30,6 +30,9 @@ JS-6 is re-scoped from a copy to a rewrite, now.**
 
 ## Row 1 - Representation
 
+*(Added 2026-12-29: in the x86-64 form of the universal container this row and the next were replaced, by [JSD-0092](0092-guest-data-in-memory-this-component-owns.md), for scopes, functions and frames, and
+by stage NAT-7 for ordinary objects and arrays too ([JSC-346](../roadmap.corrections.md#jsc-346)). They stand for every other form.)*
+
 | | |
 |---|---|
 | **Decided** | A tagged struct with an explicit kind, a `double` payload and a managed-reference payload. Number, Boolean, Undefined and Null are the struct alone and allocate nothing; String, Symbol, BigInt and every object are the reference field. |

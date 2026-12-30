@@ -540,7 +540,7 @@ internal sealed partial class JsEngine
     /// environment's <c>SetMutableBinding</c>: a global lexical binding when one has the name, and a
     /// sloppy <c>Set</c> on the global object otherwise.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=19B50E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=423D5B
     // Broiler-Falsified-If: the write reaches a record other than the evaluation's variable environment, or writes a name its instantiation did not declare
     // Broiler-Human:        PENDING
     private void WriteEvalVariable(JsEnvironment boundary, string name, JsValue value)
@@ -556,12 +556,12 @@ internal sealed partial class JsEngine
         {
             if (view.VariableShape!.TryFind(name, out var slot, out _, out _))
             {
-                if (slot >= record.Slots.Length)
+                if (slot >= record.Count)
                 {
                     throw new JsAbort(JsAbortKind.InternalDefect, "an eval scope map named no slot");
                 }
 
-                record.Slots[slot] = value;
+                record[slot] = value;
                 return;
             }
 

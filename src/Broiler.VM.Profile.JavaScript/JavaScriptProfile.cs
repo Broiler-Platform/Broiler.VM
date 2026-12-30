@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   30
-// Annotated:        30/30
+// Relevant units:   33
+// Annotated:        33/33
 // Exempt:           18
-// Human-reviewed:   0/30
+// Human-reviewed:   0/33
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         15/15
+// Criteria:         16/16
 // Resource impact:  3/10 max
-// Unverified:       30
+// Unverified:       33
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -158,19 +158,10 @@ public static class JavaScriptProfile
     /// form.</b> This profile's non-goals fix an artifact's form when it is compiled and pin it
     /// when it is verified - one executor, one form per handle, no promotion - so a form that
     /// compiled some units and interpreted the rest is refused however it is spelled. A language
-    /// every program of which is compilable in whole is the only shape that rule admits, and this
-    /// is that language. The cost is stated where the manifest is defined: what it admits is small
+    /// every program of which is compilable in whole is one shape that rule admits, and this
+    /// is that language; the other is the universal container's form, whose emitted code calls a
+    /// routine for what it does not compute. The cost is stated where the manifest is defined: what it admits is small
     /// and it is not JavaScript.
-    /// <i>(Corrected 2026-09-15. "The only shape that rule admits" is true of a native form whose
-    /// emitted code computes, and it was read as true of any native form. JSD-0025 admits a second
-    /// one, the baseline form over <see cref="WideManifest"/>, which is whole-artifact without a small
-    /// language because each instruction it emits is a call into the interpreter's own dispatch for
-    /// that instruction.)</i>
-    /// <i>(Corrected 2026-09-17. "Each instruction it emits is a call into the interpreter's own
-    /// dispatch for that instruction" stopped being true when the baseline form began calling that
-    /// dispatch at block heads, a block of instructions at a time. The form is whole-artifact without a
-    /// small language for the same reason as before: the code it emits calls into the interpreter's own
-    /// dispatch to run every instruction.)</i>
     /// </para>
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=077BB9
@@ -319,17 +310,9 @@ public static class JavaScriptProfile
     /// gets.
     /// </para>
     /// <para>
-    /// <b>Admitting it is not a claim that this build can run the bytes, and this build cannot.</b>
-    /// No composition here maps a page, arms one or calls into emitted code, and no backend encodes
-    /// an instruction of any architecture. Refusing a payload because an image has no backend for
-    /// the architecture it names is a second refusal that does not exist yet; this surface is the
-    /// question about executable memory, asked before there is anything to run.
-    /// <i>(Corrected 2026-09-15. Every factual clause of this paragraph was overtaken on 2026-09-07,
-    /// when this profile gained x86-64 encoders, an arming type, an executor for emitted code and a
-    /// refusal at instantiation for an architecture the host does not arm; it is marked rather than
-    /// deleted. What survives is the point of its first sentence: this surface is the question about
-    /// executable memory, and it is the same question for the numeric form and for the wide manifest's
-    /// baseline form that JSD-0025 decides, which carries its emitted code in the same section.)</i>
+    /// <b>Admitting it is not a claim that this build can run the bytes.</b> A payload for an
+    /// architecture the host does not arm is refused at instantiation; this surface is the question
+    /// about executable memory, asked before that one.
     /// </para>
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=ECCED9
@@ -623,10 +606,8 @@ public static class JavaScriptProfile
     /// carries, which is the only sense in which machine code is VERIFIABLE at all: a wrong
     /// backend produces a well-framed sequence of the wrong instructions, and no framing check ever
     /// written catches that. An image built without one checks the framing and runs the
-    /// template-closure scan, which holds every instruction to this build's table and, for the x86-64
-    /// baseline form alone, every unit body to the layout of the artifact's own partition; outside
-    /// that form it does not say which instructions a unit should hold, and within it the padding's
-    /// length and the declared alignment are left to re-emission. For those what it is trusting is
+    /// template-closure scan, which holds every instruction to this build's table and does not say which
+    /// instructions a unit should hold. For that what it is trusting is
     /// PROVENANCE - that whoever produced the artifact ran a backend it has no way to re-run - rather
     /// than verification. That distinction belongs in what a composition tells its users and is
     /// stated here so that the two doors cannot be confused.
@@ -697,7 +678,7 @@ public static class JavaScriptProfile
     /// names.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=31ED75
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=7EBED9
     // Broiler-Falsified-If: a descriptor built here admits the internationalization surface without its data, or builds an Intl from data it was not handed
     // Broiler-Human:        PENDING
     public static VmProfileDescriptor DescriptorComposing(JsComposition composition)
@@ -714,7 +695,8 @@ public static class JavaScriptProfile
             composition.HostSurface,
             composition.HandleStress,
             composition.SweepsFinalization,
-            composition.IntlData);
+            composition.IntlData,
+            composition.Counts);
     }
 
     /// <summary>
@@ -751,43 +733,6 @@ public static class JavaScriptProfile
         return Build(names.Length == 0 ? EverySurface : names, emitter: null, hostSurface: surface);
     }
 
-    /// <summary>Projects a completion value out of an invocation result.</summary>
-    /// <remarks>
-    /// The profile-owned projection the contract specifies: the core hands back an opaque payload
-    /// whose identity it has already checked, and this accessor is what turns it into a type the
-    /// caller can read. A core-side generic projection would need the core to name a profile type.
-    /// </remarks>
-    /// <summary>
-    /// A descriptor whose value-form instances run under handle-stress, for a conformance or check lane
-    /// that holds the value form's rooting to a corpus (JSD-0035 section 4).
-    /// </summary>
-    /// <remarks>
-    /// <para>
-    /// <b>Under handle-stress a value-form instance's handle table compacts at every helper call</b>,
-    /// releasing and re-generationing every entry no live word roots, and every word a helper decodes is
-    /// also compared with the value the interpreter's stack holds for it. A rooting or codec mistake
-    /// therefore fails the variant it happens in, by name. It changes nothing for an instance of any
-    /// other form, and it never changes a JavaScript answer: a run under it either gives the answers of a
-    /// run without it or reports an internal defect.
-    /// </para>
-    /// <para>
-    /// <b>A fourth door and not a property</b>, for the reason <see cref="DescriptorHostingRealms"/>
-    /// gives. <paramref name="surface"/> is the realm embedder when there is one, exactly as that door
-    /// takes it, and nothing otherwise.
-    /// </para>
-    /// </remarks>
-    /// <param name="surface">The realm embedder, or nothing.</param>
-    /// <param name="surfaces">The optional surfaces admitted; none means every one.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=A66C15
-    // Broiler-Falsified-If: a descriptor built here runs a value-form instance whose table does not compact at every safepoint, or changes anything for an instance of another form
-    // Broiler-Human:        PENDING
-    public static VmProfileDescriptor DescriptorUnderHandleStress(IJsHostSurface? surface, params VmFeatureManifestId[] surfaces)
-    {
-        var names = Named(surfaces);
-
-        return Build(names.Length == 0 ? EverySurface : names, emitter: null, hostSurface: surface, handleStress: true);
-    }
-
     /// <summary>
     /// A descriptor whose instances' host drains sweep their <c>FinalizationRegistry</c>s, so cleanup
     /// callbacks arrive (JSD-0029 D03-a, phase F4).
@@ -802,23 +747,22 @@ public static class JavaScriptProfile
     /// never sweeps, and a guest cannot make a sweep happen.
     /// </para>
     /// <para>
-    /// <b>A fifth door and not a property</b>, for the reason <see cref="DescriptorHostingRealms"/>
+    /// <b>A door of its own and not a property</b>, for the reason <see cref="DescriptorHostingRealms"/>
     /// gives: whether a realm's registries tell is fixed before the realm exists. Every other door
     /// builds the inert registry. The sweep never collects: a composition that wants cleanup prompt
     /// collects before it drains, which is a process-wide cost it accepts for itself.
     /// </para>
     /// </remarks>
     /// <param name="surface">The realm embedder, or nothing.</param>
-    /// <param name="handleStress">Whether value-form instances run under handle-stress, as <see cref="DescriptorUnderHandleStress"/>.</param>
     /// <param name="surfaces">The optional surfaces admitted; none means every one.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=96FEE8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C32B6B
     // Broiler-Falsified-If: a descriptor built here sweeps anywhere but at a host drain or step, or a descriptor built by any other door sweeps at all
     // Broiler-Human:        PENDING
-    public static VmProfileDescriptor DescriptorSweepingFinalization(IJsHostSurface? surface, bool handleStress = false, params VmFeatureManifestId[] surfaces)
+    public static VmProfileDescriptor DescriptorSweepingFinalization(IJsHostSurface? surface, params VmFeatureManifestId[] surfaces)
     {
         var names = Named(surfaces);
 
-        return Build(names.Length == 0 ? EverySurface : names, emitter: null, hostSurface: surface, handleStress: handleStress, sweepsFinalization: true);
+        return Build(names.Length == 0 ? EverySurface : names, emitter: null, hostSurface: surface, sweepsFinalization: true);
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=50E921
@@ -846,6 +790,83 @@ public static class JavaScriptProfile
     public static bool TryGetUncaught(in VmInvocationResult result, out JsUncaught uncaught) => result.TryGetPayload(out uncaught);
 
     /// <summary>
+    /// The descriptor of this profile over universal bytecode in the form <paramref name="form"/>: the same
+    /// language, engine and host surface, read from the universal container <see cref="JsUniversal"/> writes.
+    /// </summary>
+    /// <remarks>
+    /// It takes the place of the profile's other descriptors in a catalog, because the profile is one
+    /// identity: an image composes one container for it. A source provider the host registers answers with
+    /// the same container and form, <c>eval</c> and <c>import()</c> included.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=63BDB3
+    // Broiler-Falsified-If: an artifact runs in a form other than the one named
+    // Broiler-Human:        PENDING
+    public static VmProfileDescriptor DescriptorOverUniversalBytecode(Broiler.VM.Ubc.UbcForm form, JsComposition? composition = null)
+    {
+        ArgumentNullException.ThrowIfNull(form);
+        composition ??= new JsComposition();
+
+        if (composition.NativeEmitter is not null || composition.Counts is not null || (composition.HandleStress && form.FormVerifier is null))
+        {
+            throw new ArgumentException(
+                "a native emitter and counts given here belong to the profile's own container, and handle stress to a form that keeps guest values in memory of its own",
+                nameof(composition));
+        }
+
+        var names = composition.Surfaces is { } surfaces
+            ? Named([.. surfaces])
+            : EverySurfaceWith(composition.IntlData);
+
+        // The rows, and the refusals of surfaces that need another, are the profile's own.
+        var rows = Build(names, hostSurface: composition.HostSurface, sweepsFinalization: composition.SweepsFinalization, intl: composition.IntlData);
+        var intlTables = composition.IntlData is { } data && names.Contains(JsSurfaces.Intl) ? new JsIntlTables(data) : null;
+        var declaration = new Broiler.VM.Ubc.UbcFamilyDeclaration(
+            profileId: rows.ProfileId,
+            displayName: rows.DisplayName,
+            descriptorRevision: rows.DescriptorRevision,
+            artifactRepresentationKind: rows.ArtifactRepresentationKind,
+            artifactLifetimeKind: rows.ArtifactLifetimeKind,
+            supportsConcurrentVerification: rows.SupportsConcurrentVerification,
+            threadAffinity: rows.ThreadAffinity,
+            cancellationPollBound: rows.CancellationPollBound,
+            abandonBudget: rows.AbandonBudget,
+            limitDefaults: UniversalDefaults(form.FormVerifier is not null),
+            profileHardMaxima: rows.ProfileHardMaxima,
+            budgetDeclarationMatrix: rows.BudgetDeclarationMatrix,
+            hostCapabilityDescriptors: rows.HostCapabilityDescriptors,
+            guestInitiatedLoads: rows.GuestInitiatedLoads,
+            asynchronousInstantiation: rows.AsynchronousInstantiation,
+            externalSuspension: rows.ExternalSuspension,
+            payloadKindIdRange: rows.PayloadKindIdRange,
+            authoredCoreContractVersion: rows.AuthoredCoreContractVersion,
+            conformanceManifestId: rows.ConformanceManifestId,
+            conformanceManifestVersion: rows.ConformanceManifestVersion,
+            diagnosticsIdentity: rows.DiagnosticsIdentity,
+            packageIdentity: rows.PackageIdentity,
+            faultRecovery: rows.FaultRecovery,
+            maxUnchargedWork: rows.MaxUnchargedWork,
+            chargingGranularity: rows.ChargingGranularity,
+            artifactSharing: rows.ArtifactSharing);
+
+        return Broiler.VM.Ubc.UbcDescriptors.BuildHosted(
+            Universal(names),
+            declaration,
+            Broiler.VM.Ubc.UbcEmitterSet.Create(form),
+            (environment, runner) => new JavaScriptExecutor(
+                Id, environment, composition.HostSurface, composition.HandleStress, composition.SweepsFinalization, intlTables, runner));
+    }
+
+    /// <summary>The family a tool that lowers universal bytecode further reads artifacts with, every surface admitted.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=F15873
+    // Broiler-Human:        PENDING
+    public static Broiler.VM.Ubc.UbcFamilyRegistration UniversalRegistration => Universal([.. JsSurfaces.All]);
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=FDA150
+    // Broiler-Human:        PENDING
+    private static Broiler.VM.Ubc.UbcFamilyRegistration<JsFamily> Universal(ImmutableArray<string> surfaces) =>
+        new(Id.ToString(), [JsUniversal.Table], new JsUniversalVerifier(surfaces), authoredUbcContractVersion: 10);
+
+    /// <summary>
     /// The one full-arity construction, with every row filled and the language-shaped ones marked.
     /// </summary>
     /// <remarks>
@@ -870,11 +891,11 @@ public static class JavaScriptProfile
     /// drift between a record and a construction, and this paragraph is what closes it.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=89CF7B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=EAF339
     // Broiler-Falsified-If: a row here disagrees with decision JSD-0004 or JSD-0008 without a dated record of the correction
     // Broiler-Human:        PENDING
     private static VmProfileDescriptor Build(ImmutableArray<string> admittedSurfaces, IJsNativeEmitter? emitter = null,
-        IJsHostSurface? hostSurface = null, bool handleStress = false, bool sweepsFinalization = false, IJsIntlData? intl = null)
+        IJsHostSurface? hostSurface = null, bool handleStress = false, bool sweepsFinalization = false, IJsIntlData? intl = null, Broiler.VM.Ubc.UbcInstructionCounts? counts = null)
     {
         VmDiagnosticsIdentity.TryCreate(Id, "broiler.javascript.diagnostics", out var diagnostics);
 
@@ -936,7 +957,7 @@ public static class JavaScriptProfile
             supportedFormatVersions: new VmFormatVersionRange(JavaScriptFormat.MinimumFormatVersion, JsFormat.FormatVersion),
             acceptedFeatureManifests: accepted,
             verifier: new JavaScriptVerifier(Id, SliceManifest, admittedSurfaces, emitter),
-            executorFactory: environment => new JavaScriptExecutor(Id, environment, hostSurface, handleStress, sweepsFinalization, intlTables),
+            executorFactory: environment => new JavaScriptExecutor(Id, environment, hostSurface, handleStress, sweepsFinalization, intlTables, instructionCounts: counts),
             artifactRepresentationKind: VmArtifactRepresentationKind.Decoded,
             artifactLifetimeKind: VmArtifactLifetimeKind.Managed,
             supportsConcurrentVerification: true,
@@ -1071,6 +1092,49 @@ public static class JavaScriptProfile
         values[(int)VmBudgetDimension.NestedLoadFanOut] = 4_096;
         values[(int)VmBudgetDimension.NestedLoadBytes] = 16L * 1024 * 1024;
         values[(int)VmBudgetDimension.LiveRuntimes] = 64;
+
+        VmLimitVector.TryCreate(values, out var vector);
+        return vector;
+    }
+
+    /// <summary>The defaults over universal bytecode: the profile's own, with more room for artifacts and for verifying them.</summary>
+    /// <remarks>
+    /// Its artifact carries the JavaScript one whole beside the translation, and verifying it verifies the one,
+    /// makes the translation again and walks the other. So a program the profile's own container takes under
+    /// its defaults is larger here and needs several times the work and many times the allocation, once for
+    /// itself and once for everything it loads, and is not to be refused for the container it is in.
+    /// The hard maximum is the same, and a host that states a ceiling gets the one it states.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=616957
+    // Broiler-Falsified-If: a dimension other than AllocatedBytes, LiveBytes, VerifierWork, ArtifactBytes and NestedLoadBytes differs from the profile's own defaults, or a default exceeds its maximum
+    // Broiler-Human:        PENDING
+    private static VmLimitVector UniversalDefaults(bool native)
+    {
+        var own = Defaults();
+        var values = new ulong[VmBudgetDimensions.Count];
+
+        foreach (var dimension in VmBudgetDimensions.All)
+        {
+            values[(int)dimension] = own[dimension];
+        }
+
+        values[(int)VmBudgetDimension.AllocatedBytes] *= 32;
+        values[(int)VmBudgetDimension.VerifierWork] *= 4;
+        values[(int)VmBudgetDimension.ArtifactBytes] *= 4;
+        values[(int)VmBudgetDimension.NestedLoadBytes] *= 4;
+
+        // THE NATIVE FORM'S CODE IS WRITTEN BY ITS VERIFIER, which charges for it, and its artifact names the form in
+        // a few bytes more. A program that runs in the bytecode form is not to be refused in this one for either.
+        if (native)
+        {
+            values[(int)VmBudgetDimension.AllocatedBytes] *= 2;
+            values[(int)VmBudgetDimension.VerifierWork] += values[(int)VmBudgetDimension.VerifierWork] * 2;
+            values[(int)VmBudgetDimension.ArtifactBytes] += 1024 * 1024;
+
+            // ITS SCOPES, FUNCTIONS AND FRAMES LIE IN MEMORY OF ITS OWN, which is charged as it is taken. The other forms leave theirs to
+            // the .NET collector and charge nothing for them.
+            values[(int)VmBudgetDimension.LiveBytes] *= 16;
+        }
 
         VmLimitVector.TryCreate(values, out var vector);
         return vector;

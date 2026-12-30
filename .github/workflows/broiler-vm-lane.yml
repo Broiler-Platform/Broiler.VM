@@ -43,10 +43,10 @@
 # This is one lane definition with two callers - broiler-vm.yml on every push and pull request,
 # broiler-vm-full.yml on a release tag, a schedule and a button - because the alternative was two
 # copies of six hundred lines of prose that would have drifted apart on the first edit. What a
-# caller chooses is the RID matrix, the fuzz iteration count, the Octane benchmark selection and
-# whether the emulator runs. It does not choose what any check MEANS, and it cannot skip one: a
+# caller chooses is the RID matrix, the fuzz iteration count, the Octane benchmark selection, how much
+# of test262 the machine-code form is held to (since 2026-12-28) and whether the emulator runs. It does not choose what any check MEANS, and it cannot skip one: a
 # lane that could disable a check per caller would be two gates wearing one name. Each of those
-# four is a DEPTH - the sessions run at whatever the count is, the workload runs on every cell
+# five is a DEPTH - the sessions run at whatever the count is, the workload runs on every cell
 # whatever the selection is, and the false branch of the emulator switch still builds the head.
 #
 # SINCE 2026-10-19 broiler-vm.yml does not enter this file on a push to main whose tree its pull
@@ -95,6 +95,19 @@ on:
           Whether to boot the emulator. When false the mobile solution is still BUILT, so a head
           that stops compiling is a red job on every push rather than a discovery at release.
         required: true
+        type: boolean
+      native-machines:
+        description: >
+          The hosted machines the machine-code form of universal bytecode is run on, as a JSON array of their names. Each is another
+          processor or another system, and what emitted code does on one says nothing about the others.
+        required: true
+        type: string
+      whole-test262:
+        description: >
+          Whether the machine-code form of universal bytecode is held to the whole of test262 on each of those machines, or to the
+          selection every lane runs. It is the better part of an hour on each.
+        required: false
+        default: false
         type: boolean
       octane-benchmarks:
         description: >
@@ -145,6 +158,80 @@ jobs:
         with:
           name: differential-${{ matrix.os }}
           path: artifacts/differential/smoke.json
+
+  # THE MACHINE-CODE FORM OF UNIVERSAL BYTECODE, EXECUTED, ON BOTH CONVENTIONS IT IS EMITTED FOR (stage NAT-1 of
+  # docs/native-execution.roadmap.md). Until this job the Windows form had been emitted and verified and never
+  # entered: the two calling conventions differ in their argument registers, their saved registers and the space a
+  # caller leaves, and code that is right for one can corrupt a process under the other with nothing to show for it
+  # until later. So it runs on every lane, on a hosted machine of each kind, and not only before a release.
+  #
+  # IT RUNS THE BUILD'S OUTPUT AND NOT A PUBLISHED IMAGE. What is asked here is what emitted code does on this
+  # machine, and that does not depend on how the host around it was compiled; the publish jobs answer for that.
+  native-form:
+    name: native form (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.native-machines) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ inputs.whole-test262 && 240 || 60 }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.4xx'
+      - name: Build the roots that carry the form
+        run: |
+          dotnet build src/compositions/Broiler.VM.Composition.Ubc.Fixture -c Release --nologo
+          dotnet build src/compositions/Broiler.VM.Composition.WebAssembly.Harness -c Release --nologo
+          dotnet build src/compositions/Broiler.VM.Composition.JavaScript.Cli -c Release --nologo
+          dotnet build src/compositions/Broiler.VM.Composition.JavaScript.Conformance -c Release --nologo
+
+      # WHETHER THIS MACHINE ENFORCES A SHADOW STACK IS PRINTED AND NOT ASSERTED. The runtime asks for it and the
+      # processor and the system decide. Where it is on, the system checks each return against the call it answers; out
+      # of strict mode it ends the process only for a module that says it is built for this, which emitted code is
+      # not. So `ON` says the form lives with it, and only strict mode would say that no return in it is unmatched.
+      - name: Say whether the process runs under a hardware shadow stack
+        if: runner.os == 'Windows' && runner.arch == 'X64'
+        shell: pwsh
+        run: |
+          $exe = 'src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli.exe'
+          $host1 = Start-Process $exe -ArgumentList '--native', '--fuel', '100000000000', 'src/tests/cli/limits/a-loop-that-does-not-end.js' -PassThru -WindowStyle Hidden
+          Start-Sleep -Seconds 3
+          (Get-ProcessMitigation -Id $host1.Id).UserShadowStack | Format-List
+          Stop-Process -Id $host1.Id -Force -ErrorAction SilentlyContinue
+
+      # AND THEN IT IS ENFORCED STRICTLY, for the one program that runs emitted code here: the system ends the process
+      # at the first return that does not go back to the call it answers, in emitted code as anywhere. The programs run in
+      # both forms, so a runtime that did not live with it would end in the bytecode form as well.
+      - name: JavaScript programs under a shadow stack that forgives nothing
+        if: runner.os == 'Windows' && runner.arch == 'X64'
+        shell: pwsh
+        run: |
+          $name = 'Broiler.VM.Composition.JavaScript.Cli.exe'
+          $exe = "src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/$name"
+          Set-ProcessMitigation -Name $name -Enable UserShadowStack, UserShadowStackStrictMode
+          $host1 = Start-Process $exe -ArgumentList '--ubc', '--fuel', '100000000000', 'src/tests/cli/limits/a-loop-that-does-not-end.js' -PassThru -WindowStyle Hidden
+          Start-Sleep -Seconds 3
+          (Get-ProcessMitigation -Id $host1.Id).UserShadowStack | Format-List
+          Stop-Process -Id $host1.Id -Force -ErrorAction SilentlyContinue
+          python eng/check-native-programs.py --programs 48 --fuel-every 0 --jobs 4
+          $code = $LASTEXITCODE
+          Set-ProcessMitigation -Name $name -Disable UserShadowStackStrictMode
+          exit $code
+      - name: The universal bytecode's own family
+        run: python eng/check-native-form.py fixture
+      - name: WebAssembly, and its pinned suite in both forms
+        run: python eng/check-native-form.py wasm wasm-spec
+      - name: The JavaScript command line, every row that names no form
+        run: python eng/check-native-form.py cli
+      - name: JavaScript programs made at random, in both forms
+        run: python eng/check-native-form.py programs
+      - name: A selection of the pinned JavaScript suite in both forms
+        run: python eng/check-native-form.py ${{ inputs.whole-test262 && 'test262-whole' || 'test262' }}
 
   # Everything that is a property of the source rather than of the machine. It runs once, because
   # running it per platform would multiply the cost without multiplying the evidence: a rule about
@@ -613,32 +700,31 @@ jobs:
             exit 1
           }
 
-      # TWO OF THOSE SUBTREES AGAIN, IN THE NATIVE FORM, ON THE TWO CELLS WHOSE CONVENTION THIS
-      # BUILD ARMS.
+      # TWO OF THOSE SUBTREES AGAIN, IN THE NATIVE FORM, ON EVERY CELL BUT ONE.
       #
       # The published image compiles every variant of `language/statements/class` and
-      # `built-ins/Promise` in the baseline native form over the wide manifest - every unit emitted
-      # as x86-64 for this cell's calling convention, each block of instructions one call into the
-      # interpreter's own dispatch - and scores it with the harness prelude loaded. That
-      # executes the whole baseline form under System V on linux-x64 and under Win64 on win-x64 on
-      # every lane run, which nothing else in the lane does over a suite. An arm64 cell has no
-      # backend it arms, so a native run there would score every variant as a refused
-      # instantiation and measure nothing; it is not run there rather than run and ignored.
+      # `built-ins/Promise` to the native form of universal bytecode - every unit emitted for this
+      # cell's processor - and scores it with the harness prelude loaded. The native-form
+      # job holds a build of the same source to the other form over more of the suite; what runs here is
+      # the image that is published. The arm64 cells joined on 2026-12-30, with stage NAT-11 of
+      # docs/native-execution.roadmap.md. osx-x64 is left out because nothing has been asked of the
+      # form on a Mac of that kind, and not because it is known to fail there. (Until 2026-12-30 this was the baseline form of the profile's own container,
+      # which decision D6 of docs/native-execution.roadmap.md removed.)
       #
       # THE FORM ROW IS ASSERTED, NOT ASSUMED. A native run that had silently compiled to bytecode
       # would report the bytecode run's verdicts and compare clean, so the merged report must say
-      # `form|native` before the comparison means anything. eng/compare-test262-forms.py then holds
-      # every per-variant difference from the bytecode run above to the named classes: a code-size
-      # refusal, fuel spent differently on a guest-loading variant, and a wall-clock exhaustion that
+      # `form|ubc-native` before the comparison means anything. eng/compare-test262-forms.py then holds
+      # every per-variant difference from the bytecode run above to the named classes: fuel or
+      # nested-load bytes spent differently on a guest-loading variant, and a wall-clock exhaustion that
       # left one side without an answer - native out of wall where bytecode answered, bytecode out
       # of wall where native passed, or bytecode out of wall where native ran out of another
-      # allowance. The third is admitted because the bytecode run above is taken at the driver's
+      # allowance. The second is admitted because the bytecode run above is taken at the driver's
       # five-second wall and this one at sixty, so the two walls are not one question, and because
       # which allowance trips first in a variant that exhausts both ways is the runner's to decide;
       # a native failure against a bytecode wall exhaustion is still a defect. The script reads both
       # allowances off the reports and says which reading it applied.
       - name: Score two of those subtrees in the native form and compare the two forms
-        if: matrix.rid == 'linux-x64' || matrix.rid == 'win-x64'
+        if: matrix.rid != 'osx-x64'
         shell: bash
         run: |
           set -euo pipefail
@@ -650,7 +736,7 @@ jobs:
           set +e
           "$py" eng/run-test262.py --suite "$suite" \
             --binary-directory artifacts/ci-aot-JavaScript.Conformance \
-            --jobs 2 --form native --wall 60000 --out artifacts/test262-rid-native \
+            --jobs 2 --form ubc-native --wall 60000 --out artifacts/test262-rid-native \
             --dir test/language/statements/class \
             --dir test/built-ins/Promise
           measured=$?
@@ -666,8 +752,8 @@ jobs:
             exit 1
           }
 
-          grep -q '^form|native' artifacts/test262-rid-native/test262.report || {
-            echo "the native run's merged report does not say form|native, so it is not a native run" >&2
+          grep -q '^form|ubc-native' artifacts/test262-rid-native/test262.report || {
+            echo "the native run's merged report does not say form|ubc-native, so it is not a native run" >&2
             exit 1
           }
 
@@ -889,12 +975,7 @@ jobs:
 
       # EVERY ROW BY NAME, NOT ONLY A COUNT. Without `--verbose` the image prints the rows
       # that failed or could not run on this machine, and then a total. A green cell
-      # therefore said how many rows passed and never which. That matters most for the
-      # `x86-64-sysv` rows. A Windows machine cannot enter a unit emitted for System V,
-      # so those rows run only on a cell whose machine uses that convention, and linux-x64
-      # is the one such cell both callers take. Bundle JSB-11-001 records that no retained
-      # transcript names them as passed: they were only absent from the rows named as not
-      # run. With `--verbose` every row prints its verdict, its name and its detail, so
+      # therefore said how many rows passed and never which. With `--verbose` every row prints its verdict, its name and its detail, so
       # this job's log is a transcript that names them.
       #
       # *Moved here from `publish` on 2026-10-19, with the step it explains.* Since that date each
@@ -902,12 +983,10 @@ jobs:
       # time goes to as well as which rows passed.
       #
       # AND THE NUMBER OF ROWS NOT RUN IS PINNED PER RUNTIME IDENTIFIER, because a row that cannot
-      # run here is reported and the process still exits zero. The numbers are what the code says
-      # each machine cannot do, and what the lane's runs have printed: on an x86-64 machine the rows
-      # that enter a unit emitted for the OTHER calling convention - three for Win64 on a System V
-      # machine, because only Win64 has a shadow space to lose, and two for System V on a Windows
-      # one - and on an arm64 machine twelve: one row for the whole x86-64 obligation table, one for
-      # each of ten baseline execution rows and one for the value form's execution. A row that
+      # run here is reported and the process still exits zero. On an x86-64 machine nothing is left out, and
+      # on an arm64 machine one row is: the whole x86-64 obligation table of the numeric form. (The numbers
+      # were three, two and sixteen until 2026-12-30, when the baseline and the value form went, with the rows
+      # that entered a unit emitted for the other calling convention.) A row that
       # newly cannot run, or newly can, moves the number, and the number is moved here in front of a
       # reader rather than absorbed.
       - name: Run the slice compiler's checks, every row by name
@@ -923,9 +1002,8 @@ jobs:
           "$binary" --checks --verbose | tee artifacts/slice-checks.log
 
           case "$RID" in
-            linux-x64|osx-x64) expected=3 ;;
-            win-x64) expected=2 ;;
-            linux-arm64|win-arm64|osx-arm64) expected=12 ;;
+            linux-x64|osx-x64|win-x64) expected=0 ;;
+            linux-arm64|win-arm64|osx-arm64) expected=1 ;;
             *)
               echo "no count of rows not run is recorded for $RID; take it from a run of this job and add it here" >&2
               exit 1

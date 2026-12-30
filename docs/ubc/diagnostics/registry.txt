@@ -1,7 +1,8 @@
 # The universal bytecode's diagnostic-code registry
 #
-# registry-revision: 2
-# published-at-milestone: UBC-1 (revision 1), UBC-4 (revision 2)
+# registry-revision: 3
+# published-at-milestone: UBC-1 (revision 1), UBC-4 (revision 2), UBC-5 (revision 3: the three refusals of a
+#                         form that carries an emission)
 # owning-decision: ADR 0013
 # vocabulary: UbcDiagnosticCode, in src/Broiler.VM.Ubc/UbcDiagnostics.cs
 # corpus: src/tests/corpus/ubc-1/manifest.json
@@ -99,6 +100,9 @@
 3603|EntryUnitInvalid|InconsistentStructure|corpus|an-entry-of-a-unit-that-does-not-exist|1
 3604|PositionInvalid|InconsistentStructure|corpus|a-position-of-a-unit-that-does-not-exist|1
 3701|EmissionUnexpected|InconsistentStructure|corpus|an-emission-in-the-bytecode-form|1
+3702|EmissionMissing|InconsistentStructure|corpus|an-emitting-form-without-its-emission|3
+3703|EmissionFormMismatch|InconsistentStructure|corpus|an-emission-naming-another-form|3
+3704|EmissionRefused|InconsistentStructure|corpus|an-emission-its-form-refuses|3
 3901|Truncated|Truncated|corpus|an-empty-payload|1
 3902|MalformedEncoding|MalformedEncoding|corpus|a-format-version-with-a-redundant-group|1
 3903|ReaderStopped|InconsistentStructure|defensive|The reader's mapping of a latched bounded-read status (ADR 0011, C2) has an arm for every status a failed read can latch; the default arm answers a status no read produces, Ok included, which a failed read never leaves latched.|1

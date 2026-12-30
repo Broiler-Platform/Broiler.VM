@@ -1,0 +1,4 @@
+--- jit: publish, exit 0
+--- trimmed: publish, exit 0
+--- aot: publish, exit 0
+--- catalog table identical in 3 modes: yes

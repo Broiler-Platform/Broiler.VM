@@ -1,0 +1,5 @@
+# The second half of the probe of the roadmap's section 3: emitted code clears the reference of a value while the collector runs.
+# Sixteen processes of the fixture composition with --clear-references, on Linux x64. How many end is chance, so nothing checks it.
+# number of processes | how each ended
+16  exit 139 Segmentation fault
+# The first half, the same loop without the one instruction that clears, is the check native-writes-beside-references.

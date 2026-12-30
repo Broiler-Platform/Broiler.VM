@@ -1,0 +1,169 @@
+diff --git a/src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs b/src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs
+index ba21c16..39557e1 100644
+--- a/src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs
++++ b/src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs
+@@ -349,6 +349,7 @@ internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
+             }
+         }
+ 
++        var ph = Phase.Start();
+         if (X86UnitEmitter.Unwritable(program) is not null)
+         {
+             return false;
+@@ -356,7 +357,9 @@ internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
+ 
+         // The code is held in the room it is written into, which is charged before it is made: three quarters of the longest it can be, and that as well where it
+         // turns out to need it. The bound is over every sequence the emitter has.
++        ph = Phase.End("b6a lower", ph);
+         var bound = X86UnitEmitter.Bound(program);
++        Phase.Count("bound", (long)bound); Phase.Count("instructions", (long)instructions);
+ 
+         if (bound > int.MaxValue || UbcX86Emitter.Write(program, identity, bound, length => meter.TryCharge(VmBudgetDimension.AllocatedBytes, length)) is not { } code)
+         {
+@@ -364,6 +367,7 @@ internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
+             return false;
+         }
+ 
++        ph = Phase.End("b6b emit", ph); { Phase.Count("code", code.Bytes.Length); if (Phase.Hashes) Phase.Hash("hash code", code.Bytes); }
+         if (emission.Bytes.Length == 0)
+         {
+             if (emission.EmitterVersion != UbcX86Emitter.SemanticVersion || emission.Alignment != UbcX86Emitter.Alignment ||
+diff --git a/src/Broiler.VM.Profile.JavaScript/JsUniversal.cs b/src/Broiler.VM.Profile.JavaScript/JsUniversal.cs
+index fae02d0..94fcacd 100644
+--- a/src/Broiler.VM.Profile.JavaScript/JsUniversal.cs
++++ b/src/Broiler.VM.Profile.JavaScript/JsUniversal.cs
+@@ -85,7 +85,7 @@ public static class JsUniversal
+     public static bool TryTranslate(ReadOnlySpan<byte> artifact, out byte[] universal, out string refusal)
+     {
+         universal = [];
+-
++        var ph = Phase.Start(); Phase.Count("artifact", artifact.Length);
+         if (!JsArtifactReader.TryRead(artifact, out var image, out refusal))
+         {
+             return false;
+@@ -102,6 +102,7 @@ public static class JsUniversal
+             return false;
+         }
+ 
++        ph = Phase.End("a2 translate", ph);
+         universal = UbcArtifactWriter.Write(new UbcArtifact(
+             new UbcHeader(
+                 UbcFormat.FormatVersion, JavaScriptProfile.Id.ToString(), JsFormat.ManifestId, UbcFormat.BytecodeForm, "broiler.javascript.translator", TranslatorVersion),
+@@ -115,6 +116,7 @@ public static class JsUniversal
+             [],
+             [new UbcFamilyData(Slot, [.. artifact])],
+             null));
++        Phase.End("a3 write", ph); Phase.Count("universal", universal.Length); if (Phase.Hashes) Phase.Hash("hash universal", universal);
+         return true;
+     }
+ 
+@@ -950,6 +952,7 @@ internal sealed class JsUniversalVerifier(ImmutableArray<string> surfaces) : IUb
+         var descriptor = new VmArtifactDescriptor(
+             JavaScriptProfile.Id, (int)JsFormat.FormatVersion, JavaScriptProfile.WideManifest, default,
+             VmCallerIdentity.FromCanonicalIdentity("broiler.javascript://universal"));
++        var ph = Phase.Start();
+         var outcome = JsVerifier.Verify(
+             in descriptor, artifact.FamilyData.Span, new Context(artifact), surfaces, emitter: null, System.Threading.CancellationToken.None);
+ 
+@@ -969,6 +972,7 @@ internal sealed class JsUniversalVerifier(ImmutableArray<string> surfaces) : IUb
+             return Mismatch;
+         }
+ 
++        ph = Phase.End("b1 verify own form", ph);
+         // Translating reads every byte of the code a fixed number of times and keeps three maps of it.
+         if (!artifact.Meter.TryCharge(VmBudgetDimension.VerifierWork, (ulong)image.Code.Length * 4))
+         {
+@@ -985,6 +989,7 @@ internal sealed class JsUniversalVerifier(ImmutableArray<string> surfaces) : IUb
+             return Mismatch;
+         }
+ 
++        Phase.End("b2 translate again", ph);
+         familyState = new JsUniversalState(program, code, image);
+         return UbcHookAnswer.Admit;
+     }
+diff --git a/src/Broiler.VM.Ubc/Phase.cs b/src/Broiler.VM.Ubc/Phase.cs
+new file mode 100644
+index 0000000..e46422b
+--- /dev/null
++++ b/src/Broiler.VM.Ubc/Phase.cs
+@@ -0,0 +1,30 @@
++using System.Collections.Generic;
++namespace Broiler.VM.Ubc;
++public static class Phase
++{
++    private static readonly System.Collections.Generic.SortedDictionary<string, (long T, long A, long N)> sums = [];
++    private static readonly System.Collections.Generic.SortedDictionary<string, long> counts = [];
++    private static bool on;
++    public static readonly bool Hashes = System.Environment.GetEnvironmentVariable("HASHES") == "1";
++    public static (long, long) Start() => (System.Diagnostics.Stopwatch.GetTimestamp(), System.GC.GetAllocatedBytesForCurrentThread());
++    public static void Hash(string name, System.ReadOnlySpan<byte> bytes) { var h = 0xCBF29CE484222325UL; foreach (var b in bytes) h = (h ^ b) * 0x100000001B3UL; Count(name, unchecked((long)h)); }
++    public static void Most(string name, long v) { lock (sums) counts[name] = System.Math.Max(counts.GetValueOrDefault(name), v); }
++    public static void Count(string name, long by) { lock (sums) counts[name] = unchecked(counts.GetValueOrDefault(name) + by); }
++    public static (long, long) End(string name, (long T, long A) from)
++    {
++        var now = Start();
++        lock (sums)
++        {
++            if (!on) { on = true; System.AppDomain.CurrentDomain.ProcessExit += (_, _) => Print(); }
++            var (t, a, n) = sums.GetValueOrDefault(name);
++            sums[name] = (t + now.Item1 - from.T, a + now.Item2 - from.A, n + 1);
++        }
++        return Start();
++    }
++    private static void Print()
++    {
++        foreach (var (k, v) in sums) System.Console.Error.WriteLine($"phase {k,-22} {v.N,6} times {v.T * 1000.0 / System.Diagnostics.Stopwatch.Frequency,9:0.0} ms {v.A / 1048576.0,9:0.0} MB");
++        foreach (var (k, v) in counts) System.Console.Error.WriteLine($"count {k,-22} {v}");
++        System.Console.Error.WriteLine($"gc {System.GC.CollectionCount(0)}/{System.GC.CollectionCount(1)}/{System.GC.CollectionCount(2)} pause {System.GC.GetTotalPauseDuration().TotalMilliseconds:0} ms");
++    }
++}
+diff --git a/src/Broiler.VM.Ubc/UbcVerifier.cs b/src/Broiler.VM.Ubc/UbcVerifier.cs
+index 9a50d4a..47f4afa 100644
+--- a/src/Broiler.VM.Ubc/UbcVerifier.cs
++++ b/src/Broiler.VM.Ubc/UbcVerifier.cs
+@@ -266,6 +266,7 @@ internal sealed class UbcWalk
+             return false;
+         }
+ 
++        var ph = Phase.Start();
+         if (!CheckHeader() || !CheckFamilies() || !CheckTypesAndUnits() || !CheckJumpTables() || !CheckRegionRows())
+         {
+             return false;
+@@ -285,6 +286,7 @@ internal sealed class UbcWalk
+             return false;
+         }
+ 
++        ph = Phase.End("b4 family begin", ph);
+         var units = artifact.Units;
+ 
+         if (!Reserve((ulong)units.Length * UnitBytes))
+@@ -327,6 +329,7 @@ internal sealed class UbcWalk
+             longest = System.Math.Max(longest, code.Instructions.Length);
+         }
+ 
++        ph = Phase.End("b5 walk", ph);
+         if (!CheckEntries(out var entryOrder) || !CheckPositions(decoded, longest))
+         {
+             return false;
+@@ -377,6 +380,7 @@ internal sealed class UbcWalk
+ 
+             program.FormState = formState;
+         }
++        ph = Phase.End("b6 lower and emit", ph);
+ 
+         return true;
+     }
+diff --git a/src/compositions/Broiler.VM.Composition.JavaScript.Cli/SourceProvider.cs b/src/compositions/Broiler.VM.Composition.JavaScript.Cli/SourceProvider.cs
+index 2111c63..93ba95a 100644
+--- a/src/compositions/Broiler.VM.Composition.JavaScript.Cli/SourceProvider.cs
++++ b/src/compositions/Broiler.VM.Composition.JavaScript.Cli/SourceProvider.cs
+@@ -78,7 +78,9 @@ internal sealed class SourceProvider(JsCompileRequest compileRequest, UniversalF
+         }
+ 
+         JsScriptUnit[] scripts = [script];
++        var ph = Broiler.VM.Ubc.Phase.Start();
+         var compiled = JsCompiler.Compile(scripts, [], compileRequest);
++        Broiler.VM.Ubc.Phase.End("a1 compile", ph);
+ 
+         if (!compiled.Succeeded || compiled.Artifact is null)
+         {

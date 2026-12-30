@@ -46,6 +46,8 @@
     <ProjectReference Include="..\..\Broiler.VM.Runtime\Broiler.VM.Runtime.csproj" />
     <ProjectReference Include="..\..\Broiler.VM.Ubc\Broiler.VM.Ubc.csproj" />
     <ProjectReference Include="..\..\Broiler.VM.Emitter.Bytecode\Broiler.VM.Emitter.Bytecode.csproj" />
+    <ProjectReference Include="..\..\Broiler.VM.Emitter.X86\Broiler.VM.Emitter.X86.csproj" />
+    <ProjectReference Include="..\..\Broiler.VM.Profile.MachineCode\Broiler.VM.Profile.MachineCode.csproj" />
     <ProjectReference Include="..\..\Broiler.VM.Profile.WebAssembly\Broiler.VM.Profile.WebAssembly.csproj" />
   </ItemGroup>
 

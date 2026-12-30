@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   5
-// Annotated:        5/5
-// Exempt:           4
-// Human-reviewed:   0/5
+// Relevant units:   8
+// Annotated:        8/8
+// Exempt:           6
+// Human-reviewed:   0/8
 // IP risk:          Low
-// Security risk:    Low
-// Criteria:         0/0
-// Resource impact:  0/10 max
-// Unverified:       5
+// Security risk:    Critical
+// Criteria:         1/1
+// Resource impact:  1/10 max
+// Unverified:       8
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -35,22 +35,60 @@ public static class MachineCodeProfile
     public static VmFeatureManifestId Arm64Manifest { get; } =
         VmFeatureManifestId.Parse("broiler.machinecode.arm64");
 
-    /// <summary>This profile's descriptor: the one static accessor the contract asks for.</summary>
-    public static VmProfileDescriptor Descriptor { get; } = Build();
+    /// <summary>This profile's descriptor with no code scan composed, which admits no artifact.</summary>
+    /// <remarks>
+    /// This assembly decodes no instruction, so on its own it cannot say anything about the bytes it
+    /// would run. A composition that wants to run them supplies the scan of whichever emitter wrote
+    /// them, through <see cref="DescriptorScanningWith"/>.
+    /// </remarks>
+    public static VmProfileDescriptor Descriptor { get; } = Build(null);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D5315E
+    /// <summary>The descriptor that admits exactly the code <paramref name="scan"/> accepts.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=EDCB44
+    // Broiler-Falsified-If: the descriptor it answers admits code the scan gave a reason to refuse
     // Broiler-Human:        PENDING
-    private static VmProfileDescriptor Build()
+    public static VmProfileDescriptor DescriptorScanningWith(MachineCodeScan scan)
+    {
+        System.ArgumentNullException.ThrowIfNull(scan);
+        return Build(scan);
+    }
+
+    /// <summary>The payload kind a completion of this profile carries.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BEE591
+    // Broiler-Human:        PENDING
+    public static int CompletionKindId => 3000;
+
+    /// <summary>The payload kind a fault of this profile carries.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CDA6A8
+    // Broiler-Human:        PENDING
+    public static int FaultKindId => 3001;
+
+    /// <summary>Projects the value an invocation completed with.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C0CDC6
+    // Broiler-Human:        PENDING
+    public static bool TryGetCompletion(in VmInvocationResult result, out MachineCodeCompletion completion) =>
+        result.TryGetPayload(out completion);
+
+    /// <summary>Projects the reason emitted code faulted.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=36698B
+    // Broiler-Human:        PENDING
+    public static bool TryGetFault(in VmInvocationResult result, out MachineCodeFault fault) =>
+        result.TryGetPayload(out fault);
+
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3FB755
+    // Broiler-Human:        PENDING
+    private static VmProfileDescriptor Build(MachineCodeScan? scan)
     {
         VmDiagnosticsIdentity.TryCreate(Id, "broiler.machinecode.diagnostics", out var diagnostics);
 
         return new VmProfileDescriptor(
             profileId: Id,
             displayName: "Broiler MachineCode",
-            descriptorRevision: 1,
-            supportedFormatVersions: new VmFormatVersionRange(1, 1),
+            descriptorRevision: 2,
+            supportedFormatVersions: new VmFormatVersionRange(2, 2),
             acceptedFeatureManifests: ImmutableArray.Create(X64Manifest, Arm64Manifest),
-            verifier: new MachineCodeVerifier(Id),
+            verifier: new MachineCodeVerifier(Id, scan),
             executorFactory: static environment => new MachineCodeExecutor(Id, environment),
             artifactRepresentationKind: VmArtifactRepresentationKind.Decoded,
             artifactLifetimeKind: VmArtifactLifetimeKind.Managed,
@@ -127,7 +165,7 @@ public static class MachineCodeProfile
         return vector;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=18E0B0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=168BEA
     // Broiler-Human:        PENDING
     private static VmBudgetDeclarationMatrix Matrix()
     {
@@ -140,11 +178,9 @@ public static class MachineCodeProfile
         rows[(int)VmBudgetDimension.ArtifactBytes] = VmBudgetApplicability.Charged;
         rows[(int)VmBudgetDimension.SectionCount] = VmBudgetApplicability.Charged;
         rows[(int)VmBudgetDimension.DeclaredCount] = VmBudgetApplicability.Charged;
-        rows[(int)VmBudgetDimension.StructuralDepth] = VmBudgetApplicability.Charged;
         rows[(int)VmBudgetDimension.AllocatedBytes] = VmBudgetApplicability.Charged;
         rows[(int)VmBudgetDimension.VerifierWork] = VmBudgetApplicability.Charged;
         rows[(int)VmBudgetDimension.Fuel] = VmBudgetApplicability.Charged;
-        rows[(int)VmBudgetDimension.CallDepth] = VmBudgetApplicability.Charged;
         rows[(int)VmBudgetDimension.LiveBytes] = VmBudgetApplicability.Charged;
         rows[(int)VmBudgetDimension.WallClock] = VmBudgetApplicability.Charged;
 

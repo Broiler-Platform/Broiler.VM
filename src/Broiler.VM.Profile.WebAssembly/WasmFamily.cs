@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   36
-// Annotated:        36/36
+// Relevant units:   39
+// Annotated:        39/39
 // Exempt:           19
-// Human-reviewed:   0/36
+// Human-reviewed:   0/39
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         21/18
+// Criteria:         22/19
 // Resource impact:  4/10 max
-// Unverified:       36
+// Unverified:       39
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -89,7 +89,7 @@ public struct WasmFamily : IUbcFamily
     /// latched above the step's kind, at an invocation and at an instantiation alike. The loop's meter
     /// polls at the declared bound, so no poll inside a growth is refused for the bound itself.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=2; Fingerprint=2CB32A
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Critical; Resources=2; Fingerprint=6E0F08
     // Broiler-Falsified-If: a row is answered from state it does not own, a trap it raises is answered as another, or a growth a core budget refused lets the guest run on
     // Broiler-Human:        PENDING
     static UbcStatus IUbcFamily.Handle(ref UbcActivation activation, byte familyOpcode, ulong operand)
@@ -128,28 +128,7 @@ public struct WasmFamily : IUbcFamily
 
         if (familyOpcode == WasmFamilyTable.MemoryGrow)
         {
-            if (state.Memory is not { } memory)
-            {
-                return UbcStatus.Defect;
-            }
-
-            // Route MVP-1: a request above the profile's own ceiling answers minus one before any
-            // charge, and the guest goes on with it. The step's meter paces the fuel with the loop's
-            // own, and the retention is charged before the allocation, so every refusal by a core
-            // budget is seen here. Such a refusal latched on the meter, and the core answers the
-            // operation as the exhaustion or cancellation it latched whatever the step does next, so
-            // the step ends here rather than running the guest past a growth it will never be told
-            // about: an instantiation whose start function grows is then abandoned, and gives back
-            // what it retained, rather than completed and dropped by the core with its retention.
-            var answer = memory.Grow((uint)words[at], activation.Meter, out var refusedByBudget);
-
-            if (refusedByBudget)
-            {
-                return UbcStatus.Defect;
-            }
-
-            words[at] = (uint)(int)answer;
-            return UbcStatus.Next;
+            return Grow(ref activation, operand);
         }
 
         if (WasmFamilyTable.IsGlobal(familyOpcode))
@@ -179,6 +158,60 @@ public struct WasmFamily : IUbcFamily
 
         return UbcStatus.Defect;
     }
+
+    /// <summary><c>memory.grow</c>: the one row of the table whose work is a routine's.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=094A68
+    // Broiler-Human:        PENDING
+    private static UbcStatus Grow(ref UbcActivation activation, ulong operand)
+    {
+        if (activation.InstanceState is not WasmInstanceState state)
+        {
+            return UbcStatus.Defect;
+        }
+
+        var words = activation.Words;
+        var at = activation.WordArgs;
+
+        if (state.Memory is not { } memory)
+        {
+            return UbcStatus.Defect;
+        }
+
+        // Route MVP-1: a request above the profile's own ceiling answers minus one before any
+        // charge, and the guest goes on with it. The step's meter paces the fuel with the loop's
+        // own, and the retention is charged before the allocation, so every refusal by a core
+        // budget is seen here. Such a refusal latched on the meter, and the core answers the
+        // operation as the exhaustion or cancellation it latched whatever the step does next, so
+        // the step ends here rather than running the guest past a growth it will never be told
+        // about: an instantiation whose start function grows is then abandoned, and gives back
+        // what it retained, rather than completed and dropped by the core with its retention.
+        var answer = memory.Grow((uint)words[at], activation.Meter, out var refusedByBudget);
+
+        if (refusedByBudget)
+        {
+            return UbcStatus.Defect;
+        }
+
+        words[at] = (uint)(int)answer;
+        return UbcStatus.Next;
+    }
+
+    /// <summary>The routine of <c>memory.grow</c>; every other row is a primitive or states its work.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D4B149
+    // Broiler-Human:        PENDING
+    static UbcRoutine? IUbcFamily.Routine(byte familyOpcode) => familyOpcode == WasmFamilyTable.MemoryGrow ? Grow : null;
+
+    /// <summary>The memory's bytes, the globals' bits or the table's units, each in the pinned array it is held in now.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8E784C
+    // Broiler-Falsified-If: an array is answered that the collector may move, or that a growth has replaced
+    // Broiler-Human:        PENDING
+    static System.Array? IUbcFamily.Region(object instanceState, byte region) => instanceState is not WasmInstanceState state ? null : region switch
+    {
+        WasmFamilyTable.MemoryRegion => state.Memory?.Held,
+        WasmFamilyTable.GlobalsRegion => state.Globals,
+        WasmFamilyTable.TableRegion => state.Table?.Held,
+        _ => null,
+    };
 
     /// <summary>Unreachable: the table declares no region kind, so nothing lands.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=006744
@@ -700,7 +733,7 @@ internal sealed class WasmInstanceState
 {
     private bool released;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=10980F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FC26C6
     // Broiler-Human:        PENDING
     private WasmInstanceState(UbcVerifiedProgram program, WasmDefinitions definitions, IVmExecutionEnvironment environment, bool defective)
     {
@@ -708,7 +741,7 @@ internal sealed class WasmInstanceState
         Definitions = definitions;
         Environment = environment;
         Defective = defective;
-        Globals = defective || definitions.Globals.IsEmpty ? System.Array.Empty<ulong>() : new ulong[definitions.Globals.Length];
+        Globals = defective || definitions.Globals.IsEmpty ? System.Array.Empty<ulong>() : System.GC.AllocateArray<ulong>(definitions.Globals.Length, pinned: true);
     }
 
     /// <summary>The verified program the instance runs.</summary>
@@ -930,7 +963,7 @@ internal sealed class WasmInstanceState
 
     /// <summary>Allocates the declared table at its minimum, every entry null, or answers false with the refusal recorded.</summary>
     /// <remarks>Its retention is charged before the array exists, as the memory's is.</remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=A2B1CB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=5F54E8
     // Broiler-Falsified-If: the array exists before the allocation and retention charges returned true, a minimum above the entry ceiling is allocated, or an allocation that throws leaves its retention reported
     // Broiler-Human:        PENDING
     private bool AllocateTable(IVmMeter meter)
@@ -961,7 +994,7 @@ internal sealed class WasmInstanceState
 
         try
         {
-            entries = new int[(int)declared.Minimum];
+            entries = System.GC.AllocateUninitializedArray<int>((int)declared.Minimum, pinned: true);
         }
         catch (System.Exception)
         {

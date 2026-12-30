@@ -1,5 +1,6 @@
 using Broiler.VM.Abstractions;
 using Broiler.VM.Emitter.Bytecode;
+using Broiler.VM.Emitter.X86;
 using Broiler.VM.Profile.WebAssembly;
 using Broiler.VM.Ubc;
 using System.Collections.Immutable;
@@ -103,107 +104,30 @@ internal static class Program
     {
         var verbose = args.Contains("--verbose", StringComparer.Ordinal);
 
-        try
+        // THE FORM IS CHOSEN ONCE, before any descriptor exists, and every lane after it runs in it.
+        if (args.Contains("--native", StringComparer.Ordinal))
         {
-            if (args.Contains("--closure", StringComparer.Ordinal))
-            {
-                return ReportClosure();
-            }
+            ModuleVerification.Native = UbcNativeForms.HostForm;
 
-            // The specification's scripts are a lane of their own, in runtimes of their own.
-            if (args.Contains("--spec", StringComparer.Ordinal))
+            if (ModuleVerification.Native is null)
             {
-                return SpecSuite.Run(args);
-            }
-
-            // So is the merge of that lane's shard reports.
-            if (args.Contains("--merge", StringComparer.Ordinal))
-            {
-                return SpecSuite.Merge(args);
-            }
-
-            using var runtime = Runtime(out var creationFailure);
-
-            if (runtime is null)
-            {
-                Console.WriteLine($"broiler-wasm-harness: {creationFailure}");
+                Console.WriteLine("broiler-wasm-harness: --native asks for the x86-64 form, and this process is not x86-64");
                 return 1;
             }
 
-            // WRITING IS A MODE OF ITS OWN AND NEVER A SIDE EFFECT OF A RUN. A lane that rewrote the
-            // corpus while checking it would agree with itself on every run, which is the one thing
-            // a retained corpus may not do; regenerating has to be something a person asked for and
-            // a reviewer can see in a diff.
-            var writeTo = Argument(args, "--write-corpus");
+            Console.WriteLine($"# form {ModuleVerification.Native}");
+        }
 
-            if (writeTo is not null)
-            {
-                return CorpusReplay.Write(runtime, writeTo);
-            }
+        // THE COUNTS ARE OF EVERY RUN OF THIS PROCESS TOGETHER. A lane that compares two runs of one module runs
+        // it twice in either form, so the totals of two processes given the same arguments can be compared.
+        if (args.Contains("--count", StringComparer.Ordinal))
+        {
+            ModuleVerification.Counts = new UbcInstructionCounts();
+        }
 
-            var corpus = Argument(args, "--corpus");
-            var primitives = Argument(args, "--primitives");
-            var regions = Argument(args, "--regions");
-            var determinism = args.Contains("--determinism", StringComparer.Ordinal);
-            var failed = ReportTheDecodedModule(runtime);
-
-            if (corpus is not null)
-            {
-                failed += CorpusReplay.Report(runtime, corpus, verbose);
-                Console.WriteLine();
-            }
-            else
-            {
-                Console.WriteLine(
-                    "# retained corpus: not replayed - no --corpus <directory> was given, and " +
-                    $"the retained one is at {RetainedCorpusPath}");
-                Console.WriteLine();
-            }
-
-            // THE LANES THAT RE-READ WHAT THE OTHERS BUILT ARE ASKED FOR, never run by default. The
-            // modules the execution and differential lanes build are written down only when the
-            // determinism lane will translate them again.
-            ModuleVerification.Recorded = determinism ? [] : null;
-
-            failed += ExecutionChecks.Report(runtime, verbose);
-            failed += HookChecks.Report(runtime, verbose);
-            failed += OutcomeChecks.Report(runtime, verbose);
-            failed += DifferentialChecks.Report(runtime, verbose);
-            failed += ProportionalityChecks.Report(verbose);
-            failed += DecodeChecks.Report(runtime, corpus, verbose);
-            failed += SharingChecks.Report(verbose);
-            failed += CorpusExecution.Report(runtime, corpus, verbose);
-
-            var built = ModuleVerification.Recorded;
-            ModuleVerification.Recorded = null;
-
-            if (built is not null)
-            {
-                Console.WriteLine();
-                failed += Determinism.Report(runtime, built, verbose);
-            }
-
-            // A --primitives WITH NO FILE AFTER IT STILL RUNS THE LANE, which then fails: asking for
-            // a lane and getting a passing run that never printed it would read as the lane passing.
-            if (primitives is not null || args.Contains("--primitives", StringComparer.Ordinal))
-            {
-                Console.WriteLine();
-                failed += PrimitiveDifferential.Report(primitives, verbose);
-            }
-
-            // The region rows' half of the same obligation, under the same rule for a flag with no file.
-            if (regions is not null || args.Contains("--regions", StringComparer.Ordinal))
-            {
-                Console.WriteLine();
-                failed += RegionDifferential.Report(regions, verbose);
-            }
-
-            Console.WriteLine(
-                failed == 0
-                    ? $"broiler-wasm-harness: every check passed, core contract version {VmCoreContract.Version}"
-                    : $"broiler-wasm-harness: {failed} checks FAILED");
-
-            return failed == 0 ? 0 : 1;
+        try
+        {
+            return Lanes(args, verbose);
         }
         catch (Exception failure)
         {
@@ -212,6 +136,141 @@ internal static class Program
 
             return 2;
         }
+        finally
+        {
+            ReportCounts();
+        }
+    }
+
+    /// <summary>Prints what executed the instructions of every run, when that was asked.</summary>
+    private static void ReportCounts()
+    {
+        if (ModuleVerification.Counts is not { } counts)
+        {
+            return;
+        }
+
+        var table = WebAssemblyProfile.Registration.Tables[0];
+        Console.WriteLine($"# instructions emitted={counts.Emitted.ToString(CultureInfo.InvariantCulture)} routine={counts.Routines.ToString(CultureInfo.InvariantCulture)} dispatched={counts.Dispatched.ToString(CultureInfo.InvariantCulture)}");
+
+        foreach (var (name, dispatched, times) in counts.ByName(table))
+        {
+            Console.WriteLine($"#   {(dispatched ? "dispatched" : "routine")} {name} {times.ToString(CultureInfo.InvariantCulture)}");
+        }
+    }
+
+    /// <summary>Runs the lanes the arguments ask for.</summary>
+    private static int Lanes(string[] args, bool verbose)
+    {
+        if (args.Contains("--closure", StringComparer.Ordinal))
+        {
+            return ReportClosure();
+        }
+
+        // The specification's scripts are a lane of their own, in runtimes of their own.
+        if (args.Contains("--spec", StringComparer.Ordinal))
+        {
+            return SpecSuite.Run(args);
+        }
+
+        // So is the merge of that lane's shard reports.
+        if (args.Contains("--merge", StringComparer.Ordinal))
+        {
+            return SpecSuite.Merge(args);
+        }
+
+        using var runtime = Runtime(out var creationFailure);
+
+        if (runtime is null)
+        {
+            Console.WriteLine($"broiler-wasm-harness: {creationFailure}");
+            return 1;
+        }
+
+        // WRITING IS A MODE OF ITS OWN AND NEVER A SIDE EFFECT OF A RUN. A lane that rewrote the
+        // corpus while checking it would agree with itself on every run, which is the one thing
+        // a retained corpus may not do; regenerating has to be something a person asked for and
+        // a reviewer can see in a diff.
+        var writeTo = Argument(args, "--write-corpus");
+
+        if (writeTo is not null)
+        {
+            return CorpusReplay.Write(runtime, writeTo);
+        }
+
+        var corpus = Argument(args, "--corpus");
+        var primitives = Argument(args, "--primitives");
+        var regions = Argument(args, "--regions");
+        var determinism = args.Contains("--determinism", StringComparer.Ordinal);
+        var failed = ReportTheDecodedModule(runtime);
+
+        if (corpus is not null)
+        {
+            failed += CorpusReplay.Report(runtime, corpus, verbose);
+            Console.WriteLine();
+        }
+        else
+        {
+            Console.WriteLine(
+                "# retained corpus: not replayed - no --corpus <directory> was given, and " +
+                $"the retained one is at {RetainedCorpusPath}");
+            Console.WriteLine();
+        }
+
+        // THE LANES THAT RE-READ WHAT THE OTHERS BUILT ARE ASKED FOR, never run by default. The
+        // modules the execution and differential lanes build are written down only when the
+        // determinism lane will translate them again.
+        ModuleVerification.Recorded = determinism ? [] : null;
+
+        failed += ExecutionChecks.Report(runtime, verbose);
+
+        if (ModuleVerification.Native is null)
+        {
+            failed += HookChecks.Report(runtime, verbose);
+        }
+        else
+        {
+            // Its artifacts are written by hand in the bytecode form, which this image does not compose.
+            Console.WriteLine("# hook: not run - its artifacts are of the bytecode form, and this run composes the native one alone");
+        }
+
+        failed += OutcomeChecks.Report(runtime, verbose);
+        failed += DifferentialChecks.Report(runtime, verbose);
+        failed += ProportionalityChecks.Report(verbose);
+        failed += DecodeChecks.Report(runtime, corpus, verbose);
+        failed += SharingChecks.Report(verbose);
+        failed += CorpusExecution.Report(runtime, corpus, verbose);
+
+        var built = ModuleVerification.Recorded;
+        ModuleVerification.Recorded = null;
+
+        if (built is not null)
+        {
+            Console.WriteLine();
+            failed += Determinism.Report(runtime, built, verbose);
+        }
+
+        // A --primitives WITH NO FILE AFTER IT STILL RUNS THE LANE, which then fails: asking for
+        // a lane and getting a passing run that never printed it would read as the lane passing.
+        if (primitives is not null || args.Contains("--primitives", StringComparer.Ordinal))
+        {
+            Console.WriteLine();
+            failed += PrimitiveDifferential.Report(primitives, verbose);
+        }
+
+        // The region rows' half of the same obligation, under the same rule for a flag with no file.
+        if (regions is not null || args.Contains("--regions", StringComparer.Ordinal))
+        {
+            Console.WriteLine();
+            failed += RegionDifferential.Report(regions, verbose);
+        }
+
+        Console.WriteLine(
+            failed == 0
+                ? $"broiler-wasm-harness: every check passed, core contract version {VmCoreContract.Version}"
+                : $"broiler-wasm-harness: {failed} checks FAILED");
+
+        return failed == 0 ? 0 : 1;
     }
 
     /// <summary>The value after a named argument, or nothing where it was not given.</summary>

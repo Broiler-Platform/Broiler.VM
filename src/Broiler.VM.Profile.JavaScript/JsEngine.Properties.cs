@@ -743,7 +743,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Reads an indexed property, with the fast path an Array element deserves.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=250E86
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=C74D2D
     // Broiler-Human:        PENDING
     internal JsValue GetIndexed(JsValue target, JsValue key)
     {
@@ -765,9 +765,9 @@ internal sealed partial class JsEngine
             var number = key.AsNumber();
             var at = (int)number;
 
-            if (at == number && at >= 0 && at < array.DenseCount)
+            if (at == number && at >= 0 && at < (array.NearElements?.Count ?? array.DenseCount))
             {
-                var element = array.DenseAt(at);
+                var element = array.NearElements is { } near ? near[at] : array.DenseAt(at);
 
                 // A HOLE IS NOT AN ANSWER. It may be a hole, or it may be a slot the array vacated
                 // when the element was given attributes it could not carry, in which case the value
@@ -776,6 +776,18 @@ internal sealed partial class JsEngine
                 {
                     return element;
                 }
+            }
+        }
+
+        if (target.AsObjectOrNull() is JsTypedArray read && key.Type == JsType.Number)
+        {
+            var number = key.AsNumber();
+            var at = (int)number;
+
+            // An element is all an index can name here: past the end there is nothing, whatever the chain has.
+            if (at == number && at >= 0)
+            {
+                return read.ElementAt(at);
             }
         }
 
@@ -979,7 +991,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Writes an indexed property, with the fast path an Array element deserves.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=25A379
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=9372C4
     // Broiler-Human:        PENDING
     internal void SetIndexed(JsValue target, JsValue key, JsValue value, bool strict)
     {
@@ -1005,6 +1017,12 @@ internal sealed partial class JsEngine
             // fast path too, and only while the array is extensible.
             if (at == number && at >= 0)
             {
+                if (array.NearElements is { } near && at < near.Count && !near[at].IsEmpty)
+                {
+                    near[at] = value;
+                    return;
+                }
+
                 // A CLOSED LENGTH REFUSES BEFORE EITHER FAST PATH IS TAKEN, and in strict code the
                 // refusal is a TypeError. The object model drops such a write silently because it
                 // cannot know the mode; this is where the mode is known.
@@ -1032,6 +1050,18 @@ internal sealed partial class JsEngine
                     array.SetIndex((uint)at, value);
                     return;
                 }
+            }
+        }
+
+        if (target.AsObjectOrNull() is JsTypedArray written && key.Type == JsType.Number)
+        {
+            var number = key.AsNumber();
+            var at = (int)number;
+
+            if (at == number && at >= 0)
+            {
+                _ = written.TryWriteAt(at, ToElementValue(written.Kind, value));
+                return;
             }
         }
 

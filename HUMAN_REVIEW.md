@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 5938 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6754 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -78,13 +78,13 @@ date, any annotation is malformed or any generated artefact is stale.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 316 |
-| Code units | 10478 |
-| Relevant | 5938 |
-| Exempt | 4540 |
-| Assessed | 5938 of 5938 (100%) |
-| Human reviewed | 0 of 5938 (0%) |
-| Unverified | 5938 |
+| Files scanned | 343 |
+| Code units | 12093 |
+| Relevant | 6754 |
+| Exempt | 5339 |
+| Assessed | 6754 of 6754 (100%) |
+| Human reviewed | 0 of 6754 (0%) |
+| Unverified | 6754 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 5938 |
+| HUMAN_PENDING | 6754 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 4540 |
+| EXEMPT | 5339 |
 
 ## 5. Aliases In The Tree
 
@@ -141,8 +141,25 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Binary/VmBoundedReader.cs` | 36 | 22 | 14 | 22 | Low | High | 20/19 |
 | `src/Broiler.VM.Binary/VmReadBounds.cs` | 11 | 3 | 8 | 3 | Low | Low | 0/0 |
 | `src/Broiler.VM.Binary/VmSectionFrame.cs` | 10 | 3 | 7 | 3 | Low | Low | 0/0 |
-| `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` | 31 | 11 | 20 | 11 | Low | High | 6/6 |
-| `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` | 50 | 27 | 23 | 27 | Low | Critical | 16/13 |
+| `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` | 51 | 21 | 30 | 21 | Low | High | 13/12 |
+| `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` | 85 | 52 | 33 | 52 | Low | Critical | 35/32 |
+| `src/Broiler.VM.Emitter.X86/Arm/ArmAssembler.cs` | 93 | 68 | 25 | 68 | Low | High | 5/5 |
+| `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` | 77 | 50 | 27 | 50 | Low | High | 20/20 |
+| `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` | 18 | 17 | 1 | 17 | Low | High | 3/3 |
+| `src/Broiler.VM.Emitter.X86/Arm/UbcNativeForms.cs` | 8 | 7 | 1 | 7 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` | 107 | 17 | 90 | 17 | Low | High | 6/6 |
+| `src/Broiler.VM.Emitter.X86/UbcMachineForm.cs` | 14 | 10 | 4 | 10 | Low | Critical | 5/5 |
+| `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` | 27 | 26 | 1 | 26 | Low | Critical | 7/7 |
+| `src/Broiler.VM.Emitter.X86/UbcX86Pattern.cs` | 18 | 18 | 0 | 18 | Low | High | 4/4 |
+| `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` | 54 | 31 | 23 | 31 | Low | Critical | 29/29 |
+| `src/Broiler.VM.Emitter.X86/X86Assembler.cs` | 58 | 33 | 25 | 33 | Low | Critical | 13/13 |
+| `src/Broiler.VM.Emitter.X86/X86CellActs.cs` | 24 | 22 | 2 | 22 | Low | Critical | 14/14 |
+| `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` | 97 | 66 | 31 | 66 | Low | Critical | 35/32 |
+| `src/Broiler.VM.Emitter.X86/X86CellFields.cs` | 39 | 37 | 2 | 37 | Low | Critical | 24/24 |
+| `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` | 41 | 38 | 3 | 38 | Low | High | 16/15 |
+| `src/Broiler.VM.Emitter.X86/X86Marks.cs` | 9 | 5 | 4 | 5 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` | 97 | 61 | 36 | 61 | Low | High | 13/13 |
+| `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` | 87 | 63 | 24 | 63 | Low | Critical | 42/42 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/AssemblyMarker.cs` | 1 | 1 | 0 | 1 | None | None | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/CompilationStack.cs` | 3 | 3 | 0 | 3 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsAdmissionWalk.cs` | 28 | 24 | 4 | 24 | Low | High | 11/11 |
@@ -167,23 +184,20 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.ResourceScopes.cs` | 7 | 7 | 0 | 7 | Low | High | 3/3 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.Statements.cs` | 9 | 9 | 0 | 9 | None | High | 1/1 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.SupportingTypes.cs` | 106 | 23 | 83 | 23 | Low | High | 1/1 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.cs` | 77 | 27 | 50 | 27 | Low | High | 2/1 |
+| `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompiler.cs` | 75 | 27 | 48 | 27 | Low | High | 2/1 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsCompilerUnicode.cs` | 8 | 7 | 1 | 7 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs` | 15 | 9 | 6 | 9 | Low | High | 5/5 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontendDiagnostics.Texts.cs` | 6 | 6 | 0 | 6 | Low | Medium | 4/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontendDiagnostics.cs` | 5 | 5 | 0 | 5 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsJsonModule.cs` | 5 | 5 | 0 | 5 | None | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsModelView.cs` | 54 | 28 | 26 | 28 | None | High | 10/9 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/JsNativeBackend.cs` | 23 | 12 | 11 | 12 | None | Medium | 4/0 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/JsNativeCompiler.cs` | 9 | 7 | 2 | 7 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Profile.JavaScript.Compiler/JsNativeBackend.cs` | 19 | 12 | 7 | 12 | None | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsNumericAdmission.cs` | 16 | 14 | 2 | 14 | None | High | 5/5 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsRegularExpressionValidator.cs` | 7 | 6 | 1 | 6 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsTreeFacts.cs` | 53 | 50 | 3 | 50 | Low | High | 14/13 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Abi.cs` | 11 | 9 | 2 | 9 | Low | High | 8/8 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Assembler.cs` | 97 | 65 | 32 | 65 | Low | Critical | 20/20 |
+| `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Abi.cs` | 9 | 7 | 2 | 7 | Low | High | 6/6 |
+| `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Assembler.cs` | 78 | 52 | 26 | 52 | Low | High | 13/13 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Backend.cs` | 34 | 29 | 5 | 29 | Low | High | 17/17 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64BaselineEmitter.cs` | 4 | 4 | 0 | 4 | None | Critical | 3/3 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64ValueEmitter.cs` | 9 | 9 | 0 | 9 | Low | Critical | 4/4 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Walk.cs` | 28 | 16 | 12 | 16 | Low | High | 5/5 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/SliceConstructCensus.cs` | 6 | 6 | 0 | 6 | None | High | 3/3 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/SliceConstructs.cs` | 59 | 4 | 55 | 4 | None | High | 2/2 |
@@ -199,49 +213,51 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript.Format/JavaScriptArtifactWriter.cs` | 20 | 17 | 3 | 17 | None | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JavaScriptFormat.cs` | 26 | 14 | 12 | 14 | None | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JavaScriptOpcode.cs` | 40 | 10 | 30 | 10 | None | High | 5/5 |
+| `src/Broiler.VM.Profile.JavaScript.Format/JsArtifactReader.cs` | 18 | 16 | 2 | 16 | None | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JsArtifactWriter.cs` | 43 | 43 | 0 | 43 | None | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` | 76 | 46 | 30 | 46 | Low | High | 19/17 |
-| `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineFrame.cs` | 17 | 9 | 8 | 9 | None | Critical | 8/8 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JsFormat.cs` | 128 | 63 | 65 | 63 | None | High | 8/8 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JsIntlData.cs` | 33 | 3 | 30 | 3 | None | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript.Format/JsNativeEmitter.cs` | 29 | 17 | 12 | 17 | Low | High | 6/6 |
+| `src/Broiler.VM.Profile.JavaScript.Format/JsNativeEmitter.cs` | 27 | 17 | 10 | 17 | Low | High | 4/4 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JsNativeFrame.cs` | 17 | 3 | 14 | 3 | Low | High | 1/1 |
-| `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` | 54 | 25 | 29 | 25 | Low | Critical | 14/14 |
-| `src/Broiler.VM.Profile.JavaScript.Format/JsNativeTemplates.cs` | 70 | 45 | 25 | 45 | Low | Critical | 11/11 |
+| `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` | 26 | 13 | 13 | 13 | Low | High | 2/2 |
+| `src/Broiler.VM.Profile.JavaScript.Format/JsNativeTemplates.cs` | 51 | 32 | 19 | 32 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JsNumericManifest.cs` | 5 | 5 | 0 | 5 | None | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JsOpcode.cs` | 176 | 25 | 151 | 25 | None | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JsSurfaces.cs` | 20 | 20 | 0 | 20 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JsTextSegmentation.cs` | 7 | 4 | 3 | 4 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JsUnicodeData.cs` | 3 | 3 | 0 | 3 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Format/JsUnicodeTables.g.cs` | 24 | 2 | 22 | 2 | Low | Low | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` | 28 | 22 | 6 | 22 | Low | Critical | 20/20 |
-| `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` | 181 | 61 | 120 | 61 | Low | Critical | 40/40 |
-| `src/Broiler.VM.Profile.JavaScript.Format/JsWord.cs` | 33 | 33 | 0 | 33 | Low | High | 10/10 |
+| `src/Broiler.VM.Profile.JavaScript.Format/JsUnitLayout.cs` | 25 | 14 | 11 | 14 | Low | Critical | 11/11 |
 | `src/Broiler.VM.Profile.JavaScript.Intl/JsCalendarTables.g.cs` | 2 | 1 | 1 | 1 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Intl/JsCldrData.cs` | 13 | 10 | 3 | 10 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Intl/JsCldrTables.g.cs` | 25 | 1 | 24 | 1 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Intl/JsTzdbTables.g.cs` | 5 | 1 | 4 | 1 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Intl/JsUnicodeTables.g.cs` | 3 | 2 | 1 | 2 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/AssemblyMarker.cs` | 1 | 1 | 0 | 1 | None | None | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JavaScriptDiagnostics.cs` | 80 | 7 | 73 | 7 | Low | High | 1/1 |
-| `src/Broiler.VM.Profile.JavaScript/JavaScriptExecutor.cs` | 39 | 18 | 21 | 18 | Low | High | 8/6 |
+| `src/Broiler.VM.Profile.JavaScript/JavaScriptDiagnostics.cs` | 81 | 7 | 74 | 7 | Low | High | 1/1 |
+| `src/Broiler.VM.Profile.JavaScript/JavaScriptExecutor.cs` | 41 | 18 | 23 | 18 | Low | High | 8/6 |
 | `src/Broiler.VM.Profile.JavaScript/JavaScriptLanguageEdition.cs` | 13 | 13 | 0 | 13 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JavaScriptPosition.cs` | 10 | 6 | 4 | 6 | None | Medium | 1/0 |
-| `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` | 48 | 30 | 18 | 30 | Low | High | 15/15 |
+| `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` | 51 | 33 | 18 | 33 | Low | High | 16/16 |
 | `src/Broiler.VM.Profile.JavaScript/JavaScriptValue.cs` | 28 | 20 | 8 | 20 | Low | High | 4/4 |
 | `src/Broiler.VM.Profile.JavaScript/JavaScriptVerifier.cs` | 58 | 32 | 26 | 32 | Low | High | 11/11 |
-| `src/Broiler.VM.Profile.JavaScript/JsArray.cs` | 19 | 14 | 5 | 14 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` | 208 | 207 | 1 | 207 | Low | Critical | 208/208 |
+| `src/Broiler.VM.Profile.JavaScript/JsActivation.cs` | 31 | 4 | 27 | 4 | Low | Critical | 14/14 |
+| `src/Broiler.VM.Profile.JavaScript/JsArray.cs` | 27 | 23 | 4 | 23 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript/JsBigInt.cs` | 37 | 33 | 4 | 33 | Low | High | 14/14 |
-| `src/Broiler.VM.Profile.JavaScript/JsBinary.cs` | 78 | 50 | 28 | 50 | Low | High | 5/5 |
+| `src/Broiler.VM.Profile.JavaScript/JsBinary.cs` | 82 | 53 | 29 | 53 | Low | High | 6/6 |
+| `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` | 281 | 94 | 187 | 94 | Low | High | 30/30 |
+| `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` | 136 | 135 | 1 | 135 | Low | Critical | 136/136 |
 | `src/Broiler.VM.Profile.JavaScript/JsClone.cs` | 92 | 30 | 62 | 30 | Low | High | 6/6 |
-| `src/Broiler.VM.Profile.JavaScript/JsCollections.cs` | 110 | 66 | 44 | 66 | Low | High | 2/2 |
-| `src/Broiler.VM.Profile.JavaScript/JsComposition.cs` | 7 | 1 | 6 | 1 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Profile.JavaScript/JsCollections.cs` | 114 | 70 | 44 | 70 | Low | High | 2/2 |
+| `src/Broiler.VM.Profile.JavaScript/JsComposition.cs` | 8 | 1 | 7 | 1 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Async.cs` | 8 | 8 | 0 | 8 | Low | High | 4/4 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Atomics.cs` | 11 | 9 | 2 | 9 | Low | High | 4/4 |
-| `src/Broiler.VM.Profile.JavaScript/JsEngine.Baseline.cs` | 14 | 12 | 2 | 12 | Low | Critical | 14/14 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Bindings.cs` | 19 | 13 | 6 | 13 | Low | High | 5/5 |
-| `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` | 18 | 17 | 1 | 17 | Low | High | 10/8 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` | 28 | 24 | 4 | 24 | Low | High | 16/14 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` | 84 | 84 | 0 | 84 | Low | Critical | 23/23 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` | 141 | 105 | 36 | 105 | Low | High | 22/22 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` | 17 | 15 | 2 | 15 | Low | High | 10/10 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` | 30 | 19 | 11 | 19 | Low | High | 5/5 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Classes.cs` | 18 | 18 | 0 | 18 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Conversions.cs` | 21 | 21 | 0 | 21 | Low | High | 9/9 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Dispatch.cs` | 5 | 5 | 0 | 5 | Low | High | 2/2 |
@@ -251,42 +267,50 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Finalization.cs` | 16 | 12 | 4 | 12 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Generators.cs` | 5 | 5 | 0 | 5 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Imports.cs` | 11 | 11 | 0 | 11 | Low | High | 7/7 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs` | 35 | 35 | 0 | 35 | Low | High | 5/5 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Iteration.cs` | 9 | 9 | 0 | 9 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Jobs.cs` | 6 | 6 | 0 | 6 | Low | High | 3/3 |
-| `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` | 20 | 17 | 3 | 17 | Low | High | 8/8 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` | 24 | 20 | 4 | 20 | Low | High | 8/8 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Modules.cs` | 15 | 15 | 0 | 15 | Low | High | 8/8 |
-| `src/Broiler.VM.Profile.JavaScript/JsEngine.Operators.cs` | 16 | 16 | 0 | 16 | Low | High | 7/7 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.Operators.cs` | 18 | 18 | 0 | 18 | Low | High | 7/7 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Properties.cs` | 22 | 22 | 0 | 22 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Realms.cs` | 15 | 11 | 4 | 11 | Low | High | 4/4 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` | 30 | 16 | 14 | 16 | Low | High | 22/22 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` | 26 | 19 | 7 | 19 | Low | Critical | 14/14 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.ShadowRealm.cs` | 7 | 7 | 0 | 7 | Low | High | 6/6 |
-| `src/Broiler.VM.Profile.JavaScript/JsEngine.Stack.cs` | 25 | 13 | 12 | 13 | Low | Medium | 1/0 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.Stack.cs` | 30 | 16 | 14 | 16 | Low | Medium | 1/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Templates.cs` | 3 | 3 | 0 | 3 | Low | High | 2/2 |
-| `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` | 53 | 26 | 27 | 26 | Low | High | 15/15 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` | 15 | 9 | 6 | 9 | Low | Critical | 6/6 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` | 47 | 25 | 22 | 25 | Low | High | 11/11 |
 | `src/Broiler.VM.Profile.JavaScript/JsEvalMap.cs` | 34 | 16 | 18 | 16 | Low | High | 3/3 |
 | `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` | 44 | 26 | 18 | 26 | Low | High | 12/12 |
-| `src/Broiler.VM.Profile.JavaScript/JsFunction.cs` | 76 | 38 | 38 | 38 | Low | High | 3/3 |
-| `src/Broiler.VM.Profile.JavaScript/JsGenerator.cs` | 70 | 17 | 53 | 17 | None | High | 5/5 |
-| `src/Broiler.VM.Profile.JavaScript/JsHandleTable.cs` | 32 | 17 | 15 | 17 | Low | Critical | 13/13 |
+| `src/Broiler.VM.Profile.JavaScript/JsFunction.cs` | 106 | 59 | 47 | 59 | Low | High | 5/5 |
+| `src/Broiler.VM.Profile.JavaScript/JsGenerator.cs` | 72 | 18 | 54 | 18 | Low | High | 5/5 |
 | `src/Broiler.VM.Profile.JavaScript/JsHostObject.cs` | 14 | 10 | 4 | 10 | Low | High | 5/5 |
 | `src/Broiler.VM.Profile.JavaScript/JsHostRealm.cs` | 104 | 88 | 16 | 88 | Low | High | 44/44 |
 | `src/Broiler.VM.Profile.JavaScript/JsHostValue.cs` | 135 | 56 | 79 | 56 | Low | High | 9/9 |
 | `src/Broiler.VM.Profile.JavaScript/JsIntlDataSet.cs` | 5 | 2 | 3 | 2 | Low | Low | 1/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsIntlTables.cs` | 18 | 9 | 9 | 9 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` | 50 | 37 | 13 | 37 | Low | High | 23/23 |
+| `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` | 57 | 44 | 13 | 44 | Low | High | 26/26 |
+| `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` | 43 | 23 | 20 | 23 | Low | High | 7/7 |
+| `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` | 117 | 69 | 48 | 69 | Low | High | 19/19 |
 | `src/Broiler.VM.Profile.JavaScript/JsModule.cs` | 51 | 15 | 36 | 15 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsNativeAbi.cs` | 4 | 4 | 0 | 4 | Low | Critical | 4/4 |
-| `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` | 38 | 9 | 29 | 9 | Low | Critical | 24/24 |
+| `src/Broiler.VM.Profile.JavaScript/JsNativeAbi.cs` | 3 | 3 | 0 | 3 | Low | Critical | 3/3 |
 | `src/Broiler.VM.Profile.JavaScript/JsNativeExecution.cs` | 23 | 14 | 9 | 14 | Low | Critical | 18/18 |
 | `src/Broiler.VM.Profile.JavaScript/JsNativePage.cs` | 7 | 4 | 3 | 4 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsNumberFormat.cs` | 6 | 6 | 0 | 6 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsObject.cs` | 71 | 39 | 32 | 39 | Low | High | 1/1 |
-| `src/Broiler.VM.Profile.JavaScript/JsProgram.cs` | 70 | 21 | 49 | 21 | Low | Critical | 5/4 |
+| `src/Broiler.VM.Profile.JavaScript/JsObject.cs` | 108 | 74 | 34 | 74 | Low | High | 23/23 |
+| `src/Broiler.VM.Profile.JavaScript/JsOperandReads.cs` | 9 | 9 | 0 | 9 | Low | Critical | 9/9 |
+| `src/Broiler.VM.Profile.JavaScript/JsPattern.cs` | 15 | 15 | 0 | 15 | Low | High | 4/4 |
+| `src/Broiler.VM.Profile.JavaScript/JsProgram.cs` | 67 | 20 | 47 | 20 | Low | Medium | 1/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsProxy.cs` | 44 | 37 | 7 | 37 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Array.cs` | 39 | 38 | 1 | 38 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.ArrayFromAsync.cs` | 23 | 14 | 9 | 14 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.AsyncGenerator.cs` | 19 | 14 | 5 | 14 | Low | High | 1/1 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Base64.cs` | 12 | 12 | 0 | 12 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.BigInt.cs` | 6 | 5 | 1 | 5 | Low | High | 1/1 |
-| `src/Broiler.VM.Profile.JavaScript/JsRealm.Binary.cs` | 45 | 38 | 7 | 38 | Low | High | 1/1 |
+| `src/Broiler.VM.Profile.JavaScript/JsRealm.Binary.cs` | 46 | 38 | 8 | 38 | Low | High | 1/1 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Boolean.cs` | 4 | 4 | 0 | 4 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Clone.cs` | 53 | 36 | 17 | 36 | Low | High | 22/22 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.CollectionIterators.cs` | 4 | 4 | 0 | 4 | Low | Medium | 0/0 |
@@ -305,7 +329,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Iterator.cs` | 29 | 16 | 13 | 16 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.IteratorHelpers.cs` | 27 | 18 | 9 | 18 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Json.cs` | 40 | 30 | 10 | 30 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsRealm.Lexical.cs` | 10 | 5 | 5 | 5 | None | Medium | 0/0 |
+| `src/Broiler.VM.Profile.JavaScript/JsRealm.Lexical.cs` | 15 | 7 | 8 | 7 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.ListFormat.cs` | 11 | 8 | 3 | 8 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Locale.cs` | 13 | 9 | 4 | 9 | Low | Low | 1/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Math.cs` | 16 | 15 | 1 | 15 | Low | Medium | 1/0 |
@@ -316,7 +340,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Promise.cs` | 36 | 30 | 6 | 30 | Low | High | 3/3 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Proxy.cs` | 8 | 6 | 2 | 6 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Reflect.cs` | 6 | 6 | 0 | 6 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs` | 30 | 24 | 6 | 24 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs` | 40 | 29 | 11 | 29 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.cs` | 59 | 47 | 12 | 47 | Medium | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.RelativeTimeFormat.cs` | 11 | 8 | 3 | 8 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Segmenter.cs` | 24 | 13 | 11 | 13 | Low | Medium | 0/0 |
@@ -332,7 +356,8 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.TemporalPlainTime.cs` | 7 | 7 | 0 | 7 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.TemporalYearMonthDay.cs` | 5 | 5 | 0 | 5 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.TemporalZonedDateTime.cs` | 5 | 5 | 0 | 5 | Low | Low | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsRealm.cs` | 48 | 22 | 26 | 22 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Profile.JavaScript/JsRealm.cs` | 50 | 24 | 26 | 24 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Profile.JavaScript/JsShape.cs` | 53 | 28 | 25 | 28 | Low | High | 9/9 |
 | `src/Broiler.VM.Profile.JavaScript/JsShared.cs` | 19 | 9 | 10 | 9 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript/JsSymbol.cs` | 8 | 2 | 6 | 2 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsTemporal.Calendar.cs` | 52 | 24 | 28 | 24 | Low | Low | 0/0 |
@@ -345,37 +370,34 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsThrow.cs` | 10 | 5 | 5 | 5 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsUnicode.cs` | 9 | 8 | 1 | 8 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsUnicodeTables.g.cs` | 13 | 2 | 11 | 2 | Low | Low | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsValue.cs` | 50 | 29 | 21 | 29 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` | 446 | 445 | 1 | 445 | Low | Critical | 446/446 |
-| `src/Broiler.VM.Profile.JavaScript/JsValueSlab.cs` | 14 | 11 | 3 | 11 | Low | Critical | 7/7 |
-| `src/Broiler.VM.Profile.JavaScript/JsValueStack.cs` | 12 | 9 | 3 | 9 | Low | Critical | 7/7 |
-| `src/Broiler.VM.Profile.JavaScript/JsValueWindows.cs` | 14 | 14 | 0 | 14 | Low | Critical | 14/14 |
-| `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` | 117 | 65 | 52 | 65 | Low | High | 19/17 |
-| `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` | 49 | 39 | 10 | 39 | Low | Critical | 22/22 |
-| `src/Broiler.VM.Profile.JavaScript/JsWordCodec.cs` | 5 | 5 | 0 | 5 | Low | Critical | 5/5 |
+| `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` | 88 | 70 | 18 | 70 | Low | Critical | 19/18 |
+| `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` | 88 | 59 | 29 | 59 | Low | High | 16/15 |
+| `src/Broiler.VM.Profile.JavaScript/JsValue.cs` | 57 | 34 | 23 | 34 | Low | High | 1/1 |
+| `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` | 114 | 65 | 49 | 65 | Low | High | 16/14 |
 | `src/Broiler.VM.Profile.MachineCode/AssemblyMarker.cs` | 1 | 1 | 0 | 1 | None | None | 0/0 |
 | `src/Broiler.VM.Profile.MachineCode/MachineCodeArtifactWriter.cs` | 2 | 2 | 0 | 2 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` | 19 | 9 | 10 | 9 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.MachineCode/MachineCodeFormat.cs` | 13 | 6 | 7 | 6 | Low | Low | 0/0 |
-| `src/Broiler.VM.Profile.MachineCode/MachineCodeProfile.cs` | 9 | 5 | 4 | 5 | Low | Low | 0/0 |
+| `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` | 22 | 13 | 9 | 13 | Low | Critical | 9/9 |
+| `src/Broiler.VM.Profile.MachineCode/MachineCodeFormat.cs` | 15 | 8 | 7 | 8 | Low | High | 1/1 |
+| `src/Broiler.VM.Profile.MachineCode/MachineCodePayloads.cs` | 8 | 4 | 4 | 4 | Low | Low | 0/0 |
+| `src/Broiler.VM.Profile.MachineCode/MachineCodeProfile.cs` | 14 | 8 | 6 | 8 | Low | Critical | 1/1 |
 | `src/Broiler.VM.Profile.MachineCode/MachineCodeProgram.cs` | 10 | 3 | 7 | 3 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.MachineCode/MachineCodeReadAdapter.cs` | 8 | 5 | 3 | 5 | Low | Low | 0/0 |
-| `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` | 8 | 3 | 5 | 3 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` | 15 | 11 | 4 | 11 | Low | Critical | 4/4 |
 | `src/Broiler.VM.Profile.MachineCode/VmNativeFrame.cs` | 17 | 3 | 14 | 3 | Low | Low | 0/0 |
-| `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` | 12 | 11 | 1 | 11 | Low | Critical | 12/12 |
-| `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` | 13 | 13 | 0 | 13 | Low | Critical | 13/13 |
-| `src/Broiler.VM.Profile.MachineCode/VmNativePage.cs` | 22 | 12 | 10 | 12 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` | 16 | 15 | 1 | 15 | Low | Critical | 14/14 |
+| `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` | 17 | 17 | 0 | 17 | Low | Critical | 17/17 |
+| `src/Broiler.VM.Profile.MachineCode/VmNativePage.cs` | 24 | 13 | 11 | 13 | Low | High | 1/1 |
 | `src/Broiler.VM.Profile.WebAssembly/AssemblyMarker.cs` | 1 | 1 | 0 | 1 | None | None | 0/0 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmDecoder.cs` | 75 | 48 | 27 | 48 | Low | Critical | 29/28 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmEntryPoint.cs` | 8 | 8 | 0 | 8 | Low | High | 5/5 |
-| `src/Broiler.VM.Profile.WebAssembly/WasmFamily.cs` | 55 | 36 | 19 | 36 | Low | Critical | 21/18 |
+| `src/Broiler.VM.Profile.WebAssembly/WasmFamily.cs` | 58 | 39 | 19 | 39 | Low | Critical | 22/19 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmFamilyData.cs` | 84 | 47 | 37 | 47 | Low | Critical | 20/17 |
-| `src/Broiler.VM.Profile.WebAssembly/WasmFamilyTable.cs` | 24 | 23 | 1 | 23 | Low | High | 6/6 |
+| `src/Broiler.VM.Profile.WebAssembly/WasmFamilyTable.cs` | 26 | 25 | 1 | 25 | Low | High | 6/6 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmFamilyVerifier.cs` | 10 | 10 | 0 | 10 | Low | Critical | 8/6 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmFormat.cs` | 22 | 8 | 14 | 8 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmLeb128.cs` | 18 | 12 | 6 | 12 | Low | Critical | 6/6 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmLowering.cs` | 116 | 61 | 55 | 61 | Low | Critical | 32/30 |
-| `src/Broiler.VM.Profile.WebAssembly/WasmMemory.cs` | 14 | 11 | 3 | 11 | Low | Critical | 6/6 |
+| `src/Broiler.VM.Profile.WebAssembly/WasmMemory.cs` | 15 | 12 | 3 | 12 | Low | Critical | 7/7 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmModule.cs` | 95 | 49 | 46 | 49 | Low | Critical | 7/7 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmName.cs` | 2 | 2 | 0 | 2 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmOpcode.cs` | 173 | 1 | 172 | 1 | Low | Medium | 0/0 |
@@ -383,7 +405,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.WebAssembly/WasmReadAdapter.cs` | 14 | 12 | 2 | 12 | Low | High | 8/8 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmReferenceMemory.cs` | 7 | 7 | 0 | 7 | Low | Critical | 5/5 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmReferenceNumerics.cs` | 20 | 19 | 1 | 19 | Low | Critical | 10/10 |
-| `src/Broiler.VM.Profile.WebAssembly/WasmTable.cs` | 8 | 7 | 1 | 7 | Low | High | 4/4 |
+| `src/Broiler.VM.Profile.WebAssembly/WasmTable.cs` | 9 | 8 | 1 | 8 | Low | High | 5/5 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmTranslator.cs` | 41 | 24 | 17 | 24 | Low | Critical | 7/7 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmTrapKind.cs` | 10 | 1 | 9 | 1 | Low | High | 1/1 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmTypes.cs` | 45 | 20 | 25 | 20 | Low | High | 1/1 |
@@ -417,19 +439,24 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Ubc/UbcArtifact.cs` | 98 | 20 | 78 | 20 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Ubc/UbcArtifactReader.cs` | 42 | 28 | 14 | 28 | Low | Critical | 25/25 |
 | `src/Broiler.VM.Ubc/UbcArtifactWriter.cs` | 53 | 43 | 10 | 43 | Low | Low | 5/0 |
-| `src/Broiler.VM.Ubc/UbcComposition.cs` | 64 | 16 | 48 | 16 | Low | High | 8/8 |
-| `src/Broiler.VM.Ubc/UbcDiagnostics.cs` | 58 | 1 | 57 | 1 | Low | High | 1/1 |
+| `src/Broiler.VM.Ubc/UbcCells.cs` | 208 | 72 | 136 | 72 | Low | Critical | 6/6 |
+| `src/Broiler.VM.Ubc/UbcComposition.cs` | 70 | 21 | 49 | 21 | Low | Critical | 12/11 |
+| `src/Broiler.VM.Ubc/UbcDiagnostics.cs` | 61 | 1 | 60 | 1 | Low | High | 1/1 |
 | `src/Broiler.VM.Ubc/UbcEffects.cs` | 24 | 11 | 13 | 11 | Low | High | 5/3 |
-| `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` | 132 | 58 | 74 | 58 | Low | High | 10/9 |
+| `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` | 153 | 68 | 85 | 68 | Low | Critical | 17/16 |
 | `src/Broiler.VM.Ubc/UbcFamilyRegistrationOfT.cs` | 3 | 3 | 0 | 3 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Ubc/UbcFormat.cs` | 33 | 17 | 16 | 17 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Ubc/UbcInstructionTable.cs` | 60 | 18 | 42 | 18 | Low | High | 6/6 |
+| `src/Broiler.VM.Ubc/UbcInstructionCounts.cs` | 22 | 15 | 7 | 15 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Ubc/UbcInstructionTable.cs` | 80 | 24 | 56 | 24 | Low | High | 7/7 |
+| `src/Broiler.VM.Ubc/UbcNativeCode.cs` | 40 | 17 | 23 | 17 | Low | Critical | 16/16 |
 | `src/Broiler.VM.Ubc/UbcOpcodes.cs` | 60 | 11 | 49 | 11 | Low | High | 3/2 |
+| `src/Broiler.VM.Ubc/UbcPatterns.cs` | 66 | 19 | 47 | 19 | Low | High | 2/2 |
 | `src/Broiler.VM.Ubc/UbcPrimitives.cs` | 190 | 34 | 156 | 34 | Low | Critical | 18/10 |
+| `src/Broiler.VM.Ubc/UbcProgramReader.cs` | 13 | 9 | 4 | 9 | Low | Medium | 1/0 |
 | `src/Broiler.VM.Ubc/UbcRefusal.cs` | 26 | 17 | 9 | 17 | Low | High | 5/4 |
 | `src/Broiler.VM.Ubc/UbcSlotTypes.cs` | 33 | 14 | 19 | 14 | Low | High | 2/1 |
-| `src/Broiler.VM.Ubc/UbcVerifiedProgram.cs` | 56 | 12 | 44 | 12 | Low | High | 6/4 |
-| `src/Broiler.VM.Ubc/UbcVerifier.cs` | 105 | 62 | 43 | 62 | Low | Critical | 40/35 |
+| `src/Broiler.VM.Ubc/UbcVerifiedProgram.cs` | 57 | 12 | 45 | 12 | Low | High | 7/5 |
+| `src/Broiler.VM.Ubc/UbcVerifier.cs` | 106 | 62 | 44 | 62 | Low | Critical | 40/35 |
 
 ## 7. Decisions Recorded
 
@@ -526,44 +553,558 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an over-long encoding is accepted: a group past maxBits, an overflowing tail, a zero continuation
 - `Broiler.VM.Binary.VmBoundedReader.ChargeWork(ulong)` in `src/Broiler.VM.Binary/VmBoundedReader.cs` - Security=High, Spec=none cited, `04F760`, PENDING
   - Falsified if: WorkBudgetExhausted is latched for a Poll that returned false under cancellation, not exhaustion, or a charge is batched, or work accumulates past the granularity without a poll
-- `Broiler.VM.Emitter.Bytecode.UbcBytecodeExecutorFactory.Create<TFamily>(UbcFamilyRegistration<TFamily>, UbcFamilyDeclaration, IVmExecutionEnvironment)` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=none cited, `CBC2CA`, PENDING
+- `Broiler.VM.Emitter.Bytecode.UbcBytecodeEmitter.NativeForm(UbcNativeCode, UbcInstructionCounts?)` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=none cited, `FC0136`, PENDING
+  - Falsified if: the form runs an emission its verifier did not admit, or carries another contract version than the emitter did
+- `Broiler.VM.Emitter.Bytecode.UbcBytecodeExecutorFactory.Create<TFamily>(UbcFamilyRegistration<TFamily>, UbcFamilyDeclaration, IVmExecutionEnvironment)` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=none cited, `680245`, PENDING
   - Falsified if: the executor made here runs a family other than the type argument, or one registration's executor serves another's programs
 - `Broiler.VM.Emitter.Bytecode.UbcContinuation` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=none cited, `74C552`, PENDING
   - Falsified if: a continuation restores a plane other than the one captured, or is resumed by an executor that did not capture it
 - `Broiler.VM.Emitter.Bytecode.UbcExecutor<TFamily>` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=ADR-0013, `0DCB04`, PENDING
   - Falsified if: a step is answered with an instance, continuation or payload another executor made, or a guest program's fault is answered as a contract violation
-- `Broiler.VM.Emitter.Bytecode.UbcExecutor.Instantiate(VmVerifiedArtifact, CancellationToken)` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=ADR-0013, `122155`, PENDING
+- `Broiler.VM.Emitter.Bytecode.UbcExecutor.Instantiate(VmVerifiedArtifact, CancellationToken)` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=ADR-0013, `A46D00`, PENDING
   - Falsified if: a handle this executor's family did not verify is instantiated, an instance is published whose admission was not ready or whose start unit did not complete, a unit the program does not have is entered, or a state this executor does not answer as instantiated outlives the step without being abandoned
-- `Broiler.VM.Emitter.Bytecode.UbcExecutor.Invoke(IVmInstanceState, in VmInvocationRequest, CancellationToken)` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=ADR-0013, `DFCD44`, PENDING
+- `Broiler.VM.Emitter.Bytecode.UbcExecutor.Invoke(IVmInstanceState, in VmInvocationRequest, CancellationToken)` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=ADR-0013, `E00A94`, PENDING
   - Falsified if: an entry point starts a unit the program does not have or one not flagged as an entry, an answer of no kind starts anything, the family resolves before the fuel unit is charged, or another executor's instance is run
-- `Broiler.VM.Emitter.Bytecode.UbcExecutor.Resume(IVmInstanceState, IVmProfileContinuation, CancellationToken)` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=none cited, `8A4945`, PENDING
+- `Broiler.VM.Emitter.Bytecode.UbcExecutor.Resume(IVmInstanceState, IVmProfileContinuation, CancellationToken)` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=none cited, `CE985A`, PENDING
   - Falsified if: a continuation is resumed twice, or into an instance it was not captured from
+- `Broiler.VM.Emitter.Bytecode.UbcUnitRunner<TFamily>` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=none cited, `9BE97D`, PENDING
+  - Falsified if: a run reads or writes state of another run
+- `Broiler.VM.Emitter.Bytecode.UbcUnitRunner.Prepare(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=none cited, `59BECA`, PENDING
+  - Falsified if: it answers true for a program of a native form whose code this process cannot enter
+- `Broiler.VM.Emitter.Bytecode.UbcUnitRunner.CellAddress(UbcVerifiedProgram, int, int)` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=none cited, `952CAC`, PENDING
+  - Falsified if: the bytecode form answers an address
+- `Broiler.VM.Emitter.Bytecode.UbcUnitRunner.RunCells(long[], nint)` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=none cited, `FC40A8`, PENDING
+  - Falsified if: a form with no emitted code goes on
+- `Broiler.VM.Emitter.Bytecode.UbcUnitRunner.Run(UbcVerifiedProgram, int, int, object, IUbcValuePlane)` in `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` - Security=High, Spec=none cited, `A5819D`, PENDING
+  - Falsified if: it runs a unit the program does not have
 - `Broiler.VM.Emitter.Bytecode.UbcLoopMeter` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=ADR-0007, `622222`, PENDING
   - Falsified if: fuel charged since the last poll can exceed the family's bound, or a handler's fuel charge escapes the count
 - `Broiler.VM.Emitter.Bytecode.UbcLoopMeter.Spend(ulong)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `279C20`, PENDING
   - Falsified if: a charge is split so that work since the last poll passes the bound, or a refused piece is answered as spent
 - `Broiler.VM.Emitter.Bytecode.UbcLoopMeter.TryCharge(VmBudgetDimension, ulong)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `78EF54`, PENDING
   - Falsified if: fuel a handler charges reaches the core's meter without being counted toward the bound
-- `Broiler.VM.Emitter.Bytecode.UbcInterpreter<TFamily>` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=Critical, Spec=ADR-0013, `2D9DF7`, PENDING
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter<TFamily>` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=Critical, Spec=ADR-0013, `D44C3E`, PENDING
   - Falsified if: an instruction's effect happens before its fuel is charged, a frame is pushed without CallDepth being charged, or a slot is read or written outside the heights the walk proved
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Start(int, ReadOnlySpan<byte>)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `DBE661`, PENDING
   - Falsified if: an entry unit runs with locals the family did not bind left holding a previous operation's values
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.RunStart(int)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=ADR-0013, `050744`, PENDING
   - Falsified if: a start unit with a parameter or a result runs, or its return asks the family for a completion payload
-- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Resume(UbcContinuation)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `31764D`, PENDING
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Resume(UbcContinuation)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `B3D7C1`, PENDING
   - Falsified if: a resumption continues with a plane other than the one captured, at an instruction other than the one after the suspending row, or with a frame standing whose depth is not charged
-- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Run()` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=Critical, Spec=ADR-0013, `DB4E30`, PENDING
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.RunHosted(UbcVerifiedProgram, int, int, IUbcValuePlane)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `8682CA`, PENDING
+  - Falsified if: a run that ended any other way answers that a handler left it
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Run()` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `CF6CE1`, PENDING
+  - Falsified if: a native form's run is answered with a step no instruction of it ended with
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Frames` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `82BC05`, PENDING
+  - Falsified if: emitted code is handed an array the collector may move
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.PaidDepth` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `278962`, PENDING
+  - Falsified if: it counts a frame whose depth was refused or never charged
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Region(byte)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `F767EA`, PENDING
+  - Falsified if: it answers another instance's region
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Settle(ulong, ulong)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `A07BB6`, PENDING
+  - Falsified if: a refused charge or a false poll lets the operation go on
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Call(int, int)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `6605FE`, PENDING
+  - Falsified if: the callee's frame differs from the one the loop pushes for the same call
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Return(int)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `1451E9`, PENDING
+  - Falsified if: the caller goes on at another instruction than after its call
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Trap(int, byte, ushort)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `42F7B5`, PENDING
+  - Falsified if: the trap's position is another instruction's
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Routine(int)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `5DF3E6`, PENDING
+  - Falsified if: the operation goes on after a routine that did not answer next
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Left()` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `5A322B`, PENDING
+  - Falsified if: the operation goes on after it
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Over(VmExecutionStep)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `6E81C6`, PENDING
+  - Falsified if: the operation goes on after it, or ends in another step than it was handed
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.ActivationAt(int)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `4A61D7`, PENDING
+  - Falsified if: the bases it names are not the ones the loop computes for the same instruction
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Unpaid()` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `4614D7`, PENDING
+  - Falsified if: depth is given back that a standing frame was charged for, or given back twice
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.FrameArray(int)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `9908A9`, PENDING
+  - Falsified if: emitted code is given frames the collector may move
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Observed(UbcInstructionRow?, byte)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `6B3B02`, PENDING
+  - Falsified if: an instruction whose effect outlasts a refused charge, or that leaves the frame, is answered false
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.RunLoop<TPace>()` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=Critical, Spec=ADR-0013, `BA91F5`, PENDING
   - Falsified if: a common row is executed with another meaning than Appendix A gives it, or a family status its row's kind does not admit is acted on rather than answered as a contract violation
-- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Enter(UbcVerifiedProgram, int, int, int, int, int, int, int, bool)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=Critical, Spec=none cited, `9E1AE7`, PENDING
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Returned(ref UbcActivation, UbcVerifiedProgram, in UbcFrameRecord, in UbcInstruction, int, int, out VmExecutionStep)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `080F45`, PENDING
+  - Falsified if: a result lands anywhere but in the caller's stack where the call's inputs began
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Enter(UbcVerifiedProgram, int, int, int, int, int, int, int, bool)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=Critical, Spec=none cited, `0E1797`, PENDING
   - Falsified if: a frame is pushed without its CallDepth and fuel charged first, the CallDepth charged for a frame that never stands is kept after Enter returns or throws, a callee's parameter local is the caller's own slot or another slot than the ones the caller named, or a callee's non-parameter locals start holding anything but zero and the family's empty value
-- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Grow(int, int)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `41B473`, PENDING
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Number(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `275E40`, PENDING
+  - Falsified if: a frame below is given another program than it was pushed with
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Grow(int, int)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `4E1448`, PENDING
   - Falsified if: a plane grows by bytes that were not charged to the allocated-bytes allowance first
-- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Unwind(ref UbcActivation, object?)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=ADR-0013, `3620FA`, PENDING
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Unwind(ref UbcActivation, object?)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=ADR-0013, `20CB32`, PENDING
   - Falsified if: an outer region lands before an inner one covering the same instruction, or a landing leaves either plane above the region's entry height
-- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Suspend(ref UbcActivation, int)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `779412`, PENDING
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.HandlerAt(UbcUnitCode, int, uint)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `1552AC`, PENDING
+  - Falsified if: it answers a handler of a region that does not cover the instruction
+- `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Suspend(ref UbcActivation, int)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=High, Spec=none cited, `C399F6`, PENDING
   - Falsified if: a slot below the arguments is missing from the continuation, the capture's bytes are not charged, or a parked continuation still holds CallDepth
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Fits(UbcInstructionRow, in UbcInstruction, UbcVerifiedProgram, UbcUnitCode, out int, out int)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=Critical, Spec=ADR-0013, `FA4308`, PENDING
   - Falsified if: a request is performed whose callee would read a slot of another type than the walk proved, return other slots than the row pushes, or bind parameters from other slots than the ones its row's form places them in
+- `Broiler.VM.Emitter.X86.ArmAssembler.Finish()` in `src/Broiler.VM.Emitter.X86/Arm/ArmAssembler.cs` - Security=High, Spec=none cited, `93EF39`, PENDING
+  - Falsified if: a branch or an address goes anywhere but to its label, or one out of its reach is written
+- `Broiler.VM.Emitter.X86.ArmAssembler.Constant(int, long)` in `src/Broiler.VM.Emitter.X86/Arm/ArmAssembler.cs` - Security=High, Spec=none cited, `43BC74`, PENDING
+  - Falsified if: the register holds any other bits than the value
+- `Broiler.VM.Emitter.X86.ArmAssembler.Memory(bool, bool, int, int, int, int)` in `src/Broiler.VM.Emitter.X86/Arm/ArmAssembler.cs` - Security=High, Spec=none cited, `E93A6A`, PENDING
+  - Falsified if: an offset the form cannot hold is written as though it could
+- `Broiler.VM.Emitter.X86.ArmAssembler.Memory(bool, bool, int, int, int, int, bool)` in `src/Broiler.VM.Emitter.X86/Arm/ArmAssembler.cs` - Security=High, Spec=none cited, `41F04A`, PENDING
+  - Falsified if: an offset the form cannot hold is written as though it could
+- `Broiler.VM.Emitter.X86.ArmAssembler.Logical(long, bool, out uint)` in `src/Broiler.VM.Emitter.X86/Arm/ArmAssembler.cs` - Security=High, Spec=none cited, `30602E`, PENDING
+  - Falsified if: a constant is given fields that stand for another
+- `Broiler.VM.Emitter.X86.ArmRenderer.Render(X86Code, X86Marks, Predicate<ulong>?, out string?)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `DC5044`, PENDING
+  - Falsified if: a program is rendered though one of its instructions has no rule, or the code rendered of one emission differs from one time to the next
+- `Broiler.VM.Emitter.X86.ArmRenderer.Read(ReadOnlySpan<byte>, X86Marks, out int[], out int)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `2C27E4`, PENDING
+  - Falsified if: an instruction is read across a table, or a jump into the middle of one is let through
+- `Broiler.VM.Emitter.X86.ArmRenderer.Known(X86Code)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `D0BB3A`, PENDING
+  - Falsified if: flags or a place are reached by a way the emission has and this does not follow
+- `Broiler.VM.Emitter.X86.ArmRenderer.Pushed(Routine, int)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `3212C2`, PENDING
+  - Falsified if: what a chain of routines pushes at the most is more than this answers
+- `Broiler.VM.Emitter.X86.ArmRenderer.Halves(in X64Instruction, ushort)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `6500A9`, PENDING
+  - Falsified if: a high half that a store writes out is not one the instruction before it had
+- `Broiler.VM.Emitter.X86.ArmRenderer.Looked()` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `227C55`, PENDING
+  - Falsified if: an instruction is written without flags, or without a vector's high half, that something behind it looks at
+- `Broiler.VM.Emitter.X86.ArmRenderer.Condition(byte, Source)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `A2F9D6`, PENDING
+  - Falsified if: a condition answers otherwise than on the other processor after the same instruction over the same values, one of them a NaN
+- `Broiler.VM.Emitter.X86.ArmRenderer.Write()` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `DC883F`, PENDING
+  - Falsified if: an entry leaves a register changed that the caller keeps, or the stack pointer off a multiple of sixteen
+- `Broiler.VM.Emitter.X86.ArmRenderer.Read(in X64Instruction, bool, int, int)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `5442CA`, PENDING
+  - Falsified if: an instruction is read across a table, or a jump into the middle of one is let through
+- `Broiler.VM.Emitter.X86.ArmRenderer.One(int, in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `F3BCF8`, PENDING
+  - Falsified if: an instruction does something else than the one it is rendered of
+- `Broiler.VM.Emitter.X86.ArmRenderer.Table(in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `9DCDD4`, PENDING
+  - Falsified if: a word of a table that says no distance is changed
+- `Broiler.VM.Emitter.X86.ArmRenderer.Arithmetic(in X64Instruction, bool)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `D88BE6`, PENDING
+  - Falsified if: a sum, a difference or bits put together differ from the other processor's, or are not written back
+- `Broiler.VM.Emitter.X86.ArmRenderer.Bytes(in X64Instruction, bool, bool)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `22F0FE`, PENDING
+  - Falsified if: a byte written changes what is above it, or two bytes are compared with what is above them
+- `Broiler.VM.Emitter.X86.ArmRenderer.Shift(in X64Instruction, bool)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `AB3C56`, PENDING
+  - Falsified if: a shift by the bits of a register or more differs from the other processor's
+- `Broiler.VM.Emitter.X86.ArmRenderer.Move(in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `854F7C`, PENDING
+  - Falsified if: a constant or a move differs in any bit, or four bytes moved leave something above them
+- `Broiler.VM.Emitter.X86.ArmRenderer.Divide(int, in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `C60100`, PENDING
+  - Falsified if: a quotient is written whose dividend had a high half other than its sign or nothing
+- `Broiler.VM.Emitter.X86.ArmRenderer.Numbers(int, in X64Instruction, bool)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `539B0F`, PENDING
+  - Falsified if: a vector's load, store or join moves other bytes than the instruction it is rendered of
+- `Broiler.VM.Emitter.X86.ArmRenderer.Number(in X64Instruction, bool, int, int, bool)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `113603`, PENDING
+  - Falsified if: a number differs in any bit from what the processor makes of the same operation, or a high half that is looked at is lost
+- `Broiler.VM.Emitter.X86.ArmRenderer.ToInteger(in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `7E68E1`, PENDING
+  - Falsified if: a number no whole number of the size stands for, or a NaN, is answered as anything but the least one
+- `Broiler.VM.Emitter.X86.ArmRenderer.Placed(X86Code, out string?)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `583D3A`, PENDING
+  - Falsified if: an entry, a step, a table's distance or a place in a constant is not where its instruction was rendered to
+- `Broiler.VM.Emitter.X86.UbcArmEmitter.HostForm` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, Spec=none cited, `036C31`, PENDING
+  - Falsified if: it names the form in a process that is not arm64
+- `Broiler.VM.Emitter.X86.UbcArmEmitter.Code(UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, Spec=none cited, `457E0C`, PENDING
+  - Falsified if: the arm64 verifier is joined to another form's runner
+- `Broiler.VM.Emitter.X86.UbcArmEmitter.ArmForm.Write(UbcPattern)` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, Spec=none cited, `2BBBEA`, PENDING
+  - Falsified if: the bytes written depend on the bound, on what pays or on the machine
+- `Broiler.VM.Emitter.X86.X64Reader.TryRead(ReadOnlySpan<byte>, int, out X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `65E49D`, PENDING
+  - Falsified if: bytes are read as an instruction other than the one a disassembler reads there
+- `Broiler.VM.Emitter.X86.X64Reader.Reader.Read(ref X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `65DF80`, PENDING
+  - Falsified if: bytes are read as an instruction other than the one a disassembler reads there
+- `Broiler.VM.Emitter.X86.X64Reader.Reader.One(byte, ref X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `8E68DD`, PENDING
+  - Falsified if: an opcode or a prefix the emitter does not write is read as one it does
+- `Broiler.VM.Emitter.X86.X64Reader.Reader.Two(ref X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `429115`, PENDING
+  - Falsified if: an opcode or a prefix the emitter does not write is read as one it does
+- `Broiler.VM.Emitter.X86.X64Reader.Reader.Vector(byte, ref X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `908CFF`, PENDING
+  - Falsified if: an opcode or a prefix the emitter does not write is read as one it does
+- `Broiler.VM.Emitter.X86.X64Reader.Reader.Operands(ref X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `BBE558`, PENDING
+  - Falsified if: a register, a base, an index or an offset is read otherwise than the processor reads it
+- `Broiler.VM.Emitter.X86.UbcMachineForm.Emit(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.X86/UbcMachineForm.cs` - Security=High, Spec=none cited, `2FF2A6`, PENDING
+  - Falsified if: the emission differs between two calls over one program and form, or names another form than it was written in
+- `Broiler.VM.Emitter.X86.UbcMachineForm.TryCompile(UbcFamilyRegistration, VmFeatureManifestId, ReadOnlySpan<byte>, out byte[], out string)` in `src/Broiler.VM.Emitter.X86/UbcMachineForm.cs` - Security=High, Spec=none cited, `06D200`, PENDING
+  - Falsified if: it answers true for an artifact the family's verifier refuses, or the bytecode it writes back is not the bytecode it was given
+- `Broiler.VM.Emitter.X86.UbcMachineForm.TryDefer(ReadOnlySpan<byte>, out byte[], out string)` in `src/Broiler.VM.Emitter.X86/UbcMachineForm.cs` - Security=High, Spec=none cited, `CF846B`, PENDING
+  - Falsified if: it answers an artifact whose bytecode is not the bytecode it was given, or one that a verifier runs code it did not write for
+- `Broiler.VM.Emitter.X86.UbcMachineForm.Write(UbcVerifiedProgram, ulong, Predicate<ulong>?, out string?)` in `src/Broiler.VM.Emitter.X86/UbcMachineForm.cs` - Security=High, Spec=none cited, `68E7B6`, PENDING
+  - Falsified if: two programs that are the same get other bytes
+- `Broiler.VM.Emitter.X86.UbcMachineForm.Same(UbcVerifiedProgram, X86Code, UbcEmission)` in `src/Broiler.VM.Emitter.X86/UbcMachineForm.cs` - Security=Critical, Spec=none cited, `6105B7`, PENDING
+  - Falsified if: an emission is admitted that differs from the code in a byte, a symbol or a field
+- `Broiler.VM.Emitter.X86.UbcX86Emitter` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `BC7E0A`, PENDING
+  - Falsified if: code of one convention is executed under the other
+- `Broiler.VM.Emitter.X86.UbcX86Emitter.HostForm` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `C654BC`, PENDING
+  - Falsified if: it names a form of another architecture or convention than this process's
+- `Broiler.VM.Emitter.X86.UbcX86Emitter.Code(string, UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `32B761`, PENDING
+  - Falsified if: it joins one form's verifier to another convention's runner
+- `Broiler.VM.Emitter.X86.UbcX86Emitter.X86Form.Runs` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `F64CED`, PENDING
+  - Falsified if: it answers yes in a process of another architecture or convention
+- `Broiler.VM.Emitter.X86.UbcX86Emitter.X86Form.Write(UbcPattern)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `E0BDFE`, PENDING
+  - Falsified if: the bytes written depend on the bound or on what pays
+- `Broiler.VM.Emitter.X86.UbcX86Verifier` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `948E10`, PENDING
+  - Falsified if: a section that differs in any byte, symbol or header field from the emitter's is admitted
+- `Broiler.VM.Emitter.X86.UbcX86Verifier.TryAdmit(UbcVerifiedProgram, UbcEmission, IVmMeter, out object?, out VmBudgetDimension?)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `96F2C3`, PENDING
+  - Falsified if: it admits an emission one byte of which this assembly would not have written for the program
+- `Broiler.VM.Emitter.X86.UbcX86Pattern.Look(ReadOnlySpan<char>, int, bool, Span<int>, ulong, UbcPatternRoom)` in `src/Broiler.VM.Emitter.X86/UbcX86Pattern.cs` - Security=High, Spec=none cited, `2D4B1E`, PENDING
+  - Falsified if: a text or a stack moves while the code runs, or an exception crosses it
+- `Broiler.VM.Emitter.X86.UbcX86Pattern.Stacks(ref X86PatternContext, UbcPatternRoom)` in `src/Broiler.VM.Emitter.X86/UbcX86Pattern.cs` - Security=High, Spec=none cited, `58CDFC`, PENDING
+  - Falsified if: the top of a stack is not as far from its bottom as it was
+- `Broiler.VM.Emitter.X86.UbcX86Pattern.Pay(ref X86PatternContext, UbcPatternRoom, ref bool)` in `src/Broiler.VM.Emitter.X86/UbcX86Pattern.cs` - Security=High, Spec=none cited, `FEC1C6`, PENDING
+  - Falsified if: a look is charged other sums, or at other points, than the library's own machine charges
+- `Broiler.VM.Emitter.X86.UbcX86Pattern.Routine(ref X86PatternContext, UbcPatternRoom, ReadOnlySpan<char>, ref bool)` in `src/Broiler.VM.Emitter.X86/UbcX86Pattern.cs` - Security=High, Spec=none cited, `FBDDEF`, PENDING
+  - Falsified if: a step that is done here answers otherwise than the contract says of it
+- `Broiler.VM.Emitter.X86.UbcMappedCode` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `B5F0D0`, PENDING
+  - Falsified if: the memory is writable while it is executable, or is released while this is reachable and in use
+- `Broiler.VM.Emitter.X86.UbcMappedCode.Address` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `1B64CC`, PENDING
+  - Falsified if: it is read after the memory was released
+- `Broiler.VM.Emitter.X86.UbcCodeMapper` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `C33B85`, PENDING
+  - Falsified if: it answers memory whose bytes are not the ones it was given
+- `Broiler.VM.Emitter.X86.UbcX86Program` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `A23866`, PENDING
+  - Falsified if: a program's pages hold other bytes than the emission its verifier admitted
+- `Broiler.VM.Emitter.X86.UbcX86Program.mapped` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `B67D12`, PENDING
+  - Falsified if: it holds a mapping of bytes other than this program's
+- `Broiler.VM.Emitter.X86.UbcX86Program.Map(UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `DA199B`, PENDING
+  - Falsified if: the bytes are mapped twice for one program, or a page other than an executable copy of them is answered
+- `Broiler.VM.Emitter.X86.UbcX86Program.Entry(int, int)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `311C96`, PENDING
+  - Falsified if: it answers an address that is not the first byte of an instruction the emitter marked as an entry
+- `Broiler.VM.Emitter.X86.UbcX86Program.Front(int)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `14BD60`, PENDING
+  - Falsified if: an address is answered while the code is not mapped
+- `Broiler.VM.Emitter.X86.UbcX86Context` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `50239C`, PENDING
+  - Falsified if: a field is, or holds, a managed reference, or lies where the layout names another
+- `Broiler.VM.Emitter.X86.UbcX86Runner` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `7376B0`, PENDING
+  - Falsified if: emitted code is entered for a program another verifier admitted, or an exception unwinds through an emitted frame
+- `Broiler.VM.Emitter.X86.UbcX86Runner.current` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `1CE1C5`, PENDING
+  - Falsified if: it names a run other than the innermost one on this thread while emitted code is entered
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Prepare(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `FA1537`, PENDING
+  - Falsified if: it answers true for code of the other convention, or without an armed mapping of it
+- `Broiler.VM.Emitter.X86.UbcX86Runner.CellAddress(UbcVerifiedProgram, int, int)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `7BFE69`, PENDING
+  - Falsified if: it answers an address in another program's code, or of a step nothing may arrive at
+- `Broiler.VM.Emitter.X86.UbcX86Runner.RunCells(long[], nint)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `287BE8`, PENDING
+  - Falsified if: the context is not pinned while emitted code reads it
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Write(UbcPattern)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `EF8174`, PENDING
+  - Falsified if: code is written or mapped for a form this process does not run
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Run(UbcMachine)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `BDDABA`, PENDING
+  - Falsified if: emitted code is entered with a context, a frame or an address that is not of the operation on top, or an exception crosses an emitted frame
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Settle(int, long)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `CE5AFE`, PENDING
+  - Falsified if: an exception leaves it, or emitted code goes on after the operation ended
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Call(int, long, int)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `CD02C9`, PENDING
+  - Falsified if: an exception leaves it, or emitted code goes on after the operation ended
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Return(int, long)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `B00A5A`, PENDING
+  - Falsified if: an exception leaves it, or emitted code goes on after the operation ended
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Trap(int, long, int)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `E229B8`, PENDING
+  - Falsified if: an exception leaves it, or emitted code goes on after the operation ended
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Routine(int, long)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `C6FB0D`, PENDING
+  - Falsified if: an exception leaves it, or emitted code goes on after the operation ended
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Pass` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `F1B546`, PENDING
+  - Falsified if: an entry point reaches the pass of another thread or of a run that is not the innermost
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Pass.Stand()` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `01E511`, PENDING
+  - Falsified if: the machine is told of a frame emitted code did not leave on top
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Pass.Settle(long, long)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `4A129F`, PENDING
+  - Falsified if: a refused charge lets emitted code go on
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Pass.GoOn()` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `17EA0A`, PENDING
+  - Falsified if: emitted code goes on with a limit or a region from before the routine
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Pass.Locate()` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `8B0395`, PENDING
+  - Falsified if: an address is answered while the context holds a plane, frames or a region the machine has replaced
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Pass.Frames()` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `BFB2C7`, PENDING
+  - Falsified if: the array may move while the address is in use
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Pass.FrameLimit()` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `697E91`, PENDING
+  - Falsified if: emitted code may push a frame past the array, or one that is not paid for
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Pass.Regions()` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `9EA4FA`, PENDING
+  - Falsified if: the context holds a region the family has replaced, or a count that is not the array's own
+- `Broiler.VM.Emitter.X86.X86Assembler` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=Critical, Spec=none cited, `582041`, PENDING
+  - Falsified if: a displacement is filled in with the way to any place but its label, or bytes are handed out with one that is not
+- `Broiler.VM.Emitter.X86.X86Assembler.Grow(int)` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, Spec=none cited, `755CFD`, PENDING
+  - Falsified if: memory is taken that was not paid for, or a byte that was never written leaves this class
+- `Broiler.VM.Emitter.X86.X86Assembler.Next(int)` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, Spec=none cited, `4C42E0`, PENDING
+  - Falsified if: two instructions are given the same bytes while the room is not refused
+- `Broiler.VM.Emitter.X86.X86Assembler.Release(int)` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, Spec=none cited, `A8F785`, PENDING
+  - Falsified if: a jump or a distance to a label let go of is still to be filled in
+- `Broiler.VM.Emitter.X86.X86Assembler.Settle()` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, Spec=none cited, `66ECB5`, PENDING
+  - Falsified if: a distance filled in is not the one between its two labels
+- `Broiler.VM.Emitter.X86.X86Assembler.Slot(int, int, params ReadOnlySpan<byte>)` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, Spec=none cited, `C23EE3`, PENDING
+  - Falsified if: the operand it encodes is not the eight bytes of that slot of the frame
+- `Broiler.VM.Emitter.X86.X86Assembler.Context(int, int, params ReadOnlySpan<byte>)` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, Spec=none cited, `7335E6`, PENDING
+  - Falsified if: the bytes address another offset from r12 than the one given
+- `Broiler.VM.Emitter.X86.X86Assembler.Memory(int, int, int, params ReadOnlySpan<byte>)` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, Spec=none cited, `5C52AE`, PENDING
+  - Falsified if: the bytes address another register or displacement than the ones given
+- `Broiler.VM.Emitter.X86.X86Assembler.Displaced(int, int)` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, Spec=none cited, `7DF236`, PENDING
+  - Falsified if: the displacement encoded is another than the one given
+- `Broiler.VM.Emitter.X86.X86Assembler.Distance(int, int)` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, Spec=none cited, `629584`, PENDING
+  - Falsified if: the four bytes are not the distance between the two labels
+- `Broiler.VM.Emitter.X86.X86Assembler.Offset(int)` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, Spec=none cited, `3F8BED`, PENDING
+  - Falsified if: the four bytes are not the label's offset from the first byte of the code
+- `Broiler.VM.Emitter.X86.X86Assembler.Relative(int)` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, Spec=none cited, `A60ABB`, PENDING
+  - Falsified if: the four bytes are not the distance from their own end to the label
+- `Broiler.VM.Emitter.X86.X86Assembler.Finish()` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=Critical, Spec=none cited, `B4484E`, PENDING
+  - Falsified if: it answers bytes in which some branch does not reach its label
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Act(UbcCellStep, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=Critical, Spec=none cited, `9DEEB4`, PENDING
+  - Falsified if: another function than the callee is acted for, or the answer, the charge or what is left behind differs from the routine's
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Argument(int, in UbcCellPlace, bool, int)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=High, Spec=none cited, `65C870`, PENDING
+  - Falsified if: the register holds the bits of a value that is no number
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Address(in UbcCellPlace, int)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=High, Spec=none cited, `3666FB`, PENDING
+  - Falsified if: rax is the address of another cell than the place
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Copied(in UbcCellPlace, bool)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=High, Spec=none cited, `048BB5`, PENDING
+  - Falsified if: xmm0 holds another value than the place, or half of one
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Common(ulong, bool[])` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=High, Spec=none cited, `E81BB8`, PENDING
+  - Falsified if: the common code is longer
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Common()` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=High, Spec=none cited, `ADA74F`, PENDING
+  - Falsified if: a unit calls a part that is not there
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Whole(UbcCellAct)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=High, Spec=none cited, `48A20B`, PENDING
+  - Falsified if: the answer is another number than the family's, or has another sign where it is zero
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Between(bool)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=High, Spec=none cited, `E6FC2F`, PENDING
+  - Falsified if: the answer is not the one of the two the family gives, a zero's sign included
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Counted(int)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=High, Spec=none cited, `19D2C4`, PENDING
+  - Falsified if: edx is another number than the one in xmm0
+- `Broiler.VM.Emitter.X86.X86CellEmitter.UnitIn(int)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=Critical, Spec=none cited, `8C21E0`, PENDING
+  - Falsified if: memory that is not the text's is read, or another text's
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Text(int)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=Critical, Spec=none cited, `322118`, PENDING
+  - Falsified if: a cell is read that is none of the table's
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Pushing()` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=Critical, Spec=none cited, `D8BD36`, PENDING
+  - Falsified if: an element is written where there is no room, or where something the block inherits from may have it
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Popping()` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=Critical, Spec=none cited, `E9F086`, PENDING
+  - Falsified if: an element is taken from a block that keeps it, or a hole is the answer
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Matching()` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=Critical, Spec=none cited, `81B8FF`, PENDING
+  - Falsified if: two texts are taken for the same that are not, or the other way round, or the comparison costs what the family's does not
+- `Broiler.VM.Emitter.X86.X86CellEmitter` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=Critical, Spec=none cited, `7FDF79`, PENDING
+  - Falsified if: a cell's reference is read or written, a cell is taken for a number without its tag having said so on every path, or a routine is told less fuel than has run up
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Write(UbcCellUnit)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `C136EE`, PENDING
+  - Falsified if: a step something may arrive at relies on what the step before it left
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Step(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `38F647`, PENDING
+  - Falsified if: a step does something other than its kind says
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Guard(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `E2DE67`, PENDING
+  - Falsified if: the step goes on with a cell of the tag it guards against
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Leaves(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `0E968C`, PENDING
+  - Falsified if: a frame the routine entered does not come back to where its answer is taken
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Write(in Later)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `14C9E0`, PENDING
+  - Falsified if: a record is written as another kind than it was put off as, or with its labels exchanged
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Sames(in UbcCellStep, int, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `92CB1C`, PENDING
+  - Falsified if: two cells go the way of what is the same though the family's routine would find them different, or the other way round
+- `Broiler.VM.Emitter.X86.X86CellEmitter.SameValues(in UbcCellStep, int, int, int, bool)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `14B35F`, PENDING
+  - Falsified if: a truth value is written that the family's routine would not have answered
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Jumps(in UbcCellStep, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `BF07BC`, PENDING
+  - Falsified if: a jump whose operands are not numbers goes on without its routine, or another way than it answers
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Count(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `BDB8E2`, PENDING
+  - Falsified if: another number than the one given is added, taken off or compared
+- `Broiler.VM.Emitter.X86.X86CellEmitter.CountQuietly(int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `7F4128`, PENDING
+  - Falsified if: the flags change, or another number is added
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Test()` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `6CE4EE`, PENDING
+  - Falsified if: a loop goes round without its fuel being tested
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Call(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=Critical, Spec=none cited, `63E4AC`, PENDING
+  - Falsified if: a register the convention does not keep is live across the call
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Arguments(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `7899E3`, PENDING
+  - Falsified if: a routine is told of another instruction, other operands or other fuel
+- `Broiler.VM.Emitter.X86.X86CellEmitter.CallHere(in UbcCellStep, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=Critical, Spec=none cited, `3F4B07`, PENDING
+  - Falsified if: a register the convention does not keep is live across the call, or an answer goes another way than it would through the shared code
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Throughs()` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=Critical, Spec=none cited, `A4B85F`, PENDING
+  - Falsified if: a return in it answers no call, a routine finds the stack unaligned or without the room its convention gives it, or the count is not empty after it
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Answered(in UbcCellStep, int[])` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `EAED1F`, PENDING
+  - Falsified if: an answer that is an address or zero falls through
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Beside(UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `0F76EE`, PENDING
+  - Falsified if: the fuel the routine was told is counted again
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Routine(in UbcCellStep, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `15C19A`, PENDING
+  - Falsified if: a step whose operands are not numbers goes on without its routine, or its fuel is counted twice or not at all
+- `Broiler.VM.Emitter.X86.X86CellEmitter.At(int, int, int, params System.ReadOnlySpan<byte>)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=Critical, Spec=none cited, `7E55CA`, PENDING
+  - Falsified if: the field is the reference's
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Asks(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `A8AC73`, PENDING
+  - Falsified if: a cell whose tag was not asked is taken for a number
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Copy(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `38490D`, PENDING
+  - Falsified if: a value whose tag says it is a reference is copied without the routine
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Compute(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `35AFD1`, PENDING
+  - Falsified if: an answer differs from the routine's for the same two numbers
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Remainder(UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `B7720E`, PENDING
+  - Falsified if: the answer of two whole numbers above zero is not their remainder
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Compare(UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `956822`, PENDING
+  - Falsified if: a comparison with a NaN is true, or goes the way of a true one
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Same(UbcCellStep, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `148A51`, PENDING
+  - Falsified if: two values are taken for the same that are not, or the other way round
+- `Broiler.VM.Emitter.X86.X86CellEmitter.SameValue(UbcCellStep, int, int, bool)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `436FA7`, PENDING
+  - Falsified if: as above, or the truth is written the wrong way round
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Alike(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `F2321F`, PENDING
+  - Falsified if: the flags say anything of two other values
+- `Broiler.VM.Emitter.X86.X86CellEmitter.None(UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `F94329`, PENDING
+  - Falsified if: another value than the two that are none is taken for one
+- `Broiler.VM.Emitter.X86.X86CellEmitter.BesideJump(UbcCellStep, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `7E9EEC`, PENDING
+  - Falsified if: the routine's answer goes the way of the other one
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Truth(UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `3BC16C`, PENDING
+  - Falsified if: a NaN, a zero or an absent value is true
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Holds(int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `0108CB`, PENDING
+  - Falsified if: a value that is not a block is taken for true
+- `Broiler.VM.Emitter.X86.X86CellEmitter` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `7FDF79`, PENDING
+  - Falsified if: a cell is read or written that is not the one the family's routine would, or a block that was given back is
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Laid(in UbcCellPlace, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `95A049`, PENDING
+  - Falsified if: rax is the address of a block of another kind, or one that was given back
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Epoch(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `020E19`, PENDING
+  - Falsified if: an older epoch passes
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Known(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `39A87A`, PENDING
+  - Falsified if: rdx is anything but the offset of the field in a block of the layout compared, or the address of the cell that answers for it
+- `Broiler.VM.Emitter.X86.X86CellEmitter.AtSite()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `E52988`, PENDING
+  - Falsified if: rcx is not the site of the unit whose frame rbx is
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Second(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `CBB4F4`, PENDING
+  - Falsified if: a layout the site does not name is taken for one of its two
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Finding()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `68380F`, PENDING
+  - Falsified if: a cell is answered that the family's routine would not have answered, or a getter's call is not paid for
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Placing()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `5772F2`, PENDING
+  - Falsified if: a block is given a layout with a field it has no room for, or an address is answered that the family's routine would not have written to
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Field(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `6339D1`, PENDING
+  - Falsified if: the destination holds another field, or one of an epoch that is over
+- `Broiler.VM.Emitter.X86.X86CellEmitter.SetField(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `13764A`, PENDING
+  - Falsified if: a field is written that the site does not say, or one is added to a block that takes none
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Index(in UbcCellPlace, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `C6B0A7`, PENDING
+  - Falsified if: edx is not the whole number the place holds
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Indexed(int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `57EF9E`, PENDING
+  - Falsified if: rdx is the address of a cell that is no element
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Element(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `362328`, PENDING
+  - Falsified if: the destination holds another element, or a hole
+- `Broiler.VM.Emitter.X86.X86CellEmitter.SetElement(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `709175`, PENDING
+  - Falsified if: an element is written that is not there, or one is added where something the block inherits from may have it
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Raw(int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `8B32F2`, PENDING
+  - Falsified if: an index past the last element passes
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Reading()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `EA178F`, PENDING
+  - Falsified if: xmm0 holds another number than the family's routine would answer
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Noting()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `C315C1`, PENDING
+  - Falsified if: it answers with a note about another value, of an epoch that is over or of another domain, or with another text's length
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Writing()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `D61D9E`, PENDING
+  - Falsified if: the element holds other bytes than the family's routine would write
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Making()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `1F5AA2`, PENDING
+  - Falsified if: a field of the block is not empty, or the block stays on the list
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Named(byte)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `501390`, PENDING
+  - Falsified if: xmm0 is another reference, or has another tag
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Make(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `1DDEFB`, PENDING
+  - Falsified if: the destination names a block somebody else has, or one that is not empty
+- `Broiler.VM.Emitter.X86.X86CellEmitter.MakingPlain()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `13B8D3`, PENDING
+  - Falsified if: a block is made by a site of another domain or of an epoch that is over
+- `Broiler.VM.Emitter.X86.X86CellEmitter.MakeListed(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `2A7906`, PENDING
+  - Falsified if: the block says it has more elements than were written, or space it has not
+- `Broiler.VM.Emitter.X86.X86CellEmitter.MakingEntered(bool)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `3F1F07`, PENDING
+  - Falsified if: the block is entered through another row, record, domain or receiver than the family's routine would give it
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stubs(IUbcCellSource)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `79E110`, PENDING
+  - Falsified if: a stub goes on with another frame than the context names
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Whole(int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `E47EAB`, PENDING
+  - Falsified if: the routine is not told what has run up, or where the frame is
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Deref(int, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `67C4D5`, PENDING
+  - Falsified if: code goes on with the block after a generation that differs from the reference's, or with a reference that is zero
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Record(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `543ABD`, PENDING
+  - Falsified if: a slot past the record's count is read or written
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Reach(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `DFE7DD`, PENDING
+  - Falsified if: an empty slot is answered as a value
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Put(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `48C030`, PENDING
+  - Falsified if: a slot is written that the step says must have a value and has none
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Allocate(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `60D8AE`, PENDING
+  - Falsified if: a block stays on its list after it is given out, or is given out twice
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Refer()` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `DDCE03`, PENDING
+  - Falsified if: the reference does not name the block in r11
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Enter(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `48F585`, PENDING
+  - Falsified if: a frame is entered with a cell the unit's front does not empty, past the stack's limit or the depth given, or in another domain than the block's
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Entered(in UbcCellStep, int, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `E6E374`, PENDING
+  - Falsified if: a call the routine makes is one level deeper or less deep than it was
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Entering(int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `D07D37`, PENDING
+  - Falsified if: a frame begins with a word of the frame that was there before it, or the caller is not given back when it is left
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Whole(in UbcCellPlace)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `4645DD`, PENDING
+  - Falsified if: xmm0 holds another value than the place, or half of one
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Leave(in UbcCellPlace)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `D7348A`, PENDING
+  - Falsified if: a frame returns to another frame's address, or a constructor's answer that is no object is taken
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Write(UbcCellFront)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `15A0BC`, PENDING
+  - Falsified if: a routine that may collect is called while a cell of the frame was never written
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Empty(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `AD6104`, PENDING
+  - Falsified if: a cell between the two is left as it was found
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Emit(UbcPattern, bool, X86Marks?)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `ABD7BD`, PENDING
+  - Falsified if: two patterns that are the same get other bytes under one convention
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.All(bool)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `C504CE`, PENDING
+  - Falsified if: a step's code stands anywhere but where a jump to the step goes
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Enter(bool)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `83CA12`, PENDING
+  - Falsified if: a register the caller keeps is changed when the code comes back, or a frame of its own stands between two calls
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Search()` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `B8E091`, PENDING
+  - Falsified if: a start is passed over that the first test holds at, or one is charged for a test twice
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.One(int)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `99A51D`, PENDING
+  - Falsified if: a step does something else than the contract says of it
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Plain(int)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `DBF13F`, PENDING
+  - Falsified if: a step does something else than the contract says of it
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Run(int, int)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `A58238`, PENDING
+  - Falsified if: a run gives back a character it did not take, or takes one more than it may
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Leave(int, int?)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `2FF6F7`, PENDING
+  - Falsified if: a way is written where there is no room for it
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Set(int, int?)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `C63072`, PENDING
+  - Falsified if: a register's write is not undone when the way it was made on fails
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Holds(UbcPatternStep, int, bool, bool)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `4902D7`, PENDING
+  - Falsified if: a character passes a test it does not pass, or one is read that lies outside the text
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Plain(UbcPatternStep)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `904510`, PENDING
+  - Falsified if: a step does something else than the contract says of it
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Character(bool)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `2CA903`, PENDING
+  - Falsified if: half a pair is read as a character where the pattern takes pairs whole, or a pair the start splits as one
+- `Broiler.VM.Emitter.X86.X86PatternEmitter.Afford(int)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `145A0B`, PENDING
+  - Falsified if: work is done before its charge is paid for
+- `Broiler.VM.Emitter.X86.X86Code.Entries` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `D2E263`, PENDING
+  - Falsified if: an offset is recorded for an instruction whose code relies on anything the instruction before it left behind
+- `Broiler.VM.Emitter.X86.X86Layout` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `353290`, PENDING
+  - Falsified if: an offset is another field's
+- `Broiler.VM.Emitter.X86.X86UnitEmitter` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `BBAE22`, PENDING
+  - Falsified if: an instruction written inline has another effect on the frame than the loop gives it, or an address outside the frame's own slots is written
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.pending` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `0346FA`, PENDING
+  - Falsified if: it differs from the cost of the instructions written since the last addition to r13
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.raxSlot` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `D40012`, PENDING
+  - Falsified if: it names a slot whose bits rax does not hold
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.xmmSlot` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `692AA2`, PENDING
+  - Falsified if: it names a slot whose binary64 xmm0 does not hold
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.X86UnitEmitter(bool, X86Marks?)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `EE9134`, PENDING
+  - Falsified if: the registers it is told to use are not those of the convention its form is named for
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Described()` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `0D7D30`, PENDING
+  - Falsified if: a frame of the code is unwound to anywhere but its caller
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Emit(UbcVerifiedProgram, bool, int, ulong, Predicate<ulong>?, X86Marks?)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `05C61F`, PENDING
+  - Falsified if: two calls over one program answer different bytes
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.End()` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `B1E4BD`, PENDING
+  - Falsified if: a row names another unit's prologue or class
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.OnlyWords(UbcUnitCode)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `7F411C`, PENDING
+  - Falsified if: a unit with a value slot is one
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Unit(UbcVerifiedProgram, UbcUnitCode, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `E12E49`, PENDING
+  - Falsified if: an instruction control can reach has no code, or code reads a word above the height the walk proved
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Written(UbcUnitCode, UbcCellUnit?)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `C09C53`, PENDING
+  - Falsified if: an instruction before the one that hands over is not written, or one after it is
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Unwritable(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `7F801D`, PENDING
+  - Falsified if: a program is written of which some instruction has no code and is no routine
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Inline(UbcVerifiedProgram, UbcUnitCode, in UbcInstruction)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `C08BC6`, PENDING
+  - Falsified if: an instruction that moves a value slot is written here
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Bound(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `951D71`, PENDING
+  - Falsified if: an emission is longer than it
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.HandOver(int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `7E198D`, PENDING
+  - Falsified if: the routine runs with fuel run up that it is not told of
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Targets(UbcVerifiedProgram, UbcUnitCode)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `A1470C`, PENDING
+  - Falsified if: an instruction some jump, table or region reaches is not marked
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Instruction(int, in UbcInstruction, bool[])` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `B3A03C`, PENDING
+  - Falsified if: an inline form leaves other words, or takes another branch, than the loop executing the same instruction
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Entering(int, int, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `C3766E`, PENDING
+  - Falsified if: the callee's frame begins below the caller's top, or its arguments are not the top slots
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Prologue(UbcUnitCode)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `734414`, PENDING
+  - Falsified if: a frame is pushed whose depth is not paid for or whose words pass the plane's end
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Return(int, int, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `BE349C`, PENDING
+  - Falsified if: a frame the machine pushed is popped here, or a result lands above where the call's inputs began
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Table(ImmutableArray<int>, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `326867`, PENDING
+  - Falsified if: a selector past the last target reads past the table
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Stated(int, in UbcInstruction, UbcInstructionRow, UbcInline, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `43F82C`, PENDING
+  - Falsified if: an element past the region's end is read or written, or a unit is entered whose type is not the operand's
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Regions()` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `B7E414`, PENDING
+  - Falsified if: a region moves and the register is not read again
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Trapping(int, int, byte, ushort)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `70F915`, PENDING
+  - Falsified if: the trap leaves with another instruction's index, or without its own cost charged
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Cost(int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `C10BAC`, PENDING
+  - Falsified if: the fuel run up at a point of the code is not the number of instructions executed since the last settlement
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Flush()` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `8135F8`, PENDING
+  - Falsified if: the flags or registers an instruction already written relies on are lost here
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Test(int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `835D38`, PENDING
+  - Falsified if: a cycle of the unit exists on which this is never executed
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Call(int, int, int, long)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `7DCEBC`, PENDING
+  - Falsified if: a register the convention does not keep is live across the call
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Leave(int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `2C4A20`, PENDING
+  - Falsified if: managed code is entered without the frame on top being said, or fuel handed over is counted again
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Overwritten(int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `A37ADB`, PENDING
+  - Falsified if: a register is still taken to hold a slot written since
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Load(int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `CF4197`, PENDING
+  - Falsified if: it reads a slot other than the one named at its frame offset
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Store(int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `C9C61A`, PENDING
+  - Falsified if: it writes a slot other than the one named at its frame offset
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Move(int, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `FCF351`, PENDING
+  - Falsified if: the slot moved to does not hold the word of the slot moved from, or the cached slot is taken for another
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Comparison(UbcPrimitive)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `5BA049`, PENDING
+  - Falsified if: a comparison is given a condition that differs from the primitive's meaning for some operands
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Fuses(int, bool[])` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `97F1E5`, PENDING
+  - Falsified if: it answers true for a jump some other instruction transfers to
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Compared(Compare, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `E3B175`, PENDING
+  - Falsified if: an unordered operand makes a comparison true that the primitive table answers false
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.CompareAndJump(int, in UbcInstruction, Compare, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `BB20A5`, PENDING
+  - Falsified if: the fused pair branches where the comparison and the jump executed apart would not
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Writes(UbcVerifiedProgram, UbcInstructionRow, UbcPrimitive)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `24DAD4`, PENDING
+  - Falsified if: a region is addressed whose elements are not bytes, or whose size only the family can say
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Primitive(int, in UbcInstruction, UbcInstructionRow, UbcPrimitive, int, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `D950A1`, PENDING
+  - Falsified if: the word it leaves differs from UbcPrimitives.Evaluate's in any bit for some operands
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Access(int, in UbcInstruction, UbcInstructionRow, UbcPrimitive, int, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `EBB710`, PENDING
+  - Falsified if: a byte past the region's length is read or written
 - `Broiler.VM.Profile.JavaScript.Compiler.CompilationStack` in `src/Broiler.VM.Profile.JavaScript.Compiler/CompilationStack.cs` - Security=High, Spec=none cited, `2C7737`, PENDING
   - Falsified if: a compilation walks a syntax tree on the caller's stack
 - `Broiler.VM.Profile.JavaScript.Compiler.CompilationStack.Run<T>(System.Func<T>)` in `src/Broiler.VM.Profile.JavaScript.Compiler/CompilationStack.cs` - Security=High, Spec=none cited, `97F713`, PENDING
@@ -626,7 +1167,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an admitted operator distinguishes this bit pattern from a NaN the emitted code could itself produce
 - `Broiler.VM.Profile.JavaScript.Compiler.JsArm64Backend` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsArm64Backend.cs` - Security=High, Spec=none cited, `5C4732`, PENDING
   - Falsified if: this component maps, protects or executes memory on behalf of an arm64 emission, or emits a template for an instruction whose JavaScript semantics that template does not implement
-- `Broiler.VM.Profile.JavaScript.Compiler.JsArm64Backend.TryEmit(JsAssembledProgram, out JsNativeEmission, out string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsArm64Backend.cs` - Security=High, Spec=none cited, `8956C1`, PENDING
+- `Broiler.VM.Profile.JavaScript.Compiler.JsArm64Backend.TryEmit(JsAssembledProgram, out JsNativeEmission, out string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsArm64Backend.cs` - Security=High, Spec=none cited, `D64417`, PENDING
   - Falsified if: this method answers true for a program containing a unit it emitted no entry point for, or answers true having emitted a template for an instruction it does not admit
 - `Broiler.VM.Profile.JavaScript.Compiler.JsArm64Backend.EmitUnit(JsArm64Assembler, JsAssembledProgram, int, out string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsArm64Backend.cs` - Security=High, Spec=none cited, `60ADDC`, PENDING
   - Falsified if: an offset this pass treats as unreachable is the target of a branch it emitted
@@ -796,10 +1337,6 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: this is not a multiple of sixteen, or it does not leave room for both the shadow space and the frame-pointer spill
 - `Broiler.VM.Profile.JavaScript.Compiler.JsX64Abi.FramePointerSlot` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Abi.cs` - Security=High, Spec=none cited, `EB800D`, PENDING
   - Falsified if: this offset lands inside the shadow space a callee may overwrite
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64Abi.SecondArgumentRegister` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Abi.cs` - Security=High, Spec=none cited, `5EE4FB`, PENDING
-  - Falsified if: this names a register other than the one the row's convention passes its second integer argument in
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64Abi.BaselineFrameBytes` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Abi.cs` - Security=High, Spec=none cited, `9E74A2`, PENDING
-  - Falsified if: a baseline unit calls a handler with the stack pointer not sixteen-aligned, or with less shadow space below it than the convention requires
 - `Broiler.VM.Profile.JavaScript.Compiler.JsX64Assembler` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Assembler.cs` - Security=High, Spec=none cited, `9E1CB2`, PENDING
   - Falsified if: a branch this encoder writes carries fewer than four bytes of displacement, or a byte sequence it emits differs from the architecture manual's encoding for the instruction it names
 - `Broiler.VM.Profile.JavaScript.Compiler.JsX64Assembler.TryBind(int, out string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Assembler.cs` - Security=High, Spec=none cited, `CE5E20`, PENDING
@@ -826,27 +1363,13 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a REX prefix is written ahead of a mandatory SSE prefix
 - `Broiler.VM.Profile.JavaScript.Compiler.JsX64Assembler.Ucomisd(int, int)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Assembler.cs` - Security=High, Spec=none cited, `D1BB8D`, PENDING
   - Falsified if: a comparison this backend emits answers true for an unordered pair
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64Assembler.SubRspImm8(sbyte)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Assembler.cs` - Security=High, Spec=none cited, `0247BA`, PENDING
-  - Falsified if: this emits bytes other than 48 83 EC followed by the immediate
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64Assembler.AddRspImm8(sbyte)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Assembler.cs` - Security=High, Spec=none cited, `C87914`, PENDING
-  - Falsified if: this emits bytes other than 48 83 C4 followed by the immediate
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64Assembler.MovRbxFromR14()` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Assembler.cs` - Security=High, Spec=none cited, `97690A`, PENDING
-  - Falsified if: this emits bytes other than 49 8B 1E
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64Assembler.CallRbxDisp32(int)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Assembler.cs` - Security=Critical, Spec=none cited, `94AF39`, PENDING
-  - Falsified if: this emits an indirect call through any base other than RBX, or bytes other than FF 93 followed by the displacement
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64Assembler.JccRel32(JsX64JumpCondition)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Assembler.cs` - Security=High, Spec=none cited, `D48702`, PENDING
-  - Falsified if: this emits a short conditional form, or answers a site that is not the first byte of the four-byte displacement
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64Assembler.JmpRel32()` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Assembler.cs` - Security=High, Spec=none cited, `ED0ED4`, PENDING
-  - Falsified if: this emits the two-byte EB form, or answers a site that is not the first byte of the displacement
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64Assembler.PatchRel32(int, int)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Assembler.cs` - Security=High, Spec=none cited, `B3F5EE`, PENDING
-  - Falsified if: the patched displacement is not the distance from the end of the branch instruction to the target
 - `Broiler.VM.Profile.JavaScript.Compiler.JsX64Frame` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Backend.cs` - Security=High, Spec=none cited, `5FA1CA`, PENDING
   - Falsified if: a field offset here differs from the offset the runtime gives that field of JsNativeFrame
 - `Broiler.VM.Profile.JavaScript.Compiler.JsX64Backend` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Backend.cs` - Security=High, Spec=none cited, `35D721`, PENDING
   - Falsified if: an emitted unit answers a value the interpreter does not answer for the same bytecode and the same inputs
 - `Broiler.VM.Profile.JavaScript.Compiler.JsX64Backend.SemanticVersion` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Backend.cs` - Security=High, Spec=none cited, `656FFA`, PENDING
-  - Falsified if: a template in this file, or the baseline block partition or layout the baseline emitter encodes, changes without this number changing
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64Backend.TryEmit(JsNativeProgramImage, out byte[], out JsNativeSymbolRow[], out string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Backend.cs` - Security=High, Spec=none cited, `62A1BD`, PENDING
+  - Falsified if: a template in this file changes without this number changing
+- `Broiler.VM.Profile.JavaScript.Compiler.JsX64Backend.TryEmit(JsNativeProgramImage, out byte[], out JsNativeSymbolRow[], out string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Backend.cs` - Security=High, Spec=none cited, `86EFA0`, PENDING
   - Falsified if: an emission is produced in which some code unit has no emitted entry point
 - `Broiler.VM.Profile.JavaScript.Compiler.JsX64Backend.TryReadBindings(JsNativeProgramImage, out System.Collections.Generic.Dictionary<int, int>, out System.Collections.Generic.HashSet<int>, out System.Collections.Generic.HashSet<int>, out string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Backend.cs` - Security=High, Spec=none cited, `FD3618`, PENDING
   - Falsified if: a binding this sweep records as function-valued is written a Number by any instruction of the artifact
@@ -874,20 +1397,6 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a branch to an offset at or before this one is emitted without a fuel charge
 - `Broiler.VM.Profile.JavaScript.Compiler.JsX64Backend.EmitCall(JsX64Assembler, JsNativeProgramImage, JsX64UnitPlan, JsX64Value[], int, int, out string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Backend.cs` - Security=High, Spec=none cited, `A494F3`, PENDING
   - Falsified if: a call is emitted to a unit whose parameter count differs from the argument count
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64BaselineEmitter` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64BaselineEmitter.cs` - Security=Critical, Spec=none cited, `4CA3A6`, PENDING
-  - Falsified if: an emitted unit transfers control to a handler other than the one for the opcode at the head it passes, lands on an offset the managed side did not answer, or emits bytes other than the encoding of JsBaselineBlocks.Layout for the same image
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64BaselineEmitter.TryEmit(JsNativeProgramImage, JsX64Abi, uint, out byte[], out JsNativeSymbolRow[], out string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64BaselineEmitter.cs` - Security=Critical, Spec=none cited, `D227C8`, PENDING
-  - Falsified if: an emission is produced in which some code unit has no entry point, some block head has no handler call, or the bytes exceed the format's native-code ceiling
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64BaselineEmitter.EmitUnit(JsX64Assembler, JsNativeProgramImage, int, System.ReadOnlySpan<uint>, JsX64Abi, out string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64BaselineEmitter.cs` - Security=Critical, Spec=none cited, `FF794B`, PENDING
-  - Falsified if: a unit's call for a block head names a slot other than eight times that head's opcode or passes a program counter other than the head's offset, the unit's body is not one template per entry of JsBaselineBlocks.Layout in its order, or a branch site is left unpatched or patched to a position other than that of the entry its target names
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64ValueEmitter` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64ValueEmitter.cs` - Security=Critical, Spec=none cited, `7CE21F`, PENDING
-  - Falsified if: an emitted value-form unit is not the encoding of JsValueLayout.Layout for the same image and residency, or writes a byte sequence the value table does not admit
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64ValueEmitter.TryEmit(JsNativeProgramImage, JsX64Abi, uint, out byte[], out JsNativeSymbolRow[], out string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64ValueEmitter.cs` - Security=Critical, Spec=none cited, `D227C8`, PENDING
-  - Falsified if: an emission is produced in which some code unit has no entry point, or the bytes exceed the format's native-code ceiling
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64ValueEmitter.EmitUnit(JsX64Assembler, JsNativeProgramImage, int, System.ReadOnlySpan<uint>, JsX64Abi, out string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64ValueEmitter.cs` - Security=Critical, Spec=none cited, `859ACC`, PENDING
-  - Falsified if: the unit's body is not one template per entry of JsValueLayout.Layout in its order, or a branch site is left unpatched or patched to a position other than that of the entry its target names
-- `Broiler.VM.Profile.JavaScript.Compiler.JsX64ValueEmitter.Encode(JsX64Assembler, JsX64Abi, JsValueInstruction)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64ValueEmitter.cs` - Security=Critical, Spec=none cited, `3A42CF`, PENDING
-  - Falsified if: an encoding here differs from the value-table row of the same name, or a branch answers a site that is not the first byte of its displacement
 - `Broiler.VM.Profile.JavaScript.Compiler.JsX64ValueKind` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Walk.cs` - Security=High, Spec=none cited, `BF16E6`, PENDING
   - Falsified if: a value of a kind other than Number reaches an arithmetic instruction this emitter wrote
 - `Broiler.VM.Profile.JavaScript.Compiler.JsX64Walk` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsX64Walk.cs` - Security=High, Spec=none cited, `6C19B6`, PENDING
@@ -990,56 +1499,6 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an opcode pops a different number of values in the executor than this reports
 - `Broiler.VM.Profile.JavaScript.Format.JavaScriptOpcodes.PushCount(JavaScriptOpcode)` in `src/Broiler.VM.Profile.JavaScript.Format/JavaScriptOpcode.cs` - Security=High, Spec=none cited, `2E9BD0`, PENDING
   - Falsified if: an opcode pushes a different number of values in the executor than this reports
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `DD3F28`, PENDING
-  - Falsified if: for some defined opcode RunsAlone, EndsBlock and StopsAfter disagree, or TryPlan, LayoutLength or Layout answers differently for the same image, unit and handler offsets
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks.Table` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `58E210`, PENDING
-  - Falsified if: for a defined byte the entry's width or either bit differs from JsOpcodes.InstructionWidth, EndsBlock or RunsAlone, or an undefined byte's entry lacks either bit
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks.RunsAlone(JsOpcode)` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `C25AED`, PENDING
-  - Falsified if: an opcode of the call class is not named here, or an opcode not named here has an arm or an unconditionally called helper that reaches guest or embedder code other than behind the object test of ToPrimitive or Render, the getter or setter test of Lookup, GetSymbol, SetProperty, SetSymbol, SetWithReceiver, SetSuper, GetSymbolWithReceiver, SetSymbolWithReceiver, ReadPrivate or WritePrivate, the dispatch to JsProxy or JsHostObject, or InstanceOf's test for a Symbol.hasInstance method
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks.EndsBlock(JsOpcode)` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `4AA9FF`, PENDING
-  - Falsified if: it answers false for an opcode that is terminal, has a code target or runs alone, or true for any other opcode
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks.StopsAfter(byte[], int, int, int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `DD109B`, PENDING
-  - Falsified if: for a defined byte at current it answers other than EndsBlock of that byte, or pc other than current plus that byte's width, or pc at or past unitEnd, or RunsAlone of the byte at pc - or it reads the byte at pc when pc is at or past unitEnd
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks.GroupHandlerOffsets(JsNativeProgramImage)` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `5CECB9`, PENDING
-  - Falsified if: for some unit of the image the slice it answers differs from the handler offsets of the image's regions whose function index is that unit, in the order the image carries them
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks.TryPlan(JsNativeProgramImage, int, System.ReadOnlySpan<uint>, out JsBaselineUnitPlan, out string)` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `D47050`, PENDING
-  - Falsified if: a plan it answers omits the unit's entry, a handler offset it was given, the successor of a Yield, Await or EnterBody or a YieldDelegate from its landings, names a head that is not an instruction start of the unit, gives a head a last instruction other than the first after which StopsAfter holds on its linear walk, or it answers differently for the same image, unit and handler offsets
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks.TryPlanEachInstruction(JsNativeProgramImage, int, System.ReadOnlySpan<uint>, out JsBaselineUnitPlan, out string)` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `580104`, PENDING
-  - Falsified if: a plan it answers has a block that is not exactly one instruction, omits an instruction of the unit from its heads, or has landings, tails or refusals other than TryPlan's for the same image, unit and handler offsets
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks.Plan(JsNativeProgramImage, int, System.ReadOnlySpan<uint>, bool, out JsBaselineUnitPlan, out string)` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `358E53`, PENDING
-  - Falsified if: with eachInstruction false it answers differently from the baseline partition TryPlan documents, or with it true some block is longer than one instruction
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks.LayoutLength(JsBaselineUnitPlan)` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `4C8676`, PENDING
-  - Falsified if: for a plan TryPlan answered it differs from the length of the array Layout answers for the same plan
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks.Layout(JsBaselineUnitPlan)` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `CAE84F`, PENDING
-  - Falsified if: for a plan TryPlan answered, the layout's dispatch sends a landing anywhere but its own head's call or another non-negative answer anywhere but the defect, a head's call names a pc other than the head or a slot other than eight times its opcode, a tail differs from the one its block's kind and target dictate, a branch resolves to an index other than the instruction it names, or the answer's length differs from LayoutLength
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks.Lay<TSink>(JsBaselineUnitPlan, ref TSink)` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `A0E4CD`, PENDING
-  - Falsified if: for a plan TryPlan answered, it hands out an entry other than the one Layout writes at the index it names, hands out indices other than zero upward one at a time, goes on after the sink answers false, or answers true when it stopped before the last entry
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks.Tree<TSink>(ref TSink, ref int, System.ReadOnlySpan<int>, int, int, int, System.ReadOnlySpan<JsBaselineBlock>, int[])` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `0D7902`, PENDING
-  - Falsified if: a landing in the range is compared anywhere but on a path that branches to its own head, an offset outside the range reaches anything but the defect, it hands out other than TreeLength entries for the range, or it goes on after the sink answers false
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks.TreeLength(int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `A8605C`, PENDING
-  - Falsified if: for some count it differs from the number of entries Tree writes for a range of that many landings
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks.BlockLength(JsBaselineBlock)` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `AB6E97`, PENDING
-  - Falsified if: for some block it differs from the number of entries Layout writes for that block's call and tail
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks.HeadIndex(System.ReadOnlySpan<JsBaselineBlock>, int[], int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `E31FC6`, PENDING
-  - Falsified if: it answers an index other than the first entry of the block whose head is at the offset, or an index when no block's head is there
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineBlocks.Build()` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineBlocks.cs` - Security=High, Spec=none cited, `107A7E`, PENDING
-  - Falsified if: for some byte the entry it writes differs from the one the Table remark states
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineStatus` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineFrame.cs` - Security=High, Spec=none cited, `B08268`, PENDING
-  - Falsified if: a handler or unit answers a negative value other than these three, or a non-negative value that is not the offset of an instruction start
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineFrame` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineFrame.cs` - Security=Critical, Spec=none cited, `654AD3`, PENDING
-  - Falsified if: a field of this structure is, or contains, a reference the collector traces, or its offsets differ from the constants in JsBaselineAbi
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineAbi` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineFrame.cs` - Security=High, Spec=none cited, `5343D7`, PENDING
-  - Falsified if: a constant here disagrees with the layout the runtime gives JsBaselineFrame, or with the reservation the emitted prologue makes
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineAbi.HandlersOffset` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineFrame.cs` - Security=High, Spec=none cited, `A0D518`, PENDING
-  - Falsified if: the runtime places JsBaselineFrame.Handlers at any other offset
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineAbi.CookieOffset` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineFrame.cs` - Security=High, Spec=none cited, `5C496D`, PENDING
-  - Falsified if: the runtime places JsBaselineFrame.Cookie at any other offset
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineAbi.FrameSize` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineFrame.cs` - Security=High, Spec=none cited, `168EAF`, PENDING
-  - Falsified if: the runtime gives JsBaselineFrame any other size
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineAbi.HandlerSlots` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineFrame.cs` - Security=High, Spec=none cited, `7D95B4`, PENDING
-  - Falsified if: an emitted call can index the table at or beyond this many slots
-- `Broiler.VM.Profile.JavaScript.Format.JsBaselineAbi.FrameBytes(JsNativeArchitecture)` in `src/Broiler.VM.Profile.JavaScript.Format/JsBaselineFrame.cs` - Security=High, Spec=none cited, `ED86E7`, PENDING
-  - Falsified if: a baseline unit calls a handler with the stack pointer not sixteen-aligned or with less shadow space than the convention requires
 - `Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalWithPrivateNamesRequestMark` in `src/Broiler.VM.Profile.JavaScript.Format/JsFormat.cs` - Security=High, Spec=none cited, `938FDC`, PENDING
   - Falsified if: a payload this mark begins is read as anything but eval code with its flags, its visible private names and its source, or a source that begins with this byte is sent as a program
 - `Broiler.VM.Profile.JavaScript.Format.JsFormat.EvalRequest(EvalRequestFlags, string, System.Collections.Generic.IReadOnlyList<string>)` in `src/Broiler.VM.Profile.JavaScript.Format/JsFormat.cs` - Security=High, Spec=none cited, `3F34FB`, PENDING
@@ -1060,10 +1519,6 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an arithmetic operation over ordinary Numbers produces either of these bit patterns
 - `Broiler.VM.Profile.JavaScript.Format.JsNativeValues.UninitialisedBits` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeEmitter.cs` - Security=High, Spec=none cited, `10ECDD`, PENDING
   - Falsified if: a realm binding is readable by emitted code before an initialiser stored to it
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeProgramImage.Tier` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeEmitter.cs` - Security=High, Spec=none cited, `6AB00A`, PENDING
-  - Falsified if: the compiler and the verifier build images of one artifact with different tiers
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeProgramImage.ResidentBindings` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeEmitter.cs` - Security=High, Spec=none cited, `A94B56`, PENDING
-  - Falsified if: the compiler and the verifier build images of one value-form artifact with different residency
 - `Broiler.VM.Profile.JavaScript.Format.JsNativeAbiProbe` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeEmitter.cs` - Security=High, Spec=none cited, `68CB0A`, PENDING
   - Falsified if: a field offset here differs from the offset the trampoline that fills it computes
 - `Broiler.VM.Profile.JavaScript.Format.JsNativeAbiProbeLayout` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeEmitter.cs` - Security=High, Spec=none cited, `A42497`, PENDING
@@ -1072,194 +1527,34 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a field of this structure holds a reference the collector traces, or its declared offsets differ from the layout the runtime gives it
 - `Broiler.VM.Profile.JavaScript.Format.JsNativeScan` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` - Security=High, Spec=none cited, `31ACE8`, PENDING
   - Falsified if: a payload this scan accepts carries a byte no backend of this build could have emitted
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeScan.Scan(JsNativeArchitecture, byte[], JsNativeSymbolRow[], uint, System.Collections.Generic.ICollection<string>?)` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` - Security=High, Spec=none cited, `61C6A9`, PENDING
+- `Broiler.VM.Profile.JavaScript.Format.JsNativeScan.Scan(JsNativeArchitecture, byte[], JsNativeSymbolRow[], uint, System.Collections.Generic.ICollection<string>?)` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` - Security=High, Spec=none cited, `E9805F`, PENDING
   - Falsified if: a byte sequence no backend of this build can emit is accepted, or a sequence one of them emits is refused
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeScan.Scan(JsNativeArchitecture, JsNativeTier, byte[], JsNativeSymbolRow[], uint, JsNativeProgramImage?, System.Collections.Generic.ICollection<string>?)` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` - Security=Critical, Spec=none cited, `4933B4`, PENDING
-  - Falsified if: a baseline x86-64 payload is accepted whose unit writes RBX or RSP outside one prologue and one epilogue, branches into either sequence, or makes an indirect call other than through the handler table at a defined opcode's slot, or whose unit body is not, instruction for instruction, the layout JsBaselineBlocks gives for the program's own partition
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeScan.ValueLayout(JsNativeTemplate[], byte[], JsNativeSymbolRow[], JsNativeProgramImage?, System.Collections.Generic.List<(uint At, int Index)>, int[])` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` - Security=Critical, Spec=none cited, `9D805F`, PENDING
-  - Falsified if: it accepts a value-form payload with no program, with a program whose units are not the symbols', or with a unit body that is not, instantiation for instantiation, the layout of that unit's value plan under the image's residency - or it refuses a body that is
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeScan.ValueRefusal(JsValueInstruction, int, uint, string)` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` - Security=High, Spec=none cited, `9E5B74`, PENDING
-  - Falsified if: a differing guard answers other than GuardNotItsHelper, a differing debt entry other than DebtNotSettled, a differing inline entry other than InlineNotTheInstruction, a differing direct-call entry other than CallNotDirect, or a differing dispatch, call or tail other than the baseline clause's outcome
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeScan.OwnedBy(JsNativeSymbolRow[], JsNativeProgramImage?)` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` - Security=Critical, Spec=none cited, `633AEA`, PENDING
-  - Falsified if: it accepts no program, a program with a unit count other than the symbols', or a symbol that names a function other than its own position
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeScan.BlockLayout(JsNativeTemplate[], byte[], JsNativeSymbolRow[], JsNativeProgramImage?, System.Collections.Generic.List<(uint At, int Index)>, int[])` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` - Security=Critical, Spec=none cited, `892601`, PENDING
-  - Falsified if: it accepts a payload with no program, with a program whose unit count or order is not the symbols', or with a unit body that is not, instruction for instruction, the layout of that unit's plan with the unit's own handler offsets - or it refuses a body that is
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeScan.BaselineTemplateIndices(JsNativeTemplate[])` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` - Security=High, Spec=none cited, `E4A85A`, PENDING
-  - Falsified if: for some JsBaselineTemplate it answers the index of a template whose name is not the one this file gives that member, or a non-negative index when the table has no template of that name
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeScan.BaselineTemplateNames` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` - Security=High, Spec=none cited, `F15041`, PENDING
-  - Falsified if: an entry names a template other than the one the JsBaselineTemplate member of its index documents
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeScan.LayoutComparison` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` - Security=Critical, Spec=none cited, `A69F72`, PENDING
-  - Falsified if: it goes on after an entry whose template, operand or branch destination differs from the instantiation at the same index of the body, or stops at one whose three agree
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeScan.LayoutComparison.Take(int, JsBaselineInstruction)` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` - Security=Critical, Spec=none cited, `D7A644`, PENDING
-  - Falsified if: it answers true for an entry whose template, operand or branch destination differs from the instantiation at its index, or false for one whose three agree
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeScan.LayoutComparison.Refusal(int, uint)` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` - Security=High, Spec=none cited, `53B907`, PENDING
-  - Falsified if: a differing dispatch entry answers other than DispatchNotTheLandings, a differing move answers other than CallsNotTheBlockHeads, a call through another slot answers other than HandlerSlotNotTheOpcode, another template where a call belongs answers other than CallsNotTheBlockHeads, or a differing tail entry answers other than TailNotTheBlockEnd
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeScan.FrameShape(System.Collections.Generic.List<(uint At, int Index)>, int, int, int, int, uint, int, System.Collections.Generic.HashSet<uint>)` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` - Security=Critical, Spec=none cited, `E73BFD`, PENDING
-  - Falsified if: a baseline unit is accepted whose instantiations do not open with exactly the prologue, close with exactly the epilogue, or carry a prologue or epilogue template elsewhere
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeScan.FrameTargets(System.Collections.Generic.List<Branch>, System.Collections.Generic.HashSet<uint>)` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeScan.cs` - Security=Critical, Spec=none cited, `6A1345`, PENDING
-  - Falsified if: a baseline payload is accepted with a branch whose target is a prologue instruction, a pop or a return
 - `Broiler.VM.Profile.JavaScript.Format.JsNativeTemplates` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeTemplates.cs` - Security=High, Spec=none cited, `14F65E`, PENDING
   - Falsified if: a template here differs from the bytes the encoder method it names emits, or a byte sequence a backend emits matches no template here
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeTemplates.For(JsNativeArchitecture, JsNativeTier)` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeTemplates.cs` - Security=Critical, Spec=none cited, `F4C459`, PENDING
-  - Falsified if: a numeric payload is judged against any table other than the one For(architecture) answers, or a baseline x86-64 payload against a table that admits a template the baseline emitter does not write
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeTemplates.IsX64Baseline(JsNativeTemplate[])` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeTemplates.cs` - Security=High, Spec=none cited, `8C4B1E`, PENDING
-  - Falsified if: a baseline x86-64 table is scanned without the frame-shape clauses
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeTemplates.IsX64Value(JsNativeTemplate[])` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeTemplates.cs` - Security=High, Spec=none cited, `15D085`, PENDING
-  - Falsified if: a value x86-64 payload is held to the baseline layout, or a baseline payload to the value form's
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeTemplates.Admits(JsNativeFieldKind, long)` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeTemplates.cs` - Security=High, Spec=none cited, `86C513`, PENDING
+- `Broiler.VM.Profile.JavaScript.Format.JsNativeTemplates.Admits(JsNativeFieldKind, long)` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeTemplates.cs` - Security=High, Spec=none cited, `CEE484`, PENDING
   - Falsified if: a value no backend of this build asks an encoder for is admitted by one of these arms
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeTemplates.windowsBaseline` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeTemplates.cs` - Security=High, Spec=none cited, `86A9C7`, PENDING
-  - Falsified if: an entry of this table differs from the bytes the baseline emitter writes for Windows x64
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeTemplates.systemVBaseline` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeTemplates.cs` - Security=High, Spec=none cited, `10255D`, PENDING
-  - Falsified if: an entry of this table differs from the bytes the baseline emitter writes for System V
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeTemplates.windowsValue` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeTemplates.cs` - Security=High, Spec=none cited, `D4D2F5`, PENDING
-  - Falsified if: an entry of this table differs from the bytes the value emitter writes for Windows x64
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeTemplates.systemVValue` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeTemplates.cs` - Security=High, Spec=none cited, `0BB002`, PENDING
-  - Falsified if: an entry of this table differs from the bytes the value emitter writes for System V
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeTemplates.X64Value(JsNativeArchitecture)` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeTemplates.cs` - Security=Critical, Spec=none cited, `52AD49`, PENDING
-  - Falsified if: a template here writes memory other than a region word or the debt word, dereferences a register an inline template loads a word into, makes an indirect transfer other than through RBX at a defined opcode's slot or the settlement, prepare or finish slot or through the callee context's entry field, or is a byte sequence the value emitter does not write
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeTemplates.X64Baseline(JsNativeArchitecture)` in `src/Broiler.VM.Profile.JavaScript.Format/JsNativeTemplates.cs` - Security=Critical, Spec=none cited, `4BCDE9`, PENDING
-  - Falsified if: a template here admits an indirect transfer other than the handler-table call, a memory write, or a byte sequence the baseline emitter does not write
-- `Broiler.VM.Profile.JavaScript.Format.JsValueFrame` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=Critical, Spec=none cited, `5A1791`, PENDING
-  - Falsified if: a field of this structure is, or contains, a reference the collector traces, or its offsets differ from the constants in JsValueAbi
-- `Broiler.VM.Profile.JavaScript.Format.JsValueAbi` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `D6B895`, PENDING
-  - Falsified if: a constant here disagrees with the layout the runtime gives JsValueFrame, or with the offsets the value form's emitted code reads
-- `Broiler.VM.Profile.JavaScript.Format.JsValueAbi.HelpersOffset` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `D2E11C`, PENDING
-  - Falsified if: the runtime places JsValueFrame.Helpers at any other offset, or it differs from JsBaselineAbi.HandlersOffset
-- `Broiler.VM.Profile.JavaScript.Format.JsValueAbi.CookieOffset` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `5C496D`, PENDING
-  - Falsified if: the runtime places JsValueFrame.Cookie at any other offset
-- `Broiler.VM.Profile.JavaScript.Format.JsValueAbi.RegionOffset` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `604F4C`, PENDING
-  - Falsified if: the runtime places JsValueFrame.Region at any other offset
-- `Broiler.VM.Profile.JavaScript.Format.JsValueAbi.DebtOffset` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `21C096`, PENDING
-  - Falsified if: the runtime places JsValueFrame.Debt at any other offset
-- `Broiler.VM.Profile.JavaScript.Format.JsValueAbi.FrameSize` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `D34DD6`, PENDING
-  - Falsified if: the runtime gives JsValueFrame any other size
-- `Broiler.VM.Profile.JavaScript.Format.JsValueAbi.EntryOffset` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `232D6F`, PENDING
-  - Falsified if: the runtime places JsValueFrame.Entry at any other offset
-- `Broiler.VM.Profile.JavaScript.Format.JsValueAbi.EntryPcOffset` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `0828B6`, PENDING
-  - Falsified if: the runtime places JsValueFrame.EntryPc at any other offset
-- `Broiler.VM.Profile.JavaScript.Format.JsValueAbi.HelperSlots` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `A738D5`, PENDING
-  - Falsified if: an emitted call can index the helper table at or beyond this many slots
-- `Broiler.VM.Profile.JavaScript.Format.JsValueAbi.SettleSlot` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `32CE45`, PENDING
-  - Falsified if: an opcode this format defines has this byte, or an emitted settlement calls any other slot
-- `Broiler.VM.Profile.JavaScript.Format.JsValueAbi.PrepareSlot` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `96F399`, PENDING
-  - Falsified if: an opcode this format defines has this byte, or an emitted direct call site calls any other slot first
-- `Broiler.VM.Profile.JavaScript.Format.JsValueAbi.FinishSlot` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `19C3FB`, PENDING
-  - Falsified if: an opcode this format defines has this byte, or an emitted direct call is followed by a call of any other slot
-- `Broiler.VM.Profile.JavaScript.Format.JsValueAbi.DirectCall` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `EAD516`, PENDING
-  - Falsified if: this equals a JsBaselineStatus or can be an instruction offset
-- `Broiler.VM.Profile.JavaScript.Format.JsValueAbi.Returned` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `B914F5`, PENDING
-  - Falsified if: this equals a JsBaselineStatus or DirectCall, or a unit answers it with any word but its returned value in its region's first word
-- `Broiler.VM.Profile.JavaScript.Format.JsValueAbi.CalleeOffset(JsNativeArchitecture)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `3500E3`, PENDING
-  - Falsified if: the context overlaps the shadow space, the saved registers or the return address, or reaches past the frame the prologue reserves
-- `Broiler.VM.Profile.JavaScript.Format.JsValueAbi.FrameBytes(JsNativeArchitecture)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `90A8DF`, PENDING
-  - Falsified if: a value-form unit calls a helper or a direct callee with the stack pointer not sixteen-aligned, with less shadow space than the convention requires, or with a callee context that does not fit the frame
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeCodeHeader` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `062001`, PENDING
-  - Falsified if: a header field Pack writes is read back by TryUnpack as another architecture, another form or another residency, a field with a nonzero upper half or a form byte other than zero and the value form's two is read at all, or a numeric or baseline header is written with a nonzero form byte
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeCodeHeader.Pack(JsNativeArchitecture, bool, bool)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `66AAF0`, PENDING
-  - Falsified if: it writes a form byte other than zero for a section that is not the value form, or other than the value tier's number, with FlatBit exactly when residency is withheld, for one that is
-- `Broiler.VM.Profile.JavaScript.Format.JsNativeCodeHeader.TryUnpack(uint, out JsNativeArchitecture, out bool, out bool)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueFrame.cs` - Security=High, Spec=none cited, `F3FE38`, PENDING
-  - Falsified if: it answers true for a field whose upper sixteen bits are not zero or whose form byte is neither zero, the value tier's number, nor that number with FlatBit
-- `Broiler.VM.Profile.JavaScript.Format.JsValueInline` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=High, Spec=none cited, `231C64`, PENDING
-  - Falsified if: a member other than None names an instruction outside the pure set, or an instruction the pure set holds has no member
-- `Broiler.VM.Profile.JavaScript.Format.JsValueUnitPlan` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `DEAE80`, PENDING
-  - Falsified if: a plan answers a height, a depth, a residency or an inline decision other than the walk and the analysis JsValueLayout.TryPlan documents compute for the same image, unit, handler offsets and residency flag
-- `Broiler.VM.Profile.JavaScript.Format.JsValueUnitPlan.StackBase` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `2875C9`, PENDING
-  - Falsified if: it answers a word other than the first one after the arguments and the resident bindings
-- `Broiler.VM.Profile.JavaScript.Format.JsValueUnitPlan.Suspends` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `C89275`, PENDING
-  - Falsified if: it answers false for a generator's or an async function's unit, or true for any other
-- `Broiler.VM.Profile.JavaScript.Format.JsValueUnitPlan.HeightAt(int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `782F5C`, PENDING
-  - Falsified if: it answers a height for an offset outside the unit or not an instruction start, or a height other than the verifier's abstract height there
-- `Broiler.VM.Profile.JavaScript.Format.JsValueUnitPlan.DepthAt(int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=High, Spec=none cited, `74F33E`, PENDING
-  - Falsified if: it answers a depth other than the verifier's scope depth at a reached instruction
-- `Broiler.VM.Profile.JavaScript.Format.JsValueUnitPlan.InlineAt(int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=High, Spec=none cited, `9D43C3`, PENDING
-  - Falsified if: it answers an inline kind for an instruction outside the pure set, for one the walk did not reach, or for a scoped instruction whose binding is not resident
-- `Broiler.VM.Profile.JavaScript.Format.JsValueUnitPlan.ResidentBaseOf(int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `941DCD`, PENDING
-  - Falsified if: two resident environments share a word, a resident word overlaps the arguments or the operand stack, or a depth a closure, an eval, a with, a name search or a mapped arguments object can reach answers a word
-- `Broiler.VM.Profile.JavaScript.Format.JsValueUnitPlan.ResidentSlotsOf(int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=High, Spec=none cited, `3D2019`, PENDING
-  - Falsified if: it answers fewer words than an instance of the environment at that depth declares
-- `Broiler.VM.Profile.JavaScript.Format.JsValueUnitPlan.OperandAt(int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=High, Spec=none cited, `594A0E`, PENDING
-  - Falsified if: it answers an operand other than the word, argument, region word or pick depth the instruction's inline kind reads
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `758365`, PENDING
-  - Falsified if: an inline template's effect differs from its arm's for an operand its guards admit, a guard branches anywhere but its own instruction's helper stub, a backward inline branch carries no debt test, a binding is resident that a closure, an eval, a with, a name search or a mapped arguments object can reach, or TryPlan or Layout answers differently for the same image, unit, handler offsets and residency flag
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.DebtThreshold` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=High, Spec=none cited, `A922D6`, PENDING
-  - Falsified if: an emitted debt test compares against any other value
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.CeilingRegionWords` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=High, Spec=none cited, `289852`, PENDING
-  - Falsified if: a region an emitted template addresses holds more words than this
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Names` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=High, Spec=none cited, `FF4199`, PENDING
-  - Falsified if: an entry names a row other than the one the JsValueTemplate member of its index documents
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.IsSuspension(JsOpcode)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `BC9016`, PENDING
+- `Broiler.VM.Profile.JavaScript.Format.JsUnitLayout` in `src/Broiler.VM.Profile.JavaScript.Format/JsUnitLayout.cs` - Security=Critical, Spec=none cited, `5FD144`, PENDING
+  - Falsified if: a height or depth it answers is not the verifier's at that instruction, or a binding it keeps out of the scope records can be reached from outside the activation
+- `Broiler.VM.Profile.JavaScript.Format.JsUnitLayout.IsSuspension(JsOpcode)` in `src/Broiler.VM.Profile.JavaScript.Format/JsUnitLayout.cs` - Security=Critical, Spec=none cited, `BC9016`, PENDING
   - Falsified if: an arm of the dispatch loop can suspend its frame and its opcode is not one of these
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.TemplateName(JsValueTemplate)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=High, Spec=none cited, `E26DA3`, PENDING
-  - Falsified if: it answers a name other than the one of the row the member documents
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.TryPlan(JsNativeProgramImage, int, System.ReadOnlySpan<uint>, bool, out JsValueUnitPlan, out string)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `272EE2`, PENDING
-  - Falsified if: a plan it answers has a height or depth other than the verifier's at some instruction, a resident depth the remark refuses, or an inline decision for an instruction whose height is not known
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Layout(JsValueUnitPlan)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `8394EE`, PENDING
-  - Falsified if: an entry of the answer differs from the template, operand and target the remark and the inline set document for its instruction, or a branch resolves to an index other than the entry it names
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Walk(JsNativeProgramImage, int, int, int, int[], int[], out string)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `7D275C`, PENDING
+- `Broiler.VM.Profile.JavaScript.Format.JsUnitLayout.JsUnitLayout(int, int, int, int[], int[], int, int, int[], int[], int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsUnitLayout.cs` - Security=High, Spec=none cited, `B2AA9F`, PENDING
+  - Falsified if: a field is given another value than TryRead found
+- `Broiler.VM.Profile.JavaScript.Format.JsUnitLayout.Unreached` in `src/Broiler.VM.Profile.JavaScript.Format/JsUnitLayout.cs` - Security=High, Spec=none cited, `9EC458`, PENDING
+  - Falsified if: something outside the activation can hold the record of a depth at or above it
+- `Broiler.VM.Profile.JavaScript.Format.JsUnitLayout.HeightAt(int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsUnitLayout.cs` - Security=Critical, Spec=none cited, `782F5C`, PENDING
+  - Falsified if: it answers a height for an offset outside the unit or not an instruction start, or a height other than the verifier's abstract height there
+- `Broiler.VM.Profile.JavaScript.Format.JsUnitLayout.DepthAt(int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsUnitLayout.cs` - Security=High, Spec=none cited, `74F33E`, PENDING
+  - Falsified if: it answers a depth other than the verifier's scope depth at a reached instruction
+- `Broiler.VM.Profile.JavaScript.Format.JsUnitLayout.ResidentBaseOf(int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsUnitLayout.cs` - Security=Critical, Spec=none cited, `941DCD`, PENDING
+  - Falsified if: two resident environments share a word, a resident word overlaps the arguments or the operand stack, or a depth a closure, an eval, a with, a name search or a mapped arguments object can reach answers a word
+- `Broiler.VM.Profile.JavaScript.Format.JsUnitLayout.ResidentSlotsOf(int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsUnitLayout.cs` - Security=High, Spec=none cited, `3D2019`, PENDING
+  - Falsified if: it answers fewer words than an instance of the environment at that depth declares
+- `Broiler.VM.Profile.JavaScript.Format.JsUnitLayout.TryRead(JsNativeProgramImage, int, bool, out JsUnitLayout, out string)` in `src/Broiler.VM.Profile.JavaScript.Format/JsUnitLayout.cs` - Security=Critical, Spec=none cited, `94002A`, PENDING
+  - Falsified if: a depth is resident that a closure, an eval, a with, a name search or a mapped arguments object can reach
+- `Broiler.VM.Profile.JavaScript.Format.JsUnitLayout.Walk(JsNativeProgramImage, int, int, int, int[], int[], out string)` in `src/Broiler.VM.Profile.JavaScript.Format/JsUnitLayout.cs` - Security=Critical, Spec=none cited, `7D275C`, PENDING
   - Falsified if: it answers a height or depth at an instruction other than the verifier's, or accepts a join of two different states
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Seed(int, int, int, int, int[], int[], System.Collections.Generic.Stack<int>, out string)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=High, Spec=none cited, `732B2F`, PENDING
+- `Broiler.VM.Profile.JavaScript.Format.JsUnitLayout.Seed(int, int, int, int, int[], int[], System.Collections.Generic.Stack<int>, out string)` in `src/Broiler.VM.Profile.JavaScript.Format/JsUnitLayout.cs` - Security=High, Spec=none cited, `732B2F`, PENDING
   - Falsified if: it records a state at an offset outside the unit, or accepts a second state that differs from the first
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Decide(JsNativeProgramImage, JsOpcode, uint, int, int[], int[], int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `DF103D`, PENDING
-  - Falsified if: an instruction outside the pure set is given an inline kind, or a scoped instruction is inline for a binding that is not resident
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `B5C9F0`, PENDING
-  - Falsified if: the layout it answers is not the one the remark on JsValueLayout.Layout documents for the plan it was handed
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.Build()` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `D62CB8`, PENDING
-  - Falsified if: the entries it adds are not the dispatch, then one sequence per instruction in bytecode order, then the stubs those sequences asked for
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.Finish()` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `5FA585`, PENDING
-  - Falsified if: an entry is answered with a target other than the index its label was bound at, or an unbound label resolves to anything but a refusal
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.Helper(JsBaselineBlock, bool, bool)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `C924A8`, PENDING
-  - Falsified if: a helper call passes a program counter other than its instruction's or a slot other than eight times that opcode, is not preceded by a spill and a clear of the debt, or a stub's call does not first take its instruction's count back
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.DirectCall(JsBaselineBlock)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `AFB86F`, PENDING
-  - Falsified if: a direct call site passes a program counter other than its instruction's, calls anything but the prepare slot first, calls the callee's entry without the prepare helper having answered the direct call, is not followed by the finish helper with the callee's status, or is not preceded by a spill and a clear of the debt
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.Tail(JsBaselineBlock, bool)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `B410A8`, PENDING
-  - Falsified if: an answer goes anywhere but the instruction's target, its successor or the dispatch
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.Slow(JsBaselineBlock, ref int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `514138`, PENDING
-  - Falsified if: a guard's stub calls any instruction's helper but its own, or one instruction is given two stubs
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.DebtTest(int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `EA8806`, PENDING
-  - Falsified if: a debt test compares against any value but the threshold, or settles to resume anywhere but the offset it names
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.Settlement(int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `45CA33`, PENDING
-  - Falsified if: a settlement stub resumes anywhere but its offset, or calls anything but the settlement slot
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.Transfer(int, int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `416307`, PENDING
-  - Falsified if: a backward inline branch reaches its target without passing a debt test
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.Inline(JsBaselineBlock)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `FEE111`, PENDING
-  - Falsified if: an inline template writes a word before its last guard, writes a word other than its arm's outputs, or computes a value other than its arm's for an operand its guards admit
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.Branch(JsBaselineBlock, int, ref int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `4495BA`, PENDING
-  - Falsified if: a Boolean, a Number, undefined or null goes the other way from the arm's ToBoolean, or any other word goes anywhere but the helper
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.OneNumber(JsBaselineBlock, int, ref int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `CBCEEF`, PENDING
-  - Falsified if: a word that is not a Number passes the guard
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.TwoNumbers(JsBaselineBlock, int, ref int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `1E6A99`, PENDING
-  - Falsified if: a pair of which either word is not a Number passes the guards
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.Compare(JsOpcode, int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=High, Spec=none cited, `51A6EB`, PENDING
-  - Falsified if: a comparison answers true for an unordered pair where the arm answers false, or differs from the arm for any ordered pair
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.Slot(int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=Critical, Spec=none cited, `987B00`, PENDING
-  - Falsified if: a stack slot resolves to a word outside the region's operand stack
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.Tree(System.ReadOnlySpan<int>, int, int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=High, Spec=none cited, `1B4948`, PENDING
-  - Falsified if: a landing is compared anywhere but on a path to its own instruction, or an offset that is no landing reaches anything but the defect
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.Guard(JsValueTemplate, int, int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=High, Spec=none cited, `02B717`, PENDING
-  - Falsified if: a guard is recorded with any role but Guard or any target but the stub it was handed
-- `Broiler.VM.Profile.JavaScript.Format.JsValueLayout.Builder.LabelOf(int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsValueLayout.cs` - Security=High, Spec=none cited, `93754D`, PENDING
-  - Falsified if: it answers the label of an instruction other than the one at the offset, or any label for an offset that is no instruction's
-- `Broiler.VM.Profile.JavaScript.Format.JsWord` in `src/Broiler.VM.Profile.JavaScript.Format/JsWord.cs` - Security=High, Spec=none cited, `D89940`, PENDING
-  - Falsified if: a word this type classifies as a Number is also classified as a tagged value, or a tagged word can be produced by IEEE-754 arithmetic on two Numbers
-- `Broiler.VM.Profile.JavaScript.Format.JsWord.FirstTag` in `src/Broiler.VM.Profile.JavaScript.Format/JsWord.cs` - Security=High, Spec=none cited, `B77857`, PENDING
-  - Falsified if: the default NaN of an SSE2 operation, or its sign flip, has top sixteen bits at or above this value
-- `Broiler.VM.Profile.JavaScript.Format.JsWord.Empty` in `src/Broiler.VM.Profile.JavaScript.Format/JsWord.cs` - Security=High, Spec=none cited, `398351`, PENDING
-  - Falsified if: an empty slot and undefined decode to the same value, so a read in the temporal dead zone is not refused
-- `Broiler.VM.Profile.JavaScript.Format.JsWord.CanonicalNaN` in `src/Broiler.VM.Profile.JavaScript.Format/JsWord.cs` - Security=High, Spec=none cited, `D48E42`, PENDING
-  - Falsified if: FromNumber answers for a NaN that sets a bit of NaNTagReach a word other than this one, or this word is not a quiet NaN
-- `Broiler.VM.Profile.JavaScript.Format.JsWord.NaNTagReach` in `src/Broiler.VM.Profile.JavaScript.Format/JsWord.cs` - Security=High, Spec=none cited, `A3C52F`, PENDING
-  - Falsified if: a NaN word with these bits clear reaches a tag under a sign flip, the setting of the quiet bit or both
-- `Broiler.VM.Profile.JavaScript.Format.JsWord.IsNumber(ulong)` in `src/Broiler.VM.Profile.JavaScript.Format/JsWord.cs` - Security=High, Spec=none cited, `A20747`, PENDING
-  - Falsified if: this answers true for a word carrying any tag from FirstTag upwards, or false for a word below it
-- `Broiler.VM.Profile.JavaScript.Format.JsWord.IsHandle(ulong)` in `src/Broiler.VM.Profile.JavaScript.Format/JsWord.cs` - Security=High, Spec=none cited, `5FE785`, PENDING
-  - Falsified if: this answers true for a special constant, a frame header, a reserved word or a Number
-- `Broiler.VM.Profile.JavaScript.Format.JsWord.FromNumber(double)` in `src/Broiler.VM.Profile.JavaScript.Format/JsWord.cs` - Security=High, Spec=none cited, `FC491C`, PENDING
-  - Falsified if: some double answers a word IsNumber rejects, a double that is not a NaN setting a bit of NaNTagReach does not answer its own bit pattern, or one that is answers other than CanonicalNaN
-- `Broiler.VM.Profile.JavaScript.Format.JsWord.Handle(ushort, ushort, uint)` in `src/Broiler.VM.Profile.JavaScript.Format/JsWord.cs` - Security=High, Spec=none cited, `205016`, PENDING
-  - Falsified if: the word answered does not carry the tag, the generation and the index it was given, or carries a tag outside the four handle tags
-- `Broiler.VM.Profile.JavaScript.Format.JsWord.Header(int, int)` in `src/Broiler.VM.Profile.JavaScript.Format/JsWord.cs` - Security=High, Spec=none cited, `BC255B`, PENDING
-  - Falsified if: a header answers a region or live length other than the ones it was built from, or is built with more live words than its region holds
 - `Broiler.VM.Profile.JavaScript.JavaScriptReadAdapter` in `src/Broiler.VM.Profile.JavaScript/JavaScriptDiagnostics.cs` - Security=High, Spec=none cited, `09884A`, PENDING
   - Falsified if: a charge made through this adapter reaches a dimension other than the one named, or a released byte count is charged rather than released
 - `Broiler.VM.Profile.JavaScript.JavaScriptInstance` in `src/Broiler.VM.Profile.JavaScript/JavaScriptExecutor.cs` - Security=High, Spec=none cited, `E818FA`, PENDING
@@ -1268,9 +1563,9 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: this milestone constructs one, or a resume presented with one is answered as anything but a contract violation
 - `Broiler.VM.Profile.JavaScript.JavaScriptExecutor` in `src/Broiler.VM.Profile.JavaScript/JavaScriptExecutor.cs` - Security=High, Spec=none cited, `E9D7AE`, PENDING
   - Falsified if: any input makes a member here throw, or an answer is produced that is not one of the five step kinds
-- `Broiler.VM.Profile.JavaScript.JavaScriptExecutor.Instantiate(VmVerifiedArtifact, CancellationToken)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptExecutor.cs` - Security=High, Spec=none cited, `841DDA`, PENDING
+- `Broiler.VM.Profile.JavaScript.JavaScriptExecutor.Instantiate(VmVerifiedArtifact, CancellationToken)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptExecutor.cs` - Security=High, Spec=none cited, `6DAF13`, PENDING
   - Falsified if: a handle this profile did not verify produces an instance
-- `Broiler.VM.Profile.JavaScript.JavaScriptExecutor.Invoke(IVmInstanceState, in VmInvocationRequest, CancellationToken)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptExecutor.cs` - Security=High, Spec=none cited, `8FE15E`, PENDING
+- `Broiler.VM.Profile.JavaScript.JavaScriptExecutor.Invoke(IVmInstanceState, in VmInvocationRequest, CancellationToken)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptExecutor.cs` - Security=High, Spec=none cited, `80552B`, PENDING
   - Falsified if: an unknown entry point is reported as anything but a language fault, or a foreign instance state runs
 - `Broiler.VM.Profile.JavaScript.JavaScriptExecutor.Run(JavaScriptInstance, int)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptExecutor.cs` - Security=High, Spec=none cited, `1C127C`, PENDING
   - Falsified if: the operand stack is sized from anything but the maximum the verifier computed, or an index used here was not proved in range before execution
@@ -1290,18 +1585,20 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a descriptor built here accepts an optional surface its caller did not name
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorReEmittingWith(IJsNativeEmitter, params VmFeatureManifestId[])` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `AF83C0`, PENDING
   - Falsified if: a descriptor built here admits a native payload whose bytes its emitter does not reproduce
-- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorComposing(JsComposition)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `31ED75`, PENDING
+- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorComposing(JsComposition)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `7EBED9`, PENDING
   - Falsified if: a descriptor built here admits the internationalization surface without its data, or builds an Intl from data it was not handed
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorHostingRealms(IJsHostSurface, params VmFeatureManifestId[])` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `EA065A`, PENDING
   - Falsified if: a descriptor built here installs a surface in a runtime that registered no permission
-- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorUnderHandleStress(IJsHostSurface?, params VmFeatureManifestId[])` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `A66C15`, PENDING
-  - Falsified if: a descriptor built here runs a value-form instance whose table does not compact at every safepoint, or changes anything for an instance of another form
-- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorSweepingFinalization(IJsHostSurface?, bool, params VmFeatureManifestId[])` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `96FEE8`, PENDING
+- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorSweepingFinalization(IJsHostSurface?, params VmFeatureManifestId[])` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `C32B6B`, PENDING
   - Falsified if: a descriptor built here sweeps anywhere but at a host drain or step, or a descriptor built by any other door sweeps at all
-- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.Build(ImmutableArray<string>, IJsNativeEmitter?, IJsHostSurface?, bool, bool, IJsIntlData?)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `89CF7B`, PENDING
+- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorOverUniversalBytecode(Broiler.VM.Ubc.UbcForm, JsComposition?)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `63BDB3`, PENDING
+  - Falsified if: an artifact runs in a form other than the one named
+- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.Build(ImmutableArray<string>, IJsNativeEmitter?, IJsHostSurface?, bool, bool, IJsIntlData?, Broiler.VM.Ubc.UbcInstructionCounts?)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `EAF339`, PENDING
   - Falsified if: a row here disagrees with decision JSD-0004 or JSD-0008 without a dated record of the correction
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.Defaults()` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `B1B19D`, PENDING
   - Falsified if: a default here is zero on a dimension this profile declares inapplicable, or any default exceeds its maximum
+- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.UniversalDefaults(bool)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `616957`, PENDING
+  - Falsified if: a dimension other than AllocatedBytes, LiveBytes, VerifierWork, ArtifactBytes and NestedLoadBytes differs from the profile's own defaults, or a default exceeds its maximum
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.Matrix()` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `AAA8EB`, PENDING
   - Falsified if: a row says charged for a dimension no code path charges, or inapplicable for one that is reachable
 - `Broiler.VM.Profile.JavaScript.JavaScriptValue.ToInt32()` in `src/Broiler.VM.Profile.JavaScript/JavaScriptValue.cs` - Security=High, Spec=none cited, `0FCB4A`, PENDING
@@ -1334,422 +1631,38 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a wall-clock exhaustion during verification is reported as a cancellation, or a cancellation as a resource exhaustion
 - `Broiler.VM.Profile.JavaScript.JavaScriptVerifier.FromReader(ref VmBoundedReader, ulong)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptVerifier.cs` - Security=High, Spec=none cited, `B519B7`, PENDING
   - Falsified if: a ceiling breach is mapped onto an invalid artifact, or a framing failure onto a resource exhaustion
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=Critical, Spec=none cited, `20AD4A`, PENDING
-  - Falsified if: an emitted call through this table reaches code other than one step of the dispatch loop or the refusing entry point
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.PerOpcodeSteps` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `6B18D3`, PENDING
-  - Falsified if: the two settings produce a different JavaScript answer for any program
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Table` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=Critical, Spec=none cited, `FD6363`, PENDING
-  - Falsified if: this is non-zero while a defined opcode's slot holds anything but that opcode's own entry point, or an undefined byte's slot holds anything but the refusing one
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.JsBaselineHandlers()` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=Critical, Spec=none cited, `159FD1`, PENDING
-  - Falsified if: the published table maps a defined opcode byte to an entry point built for another opcode, or an undefined byte to anything but the refusing entry point
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Sound(nint[], nint)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=Critical, Spec=none cited, `0924E3`, PENDING
-  - Falsified if: this answers true for a table in which two defined opcodes share an entry point, a defined opcode has the refusing one, or an undefined byte has any other
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Undefined(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `40DA09`, PENDING
-  - Falsified if: this reads or writes any state, or answers anything but the defect status
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Nop(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `1CDCE5`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Nop at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadUndefined(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `C285A7`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LoadUndefined at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadNull(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `8D4154`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LoadNull at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadTrue(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `8176B7`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LoadTrue at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadFalse(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `896606`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LoadFalse at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadConstant(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `3B2884`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LoadConstant at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadThis(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `1D3C06`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LoadThis at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.NewArguments(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `3BC487`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one NewArguments at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadNewTarget(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `992E0B`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LoadNewTarget at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadArgument(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `41A15E`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LoadArgument at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.RestArguments(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `BAB6CB`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one RestArguments at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadScoped(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `77E5CC`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LoadScoped at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StoreScoped(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `B6AAD4`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one StoreScoped at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.InitialiseScoped(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `C07D0E`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one InitialiseScoped at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadGlobal(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `7E1ACA`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LoadGlobal at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StoreGlobal(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `48FB85`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one StoreGlobal at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadGlobalOrUndefined(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `E8C21F`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LoadGlobalOrUndefined at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.PushScope(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `497ED4`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one PushScope at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.PopScope(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `ABAEF5`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one PopScope at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.CopyScope(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `6528B6`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one CopyScope at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DeclareGlobal(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `A5843D`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one DeclareGlobal at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.PushObjectScope(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `6EAECB`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one PushObjectScope at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ResolveName(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `FB4F31`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one ResolveName at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.NewObject(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `513DFB`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one NewObject at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.NewArray(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `0D9B3E`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one NewArray at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.GetProperty(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `D63171`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one GetProperty at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.SetProperty(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `1AADCC`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one SetProperty at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.GetIndex(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `655400`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one GetIndex at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.SetIndex(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `999990`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one SetIndex at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DefineField(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `0FABCE`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one DefineField at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DefineIndexed(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `81F3A2`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one DefineIndexed at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DeleteProperty(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `804796`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one DeleteProperty at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DeleteIndex(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `80BD25`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one DeleteIndex at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DefineGetter(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `30338F`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one DefineGetter at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DefineSetter(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `B08308`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one DefineSetter at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DefineMethod(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `F2A4A6`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one DefineMethod at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadSuperProperty(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `B00902`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LoadSuperProperty at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StoreSuperProperty(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `E5F55F`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one StoreSuperProperty at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ArrayAppend(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `E0525F`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one ArrayAppend at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Closure(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `1A772A`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Closure at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Call(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `3F25BE`, PENDING
-  - Falsified if: this runs any instruction other than one Call at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Construct(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `206D49`, PENDING
-  - Falsified if: this runs any instruction other than one Construct at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Return(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `B884FD`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Return at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ReturnUndefined(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `25E400`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one ReturnUndefined at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.CallEval(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `D48331`, PENDING
-  - Falsified if: this runs any instruction other than one CallEval at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.SuperCall(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `53BD26`, PENDING
-  - Falsified if: this runs any instruction other than one SuperCall at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.SuperCallForwarded(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `125AD2`, PENDING
-  - Falsified if: this runs any instruction other than one SuperCallForwarded at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.NewClass(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `6BEC44`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one NewClass at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ArrayHoles(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `ED3A80`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one ArrayHoles at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.SpreadArray(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `066B5E`, PENDING
-  - Falsified if: this runs any instruction other than one SpreadArray at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.SpreadObject(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `55C534`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one SpreadObject at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.CallSpread(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `AC2F31`, PENDING
-  - Falsified if: this runs any instruction other than one CallSpread at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ConstructSpread(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `130E40`, PENDING
-  - Falsified if: this runs any instruction other than one ConstructSpread at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.SuperCallSpread(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `256462`, PENDING
-  - Falsified if: this runs any instruction other than one SuperCallSpread at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.SetPrototypeLiteral(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `5DFD76`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one SetPrototypeLiteral at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Add(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `A377DB`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Add at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Subtract(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `BF01A5`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Subtract at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Multiply(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `EE9F21`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Multiply at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Divide(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `0940A1`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Divide at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Remainder(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `4661A5`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Remainder at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Exponent(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `34DE37`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Exponent at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Negate(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `B7762C`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Negate at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ToNumber(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `F05FA2`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one ToNumber at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Not(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `FB7924`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Not at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.BitwiseNot(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `A9057D`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one BitwiseNot at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LessThan(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `26D45F`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LessThan at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LessThanOrEqual(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `A65182`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LessThanOrEqual at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.GreaterThan(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `E1805D`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one GreaterThan at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.GreaterThanOrEqual(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `F5B6ED`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one GreaterThanOrEqual at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StrictEquals(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `8DCD0D`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one StrictEquals at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StrictNotEquals(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `96F3F3`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one StrictNotEquals at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LooseEquals(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `B7C1B9`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LooseEquals at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LooseNotEquals(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `AA850C`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LooseNotEquals at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.BitwiseOr(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `4A372F`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one BitwiseOr at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.BitwiseAnd(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `5B1C92`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one BitwiseAnd at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.BitwiseXor(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `1EB2DE`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one BitwiseXor at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ShiftLeft(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `6697E9`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one ShiftLeft at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ShiftRight(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `D93B80`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one ShiftRight at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ShiftRightUnsigned(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `4069EC`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one ShiftRightUnsigned at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.TypeOf(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `006184`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one TypeOf at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.InstanceOf(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `A35726`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one InstanceOf at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.In(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `C7BB23`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one In at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Void(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `41DBA9`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Void at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.RequireCoercible(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `AD2C95`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one RequireCoercible at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ToPropertyKey(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `2A6115`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one ToPropertyKey at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.GetTemplateObject(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `B54BDC`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one GetTemplateObject at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Jump(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `4E7042`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Jump at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.JumpIfFalse(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `C99E9A`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one JumpIfFalse at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.JumpIfTrue(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `78EF0F`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one JumpIfTrue at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Throw(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `11E26E`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Throw at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ForInStart(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `2FF3B4`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one ForInStart at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ForInNext(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `96C6FD`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one ForInNext at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.IterateStart(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `DF2022`, PENDING
-  - Falsified if: this runs any instruction other than one IterateStart at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.IterateNext(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `144BA7`, PENDING
-  - Falsified if: this runs any instruction other than one IterateNext at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.IterateRest(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `31E902`, PENDING
-  - Falsified if: this runs any instruction other than one IterateRest at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.IterateClose(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `30F7AC`, PENDING
-  - Falsified if: this runs any instruction other than one IterateClose at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Yield(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `9100CD`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Yield at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.YieldDelegate(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `51A195`, PENDING
-  - Falsified if: this runs any instruction other than one YieldDelegate at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Await(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `5ADAFB`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Await at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadImport(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `51887D`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LoadImport at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ThrowImmutable(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `F8072F`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one ThrowImmutable at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DefineClassElement(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `3E09F2`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one DefineClassElement at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Pop(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `D75529`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Pop at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Duplicate(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `68C4E6`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Duplicate at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DuplicateTwo(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `7F0C75`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one DuplicateTwo at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Swap(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `2776FA`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Swap at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Pick(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `7C66CE`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Pick at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.NewPrivateName(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `CFB895`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one NewPrivateName at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadPrivate(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `C929F7`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LoadPrivate at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StorePrivate(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `487CDD`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one StorePrivate at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.HasPrivate(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `A74322`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one HasPrivate at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.RunStaticElements(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `7C54F4`, PENDING
-  - Falsified if: this runs any instruction other than one RunStaticElements at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.IterateStartAsync(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `15A6C9`, PENDING
-  - Falsified if: this runs any instruction other than one IterateStartAsync at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.IterateNextAsync(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `794B3A`, PENDING
-  - Falsified if: this runs any instruction other than one IterateNextAsync at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.IterateAwaitStep(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `BFF4E3`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one IterateAwaitStep at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.IterateCloseAsync(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `E0D14C`, PENDING
-  - Falsified if: this runs any instruction other than one IterateCloseAsync at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.IterateCloseCheck(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `9E8469`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one IterateCloseCheck at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DeclareGlobalLet(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `2BA5A1`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one DeclareGlobalLet at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DeclareGlobalConst(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `BEFAB1`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one DeclareGlobalConst at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.InitialiseGlobalLexical(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `D3D61E`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one InitialiseGlobalLexical at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DeleteGlobalBinding(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `45B78F`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one DeleteGlobalBinding at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.EnterBody(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `C4CEBA`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one EnterBody at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ImportCall(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `0F2ED3`, PENDING
-  - Falsified if: this runs any instruction other than one ImportCall at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ImportMeta(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `563BA2`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one ImportMeta at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.CallEvalSpread(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `F6F9E0`, PENDING
-  - Falsified if: this runs any instruction other than one CallEvalSpread at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadEvalName(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `663B72`, PENDING
-  - Falsified if: this runs any instruction other than one LoadEvalName at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadEvalNameOrUndefined(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `F724C4`, PENDING
-  - Falsified if: this runs any instruction other than one LoadEvalNameOrUndefined at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StoreEvalName(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `4FEB91`, PENDING
-  - Falsified if: this runs any instruction other than one StoreEvalName at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadEvalNameWithBase(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `D07A75`, PENDING
-  - Falsified if: this runs any instruction other than one LoadEvalNameWithBase at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DeleteEvalName(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `AFBE87`, PENDING
-  - Falsified if: this runs any instruction other than one DeleteEvalName at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.WithBaseObject(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `58F674`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one WithBaseObject at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.SetEvalVariable(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `B3E34E`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one SetEvalVariable at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StoreEvalVariable(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `A7B57E`, PENDING
-  - Falsified if: this runs any instruction other than one StoreEvalVariable at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DisposeScope(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `4D8CD9`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one DisposeScope at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DisposeAdd(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `168271`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one DisposeAdd at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DisposeFold(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `0D2F39`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one DisposeFold at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ToNumeric(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `0C128E`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one ToNumeric at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Increment(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `83A88E`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Increment at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.Decrement(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `946FAE`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one Decrement at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.LoadSuperPropertyKeepKey(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `F6532F`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one LoadSuperPropertyKeepKey at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.ThrowReferenceError(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `312BE2`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one ThrowReferenceError at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.GetTemplateObjectWide(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `ED7679`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one GetTemplateObjectWide at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.GetObjectBinding(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `8A547C`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one GetObjectBinding at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.SetObjectBinding(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `D4EAB4`, PENDING
-  - Falsified if: this runs anything other than a block step starting at one SetObjectBinding at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DisposeStep(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `20B797`, PENDING
-  - Falsified if: this runs any instruction other than one DisposeStep at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.DisposeEnd(JsBaselineFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `6C420A`, PENDING
-  - Falsified if: this runs any instruction other than one DisposeEnd at the offset the managed side expects
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepCall` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `821976`, PENDING
-  - Falsified if: this step names an opcode other than Call
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepCall.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `035DEA`, PENDING
-  - Falsified if: this answers any opcode other than Call
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepConstruct` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `D2D494`, PENDING
-  - Falsified if: this step names an opcode other than Construct
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepConstruct.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `7D9968`, PENDING
-  - Falsified if: this answers any opcode other than Construct
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepCallEval` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `5E042F`, PENDING
-  - Falsified if: this step names an opcode other than CallEval
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepCallEval.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `E7A43E`, PENDING
-  - Falsified if: this answers any opcode other than CallEval
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepSuperCall` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `D2FC1C`, PENDING
-  - Falsified if: this step names an opcode other than SuperCall
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepSuperCall.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `D59565`, PENDING
-  - Falsified if: this answers any opcode other than SuperCall
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepSuperCallForwarded` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `82DB6C`, PENDING
-  - Falsified if: this step names an opcode other than SuperCallForwarded
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepSuperCallForwarded.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `0DE856`, PENDING
-  - Falsified if: this answers any opcode other than SuperCallForwarded
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepSpreadArray` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `0307E1`, PENDING
-  - Falsified if: this step names an opcode other than SpreadArray
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepSpreadArray.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `956779`, PENDING
-  - Falsified if: this answers any opcode other than SpreadArray
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepCallSpread` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `A5D0B7`, PENDING
-  - Falsified if: this step names an opcode other than CallSpread
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepCallSpread.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `AD86F6`, PENDING
-  - Falsified if: this answers any opcode other than CallSpread
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepConstructSpread` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `41B0BC`, PENDING
-  - Falsified if: this step names an opcode other than ConstructSpread
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepConstructSpread.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `90E670`, PENDING
-  - Falsified if: this answers any opcode other than ConstructSpread
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepSuperCallSpread` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `CBE67D`, PENDING
-  - Falsified if: this step names an opcode other than SuperCallSpread
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepSuperCallSpread.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `BE579C`, PENDING
-  - Falsified if: this answers any opcode other than SuperCallSpread
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepIterateStart` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `74E822`, PENDING
-  - Falsified if: this step names an opcode other than IterateStart
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepIterateStart.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `907BD6`, PENDING
-  - Falsified if: this answers any opcode other than IterateStart
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepIterateNext` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `02BE85`, PENDING
-  - Falsified if: this step names an opcode other than IterateNext
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepIterateNext.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `09FB87`, PENDING
-  - Falsified if: this answers any opcode other than IterateNext
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepIterateRest` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `28105F`, PENDING
-  - Falsified if: this step names an opcode other than IterateRest
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepIterateRest.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `54CB36`, PENDING
-  - Falsified if: this answers any opcode other than IterateRest
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepIterateClose` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `167664`, PENDING
-  - Falsified if: this step names an opcode other than IterateClose
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepIterateClose.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `DA74BC`, PENDING
-  - Falsified if: this answers any opcode other than IterateClose
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepYieldDelegate` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `96D383`, PENDING
-  - Falsified if: this step names an opcode other than YieldDelegate
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepYieldDelegate.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `49F314`, PENDING
-  - Falsified if: this answers any opcode other than YieldDelegate
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepRunStaticElements` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `4AD870`, PENDING
-  - Falsified if: this step names an opcode other than RunStaticElements
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepRunStaticElements.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `AB6EAD`, PENDING
-  - Falsified if: this answers any opcode other than RunStaticElements
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepIterateStartAsync` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `B0B5E3`, PENDING
-  - Falsified if: this step names an opcode other than IterateStartAsync
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepIterateStartAsync.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `A284A2`, PENDING
-  - Falsified if: this answers any opcode other than IterateStartAsync
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepIterateNextAsync` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `319122`, PENDING
-  - Falsified if: this step names an opcode other than IterateNextAsync
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepIterateNextAsync.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `5D6E0F`, PENDING
-  - Falsified if: this answers any opcode other than IterateNextAsync
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepIterateCloseAsync` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `664AB9`, PENDING
-  - Falsified if: this step names an opcode other than IterateCloseAsync
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepIterateCloseAsync.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `888D4F`, PENDING
-  - Falsified if: this answers any opcode other than IterateCloseAsync
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepImportCall` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `ECF250`, PENDING
-  - Falsified if: this step names an opcode other than ImportCall
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepImportCall.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `8DC079`, PENDING
-  - Falsified if: this answers any opcode other than ImportCall
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepCallEvalSpread` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `DAB9CA`, PENDING
-  - Falsified if: this step names an opcode other than CallEvalSpread
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepCallEvalSpread.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `1DB437`, PENDING
-  - Falsified if: this answers any opcode other than CallEvalSpread
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepLoadEvalName` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `556454`, PENDING
-  - Falsified if: this step names an opcode other than LoadEvalName
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepLoadEvalName.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `2AB006`, PENDING
-  - Falsified if: this answers any opcode other than LoadEvalName
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepLoadEvalNameOrUndefined` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `E42664`, PENDING
-  - Falsified if: this step names an opcode other than LoadEvalNameOrUndefined
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepLoadEvalNameOrUndefined.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `27302E`, PENDING
-  - Falsified if: this answers any opcode other than LoadEvalNameOrUndefined
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepStoreEvalName` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `E03E43`, PENDING
-  - Falsified if: this step names an opcode other than StoreEvalName
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepStoreEvalName.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `4622EB`, PENDING
-  - Falsified if: this answers any opcode other than StoreEvalName
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepLoadEvalNameWithBase` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `7DD129`, PENDING
-  - Falsified if: this step names an opcode other than LoadEvalNameWithBase
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepLoadEvalNameWithBase.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `BD5DCE`, PENDING
-  - Falsified if: this answers any opcode other than LoadEvalNameWithBase
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepDeleteEvalName` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `21A508`, PENDING
-  - Falsified if: this step names an opcode other than DeleteEvalName
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepDeleteEvalName.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `407155`, PENDING
-  - Falsified if: this answers any opcode other than DeleteEvalName
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepStoreEvalVariable` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `ADB718`, PENDING
-  - Falsified if: this step names an opcode other than StoreEvalVariable
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepStoreEvalVariable.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `542F28`, PENDING
-  - Falsified if: this answers any opcode other than StoreEvalVariable
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepDisposeStep` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `CB0B02`, PENDING
-  - Falsified if: this step names an opcode other than DisposeStep
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepDisposeStep.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `261468`, PENDING
-  - Falsified if: this answers any opcode other than DisposeStep
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepDisposeEnd` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `FAC970`, PENDING
-  - Falsified if: this step names an opcode other than DisposeEnd
-- `Broiler.VM.Profile.JavaScript.JsBaselineHandlers.StepDisposeEnd.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs` - Security=High, Spec=none cited, `6D1229`, PENDING
-  - Falsified if: this answers any opcode other than DisposeEnd
+- `Broiler.VM.Profile.JavaScript.JsActivation` in `src/Broiler.VM.Profile.JavaScript/JsActivation.cs` - Security=Critical, Spec=none cited, `5DF6F9`, PENDING
+  - Falsified if: an object a routine touches is reachable only from an emitted frame
+- `Broiler.VM.Profile.JavaScript.JsActivation.JsActivation(JsEngine, JsProgram, int, JsEnvironment?, JsValue, JsValue[], JsScriptFunction?, JsValue, JsCell?, JsFrame?)` in `src/Broiler.VM.Profile.JavaScript/JsActivation.cs` - Security=High, Spec=none cited, `DA9A70`, PENDING
+  - Falsified if: an activation is created with entry values other than the ones the dispatch loop was called with
+- `Broiler.VM.Profile.JavaScript.JsActivation.Code` in `src/Broiler.VM.Profile.JavaScript/JsActivation.cs` - Security=High, Spec=none cited, `FC891D`, PENDING
+  - Falsified if: this is any array other than the program's own code section
+- `Broiler.VM.Profile.JavaScript.JsActivation.Stack` in `src/Broiler.VM.Profile.JavaScript/JsActivation.cs` - Security=High, Spec=none cited, `5C6FE1`, PENDING
+  - Falsified if: a step runs over a stack other than the one the entry built or borrowed from the frame
+- `Broiler.VM.Profile.JavaScript.JsActivation.Scopes` in `src/Broiler.VM.Profile.JavaScript/JsActivation.cs` - Security=High, Spec=none cited, `A0CC86`, PENDING
+  - Falsified if: a step runs over a scope list other than the one the entry built or borrowed from the frame
+- `Broiler.VM.Profile.JavaScript.JsActivation.Sp` in `src/Broiler.VM.Profile.JavaScript/JsActivation.cs` - Security=High, Spec=none cited, `1FED1E`, PENDING
+  - Falsified if: a step starts at a height other than the one the previous step or the entry stopped at
+- `Broiler.VM.Profile.JavaScript.JsActivation.Pc` in `src/Broiler.VM.Profile.JavaScript/JsActivation.cs` - Security=Critical, Spec=none cited, `4E6E02`, PENDING
+  - Falsified if: a handler starts a step at any offset other than this one
+- `Broiler.VM.Profile.JavaScript.JsActivation.Exited` in `src/Broiler.VM.Profile.JavaScript/JsActivation.cs` - Security=High, Spec=none cited, `05335F`, PENDING
+  - Falsified if: a handler runs an instruction after the activation exited
+- `Broiler.VM.Profile.JavaScript.JsActivation.Prepaid` in `src/Broiler.VM.Profile.JavaScript/JsActivation.cs` - Security=High, Spec=none cited, `8F2832`, PENDING
+  - Falsified if: an instruction of an activation this is true for runs uncharged
+- `Broiler.VM.Profile.JavaScript.JsActivation.Made` in `src/Broiler.VM.Profile.JavaScript/JsActivation.cs` - Security=High, Spec=none cited, `AF1B46`, PENDING
+  - Falsified if: a call that is not a construction answers it
+- `Broiler.VM.Profile.JavaScript.JsActivation.Plane()` in `src/Broiler.VM.Profile.JavaScript/JsActivation.cs` - Security=High, Spec=none cited, `DE3496`, PENDING
+  - Falsified if: it is a plane over a stack this activation had before
+- `Broiler.VM.Profile.JavaScript.JsActivation.Landed` in `src/Broiler.VM.Profile.JavaScript/JsActivation.cs` - Security=High, Spec=none cited, `3B3559`, PENDING
+  - Falsified if: a step that landed leaves this false, or one that did not land leaves it true
+- `Broiler.VM.Profile.JavaScript.JsActivation.Pending` in `src/Broiler.VM.Profile.JavaScript/JsActivation.cs` - Security=High, Spec=none cited, `C651DA`, PENDING
+  - Falsified if: an exception a step caught is dropped rather than raised by the managed frame that entered the emitted code
+- `Broiler.VM.Profile.JavaScript.JsActivation.Caller` in `src/Broiler.VM.Profile.JavaScript/JsActivation.cs` - Security=Critical, Spec=none cited, `B4D511`, PENDING
+  - Falsified if: a called activation names none, or one other than the activation whose call it is
+- `Broiler.VM.Profile.JavaScript.JsArray.SetDense(int, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsArray.cs` - Security=High, Spec=none cited, `20FD84`, PENDING
+  - Falsified if: an element of another array, or one past those there are, is written
+- `Broiler.VM.Profile.JavaScript.JsArray.Move(JsLaid)` in `src/Broiler.VM.Profile.JavaScript/JsArray.cs` - Security=High, Spec=none cited, `92E834`, PENDING
+  - Falsified if: an element was not copied, or a value is still read from here
 - `Broiler.VM.Profile.JavaScript.JsBigInt.Policy` in `src/Broiler.VM.Profile.JavaScript/JsBigInt.cs` - Security=High, Spec=none cited, `CE45A3`, PENDING
   - Falsified if: an operation runs under another policy than MaximumBits, or a value the policy refuses is constructed
 - `Broiler.VM.Profile.JavaScript.JsBigInt.JsBigInt(BigInteger)` in `src/Broiler.VM.Profile.JavaScript/JsBigInt.cs` - Security=High, Spec=none cited, `BCC7BF`, PENDING
@@ -1786,8 +1699,342 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a BigInt element stores anything but its value modulo 2**64, or a value of the other content type is stored rather than refused
 - `Broiler.VM.Profile.JavaScript.JsElements.ElementOf(JsElementKind, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsBinary.cs` - Security=High, Spec=none cited, `50F640`, PENDING
   - Falsified if: a BigInt kind stores a value converted from a Number, a String or an object on this engine-less path
+- `Broiler.VM.Profile.JavaScript.JsArrayBuffer.Pin(JsLaid)` in `src/Broiler.VM.Profile.JavaScript/JsBinary.cs` - Security=High, Spec=none cited, `B42589`, PENDING
+  - Falsified if: a block goes on naming bytes this buffer has let go of
 - `Broiler.VM.Profile.JavaScript.JsArrayBuffer.TryReplaceStorage(byte[])` in `src/Broiler.VM.Profile.JavaScript/JsBinary.cs` - Security=High, Spec=none cited, `073D97`, PENDING
   - Falsified if: a resize is committed on a fixed-length or detached buffer, past the maximum, or loses a byte of the common prefix or exposes a stale byte past it
+- `Broiler.VM.Profile.JavaScript.JsCellUnit` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `4564C2`, PENDING
+  - Falsified if: a step names a cell past Cells, or a binding something outside the activation reaches is one of them
+- `Broiler.VM.Profile.JavaScript.JsCellUnit.StepOf(int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `DE52A7`, PENDING
+  - Falsified if: it answers a step written for another instruction
+- `Broiler.VM.Profile.JavaScript.JsTypedCosts` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `68FD41`, PENDING
+  - Falsified if: an amount differs from what the typed body spends on the same path
+- `Broiler.VM.Profile.JavaScript.JsTypedCosts.Read(JsUniversalCode, int, int, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `2BEEEF`, PENDING
+  - Falsified if: a cost is another instruction's, or splits an instruction anywhere but after the last of it that can throw
+- `Broiler.VM.Profile.JavaScript.JsCellLowering` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `E675CB`, PENDING
+  - Falsified if: a step reads an operand after something wrote over it, a load happens in another order than the instructions say, or an instruction's fuel is counted twice or never
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Lower(JsNativeProgramImage, string[], int, int, JsTypedCosts?, List<UbcCellStep>)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `35903A`, PENDING
+  - Falsified if: it depends on anything but the program
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.HandsOn(JsFormat.FunctionFlags, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `066E99`, PENDING
+  - Falsified if: somebody finds the mark where the object should be, or the object made late says otherwise than one made at once
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Typed(JsTypedCosts)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `02FC21`, PENDING
+  - Falsified if: a parameter that is no Number reaches the body counted as if all were
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Begins()` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `494D10`, PENDING
+  - Falsified if: a miss goes anywhere but to the first instruction of the body that assumes nothing
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Bound(int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `79F27E`, PENDING
+  - Falsified if: a binding is called known on a path that never gave it a value
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Binding(int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `74603E`, PENDING
+  - Falsified if: a slot past its record's own is given a cell of the next
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Outward(int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `6C17E1`, PENDING
+  - Falsified if: a depth that is cells is counted as a record
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Assign(int, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `C737E3`, PENDING
+  - Falsified if: the cell holds another value afterwards than the place stood for
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Stands(int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `6A38DD`, PENDING
+  - Falsified if: a place only a routine can read is answered as one a step can
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Vacate(int, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `CBDAA4`, PENDING
+  - Falsified if: an operand still stands in the cell when it is written
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Home(int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `F47354`, PENDING
+  - Falsified if: another operand's value is written over
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.HomeAll(int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `890A01`, PENDING
+  - Falsified if: an operand below the count is not in its own cell afterwards
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.LoadLate(int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `81ADAE`, PENDING
+  - Falsified if: a load is made after something that can be seen and stood behind it
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Towards(int, ref int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `CEFD77`, PENDING
+  - Falsified if: a value goes to a variable the instructions after it do not store it in, or one that is still read
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Write()` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `F7E812`, PENDING
+  - Falsified if: an instruction something arrives at has no step of its own, or a step relies there on what fell into it
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Instruction(int, ref int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `99F0A3`, PENDING
+  - Falsified if: an instruction is written as another, or its operands are taken in another order
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Require(int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `7E77B3`, PENDING
+  - Falsified if: a load of a binding with no value goes on
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Entered(int, ref int, int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `C31DA8`, PENDING
+  - Falsified if: an operand is read after another one's reading could have changed it
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Acts(string, int, out int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `C7F4DC`, PENDING
+  - Falsified if: the cost is another than the call and the built-in charge
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Computes(int, UbcCellOperation)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `3F3CCD`, PENDING
+  - Falsified if: the operands are called numbers known here and are not
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Take(bool, out int, out int, out ulong, out long)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `03F7B8`, PENDING
+  - Falsified if: the routine is told of another operand than the step computes with
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Compared(int, ref int, UbcCellOperation, JsCellRoutine)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `9AA7BA`, PENDING
+  - Falsified if: the jump or the value has the sense of another comparison than the instruction's
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Does(int, ref int, JsCellRoutine, int, int, int, params ReadOnlySpan<int>)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `9A4D56`, PENDING
+  - Falsified if: a routine is told another operand, or an operand it leaves is not where it was
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Goes(int, JsCellRoutine, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `11E051`, PENDING
+  - Falsified if: a value is left on the way that has none
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.InTailPosition(int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `B6CDBE`, PENDING
+  - Falsified if: a call whose frame is still needed is written as one in tail position
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=Critical, Spec=none cited, `407CCF`, PENDING
+  - Falsified if: an exception leaves an entry point, or one does another's work
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.current` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `9BA4ED`, PENDING
+  - Falsified if: an entry point reads a run of another thread, or one whose code has been left
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Run(JsEngine.JsCellRun, IUbcUnitRunner, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=Critical, Spec=none cited, `781C30`, PENDING
+  - Falsified if: the run that was current is not current again afterwards
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Table()` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=Critical, Spec=none cited, `4F9FEB`, PENDING
+  - Falsified if: a routine's address stands in another's place, or the array may move
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Settle(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `3D9F38`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Load(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `DCDED1`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadScoped(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `A7658B`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadGlobal(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `FE1F24`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Unbound(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `3EFC43`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.StoreScoped(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `19444C`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.InitialiseScoped(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `2D98FA`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.StoreGlobal(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `7983E6`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.PushScope(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `9C5279`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.PopScope(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `8ED2B3`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.CopyScope(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `B55CB5`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadArgument(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `31AA0D`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.NewObject(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `3524D5`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.TypeOf(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `7D0415`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Truth(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `DDA79D`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Increment(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `4B48A6`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Decrement(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `0CEB0D`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ToNumeric(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `C78172`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ToNumber(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `E0D697`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Negate(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `1DBEB6`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.BitwiseNot(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `0391A7`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Add(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `BDC173`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Subtract(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `5EBE47`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Multiply(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `9E0338`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Divide(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `52034B`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Remainder(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `64836C`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Exponent(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `B2C2B5`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.BitwiseOr(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `BE45F1`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.BitwiseAnd(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `BF3FB2`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.BitwiseXor(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `641EF7`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ShiftLeft(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `117C3F`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ShiftRight(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `20196B`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ShiftRightUnsigned(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `660D68`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LessThan(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `7B3405`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LessThanOrEqual(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `F70A92`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.GreaterThan(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `7BA4BF`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.GreaterThanOrEqual(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `7B4D98`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.StrictEquals(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `F73E26`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.StrictNotEquals(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `414E3B`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LooseEquals(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `36CCF2`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LooseNotEquals(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `4E2BDD`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.InstanceOf(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `D7C78D`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.In(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `62BC19`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.GetProperty(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `3EC775`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SetProperty(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `F48B42`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.GetIndex(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `9DB360`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SetIndex(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `5DF25D`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Call(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `BC6C93`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Construct(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `A82ACD`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Throw(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `D781D9`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.NewArguments(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `7DF84B`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadNewTarget(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `76AF1D`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.RestArguments(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `7A463E`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DeclareGlobal(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `815FFD`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DeclareLexical(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `612A7C`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.InitialiseLexical(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `A71CB8`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DeleteGlobal(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `5B2B99`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.PushObjectScope(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `EE27D0`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ResolveName(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `A08289`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadEvalName(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `809A1A`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.StoreEvalName(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `6239B5`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadEvalNameWithBase(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `52C974`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DeleteEvalName(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `D4A2EB`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.WithBaseObject(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `72FFA2`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.StoreEvalVariable(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `0F85DA`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SetEvalVariable(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `C3BA63`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.NewArray(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `6DD953`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.GetObjectBinding(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `439C9B`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SetObjectBinding(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `05DD01`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DefineField(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `412DE8`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DefineIndexed(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `B9275F`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SetPrototypeLiteral(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `4224CE`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DefineAccessor(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `361AD9`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ArrayAppend(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `12185E`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ArrayHoles(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `40CB16`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SpreadArray(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `EAB501`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SpreadObject(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `A34B3E`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DeleteProperty(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `561DAA`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DeleteIndex(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `7A7935`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Closure(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `718E66`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DefineMethod(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `BB8FF0`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadSuperProperty(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `51355D`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadSuperPropertyKeepKey(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `1E6BF3`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.StoreSuperProperty(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `AC1B2F`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.NewClass(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `7FD18E`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DefineClassElement(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `F109A1`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.RunStaticElements(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `458886`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.NewPrivateName(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `A98C0F`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadPrivate(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `DB566B`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.StorePrivate(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `0AE1D1`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.HasPrivate(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `CA0EC7`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SuperCall(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `61823D`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SuperCallSpread(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `358F98`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.SuperCallForwarded(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `1F9ABF`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.RequireCoercible(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `CCA172`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ToPropertyKey(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `7ADFEC`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.GetTemplateObject(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `1C34A1`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.GetTemplateObjectWide(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `51E115`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ForInStart(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `EF2E77`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ForInNext(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `0D64BC`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateStart(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `EFD629`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateNext(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `EC6051`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateRest(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `FE7171`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateClose(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `C20F36`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateStartAsync(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `F4C932`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateNextAsync(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `C89971`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateAwaitStep(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `D44626`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateCloseAsync(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `19F1BB`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.IterateCloseCheck(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `353E37`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.LoadImport(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `650C4E`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ThrowImmutable(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `A20904`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ThrowReferenceError(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `CCF6C8`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ImportCall(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `387EAD`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ImportMeta(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `0B278B`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DisposeScope(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `D6D622`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DisposeAdd(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `CDE3B5`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DisposeFold(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `F1FABA`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DisposeStep(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `9F11DA`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.DisposeEnd(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `F4C94C`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.CallEval(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `FAA0B2`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.CallEvalSpread(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `6D754E`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.CallSpread(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `220593`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.ConstructSpread(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `1F8E28`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.EnterBody(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `E14791`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.YieldDelegate(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `EB38BB`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Yield(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `46E8F2`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Await(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `6DA236`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Record(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `793D09`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Receiver(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `DDAE49`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Excess(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `B19C9D`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Beside(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `614D4D`, PENDING
+  - Falsified if: an exception leaves it
+- `Broiler.VM.Profile.JavaScript.JsCellRoutines.Exit(long, long, long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` - Security=High, Spec=none cited, `60B859`, PENDING
+  - Falsified if: an exception leaves it
 - `Broiler.VM.Profile.JavaScript.JsCloneCarrier` in `src/Broiler.VM.Profile.JavaScript/JsClone.cs` - Security=High, Spec=none cited, `D07D0E`, PENDING
   - Falsified if: a carrier holds a JsObject, a JsValue or any other reference into the realm that produced it
 - `Broiler.VM.Profile.JavaScript.JsCloneCarrier.MaxEntries` in `src/Broiler.VM.Profile.JavaScript/JsClone.cs` - Security=High, Spec=none cited, `8888D4`, PENDING
@@ -1804,11 +2051,11 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a cleanup callback runs outside a host-requested drain, or any guest code runs from a CLR finalizer
 - `Broiler.VM.Profile.JavaScript.JsFinalizationRegistryObject.Mark(JsEngine, IJsFinalizationEligibility)` in `src/Broiler.VM.Profile.JavaScript/JsCollections.cs` - Security=High, Spec=none cited, `9A7FB3`, PENDING
   - Falsified if: a registration is marked whose target the eligibility answered alive, or a marked registration is unmarked
-- `Broiler.VM.Profile.JavaScript.JsEngine.ResumeAsync(JsAsyncCall, JsResumeMode, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Async.cs` - Security=High, Spec=none cited, `80C159`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.ResumeAsync(JsAsyncCall, JsResumeMode, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Async.cs` - Security=High, Spec=none cited, `AFA905`, PENDING
   - Falsified if: an async call whose body is already on the interpreter's stack is resumed again, or a program that awaits without end is a hang rather than an exhaustion
 - `Broiler.VM.Profile.JavaScript.JsEngine.EnqueueAsyncGenerator(JsValue, JsResumeMode, JsValue, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Async.cs` - Security=High, Spec=none cited, `CB6E30`, PENDING
   - Falsified if: a call of `next`, `return` or `throw` on an async generator answers anything but a promise, or two calls made before the first settles are answered out of order
-- `Broiler.VM.Profile.JavaScript.JsEngine.ResumeAsyncGenerator(JsAsyncGenerator, JsResumeMode, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Async.cs` - Security=High, Spec=none cited, `3FCF57`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.ResumeAsyncGenerator(JsAsyncGenerator, JsResumeMode, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Async.cs` - Security=High, Spec=none cited, `97634E`, PENDING
   - Falsified if: an async generator whose body is on the interpreter's stack is resumed again, or an `await` inside an async generator body settles a request the way a `yield` does
 - `Broiler.VM.Profile.JavaScript.JsEngine.DelegateAsync(JsFrame, JsValue[], ref int, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Async.cs` - Security=High, Spec=none cited, `197F48`, PENDING
   - Falsified if: an inner step of an async `yield*` reaches the outer body unawaited, or a `return` or a `throw` that arrives while one is suspended is not offered to the inner iterator first
@@ -1820,60 +2067,164 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a notification wakes a waiter on another index or block, or more waiters than it was asked to
 - `Broiler.VM.Profile.JavaScript.JsEngine.SettleWaiters(bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Atomics.cs` - Security=High, Spec=none cited, `36E089`, PENDING
   - Falsified if: an asynchronous waiter's promise settles anywhere but at a host drain or step, or a drain waits past its allowance
-- `Broiler.VM.Profile.JavaScript.JsEngine` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Baseline.cs` - Security=Critical, Spec=none cited, `7BBE7E`, PENDING
-  - Falsified if: emitted code is entered from anywhere but this file
-- `Broiler.VM.Profile.JavaScript.JsEngine.RunNative(JsProgram, int, JsEnvironment?, JsValue, JsValue[], JsScriptFunction?, JsValue, JsCell?, JsFrame?)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Baseline.cs` - Security=Critical, Spec=none cited, `7CB84A`, PENDING
-  - Falsified if: emitted code runs while its activation or its page is unreachable from a managed root, or this answers a value for a status other than exit
-- `Broiler.VM.Profile.JavaScript.JsEngine.ValueStack` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Baseline.cs` - Security=Critical, Spec=none cited, `431645`, PENDING
-  - Falsified if: a value-form engine has none, or two engines share one
-- `Broiler.VM.Profile.JavaScript.JsEngine.ValueHandles` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Baseline.cs` - Security=Critical, Spec=none cited, `582BBE`, PENDING
-  - Falsified if: a value-form engine has none, two engines share one, or its compactions scan any words but this engine's value stack
-- `Broiler.VM.Profile.JavaScript.JsEngine.RunValue(JsProgram, int, JsEnvironment?, JsValue, JsValue[], JsScriptFunction?, JsValue, JsCell?, JsFrame?)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Baseline.cs` - Security=Critical, Spec=none cited, `27DECA`, PENDING
-  - Falsified if: emitted code runs while its activation or its page is unreachable from a managed root, runs with no region or with a region some other activation holds, a region outlives the call that opened it, or this answers a value for a status other than exit
-- `Broiler.VM.Profile.JavaScript.JsEngine.Returned(JsNativeActivation, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Baseline.cs` - Security=Critical, Spec=none cited, `696FCF`, PENDING
-  - Falsified if: it answers any value but the decoding of the region's first word, decodes after a safepoint, or answers before the debt is charged
-- `Broiler.VM.Profile.JavaScript.JsEngine.OpenValue(JsProgram, int, JsEnvironment?, JsValue, JsValue[], JsScriptFunction?, JsValue, JsCell?, JsFrame?)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Baseline.cs` - Security=Critical, Spec=none cited, `9A26EA`, PENDING
-  - Falsified if: it answers an activation whose region is not the top of the value stack, is not encoded and published at the activation's height, or whose plan is not its unit's; or a failure leaves a region pushed
-- `Broiler.VM.Profile.JavaScript.JsEngine.CloseValue(JsNativeActivation)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Baseline.cs` - Security=Critical, Spec=none cited, `C5E740`, PENDING
-  - Falsified if: a region is popped other than in the reverse order regions were pushed, or an activation keeps a segment or a plan after its region is closed
-- `Broiler.VM.Profile.JavaScript.JsEngine.Frame(JsNativeActivation, JsValueFrame*)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Baseline.cs` - Security=Critical, Spec=none cited, `AE9348`, PENDING
-  - Falsified if: the context names a cookie other than the activation's, a region other than its own first word, a debt other than zero, or an entry
-- `Broiler.VM.Profile.JavaScript.JsEngine.TryDirectCallee(JsNativeActivation, int, out JsScriptFunction)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Baseline.cs` - Security=Critical, Spec=none cited, `35645C`, PENDING
-  - Falsified if: it answers true for a callee that is not a plain script function of the caller's program, or changes a word, a handle or the meter
-- `Broiler.VM.Profile.JavaScript.JsEngine.BeginDirectCall(JsNativeActivation, int, int, JsScriptFunction, JsValueFrame*)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Baseline.cs` - Security=Critical, Spec=none cited, `7D26BD`, PENDING
-  - Falsified if: a direct call charges, checks, binds or opens other than the interpreter's call of the same function would, fills an entry other than the callee unit's in the caller's own payload, or a failure leaves a depth, a referrer or a region taken
-- `Broiler.VM.Profile.JavaScript.JsEngine.EndDirectCall(JsNativeActivation)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Baseline.cs` - Security=Critical, Spec=none cited, `9FE25D`, PENDING
-  - Falsified if: a direct callee's region, referrer or depth outlives its return, or is given back twice
-- `Broiler.VM.Profile.JavaScript.JsEngine.NativePageOf(JsProgram)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Baseline.cs` - Security=Critical, Spec=none cited, `875C62`, PENDING
-  - Falsified if: a page this returns is not armed, or a program's published page is replaced or released while the program is reachable
-- `Broiler.VM.Profile.JavaScript.JsEngine.RequireInstanceForm(JsProgram)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Baseline.cs` - Security=Critical, Spec=none cited, `C81E2F`, PENDING
-  - Falsified if: a guest-loaded program of the other form, of another architecture, or of the numeric manifest runs in a baseline instance
-- `Broiler.VM.Profile.JavaScript.JsEngine.ResolveEvalName(JsEnvironment, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Bindings.cs` - Security=High, Spec=none cited, `412316`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.ResolveEvalName(JsEnvironment, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Bindings.cs` - Security=High, Spec=none cited, `51634C`, PENDING
   - Falsified if: a name is answered from a slot the view's site row chain does not name, or from a record past a declarative binding of the same name
-- `Broiler.VM.Profile.JavaScript.JsEngine.EvalPrivateNameDeclared(JsEnvironment, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Bindings.cs` - Security=High, Spec=none cited, `F7224D`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.EvalPrivateNameDeclared(JsEnvironment, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Bindings.cs` - Security=High, Spec=none cited, `EC3089`, PENDING
   - Falsified if: it asks a with object or runs guest code, or answers true for a name no declarative row on the site's row chain names
 - `Broiler.VM.Profile.JavaScript.JsEngine.EvalVisiblePrivateNames(JsProgram, JsEvalSite, JsEnvironment)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Bindings.cs` - Security=High, Spec=none cited, `4DE5C4`, PENDING
   - Falsified if: a name a class around the site declares is left out, a name no class around it declares is answered, a walk that cannot finish answers anything but null, or the walk charges fuel
-- `Broiler.VM.Profile.JavaScript.JsEngine.WriteEvalName(JsEnvironment, string, JsValue, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Bindings.cs` - Security=High, Spec=none cited, `290144`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.WriteEvalName(JsEnvironment, string, JsValue, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Bindings.cs` - Security=High, Spec=none cited, `9A1600`, PENDING
   - Falsified if: a write through the map reaches a slot the map does not name, or succeeds on an immutable or uninitialised binding
-- `Broiler.VM.Profile.JavaScript.JsEngine.ResolveName(List<JsEnvironment>, int, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Bindings.cs` - Security=High, Spec=none cited, `21066F`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.ResolveName(JsEnvironment, int, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Bindings.cs` - Security=High, Spec=none cited, `9FC287`, PENDING
   - Falsified if: this walk answers with anything but an object a `PushObjectScope` placed on the chain
 - `Broiler.VM.Profile.JavaScript.JsEngine.EnterCall()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `4854FB`, PENDING
   - Falsified if: a call that passes it has not been charged, has not been probed, is past the counted bound without a RangeError, or has not taken one depth that LeaveCall gives back
-- `Broiler.VM.Profile.JavaScript.JsEngine.EnterDepth()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `015600`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.EnterDepth()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `AB27F1`, PENDING
   - Falsified if: a call that passes it has not been probed, is past the counted bound without a RangeError, or has not taken one depth that LeaveCall gives back
-- `Broiler.VM.Profile.JavaScript.JsEngine.LeaveCall()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `0C6441`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.DeepenCall()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `D76A32`, PENDING
+  - Falsified if: a call past the guest's ceiling or the host's is let through
+- `Broiler.VM.Profile.JavaScript.JsEngine.EnterFrame()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `F2A7B7`, PENDING
+  - Falsified if: a guest call that is a frame is charged otherwise than one through the host
+- `Broiler.VM.Profile.JavaScript.JsEngine.depthHeld` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `B759FD`, PENDING
+  - Falsified if: it is above the levels in use when the engine is not running
+- `Broiler.VM.Profile.JavaScript.JsEngine.depthUsed` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `E3AEBB`, PENDING
+  - Falsified if: it is not the number of calls that stand
+- `Broiler.VM.Profile.JavaScript.JsEngine.ChargeDepth()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `6CD031`, PENDING
+  - Falsified if: a level the meter refuses is entered
+- `Broiler.VM.Profile.JavaScript.JsEngine.ReleaseDepth()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `F1A138`, PENDING
+  - Falsified if: a level is given back twice, or kept once no call stands
+- `Broiler.VM.Profile.JavaScript.JsEngine.LeaveCall()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `5C07BD`, PENDING
   - Falsified if: it is run other than once for each EnterCall that returned
-- `Broiler.VM.Profile.JavaScript.JsEngine.ExecuteCall(JsScriptFunction, JsCodeUnit, JsEnvironment, JsValue, JsValue[], JsValue, JsCell?)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `9A151E`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.ExecuteCall(JsScriptFunction, JsCodeUnit, JsEnvironment, JsValue, JsValue[], JsValue, JsCell?)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `6BB327`, PENDING
   - Falsified if: a recorded frame outlives its call, or a frame that is not a sloppy plain function's is recorded
-- `Broiler.VM.Profile.JavaScript.JsEngine.LegacyCaller(JsScriptFunction)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `68336F`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.LegacyCaller(JsScriptFunction)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `9915D3`, PENDING
   - Falsified if: it answers a strict function, a built-in, or a function that did not make the call
-- `Broiler.VM.Profile.JavaScript.JsEngine.LegacyArguments(JsScriptFunction)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `A2A2A5`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.LegacyArguments(JsScriptFunction)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `CCBA64`, PENDING
   - Falsified if: it answers an object for a function that is not running, or for a call other than its latest
 - `Broiler.VM.Profile.JavaScript.JsEngine.InTailPosition(JsProgram, int, int, int, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `C72F91`, PENDING
   - Falsified if: a call is made from the loop while its caller's frame still has an instruction to run, a handler to land in, or a value to construct
 - `Broiler.VM.Profile.JavaScript.JsEngine.BindParameters(JsProgram, JsCodeUnit, JsScriptFunction, JsFrame, JsValue, JsValue[])` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `E1EDFC`, PENDING
   - Falsified if: a generator over a non-simple parameter list reports a binding failure at its first resumption rather than at its call
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.WithBaseObject(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `3F2565`, PENDING
+  - Falsified if: guest code is given the object a function's eval variables are kept in
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Closure(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `F0C0A2`, PENDING
+  - Falsified if: the function sees another scope, this, new.target or home object than the one that made it has
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.LoadSuperProperty(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `011EA2`, PENDING
+  - Falsified if: the key is converted before the this binding or the home object is read
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.LoadSuperPropertyKeepKey(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `4618BC`, PENDING
+  - Falsified if: the key is converted before the this binding or the home object is read
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.StoreSuperProperty(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `C2FA75`, PENDING
+  - Falsified if: the key is converted before the this binding or the home object is read
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.NewClass(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `6F89F3`, PENDING
+  - Falsified if: the class extends something other than its heritage
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.DefineClassElement(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `9C5B91`, PENDING
+  - Falsified if: an element is recorded for another class
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.NewPrivateName(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `B893A8`, PENDING
+  - Falsified if: two evaluations of one class share a private name
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.LoadPrivate(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `AC30C3`, PENDING
+  - Falsified if: an object without the name answers
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.StorePrivate(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `879A64`, PENDING
+  - Falsified if: an object without the name is given it
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.SuperCall(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `A22E98`, PENDING
+  - Falsified if: the constructed object is not bound as this
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.SuperCallSpread(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `C17B1F`, PENDING
+  - Falsified if: the constructed object is not bound as this
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.SuperCallForwarded(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `AD89D9`, PENDING
+  - Falsified if: the constructed object is not bound as this
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.CallEval(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=Critical, Spec=none cited, `A4FFE6`, PENDING
+  - Falsified if: a call of anything but the intrinsic is evaluated in the caller's scope, or a call of it is not
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.CallEvalSpread(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=Critical, Spec=none cited, `96A8A1`, PENDING
+  - Falsified if: a call of anything but the intrinsic is evaluated in the caller's scope, or a call of it is not
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.CallSpread(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `85E1E1`, PENDING
+  - Falsified if: a call in tail position leaves its frame on the stack
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.ConstructSpread(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `F14EF6`, PENDING
+  - Falsified if: the constructor is given other arguments than the spread left
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Suspend(long, long, long, JsSuspension)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `D3295D`, PENDING
+  - Falsified if: a value of the frame's own is not in its cell when it comes back
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.EnterBody(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `F5C12A`, PENDING
+  - Falsified if: a body begins before its first value is asked for, or runs its parameters twice
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.YieldDelegate(long, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `91EEAE`, PENDING
+  - Falsified if: a resumption reaches another iterator than the one delegated to
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Active(View)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `4BE145`, PENDING
+  - Falsified if: an arrow answers itself
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Replaces(View, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=High, Spec=none cited, `D3C62B`, PENDING
+  - Falsified if: a frame is given up for a class constructor, a generator or an async function, or by one that constructs
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Evaluates(View, long, JsValue, JsValue, JsValue[], bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs` - Security=Critical, Spec=none cited, `8D4445`, PENDING
+  - Falsified if: a call of anything but the intrinsic is evaluated in the caller's scope, or a call of it is not
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `0BE0F6`, PENDING
+  - Falsified if: a frame is left standing when the run ends, or an exception crosses emitted code
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.JsCellRun(JsEngine)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `1CA3CF`, PENDING
+  - Falsified if: a frame is left standing when the run ends, or an exception crosses emitted code
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Begin(JsProgram, int, JsEnvironment, int, JsValue, JsFrameBeside, JsValue[], int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `E0FB96`, PENDING
+  - Falsified if: the run shares the domain, the limit or the depth of the one around it, or its frame lies over another
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.End()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `7DF3B5`, PENDING
+  - Falsified if: the run around this one goes on with what this one shared
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Moved(byte*)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `39EA70`, PENDING
+  - Falsified if: the engine counts another depth than there are frames, or runs under another function's referrer
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Raise(Exception)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `4985FA`, PENDING
+  - Falsified if: a throw is caught by a handler that does not cover where its frame stood
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.TryLand(byte*, int, JsValue, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `7743A5`, PENDING
+  - Falsified if: a frame goes on in another scope than its handler's
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Pop(byte*)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `941CB0`, PENDING
+  - Falsified if: what is kept beside a frame outlives it, or another frame's goes with it
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Beside(long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `18A600`, PENDING
+  - Falsified if: the frame returns anywhere but where it was entered from
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Keep(byte*, JsFrameBeside)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `08625C`, PENDING
+  - Falsified if: the frame returns without what is kept beside it being let go of
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.HandOn(View, JsScriptFunction, int, nint)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `EAB31B`, PENDING
+  - Falsified if: the function gets another receiver or argument than `apply` with the frame's `arguments` gives it, or the call costs another amount or depth
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Make(View, JsValueCell*)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `504634`, PENDING
+  - Falsified if: the operand and the binding hold two objects, or one that says otherwise than one made when the function began
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Forward(View, JsForwards, JsScriptFunction, int[], long, nint)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `BF14A5`, PENDING
+  - Falsified if: the function gets another receiver, argument, charge or depth than the built-in gives it, or a read of its arguments sees another depth
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Enter(View, JsScriptFunction, in JsValue, int[], int, in JsValue?, nint, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `2E8701`, PENDING
+  - Falsified if: guest code runs between the first argument written and the frame's being entered
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Copy(View, int, JsValueCell*)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `5EEE0C`, PENDING
+  - Falsified if: the cell holds another value than the place
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Entered(View, JsScriptFunction, JsUnitRow, ulong, byte*, in JsValue, JsValue[], ulong, nint, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `07E95F`, PENDING
+  - Falsified if: a frame is entered with another receiver, scope, realm, referrer, depth or charge than a call through the host gives it
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Entered(View, JsScriptFunction, JsUnitRow, ulong, byte*, int, ReadOnlySpan<int>, JsValueCell*, JsValue[]?, int, ulong, nint, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `2A0350`, PENDING
+  - Falsified if: a frame is entered with another receiver, scope, realm, referrer, depth or charge than a call through the host gives it
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Deepen()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `026756`, PENDING
+  - Falsified if: a frame is entered that no depth was charged for
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Spare()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `501B20`, PENDING
+  - Falsified if: a level is asked for that is not held already, or one past the guest's ceiling
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.CallInPlace(View, JsScriptFunction, JsValue, JsValue[], bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `596E72`, PENDING
+  - Falsified if: the frame given up is returned to, or its caller is not
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Passed()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `149C89`, PENDING
+  - Falsified if: a frame that stands is not asked
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.View.Beside` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `F8B97F`, PENDING
+  - Falsified if: the frame returns anywhere but where it was entered from
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Lies(View, int, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `D90010`, PENDING
+  - Falsified if: the operand names another object afterwards
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Tell(byte*, int, int, ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `C51501`, PENDING
+  - Falsified if: the two ways of a site have one layout, or a way says what is not so of its layout
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberRead(View, int, JsObject, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `D51551`, PENDING
+  - Falsified if: emitted code reads another value than the lookup would find, or none where a getter answers
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberNoted(View, int, in JsValue, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `198DEB`, PENDING
+  - Falsified if: a note is made of a value that may change, or be hidden, without the epoch moving
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberWrite(View, int, JsObject, string, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `98ECA8`, PENDING
+  - Falsified if: emitted code writes a property that is read-only, or where a setter answers
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberAdded(View, int, JsObject, JsShape, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `BBD95A`, PENDING
+  - Falsified if: emitted code has an object be of a layout that does not say what was added to it
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberMaking(View, int, int, int, ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `FA2765`, PENDING
+  - Falsified if: emitted code makes a block with more fields than its size has, or takes it off another size's list
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberAppend(View, int, JsArray)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `5C055F`, PENDING
+  - Falsified if: something up the chain has, or answers for, a property named by an index
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.NamesNoIndex(JsObject)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `C235A6`, PENDING
+  - Falsified if: it says so of an object that has an indexed property, or can come to have one without the epoch moving
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.RememberGlobal(View, int, string, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellSites.cs` - Security=High, Spec=none cited, `963708`, PENDING
+  - Falsified if: emitted code reads or writes a binding in its dead zone, a constant, or a property that is not plain data
+- `Broiler.VM.Profile.JavaScript.JsEngine.RowsOf(JsMemory, JsProgram, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, Spec=none cited, `6D92DA`, PENDING
+  - Falsified if: a row holds another unit's address, or an offset of arguments its cells do not have
+- `Broiler.VM.Profile.JavaScript.JsEngine.RunOverCells(JsProgram, int, JsCellUnit, JsEnvironment?, JsValue, JsValue[], JsScriptFunction?, JsValue, JsCell?, JsFrame?, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, Spec=none cited, `2C2E45`, PENDING
+  - Falsified if: an activation is entered at another instruction, height or scope than the bytecode form would enter it at
+- `Broiler.VM.Profile.JavaScript.JsEngine.RunCells(JsProgram, int, JsEnvironment, int, JsValue, JsFrameBeside, JsValue[], int, int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, Spec=none cited, `3A9DAF`, PENDING
+  - Falsified if: a frame of the run stands after it
+- `Broiler.VM.Profile.JavaScript.JsEngine.Resume(JsActivation, JsFrame)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, Spec=none cited, `4E54DC`, PENDING
+  - Falsified if: a frame goes on anywhere but after the instruction it left at, or at the handler around that
+- `Broiler.VM.Profile.JavaScript.JsEngine.TryLand(JsActivation, JsReturnSignal)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs` - Security=High, Spec=none cited, `43C9EC`, PENDING
+  - Falsified if: a finally that does not cover the offset runs, or one that does is passed over
 - `Broiler.VM.Profile.JavaScript.JsEngine.ToNumberFromText(string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Conversions.cs` - Security=High, Spec=none cited, `887C51`, PENDING
   - Falsified if: a longer numeric string is read for the same charge as a shorter one
 - `Broiler.VM.Profile.JavaScript.JsEngine.ToNumeric(JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Conversions.cs` - Security=High, Spec=none cited, `5C1B6B`, PENDING
@@ -1892,27 +2243,27 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a BigInt kind accepts a Number, a Number kind accepts a BigInt, or either converts with the other content type's operation
 - `Broiler.VM.Profile.JavaScript.JsEngine.BigIntToNumber(JsBigInt)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Conversions.cs` - Security=High, Spec=none cited, `37D187`, PENDING
   - Falsified if: a BigInt converts to a Number other than the nearest one with ties to even
-- `Broiler.VM.Profile.JavaScript.JsEngine.Execute(JsProgram, int, JsEnvironment?, JsValue, JsValue[], JsScriptFunction?, JsValue, JsCell?, JsFrame?, string?, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Dispatch.cs` - Security=High, Spec=none cited, `6B487A`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.Execute(JsProgram, int, JsEnvironment?, JsValue, JsValue[], JsScriptFunction?, JsValue, JsCell?, JsFrame?, string?, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Dispatch.cs` - Security=High, Spec=none cited, `69B28F`, PENDING
   - Falsified if: a program whose form differs from the engine's reaches ExecuteCore or emitted code
-- `Broiler.VM.Profile.JavaScript.JsEngine.ExecuteCore<TMode>(JsProgram, int, JsEnvironment?, JsValue, JsValue[], JsScriptFunction?, JsValue, JsCell?, JsFrame?, JsNativeActivation?, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Dispatch.cs` - Security=High, Spec=none cited, `B79155`, PENDING
-  - Falsified if: an instantiation over a per-opcode step mode runs more or fewer than one charged instruction per call, the block instantiation stops anywhere but at the first boundary after its first instruction at which JsBaselineBlocks.StopsAfter holds, or the interpreted instantiation behaves differently from the loop before it was made generic
+- `Broiler.VM.Profile.JavaScript.JsEngine.ExecuteCore<TMode>(JsProgram, int, JsEnvironment?, JsValue, JsValue[], JsScriptFunction?, JsValue, JsCell?, JsFrame?, JsActivation?, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Dispatch.cs` - Security=High, Spec=none cited, `051390`, PENDING
+  - Falsified if: the entry instantiation runs an instruction, the one-step instantiation runs more or fewer than one, or the interpreted instantiation behaves differently from the loop before it was made generic
 - `Broiler.VM.Profile.JavaScript.JsEngine.Evaluate(JsValue[], bool, JsFormat.FunctionFlags)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Eval.cs` - Security=High, Spec=none cited, `978175`, PENDING
   - Falsified if: guest source becomes executable bytes without passing through the mediator
 - `Broiler.VM.Profile.JavaScript.JsEngine.EvaluateFunction(JsFormat.FunctionRequestKind, string, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Eval.cs` - Security=High, Spec=none cited, `7E6B9A`, PENDING
   - Falsified if: guest source becomes executable bytes without passing through the mediator, or the charge differs from one and the assembled source's UTF-8 bytes
-- `Broiler.VM.Profile.JavaScript.JsEngine.RunProgramRequest(byte[])` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Eval.cs` - Security=High, Spec=none cited, `5D2C5D`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.RunProgramRequest(byte[])` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Eval.cs` - Security=High, Spec=none cited, `8B60DC`, PENDING
   - Falsified if: an answer runs that is not a program of this profile, checked by the core, with a main entry, or a provider's refusal is answered other than as a SyntaxError
-- `Broiler.VM.Profile.JavaScript.JsEngine.EvaluateDirect(JsProgram, int, int, List<JsEnvironment>, JsValue[], JsValue, JsCell?, JsValue, JsScriptFunction?)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Eval.cs` - Security=High, Spec=none cited, `0D529B`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.EvaluateDirect(JsProgram, int, int, JsEnvironment, int, JsValue[], JsValue, JsCell?, JsValue, JsScriptFunction?)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Eval.cs` - Security=High, Spec=none cited, `14E72F`, PENDING
   - Falsified if: a direct eval with no site row at a module's top level, or in a script body whose current record is not its entry record, evaluates the source instead of throwing an EvalError
 - `Broiler.VM.Profile.JavaScript.JsEngine.EvaluateGlobal(string, JsFormat.EvalRequestFlags, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Eval.cs` - Security=High, Spec=none cited, `9043CA`, PENDING
   - Falsified if: guest source becomes executable bytes without passing through the mediator, or a global evaluation's lexical declaration becomes a binding of the realm
-- `Broiler.VM.Profile.JavaScript.JsEngine.EvaluateScript(string, string, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Eval.cs` - Security=High, Spec=none cited, `98EC79`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.EvaluateScript(string, string, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Eval.cs` - Security=High, Spec=none cited, `962452`, PENDING
   - Falsified if: a host script's source becomes executable bytes without passing through the mediator, or an answer that is not a script compiled under the requested strictness runs
-- `Broiler.VM.Profile.JavaScript.JsEngine.LoadEvalCode(JsFormat.EvalRequestFlags, string, System.Collections.Generic.IReadOnlyList<string>?)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Eval.cs` - Security=High, Spec=none cited, `84AA48`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.LoadEvalCode(JsFormat.EvalRequestFlags, string, System.Collections.Generic.IReadOnlyList<string>?)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Eval.cs` - Security=High, Spec=none cited, `EB738C`, PENDING
   - Falsified if: guest source becomes executable bytes without passing through the mediator, or an answer that is not eval code compiled under the requested flags is returned
 - `Broiler.VM.Profile.JavaScript.JsEngine.EvaluateAtSite(JsProgram, JsEvalSite, JsEnvironment, string, JsValue, JsCell?, JsValue, JsScriptFunction?)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Eval.cs` - Security=High, Spec=none cited, `32680A`, PENDING
   - Falsified if: guest source becomes executable bytes without passing through the mediator, or an answer that is not eval code compiled under the site's flags runs
-- `Broiler.VM.Profile.JavaScript.JsEngine.EvalBoundary(List<JsEnvironment>, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Eval.cs` - Security=High, Spec=none cited, `D545DD`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.EvalBoundary(JsEnvironment, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Eval.cs` - Security=High, Spec=none cited, `46ECBC`, PENDING
   - Falsified if: it answers a record that was not entered as an eval boundary
 - `Broiler.VM.Profile.JavaScript.JsEngine.InstantiateEvalDeclarations(JsEvalView, JsEnvironment?, JsEvalDeclaration)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.EvalDeclarations.cs` - Security=High, Spec=none cited, `9CDD79`, PENDING
   - Falsified if: a binding is created in the caller's scope or on the global object before a later check of the same evaluation throws, or a declared name is made a binding past a lexical binding of the same name that is not a catch parameter
@@ -1920,17 +2271,17 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a binding is created on the global object or in the global lexical environment before a later check of the same script throws, or a lexical declaration is admitted over an existing global lexical declaration or a non-configurable global property
 - `Broiler.VM.Profile.JavaScript.JsEngine.SetEvalVariable(JsEnvironment, string, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.EvalDeclarations.cs` - Security=High, Spec=none cited, `3533CB`, PENDING
   - Falsified if: the binding is made anywhere but the given record's eval variables, is made not deletable, or a binding already there is not written
-- `Broiler.VM.Profile.JavaScript.JsEngine.WriteEvalVariable(JsEnvironment, string, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.EvalDeclarations.cs` - Security=High, Spec=none cited, `19B50E`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.WriteEvalVariable(JsEnvironment, string, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.EvalDeclarations.cs` - Security=High, Spec=none cited, `423D5B`, PENDING
   - Falsified if: the write reaches a record other than the evaluation's variable environment, or writes a name its instantiation did not declare
 - `Broiler.VM.Profile.JavaScript.JsEngine.Land(List<JsEnvironment>, JsValue[], ref int, ref int, JsRegion, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.ExceptionHandling.cs` - Security=High, Spec=none cited, `C47FDB`, PENDING
   - Falsified if: a landing keeps a scope deeper than its region's, leaves the stack at any height but the region's plus the value, or resumes anywhere but the region's handler
-- `Broiler.VM.Profile.JavaScript.JsEngine.TryLand(JsNativeActivation, int, Exception)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.ExceptionHandling.cs` - Security=Critical, Spec=none cited, `7547F6`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.TryLand(JsActivation, int, Exception)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.ExceptionHandling.cs` - Security=Critical, Spec=none cited, `8A33AB`, PENDING
   - Falsified if: it lands an exception the interpreter's filter would not land at the same instruction, or lands one elsewhere than the interpreter would
 - `Broiler.VM.Profile.JavaScript.JsEngine` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Finalization.cs` - Security=High, Spec=none cited, `7BBE7E`, PENDING
   - Falsified if: a cleanup callback runs outside a job a host-requested sweep queued, the collector is read anywhere but at a #drain-jobs or #step-jobs sweep, or any guest code runs from a CLR finalizer
 - `Broiler.VM.Profile.JavaScript.JsEngine.SweepFinalization()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Finalization.cs` - Security=High, Spec=none cited, `B4A4C5`, PENDING
   - Falsified if: a sweep runs anywhere but at the start of a #drain-jobs or before a #step-jobs turn, or queues a second cleanup job for a registry that has one queued
-- `Broiler.VM.Profile.JavaScript.JsEngine.ResumeGenerator(JsValue, JsResumeMode, JsValue, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Generators.cs` - Security=High, Spec=none cited, `9607B1`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.ResumeGenerator(JsValue, JsResumeMode, JsValue, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Generators.cs` - Security=High, Spec=none cited, `EBE580`, PENDING
   - Falsified if: a generator resumed while its own body is running re-enters that body, or a completed generator runs any instruction
 - `Broiler.VM.Profile.JavaScript.JsEngine.Delegate(JsFrame, JsValue[], ref int, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Generators.cs` - Security=High, Spec=none cited, `7787AD`, PENDING
   - Falsified if: a `return` or a `throw` that arrives while a `yield*` is suspended is not offered to the inner iterator first
@@ -1946,8 +2297,18 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a deferred import settles other than through the job queue, or a failure escapes as a throw
 - `Broiler.VM.Profile.JavaScript.JsEngine.TryOwnRequest(JsProgram, string, string, out (JsProgram Program, int Index))` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Imports.cs` - Security=High, Spec=none cited, `5AFEC6`, PENDING
   - Falsified if: one module key is evaluated twice in one realm
-- `Broiler.VM.Profile.JavaScript.JsEngine.MediatedModule(string, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Imports.cs` - Security=High, Spec=none cited, `5D98BF`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.MediatedModule(string, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Imports.cs` - Security=High, Spec=none cited, `025D72`, PENDING
   - Falsified if: a module request is answered by an artifact whose root is not a module body
+- `Broiler.VM.Profile.JavaScript.JsEngine.SetEvalVariableOf(JsEnvironment, int, string, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs` - Security=High, Spec=none cited, `CBBB99`, PENDING
+  - Falsified if: a name is set in an object record or an eval view
+- `Broiler.VM.Profile.JavaScript.JsEngine.BaseOfName(JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs` - Security=High, Spec=none cited, `9A61BC`, PENDING
+  - Falsified if: guest code is given the object a function's eval variables are kept in
+- `Broiler.VM.Profile.JavaScript.JsEngine.ReadSuper(JsScriptFunction?, JsValue, JsCell?, ref JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs` - Security=High, Spec=none cited, `DD09FF`, PENDING
+  - Falsified if: the key is converted before the this binding or the home object is read
+- `Broiler.VM.Profile.JavaScript.JsEngine.WriteSuper(JsScriptFunction?, JsValue, JsCell?, JsValue, JsValue, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs` - Security=High, Spec=none cited, `243836`, PENDING
+  - Falsified if: the key is converted before the this binding or the home object is read
+- `Broiler.VM.Profile.JavaScript.JsEngine.PrivateName(JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs` - Security=High, Spec=none cited, `03C8D4`, PENDING
+  - Falsified if: two evaluations of one class share a private name
 - `Broiler.VM.Profile.JavaScript.JsEngine.DrainJobs()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Jobs.cs` - Security=High, Spec=none cited, `21DD26`, PENDING
   - Falsified if: a job runs at a point the host did not ask for, or an endless queue is a hang rather than an exhaustion
 - `Broiler.VM.Profile.JavaScript.JsEngine.StepOneJob(out JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Jobs.cs` - Security=High, Spec=none cited, `FB280D`, PENDING
@@ -1966,10 +2327,10 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a segmentation reads a code point it has not charged for through this meter
 - `Broiler.VM.Profile.JavaScript.JsEngine.ChargeHostCrossing(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` - Security=High, Spec=none cited, `62A22B`, PENDING
   - Falsified if: a crossing of the host surface completes without charging HostCalls
-- `Broiler.VM.Profile.JavaScript.JsEngine.ChargeDebt(long)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` - Security=High, Spec=none cited, `6EA938`, PENDING
-  - Falsified if: a debt is charged other than through Charge, or a zero debt charges or polls anything
 - `Broiler.VM.Profile.JavaScript.JsEngine.RetainOrAbort(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` - Security=High, Spec=none cited, `13932D`, PENDING
   - Falsified if: a retention the LiveBytes ceiling refuses returns normally or leaves the allocation to happen
+- `Broiler.VM.Profile.JavaScript.JsEngine.GiveBack(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` - Security=High, Spec=none cited, `2EE0F1`, PENDING
+  - Falsified if: bytes are given back that nothing retained
 - `Broiler.VM.Profile.JavaScript.JsEngine.RunModuleGraph(JsProgram, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Modules.cs` - Security=High, Spec=none cited, `6350BB`, PENDING
   - Falsified if: a module body runs twice in one realm, or a module body runs before every module's declarations are initialised
 - `Broiler.VM.Profile.JavaScript.JsEngine.Evaluated(JsProgram, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Modules.cs` - Security=High, Spec=none cited, `7F2D10`, PENDING
@@ -2008,6 +2369,78 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a new.target whose prototype is not an object answers an intrinsic of any realm but its own
 - `Broiler.VM.Profile.JavaScript.JsEngine.CreateRealm()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Realms.cs` - Security=High, Spec=none cited, `28AC81`, PENDING
   - Falsified if: a created realm is built from a surface set other than the engine's, is not charged, or shares a global object or an intrinsic with another realm
+- `Broiler.VM.Profile.JavaScript.JsPath` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `872BFF`, PENDING
+  - Falsified if: Shape is set while Holder, Slot and Next are of another lookup
+- `Broiler.VM.Profile.JavaScript.JsPath.Shape` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `0EF8D3`, PENDING
+  - Falsified if: it is the shape of another object than the one the path was walked from
+- `Broiler.VM.Profile.JavaScript.JsPath.Holder` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `F956F5`, PENDING
+  - Falsified if: the property the path was walked to is another object's
+- `Broiler.VM.Profile.JavaScript.JsPath.Next` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `6F4CF0`, PENDING
+  - Falsified if: adding the property to an object of the first shape leads to another shape
+- `Broiler.VM.Profile.JavaScript.JsPath.Epoch` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `92FCD7`, PENDING
+  - Falsified if: it is later than the walk it dates
+- `Broiler.VM.Profile.JavaScript.JsPath.Slot` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `9A2C93`, PENDING
+  - Falsified if: the holder keeps another property in that slot
+- `Broiler.VM.Profile.JavaScript.JsRemembered` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `35C579`, PENDING
+  - Falsified if: it is read for an instruction other than the one it was written for
+- `Broiler.VM.Profile.JavaScript.JsRemembered.First` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `5D3DF7`, PENDING
+  - Falsified if: it is a path another instruction walked
+- `Broiler.VM.Profile.JavaScript.JsRemembered.Second` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `C4F834`, PENDING
+  - Falsified if: it is a path another instruction walked
+- `Broiler.VM.Profile.JavaScript.JsRemembered.Binding` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `CBBE77`, PENDING
+  - Falsified if: a later declaration of the name replaced it and the epoch did not move
+- `Broiler.VM.Profile.JavaScript.JsRemembered.Global` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `C68C50`, PENDING
+  - Falsified if: it is not the global object of the realm the name was looked up in
+- `Broiler.VM.Profile.JavaScript.JsEngine.Entry(JsProgram, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `63A886`, PENDING
+  - Falsified if: the entry answered still holds a path another instruction walked
+- `Broiler.VM.Profile.JavaScript.JsEngine.GetNamed(in JsValue, JsProgram, int, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `BEF549`, PENDING
+  - Falsified if: it answers another value than GetProperty
+- `Broiler.VM.Profile.JavaScript.JsEngine.LaidPath(JsObject, JsProgram, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `9994CA`, PENDING
+  - Falsified if: the way is one of another shape
+- `Broiler.VM.Profile.JavaScript.JsEngine.InSlots(JsObject, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `C20E72`, PENDING
+  - Falsified if: an object answers the name from anywhere but a slot and this answers true
+- `Broiler.VM.Profile.JavaScript.JsEngine.RememberRead(JsObject, JsProgram, int, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `6AD334`, PENDING
+  - Falsified if: it remembers a path past an object that answers the name, or that has no slots to go by
+- `Broiler.VM.Profile.JavaScript.JsEngine.Remember(JsProgram, int, in JsPath)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `C7A8A1`, PENDING
+  - Falsified if: the entry it writes keeps the binding or the global object of a global lookup beside the path
+- `Broiler.VM.Profile.JavaScript.JsEngine.SetNamed(in JsValue, JsProgram, int, string, in JsValue, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `AF9852`, PENDING
+  - Falsified if: it leaves the object otherwise than SetProperty would
+- `Broiler.VM.Profile.JavaScript.JsEngine.NothingRefuses(JsObject, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `15C495`, PENDING
+  - Falsified if: it answers true where a write would call a setter, reach a proxy, or be refused
+- `Broiler.VM.Profile.JavaScript.JsEngine.GetGlobal(JsProgram, int, string, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `19FF54`, PENDING
+  - Falsified if: it answers another value than the dispatch body's LoadGlobal
+- `Broiler.VM.Profile.JavaScript.JsEngine.SetGlobal(JsProgram, int, string, JsValue, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `9CADB7`, PENDING
+  - Falsified if: it writes otherwise than the dispatch body's StoreGlobal
+- `Broiler.VM.Profile.JavaScript.JsEngine.RememberGlobal(JsProgram, int, JsLexicalBinding?, JsPath)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Remembered.cs` - Security=High, Spec=none cited, `2F8260`, PENDING
+  - Falsified if: the entry it writes is dated before the lookup it records
+- `Broiler.VM.Profile.JavaScript.JsEngine.owed` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `D0DC29`, PENDING
+  - Falsified if: an engine answers its host with instructions run and never charged
+- `Broiler.VM.Profile.JavaScript.JsEngine.Settle()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `585425`, PENDING
+  - Falsified if: an instruction run is charged twice or not at all
+- `Broiler.VM.Profile.JavaScript.JsEngine.RunRows(JsActivation, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `AD26FE`, PENDING
+  - Falsified if: a frame this run pushed still stands when it returns or throws
+- `Broiler.VM.Profile.JavaScript.JsEngine.Handled(JsActivation, JsActivation)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `EE5F31`, PENDING
+  - Falsified if: it answers false while a handler of the run covers the instruction its frame stands at
+- `Broiler.VM.Profile.JavaScript.JsEngine.Return(JsActivation, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `74DF32`, PENDING
+  - Falsified if: an activation a frame still runs is given to another call
+- `Broiler.VM.Profile.JavaScript.JsEngine.Push(JsActivation, JsScriptFunction, JsValue, ReadOnlySpan<JsValue>, JsValue, JsObject?)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `52F858`, PENDING
+  - Falsified if: the function is entered with another receiver, scope, realm, referrer, depth or charge than a call through the host gives it
+- `Broiler.VM.Profile.JavaScript.JsEngine.Pop(JsActivation)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `53CA87`, PENDING
+  - Falsified if: something Push set is left as it was during the call
+- `Broiler.VM.Profile.JavaScript.JsEngine.Enters(JsScriptFunction, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `05AEC3`, PENDING
+  - Falsified if: a generator, an async function, a class constructor called without new, or a derived constructor is answered true
+- `Broiler.VM.Profile.JavaScript.JsEngine.Rows(JsActivation, ref JsActivation, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=Critical, Spec=none cited, `6A57C9`, PENDING
+  - Falsified if: an arm answers another value, another order of effects or another strictness than the dispatch body's arm
+- `Broiler.VM.Profile.JavaScript.JsEngine.StepOne(JsActivation)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `67C965`, PENDING
+  - Falsified if: it runs an instruction other than the one at the activation's offset
+- `Broiler.VM.Profile.JavaScript.JsEngine.Unwound(JsActivation)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `47F5EB`, PENDING
+  - Falsified if: the answer of the call is pushed anywhere but where the frame's own would have been
+- `Broiler.VM.Profile.JavaScript.JsEngine.Outward(JsEnvironment?, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `58B1CE`, PENDING
+  - Falsified if: it answers a record another number of steps out, or null for one that is there
+- `Broiler.VM.Profile.JavaScript.JsEngine.Compared(JsOpcode, in JsValue, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `A648C0`, PENDING
+  - Falsified if: it answers another truth value than the dispatch body's arm for the opcode pushes
+- `Broiler.VM.Profile.JavaScript.JsEngine.ComparedSlowly(JsOpcode, JsValue, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `8AF9FC`, PENDING
+  - Falsified if: it answers another truth value, or charges another amount, than the dispatch body's arm for the opcode
 - `Broiler.VM.Profile.JavaScript.JsEngine` in `src/Broiler.VM.Profile.JavaScript/JsEngine.ShadowRealm.cs` - Security=High, Spec=none cited, `7BBE7E`, PENDING
   - Falsified if: a function runs in a ShadowRealm with a host member, or anything but a primitive or a wrapper crosses its boundary
 - `Broiler.VM.Profile.JavaScript.JsEngine.CreateShadowRealm()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.ShadowRealm.cs` - Security=High, Spec=none cited, `C4010D`, PENDING
@@ -2024,10 +2457,18 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: two evaluations of one site answer different objects, two sites answer one object, or the answer is observably not frozen
 - `Broiler.VM.Profile.JavaScript.JsEngine.TemplateObject(JsProgram, int, ReadOnlySpan<JsValue>, ReadOnlySpan<JsValue>)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Templates.cs` - Security=High, Spec=none cited, `21AFAD`, PENDING
   - Falsified if: two evaluations of one site answer different objects, two sites answer one object, or the answer is observably not frozen
-- `Broiler.VM.Profile.JavaScript.JsEngine.nativeForm` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `05B362`, PENDING
-  - Falsified if: an engine built for one form runs a program of the other form
-- `Broiler.VM.Profile.JavaScript.JsEngine.valueForm` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `921708`, PENDING
-  - Falsified if: an engine built for the value form runs a baseline program's emitted code, or the reverse
+- `Broiler.VM.Profile.JavaScript.JsEngine.WritesPatterns` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` - Security=High, Spec=none cited, `D7B2F9`, PENDING
+  - Falsified if: it answers no in an instance whose units are run as machine code
+- `Broiler.VM.Profile.JavaScript.JsEngine.UniversalActivation` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` - Security=High, Spec=none cited, `378D29`, PENDING
+  - Falsified if: it is not the activation of the innermost run while a handler of that run executes
+- `Broiler.VM.Profile.JavaScript.JsEngine.RunUniversal(JsProgram, int, JsEnvironment?, JsValue, JsValue[], JsScriptFunction?, JsValue, JsCell?, JsFrame?, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` - Security=High, Spec=none cited, `007065`, PENDING
+  - Falsified if: an activation is entered at another instruction, height or scope than the interpreter would enter it at
+- `Broiler.VM.Profile.JavaScript.JsEngine.Quick(JsActivation, JsOpcode, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` - Security=High, Spec=none cited, `99A610`, PENDING
+  - Falsified if: an arm answers another value, another order of effects or another strictness than the dispatch body's arm
+- `Broiler.VM.Profile.JavaScript.JsEngine.Typed(JsActivation, ref UbcActivation, byte, ulong, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` - Security=High, Spec=none cited, `8A63FA`, PENDING
+  - Falsified if: a row answers another value than the JavaScript instruction it was written for gives the same operands
+- `Broiler.VM.Profile.JavaScript.JsEngine.RequireInstanceForm(JsProgram)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` - Security=Critical, Spec=none cited, `B0ABA7`, PENDING
+  - Falsified if: a guest-loaded program of the other form, or of the numeric manifest's machine code, runs in this instance
 - `Broiler.VM.Profile.JavaScript.JsEngine.Loader` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `67C7AE`, PENDING
   - Falsified if: a mediator is used outside the invocation that supplied it
 - `Broiler.VM.Profile.JavaScript.JsEngine.EndHostStep()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `39C37F`, PENDING
@@ -2036,8 +2477,6 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a program recursing past this bound terminates the process rather than throwing a catchable RangeError
 - `Broiler.VM.Profile.JavaScript.JsEngine.reportingDepth` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `DA5D1D`, PENDING
   - Falsified if: this stays set after the refusal has been thrown, so a later recursion is unbounded
-- `Broiler.VM.Profile.JavaScript.JsEngine.DirectCallCharge` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `5DBA5E`, PENDING
-  - Falsified if: a direct call is charged other than the instruction's unit and the call's four over its debt
 - `Broiler.VM.Profile.JavaScript.JsEngine.instanced` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `832748`, PENDING
   - Falsified if: two instances of one module key exist in one realm
 - `Broiler.VM.Profile.JavaScript.JsEngine.legacyFrames` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `0A03E0`, PENDING
@@ -2045,15 +2484,13 @@ written out, so a unit that becomes `High` joins it at the next generation.
 - `Broiler.VM.Profile.JavaScript.JsEngine.tail` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `4339E9`, PENDING
   - Falsified if: a tail call is left pending when the frame that made it has been answered for, or is made by any loop but the one that entered that frame
 - `Broiler.VM.Profile.JavaScript.IJsExecutionMode` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `7F0A56`, PENDING
-  - Falsified if: a mode's opcode is read by the dispatch loop for a mode that reads its opcode from the code
-- `Broiler.VM.Profile.JavaScript.IJsExecutionMode.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `A70DF0`, PENDING
-  - Falsified if: a per-opcode step answers an opcode other than the one its handler was installed for
-- `Broiler.VM.Profile.JavaScript.JsInterpreted` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `7881B9`, PENDING
+  - Falsified if: two modes share one compiled loop
+- `Broiler.VM.Profile.JavaScript.JsInterpreted` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `C77696`, PENDING
   - Falsified if: the loop instantiated over this mode stops before a return, a suspension or an escaping exception
-- `Broiler.VM.Profile.JavaScript.JsNativeEntry` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `9020C2`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEntryMode` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `1EFA23`, PENDING
   - Falsified if: the loop instantiated over this mode charges for or runs an instruction
-- `Broiler.VM.Profile.JavaScript.JsStepBlock` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `0FD013`, PENDING
-  - Falsified if: the loop instantiated over this mode stops at its first boundary, runs an instruction after a later boundary at which JsBaselineBlocks.StopsAfter holds, or stops at a later boundary at which it does not
+- `Broiler.VM.Profile.JavaScript.JsStepOne` in `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` - Security=High, Spec=none cited, `7C71EA`, PENDING
+  - Falsified if: the loop instantiated over this mode runs more than one instruction, or another than the one at the activation's offset
 - `Broiler.VM.Profile.JavaScript.JsEvalMap` in `src/Broiler.VM.Profile.JavaScript/JsEvalMap.cs` - Security=High, Spec=none cited, `66E8A0`, PENDING
   - Falsified if: a site, shape or declaration row reaches the executor without the verifier having checked it against the code and function tables
 - `Broiler.VM.Profile.JavaScript.JsEvalView` in `src/Broiler.VM.Profile.JavaScript/JsEvalMap.cs` - Security=High, Spec=none cited, `6138EF`, PENDING
@@ -2086,10 +2523,14 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a job runs on the caller's stack, or a job that throws ends the stepping
 - `Broiler.VM.Profile.JavaScript.JsEnvironment` in `src/Broiler.VM.Profile.JavaScript/JsFunction.cs` - Security=High, Spec=none cited, `D0AAD1`, PENDING
   - Falsified if: a lookup by name reaches a slot of a declarative record
-- `Broiler.VM.Profile.JavaScript.JsEnvironment.JsEnvironment(int, JsEnvironment?, JsEvalView)` in `src/Broiler.VM.Profile.JavaScript/JsFunction.cs` - Security=High, Spec=none cited, `A2ADAF`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEnvironment.JsEnvironment(int, JsEnvironment?, JsEvalView)` in `src/Broiler.VM.Profile.JavaScript/JsFunction.cs` - Security=High, Spec=none cited, `7A7A67`, PENDING
   - Falsified if: a boundary record is created with a parent other than the calling frame's current record
 - `Broiler.VM.Profile.JavaScript.JsEnvironment.EvalVariables` in `src/Broiler.VM.Profile.JavaScript/JsFunction.cs` - Security=High, Spec=none cited, `FF611F`, PENDING
   - Falsified if: a lookup by name reaches a slot of this record rather than a binding an evaluation introduced
+- `Broiler.VM.Profile.JavaScript.JsEnvironment.Move(JsMemory, ulong)` in `src/Broiler.VM.Profile.JavaScript/JsFunction.cs` - Security=High, Spec=none cited, `FE2AFA`, PENDING
+  - Falsified if: a slot is read from the record after it moved, or a second block is given to it
+- `Broiler.VM.Profile.JavaScript.JsEnvironment.IsReplaceable` in `src/Broiler.VM.Profile.JavaScript/JsFunction.cs` - Security=High, Spec=none cited, `5985AD`, PENDING
+  - Falsified if: it says so of a record that has more than its slots and what is around it
 - `Broiler.VM.Profile.JavaScript.JsFrame` in `src/Broiler.VM.Profile.JavaScript/JsGenerator.cs` - Security=High, Spec=none cited, `9F431B`, PENDING
   - Falsified if: a generator resumed after a suspension observes an operand stack, a scope chain or an instruction pointer other than the one it suspended with
 - `Broiler.VM.Profile.JavaScript.JsForcedReturn` in `src/Broiler.VM.Profile.JavaScript/JsGenerator.cs` - Security=High, Spec=none cited, `4AB7F8`, PENDING
@@ -2100,32 +2541,6 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an async call whose body is on the interpreter's stack is resumed again, or a suspended async call is reachable from anything the allowance is not already counting
 - `Broiler.VM.Profile.JavaScript.JsAsyncGenerator` in `src/Broiler.VM.Profile.JavaScript/JsGenerator.cs` - Security=High, Spec=none cited, `F8D803`, PENDING
   - Falsified if: two requests made before the first settles are answered out of order, or a request reaches a body that is already on the interpreter's stack
-- `Broiler.VM.Profile.JavaScript.JsHandleTable` in `src/Broiler.VM.Profile.JavaScript/JsHandleTable.cs` - Security=Critical, Spec=none cited, `1FF218`, PENDING
-  - Falsified if: TryResolve answers an object for a word whose entry was released since the word was issued, or a compaction releases an entry some live slab word, permanent entry or nursery handle names
-- `Broiler.VM.Profile.JavaScript.JsHandleTable.Free` in `src/Broiler.VM.Profile.JavaScript/JsHandleTable.cs` - Security=High, Spec=none cited, `560BED`, PENDING
-  - Falsified if: a slot in this state holds a value or is reissued while another slot answers its generation
-- `Broiler.VM.Profile.JavaScript.JsHandleTable.Live` in `src/Broiler.VM.Profile.JavaScript/JsHandleTable.cs` - Security=High, Spec=none cited, `008B26`, PENDING
-  - Falsified if: a slot in this state is released while a root names it
-- `Broiler.VM.Profile.JavaScript.JsHandleTable.Permanent` in `src/Broiler.VM.Profile.JavaScript/JsHandleTable.cs` - Security=High, Spec=none cited, `4F1233`, PENDING
-  - Falsified if: a slot in this state is released before the table is
-- `Broiler.VM.Profile.JavaScript.JsHandleTable.Retired` in `src/Broiler.VM.Profile.JavaScript/JsHandleTable.cs` - Security=High, Spec=none cited, `08FF61`, PENDING
-  - Falsified if: a slot in this state is reissued
-- `Broiler.VM.Profile.JavaScript.JsHandleTable.JsHandleTable(IJsWordRoots, bool, int)` in `src/Broiler.VM.Profile.JavaScript/JsHandleTable.cs` - Security=High, Spec=none cited, `622C5F`, PENDING
-  - Falsified if: a table is created whose compactions scan any slab other than its own instance's
-- `Broiler.VM.Profile.JavaScript.JsHandleTable.HandleFor(object, ushort, bool)` in `src/Broiler.VM.Profile.JavaScript/JsHandleTable.cs` - Security=Critical, Spec=none cited, `48DA47`, PENDING
-  - Falsified if: two live entries hold the same object, or the word answered is released by a compaction before the next safepoint
-- `Broiler.VM.Profile.JavaScript.JsHandleTable.TryResolve(ulong, out object?)` in `src/Broiler.VM.Profile.JavaScript/JsHandleTable.cs` - Security=Critical, Spec=none cited, `6E1598`, PENDING
-  - Falsified if: this answers true for a word whose index, generation or tag differs from a holding entry's, or answers an object other than the one the word was issued for
-- `Broiler.VM.Profile.JavaScript.JsHandleTable.Safepoint()` in `src/Broiler.VM.Profile.JavaScript/JsHandleTable.cs` - Security=Critical, Spec=none cited, `32CA5F`, PENDING
-  - Falsified if: under handle-stress a safepoint returns without a compaction having run
-- `Broiler.VM.Profile.JavaScript.JsHandleTable.Compact()` in `src/Broiler.VM.Profile.JavaScript/JsHandleTable.cs` - Security=Critical, Spec=none cited, `B3E6A0`, PENDING
-  - Falsified if: an entry named by a live slab word, a nursery handle or a permanent entry is released, or an entry named by none of them survives
-- `Broiler.VM.Profile.JavaScript.JsHandleTable.MarkRoot(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsHandleTable.cs` - Security=Critical, Spec=none cited, `0860FA`, PENDING
-  - Falsified if: a live handle word whose entry does not hold a value is passed over without a defect
-- `Broiler.VM.Profile.JavaScript.JsHandleTable.Allocate()` in `src/Broiler.VM.Profile.JavaScript/JsHandleTable.cs` - Security=High, Spec=none cited, `D415C5`, PENDING
-  - Falsified if: a slot is answered that is live, permanent or retired
-- `Broiler.VM.Profile.JavaScript.JsHandleTable.Release(int)` in `src/Broiler.VM.Profile.JavaScript/JsHandleTable.cs` - Security=Critical, Spec=none cited, `68B984`, PENDING
-  - Falsified if: a released slot keeps its generation, keeps its reference, or is reissued after its generation wrapped to zero
 - `Broiler.VM.Profile.JavaScript.JsHostObject` in `src/Broiler.VM.Profile.JavaScript/JsHostObject.cs` - Security=High, Spec=none cited, `5BF8DC`, PENDING
   - Falsified if: a handler is consulted for a name this object's own storage already holds
 - `Broiler.VM.Profile.JavaScript.JsHostObject.TryGetOwnProperty(string, out JsProperty)` in `src/Broiler.VM.Profile.JavaScript/JsHostObject.cs` - Security=High, Spec=none cited, `0A2ACE`, PENDING
@@ -2242,62 +2657,162 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a request settles its promise twice, or settles it outside a step of its own realm
 - `Broiler.VM.Profile.JavaScript.IJsHostModuleLoader` in `src/Broiler.VM.Profile.JavaScript/JsHostValue.cs` - Security=High, Spec=none cited, `F28A83`, PENDING
   - Falsified if: a deferred import reaches the realm without the artifact provider and the core's verification
+- `Broiler.VM.Profile.JavaScript.JsMemory.Collect()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `B95B2B`, PENDING
+  - Falsified if: it is called while a routine holds a cell's word that no root names
+- `Broiler.VM.Profile.JavaScript.JsMemory.Once()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `88BE30`, PENDING
+  - Falsified if: a block or a handle the guest or managed code reaches is given back
+- `Broiler.VM.Profile.JavaScript.JsMemory.Frames(byte*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `ACA1D6`, PENDING
+  - Falsified if: a frame that stands is not visited, or a cell of one is not
+- `Broiler.VM.Profile.JavaScript.JsMemory.Mark(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `37BC24`, PENDING
+  - Falsified if: something met is not marked, or a faint block is taken for one the guest reaches
+- `Broiler.VM.Profile.JavaScript.JsMemory.Heal(JsValueCell*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `DF20D2`, PENDING
+  - Falsified if: the cell names another object afterwards, or a block emitted code may not read yet
+- `Broiler.VM.Profile.JavaScript.JsMemory.Drain()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `CA24C2`, PENDING
+  - Falsified if: a reference in a marked block is not followed
+- `Broiler.VM.Profile.JavaScript.JsMemory.Laid(byte*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `7E0C59`, PENDING
+  - Falsified if: a value of the object is not followed, or a cell a remembered lookup reads is no root
+- `Broiler.VM.Profile.JavaScript.JsMemory.Stored(byte*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `B718F2`, PENDING
+  - Falsified if: a block of cells is given back while a laid block names it
+- `Broiler.VM.Profile.JavaScript.JsMemory.Inquire(int, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `8529FC`, PENDING
+  - Falsified if: a stand-in somebody could tell from another is let go of, or one that lives is taken for gone
+- `Broiler.VM.Profile.JavaScript.JsMemory.Stand(int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `DEECD6`, PENDING
+  - Falsified if: the table goes on holding a stand-in whose block only managed code reaches
+- `Broiler.VM.Profile.JavaScript.JsMemory.Unkeep()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `504F6B`, PENDING
+  - Falsified if: a block is taken for one that was kept, or for one that was not, wrongly
+- `Broiler.VM.Profile.JavaScript.JsMemory.Claim(ulong, out byte*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `F4DB8B`, PENDING
+  - Falsified if: a block the guest reaches is made faint
+- `Broiler.VM.Profile.JavaScript.JsMemory.Keep(JsScriptFunction)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `85AC59`, PENDING
+  - Falsified if: something a faint block names is held by nobody
+- `Broiler.VM.Profile.JavaScript.JsMemory.Keep(JsEnvironment)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `20456C`, PENDING
+  - Falsified if: something a faint block names is held by nobody
+- `Broiler.VM.Profile.JavaScript.JsMemory.Keep(JsObject)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `33C0F2`, PENDING
+  - Falsified if: something a faint block names is held by nobody
+- `Broiler.VM.Profile.JavaScript.JsMemory.Keep(JsValueCell*, object?)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `F56D37`, PENDING
+  - Falsified if: something a faint block names is held by nobody
+- `Broiler.VM.Profile.JavaScript.JsMemory.Firm(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `781AF0`, PENDING
+  - Falsified if: a faint block is read while the table does not hold what it names
+- `Broiler.VM.Profile.JavaScript.JsMemory.Tables()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `558304`, PENDING
+  - Falsified if: the rows of a program a frame or a block names are let go of
+- `Broiler.VM.Profile.JavaScript.JsMemory.StandInOf(uint)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `DC4B28`, PENDING
+  - Falsified if: it is an offset emitted code writes something else to
+- `Broiler.VM.Profile.JavaScript.JsMemory.Layouts()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `5747E8`, PENDING
+  - Falsified if: a number is given out again while a block or an instruction names it
+- `Broiler.VM.Profile.JavaScript.JsMemory.Sweep()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `41D13F`, PENDING
+  - Falsified if: a marked block is given back
+- `Broiler.VM.Profile.JavaScript.JsMemory.Release(byte*, uint, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `399982`, PENDING
+  - Falsified if: a generation is used again
+- `Broiler.VM.Profile.JavaScript.JsMemory.Handles()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` - Security=High, Spec=none cited, `B10E49`, PENDING
+  - Falsified if: a handle that was reached is given back
+- `Broiler.VM.Profile.JavaScript.JsLaid` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `CB41F9`, PENDING
+  - Falsified if: two objects have one, or an object has the place of a block that was given back
+- `Broiler.VM.Profile.JavaScript.JsMemory.layouts` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `7E5AAA`, PENDING
+  - Falsified if: a number names another shape than the blocks that carry it were given
+- `Broiler.VM.Profile.JavaScript.JsMemory.NumberOf(JsShape)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `159FF7`, PENDING
+  - Falsified if: two shapes have one number
+- `Broiler.VM.Profile.JavaScript.JsMemory.Open(JsObject)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `4B39E9`, PENDING
+  - Falsified if: a cell of a faint block is read
+- `Broiler.VM.Profile.JavaScript.JsMemory.ReferenceTo(JsObject)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `CF1684`, PENDING
+  - Falsified if: the object is laid as another kind than it is, or a value of its is lost
+- `Broiler.VM.Profile.JavaScript.JsMemory.MoveIn(JsObject, JsArray?)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `2600A1`, PENDING
+  - Falsified if: a slot or an element is not where the object finds it afterwards
+- `Broiler.VM.Profile.JavaScript.JsMemory.MoveInRaw(JsTypedArray)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `79DB11`, PENDING
+  - Falsified if: the block names bytes that are not the array's, or more of them than it has
+- `Broiler.VM.Profile.JavaScript.JsMemory.Empty(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `242903`, PENDING
+  - Falsified if: emitted code reads an element of it afterwards
+- `Broiler.VM.Profile.JavaScript.JsMemory.NewListed(JsShape, int, out JsValueCell*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `CC0F5E`, PENDING
+  - Falsified if: an element is left unwritten
+- `Broiler.VM.Profile.JavaScript.JsMemory.Plain(int, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `C87D94`, PENDING
+  - Falsified if: a field holds what the block held before
+- `Broiler.VM.Profile.JavaScript.JsMemory.Listed(int, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `336D6F`, PENDING
+  - Falsified if: it has an element nobody wrote
+- `Broiler.VM.Profile.JavaScript.JsMemory.Cells(long, out int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `2C339A`, PENDING
+  - Falsified if: more cells are said to be there than are
+- `Broiler.VM.Profile.JavaScript.JsMemory.Spread(byte*, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `145F79`, PENDING
+  - Falsified if: a field is lost, or the block still names its old cells
+- `Broiler.VM.Profile.JavaScript.JsMemory.Extend(byte*, long, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `4B7F72`, PENDING
+  - Falsified if: an element is lost, or the block still names its old cells
+- `Broiler.VM.Profile.JavaScript.JsMemory.ObjectOf(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `F57C37`, PENDING
+  - Falsified if: one block has two stand-ins, or its stand-in another prototype or kind than its layout says
+- `Broiler.VM.Profile.JavaScript.JsMemory.Reshape(JsObject, JsShape?)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `940385`, PENDING
+  - Falsified if: emitted code may add a field by itself to an object that does not grow alone
+- `Broiler.VM.Profile.JavaScript.JsMemory.Rooms(JsObject, byte*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `21B5D5`, PENDING
+  - Falsified if: emitted code may add a field or an element to an object that does not take one, or that others inherit from
+- `Broiler.VM.Profile.JavaScript.JsMemory.Room(JsObject, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `5E441E`, PENDING
+  - Falsified if: a field behind the last is written where there is no space for one
+- `Broiler.VM.Profile.JavaScript.JsMemory.ReadField(JsObject, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `7E4A57`, PENDING
+  - Falsified if: a field of another object is read
+- `Broiler.VM.Profile.JavaScript.JsMemory.WriteField(JsObject, int, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `DA745E`, PENDING
+  - Falsified if: a field of another object is written
+- `Broiler.VM.Profile.JavaScript.JsMemory.FieldAt(JsObject, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `6070AE`, PENDING
+  - Falsified if: the field is another
+- `Broiler.VM.Profile.JavaScript.JsMemory.CellOf(JsLexicalBinding)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `1CB420`, PENDING
+  - Falsified if: the binding and the cell hold different values afterwards
+- `Broiler.VM.Profile.JavaScript.JsMemory.ReadElement(JsArray, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `2EFE79`, PENDING
+  - Falsified if: an element past those there are is read
+- `Broiler.VM.Profile.JavaScript.JsMemory.WriteElement(JsArray, int, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `A348F6`, PENDING
+  - Falsified if: an element past those there are is written
+- `Broiler.VM.Profile.JavaScript.JsMemory.ElementOf(byte*, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `731FEE`, PENDING
+  - Falsified if: it answers a cell that is no element of the array
+- `Broiler.VM.Profile.JavaScript.JsMemory.AddElement(JsArray, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` - Security=High, Spec=none cited, `D8E564`, PENDING
+  - Falsified if: the element is not the last afterwards, or an earlier one changed
+- `Broiler.VM.Profile.JavaScript.JsMemory.Ask(JsValueCell*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` - Security=High, Spec=none cited, `73FA56`, PENDING
+  - Falsified if: the units laid out are not the text's
+- `Broiler.VM.Profile.JavaScript.JsMemory.Join(JsValueCell*, JsValueCell*, string)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` - Security=High, Spec=none cited, `DD50FA`, PENDING
+  - Falsified if: a unit of a text that is there already changes, or the new one is not the two behind each other
+- `Broiler.VM.Profile.JavaScript.JsMemory.One(char)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` - Security=High, Spec=none cited, `A0FBAB`, PENDING
+  - Falsified if: the handle is another text's
+- `Broiler.VM.Profile.JavaScript.JsMemory.Acts(JsNativeFunction)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` - Security=High, Spec=none cited, `3F5CD8`, PENDING
+  - Falsified if: another function is found under the act, or one of another realm
+- `Broiler.VM.Profile.JavaScript.JsMemory.Lasting()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` - Security=High, Spec=none cited, `E9C1BC`, PENDING
+  - Falsified if: a handle in one of the tables is given back
+- `Broiler.VM.Profile.JavaScript.JsMemory.Note(ulong, JsType, string, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` - Security=High, Spec=none cited, `DCA2C0`, PENDING
+  - Falsified if: another owner's note, or another property's, is at the offset
+- `Broiler.VM.Profile.JavaScript.JsMemory.Noted()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` - Security=High, Spec=none cited, `3CA7C6`, PENDING
+  - Falsified if: a note is read whose value was given back, or a note keeps the object it is about
+- `Broiler.VM.Profile.JavaScript.JsValueCell.Lies()` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `837C5A`, PENDING
+  - Falsified if: it answers true in a process where emitted code would find a cell's number or tag elsewhere
+- `Broiler.VM.Profile.JavaScript.JsProgramRows.Forget(byte[])` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `14792E`, PENDING
+  - Falsified if: an instruction remembers such a number afterwards
+- `Broiler.VM.Profile.JavaScript.JsMemory` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `E05D48`, PENDING
+  - Falsified if: a block or a handle something can still reach is given back
+- `Broiler.VM.Profile.JavaScript.JsMemory.JsMemory(JsEngine, IVmMeter, bool)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `E3C5CB`, PENDING
+  - Falsified if: emitted code finds a free block, a domain or a receiver of another instance's there
+- `Broiler.VM.Profile.JavaScript.JsMemory.Aligned(int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `71481D`, PENDING
+  - Falsified if: the address is one the .NET collector may move, or the array can be let go of before the instance is
+- `Broiler.VM.Profile.JavaScript.JsMemory.Take(int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `1032F3`, PENDING
+  - Falsified if: a block is answered that somebody else has
+- `Broiler.VM.Profile.JavaScript.JsMemory.Chunk(int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `822F70`, PENDING
+  - Falsified if: memory is taken that neither allowance was asked for, or a block's address does not fit a reference
+- `Broiler.VM.Profile.JavaScript.JsMemory.Room(byte*, int, out nint)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `1863D9`, PENDING
+  - Falsified if: a frame is placed over one that still stands, or past the end of its segment
+- `Broiler.VM.Profile.JavaScript.JsMemory.Enlist(object, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `21345B`, PENDING
+  - Falsified if: the handle names an entry that is still another's
+- `Broiler.VM.Profile.JavaScript.JsMemory.Read(JsValueCell*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `A460D0`, PENDING
+  - Falsified if: a cell is read as another value than was written to it
+- `Broiler.VM.Profile.JavaScript.JsMemory.StandIn(int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `B44ACD`, PENDING
+  - Falsified if: two stand-ins stand for one block
+- `Broiler.VM.Profile.JavaScript.JsMemory.Stand(byte*, int, ulong, object)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `3C7D69`, PENDING
+  - Falsified if: two stand-ins stand for one block
+- `Broiler.VM.Profile.JavaScript.JsMemory.ReferenceTo(JsScriptFunction)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `8BD016`, PENDING
+  - Falsified if: a function or a scope gets a second block, or a faint one is answered
+- `Broiler.VM.Profile.JavaScript.JsMemory.TryClosure(JsProgram, int, ulong, JsValueCell*, uint, JsValueCell*)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `0E9DB6`, PENDING
+  - Falsified if: a function is made without a managed object that needs more than its block holds
+- `Broiler.VM.Profile.JavaScript.JsMemory.FunctionOf(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `AA8AD8`, PENDING
+  - Falsified if: managed code is given another object for a block than the one that stands for it
+- `Broiler.VM.Profile.JavaScript.JsMemory.ReferenceTo(JsEnvironment)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `FF9E5A`, PENDING
+  - Falsified if: a function or a scope gets a second block, or a faint one is answered
+- `Broiler.VM.Profile.JavaScript.JsMemory.RecordFrom(int, ulong, JsValueCell*, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `2E6E7F`, PENDING
+  - Falsified if: a slot of the new record is left as the block was found
+- `Broiler.VM.Profile.JavaScript.JsMemory.SlotOf(ulong, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `B84D31`, PENDING
+  - Falsified if: a cell outside the record is answered
+- `Broiler.VM.Profile.JavaScript.JsMemory.EnvironmentOf(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `B866ED`, PENDING
+  - Falsified if: managed code is given another object for a record than the one that stands for it
 - `Broiler.VM.Profile.JavaScript.JsNativeAbiObservation` in `src/Broiler.VM.Profile.JavaScript/JsNativeAbi.cs` - Security=High, Spec=none cited, `AB829C`, PENDING
   - Falsified if: a field here reports something the trampoline did not record
 - `Broiler.VM.Profile.JavaScript.JsNativeAbi` in `src/Broiler.VM.Profile.JavaScript/JsNativeAbi.cs` - Security=Critical, Spec=none cited, `2AA164`, PENDING
   - Falsified if: any product execution path calls this, or a mapping it makes is writable and executable at once
 - `Broiler.VM.Profile.JavaScript.JsNativeAbi.Run(ReadOnlySpan<byte>, uint, uint, int, int, double[], long, int)` in `src/Broiler.VM.Profile.JavaScript/JsNativeAbi.cs` - Security=Critical, Spec=none cited, `08BF85`, PENDING
   - Falsified if: this reports a stack pointer the trampoline did not record, or it returns without releasing the mapping
-- `Broiler.VM.Profile.JavaScript.JsNativeAbi.RunBaseline(ReadOnlySpan<byte>, uint, uint, uint, Span<long>)` in `src/Broiler.VM.Profile.JavaScript/JsNativeAbi.cs` - Security=Critical, Spec=none cited, `A3F62D`, PENDING
-  - Falsified if: this records a handler stack pointer the stub did not write, sends a slot anywhere but the stub, or returns without releasing the mapping
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=Critical, Spec=none cited, `7BCAA8`, PENDING
-  - Falsified if: a handler reaches an activation other than the one whose emitted frame is innermost on its thread, or an object a handler touches is reachable only from an emitted frame
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.cookies` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=High, Spec=none cited, `2F3773`, PENDING
-  - Falsified if: two activations are ever given the same cookie
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.current` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=Critical, Spec=none cited, `70BD12`, PENDING
-  - Falsified if: this names an activation while no emitted code of that activation is on this thread's stack
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.JsNativeActivation(JsEngine, JsProgram, int, JsEnvironment?, JsValue, JsValue[], JsScriptFunction?, JsValue, JsCell?, JsFrame?)` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=High, Spec=none cited, `3F3C6C`, PENDING
-  - Falsified if: an activation is created with a cookie another activation already holds, or with entry values other than the ones the dispatch loop was called with
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.Code` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=High, Spec=none cited, `975847`, PENDING
-  - Falsified if: this is any array other than the program's own code section
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.Cookie` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=High, Spec=none cited, `73BB14`, PENDING
-  - Falsified if: a handler acts on this activation for a frame whose cookie differs
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.Stack` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=High, Spec=none cited, `5C6FE1`, PENDING
-  - Falsified if: a step runs over a stack other than the one the entry built or borrowed from the frame
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.Scopes` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=High, Spec=none cited, `A0CC86`, PENDING
-  - Falsified if: a step runs over a scope list other than the one the entry built or borrowed from the frame
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.Sp` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=High, Spec=none cited, `1FED1E`, PENDING
-  - Falsified if: a step starts at a height other than the one the previous step or the entry stopped at
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.Pc` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=Critical, Spec=none cited, `4E6E02`, PENDING
-  - Falsified if: a handler starts a step at any offset other than this one
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.Exited` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=High, Spec=none cited, `05335F`, PENDING
-  - Falsified if: a handler runs an instruction after the activation exited
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.Segment` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=Critical, Spec=none cited, `61730A`, PENDING
-  - Falsified if: a value step reads or writes words of a segment other than the one the activation's region was opened in, or runs after the region was closed
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.SlabFrame` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=Critical, Spec=none cited, `A73741`, PENDING
-  - Falsified if: this names any header other than the one the entry opened for this activation
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.Plan` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=Critical, Spec=none cited, `684ECC`, PENDING
-  - Falsified if: a value step of this activation reads a plan other than the one of its own unit the template scan held the payload to
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.Landed` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=High, Spec=none cited, `3B3559`, PENDING
-  - Falsified if: a step that landed leaves this false, or one that did not land leaves it true
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.Pending` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=High, Spec=none cited, `C651DA`, PENDING
-  - Falsified if: an exception a step caught is dropped rather than raised by the managed frame that entered the emitted code
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.Caller` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=Critical, Spec=none cited, `275E20`, PENDING
-  - Falsified if: a direct callee runs with no caller named, or names one other than the activation whose call site entered it
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.Current` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=Critical, Spec=none cited, `859662`, PENDING
-  - Falsified if: this is written anywhere but around the one call that enters emitted code, or is not restored when that call returns
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.Step<TMode>(JsBaselineFrame*, int, JsOpcode)` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=Critical, Spec=none cited, `CD2AD0`, PENDING
-  - Falsified if: a step starts at an offset, with an opcode or for an activation other than what the managed side computed, or an exception escapes into emitted code
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.StepValue<TMode>(JsValueFrame*, int, JsOpcode)` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=Critical, Spec=none cited, `F529D6`, PENDING
-  - Falsified if: a value step starts at an offset that is not a reached instruction start of its activation's unit, with an opcode or for an activation other than the emitted code's own, runs with no open region, runs before its debt is charged, leaves a word the arm wrote unencoded or unpublished, or lets an exception escape into emitted code
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.SettleValue(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=Critical, Spec=none cited, `AB8FE4`, PENDING
-  - Falsified if: a settlement answers an offset other than the one it was handed, runs an instruction, writes a word, or leaves a debt it was handed uncharged without parking the refusal
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.PrepareCall<TMode>(JsValueFrame*, int, JsValueFrame*)` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=Critical, Spec=none cited, `B9A0C6`, PENDING
-  - Falsified if: a direct call is prepared for a call site whose checks fail, for a callee the ordinary helper should call, without its debt charged, or answers the direct call with the thread slot naming anything but the prepared callee; or anything but the direct call escapes into emitted code
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.FinishCall(JsValueFrame*, int, JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=Critical, Spec=none cited, `BD21F8`, PENDING
-  - Falsified if: it acts for a callee or a caller whose cookie is not its context's, leaves the thread slot naming the callee, leaves the callee's region, depth or referrer taken, writes the answer anywhere but the call's own output slot, or lets an exception escape into emitted code
-- `Broiler.VM.Profile.JavaScript.JsNativeActivation.RaiseAt(JsNativeActivation, int, int, int, Exception)` in `src/Broiler.VM.Profile.JavaScript/JsNativeActivation.cs` - Security=Critical, Spec=none cited, `4C6DD2`, PENDING
-  - Falsified if: an exception lands where the interpreter's filter would not land it, one it would land is parked, it is thrown again to land, or a landing's words are left unencoded or unpublished
 - `Broiler.VM.Profile.JavaScript.JsNativeInstance` in `src/Broiler.VM.Profile.JavaScript/JsNativeExecution.cs` - Security=Critical, Spec=none cited, `2874CD`, PENDING
   - Falsified if: anything reachable from this instance holds a managed reference emitted code can dereference
 - `Broiler.VM.Profile.JavaScript.JsNativeInstance.OperandSlabSlots` in `src/Broiler.VM.Profile.JavaScript/JsNativeExecution.cs` - Security=High, Spec=none cited, `A12001`, PENDING
@@ -2326,7 +2841,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: this names a convention other than the one this process actually uses
 - `Broiler.VM.Profile.JavaScript.JsNativeExecution.Instantiate(JsProgram, IVmExecutionEnvironment)` in `src/Broiler.VM.Profile.JavaScript/JsNativeExecution.cs` - Security=Critical, Spec=none cited, `DC113E`, PENDING
   - Falsified if: an artifact emitted for another architecture is instantiated
-- `Broiler.VM.Profile.JavaScript.JsNativeExecution.Invoke(VmProfileId, JsNativeInstance, in VmInvocationRequest)` in `src/Broiler.VM.Profile.JavaScript/JsNativeExecution.cs` - Security=Critical, Spec=none cited, `9F6FE5`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsNativeExecution.Invoke(VmProfileId, JsNativeInstance, in VmInvocationRequest, Broiler.VM.Ubc.UbcInstructionCounts?)` in `src/Broiler.VM.Profile.JavaScript/JsNativeExecution.cs` - Security=Critical, Spec=none cited, `F1ACFA`, PENDING
   - Falsified if: a value is reported that the emitted code did not leave in the frame's first operand slot
 - `Broiler.VM.Profile.JavaScript.JsNativeExecution.TryFindSymbol(JsProgram, uint, out uint)` in `src/Broiler.VM.Profile.JavaScript/JsNativeExecution.cs` - Security=High, Spec=none cited, `B97A49`, PENDING
   - Falsified if: an offset is returned for a unit the symbol table does not name
@@ -2334,16 +2849,78 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a completion of undefined is reported as a Number, or a Number as undefined
 - `Broiler.VM.Profile.JavaScript.JsNativeExecution.TypeOf(double)` in `src/Broiler.VM.Profile.JavaScript/JsNativeExecution.cs` - Security=High, Spec=none cited, `0FC6E8`, PENDING
   - Falsified if: this disagrees with what the interpreter's typeof answers for the same value
+- `Broiler.VM.Profile.JavaScript.JsObject.shape` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `0BF1C8`, PENDING
+  - Falsified if: it is the shape of an object laid out otherwise, or stays after a change to a table this object owns
+- `Broiler.VM.Profile.JavaScript.JsObject.laid` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `045563`, PENDING
+  - Falsified if: it is set while a slot of this object still holds a value, or is another object's
+- `Broiler.VM.Profile.JavaScript.JsObject.inherited` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `1EF216`, PENDING
+  - Falsified if: an object is another's prototype and this is not set
+- `Broiler.VM.Profile.JavaScript.JsObject.LayoutKind` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `C46855`, PENDING
+  - Falsified if: a type whose own-property members are not this class's answers Plain
+- `Broiler.VM.Profile.JavaScript.JsObject.Shape` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `D9AF3F`, PENDING
+  - Falsified if: it is a shape the object had before its last change of layout
+- `Broiler.VM.Profile.JavaScript.JsObject.Near` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `58055C`, PENDING
+  - Falsified if: it is not null for a laid object
+- `Broiler.VM.Profile.JavaScript.JsObject.NearSlot(int)` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `029537`, PENDING
+  - Falsified if: the caller did not find the shape by Near
+- `Broiler.VM.Profile.JavaScript.JsObject.GrowsAlone` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `916AAF`, PENDING
+  - Falsified if: it says so of a prototype, or of an object that takes no property
+- `Broiler.VM.Profile.JavaScript.JsObject.Inherited()` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `8BFD2E`, PENDING
+  - Falsified if: an object that has served as a prototype has changed and the epoch stands
+- `Broiler.VM.Profile.JavaScript.JsObject.IsReplaceable` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `125389`, PENDING
+  - Falsified if: it says so of an object with a state of its own, or whose identity somebody who does not hold it remembers
+- `Broiler.VM.Profile.JavaScript.JsObject.Inherit()` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `006CC9`, PENDING
+  - Falsified if: emitted code may still add a property to a prototype by itself
+- `Broiler.VM.Profile.JavaScript.JsObject.Move(JsLaid)` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `29834B`, PENDING
+  - Falsified if: a slot was not copied, or a value is still read from here
+- `Broiler.VM.Profile.JavaScript.JsObject.Seen()` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `775202`, PENDING
+  - Falsified if: the shape answered is another object's of another layout
+- `Broiler.VM.Profile.JavaScript.JsObject.Slot(int)` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `728A75`, PENDING
+  - Falsified if: the slot is not one of the shape the caller compared
+- `Broiler.VM.Profile.JavaScript.JsObject.RootUnder(JsObject, JsShapeKind)` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `8AC756`, PENDING
+  - Falsified if: the shape answered is of another kind or prototype
+- `Broiler.VM.Profile.JavaScript.JsObject.Put(int, in JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `BBAA3E`, PENDING
+  - Falsified if: the slot is not one of the shape the caller compared
+- `Broiler.VM.Profile.JavaScript.JsObject.FindData(string, out bool)` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `F9C569`, PENDING
+  - Falsified if: it answers a slot for an accessor, or says a read-only property may be written
+- `Broiler.VM.Profile.JavaScript.JsObject.Grow(JsShape, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `28622C`, PENDING
+  - Falsified if: the object did not have the shape next was reached from, or could not take a property
+- `Broiler.VM.Profile.JavaScript.JsObject.Rooted()` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `4C9DC4`, PENDING
+  - Falsified if: the shape answered is of another kind or prototype than the object's
+- `Broiler.VM.Profile.JavaScript.JsObject.Find(string, out JsPropertyAttributes)` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `3B2443`, PENDING
+  - Falsified if: it answers a slot whose key is another, or a slot past the object's own count
+- `Broiler.VM.Profile.JavaScript.JsObject.TakeTable()` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `F12A23`, PENDING
+  - Falsified if: the table shares an array with the shape the object leaves
+- `Broiler.VM.Profile.JavaScript.JsObject.Relaid()` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `5A56FA`, PENDING
+  - Falsified if: a remembered lookup still matches the object, or one that inherits from it
 - `Broiler.VM.Profile.JavaScript.JsMappedArguments` in `src/Broiler.VM.Profile.JavaScript/JsObject.cs` - Security=High, Spec=none cited, `0C7FAE`, PENDING
   - Falsified if: a mapped index answers a value other than its parameter's current binding, or a deleted, accessor-replaced or non-writable index still writes or reads the parameter
-- `Broiler.VM.Profile.JavaScript.JsProgram.NativeValueImage` in `src/Broiler.VM.Profile.JavaScript/JsProgram.cs` - Security=High, Spec=none cited, `CD352E`, PENDING
-  - Falsified if: this differs from the image the verifier scanned and re-emitted the value-form payload against
-- `Broiler.VM.Profile.JavaScript.JsProgram.ValuePlan(int)` in `src/Broiler.VM.Profile.JavaScript/JsProgram.cs` - Security=Critical, Spec=none cited, `F5F5D6`, PENDING
-  - Falsified if: it answers a plan other than the one the template scan held the unit's payload to, or replaces a published plan
-- `Broiler.VM.Profile.JavaScript.JsProgram.NativeValueForm` in `src/Broiler.VM.Profile.JavaScript/JsProgram.cs` - Security=High, Spec=none cited, `942D8A`, PENDING
-  - Falsified if: this differs from the form byte of the emitted code section the verifier scanned
-- `Broiler.VM.Profile.JavaScript.JsProgram.NativePage` in `src/Broiler.VM.Profile.JavaScript/JsProgram.cs` - Security=Critical, Spec=none cited, `F05E06`, PENDING
-  - Falsified if: this is written more than once for one program, or holds a mapping that is not armed
+- `Broiler.VM.Profile.JavaScript.JsOperandReads` in `src/Broiler.VM.Profile.JavaScript/JsOperandReads.cs` - Security=Critical, Spec=none cited, `E5301D`, PENDING
+  - Falsified if: an instruction reads or pops an operand this does not say
+- `Broiler.VM.Profile.JavaScript.JsOperandReads.ReadDepth(byte[], int)` in `src/Broiler.VM.Profile.JavaScript/JsOperandReads.cs` - Security=Critical, Spec=none cited, `5C2997`, PENDING
+  - Falsified if: for some opcode the arm reads a slot deeper than the depth this answers
+- `Broiler.VM.Profile.JavaScript.JsOperandReads.Depth(JsOpcode, uint, int)` in `src/Broiler.VM.Profile.JavaScript/JsOperandReads.cs` - Security=Critical, Spec=none cited, `790494`, PENDING
+  - Falsified if: for some opcode the arm reads a slot deeper than the depth this answers
+- `Broiler.VM.Profile.JavaScript.JsOperandReads.Pops(byte[], int)` in `src/Broiler.VM.Profile.JavaScript/JsOperandReads.cs` - Security=High, Spec=none cited, `0FA930`, PENDING
+  - Falsified if: it answers other than JsOpcodes.TryDescribe's pops for the instruction and its operand
+- `Broiler.VM.Profile.JavaScript.JsOperandReads.FixedPops` in `src/Broiler.VM.Profile.JavaScript/JsOperandReads.cs` - Security=High, Spec=none cited, `FF9330`, PENDING
+  - Falsified if: an entry other than minus one differs from TryDescribe's pops for some operand of that opcode
+- `Broiler.VM.Profile.JavaScript.JsOperandReads.FixedReads` in `src/Broiler.VM.Profile.JavaScript/JsOperandReads.cs` - Security=High, Spec=none cited, `63C412`, PENDING
+  - Falsified if: an entry other than minus one differs from the read depth the slow path answers for some operand of that opcode
+- `Broiler.VM.Profile.JavaScript.JsOperandReads.BuildFixed(bool)` in `src/Broiler.VM.Profile.JavaScript/JsOperandReads.cs` - Security=High, Spec=none cited, `D2B3E8`, PENDING
+  - Falsified if: an opcode whose count varies with its operand gets an entry other than minus one
+- `Broiler.VM.Profile.JavaScript.JsOperandReads.Pops(JsOpcode, uint)` in `src/Broiler.VM.Profile.JavaScript/JsOperandReads.cs` - Security=High, Spec=none cited, `BA50DF`, PENDING
+  - Falsified if: it answers a count for an opcode TryDescribe does not describe
+- `Broiler.VM.Profile.JavaScript.JsOperandReads.Operand(byte[], int, JsOpcode)` in `src/Broiler.VM.Profile.JavaScript/JsOperandReads.cs` - Security=High, Spec=none cited, `F7D4AE`, PENDING
+  - Falsified if: for some operand shape it answers other than the verifier's decoding of the same bytes
+- `Broiler.VM.Profile.JavaScript.JsPattern.Read(RegexProgram, Action?)` in `src/Broiler.VM.Profile.JavaScript/JsPattern.cs` - Security=High, Spec=none cited, `FFACC6`, PENDING
+  - Falsified if: a step of the library's program becomes one that matches or costs otherwise
+- `Broiler.VM.Profile.JavaScript.JsPattern.Read(RegexStrings)` in `src/Broiler.VM.Profile.JavaScript/JsPattern.cs` - Security=High, Spec=none cited, `75BDCA`, PENDING
+  - Falsified if: a step of the library's program becomes one that matches or costs otherwise
+- `Broiler.VM.Profile.JavaScript.JsPattern.Ignoring(ReadOnlySpan<int>, bool, bool)` in `src/Broiler.VM.Profile.JavaScript/JsPattern.cs` - Security=High, Spec=none cited, `9E181C`, PENDING
+  - Falsified if: a character passes that no character of the set is the same as, or one does not pass that is
+- `Broiler.VM.Profile.JavaScript.JsPattern.OfCanonical(ReadOnlySpan<int>, bool)` in `src/Broiler.VM.Profile.JavaScript/JsPattern.cs` - Security=High, Spec=none cited, `E34BC6`, PENDING
+  - Falsified if: a character passes whose canonical one is not in the set
 - `Broiler.VM.Profile.JavaScript.JsRealm.GetAsyncIterator(JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.AsyncGenerator.cs` - Security=High, Spec=none cited, `EFF362`, PENDING
   - Falsified if: a `for await` over an object carrying `Symbol.asyncIterator` reaches the synchronous wrapper, or one over an Array of promises answers the promises rather than their values
 - `Broiler.VM.Profile.JavaScript.JsRealm.BigIntWrap(JsEngine, JsValue[], bool)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.BigInt.cs` - Security=High, Spec=none cited, `C9DF6D`, PENDING
@@ -2418,12 +2995,20 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: it turns source into code in a realm whose composition did not admit broiler.javascript.dynamic
 - `Broiler.VM.Profile.JavaScript.JsRealm.FromSource(JsEngine, JsValue[], string)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Dynamic.cs` - Security=High, Spec=none cited, `C97B50`, PENDING
   - Falsified if: the assembled source is evaluated anywhere but the global scope
+- `Broiler.VM.Profile.JavaScript.JsLexicalBinding.cell` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Lexical.cs` - Security=High, Spec=none cited, `3C5A74`, PENDING
+  - Falsified if: the cell is another binding's, or in a block that was given back
+- `Broiler.VM.Profile.JavaScript.JsLexicalBinding.Move(JsMemory, void*)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Lexical.cs` - Security=High, Spec=none cited, `C2CD72`, PENDING
+  - Falsified if: the cell is written before it holds the value
 - `Broiler.VM.Profile.JavaScript.JsRealm.PromiseSchedule(JsEngine, JsPromiseReaction, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Promise.cs` - Security=High, Spec=none cited, `C89A73`, PENDING
   - Falsified if: a promise reaction runs before the synchronous continuation of whatever settled or observed the promise
 - `Broiler.VM.Profile.JavaScript.JsRealm.NewHostPromise(JsEngine)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Promise.cs` - Security=High, Spec=none cited, `D45325`, PENDING
   - Falsified if: a host promise is built from a prototype a guest assignment to Promise can replace
 - `Broiler.VM.Profile.JavaScript.JsRealm.AwaitOn(JsEngine, JsValue, Action<JsEngine, JsValue, bool>)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Promise.cs` - Security=High, Spec=none cited, `10914B`, PENDING
   - Falsified if: an `await` of a value that is not a promise continues without yielding to the job queue
+- `Broiler.VM.Profile.JavaScript.JsRealm.RegExpLook(JsEngine, RegExpProgram, string, int, bool, int[])` in `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs` - Security=High, Spec=none cited, `FD39A9`, PENDING
+  - Falsified if: a look in the machine-code form is made by a machine that reads the pattern
+- `Broiler.VM.Profile.JavaScript.JsRealm.RegExpWrite(JsEngine, RegExpProgram)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs` - Security=High, Spec=none cited, `DC92B9`, PENDING
+  - Falsified if: code is let go of while a look runs in it, or the instance goes on paying for code it let go of
 - `Broiler.VM.Profile.JavaScript.JsRealm` in `src/Broiler.VM.Profile.JavaScript/JsRealm.ShadowRealm.cs` - Security=High, Spec=none cited, `60DD8D`, PENDING
   - Falsified if: a function runs in a ShadowRealm with a host member, or anything but a primitive or a wrapper crosses its boundary
 - `Broiler.VM.Profile.JavaScript.JsRealm.SetupShadowRealm()` in `src/Broiler.VM.Profile.JavaScript/JsRealm.ShadowRealm.cs` - Security=High, Spec=none cited, `91450B`, PENDING
@@ -2438,963 +3023,101 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a guest string makes normalize allocate or loop over an expansion it was not charged for, or answer other than the pinned NormalizationTest.txt vectors
 - `Broiler.VM.Profile.JavaScript.JsRealm.ChangeCase(JsEngine, string, bool, CaseLanguage)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.String.cs` - Security=High, Spec=none cited, `58BAEA`, PENDING
   - Falsified if: a case conversion charges a total, or exhausts at a point, other than this profile's own conversion did for the same text before SJL-7.4
+- `Broiler.VM.Profile.JavaScript.JsNameTable` in `src/Broiler.VM.Profile.JavaScript/JsShape.cs` - Security=High, Spec=none cited, `B75B8F`, PENDING
+  - Falsified if: two live entries below one count have one key, or an entry a shape counts is changed while another object has that shape
+- `Broiler.VM.Profile.JavaScript.JsNameTable.Find(string, int)` in `src/Broiler.VM.Profile.JavaScript/JsShape.cs` - Security=High, Spec=none cited, `70F631`, PENDING
+  - Falsified if: it answers a slot whose key is another, or minus one for a key that stands below the limit
+- `Broiler.VM.Profile.JavaScript.JsShape` in `src/Broiler.VM.Profile.JavaScript/JsShape.cs` - Security=High, Spec=none cited, `E9CC73`, PENDING
+  - Falsified if: two objects with one shape differ in kind, in prototype, or in a key, an attribute or a slot
+- `Broiler.VM.Profile.JavaScript.JsShape.epoch` in `src/Broiler.VM.Profile.JavaScript/JsShape.cs` - Security=High, Spec=none cited, `1C39E5`, PENDING
+  - Falsified if: an object that has served as a prototype changes its layout and this does not move before the next lookup on the thread
+- `Broiler.VM.Profile.JavaScript.JsShape.Epoch` in `src/Broiler.VM.Profile.JavaScript/JsShape.cs` - Security=High, Spec=none cited, `C8CA79`, PENDING
+  - Falsified if: it reads a value older than the last change made on this thread
+- `Broiler.VM.Profile.JavaScript.JsShape.Advance()` in `src/Broiler.VM.Profile.JavaScript/JsShape.cs` - Security=High, Spec=none cited, `5E521E`, PENDING
+  - Falsified if: a change made on another thread at the same time is lost
+- `Broiler.VM.Profile.JavaScript.JsShape.With(string, JsPropertyAttributes)` in `src/Broiler.VM.Profile.JavaScript/JsShape.cs` - Security=High, Spec=none cited, `8EF110`, PENDING
+  - Falsified if: the shape answered has another key or attribute in the new slot, or loses one below it
+- `Broiler.VM.Profile.JavaScript.JsEpoch` in `src/Broiler.VM.Profile.JavaScript/JsShape.cs` - Security=High, Spec=none cited, `081738`, PENDING
+  - Falsified if: JsShape's epoch moves and this one does not, before the thread that moved it reads either
+- `Broiler.VM.Profile.JavaScript.JsEpoch.At` in `src/Broiler.VM.Profile.JavaScript/JsShape.cs` - Security=High, Spec=none cited, `11D7B8`, PENDING
+  - Falsified if: the array it points into may move or be let go of
 - `Broiler.VM.Profile.JavaScript.JsAtomicAccess` in `src/Broiler.VM.Profile.JavaScript/JsShared.cs` - Security=High, Spec=none cited, `501B83`, PENDING
   - Falsified if: an atomic access is not sequentially consistent with another atomic access to the same element, or a four-byte one takes a lock
 - `Broiler.VM.Profile.JavaScript.JsAtomicAccess.ReadModifyWrite(byte[], int, int, object, System.Func<long, long, long>, long)` in `src/Broiler.VM.Profile.JavaScript/JsShared.cs` - Security=High, Spec=none cited, `91A202`, PENDING
   - Falsified if: an atomic access is not sequentially consistent with another atomic access to the same element, or a four-byte one takes a lock
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=Critical, Spec=none cited, `D64011`, PENDING
-  - Falsified if: an emitted call through this table reaches code other than one value step of the instruction its slot is named for or the refusing entry point
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Table` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=Critical, Spec=none cited, `FD6363`, PENDING
-  - Falsified if: this is non-zero while a defined opcode's slot holds anything but that opcode's own entry point, or an undefined byte's slot holds anything but the refusing one
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.JsValueHelpers()` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=Critical, Spec=none cited, `3751C2`, PENDING
-  - Falsified if: the published table maps a defined opcode byte to an entry point built for another opcode, or an undefined byte to anything but the refusing entry point
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Sound(nint[], nint)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=Critical, Spec=none cited, `16E5DF`, PENDING
-  - Falsified if: this answers true for a table in which two defined opcodes or two fixed slots share an entry point, a defined opcode has the refusing one or a fixed slot's, a fixed slot is a defined opcode's or holds the refusing entry or nothing, or another undefined byte has anything but the refusing one
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Settle(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=Critical, Spec=none cited, `83F643`, PENDING
-  - Falsified if: this runs an instruction, or does anything but the checked settlement of JsNativeActivation.SettleValue
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Prepare(JsValueFrame*, int, JsValueFrame*)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=Critical, Spec=none cited, `798F00`, PENDING
-  - Falsified if: this does anything but the checked preparation of JsNativeActivation.PrepareCall over the Call opcode's own arm
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Finish(JsValueFrame*, int, JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=Critical, Spec=none cited, `A4B1AF`, PENDING
-  - Falsified if: this does anything but the checked finish of JsNativeActivation.FinishCall
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Undefined(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `91A42A`, PENDING
-  - Falsified if: this reads or writes any state, or answers anything but the defect status
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Nop(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `CDB853`, PENDING
-  - Falsified if: this runs anything other than one Nop at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadUndefined(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B00E19`, PENDING
-  - Falsified if: this runs anything other than one LoadUndefined at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadNull(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4904CD`, PENDING
-  - Falsified if: this runs anything other than one LoadNull at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadTrue(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `38BA56`, PENDING
-  - Falsified if: this runs anything other than one LoadTrue at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadFalse(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `47DC63`, PENDING
-  - Falsified if: this runs anything other than one LoadFalse at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadConstant(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `031E57`, PENDING
-  - Falsified if: this runs anything other than one LoadConstant at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadThis(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B6B8A3`, PENDING
-  - Falsified if: this runs anything other than one LoadThis at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.NewArguments(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `982568`, PENDING
-  - Falsified if: this runs anything other than one NewArguments at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadNewTarget(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `CE25FB`, PENDING
-  - Falsified if: this runs anything other than one LoadNewTarget at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadArgument(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `90B8BA`, PENDING
-  - Falsified if: this runs anything other than one LoadArgument at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.RestArguments(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4EC35C`, PENDING
-  - Falsified if: this runs anything other than one RestArguments at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadScoped(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E221CE`, PENDING
-  - Falsified if: this runs anything other than one LoadScoped at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.StoreScoped(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `88719E`, PENDING
-  - Falsified if: this runs anything other than one StoreScoped at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.InitialiseScoped(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `186E60`, PENDING
-  - Falsified if: this runs anything other than one InitialiseScoped at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadGlobal(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `711B90`, PENDING
-  - Falsified if: this runs anything other than one LoadGlobal at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.StoreGlobal(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D37A84`, PENDING
-  - Falsified if: this runs anything other than one StoreGlobal at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadGlobalOrUndefined(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `C2AE3F`, PENDING
-  - Falsified if: this runs anything other than one LoadGlobalOrUndefined at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.PushScope(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `1022FA`, PENDING
-  - Falsified if: this runs anything other than one PushScope at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.PopScope(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `04792F`, PENDING
-  - Falsified if: this runs anything other than one PopScope at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.CopyScope(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `AD07A1`, PENDING
-  - Falsified if: this runs anything other than one CopyScope at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DeclareGlobal(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4F774B`, PENDING
-  - Falsified if: this runs anything other than one DeclareGlobal at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.PushObjectScope(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `861D59`, PENDING
-  - Falsified if: this runs anything other than one PushObjectScope at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ResolveName(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F05111`, PENDING
-  - Falsified if: this runs anything other than one ResolveName at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.NewObject(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `1992AB`, PENDING
-  - Falsified if: this runs anything other than one NewObject at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.NewArray(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `8CA964`, PENDING
-  - Falsified if: this runs anything other than one NewArray at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.GetProperty(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `0A6252`, PENDING
-  - Falsified if: this runs anything other than one GetProperty at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.SetProperty(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `6AD29A`, PENDING
-  - Falsified if: this runs anything other than one SetProperty at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.GetIndex(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `C28AD4`, PENDING
-  - Falsified if: this runs anything other than one GetIndex at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.SetIndex(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4C1583`, PENDING
-  - Falsified if: this runs anything other than one SetIndex at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DefineField(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `92A728`, PENDING
-  - Falsified if: this runs anything other than one DefineField at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DefineIndexed(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `793E92`, PENDING
-  - Falsified if: this runs anything other than one DefineIndexed at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DeleteProperty(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D086DA`, PENDING
-  - Falsified if: this runs anything other than one DeleteProperty at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DeleteIndex(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `80806E`, PENDING
-  - Falsified if: this runs anything other than one DeleteIndex at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DefineGetter(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F610DF`, PENDING
-  - Falsified if: this runs anything other than one DefineGetter at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DefineSetter(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B1706E`, PENDING
-  - Falsified if: this runs anything other than one DefineSetter at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DefineMethod(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `FF497C`, PENDING
-  - Falsified if: this runs anything other than one DefineMethod at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadSuperProperty(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `FF75AB`, PENDING
-  - Falsified if: this runs anything other than one LoadSuperProperty at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.StoreSuperProperty(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `37FE7A`, PENDING
-  - Falsified if: this runs anything other than one StoreSuperProperty at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArrayAppend(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `3B0245`, PENDING
-  - Falsified if: this runs anything other than one ArrayAppend at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Closure(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B09C7D`, PENDING
-  - Falsified if: this runs anything other than one Closure at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Call(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `FF3AE6`, PENDING
-  - Falsified if: this runs anything other than one Call at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Construct(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `338957`, PENDING
-  - Falsified if: this runs anything other than one Construct at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Return(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `55103C`, PENDING
-  - Falsified if: this runs anything other than one Return at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ReturnUndefined(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `7C7641`, PENDING
-  - Falsified if: this runs anything other than one ReturnUndefined at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.CallEval(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `CB067F`, PENDING
-  - Falsified if: this runs anything other than one CallEval at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.SuperCall(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F46B10`, PENDING
-  - Falsified if: this runs anything other than one SuperCall at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.SuperCallForwarded(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `067599`, PENDING
-  - Falsified if: this runs anything other than one SuperCallForwarded at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.NewClass(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B9D87F`, PENDING
-  - Falsified if: this runs anything other than one NewClass at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArrayHoles(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `033A04`, PENDING
-  - Falsified if: this runs anything other than one ArrayHoles at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.SpreadArray(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `34D25B`, PENDING
-  - Falsified if: this runs anything other than one SpreadArray at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.SpreadObject(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4B990D`, PENDING
-  - Falsified if: this runs anything other than one SpreadObject at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.CallSpread(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B9BE8F`, PENDING
-  - Falsified if: this runs anything other than one CallSpread at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ConstructSpread(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A041D3`, PENDING
-  - Falsified if: this runs anything other than one ConstructSpread at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.SuperCallSpread(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `DABE25`, PENDING
-  - Falsified if: this runs anything other than one SuperCallSpread at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.SetPrototypeLiteral(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2F03D8`, PENDING
-  - Falsified if: this runs anything other than one SetPrototypeLiteral at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Add(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `234207`, PENDING
-  - Falsified if: this runs anything other than one Add at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Subtract(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `046109`, PENDING
-  - Falsified if: this runs anything other than one Subtract at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Multiply(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `72E6D0`, PENDING
-  - Falsified if: this runs anything other than one Multiply at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Divide(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `5BA206`, PENDING
-  - Falsified if: this runs anything other than one Divide at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Remainder(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `480C60`, PENDING
-  - Falsified if: this runs anything other than one Remainder at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Exponent(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D97834`, PENDING
-  - Falsified if: this runs anything other than one Exponent at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Negate(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `71D864`, PENDING
-  - Falsified if: this runs anything other than one Negate at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ToNumber(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D0051A`, PENDING
-  - Falsified if: this runs anything other than one ToNumber at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Not(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `5F7F50`, PENDING
-  - Falsified if: this runs anything other than one Not at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.BitwiseNot(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `1306C3`, PENDING
-  - Falsified if: this runs anything other than one BitwiseNot at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LessThan(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B9DCBE`, PENDING
-  - Falsified if: this runs anything other than one LessThan at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LessThanOrEqual(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `008E9A`, PENDING
-  - Falsified if: this runs anything other than one LessThanOrEqual at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.GreaterThan(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A6A4A2`, PENDING
-  - Falsified if: this runs anything other than one GreaterThan at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.GreaterThanOrEqual(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2D471C`, PENDING
-  - Falsified if: this runs anything other than one GreaterThanOrEqual at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.StrictEquals(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `EC89ED`, PENDING
-  - Falsified if: this runs anything other than one StrictEquals at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.StrictNotEquals(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `0E59FD`, PENDING
-  - Falsified if: this runs anything other than one StrictNotEquals at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LooseEquals(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `21CF78`, PENDING
-  - Falsified if: this runs anything other than one LooseEquals at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LooseNotEquals(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `45C69B`, PENDING
-  - Falsified if: this runs anything other than one LooseNotEquals at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.BitwiseOr(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `19A5A0`, PENDING
-  - Falsified if: this runs anything other than one BitwiseOr at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.BitwiseAnd(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2D8C62`, PENDING
-  - Falsified if: this runs anything other than one BitwiseAnd at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.BitwiseXor(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `3EE95E`, PENDING
-  - Falsified if: this runs anything other than one BitwiseXor at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ShiftLeft(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F97573`, PENDING
-  - Falsified if: this runs anything other than one ShiftLeft at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ShiftRight(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `65B054`, PENDING
-  - Falsified if: this runs anything other than one ShiftRight at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ShiftRightUnsigned(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `CA92BB`, PENDING
-  - Falsified if: this runs anything other than one ShiftRightUnsigned at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.TypeOf(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `01A086`, PENDING
-  - Falsified if: this runs anything other than one TypeOf at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.InstanceOf(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `248605`, PENDING
-  - Falsified if: this runs anything other than one InstanceOf at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.In(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `5FF055`, PENDING
-  - Falsified if: this runs anything other than one In at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Void(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `87AD5F`, PENDING
-  - Falsified if: this runs anything other than one Void at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.RequireCoercible(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `3B0113`, PENDING
-  - Falsified if: this runs anything other than one RequireCoercible at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ToPropertyKey(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E13AB6`, PENDING
-  - Falsified if: this runs anything other than one ToPropertyKey at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.GetTemplateObject(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `1F9053`, PENDING
-  - Falsified if: this runs anything other than one GetTemplateObject at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Jump(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `270671`, PENDING
-  - Falsified if: this runs anything other than one Jump at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.JumpIfFalse(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `C4DE38`, PENDING
-  - Falsified if: this runs anything other than one JumpIfFalse at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.JumpIfTrue(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `591FF8`, PENDING
-  - Falsified if: this runs anything other than one JumpIfTrue at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Throw(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `5BEC33`, PENDING
-  - Falsified if: this runs anything other than one Throw at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ForInStart(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `9C9F99`, PENDING
-  - Falsified if: this runs anything other than one ForInStart at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ForInNext(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `246D7B`, PENDING
-  - Falsified if: this runs anything other than one ForInNext at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.IterateStart(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `7E6547`, PENDING
-  - Falsified if: this runs anything other than one IterateStart at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.IterateNext(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `47D48A`, PENDING
-  - Falsified if: this runs anything other than one IterateNext at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.IterateRest(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `EBF67B`, PENDING
-  - Falsified if: this runs anything other than one IterateRest at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.IterateClose(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D26D42`, PENDING
-  - Falsified if: this runs anything other than one IterateClose at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Yield(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `08D312`, PENDING
-  - Falsified if: this runs anything other than one Yield at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.YieldDelegate(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F8F00E`, PENDING
-  - Falsified if: this runs anything other than one YieldDelegate at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Await(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `707DD0`, PENDING
-  - Falsified if: this runs anything other than one Await at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadImport(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `DE9194`, PENDING
-  - Falsified if: this runs anything other than one LoadImport at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ThrowImmutable(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `EC4BFE`, PENDING
-  - Falsified if: this runs anything other than one ThrowImmutable at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DefineClassElement(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B7008F`, PENDING
-  - Falsified if: this runs anything other than one DefineClassElement at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Pop(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `14DC3D`, PENDING
-  - Falsified if: this runs anything other than one Pop at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Duplicate(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `730659`, PENDING
-  - Falsified if: this runs anything other than one Duplicate at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DuplicateTwo(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `038CB0`, PENDING
-  - Falsified if: this runs anything other than one DuplicateTwo at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Swap(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `516106`, PENDING
-  - Falsified if: this runs anything other than one Swap at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Pick(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `647F94`, PENDING
-  - Falsified if: this runs anything other than one Pick at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.NewPrivateName(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F77E53`, PENDING
-  - Falsified if: this runs anything other than one NewPrivateName at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadPrivate(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `C5D3E1`, PENDING
-  - Falsified if: this runs anything other than one LoadPrivate at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.StorePrivate(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `DA5D2D`, PENDING
-  - Falsified if: this runs anything other than one StorePrivate at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.HasPrivate(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `6A21D4`, PENDING
-  - Falsified if: this runs anything other than one HasPrivate at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.RunStaticElements(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E4808B`, PENDING
-  - Falsified if: this runs anything other than one RunStaticElements at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.IterateStartAsync(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `45D829`, PENDING
-  - Falsified if: this runs anything other than one IterateStartAsync at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.IterateNextAsync(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `930D4D`, PENDING
-  - Falsified if: this runs anything other than one IterateNextAsync at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.IterateAwaitStep(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `035850`, PENDING
-  - Falsified if: this runs anything other than one IterateAwaitStep at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.IterateCloseAsync(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `C9E9E1`, PENDING
-  - Falsified if: this runs anything other than one IterateCloseAsync at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.IterateCloseCheck(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B72045`, PENDING
-  - Falsified if: this runs anything other than one IterateCloseCheck at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DeclareGlobalLet(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A8C10D`, PENDING
-  - Falsified if: this runs anything other than one DeclareGlobalLet at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DeclareGlobalConst(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `05F0F2`, PENDING
-  - Falsified if: this runs anything other than one DeclareGlobalConst at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.InitialiseGlobalLexical(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `21210C`, PENDING
-  - Falsified if: this runs anything other than one InitialiseGlobalLexical at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DeleteGlobalBinding(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `54FF86`, PENDING
-  - Falsified if: this runs anything other than one DeleteGlobalBinding at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.EnterBody(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `82546F`, PENDING
-  - Falsified if: this runs anything other than one EnterBody at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ImportCall(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `C79CBD`, PENDING
-  - Falsified if: this runs anything other than one ImportCall at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ImportMeta(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `5EEE8F`, PENDING
-  - Falsified if: this runs anything other than one ImportMeta at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.CallEvalSpread(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E83DB8`, PENDING
-  - Falsified if: this runs anything other than one CallEvalSpread at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadEvalName(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `1D2E83`, PENDING
-  - Falsified if: this runs anything other than one LoadEvalName at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadEvalNameOrUndefined(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `993E16`, PENDING
-  - Falsified if: this runs anything other than one LoadEvalNameOrUndefined at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.StoreEvalName(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `9B8EE2`, PENDING
-  - Falsified if: this runs anything other than one StoreEvalName at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadEvalNameWithBase(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `010F0B`, PENDING
-  - Falsified if: this runs anything other than one LoadEvalNameWithBase at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DeleteEvalName(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `BB023C`, PENDING
-  - Falsified if: this runs anything other than one DeleteEvalName at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.WithBaseObject(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2E9C39`, PENDING
-  - Falsified if: this runs anything other than one WithBaseObject at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.StoreEvalVariable(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B8225B`, PENDING
-  - Falsified if: this runs anything other than one StoreEvalVariable at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.SetEvalVariable(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F91439`, PENDING
-  - Falsified if: this runs anything other than one SetEvalVariable at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DisposeScope(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `411816`, PENDING
-  - Falsified if: this runs anything other than one DisposeScope at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DisposeAdd(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `26C59F`, PENDING
-  - Falsified if: this runs anything other than one DisposeAdd at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DisposeFold(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `74383E`, PENDING
-  - Falsified if: this runs anything other than one DisposeFold at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DisposeStep(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `48ADC8`, PENDING
-  - Falsified if: this runs anything other than one DisposeStep at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.DisposeEnd(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F5AD61`, PENDING
-  - Falsified if: this runs anything other than one DisposeEnd at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ToNumeric(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `777668`, PENDING
-  - Falsified if: this runs anything other than one ToNumeric at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Increment(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `FE0117`, PENDING
-  - Falsified if: this runs anything other than one Increment at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.Decrement(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `C88297`, PENDING
-  - Falsified if: this runs anything other than one Decrement at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.LoadSuperPropertyKeepKey(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `776FBD`, PENDING
-  - Falsified if: this runs anything other than one LoadSuperPropertyKeepKey at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ThrowReferenceError(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4C9A58`, PENDING
-  - Falsified if: this runs anything other than one ThrowReferenceError at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.GetTemplateObjectWide(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E0FAB1`, PENDING
-  - Falsified if: this runs anything other than one GetTemplateObjectWide at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.GetObjectBinding(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E5A5C6`, PENDING
-  - Falsified if: this runs anything other than one GetObjectBinding at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.SetObjectBinding(JsValueFrame*, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `CA4D4D`, PENDING
-  - Falsified if: this runs anything other than one SetObjectBinding at the offset the managed side expects, through its own step
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmNop` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `EE2A74`, PENDING
-  - Falsified if: this mode names an opcode other than Nop
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmNop.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D7D8F6`, PENDING
-  - Falsified if: this answers any opcode other than Nop
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadUndefined` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `FA6D6B`, PENDING
-  - Falsified if: this mode names an opcode other than LoadUndefined
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadUndefined.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E0D46D`, PENDING
-  - Falsified if: this answers any opcode other than LoadUndefined
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadNull` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `902CD4`, PENDING
-  - Falsified if: this mode names an opcode other than LoadNull
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadNull.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `8F90FD`, PENDING
-  - Falsified if: this answers any opcode other than LoadNull
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadTrue` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `1B4E9F`, PENDING
-  - Falsified if: this mode names an opcode other than LoadTrue
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadTrue.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `3D4366`, PENDING
-  - Falsified if: this answers any opcode other than LoadTrue
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadFalse` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `38E162`, PENDING
-  - Falsified if: this mode names an opcode other than LoadFalse
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadFalse.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `289B9B`, PENDING
-  - Falsified if: this answers any opcode other than LoadFalse
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadConstant` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D4298D`, PENDING
-  - Falsified if: this mode names an opcode other than LoadConstant
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadConstant.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A1257B`, PENDING
-  - Falsified if: this answers any opcode other than LoadConstant
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadThis` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2639BE`, PENDING
-  - Falsified if: this mode names an opcode other than LoadThis
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadThis.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `93E9E1`, PENDING
-  - Falsified if: this answers any opcode other than LoadThis
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmNewArguments` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `6D576B`, PENDING
-  - Falsified if: this mode names an opcode other than NewArguments
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmNewArguments.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A8B424`, PENDING
-  - Falsified if: this answers any opcode other than NewArguments
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadNewTarget` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `FFC187`, PENDING
-  - Falsified if: this mode names an opcode other than LoadNewTarget
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadNewTarget.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D1003C`, PENDING
-  - Falsified if: this answers any opcode other than LoadNewTarget
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadArgument` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `C87458`, PENDING
-  - Falsified if: this mode names an opcode other than LoadArgument
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadArgument.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A879E1`, PENDING
-  - Falsified if: this answers any opcode other than LoadArgument
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmRestArguments` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E31A74`, PENDING
-  - Falsified if: this mode names an opcode other than RestArguments
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmRestArguments.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `CC6674`, PENDING
-  - Falsified if: this answers any opcode other than RestArguments
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadScoped` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `1B43C8`, PENDING
-  - Falsified if: this mode names an opcode other than LoadScoped
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadScoped.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `DA48FC`, PENDING
-  - Falsified if: this answers any opcode other than LoadScoped
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmStoreScoped` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `06A9E1`, PENDING
-  - Falsified if: this mode names an opcode other than StoreScoped
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmStoreScoped.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `3F1707`, PENDING
-  - Falsified if: this answers any opcode other than StoreScoped
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmInitialiseScoped` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2267FE`, PENDING
-  - Falsified if: this mode names an opcode other than InitialiseScoped
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmInitialiseScoped.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F14691`, PENDING
-  - Falsified if: this answers any opcode other than InitialiseScoped
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadGlobal` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `0C59C5`, PENDING
-  - Falsified if: this mode names an opcode other than LoadGlobal
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadGlobal.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A7AB7B`, PENDING
-  - Falsified if: this answers any opcode other than LoadGlobal
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmStoreGlobal` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `6069F2`, PENDING
-  - Falsified if: this mode names an opcode other than StoreGlobal
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmStoreGlobal.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F87126`, PENDING
-  - Falsified if: this answers any opcode other than StoreGlobal
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadGlobalOrUndefined` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `C81635`, PENDING
-  - Falsified if: this mode names an opcode other than LoadGlobalOrUndefined
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadGlobalOrUndefined.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `35BA98`, PENDING
-  - Falsified if: this answers any opcode other than LoadGlobalOrUndefined
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmPushScope` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `62441E`, PENDING
-  - Falsified if: this mode names an opcode other than PushScope
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmPushScope.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `6F0172`, PENDING
-  - Falsified if: this answers any opcode other than PushScope
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmPopScope` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `517D6C`, PENDING
-  - Falsified if: this mode names an opcode other than PopScope
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmPopScope.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `115BB4`, PENDING
-  - Falsified if: this answers any opcode other than PopScope
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmCopyScope` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4140DB`, PENDING
-  - Falsified if: this mode names an opcode other than CopyScope
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmCopyScope.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `BDDF52`, PENDING
-  - Falsified if: this answers any opcode other than CopyScope
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDeclareGlobal` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `6FC9D1`, PENDING
-  - Falsified if: this mode names an opcode other than DeclareGlobal
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDeclareGlobal.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `8DA33D`, PENDING
-  - Falsified if: this answers any opcode other than DeclareGlobal
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmPushObjectScope` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D5898B`, PENDING
-  - Falsified if: this mode names an opcode other than PushObjectScope
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmPushObjectScope.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2FB524`, PENDING
-  - Falsified if: this answers any opcode other than PushObjectScope
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmResolveName` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `79343F`, PENDING
-  - Falsified if: this mode names an opcode other than ResolveName
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmResolveName.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `EFF26A`, PENDING
-  - Falsified if: this answers any opcode other than ResolveName
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmNewObject` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `218F4B`, PENDING
-  - Falsified if: this mode names an opcode other than NewObject
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmNewObject.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A62141`, PENDING
-  - Falsified if: this answers any opcode other than NewObject
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmNewArray` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D98C06`, PENDING
-  - Falsified if: this mode names an opcode other than NewArray
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmNewArray.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `CD07BC`, PENDING
-  - Falsified if: this answers any opcode other than NewArray
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmGetProperty` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F15954`, PENDING
-  - Falsified if: this mode names an opcode other than GetProperty
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmGetProperty.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `5835F4`, PENDING
-  - Falsified if: this answers any opcode other than GetProperty
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSetProperty` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `761E3B`, PENDING
-  - Falsified if: this mode names an opcode other than SetProperty
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSetProperty.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F1EBDB`, PENDING
-  - Falsified if: this answers any opcode other than SetProperty
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmGetIndex` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `FFA5E9`, PENDING
-  - Falsified if: this mode names an opcode other than GetIndex
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmGetIndex.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `37F5C2`, PENDING
-  - Falsified if: this answers any opcode other than GetIndex
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSetIndex` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D1E0A0`, PENDING
-  - Falsified if: this mode names an opcode other than SetIndex
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSetIndex.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `19F768`, PENDING
-  - Falsified if: this answers any opcode other than SetIndex
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDefineField` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `C2B8D8`, PENDING
-  - Falsified if: this mode names an opcode other than DefineField
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDefineField.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `BC936A`, PENDING
-  - Falsified if: this answers any opcode other than DefineField
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDefineIndexed` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `FE311B`, PENDING
-  - Falsified if: this mode names an opcode other than DefineIndexed
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDefineIndexed.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `83BF75`, PENDING
-  - Falsified if: this answers any opcode other than DefineIndexed
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDeleteProperty` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B7FA0C`, PENDING
-  - Falsified if: this mode names an opcode other than DeleteProperty
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDeleteProperty.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `CCED5A`, PENDING
-  - Falsified if: this answers any opcode other than DeleteProperty
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDeleteIndex` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B5D4B8`, PENDING
-  - Falsified if: this mode names an opcode other than DeleteIndex
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDeleteIndex.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2C1D9C`, PENDING
-  - Falsified if: this answers any opcode other than DeleteIndex
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDefineGetter` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `C15C85`, PENDING
-  - Falsified if: this mode names an opcode other than DefineGetter
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDefineGetter.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2316AF`, PENDING
-  - Falsified if: this answers any opcode other than DefineGetter
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDefineSetter` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B0359A`, PENDING
-  - Falsified if: this mode names an opcode other than DefineSetter
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDefineSetter.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E0C41F`, PENDING
-  - Falsified if: this answers any opcode other than DefineSetter
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDefineMethod` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `04784B`, PENDING
-  - Falsified if: this mode names an opcode other than DefineMethod
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDefineMethod.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `00E07A`, PENDING
-  - Falsified if: this answers any opcode other than DefineMethod
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadSuperProperty` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `DC6EEE`, PENDING
-  - Falsified if: this mode names an opcode other than LoadSuperProperty
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadSuperProperty.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `3430FE`, PENDING
-  - Falsified if: this answers any opcode other than LoadSuperProperty
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmStoreSuperProperty` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B1D68B`, PENDING
-  - Falsified if: this mode names an opcode other than StoreSuperProperty
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmStoreSuperProperty.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `9AB412`, PENDING
-  - Falsified if: this answers any opcode other than StoreSuperProperty
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmArrayAppend` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `857B55`, PENDING
-  - Falsified if: this mode names an opcode other than ArrayAppend
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmArrayAppend.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D01310`, PENDING
-  - Falsified if: this answers any opcode other than ArrayAppend
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmClosure` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `3C8014`, PENDING
-  - Falsified if: this mode names an opcode other than Closure
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmClosure.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B9B08E`, PENDING
-  - Falsified if: this answers any opcode other than Closure
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmCall` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D1D7BE`, PENDING
-  - Falsified if: this mode names an opcode other than Call
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmCall.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `AEA809`, PENDING
-  - Falsified if: this answers any opcode other than Call
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmConstruct` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `67FA34`, PENDING
-  - Falsified if: this mode names an opcode other than Construct
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmConstruct.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `AB9410`, PENDING
-  - Falsified if: this answers any opcode other than Construct
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmReturn` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F7DDAF`, PENDING
-  - Falsified if: this mode names an opcode other than Return
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmReturn.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `EF4A69`, PENDING
-  - Falsified if: this answers any opcode other than Return
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmReturnUndefined` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F3794E`, PENDING
-  - Falsified if: this mode names an opcode other than ReturnUndefined
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmReturnUndefined.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `7D9B6E`, PENDING
-  - Falsified if: this answers any opcode other than ReturnUndefined
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmCallEval` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A69582`, PENDING
-  - Falsified if: this mode names an opcode other than CallEval
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmCallEval.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D5D4C4`, PENDING
-  - Falsified if: this answers any opcode other than CallEval
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSuperCall` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4449B4`, PENDING
-  - Falsified if: this mode names an opcode other than SuperCall
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSuperCall.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `716B4E`, PENDING
-  - Falsified if: this answers any opcode other than SuperCall
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSuperCallForwarded` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4B4F91`, PENDING
-  - Falsified if: this mode names an opcode other than SuperCallForwarded
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSuperCallForwarded.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `6D1190`, PENDING
-  - Falsified if: this answers any opcode other than SuperCallForwarded
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmNewClass` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B05163`, PENDING
-  - Falsified if: this mode names an opcode other than NewClass
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmNewClass.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `254D0F`, PENDING
-  - Falsified if: this answers any opcode other than NewClass
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmArrayHoles` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `8D4218`, PENDING
-  - Falsified if: this mode names an opcode other than ArrayHoles
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmArrayHoles.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A0D86F`, PENDING
-  - Falsified if: this answers any opcode other than ArrayHoles
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSpreadArray` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `8E0559`, PENDING
-  - Falsified if: this mode names an opcode other than SpreadArray
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSpreadArray.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `10C694`, PENDING
-  - Falsified if: this answers any opcode other than SpreadArray
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSpreadObject` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `6BF9F0`, PENDING
-  - Falsified if: this mode names an opcode other than SpreadObject
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSpreadObject.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `90CFF0`, PENDING
-  - Falsified if: this answers any opcode other than SpreadObject
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmCallSpread` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `319A52`, PENDING
-  - Falsified if: this mode names an opcode other than CallSpread
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmCallSpread.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B10BF3`, PENDING
-  - Falsified if: this answers any opcode other than CallSpread
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmConstructSpread` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `69BDA6`, PENDING
-  - Falsified if: this mode names an opcode other than ConstructSpread
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmConstructSpread.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A344AA`, PENDING
-  - Falsified if: this answers any opcode other than ConstructSpread
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSuperCallSpread` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `000FCD`, PENDING
-  - Falsified if: this mode names an opcode other than SuperCallSpread
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSuperCallSpread.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `935410`, PENDING
-  - Falsified if: this answers any opcode other than SuperCallSpread
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSetPrototypeLiteral` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `DE8A44`, PENDING
-  - Falsified if: this mode names an opcode other than SetPrototypeLiteral
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSetPrototypeLiteral.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F076A9`, PENDING
-  - Falsified if: this answers any opcode other than SetPrototypeLiteral
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmAdd` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `0F9A51`, PENDING
-  - Falsified if: this mode names an opcode other than Add
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmAdd.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `5AF05B`, PENDING
-  - Falsified if: this answers any opcode other than Add
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSubtract` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `5C6988`, PENDING
-  - Falsified if: this mode names an opcode other than Subtract
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSubtract.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `5768D1`, PENDING
-  - Falsified if: this answers any opcode other than Subtract
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmMultiply` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `BC373B`, PENDING
-  - Falsified if: this mode names an opcode other than Multiply
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmMultiply.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E0007F`, PENDING
-  - Falsified if: this answers any opcode other than Multiply
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDivide` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2AA909`, PENDING
-  - Falsified if: this mode names an opcode other than Divide
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDivide.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `84FD41`, PENDING
-  - Falsified if: this answers any opcode other than Divide
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmRemainder` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `3482F4`, PENDING
-  - Falsified if: this mode names an opcode other than Remainder
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmRemainder.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `129811`, PENDING
-  - Falsified if: this answers any opcode other than Remainder
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmExponent` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `10A908`, PENDING
-  - Falsified if: this mode names an opcode other than Exponent
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmExponent.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `914BD7`, PENDING
-  - Falsified if: this answers any opcode other than Exponent
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmNegate` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `7210AB`, PENDING
-  - Falsified if: this mode names an opcode other than Negate
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmNegate.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `C79B7B`, PENDING
-  - Falsified if: this answers any opcode other than Negate
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmToNumber` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `83BA2E`, PENDING
-  - Falsified if: this mode names an opcode other than ToNumber
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmToNumber.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `C36BA6`, PENDING
-  - Falsified if: this answers any opcode other than ToNumber
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmNot` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `0ADF30`, PENDING
-  - Falsified if: this mode names an opcode other than Not
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmNot.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `75DF62`, PENDING
-  - Falsified if: this answers any opcode other than Not
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmBitwiseNot` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `9A46F3`, PENDING
-  - Falsified if: this mode names an opcode other than BitwiseNot
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmBitwiseNot.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F715CA`, PENDING
-  - Falsified if: this answers any opcode other than BitwiseNot
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLessThan` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `FDB8F9`, PENDING
-  - Falsified if: this mode names an opcode other than LessThan
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLessThan.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `EEF32A`, PENDING
-  - Falsified if: this answers any opcode other than LessThan
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLessThanOrEqual` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `9FBAF0`, PENDING
-  - Falsified if: this mode names an opcode other than LessThanOrEqual
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLessThanOrEqual.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F41DF2`, PENDING
-  - Falsified if: this answers any opcode other than LessThanOrEqual
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmGreaterThan` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A68416`, PENDING
-  - Falsified if: this mode names an opcode other than GreaterThan
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmGreaterThan.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E44031`, PENDING
-  - Falsified if: this answers any opcode other than GreaterThan
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmGreaterThanOrEqual` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `991D86`, PENDING
-  - Falsified if: this mode names an opcode other than GreaterThanOrEqual
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmGreaterThanOrEqual.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `6DF1AF`, PENDING
-  - Falsified if: this answers any opcode other than GreaterThanOrEqual
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmStrictEquals` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `AB39EF`, PENDING
-  - Falsified if: this mode names an opcode other than StrictEquals
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmStrictEquals.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A8BF70`, PENDING
-  - Falsified if: this answers any opcode other than StrictEquals
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmStrictNotEquals` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `8A7F32`, PENDING
-  - Falsified if: this mode names an opcode other than StrictNotEquals
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmStrictNotEquals.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `1F0424`, PENDING
-  - Falsified if: this answers any opcode other than StrictNotEquals
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLooseEquals` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `1C2C46`, PENDING
-  - Falsified if: this mode names an opcode other than LooseEquals
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLooseEquals.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4B4670`, PENDING
-  - Falsified if: this answers any opcode other than LooseEquals
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLooseNotEquals` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `717825`, PENDING
-  - Falsified if: this mode names an opcode other than LooseNotEquals
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLooseNotEquals.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4EE2CC`, PENDING
-  - Falsified if: this answers any opcode other than LooseNotEquals
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmBitwiseOr` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2A9347`, PENDING
-  - Falsified if: this mode names an opcode other than BitwiseOr
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmBitwiseOr.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `28A30B`, PENDING
-  - Falsified if: this answers any opcode other than BitwiseOr
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmBitwiseAnd` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `6453A1`, PENDING
-  - Falsified if: this mode names an opcode other than BitwiseAnd
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmBitwiseAnd.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D7BEA3`, PENDING
-  - Falsified if: this answers any opcode other than BitwiseAnd
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmBitwiseXor` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B01B87`, PENDING
-  - Falsified if: this mode names an opcode other than BitwiseXor
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmBitwiseXor.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B60E97`, PENDING
-  - Falsified if: this answers any opcode other than BitwiseXor
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmShiftLeft` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B23F8D`, PENDING
-  - Falsified if: this mode names an opcode other than ShiftLeft
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmShiftLeft.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `0FC726`, PENDING
-  - Falsified if: this answers any opcode other than ShiftLeft
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmShiftRight` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `CEFB22`, PENDING
-  - Falsified if: this mode names an opcode other than ShiftRight
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmShiftRight.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `58841A`, PENDING
-  - Falsified if: this answers any opcode other than ShiftRight
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmShiftRightUnsigned` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `AF9597`, PENDING
-  - Falsified if: this mode names an opcode other than ShiftRightUnsigned
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmShiftRightUnsigned.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A421C0`, PENDING
-  - Falsified if: this answers any opcode other than ShiftRightUnsigned
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmTypeOf` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `9D6D91`, PENDING
-  - Falsified if: this mode names an opcode other than TypeOf
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmTypeOf.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `EA8853`, PENDING
-  - Falsified if: this answers any opcode other than TypeOf
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmInstanceOf` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `882998`, PENDING
-  - Falsified if: this mode names an opcode other than InstanceOf
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmInstanceOf.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `7A23DA`, PENDING
-  - Falsified if: this answers any opcode other than InstanceOf
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIn` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `58E843`, PENDING
-  - Falsified if: this mode names an opcode other than In
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIn.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2A1104`, PENDING
-  - Falsified if: this answers any opcode other than In
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmVoid` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `F86808`, PENDING
-  - Falsified if: this mode names an opcode other than Void
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmVoid.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `172D6A`, PENDING
-  - Falsified if: this answers any opcode other than Void
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmRequireCoercible` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `BD7E84`, PENDING
-  - Falsified if: this mode names an opcode other than RequireCoercible
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmRequireCoercible.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `DD736E`, PENDING
-  - Falsified if: this answers any opcode other than RequireCoercible
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmToPropertyKey` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `0C60CA`, PENDING
-  - Falsified if: this mode names an opcode other than ToPropertyKey
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmToPropertyKey.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E6C46D`, PENDING
-  - Falsified if: this answers any opcode other than ToPropertyKey
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmGetTemplateObject` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `824432`, PENDING
-  - Falsified if: this mode names an opcode other than GetTemplateObject
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmGetTemplateObject.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `448C7D`, PENDING
-  - Falsified if: this answers any opcode other than GetTemplateObject
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmJump` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `1A3FEF`, PENDING
-  - Falsified if: this mode names an opcode other than Jump
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmJump.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `FDAF9E`, PENDING
-  - Falsified if: this answers any opcode other than Jump
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmJumpIfFalse` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `775656`, PENDING
-  - Falsified if: this mode names an opcode other than JumpIfFalse
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmJumpIfFalse.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `5DB205`, PENDING
-  - Falsified if: this answers any opcode other than JumpIfFalse
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmJumpIfTrue` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `9157F5`, PENDING
-  - Falsified if: this mode names an opcode other than JumpIfTrue
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmJumpIfTrue.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `5D29ED`, PENDING
-  - Falsified if: this answers any opcode other than JumpIfTrue
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmThrow` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2D7568`, PENDING
-  - Falsified if: this mode names an opcode other than Throw
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmThrow.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `BAACFC`, PENDING
-  - Falsified if: this answers any opcode other than Throw
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmForInStart` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `8FB7C6`, PENDING
-  - Falsified if: this mode names an opcode other than ForInStart
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmForInStart.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `6C92A5`, PENDING
-  - Falsified if: this answers any opcode other than ForInStart
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmForInNext` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `1F0B61`, PENDING
-  - Falsified if: this mode names an opcode other than ForInNext
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmForInNext.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `40210D`, PENDING
-  - Falsified if: this answers any opcode other than ForInNext
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateStart` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `119212`, PENDING
-  - Falsified if: this mode names an opcode other than IterateStart
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateStart.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `0C1F4F`, PENDING
-  - Falsified if: this answers any opcode other than IterateStart
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateNext` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `56A32E`, PENDING
-  - Falsified if: this mode names an opcode other than IterateNext
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateNext.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E8268A`, PENDING
-  - Falsified if: this answers any opcode other than IterateNext
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateRest` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `3F2315`, PENDING
-  - Falsified if: this mode names an opcode other than IterateRest
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateRest.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D63D37`, PENDING
-  - Falsified if: this answers any opcode other than IterateRest
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateClose` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `95888B`, PENDING
-  - Falsified if: this mode names an opcode other than IterateClose
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateClose.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `BF8374`, PENDING
-  - Falsified if: this answers any opcode other than IterateClose
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmYield` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `7B7F34`, PENDING
-  - Falsified if: this mode names an opcode other than Yield
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmYield.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `0E5713`, PENDING
-  - Falsified if: this answers any opcode other than Yield
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmYieldDelegate` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `85183A`, PENDING
-  - Falsified if: this mode names an opcode other than YieldDelegate
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmYieldDelegate.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `BB6777`, PENDING
-  - Falsified if: this answers any opcode other than YieldDelegate
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmAwait` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A49AA3`, PENDING
-  - Falsified if: this mode names an opcode other than Await
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmAwait.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2F7951`, PENDING
-  - Falsified if: this answers any opcode other than Await
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadImport` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `6D0504`, PENDING
-  - Falsified if: this mode names an opcode other than LoadImport
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadImport.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `957D8D`, PENDING
-  - Falsified if: this answers any opcode other than LoadImport
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmThrowImmutable` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `8FBEAC`, PENDING
-  - Falsified if: this mode names an opcode other than ThrowImmutable
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmThrowImmutable.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `C977D7`, PENDING
-  - Falsified if: this answers any opcode other than ThrowImmutable
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDefineClassElement` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4F173E`, PENDING
-  - Falsified if: this mode names an opcode other than DefineClassElement
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDefineClassElement.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `56A2D2`, PENDING
-  - Falsified if: this answers any opcode other than DefineClassElement
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmPop` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `EE5544`, PENDING
-  - Falsified if: this mode names an opcode other than Pop
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmPop.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A61E2D`, PENDING
-  - Falsified if: this answers any opcode other than Pop
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDuplicate` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `C37345`, PENDING
-  - Falsified if: this mode names an opcode other than Duplicate
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDuplicate.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `3E8968`, PENDING
-  - Falsified if: this answers any opcode other than Duplicate
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDuplicateTwo` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `5025B9`, PENDING
-  - Falsified if: this mode names an opcode other than DuplicateTwo
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDuplicateTwo.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `435C7A`, PENDING
-  - Falsified if: this answers any opcode other than DuplicateTwo
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSwap` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `406123`, PENDING
-  - Falsified if: this mode names an opcode other than Swap
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSwap.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E79E80`, PENDING
-  - Falsified if: this answers any opcode other than Swap
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmPick` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `913279`, PENDING
-  - Falsified if: this mode names an opcode other than Pick
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmPick.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A6A5C6`, PENDING
-  - Falsified if: this answers any opcode other than Pick
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmNewPrivateName` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `CF0B2C`, PENDING
-  - Falsified if: this mode names an opcode other than NewPrivateName
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmNewPrivateName.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4B324A`, PENDING
-  - Falsified if: this answers any opcode other than NewPrivateName
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadPrivate` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E6151A`, PENDING
-  - Falsified if: this mode names an opcode other than LoadPrivate
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadPrivate.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E3F8D0`, PENDING
-  - Falsified if: this answers any opcode other than LoadPrivate
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmStorePrivate` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `6315E4`, PENDING
-  - Falsified if: this mode names an opcode other than StorePrivate
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmStorePrivate.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E161C3`, PENDING
-  - Falsified if: this answers any opcode other than StorePrivate
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmHasPrivate` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `1158D1`, PENDING
-  - Falsified if: this mode names an opcode other than HasPrivate
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmHasPrivate.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `468A35`, PENDING
-  - Falsified if: this answers any opcode other than HasPrivate
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmRunStaticElements` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `70289D`, PENDING
-  - Falsified if: this mode names an opcode other than RunStaticElements
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmRunStaticElements.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `276AB0`, PENDING
-  - Falsified if: this answers any opcode other than RunStaticElements
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateStartAsync` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D94B0A`, PENDING
-  - Falsified if: this mode names an opcode other than IterateStartAsync
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateStartAsync.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4D20AC`, PENDING
-  - Falsified if: this answers any opcode other than IterateStartAsync
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateNextAsync` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `9EDB63`, PENDING
-  - Falsified if: this mode names an opcode other than IterateNextAsync
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateNextAsync.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `021DE0`, PENDING
-  - Falsified if: this answers any opcode other than IterateNextAsync
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateAwaitStep` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `489DEF`, PENDING
-  - Falsified if: this mode names an opcode other than IterateAwaitStep
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateAwaitStep.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `988400`, PENDING
-  - Falsified if: this answers any opcode other than IterateAwaitStep
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateCloseAsync` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `8734A8`, PENDING
-  - Falsified if: this mode names an opcode other than IterateCloseAsync
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateCloseAsync.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `3D3E70`, PENDING
-  - Falsified if: this answers any opcode other than IterateCloseAsync
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateCloseCheck` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `E0A0CC`, PENDING
-  - Falsified if: this mode names an opcode other than IterateCloseCheck
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIterateCloseCheck.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `940D59`, PENDING
-  - Falsified if: this answers any opcode other than IterateCloseCheck
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDeclareGlobalLet` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `8CC6A1`, PENDING
-  - Falsified if: this mode names an opcode other than DeclareGlobalLet
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDeclareGlobalLet.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `FFF17F`, PENDING
-  - Falsified if: this answers any opcode other than DeclareGlobalLet
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDeclareGlobalConst` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A2EC49`, PENDING
-  - Falsified if: this mode names an opcode other than DeclareGlobalConst
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDeclareGlobalConst.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `C6B233`, PENDING
-  - Falsified if: this answers any opcode other than DeclareGlobalConst
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmInitialiseGlobalLexical` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `CE3114`, PENDING
-  - Falsified if: this mode names an opcode other than InitialiseGlobalLexical
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmInitialiseGlobalLexical.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2F78D2`, PENDING
-  - Falsified if: this answers any opcode other than InitialiseGlobalLexical
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDeleteGlobalBinding` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4D296D`, PENDING
-  - Falsified if: this mode names an opcode other than DeleteGlobalBinding
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDeleteGlobalBinding.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `BFB32C`, PENDING
-  - Falsified if: this answers any opcode other than DeleteGlobalBinding
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmEnterBody` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `5D36F6`, PENDING
-  - Falsified if: this mode names an opcode other than EnterBody
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmEnterBody.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `BD1929`, PENDING
-  - Falsified if: this answers any opcode other than EnterBody
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmImportCall` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `ED7F43`, PENDING
-  - Falsified if: this mode names an opcode other than ImportCall
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmImportCall.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `33B0A7`, PENDING
-  - Falsified if: this answers any opcode other than ImportCall
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmImportMeta` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D72C5E`, PENDING
-  - Falsified if: this mode names an opcode other than ImportMeta
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmImportMeta.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2803F5`, PENDING
-  - Falsified if: this answers any opcode other than ImportMeta
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmCallEvalSpread` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B149F0`, PENDING
-  - Falsified if: this mode names an opcode other than CallEvalSpread
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmCallEvalSpread.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `1FA07A`, PENDING
-  - Falsified if: this answers any opcode other than CallEvalSpread
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadEvalName` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `53DAD0`, PENDING
-  - Falsified if: this mode names an opcode other than LoadEvalName
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadEvalName.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `98D74C`, PENDING
-  - Falsified if: this answers any opcode other than LoadEvalName
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadEvalNameOrUndefined` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2AFD77`, PENDING
-  - Falsified if: this mode names an opcode other than LoadEvalNameOrUndefined
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadEvalNameOrUndefined.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `407A2F`, PENDING
-  - Falsified if: this answers any opcode other than LoadEvalNameOrUndefined
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmStoreEvalName` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `B76858`, PENDING
-  - Falsified if: this mode names an opcode other than StoreEvalName
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmStoreEvalName.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `8F0D6F`, PENDING
-  - Falsified if: this answers any opcode other than StoreEvalName
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadEvalNameWithBase` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `5B722F`, PENDING
-  - Falsified if: this mode names an opcode other than LoadEvalNameWithBase
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadEvalNameWithBase.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `697B36`, PENDING
-  - Falsified if: this answers any opcode other than LoadEvalNameWithBase
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDeleteEvalName` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D3D865`, PENDING
-  - Falsified if: this mode names an opcode other than DeleteEvalName
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDeleteEvalName.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `1EF902`, PENDING
-  - Falsified if: this answers any opcode other than DeleteEvalName
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmWithBaseObject` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `47CE85`, PENDING
-  - Falsified if: this mode names an opcode other than WithBaseObject
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmWithBaseObject.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `ED1AB4`, PENDING
-  - Falsified if: this answers any opcode other than WithBaseObject
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmStoreEvalVariable` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `908837`, PENDING
-  - Falsified if: this mode names an opcode other than StoreEvalVariable
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmStoreEvalVariable.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `CF3F82`, PENDING
-  - Falsified if: this answers any opcode other than StoreEvalVariable
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSetEvalVariable` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `CD731F`, PENDING
-  - Falsified if: this mode names an opcode other than SetEvalVariable
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSetEvalVariable.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4148C0`, PENDING
-  - Falsified if: this answers any opcode other than SetEvalVariable
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDisposeScope` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `750866`, PENDING
-  - Falsified if: this mode names an opcode other than DisposeScope
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDisposeScope.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `72A086`, PENDING
-  - Falsified if: this answers any opcode other than DisposeScope
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDisposeAdd` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `85EA4F`, PENDING
-  - Falsified if: this mode names an opcode other than DisposeAdd
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDisposeAdd.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `5DE6AA`, PENDING
-  - Falsified if: this answers any opcode other than DisposeAdd
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDisposeFold` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `401FE0`, PENDING
-  - Falsified if: this mode names an opcode other than DisposeFold
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDisposeFold.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `12D9B0`, PENDING
-  - Falsified if: this answers any opcode other than DisposeFold
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDisposeStep` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2C51D1`, PENDING
-  - Falsified if: this mode names an opcode other than DisposeStep
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDisposeStep.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2ACA17`, PENDING
-  - Falsified if: this answers any opcode other than DisposeStep
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDisposeEnd` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `6EAB71`, PENDING
-  - Falsified if: this mode names an opcode other than DisposeEnd
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDisposeEnd.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `3C4E84`, PENDING
-  - Falsified if: this answers any opcode other than DisposeEnd
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmToNumeric` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `FD9D65`, PENDING
-  - Falsified if: this mode names an opcode other than ToNumeric
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmToNumeric.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D773B4`, PENDING
-  - Falsified if: this answers any opcode other than ToNumeric
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIncrement` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `0E339A`, PENDING
-  - Falsified if: this mode names an opcode other than Increment
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmIncrement.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2E6F4F`, PENDING
-  - Falsified if: this answers any opcode other than Increment
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDecrement` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `2E3696`, PENDING
-  - Falsified if: this mode names an opcode other than Decrement
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmDecrement.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `92C7FE`, PENDING
-  - Falsified if: this answers any opcode other than Decrement
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadSuperPropertyKeepKey` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `1B3D7C`, PENDING
-  - Falsified if: this mode names an opcode other than LoadSuperPropertyKeepKey
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmLoadSuperPropertyKeepKey.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D2B6FD`, PENDING
-  - Falsified if: this answers any opcode other than LoadSuperPropertyKeepKey
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmThrowReferenceError` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `BAC3E4`, PENDING
-  - Falsified if: this mode names an opcode other than ThrowReferenceError
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmThrowReferenceError.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `72968C`, PENDING
-  - Falsified if: this answers any opcode other than ThrowReferenceError
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmGetTemplateObjectWide` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `9C792D`, PENDING
-  - Falsified if: this mode names an opcode other than GetTemplateObjectWide
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmGetTemplateObjectWide.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `4A1EA7`, PENDING
-  - Falsified if: this answers any opcode other than GetTemplateObjectWide
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmGetObjectBinding` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `CDD95E`, PENDING
-  - Falsified if: this mode names an opcode other than GetObjectBinding
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmGetObjectBinding.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `9D13AD`, PENDING
-  - Falsified if: this answers any opcode other than GetObjectBinding
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSetObjectBinding` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `D0865B`, PENDING
-  - Falsified if: this mode names an opcode other than SetObjectBinding
-- `Broiler.VM.Profile.JavaScript.JsValueHelpers.ArmSetObjectBinding.Opcode` in `src/Broiler.VM.Profile.JavaScript/JsValueHelpers.cs` - Security=High, Spec=none cited, `A4190C`, PENDING
-  - Falsified if: this answers any opcode other than SetObjectBinding
-- `Broiler.VM.Profile.JavaScript.JsValueSlab` in `src/Broiler.VM.Profile.JavaScript/JsValueSlab.cs` - Security=High, Spec=none cited, `778523`, PENDING
-  - Falsified if: a live word of some frame is not visited by Scan, or a word past a frame's published live length or past the top is visited
-- `Broiler.VM.Profile.JavaScript.JsValueSlab.Headroom` in `src/Broiler.VM.Profile.JavaScript/JsValueSlab.cs` - Security=High, Spec=none cited, `02A8CF`, PENDING
-  - Falsified if: a call's argument stores for a region that does not fit can reach past the end of the array
-- `Broiler.VM.Profile.JavaScript.JsValueSlab.TryPushFrame(int, out int)` in `src/Broiler.VM.Profile.JavaScript/JsValueSlab.cs` - Security=High, Spec=none cited, `408AE9`, PENDING
-  - Falsified if: a frame is opened whose header and region together reach past the advertised capacity
-- `Broiler.VM.Profile.JavaScript.JsValueSlab.Publish(int, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueSlab.cs` - Security=High, Spec=none cited, `276FB2`, PENDING
-  - Falsified if: a live length larger than the frame's region is published
-- `Broiler.VM.Profile.JavaScript.JsValueSlab.PopFrame(int)` in `src/Broiler.VM.Profile.JavaScript/JsValueSlab.cs` - Security=High, Spec=none cited, `F0AF85`, PENDING
-  - Falsified if: a frame other than the innermost one is closed, or the top moves anywhere but to that frame's header
-- `Broiler.VM.Profile.JavaScript.JsValueSlab.Scan(JsHandleTable)` in `src/Broiler.VM.Profile.JavaScript/JsValueSlab.cs` - Security=Critical, Spec=none cited, `3A33CD`, PENDING
-  - Falsified if: a scan completes over a slab whose frame chain does not end exactly at the top, or skips a published live word of any frame
-- `Broiler.VM.Profile.JavaScript.JsValueSlab.HeaderAt(int)` in `src/Broiler.VM.Profile.JavaScript/JsValueSlab.cs` - Security=High, Spec=none cited, `CC2D9B`, PENDING
-  - Falsified if: a word that is not a frame header is answered as one
-- `Broiler.VM.Profile.JavaScript.IJsWordRoots` in `src/Broiler.VM.Profile.JavaScript/JsValueStack.cs` - Security=Critical, Spec=none cited, `DD2034`, PENDING
-  - Falsified if: an implementation's Scan passes over a published live word of some frame it holds
-- `Broiler.VM.Profile.JavaScript.IJsWordRoots.Scan(JsHandleTable)` in `src/Broiler.VM.Profile.JavaScript/JsValueStack.cs` - Security=Critical, Spec=none cited, `6B1144`, PENDING
-  - Falsified if: a published live word of a frame held here is not marked
-- `Broiler.VM.Profile.JavaScript.JsValueStack` in `src/Broiler.VM.Profile.JavaScript/JsValueStack.cs` - Security=Critical, Spec=none cited, `671496`, PENDING
-  - Falsified if: a frame spans two segments, a segment holding a live frame is dropped or reused, a frame is popped out of call order without a defect, or Scan passes over a live word of any open frame
-- `Broiler.VM.Profile.JavaScript.JsValueStack.MaximumWords` in `src/Broiler.VM.Profile.JavaScript/JsValueStack.cs` - Security=High, Spec=none cited, `02C436`, PENDING
-  - Falsified if: the chain's segments together advertise more words than this
-- `Broiler.VM.Profile.JavaScript.JsValueStack.TryPush(int, out JsValueSlab, out int)` in `src/Broiler.VM.Profile.JavaScript/JsValueStack.cs` - Security=Critical, Spec=none cited, `D8C559`, PENDING
-  - Falsified if: a frame is opened across two segments, in a segment below one holding an open frame, or past MaximumWords advertised in all
-- `Broiler.VM.Profile.JavaScript.JsValueStack.Pop(JsValueSlab, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueStack.cs` - Security=Critical, Spec=none cited, `E84434`, PENDING
-  - Falsified if: a frame of a segment other than the current one is closed without a defect, or the chain keeps more than one empty segment above the current one
-- `Broiler.VM.Profile.JavaScript.JsValueStack.Scan(JsHandleTable)` in `src/Broiler.VM.Profile.JavaScript/JsValueStack.cs` - Security=Critical, Spec=none cited, `9B1956`, PENDING
-  - Falsified if: a live word of an open frame in any segment up to the current one is not marked, or a segment above the current one is scanned
-- `Broiler.VM.Profile.JavaScript.JsValueWindows` in `src/Broiler.VM.Profile.JavaScript/JsValueWindows.cs` - Security=Critical, Spec=none cited, `3F70A3`, PENDING
-  - Falsified if: an arm reads a stack slot below its read window, a suspending unit's helper leaves a slot of its stack undecoded, a word the arm wrote is left unencoded or unpublished at the step's end, a word outside the write window is overwritten, or a height is published after a safepoint that could compact
-- `Broiler.VM.Profile.JavaScript.JsValueWindows.Open(JsNativeActivation, JsHandleTable)` in `src/Broiler.VM.Profile.JavaScript/JsValueWindows.cs` - Security=Critical, Spec=none cited, `FF1B22`, PENDING
-  - Falsified if: an argument word, a resident word or a slot below the activation's height is not encoded into its region before the region is published at that height
-- `Broiler.VM.Profile.JavaScript.JsValueWindows.Enter(JsNativeActivation, int, out int)` in `src/Broiler.VM.Profile.JavaScript/JsValueWindows.cs` - Security=Critical, Spec=none cited, `3D076D`, PENDING
-  - Falsified if: a slot of the read window is left holding anything but its word's decoding, a word is decoded before the safepoint, the height the safepoint scans is not the plan's, or the activation's program counter and height are not the instruction's when the arm starts
-- `Broiler.VM.Profile.JavaScript.JsValueWindows.Leave(JsNativeActivation, int, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueWindows.cs` - Security=Critical, Spec=none cited, `65BD6E`, PENDING
-  - Falsified if: a slot from the lowest one the step could write up to the height it stopped at is not encoded before that height is published, a slot below that lowest one is written, or a resident environment a PushScope opened keeps a word of an earlier record
-- `Broiler.VM.Profile.JavaScript.JsValueWindows.Suspend(JsNativeActivation, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueWindows.cs` - Security=Critical, Spec=none cited, `145CDD`, PENDING
-  - Falsified if: a resident word of an environment the frame is inside is not in that environment's record when the frame suspends, or a word of an environment it is not inside is written anywhere
-- `Broiler.VM.Profile.JavaScript.JsValueWindows.Returned(JsNativeActivation)` in `src/Broiler.VM.Profile.JavaScript/JsValueWindows.cs` - Security=Critical, Spec=none cited, `F0E783`, PENDING
-  - Falsified if: it decodes any word but the region's first, or decodes after the region closed
-- `Broiler.VM.Profile.JavaScript.JsValueWindows.ReadDepth(byte[], int)` in `src/Broiler.VM.Profile.JavaScript/JsValueWindows.cs` - Security=Critical, Spec=none cited, `5C2997`, PENDING
-  - Falsified if: for some opcode the arm reads a slot deeper than the depth this answers
-- `Broiler.VM.Profile.JavaScript.JsValueWindows.Depth(JsOpcode, uint, int)` in `src/Broiler.VM.Profile.JavaScript/JsValueWindows.cs` - Security=Critical, Spec=none cited, `790494`, PENDING
-  - Falsified if: for some opcode the arm reads a slot deeper than the depth this answers
-- `Broiler.VM.Profile.JavaScript.JsValueWindows.Pops(byte[], int)` in `src/Broiler.VM.Profile.JavaScript/JsValueWindows.cs` - Security=High, Spec=none cited, `0FA930`, PENDING
-  - Falsified if: it answers other than JsOpcodes.TryDescribe's pops for the instruction and its operand
-- `Broiler.VM.Profile.JavaScript.JsValueWindows.FixedPops` in `src/Broiler.VM.Profile.JavaScript/JsValueWindows.cs` - Security=High, Spec=none cited, `FF9330`, PENDING
-  - Falsified if: an entry other than minus one differs from TryDescribe's pops for some operand of that opcode
-- `Broiler.VM.Profile.JavaScript.JsValueWindows.FixedReads` in `src/Broiler.VM.Profile.JavaScript/JsValueWindows.cs` - Security=High, Spec=none cited, `63C412`, PENDING
-  - Falsified if: an entry other than minus one differs from the read depth the slow path answers for some operand of that opcode
-- `Broiler.VM.Profile.JavaScript.JsValueWindows.BuildFixed(bool)` in `src/Broiler.VM.Profile.JavaScript/JsValueWindows.cs` - Security=High, Spec=none cited, `D2B3E8`, PENDING
-  - Falsified if: an opcode whose count varies with its operand gets an entry other than minus one
-- `Broiler.VM.Profile.JavaScript.JsValueWindows.Pops(JsOpcode, uint)` in `src/Broiler.VM.Profile.JavaScript/JsValueWindows.cs` - Security=High, Spec=none cited, `BA50DF`, PENDING
-  - Falsified if: it answers a count for an opcode TryDescribe does not describe
-- `Broiler.VM.Profile.JavaScript.JsValueWindows.Operand(byte[], int, JsOpcode)` in `src/Broiler.VM.Profile.JavaScript/JsValueWindows.cs` - Security=High, Spec=none cited, `B4C746`, PENDING
-  - Falsified if: for some operand shape it answers other than the verifier's decoding of the same bytes
+- `Broiler.VM.Profile.JavaScript.JsUniversal.TryTranslate(JsArtifactImage, out JsUniversalCode, out string)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `FF8B6D`, PENDING
+  - Falsified if: two calls over one image answer different code, or a reachable instruction is left out
+- `Broiler.VM.Profile.JavaScript.JsUniversal.TryReach(byte[], int, int, List<JsExceptionRegionRow>, int[], out int, out string)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `A192EA`, PENDING
+  - Falsified if: an instruction control can reach keeps no height
+- `Broiler.VM.Profile.JavaScript.JsUniversal.Write(byte[], int, List<byte>, List<(int At, int Target)>)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `1DD974`, PENDING
+  - Falsified if: an instruction is written with another opcode or operand than the JavaScript instruction at its offset has
+- `Broiler.VM.Profile.JavaScript.JsUniversal.TryGetProgram(IVmVerifiedState?, out JsProgram)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `911F12`, PENDING
+  - Falsified if: it answers a program for a state this family's hook did not make
+- `Broiler.VM.Profile.JavaScript.JsUniversalState.Unit(int)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `838A57`, PENDING
+  - Falsified if: two calls for one unit answer different steps
+- `Broiler.VM.Profile.JavaScript.JsUniversalState.Cells(int)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `D5BD62`, PENDING
+  - Falsified if: two calls for one unit answer different steps
+- `Broiler.VM.Profile.JavaScript.JsUniversalState.Lower(int)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `ABAE96`, PENDING
+  - Falsified if: two calls for one unit answer different steps
+- `Broiler.VM.Profile.JavaScript.JsUniversalProgram.Entry(IUbcUnitRunner)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `BAB820`, PENDING
+  - Falsified if: it answers an address of another program's code
+- `Broiler.VM.Profile.JavaScript.JsUniversalProgram.AddressOf(IUbcUnitRunner, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `0AD7C1`, PENDING
+  - Falsified if: it is the address of another instruction
+- `Broiler.VM.Profile.JavaScript.JsUniversalProgram.Entered` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `C5CA09`, PENDING
+  - Falsified if: a unit with a typed body, a generator, an async function or a derived constructor has a flag set
+- `Broiler.VM.Profile.JavaScript.JsUniversalProgram.ReadsArguments(JsCodeUnit, byte[])` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `508634`, PENDING
+  - Falsified if: it answers false for a unit whose code reads an argument other than from its environment
+- `Broiler.VM.Profile.JavaScript.JsUniversalVerifier` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=Critical, Spec=none cited, `86FB9B`, PENDING
+  - Falsified if: universal code that is not the translation of the artifact beside it is admitted
+- `Broiler.VM.Profile.JavaScript.JsUniversalVerifier.Begin(UbcHookArtifact, out object?)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=Critical, Spec=none cited, `E8FBB3`, PENDING
+  - Falsified if: it admits code that differs in one byte from the translation of the JavaScript artifact beside it, or a JavaScript artifact the profile's own verifier refuses
+- `Broiler.VM.Profile.JavaScript.JsUniversalVerifier.Same(UbcArtifact, JsUniversalCode)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=Critical, Spec=none cited, `2D094C`, PENDING
+  - Falsified if: it answers true for sections that differ from the translation's in any field
+- `Broiler.VM.Profile.JavaScript.JsUniversalVerifier.Context` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `051EBB`, PENDING
+  - Falsified if: a runtime that registers no module resolver has a module artifact admitted
+- `Broiler.VM.Profile.JavaScript.JsFamily` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `307270`, PENDING
+  - Falsified if: an instruction is given another meaning than the interpreter's arm for it
+- `Broiler.VM.Profile.JavaScript.JsFamily.Handle(ref UbcActivation, byte, ulong)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `A82721`, PENDING
+  - Falsified if: it answers that control goes on at an instruction other than the one the engine stopped at
+- `Broiler.VM.Profile.JavaScript.JsFamily.GoOnOverCells(ref UbcActivation, ulong)` in `src/Broiler.VM.Profile.JavaScript/JsUniversal.cs` - Security=High, Spec=none cited, `F3B59D`, PENDING
+  - Falsified if: it runs for a unit whose arguments were not what its words assume and answers anything but the end of that unit
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `233469`, PENDING
+  - Falsified if: a word instruction runs on a slot that could hold a value other than a Number, or a binding is read before it is stored without the ReferenceError the language gives
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.allowance` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `B189E1`, PENDING
+  - Falsified if: the interpretation of a unit looks at or copies more cells than its allowance
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.widened` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `80B2F7`, PENDING
+  - Falsified if: a pass that changed a type or a demand leaves it unset
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.variables` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `270D70`, PENDING
+  - Falsified if: an entry is weakened once it was set
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Qualifies(JsArtifactImage, JsFunctionRow, int[])` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `660453`, PENDING
+  - Falsified if: a function whose own scope records something outside the activation can reach qualifies
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Admits(JsOpcode)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `142956`, PENDING
+  - Falsified if: an instruction whose arm reads, captures or replaces the activation's scope list is admitted
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Solve()` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `C9B886`, PENDING
+  - Falsified if: it answers true while some instruction's state would still change
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Join(int, State)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `00FD27`, PENDING
+  - Falsified if: two paths that disagree about a slot's type or about a binding's having been stored are merged into the stronger claim
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Demand(Cell)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `E7E4B0`, PENDING
+  - Falsified if: a word still reaches an instruction that reads a value there
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Raise(Variable, JsWordType)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `15177B`, PENDING
+  - Falsified if: a binding's type is narrowed after an instruction was typed by it
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.TryVariable(int, int[], out Variable)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `D7788D`, PENDING
+  - Falsified if: a binding of an enclosing function is answered as this one's
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Interpret(int, State, out List<(int Target, State State)>)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `78E40E`, PENDING
+  - Falsified if: a result is given the type Number for some operands that make it anything else
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.DemandWindow(int, Cell[])` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `87F8AA`, PENDING
+  - Falsified if: a slot the instruction's arm reads is left a word
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Kind(int, JsOpcode, Cell[])` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `A69EB5`, PENDING
+  - Falsified if: two passes over one state are answered differently
+- `Broiler.VM.Profile.JavaScript.JsUniversalTyping.Write(List<byte>, List<int>)` in `src/Broiler.VM.Profile.JavaScript/JsUniversalTyping.cs` - Security=High, Spec=none cited, `323B49`, PENDING
+  - Falsified if: an instruction is written for other types than the fixed point holds before it
+- `Broiler.VM.Profile.JavaScript.JsValue.Accessor(JsAccessorPair)` in `src/Broiler.VM.Profile.JavaScript/JsValue.cs` - Security=High, Spec=none cited, `CF117C`, PENDING
+  - Falsified if: one is pushed, stored in a binding or answered by a lookup
 - `Broiler.VM.Profile.JavaScript.JsVerifier.ReadManifest(in VmArtifactDescriptor, ref VmBoundedReader, Sections)` in `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` - Security=High, Spec=none cited, `7CFF0B`, PENDING
   - Falsified if: an artifact naming a manifest this build does not accept is admitted, or the descriptor and the payload are allowed to name different ones
 - `Broiler.VM.Profile.JavaScript.JsVerifier.ReadBigInt(ref VmBoundedReader, Sections, out JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` - Security=High, Spec=none cited, `07C246`, PENDING
   - Falsified if: a BigInt constant wider than the format ceiling, or spelled non-canonically, is admitted
-- `Broiler.VM.Profile.JavaScript.JsVerifier.ReadNativeCode(ref VmBoundedReader, ulong, Sections)` in `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` - Security=High, Spec=none cited, `61C027`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsVerifier.ReadNativeCode(ref VmBoundedReader, ulong, Sections)` in `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` - Security=High, Spec=none cited, `1CC3CF`, PENDING
   - Falsified if: a declared length that disagrees with the bytes present is accepted, or an architecture value this build cannot name is
 - `Broiler.VM.Profile.JavaScript.JsVerifier.ReadNativeSymbols(ref VmBoundedReader, Sections)` in `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` - Security=High, Spec=none cited, `F1C392`, PENDING
   - Falsified if: an offset outside the emitted blob is accepted, or two rows naming one code unit are
@@ -3410,74 +3133,44 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a script-referrers row that names a unit other than a script body, or a constant that is not a non-empty interned name, reaches the executor
 - `Broiler.VM.Profile.JavaScript.JsVerifier.ReachesRoot(Sections, JsEvalShape[], JsEvalSiteRow, JsCodeUnit)` in `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` - Security=High, Spec=none cited, `0AFF44`, PENDING
   - Falsified if: it answers true for a chain whose row at the declared depth is not the root kind the unit's flags call for
-- `Broiler.VM.Profile.JavaScript.JsVerifier.LinkNative(Sections, JsCodeUnit[], IJsNativeEmitter?)` in `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` - Security=High, Spec=none cited, `F4A6EC`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsVerifier.LinkNative(Sections, JsCodeUnit[], IJsNativeEmitter?)` in `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` - Security=High, Spec=none cited, `1095FC`, PENDING
   - Falsified if: an artifact whose symbol table names fewer units than the function table is admitted, or a symbol offset outside the emitted blob is
-- `Broiler.VM.Profile.JavaScript.JsVerifier.NativeImage(Sections, JsNativeTier)` in `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` - Security=High, Spec=none cited, `4CBD0B`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsVerifier.NativeImage(Sections)` in `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` - Security=High, Spec=none cited, `FE6CDF`, PENDING
   - Falsified if: the image differs from the artifact's own code, function rows, constant pool, or - for the baseline tier - exception regions in their order, or its tier differs from the one the manifest selects
 - `Broiler.VM.Profile.JavaScript.JsVerifier.ReEmit(Sections, byte[], JsNativeSymbolRow[], IJsNativeEmitter?, JsNativeProgramImage)` in `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` - Security=High, Spec=none cited, `5982A5`, PENDING
   - Falsified if: an artifact whose emitted bytes differ from this image's own emission of its bytecode is admitted while an emitter is present
 - `Broiler.VM.Profile.JavaScript.JsVerifier.LinkModules(Sections, JsCodeUnit[], IVmVerificationContext, JavaScriptReadAdapter, out JsModuleRecord[], out JsBinding[])` in `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` - Security=High, Spec=none cited, `8255D8`, PENDING
   - Falsified if: linking recurses to a depth the payload chooses, or a cyclic export resolution is answered by spending an allowance
-- `Broiler.VM.Profile.JavaScript.JsVerifier.Sections.NativeValueForm` in `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` - Security=High, Spec=none cited, `991AC8`, PENDING
-  - Falsified if: this is true for a section whose form byte was zero, or false for one whose form byte named the value form
-- `Broiler.VM.Profile.JavaScript.JsVerifier.Sections.NativeResidentBindings` in `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` - Security=High, Spec=none cited, `765990`, PENDING
-  - Falsified if: it differs from the residency the value-form payload's form byte states
-- `Broiler.VM.Profile.JavaScript.JsVerifier.Sections.NativeValueImage` in `src/Broiler.VM.Profile.JavaScript/JsVerifier.cs` - Security=High, Spec=none cited, `AD9182`, PENDING
-  - Falsified if: it is set for any payload but a value-form one, or to an image other than the one that payload was scanned against
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.Fuzz(int, int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=High, Spec=none cited, `628167`, PENDING
-  - Falsified if: a run passes in which a live word decoded to a value other than its shadow's, a retired word decoded to a different object, or an entry survived the final compaction
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.EveryTagPrefixHasExactlyOneClass()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=High, Spec=none cited, `0B402D`, PENDING
-  - Falsified if: this passes while some top sixteen bits classify as two classes, as none, or as a class other than JSD-0035's table gives
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.TheHardwareNaNsAreNumbers()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=High, Spec=none cited, `733DE9`, PENDING
-  - Falsified if: this passes while a NaN the hardware computes is classified as a tagged word
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.EveryNaNPayloadEncodesCanonically()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=High, Spec=none cited, `16554C`, PENDING
-  - Falsified if: this passes while some NaN that could reach a tag, including one whose bits carry a tag, encodes as anything but the canonical NaN, another NaN encodes as anything but itself, a word either answers reaches a tag under a sign flip or quieting, or a word decodes as a non-NaN or as other bits
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.EveryKindRoundTrips()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=High, Spec=none cited, `7E78F8`, PENDING
-  - Falsified if: this passes while a value of some kind decodes to another kind, another reference or other Number bits
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.OneObjectHasOneWord()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=High, Spec=none cited, `174F1F`, PENDING
-  - Falsified if: this passes while one object is answered two words, or two objects one
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.WordsThatNameNoValueAreRefused()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=Critical, Spec=none cited, `9A83D0`, PENDING
-  - Falsified if: this passes while a header, a reserved word, an undefined special, a handle with a foreign index, generation or tag, or a released handle decodes to a value
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.AWrappingSlotIsRetired()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=Critical, Spec=none cited, `5234F5`, PENDING
-  - Falsified if: this passes while generation zero is issued, a slot is reissued after its generation wrapped, or a word from an earlier generation of a reissued slot decodes
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.PermanentAndNurseryEntriesSurvive()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=Critical, Spec=none cited, `71804B`, PENDING
-  - Falsified if: this passes while a permanent entry or a handle answered since the last safepoint is released, or a nursery handle survives once the safepoint has passed
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.AnAllocationCompactionKeepsTheNursery()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=Critical, Spec=none cited, `BC0C53`, PENDING
-  - Falsified if: this passes while a compaction an allocation triggers releases a handle answered since the last safepoint
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.OnlyPublishedWordsAreRoots()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=Critical, Spec=none cited, `60AB8E`, PENDING
-  - Falsified if: this passes while a published live word's entry is released, or a word past the published length or past the top roots its entry
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.HandleStressRefusesAnUnrootedWord()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=Critical, Spec=none cited, `190D9D`, PENDING
-  - Falsified if: this passes while handle-stress lets a stored but unpublished word decode after its safepoint
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.AReleasedLiveWordStopsTheScan()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=Critical, Spec=none cited, `0B4BDC`, PENDING
-  - Falsified if: this passes while a compaction completes over a live word that names a released handle
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.AMalformedFrameChainStopsTheScan()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=Critical, Spec=none cited, `6EF373`, PENDING
-  - Falsified if: this passes while a scan completes over a frame chain with a missing header or a header stating more live words than its region
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.FramesCloseInOrderAndRefuseToOverflow()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=High, Spec=none cited, `286879`, PENDING
-  - Falsified if: this passes while an outer frame closes over an open inner one, or a frame past the advertised capacity opens
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.TheValueStackOpensASegmentAndScansEveryOne()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=High, Spec=none cited, `048F07`, PENDING
-  - Falsified if: this passes while a frame spans two segments, a compaction releases a handle a published word in the second segment names, or the chain does not return to its first segment
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.TheValueStackClosesFramesInCallOrder()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=High, Spec=none cited, `095AB5`, PENDING
-  - Falsified if: this passes while an outer frame, in its own segment or an earlier one, closes over an open frame
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.EveryHelperWindowIsTheVerifiersCount()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=High, Spec=none cited, `3FEEF1`, PENDING
-  - Falsified if: this passes while a helper's pop count differs from TryDescribe's for some instruction, or its read depth is below that count
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.FuzzModel` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=High, Spec=none cited, `A69F70`, PENDING
-  - Falsified if: the model's shadow of a live slot differs from the value last stored there
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.FuzzModel.Run(int)` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=High, Spec=none cited, `E24C01`, PENDING
-  - Falsified if: an operation breaks an invariant and the run still answers null
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.FuzzModel.CheckLive(int)` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=High, Spec=none cited, `04318B`, PENDING
-  - Falsified if: a live word that does not decode to its shadow value is passed
-- `Broiler.VM.Profile.JavaScript.JsWordChecks.FuzzModel.CheckDropped()` in `src/Broiler.VM.Profile.JavaScript/JsWordChecks.cs` - Security=Critical, Spec=none cited, `DCE26B`, PENDING
-  - Falsified if: a word that fell out of use decodes to an object other than the one it was issued for and the check passes
-- `Broiler.VM.Profile.JavaScript.JsWordCodec` in `src/Broiler.VM.Profile.JavaScript/JsWordCodec.cs` - Security=Critical, Spec=none cited, `3AF53F`, PENDING
-  - Falsified if: decoding the encoding of a value answers a value of another kind, another reference, or a Number whose bits differ other than by a NaN's payload
-- `Broiler.VM.Profile.JavaScript.JsWordCodec.Encode(in JsValue, JsHandleTable)` in `src/Broiler.VM.Profile.JavaScript/JsWordCodec.cs` - Security=Critical, Spec=none cited, `C0F227`, PENDING
-  - Falsified if: a value of some kind is encoded under another kind's tag, or a referenced value is encoded without a handle the table holds
-- `Broiler.VM.Profile.JavaScript.JsWordCodec.TryDecode(ulong, JsHandleTable, out JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsWordCodec.cs` - Security=Critical, Spec=none cited, `B6DDAF`, PENDING
-  - Falsified if: this answers true for a frame header, a reserved word, an undefined special payload or a handle the table refuses, or answers a referenced value of a kind other than the word's tag
-- `Broiler.VM.Profile.JavaScript.JsWordCodec.Decode(ulong, JsHandleTable)` in `src/Broiler.VM.Profile.JavaScript/JsWordCodec.cs` - Security=High, Spec=none cited, `708398`, PENDING
-  - Falsified if: a word TryDecode refuses answers a value here rather than a defect
-- `Broiler.VM.Profile.JavaScript.JsWordCodec.TryDecodeSpecial(ulong, out JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsWordCodec.cs` - Security=High, Spec=none cited, `D684DB`, PENDING
-  - Falsified if: a payload at or past SpecialCount answers a value
+- `Broiler.VM.Profile.MachineCode.MachineCodeInstance` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=Critical, Spec=none cited, `1C3E1C`, PENDING
+  - Falsified if: a slab is moved, or is shorter than the largest displacement a scan admits past its declared slots
+- `Broiler.VM.Profile.MachineCode.MachineCodeInstance.OperandSlots` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=High, Spec=none cited, `9EE135`, PENDING
+  - Falsified if: a unit is entered when fewer operand slots remain than its region needs
+- `Broiler.VM.Profile.MachineCode.MachineCodeInstance.MachineCodeInstance(MachineCodeProgram, VmNativePage)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=High, Spec=none cited, `389961`, PENDING
+  - Falsified if: a binding slot emitted code tests for initialisation starts out holding another pattern
+- `Broiler.VM.Profile.MachineCode.MachineCodeInstance.Slab(int)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=High, Spec=none cited, `464190`, PENDING
+  - Falsified if: a displacement the composed scan admits reaches past the end of the array this returns
+- `Broiler.VM.Profile.MachineCode.MachineCodeExecutor` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=Critical, Spec=none cited, `918783`, PENDING
+  - Falsified if: code emitted for an architecture or convention this process is not is called
+- `Broiler.VM.Profile.MachineCode.MachineCodeExecutor.FuelPerInvocation` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=High, Spec=none cited, `6042B2`, PENDING
+  - Falsified if: one call spends more than this without returning
+- `Broiler.VM.Profile.MachineCode.MachineCodeExecutor.HostArchitecture` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=High, Spec=none cited, `5C87D8`, PENDING
+  - Falsified if: it names an architecture or convention this process cannot call
+- `Broiler.VM.Profile.MachineCode.MachineCodeExecutor.Instantiate(VmVerifiedArtifact, CancellationToken)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=Critical, Spec=none cited, `5E4671`, PENDING
+  - Falsified if: an instance is published over a mapping that is not armed, or for another architecture
+- `Broiler.VM.Profile.MachineCode.MachineCodeExecutor.Invoke(IVmInstanceState, in VmInvocationRequest, CancellationToken)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeExecutor.cs` - Security=Critical, Spec=none cited, `E0DCFC`, PENDING
+  - Falsified if: fuel the counter says was spent is not charged, or a refused charge is followed by a completion
+- `Broiler.VM.Profile.MachineCode.MachineCodeFormat.CeilingDisplacementSlots` in `src/Broiler.VM.Profile.MachineCode/MachineCodeFormat.cs` - Security=High, Spec=none cited, `E29AC0`, PENDING
+  - Falsified if: the JavaScript scan admits a slab displacement of more slots than this
+- `Broiler.VM.Profile.MachineCode.MachineCodeProfile.DescriptorScanningWith(MachineCodeScan)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeProfile.cs` - Security=Critical, Spec=none cited, `EDCB44`, PENDING
+  - Falsified if: the descriptor it answers admits code the scan gave a reason to refuse
+- `Broiler.VM.Profile.MachineCode.MachineCodeScan` in `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` - Security=Critical, Spec=none cited, `60D246`, PENDING
+  - Falsified if: a payload this delegate answers a reason for is executed
+- `Broiler.VM.Profile.MachineCode.MachineCodeVerifier.Verify(in VmArtifactDescriptor, ReadOnlySpan<byte>, IVmVerificationContext, CancellationToken)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` - Security=Critical, Spec=none cited, `9228C2`, PENDING
+  - Falsified if: some payload makes this method throw, allocate without a reservation, or admit code no scan accepted
+- `Broiler.VM.Profile.MachineCode.MachineCodeVerifier.ReadSymbols(ReadOnlySpan<byte>, int, out MachineCodeSymbol[])` in `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` - Security=High, Spec=none cited, `51C6D2`, PENDING
+  - Falsified if: a symbol table that leaves a byte of the code outside every unit, or puts one in two, is accepted
+- `Broiler.VM.Profile.MachineCode.MachineCodeVerifier.TryCount(ReadOnlySpan<byte>, uint, bool, out int)` in `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` - Security=High, Spec=none cited, `A78CD8`, PENDING
+  - Falsified if: a count is answered whose rows would not fit in the section's bytes
 - `Broiler.VM.Profile.MachineCode.VmNativePage` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, Spec=none cited, `BDA384`, PENDING
   - Falsified if: this half is reached on a system it was not written for
 - `Broiler.VM.Profile.MachineCode.VmNativePage.ProtReadWrite` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, Spec=none cited, `A3E0E6`, PENDING
@@ -3492,8 +3185,12 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: this differs from the value the platform answers a failed mapping with, so a failure is read as an address
 - `Broiler.VM.Profile.MachineCode.VmNativePage.MapUnix(nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, Spec=none cited, `61768A`, PENDING
   - Falsified if: this passes any protection other than the readable-and-writable one
-- `Broiler.VM.Profile.MachineCode.VmNativePage.ArmUnix(byte*, nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, Spec=none cited, `7C06EF`, PENDING
+- `Broiler.VM.Profile.MachineCode.VmNativePage.ArmUnix(byte*, nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, Spec=none cited, `C26532`, PENDING
   - Falsified if: this passes any protection that admits a write
+- `Broiler.VM.Profile.MachineCode.VmNativePage.NeedsPublishing` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=High, Spec=none cited, `01E530`, PENDING
+  - Falsified if: it answers no on a processor that may run what lay at an address before
+- `Broiler.VM.Profile.MachineCode.VmNativePage.Publish(byte*, nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=High, Spec=none cited, `DBAC9A`, PENDING
+  - Falsified if: a mapping is armed on a processor that keeps instructions in a cache of their own, and neither call was made
 - `Broiler.VM.Profile.MachineCode.VmNativePage.ReleaseUnix(byte*, nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, Spec=none cited, `2252AF`, PENDING
   - Falsified if: this unmaps an address or a length the mapping does not own
 - `Broiler.VM.Profile.MachineCode.VmNativePage.Map(void*, nuint, int, int, int, nint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, Spec=none cited, `491B84`, PENDING
@@ -3514,8 +3211,12 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a protection value naming both write and execute permission appears in any source file this component compiles, or outside the stored witness inputs rule X1's negative controls are made of
 - `Broiler.VM.Profile.MachineCode.VmNativePage.MapWindows(nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, Spec=none cited, `5C64B1`, PENDING
   - Falsified if: this passes any protection other than the readable-and-writable one
-- `Broiler.VM.Profile.MachineCode.VmNativePage.ArmWindows(byte*, nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, Spec=none cited, `10433E`, PENDING
+- `Broiler.VM.Profile.MachineCode.VmNativePage.ArmWindows(byte*, nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, Spec=none cited, `733027`, PENDING
   - Falsified if: this passes any protection that admits a write
+- `Broiler.VM.Profile.MachineCode.VmNativePage.DescribeWindows(byte*, uint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=High, Spec=none cited, `54F594`, PENDING
+  - Falsified if: an entry is registered that does not lie in the region, or outlives it
+- `Broiler.VM.Profile.MachineCode.VmNativePage.ForgetWindows(byte*, uint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=High, Spec=none cited, `DA3BC6`, PENDING
+  - Falsified if: the system still reads an entry of a region that was released
 - `Broiler.VM.Profile.MachineCode.VmNativePage.ReleaseWindows(byte*)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, Spec=none cited, `7E36F0`, PENDING
   - Falsified if: this releases an address the mapping does not own, or releases one twice
 - `Broiler.VM.Profile.MachineCode.VmNativePage.VirtualAlloc(void*, nuint, uint, uint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, Spec=none cited, `634738`, PENDING
@@ -3528,6 +3229,12 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: this signature differs from the one the platform exports
 - `Broiler.VM.Profile.MachineCode.VmNativePage.GetCurrentProcess()` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, Spec=none cited, `FCD535`, PENDING
   - Falsified if: this signature differs from the one the platform exports
+- `Broiler.VM.Profile.MachineCode.VmNativePage.RtlAddFunctionTable(void*, uint, ulong)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=High, Spec=none cited, `3978CC`, PENDING
+  - Falsified if: the declaration differs from the system's
+- `Broiler.VM.Profile.MachineCode.VmNativePage.RtlDeleteFunctionTable(void*)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=High, Spec=none cited, `6E1245`, PENDING
+  - Falsified if: the declaration differs from the system's
+- `Broiler.VM.Profile.MachineCode.VmNativePage.Describe(uint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.cs` - Security=High, Spec=none cited, `4F33C1`, PENDING
+  - Falsified if: a region that is not armed is described, or an entry outside it
 - `Broiler.VM.Profile.WebAssembly.WasmDecoder` in `src/Broiler.VM.Profile.WebAssembly/WasmDecoder.cs` - Security=Critical, Spec=none cited, `399155`, PENDING
   - Falsified if: a buffer is sized from a count that has not cleared its ceiling, a ceiling breach is reported as a malformed artifact, or one read charges more work than the read window
 - `Broiler.VM.Profile.WebAssembly.WasmDecoder.WasmDecoder(System.ReadOnlySpan<byte>, in VmReadBounds, WasmReadAdapter, ulong)` in `src/Broiler.VM.Profile.WebAssembly/WasmDecoder.cs` - Security=High, Spec=none cited, `765C18`, PENDING
@@ -3596,8 +3303,10 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a literal with no digits or with a trailing non-digit is accepted
 - `Broiler.VM.Profile.WebAssembly.WasmFamily` in `src/Broiler.VM.Profile.WebAssembly/WasmFamily.cs` - Security=Critical, Spec=ADR-0013, `E5586C`, PENDING
   - Falsified if: a handler writes outside its row's effect, a trap is answered with a code of another meaning than the base interpreter's, or an instance the emitter does not answer as instantiated keeps retained bytes
-- `Broiler.VM.Profile.WebAssembly.WasmFamily.IUbcFamily.Handle(ref UbcActivation, byte, ulong)` in `src/Broiler.VM.Profile.WebAssembly/WasmFamily.cs` - Security=Critical, Spec=ADR-0013, `2CB32A`, PENDING
+- `Broiler.VM.Profile.WebAssembly.WasmFamily.IUbcFamily.Handle(ref UbcActivation, byte, ulong)` in `src/Broiler.VM.Profile.WebAssembly/WasmFamily.cs` - Security=Critical, Spec=ADR-0013, `6E0F08`, PENDING
   - Falsified if: a row is answered from state it does not own, a trap it raises is answered as another, or a growth a core budget refused lets the guest run on
+- `Broiler.VM.Profile.WebAssembly.WasmFamily.IUbcFamily.Region(object, byte)` in `src/Broiler.VM.Profile.WebAssembly/WasmFamily.cs` - Security=High, Spec=none cited, `8E784C`, PENDING
+  - Falsified if: an array is answered that the collector may move, or that a growth has replaced
 - `Broiler.VM.Profile.WebAssembly.WasmFamily.IUbcFamily.CreateInstance(UbcInstanceContext)` in `src/Broiler.VM.Profile.WebAssembly/WasmFamily.cs` - Security=High, Spec=ADR-0013, `D6DB06`, PENDING
   - Falsified if: the state answered is not the one the instance's definitions and the environment's meter make
 - `Broiler.VM.Profile.WebAssembly.WasmFamily.IUbcFamily.AdmitInstance(object)` in `src/Broiler.VM.Profile.WebAssembly/WasmFamily.cs` - Security=High, Spec=ADR-0013, `B1FE11`, PENDING
@@ -3626,7 +3335,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a piece larger than the uncharged-work bound is charged, the pieces add up to anything but the cost, or a refused piece is answered as charged
 - `Broiler.VM.Profile.WebAssembly.WasmInstanceState.AllocateMemory(IVmMeter)` in `src/Broiler.VM.Profile.WebAssembly/WasmFamily.cs` - Security=Critical, Spec=none cited, `6B3988`, PENDING
   - Falsified if: the array exists before the allocation and retention charges returned true, a minimum above the page ceiling is allocated, or an allocation that throws leaves its retention reported
-- `Broiler.VM.Profile.WebAssembly.WasmInstanceState.AllocateTable(IVmMeter)` in `src/Broiler.VM.Profile.WebAssembly/WasmFamily.cs` - Security=Critical, Spec=none cited, `A2B1CB`, PENDING
+- `Broiler.VM.Profile.WebAssembly.WasmInstanceState.AllocateTable(IVmMeter)` in `src/Broiler.VM.Profile.WebAssembly/WasmFamily.cs` - Security=Critical, Spec=none cited, `5F54E8`, PENDING
   - Falsified if: the array exists before the allocation and retention charges returned true, a minimum above the entry ceiling is allocated, or an allocation that throws leaves its retention reported
 - `Broiler.VM.Profile.WebAssembly.WasmInstanceState.RefuseByProfileCeiling(IVmMeter)` in `src/Broiler.VM.Profile.WebAssembly/WasmFamily.cs` - Security=High, Spec=none cited, `801282`, PENDING
   - Falsified if: the refusal leaves the meter unlatched, or retained bytes behind it
@@ -3672,7 +3381,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a byte is paired with a primitive whose operation is not the W3C instruction of that byte
 - `Broiler.VM.Profile.WebAssembly.WasmFamilyTable.Table` in `src/Broiler.VM.Profile.WebAssembly/WasmFamilyTable.cs` - Security=High, Spec=none cited, `76C1E4`, PENDING
   - Falsified if: a table the schema refused is answered rather than thrown
-- `Broiler.VM.Profile.WebAssembly.WasmFamilyTable.Build()` in `src/Broiler.VM.Profile.WebAssembly/WasmFamilyTable.cs` - Security=High, Spec=ADR-0013, `0F6E49`, PENDING
+- `Broiler.VM.Profile.WebAssembly.WasmFamilyTable.Build()` in `src/Broiler.VM.Profile.WebAssembly/WasmFamilyTable.cs` - Security=High, Spec=ADR-0013, `34C382`, PENDING
   - Falsified if: a row reaches the table without passing the constructor's schema checks, or a numeric row's trap mappings are not the primitive's own trap set
 - `Broiler.VM.Profile.WebAssembly.WasmFamilyTable.TrapsFor(UbcPrimitive)` in `src/Broiler.VM.Profile.WebAssembly/WasmFamilyTable.cs` - Security=High, Spec=none cited, `658D26`, PENDING
   - Falsified if: a trap the primitive can raise is left unmapped, or one it cannot raise is mapped
@@ -3772,6 +3481,8 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a memory's array is allocated anywhere but the pinned object heap, or allocated before its charge
 - `Broiler.VM.Profile.WebAssembly.WasmMemoryInstance.Bytes` in `src/Broiler.VM.Profile.WebAssembly/WasmMemory.cs` - Security=Critical, Spec=ADR-0013, `CB7CA1`, PENDING
   - Falsified if: a span taken here is held across a growth, or covers bytes outside the current array
+- `Broiler.VM.Profile.WebAssembly.WasmMemoryInstance.Held` in `src/Broiler.VM.Profile.WebAssembly/WasmMemory.cs` - Security=High, Spec=none cited, `56FFE7`, PENDING
+  - Falsified if: the array is not pinned, or is one a growth has replaced
 - `Broiler.VM.Profile.WebAssembly.WasmMemoryInstance.TryInitialise(ulong, System.ReadOnlySpan<byte>)` in `src/Broiler.VM.Profile.WebAssembly/WasmMemory.cs` - Security=High, Spec=none cited, `FA5507`, PENDING
   - Falsified if: a prefix of a segment that does not fit is written, or a segment that does fit is refused
 - `Broiler.VM.Profile.WebAssembly.WasmMemoryInstance.Grow(uint, IVmMeter, out bool)` in `src/Broiler.VM.Profile.WebAssembly/WasmMemory.cs` - Security=Critical, Spec=none cited, `C5B8BA`, PENDING
@@ -3850,6 +3561,8 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a slot is read without its index being compared against the entry count first
 - `Broiler.VM.Profile.WebAssembly.WasmTableInstance.ProfileMaximumTableEntries` in `src/Broiler.VM.Profile.WebAssembly/WasmTable.cs` - Security=High, Spec=none cited, `0F97A2`, PENDING
   - Falsified if: this bound is derived from a limit vector rather than declared here
+- `Broiler.VM.Profile.WebAssembly.WasmTableInstance.Held` in `src/Broiler.VM.Profile.WebAssembly/WasmTable.cs` - Security=High, Spec=none cited, `3E07C3`, PENDING
+  - Falsified if: the array is not pinned
 - `Broiler.VM.Profile.WebAssembly.WasmTableInstance.TryRead(uint, out int)` in `src/Broiler.VM.Profile.WebAssembly/WasmTable.cs` - Security=High, Spec=none cited, `895FB1`, PENDING
   - Falsified if: an index at or past the entry count is read rather than refused
 - `Broiler.VM.Profile.WebAssembly.WasmTableInstance.TryInitialise(ulong, System.ReadOnlySpan<uint>)` in `src/Broiler.VM.Profile.WebAssembly/WasmTable.cs` - Security=High, Spec=none cited, `C8FAE1`, PENDING
@@ -3990,7 +3703,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a trap reaches a caller as a CLR exception rather than as one of these
 - `Broiler.VM.Profile.WebAssembly.WebAssemblyProfile.MaxUnchargedWork` in `src/Broiler.VM.Profile.WebAssembly/WebAssemblyProfile.cs` - Security=High, Spec=none cited, `D58353`, PENDING
   - Falsified if: the declaration's uncharged-work row and this constant disagree
-- `Broiler.VM.Profile.WebAssembly.WebAssemblyProfile.Registration` in `src/Broiler.VM.Profile.WebAssembly/WebAssemblyProfile.cs` - Security=High, Spec=ADR-0013, `9322B9`, PENDING
+- `Broiler.VM.Profile.WebAssembly.WebAssemblyProfile.Registration` in `src/Broiler.VM.Profile.WebAssembly/WebAssemblyProfile.cs` - Security=High, Spec=ADR-0013, `50A890`, PENDING
   - Falsified if: the registration carries a table of another identity or manifest, or a contract version other than the one the family was written for
 - `Broiler.VM.Profile.WebAssembly.WebAssemblyProfile.Declaration` in `src/Broiler.VM.Profile.WebAssembly/WebAssemblyProfile.cs` - Security=High, Spec=ADR-0013, `B55BAA`, PENDING
   - Falsified if: a row here differs from the same row of the retired bare-module descriptor, other than the revision
@@ -4068,6 +3781,18 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a byte count past the artifact bound is charged, or a refusal is not answered as an allocation exhaustion
 - `Broiler.VM.Ubc.UbcArtifactReader.Context.TryReserveEstimate(ulong, out UbcRefusal)` in `src/Broiler.VM.Ubc/UbcArtifactReader.cs` - Security=High, Spec=none cited, `ADE972`, PENDING
   - Falsified if: an estimate is compared with the artifact's length, or a refused estimate is answered as anything but an allocation exhaustion
+- `Broiler.VM.Ubc.UbcCellLayout` in `src/Broiler.VM.Ubc/UbcCells.cs` - Security=Critical, Spec=none cited, `1289D1`, PENDING
+  - Falsified if: the number and the tag of a cell are not where it says, or a cell copied whole means something else than the one it was copied from
+- `Broiler.VM.Ubc.UbcCellFront` in `src/Broiler.VM.Ubc/UbcCells.cs` - Security=High, Spec=none cited, `AA2738`, PENDING
+  - Falsified if: a cell of the frame is read before anything was written to it
+- `Broiler.VM.Ubc.UbcCellContext` in `src/Broiler.VM.Ubc/UbcCells.cs` - Security=High, Spec=none cited, `C2797D`, PENDING
+  - Falsified if: an index is another's
+- `Broiler.VM.Ubc.UbcBlock` in `src/Broiler.VM.Ubc/UbcCells.cs` - Security=Critical, Spec=none cited, `2D4C45`, PENDING
+  - Falsified if: a reference is made of an address that is no multiple of sixteen or does not fit, or a stale one compares equal to a block's generation
+- `Broiler.VM.Ubc.UbcBlock.SizeOf(int)` in `src/Broiler.VM.Ubc/UbcCells.cs` - Security=High, Spec=none cited, `2D5B83`, PENDING
+  - Falsified if: the size it names is smaller than what was asked for
+- `Broiler.VM.Ubc.UbcSite` in `src/Broiler.VM.Ubc/UbcCells.cs` - Security=High, Spec=none cited, `FADFAE`, PENDING
+  - Falsified if: two of the offsets overlap, or one lies past the site
 - `Broiler.VM.Ubc.UbcFamilyRegistration` in `src/Broiler.VM.Ubc/UbcComposition.cs` - Security=High, Spec=ADR-0013, `47FF0D`, PENDING
   - Falsified if: a registration holds two tables for one manifest, or a table of another family's identity
 - `Broiler.VM.Ubc.UbcFamilyRegistration.UbcFamilyRegistration(string, System.Collections.Generic.IEnumerable<UbcInstructionTable>, IUbcFamilyVerifier, int, int)` in `src/Broiler.VM.Ubc/UbcComposition.cs` - Security=High, Spec=none cited, `BBC790`, PENDING
@@ -4076,15 +3801,21 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an executor is made for a family by any path but this member, or with a type argument other than the registration's
 - `Broiler.VM.Ubc.IUbcExecutorFactory.Create<TFamily>(UbcFamilyRegistration<TFamily>, UbcFamilyDeclaration, IVmExecutionEnvironment)` in `src/Broiler.VM.Ubc/UbcComposition.cs` - Security=High, Spec=none cited, `BB6186`, PENDING
   - Falsified if: an executor is returned that runs a program with a family other than the type argument's
+- `Broiler.VM.Ubc.UbcForm.FormVerifier` in `src/Broiler.VM.Ubc/UbcComposition.cs` - Security=Critical, Spec=none cited, `20901E`, PENDING
+  - Falsified if: a native form is composed with none
+- `Broiler.VM.Ubc.IUbcFormVerifier` in `src/Broiler.VM.Ubc/UbcComposition.cs` - Security=Critical, Spec=none cited, `369024`, PENDING
+  - Falsified if: an emission this answers false for reaches an executor
+- `Broiler.VM.Ubc.IUbcFormVerifier.TryAdmit(UbcVerifiedProgram, UbcEmission, IVmMeter, out object?, out VmBudgetDimension?)` in `src/Broiler.VM.Ubc/UbcComposition.cs` - Security=Critical, Spec=none cited, `BAE5A5`, PENDING
+  - Falsified if: it admits a byte its own emitter would not have written for the program
 - `Broiler.VM.Ubc.UbcEmitterSet` in `src/Broiler.VM.Ubc/UbcComposition.cs` - Security=High, Spec=ADR-0013, `CD3796`, PENDING
   - Falsified if: a set is created empty, with one identity twice, or with a form this contract version cannot verify
-- `Broiler.VM.Ubc.UbcEmitterSet.Create(params UbcForm[])` in `src/Broiler.VM.Ubc/UbcComposition.cs` - Security=High, Spec=ADR-0013, `843C4C`, PENDING
+- `Broiler.VM.Ubc.UbcEmitterSet.Create(params UbcForm[])` in `src/Broiler.VM.Ubc/UbcComposition.cs` - Security=High, Spec=ADR-0013, `62EF19`, PENDING
   - Falsified if: a native form identity is admitted into a set
 - `Broiler.VM.Ubc.UbcDescriptors` in `src/Broiler.VM.Ubc/UbcComposition.cs` - Security=High, Spec=ADR-0013, `221939`, PENDING
   - Falsified if: a descriptor is built for a family of another universal bytecode contract version, or a row the declaration owns differs from the declaration's
-- `Broiler.VM.Ubc.UbcDescriptors.Build<TFamily>(UbcFamilyRegistration<TFamily>, UbcFamilyDeclaration, UbcEmitterSet)` in `src/Broiler.VM.Ubc/UbcComposition.cs` - Security=High, Spec=ADR-0013, `1395B9`, PENDING
+- `Broiler.VM.Ubc.UbcDescriptors.Build<TFamily>(UbcFamilyRegistration<TFamily>, UbcFamilyDeclaration, UbcEmitterSet)` in `src/Broiler.VM.Ubc/UbcComposition.cs` - Security=High, Spec=ADR-0013, `E42AF9`, PENDING
   - Falsified if: a family or an emitter of a mismatched contract version, or a mismatched identity, yields a descriptor rather than an exception
-- `Broiler.VM.Ubc.UbcDiagnosticCode` in `src/Broiler.VM.Ubc/UbcDiagnostics.cs` - Security=High, Spec=ADR-0013, `6E0ADC`, PENDING
+- `Broiler.VM.Ubc.UbcDiagnosticCode` in `src/Broiler.VM.Ubc/UbcDiagnostics.cs` - Security=High, Spec=ADR-0013, `579B97`, PENDING
   - Falsified if: a member is emitted with two different core reasons, or a refusal of the walk carries no member of this vocabulary
 - `Broiler.VM.Ubc.UbcEffect` in `src/Broiler.VM.Ubc/UbcEffects.cs` - Security=High, Spec=ADR-0013, `5F03D0`, PENDING
   - Falsified if: an effect can be constructed whose pops or pushes name a slot type outside the closed set
@@ -4096,6 +3827,8 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a member here lets a family move a plane's top, push a frame, or read a value of another family
 - `Broiler.VM.Ubc.IUbcFamily.Handle(ref UbcActivation, byte, ulong)` in `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` - Security=High, Spec=none cited, `A2D95E`, PENDING
   - Falsified if: a handler is reached for a row whose effect the walk did not apply, or its answer moves a plane's top
+- `Broiler.VM.Ubc.IUbcFamily.Region(object, byte)` in `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` - Security=High, Spec=none cited, `E421D4`, PENDING
+  - Falsified if: a family answers an array the collector may move, or one the instance has let go
 - `Broiler.VM.Ubc.IUbcFamily.AdmitInstance(object)` in `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` - Security=High, Spec=ADR-0013, `B96FB4`, PENDING
   - Falsified if: the default answers anything but ready, so a family that declares no admission has its instances refused
 - `Broiler.VM.Ubc.IUbcFamily.ResolveEntry(object, UbcVerifiedProgram, System.ReadOnlySpan<byte>)` in `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` - Security=High, Spec=ADR-0013, `803D49`, PENDING
@@ -4104,6 +3837,18 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a default value answers found, or a refusal is built without the fault it carries
 - `Broiler.VM.Ubc.UbcInstanceAnswer` in `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` - Security=High, Spec=ADR-0013, `AF0376`, PENDING
   - Falsified if: a default value answers ready, or a fault is built without the payload it carries
+- `Broiler.VM.Ubc.IUbcUnitRunner` in `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` - Security=High, Spec=none cited, `7A176D`, PENDING
+  - Falsified if: two nested runs share a word plane, a frame or an end
+- `Broiler.VM.Ubc.IUbcUnitRunner.Meter` in `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` - Security=High, Spec=none cited, `48E8D5`, PENDING
+  - Falsified if: fuel charged through it is not counted toward the runner's next poll
+- `Broiler.VM.Ubc.IUbcUnitRunner.Run(UbcVerifiedProgram, int, int, object, IUbcValuePlane)` in `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` - Security=High, Spec=none cited, `7DC5C8`, PENDING
+  - Falsified if: an instruction is executed without its row's cost being charged first
+- `Broiler.VM.Ubc.IUbcUnitRunner.Prepare(UbcVerifiedProgram)` in `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` - Security=High, Spec=none cited, `431282`, PENDING
+  - Falsified if: it answers true and a run of the program then finds no code to enter
+- `Broiler.VM.Ubc.IUbcUnitRunner.CellAddress(UbcVerifiedProgram, int, int)` in `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` - Security=High, Spec=none cited, `0640DD`, PENDING
+  - Falsified if: an address is answered that relies on what the step before it left
+- `Broiler.VM.Ubc.IUbcUnitRunner.RunCells(long[], nint)` in `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` - Security=Critical, Spec=none cited, `6E582F`, PENDING
+  - Falsified if: it returns while emitted code still stands, or runs an address of code that is no longer mapped
 - `Broiler.VM.Ubc.UbcCallRequest` in `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` - Security=High, Spec=none cited, `D9C29E`, PENDING
   - Falsified if: a request naming a program of another family, or a unit outside the named program, can be performed
 - `Broiler.VM.Ubc.UbcActivation` in `src/Broiler.VM.Ubc/UbcFamilyContracts.cs` - Security=High, Spec=ADR-0013, `BAFCB2`, PENDING
@@ -4116,16 +3861,54 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a table is created whose row violates the schema - a primitive whose signature is not the row's effect, a target on a non-U32 operand, a trap code outside the vocabulary, a signature effect on a row that is not a call
 - `Broiler.VM.Ubc.UbcInstructionTable.TryGetRow(byte, out UbcInstructionRow)` in `src/Broiler.VM.Ubc/UbcInstructionTable.cs` - Security=High, Spec=none cited, `61E7DC`, PENDING
   - Falsified if: an opcode the table does not define answers true
-- `Broiler.VM.Ubc.UbcInstructionTable.TryCreate(string, uint, VmFeatureManifestId, System.Collections.Generic.IEnumerable<UbcInstructionRow>, System.Collections.Generic.IEnumerable<UbcRegionKindRow>, System.Collections.Generic.IEnumerable<UbcRegionDeclaration>, System.Collections.Generic.IEnumerable<UbcFamilyTrap>, bool, out UbcInstructionTable?, out string?)` in `src/Broiler.VM.Ubc/UbcInstructionTable.cs` - Security=High, Spec=ADR-0013, `63FE0D`, PENDING
+- `Broiler.VM.Ubc.UbcInstructionTable.TryCreate(string, uint, VmFeatureManifestId, System.Collections.Generic.IEnumerable<UbcInstructionRow>, System.Collections.Generic.IEnumerable<UbcRegionKindRow>, System.Collections.Generic.IEnumerable<UbcRegionDeclaration>, System.Collections.Generic.IEnumerable<UbcFamilyTrap>, bool, out UbcInstructionTable?, out string?)` in `src/Broiler.VM.Ubc/UbcInstructionTable.cs` - Security=High, Spec=ADR-0013, `98D375`, PENDING
   - Falsified if: a row that breaks one of the rules listed in the method body is accepted, or a missing list or element throws rather than answering a defect
-- `Broiler.VM.Ubc.UbcInstructionTable.CheckRow(UbcInstructionRow, System.Collections.Generic.HashSet<ushort>, System.Collections.Generic.HashSet<byte>)` in `src/Broiler.VM.Ubc/UbcInstructionTable.cs` - Security=High, Spec=none cited, `6BAE4A`, PENDING
+- `Broiler.VM.Ubc.UbcInstructionTable.CheckRow(UbcInstructionRow, System.Collections.Generic.HashSet<ushort>, UbcRegionDeclaration[])` in `src/Broiler.VM.Ubc/UbcInstructionTable.cs` - Security=High, Spec=none cited, `74D058`, PENDING
   - Falsified if: a primitive row's effect differs from its primitive's signature and the row is admitted, a non-primitive row carries a primitive or a trap mapping, or a signature effect is admitted on a row that is not a call or whose operand is not a U16 or U32
-- `Broiler.VM.Ubc.UbcInstructionTable.CheckPrimitive(UbcInstructionRow, System.Collections.Generic.HashSet<ushort>, System.Collections.Generic.HashSet<byte>)` in `src/Broiler.VM.Ubc/UbcInstructionTable.cs` - Security=High, Spec=none cited, `56F521`, PENDING
+- `Broiler.VM.Ubc.UbcInstructionTable.CheckInline(UbcInstructionRow, UbcInline, System.Collections.Generic.HashSet<ushort>, UbcRegionDeclaration[])` in `src/Broiler.VM.Ubc/UbcInstructionTable.cs` - Security=High, Spec=none cited, `714ED4`, PENDING
+  - Falsified if: a row is admitted whose stated work moves other slots than its effect says, or addresses a region the table does not declare with that element size
+- `Broiler.VM.Ubc.UbcInstructionTable.CheckPrimitive(UbcInstructionRow, System.Collections.Generic.HashSet<ushort>, UbcRegionDeclaration[])` in `src/Broiler.VM.Ubc/UbcInstructionTable.cs` - Security=High, Spec=none cited, `CEC8DC`, PENDING
   - Falsified if: a primitive row is admitted without a mapping for a trap its primitive can raise, or with a region the table does not declare
+- `Broiler.VM.Ubc.UbcMachine` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `D26131`, PENDING
+  - Falsified if: Execute gives an instruction another effect than the loop gives it
+- `Broiler.VM.Ubc.UbcMachine.Frames` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `4CD34D`, PENDING
+  - Falsified if: emitted code is handed the frames where the collector may move them
+- `Broiler.VM.Ubc.UbcMachine.PaidDepth` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `A743A4`, PENDING
+  - Falsified if: a frame below it was refused, or never charged
+- `Broiler.VM.Ubc.UbcMachine.Region(byte)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `8899CC`, PENDING
+  - Falsified if: the array is not the one the family's handlers use at that moment
+- `Broiler.VM.Ubc.UbcMachine.Settle(ulong, ulong)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `82360B`, PENDING
+  - Falsified if: a refused charge or a false poll lets the operation go on
+- `Broiler.VM.Ubc.UbcMachine.Call(int, int)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `86E6EC`, PENDING
+  - Falsified if: a frame stands whose depth, fuel or room was refused
+- `Broiler.VM.Ubc.UbcMachine.Return(int)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `A57B98`, PENDING
+  - Falsified if: the operation goes on after its bottom frame returned
+- `Broiler.VM.Ubc.UbcMachine.Trap(int, byte, ushort)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `320403`, PENDING
+  - Falsified if: the operation goes on after it, or its payload names another position
+- `Broiler.VM.Ubc.UbcMachine.Routine(int)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `843133`, PENDING
+  - Falsified if: the operation goes on after a routine that did not answer next
+- `Broiler.VM.Ubc.UbcFrameRecord` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `BCB6AC`, PENDING
+  - Falsified if: a field moves, or one that is a reference is added
+- `Broiler.VM.Ubc.UbcCodeRunner` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=Critical, Spec=none cited, `A54CCE`, PENDING
+  - Falsified if: Run returns while the operation still goes on, or executes code no form verifier admitted
+- `Broiler.VM.Ubc.UbcCodeRunner.Run(UbcMachine)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=Critical, Spec=none cited, `D6B3BC`, PENDING
+  - Falsified if: it returns while the operation still goes on
+- `Broiler.VM.Ubc.UbcCodeRunner.Prepare(UbcVerifiedProgram)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `55D3E6`, PENDING
+  - Falsified if: it answers true for a program whose code this process cannot call into
+- `Broiler.VM.Ubc.UbcCodeRunner.CellAddress(UbcVerifiedProgram, int, int)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `9A09D7`, PENDING
+  - Falsified if: an address is answered that relies on what the step before it left
+- `Broiler.VM.Ubc.UbcCodeRunner.RunCells(long[], nint)` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=Critical, Spec=none cited, `4A5A1F`, PENDING
+  - Falsified if: it returns while emitted code still stands
+- `Broiler.VM.Ubc.UbcNativeCode` in `src/Broiler.VM.Ubc/UbcNativeCode.cs` - Security=High, Spec=none cited, `40ACD8`, PENDING
+  - Falsified if: the version it carries is not the one its emitter was compiled against
 - `Broiler.VM.Ubc.UbcOpcodes` in `src/Broiler.VM.Ubc/UbcOpcodes.cs` - Security=High, Spec=ADR-0013, `944BD6`, PENDING
   - Falsified if: a common row's width or effect is stated anywhere in this assembly outside this table
 - `Broiler.VM.Ubc.UbcOpcodes.TryDescribe(byte, out UbcCommonRow)` in `src/Broiler.VM.Ubc/UbcOpcodes.cs` - Security=High, Spec=none cited, `3E1C8B`, PENDING
   - Falsified if: a byte in the prefix range or an undefined byte answers true
+- `Broiler.VM.Ubc.UbcPattern.Wrong()` in `src/Broiler.VM.Ubc/UbcPatterns.cs` - Security=High, Spec=none cited, `F911BC`, PENDING
+  - Falsified if: a step whose operand lies outside the pattern is let through
+- `Broiler.VM.Ubc.UbcPatternCode.Look(ReadOnlySpan<char>, int, bool, Span<int>, ulong, UbcPatternRoom)` in `src/Broiler.VM.Ubc/UbcPatterns.cs` - Security=High, Spec=none cited, `B75D20`, PENDING
+  - Falsified if: it answers a match where there is none, or passes a ceiling
 - `Broiler.VM.Ubc.UbcPrimitives` in `src/Broiler.VM.Ubc/UbcPrimitives.cs` - Security=High, Spec=ADR-0013, `523F94`, PENDING
   - Falsified if: an entry answers a result bit pattern IEEE-754 or two's complement does not give for some input, or fails to trap where the entry's trap set says it must
 - `Broiler.VM.Ubc.UbcPrimitives.TrapsOf(UbcPrimitive)` in `src/Broiler.VM.Ubc/UbcPrimitives.cs` - Security=High, Spec=none cited, `00EC9F`, PENDING
@@ -4158,6 +3941,8 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a byte beyond the shape's width contributes to the value, or the byte order is not little-endian
 - `Broiler.VM.Ubc.UbcVerifiedProgram` in `src/Broiler.VM.Ubc/UbcVerifiedProgram.cs` - Security=High, Spec=ADR-0013, `B1A0C5`, PENDING
   - Falsified if: a member here can be changed after verification returns, or answers a fact the walk did not prove
+- `Broiler.VM.Ubc.UbcVerifiedProgram.FormState` in `src/Broiler.VM.Ubc/UbcVerifiedProgram.cs` - Security=High, Spec=none cited, `8CF691`, PENDING
+  - Falsified if: it is written after the walk answered the program
 - `Broiler.VM.Ubc.UbcUnitCode` in `src/Broiler.VM.Ubc/UbcVerifiedProgram.cs` - Security=High, Spec=ADR-0013, `A3975A`, PENDING
   - Falsified if: a local count, parameter count or result count here differs from the unit's signature and local runs
 - `Broiler.VM.Ubc.UbcUnitCode.UbcUnitCode(int, UbcUnit, UbcSignature, int, int, int, int, int, int, ImmutableArray<UbcInstruction>, ImmutableArray<UbcDecodedRegion>)` in `src/Broiler.VM.Ubc/UbcVerifiedProgram.cs` - Security=High, Spec=ADR-0007, `E385CE`, PENDING
@@ -4166,11 +3951,11 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a count here differs from the effect the walk applied to the typed stack at this instruction
 - `Broiler.VM.Ubc.UbcVerifier` in `src/Broiler.VM.Ubc/UbcVerifier.cs` - Security=Critical, Spec=ADR-0013, `D5418D`, PENDING
   - Falsified if: an artifact whose walk would leave a stack unbalanced, a target off a boundary, a join unequal or a height above its declaration is admitted, or a work charge is performed after the work it pays for
-- `Broiler.VM.Ubc.UbcVerifier.Verify(in VmArtifactDescriptor, System.ReadOnlySpan<byte>, IVmVerificationContext, System.Threading.CancellationToken)` in `src/Broiler.VM.Ubc/UbcVerifier.cs` - Security=Critical, Spec=ADR-0013, `6FF557`, PENDING
+- `Broiler.VM.Ubc.UbcVerifier.Verify(in VmArtifactDescriptor, System.ReadOnlySpan<byte>, IVmVerificationContext, System.Threading.CancellationToken)` in `src/Broiler.VM.Ubc/UbcVerifier.cs` - Security=Critical, Spec=ADR-0013, `127CF5`, PENDING
   - Falsified if: a refusal of the reader or the walk is answered as anything but its one outcome, or a stop for cancellation is answered as an exhaustion
 - `Broiler.VM.Ubc.UbcWalk` in `src/Broiler.VM.Ubc/UbcVerifier.cs` - Security=Critical, Spec=ADR-0013, `E1BDC7`, PENDING
   - Falsified if: a stage runs after an earlier stage refused, an instruction is admitted without its effect applied to the typed stack, or work is performed without being charged first
-- `Broiler.VM.Ubc.UbcWalk.Run(out UbcVerifiedProgram?)` in `src/Broiler.VM.Ubc/UbcVerifier.cs` - Security=Critical, Spec=ADR-0013, `163230`, PENDING
+- `Broiler.VM.Ubc.UbcWalk.Run(out UbcVerifiedProgram?)` in `src/Broiler.VM.Ubc/UbcVerifier.cs` - Security=Critical, Spec=ADR-0013, `64938B`, PENDING
   - Falsified if: the stages run in another order than the concept's, or a program is answered after any stage refused
 - `Broiler.VM.Ubc.UbcWalk.CheckHeader()` in `src/Broiler.VM.Ubc/UbcVerifier.cs` - Security=High, Spec=none cited, `07A0F7`, PENDING
   - Falsified if: a header naming another profile, another manifest or a form the image does not compose passes
@@ -4256,7 +4041,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 5799 of the 5938 assessed units declare
+That is not a figure of speech. 6615 of the 6754 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

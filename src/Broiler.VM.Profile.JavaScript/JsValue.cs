@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   29
-// Annotated:        29/29
-// Exempt:           21
-// Human-reviewed:   0/29
+// Relevant units:   34
+// Annotated:        34/34
+// Exempt:           23
+// Human-reviewed:   0/34
 // IP risk:          Low
-// Security risk:    Medium
-// Criteria:         0/0
+// Security risk:    High
+// Criteria:         1/1
 // Resource impact:  1/10 max
-// Unverified:       29
+// Unverified:       34
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -106,11 +106,11 @@ internal readonly struct JsValue : System.IEquatable<JsValue>
     // Broiler-Human:        PENDING
     private readonly object? reference;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=0FC5B3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7EFC42
     // Broiler-Human:        PENDING
     private JsValue(JsType type, double value, object? handle)
     {
-        Type = type;
+        this.type = type;
         number = value;
         reference = handle;
     }
@@ -141,9 +141,11 @@ internal readonly struct JsValue : System.IEquatable<JsValue>
     internal static JsValue False { get; } = new(JsType.Boolean, 0, null);
 
     /// <summary>Which kind this value is.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=5BD727
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=5EDD10
     // Broiler-Human:        PENDING
-    internal JsType Type { get; }
+    internal JsType Type => type;
+
+    private readonly JsType type;
 
     /// <summary>A Number.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=3ABA88
@@ -159,6 +161,17 @@ internal readonly struct JsValue : System.IEquatable<JsValue>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=13DE54
     // Broiler-Human:        PENDING
     internal static JsValue String(string value) => new(JsType.String, 0, value);
+
+    /// <summary>What an accessor property's slot holds. It is never a value a program can reach.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=CF117C
+    // Broiler-Falsified-If: one is pushed, stored in a binding or answered by a lookup
+    // Broiler-Human:        PENDING
+    internal static JsValue Accessor(JsAccessorPair pair) => new(JsType.Empty, 0, pair);
+
+    /// <summary>The pair in an accessor property's slot.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E8F5EE
+    // Broiler-Human:        PENDING
+    internal JsAccessorPair AsAccessor() => (JsAccessorPair)reference!;
 
     /// <summary>An object.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=830888
@@ -200,6 +213,18 @@ internal readonly struct JsValue : System.IEquatable<JsValue>
     // Broiler-Human:        PENDING
     internal bool IsEmpty => Type == JsType.Empty;
 
+    /// <summary>Whether a value lies in this process as <see cref="Make(out JsValue, JsType, ulong)"/> writes one: the reference, the number, the type, eight bytes each.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7018FB
+    // Broiler-Human:        PENDING
+    internal static bool Lies()
+    {
+        var value = String("lies");
+        ref var start = ref System.Runtime.CompilerServices.Unsafe.As<JsValue, byte>(ref value);
+        var size = System.Runtime.CompilerServices.Unsafe.SizeOf<JsValue>();
+        return size == 24 && System.Runtime.CompilerServices.Unsafe.Add(ref start, 16) == (byte)JsType.String &&
+            ReferenceEquals(System.Runtime.CompilerServices.Unsafe.As<byte, object>(ref start), value.reference);
+    }
+
     /// <summary>Whether this is <c>undefined</c> or <c>null</c>.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=324941
     // Broiler-Human:        PENDING
@@ -239,6 +264,38 @@ internal readonly struct JsValue : System.IEquatable<JsValue>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=61AE29
     // Broiler-Human:        PENDING
     internal JsObject AsObject() => (JsObject)reference!;
+
+    /// <summary>Makes a value that is no reference where it is wanted: in a variable, and nowhere the collector would have to be told of.</summary>
+    /// <remarks>
+    /// <b>It is written in the pieces it is read in.</b> A value is copied sixteen bytes and then eight, and a processor waits for a copy of what it was just given in
+    /// smaller ones. <see cref="Lies"/> says that the reference, the number and the type lie in that order.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F56B1D
+    // Broiler-Human:        PENDING
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    internal static void Make(out JsValue value, JsType type, ulong bits)
+    {
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out value);
+        ref var start = ref System.Runtime.CompilerServices.Unsafe.As<JsValue, byte>(ref value);
+        System.Runtime.CompilerServices.Unsafe.WriteUnaligned(ref start, System.Runtime.Intrinsics.Vector128.Create(0UL, bits));
+        System.Runtime.CompilerServices.Unsafe.WriteUnaligned(ref System.Runtime.CompilerServices.Unsafe.Add(ref start, 16), (ulong)type);
+    }
+
+    /// <summary>Makes a value that is a reference where it is wanted.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C1BF9B
+    // Broiler-Human:        PENDING
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    internal static void Make(out JsValue value, JsType type, object reference)
+    {
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out value);
+        System.Runtime.CompilerServices.Unsafe.AsRef(in value.reference) = reference;
+        System.Runtime.CompilerServices.Unsafe.AsRef(in value.number) = 0;
+        System.Runtime.CompilerServices.Unsafe.WriteUnaligned(
+            ref System.Runtime.CompilerServices.Unsafe.Add(ref System.Runtime.CompilerServices.Unsafe.As<JsValue, byte>(ref value), 16), (ulong)type);
+    }
+
+    /// <summary>What the value refers to, or null for one that is the value alone.</summary>
+    internal object? Reference => reference;
 
     /// <summary>The object this holds, or <see langword="null"/> when it is not an object.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=4FBABA

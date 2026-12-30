@@ -1,0 +1,3580 @@
+diff --git a/src/Broiler.VM.Emitter.X86/UbcX86Runner.cs b/src/Broiler.VM.Emitter.X86/UbcX86Runner.cs
+index 42051330..6e00a871 100644
+--- a/src/Broiler.VM.Emitter.X86/UbcX86Runner.cs
++++ b/src/Broiler.VM.Emitter.X86/UbcX86Runner.cs
+@@ -188,6 +188,25 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
+     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=A78EAF
+     // Broiler-Falsified-If: it answers true for code of the other convention, or without an armed mapping of it
+     // Broiler-Human:        PENDING
++    private static readonly System.Collections.Generic.List<UbcMappedCode> kept = [];
++
++    private readonly bool hooked = Hook(mapper);
++
++    private static bool Hook(UbcCodeMapper mapper)
++    {
++        UbcOwnedHook.Map = code =>
++        {
++            if (mapper(code) is not { } mapped)
++            {
++                return 0;
++            }
++
++            kept.Add(mapped);
++            return mapped.Address;
++        };
++        return true;
++    }
++
+     public override bool Prepare(UbcVerifiedProgram program) =>
+         string.Equals(UbcX86Emitter.HostForm, identity, StringComparison.Ordinal) &&
+         program.FormState is UbcX86Program code && code.Map(mapper) != 0;
+diff --git a/src/Broiler.VM.Emitter.X86/X86CellEmitter.cs b/src/Broiler.VM.Emitter.X86/X86CellEmitter.cs
+index bf6f3584..ee2793b9 100644
+--- a/src/Broiler.VM.Emitter.X86/X86CellEmitter.cs
++++ b/src/Broiler.VM.Emitter.X86/X86CellEmitter.cs
+@@ -36,7 +36,7 @@ namespace Broiler.VM.Emitter.X86;
+ // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=858128
+ // Broiler-Falsified-If: a cell's reference is read or written, a cell is taken for a number without its tag having said so on every path, or a routine is told less fuel than has run up
+ // Broiler-Human:        PENDING
+-internal sealed class X86CellEmitter
++internal sealed partial class X86CellEmitter
+ {
+     /// <summary>The uncharged fuel a jump backwards lets stand.</summary>
+     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=28193C
+@@ -185,9 +185,24 @@ internal sealed class X86CellEmitter
+     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=34B765
+     // Broiler-Falsified-If: a step does something other than its kind says
+     // Broiler-Human:        PENDING
++    private int residents = -1;
++    private int firstBinding = -1;
++
++    /// <summary>A prototype's frame has its variables first, so that a caller can write the arguments.</summary>
++    private int Physical(int cell) => residents < 0 ? cell : cell >= firstBinding ? cell - firstBinding : cell + residents;
++
++    partial void Owned(in UbcCellStep step, int next, ref bool done);
++
+     private void Step(in UbcCellStep step, int next)
+     {
+         var copy = step;
++        var done = false;
++        Owned(in step, next, ref done);
++
++        if (done)
++        {
++            return;
++        }
+ 
+         switch (step.Kind)
+         {
+@@ -317,6 +332,11 @@ internal sealed class X86CellEmitter
+     // Broiler-Human:        PENDING
+     private void Call(UbcCellStep step, int owed, int after)
+     {
++        if (residents >= 0)
++        {
++            asm.Context(Rbx, UbcCellContext.Cells * 8, 0x49, 0x89);     // mov [r12+Cells], rbx
++        }
++
+         asm.Raw(windows ? [0x49, 0x8D, 0x8D] : [0x49, 0x8D, 0xBD]);     // lea rcx | rdi, [r13+disp32]
+         asm.Imm32(owed);
+         Word(windows ? 2 : 6, (ulong)step.At);
+@@ -433,7 +453,7 @@ internal sealed class X86CellEmitter
+     // Broiler-Falsified-If: the field is the reference's
+     // Broiler-Human:        PENDING
+     private void At(int reg, int cell, int field, params System.ReadOnlySpan<byte> code) =>
+-        asm.Memory(reg, Rbx, checked((cell * layout.Size) + field), code);
++        asm.Memory(reg, Rbx, checked((Physical(cell) * layout.Size) + field), code);
+ 
+     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C271E2
+     // Broiler-Human:        PENDING
+diff --git a/src/Broiler.VM.Profile.JavaScript/Broiler.VM.Profile.JavaScript.csproj b/src/Broiler.VM.Profile.JavaScript/Broiler.VM.Profile.JavaScript.csproj
+index 75f343c5..12976e9d 100644
+--- a/src/Broiler.VM.Profile.JavaScript/Broiler.VM.Profile.JavaScript.csproj
++++ b/src/Broiler.VM.Profile.JavaScript/Broiler.VM.Profile.JavaScript.csproj
+@@ -35,6 +35,11 @@
+     <ProjectReference Include="..\Broiler.VM.Ubc\Broiler.VM.Ubc.csproj" />
+   </ItemGroup>
+ 
++  <ItemGroup>
++    <Compile Include="..\Broiler.VM.Emitter.X86\X86Assembler.cs" />
++    <Compile Include="..\Broiler.VM.Emitter.X86\X86CellEmitter.cs" />
++  </ItemGroup>
++
+   <!--
+     THE SHARED ALGORITHMS LIBRARY (ADR 0014; JSD-0065, milestone SJL-3.4): the runtime's number conversions: Number::toString at every radix, toFixed, toExponential and toPrecision, StringToNumber, parseInt and parseFloat, the string white-space set, and the array-index and canonical numeric key tests. The
+     package comes from the committed feed eng/packages/ at its pin, the lock file records its
+diff --git a/src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs b/src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs
+index 755f318b..82e72566 100644
+--- a/src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs
++++ b/src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs
+@@ -32,6 +32,8 @@ internal sealed partial class JsEngine
+     /// <summary>Runs kept for the entries to come: one stands for each time native code is entered inside itself.</summary>
+     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=0FC3EE
+     // Broiler-Human:        PENDING
++    private JsOwned? owned;
++
+     private readonly Stack<JsCellRun> cellRuns = new();
+ 
+     /// <summary>Runs an activation whose unit is written over cells from where it stands to its end, and the guest functions it calls.</summary>
+@@ -40,6 +42,11 @@ internal sealed partial class JsEngine
+     // Broiler-Human:        PENDING
+     internal void RunCells(JsNativeActivation act)
+     {
++        owned ??= new JsOwned(this);
++        act.Exit(owned.Run(act));
++        Settle();
++        return;
++#pragma warning disable CS0162
+         if (!cellRuns.TryPop(out var run))
+         {
+             run = new JsCellRun(this);
+diff --git a/src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs b/src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs
+index af563109..fea41a3c 100644
+--- a/src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs
++++ b/src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs
+@@ -62,7 +62,7 @@ internal sealed partial class JsEngine
+     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D0DC29
+     // Broiler-Falsified-If: an engine answers its host with instructions run and never charged
+     // Broiler-Human:        PENDING
+-    private long owed;
++    internal long owed;
+ 
+     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=BC9F6E
+     // Broiler-Human:        PENDING
+@@ -71,7 +71,7 @@ internal sealed partial class JsEngine
+     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=585425
+     // Broiler-Falsified-If: an instruction run is charged twice or not at all
+     // Broiler-Human:        PENDING
+-    private void Settle()
++    internal void Settle()
+     {
+         var due = owed;
+         owed = 0;
+@@ -838,7 +838,7 @@ internal sealed partial class JsEngine
+     // Broiler-Falsified-If: it answers another truth value than the dispatch body's arm for the opcode pushes
+     // Broiler-Human:        PENDING
+     [MethodImpl(MethodImplOptions.AggressiveInlining)]
+-    private bool Compared(JsOpcode opcode, in JsValue left, in JsValue right)
++    internal bool Compared(JsOpcode opcode, in JsValue left, in JsValue right)
+     {
+         if (left.IsNumber && right.IsNumber)
+         {
+diff --git a/src/Broiler.VM.Profile.JavaScript/JsObject.cs b/src/Broiler.VM.Profile.JavaScript/JsObject.cs
+index 6627fabc..1fad1848 100644
+--- a/src/Broiler.VM.Profile.JavaScript/JsObject.cs
++++ b/src/Broiler.VM.Profile.JavaScript/JsObject.cs
+@@ -182,6 +182,15 @@ internal class JsObject
+     // Broiler-Human:        PENDING
+     internal JsWeakEntries? WeakEntries;
+ 
++    /// <summary>The prototype's: the block this object stands for, or zero.</summary>
++    internal long OwnedBlock;
++
++    /// <summary>The prototype's: this object's handle, or zero.</summary>
++    internal long OwnedHandle;
++
++    /// <summary>The prototype's: what the block this object stands for keeps alive in managed memory, when nothing but this object keeps the block.</summary>
++    internal OwnedGroup? OwnedGroup;
++
+     /// <summary>Creates an object with the given prototype.</summary>
+     /// <remarks>
+     /// <b>The field is written and not the property.</b> <see cref="Prototype"/> is virtual, and a
+diff --git a/src/Broiler.VM.Profile.JavaScript/JsOwned.cs b/src/Broiler.VM.Profile.JavaScript/JsOwned.cs
+new file mode 100644
+index 00000000..fe2c3309
+--- /dev/null
++++ b/src/Broiler.VM.Profile.JavaScript/JsOwned.cs
+@@ -0,0 +1,2523 @@
++// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
++// SPDX-License-Identifier: Apache-2.0
++//
++// Retained as a patch in docs/evidence/nat-5-001 and in no product file: the prototype's heap, its collector and its routines.
++using System;
++using System.Collections.Generic;
++using System.Runtime.CompilerServices;
++using System.Runtime.InteropServices;
++using Broiler.VM.Emitter.X86;
++using Broiler.VM.Profile.JavaScript.Format;
++using Broiler.VM.Ubc;
++
++namespace Broiler.VM.Profile.JavaScript;
++
++[StructLayout(LayoutKind.Explicit, Size = 16)]
++internal struct Cell
++{
++    [FieldOffset(0)] internal double Number;
++    [FieldOffset(0)] internal ulong Reference;
++    [FieldOffset(8)] internal JsType Tag;
++}
++
++/// <summary>A layout: the names of an object's slots, in order, and the prototype every object of it has.</summary>
++internal sealed class OwnedShape
++{
++    internal int Id;
++    internal ulong Prototype;
++    internal string[] Names = [];
++    internal OwnedShape Root = null!;
++    internal bool Alone;                                                // one object's: an object others inherit from
++    internal int Most = 1;                                              // a root's: the most slots an object that began here has had
++    internal readonly Dictionary<string, OwnedShape> Next = new(StringComparer.Ordinal);
++    internal int Count => Names.Length;
++    internal int Find(string name) => Array.IndexOf(Names, name);
++}
++
++/// <summary>
++/// What the blocks that only a stand-in keeps alive reach in managed memory. The stand-in holds it, so the .NET collector sees the way
++/// from the library through a block and back, and lets go of a circle nobody else holds.
++/// </summary>
++internal sealed class OwnedGroup
++{
++    internal readonly Dictionary<int, object> Handles = [];
++    internal readonly HashSet<OwnedGroup> Others = [];
++}
++
++internal sealed unsafe class JsOwned
++{
++    private const JsType Foreign = (JsType)9;                            // a library object, by its handle
++    private const uint Marked = 0x80000000;
++    private const long Region = 1L << 31;
++    private const int PageBytes = 1 << 16, StackBytes = 1 << 26, NoUnit = 0x40000000;
++    private static readonly bool Stress = Environment.GetEnvironmentVariable("BROILER_OWNED_STRESS") == "1";
++    private static readonly bool LeavesOutScopes = false;                        // the planted fault
++
++    private readonly JsEngine engine;
++    private readonly byte* heap = (byte*)NativeMemory.AllocZeroed((nuint)Region);
++    private readonly byte* stack = (byte*)NativeMemory.AllocZeroed(StackBytes);
++    private readonly int* counts = (int*)NativeMemory.AllocZeroed(1 << 22);
++    private byte* data;
++    private byte* units;
++    private long[] context = null!;
++    private JsProgram program = null!;
++    private OwnedUnit[] made = null!;
++    private int[] caches = null!;
++    private int cacheEnd;
++    private nint code, exit;
++    private readonly List<OwnedShape> shapes = [];
++    private readonly Dictionary<ulong, OwnedShape> roots = [];
++    private ulong global, objects, functions, arrays, push;
++    private Exception? failure;
++    private int depthTaken;
++
++    private readonly List<(uint At, int Size, int Count)> pages = [];
++    private uint fresh = 1 << 12;
++    private static readonly int[] Sizes = MakeSizes();
++    private ulong* lists;
++    private long before, outside, threshold = 8 << 20;
++    private uint[] marks = new uint[1 << 12];
++    private int marked;
++
++    private object?[] held = new object?[1024];
++    private uint[] ages = new uint[1024];
++    private bool[] seen = new bool[1024];
++    private GCHandle[] faint = new GCHandle[1024];                      // a handle's object where only groups hold it
++    private readonly Dictionary<uint, OwnedGroup> groupOf = [];
++    private OwnedGroup? grouping;
++    private readonly Stack<int> spare = new();
++    private int handles = 1, permanent;
++    private readonly Dictionary<uint, (GCHandle Object, ulong Block)> peers = [];
++
++    [ThreadStatic]
++    private static JsOwned? current;
++
++    internal JsOwned(JsEngine engine) => this.engine = engine;
++
++    private static int[] MakeSizes()
++    {
++        var sizes = new List<int> { 48, 64, 80, 96, 128, 160, 192, 256, 384, 512, 768, 1024, 1536, 2048 };
++
++        for (var size = 4096L; size <= 1 << 30; size *= 2)
++        {
++            sizes.Add((int)size);
++        }
++
++        return [.. sizes];
++    }
++
++    private static int ListOf(int bytes)
++    {
++        for (var at = 0; at < Sizes.Length; at++)
++        {
++            if (Sizes[at] >= bytes)
++            {
++                return at;
++            }
++        }
++
++        throw Not("a block of that size");
++    }
++
++    private static JsAbort Not(string what) => new(JsAbortKind.InternalDefect, "the prototype does not do " + what);
++
++    // ---- The heap --------------------------------------------------------------------------------------------------
++
++    private byte* Block(ulong reference)
++    {
++        var at = heap + ((long)(uint)reference << 4);
++        return *(uint*)at == (uint)(reference >> 32) ? at : throw new JsAbort(JsAbortKind.InternalDefect, "a stale reference was used");
++    }
++
++    private ulong Reference(byte* block) => ((ulong)*(uint*)block << 32) | (uint)((block - heap) >> 4);
++
++    private static ref uint ShapeOf(byte* block) => ref *(uint*)(block + Lay.Shape);
++
++    /// <summary>Collects if one is due. The one place a collection begins: every value a routine needs still stands in a cell.</summary>
++    private void Safepoint()
++    {
++        if (Stress || *(long*)(data + Lay.Allocated) - before + outside >= threshold)
++        {
++            Collect();
++        }
++    }
++
++    /// <summary>A block of at least <paramref name="bytes"/>, its layout free yet. It never collects.</summary>
++    private byte* Take(int bytes)
++    {
++        var list = ListOf(bytes);
++        *(long*)(data + Lay.Allocated) += Sizes[list];
++
++        if (lists[list] == 0)
++        {
++            var size = Sizes[list];
++            var span = Math.Max(PageBytes, size);
++            var count = span / size;
++            var end = (long)fresh * 16 + span;
++
++            if (end > Region)
++            {
++                throw new JsAbort(JsAbortKind.Exhausted, "the prototype's region is spent");
++            }
++
++            pages.Add((fresh, size, count));
++            Link(fresh, size, count, list);
++            fresh += (uint)(span >> 4);
++        }
++
++        var block = (byte*)lists[list];
++        lists[list] = *(ulong*)(block + 8);
++        return block;
++    }
++
++    private void Link(uint page, int size, int count, int list)
++    {
++        for (var index = count - 1; index >= 0; index--)
++        {
++            var block = heap + ((long)page << 4) + ((long)index * size);
++            *(ulong*)(block + 8) = lists[list];
++            lists[list] = (ulong)block;
++        }
++    }
++
++    private void Free(byte* block, int size)
++    {
++        ++*(uint*)block;
++        ShapeOf(block) = Lay.FreeShape;
++
++        if (Stress)
++        {
++            new Span<byte>(block + 8, size - 8).Fill(0xDD);
++        }
++
++        var list = ListOf(size);
++        *(ulong*)(block + 8) = lists[list];
++        lists[list] = (ulong)block;
++    }
++
++    private Cell* Store(int capacity, out int room)
++    {
++        var bytes = 16 + (16 * capacity);
++        var block = Take(bytes);
++        room = (Sizes[ListOf(bytes)] - 16) / 16;
++        ShapeOf(block) = Lay.StoreShape;
++        *(long*)(block + 8) = room;
++        return (Cell*)(block + 16);
++    }
++
++    private static int RoomOf(Cell* store) => (int)*(long*)((byte*)store - 8);
++
++    private void Mark(ulong reference)
++    {
++        var block = Block(reference);
++
++        if ((ShapeOf(block) & Marked) != 0)
++        {
++            if (grouping is not null && groupOf.TryGetValue((uint)reference, out var other) && other != grouping)
++            {
++                grouping.Others.Add(other);
++            }
++
++            return;
++        }
++
++        if (grouping is not null)
++        {
++            groupOf[(uint)reference] = grouping;
++        }
++
++        ShapeOf(block) |= Marked;
++
++        if (marked == marks.Length)
++        {
++            Array.Resize(ref marks, marked * 2);
++        }
++
++        marks[marked++] = (uint)reference;
++    }
++
++    private void Mark(Cell* cells, int count)
++    {
++        for (var at = 0; at < count; at++)
++        {
++            Mark(cells + at);
++        }
++    }
++
++    private void Mark(Cell* cell)
++    {
++        switch (cell->Tag)
++        {
++            case JsType.Object:
++                Mark(cell->Reference);
++                break;
++
++            case JsType.String or Foreign:
++                {
++                    var at = (int)(uint)cell->Reference;
++
++                    if (ages[at] != (uint)(cell->Reference >> 32))
++                    {
++                        throw new JsAbort(JsAbortKind.InternalDefect, "a stale handle was marked");
++                    }
++
++                    if (grouping is null)
++                    {
++                        seen[at] = true;
++                    }
++                    else if (!seen[at] && at >= permanent)
++                    {
++                        grouping.Handles[at] = Held(cell->Reference);
++                    }
++
++                    break;
++                }
++
++            case > JsType.Number:
++                throw new JsAbort(JsAbortKind.InternalDefect, "a cell with no tag was marked");
++        }
++    }
++
++    private void Drain()
++    {
++        while (marked != 0)
++        {
++            var block = heap + ((long)marks[--marked] << 4);
++            var shape = (int)(ShapeOf(block) & ~Marked);
++
++            if (shape == Lay.ScopeShape)
++            {
++                if (*(ulong*)(block + Lay.Parent) is var parent and not 0)
++                {
++                    Mark(parent);
++                }
++
++                Mark((Cell*)(block + Lay.Header), *(int*)(block + 16));
++                continue;
++            }
++
++            if (roots.Count != 0 && shapes[shape].Prototype is var prototype and not 0)
++            {
++                Mark(prototype);
++            }
++
++            if (*(int*)(block + Lay.Capacity) < 0)
++            {
++                if (*(ulong*)(block + Lay.Elements) is var scope and not 0)
++                {
++                    Mark(scope);
++                }
++            }
++            else if (*(Cell**)(block + Lay.Elements) is var elements && elements != null)
++            {
++                ShapeOf((byte*)elements - 16) |= Marked;
++                Mark(elements, *(int*)(block + Lay.Length));
++            }
++
++            var slots = *(Cell**)(block + Lay.Slots);
++
++            if (slots != null)
++            {
++                if ((byte*)slots != block + Lay.Header)
++                {
++                    ShapeOf((byte*)slots - 16) |= Marked;
++                }
++
++                Mark(slots, counts[shape]);
++            }
++        }
++    }
++
++    private void Collect()
++    {
++        Mark(global);
++        Mark(objects);
++        Mark(functions);
++        Mark(arrays);
++        Mark(push);
++        var gone = new List<uint>();
++        var standing = new List<JsObject>();
++
++        foreach (var (at, (peer, block)) in peers)
++        {
++            if (peer.Target is null)
++            {
++                peer.Free();
++                gone.Add(at);
++            }
++            else
++            {
++                standing.Add((JsObject)peer.Target);
++            }
++        }
++
++        gone.ForEach(at => peers.Remove(at));
++
++        for (var frame = (byte*)context[UbcCellContext.Cells]; frame != null; frame = *(byte**)(frame + Lay.Before))
++        {
++            Mark((Cell*)frame, made[*(int*)(frame + Lay.Unit)].Count);
++            Mark((Cell*)(frame + Lay.This));
++            Mark((Cell*)(frame + Lay.Made));
++
++            if (*(ulong*)(frame + Lay.Function) is var function and not 0)
++            {
++                Mark(function);
++            }
++
++            if (!LeavesOutScopes && *(ulong*)(frame + Lay.Scope) is var scope and not 0)
++            {
++                Mark(scope);
++            }
++        }
++
++        Drain();
++
++        // What the guest reaches is marked. Each block that is left and that managed code still holds a stand-in for is marked for that one.
++        foreach (var peer in standing)
++        {
++            peer.OwnedGroup = null;
++
++            if ((ShapeOf(Block((ulong)peer.OwnedBlock)) & Marked) == 0)
++            {
++                grouping = new OwnedGroup();
++                Mark((ulong)peer.OwnedBlock);
++                Drain();
++                peer.OwnedGroup = grouping;
++            }
++            else if (groupOf.TryGetValue((uint)peer.OwnedBlock, out var shared))
++            {
++                peer.OwnedGroup = shared;
++            }
++        }
++
++        grouping = null;
++        groupOf.Clear();
++
++        var alone = 0;
++
++        foreach (var peer in standing)
++        {
++            if (peer.OwnedGroup is { } group)
++            {
++                alone++;
++
++                foreach (var (at, what) in group.Handles)
++                {
++                    if (!seen[at] && !faint[at].IsAllocated)
++                    {
++                        faint[at] = GCHandle.Alloc(what, GCHandleType.Weak);
++                        held[at] = null;
++                    }
++
++                    kept.Add(at);
++                }
++            }
++        }
++
++        long live = 0;
++        new Span<ulong>(lists, Sizes.Length).Clear();
++
++        for (var page = pages.Count - 1; page >= 0; page--)
++        {
++            var (at, size, count) = pages[page];
++            var list = ListOf(size);
++            var head = lists[list];
++
++            for (var block = heap + ((long)at << 4) + ((long)(count - 1) * size); count > 0; count--, block -= size)
++            {
++                ref var shape = ref ShapeOf(block);
++
++                if ((shape & Marked) != 0)
++                {
++                    shape &= ~Marked;
++                    live += size;
++                    continue;
++                }
++
++                if (shape != Lay.FreeShape)
++                {
++                    ++*(uint*)block;
++                    shape = Lay.FreeShape;
++
++                    if (Stress)
++                    {
++                        new Span<byte>(block + 8, size - 8).Fill(0xDD);
++                    }
++                }
++
++                *(ulong*)(block + 8) = head;
++                head = (ulong)block;
++            }
++
++            lists[list] = head;
++        }
++
++        for (var at = permanent; at < handles; at++)
++        {
++            if (seen[at])
++            {
++                seen[at] = false;
++                Strengthen(at);
++            }
++            else if ((held[at] is not null || faint[at].IsAllocated) && !kept.Contains(at))
++            {
++                if ((held[at] ?? faint[at].Target) is JsObject library)
++                {
++                    library.OwnedHandle = 0;
++                }
++
++                if (faint[at].IsAllocated)
++                {
++                    faint[at].Free();
++                }
++
++                held[at] = null;
++                ages[at]++;
++                spare.Push(at);
++            }
++        }
++
++        kept.Clear();
++        Array.Clear(seen, 0, permanent);
++
++        foreach (var dead in new List<ulong>(roots.Keys))
++        {
++            if (*(uint*)(heap + ((long)(uint)dead << 4)) != (uint)(dead >> 32))
++            {
++                roots.Remove(dead);
++            }
++        }
++
++        // What a site remembers of a size may have changed, and what it remembers of an object may be gone.
++        new Span<byte>(data + cacheEnd - (Lay.Cache * cacheCount), Lay.Cache * cacheCount).Clear();
++        before = *(long*)(data + Lay.Allocated);
++        outside = 0;
++        threshold = Math.Max(8 << 20, live);
++        standing.Clear();
++
++        if (alone > 1000)
++        {
++            // Many blocks are kept by their stand-ins alone. Whether anybody holds those is the other collector's to find out.
++            GC.Collect();
++        }
++    }
++
++    private int cacheCount;
++    private readonly HashSet<int> kept = [];
++
++    private void Strengthen(int at)
++    {
++        if (faint[at].IsAllocated)
++        {
++            held[at] = faint[at].Target ?? throw new JsAbort(JsAbortKind.InternalDefect, "an object a block still reaches is gone");
++            faint[at].Free();
++        }
++    }
++
++    // A block that comes back to the guest is no longer kept by its stand-in alone.
++    private void Strengthen(OwnedGroup group)
++    {
++        var waiting = new Stack<OwnedGroup>([group]);
++        var met = new HashSet<OwnedGroup> { group };
++
++        while (waiting.TryPop(out var next))
++        {
++            foreach (var at in next.Handles.Keys)
++            {
++                Strengthen(at);
++            }
++
++            foreach (var other in next.Others)
++            {
++                if (met.Add(other))
++                {
++                    waiting.Push(other);
++                }
++            }
++        }
++    }
++
++    // ---- Values ----------------------------------------------------------------------------------------------------
++
++    private ulong Handle(object what)
++    {
++        if (what is JsObject { OwnedHandle: not 0 and var known })
++        {
++            Strengthen((int)(uint)known);
++            return (ulong)known;
++        }
++
++        if (!spare.TryPop(out var at))
++        {
++            at = handles++;
++
++            if (at == held.Length)
++            {
++                Array.Resize(ref held, at * 2);
++                Array.Resize(ref ages, at * 2);
++                Array.Resize(ref seen, at * 2);
++                Array.Resize(ref faint, at * 2);
++            }
++        }
++
++        held[at] = what;
++        var reference = ((ulong)ages[at] << 32) | (uint)at;
++
++        if (what is JsObject library)
++        {
++            library.OwnedHandle = (long)reference;
++            outside += 256;                                             // a guess at what a library object holds
++        }
++        else
++        {
++            outside += 48 + (2 * ((string)what).Length);
++        }
++
++        return reference;
++    }
++
++    private object Held(ulong handle)
++    {
++        var at = (int)(uint)handle;
++        return ages[at] == (uint)(handle >> 32) ? held[at] ?? faint[at].Target! : throw new JsAbort(JsAbortKind.InternalDefect, "a stale handle was used");
++    }
++
++    /// <summary>What managed code is given for a cell. A block is given as the one object that stands for it while anything holds that object.</summary>
++    private JsValue Out(Cell* cell) => cell->Tag switch
++    {
++        JsType.Number => JsValue.Number(cell->Number),
++        JsType.Undefined => JsValue.Undefined,
++        JsType.Null => JsValue.Null,
++        JsType.Boolean => JsValue.Boolean(cell->Number != 0),
++        JsType.String => JsValue.String((string)Held(cell->Reference)),
++        Foreign => JsValue.Object((JsObject)Held(cell->Reference)),
++        JsType.Object => JsValue.Object(Peer(cell->Reference)),
++        _ => throw Not("an empty cell"),
++    };
++
++    private JsObject Peer(ulong reference)
++    {
++        var block = Block(reference);
++
++        if (peers.TryGetValue((uint)reference, out var known))
++        {
++            if (known.Block == reference && known.Object.Target is JsObject standing)
++            {
++                return standing;
++            }
++
++            known.Object.Free();
++        }
++
++        JsObject peer = *(int*)(block + Lay.Capacity) < 0
++            ? new JsNativeFunction(engine.Realm, engine.Realm.FunctionPrototype, string.Empty, 0, (_, receiver, arguments) => CalledBack(reference, receiver, arguments))
++            : new JsOwnedObject(this, reference);
++        peer.OwnedBlock = (long)reference;
++        outside += 128;
++        peers[(uint)reference] = (GCHandle.Alloc(peer, GCHandleType.Weak), reference);
++        return peer;
++    }
++
++    private void In(Cell* cell, in JsValue value)
++    {
++        switch (value.Type)
++        {
++            case JsType.Number: cell->Number = value.AsNumber(); cell->Tag = JsType.Number; return;
++            case JsType.Boolean: cell->Number = value.AsBoolean() ? 1 : 0; cell->Tag = JsType.Boolean; return;
++            case JsType.Undefined or JsType.Null: cell->Tag = value.Type; return;
++            case JsType.String: cell->Reference = Handle(value.AsString()); cell->Tag = JsType.String; return;
++
++            case JsType.Object:
++                var subject = value.AsObject();
++
++                if (subject.OwnedGroup is { } group)
++                {
++                    subject.OwnedGroup = null;
++                    Strengthen(group);
++                }
++
++                (cell->Reference, cell->Tag) = subject.OwnedBlock != 0 ? ((ulong)subject.OwnedBlock, JsType.Object) : (Handle(subject), Foreign);
++                return;
++
++            default: throw Not("a value of type " + value.Type);
++        }
++    }
++
++    // ---- Objects ---------------------------------------------------------------------------------------------------
++
++    private OwnedShape Shaped(OwnedShape? root, ulong prototype, string[] names, bool alone = false)
++    {
++        var shape = new OwnedShape { Id = shapes.Count, Prototype = prototype, Names = names, Alone = alone };
++        shape.Root = root ?? shape;
++        shapes.Add(shape);
++
++        if (shape.Id >= (1 << 20))
++        {
++            throw Not("so many layouts");
++        }
++
++        counts[shape.Id] = names.Length;
++        return shape;
++    }
++
++    /// <summary>The layout an empty object over a prototype begins with. The prototype gets a layout of its own.</summary>
++    private OwnedShape RootOver(ulong prototype)
++    {
++        if (roots.TryGetValue(prototype, out var root))
++        {
++            return root;
++        }
++
++        var block = Block(prototype);
++        var shape = shapes[(int)ShapeOf(block)];
++
++        if (!shape.Alone)
++        {
++            ShapeOf(block) = (uint)Shaped(null, shape.Prototype, shape.Names, alone: true).Id;
++        }
++
++        return roots[prototype] = Shaped(null, prototype, []);
++    }
++
++    private byte* Plain(OwnedShape shape, int room)
++    {
++        var block = Take(Lay.Header + (16 * room));
++        ShapeOf(block) = (uint)shape.Id;
++        *(byte**)(block + Lay.Slots) = block + Lay.Header;
++        *(ulong*)(block + Lay.Elements) = 0;
++        *(int*)(block + Lay.Length) = 0;
++        *(int*)(block + Lay.Capacity) = (Sizes[ListOf(Lay.Header + (16 * room))] - Lay.Header) / 16;
++        return block;
++    }
++
++    private byte* Function(int unit, ulong scope)
++    {
++        var block = Take(48);
++        ShapeOf(block) = Lay.FunctionShape;
++        *(ulong*)(block + Lay.Slots) = 0;
++        *(ulong*)(block + Lay.Elements) = scope;
++        *(int*)(block + Lay.Length) = 0;
++        *(int*)(block + Lay.Capacity) = ~unit;
++        return block;
++    }
++
++    private void Add(byte* block, string name, Cell value)
++    {
++        var shape = shapes[(int)ShapeOf(block)];
++        var at = shape.Count;
++        var slots = *(Cell**)(block + Lay.Slots);
++        var calls = *(int*)(block + Lay.Capacity) < 0;
++        var room = calls ? slots == null ? 0 : RoomOf(slots) : *(int*)(block + Lay.Capacity);
++
++        if (at == room)
++        {
++            var wider = Store(Math.Max(3, room * 2), out var wide);
++
++            if (slots != null)
++            {
++                Buffer.MemoryCopy(slots, wider, 16L * wide, 16L * at);
++
++                if ((byte*)slots != block + Lay.Header)
++                {
++                    Free((byte*)slots - 16, 16 + (16 * room));
++                }
++            }
++
++            *(Cell**)(block + Lay.Slots) = slots = wider;
++
++            if (!calls)
++            {
++                *(int*)(block + Lay.Capacity) = wide;
++            }
++        }
++
++        slots[at] = value;
++
++        if (!shape.Next.TryGetValue(name, out var next))
++        {
++            next = Shaped(shape.Alone ? null : shape.Root, shape.Prototype, [.. shape.Names, name], shape.Alone);
++
++            if (!shape.Alone)
++            {
++                shape.Next.Add(name, next);
++            }
++        }
++
++        next.Root.Most = Math.Clamp(at + 1, next.Root.Most, 6);
++        ShapeOf(block) = (uint)next.Id;
++
++        if (shape.Alone)
++        {
++            ++*(uint*)(data + Lay.Epoch);
++        }
++    }
++
++    /// <summary>Where a property is, on the object or a prototype, or null.</summary>
++    private Cell* Find(ulong subject, string name, out byte* holder)
++    {
++        for (var at = subject; at != 0;)
++        {
++            holder = Block(at);
++            var shape = shapes[(int)ShapeOf(holder)];
++            var slot = shape.Find(name);
++
++            if (slot < 0 && name == "prototype" && *(int*)(holder + Lay.Capacity) is < 0 and > ~NoUnit)
++            {
++                // A function's own prototype is made when it is first asked for.
++                var own = Plain(RootOver(objects), 2);
++                Cell itself = default, link = default;
++                itself.Tag = link.Tag = JsType.Object;
++                itself.Reference = at;
++                link.Reference = Reference(own);
++                Add(own, "constructor", itself);
++                Add(holder, name, link);
++                slot = shapes[(int)ShapeOf(holder)].Find(name);
++            }
++
++            if (slot >= 0)
++            {
++                return *(Cell**)(holder + Lay.Slots) + slot;
++            }
++
++            at = shape.Prototype;
++        }
++
++        holder = null;
++        return null;
++    }
++
++    internal bool Own(ulong subject, string name, out JsValue value)
++    {
++        var block = Block(subject);
++        var slot = shapes[(int)ShapeOf(block)].Find(name);
++        value = slot < 0 ? default : Out(*(Cell**)(block + Lay.Slots) + slot);
++        return slot >= 0;
++    }
++
++    internal void Put(ulong subject, string name, in JsValue value)
++    {
++        Cell cell;
++        In(&cell, in value);
++        var block = Block(subject);
++        var slot = shapes[(int)ShapeOf(block)].Find(name);
++
++        if (slot >= 0)
++        {
++            (*(Cell**)(block + Lay.Slots))[slot] = cell;
++        }
++        else
++        {
++            Add(block, name, cell);
++        }
++    }
++
++    private void Append(byte* array, Cell value)
++    {
++        var length = *(int*)(array + Lay.Length);
++        var elements = *(Cell**)(array + Lay.Elements);
++
++        if (elements == null || length == RoomOf(elements))
++        {
++            var wider = Store(Math.Max(7, length * 2), out var wide);
++
++            if (elements != null)
++            {
++                Buffer.MemoryCopy(elements, wider, 16L * wide, 16L * length);
++                Free((byte*)elements - 16, 16 + (16 * length));
++            }
++
++            *(Cell**)(array + Lay.Elements) = elements = wider;
++        }
++
++        elements[length] = value;
++        *(int*)(array + Lay.Length) = length + 1;
++    }
++
++    // ---- A program -------------------------------------------------------------------------------------------------
++
++    private void Begin(JsProgram what)
++    {
++        program = what;
++        var state = what.Universal!.State;
++        var functionCount = what.Functions.Length;
++        made = new OwnedUnit[functionCount];
++        caches = new int[what.Code.Length];
++        cacheEnd = Lay.Constants + (16 * what.Constants.Length);
++        units = (byte*)NativeMemory.AllocZeroed((nuint)(Lay.Row * functionCount));
++        data = (byte*)NativeMemory.AllocZeroed((nuint)(cacheEnd + ((long)Lay.Cache * what.Code.Length)));
++        lists = (ulong*)(data + Lay.Lists);
++        var names = Array.IndexOf(what.Names, "length");
++        context = JsOwnedRoutines.Table();
++        context[Lay.HeapSlot] = (long)heap;
++        context[Lay.DataSlot] = (long)data;
++
++        for (var kind = 0; kind <= Lay.FunctionShape; kind++)
++        {
++            Shaped(null, 0, []);
++        }
++
++        objects = Reference(Plain(Shaped(null, 0, [], alone: true), 4));
++        functions = Reference(Plain(Shaped(null, objects, [], alone: true), 4));
++        arrays = Reference(Plain(Shaped(null, objects, [], alone: true), 4));
++        shapes[Lay.ArrayShape].Prototype = arrays;
++        shapes[Lay.FunctionShape].Prototype = functions;
++        global = Reference(Plain(Shaped(null, objects, [], alone: true), 16));
++        push = Reference(Function(NoUnit, 0));
++        var method = default(Cell);
++        method.Reference = push;
++        method.Tag = JsType.Object;
++        Add(Block(arrays), "push", method);
++
++        *(ulong*)(data + Lay.Units) = (ulong)units;
++        *(int*)(data + Lay.UnitCount) = functionCount;
++        *(ulong*)(data + Lay.StackLimit) = (ulong)(stack + StackBytes - (1 << 16));
++        *(ulong*)(data + Lay.Global) = (ulong)Block(global);
++        ((Cell*)(data + Lay.Undefined))->Tag = JsType.Undefined;
++        ((Cell*)(data + Lay.Null))->Tag = JsType.Null;
++        *(Cell*)(data + Lay.True) = new Cell { Number = 1, Tag = JsType.Boolean };
++        *(Cell*)(data + Lay.False) = new Cell { Number = 0, Tag = JsType.Boolean };
++        *(Cell*)(data + Lay.GlobalCell) = new Cell { Reference = global, Tag = JsType.Object };
++
++        for (var index = 0; index < what.Constants.Length; index++)
++        {
++            In((Cell*)(data + Lay.Constants) + index, in what.Constants[index]);
++        }
++
++        permanent = handles;
++        var asm = new X86Assembler();
++        var leave = asm.Label();
++        asm.Raw(0x53, 0x55, 0x41, 0x54, 0x41, 0x55, 0x41, 0x56, 0x41, 0x57); // push rbx, rbp, r12, r13, r14, r15
++        asm.Raw(0x48, 0x83, 0xEC, 0x28);                                // sub rsp, 40
++        asm.Raw(0x49, 0x89, 0xFC, 0x48, 0x89, 0xF0, 0x45, 0x31, 0xED);  // mov r12, rdi; mov rax, rsi; xor r13d, r13d
++        asm.Context(6, Lay.HeapSlot * 8, 0x4D, 0x8B);                   // mov r14, [r12+heap]
++        asm.Context(7, Lay.DataSlot * 8, 0x4D, 0x8B);                   // mov r15, [r12+data]
++        var writer = new X86CellEmitter(asm, new Source(), windows: false, leave);
++        writer.Own(CacheOf, bytes => Lay.Lists + (8 * ListOf(bytes)), bytes => Sizes[ListOf(bytes)], names);
++        var at = writer.WriteExit();
++        var starts = new int[functionCount];
++
++        for (var unit = 0; unit < functionCount; unit++)
++        {
++            starts[unit] = -1;
++            var row = what.Functions[unit];
++
++            if (row.IsGenerator || row.IsAsync || row.BindsParameters || row.IsClassConstructor || row.IsArrow || row.ParameterCount > 100 || state.Owned(unit) is not { } cells)
++            {
++                continue;
++            }
++
++            made[unit] = new OwnedUnit
++            {
++                Cells = cells, Number = unit, Entry = cells.StepOf((int)row.CodeOffset), Parameters = (int)row.ParameterCount, ScopeSlots = (int)row.ScopeSlots,
++                Count = Math.Max(cells.Cells, (int)row.ParameterCount), Sloppy = !row.IsStrict,
++            };
++            starts[unit] = writer.WriteOwned(made[unit], cells.Unit!);
++        }
++
++        asm.Bind(leave);
++        asm.Raw(0x48, 0x83, 0xC4, 0x28);                                // add rsp, 40
++        asm.Raw(0x41, 0x5F, 0x41, 0x5E, 0x41, 0x5D, 0x41, 0x5C, 0x5D, 0x5B, 0xC3);
++        code = UbcOwnedHook.Map!(asm.Finish());
++        exit = code + at;
++
++        for (var unit = 0; unit < functionCount; unit++)
++        {
++            var row = units + (Lay.Row * unit);
++            *(long*)(row + Lay.Code) = code + starts[unit];
++            *(int*)(row + Lay.Flags) = starts[unit] < 0 ? 0 : Lay.Callable | Lay.Constructible;
++            *(int*)(row + Lay.Number) = unit;
++        }
++
++        if (Stress)
++        {
++            // Nothing is allocated in emitted code: the lists it reads are empty and the routines keep others.
++            lists = (ulong*)NativeMemory.AllocZeroed((nuint)(8 * Sizes.Length));
++            var ready = (ulong*)(data + Lay.Lists);
++
++            for (var list = 0; list < Sizes.Length; list++)
++            {
++                (lists[list], ready[list]) = (ready[list], 0);
++            }
++        }
++    }
++
++    private int CacheOf(int pc)
++    {
++        if (caches[pc] == 0)
++        {
++            caches[pc] = cacheEnd;
++            cacheEnd += Lay.Cache;
++            cacheCount++;
++        }
++
++        return caches[pc];
++    }
++
++    private sealed class Source : IUbcCellSource
++    {
++        public UbcCellLayout CellShape { get; } = new()
++        {
++            Size = 16, Number = 0, Tag = 8, NumberTag = (byte)JsType.Number, TruthTag = (byte)JsType.Boolean, LastPlain = (byte)JsType.Number,
++        };
++
++        public int Routines => Lay.Routines;
++
++        public int SettleRoutine => (int)JsCellRoutine.Settle;
++
++        public ulong MostSteps => 0;
++
++        public UbcCellUnit? Unit(int unit) => null;
++    }
++
++    internal JsValue Run(JsNativeActivation act)
++    {
++        if (program is null)
++        {
++            Begin(act.Program);
++        }
++
++        if (!ReferenceEquals(program, act.Program) || act.Pc != (int)program!.Functions[act.UnitIndex].CodeOffset)
++        {
++            throw Not("a second program, or a start in the middle of one");
++        }
++
++        var frame = stack + Lay.Frame;
++        Stand(frame, null, act.UnitIndex, 0, 0, 0);
++        *(Cell*)(frame + Lay.This) = *(Cell*)(data + Lay.GlobalCell);
++        return Out(Go(frame));
++    }
++
++    // Runs a frame nobody called, and answers where its answer is.
++    private Cell* Go(byte* frame)
++    {
++        *(nint*)(frame + Lay.Back) = exit;
++        --*(int*)(data + Lay.Depth);
++        var unit = *(int*)(frame + Lay.Unit);
++        var standing = (context[UbcCellContext.Cells], current);
++        context[UbcCellContext.Cells] = (long)frame;
++        current = this;
++
++        fixed (long* laid = context)
++        {
++            ((delegate* unmanaged<long*, nint, void>)code)(laid, *(nint*)(units + (Lay.Row * unit)));
++        }
++
++        (context[UbcCellContext.Cells], current) = standing;
++
++        if (failure is { } raised)
++        {
++            failure = null;
++            System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw(raised);
++        }
++
++        return (Cell*)(data + Lay.Result);
++    }
++
++    private void Stand(byte* frame, byte* caller, int unit, ulong function, ulong scope, int passed)
++    {
++        if (made[unit] is null)
++        {
++            throw Not("function " + unit);
++        }
++
++        *(byte**)(frame + Lay.Before) = caller;
++        *(ulong*)(frame + Lay.Scope) = scope;
++        *(ulong*)(frame + Lay.Function) = function;
++        *(int*)(frame + Lay.Passed) = passed;
++        *(int*)(frame + Lay.Unit) = unit;
++        ((Cell*)(frame + Lay.Made))->Tag = JsType.Undefined;
++    }
++
++    private JsValue CalledBack(ulong function, JsValue receiver, JsValue[] arguments)
++    {
++        var block = Block(function);
++        var caller = (byte*)context[UbcCellContext.Cells];
++        var frame = Above(caller);
++        Stand(frame, caller, ~*(int*)(block + Lay.Capacity), function, *(ulong*)(block + Lay.Elements), arguments.Length);
++        In((Cell*)(frame + Lay.This), in receiver);
++
++        for (var index = 0; index < arguments.Length; index++)
++        {
++            In((Cell*)frame + index, in arguments[index]);
++        }
++
++        return Out(Go(frame));
++    }
++
++    private byte* Above(byte* frame)
++    {
++        var above = frame + made[*(int*)(frame + Lay.Unit)].FrameBytes;
++        return above <= *(byte**)(data + Lay.StackLimit) ? above : throw Not("so deep a stack");
++    }
++
++    // ---- What a routine is given -----------------------------------------------------------------------------------
++
++    private byte* Top => (byte*)context[UbcCellContext.Cells];
++
++    private OwnedUnit Unit => made[*(int*)(Top + Lay.Unit)];
++
++    private Cell* Place(int place)
++    {
++        var unit = Unit;
++
++        if (place >= 0)
++        {
++            var first = unit.Cells.Bindings;
++            return (Cell*)Top + (place >= first ? place - first : place + unit.Cells.Cells - first);
++        }
++
++        switch (JsPlace.KindOf(place))
++        {
++            case JsPlace.Undefined: return (Cell*)(data + Lay.Undefined);
++            case JsPlace.Null: return (Cell*)(data + Lay.Null);
++            case JsPlace.True: return (Cell*)(data + Lay.True);
++            case JsPlace.False: return (Cell*)(data + Lay.False);
++            case JsPlace.This: return (Cell*)(Top + Lay.This);
++            case JsPlace.Constant: return (Cell*)(data + Lay.Constants) + JsPlace.PayloadOf(place);
++        }
++
++        var load = unit.Cells.Loads[JsPlace.PayloadOf(place)];
++        return load.Kind switch
++        {
++            JsCellLoadKind.Scoped => Bound(Scoped(load.Outward, load.Slot)),
++            JsCellLoadKind.Global => Global(load.Pc, load.Slot),
++            _ => throw Not("a load of kind " + load.Kind),
++        };
++    }
++
++    private static Cell* Bound(Cell* cell) => cell->Tag != JsType.Empty ? cell : throw Not("a variable that is not bound");
++
++    private Cell* Scoped(int outward, int slot)
++    {
++        var scope = Block(*(ulong*)(Top + Lay.Scope));
++
++        for (; outward > 0; outward--)
++        {
++            scope = Block(*(ulong*)(scope + Lay.Parent));
++        }
++
++        return (Cell*)(scope + Lay.Header) + slot;
++    }
++
++    private uint* Cache(int pc) => (uint*)(data + caches[pc]);
++
++    private Cell* Global(int pc, int name)
++    {
++        var block = Block(global);
++        var shape = shapes[(int)ShapeOf(block)];
++        var slot = shape.Find(program.Names[name]);
++
++        if (slot < 0)
++        {
++            // A name the prototype's global object does not have is the library's, and is taken over from it.
++            if (!engine.Realm.GlobalObject.TryGetOwnProperty(program.Names[name], out var property))
++            {
++                throw Not("the global " + program.Names[name]);
++            }
++
++            Cell cell;
++            In(&cell, in property.Value);
++            Add(block, program.Names[name], cell);
++            return Global(pc, name);
++        }
++
++        var cache = Cache(pc);
++        cache[Lay.Shape0 / 4] = ShapeOf(block);
++        cache[Lay.Slot0 / 4] = (uint)slot * 16;
++        return *(Cell**)(block + Lay.Slots) + slot;
++    }
++
++    private Cell* Made(long at) => Place((int)(at >> 32));
++
++    internal nint Raise(Exception raised)
++    {
++        failure = raised;
++        return 0;
++    }
++
++    internal static JsOwned Current => current!;
++
++    internal void Owe(long fuel)
++    {
++        engine.owed += fuel;
++
++        if (engine.owed >= 64)
++        {
++            engine.Settle();
++        }
++    }
++
++    // ---- The routines ----------------------------------------------------------------------------------------------
++
++    internal nint Settle()
++    {
++        engine.Settle();
++        return 1;
++    }
++
++    internal nint Load(long at, int place)
++    {
++        var value = *Place(place);
++        *Made(at) = value;
++        return 1;
++    }
++
++    internal nint LoadScoped(long at, long operands)
++    {
++        var value = *Bound(Scoped((int)(operands >> 32), (int)operands));
++        *Made(at) = value;
++        return 1;
++    }
++
++    internal nint LoadGlobal(long at, long operands)
++    {
++        var value = *Global((int)at, (int)operands);
++        *Made(at) = value;
++        return 1;
++    }
++
++    internal nint StoreScoped(long operands, bool initialises)
++    {
++        var store = Unit.Cells.Loads[(int)(operands >> 32)];
++        var into = Scoped(store.Outward, store.Slot);
++        *(initialises ? into : Bound(into)) = *Place((int)operands);
++        return 1;
++    }
++
++    internal nint StoreGlobal(long at, long operands)
++    {
++        var name = program.Names[(int)(operands >> 32)];
++        var value = *Place((int)operands);
++        var block = Block(global);
++
++        if (shapes[(int)ShapeOf(block)].Find(name) < 0)
++        {
++            Add(block, name, value);
++        }
++
++        *Global((int)at, (int)(operands >> 32)) = value;
++        return 1;
++    }
++
++    internal nint DeclareGlobal(long operands)
++    {
++        var name = program.Names[Unit.Cells.Operands[(int)operands][0]];
++        var block = Block(global);
++
++        if (shapes[(int)ShapeOf(block)].Find(name) < 0)
++        {
++            Add(block, name, *(Cell*)(data + Lay.Undefined));
++        }
++
++        return 1;
++    }
++
++    private void Scope(int slots, int copied)
++    {
++        Safepoint();
++        var block = Take(Lay.Header + (16 * slots));
++        ShapeOf(block) = Lay.ScopeShape;
++        *(ulong*)(block + Lay.Parent) = *(ulong*)(Top + Lay.Scope);
++        *(long*)(block + 16) = slots;
++
++        for (var slot = 0; slot < slots; slot++)
++        {
++            ((Cell*)(block + Lay.Header))[slot] = slot < copied ? ((Cell*)Top)[slot] : default;
++        }
++
++        *(ulong*)(Top + Lay.Scope) = Reference(block);
++    }
++
++    internal nint Scoping(int unit)
++    {
++        Scope(made[unit].ScopeSlots, Math.Min(made[unit].ScopeSlots, made[unit].Parameters));
++        return 1;
++    }
++
++    internal nint Receiving() => ((Cell*)(Top + Lay.This))->Tag == Foreign ? 1 : throw Not("a primitive receiver");
++
++    internal nint PushScope(int slots)
++    {
++        Scope(slots, 0);
++        return 1;
++    }
++
++    internal nint PopScope()
++    {
++        *(ulong*)(Top + Lay.Scope) = *(ulong*)(Block(*(ulong*)(Top + Lay.Scope)) + Lay.Parent);
++        return 1;
++    }
++
++    internal nint NewObject(long at)
++    {
++        Safepoint();
++        var root = RootOver(objects);
++        var block = Plain(root, root.Most);
++        Remember(Cache((int)at), root, block);
++        *Made(at) = new Cell { Reference = Reference(block), Tag = JsType.Object };
++        return 1;
++    }
++
++    private void Remember(uint* cache, OwnedShape root, byte* block)
++    {
++        var list = ListOf(Lay.Header + (16 * root.Most));
++        cache[Lay.MadeShape / 4] = (uint)root.Id;
++        cache[Lay.MadeEpoch / 4] = *(uint*)(data + Lay.Epoch);
++        cache[Lay.MadeList / 4] = (uint)(Lay.Lists + (8 * list));
++        cache[Lay.MadeSize / 4] = (uint)Sizes[list];
++        *(ulong*)(cache + (Lay.MadeCapacity / 4)) = *(ulong*)(block + Lay.Length);
++    }
++
++    internal nint NewArray(long at, long operands)
++    {
++        Safepoint();
++        var block = Take(48);
++        ShapeOf(block) = Lay.ArrayShape;
++        *(ulong*)(block + Lay.Slots) = 0;
++        *(ulong*)(block + Lay.Elements) = 0;
++        *(ulong*)(block + Lay.Length) = 0;
++
++        foreach (var place in Unit.Cells.Operands[(int)operands])
++        {
++            Append(block, *Place(place));
++        }
++
++        *Made(at) = new Cell { Reference = Reference(block), Tag = JsType.Object };
++        return 1;
++    }
++
++    internal nint Closure(long at, long operands)
++    {
++        Safepoint();
++        *Made(at) = new Cell { Reference = Reference(Function(Unit.Cells.Operands[(int)operands][0], *(ulong*)(Top + Lay.Scope))), Tag = JsType.Object };
++        return 1;
++    }
++
++    internal nint GetProperty(long at, long operands)
++    {
++        Safepoint();
++        var pc = (int)at;
++        var name = program.Names[(int)(operands >> 32)];
++        var target = Place((int)operands);
++
++        if (target->Tag != JsType.Object)
++        {
++            In(Made(at), engine.GetNamed(Out(target), program, pc, name));
++            return 1;
++        }
++
++        var block = Block(target->Reference);
++
++        if (ShapeOf(block) == Lay.ArrayShape && name == "length")
++        {
++            *Made(at) = new Cell { Number = *(int*)(block + Lay.Length), Tag = JsType.Number };
++            return 1;
++        }
++
++        var found = Find(target->Reference, name, out var holder);
++        var cache = Cache(pc);
++
++        if (found == null)
++        {
++            *Made(at) = engine.Realm.ObjectPrototype.HasOwnProperty(name) || ShapeOf(block) is Lay.ArrayShape or Lay.FunctionShape
++                ? throw Not("the property " + name) : *(Cell*)(data + Lay.Undefined);
++            return 1;
++        }
++
++        if (holder == block)
++        {
++            if (cache[Lay.Shape0 / 4] != 0)
++            {
++                (cache[Lay.Shape1 / 4], cache[Lay.Slot1 / 4]) = (cache[Lay.Shape0 / 4], cache[Lay.Slot0 / 4]);
++            }
++
++            (cache[Lay.Shape0 / 4], cache[Lay.Slot0 / 4]) = (ShapeOf(block), (uint)((byte*)found - *(byte**)(block + Lay.Slots)));
++        }
++        else
++        {
++            (cache[Lay.HolderShape / 4], cache[Lay.HolderEpoch / 4]) = (ShapeOf(block), *(uint*)(data + Lay.Epoch));
++            *(ulong*)(cache + (Lay.HolderSlot / 4)) = (ulong)found;
++        }
++
++        *Made(at) = *found;
++        return 1;
++    }
++
++    internal nint SetProperty(int pc, int targetPlace, string name, int valuePlace, bool defines)
++    {
++        Safepoint();
++        var target = Place(targetPlace);
++        var value = *Place(valuePlace);
++
++        if (target->Tag != JsType.Object)
++        {
++            engine.SetNamed(Out(target), program, pc, name, Out(&value), false);
++            return 1;
++        }
++
++        var block = Block(target->Reference);
++        var cache = Cache(pc);
++        var shape = shapes[(int)ShapeOf(block)];
++        var slot = shape.Find(name);
++
++        if (slot >= 0)
++        {
++            (*(Cell**)(block + Lay.Slots))[slot] = value;
++            (cache[Lay.Shape0 / 4], cache[Lay.Slot0 / 4]) = ((uint)shape.Id, (uint)slot * 16);
++            return 1;
++        }
++
++        if (!defines && engine.Realm.ObjectPrototype.HasOwnProperty(name))
++        {
++            throw Not("an assignment to " + name);
++        }
++
++        Add(block, name, value);
++
++        if (!shape.Alone && *(int*)(block + Lay.Capacity) >= 0)
++        {
++            cache[Lay.GrowsFrom / 4] = (uint)shape.Id;
++            cache[Lay.GrowsTo / 4] = ShapeOf(block);
++            cache[Lay.GrowsAt / 4] = (uint)shape.Count * 16;
++            cache[Lay.GrowsEpoch / 4] = *(uint*)(data + Lay.Epoch);
++        }
++
++        return 1;
++    }
++
++    internal nint SetProperty(long at, long operands) => SetProperty((int)at, (int)operands, program.Names[(int)(at >> 32)], (int)(operands >> 32), defines: false);
++
++    internal nint DefineField(long at, long operands)
++    {
++        var told = Unit.Cells.Operands[(int)operands];
++        return SetProperty((int)at, told[0], program.Names[told[2]], told[1], defines: true);
++    }
++
++    private static bool Whole(Cell* key, out int at)
++    {
++        at = key->Tag == JsType.Number ? (int)key->Number : -1;
++        return key->Tag == JsType.Number && at == key->Number && at >= 0;
++    }
++
++    internal nint GetIndex(long at, long operands)
++    {
++        var target = Place((int)operands);
++
++        if (target->Tag != JsType.Object || !Whole(Place((int)(operands >> 32)), out var index) || ShapeOf(Block(target->Reference)) != Lay.ArrayShape)
++        {
++            throw Not("an element of that kind");
++        }
++
++        var block = Block(target->Reference);
++        *Made(at) = index < *(int*)(block + Lay.Length) ? (*(Cell**)(block + Lay.Elements))[index] : *(Cell*)(data + Lay.Undefined);
++        return 1;
++    }
++
++    internal nint SetIndex(long operands)
++    {
++        var told = Unit.Cells.Operands[(int)operands];
++        Safepoint();
++        var target = Place(told[0]);
++
++        if (target->Tag != JsType.Object || !Whole(Place(told[1]), out var index) || ShapeOf(Block(target->Reference)) != Lay.ArrayShape)
++        {
++            throw Not("an element of that kind");
++        }
++
++        var block = Block(target->Reference);
++        var value = *Place(told[2]);
++        var length = *(int*)(block + Lay.Length);
++
++        if (index > length)
++        {
++            throw Not("an array with holes");
++        }
++
++        if (index == length)
++        {
++            Append(block, value);
++        }
++        else
++        {
++            (*(Cell**)(block + Lay.Elements))[index] = value;
++        }
++
++        return 1;
++    }
++
++    private int Deepen()
++    {
++        var depth = (int*)(data + Lay.Depth);
++
++        if (*depth <= 0)
++        {
++            for (var more = 0; more < 32; more++)
++            {
++                if (!engine.Deepened())
++                {
++                    return *depth > 0 ? *depth : throw new JsAbort(JsAbortKind.Exhausted, "the call-depth ceiling was reached");
++                }
++
++                ++*depth;
++                depthTaken++;
++            }
++        }
++
++        return *depth;
++    }
++
++    internal nint Call(long at, long operands, nint after)
++    {
++        Safepoint();
++        var places = Unit.Cells.Operands[(int)operands];
++        var callee = Place(places[0]);
++
++        if (callee->Tag == JsType.Object)
++        {
++            var block = Block(callee->Reference);
++            var unit = ~*(int*)(block + Lay.Capacity);
++
++            if (unit == NoUnit)
++            {
++                // `push` is converted: it works on the array's own storage.
++                engine.Settle();
++                engine.EnterOwned();
++                var array = Place(places[1]);
++
++                if (array->Tag != JsType.Object || ShapeOf(Block(array->Reference)) != Lay.ArrayShape)
++                {
++                    throw Not("push onto something else");
++                }
++
++                for (var index = 2; index < places.Length; index++)
++                {
++                    engine.Charge(1);
++                    Append(Block(array->Reference), *Place(places[index]));
++                }
++
++                engine.LeaveOwned();
++                *Made(at) = new Cell { Number = *(int*)(Block(array->Reference) + Lay.Length), Tag = JsType.Number };
++                return 1;
++            }
++
++            return unit >= 0 ? Enter(unit, block, callee->Reference, places, 2, Place(places[1]), after, 4) : throw Not("a call of what is no function");
++        }
++
++        var arguments = new JsValue[places.Length - 2];
++
++        for (var index = 0; index < arguments.Length; index++)
++        {
++            arguments[index] = Out(Place(places[index + 2]));
++        }
++
++        engine.Settle();
++        var answer = engine.Call(Out(callee), Out(Place(places[1])), arguments);
++        In(Made(at), in answer);
++        return 1;
++    }
++
++    private nint Enter(int unit, byte* block, ulong function, int[] places, int first, Cell* receiver, nint after, int charge)
++    {
++        Deepen();
++        var caller = Top;
++        var frame = Above(caller);
++        engine.owed += charge;
++
++        for (var index = first; index < places.Length; index++)
++        {
++            ((Cell*)frame)[index - first] = *Place(places[index]);
++        }
++
++        Stand(frame, caller, unit, function, *(ulong*)(block + Lay.Elements), places.Length - first);
++        *(Cell*)(frame + Lay.This) = *receiver;
++        *(nint*)(frame + Lay.Back) = after;
++        --*(int*)(data + Lay.Depth);
++        context[UbcCellContext.Cells] = (long)frame;
++        return *(nint*)(units + (Lay.Row * unit));
++    }
++
++    internal nint Construct(long at, long operands, nint after)
++    {
++        Safepoint();
++        var places = Unit.Cells.Operands[(int)operands];
++        var callee = Place(places[0]);
++
++        if (callee->Tag != JsType.Object)
++        {
++            var arguments = new JsValue[places.Length - 1];
++
++            for (var index = 0; index < arguments.Length; index++)
++            {
++                arguments[index] = Out(Place(places[index + 1]));
++            }
++
++            engine.Settle();
++            var answer = engine.Construct(Out(callee), arguments);
++            In(Made(at), in answer);
++            return 1;
++        }
++
++        var function = callee->Reference;
++        var unit = ~*(int*)(Block(function) + Lay.Capacity);
++
++        if (unit is < 0 or >= NoUnit)
++        {
++            throw Not("a construction of that");
++        }
++
++        var prototype = Find(function, "prototype", out _);
++        var root = RootOver(prototype->Tag == JsType.Object ? prototype->Reference : objects);
++        var block = Plain(root, root.Most);
++        var cache = Cache((int)at);
++        Remember(cache, root, block);
++        *(ulong*)cache = function;
++        var receiver = new Cell { Reference = Reference(block), Tag = JsType.Object };
++        var entry = Enter(unit, Block(function), function, places, 1, &receiver, after, 8);
++        *(Cell*)(Top + Lay.Made) = receiver;
++        return entry;
++    }
++
++    internal nint Truth(long at, int place)
++    {
++        var cell = Place(place);
++        return Answer(at, cell->Tag is JsType.Object or Foreign || (cell->Tag == JsType.String ? ((string)Held(cell->Reference)).Length != 0 : Out(cell).ToBooleanValue()));
++    }
++
++    private nint Answer(long at, bool truth)
++    {
++        var cell = (int)(at >> 32);
++
++        switch (cell)
++        {
++            case -2: return truth ? 2 : 1;
++            case -3: return truth ? 1 : 2;
++        }
++
++        if (cell < 0)
++        {
++            cell = ~(cell + 8);
++            truth = !truth;
++        }
++
++        *Place(cell) = new Cell { Number = truth ? 1 : 0, Tag = JsType.Boolean };
++        return 1;
++    }
++
++    internal nint Compare(long at, long operands, JsOpcode opcode)
++    {
++        var left = Place((int)operands);
++        var right = Place((int)(operands >> 32));
++
++        if (opcode is JsOpcode.StrictEquals or JsOpcode.StrictNotEquals && (left->Tag == JsType.Object || right->Tag == JsType.Object))
++        {
++            return Answer(at, (left->Tag == right->Tag && left->Reference == right->Reference) == (opcode == JsOpcode.StrictEquals));
++        }
++
++        return Answer(at, engine.Compared(opcode, Out(left), Out(right)));
++    }
++
++    internal nint Binary(long at, long operands, JsOpcode opcode)
++    {
++        Safepoint();
++        var left = Out(Place((int)operands));
++        var right = Out(Place((int)(operands >> 32)));
++        In(Made(at), opcode switch
++        {
++            JsOpcode.Add => left.IsNumber && right.IsNumber ? JsValue.Number(left.AsNumber() + right.AsNumber()) : engine.Add(left, right),
++            JsOpcode.Subtract or JsOpcode.Multiply or JsOpcode.Divide or JsOpcode.Remainder or JsOpcode.Exponent => engine.Arithmetic(opcode, left, right),
++            _ => engine.Bitwise(opcode, left, right),
++        });
++        return 1;
++    }
++
++    internal nint Stepped(long at, int place, bool increment)
++    {
++        In(Made(at), engine.NumericStep(Out(Place(place)), increment));
++        return 1;
++    }
++
++    internal nint Numeric(long at, int place)
++    {
++        In(Made(at), JsValue.Number(engine.ToNumber(Out(Place(place)))));
++        return 1;
++    }
++
++    internal nint Leaving()
++    {
++        engine.Settle();
++        return 0;
++    }
++
++    internal nint Refuse(long at) => throw Not((JsOpcode)program.Code[(int)at] + " at " + (int)at);
++}
++
++/// <summary>What stands for a plain block in managed code.</summary>
++internal sealed class JsOwnedObject(JsOwned owner, ulong block) : JsObject(null)
++{
++    internal override bool TryGetOwnProperty(string key, out JsProperty property)
++    {
++        var found = owner.Own(block, key, out var value);
++        property = JsProperty.Data(value, JsPropertyAttributes.Default);
++        return found;
++    }
++
++    internal override void SetOwnProperty(string key, JsProperty property) => owner.Put(block, key, in property.Value);
++}
++
++internal sealed partial class JsEngine
++{
++    /// <summary>One more level of call depth, or false at the ceiling.</summary>
++    internal bool Deepened() => meter.TryCharge(Broiler.VM.Abstractions.VmBudgetDimension.CallDepth, 1);
++
++    internal void EnterOwned() => EnterCall();
++
++    internal void LeaveOwned() => LeaveCall();
++}
++
++internal static unsafe class JsOwnedRoutines
++{
++    internal static long[] Table()
++    {
++        var context = GC.AllocateArray<long>(UbcCellContext.FirstRoutine + Lay.Routines, pinned: true);
++
++        for (var routine = 0; routine < Lay.Routines; routine++)
++        {
++            context[UbcCellContext.FirstRoutine + routine] = (long)(delegate* unmanaged<long, long, long, nint, nint>)&Other;
++        }
++
++        void Set(int routine, delegate* unmanaged<long, long, long, nint, nint> address) => context[UbcCellContext.FirstRoutine + routine] = (long)address;
++
++        Set((int)JsCellRoutine.Settle, &Settle);
++        Set((int)JsCellRoutine.Load, &Load);
++        Set((int)JsCellRoutine.LoadScoped, &LoadScoped);
++        Set((int)JsCellRoutine.LoadGlobal, &LoadGlobal);
++        Set((int)JsCellRoutine.StoreScoped, &StoreScoped);
++        Set((int)JsCellRoutine.InitialiseScoped, &InitialiseScoped);
++        Set((int)JsCellRoutine.StoreGlobal, &StoreGlobal);
++        Set((int)JsCellRoutine.PushScope, &PushScope);
++        Set((int)JsCellRoutine.PopScope, &PopScope);
++        Set((int)JsCellRoutine.NewObject, &NewObject);
++        Set((int)JsCellRoutine.NewArray, &NewArray);
++        Set((int)JsCellRoutine.Closure, &Closure);
++        Set((int)JsCellRoutine.DeclareGlobal, &DeclareGlobal);
++        Set((int)JsCellRoutine.GetProperty, &GetProperty);
++        Set((int)JsCellRoutine.SetProperty, &SetProperty);
++        Set((int)JsCellRoutine.DefineField, &DefineField);
++        Set((int)JsCellRoutine.GetIndex, &GetIndex);
++        Set((int)JsCellRoutine.SetIndex, &SetIndex);
++        Set((int)JsCellRoutine.Call, &Call);
++        Set((int)JsCellRoutine.Construct, &Construct);
++        Set((int)JsCellRoutine.Truth, &Truth);
++        Set((int)JsCellRoutine.Increment, &Increment);
++        Set((int)JsCellRoutine.Decrement, &Decrement);
++        Set((int)JsCellRoutine.ToNumber, &ToNumber);
++        Set((int)JsCellRoutine.ToNumeric, &ToNumeric);
++        Set((int)JsCellRoutine.LessThan, &LessThan);
++        Set((int)JsCellRoutine.LessThanOrEqual, &LessThanOrEqual);
++        Set((int)JsCellRoutine.GreaterThan, &GreaterThan);
++        Set((int)JsCellRoutine.GreaterThanOrEqual, &GreaterThanOrEqual);
++        Set((int)JsCellRoutine.StrictEquals, &StrictEquals);
++        Set((int)JsCellRoutine.StrictNotEquals, &StrictNotEquals);
++        Set((int)JsCellRoutine.LooseEquals, &LooseEquals);
++        Set((int)JsCellRoutine.LooseNotEquals, &LooseNotEquals);
++        Set((int)JsCellRoutine.Add, &Add);
++        Set((int)JsCellRoutine.Subtract, &Subtract);
++        Set((int)JsCellRoutine.Multiply, &Multiply);
++        Set((int)JsCellRoutine.Divide, &Divide);
++        Set((int)JsCellRoutine.Remainder, &Remainder);
++        Set((int)JsCellRoutine.Exponent, &Exponent);
++        Set((int)JsCellRoutine.BitwiseOr, &BitwiseOr);
++        Set((int)JsCellRoutine.BitwiseAnd, &BitwiseAnd);
++        Set((int)JsCellRoutine.BitwiseXor, &BitwiseXor);
++        Set((int)JsCellRoutine.ShiftLeft, &ShiftLeft);
++        Set((int)JsCellRoutine.ShiftRight, &ShiftRight);
++        Set((int)JsCellRoutine.ShiftRightUnsigned, &ShiftRightUnsigned);
++        Set(Lay.Scoping, &Scoping);
++        Set(Lay.Receiving, &Receiving);
++        Set(Lay.Leaving, &Leaving);
++        return context;
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Settle(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Settle();
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Load(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Load(at, (int)operands);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint LoadScoped(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.LoadScoped(at, operands);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint LoadGlobal(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.LoadGlobal(at, operands);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint StoreScoped(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.StoreScoped(operands, false);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint InitialiseScoped(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.StoreScoped(operands, true);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint StoreGlobal(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.StoreGlobal(at, operands);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint PushScope(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.PushScope((int)operands);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint PopScope(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.PopScope();
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint NewObject(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.NewObject(at);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint NewArray(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.NewArray(at, operands);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Closure(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Closure(at, operands);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint DeclareGlobal(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.DeclareGlobal(operands);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint GetProperty(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.GetProperty(at, operands);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint SetProperty(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.SetProperty(at, operands);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint DefineField(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.DefineField(at, operands);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint GetIndex(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.GetIndex(at, operands);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint SetIndex(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.SetIndex(operands);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Call(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Call(at, operands, after);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Construct(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Construct(at, operands, after);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Truth(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Truth(at, (int)operands);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Increment(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Stepped(at, (int)operands, true);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Decrement(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Stepped(at, (int)operands, false);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint ToNumber(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Numeric(at, (int)operands);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint ToNumeric(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Numeric(at, (int)operands);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint LessThan(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Compare(at, operands, JsOpcode.LessThan);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint LessThanOrEqual(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Compare(at, operands, JsOpcode.LessThanOrEqual);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint GreaterThan(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Compare(at, operands, JsOpcode.GreaterThan);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint GreaterThanOrEqual(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Compare(at, operands, JsOpcode.GreaterThanOrEqual);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint StrictEquals(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Compare(at, operands, JsOpcode.StrictEquals);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint StrictNotEquals(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Compare(at, operands, JsOpcode.StrictNotEquals);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint LooseEquals(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Compare(at, operands, JsOpcode.LooseEquals);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint LooseNotEquals(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Compare(at, operands, JsOpcode.LooseNotEquals);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Add(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Binary(at, operands, JsOpcode.Add);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Subtract(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Binary(at, operands, JsOpcode.Subtract);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Multiply(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Binary(at, operands, JsOpcode.Multiply);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Divide(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Binary(at, operands, JsOpcode.Divide);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Remainder(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Binary(at, operands, JsOpcode.Remainder);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Exponent(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Binary(at, operands, JsOpcode.Exponent);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint BitwiseOr(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Binary(at, operands, JsOpcode.BitwiseOr);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint BitwiseAnd(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Binary(at, operands, JsOpcode.BitwiseAnd);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint BitwiseXor(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Binary(at, operands, JsOpcode.BitwiseXor);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint ShiftLeft(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Binary(at, operands, JsOpcode.ShiftLeft);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint ShiftRight(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Binary(at, operands, JsOpcode.ShiftRight);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint ShiftRightUnsigned(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Binary(at, operands, JsOpcode.ShiftRightUnsigned);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Scoping(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Scoping((int)at);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Receiving(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Receiving();
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Leaving(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            run.Owe(fuel);
++            return run.Leaving();
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++
++    [UnmanagedCallersOnly]
++    private static nint Other(long fuel, long at, long operands, nint after)
++    {
++        var run = JsOwned.Current;
++
++        try
++        {
++            return run.Refuse(at);
++        }
++        catch (Exception raised)
++        {
++            return run.Raise(raised);
++        }
++    }
++}
+diff --git a/src/Broiler.VM.Profile.JavaScript/JsOwnedEmitter.cs b/src/Broiler.VM.Profile.JavaScript/JsOwnedEmitter.cs
+new file mode 100644
+index 00000000..b2a08471
+--- /dev/null
++++ b/src/Broiler.VM.Profile.JavaScript/JsOwnedEmitter.cs
+@@ -0,0 +1,829 @@
++// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
++// SPDX-License-Identifier: Apache-2.0
++//
++// Retained as a patch in docs/evidence/nat-5-001 and in no product file: the prototype's machine code. A property, an element, a
++// captured variable, a call, a return and an allocation are written out over blocks this component owns.
++using System;
++using System.Collections.Generic;
++using Broiler.VM.Profile.JavaScript;
++using Broiler.VM.Ubc;
++
++namespace Broiler.VM.Emitter.X86;
++
++/// <summary>Where the prototype's fixed data lies, from r15, and how a block and a frame are laid out.</summary>
++internal static class Lay
++{
++    internal const int Epoch = 0, Depth = 4, Units = 8, UnitCount = 16, StackLimit = 24, Global = 32, Allocated = 40, Result = 64;
++    internal const int Undefined = 80, Null = 96, True = 112, False = 128, GlobalCell = 144, Lists = 160, Constants = 672;
++    internal const int HeapSlot = 2, DataSlot = 3;                       // of the context
++
++    // A block: its generation, its layout, then by kind.
++    internal const int Generation = 0, Shape = 4, Slots = 8, Elements = 16, Length = 24, Capacity = 28, Header = 32;
++    internal const int Parent = 8;                                      // a scope's
++    internal const int FreeShape = 0, StoreShape = 1, ScopeShape = 2, ArrayShape = 3, FunctionShape = 4;
++
++    // A frame, below its cells.
++    internal const int Back = -8, Before = -16, Scope = -24, Function = -32, This = -48, Made = -64, Passed = -68, Unit = -72, Frame = 80;
++
++    // A row of the unit table.
++    internal const int Code = 0, Flags = 8, Number = 12, Row = 32;
++    internal const int Callable = 1, Constructible = 2;
++
++    // What an instruction remembers.
++    internal const int Shape0 = 0, Slot0 = 4, Shape1 = 8, Slot1 = 12, HolderShape = 16, HolderEpoch = 20, HolderSlot = 24, Cache = 32;
++    internal const int GrowsFrom = 8, GrowsTo = 12, GrowsAt = 16, GrowsEpoch = 20;
++    internal const int MadeShape = 8, MadeEpoch = 12, MadeList = 16, MadeSize = 20, MadeCapacity = 24;
++
++    internal const int Scoping = (int)JsCellRoutine.Count, Receiving = Scoping + 1, Leaving = Scoping + 2, Routines = Scoping + 3;
++}
++
++/// <summary>What the emitter is told of one unit.</summary>
++internal sealed class OwnedUnit
++{
++    internal required JsCellUnit Cells;
++    internal required int Number, Entry, Parameters, ScopeSlots, Count;
++    internal required bool Sloppy;
++    internal int FrameBytes => (Count * 16) + Lay.Frame;
++}
++
++internal sealed partial class X86CellEmitter
++{
++    private const int Rdx = 2, R8 = 8, R9 = 9, R10 = 10, R11 = 11, R14 = 14, R15 = 15;
++
++    private OwnedUnit owned = null!;
++    private Func<int, int> cacheOf = null!;
++    private Func<int, int> listOf = null!;
++    private Func<int, int> sizeOf = null!;
++    private int lengthName;
++
++    internal int Again => again;
++
++    internal void Own(Func<int, int> caches, Func<int, int> lists, Func<int, int> sizes, int nameOfLength) =>
++        (cacheOf, listOf, sizeOf, lengthName) = (caches, lists, sizes, nameOfLength);
++
++    /// <summary>Writes a unit and what stands in front of it, and answers where a call enters.</summary>
++    internal int WriteOwned(OwnedUnit unit, UbcCellUnit steps)
++    {
++        owned = unit;
++        firstBinding = unit.Cells.Bindings;
++        residents = unit.Cells.Cells - unit.Cells.Bindings;
++        Write(steps);
++        var entry = asm.Position;
++        Front();
++        asm.Jump(labels[unit.Entry]);
++        return entry;
++    }
++
++    private void M(byte prefix, bool wide, int register, int from, int offset, params ReadOnlySpan<byte> code)
++    {
++        if (prefix != 0)
++        {
++            asm.Raw(prefix);
++        }
++
++        var rex = 0x40 | (wide ? 8 : 0) | ((register >> 3) << 2) | (from >> 3);
++
++        if (rex != 0x40)
++        {
++            asm.Raw((byte)rex);
++        }
++
++        asm.Raw(code);
++        var small = offset is >= -128 and <= 127;
++        asm.Raw((byte)((small ? 0x40 : 0x80) | ((register & 7) << 3) | (from & 7)));
++
++        if ((from & 7) == 4)
++        {
++            asm.Raw(0x24);
++        }
++
++        if (small)
++        {
++            asm.Raw((byte)offset);
++        }
++        else
++        {
++            asm.Imm32(offset);
++        }
++    }
++
++    // [r15 + index]
++    private void X(bool wide, int register, int index, byte code)
++    {
++        asm.Raw((byte)(0x41 | (wide ? 8 : 0) | ((register >> 3) << 2) | ((index >> 3) << 1)), code, (byte)(0x44 | ((register & 7) << 3)), (byte)(((index & 7) << 3) | 7), 0);
++    }
++
++    private void R(byte prefix, bool wide, int register, int other, params ReadOnlySpan<byte> code)
++    {
++        if (prefix != 0)
++        {
++            asm.Raw(prefix);
++        }
++
++        var rex = 0x40 | (wide ? 8 : 0) | ((register >> 3) << 2) | (other >> 3);
++
++        if (rex != 0x40)
++        {
++            asm.Raw((byte)rex);
++        }
++
++        asm.Raw(code);
++        asm.Raw((byte)(0xC0 | ((register & 7) << 3) | (other & 7)));
++    }
++
++    private void Read32(int register, int from, int offset) => M(0, false, register, from, offset, 0x8B);
++
++    private void Read64(int register, int from, int offset) => M(0, true, register, from, offset, 0x8B);
++
++    private void Write32(int from, int offset, int register) => M(0, false, register, from, offset, 0x89);
++
++    private void Write64(int from, int offset, int register) => M(0, true, register, from, offset, 0x89);
++
++    private void CompareByte(int from, int offset, byte value)
++    {
++        M(0, false, 7, from, offset, 0x80);
++        asm.Raw(value);
++    }
++
++    private void WriteByte(int from, int offset, byte value)
++    {
++        M(0, false, 0, from, offset, 0xC6);
++        asm.Raw(value);
++    }
++
++    private void Compare32(int register, int from, int offset) => M(0, false, register, from, offset, 0x3B);
++
++    private void ReadCell(int from, int offset) => M(0, false, 0, from, offset, 0x0F, 0x10);
++
++    private void WriteCell(int from, int offset) => M(0, false, 0, from, offset, 0x0F, 0x11);
++
++    private int Disp(int cell) => Physical(cell) * 16;
++
++    /// <summary>The address of the block a reference names, its generation checked.</summary>
++    private void Deref(int from, int offset, int into, int slow)
++    {
++        Read32(R9, from, offset + 4);
++        Read32(into, from, offset);
++        R(0, true, 4, into, 0xC1);                                      // shl into, 4
++        asm.Raw(4);
++        R(0, true, R14, into, 0x01);                                    // add into, r14
++        M(0, false, R9, into, Lay.Generation, 0x39);                    // cmp [into], r9d
++        asm.Jump(X86Condition.NotEqual, slow);
++    }
++
++    private void Outwards(int count, int into, int slow)
++    {
++        Deref(Rbx, Lay.Scope, into, slow);
++
++        for (var step = 0; step < count; step++)
++        {
++            Deref(into, Lay.Parent, into, slow);
++        }
++    }
++
++    /// <summary>The slot of the global object the instruction remembers.</summary>
++    private void GlobalSlot(int pc, int into, int slow)
++    {
++        var cache = cacheOf(pc);
++        Read64(into, R15, Lay.Global);
++        Read32(R11, into, Lay.Shape);
++        Compare32(R11, R15, cache + Lay.Shape0);
++        asm.Jump(X86Condition.NotEqual, slow);
++        Read32(R11, R15, cache + Lay.Slot0);
++        M(0, true, R11, into, Lay.Slots, 0x03);                         // add r11, [into+slots]
++        R(0, true, R11, into, 0x89);                                    // mov into, r11
++    }
++
++    /// <summary>Where a place's cell is: a base and an offset. A captured or global one leaves its address in <paramref name="into"/>.</summary>
++    private (int From, int Offset) Where(int place, int into, int slow, bool asks = true)
++    {
++        if (place >= 0)
++        {
++            return (Rbx, Disp(place));
++        }
++
++        switch (JsPlace.KindOf(place))
++        {
++            case JsPlace.Undefined: return (R15, Lay.Undefined);
++            case JsPlace.Null: return (R15, Lay.Null);
++            case JsPlace.True: return (R15, Lay.True);
++            case JsPlace.False: return (R15, Lay.False);
++            case JsPlace.This: return (Rbx, Lay.This);
++            case JsPlace.Constant: return (R15, Lay.Constants + (16 * JsPlace.PayloadOf(place)));
++        }
++
++        var load = owned.Cells.Loads[JsPlace.PayloadOf(place)];
++
++        switch (load.Kind)
++        {
++            case JsCellLoadKind.Scoped:
++                Outwards(load.Outward, into, slow);
++
++                if (asks)
++                {
++                    CompareByte(into, Lay.Header + (16 * load.Slot) + 8, (byte)JsType.Empty);
++                    asm.Jump(X86Condition.Equal, slow);
++                }
++
++                return (into, Lay.Header + (16 * load.Slot));
++
++            case JsCellLoadKind.Global:
++                GlobalSlot(load.Pc, into, slow);
++                return (into, 0);
++
++            default:
++                asm.Jump(slow);
++                return (Rbx, 0);
++        }
++    }
++
++    private void Object((int From, int Offset) cell, int into, int slow)
++    {
++        CompareByte(cell.From, cell.Offset + 8, (byte)JsType.Object);
++        asm.Jump(X86Condition.NotEqual, slow);
++        Deref(cell.From, cell.Offset, into, slow);
++    }
++
++    private void Finish(in UbcCellStep step, int slow)
++    {
++        var copy = step;
++
++        if (step.Destination >= 0)
++        {
++            Written(step.Destination);
++        }
++
++        held = -1;
++        Beside(copy, slow);
++        pending += step.Then;
++    }
++
++    partial void Owned(in UbcCellStep step, int next, ref bool done)
++    {
++        if (residents < 0)
++        {
++            return;
++        }
++
++        if (step.Kind == UbcCellKind.Copy)
++        {
++            if (!numbers.Contains(step.Left))
++            {
++                ReadCell(Rbx, Disp(step.Left));
++                WriteCell(Rbx, Disp(step.Destination));
++                Written(step.Destination);
++                done = true;
++            }
++
++            return;
++        }
++
++        if (step.Kind != UbcCellKind.Call)
++        {
++            return;
++        }
++
++        done = true;
++        var slow = asm.Label();
++        var one = (int)step.Operands;
++        var two = (int)(step.Operands >> 32);
++        var pc = (int)step.At;
++
++        switch ((JsCellRoutine)step.Routine)
++        {
++            case JsCellRoutine.Load:
++                {
++                    var (from, offset) = Where(one, Rax, slow);
++                    ReadCell(from, offset);
++                    WriteCell(Rbx, Disp(step.Destination));
++                    Finish(in step, slow);
++                    return;
++                }
++
++            case JsCellRoutine.LoadScoped:
++                Outwards(two, Rax, slow);
++                CompareByte(Rax, Lay.Header + (16 * one) + 8, (byte)JsType.Empty);
++                asm.Jump(X86Condition.Equal, slow);
++                ReadCell(Rax, Lay.Header + (16 * one));
++                WriteCell(Rbx, Disp(step.Destination));
++                Finish(in step, slow);
++                return;
++
++            case JsCellRoutine.LoadGlobal:
++                GlobalSlot(pc, Rax, slow);
++                ReadCell(Rax, 0);
++                WriteCell(Rbx, Disp(step.Destination));
++                Finish(in step, slow);
++                return;
++
++            case JsCellRoutine.StoreScoped or JsCellRoutine.InitialiseScoped:
++                {
++                    var store = owned.Cells.Loads[two];
++                    var (from, offset) = Where(one, R8, slow);
++                    Outwards(store.Outward, Rax, slow);
++
++                    if ((JsCellRoutine)step.Routine == JsCellRoutine.StoreScoped)
++                    {
++                        CompareByte(Rax, Lay.Header + (16 * store.Slot) + 8, (byte)JsType.Empty);
++                        asm.Jump(X86Condition.Equal, slow);
++                    }
++
++                    ReadCell(from, offset);
++                    WriteCell(Rax, Lay.Header + (16 * store.Slot));
++                    Finish(in step, slow);
++                    return;
++                }
++
++            case JsCellRoutine.StoreGlobal:
++                {
++                    var (from, offset) = Where(one, R8, slow);
++                    GlobalSlot(pc, Rax, slow);
++                    ReadCell(from, offset);
++                    WriteCell(Rax, 0);
++                    Finish(in step, slow);
++                    return;
++                }
++
++            case JsCellRoutine.GetProperty:
++                Get(in step, one, two, pc, slow);
++                return;
++
++            case JsCellRoutine.SetProperty:
++                Set(in step, one, two, pc, slow);
++                return;
++
++            case JsCellRoutine.DefineField:
++                Set(in step, owned.Cells.Operands[one][0], owned.Cells.Operands[one][1], pc, slow);
++                return;
++
++            case JsCellRoutine.GetIndex:
++                Element(one, two, slow);
++                ReadCell(R10, 0);
++                WriteCell(Rbx, Disp(step.Destination));
++                Finish(in step, slow);
++                return;
++
++            case JsCellRoutine.SetIndex:
++                {
++                    var places = owned.Cells.Operands[one];
++                    Element(places[0], places[1], slow);
++                    var (from, offset) = Where(places[2], R8, slow);
++                    ReadCell(from, offset);
++                    WriteCell(R10, 0);
++                    Finish(in step, slow);
++                    return;
++                }
++
++            case JsCellRoutine.NewObject:
++                {
++                    var cache = cacheOf(pc);
++                    Read32(Rdx, R15, cache + Lay.MadeShape);
++                    asm.Raw(0x85, 0xD2);                                // test edx, edx
++                    asm.Jump(X86Condition.Equal, slow);
++                    Remembered(cache, slow);
++                    Write64(Rbx, Disp(step.Destination), R9);
++                    WriteByte(Rbx, Disp(step.Destination) + 8, (byte)JsType.Object);
++                    Finish(in step, slow);
++                    return;
++                }
++
++            case JsCellRoutine.Closure:
++                {
++                    Allocate(listOf(48), slow);
++                    Account(48);
++                    asm.Raw(0x41, 0xC7, 0x43, Lay.Shape);               // mov dword [r11+shape], imm32
++                    asm.Imm32(Lay.FunctionShape);
++                    asm.Raw(0x31, 0xD2);                                // xor edx, edx
++                    Write64(R11, Lay.Slots, Rdx);
++                    Write32(R11, Lay.Length, Rdx);
++                    Read64(Rdx, Rbx, Lay.Scope);
++                    Write64(R11, Lay.Elements, Rdx);
++                    asm.Raw(0x41, 0xC7, 0x43, Lay.Capacity);            // mov dword [r11+capacity], ~unit
++                    asm.Imm32(~owned.Cells.Operands[one][0]);
++                    Reference();
++                    Write64(Rbx, Disp(step.Destination), R9);
++                    WriteByte(Rbx, Disp(step.Destination) + 8, (byte)JsType.Object);
++                    Finish(in step, slow);
++                    return;
++                }
++
++            case JsCellRoutine.Call or JsCellRoutine.Construct:
++                Enter(in step, slow);
++                return;
++
++            case JsCellRoutine.Return:
++                Leave(one, in step, slow);
++                return;
++
++            default:
++                done = false;
++                return;
++        }
++    }
++
++    // The block a list gives, in r11, its shape not yet written.
++    private void Allocate(int list, int slow)
++    {
++        Read64(R11, R15, list);
++        R(0, true, R11, R11, 0x85);                                     // test r11, r11
++        asm.Jump(X86Condition.Equal, slow);
++        Read64(R9, R11, 8);
++        Write64(R15, list, R9);
++    }
++
++    private void Account(int bytes)
++    {
++        M(0, true, 0, R15, Lay.Allocated, 0x81);                        // add qword [r15+allocated], imm32
++        asm.Imm32(bytes);
++    }
++
++    // The reference to the block in r11, in r9.
++    private void Reference()
++    {
++        Read32(R9, R11, Lay.Generation);
++        asm.Raw(0x49, 0xC1, 0xE1, 32);                                  // shl r9, 32
++        asm.Raw(0x4D, 0x29, 0xF3);                                      // sub r11, r14
++        asm.Raw(0x49, 0xC1, 0xEB, 4);                                   // shr r11, 4
++        asm.Raw(0x4D, 0x09, 0xD9);                                      // or r9, r11
++    }
++
++    // A plain object of the layout and the size the instruction remembers; edx is its layout. Its reference is left in r9.
++    private void Remembered(int cache, int slow)
++    {
++        Read32(R9, R15, cache + Lay.MadeList);
++        X(true, R11, R9, 0x8B);                                         // mov r11, [r15+r9]
++        R(0, true, R11, R11, 0x85);
++        asm.Jump(X86Condition.Equal, slow);
++        Write32(R11, Lay.Shape, Rdx);
++        Read64(Rdx, R11, 8);
++        X(true, Rdx, R9, 0x89);                                         // mov [r15+r9], rdx
++        M(0, true, Rdx, R11, Lay.Header, 0x8D);                         // lea rdx, [r11+32]
++        Write64(R11, Lay.Slots, Rdx);
++        asm.Raw(0x31, 0xD2);
++        Write64(R11, Lay.Elements, Rdx);
++        Read64(Rdx, R15, cache + Lay.MadeCapacity);
++        Write64(R11, Lay.Length, Rdx);
++        Read32(Rdx, R15, cache + Lay.MadeSize);
++        M(0, true, Rdx, R15, Lay.Allocated, 0x01);                      // add [r15+allocated], rdx
++        Reference();
++    }
++
++    private void Get(in UbcCellStep step, int target, int name, int pc, int slow)
++    {
++        var cache = cacheOf(pc);
++        var stored = asm.Label();
++        var destination = Disp(step.Destination);
++        Object(Where(target, Rax, slow, asks: false), Rax, slow);
++        Read32(Rcx, Rax, Lay.Shape);
++
++        if (name == lengthName)
++        {
++            var other = asm.Label();
++            asm.Raw(0x83, 0xF9, Lay.ArrayShape);                        // cmp ecx, imm8
++            asm.Jump(X86Condition.NotEqual, other);
++            Read32(Rdx, Rax, Lay.Length);
++            asm.Raw(0x0F, 0x57, 0xC0, 0xF2, 0x48, 0x0F, 0x2A, 0xC2);    // xorps xmm0, xmm0; cvtsi2sd xmm0, rdx
++            M(0xF2, false, 0, Rbx, destination, 0x0F, 0x11);
++            WriteByte(Rbx, destination + 8, (byte)JsType.Number);
++            asm.Jump(stored);
++            asm.Bind(other);
++        }
++
++        var second = asm.Label();
++        var read = asm.Label();
++        Compare32(Rcx, R15, cache + Lay.Shape0);
++        asm.Jump(X86Condition.NotEqual, second);
++        Read32(Rdx, R15, cache + Lay.Slot0);
++        asm.Bind(read);
++        M(0, true, Rdx, Rax, Lay.Slots, 0x03);                          // add rdx, [rax+slots]
++        ReadCell(Rdx, 0);
++        WriteCell(Rbx, destination);
++        asm.Bind(stored);
++        stubs.Add(() =>
++        {
++            var holder = asm.Label();
++            asm.Bind(second);
++            Compare32(Rcx, R15, cache + Lay.Shape1);
++            asm.Jump(X86Condition.NotEqual, holder);
++            Read32(Rdx, R15, cache + Lay.Slot1);
++            asm.Jump(read);
++            asm.Bind(holder);
++            Compare32(Rcx, R15, cache + Lay.HolderShape);
++            asm.Jump(X86Condition.NotEqual, slow);
++            Read32(Rdx, R15, cache + Lay.HolderEpoch);
++            Compare32(Rdx, R15, Lay.Epoch);
++            asm.Jump(X86Condition.NotEqual, slow);
++            Read64(Rdx, R15, cache + Lay.HolderSlot);
++            ReadCell(Rdx, 0);
++            WriteCell(Rbx, destination);
++            asm.Jump(stored);
++        });
++        Finish(in step, slow);
++    }
++
++    private void Set(in UbcCellStep step, int target, int value, int pc, int slow)
++    {
++        var cache = cacheOf(pc);
++        var other = asm.Label();
++        var write = asm.Label();
++        var (from, offset) = Where(value, R8, slow);
++        Object(Where(target, Rax, slow, asks: false), Rax, slow);
++        Read32(Rcx, Rax, Lay.Shape);
++        Compare32(Rcx, R15, cache + Lay.Shape0);
++        asm.Jump(X86Condition.NotEqual, other);
++        Read32(Rdx, R15, cache + Lay.Slot0);
++        asm.Bind(write);
++        M(0, true, Rdx, Rax, Lay.Slots, 0x03);
++        ReadCell(from, offset);
++        WriteCell(Rdx, 0);
++        stubs.Add(() =>
++        {
++            asm.Bind(other);
++            Compare32(Rcx, R15, cache + Lay.GrowsFrom);
++            asm.Jump(X86Condition.NotEqual, slow);
++            Read32(Rdx, R15, cache + Lay.GrowsEpoch);
++            Compare32(Rdx, R15, Lay.Epoch);
++            asm.Jump(X86Condition.NotEqual, slow);
++            Read32(Rdx, Rax, Lay.Capacity);
++            asm.Raw(0xC1, 0xE2, 4);                                     // shl edx, 4
++            Compare32(Rdx, R15, cache + Lay.GrowsAt);
++            asm.Jump(X86Condition.LessOrEqual, slow);
++            Read32(Rdx, R15, cache + Lay.GrowsTo);
++            Write32(Rax, Lay.Shape, Rdx);
++            Read32(Rdx, R15, cache + Lay.GrowsAt);
++            asm.Jump(write);
++        });
++        Finish(in step, slow);
++    }
++
++    // The address of an element that is there, in r10.
++    private void Element(int target, int key, int slow)
++    {
++        Object(Where(target, Rax, slow, asks: false), Rax, slow);
++        var (from, offset) = Where(key, R8, slow, asks: false);
++
++        if (key < 0 || !numbers.Contains(key))
++        {
++            CompareByte(from, offset + 8, (byte)JsType.Number);
++            asm.Jump(X86Condition.NotEqual, slow);
++        }
++
++        M(0xF2, true, R10, from, offset, 0x0F, 0x2C);                   // cvttsd2si r10, [key]
++        asm.Raw(0x0F, 0x57, 0xC9);                                      // xorps xmm1, xmm1
++        asm.Raw(0xF2, 0x49, 0x0F, 0x2A, 0xCA);                          // cvtsi2sd xmm1, r10
++        M(0x66, false, 1, from, offset, 0x0F, 0x2E);                    // ucomisd xmm1, [key]
++        asm.Jump(X86Condition.NotEqual, slow);
++        asm.Jump(X86Condition.Parity, slow);
++        Read32(Rcx, Rax, Lay.Length);
++        R(0, true, R10, Rcx, 0x39);                                     // cmp rcx, r10
++        asm.Jump(X86Condition.BelowOrEqual, slow);
++        asm.Raw(0x49, 0xC1, 0xE2, 4);                                   // shl r10, 4
++        M(0, true, R10, Rax, Lay.Elements, 0x03);                       // add r10, [rax+elements]
++        CompareByte(R10, 8, (byte)JsType.Empty);
++        asm.Jump(X86Condition.Equal, slow);
++    }
++
++    private void Enter(in UbcCellStep step, int slow)
++    {
++        var constructs = (JsCellRoutine)step.Routine == JsCellRoutine.Construct;
++        var places = owned.Cells.Operands[(int)step.Operands];
++        var first = constructs ? 1 : 2;
++        var copy = step;
++        var back = asm.Label();
++        var over = asm.Label();
++        var deep = asm.Label();
++        Test();
++        var callee = Where(places[0], Rax, slow, asks: false);
++        CompareByte(callee.From, callee.Offset + 8, (byte)JsType.Object);
++        asm.Jump(X86Condition.NotEqual, slow);
++        Read64(R8, callee.From, callee.Offset);
++        Deref(callee.From, callee.Offset, Rax, slow);
++        Read32(Rcx, Rax, Lay.Capacity);
++        asm.Raw(0xF7, 0xD1);                                            // not ecx
++        Compare32(Rcx, R15, Lay.UnitCount);
++        asm.Jump(X86Condition.AboveOrEqual, slow);
++        asm.Raw(0xC1, 0xE1, 5);                                         // shl ecx, 5
++        M(0, true, Rcx, R15, Lay.Units, 0x03);                          // add rcx, [r15+units]
++        M(0, false, 0, Rcx, Lay.Flags, 0xF6);                           // test byte [rcx+flags], imm8
++        asm.Raw(constructs ? (byte)Lay.Constructible : (byte)Lay.Callable);
++        asm.Jump(X86Condition.Equal, slow);
++        M(0, true, R10, Rbx, owned.FrameBytes, 0x8D);                   // lea r10, [rbx+frame]
++        M(0, true, R10, R15, Lay.StackLimit, 0x3B);                     // cmp r10, [r15+limit]
++        asm.Jump(X86Condition.Above, slow);
++
++        for (var index = first; index < places.Length; index++)
++        {
++            var (from, offset) = Where(places[index], Rdx, slow);
++            ReadCell(from, offset);
++            WriteCell(R10, 16 * (index - first));
++        }
++
++        if (constructs)
++        {
++            var cache = cacheOf((int)step.At);
++            M(0, true, R8, R15, cache, 0x3B);                           // cmp r8, [cache]
++            asm.Jump(X86Condition.NotEqual, slow);
++            Read32(Rdx, R15, cache + Lay.MadeEpoch);
++            Compare32(Rdx, R15, Lay.Epoch);
++            asm.Jump(X86Condition.NotEqual, slow);
++            Read32(Rdx, R15, cache + Lay.MadeShape);
++            Remembered(cache, slow);
++            Write64(R10, Lay.This, R9);
++            WriteByte(R10, Lay.This + 8, (byte)JsType.Object);
++            Write64(R10, Lay.Made, R9);
++            WriteByte(R10, Lay.Made + 8, (byte)JsType.Object);
++        }
++        else
++        {
++            var (from, offset) = Where(places[1], Rdx, slow);
++            ReadCell(from, offset);
++            WriteCell(R10, Lay.This);
++            WriteByte(R10, Lay.Made + 8, (byte)JsType.Undefined);
++        }
++
++        M(0, false, 5, R15, Lay.Depth, 0x83);                           // sub dword [r15+depth], 1
++        asm.Raw(1);
++        asm.Jump(X86Condition.Sign, deep);
++        asm.Raw(0x4C, 0x8D, 0x1D);                                      // lea r11, [rip+back]
++        asm.Relative(back);
++        Write64(R10, Lay.Back, R11);
++        Write64(R10, Lay.Before, Rbx);
++        Read64(R11, Rax, Lay.Elements);
++        Write64(R10, Lay.Scope, R11);
++        Write64(R10, Lay.Function, R8);
++        M(0, false, 0, R10, Lay.Passed, 0xC7);
++        asm.Imm32(places.Length - first);
++        Read32(R11, Rcx, Lay.Number);
++        Write32(R10, Lay.Unit, R11);
++        asm.Raw(0x49, 0x83, 0xC5, constructs ? (byte)8 : (byte)4);      // add r13, imm8
++        R(0, true, R10, Rbx, 0x89);                                     // mov rbx, r10
++        asm.Raw(0xFF, 0x21);                                            // jmp [rcx]
++        asm.Bind(back);
++        WriteCell(Rbx, Disp(step.Destination));
++        asm.Bind(over);
++        stubs.Add(() =>
++        {
++            asm.Bind(deep);
++            M(0, false, 0, R15, Lay.Depth, 0x83);                       // add dword [r15+depth], 1
++            asm.Raw(1);
++            asm.Bind(slow);
++            Call(copy, 0, back);
++            asm.Raw(0x48, 0x83, 0xF8, 0x01);                            // cmp rax, 1
++            asm.Jump(X86Condition.NotEqual, again);
++            asm.Jump(over);
++        });
++        Written(step.Destination);
++        pending = step.Then;
++    }
++
++    private void Leave(int place, in UbcCellStep step, int slow)
++    {
++        var copy = step;
++        var made = asm.Label();
++        var go = asm.Label();
++        Flush();
++        var (from, offset) = Where(place, Rax, slow);
++        ReadCell(from, offset);
++        CompareByte(Rbx, Lay.Made + 8, (byte)JsType.Object);
++        asm.Jump(X86Condition.Equal, made);
++        asm.Bind(go);
++        M(0, false, 0, R15, Lay.Depth, 0x83);                           // add dword [r15+depth], 1
++        asm.Raw(1);
++        Read64(Rcx, Rbx, Lay.Back);
++        Read64(Rbx, Rbx, Lay.Before);
++        asm.Raw(0xFF, 0xE1);                                            // jmp rcx
++        stubs.Add(() =>
++        {
++            asm.Bind(made);
++            CompareByte(from, offset + 8, (byte)JsType.Object);
++            asm.Jump(X86Condition.Equal, go);
++            ReadCell(Rbx, Lay.Made);
++            asm.Jump(go);
++            asm.Bind(slow);
++            Call(copy, 0, -1);
++            asm.Jump(again);
++        });
++        held = -1;
++    }
++
++    // What a call finds before the unit's first instruction: missing arguments, empty cells, a scope of its own and a sloppy receiver.
++    private void Front()
++    {
++        var flat = owned.Cells.Flat;
++        pending = untested = 0;
++
++        if (owned.Parameters > 0)
++        {
++            var few = asm.Label();
++            var on = asm.Label();
++            Read32(Rcx, Rbx, Lay.Passed);
++            asm.Raw(0x83, 0xF9, checked((byte)owned.Parameters));       // cmp ecx, imm8
++            asm.Jump(X86Condition.Less, few);
++            asm.Bind(on);
++            stubs.Add(() =>
++            {
++                asm.Bind(few);
++                asm.Raw(0x89, 0xC8, 0xC1, 0xE0, 4);                     // mov eax, ecx; shl eax, 4
++                asm.Raw(0xC6, 0x44, 0x03, 0x08, (byte)JsType.Undefined); // mov byte [rbx+rax+8], undefined
++                asm.Raw(0xFF, 0xC1);                                    // inc ecx
++                asm.Raw(0x83, 0xF9, (byte)owned.Parameters);
++                asm.Jump(X86Condition.Less, few);
++                asm.Jump(on);
++            });
++        }
++
++        for (var cell = owned.Parameters; cell < owned.Count; cell++)
++        {
++            WriteByte(Rbx, (16 * cell) + 8, (byte)JsType.Empty);
++        }
++
++        if (!flat)
++        {
++            var slow = asm.Label();
++            var on = asm.Label();
++            var size = sizeOf(Lay.Header + (16 * owned.ScopeSlots));
++            Allocate(listOf(size), slow);
++            Account(size);
++            asm.Raw(0x41, 0xC7, 0x43, Lay.Shape);                       // mov dword [r11+shape], imm32
++            asm.Imm32(Lay.ScopeShape);
++            Read64(Rdx, Rbx, Lay.Scope);
++            Write64(R11, Lay.Parent, Rdx);
++            asm.Raw(0x49, 0xC7, 0x43, 16);                              // mov qword [r11+16], imm32
++            asm.Imm32(owned.ScopeSlots);
++
++            for (var slot = 0; slot < owned.ScopeSlots; slot++)
++            {
++                if (slot < owned.Parameters)
++                {
++                    ReadCell(Rbx, 16 * slot);
++                    WriteCell(R11, Lay.Header + (16 * slot));
++                }
++                else
++                {
++                    WriteByte(R11, Lay.Header + (16 * slot) + 8, (byte)JsType.Empty);
++                }
++            }
++
++            Reference();
++            Write64(Rbx, Lay.Scope, R9);
++            asm.Bind(on);
++            stubs.Add(() =>
++            {
++                asm.Bind(slow);
++                Call(new UbcCellStep { Routine = Lay.Scoping, At = owned.Number }, 0, -1);
++                asm.Raw(0x48, 0x83, 0xF8, 0x01);
++                asm.Jump(X86Condition.NotEqual, again);
++                asm.Jump(on);
++            });
++        }
++
++        if (owned.Sloppy)
++        {
++            var other = asm.Label();
++            var on = asm.Label();
++            CompareByte(Rbx, Lay.This + 8, (byte)JsType.Object);
++            asm.Jump(X86Condition.NotEqual, other);
++            asm.Bind(on);
++            stubs.Add(() =>
++            {
++                var primitive = asm.Label();
++                asm.Bind(other);
++                CompareByte(Rbx, Lay.This + 8, (byte)JsType.Null);
++                asm.Jump(X86Condition.Above, primitive);
++                ReadCell(R15, Lay.GlobalCell);
++                WriteCell(Rbx, Lay.This);
++                asm.Jump(on);
++                asm.Bind(primitive);
++                Call(new UbcCellStep { Routine = Lay.Receiving }, 0, -1);
++                asm.Raw(0x48, 0x83, 0xF8, 0x01);
++                asm.Jump(X86Condition.NotEqual, again);
++                asm.Jump(on);
++            });
++        }
++
++        var waiting = stubs.ToArray();
++        stubs.Clear();
++        var body = asm.Label();
++        asm.Jump(body);
++
++        foreach (var stub in waiting)
++        {
++            stub();
++        }
++
++        asm.Bind(body);
++    }
++
++    /// <summary>Where a frame nobody called returns to: its answer is kept, what is owed is charged, and the run ends.</summary>
++    internal int WriteExit()
++    {
++        var at = asm.Position;
++        residents = 0;
++        WriteCell(R15, Lay.Result);
++        Call(new UbcCellStep { Routine = Lay.Leaving }, 0, -1);
++        asm.Raw(0x31, 0xC0);                                            // xor eax, eax
++        asm.Jump(again);
++        residents = -1;
++        return at;
++    }
++}
+diff --git a/src/Broiler.VM.Profile.JavaScript/JsUniversal.cs b/src/Broiler.VM.Profile.JavaScript/JsUniversal.cs
+index 68d21396..4c872fd5 100644
+--- a/src/Broiler.VM.Profile.JavaScript/JsUniversal.cs
++++ b/src/Broiler.VM.Profile.JavaScript/JsUniversal.cs
+@@ -749,6 +749,14 @@ internal sealed class JsUniversalState(JsProgram program, JsUniversalCode code,
+     /// <summary>What the unit's instructions cost in its typed body.</summary>
+     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A6E32D
+     // Broiler-Human:        PENDING
++    /// <summary>The steps the prototype writes a unit from: always over cells, whatever the product's form would do.</summary>
++    internal JsCellUnit? Owned(int unit)
++    {
++        var typed = Code.Units[unit].Locals.Length != 0 && !AllWords(unit);
++        var read = image ??= Image();
++        return JsCellLowering.Lower(read, unit, (handlers ??= JsBaselineBlocks.GroupHandlerOffsets(read)).Of(unit), -1, typed ? Costs(unit) : null);
++    }
++
+     private JsTypedCosts Costs(int unit)
+     {
+         var row = Code.Units[unit];
+diff --git a/src/Broiler.VM.Ubc/UbcOwnedHook.cs b/src/Broiler.VM.Ubc/UbcOwnedHook.cs
+new file mode 100644
+index 00000000..15f23f7a
+--- /dev/null
++++ b/src/Broiler.VM.Ubc/UbcOwnedHook.cs
+@@ -0,0 +1,10 @@
++// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
++// SPDX-License-Identifier: Apache-2.0
++namespace Broiler.VM.Ubc;
++
++/// <summary>The prototype's way to the one arming path, set by the runner of the emitted form.</summary>
++public static class UbcOwnedHook
++{
++    /// <summary>Makes code executable and answers its address, or zero.</summary>
++    public static System.Func<byte[], nint>? Map { get; set; }
++}

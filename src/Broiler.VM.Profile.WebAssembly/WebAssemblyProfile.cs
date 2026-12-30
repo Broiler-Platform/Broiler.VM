@@ -145,11 +145,11 @@ public static class WebAssemblyProfile
     /// descriptor the profile built itself over bare modules once the roots translated first.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=1; Fingerprint=9322B9
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=1; Fingerprint=50A890
     // Broiler-Falsified-If: the registration carries a table of another identity or manifest, or a contract version other than the one the family was written for
     // Broiler-Human:        PENDING
     public static UbcFamilyRegistration<WasmFamily> Registration { get; } =
-        new(WasmFamilyTable.Identity, [WasmFamilyTable.Table], new WasmFamilyVerifier(), authoredUbcContractVersion: 2);
+        new(WasmFamilyTable.Identity, [WasmFamilyTable.Table], new WasmFamilyVerifier(), authoredUbcContractVersion: 10);
 
     /// <summary>
     /// The descriptor rows the WebAssembly family declares itself - rows 1 to 3 and 8 to 30 - which a

@@ -1,0 +1,48 @@
+# What was looked into after the first run under the rule refused the stage on clause 3, which is about the bytecode form alone.
+# Bytecode form (--ubc), Linux x64, Native AOT. ctl is the control, 09a3b0ff. a956fa72 is the first candidate. v2 is a build of the working tree before it, in which the same loop
+# happened to run at nearly the control's speed. Every figure is Q as the rule defines it, medians, but for "smallest", the least of the repetitions.
+
+== Instructions a turn of the loop executes, counted by valgrind's callgrind: the difference between a run and one three times as long, over the turns between them
+program      | ctl | v2 | a956fa72
+loop-integer | 1856.38 | 1864.38 | 1878.99
+float-mix    | 3574.42 | 3512.42 | 3495.82
+branch-chain | 4045.91 | 4075.85 | 4083.65
+
+== The code. Every function of the interpreter, the primitives and the meter is the same instructions in v2 and in a956fa72, addresses inside them aside. Only where they lie differs.
+
+== Moved together: a956fa72 with 5, 23 and 61 statements, whose condition is never true, in a method no program here calls, that lies before the loop and everything it calls
+loop-integer   ctl 102 (+0.0%, smallest +0.0%)  a956fa72 114 (+11.7%, smallest +12.2%)  q1 113 (+11.3%, smallest +11.6%)  q2 113 (+11.0%, smallest +11.5%)  q3 114 (+12.1%, smallest +11.9%)
+float-mix      ctl 134 (+0.0%, smallest +0.0%)  a956fa72 148 (+11.1%, smallest +10.6%)  q1 149 (+11.4%, smallest +11.3%)  q2 149 (+11.5%, smallest +11.1%)  q3 150 (+12.5%, smallest +12.4%)
+branch-chain   ctl 141 (+0.0%, smallest +0.0%)  a956fa72 156 (+10.7%, smallest +11.1%)  q1 155 (+10.0%, smallest +10.7%)  q2 155 (+9.9%, smallest +9.9%)  q3 158 (+11.7%, smallest +10.9%)
+loop-nested    ctl 139 (+0.0%, smallest +0.0%)  a956fa72 152 (+9.5%, smallest +10.3%)  q1 155 (+11.8%, smallest +11.8%)  q2 155 (+11.3%, smallest +12.2%)  q3 156 (+12.3%, smallest +12.6%)
+call-flat      ctl 189 (+0.0%, smallest +0.0%)  a956fa72 198 (+4.6%, smallest +2.0%)  q1 195 (+2.9%, smallest +2.4%)  q2 196 (+3.5%, smallest +2.5%)  q3 194 (+2.6%, smallest +0.3%)
+wide/try-loop  ctl 755 (+0.0%, smallest +0.0%)  a956fa72 761 (+0.8%, smallest +1.1%)  q1 779 (+3.1%, smallest +2.8%)  q2 775 (+2.7%, smallest +2.1%)  q3 762 (+0.9%, smallest +1.3%)
+
+== Moved apart: the same with 5, 14, 23 and 61 such statements between the primitives and the loop
+loop-integer   ctl 103 (+0.0%, smallest +0.0%)  v2 105 (+2.1%, smallest +1.0%)  a956fa72 115 (+12.0%, smallest +11.4%)  r1 116 (+12.8%, smallest +12.5%)  r2 121 (+17.7%, smallest +17.3%)  r3 119 (+15.9%, smallest +14.1%)  r4 114 (+10.9%, smallest +10.2%)
+float-mix      ctl 135 (+0.0%, smallest +0.0%)  v2 137 (+1.3%, smallest +0.6%)  a956fa72 149 (+9.9%, smallest +10.3%)  r1 151 (+11.4%, smallest +12.2%)  r2 160 (+18.3%, smallest +17.5%)  r3 154 (+13.8%, smallest +13.3%)  r4 150 (+10.7%, smallest +9.8%)
+branch-chain   ctl 141 (+0.0%, smallest +0.0%)  v2 147 (+4.0%, smallest +4.3%)  a956fa72 156 (+10.6%, smallest +11.1%)  r1 158 (+12.0%, smallest +12.4%)  r2 163 (+15.2%, smallest +15.7%)  r3 160 (+13.3%, smallest +14.2%)  r4 156 (+10.5%, smallest +11.0%)
+loop-nested    ctl 138 (+0.0%, smallest +0.0%)  v2 141 (+2.1%, smallest +1.9%)  a956fa72 154 (+11.0%, smallest +11.5%)  r1 157 (+13.1%, smallest +13.0%)  r2 166 (+19.9%, smallest +20.7%)  r3 158 (+13.9%, smallest +14.9%)  r4 151 (+9.1%, smallest +8.8%)
+
+== The heap: loop-integer with 0, 40, 120, 300, 700, 1500, 2600 and 4000 bytes of comment before it, which moves everything the program allocates; smallest of six
+ctl       108 107 108 109 108 107 108 107
+v2        109 110 110 109 110 110 110 111
+a956fa72  119 120 120 120 120 120 121 121
+
+# What this shows and does not. The candidate's loop does no more work. Moving its parts against one another changes its time by up to ten points, and none of the eight images of
+# the candidate came near v2. As far as this goes, that only addresses are left as the cause is a conclusion by elimination. The last section measures it.
+
+== After the second run, which refuses the stage on fib alone
+# Instructions of the component's own code and of the allocator a call of fib executes in the bytecode form, over the calls between fib(20) and fib(23); what .NET's threads do while they wait left out
+control 09a3b0ff 2295.0 | NAT-4 2308.1 | the second candidate, 533fb886 2296.1
+
+== After the third run, of 97391afc, which differs from the second candidate in the collector alone
+# No bytecode run comes to the collector. The 58 functions of the interpreter's loop, the primitives and the meter are the same instructions in both images, addresses inside them aside.
+# They lie 32 bytes earlier in the third. Q(B) against Q(C), from speed-2/verdict.txt and speed-3/verdict.txt:
+program      | 533fb886, loop at 427d40 | 97391afc, loop at 427d20
+loop-integer | +3.1%  | +14.8%
+float-mix    | +3.8%  | +13.9%
+branch-chain | +1.3%  | +14.5%
+loop-nested  | +3.1%  | +9.5%
+closure-loop | +2.1%  | +7.9%
+fib          | +6.1%  | +2.6%

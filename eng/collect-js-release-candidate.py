@@ -10,7 +10,7 @@ Phase F9's slice R3 (decision JSD-0061) takes release gate 9's facts:
     and whether the tree is clean, and the conformance root is built once from it and copied aside,
     so every run below is the same binary, whose digest the manifest records.
   * EVERY MANIFEST HAS ITS OWN TOTALS. One whole run per manifest and form a run can name: the wide
-    manifest in the bytecode form and in the native form, the slice manifest, and the numeric
+    manifest in the bytecode form and in the native form of universal bytecode, the slice manifest, and the numeric
     manifest's native form. Four runs are four sets of totals; nothing here adds them.
   * THE EFFECTIVE LIMIT VECTOR each run was obtained under, read back by the conformance root's
     --effective-limits from a handle verified exactly as a variant's is, beside each run's totals.
@@ -50,12 +50,9 @@ FLOORS = os.path.join(ROOT, "src", "tests", "conformance", "floors")
 FUEL = 100_000_000
 WALL = 5_000
 
-# A floor names one form, and the native form's name holds the calling convention: win64 on Windows, System V elsewhere.
-NATIVE_FLOOR = "test262-wide-native.floor" if os.name == "nt" else "test262-wide-native-sysv.floor"
-
 RUNS = [
     ("wide-bytecode", [], "test262-wide.floor"),
-    ("wide-native", ["--form", "native"], NATIVE_FLOOR),
+    ("wide-native", ["--form", "ubc-native"], "test262-wide-native.floor"),
     ("slice-bytecode", ["--manifest", "broiler.javascript.slice"], None),
     ("numeric-native", ["--manifest", "broiler.javascript.numeric", "--form", "native"], None),
 ]

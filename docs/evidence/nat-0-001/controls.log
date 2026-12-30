@@ -1,0 +1,18 @@
+Three faults planted in scratch copies of the commit, one at a time, and the check that met each. None is in the tree.
+
+1. A DISPATCH PLANTED. The emitter was made to leave `i32.add` and `i32.const` to the loop, in a copy whose counts are right.
+   check: the fixture composition's `native-counts`
+   as committed: 1657 emitted and 1000408 dispatched add up to the loop's own count, program by program
+   planted:      1642 emitted and 1000423 dispatched add up to the loop's own count, program by program
+   The planted dispatches are counted as dispatched, and the sum does not move.
+
+2. EMITTED CODE COUNTED ONE TOO MANY at each settlement.
+   check: the fixture composition's `native-counts`
+   planted: FAIL native-counts: arithmetic: 6 instructions in the loop, 6 emitted and 1 dispatched in the native form
+
+3. A DISPATCHED INSTRUCTION NOT COUNTED: the branch the engine's loop runs together with a comparison.
+   check: eng/census-instructions.py --groups cli
+   planted: "every program that does the same work in both forms adds up", because both forms run that loop, and
+            40 lines of the kind
+            UNEXPLAINED cli|yield-and-await-as-labels.js: 110 in the universal container, 117 in the profile's own
+   The comparison with the profile's own interpreter was added to the script on finding that the first one cannot see this.

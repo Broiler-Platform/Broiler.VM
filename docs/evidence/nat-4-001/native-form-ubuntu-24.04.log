@@ -1,0 +1,41 @@
+== fixture
+  ok   native-emission-deterministic: 30 emissions, each written twice alike
+  ok   native-damaged-emission-refused: 213 one-bit changes refused; without its emission the artifact answered 'refused InvalidArtifact InconsistentStructure 3702'
+  ok   native-program-corpus: 15 programs answered their transcripts as x86-64-sysv; 19 refused for an instruction with no native form, each by its name
+  ok   native-fuel-parity: 3000 runs at ceilings from 1 to 5000 gave one verdict in both forms
+  ok   native-unrunnable-refused: x86-64-win64 verified here and answered 'instantiation ProfileFault UnsatisfiedHostAssumption'; with no executable memory x86-64-sysv answered 'instantiation ProfileFault UnsatisfiedHostAssumption'
+  ok   native-deferred: 16 programs with their code left to the verifier answered their transcripts; 16 one-bit changes refused
+  ok   native-counts: 1001189 emitted and 99 routine add up to the loop's own count, program by program, and none was dispatched
+  ok   native-primitives: 85702 answers of 123 primitives are the table's, bit for bit
+  ok   native-random-programs: 3000 programs at three ceilings each: 2914 finished, 86 trapped, no answer differed
+  ok   native-random-modules: 4000 programs of several units under four ceilings each: 5268 ResourceExhaustion AllowanceExhausted Fuel, 6182 ResourceExhaustion CeilingReached CallDepth, 2530 finished, 204 trap 0.0, 78 trap 1.1, 57 trap 1.2, 106 trap 1.21, 68 trap 1.22, 141 trap 1.23, 264 trap 1.4, 1102 trap 1.8; 44624865 emitted, 1003641 routine, 0 dispatched
+  ok   native-writes-beside-references: 1405 times over 4096 values while 5346 collections ran: 0 lost an object, a number or a tag
+  broiler-vm-composition-ubc-fixture: 25 checks passed, core contract version 1, universal bytecode contract version 5
+== fixture passed in 13s
+== wasm
+  # form x86-64-sysv
+  broiler-wasm-harness: every check passed, core contract version 1
+  # instructions emitted=1139994 routine=51975 dispatched=0
+== wasm passed in 1s
+== wasm-spec
+  # instructions emitted=0 routine=0 dispatched=9073824
+  # form x86-64-sysv
+  # instructions emitted=9049266 routine=24558 dispatched=0
+  19261 verdicts, 0 differ between the forms
+  9073824 instructions in the bytecode form, 9073824 in the native one
+  0 of the native form's were dispatched
+== wasm-spec passed in 2s
+== cli
+  # --native put before 361 rows; 57 name a form or run nothing, and are left out
+  # judging /home/runner/work/Broiler.VM/Broiler.VM/src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli
+  # over 361 command lines from src/tests/cli/expected.txt
+  # 361 of 361 command lines answered as declared
+== cli passed in 66s
+== programs
+  240 programs, 64909 lines printed by them, 0 differ between the forms
+== programs passed in 342s
+== test262-whole
+  total|53469|101761|100454|130|0|62|1115
+  total|53469|101761|100454|130|0|62|1115
+  101761 variants, 0 differ between the forms
+== test262-whole passed in 1149s

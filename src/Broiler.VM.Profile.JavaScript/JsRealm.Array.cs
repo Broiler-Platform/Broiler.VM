@@ -603,11 +603,11 @@ internal sealed partial class JsRealm
     }
 
     /// <summary><c>push</c>, <c>pop</c>, <c>shift</c>, <c>unshift</c>, <c>splice</c>, <c>reverse</c>, <c>fill</c>, <c>sort</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=3513AB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=BF5B6E
     // Broiler-Human:        PENDING
     private void SetupArrayMutators()
     {
-        Method(ArrayPrototype, "push", 1, (engine, thisValue, arguments) =>
+        Direct(ArrayPrototype, "push", 1, (engine, thisValue, arguments) =>
         {
             var target = ArrayReceiver(engine, thisValue);
             var length = ArrayLengthOf(engine, target);
@@ -625,9 +625,9 @@ internal sealed partial class JsRealm
             // says a push normalises it.
             ArrayWriteLength(engine, target, length);
             return JsValue.Number(length);
-        });
+        }, Broiler.VM.Ubc.UbcCellAct.Push);
 
-        Method(ArrayPrototype, "pop", 0, (engine, thisValue, arguments) =>
+        Direct(ArrayPrototype, "pop", 0, (engine, thisValue, arguments) =>
         {
             var target = ArrayReceiver(engine, thisValue);
             var length = ArrayLengthOf(engine, target);
@@ -643,9 +643,9 @@ internal sealed partial class JsRealm
             ArrayDeleteAt(engine, target, last);
             ArrayWriteLength(engine, target, last);
             return element;
-        });
+        }, Broiler.VM.Ubc.UbcCellAct.Pop);
 
-        Method(ArrayPrototype, "shift", 0, (engine, thisValue, arguments) =>
+        Direct(ArrayPrototype, "shift", 0, (engine, thisValue, arguments) =>
         {
             var target = ArrayReceiver(engine, thisValue);
             var length = ArrayLengthOf(engine, target);
@@ -1455,9 +1455,9 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>Reads argument <paramref name="at"/>, which may not have been supplied.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=837A74
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=DE5879
     // Broiler-Human:        PENDING
-    private static JsValue ArgOfArray(JsValue[] arguments, int at) =>
+    private static JsValue ArgOfArray(System.ReadOnlySpan<JsValue> arguments, int at) =>
         at < arguments.Length ? arguments[at] : JsValue.Undefined;
 
     /// <summary>The specification's <c>IsArray</c>, which looks THROUGH a Proxy.</summary>

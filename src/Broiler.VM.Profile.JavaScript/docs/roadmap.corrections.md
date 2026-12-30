@@ -180,6 +180,21 @@ rather than a decision record.
 | [JSC-335](#jsc-335) | the support table's rows on locale-sensitive and on calendar and time-zone behaviour | Each names the shared library its algorithms are in, as the number row does since JSC-297 | the shared JavaScript libraries programme's SJL-16.3; [JSD-0085](decisions/0085-the-profile-on-the-shared-intl-library.md), [JSD-0077](decisions/0077-the-profile-on-the-shared-time-zones-and-calendars.md) |
 | [JSC-336](#jsc-336) | the artifact format's section kinds, the diagnostic registry and the retained corpus | A class's superclass expression and computed keys are strict in a sloppy unit, by an optional section, kind 17 | [JSD-0091](decisions/0091-class-code-is-strict-in-a-sloppy-unit.md) |
 | [JSC-337](#jsc-337) | the plan's references to the shared JavaScript libraries programme as work to come, and two rows of the release gate | The programme's work is done, a System V native floor is filed, and a security policy exists | The programme's [exit reading](../../../docs/javascript-shared-libraries/milestones/sjl-16-exit-reading.md) |
+| [JSC-338](#jsc-338) | the backend roadmap's paragraph on the `BMC` compiler, and its repair-or-retire task | `JsNativeCompiler` and the MachineCode profile are repaired, for the numeric manifest alone | The owner's direction of 2026-12-28 |
+| [JSC-339](#jsc-339) | the backend roadmap's sentence that the JavaScript migration to the universal bytecode is unfinished; the diagnostic registry and the retained corpus | The profile declares a universal bytecode family, opt-in, beside its own container | The owner's direction of 2026-12-28 |
+| [JSC-340](#jsc-340) | JSC-339's account of how the universal form runs an untyped body, a call and a property access | An untyped body runs in the engine's own loop, with guest calls as frames; objects share layouts, and an instruction remembers the way to a property | The owner's direction of 2026-12-28 |
+| [JSC-341](#jsc-341) | what the command line runs when no form is named, and the defaults of the descriptor over universal bytecode | The universal container in its bytecode form; larger defaults for artifacts, for what a program loads and for verifying both | The owner's decision of 2026-12-28 |
+| [JSC-342](#jsc-342) | what `--native` names on the command line, and when a machine that cannot run a form says so | The universal container's x86-64 form; a refusal by name before the program starts | The owner's decision D1 of 2026-12-28 |
+| [JSC-343](#jsc-343) | what the universal container's x86-64 form emits | Every ordinary function: its control flow, numbers, tests and frame variables as machine code, and one routine an operation for the rest of the core | Stage NAT-3 of the native execution roadmap, started by the owner on 2026-12-28 |
+| [JSC-344](#jsc-344) | what the universal container's x86-64 form dispatches | Nothing: every instruction is machine code or one routine, and a program with one that is neither is refused by name | Stage NAT-4 of the native execution roadmap, started by the owner on 2026-12-28 |
+| [JSC-345](#jsc-345) | where the x86-64 form's scopes, functions and frames are, and what enters a function | In memory of the instance's own, under a collector of its own; emitted code enters and leaves a function and reaches a captured variable itself | Decision D5 of the native execution roadmap (JSD-0092), taken by the owner on 2026-12-29 |
+| [JSC-346](#jsc-346) | where the x86-64 form's objects and arrays are, and what reads a property | In the instance's own memory; emitted code reads and writes a field, an element and a length by the layout it met before, and makes objects, arrays and closures | Stage NAT-7 of the native execution roadmap, started by the owner on 2026-12-29, under decision D5 |
+| [JSC-347](#jsc-347) | what the x86-64 form does itself of texts and of the library, and what `call`, `apply` and `arguments` cost it | Units, lengths and sameness of texts and thirteen built-ins in emitted code; `call` and `apply` enter the function; `arguments` only handed on is not made | Stage NAT-8 of the native execution roadmap, started by the owner on 2026-12-29, under decision D2 |
+| [JSC-348](#jsc-348) | what loading a program costs, and what the universal container's x86-64 form writes for each instruction | A source text encoded once, no analysis whose answer is known before it, shorter code written into room that is paid for as it is needed; a stack walk goes through emitted code | Stage NAT-9 of the native execution roadmap |
+| [JSC-349](#jsc-349) | that the wide manifest has a baseline native form and a value form in the profile's own container | Both are removed, and `JsNativeCompiler` with them: the wide manifest's machine code is the universal container's alone, and an artifact that carries another is refused | The owner's decision D6 of the native execution roadmap, 2026-12-30 |
+| [JSC-350](#jsc-350) | which processors the universal container's machine code is for, and that arm64 code cannot be run here | arm64 as well as x86-64: the same code rendered for it, made visible to the processor by a call each system has | Stage NAT-11 of the native execution roadmap, started by the owner on 2026-12-30 |
+| [JSC-351](#jsc-351) | that the machine-code form leaves the matching of regular expressions to a library | The form writes a pattern's own code, from the program that library compiles it to ([JSD-0093](decisions/0093-a-patterns-own-machine-code.md)) | Stage NAT-10 of the native execution roadmap, started by the owner on 2026-12-30 |
+| [JSC-352](#jsc-352) | that the profile and its compiler name a version of `Broiler.Regex` that is not published | They name the published `0.1.0-preview.7`, of the same source | The owner published it on 2026-12-30 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14477,3 +14492,386 @@ and the rows `G9-wide-native-ratchet` and `G13-no-security-intake` of [`release-
 open until the owner has switched private reporting on.
 
 **Authority and date.** The programme's [exit reading](../../../docs/javascript-shared-libraries/milestones/sjl-16-exit-reading.md) and the owner's answers 245a and 246a. 2026-12-27.
+
+### JSC-338
+
+**Where:** [`roadmap.backends.md`](roadmap.backends.md), "Current execution behavior", its paragraph on `JsNativeCompiler`.
+
+**What they said.** "The separate `JsNativeCompiler` / `VmRuntime.CompileToMachineCode` path targeting a `BMC` artifact is broken and is not the CLI path above."
+
+**What replaced it.** The path compiles a `broiler.javascript.numeric` artifact, and the MachineCode profile verifies it through a scan its composition supplies, arms it and
+answers what the interpreter answers. It is still not the CLI path, it refuses `broiler.javascript.wide`, and its artifact carries no bytecode to re-emit. The
+[task](../../../docs/tasks/repair-or-retire-js-native-compiler.md) records what was wrong, including an out-of-bounds binding slab it had not named. No support claim follows.
+
+**Authority and date.** The owner's direction to repair what is defunct. 2026-12-28.
+
+### JSC-339
+
+**Where:** [`roadmap.backends.md`](roadmap.backends.md), "Current execution behavior", its paragraph on the universal bytecode; the
+[registry](diagnostics/registry.txt); the retained corpus `src/tests/corpus/js-1`.
+
+**What they said.** "The planned universal-bytecode native emitter and JavaScript migration are also unfinished, as their
+[ledger](../../../docs/universal-bytecode.status.md) records".
+
+**What replaced it.** Both exist and neither has replaced anything. A JavaScript artifact is translated into universal bytecode that carries it
+whole; the profile's hook verifies the carried artifact, translates it again and refuses a difference with the new code 1635. The engine keeps its
+own activations and is handed instructions one at a time by the composed form's loop. A function whose bindings nothing outside its activation can
+reach also gets a typed body, whose Numbers are machine words and whose arithmetic the x86-64 form writes as instructions. Everything else - property
+access, calls, strings, objects - runs in the engine in either form. The command line reaches it by `--ubc`, alone or with `--native`. The default
+form, the baseline native form and the value form are unchanged, and the migration that would retire them is decision UBC-D-1, which is open. No
+support claim and no claim about speed follows.
+
+**Authority and date.** The owner's direction to implement the universal bytecode fully. 2026-12-28.
+
+### JSC-340
+
+**Where:** [JSC-339](#jsc-339), its sentences on what runs a universal activation.
+
+**What they said.** "The engine keeps its own activations and is handed instructions one at a time by the composed form's loop." And: "Everything else -
+property access, calls, strings, objects - runs in the engine in either form."
+
+**What replaced it.** The second sentence stands. The first holds of a typed body alone. An untyped body is the family's from end to end, so the loop
+hands over its first instruction and hears of it again when the activation is over. In between, the engine runs the instructions in one loop, from the
+JavaScript code the universal code was proved to be the translation of, and an ordinary guest function it calls or constructs by is a frame of that run
+and not a call of the host's. A function gets a typed body only where it loops and its loops are arithmetic nearly throughout. Fuel is still one unit an instruction, charged in lots of at most
+sixty-four, ahead of anything that is not the engine's own work. A level of call depth just left is kept for the next call, thirty-two at most while a
+call stands and none once none does, so the ceiling refuses the same call it refused before.
+
+**In every form,** an object's keys and attributes are a layout that objects built alike under one prototype share, or a table of its own once it is
+changed otherwise; what a program can see of an object is unchanged. **In the universal container alone,** an instruction that names a property, a
+method or a global remembers the way it went, and goes by it while the layouts on the way are the same.
+
+**What it does not change.** Emitted code still holds words and no language value, so a property access and a call are the engine's work in the x86-64
+form too, and that form gains on the bytecode one only where a typed body does arithmetic. The profile's own container and its native and value forms
+run calls and accesses as they did. No support claim and no figure follows.
+
+**Authority and date.** The owner's direction to speed up object access and calls in the universal form. 2026-12-28.
+
+### JSC-341
+
+**Where:** [`roadmap.backends.md`](roadmap.backends.md)'s execution-mode table and the repository README, on the command line's default;
+[JSC-339](#jsc-339), which says the command line reaches the universal container "by `--ubc`".
+
+**What they said.** "`JsOutputForm.Bytecode` / default", "The default is bytecode", and JSC-339's "The default form, the baseline native form and the value form are
+unchanged".
+
+**What replaced it.** A run of the command line that names no form goes into the universal container and runs its bytecode form. `--no-ubc` asks for the
+profile's own container, interpreted. An option that names a form or a manifest means what it meant: `--native` alone is still the baseline native form over
+the profile's own container, and `--ubc --native` the universal one's. The compile request's default and every other root are as they were.
+
+**Two things changed so that a default could.** The descriptor over universal bytecode allows eight times the allocated bytes by default that the profile's own
+does, because its artifact carries the JavaScript one whole and verifying it does both; the hard maximum is the same, and a host's own ceiling stands. And an
+instruction the engine's loop has no arm for is stepped through the dispatch body in one mode for all of them and not one for each, which had a short program
+wait for that body to be compiled once for every such opcode it used.
+
+*(Corrected later the same day.)* The paragraph above named one allowance, and one was not enough: a program that keeps loading code still ran out of
+its allocation, and then of its nested-load bytes or its verifier work, sooner than under `--no-ubc`. The descriptor's defaults are now thirty-two times
+the profile's own for allocated bytes, and four times for verifier work, artifact bytes and nested-load bytes. The other dimensions, the hard maxima and a
+host's own ceilings are as they were. A row of the command line's acceptance list runs such a program in both containers. The x86-64 form still runs out
+sooner on some programs, because checking an emission is charged as well; [the native execution roadmap](../../../docs/native-execution.roadmap.md)'s
+stage NAT-1 owns that.
+
+**What the default costs.** Every program, and every source an `eval` or an `import()` loads, is translated before it runs and verified in both of the
+shapes its artifact carries, so a program that mostly loads code does more work than under `--no-ubc`.
+
+**The Android head is untouched by it.** That image composes the profile's own container and links no emitter of universal bytecode, so its driver leaves the
+corpus's entries of that container out and its report counts them. The profile references `Broiler.VM.Ubc`, so the image carries that assembly; the head's
+retained closure was collected before and does not list it, and is to be collected again with a device or an emulator.
+
+**What it is not.** Not decision UBC-D-1: nothing is retired, and no support claim or figure follows.
+
+**Authority and date.** The owner's decision, 2026-12-28.
+
+### JSC-342
+
+**Where:** [JSC-341](#jsc-341), on what `--native` alone means; [`roadmap.backends.md`](roadmap.backends.md)'s execution-mode table;
+[JSC-339](#jsc-339), on what carries an emission.
+
+**What they said.** "`--native` alone is still the baseline native form over the profile's own container, and `--ubc --native` the universal one's."
+
+**What replaced it.** `--native` over the wide surface is the universal container's x86-64 form, with or without `--ubc`. The name of a backend may follow it
+and need not: without one it is this process's own. `--no-ubc --native` is the baseline form, and `--numeric --native` the numeric one. The compile request
+and every other root are as they were.
+
+**A form this process cannot run is refused before the program starts,** when the artifact is instantiated and by the reason `UnsatisfiedHostAssumption`:
+another processor, the other calling convention, or memory that may not be made executable. The universal form found the second and third out only when the
+program was entered, and answered them as a violation of the contract. An `eval` in such an instance is held to the same.
+
+**The code of a program this process compiles is written once.** Its artifact names the form and carries no code, and the verifier, which writes the code of
+every artifact and runs only that, has nothing to compare. An artifact that carries code is compared as before. What the verifier charges for writing is a
+bound found from the program, where it was an estimate for the longest instruction there is, and the descriptor's defaults for this form allow for it.
+
+**What can now be asked.** `--count` says what executed a program's instructions, and `--require-native` ends a run at the first that emitted code did not
+execute or call one routine for. Both are of [the native execution roadmap](../../../docs/native-execution.roadmap.md)'s stage NAT-0.
+
+**What it does not change.** What the form emits. Most functions are still run by the engine's loop in it, and `--count` shows it. No support claim and no
+figure follows, and the older forms stay: UBC-D-1 is open.
+
+**Authority and date.** The owner's decision on the roadmap's question D1, 2026-12-28.
+
+### JSC-343
+
+**Where:** [JSC-342](#jsc-342) and [JSC-340](#jsc-340), on what the universal container's x86-64 form does with a function that has no typed body.
+
+**What they said.** "Most functions are still run by the engine's loop in it, and `--count` shows it."
+
+**What replaced it.** The form writes every function over the engine's own value cells. This profile lowers a unit's verified instructions to steps over cells -
+a function of the program and nothing else, so that the verifier writes the same bytes - and the emitter, which knows no language, writes the steps: jumps,
+tests, comparisons and arithmetic on numbers inline, behind a test of each operand's tag, with one routine beside each for any other operand. Property and
+element access, globals, calls, construction, `throw` and the rest of the core are one routine each, and each is the same call the bytecode form's loop makes.
+
+- **Where values stand.** The first cells are the operand stack. A binding no closure, `eval`, `with` or mapped `arguments` reaches is a cell behind it, by the
+  analysis the value form has; a function all of whose bindings are cells makes no scope record at all. A generator's and an async function's bindings stay in
+  their records.
+- **What emitted code touches.** A cell's number and its tag, never its reference. A cell that becomes a number keeps the reference it had, which its tag says
+  means nothing, and managed code that takes a value out of a cell leaves it behind.
+- **Throws.** The routine that raised one finds the handler among the frames and answers its address. A guest's own `throw` raises nothing in the host.
+- **Fuel** is the bytecode form's to the unit, for a function with a typed body too: where the bytecode form runs that body, this one counts as it does.
+- **What is still dispatched** is what NAT-4 covers: closures, literals, classes, iteration, suspension, `eval`, `with`, declarations and modules, an instruction
+  at a time.
+
+**Allowances.** The form writes more code, and its verifier charges for it. So this form's defaults are twice the bytecode form's allocation, which is
+the hard maximum, and three times its verifier work; they were one and a half times each. The code's finished length is charged when it is known, where its bound
+was charged twice. A program that keeps loading code may do so about as often as in the bytecode form: two of the seven programs in
+[bundle nat-3-001](../../../docs/evidence/nat-3-001/README.md) somewhat less often. The hard maxima do not move.
+
+**A departure.** The legacy `arguments` property of a sloppy function that is running answers an object of its own in this form when the function's bindings are
+cells: it shows the parameters as they are, and writing to it does not change them. In the bytecode form the two are joined. The language does not say; the
+`arguments` a function names in its own code is joined in both.
+
+**What it does not change.** The bytecode form, any artifact's meaning, and the older forms. No support claim and no figure follows.
+
+**Authority and date.** The owner started stages NAT-2 and NAT-3 on 2026-12-28, and on the same day decided that NAT-3 lands though its speed rule refused it
+(D7 of [the ledger](../../../docs/native-execution.status.md)).
+
+### JSC-344
+
+**Where:** [JSC-343](#jsc-343), on what is still dispatched, and [JSC-342](#jsc-342), on `--require-native`.
+
+**What they said.** "**What is still dispatched** is what NAT-4 covers: closures, literals, classes, iteration, suspension, `eval`, `with`, declarations and modules, an
+instruction at a time", and "`--require-native` ends a run at the first that emitted code did not execute or call one routine for."
+
+**What replaced it.** Each of those instructions is one routine, called at its own address with its operands named by where they stand and what the instruction
+says - a name, a count, a flag - read when the code was written. The routine and the dispatch body's arm call one method of the engine for what the
+instruction does.
+
+- **A frame that suspends** leaves its operands in its cells and says where it goes on; it is resumed at the emitted address of the instruction after, at the
+  handler around it for a throw, and at the `finally` around it for a return. No dispatch body is entered to resume one.
+- **A `yield*`** is entered again at its own address until the inner iterator is done.
+- **A function with a typed body** goes on in its cells through a routine when its arguments are not what that body assumes.
+- **There is nothing in the form that dispatches.** What let emitted code have the loop execute an instruction for it is gone from the universal bytecode's contract,
+  whose version is 5. A program with an instruction that has neither code nor a routine is refused by name when it is compiled, and refused when it is verified.
+- **`--require-native` is gone** with it: it is how the form behaves. `--count` still says what executed what.
+- **The exception is regular expressions,** by the owner's decision D4: a match is run by the machine inside the `Broiler.Regex` package, in this form as in every
+  other. `NAT-10` is where that would change.
+
+**What it does not change.** The bytecode form, any artifact's meaning, and the older native forms, which dispatch as they did. The departure
+[JSC-343](#jsc-343) records stands. No support claim and no figure follows.
+
+**Authority and date.** The owner started stage NAT-4 on 2026-12-28, with regular expressions as its named exception.
+
+### JSC-345
+
+**Where:** [JSC-343](#jsc-343), on what is a routine, and rows 1 and 2 of [JSD-0011](decisions/0011-the-value-frame-and-call-abi.md), on where guest values are and what keeps them.
+
+**What they said.** JSC-343: that a call, a return and a load or store of a variable a closure shares are each a routine. JSD-0011: "Every value-holding region is a managed array of the
+value struct", and "**No manual rooting, no handle table, no finalizer, no `GCHandle`.**"
+
+**What replaced it, in the x86-64 form of the universal container and in no other.** [JSD-0092](decisions/0092-guest-data-in-memory-this-component-owns.md) is the decision; this is what stage NAT-6
+built of it.
+
+- **A scope, a function and a frame lie in blocks and in a stack of the instance's own**: pinned arrays the instance holds, which go with it. Objects, strings, symbols and BigInts stay
+  managed, and a cell names one by a handle.
+- **Emitted code enters a guest function, leaves it, and reads and writes the variables closures share**, with the depth and the fuel accounted for as before. A routine does it where the function
+  is the library's or another realm's, needs its arguments kept, gives up its caller's frame, or is a generator or an async one.
+- **A reference is an address and a generation**, compared at every use in emitted code and out of it. A stale one ends the run as an internal defect by name.
+- **The blocks are marked and swept** where a routine begins and nowhere else. `--handle-stress` beside `--native` does it at every one, and writes over what it gives back.
+- **One collection is due when as much was given out as the last one left to go through**, blocks, handles and stand-ins together. A long text is weighed when it is first met and not at
+  every mention: the first build weighed it each time, and a program that reads a long text beside many functions then did little but collect.
+- **Managed code names a scope or a function by one stand-in**, which is the `JsEnvironment` or the `JsScriptFunction` it always was. A weak reference is how the collector
+  finds one that nothing of ours holds any more. The stand-in holds what its block names in managed memory while only managed code reaches the block, so that a circle over both is let go of.
+- **The memory counts**, against the live and the allocated allowance, when it is taken. The other forms leave their scopes to the .NET collector and count nothing for them, so this form's
+  default for live memory is larger. A host that states a ceiling gets the one it states, and a program that keeps very many closures meets it here and not there.
+- **The universal bytecode's contract is at version 6**: blocks, records, frames and the entering of units are the contract's words, and the emitter knows no more of JavaScript than before.
+
+**What it does not change.** The bytecode form and the older native forms, whose scopes and frames are where they were; any artifact's meaning; what a program answers. Rule N25 holds: nothing here
+declares a finalizer. The departure JSC-343 records stands. No support claim and no figure follows.
+
+**Authority and date.** The owner's decision D5 of 2026-12-29, and stage NAT-6, started by the owner the same day. Its rule refused it, and the owner decided that it lands
+(D8 of [the ledger](../../../docs/native-execution.status.md)).
+
+### JSC-346
+
+**Where:** [JSC-345](#jsc-345), on what stays managed; [JSC-343](#jsc-343), on what is a routine; and rows 1 and 2 of [JSD-0011](decisions/0011-the-value-frame-and-call-abi.md), on where guest values are.
+
+**What they said.** JSC-345: "Objects, strings, symbols and BigInts stay managed, and a cell names one by a handle." JSC-343: that reading or writing a property or an element is a routine.
+
+**What replaced it, in the x86-64 form of the universal container and in no other.** [JSD-0092](decisions/0092-guest-data-in-memory-this-component-owns.md) is the decision; this is what stage NAT-7 built of it.
+
+- **An ordinary object, an array and a typed array lie in a block**: the number of its layout, its fields and, for an array, its elements. Every other kind of object, and strings, symbols and
+  BigInts, are named by a handle as before. A typed array's bytes stay in its buffer, which from then on does not move; detaching it empties the blocks that name it.
+- **An instruction remembers two layouts** and where the field is for each: in the object, up its prototype chain, or added to it. Emitted code compares, and reads or writes the cell. What was
+  found elsewhere than in the object holds for an epoch, which moves when an object others inherit from changes. A miss is a routine, which does the whole of it and has the instruction remember.
+- **A global name is read and written the same way**, a property of the global object or the cell of a global `let`.
+- **`{}`, an array literal of few elements, a closure and `new` of a function met before are made by emitted code**, and so are the answers to `===` between two objects, to whether an object
+  is true, and to `== null`.
+- **The library works on the same objects through the interface it had.** What it names is the block's one stand-in, a `JsObject` or `JsArray`, as with functions and scopes. An object the library
+  made moves into a block when emitted code first meets it.
+- **A stand-in that nobody holds is not made up for.** Where many are in question the .NET collector is asked first, about those that another could replace; one with symbols, private names, a table
+  of its own, or a `WeakRef` to it is never let go of and made again.
+- **`WeakRef`, `WeakMap` and `FinalizationRegistry` keep asking about the stand-in**, which lives as long as this collector finds the guest to reach its block, or managed code holds it. So it is
+  this collector that decides for an object only the guest holds.
+- **The bytecode form's own way to a property is what it was**, over objects whose values are where they were.
+- **The universal bytecode's contract is at version 7**: laid blocks, sites and the steps over them are the contract's words.
+
+**A fault of JSC-345's build that this one ends.** While stand-ins were gone through one by one, each was let go of as soon as it had been. The .NET collector, which may run at any moment, could take one that
+a block not yet gone through named, and the run ended as an internal defect. They are held until all have been gone through. Nor was a stand-in held while its block was made ready to be read
+again: whoever asked might be done with it, and what it kept was let go of before the table held that. Both are held now until the table does. GitHub's Windows machine met this once in a whole run
+of test262 under the stress mode; with .NET collections at irregular moments it is met at will.
+
+**What it does not change.** Any other form; any artifact's meaning; what a program answers, how many instructions it executes and what fuel it needs. The departure JSC-343 records stands. No support claim
+and no figure follows.
+
+**Authority and date.** The owner started stage NAT-7 on 2026-12-29, under decision D5 of the same day.
+
+### JSC-347
+
+**Where:** [JSC-346](#jsc-346), on what is a routine; [JSC-343](#jsc-343), on a call of the library; and [JSD-0011](decisions/0011-the-value-frame-and-call-abi.md), on how arguments are passed.
+
+**What they said.** That a call of a built-in is a routine which gathers its arguments in an array, that a text is only ever reached through a handle, and that an instruction remembers a property of an object that
+lies in a block.
+
+**What replaced it, in the x86-64 form of the universal container and in no other.** This is what stage NAT-8 built.
+
+- **Emitted code does itself** `Math.floor`, `ceil`, `trunc`, `round`, `sqrt`, `abs`, and `max` and `min` of two numbers; `charCodeAt`, `charAt` and `String.fromCharCode` of one; and `push` of one and `pop`. The
+  compiler goes by the name a function was read by and knows no more; emitted code compares the callee with the running realm's own function each time. A program that replaces one gets its own at the next call. Each is
+  done only where one more call would be let through, so a routine that made such a call leaves emitted code a level of depth that is held already.
+- **A handle says how long its text is, and where its units lie** once a second one was asked for, or it was compared a second time with a text as long. Emitted code reads a unit by its index, a length, and whether two texts are the same, and charges for that
+  comparison what the bytecode form does. A text of one unit below 256 is always the same handle.
+- **An instruction remembers a property of a text and of a function** or another object that lies in no block: its value is noted in a cell, for an epoch. An object whose property was noted moves the epoch when it
+  changes, and one that did so eight times is not noted again.
+- **A text joined to a long one is not a copy of both.** The units stand in a buffer that only grows, a text is the beginning of one, and a string is made when managed code asks for it. The bytecode form copies.
+- **`call` and `apply` enter the function they are called on**, in a frame that holds the depth of both calls, as the bytecode form counts them. More arguments than an instruction can pass go through the host.
+- **`arguments` is not made for a function that only hands it to calls as the second of two operands.** The real `apply` passes on what the frame was passed. For anything else the object is made then: the same one
+  from there on, and as it would have been, because such a function writes no parameter and nobody else reaches the binding.
+- **A built-in that keeps none of its arguments is called without an array**, in the native form alone. Its body is the one the other forms run.
+- **The universal bytecode's contract is at version 8.**
+
+**What it repairs of the stages before.** A call refused for want of call depth was not charged for, four units each, since NAT-6. An array of 65536 elements or more that the library had made was given back without what
+stood for it, since NAT-7, and a later collection ended the run.
+
+**What it does not change.** Any other form; any artifact's meaning; what a program answers, how many instructions it executes and what fuel it needs. The departure JSC-343 records stands. No support claim and no
+figure follows.
+
+**Authority and date.** The owner started stage NAT-8 on 2026-12-29. That a direct call of a compiled routine counts as native is decision D2.
+
+### JSC-348
+
+**Where:** [JSC-342](#jsc-342), on what the verifier charges for writing code; [JSC-343](#jsc-343), on what stands beside a step; [JSD-0037](decisions/0037-the-source-text-section.md), on the source text an
+artifact carries; and [JSC-341](#jsc-341), on when a function gets a typed body.
+
+**What they said.** That what the verifier charges is a bound found from the program; that each step has its routine beside it; that every function names the text it stands in; and that a typed body is written where the
+analysis finds it worthwhile.
+
+**What replaced it.** This is what stage NAT-9 built. The first two parts are of every form, because every form loads code the same way.
+
+- **A source text is encoded once an artifact.** It was encoded and looked up again for each function that names it, so a program cost its length times the number of its functions. The artifact is the same.
+- **No types are solved for a function whose typed body could not be kept**: one with no loop, or whose loops call the engine too often to be worth it whatever the types turn out to be. That is read off its code first. The
+  same functions have a typed body as before, and the same artifact is written.
+- **In the x86-64 form, a routine is called from one place in a program**, which says where the frame is and puts the answer in the flags. What stands beside a step is what tells the routine of it, and a jump away for an
+  answer that does not go on here. The rarer ways a field is found, and the making of an object and of a closure, are there once too. Offsets and counts have the short encoding where they fit.
+- **Two things are not shared, because it made programs slower**: the jump that enters a function, which the processor foretells by where it stands, and a call by a step that often goes on elsewhere.
+- **Every return in emitted code goes back to its call.** While this stage was built one did not, and nothing a program prints said so: a processor that keeps its own record of who called ends the process
+  at such a return, if the system is told to be strict about it. The hosted Windows machine is, for one step of the lane, since.
+- **The room code is written into is let go of once the code is mapped**, and was never filled with zeros. Three quarters of the longest the code can be is charged and taken, and all of it where that is not enough. The bound
+  is a sum over what each step can take at the most, and had been several times that. So the default allowances admit about as many loads as in the bytecode form.
+- **The lowering over cells reads a unit's layout from `JsUnitLayout`**, which was a part of the value form's plan. The universal form goes by nothing now that says how either older form writes code.
+- **`rbp` is the emitted frame's own while emitted code runs**, so the chain of frame pointers goes through it. The Windows form ends with the entry of a function table for the whole of it, which the page registers with
+  the system when it is armed and takes back before its memory goes: the unwinder finds the caller, its stack and its registers from anywhere in the code.
+
+**What it does not change.** Any artifact of the bytecode form; what a program answers, prints or throws, with the frames and positions of its stacks; how many instructions it executes and what fuel it needs. The emitter's
+version is 7: an artifact that carries the code of version 6 is refused, as any that is not what the verifier writes. The departure JSC-343 records stands. No support claim and no figure follows.
+
+**Authority and date.** The owner started stage NAT-9 on 2026-12-30.
+
+### JSC-349
+
+**Where:** [JSC-215](#jsc-215), [JSC-216](#jsc-216) and [JSD-0025](decisions/0025-the-baseline-native-form-over-the-wide-manifest.md), on the baseline form;
+[JSD-0035](decisions/0035-the-value-form-emitted-semantics-over-nan-boxed-values.md) and the owner's ruling of 2026-09-25 in it, on the value form;
+[JSC-338](#jsc-338), on `JsNativeCompiler`; and [JSC-342](#jsc-342), on what `--no-ubc --native` asks for.
+
+**What they said.** That an artifact of the wide manifest may carry machine code that calls the interpreter's own dispatch, or helpers that run its arms over
+words; that the value form stays in the tree though its measurement refused it; that a compiler to the core's `BMC` container exists; and that `--no-ubc --native`,
+`--value` and `--value-flat` name these forms.
+
+**What replaced it.** Nothing in their place: the universal container's x86-64 form does since stage NAT-4 what they did, for every program, and calls no interpreter.
+
+- **The two forms are removed**: their emitters, frames, layouts, handlers, helpers, slab, handle table and codec, the template tables and scan clauses that were only theirs, the
+  checks that entered them, and the scripts that measured them.
+- **Machine code in the profile's own container is the numeric manifest's alone.** The compiler refuses a request for it under the wide manifest by name. The verifier refuses an artifact that
+  carries it with `1623`, `NativeSectionOutsideManifest`, before it reads a byte of the code; that code now also means this. A header whose second byte names the value form names an
+  architecture no build knows, `1624`.
+- **The command line** refuses `--no-ubc --native` over the wide surface and does not know `--value` or `--value-flat`. `--handle-stress` goes with `--native` and is refused anywhere else, where it
+  was accepted and did nothing. `JavaScriptProfile.DescriptorUnderHandleStress` and the stress parameter of `DescriptorSweepingFinalization` are gone: `JsComposition.HandleStress` asks for it. The conformance root's `--form native` is the numeric manifest's.
+- **`JsNativeCompiler` is removed**, and the core's seam it implemented stays without one.
+- **The retained corpus** loses the five rows that pinned the baseline form's clauses, because the clauses are gone, and gains one for the refusal. The rows about the template scan
+  are under the numeric manifest now, whose code the scan is of, with the answers they had.
+- **The release collection** takes its native run of the wide manifest in the universal form, whose one ratchet holds for both calling conventions, set from a whole run on this date.
+
+**What it does not change.** The interpreter, whose loop loses two instantiations nothing else used; the numeric form, whose bytes and whose backend version are what they were; the universal container
+in either form; what any program answers in a form that is left, and what fuel it needs. The bundles that measured the removed forms are as they were. No support claim and no figure follows.
+
+**Authority and date.** The owner took decision D6 on 2026-12-30. It is decision UBC-D-1 of the universal bytecode programme too.
+
+### JSC-350
+
+**Where:** [JSC-342](#jsc-342), on what `--native` names; [JSC-344](#jsc-344) to [JSC-348](#jsc-348), on what the universal container's x86-64 form is; and
+[roadmap.backends.md](roadmap.backends.md), on why no arm64 code is executed.
+
+**What they said.** That the universal container's machine code is x86-64 code, that a machine of another processor refuses `--native`, and that arm64 code cannot be made visible to its processor by anything this
+component can call.
+
+**What replaced it.** The last was not so: `libgcc_s.so.1` on Linux, `kernel32.dll` on Windows and `libSystem` on Apple's systems each export the call, and the arming path makes it. With it:
+
+- **The container has a third machine-code form, `arm64-aapcs64`**, and `--native` alone names it on an arm64 machine. It is one form for every system.
+- **Its code is the x86-64 form's, rendered**: the emitter writes what it writes for the System V convention, and each instruction of that becomes the arm64 instructions a rule gives for it. So all that JSC-342 to JSC-348 say of what is emitted, what is
+  a routine, what is remembered and what is charged holds for it, and nothing about the language is decided twice. An instruction without a rule, or a condition whose meaning is not settled, refuses the program by name.
+- **Any machine writes and verifies any form**, as before, and runs only its own. `--native arm64-aapcs64` over the wide surface was refused as a form that does not exist; it is refused now by a machine that is not one.
+- **A program is written twice when it is loaded in it**, once for either processor, and its verifier charges for both.
+
+- **A reference to a block has room for the addresses such a machine gives**: forty-eight bits where there were forty-seven, and a generation of twenty bits. That is one constant in the x86-64 code too, whose emitter's version is 8: an artifact that carries the code of
+  version 7 is refused, as any that is not what the verifier writes.
+
+**What it does not change.** What the x86-64 emitter writes beside that constant; the numeric form, whose own arm64 backend has the same name, emits only and runs nowhere; what any program answers and what fuel it needs.
+No support claim and no figure follows.
+
+**Authority and date.** The owner started stage NAT-11 on 2026-12-30.
+
+### JSC-351
+
+**Where:** [JSC-344](#jsc-344) and every later entry that says nothing is dispatched in the universal container's machine-code form "the matching of regular expressions excepted".
+
+**What they said.** That a native run leaves one thing to a machine that reads a program: a pattern, which `Broiler.Regex` matches.
+
+**What replaced it.** Nothing is excepted. In that form a pattern is matched by machine code of its own, on x86-64 and on arm64, written the first time the pattern is used ([JSD-0093](decisions/0093-a-patterns-own-machine-code.md)).
+
+- **`--count` says how often a pattern was looked for and by what**: `patterns emitted=` and `dispatched=`, on a line of its own and only where there was one. In the bytecode form every look is dispatched, by the library's machine, and in the machine-code form none is.
+- **A program is charged the same fuel for a look**, at the same points, and either ceiling ends a match where it did.
+- **The code is charged to the instance's live memory** while a realm keeps it, so a host that states a ceiling for that may meet it with fewer patterns in this form.
+- The profile and its compiler name `Broiler.Regex` `0.1.0-preview.6.1`, which is not published.
+
+**What it does not change.** What a pattern matches or refuses; how a literal is validated and what an artifact holds of it; every form but the machine-code one. No support claim and no figure follows.
+
+**Authority and date.** The owner started stage NAT-10 on 2026-12-30.
+
+### JSC-352
+
+**Where:** [JSC-351](#jsc-351), and the package baseline.
+
+**What they said.** That the profile and its compiler name `Broiler.Regex` `0.1.0-preview.6.1`, which is not published and is held in this repository's committed feed.
+
+**What replaced it.** They name `0.1.0-preview.7`, which nuget.org has, and the feed is empty again. The source it was built from is the same, file for file, as that of the package it replaces, so what was shown with that one stands. The baseline is taken again as bundle [JS-10-023](evidence/js-10-023/README.md).
+
+**What it does not change.** Anything a program does or costs. Broiler.JS names the version before it, by this repository's records, until it moves.
+
+**Authority and date.** The owner merged the library's pull request 34 and published the version on 2026-12-30.

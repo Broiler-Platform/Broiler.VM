@@ -3,7 +3,11 @@
 
 # JSD-0035 - The value form: emitted instruction semantics over NaN-boxed values and a per-instance handle table
 
-**Status:** **Refused, 2026-09-25, on bundle [`jsv-4-001`](../evidence/jsv-4-001/README.md)'s
+**Status, 2026-12-30: removed from the tree** by the owner's decision D6 of
+[the native execution roadmap](../../../../docs/native-execution.roadmap.md), which reverses the ruling of 2026-09-25 below
+([JSC-349](../roadmap.corrections.md#jsc-349)). The refusal stands, and the bundles stay as they are.
+
+**Status until then:** **Refused, 2026-09-25, on bundle [`jsv-4-001`](../evidence/jsv-4-001/README.md)'s
 measurement**, by the rule committed before stage JSV-2 existed. The measurement is valid - every
 condition and the fuel parity held, under one effective configuration - and the value form is slower
 than bytecode beyond the A/A floor on every wide shape, so clauses 2 and 3 refuse; clause 4 refuses too,

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   17
-// Annotated:        17/17
-// Exempt:           3
-// Human-reviewed:   0/17
+// Relevant units:   20
+// Annotated:        20/20
+// Exempt:           4
+// Human-reviewed:   0/20
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         8/8
 // Resource impact:  5/10 max
-// Unverified:       17
+// Unverified:       20
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -25,7 +25,6 @@ namespace Broiler.VM.Profile.JavaScript;
 // Broiler-Human:        PENDING
 internal sealed partial class JsEngine
 {
-
     /// <summary>
     /// Ends the operation when the runtime's stack probe refuses, naming the dimension it refused
     /// on.
@@ -199,28 +198,6 @@ internal sealed partial class JsEngine
         ChargeOnce(units);
     }
 
-    /// <summary>Charges the debt value-form emitted code ran up in pure instructions, or nothing for none.</summary>
-    /// <remarks>
-    /// <b>It is <see cref="Charge"/>, in the poll window's steps</b>, so a debt is charged with the existing
-    /// member only and never asks for fuel nothing has spent, and a debt that crosses a poll window polls
-    /// cancellation and the wall clock where the interpreter would have (JSD-0035 section 7).
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=6EA938
-    // Broiler-Falsified-If: a debt is charged other than through Charge, or a zero debt charges or polls anything
-    // Broiler-Human:        PENDING
-    internal void ChargeDebt(long debt)
-    {
-        if (debt < 0)
-        {
-            throw new JsAbort(JsAbortKind.InternalDefect, "value-form emitted code handed back a negative debt");
-        }
-
-        if (debt > 0)
-        {
-            Charge((ulong)debt);
-        }
-    }
-
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=8CD7C8
     // Broiler-Human:        PENDING
     private void ChargeOnce(ulong units)
@@ -278,6 +255,21 @@ internal sealed partial class JsEngine
         }
     }
 
+    /// <summary>Gives back bytes that were retained and are no longer.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=2EE0F1
+    // Broiler-Falsified-If: bytes are given back that nothing retained
+    // Broiler-Human:        PENDING
+    internal void GiveBack(ulong bytes) => meter.ReportReleased(VmBudgetDimension.LiveBytes, bytes);
+
+    /// <summary>Ends the operation if its time is over or somebody has cancelled it, for work that is long and charged elsewhere.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=FAD1E2
+    // Broiler-Human:        PENDING
+    internal void PollNow()
+    {
+        sinceLastPoll = PollWindow;
+        ChargeOnce(0);
+    }
+
     // ---- throwing ------------------------------------------------------------------------------
 
     /// <summary>Throws a <c>TypeError</c>.</summary>
@@ -307,5 +299,30 @@ internal sealed partial class JsEngine
     {
         var error = Realm.CreateError(kind, message);
         return new JsThrow(error, kind + ": " + message);
+    }
+
+    /// <summary>What counts who executes each instruction, or null when nobody asked.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E79184
+    // Broiler-Human:        PENDING
+    private readonly Broiler.VM.Ubc.UbcInstructionCounts? counts;
+
+    /// <summary>Counts an instruction this engine is about to run by reading it, in the numbers of the form that composed it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=894DA2
+    // Broiler-Human:        PENDING
+    private void CountDispatched(byte code)
+    {
+        var opcode = (Broiler.VM.Profile.JavaScript.Format.JsOpcode)code;
+        var common = JsUniversal.CommonOf(opcode);
+
+        counts!.CountDispatched(common is null, common is { } shared ? (byte)shared : code);
+    }
+
+    /// <summary>Takes back the count the composed form's loop made of an instruction it handed over to be run here.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EF37F8
+    // Broiler-Human:        PENDING
+    private void TakeBackDispatched(byte code)
+    {
+        var common = JsUniversal.CommonOf((Broiler.VM.Profile.JavaScript.Format.JsOpcode)code);
+        counts?.TakeBackDispatched(common is null, common is { } shared ? (byte)shared : code);
     }
 }

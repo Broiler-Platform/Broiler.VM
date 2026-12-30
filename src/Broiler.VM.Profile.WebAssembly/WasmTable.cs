@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   7
-// Annotated:        7/7
+// Relevant units:   8
+// Annotated:        8/8
 // Exempt:           1
-// Human-reviewed:   0/7
+// Human-reviewed:   0/8
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         4/4
+// Criteria:         5/5
 // Resource impact:  2/10 max
-// Unverified:       7
+// Unverified:       8
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -67,6 +67,12 @@ internal sealed class WasmTableInstance
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A47191
     // Broiler-Human:        PENDING
     internal int EntryCount => entries.Length;
+
+    /// <summary>The pinned array itself, for emitted code.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=3E07C3
+    // Broiler-Falsified-If: the array is not pinned
+    // Broiler-Human:        PENDING
+    internal int[] Held => entries;
 
     /// <summary>Reads one entry, or refuses because the index is outside the table.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=895FB1

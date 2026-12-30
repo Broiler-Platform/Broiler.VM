@@ -45,6 +45,12 @@ internal static class Program
                 return ReportClosure();
             }
 
+            // It may end this process, which is what it is for.
+            if (args.Contains("--clear-references", StringComparer.Ordinal))
+            {
+                return CellRaceChecks.ClearReferences();
+            }
+
             if (args.Contains("--transcripts", StringComparer.Ordinal))
             {
                 foreach (var program in TallyPrograms.All)
@@ -64,6 +70,11 @@ internal static class Program
             if (Argument(args, "--corpus") is { } source)
             {
                 return FixtureCorpus.Replay(source, verbose);
+            }
+
+            if (Argument(args, "--write-arm-renderings") is { } instructions)
+            {
+                return ArmChecks.Write(instructions);
             }
 
             if (Argument(args, "--ubc1-corpus") is { } malformed)
@@ -88,6 +99,8 @@ internal static class Program
                 ProbeChecks.InstanceAdmission(),
                 ProbeChecks.StartUnit(),
             };
+
+            checks.AddRange(NativeChecks.All());
 
             var failed = 0;
 

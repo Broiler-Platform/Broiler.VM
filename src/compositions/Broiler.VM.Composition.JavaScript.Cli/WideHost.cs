@@ -3,6 +3,7 @@
 
 using Broiler.VM.Abstractions;
 using Broiler.VM.Profile.JavaScript;
+using Broiler.VM.Ubc;
 using Broiler.VM.Profile.JavaScript.Compiler;
 using System.Collections.Immutable;
 
@@ -44,7 +45,9 @@ internal static class WideHost
         ulong? liveBytes = null,
         JsCompileRequest? request = null,
         bool handleStress = false,
-        LoadAllowances loads = default)
+        LoadAllowances loads = default,
+        UniversalForm? universal = null,
+        bool counting = default)
     {
         // THE FORM AND THE MANIFEST ARE INPUTS AND THEY DEFAULT TO WHAT THIS HOST ALWAYS DID.
         // A caller that names neither gets the wide surface in bytecode, byte for byte the artifact
@@ -120,7 +123,16 @@ internal static class WideHost
                 lines);
         }
 
-        var created = VmRuntime.Create(Catalog(handleStress), Options(fuel, wallClock, callDepth, liveBytes, asked, loads));
+        var artifact = compiled.Artifact;
+
+        if (universal is not null && !universal.TryWrap(artifact, out artifact, out var refusal))
+        {
+            return new RunResult(RunStatus.HostDefect, string.Empty, "the artifact does not go into the universal container: " + refusal, []);
+        }
+
+        var counts = counting ? new UbcInstructionCounts() : null;
+        var created = VmRuntime.Create(
+            Catalog(handleStress, universal, counts), Options(fuel, wallClock, callDepth, liveBytes, asked, loads, universal));
 
         if (!created.TryGetRuntime(out var runtime))
         {
@@ -133,13 +145,17 @@ internal static class WideHost
 
         using (runtime)
         {
-            return Run(
+            var result = Run(
                 runtime,
-                compiled.Artifact,
+                artifact,
                 scripts.Count,
                 modules.Count != 0,
                 checkOnly,
-                asked.Manifest);
+                asked.Manifest,
+                universal is null ? asked.Backend : universal.Name,
+                universal);
+
+            return counting ? result with { Counts = counts } : result;
         }
     }
 
@@ -149,7 +165,9 @@ internal static class WideHost
         int scripts,
         bool hasModules,
         bool checkOnly,
-        JsFeatureManifest manifest)
+        JsFeatureManifest manifest,
+        string backend,
+        UniversalForm? universal)
     {
         var count = scripts + (hasModules ? 1 : 0);
 
@@ -157,7 +175,7 @@ internal static class WideHost
         // rather than trusting either. A host that always said `wide` would be mislabelling a
         // numeric artifact, which the verifier answers as the caller's mistake - correctly, since
         // it would be one.
-        var descriptor = new VmArtifactDescriptor(
+        var descriptor = universal is not null ? UniversalForm.Artifact(Caller) : new VmArtifactDescriptor(
             JavaScriptProfile.Id,
             Broiler.VM.Profile.JavaScript.Format.JsFormat.FormatVersion,
             manifest == JsFeatureManifest.Numeric
@@ -212,6 +230,7 @@ internal static class WideHost
                 RunStatus.RefusedArtifact,
                 string.Empty,
                 "the artifact verified and would not instantiate: " +
+                    (instantiated.Reason == VmReason.UnsatisfiedHostAssumption ? UniversalForm.Unrunnable(backend) + " " : string.Empty) +
                     $"({instantiated.Outcome}/{instantiated.Reason})",
                 []);
         }
@@ -308,8 +327,10 @@ internal static class WideHost
     /// <b>This host's realms sweep their finalization registries</b> (phase F4, JSD-0029 D03-a), so a
     /// cleanup callback arrives at the drain this host invokes after its last script.
     /// </remarks>
-    private static VmCatalog Catalog(bool handleStress) => VmCatalog.CreateBuilder()
-        .Add(JavaScriptProfile.DescriptorSweepingFinalization(null, handleStress))
+    private static VmCatalog Catalog(bool handleStress, UniversalForm? universal, UbcInstructionCounts? counts) => VmCatalog.CreateBuilder()
+        .Add(universal?.Descriptor(counts, handleStress) ?? (counts is null
+            ? JavaScriptProfile.DescriptorSweepingFinalization(null)
+            : JavaScriptProfile.DescriptorComposing(new JsComposition { SweepsFinalization = true, Counts = counts })))
         .Build();
 
     /// <summary>
@@ -323,7 +344,7 @@ internal static class WideHost
     /// </remarks>
     private static VmRuntimeCreationOptions Options(
         ulong? fuel, ulong? wallClock, ulong? callDepth, ulong? liveBytes, JsCompileRequest request,
-        LoadAllowances loads)
+        LoadAllowances loads, UniversalForm? universal)
     {
         var ceilings = ImmutableArray.CreateBuilder<VmCeilingSpec>();
 
@@ -371,7 +392,7 @@ internal static class WideHost
         // native run.
         capabilities.Add(VmCapabilityRegistration.ArtifactProvider(
             JavaScriptProfile.SourceProviderCapability,
-            new SourceProvider(request)));
+            new SourceProvider(request, universal)));
 
         return new VmRuntimeCreationOptions(
             aggregateBudget: null,

@@ -107,7 +107,7 @@ internal sealed record JsX64UnitPlan(
 
 /// <summary>
 /// The x86-64 backend: it turns one whole numeric-manifest artifact into machine code for one of
-/// the two x86-64 calling conventions, and hands a wide-manifest artifact to the baseline emitter.
+/// the two x86-64 calling conventions.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -166,7 +166,7 @@ public sealed class JsX64Backend : IJsNativeBackend, IJsNativeEmitter
     // Broiler-Human:        PENDING
     public JsNativeArchitecture Architecture => abi.Architecture;
 
-    /// <summary>Three: the version that also emits the value form, a helper call per instruction.</summary>
+    /// <summary>Five, which counts what this backend wrote beside the numeric form until 2026-12-30.</summary>
     /// <remarks>
     /// <para>
     /// <b>The version travels in every artifact this backend writes, and an image that carries this
@@ -177,30 +177,13 @@ public sealed class JsX64Backend : IJsNativeBackend, IJsNativeEmitter
     /// and that is the point.
     /// </para>
     /// <para>
-    /// <b>A change to what the baseline emitter writes for the same image - the block partition or the
-    /// layout it encodes, as well as a template - is a change to this number too.</b> One was the
-    /// version whose baseline form called a handler for every instruction; the numeric templates did
-    /// not change with it, and one number covers both tables, so a numeric payload of version one is
-    /// refused by an image that re-emits with this backend for no change in its bytes.
-    /// </para>
-    /// <para>
-    /// <b>Three added the value form (JSD-0035 section 9)</b>, whose units are the baseline layout over
-    /// the partition in which every instruction is a block, and the form byte that records it. Neither
-    /// the numeric nor the baseline bytes changed with it; the number moved because a form is part of
-    /// what this backend writes.
-    /// </para>
-    /// <para>
-    /// <b>Four is stage JSV-2 of the value form</b>: its own prologue and epilogue, its inline templates,
-    /// its debt and its residency, laid out by <see cref="JsValueLayout"/>. The numeric and the baseline
-    /// bytes did not change with it.
-    /// </para>
-    /// <para>
-    /// <b>Five is stage JSV-3</b>: the value form's direct call sites and the callee context its frame
-    /// reserves for them. The numeric and the baseline bytes did not change with it.
+    /// <b>Two to five were versions of the wide manifest's baseline and value forms</b>, which decision D6 of
+    /// the native execution roadmap removed. No byte of the numeric form changed with any of them or with
+    /// their removal, so the number stays and an artifact of version five is what it was.
     /// </para>
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=656FFA
-    // Broiler-Falsified-If: a template in this file, or the baseline block partition or layout the baseline emitter encodes, changes without this number changing
+    // Broiler-Falsified-If: a template in this file changes without this number changing
     // Broiler-Human:        PENDING
     public uint SemanticVersion => 5;
 
@@ -222,7 +205,7 @@ public sealed class JsX64Backend : IJsNativeBackend, IJsNativeEmitter
     /// decoded. Two decoders would be two chances to disagree, and re-emission equality is exactly
     /// a test of whether the two projections agree.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=D1FD97
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=F67D3E
     // Broiler-Human:        PENDING
     public bool TryEmit(JsAssembledProgram program, out JsNativeEmission emission, out string refusal)
     {
@@ -249,53 +232,6 @@ public sealed class JsX64Backend : IJsNativeBackend, IJsNativeEmitter
         for (var index = 0; index < rows.Length; index++)
         {
             rows[index] = program.Functions[index];
-        }
-
-        // THE WIDE MANIFEST'S ARTIFACT IS EMITTED IN THE BASELINE FORM, AND ITS REGIONS GO WITH IT.
-        // The form does no arithmetic of its own and carries no value, so a region is not something
-        // it has to emit - only a landing its units dispatch to - and the refusal below is the
-        // numeric form's alone.
-        if (program.ManifestId == JsFormat.ManifestId)
-        {
-            var regions = new JsExceptionRegionRow[program.ExceptionRegions.Count];
-
-            for (var index = 0; index < regions.Length; index++)
-            {
-                regions[index] = program.ExceptionRegions[index];
-            }
-
-            // THE CALLER CHOSE BETWEEN THE TWO WIDE FORMS, and the choice travels in the image and
-            // in the emission so the artifact records the form its bytes are.
-            var baseline = new JsNativeProgramImage(
-                program.Code, rows, values, numbers, program.MaximumOperandStack)
-            {
-                Tier = program.ValueForm ? JsNativeTier.Value : JsNativeTier.Baseline,
-                Regions = regions,
-                ResidentBindings = program.ResidentBindings,
-            };
-
-            if (!TryEmit(baseline, out var baselineCode, out var baselineSymbols, out refusal))
-            {
-                return false;
-            }
-
-            emission = new JsNativeEmission(
-                Architecture, SemanticVersion, CodeAlignment, baselineCode, baselineSymbols)
-            {
-                ValueForm = program.ValueForm,
-                ResidentBindings = !program.ValueForm || program.ResidentBindings,
-            };
-
-            return true;
-        }
-
-        if (program.ValueForm)
-        {
-            refusal =
-                "the value form is the `" + JsFormat.ManifestId + "` feature manifest's alone, and this " +
-                "program names `" + program.ManifestId + "`";
-
-            return false;
         }
 
         if (program.ExceptionRegions.Count != 0)
@@ -327,7 +263,7 @@ public sealed class JsX64Backend : IJsNativeBackend, IJsNativeEmitter
     /// and those no" would be making the per-unit choice that paragraph refuses, so the only two
     /// answers here are every unit and none.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=62A1BD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=86EFA0
     // Broiler-Falsified-If: an emission is produced in which some code unit has no emitted entry point
     // Broiler-Human:        PENDING
     public bool TryEmit(
@@ -336,21 +272,6 @@ public sealed class JsX64Backend : IJsNativeBackend, IJsNativeEmitter
         out JsNativeSymbolRow[] symbols,
         out string refusal)
     {
-        // THE TIER IS READ FIRST AND THE NUMERIC BODY BELOW IS UNTOUCHED BY IT. An image of the
-        // wide manifest's baseline form shares nothing with the computing form but the encoder and
-        // the convention row, so it is handed to its own emitter whole.
-        if (image.Tier == JsNativeTier.Baseline)
-        {
-            return JsX64BaselineEmitter.TryEmit(
-                image, abi, CodeAlignment, out code, out symbols, out refusal);
-        }
-
-        if (image.Tier == JsNativeTier.Value)
-        {
-            return JsX64ValueEmitter.TryEmit(
-                image, abi, CodeAlignment, out code, out symbols, out refusal);
-        }
-
         code = [];
         symbols = [];
 

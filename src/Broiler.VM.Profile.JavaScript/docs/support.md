@@ -15,14 +15,16 @@ slice R2. Roadmap [section 22](roadmap.gates.md#22-release-gates)'s release gate
 [section 19](roadmap.delivery.md#js-10--baselines-packaging-the-support-table-and-the-release-gate)'s
 JS-10 name what it must carry.
 
-**Execution clarification, 2026-10-07:** the default form is interpreted bytecode. The wide
-manifest's baseline native form emits control flow between interpreter blocks; it does not remove
-interpreter dispatch. Direct native computation exists for the restricted numeric form. The value
-form emits selected operations directly and uses interpreter helpers for others; it remains an
-unadopted, opt-in form under [JSD-0035](decisions/0035-the-value-form-emitted-semantics-over-nan-boxed-values.md).
+**Execution clarification, 2026-10-07, revised 2026-12-30:** the default form is interpreted bytecode. Machine
+code for the whole language is the universal container's x86-64 form, and the numeric manifest has a form of its own.
+The baseline and the value form of the profile's own container, which this paragraph described, are removed
+([JSC-349](roadmap.corrections.md#jsc-349)).
 See the [execution-mode table](roadmap.backends.md#current-execution-behavior-2026-10-07) for the
 compile options and platform limits. A single host invocation and a Native AOT host are neither
 evidence of general JavaScript execution without interpreter dispatch nor a support claim.
+*(Revised 2026-12-30.)* Since 2026-12-28 the command line's default is the universal container in its bytecode form, and `--native` names that
+container's machine code, x86-64 and since [JSC-350](roadmap.corrections.md#jsc-350) arm64, in which every guest instruction is machine code or a call of one compiled routine, and a pattern has code of its own
+([JSC-351](roadmap.corrections.md#jsc-351)). The paragraph above is about the profile's own container, whose forms are as it says.
 
 **Its vocabulary never reads as a bare yes.** A row is one of: **Implemented** (the checkout does it,
 and the evidence cell names what shows it), **Implemented, partly** (with what is missing named),
@@ -84,7 +86,7 @@ implements none**.
 | `broiler.javascript.binary` | **Implemented**: `ArrayBuffer`, the typed arrays and `DataView` | Roots that admit it | [`JsSurfaces.cs`](../../Broiler.VM.Profile.JavaScript.Format/JsSurfaces.cs); rule N16 |
 | `broiler.javascript.dynamic` | **Implemented**: `eval` and the `Function` constructor, through the guest-load mediator and nowhere else | Roots that register a provider; a root that registers none refuses every load deterministically | Rule N13; [`roadmap.md`](roadmap.md) section 11 |
 | `broiler.javascript.modules` | **Implemented**: the module goal, dynamic `import()` and JSON modules | Roots that register the resolve capability | [`roadmap.md`](roadmap.md) section 11 |
-| `broiler.javascript.native` | **Implemented, partly**: the baseline native form on `x86-64`; `arm64` is **emitting-only** and runs nowhere | Roots whose native-execution cell reads `x86-64` | Rules X1 to X4 and K5; [`../../../docs/compositions.md`](../../../docs/compositions.md) |
+| `broiler.javascript.native` | **Implemented, partly**: the numeric manifest's native form on `x86-64`; `arm64` is **emitting-only** in it and runs nowhere. The baseline form of the wide manifest, which this surface also declared, was removed on 2026-12-30 ([JSC-349](roadmap.corrections.md#jsc-349)). The universal container's x86-64 form is no part of this manifest: it is a form of the universal bytecode, and [the core's table](../../../docs/support.md) has its row | Roots whose native-execution cell reads `x86-64` | Rules X1 to X3 and K5; [`../../../docs/compositions.md`](../../../docs/compositions.md) |
 | `broiler.javascript.bigint` | **Implemented** | Roots that admit it | [`decisions/0033-the-internal-bigint-value-and-the-gated-literal.md`](decisions/0033-the-internal-bigint-value-and-the-gated-literal.md) |
 | `broiler.javascript.shadowrealm` | **Implemented** | Roots that admit it with `broiler.javascript.dynamic` | [`decisions/0040-admitting-shadowrealm.md`](decisions/0040-admitting-shadowrealm.md) |
 | `broiler.javascript.shared` | **Implemented**: `SharedArrayBuffer` and `Atomics`, and agents a host starts | Roots that admit it with `broiler.javascript.binary` | [`decisions/0041-shared-memory-in-one-agent.md`](decisions/0041-shared-memory-in-one-agent.md) |
@@ -198,7 +200,7 @@ before review. What each has been shown to do:
 
 **The family's four packages are frozen** in the [package baseline](packages.md), each with its
 dependencies and files, and rule N37 holds it to the checkout and to the candidate pack of bundle
-[JS-10-020](evidence/js-10-020/README.md), where a pristine consumer restored and ran them, and the
+[JS-10-023](evidence/js-10-023/README.md), where a pristine consumer restored and ran them, and the
 shared packages they depend on - the shared algorithms package, since the Unicode cut-over the
 Unicode area's code and segmentation packages, since SJL-9.4 the shared Intl package, and since SJL-13.3's step 1 the shared syntax library, and since SJL-11.4 the regular-expression library - with upstream unreachable and rolled back to the
 published `0.1.0-preview.5` and forward again *(corrected: [JSC-300](roadmap.corrections.md#jsc-300),

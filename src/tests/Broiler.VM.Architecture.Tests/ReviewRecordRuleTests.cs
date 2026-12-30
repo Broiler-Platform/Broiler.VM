@@ -1025,7 +1025,7 @@ public sealed class ReviewRecordRuleTests
         // constants, JsBaselineFrame.cs, in the assembly both the emitter and the handlers
         // reference. The lowering's is the emitter that writes every unit of a wide artifact as
         // a handler call at every block head, JsX64BaselineEmitter.cs. The profile's three are the
-        // activation and the step that checks it, JsNativeActivation.cs; the table of entry points
+        // activation and the step that checks it, JsActivation.cs; the table of entry points
         // native code calls, JsBaselineHandlers.cs; and the engine's half that enters emitted code
         // and maps its page, JsEngine.Baseline.cs. They are covered on the same terms as every other
         // product file, and nothing in them has been read by a human.
@@ -1131,7 +1131,7 @@ public sealed class ReviewRecordRuleTests
         // JsValueStack.cs, the helper table native code calls one helper per instruction through,
         // JsValueHelpers.cs - the second file rule X3 lets carry an unmanaged entry point - and the
         // decoding and encoding of each instruction's words around the interpreter's arm,
-        // JsValueWindows.cs. They are covered on the same terms as every other product file, and
+        // JsOperandReads.cs. They are covered on the same terms as every other product file, and
         // nothing in them has been read by a human.
         //
         // AND THE TWO OF STAGE JSV-2 (the proposed JSD-0035, section 10), which let the value form
@@ -1416,7 +1416,68 @@ public sealed class ReviewRecordRuleTests
         // AND THE SLICE PATH'S OWN FRONT END'S DELETION (SJL-15.4's window 2, 2026-12-05, JSD-0088) TOOK THREE AWAY: the
         // compiler's SliceTokenizer.cs, SliceParser.cs and SliceSyntax.cs, the slice path's tokenizer, parser and tree,
         // whose place the shared library's parse and its tree take. The count read 319 before.
-        Assert.Equal(316, AssuranceSources.Files.Count);
+        //
+        // AND THE BMC PIPELINE'S REPAIR (2026-12-28, JSC-338) ADDED TWO: the format assembly's JsArtifactReader.cs,
+        // which reads back what the writer beside it writes, and the MachineCode profile's MachineCodePayloads.cs,
+        // the completion and the fault its executor answers. Each is covered on the same terms as every other
+        // product file, and nothing in them has been read by a human. The count read 316 before.
+        //
+        // AND THE UNIVERSAL BYTECODE'S X86-64 EMITTER AND JAVASCRIPT FAMILY (2026-12-28) ADDED TEN: the whole of
+        // Broiler.VM.Emitter.X86 - the assembler, the unit emitter, the form with its verifier, and the runner that
+        // enters emitted code; in Broiler.VM.Ubc the program reader of an ahead-of-time tool, and the contract
+        // between an operation, a runner of emitted code and the loop both share; and in the JavaScript profile
+        // the translation with its hook and handlers, the table of dispatch arms, the engine's half, and the typed
+        // bodies. The emitter writes bytes a process executes, which is a reason to read it first. Nothing in the
+        // ten has been read by a human. The count read 318 before.
+        //
+        // AND THE LAYOUTS, THE REMEMBERED LOOKUPS AND THE RUN OF THE FAMILY'S OWN INSTRUCTIONS (2026-12-28, JSC-340)
+        // ADDED THREE, in the JavaScript profile: JsShape.cs, what objects built alike share; JsEngine.Remembered.cs,
+        // which answers a property by the way an instruction went before, so that a change it does not notice is a
+        // wrong answer; and JsEngine.Rows.cs, the loop an untyped universal body runs in with the guest calls it makes.
+        // They are covered on the same terms as every other product file, and nothing in them has been read by a human.
+        // The count read 328 before.
+        //
+        // AND ONE STEP FOR EVERY OPCODE (2026-12-28, JSC-341) TOOK ONE AWAY: the JavaScript profile's
+        // JsUniversalSteps.cs, a table of one step an opcode, whose place one mode of the dispatch body takes. The
+        // count read 331 before.
+        //
+        // AND WHAT EXECUTED THE INSTRUCTIONS (2026-12-28, stage NAT-0 of docs/native-execution.roadmap.md) ADDED
+        // ONE: the universal bytecode's UbcInstructionCounts.cs, which every form counts in. The count read 330 before.
+        //
+        // AND THE NATIVE FORM OF AN ORDINARY JAVASCRIPT FUNCTION (2026-12-28, stage NAT-3 of the same roadmap) ADDED
+        // FIVE: the contract's UbcCells.cs, the emitter's X86CellEmitter.cs, and the profile's JsCellLowering.cs,
+        // JsCellRoutines.cs and JsEngine.Cells.cs. The count read 331 before.
+        //
+        // AND THE REST OF JAVASCRIPT IN THAT FORM (2026-12-28, stage NAT-4) ADDED TWO: the profile's JsEngine.Instructions.cs, what single
+        // instructions do for both forms, and JsEngine.CellInstructions.cs, their routines. The count read 336 before.
+        //
+        // AND THE MEMORY GUEST SCOPES, FUNCTIONS AND FRAMES LIE IN (2026-12-29, stage NAT-6) ADDED FOUR: the emitter's X86CellFrames.cs, and the profile's
+        // JsMemory.cs, JsMemory.Collector.cs and JsEngine.CellRun.cs. The count read 338 before.
+        //
+        // AND OBJECTS AND ARRAYS IN THAT MEMORY (2026-12-29, stage NAT-7) ADDED THREE: the emitter's X86CellFields.cs, and the profile's JsMemory.Laid.cs and
+        // JsEngine.CellSites.cs. The count read 342 before.
+        //
+        // AND TEXTS AND THE LIBRARY'S FUNCTIONS IN IT (2026-12-29, stage NAT-8) ADDED TWO: the emitter's X86CellActs.cs and the profile's JsMemory.Texts.cs. The count read 345
+        // before.
+        //
+        // AND WHAT A FORM HAS TO KNOW OF A UNIT FIRST (2026-12-30, stage NAT-9) ADDED ONE: the format's JsUnitLayout.cs, taken out of JsValueLayout.cs, so that the universal
+        // form needs nothing of the value form's. The count read 347 before.
+        //
+        // AND SIXTEEN ARE GONE (2026-12-30, decision D6 of docs/native-execution.roadmap.md): the baseline form's
+        // frame, partition, emitter, handlers and half of the engine, the value form's frame, word, layout,
+        // emitter, helpers, slab, stack, handle table, codec and word checks, and the pipeline compiler nothing
+        // but its own checks ran. The count read 348 before.
+        //
+        // AND THE ARM64 FORM (2026-12-30, stage NAT-11 of docs/native-execution.roadmap.md) ADDED SEVEN, all the
+        // emitter's: UbcMachineForm.cs, what every machine-code form does alike; X86Marks.cs, what of an emission is no
+        // instruction; and in Arm the reader of the emission's instructions, the renderer, the assembler it writes
+        // with, the form, and the list of all forms. The renderer writes bytes a process executes, and a wrong rule in
+        // it is a wrong answer. Nothing in the seven has been read by a human. The count read 332 before.
+        //
+        // AND A PATTERN'S OWN CODE (2026-12-30, stage NAT-10) ADDED FOUR: the contract's UbcPatterns.cs, the emitter's
+        // X86PatternEmitter.cs and UbcX86Pattern.cs, and the profile's JsPattern.cs. The first emitter writes bytes a
+        // process executes. Nothing in the four has been read by a human. The count read 339 before.
+        Assert.Equal(343, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

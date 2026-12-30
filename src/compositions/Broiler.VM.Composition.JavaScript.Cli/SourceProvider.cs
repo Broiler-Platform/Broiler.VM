@@ -34,7 +34,7 @@ namespace Broiler.VM.Composition.JavaScript.Cli;
 /// the one the artifact-provider contract draws in its own remark, applied to a compiler.
 /// </para>
 /// </remarks>
-internal sealed class SourceProvider(JsCompileRequest compileRequest) : IVmArtifactProvider
+internal sealed class SourceProvider(JsCompileRequest compileRequest, UniversalForm? universal = null) : IVmArtifactProvider
 {
     /// <summary>The identity this provider is registered under.</summary>
     public VmCapabilityId CapabilityId => JavaScriptProfile.SourceProviderCapability.CapabilityId;
@@ -100,6 +100,19 @@ internal sealed class SourceProvider(JsCompileRequest compileRequest) : IVmArtif
     /// </remarks>
     private VmArtifactProviderAnswer Answered(byte[] artifact)
     {
+        const string Caller = "broiler-js-cli://source-provider";
+
+        if (universal is not null)
+        {
+            if (!universal.TryWrap(artifact, out var wrapped, out _))
+            {
+                return VmArtifactProviderAnswer.NotFound(VmReason.ProviderArtifactNotFound);
+            }
+
+            var container = UniversalForm.Artifact(Caller);
+            return VmArtifactProviderAnswer.Provided(in container, wrapped);
+        }
+
         var descriptor = new VmArtifactDescriptor(
             JavaScriptProfile.Id,
             Broiler.VM.Profile.JavaScript.Format.JsFormat.FormatVersion,
@@ -107,16 +120,15 @@ internal sealed class SourceProvider(JsCompileRequest compileRequest) : IVmArtif
                 ? JavaScriptProfile.NumericManifest
                 : JavaScriptProfile.WideManifest,
             default,
-            VmCallerIdentity.FromCanonicalIdentity("broiler-js-cli://source-provider"));
+            VmCallerIdentity.FromCanonicalIdentity(Caller));
 
         return VmArtifactProviderAnswer.Provided(in descriptor, artifact);
     }
 
     /// <summary>The answer for an input this provider's request would not compile.</summary>
     /// <remarks>
-    /// <b>A native compilation can fail for a reason that is not the source's</b> - the baseline
-    /// form refuses an artifact whose emitted code would exceed the format's native-code ceiling -
-    /// so the same input is compiled again in bytecode and only that answer decides. Bytecode
+    /// <b>A native compilation can fail for a reason that is not the source's</b> - a
+    /// backend refuses what it writes no code for - so the same input is compiled again in bytecode and only that answer decides. Bytecode
     /// admitting it means there is no artifact of this form for it, which is <c>NotFound</c>;
     /// bytecode refusing it too means the source was refused. The conformance harness's provider
     /// answers the same way, so the two roots give a guest the same answer for the same program.
@@ -124,7 +136,7 @@ internal sealed class SourceProvider(JsCompileRequest compileRequest) : IVmArtif
     private VmArtifactProviderAnswer Unanswered(
         IReadOnlyList<JsScriptUnit> scripts, IReadOnlyList<JsModuleUnit> modules)
     {
-        if (compileRequest.Form is JsOutputForm.Native or JsOutputForm.Value or JsOutputForm.ValueFlat)
+        if (compileRequest.Form is JsOutputForm.Native)
         {
             var bytecode = JsCompiler.Compile(
                 scripts, modules, compileRequest with { Form = JsOutputForm.Bytecode, Backend = string.Empty });

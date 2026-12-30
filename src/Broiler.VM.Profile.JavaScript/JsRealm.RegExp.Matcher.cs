@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   24
-// Annotated:        24/24
-// Exempt:           6
-// Human-reviewed:   0/24
+// Relevant units:   29
+// Annotated:        29/29
+// Exempt:           11
+// Human-reviewed:   0/29
 // IP risk:          Low
-// Security risk:    Medium
-// Criteria:         0/0
+// Security risk:    High
+// Criteria:         2/2
 // Resource impact:  4/10 max
-// Unverified:       24
+// Unverified:       29
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -81,9 +81,9 @@ internal sealed partial class JsRealm
     private RegexWorkCharge? regExpCharge;
 
     /// <summary>The compiled patterns kept, by source and flags, each with the units its compilation was charged.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=C536F8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=F295D8
     // Broiler-Human:        PENDING
-    private readonly Dictionary<(string Source, RegexFlags Flags), (BroilerRegex Matcher, ulong Units)> regExpKept = [];
+    private readonly Dictionary<(string Source, RegexFlags Flags), (RegExpProgram Matcher, ulong Units)> regExpKept = [];
 
     /// <summary>The kept patterns' keys, the oldest first.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=F67AFB
@@ -109,9 +109,9 @@ internal sealed partial class JsRealm
     /// so a program spends the same fuel whatever ran before it in the realm. A literal in a loop builds a new
     /// RegExp at each turn, which is what the store is for (the owner's answer 233a).
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=AA5740
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=07CF22
     // Broiler-Human:        PENDING
-    private BroilerRegex RegExpCompile(JsEngine engine, string source, RegexFlags flags)
+    private RegExpProgram RegExpCompile(JsEngine engine, string source, RegexFlags flags)
     {
         if (regExpKept.TryGetValue((source, flags), out var kept))
         {
@@ -123,7 +123,7 @@ internal sealed partial class JsRealm
         var units = RegExpFirstTry;
         var status = BroilerRegex.Compile(
             source, flags, JsUnicode.Provider, RegExpNestingLimit, RegExpFirstTry, null,
-            out var matcher, out var limit, out var diagnostic);
+            out var library, out var limit, out var diagnostic);
 
         if (status == RegexStatus.LimitExceeded && limit == RegexLimit.Compile)
         {
@@ -134,7 +134,7 @@ internal sealed partial class JsRealm
                     engine.Charge(block);
                     units += block;
                 },
-                out matcher, out _, out diagnostic);
+                out library, out _, out diagnostic);
         }
 
         // A pattern nested past the limit is refused here too, with the library's text for it.
@@ -144,6 +144,8 @@ internal sealed partial class JsRealm
                 "SyntaxError", "Invalid regular expression: /" + source + "/: " + diagnostic.Message);
         }
 
+        var matcher = new RegExpProgram(library!);
+
         if (source.Length <= RegExpKeptLength && units <= RegExpKeptUnits)
         {
             while (regExpKept.Count >= RegExpKeptPatterns || regExpKeptUnits + units > RegExpKeptUnits)
@@ -152,12 +154,12 @@ internal sealed partial class JsRealm
                 regExpKeptUnits -= oldest.Units;
             }
 
-            regExpKept.Add((source, flags), (matcher!, units));
+            regExpKept.Add((source, flags), (matcher, units));
             regExpKeptOrder.Enqueue((source, flags));
             regExpKeptUnits += units;
         }
 
-        return matcher!;
+        return matcher;
     }
 
     /// <summary>Runs the matcher from <paramref name="start"/>, or answers <c>null</c> for no match.</summary>
@@ -165,14 +167,21 @@ internal sealed partial class JsRealm
     /// The frame and trail ceilings are the ones this family has always had, and reaching one is a stop the
     /// guest cannot catch. A first try that reaches one is not run again: the second would reach it as well.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=D625B6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=8DAE71
     // Broiler-Human:        PENDING
     private static RegExpMatch? RegExpRun(
         JsEngine engine, RegExpObject target, string input, int start, bool anchored)
     {
-        var matcher = target.Matcher;
+        var matcher = target.Matcher.Library;
         var slots = new int[matcher.SlotCount];
         engine.Charge(RegExpFirstTry);
+
+        if (engine.WritesPatterns)
+        {
+            return engine.Realm.RegExpLook(engine, target.Matcher, input, start, anchored, slots);
+        }
+
+        engine.CountPattern(false);
         var status = matcher.Match(input, start, anchored, slots, null, RegExpFirstCeilings, out var limit);
 
         if (status == RegexStatus.LimitExceeded && limit == RegexLimit.Steps)
@@ -188,6 +197,101 @@ internal sealed partial class JsRealm
             _ => throw new JsAbort(
                 JsAbortKind.Exhausted, "a regular expression match reached the ceiling of its " + limit),
         };
+    }
+
+    /// <summary>Runs the pattern's own machine code, which is written the first time it is asked for.</summary>
+    /// <remarks>
+    /// It is the first try and the second in one: the code comes back when the first try's units are spent, is charged as the second try is from its beginning, and goes on where it was. What is charged is the same.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=FD39A9
+    // Broiler-Falsified-If: a look in the machine-code form is made by a machine that reads the pattern
+    // Broiler-Human:        PENDING
+    private RegExpMatch? RegExpLook(JsEngine engine, RegExpProgram program, string input, int start, bool anchored, int[] slots)
+    {
+        var code = program.Code ?? RegExpWrite(engine, program);
+        regExpRoom ??= new Ubc.UbcPatternRoom(engine.Charge, RegexMatchCeilings.EngineFrames, RegexMatchCeilings.EngineTrail);
+        engine.CountPattern(true);
+
+        return code.Look(input, start, anchored, slots, RegExpFirstTry, regExpRoom) switch
+        {
+            Ubc.UbcPatternEnd.Match => new RegExpMatch(slots),
+            Ubc.UbcPatternEnd.None => null,
+            var end => throw new JsAbort(
+                JsAbortKind.Exhausted, "a regular expression match reached the ceiling of its " + (end == Ubc.UbcPatternEnd.Ways ? RegexLimit.Frames : RegexLimit.Trail)),
+        };
+    }
+
+    /// <summary>Writes a pattern's machine code, and lets go of the oldest codes when there are too many.</summary>
+    /// <remarks>
+    /// <b>The memory code lies in is the instance's</b>, and is charged to it while it is there. A code is let go of here alone, where no look is under way, and written again if its pattern is asked for again.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DC92B9
+    // Broiler-Falsified-If: code is let go of while a look runs in it, or the instance goes on paying for code it let go of
+    // Broiler-Human:        PENDING
+    private Ubc.UbcPatternCode RegExpWrite(JsEngine engine, RegExpProgram program)
+    {
+        var code = engine.WritePattern(JsPattern.Read(program.Library.Program, engine.PollNow));
+
+        while (regExpCodes.Count > 0 && (code is null || regExpCodes.Count >= RegExpCodes || regExpCodeBytes + code.Bytes > RegExpCodeBytes))
+        {
+            var oldest = regExpCodes.Dequeue();
+            var bytes = oldest.Code!.Bytes;
+            oldest.Code.Dispose();
+            oldest.Code = null;
+            regExpCodeBytes -= bytes;
+            engine.GiveBack((ulong)bytes);
+            code ??= engine.WritePattern(JsPattern.Read(program.Library.Program, engine.PollNow));
+        }
+
+        if (code is null)
+        {
+            throw new JsAbort(JsAbortKind.Exhausted, "there is no memory to put a regular expression's code in");
+        }
+
+        try
+        {
+            engine.RetainOrAbort((ulong)code.Bytes);
+        }
+        catch
+        {
+            code.Dispose();
+            throw;
+        }
+
+        regExpCodes.Enqueue(program);
+        regExpCodeBytes += code.Bytes;
+        return program.Code = code;
+    }
+
+    /// <summary>How many patterns a realm keeps the code of, at most.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=997B03
+    // Broiler-Human:        PENDING
+    private const int RegExpCodes = 256;
+
+    /// <summary>How many bytes of code it keeps, beside the one just written.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E49E63
+    // Broiler-Human:        PENDING
+    private const long RegExpCodeBytes = 1 << 22;
+
+    /// <summary>The patterns whose code is there, the oldest first.</summary>
+    private readonly Queue<RegExpProgram> regExpCodes = [];
+
+    /// <summary>What their codes take together.</summary>
+    private long regExpCodeBytes;
+
+    /// <summary>What the machine of every pattern keeps while it looks.</summary>
+    private Ubc.UbcPatternRoom? regExpRoom;
+
+    /// <summary>A compiled pattern: what the library made of it, and its machine code while a realm keeps that.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=77E626
+    // Broiler-Human:        PENDING
+    private sealed class RegExpProgram(BroilerRegex library)
+    {
+        /// <summary>What the library made of it.</summary>
+        internal BroilerRegex Library { get; } = library;
+
+        /// <summary>Its machine code, or null where there is none now.</summary>
+        internal Ubc.UbcPatternCode? Code { get; set; }
     }
 
     /// <summary>The delegate the library charges through, built once and kept.</summary>
