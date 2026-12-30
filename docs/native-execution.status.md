@@ -3,7 +3,7 @@
 
 # Everything native when native is asked for — status ledger
 
-**Last updated:** 2026-12-29 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision; NAT-4 evidenced; NAT-5 measured and decided; NAT-6 refused by its rule and landed by the owner's decision; NAT-7 evidenced; NAT-8 started).
+**Last updated:** 2026-12-30 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision; NAT-4 evidenced; NAT-5 measured and decided; NAT-6 refused by its rule and landed by the owner's decision; NAT-7 and NAT-8 evidenced).
 
 This file records what has happened to the stages of [the native execution roadmap](native-execution.roadmap.md),
 which says what each is and what would count. It carries no figure and makes no claim about speed. The words in the
@@ -23,7 +23,7 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | NAT-5 Decide where guest data lives | `In progress` | **Every clause met on retained evidence; not accepted.** The rule's verdict is to move it, and [JSD-0092](../src/Broiler.VM.Profile.JavaScript/docs/decisions/0092-guest-data-in-memory-this-component-owns.md) adopts the change by the owner's decision D5. The prototype is a patch in the bundle and in no product file | [bundle nat-5-001](evidence/nat-5-001/README.md) |
 | NAT-6 Variables, frames and calls | `In progress` | Built, and **refused by [the rule](evidence/nat-0-001/decision-rule.md) three times, and landed by the owner's decision D8**; not accepted. Each refusal is of clause 3, that the bytecode form has not moved, and each names other programs; no function a bytecode loop is in changed between the last two. **That clause stays unmet.** Clause 2, that the native form is not slower, held for every program each time. Every other clause is met on retained evidence: the whole of test262 under the stress mode, both loops within a fixed live-memory allowance, and the default allowances | [bundle nat-6-001](evidence/nat-6-001/README.md) |
 | NAT-7 Objects and arrays | `In progress` | **Every clause met on retained evidence; not accepted.** [The rule](evidence/nat-0-001/decision-rule.md) accepts it, with the clause 3 of decision D9. The whole of test262 gives the bytecode form's verdict on every variant, under the stress mode too, on Linux and Windows; random programs that change prototypes, layouts and elements between accesses agree; and ordinary property and element access is emitted. The judged build had a fault with arrays of very many elements that none of it met, found and repaired while NAT-8 was built. One reading is recorded below, about `WeakRef` and its kin | [bundle nat-7-001](evidence/nat-7-001/README.md) |
-| NAT-8 Strings and the library | `In progress` | Started 2026-12-29; nothing is met yet | none |
+| NAT-8 Strings and the library | `In progress` | **Every clause met on retained evidence; not accepted.** [The rule](evidence/nat-0-001/decision-rule.md) accepts it, with the clause 3 of decision D9. Each built-in that emitted code does itself, and `call` and `apply`, is replaced halfway in every random program of that kind, by a function of the program's and by another of the library's, and the forms agree; so does the whole of test262 on every variant, under the stress mode too, on Linux and Windows. Two readings are recorded below, about which calls and what is counted | [bundle nat-8-001](evidence/nat-8-001/README.md) |
 | NAT-9 Finish | `Not started` | all | none |
 | NAT-10, NAT-11 | `Not started` | optional; NAT-10 waits on D4 | none |
 
@@ -87,6 +87,12 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 - **A fault of two collectors needs the other one to run between two instructions.** NAT-6's torture ran it at every entry to managed code and met nothing; a hosted machine met one in a whole run of
   test262 at NAT-7. The torture runs it at irregular moments since.
 - **An entry of a `Map` or a `Set` is charged to the live-memory ceiling for good, in every form**, so a program that goes on making them meets it though nothing is kept.
+- **"The other calls the census names" was read as `call`, `apply` and `arguments` that is only handed on**, with thirteen built-ins done in emitted code. The rest of the library is called by its routine, without an argument
+  array where the built-in keeps none ([JSC-347](../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-347)).
+- **That the forms agree does not say that emitted code did the work**, because the routine gives the same answer. At NAT-8 it had been left to the routine in the deepest frame, and nothing said so but a planted fault that no program
+  met. `eng/check-native-programs.py` counts the routines of loops that should call none since.
+- **Which programs a check looks at is part of what it says.** The smallest fuel was looked for in every so-many-th random program, and with six kinds in turn that was one kind or two of them. Bundle nat-8-001 says
+  where, NAT-6's checks among them; it is one in so many of each kind now.
 - **NAT-5 weighed a candidate its table did not have**, managed cells in pinned arrays, and added it before anything was measured. It was counted and not built.
 - **No instruction beyond baseline x86-64 is used.** Rounding, bit counts and the conversions of unsigned words are written as
   sequences of older ones, so the form states no requirement on the processor.

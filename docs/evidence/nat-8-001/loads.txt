@@ -1,0 +1,12 @@
+# how many times a program that loads new source in a loop did so before the host's default allowances ended it, d8f748f1
+# program | form | loads | the allowance that ended it
+classes | --native | 604 | AllocatedBytes
+classes | --ubc | 822 | AllocatedBytes
+functions | --native | 863 | AllocatedBytes
+functions | --ubc | 1046 | NestedLoadBytes
+newfunction | --native | 1149 | AllocatedBytes
+newfunction | --ubc | 1574 | AllocatedBytes
+numeric | --native | 512 | AllocatedBytes
+numeric | --ubc | 463 | AllocatedBytes
+statements | --native | 208 | AllocatedBytes
+statements | --ubc | 241 | AllocatedBytes

@@ -663,7 +663,8 @@ def texts(r):
         "same": "(a, b) => a === b", "other": "(a, b) => a !== b", "like": "(a, b) => a == b", "is": "(a) => a === 'abc' ? 1 : 2", "jump": "(a, b) => { if (a != b) return 'no'; return 'yes'; }",
         "add": "(a, b) => a + b", "cut": "(a, b) => a.substring(b, b + 3)", "find": "(a, b) => a.indexOf(b)", "push": "(a, b) => list(a).push(b)", "pop": "(a) => list(a).pop()", "both": "(a, b) => list(a).push(b, a)",
         "call": "(a, b) => on(a).call(b, a)", "call0": "(a) => on(a).call()", "apply": "(a, b) => on(a).apply(b, [a, b])", "apply1": "(a, b) => on(a).apply(b, { length: 2, 0: a, get 1() { return tick(); } })",
-        "pass": "function (a, b) { return on(a).apply(this, arguments); }", "own": "(a) => fs[a & 3].k", "up": "(a) => a.toUpperCase()",
+        "pass": "function (a, b) { return on(a).apply(this, arguments); }", "wrote": "function (a, b) { const f = on(a); a = b; return f.apply(this, arguments); }",
+        "kept": "function (a, b) { 'use strict'; const f = on(a); a = b; return f.apply(this, arguments); }", "own": "(a) => fs[a & 3].k", "up": "(a) => a.toUpperCase()",
     }
     first = {"unit", "one", "none", "by", "long_", "cut", "find", "up", "add", "same", "other", "like", "is", "jump"}
     owner = {"floor": "Math", "ceil": "Math", "trunc": "Math", "round": "Math", "sqrt": "Math", "abs": "Math", "max": "Math", "min": "Math", "sin": "Math", "charCodeAt": "String.prototype", "charAt": "String.prototype",
@@ -676,7 +677,7 @@ def texts(r):
         return f"log(attempt(() => {name}({left}, {right})));"
 
     def change():
-        kind, name = r.randrange(13), r.choice(list(owner))
+        kind, name = r.randrange(15), r.choice(list(owner))
 
         # More arguments than a call that is written out can pass.
         if r.random() < 0.03:
@@ -698,6 +699,12 @@ def texts(r):
             return f"table.set({text()}, n); log(table.get({text()}), table.has(long));"
         if kind == 11:
             return f"{{ let deep = 0; const down = {r.choice(['() => { deep++; down(); }', '() => { deep++; down.call(null); }', '() => { deep++; down.apply(null, [1, 2]); }'])}; try {{ down(); }} catch (e) {{ log(e.name, deep); }} }}"
+        if kind == 12:
+            return f"for (let i = 0; i < {r.choice([4, 12])}; i++) log(pass(i, {text()}), wrote(i, {any()}, n), kept(i, {any()}, n), pass());"
+        # The place got used to the list, and then something the list inherits from has a setter where the next element would go.
+        if kind == 13:
+            at = r.randrange(4)
+            return f"{{ const a = list({at}), at = a.length + 2; Object.defineProperty(Array.prototype, at, {{ set(v) {{ log('set', at, v); }}, configurable: true }}); try {{ for (let i = 0; i < 4; i++) log(attempt(() => push({at}, {number()})), a.length, a.hasOwnProperty(at)); }} finally {{ delete Array.prototype[at]; }} }}"
         return f"let h{r.randrange(10 ** 6)} = 0; for (let i = 0; i < long.length; i++) h = (h * 31 + unit(long, i)) % 65521; log(h);"
 
     text_ = [
@@ -717,6 +724,16 @@ def texts(r):
         text_.append(f"for (let n = 0; n < {r.choice([2, 3, 6, 30])}; n++) attempt(() => round{number_}(n));")
 
     text_.append("lines = 0; log(long.length, s, t, u, ticks); for (const a of lists) log(a.length, a[0], a[a.length - 1]);")
+
+    # What must not wait for a lucky seed: both zeros, and each function replaced halfway through what has got used to it, by one of the program's and by another of the library's.
+    text_.append("for (let n = 0; n < 3; n++) for (const [a, b] of [[0, -0], [-0, 0], [-0, -0], [NaN, 0], [0.5, -0.5]]) log(max(a, b), min(a, b), round(a), ceil(b));")
+    uses = {name: f"{name}(n + 0.5, 1)" for name, on in owner.items() if on == "Math"} | {
+        "charCodeAt": "unit('abcd', n)", "charAt": "one('abcd', n)", "fromCharCode": "of(97 + n)", "push": "push(1, n)", "pop": "pop(1)", "indexOf": "find('abcd', 'c')", "toUpperCase": "up('ab')",
+        "call": "call(0, n)", "apply": "[apply(0, n), pass(0, n)].join()"}
+    others = {"floor": "ceil", "charCodeAt": "charAt", "fromCharCode": "abs", "push": "pop", "pop": "push", "call": "apply", "apply": "call"}
+    text_ += [
+        f"lines = 0; for (let n = 0; n < 5; n++) {{ if (n === 2) {on}.{name} = mine; if (n === 3) {on}.{name} = old.{others.get(name, 'floor' if on == 'Math' else 'charCodeAt')}; "
+        f"try {{ log(attempt(() => {uses[name]})); }} finally {{ {on}.{name} = old.{name}; }} }}" for name, on in owner.items()]
     return "\n".join(text_) + "\n"
 
 
@@ -730,7 +747,11 @@ def run(host, form, program, fuel=FUEL, *options):
 
 
 def compare(host, seed, folder, every, stress):
-    make = (numbers, scopes, language, closures, objects, texts)[seed % 6]
+    makes = (numbers, scopes, language, closures, objects, texts)
+    make = makes[seed % len(makes)]
+
+    # Of each kind one in so many, and not of the kinds whose turn it happens to be.
+    turn = seed // len(makes)
     program = os.path.join(folder, f"{make.__name__}-{seed}.js")
     text = make(random.Random(seed))
 
@@ -746,7 +767,7 @@ def compare(host, seed, folder, every, stress):
         why = f"exit {one[0]} and {two[0]}; " + next((f"`{a[:100]}` in bytecode, `{b[:100]}` in native" for a, b in lines if a != b), "one says more")
     elif ended and one[3] != two[3]:
         why = f"{one[3]} instructions in bytecode, {two[3]} in native"
-    elif ended and every and seed % every == 0:
+    elif ended and every and turn % every == 0:
         low, high = 1, 4_000_000
 
         if run(host, "--ubc", program, high)[:2] == one[:2]:
@@ -759,7 +780,7 @@ def compare(host, seed, folder, every, stress):
             elif run(host, "--native", program, low - 1)[:2] == one[:2]:
                 why = f"native completed on less than {low}, the smallest fuel bytecode completes on"
 
-    if why is None and stress and seed % stress == 0:
+    if why is None and stress and turn % stress == 0:
         # What nothing roots is collected at every routine and written over, and the program has to say the same.
         three = run(host, "--native", program, FUEL, "--handle-stress")
 

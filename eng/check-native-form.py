@@ -140,7 +140,7 @@ def cli():
 def programs():
     code, _ = run(
         [sys.executable, os.path.join("eng", "check-native-programs.py"), "--programs", "240", "--fuel-every", "6", "--jobs", "4"],
-        lambda line: line.startswith(("seed", "the programs")) or line.endswith("between the forms"))
+        lambda line: line.startswith(("seed", "differs", "the programs")) or line.endswith(("between the forms", "leave it")))
     return code == 0
 
 
