@@ -276,7 +276,7 @@ threw/a-class-called-without-new.js|1|cannot be invoked without 'new'
 #
 # The counts are pinned rather than left open. A sweep that silently stopped reading half the tree
 # would still exit 0, and a row asserting only the exit code would pass over it.
-runs|0|# Completed: 155
+runs|0|# Completed: 156
 threw|1|# Faulted: 3
 
 # THE CLASS BODY ITSELF, which moved from refused-by-name to admitted on 2026-09-04. Every value
@@ -1338,6 +1338,8 @@ runs/the-universal-container.js|0|delegated a outer b!|out
 --native --count runs/a-product.js|0|dispatched=0|err
 --native --count runs/a-class-with-methods-and-accessors.js|0|dispatched=0|err
 --native --count runs/a-generator-default-runs-at-the-call.js|0|dispatched=0|err
+# Characters with a case against sets compared ignoring case, which every form has to say the same of.
+runs/characters-against-sets-ignoring-case.js|0|in all 195426183
 # A pattern is matched by code of its own (stage NAT-10), and by the library's machine in the bytecode form.
 --native --count runs/regexp-corrections-of-the-shared-library.js|0|patterns emitted=|err
 --native --count runs/regexp-corrections-of-the-shared-library.js|0|!patterns emitted=0 |err
