@@ -194,6 +194,7 @@ rather than a decision record.
 | [JSC-349](#jsc-349) | that the wide manifest has a baseline native form and a value form in the profile's own container | Both are removed, and `JsNativeCompiler` with them: the wide manifest's machine code is the universal container's alone, and an artifact that carries another is refused | The owner's decision D6 of the native execution roadmap, 2026-12-30 |
 | [JSC-350](#jsc-350) | which processors the universal container's machine code is for, and that arm64 code cannot be run here | arm64 as well as x86-64: the same code rendered for it, made visible to the processor by a call each system has | Stage NAT-11 of the native execution roadmap, started by the owner on 2026-12-30 |
 | [JSC-351](#jsc-351) | that the machine-code form leaves the matching of regular expressions to a library | The form writes a pattern's own code, from the program that library compiles it to ([JSD-0093](decisions/0093-a-patterns-own-machine-code.md)) | Stage NAT-10 of the native execution roadmap, started by the owner on 2026-12-30 |
+| [JSC-352](#jsc-352) | that the profile and its compiler name a version of `Broiler.Regex` that is not published | They name the published `0.1.0-preview.7`, of the same source | The owner published it on 2026-12-30 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14862,3 +14863,15 @@ No support claim and no figure follows.
 **What it does not change.** What a pattern matches or refuses; how a literal is validated and what an artifact holds of it; every form but the machine-code one. No support claim and no figure follows.
 
 **Authority and date.** The owner started stage NAT-10 on 2026-12-30.
+
+### JSC-352
+
+**Where:** [JSC-351](#jsc-351), and the package baseline.
+
+**What they said.** That the profile and its compiler name `Broiler.Regex` `0.1.0-preview.6.1`, which is not published and is held in this repository's committed feed.
+
+**What replaced it.** They name `0.1.0-preview.7`, which nuget.org has, and the feed is empty again. The source it was built from is the same, file for file, as that of the package it replaces, so what was shown with that one stands. The baseline is taken again as bundle [JS-10-023](evidence/js-10-023/README.md).
+
+**What it does not change.** Anything a program does or costs. Broiler.JS names the version before it, by this repository's records, until it moves.
+
+**Authority and date.** The owner merged the library's pull request 34 and published the version on 2026-12-30.

@@ -42,8 +42,10 @@ point a charge is made, and so is what a program that runs out of fuel has done.
 
 ## 5. The version of the library
 
-This profile names a version Broiler.JS does not, which section 1 of JSD-0090 said would not happen: `0.1.0-preview.6.1`, packed from the pull request and held in the committed feed. It adds members and changes nothing `0.1.0-preview.6` answers, so a process that holds both engines runs either with it. The two name one
-version again when `0.1.0-preview.7` is published, and no release of this component is made before that.
+`0.1.0-preview.7`, published on 2026-12-30 ([JSC-352](../roadmap.corrections.md#jsc-352)). Broiler.JS names `0.1.0-preview.6` by this repository's records, which section 1 of JSD-0090 said would not happen: the two move together there. The later one adds members and changes nothing the earlier one answers, so a process that
+holds both engines runs either with it, and NuGet gives it the later. The two name one version again when Broiler.JS moves.
+
+*(Revised 2026-12-30, the day it was written. For some hours the version was `0.1.0-preview.6.1`, packed from the library's pull request 34 and held in the committed feed, and this section said that no release of this component is made before the published one is named.)*
 
 ## 6. What would show this to be wrong
 
