@@ -107,7 +107,7 @@ internal static class Program
         // THE FORM IS CHOSEN ONCE, before any descriptor exists, and every lane after it runs in it.
         if (args.Contains("--native", StringComparer.Ordinal))
         {
-            ModuleVerification.Native = UbcX86Emitter.HostForm;
+            ModuleVerification.Native = UbcNativeForms.HostForm;
 
             if (ModuleVerification.Native is null)
             {

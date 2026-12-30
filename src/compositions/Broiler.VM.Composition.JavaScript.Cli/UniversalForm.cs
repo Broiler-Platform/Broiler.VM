@@ -24,25 +24,25 @@ internal sealed class UniversalForm
     /// <summary>The bytecode form.</summary>
     internal static UniversalForm Bytecode { get; } = new(null);
 
-    /// <summary>The x86-64 form named <paramref name="identity"/>, or a complaint where this build names none such.</summary>
+    /// <summary>The machine-code form named <paramref name="identity"/>, or a complaint where this build names none such.</summary>
     internal static UniversalForm? Native(string identity, out string complaint)
     {
-        if (identity is UbcX86Emitter.SystemV or UbcX86Emitter.Windows)
+        if (UbcNativeForms.Names.Contains(identity))
         {
             complaint = string.Empty;
             return new UniversalForm(identity);
         }
 
-        complaint = $"the wide surface has no `{identity}` form; its native forms are {UbcX86Emitter.SystemV} and {UbcX86Emitter.Windows}";
+        complaint = $"the wide surface has no `{identity}` form; its native forms are {string.Join(", ", UbcNativeForms.Names)}";
         return null;
     }
 
     /// <summary>The native form this process runs, or null when this build has none for its processor.</summary>
-    internal static string? Host => UbcX86Emitter.HostForm;
+    internal static string? Host => UbcNativeForms.HostForm;
 
     /// <summary>Why this process cannot run native code of the form <paramref name="identity"/>.</summary>
     internal static string Unrunnable(string identity) => Host is not { } host
-        ? $"this process is {System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture}, and this build's native forms are for x86-64"
+        ? $"this process is {System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture}, and this build's native forms are for x86-64 and arm64"
         : !string.Equals(host, identity, StringComparison.Ordinal)
         ? $"this process runs {host} code and not {identity}"
         : "this process may not make memory executable";
@@ -52,7 +52,7 @@ internal sealed class UniversalForm
 
     /// <summary>The profile's descriptor over this form.</summary>
     internal VmProfileDescriptor Descriptor(UbcInstructionCounts? counts, bool stress) => JavaScriptProfile.DescriptorOverUniversalBytecode(
-        native is not null ? UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(native, Map), counts)
+        native is not null ? UbcBytecodeEmitter.NativeForm(UbcNativeForms.Code(native, Map), counts)
             : counts is not null ? UbcBytecodeEmitter.Counting(counts)
             : UbcBytecodeEmitter.Form,
         new JsComposition { SweepsFinalization = true, HandleStress = stress });
@@ -70,7 +70,7 @@ internal sealed class UniversalForm
         }
 
         // This process runs what it compiles, so the code is written once, by the verifier that admits the program.
-        return native is null || UbcX86Emitter.TryDefer(wrapped, native, out wrapped, out refusal);
+        return native is null || UbcNativeForms.TryDefer(wrapped, native, out wrapped, out refusal);
     }
 
     /// <summary>The arming path this image links.</summary>
@@ -85,7 +85,11 @@ internal sealed class UniversalForm
 
         if (page.Arm())
         {
-            page.Describe(UbcX86Emitter.FunctionTableFromEnd);
+            if (UbcNativeForms.FunctionTableFromEnd is > 0 and var described)
+            {
+                page.Describe(described);
+            }
+
             return new UbcMappedCode(page, page.At(0));
         }
 

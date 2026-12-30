@@ -31,10 +31,14 @@ BINARY_NAME = "Broiler.VM.Composition.JavaScript.Cli"
 
 STREAMS = ("out", "err", "both")
 
-X64 = platform.machine().lower() in ("x86_64", "amd64")
+# The processor the host judged runs on. The variable is for a host of another processor's under an emulator.
+PROCESSOR = os.environ.get("BROILER_HOST_PROCESSOR", platform.machine()).lower()
+NATIVE = PROCESSOR in ("x86_64", "amd64", "arm64", "aarch64")
 
-# This machine's calling convention and the other one, for the rows that name them.
-CONVENTIONS = ("x86-64-win64", "x86-64-sysv") if os.name == "nt" else ("x86-64-sysv", "x86-64-win64")
+# The machine-code form of this machine and another one's, for the rows that name them.
+CONVENTIONS = (
+    ("arm64-aapcs64", "x86-64-sysv") if PROCESSOR in ("arm64", "aarch64")
+    else ("x86-64-win64", "x86-64-sysv") if os.name == "nt" else ("x86-64-sysv", "x86-64-win64"))
 
 # A ROW THAT NAMES A FORM, A CONTAINER OR A SMALLER SURFACE IS ABOUT THAT, and one that asks the host about itself
 # runs nothing: neither has an answer in another form to compare.
@@ -66,10 +70,10 @@ def rows(path):
         # A ROW ABOUT MACHINE CODE HAS ONE ANSWER ON THE PROCESSOR IT IS FOR AND ANOTHER ELSEWHERE, and both are
         # promised. The line in brackets says which machines the rows after it are for.
         if text.startswith("["):
-            if text not in ("[x86-64]", "[elsewhere]", "[everywhere]"):
+            if text not in ("[native]", "[elsewhere]", "[everywhere]"):
                 raise SystemExit(f"{path}:{number}: `{text}` names no set of machines")
 
-            applies = text == "[everywhere]" or (text == "[x86-64]") == X64
+            applies = text == "[everywhere]" or (text == "[native]") == NATIVE
             continue
 
         if not applies:

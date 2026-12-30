@@ -26,6 +26,11 @@
        its bytecode emitter as siblings, the fixture family, and the ledger as the neighbour the
        hostile-neighbour check composes beside it. No language profile, no native emitter, no
        testing framework. -->
+  <!-- What each x86-64 instruction comes to as arm64 code, with the text a disassembler read back out of both. -->
+  <ItemGroup>
+    <EmbeddedResource Include="arm64-renderings.txt" LogicalName="arm64-renderings.txt" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\..\Broiler.VM.Abstractions\Broiler.VM.Abstractions.csproj" />
     <ProjectReference Include="..\..\Broiler.VM.Binary\Broiler.VM.Binary.csproj" />

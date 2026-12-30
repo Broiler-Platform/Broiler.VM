@@ -73,5 +73,8 @@ jobs:
       # exclusion the quick lane carries - no runtime identifier scores the whole set on the push
       # path - is discharged here or nowhere.
       octane-benchmarks: ''
-      # The whole suite in both forms, on Linux and Windows (stage NAT-4 of docs/native-execution.roadmap.md).
+      # Every machine the form is written for: each system makes written code visible to an arm64 processor in a way of its own
+      # (stage NAT-11 of docs/native-execution.roadmap.md).
+      native-machines: '["ubuntu-24.04", "windows-latest", "ubuntu-24.04-arm", "windows-11-arm", "macos-latest"]'
+      # The whole suite in both forms on each of them (stage NAT-4).
       whole-test262: true

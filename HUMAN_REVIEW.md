@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6444 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6617 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -78,13 +78,13 @@ date, any annotation is malformed or any generated artefact is stale.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 332 |
-| Code units | 11540 |
-| Relevant | 6444 |
-| Exempt | 5096 |
-| Assessed | 6444 of 6444 (100%) |
-| Human reviewed | 0 of 6444 (0%) |
-| Unverified | 6444 |
+| Files scanned | 339 |
+| Code units | 11864 |
+| Relevant | 6617 |
+| Exempt | 5247 |
+| Assessed | 6617 of 6617 (100%) |
+| Human reviewed | 0 of 6617 (0%) |
+| Unverified | 6617 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6444 |
+| HUMAN_PENDING | 6617 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5096 |
+| EXEMPT | 5247 |
 
 ## 5. Aliases In The Tree
 
@@ -143,13 +143,20 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Binary/VmSectionFrame.cs` | 10 | 3 | 7 | 3 | Low | Low | 0/0 |
 | `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` | 50 | 20 | 30 | 20 | Low | High | 13/12 |
 | `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` | 85 | 52 | 33 | 52 | Low | Critical | 35/32 |
-| `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` | 28 | 27 | 1 | 27 | Low | Critical | 11/11 |
+| `src/Broiler.VM.Emitter.X86/Arm/ArmAssembler.cs` | 93 | 68 | 25 | 68 | Low | High | 5/5 |
+| `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` | 74 | 47 | 27 | 47 | Low | High | 20/20 |
+| `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` | 17 | 16 | 1 | 16 | Low | High | 3/3 |
+| `src/Broiler.VM.Emitter.X86/Arm/UbcNativeForms.cs` | 8 | 7 | 1 | 7 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` | 105 | 17 | 88 | 17 | Low | High | 6/6 |
+| `src/Broiler.VM.Emitter.X86/UbcMachineForm.cs` | 13 | 9 | 4 | 9 | Low | Critical | 5/5 |
+| `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` | 26 | 25 | 1 | 25 | Low | Critical | 7/7 |
 | `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` | 53 | 30 | 23 | 30 | Low | Critical | 28/28 |
-| `src/Broiler.VM.Emitter.X86/X86Assembler.cs` | 54 | 30 | 24 | 30 | Low | Critical | 13/13 |
+| `src/Broiler.VM.Emitter.X86/X86Assembler.cs` | 57 | 32 | 25 | 32 | Low | Critical | 13/13 |
 | `src/Broiler.VM.Emitter.X86/X86CellActs.cs` | 24 | 22 | 2 | 22 | Low | Critical | 14/14 |
 | `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` | 97 | 66 | 31 | 66 | Low | Critical | 35/32 |
 | `src/Broiler.VM.Emitter.X86/X86CellFields.cs` | 39 | 37 | 2 | 37 | Low | Critical | 24/24 |
 | `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` | 41 | 38 | 3 | 38 | Low | High | 16/15 |
+| `src/Broiler.VM.Emitter.X86/X86Marks.cs` | 9 | 5 | 4 | 5 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` | 87 | 63 | 24 | 63 | Low | Critical | 42/42 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/AssemblyMarker.cs` | 1 | 1 | 0 | 1 | None | None | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/CompilationStack.cs` | 3 | 3 | 0 | 3 | Low | High | 2/2 |
@@ -374,7 +381,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.MachineCode/MachineCodeReadAdapter.cs` | 8 | 5 | 3 | 5 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` | 15 | 11 | 4 | 11 | Low | Critical | 4/4 |
 | `src/Broiler.VM.Profile.MachineCode/VmNativeFrame.cs` | 17 | 3 | 14 | 3 | Low | Low | 0/0 |
-| `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` | 12 | 11 | 1 | 11 | Low | Critical | 12/12 |
+| `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` | 16 | 15 | 1 | 15 | Low | Critical | 14/14 |
 | `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` | 17 | 17 | 0 | 17 | Low | Critical | 17/17 |
 | `src/Broiler.VM.Profile.MachineCode/VmNativePage.cs` | 24 | 13 | 11 | 13 | Low | High | 1/1 |
 | `src/Broiler.VM.Profile.WebAssembly/AssemblyMarker.cs` | 1 | 1 | 0 | 1 | None | None | 0/0 |
@@ -630,27 +637,97 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a slot below the arguments is missing from the continuation, the capture's bytes are not charged, or a parked continuation still holds CallDepth
 - `Broiler.VM.Emitter.Bytecode.UbcInterpreter.Fits(UbcInstructionRow, in UbcInstruction, UbcVerifiedProgram, UbcUnitCode, out int, out int)` in `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` - Security=Critical, Spec=ADR-0013, `FA4308`, PENDING
   - Falsified if: a request is performed whose callee would read a slot of another type than the walk proved, return other slots than the row pushes, or bind parameters from other slots than the ones its row's form places them in
+- `Broiler.VM.Emitter.X86.ArmAssembler.Finish()` in `src/Broiler.VM.Emitter.X86/Arm/ArmAssembler.cs` - Security=High, Spec=none cited, `93EF39`, PENDING
+  - Falsified if: a branch or an address goes anywhere but to its label, or one out of its reach is written
+- `Broiler.VM.Emitter.X86.ArmAssembler.Constant(int, long)` in `src/Broiler.VM.Emitter.X86/Arm/ArmAssembler.cs` - Security=High, Spec=none cited, `43BC74`, PENDING
+  - Falsified if: the register holds any other bits than the value
+- `Broiler.VM.Emitter.X86.ArmAssembler.Memory(bool, bool, int, int, int, int)` in `src/Broiler.VM.Emitter.X86/Arm/ArmAssembler.cs` - Security=High, Spec=none cited, `E93A6A`, PENDING
+  - Falsified if: an offset the form cannot hold is written as though it could
+- `Broiler.VM.Emitter.X86.ArmAssembler.Memory(bool, bool, int, int, int, int, bool)` in `src/Broiler.VM.Emitter.X86/Arm/ArmAssembler.cs` - Security=High, Spec=none cited, `41F04A`, PENDING
+  - Falsified if: an offset the form cannot hold is written as though it could
+- `Broiler.VM.Emitter.X86.ArmAssembler.Logical(long, bool, out uint)` in `src/Broiler.VM.Emitter.X86/Arm/ArmAssembler.cs` - Security=High, Spec=none cited, `30602E`, PENDING
+  - Falsified if: a constant is given fields that stand for another
+- `Broiler.VM.Emitter.X86.ArmRenderer.Render(X86Code, X86Marks, Predicate<ulong>?, out string?)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `87FE57`, PENDING
+  - Falsified if: a program is rendered though one of its instructions has no rule, or the code rendered of one emission differs from one time to the next
+- `Broiler.VM.Emitter.X86.ArmRenderer.Read(ReadOnlySpan<byte>, X86Marks, out int[])` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `DC301D`, PENDING
+  - Falsified if: an instruction is read across a table, or a jump into the middle of one is let through
+- `Broiler.VM.Emitter.X86.ArmRenderer.Known(X86Code)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `7FC20A`, PENDING
+  - Falsified if: flags or a place are reached by a way the emission has and this does not follow
+- `Broiler.VM.Emitter.X86.ArmRenderer.Pushed(Routine, int)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `3212C2`, PENDING
+  - Falsified if: what a chain of routines pushes at the most is more than this answers
+- `Broiler.VM.Emitter.X86.ArmRenderer.Halves(in X64Instruction, ushort)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `6500A9`, PENDING
+  - Falsified if: a high half that a store writes out is not one the instruction before it had
+- `Broiler.VM.Emitter.X86.ArmRenderer.Looked()` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `227C55`, PENDING
+  - Falsified if: an instruction is written without flags, or without a vector's high half, that something behind it looks at
+- `Broiler.VM.Emitter.X86.ArmRenderer.Condition(byte, Source)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `A2F9D6`, PENDING
+  - Falsified if: a condition answers otherwise than on the other processor after the same instruction over the same values, one of them a NaN
+- `Broiler.VM.Emitter.X86.ArmRenderer.Write()` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `DC883F`, PENDING
+  - Falsified if: an entry leaves a register changed that the caller keeps, or the stack pointer off a multiple of sixteen
+- `Broiler.VM.Emitter.X86.ArmRenderer.Read(in X64Instruction, bool, int, int)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `6FA8F0`, PENDING
+  - Falsified if: an instruction is read across a table, or a jump into the middle of one is let through
+- `Broiler.VM.Emitter.X86.ArmRenderer.One(int, in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `6A4C03`, PENDING
+  - Falsified if: an instruction does something else than the one it is rendered of
+- `Broiler.VM.Emitter.X86.ArmRenderer.Table(in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `9DCDD4`, PENDING
+  - Falsified if: a word of a table that says no distance is changed
+- `Broiler.VM.Emitter.X86.ArmRenderer.Arithmetic(in X64Instruction, bool)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `D88BE6`, PENDING
+  - Falsified if: a sum, a difference or bits put together differ from the other processor's, or are not written back
+- `Broiler.VM.Emitter.X86.ArmRenderer.Bytes(in X64Instruction, bool, bool)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `22F0FE`, PENDING
+  - Falsified if: a byte written changes what is above it, or two bytes are compared with what is above them
+- `Broiler.VM.Emitter.X86.ArmRenderer.Shift(in X64Instruction, bool)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `AB3C56`, PENDING
+  - Falsified if: a shift by the bits of a register or more differs from the other processor's
+- `Broiler.VM.Emitter.X86.ArmRenderer.Move(in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `C57DE2`, PENDING
+  - Falsified if: a constant or a move differs in any bit, or four bytes moved leave something above them
+- `Broiler.VM.Emitter.X86.ArmRenderer.Divide(int, in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `C60100`, PENDING
+  - Falsified if: a quotient is written whose dividend had a high half other than its sign or nothing
+- `Broiler.VM.Emitter.X86.ArmRenderer.Numbers(int, in X64Instruction, bool)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `539B0F`, PENDING
+  - Falsified if: a vector's load, store or join moves other bytes than the instruction it is rendered of
+- `Broiler.VM.Emitter.X86.ArmRenderer.Number(in X64Instruction, bool, int, int, bool)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `113603`, PENDING
+  - Falsified if: a number differs in any bit from what the processor makes of the same operation, or a high half that is looked at is lost
+- `Broiler.VM.Emitter.X86.ArmRenderer.ToInteger(in X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `7E68E1`, PENDING
+  - Falsified if: a number no whole number of the size stands for, or a NaN, is answered as anything but the least one
+- `Broiler.VM.Emitter.X86.ArmRenderer.Placed(X86Code, out string?)` in `src/Broiler.VM.Emitter.X86/Arm/ArmRenderer.cs` - Security=High, Spec=none cited, `6DE977`, PENDING
+  - Falsified if: an entry, a step, a table's distance or a place in a constant is not where its instruction was rendered to
+- `Broiler.VM.Emitter.X86.UbcArmEmitter.HostForm` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, Spec=none cited, `036C31`, PENDING
+  - Falsified if: it names the form in a process that is not arm64
+- `Broiler.VM.Emitter.X86.UbcArmEmitter.Code(UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, Spec=none cited, `DB56AD`, PENDING
+  - Falsified if: the arm64 verifier is joined to another form's runner
+- `Broiler.VM.Emitter.X86.UbcArmEmitter.ArmForm.Write(UbcVerifiedProgram, ulong, Predicate<ulong>?, out string?)` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, Spec=none cited, `A22D48`, PENDING
+  - Falsified if: the bytes written depend on the bound, on what pays or on the machine
+- `Broiler.VM.Emitter.X86.X64Reader.TryRead(ReadOnlySpan<byte>, int, out X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `65E49D`, PENDING
+  - Falsified if: bytes are read as an instruction other than the one a disassembler reads there
+- `Broiler.VM.Emitter.X86.X64Reader.Reader.Read(ref X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `65DF80`, PENDING
+  - Falsified if: bytes are read as an instruction other than the one a disassembler reads there
+- `Broiler.VM.Emitter.X86.X64Reader.Reader.One(byte, ref X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `79092F`, PENDING
+  - Falsified if: an opcode or a prefix the emitter does not write is read as one it does
+- `Broiler.VM.Emitter.X86.X64Reader.Reader.Two(ref X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `429115`, PENDING
+  - Falsified if: an opcode or a prefix the emitter does not write is read as one it does
+- `Broiler.VM.Emitter.X86.X64Reader.Reader.Vector(byte, ref X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `908CFF`, PENDING
+  - Falsified if: an opcode or a prefix the emitter does not write is read as one it does
+- `Broiler.VM.Emitter.X86.X64Reader.Reader.Operands(ref X64Instruction)` in `src/Broiler.VM.Emitter.X86/Arm/X64Reader.cs` - Security=High, Spec=none cited, `BBE558`, PENDING
+  - Falsified if: a register, a base, an index or an offset is read otherwise than the processor reads it
+- `Broiler.VM.Emitter.X86.UbcMachineForm.Emit(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.X86/UbcMachineForm.cs` - Security=High, Spec=none cited, `2FF2A6`, PENDING
+  - Falsified if: the emission differs between two calls over one program and form, or names another form than it was written in
+- `Broiler.VM.Emitter.X86.UbcMachineForm.TryCompile(UbcFamilyRegistration, VmFeatureManifestId, ReadOnlySpan<byte>, out byte[], out string)` in `src/Broiler.VM.Emitter.X86/UbcMachineForm.cs` - Security=High, Spec=none cited, `06D200`, PENDING
+  - Falsified if: it answers true for an artifact the family's verifier refuses, or the bytecode it writes back is not the bytecode it was given
+- `Broiler.VM.Emitter.X86.UbcMachineForm.TryDefer(ReadOnlySpan<byte>, out byte[], out string)` in `src/Broiler.VM.Emitter.X86/UbcMachineForm.cs` - Security=High, Spec=none cited, `CF846B`, PENDING
+  - Falsified if: it answers an artifact whose bytecode is not the bytecode it was given, or one that a verifier runs code it did not write for
+- `Broiler.VM.Emitter.X86.UbcMachineForm.Write(UbcVerifiedProgram, ulong, Predicate<ulong>?, out string?)` in `src/Broiler.VM.Emitter.X86/UbcMachineForm.cs` - Security=High, Spec=none cited, `68E7B6`, PENDING
+  - Falsified if: two programs that are the same get other bytes
+- `Broiler.VM.Emitter.X86.UbcMachineForm.Same(UbcVerifiedProgram, X86Code, UbcEmission)` in `src/Broiler.VM.Emitter.X86/UbcMachineForm.cs` - Security=Critical, Spec=none cited, `6105B7`, PENDING
+  - Falsified if: an emission is admitted that differs from the code in a byte, a symbol or a field
 - `Broiler.VM.Emitter.X86.UbcX86Emitter` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `BC7E0A`, PENDING
   - Falsified if: code of one convention is executed under the other
 - `Broiler.VM.Emitter.X86.UbcX86Emitter.HostForm` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `C654BC`, PENDING
   - Falsified if: it names a form of another architecture or convention than this process's
-- `Broiler.VM.Emitter.X86.UbcX86Emitter.Code(string, UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `C99743`, PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Emitter.Code(string, UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `E50B77`, PENDING
   - Falsified if: it joins one form's verifier to another convention's runner
-- `Broiler.VM.Emitter.X86.UbcX86Emitter.Emit(UbcVerifiedProgram, string)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `FE4587`, PENDING
-  - Falsified if: the emission differs between two calls over one program and form, or names another form than it was written in
-- `Broiler.VM.Emitter.X86.UbcX86Emitter.TryCompile(UbcFamilyRegistration, VmFeatureManifestId, ReadOnlySpan<byte>, string, out byte[], out string)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `8078CD`, PENDING
-  - Falsified if: it answers true for an artifact the family's verifier refuses, or the bytecode it writes back is not the bytecode it was given
-- `Broiler.VM.Emitter.X86.UbcX86Emitter.TryDefer(ReadOnlySpan<byte>, string, out byte[], out string)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `8B82BD`, PENDING
-  - Falsified if: it answers an artifact whose bytecode is not the bytecode it was given, or one that a verifier runs code it did not write for
-- `Broiler.VM.Emitter.X86.UbcX86Emitter.Write(UbcVerifiedProgram, string)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `18B607`, PENDING
-  - Falsified if: a unit's symbol names an offset other than the one its code begins at
-- `Broiler.VM.Emitter.X86.UbcX86Emitter.Write(UbcVerifiedProgram, string, ulong, Predicate<ulong>?)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `68C32D`, PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Emitter.X86Form.Runs` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `F64CED`, PENDING
+  - Falsified if: it answers yes in a process of another architecture or convention
+- `Broiler.VM.Emitter.X86.UbcX86Emitter.X86Form.Write(UbcVerifiedProgram, ulong, Predicate<ulong>?, out string?)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `80791C`, PENDING
   - Falsified if: the bytes written depend on the bound or on what pays
-- `Broiler.VM.Emitter.X86.UbcX86Emitter.Same(UbcVerifiedProgram, X86Code, UbcEmission)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `1794D7`, PENDING
-  - Falsified if: an emission is admitted that differs from the code in a byte, a symbol or a field
-- `Broiler.VM.Emitter.X86.UbcX86Verifier` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `DF3C00`, PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Verifier` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `948E10`, PENDING
   - Falsified if: a section that differs in any byte, symbol or header field from the emitter's is admitted
-- `Broiler.VM.Emitter.X86.UbcX86Verifier.TryAdmit(UbcVerifiedProgram, UbcEmission, IVmMeter, out object?, out VmBudgetDimension?)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `62DF9B`, PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Verifier.TryAdmit(UbcVerifiedProgram, UbcEmission, IVmMeter, out object?, out VmBudgetDimension?)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `96F2C3`, PENDING
   - Falsified if: it admits an emission one byte of which this assembly would not have written for the program
 - `Broiler.VM.Emitter.X86.UbcMappedCode` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `B5F0D0`, PENDING
   - Falsified if: the memory is writable while it is executable, or is released while this is reachable and in use
@@ -670,17 +747,17 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an address is answered while the code is not mapped
 - `Broiler.VM.Emitter.X86.UbcX86Context` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `50239C`, PENDING
   - Falsified if: a field is, or holds, a managed reference, or lies where the layout names another
-- `Broiler.VM.Emitter.X86.UbcX86Runner` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `B091EC`, PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Runner` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `7376B0`, PENDING
   - Falsified if: emitted code is entered for a program another verifier admitted, or an exception unwinds through an emitted frame
 - `Broiler.VM.Emitter.X86.UbcX86Runner.current` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `1CE1C5`, PENDING
   - Falsified if: it names a run other than the innermost one on this thread while emitted code is entered
-- `Broiler.VM.Emitter.X86.UbcX86Runner.Prepare(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `A78EAF`, PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Prepare(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `FA1537`, PENDING
   - Falsified if: it answers true for code of the other convention, or without an armed mapping of it
 - `Broiler.VM.Emitter.X86.UbcX86Runner.CellAddress(UbcVerifiedProgram, int, int)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=High, Spec=none cited, `7BFE69`, PENDING
   - Falsified if: it answers an address in another program's code, or of a step nothing may arrive at
 - `Broiler.VM.Emitter.X86.UbcX86Runner.RunCells(long[], nint)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `287BE8`, PENDING
   - Falsified if: the context is not pinned while emitted code reads it
-- `Broiler.VM.Emitter.X86.UbcX86Runner.Run(UbcMachine)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `89D55C`, PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Runner.Run(UbcMachine)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `BDDABA`, PENDING
   - Falsified if: emitted code is entered with a context, a frame or an address that is not of the operation on top, or an exception crosses an emitted frame
 - `Broiler.VM.Emitter.X86.UbcX86Runner.Settle(int, long)` in `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` - Security=Critical, Spec=none cited, `CE5AFE`, PENDING
   - Falsified if: an exception leaves it, or emitted code goes on after the operation ended
@@ -716,7 +793,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: two instructions are given the same bytes while the room is not refused
 - `Broiler.VM.Emitter.X86.X86Assembler.Release(int)` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, Spec=none cited, `A8F785`, PENDING
   - Falsified if: a jump or a distance to a label let go of is still to be filled in
-- `Broiler.VM.Emitter.X86.X86Assembler.Settle()` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, Spec=none cited, `C70C3C`, PENDING
+- `Broiler.VM.Emitter.X86.X86Assembler.Settle()` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, Spec=none cited, `66ECB5`, PENDING
   - Falsified if: a distance filled in is not the one between its two labels
 - `Broiler.VM.Emitter.X86.X86Assembler.Slot(int, int, params ReadOnlySpan<byte>)` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, Spec=none cited, `C23EE3`, PENDING
   - Falsified if: the operand it encodes is not the eight bytes of that slot of the frame
@@ -732,7 +809,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: the four bytes are not the label's offset from the first byte of the code
 - `Broiler.VM.Emitter.X86.X86Assembler.Relative(int)` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=High, Spec=none cited, `A60ABB`, PENDING
   - Falsified if: the four bytes are not the distance from their own end to the label
-- `Broiler.VM.Emitter.X86.X86Assembler.Finish()` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=Critical, Spec=none cited, `DBE2D1`, PENDING
+- `Broiler.VM.Emitter.X86.X86Assembler.Finish()` in `src/Broiler.VM.Emitter.X86/X86Assembler.cs` - Security=Critical, Spec=none cited, `B4484E`, PENDING
   - Falsified if: it answers bytes in which some branch does not reach its label
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Act(UbcCellStep, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellActs.cs` - Security=Critical, Spec=none cited, `9DEEB4`, PENDING
   - Falsified if: another function than the callee is acted for, or the answer, the charge or what is left behind differs from the routine's
@@ -916,13 +993,13 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: it names a slot whose bits rax does not hold
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.xmmSlot` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `692AA2`, PENDING
   - Falsified if: it names a slot whose binary64 xmm0 does not hold
-- `Broiler.VM.Emitter.X86.X86UnitEmitter.X86UnitEmitter(bool)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `81A5EF`, PENDING
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.X86UnitEmitter(bool, X86Marks?)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `EE9134`, PENDING
   - Falsified if: the registers it is told to use are not those of the convention its form is named for
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Described()` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `0D7D30`, PENDING
   - Falsified if: a frame of the code is unwound to anywhere but its caller
-- `Broiler.VM.Emitter.X86.X86UnitEmitter.Emit(UbcVerifiedProgram, bool, int, ulong, Predicate<ulong>?)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `CED8EA`, PENDING
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Emit(UbcVerifiedProgram, bool, int, ulong, Predicate<ulong>?, X86Marks?)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `05C61F`, PENDING
   - Falsified if: two calls over one program answer different bytes
-- `Broiler.VM.Emitter.X86.X86UnitEmitter.End()` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `E2925A`, PENDING
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.End()` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `B1E4BD`, PENDING
   - Falsified if: a row names another unit's prologue or class
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.OnlyWords(UbcUnitCode)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `7F411C`, PENDING
   - Falsified if: a unit with a value slot is one
@@ -930,7 +1007,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an instruction control can reach has no code, or code reads a word above the height the walk proved
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Written(UbcUnitCode, UbcCellUnit?)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `C09C53`, PENDING
   - Falsified if: an instruction before the one that hands over is not written, or one after it is
-- `Broiler.VM.Emitter.X86.X86UnitEmitter.Unwritable(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `CCD0BE`, PENDING
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Unwritable(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `7F801D`, PENDING
   - Falsified if: a program is written of which some instruction has no code and is no routine
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Inline(UbcVerifiedProgram, UbcUnitCode, in UbcInstruction)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `C08BC6`, PENDING
   - Falsified if: an instruction that moves a value slot is written here
@@ -948,7 +1025,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a frame is pushed whose depth is not paid for or whose words pass the plane's end
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Return(int, int, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `BE349C`, PENDING
   - Falsified if: a frame the machine pushed is popped here, or a result lands above where the call's inputs began
-- `Broiler.VM.Emitter.X86.X86UnitEmitter.Table(ImmutableArray<int>, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `9A914E`, PENDING
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Table(ImmutableArray<int>, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `326867`, PENDING
   - Falsified if: a selector past the last target reads past the table
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Stated(int, in UbcInstruction, UbcInstructionRow, UbcInline, int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `43F82C`, PENDING
   - Falsified if: an element past the region's end is read or written, or a unit is entered whose type is not the operand's
@@ -3052,8 +3129,12 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: this differs from the value the platform answers a failed mapping with, so a failure is read as an address
 - `Broiler.VM.Profile.MachineCode.VmNativePage.MapUnix(nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, Spec=none cited, `61768A`, PENDING
   - Falsified if: this passes any protection other than the readable-and-writable one
-- `Broiler.VM.Profile.MachineCode.VmNativePage.ArmUnix(byte*, nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, Spec=none cited, `7C06EF`, PENDING
+- `Broiler.VM.Profile.MachineCode.VmNativePage.ArmUnix(byte*, nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, Spec=none cited, `C26532`, PENDING
   - Falsified if: this passes any protection that admits a write
+- `Broiler.VM.Profile.MachineCode.VmNativePage.NeedsPublishing` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=High, Spec=none cited, `01E530`, PENDING
+  - Falsified if: it answers no on a processor that may run what lay at an address before
+- `Broiler.VM.Profile.MachineCode.VmNativePage.Publish(byte*, nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=High, Spec=none cited, `DBAC9A`, PENDING
+  - Falsified if: a mapping is armed on a processor that keeps instructions in a cache of their own, and neither call was made
 - `Broiler.VM.Profile.MachineCode.VmNativePage.ReleaseUnix(byte*, nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, Spec=none cited, `2252AF`, PENDING
   - Falsified if: this unmaps an address or a length the mapping does not own
 - `Broiler.VM.Profile.MachineCode.VmNativePage.Map(void*, nuint, int, int, int, nint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` - Security=Critical, Spec=none cited, `491B84`, PENDING
@@ -3074,7 +3155,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a protection value naming both write and execute permission appears in any source file this component compiles, or outside the stored witness inputs rule X1's negative controls are made of
 - `Broiler.VM.Profile.MachineCode.VmNativePage.MapWindows(nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, Spec=none cited, `5C64B1`, PENDING
   - Falsified if: this passes any protection other than the readable-and-writable one
-- `Broiler.VM.Profile.MachineCode.VmNativePage.ArmWindows(byte*, nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, Spec=none cited, `10433E`, PENDING
+- `Broiler.VM.Profile.MachineCode.VmNativePage.ArmWindows(byte*, nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, Spec=none cited, `733027`, PENDING
   - Falsified if: this passes any protection that admits a write
 - `Broiler.VM.Profile.MachineCode.VmNativePage.DescribeWindows(byte*, uint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=High, Spec=none cited, `54F594`, PENDING
   - Falsified if: an entry is registered that does not lie in the region, or outlives it
@@ -3900,7 +3981,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6305 of the 6444 assessed units declare
+That is not a figure of speech. 6478 of the 6617 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

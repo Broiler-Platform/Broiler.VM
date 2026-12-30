@@ -20,9 +20,9 @@ namespace Broiler.VM.Composition.Ubc.Fixture;
 /// </summary>
 internal static class NativeChecks
 {
-    internal static string Host => UbcX86Emitter.HostForm ?? UbcX86Emitter.SystemV;
+    internal static string Host => UbcNativeForms.HostForm ?? UbcX86Emitter.SystemV;
 
-    internal static UbcForm Form(string identity) => UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(identity, Map));
+    internal static UbcForm Form(string identity) => UbcBytecodeEmitter.NativeForm(UbcNativeForms.Code(identity, Map));
 
     private static readonly VmProfileDescriptor Tally = UbcDescriptors.Build(
         TallyProfile.Registration, TallyProfile.Declaration, UbcEmitterSet.Create(Form(Host)));
@@ -39,7 +39,11 @@ internal static class NativeChecks
 
         if (page.Arm())
         {
-            page.Describe(UbcX86Emitter.FunctionTableFromEnd);
+            if (UbcNativeForms.FunctionTableFromEnd is > 0 and var described)
+            {
+                page.Describe(described);
+            }
+
             return new UbcMappedCode(page, page.At(0));
         }
 
@@ -51,11 +55,12 @@ internal static class NativeChecks
     {
         yield return EmissionIsDeterministic();
         yield return DamagedEmissionRefused();
+        yield return ArmChecks.RenderingsAreAsRetained();
 
-        if (UbcX86Emitter.HostForm is null)
+        if (UbcNativeForms.HostForm is null)
         {
             // Said rather than passed over: what follows executes emitted code, and this process cannot.
-            Console.WriteLine("SKIP native execution: this process is not x86-64");
+            Console.WriteLine("SKIP native execution: this process is neither x86-64 nor arm64");
             yield break;
         }
 
@@ -71,7 +76,7 @@ internal static class NativeChecks
         yield return CellRaceChecks.NumbersBesideReferences();
     }
 
-    private static byte[]? Compile(TallyProgram program, string form) => UbcX86Emitter.TryCompile(
+    private static byte[]? Compile(TallyProgram program, string form) => UbcNativeForms.TryCompile(
         TallyProfile.Registration, TallyProfile.Manifest, program.Artifact.AsSpan(), form, out var compiled, out _) ? compiled : null;
 
     private static (string, bool, string) EmissionIsDeterministic()
@@ -79,7 +84,7 @@ internal static class NativeChecks
         var differing = new List<string>();
         var emitted = 0;
 
-        foreach (var form in new[] { UbcX86Emitter.SystemV, UbcX86Emitter.Windows })
+        foreach (var form in UbcNativeForms.Names)
         {
             foreach (var program in TallyPrograms.All)
             {
@@ -141,8 +146,8 @@ internal static class NativeChecks
             if (Compile(program, Host) is not { } native)
             {
                 // Refused by the walk, as the bytecode form refuses it, or for an instruction that has no native form, by its name.
-                _ = UbcX86Emitter.TryCompile(TallyProfile.Registration, TallyProfile.Manifest, program.Artifact.AsSpan(), Host, out _, out var refusal);
-                var named = refusal.StartsWith("no x86-64 form for `", StringComparison.Ordinal);
+                _ = UbcNativeForms.TryCompile(TallyProfile.Registration, TallyProfile.Manifest, program.Artifact.AsSpan(), Host, out _, out var refusal);
+                var named = refusal.StartsWith("no native form for `", StringComparison.Ordinal);
                 refused += named ? 1 : 0;
 
                 if (!named && !program.Expected.StartsWith("refused", StringComparison.Ordinal))
@@ -213,7 +218,7 @@ internal static class NativeChecks
         const string Refusal = "instantiation ProfileFault UnsatisfiedHostAssumption";
         var other = string.Equals(Host, UbcX86Emitter.Windows, StringComparison.Ordinal) ? UbcX86Emitter.SystemV : UbcX86Emitter.Windows;
         var convention = Answer(Form(other), other);
-        var memory = Answer(UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(Host, static _ => null)), Host);
+        var memory = Answer(UbcBytecodeEmitter.NativeForm(UbcNativeForms.Code(Host, static _ => null)), Host);
         return ("native-unrunnable-refused",
             string.Equals(convention, Refusal, StringComparison.Ordinal) && string.Equals(memory, Refusal, StringComparison.Ordinal),
             $"{other} verified here and answered '{convention}'; with no executable memory {Host} answered '{memory}'");
@@ -228,7 +233,7 @@ internal static class NativeChecks
     }
 
     private static byte[]? Defer(ReadOnlySpan<byte> artifact) =>
-        UbcX86Emitter.TryDefer(artifact, Host, out var deferred, out _) ? deferred : null;
+        UbcNativeForms.TryDefer(artifact, Host, out var deferred, out _) ? deferred : null;
 
     /// <summary>An artifact that names the form and carries no code runs the code its verifier wrote, and one that carries a part of some is refused.</summary>
     private static (string, bool, string) DeferredRunsWhatItsVerifierWrote()
@@ -297,7 +302,7 @@ internal static class NativeChecks
             var alone = new UbcInstructionCounts();
             var both = new UbcInstructionCounts();
             var one = Run(program.Artifact.ToArray(), program.Entry, UbcBytecodeEmitter.Counting(alone));
-            _ = Run(native, program.Entry, UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(Host, Map), both));
+            _ = Run(native, program.Entry, UbcBytecodeEmitter.NativeForm(UbcNativeForms.Code(Host, Map), both));
 
             // Emitted code runs up a lot before it charges it, so a run its fuel ends has counted what it was then refused.
             var ended = one.Contains("exhausted", StringComparison.Ordinal);
@@ -335,25 +340,27 @@ internal static class NativeChecks
         const string Name = "native-stack-walks-through";
         nint start = 0, end = 0;
         var unwound = "no code was mapped";
-        var form = UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(Host, code =>
+        var form = UbcBytecodeEmitter.NativeForm(UbcNativeForms.Code(Host, code =>
         {
             var mapped = Map(code);
             (start, end) = mapped is null ? (0, 0) : (mapped.Address, mapped.Address + code.Length);
 
             if (mapped is not null)
             {
-                unwound = OperatingSystem.IsWindows() ? Unwinds(start) : string.Empty;
+                unwound = Described ? Unwinds(start) : string.Empty;
             }
 
             return mapped;
         }));
 
-        // mov [rdi], rbp; xor eax, eax; ret
-        using var reader = VmNativePage.TryMap([0x48, 0x89, 0x2F, 0x31, 0xC0, 0xC3]);
+        // mov [rdi], rbp; xor eax, eax; ret, or str x29, [x0]; mov w0, #0; ret
+        using var reader = VmNativePage.TryMap(UbcArmEmitter.HostForm is null
+            ? [0x48, 0x89, 0x2F, 0x31, 0xC0, 0xC3]
+            : [0x1D, 0x00, 0x00, 0xF9, 0x00, 0x00, 0x80, 0x52, 0xC0, 0x03, 0x5F, 0xD6]);
 
         if (reader is null || !reader.Arm())
         {
-            return (Name, false, "no page for the six bytes that read the frame pointer");
+            return (Name, false, "no page for the few bytes that read the frame pointer");
         }
 
         int walks = 0, through = 0, least = int.MaxValue;
@@ -362,7 +369,7 @@ internal static class NativeChecks
             Inner = form,
             AtFuel = () =>
             {
-                if (OperatingSystem.IsWindows())
+                if (Described)
                 {
                     return;
                 }
@@ -378,7 +385,7 @@ internal static class NativeChecks
 
                 walks++;
 
-                if (own && places.Count - inside > 3 && !places.Skip(inside + 1).Any(place => place > start && place < end))
+                if (own && places.Count - inside > 3 && !places.Skip(inside + Emitted).Any(place => place > start && place < end))
                 {
                     through++;
                     least = Math.Min(least, places.Count - inside - 1);
@@ -395,17 +402,17 @@ internal static class NativeChecks
             return (Name, false, unwound);
         }
 
-        return OperatingSystem.IsWindows()
+        return Described
             ? (Name, true, $"the system unwinds the code from each instruction of its entry and from behind it to the caller, with every register the caller had; the run answered '{answer}'")
             : (Name, through > 0 && through == walks,
                 $"{through} of {walks} walks out of a charge of fuel came through one emitted frame to its callers, {(through > 0 ? least : 0)} of them at the least; the run answered '{answer}'");
 
         // Each frame holds the one before it and, behind that, where it returns to. Frames lie one above the other, and none is as large as a megabyte. The emitted frame has to be one of them:
         // were it none, the chain would go on all the same, and lack its caller. It lies as far above the frame of the routine as the entering routine puts it: a return address and the
-        // frame pointer kept under it, and the eighty bytes below its own.
+        // frame pointer kept under it, and the eighty bytes below its own. An arm64 one is entered by a few instructions that have a frame as well, right above it.
         static List<nint> Chained(nint at, nint start, nint end, out bool own)
         {
-            const int Apart = 16 + 80;
+            var apart = UbcArmEmitter.HostForm is null ? 16 + 80 : 16;
             var places = new List<nint>();
             own = true;
 
@@ -416,7 +423,7 @@ internal static class NativeChecks
 
                 if (places[^1] > start && places[^1] < end)
                 {
-                    own = before - at == Apart;
+                    own = before - at == apart;
                 }
 
                 if (before <= at || before - at > 1 << 20 || (before & 7) != 0)
@@ -431,11 +438,24 @@ internal static class NativeChecks
         }
     }
 
-    // What rbp holds in whatever calls this, or in whatever calls that where this has no frame of its own.
+    // Whether the system is told how the code is unwound, and does it itself.
+    private static bool Described => UbcNativeForms.FunctionTableFromEnd != 0;
+
+    // How many frames one entry into emitted code has.
+    private static int Emitted => UbcArmEmitter.HostForm is null ? 1 : 2;
+
+    // What the frame pointer holds in whatever calls this, or in whatever calls that where this has no frame of its own.
     private static unsafe nint FramePointer(VmNativePage reader)
     {
         nint held = 0;
         _ = reader.Entry(0)((VmNativeFrame*)&held);
+
+        // Whichever frames are below what is read into are this method's and what it called through, and gone when it returns. An arm64 method always has one.
+        while (held != 0 && held <= (nint)(&held))
+        {
+            held = Marshal.ReadIntPtr(held);
+        }
+
         return held;
     }
 
@@ -679,7 +699,7 @@ internal static class NativeChecks
     private static string last = string.Empty;
 
     private static byte[] Native(byte[] program, VmFeatureManifestId manifest) =>
-        UbcX86Emitter.TryCompile(OperationsFamily.Registration, manifest, program, Host, out var compiled, out var refusal)
+        UbcNativeForms.TryCompile(OperationsFamily.Registration, manifest, program, Host, out var compiled, out var refusal)
             ? compiled
             : throw new InvalidOperationException(refusal);
 

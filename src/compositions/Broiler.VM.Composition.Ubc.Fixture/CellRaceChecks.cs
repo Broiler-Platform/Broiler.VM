@@ -37,6 +37,30 @@ internal static class CellRaceChecks
 
     /// <summary>The loop over the cells, in the convention of this process.</summary>
     private static byte[] Code(bool clears) =>
+        System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture == System.Runtime.InteropServices.Architecture.Arm64
+            ? System.Runtime.InteropServices.MemoryMarshal.AsBytes(ArmCode(clears).AsSpan()).ToArray()
+            : X64Code(clears);
+
+    /// <summary>The same loop for an arm64 process, a word an instruction.</summary>
+    private static uint[] ArmCode(bool clears) =>
+    [
+        0xF9400C02,                                                     // ldr x2, [x0, #24]    how often
+        0xF9400403,                                                     // ldr x3, [x0, #8]     the first cell
+        0xF9400804,                                                     // ldr x4, [x0, #16]    how many
+        0xF9000462,                                                     // str x2, [x3, #8]     the number
+        0x52800085,                                                     // mov w5, #4
+        0x39004065,                                                     // strb w5, [x3, #16]   the tag
+        .. clears ? new uint[] { 0xF900007F } : [],                     // str xzr, [x3]        the reference, in the second half alone
+        0xD503203F, 0xD503203F, 0xD503203F, 0xD503203F,                 // yield, four times, so that a pass meets a collection
+        0x91006063,                                                     // add x3, x3, #24
+        0xF1000484,                                                     // subs x4, x4, #1
+        clears ? 0x54FFFEC1u : 0x54FFFEE1u,                              // b.ne the number
+        0xF1000442,                                                     // subs x2, x2, #1
+        clears ? 0x54FFFE41u : 0x54FFFE61u,                              // b.ne the first cell
+        0xD65F03C0,                                                     // ret
+    ];
+
+    private static byte[] X64Code(bool clears) =>
     [
         .. OperatingSystem.IsWindows() ? new byte[] { 0x48, 0x89, 0xC8 } : [0x48, 0x89, 0xF8], // mov rax, rcx | rdi
         0x4C, 0x8B, 0x40, 0x18,                                         // mov r8, [rax+24]     how often
@@ -59,7 +83,7 @@ internal static class CellRaceChecks
     {
         var cells = GC.AllocateArray<Cell>(Cells, pinned: true);
         using var page = NativeChecks.Map(Code(clears)) ?? throw new InvalidOperationException("no executable memory");
-        var runner = UbcX86Emitter.Code(NativeChecks.Host, NativeChecks.Map).Runner;
+        var runner = UbcNativeForms.Code(NativeChecks.Host, NativeChecks.Map).Runner;
         var context = GC.AllocateArray<long>(8, pinned: true);
         context[UbcCellContext.Entry] = page.Address;
         context[1] = System.Runtime.InteropServices.Marshal.UnsafeAddrOfPinnedArrayElement(cells, 0);

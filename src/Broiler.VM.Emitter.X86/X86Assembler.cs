@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   30
-// Annotated:        30/30
-// Exempt:           24
-// Human-reviewed:   0/30
+// Relevant units:   32
+// Annotated:        32/32
+// Exempt:           25
+// Human-reviewed:   0/32
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         13/13
 // Resource impact:  2/10 max
-// Unverified:       30
+// Unverified:       32
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -53,6 +53,19 @@ internal enum X86Condition : byte
 // Broiler-Human:        PENDING
 internal sealed class X86Assembler
 {
+    /// <summary>Where what is written is not instructions, for whoever reads the instructions again; or null where nobody will.</summary>
+    internal X86Marks? Marks { get; init; }
+
+    /// <summary>What follows is a table, until <see cref="Code"/>.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=99C642
+    // Broiler-Human:        PENDING
+    internal void Table() => Marks?.Begin(count);
+
+    /// <summary>What follows is instructions again.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=060219
+    // Broiler-Human:        PENDING
+    internal void Code() => Marks?.End(count);
+
     // The room code is written into, which is longer than the code: only what lies before `count` was ever written.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A3AB38
     // Broiler-Human:        PENDING
@@ -255,7 +268,7 @@ internal sealed class X86Assembler
     internal int Mark => named;
 
     // Fills in the distances whose labels are both bound.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C70C3C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=66ECB5
     // Broiler-Falsified-If: a distance filled in is not the one between its two labels
     // Broiler-Human:        PENDING
     private void Settle()
@@ -273,6 +286,7 @@ internal sealed class X86Assembler
             else if (!Refused)
             {
                 System.Buffers.Binary.BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(place), labels[label] - labels[from]);
+                Marks?.Places.Add((place, labels[label], labels[from]));
             }
         }
 
@@ -410,13 +424,14 @@ internal sealed class X86Assembler
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=DBE2D1
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=B4484E
     // Broiler-Falsified-If: it answers bytes in which some branch does not reach its label
     // Broiler-Human:        PENDING
     /// <summary>The code, every distance in it filled in. It is the first <see cref="Position"/> bytes of the room it was written into.</summary>
     internal byte[] Finish()
     {
         Release(0);
+        Marks?.Finish(bytes);
         return bytes;
     }
 

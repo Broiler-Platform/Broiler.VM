@@ -228,7 +228,7 @@ internal static class Program
         var sweep = args.Contains("--sweep", StringComparer.Ordinal);
 
         // HANDLE-STRESS IS A PROPERTY OF THE RUNTIME THIS HOST BUILDS, not of the artifact: it changes
-        // nothing but how often the memory of an x86-64 instance is collected.
+        // nothing but how often the memory of a native instance is collected.
         var handleStress = args.Contains("--handle-stress", StringComparer.Ordinal);
 
         if (!Form(args, out var request, out var formComplaint))
@@ -466,7 +466,7 @@ internal static class Program
     /// answers with the convention this process's own platform uses - Windows x64 on Windows,
     /// System V x64 elsewhere - so a program compiled under that one answers what the same source
     /// answers through the interpreter, and an artifact emitted for the other convention verifies
-    /// and then refuses to instantiate by name. <c>arm64-aapcs64</c> emits and is never armed
+    /// and then refuses to instantiate by name. The numeric form's <c>arm64-aapcs64</c> emits and is never armed
     /// anywhere - it is <b>emitting-only</b>, so an artifact carrying its bytes verifies, refuses to
     /// instantiate, and is checked by comparing bytes against a retained expectation rather than by
     /// being run. <i>(Corrected 2026-09-08. The two sentences above read "Both <c>x86-64</c>
@@ -478,10 +478,10 @@ internal static class Program
     /// emitted for somewhere else and not a defect.)</i>
     /// </para>
     /// <para>
-    /// <b><c>--native</c> WITHOUT <c>--numeric</c> ASKS FOR THE UNIVERSAL CONTAINER'S x86-64 FORM.</b>
+    /// <b><c>--native</c> WITHOUT <c>--numeric</c> ASKS FOR THE UNIVERSAL CONTAINER'S MACHINE CODE</b>, x86-64 or arm64.
     /// The front end lowers to bytecode either way and the caller of this method picks the container, so
-    /// the request this answers names the backend and nothing is compiled with it. The arm64 backend emits
-    /// only for <c>--numeric</c>.
+    /// the request this answers names the backend and nothing is compiled with it. The backend that
+    /// has the arm64 form's name is <c>--numeric</c>'s, and emits only.
     /// </para>
     /// <para>
     /// <b>It implies nothing about speed and this host makes no claim about any.</b> That sentence
@@ -1056,12 +1056,14 @@ internal static class Program
         Console.WriteLine("  --native [<backend>]");
         Console.WriteLine("              run as machine code, with the backend of this process's own platform");
         Console.WriteLine("              unless one is named. Over the wide surface it is the universal");
-        Console.WriteLine("              container's x86-64 form. NOTHING IN IT IS INTERPRETED: an");
+        Console.WriteLine("              container's machine code, for x86-64 and, since 2026-12-30, for");
+        Console.WriteLine("              arm64, by the names below. NOTHING IN IT IS INTERPRETED: an");
         Console.WriteLine("              instruction is machine code or a call of the one compiled routine");
         Console.WriteLine("              for it, code loaded at run time included. The one exception is the");
         Console.WriteLine("              matching of regular expressions, which a library does. A machine");
         Console.WriteLine("              that cannot run the form refuses it by name.");
-        Console.WriteLine("              With --numeric it is that surface's own form.");
+        Console.WriteLine("              With --numeric it is that surface's own form, and what follows is");
+        Console.WriteLine("              about that one.");
         Console.WriteLine($"              This build names three - {string.Join(", ", JsNativeBackends.Names)} -");
         Console.WriteLine("              and they are not equal. Both x86-64 conventions ENCODE REAL");
         Console.WriteLine("              INSTRUCTIONS, and the arming path takes exactly the one this");
@@ -1070,12 +1072,11 @@ internal static class Program
         Console.WriteLine("              executed here and answers what the same source answers through");
         Console.WriteLine("              the interpreter; an artifact emitted for the other convention");
         Console.WriteLine("              verifies and then refuses to instantiate BY NAME rather than");
-        Console.WriteLine("              falling back to the bytecode beside it. arm64-aapcs64 is");
-        Console.WriteLine("              EMITTING-ONLY everywhere - nothing here arms an arm64 page - so");
+        Console.WriteLine("              falling back to the bytecode beside it. That form's arm64-aapcs64 is");
+        Console.WriteLine("              EMITTING-ONLY everywhere - nothing arms a page of it - so");
         Console.WriteLine("              its bytes are compared against a retained expectation rather");
         Console.WriteLine("              than run, and it admits a narrower set of instructions than");
         Console.WriteLine("              either x86-64 backend and refuses the rest at compile time.");
-        Console.WriteLine("              The arm64 backend emits only with --numeric.");
         Console.WriteLine("              None of this implies anything about speed: no measurement of");
         Console.WriteLine("              any output form is retained anywhere in this repository.");
         Console.WriteLine("              (Corrected 2026-09-08. This entry read \"Every backend this");
@@ -1101,7 +1102,7 @@ internal static class Program
         Console.WriteLine("              code (emitted), one runtime routine that machine code called for the");
         Console.WriteLine("              operation (routine), or something that read the instruction to find");
         Console.WriteLine("              out what to do (dispatched), with the kinds of the last two. The");
-        Console.WriteLine("              x86-64 form has nothing that dispatches one, so it says none of any");
+        Console.WriteLine("              native form has nothing that dispatches one, so it says none of any");
         Console.WriteLine("              program; what no code can be written for is refused by name");
         Console.WriteLine("  --handle-stress");
         Console.WriteLine("              with --native over the wide surface: collect the run's memory at every");
@@ -1181,8 +1182,8 @@ internal static class Program
         Console.WriteLine("ONE CASE EXITS DIFFERENTLY HERE THAN IT DOES FROM THE SIBLING HOST, and a");
         Console.WriteLine("reader scripting either should learn it from whichever one they opened. An");
         Console.WriteLine("artifact emitted for a calling convention this image cannot arm - --numeric");
-        Console.WriteLine("--native x86-64-sysv on a Windows process, or --native arm64-aapcs64");
-        Console.WriteLine("anywhere - compiles, verifies, and then will not instantiate, and THIS host");
+        Console.WriteLine("--native x86-64-sysv on a Windows process, or --numeric --native");
+        Console.WriteLine("arm64-aapcs64 anywhere - compiles, verifies, and then will not instantiate, and THIS host");
         Console.WriteLine("reports it as 4 while `broiler`, the polyglot host in");
         Console.WriteLine("src/compositions/Broiler.VM.Composition.PolyglotCli, reports 2 for the same");
         Console.WriteLine("file. That host has an eighth status this one does not - `Unroutable`, for a");

@@ -96,9 +96,15 @@ on:
           that stops compiling is a red job on every push rather than a discovery at release.
         required: true
         type: boolean
+      native-machines:
+        description: >
+          The hosted machines the machine-code form of universal bytecode is run on, as a JSON array of their names. Each is another
+          processor or another system, and what emitted code does on one says nothing about the others.
+        required: true
+        type: string
       whole-test262:
         description: >
-          Whether the machine-code form of universal bytecode is held to the whole of test262 on both of its conventions, or to the
+          Whether the machine-code form of universal bytecode is held to the whole of test262 on each of those machines, or to the
           selection every lane runs. It is the better part of an hour on each.
         required: false
         default: false
@@ -166,7 +172,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-latest]
+        os: ${{ fromJSON(inputs.native-machines) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: ${{ inputs.whole-test262 && 240 || 60 }}
     steps:
@@ -189,7 +195,7 @@ jobs:
       # of strict mode it ends the process only for a module that says it is built for this, which emitted code is
       # not. So `ON` says the form lives with it, and only strict mode would say that no return in it is unmatched.
       - name: Say whether the process runs under a hardware shadow stack
-        if: runner.os == 'Windows'
+        if: runner.os == 'Windows' && runner.arch == 'X64'
         shell: pwsh
         run: |
           $exe = 'src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli.exe'
@@ -202,7 +208,7 @@ jobs:
       # at the first return that does not go back to the call it answers, in emitted code as anywhere. The programs run in
       # both forms, so a runtime that did not live with it would end in the bytecode form as well.
       - name: JavaScript programs under a shadow stack that forgives nothing
-        if: runner.os == 'Windows'
+        if: runner.os == 'Windows' && runner.arch == 'X64'
         shell: pwsh
         run: |
           $name = 'Broiler.VM.Composition.JavaScript.Cli.exe'
@@ -694,15 +700,15 @@ jobs:
             exit 1
           }
 
-      # TWO OF THOSE SUBTREES AGAIN, IN THE NATIVE FORM, ON THE TWO CELLS WHOSE CONVENTION THIS
-      # BUILD ARMS.
+      # TWO OF THOSE SUBTREES AGAIN, IN THE NATIVE FORM, ON EVERY CELL BUT ONE.
       #
       # The published image compiles every variant of `language/statements/class` and
-      # `built-ins/Promise` to the native form of universal bytecode - every unit emitted as x86-64 for
-      # this cell's calling convention - and scores it with the harness prelude loaded. The native-form
+      # `built-ins/Promise` to the native form of universal bytecode - every unit emitted for this
+      # cell's processor - and scores it with the harness prelude loaded. The native-form
       # job holds a build of the same source to the other form over more of the suite; what runs here is
-      # the image that is published. An arm64 cell has no such form, so it is not run there rather than
-      # run and ignored. (Until 2026-12-30 this was the baseline form of the profile's own container,
+      # the image that is published. The arm64 cells joined on 2026-12-30, with stage NAT-11 of
+      # docs/native-execution.roadmap.md. osx-x64 is left out because nothing has been asked of the
+      # form on a Mac of that kind, and not because it is known to fail there. (Until 2026-12-30 this was the baseline form of the profile's own container,
       # which decision D6 of docs/native-execution.roadmap.md removed.)
       #
       # THE FORM ROW IS ASSERTED, NOT ASSUMED. A native run that had silently compiled to bytecode
@@ -718,7 +724,7 @@ jobs:
       # a native failure against a bytecode wall exhaustion is still a defect. The script reads both
       # allowances off the reports and says which reading it applied.
       - name: Score two of those subtrees in the native form and compare the two forms
-        if: matrix.rid == 'linux-x64' || matrix.rid == 'win-x64'
+        if: matrix.rid != 'osx-x64'
         shell: bash
         run: |
           set -euo pipefail

@@ -1467,7 +1467,13 @@ public sealed class ReviewRecordRuleTests
         // frame, partition, emitter, handlers and half of the engine, the value form's frame, word, layout,
         // emitter, helpers, slab, stack, handle table, codec and word checks, and the pipeline compiler nothing
         // but its own checks ran. The count read 348 before.
-        Assert.Equal(332, AssuranceSources.Files.Count);
+        //
+        // AND THE ARM64 FORM (2026-12-30, stage NAT-11 of docs/native-execution.roadmap.md) ADDED SEVEN, all the
+        // emitter's: UbcMachineForm.cs, what every machine-code form does alike; X86Marks.cs, what of an emission is no
+        // instruction; and in Arm the reader of the emission's instructions, the renderer, the assembler it writes
+        // with, the form, and the list of all forms. The renderer writes bytes a process executes, and a wrong rule in
+        // it is a wrong answer. Nothing in the seven has been read by a human. The count read 332 before.
+        Assert.Equal(339, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

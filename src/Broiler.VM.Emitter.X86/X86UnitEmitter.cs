@@ -139,9 +139,9 @@ internal sealed class X86UnitEmitter
     // Broiler-Human:        PENDING
     private const int Unrolled = 8;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4A831C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5D08CC
     // Broiler-Human:        PENDING
-    private readonly X86Assembler asm = new();
+    private readonly X86Assembler asm;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=79E32F
     // Broiler-Human:        PENDING
@@ -203,12 +203,13 @@ internal sealed class X86UnitEmitter
     // Broiler-Human:        PENDING
     private int xmmSlot = -1;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=81A5EF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=EE9134
     // Broiler-Falsified-If: the registers it is told to use are not those of the convention its form is named for
     // Broiler-Human:        PENDING
-    private X86UnitEmitter(bool windows)
+    private X86UnitEmitter(bool windows, X86Marks? marks)
     {
         this.windows = windows;
+        asm = new X86Assembler { Marks = marks };
         leave = asm.Label();
         elsewhere = asm.Label();
 
@@ -262,12 +263,12 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>Writes every unit of <paramref name="program"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=CED8EA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=05C61F
     // Broiler-Falsified-If: two calls over one program answer different bytes
     // Broiler-Human:        PENDING
-    internal static X86Code? Emit(UbcVerifiedProgram program, bool windows, int alignment, ulong bound = 0, Predicate<ulong>? pays = null)
+    internal static X86Code? Emit(UbcVerifiedProgram program, bool windows, int alignment, ulong bound = 0, Predicate<ulong>? pays = null, X86Marks? marks = null)
     {
-        var emitter = new X86UnitEmitter(windows);
+        var emitter = new X86UnitEmitter(windows, marks);
 
         if (bound != 0 && !emitter.asm.Room(checked((int)bound), pays))
         {
@@ -340,7 +341,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>Writes the table a call through a table reads: per unit its prologue, from the table, and its type's class.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E2925A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B1E4BD
     // Broiler-Falsified-If: a row names another unit's prologue or class
     // Broiler-Human:        PENDING
     private void End()
@@ -352,12 +353,15 @@ internal sealed class X86UnitEmitter
 
         asm.Align(8);
         asm.Bind(unitTable);
+        asm.Table();
 
         for (var unit = 0; unit < prologues.Length; unit++)
         {
             asm.Distance(prologues[unit], unitTable);
             asm.Imm32(classes[(int)program.Units[unit].Unit.TypeIndex]);
         }
+
+        asm.Code();
     }
 
     /// <summary>Which units a call enters: those a call names, and every one where a row calls through a table.</summary>
@@ -514,7 +518,7 @@ internal sealed class X86UnitEmitter
     /// THERE IS NOTHING ELSE TO RUN ONE. A program that has one is refused by name when it is compiled and when it is verified, and
     /// emitted code has no way to ask that an instruction be read and executed for it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=CCD0BE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=7F801D
     // Broiler-Falsified-If: a program is written of which some instruction has no code and is no routine
     // Broiler-Human:        PENDING
     internal static string? Unwritable(UbcVerifiedProgram program)
@@ -536,7 +540,7 @@ internal sealed class X86UnitEmitter
 
                 if (!Inline(program, unit, in ins))
                 {
-                    return $"no x86-64 form for `{ins.Row?.Mnemonic ?? ((UbcOpcode)ins.Opcode).ToString()}`, instruction {index} of unit {unit.Index}";
+                    return $"no native form for `{ins.Row?.Mnemonic ?? ((UbcOpcode)ins.Opcode).ToString()}`, instruction {index} of unit {unit.Index}";
                 }
             }
         }
@@ -1121,7 +1125,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>Jumps by the word in <paramref name="slot"/> through a table of distances beside the code.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=9A914E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=326867
     // Broiler-Falsified-If: a selector past the last target reads past the table
     // Broiler-Human:        PENDING
     private void Table(ImmutableArray<int> targets, int slot)
@@ -1135,11 +1139,14 @@ internal sealed class X86UnitEmitter
         asm.Relative(table);
         asm.Raw(0x48, 0x63, 0x04, 0x81, 0x48, 0x01, 0xC8, 0xFF, 0xE0);  // movsxd rax, [rcx+rax*4]; add rax, rcx; jmp rax
         asm.Bind(table);
+        asm.Table();
 
         foreach (var target in targets)
         {
             asm.Distance(labels[target], table);
         }
+
+        asm.Code();
     }
 
     // ---- what a family's row states ----------------------------------------------------------------

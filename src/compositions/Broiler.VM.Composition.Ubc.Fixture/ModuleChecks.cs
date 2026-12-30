@@ -331,11 +331,11 @@ internal static class ModuleChecks
     internal static (string, bool, string) RandomModulesAgree(int seeds)
     {
         const string Name = "native-random-modules";
-        var form = UbcX86Emitter.HostForm!;
+        var form = UbcNativeForms.HostForm!;
         var alone = new UbcInstructionCounts();
         var both = new UbcInstructionCounts();
         var bytecode = ModuleFamily.Descriptor(UbcBytecodeEmitter.Counting(alone));
-        var native = ModuleFamily.Descriptor(UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(form, NativeChecks.Map), both));
+        var native = ModuleFamily.Descriptor(UbcBytecodeEmitter.NativeForm(UbcNativeForms.Code(form, NativeChecks.Map), both));
         var seen = new SortedDictionary<string, int>(StringComparer.Ordinal);
 
         for (var seed = 1; seed <= seeds; seed++)
@@ -343,7 +343,7 @@ internal static class ModuleChecks
             var random = new Random(seed);
             var program = new RandomModule(random).Write();
 
-            if (!UbcX86Emitter.TryCompile(ModuleFamily.Registration, ModuleFamily.Manifest, program, form, out var compiled, out var refusal))
+            if (!UbcNativeForms.TryCompile(ModuleFamily.Registration, ModuleFamily.Manifest, program, form, out var compiled, out var refusal))
             {
                 return (Name, false, $"seed {seed} did not compile: {refusal}");
             }

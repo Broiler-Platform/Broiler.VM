@@ -149,7 +149,7 @@ internal static class ModuleVerification
     internal static VmProfileDescriptor Descriptor => descriptor ??= UbcDescriptors.Build(
         WebAssemblyProfile.Registration,
         WebAssemblyProfile.Declaration,
-        UbcEmitterSet.Create(Native is { } form ? UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(form, Map), Counts)
+        UbcEmitterSet.Create(Native is { } form ? UbcBytecodeEmitter.NativeForm(UbcNativeForms.Code(form, Map), Counts)
             : Counts is not null ? UbcBytecodeEmitter.Counting(Counts)
             : UbcBytecodeEmitter.Form));
 
@@ -170,7 +170,11 @@ internal static class ModuleVerification
 
         if (page.Arm())
         {
-            page.Describe(UbcX86Emitter.FunctionTableFromEnd);
+            if (UbcNativeForms.FunctionTableFromEnd is > 0 and var described)
+            {
+                page.Describe(described);
+            }
+
             return new UbcMappedCode(page, page.At(0));
         }
 
@@ -233,7 +237,7 @@ internal static class ModuleVerification
 
         // An artifact the walk refuses is handed on as it is, so the core gives the answer it always gave.
         if (Native is { } form &&
-            UbcX86Emitter.TryCompile(WebAssemblyProfile.Registration, WebAssemblyProfile.SliceManifest, artifact, form, out var compiled, out _))
+            UbcNativeForms.TryCompile(WebAssemblyProfile.Registration, WebAssemblyProfile.SliceManifest, artifact, form, out var compiled, out _))
         {
             artifact = compiled;
         }

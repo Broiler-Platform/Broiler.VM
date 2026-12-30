@@ -56,7 +56,7 @@ public sealed unsafe partial class VmNativePage
         (byte*)VirtualAlloc(null, bytes, MemCommitAndReserve, PageReadWrite);
 
     /// <summary>Makes the region readable and executable, and no longer writable.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=10433E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=733027
     // Broiler-Falsified-If: this passes any protection that admits a write
     // Broiler-Human:        PENDING
     private static bool ArmWindows(byte* at, nuint bytes)
@@ -68,8 +68,8 @@ public sealed unsafe partial class VmNativePage
             return false;
         }
 
-        FlushInstructionCache(GetCurrentProcess(), at, bytes);
-        return true;
+        // An arm64 processor may run what lay there before unless this is done, so there it has to have been.
+        return FlushInstructionCache(GetCurrentProcess(), at, bytes);
     }
 
     /// <summary>Tells the system of the one function the code is, by the entry at <paramref name="entry"/>.</summary>

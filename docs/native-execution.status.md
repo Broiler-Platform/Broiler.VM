@@ -3,7 +3,7 @@
 
 # Everything native when native is asked for — status ledger
 
-**Last updated:** 2026-12-30 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision; NAT-4 evidenced; NAT-5 measured and decided; NAT-6 refused by its rule and landed by the owner's decision; NAT-7 to NAT-9 evidenced; decision D6 taken, and the older native forms removed).
+**Last updated:** 2026-12-30 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision; NAT-4 evidenced; NAT-5 measured and decided; NAT-6 refused by its rule and landed by the owner's decision; NAT-7 to NAT-9 evidenced; decision D6 taken, and the older native forms removed; NAT-11 started).
 
 This file records what has happened to the stages of [the native execution roadmap](native-execution.roadmap.md),
 which says what each is and what would count. It carries no figure and makes no claim about speed. The words in the
@@ -25,7 +25,8 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | NAT-7 Objects and arrays | `In progress` | **Every clause met on retained evidence; not accepted.** [The rule](evidence/nat-0-001/decision-rule.md) accepts it, with the clause 3 of decision D9. The whole of test262 gives the bytecode form's verdict on every variant, under the stress mode too, on Linux and Windows; random programs that change prototypes, layouts and elements between accesses agree; and ordinary property and element access is emitted. The judged build had a fault with arrays of very many elements that none of it met, found and repaired while NAT-8 was built. One reading is recorded below, about `WeakRef` and its kin | [bundle nat-7-001](evidence/nat-7-001/README.md) |
 | NAT-8 Strings and the library | `In progress` | **Every clause met on retained evidence; not accepted.** [The rule](evidence/nat-0-001/decision-rule.md) accepts it, with the clause 3 of decision D9. Each built-in that emitted code does itself, and `call` and `apply`, is replaced halfway in every random program of that kind, by a function of the program's and by another of the library's, and the forms agree; so does the whole of test262 on every variant, under the stress mode too, on Linux and Windows. Two readings are recorded below, about which calls and what is counted | [bundle nat-8-001](evidence/nat-8-001/README.md) |
 | NAT-9 Finish | `In progress` | **Every clause met on retained evidence; not accepted.** Loading is measured, by where the time goes, and costs a fraction of what it did in every form; the native form may load code about as often as the bytecode form under the default allowances. Stacks, positions, uncaught errors and the clock's ending are compared between the forms, and a debugger's unwinder finds its way through emitted code. The support table, the composition register's reading, the read-me and the older plans say what the bundles show. The measure of [the rule](evidence/nat-0-001/decision-rule.md) holds for all sixteen programs; it is no verdict, because the rule does not name this stage. The last clause, that D6 is taken, was met after the bundle was closed: the owner took it, and the older native forms are gone ([JSC-349](../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-349)). Two readings are recorded below | [bundle nat-9-001](evidence/nat-9-001/README.md) |
-| NAT-10, NAT-11 | `Not started` | optional; NAT-10 waits on D4 | none |
+| NAT-10 Regular expressions | `Not started` | optional; it waits on a release of `Broiler.Regex` whose compiled programs can be read | none |
+| NAT-11 `arm64` | `In progress` | Built, and running both language families under an emulator. Not yet run on an arm64 machine, and no bundle retains anything of it | none |
 
 ## Decisions
 
@@ -103,8 +104,15 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
   forms since, as `src/tests/forms/frames`. Rules X2 and X3 are about the universal form's structures and files alone, and X4, which held the older
   handlers, is gone. The release collection's native run and its ratchet are of the universal form, with one floor for both conventions. The core's
   seam for a native compiler, `IVmNativeCompiler`, has no implementation left, and D6 did not ask about it.
+- **The arm64 form is a rendering and not a second emitter** (NAT-11). An emitter of its own would have said what each of some hundreds of operations comes to a second time, and the two would have had to be kept alike by hand. The x86-64
+  emitter writes a hundred and some forms of instruction, and the renderer has a rule for each. What that costs is that a program is written twice when it is loaded on such a machine, and that the code is not what one would write for that
+  processor by hand where the two differ, mostly in what a condition needs.
+- **It is in the x86-64 emitter's assembly**, and not in one of its own as [the universal bytecode design](universal-bytecode.md) has it. It reads what that emitter wrote and shares its form, its verifier and its runner; rule A10 lets no product assembly open what is
+  internal to it, and rule A11 lets no emitter name another.
+- **Flags are followed over every way through the code before anything is written.** An x86-64 instruction sets them whether or not anybody looks, and what a condition means here depends on what set them. A condition whose flags two
+  kinds of instruction may have set, and that means something else after each, refuses the program.
 - **NAT-5 weighed a candidate its table did not have**, managed cells in pinned arrays, and added it before anything was measured. It was counted and not built.
-- **No instruction beyond baseline x86-64 is used.** Rounding, bit counts and the conversions of unsigned words are written as
+- **No instruction beyond baseline x86-64 is used**, and none beyond the first version of the arm64 architecture. Rounding, bit counts and the conversions of unsigned words are written as
   sequences of older ones, so the form states no requirement on the processor.
 - **The numeric form counts its own fuel**, which it charges once a pass of a loop. Its count of emitted instructions is
   therefore not one of instructions; that it dispatches none is exact.

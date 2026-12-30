@@ -22,7 +22,8 @@ step each bytecode instruction. What happens inside that invocation depends on t
 
 The x86-64 backend names are `x86-64-win64` and `x86-64-sysv`; execution requires the process's
 matching convention and an installed native page mapper. `arm64-aapcs64` emits only the numeric
-form, with narrower admission, and cannot execute here. Native AOT describes compilation of the
+form, with narrower admission, and cannot execute here. *(Since 2026-12-30 the universal container has an arm64 form as well,
+under the same name, which does execute: [JSC-350](roadmap.corrections.md#jsc-350).)* Native AOT describes compilation of the
 host and is independent of the guest's output form.
 
 The implementation anchors are `JsCompileRequest` and `JsCompiler.Compile` in

@@ -191,10 +191,10 @@ internal unsafe struct UbcX86Context
 /// left, and it is thrown again from here.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=B091EC
+// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=7376B0
 // Broiler-Falsified-If: emitted code is entered for a program another verifier admitted, or an exception unwinds through an emitted frame
 // Broiler-Human:        PENDING
-internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper) : UbcCodeRunner
+internal sealed unsafe class UbcX86Runner(UbcMachineForm form, UbcCodeMapper mapper) : UbcCodeRunner
 {
     // The run whose emitted code this thread is in. A run entered from a handler of another saves it.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=1CE1C5
@@ -205,11 +205,11 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
 
     /// <inheritdoc/>
     /// <remarks>The pages are mapped here, so memory that may not be made executable is found out before anything runs.</remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=A78EAF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=FA1537
     // Broiler-Falsified-If: it answers true for code of the other convention, or without an armed mapping of it
     // Broiler-Human:        PENDING
     public override bool Prepare(UbcVerifiedProgram program) =>
-        string.Equals(UbcX86Emitter.HostForm, identity, StringComparison.Ordinal) &&
+        form.Runs &&
         program.FormState is UbcX86Program code && code.Map(mapper) != 0;
 
     /// <inheritdoc/>
@@ -235,12 +235,12 @@ internal sealed unsafe class UbcX86Runner(string identity, UbcCodeMapper mapper)
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=89D55C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=BDDABA
     // Broiler-Falsified-If: emitted code is entered with a context, a frame or an address that is not of the operation on top, or an exception crosses an emitted frame
     // Broiler-Human:        PENDING
     public override void Run(UbcMachine machine)
     {
-        if (!string.Equals(UbcX86Emitter.HostForm, identity, StringComparison.Ordinal))
+        if (!form.Runs)
         {
             // Not this process's convention: the run is left as it stands, which ends it as a violation.
             return;

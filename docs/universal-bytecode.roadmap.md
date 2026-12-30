@@ -1235,6 +1235,9 @@ milestone's.
 
 ## 13. Milestone UBC-7 — the `arm64` emitter, emitting-only
 
+*(Overtaken 2026-12-30 by stage NAT-11 of [the native execution roadmap](native-execution.roadmap.md), which has an arm64 form that executes, and no
+assembly of its own. Nothing below was built as it is written.)*
+
 - **Objective.** A second architecture against a fixed contract, pinned without a run, admitting what
   it can emit and refusing the rest by name.
 - **Owner roles.** The core architecture owner; the release owner for the support-table row.

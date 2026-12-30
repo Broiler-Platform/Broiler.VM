@@ -136,7 +136,7 @@ internal sealed class Test262Manifest
         return !IsUniversalForm(form) ? JavaScriptProfile.DescriptorComposing(composition)
             : JavaScriptProfile.DescriptorOverUniversalBytecode(
                 IsUniversalNative(form)
-                    ? UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(UbcX86Emitter.HostForm!, Map))
+                    ? UbcBytecodeEmitter.NativeForm(UbcNativeForms.Code(UbcNativeForms.HostForm!, Map))
                     : UbcBytecodeEmitter.Form,
                 composition);
     }
@@ -167,7 +167,7 @@ internal sealed class Test262Manifest
         // link time - a circular export, say - is refused there for its own fault, and that is the test's answer.
         if (IsUniversalNative(Form))
         {
-            if (!UbcX86Emitter.TryDefer(translated, UbcX86Emitter.HostForm!, out translated, out refusal))
+            if (!UbcNativeForms.TryDefer(translated, UbcNativeForms.HostForm!, out translated, out refusal))
             {
                 throw new InvalidOperationException("the native form refused an artifact this host produced: " + refusal);
             }
@@ -188,7 +188,11 @@ internal sealed class Test262Manifest
 
         if (page.Arm())
         {
-            page.Describe(UbcX86Emitter.FunctionTableFromEnd);
+            if (UbcNativeForms.FunctionTableFromEnd is > 0 and var described)
+            {
+                page.Describe(described);
+            }
+
             return new UbcMappedCode(page, page.At(0));
         }
 
@@ -373,7 +377,7 @@ internal sealed class Test262Manifest
 
         if (IsUniversalForm(chosenForm) &&
             (!string.Equals(name, Default, StringComparison.Ordinal) ||
-                (IsUniversalNative(chosenForm) && UbcX86Emitter.HostForm is null)))
+                (IsUniversalNative(chosenForm) && UbcNativeForms.HostForm is null)))
         {
             failure = $"the universal container carries {Default} alone, and its native form runs on an x86-64 process alone";
             return false;

@@ -192,6 +192,7 @@ rather than a decision record.
 | [JSC-347](#jsc-347) | what the x86-64 form does itself of texts and of the library, and what `call`, `apply` and `arguments` cost it | Units, lengths and sameness of texts and thirteen built-ins in emitted code; `call` and `apply` enter the function; `arguments` only handed on is not made | Stage NAT-8 of the native execution roadmap, started by the owner on 2026-12-29, under decision D2 |
 | [JSC-348](#jsc-348) | what loading a program costs, and what the universal container's x86-64 form writes for each instruction | A source text encoded once, no analysis whose answer is known before it, shorter code written into room that is paid for as it is needed; a stack walk goes through emitted code | Stage NAT-9 of the native execution roadmap |
 | [JSC-349](#jsc-349) | that the wide manifest has a baseline native form and a value form in the profile's own container | Both are removed, and `JsNativeCompiler` with them: the wide manifest's machine code is the universal container's alone, and an artifact that carries another is refused | The owner's decision D6 of the native execution roadmap, 2026-12-30 |
+| [JSC-350](#jsc-350) | which processors the universal container's machine code is for, and that arm64 code cannot be run here | arm64 as well as x86-64: the same code rendered for it, made visible to the processor by a call each system has | Stage NAT-11 of the native execution roadmap, started by the owner on 2026-12-30 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14819,3 +14820,24 @@ words; that the value form stays in the tree though its measurement refused it; 
 in either form; what any program answers in a form that is left, and what fuel it needs. The bundles that measured the removed forms are as they were. No support claim and no figure follows.
 
 **Authority and date.** The owner took decision D6 on 2026-12-30. It is decision UBC-D-1 of the universal bytecode programme too.
+
+### JSC-350
+
+**Where:** [JSC-342](#jsc-342), on what `--native` names; [JSC-344](#jsc-344) to [JSC-348](#jsc-348), on what the universal container's x86-64 form is; and
+[roadmap.backends.md](roadmap.backends.md), on why no arm64 code is executed.
+
+**What they said.** That the universal container's machine code is x86-64 code, that a machine of another processor refuses `--native`, and that arm64 code cannot be made visible to its processor by anything this
+component can call.
+
+**What replaced it.** The last was not so: `libgcc_s.so.1` on Linux, `kernel32.dll` on Windows and `libSystem` on Apple's systems each export the call, and the arming path makes it. With it:
+
+- **The container has a third machine-code form, `arm64-aapcs64`**, and `--native` alone names it on an arm64 machine. It is one form for every system.
+- **Its code is the x86-64 form's, rendered**: the emitter writes what it writes for the System V convention, and each instruction of that becomes the arm64 instructions a rule gives for it. So all that JSC-342 to JSC-348 say of what is emitted, what is
+  a routine, what is remembered and what is charged holds for it, and nothing about the language is decided twice. An instruction without a rule, or a condition whose meaning is not settled, refuses the program by name.
+- **Any machine writes and verifies any form**, as before, and runs only its own. `--native arm64-aapcs64` over the wide surface was refused as a form that does not exist; it is refused now by a machine that is not one.
+- **A program is written twice when it is loaded in it**, once for either processor, and its verifier charges for both.
+
+**What it does not change.** What the x86-64 emitter writes, whose version stays 7; the numeric form, whose own arm64 backend has the same name, emits only and runs nowhere; what any program answers and what fuel it needs.
+No support claim and no figure follows.
+
+**Authority and date.** The owner started stage NAT-11 on 2026-12-30.

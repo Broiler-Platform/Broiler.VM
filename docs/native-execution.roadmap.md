@@ -143,7 +143,7 @@ leaving.
 | **NAT-8** Strings and library | Common string, `Math` and array operations no longer build argument lists | medium | NAT-7; `Math` after NAT-3 |
 | **NAT-9** Finish | Loading cost, diagnostics, support records; the older native forms go, if the owner says so | medium | NAT-4, for what it finishes |
 | *NAT-10* Regular expressions | *Patterns are emitted too - optional* | large | NAT-4 |
-| *NAT-11* `arm64` | *The same on `arm64` - optional* | large | NAT-9 |
+| **NAT-11** `arm64` | The same on `arm64` *(optional; started 2026-12-30)* | large | NAT-9 |
 
 Sizes compare the stages with each other and are not estimates of time. NAT-2 and NAT-3 can run side by side. Each
 stage lands on its own and leaves every other form working, and the bytecode form stays the reference throughout.
@@ -328,6 +328,15 @@ named exception (decision D4).
 **NAT-11, `arm64`.** Emitting-only by route MVP-4, because written code must be made visible to the processor's
 instruction stream and there was no call for that this component could name. Windows and Apple systems export one;
 Linux is the open question. It starts when that has an answer for each platform it would claim.
+
+*(Answered and started 2026-12-30.)* On Linux the compiler's shared runtime library, `libgcc_s.so.1`, exports `__clear_cache`, and
+.NET is linked with that library. The arming path calls it, or `FlushInstructionCache`, or `sys_icache_invalidate`, and arms nothing where
+there is no such call. The code is the x86-64 emission **rendered** an instruction at a time, so that what an operation comes to is said once.
+
+**Done when** the pinned WebAssembly and JavaScript suites give the bytecode form's verdicts on hosted Linux, Windows and Apple machines
+with nothing dispatched, the random programs and the fuel at every ceiling agree there, faults planted in the renderer are met, and what
+each instruction comes to is retained and was read back by a disassembler. NAT-0's rule judges the x86-64 form, whose code this stage does not
+change, and is not asked of another processor.
 
 ## 6. What every stage owes
 

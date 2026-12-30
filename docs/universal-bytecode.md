@@ -1162,6 +1162,10 @@ one form per handle and per instance — restated as a property of a factory.
 
 ### 7.4 The `arm64` emitter: `Broiler.VM.Emitter.Arm`, emitting-only
 
+*(Overtaken 2026-12-30 by stage NAT-11 of [the native execution roadmap](native-execution.roadmap.md): there is an arm64 form of
+universal bytecode, it executes, and it is rendered of the x86-64 emission inside `Broiler.VM.Emitter.X86`. The reason given below for not
+executing was not so. This section is kept as what was planned.)*
+
 - **The same inputs, its own pivot and template tables, and no execution.** It emits for every
   family table it can, under the AAPCS64 convention, into the same Emission section shape; an artifact
   carrying its form verifies through the scan against the `arm64` table and **refuses to instantiate on

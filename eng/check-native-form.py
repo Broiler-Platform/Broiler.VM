@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 # SPDX-License-Identifier: Apache-2.0
-"""Run everything that executes the x86-64 form of universal bytecode on this machine, and fail on any difference.
+"""Run everything that executes the machine-code form of universal bytecode on this machine, and fail on any difference.
 
 ONE SCRIPT FOR A WORKSTATION AND A LANE, so that what the hosted Windows machine runs is what anybody can. It runs
-the emitted code of THIS machine's calling convention and of no other: a Linux run says nothing about Windows.
+the emitted code of THIS machine's processor and calling convention and of no other: a Linux run says nothing about Windows.
 
   fixture      the fixture composition's checks: emission, damaged bytes, fuel at every ceiling, counts, primitives,
                random programs
@@ -87,7 +87,7 @@ def wasm():
     code, output = run(
         ["dotnet", built("Broiler.VM.Composition.WebAssembly.Harness"), "--native", "--count",
          "--corpus", os.path.join("src", "tests", "wasm", "corpus")], interesting)
-    return code == 0 and "# form x86-64-" in output and "emitted=0 " not in output and "dispatched=0" in output
+    return code == 0 and "# form " in output and "emitted=0 " not in output and "dispatched=0" in output
 
 
 def wasm_spec():

@@ -142,6 +142,8 @@ internal static class NativeMappingRules
     /// and the point of naming one assembly is that what it does can be read in one sitting.
     /// The two <c>Rtl</c> names map nothing: they tell Windows how to walk through a region, and are here because
     /// what they are told of has to go when the region does (2026-12-30, stage NAT-9).
+    /// <c>__clear_cache</c> and <c>sys_icache_invalidate</c> make written code visible to an arm64 processor, as <c>FlushInstructionCache</c>
+    /// does on Windows, and nothing is armed there without one of the three (2026-12-30, stage NAT-11).
     /// </remarks>
     internal static readonly string[] ArmingPathEntryPoints =
     [
@@ -151,9 +153,11 @@ internal static class NativeMappingRules
         "VirtualAlloc",
         "VirtualFree",
         "VirtualProtect",
+        "__clear_cache",
         "mmap",
         "mprotect",
         "munmap",
+        "sys_icache_invalidate",
     ];
 
     /// <summary>The architectures the composition register's native-execution column may name.</summary>

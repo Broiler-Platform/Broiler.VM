@@ -72,6 +72,11 @@ internal static class Program
                 return FixtureCorpus.Replay(source, verbose);
             }
 
+            if (Argument(args, "--write-arm-renderings") is { } instructions)
+            {
+                return ArmChecks.Write(instructions);
+            }
+
             if (Argument(args, "--ubc1-corpus") is { } malformed)
             {
                 return Broiler.VM.Contract.Tests.UbcCorpusReplay.Replay(malformed, Console.Out) == 0 ? 0 : 1;

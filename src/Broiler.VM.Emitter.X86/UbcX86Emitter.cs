@@ -3,21 +3,19 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   27
-// Annotated:        27/27
+// Relevant units:   25
+// Annotated:        25/25
 // Exempt:           1
-// Human-reviewed:   0/27
+// Human-reviewed:   0/25
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         11/11
+// Criteria:         7/7
 // Resource impact:  4/10 max
-// Unverified:       27
+// Unverified:       25
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 using System;
-using System.Collections.Generic;
-using System.Collections.Immutable;
 using Broiler.VM.Abstractions;
 using Broiler.VM.Ubc;
 
@@ -82,38 +80,24 @@ public static class UbcX86Emitter
     /// a composition joins it to the bytecode emitter's loop. The descriptor of a form this process cannot
     /// call into verifies its artifacts and refuses to run them.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=C99743
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=E50B77
     // Broiler-Falsified-If: it joins one form's verifier to another convention's runner
     // Broiler-Human:        PENDING
     public static UbcNativeCode Code(string identity, UbcCodeMapper mapper)
     {
         ArgumentNullException.ThrowIfNull(mapper);
+        var form = Form(identity);
         return new UbcNativeCode(
-            Known(identity), SemanticVersion, new UbcX86Verifier(identity), new UbcX86Runner(identity, mapper), authoredUbcContractVersion: 8);
+            form.Identity, SemanticVersion, new UbcX86Verifier(form), new UbcX86Runner(form, mapper), authoredUbcContractVersion: 8);
     }
 
     /// <summary>Writes <paramref name="program"/>'s Emission section in the form <paramref name="identity"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=FE4587
-    // Broiler-Falsified-If: the emission differs between two calls over one program and form, or names another form than it was written in
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=13B511
     // Broiler-Human:        PENDING
-    public static UbcEmission Emit(UbcVerifiedProgram program, string identity)
-    {
-        ArgumentNullException.ThrowIfNull(program);
-        return Section(program, Known(identity), Write(program, identity));
-    }
+    public static UbcEmission Emit(UbcVerifiedProgram program, string identity) => Form(identity).Emit(program);
 
-    /// <summary>
-    /// Compiles a bytecode-form artifact of <paramref name="family"/> into the same artifact in the form
-    /// <paramref name="identity"/>, its bytecode still beside the code, or says why not.
-    /// </summary>
-    /// <remarks>
-    /// A program its family refuses is no artifact to compile, and still one a host may be asked to load: a
-    /// module graph the language does not link, say. For one that decodes, <paramref name="compiled"/> is then
-    /// the program under the form's name with no emission. Every verifier refuses that, and for the program's
-    /// own fault, because it reaches the family's verdict before it looks for an emission.
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=8078CD
-    // Broiler-Falsified-If: it answers true for an artifact the family's verifier refuses, or the bytecode it writes back is not the bytecode it was given
+    /// <summary>Compiles a bytecode-form artifact of <paramref name="family"/> into the same artifact in the form <paramref name="identity"/>, its bytecode still beside the code, or says why not.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7F5D8C
     // Broiler-Human:        PENDING
     public static bool TryCompile(
         UbcFamilyRegistration family,
@@ -124,156 +108,51 @@ public static class UbcX86Emitter
         out string refusal)
     {
         compiled = [];
-
-        if (identity is not (SystemV or Windows))
-        {
-            refusal = $"`{identity}` names no x86-64 form; name `{SystemV}` or `{Windows}`";
-            return false;
-        }
-
-        if (!UbcProgramReader.TryRead(family, manifest, artifact, out var program, out var decoded, out refusal))
-        {
-            compiled = decoded is null ? [] : Under(identity, decoded, null);
-            return false;
-        }
-
-        if (X86UnitEmitter.Unwritable(program) is { } missing)
-        {
-            refusal = missing;
-            return false;
-        }
-
-        compiled = Under(identity, program.Artifact, Emit(program, identity));
-        return true;
+        refusal = $"`{identity}` names no x86-64 form; name `{SystemV}` or `{Windows}`";
+        return identity is SystemV or Windows && Form(identity).TryCompile(family, manifest, artifact, out compiled, out refusal);
     }
 
-    /// <summary>
-    /// Puts a bytecode-form artifact into the form <paramref name="identity"/> with its code still to be written:
-    /// the verifier of whatever process loads it writes the code, once, and that is what runs.
-    /// </summary>
-    /// <remarks>
-    /// It is for a program this process compiles and runs itself. <see cref="TryCompile"/> walks the program and
-    /// writes its code, and the verifier then does both again to compare; here there is nothing to compare,
-    /// because no code came with the artifact. An artifact that is kept or sent carries its code, by
-    /// <see cref="TryCompile"/>.
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=8B82BD
-    // Broiler-Falsified-If: it answers an artifact whose bytecode is not the bytecode it was given, or one that a verifier runs code it did not write for
+    /// <summary>Puts a bytecode-form artifact into the form <paramref name="identity"/> with its code still to be written, by the verifier of whatever process loads it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=5FA078
     // Broiler-Human:        PENDING
     public static bool TryDefer(ReadOnlySpan<byte> artifact, string identity, out byte[] deferred, out string refusal)
     {
         deferred = [];
-
-        if (identity is not (SystemV or Windows))
-        {
-            refusal = $"`{identity}` names no x86-64 form; name `{SystemV}` or `{Windows}`";
-            return false;
-        }
-
-        if (!UbcProgramReader.TryDecode(artifact, out var decoded, out refusal))
-        {
-            return false;
-        }
-
-        deferred = Under(identity, decoded!, new UbcEmission(identity, SemanticVersion, Alignment, 0, [], []));
-        return true;
+        refusal = $"`{identity}` names no x86-64 form; name `{SystemV}` or `{Windows}`";
+        return identity is SystemV or Windows && Form(identity).TryDefer(artifact, out deferred, out refusal);
     }
 
-    /// <summary>The artifact <paramref name="a"/> under the form's name, with <paramref name="emission"/> as its emission.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=655515
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=823AE0
     // Broiler-Human:        PENDING
-    private static byte[] Under(string identity, UbcArtifact a, UbcEmission? emission) =>
-        UbcArtifactWriter.Write(new UbcArtifact(
-            new UbcHeader(
-                a.Header.FormatVersion, a.Header.ProfileIdentity, a.Header.ManifestIdentity, identity, a.Header.TranslatorIdentity, a.Header.TranslatorVersion),
-            a.Families, a.Types, a.Units, a.Code, a.JumpTables, a.Regions, a.Entries, a.Positions, a.FamilyData, emission,
-            emission is null ? a.PresentSections : a.PresentSections | (1u << (int)UbcSectionKind.Emission)));
+    private static readonly X86Form SystemVForm = new(SystemV), WindowsForm = new(Windows);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=18B607
-    // Broiler-Falsified-If: a unit's symbol names an offset other than the one its code begins at
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=22781C
     // Broiler-Human:        PENDING
-    internal static X86Code Write(UbcVerifiedProgram program, string identity) => Write(program, identity, 0, null)!;
-
-    /// <summary>Writes the code into room for <paramref name="bound"/> bytes, or answers null when <paramref name="pays"/> refuses the finished length.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=68C32D
-    // Broiler-Falsified-If: the bytes written depend on the bound or on what pays
-    // Broiler-Human:        PENDING
-    internal static X86Code? Write(UbcVerifiedProgram program, string identity, ulong bound, Predicate<ulong>? pays) =>
-        X86UnitEmitter.Emit(program, string.Equals(identity, Windows, StringComparison.Ordinal), Alignment, bound, pays);
-
-    /// <summary>Whether an emission is what <see cref="Section"/> makes of the code just written, without another copy of it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=1794D7
-    // Broiler-Falsified-If: an emission is admitted that differs from the code in a byte, a symbol or a field
-    // Broiler-Human:        PENDING
-    internal static bool Same(UbcVerifiedProgram program, X86Code code, UbcEmission emission)
+    private static X86Form Form(string identity) => identity switch
     {
-        if (emission.EmitterVersion != SemanticVersion || emission.Alignment != Alignment || emission.ShapeHash != Shape(program.Table) ||
-            emission.Symbols.Length != code.Units.Length || !emission.Bytes.AsSpan().SequenceEqual(code.Bytes))
-        {
-            return false;
-        }
+        SystemV => SystemVForm,
+        Windows => WindowsForm,
+        _ => throw new ArgumentException($"`{identity}` names no x86-64 form", nameof(identity)),
+    };
 
-        for (var unit = 0; unit < code.Units.Length; unit++)
-        {
-            if (emission.Symbols[unit] != new UbcSymbol((uint)unit, (uint)code.Units[unit]))
-            {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=D5306D
+    /// <summary>The form of one x86-64 convention.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6D5A1E
     // Broiler-Human:        PENDING
-    internal static UbcEmission Section(UbcVerifiedProgram program, string identity, X86Code code)
+    private sealed class X86Form(string identity) : UbcMachineForm(identity, UbcX86Emitter.SemanticVersion, UbcX86Emitter.Alignment)
     {
-        var symbols = ImmutableArray.CreateBuilder<UbcSymbol>(code.Units.Length);
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F64CED
+        // Broiler-Falsified-If: it answers yes in a process of another architecture or convention
+        // Broiler-Human:        PENDING
+        internal override bool Runs => string.Equals(HostForm, Identity, StringComparison.Ordinal);
 
-        for (var unit = 0; unit < code.Units.Length; unit++)
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=80791C
+        // Broiler-Falsified-If: the bytes written depend on the bound or on what pays
+        // Broiler-Human:        PENDING
+        internal override X86Code? Write(UbcVerifiedProgram program, ulong bound, Predicate<ulong>? pays, out string? refusal)
         {
-            symbols.Add(new UbcSymbol((uint)unit, (uint)code.Units[unit]));
+            refusal = null;
+            return X86UnitEmitter.Emit(program, string.Equals(Identity, Windows, StringComparison.Ordinal), (int)Alignment, bound, pays);
         }
-
-        return new UbcEmission(
-            identity, SemanticVersion, Alignment, Shape(program.Table),
-            [.. code.Bytes], symbols.MoveToImmutable());
-    }
-
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0B2014
-    // Broiler-Human:        PENDING
-    private static string Known(string identity) => identity is SystemV or Windows
-        ? identity
-        : throw new ArgumentException($"`{identity}` names no x86-64 form", nameof(identity));
-
-    /// <summary>The hash of what the emission depends on in the family's table: each row's opcode, kind, cost and primitive.</summary>
-    /// <remarks>FNV-1a, sixty-four bits: it names a mismatch early and proves nothing, because the comparison of the bytes does.</remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=89FCBD
-    // Broiler-Human:        PENDING
-    private static ulong Shape(UbcInstructionTable table)
-    {
-        var hash = 0xCBF2_9CE4_8422_2325UL;
-
-        void Add(ulong value)
-        {
-            for (var shift = 0; shift < 64; shift += 8)
-            {
-                hash = (hash ^ (byte)(value >> shift)) * 0x100_0000_01B3UL;
-            }
-        }
-
-        Add(table.TableVersion);
-        Add(table.CanonicaliseNaN ? 1UL : 0UL);
-
-        foreach (var row in table.Rows)
-        {
-            Add(row.Opcode);
-            Add((ulong)row.Kind);
-            Add(row.Cost);
-            Add(row.Primitive is { } primitive ? (ulong)primitive : 0);
-        }
-
-        return hash;
     }
 }
 
@@ -282,10 +161,10 @@ public static class UbcX86Emitter
 /// carries no code at all and leaves the writing to this.
 /// </summary>
 /// <remarks>Either way the code kept, and so the code run, is what is written here.</remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=DF3C00
+// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=948E10
 // Broiler-Falsified-If: a section that differs in any byte, symbol or header field from the emitter's is admitted
 // Broiler-Human:        PENDING
-internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
+internal sealed class UbcX86Verifier(UbcMachineForm form) : IUbcFormVerifier
 {
     // What writing one instruction costs in work.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3D06BD
@@ -302,7 +181,7 @@ internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
     // Broiler-Human:        PENDING
     private const ulong BytesPerStep = 96;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=62DF9B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=96F2C3
     // Broiler-Falsified-If: it admits an emission one byte of which this assembly would not have written for the program
     // Broiler-Human:        PENDING
     public bool TryAdmit(
@@ -358,15 +237,22 @@ internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
         // turns out to need it. The bound is over every sequence the emitter has.
         var bound = X86UnitEmitter.Bound(program);
 
-        if (bound > int.MaxValue || UbcX86Emitter.Write(program, identity, bound, length => meter.TryCharge(VmBudgetDimension.AllocatedBytes, length)) is not { } code)
+        string? refusal = null;
+
+        if (bound > int.MaxValue || form.Write(program, bound, length => meter.TryCharge(VmBudgetDimension.AllocatedBytes, length), out refusal) is not { } code)
         {
+            if (refusal is not null)
+            {
+                return false;
+            }
+
             exhausted = VmBudgetDimension.AllocatedBytes;
             return false;
         }
 
         if (emission.Bytes.Length == 0)
         {
-            if (emission.EmitterVersion != UbcX86Emitter.SemanticVersion || emission.Alignment != UbcX86Emitter.Alignment ||
+            if (emission.EmitterVersion != form.SemanticVersion || emission.Alignment != form.Alignment ||
                 emission.Symbols.Length != 0 || emission.ShapeHash != 0)
             {
                 return false;
@@ -376,7 +262,7 @@ internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
             return true;
         }
 
-        if (!UbcX86Emitter.Same(program, code, emission))
+        if (!form.Same(program, code, emission))
         {
             return false;
         }

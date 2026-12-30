@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   11
-// Annotated:        11/11
+// Relevant units:   15
+// Annotated:        15/15
 // Exempt:           1
-// Human-reviewed:   0/11
+// Human-reviewed:   0/15
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         12/12
+// Criteria:         14/14
 // Resource impact:  4/10 max
-// Unverified:       11
+// Unverified:       15
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -77,11 +77,48 @@ public sealed unsafe partial class VmNativePage
     }
 
     /// <summary>Makes the region readable and executable, and no longer writable.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=7C06EF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=C26532
     // Broiler-Falsified-If: this passes any protection that admits a write
     // Broiler-Human:        PENDING
     private static bool ArmUnix(byte* at, nuint bytes) =>
-        Protect(at, bytes, ProtReadExecute) == 0;
+        Protect(at, bytes, ProtReadExecute) == 0 && (!NeedsPublishing || Publish(at, bytes));
+
+    /// <summary>Whether the processor may run what lay at an address before it was written, until it is told otherwise. An x86-64 one may not.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=01E530
+    // Broiler-Falsified-If: it answers no on a processor that may run what lay at an address before
+    // Broiler-Human:        PENDING
+    internal static bool NeedsPublishing =>
+        System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture is not (System.Runtime.InteropServices.Architecture.X64 or System.Runtime.InteropServices.Architecture.X86);
+
+    /// <summary>Makes freshly written code visible to the instruction stream, or answers false where the system has no call for that.</summary>
+    /// <remarks>
+    /// <b>An arm64 processor fetches instructions through a cache of their own</b>, so what was written has to be cleaned out of the data cache and what was fetched before thrown away, with barriers behind both, before any of it
+    /// runs. No managed call does that. Apple's systems have one in their system library, and everywhere else it is in the compiler's own library, which .NET is linked with and so is there wherever .NET is. Where it is not, the
+    /// mapping is not armed: code that worked by luck would fail another day, on another core, and say nothing.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DBAC9A
+    // Broiler-Falsified-If: a mapping is armed on a processor that keeps instructions in a cache of their own, and neither call was made
+    // Broiler-Human:        PENDING
+    private static bool Publish(byte* at, nuint bytes)
+    {
+        try
+        {
+            if (System.OperatingSystem.IsMacOS() || System.OperatingSystem.IsIOS() || System.OperatingSystem.IsTvOS() || System.OperatingSystem.IsMacCatalyst())
+            {
+                InvalidateApple(at, bytes);
+            }
+            else
+            {
+                ClearCache(at, at + bytes);
+            }
+
+            return true;
+        }
+        catch (System.Exception failure) when (failure is System.DllNotFoundException or System.EntryPointNotFoundException)
+        {
+            return false;
+        }
+    }
 
     /// <summary>Unmaps the region.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=2252AF
@@ -104,6 +141,18 @@ public sealed unsafe partial class VmNativePage
     [System.Runtime.InteropServices.LibraryImport(
         "libc", EntryPoint = "mprotect", SetLastError = true)]
     private static partial int Protect(void* address, nuint length, int protect);
+
+    /// <summary>Cleans the data cache and throws away the instruction cache from one address up to another.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=AA7CB2
+    // Broiler-Human:        PENDING
+    [System.Runtime.InteropServices.LibraryImport("libgcc_s.so.1", EntryPoint = "__clear_cache")]
+    private static partial void ClearCache(void* begin, void* end);
+
+    /// <summary>The same, as Apple's systems name it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=39EC84
+    // Broiler-Human:        PENDING
+    [System.Runtime.InteropServices.LibraryImport("/usr/lib/libSystem.B.dylib", EntryPoint = "sys_icache_invalidate")]
+    private static partial void InvalidateApple(void* begin, nuint length);
 
     /// <summary>Removes a mapping.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=5B2FE6
