@@ -1,0 +1,541 @@
+﻿2026-12-30T18:15:44.5717327Z Current runner version: '2.338.2'
+2026-12-30T18:15:44.5739277Z ##[group]Runner Image Provisioner
+2026-12-30T18:15:44.5739862Z Hosted Compute Agent
+2026-12-30T18:15:44.5740186Z Version: 20261207.648
+2026-12-30T18:15:44.5740529Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-30T18:15:44.5740946Z Build Date: 2026-12-07T12:11:09Z
+2026-12-30T18:15:44.5741580Z Worker ID: {b1bba47c-4276-4f19-ae36-cde1e7f4a779}
+2026-12-30T18:15:44.5742010Z Region: westus3
+2026-12-30T18:15:44.5742368Z Cloud: Azure
+2026-12-30T18:15:44.5742696Z ##[endgroup]
+2026-12-30T18:15:44.5743506Z ##[group]Operating System
+2026-12-30T18:15:44.5743879Z Microsoft Windows Server 2025
+2026-12-30T18:15:44.5744211Z 10.0.26100
+2026-12-30T18:15:44.5744505Z Datacenter
+2026-12-30T18:15:44.5744795Z ##[endgroup]
+2026-12-30T18:15:44.5745099Z ##[group]Runner Image
+2026-12-30T18:15:44.5745425Z Image: windows-2025-vs2026
+2026-12-30T18:15:44.5745752Z Version: 20261213.340.1
+2026-12-30T18:15:44.5746758Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+2026-12-30T18:15:44.5747699Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+2026-12-30T18:15:44.5748250Z ##[endgroup]
+2026-12-30T18:15:44.5748912Z ##[group]GITHUB_TOKEN Permissions
+2026-12-30T18:15:44.5750328Z Contents: read
+2026-12-30T18:15:44.5750640Z Metadata: read
+2026-12-30T18:15:44.5750999Z ##[endgroup]
+2026-12-30T18:15:44.5752647Z Secret source: Actions
+2026-12-30T18:15:44.5753199Z Cache mode: write
+2026-12-30T18:15:44.5753667Z Prepare workflow directory
+2026-12-30T18:15:44.6041232Z Prepare all required actions
+2026-12-30T18:15:44.6078748Z Getting action download info
+2026-12-30T18:15:45.0537764Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-30T18:15:45.1308335Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-12-30T18:15:45.2184525Z Download action repository 'actions/setup-dotnet@v6' (SHA:0f4a354dd5547a28c70b7853dbd95d5b67886e73)
+2026-12-30T18:15:45.9156818Z Uses: Broiler-Platform/Broiler.VM/.github/workflows/broiler-vm-lane.yml@refs/heads/claude/intelligent-fermat-68anmi (47b12c68bf72f1db3f9f46f96fa2681095414099)
+2026-12-30T18:15:45.9159909Z ##[group] Inputs
+2026-12-30T18:15:45.9160895Z   matrix: {"include":[
+  {"os":"ubuntu-24.04","rid":"linux-x64"},
+  {"os":"windows-latest","rid":"win-x64"},
+  {"os":"ubuntu-24.04-arm","rid":"linux-arm64"},
+  {"os":"windows-11-arm","rid":"win-arm64"},
+  {"os":"macos-latest","rid":"osx-arm64"},
+  {"os":"macos-15-intel","rid":"osx-x64"}
+]}
+2026-12-30T18:15:45.9162262Z   fuzz-iterations: 25000
+2026-12-30T18:15:45.9162665Z   android: true
+2026-12-30T18:15:45.9163131Z   native-machines: ["ubuntu-24.04", "windows-latest", "ubuntu-24.04-arm", "windows-11-arm", "macos-latest"]
+2026-12-30T18:15:45.9163658Z   whole-test262: true
+2026-12-30T18:15:45.9163943Z   octane-benchmarks: 
+2026-12-30T18:15:45.9164209Z ##[endgroup]
+2026-12-30T18:15:45.9164514Z Complete job name: full / native form (windows-latest)
+2026-12-30T18:15:46.0336087Z ##[group]Run actions/checkout@v7
+2026-12-30T18:15:46.0338628Z with:
+2026-12-30T18:15:46.0338946Z   repository: Broiler-Platform/Broiler.VM
+2026-12-30T18:15:46.0342963Z   token: ***
+2026-12-30T18:15:46.0343213Z   ssh-strict: true
+2026-12-30T18:15:46.0343455Z   ssh-user: git
+2026-12-30T18:15:46.0343701Z   persist-credentials: true
+2026-12-30T18:15:46.0343970Z   clean: true
+2026-12-30T18:15:46.0344219Z   sparse-checkout-cone-mode: true
+2026-12-30T18:15:46.0344509Z   fetch-depth: 1
+2026-12-30T18:15:46.0344745Z   fetch-tags: false
+2026-12-30T18:15:46.0344991Z   show-progress: true
+2026-12-30T18:15:46.0345239Z   lfs: false
+2026-12-30T18:15:46.0345468Z   submodules: false
+2026-12-30T18:15:46.0345719Z   set-safe-directory: true
+2026-12-30T18:15:46.0346002Z   allow-unsafe-pr-checkout: false
+2026-12-30T18:15:46.0346552Z env:
+2026-12-30T18:15:46.0346798Z   DOTNET_NOLOGO: true
+2026-12-30T18:15:46.0348771Z   DOTNET_CLI_TELEMETRY_OPTOUT: true
+2026-12-30T18:15:46.0349134Z   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+2026-12-30T18:15:46.0349465Z ##[endgroup]
+2026-12-30T18:15:46.1565261Z Syncing repository: Broiler-Platform/Broiler.VM
+2026-12-30T18:15:46.1566482Z ##[group]Getting Git version info
+2026-12-30T18:15:46.1566857Z Working directory is 'D:\a\Broiler.VM\Broiler.VM'
+2026-12-30T18:15:46.2017905Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-30T18:15:46.4576365Z git version 2.56.1.windows.2
+2026-12-30T18:15:46.4638313Z ##[endgroup]
+2026-12-30T18:15:46.4643645Z Temporarily overriding HOME='D:\a\_temp\ed21353f-737e-487d-94e6-d51cf91aea08' before making global git config changes
+2026-12-30T18:15:46.4644742Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-30T18:15:46.4645734Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Broiler.VM\Broiler.VM
+2026-12-30T18:15:46.5148452Z Deleting the contents of 'D:\a\Broiler.VM\Broiler.VM'
+2026-12-30T18:15:46.5152293Z ##[group]Determining repository object format
+2026-12-30T18:15:46.5153870Z ##[endgroup]
+2026-12-30T18:15:46.5154260Z ##[group]Initializing the repository
+2026-12-30T18:15:46.5160718Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Broiler.VM\Broiler.VM
+2026-12-30T18:15:46.5775466Z Initialized empty Git repository in D:/a/Broiler.VM/Broiler.VM/.git/
+2026-12-30T18:15:46.5814326Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/Broiler-Platform/Broiler.VM
+2026-12-30T18:15:46.6382783Z ##[endgroup]
+2026-12-30T18:15:46.6383510Z ##[group]Disabling automatic garbage collection
+2026-12-30T18:15:46.6384305Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-30T18:15:46.6693360Z ##[endgroup]
+2026-12-30T18:15:46.6694031Z ##[group]Setting up auth
+2026-12-30T18:15:46.6694536Z Removing SSH command configuration
+2026-12-30T18:15:46.6701541Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T18:15:46.7003722Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-30T18:15:47.8862005Z Removing HTTP extra header
+2026-12-30T18:15:47.8869449Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T18:15:47.9154738Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-30T18:15:48.3245229Z Removing includeIf entries pointing to credentials config files
+2026-12-30T18:15:48.3255669Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T18:15:48.3557708Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-30T18:15:48.7693880Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-1728eeb8-01bf-41e0-8683-6f15956c3540.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-30T18:15:48.7982415Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/Broiler.VM/Broiler.VM/.git.path D:\a\_temp\git-credentials-1728eeb8-01bf-41e0-8683-6f15956c3540.config
+2026-12-30T18:15:48.8261806Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/Broiler.VM/Broiler.VM/.git/worktrees/*.path D:\a\_temp\git-credentials-1728eeb8-01bf-41e0-8683-6f15956c3540.config
+2026-12-30T18:15:48.8582467Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1728eeb8-01bf-41e0-8683-6f15956c3540.config
+2026-12-30T18:15:48.8873366Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1728eeb8-01bf-41e0-8683-6f15956c3540.config
+2026-12-30T18:15:48.9150492Z ##[endgroup]
+2026-12-30T18:15:48.9150852Z ##[group]Fetching the repository
+2026-12-30T18:15:48.9160303Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +47b12c68bf72f1db3f9f46f96fa2681095414099:refs/remotes/origin/claude/intelligent-fermat-68anmi
+2026-12-30T18:15:51.3796814Z From https://github.com/Broiler-Platform/Broiler.VM
+2026-12-30T18:15:51.3797784Z  * [new ref]         47b12c68bf72f1db3f9f46f96fa2681095414099 -> origin/claude/intelligent-fermat-68anmi
+2026-12-30T18:15:51.3841646Z [command]"C:\Program Files\Git\bin\git.exe" branch --list --remote origin/claude/intelligent-fermat-68anmi
+2026-12-30T18:15:51.4161919Z   origin/claude/intelligent-fermat-68anmi
+2026-12-30T18:15:51.4201266Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse refs/remotes/origin/claude/intelligent-fermat-68anmi
+2026-12-30T18:15:51.4476632Z 47b12c68bf72f1db3f9f46f96fa2681095414099
+2026-12-30T18:15:51.4504360Z ##[endgroup]
+2026-12-30T18:15:51.4504648Z ##[group]Determining the checkout info
+2026-12-30T18:15:51.4505628Z ##[endgroup]
+2026-12-30T18:15:51.4512830Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-30T18:15:51.4885792Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-30T18:15:51.5153199Z ##[group]Checking out the ref
+2026-12-30T18:15:51.5161034Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B claude/intelligent-fermat-68anmi refs/remotes/origin/claude/intelligent-fermat-68anmi
+2026-12-30T18:15:52.5958124Z Updating files:  58% (5459/9315)
+2026-12-30T18:15:52.6064130Z Updating files:  59% (5496/9315)
+2026-12-30T18:15:52.6149452Z Updating files:  60% (5589/9315)
+2026-12-30T18:15:52.6546350Z Updating files:  61% (5683/9315)
+2026-12-30T18:15:52.6634818Z Updating files:  62% (5776/9315)
+2026-12-30T18:15:52.6717508Z Updating files:  63% (5869/9315)
+2026-12-30T18:15:52.6809051Z Updating files:  64% (5962/9315)
+2026-12-30T18:15:52.6900676Z Updating files:  65% (6055/9315)
+2026-12-30T18:15:52.6985128Z Updating files:  66% (6148/9315)
+2026-12-30T18:15:52.7076377Z Updating files:  67% (6242/9315)
+2026-12-30T18:15:52.7169536Z Updating files:  68% (6335/9315)
+2026-12-30T18:15:52.7258856Z Updating files:  69% (6428/9315)
+2026-12-30T18:15:52.7355712Z Updating files:  70% (6521/9315)
+2026-12-30T18:15:52.7440061Z Updating files:  71% (6614/9315)
+2026-12-30T18:15:52.7522121Z Updating files:  72% (6707/9315)
+2026-12-30T18:15:52.7611448Z Updating files:  73% (6800/9315)
+2026-12-30T18:15:52.7694004Z Updating files:  74% (6894/9315)
+2026-12-30T18:15:52.7777625Z Updating files:  75% (6987/9315)
+2026-12-30T18:15:52.7863728Z Updating files:  76% (7080/9315)
+2026-12-30T18:15:52.7948436Z Updating files:  77% (7173/9315)
+2026-12-30T18:15:52.8032790Z Updating files:  78% (7266/9315)
+2026-12-30T18:15:52.8122163Z Updating files:  79% (7359/9315)
+2026-12-30T18:15:52.8206410Z Updating files:  80% (7452/9315)
+2026-12-30T18:15:52.8297290Z Updating files:  81% (7546/9315)
+2026-12-30T18:15:52.8398077Z Updating files:  82% (7639/9315)
+2026-12-30T18:15:52.8484958Z Updating files:  83% (7732/9315)
+2026-12-30T18:15:52.8572185Z Updating files:  84% (7825/9315)
+2026-12-30T18:15:52.8680497Z Updating files:  85% (7918/9315)
+2026-12-30T18:15:52.8767548Z Updating files:  86% (8011/9315)
+2026-12-30T18:15:52.8854272Z Updating files:  87% (8105/9315)
+2026-12-30T18:15:52.8993132Z Updating files:  88% (8198/9315)
+2026-12-30T18:15:52.9070627Z Updating files:  89% (8291/9315)
+2026-12-30T18:15:52.9199531Z Updating files:  90% (8384/9315)
+2026-12-30T18:15:52.9283056Z Updating files:  91% (8477/9315)
+2026-12-30T18:15:52.9395540Z Updating files:  92% (8570/9315)
+2026-12-30T18:15:52.9543020Z Updating files:  93% (8663/9315)
+2026-12-30T18:15:52.9639377Z Updating files:  94% (8757/9315)
+2026-12-30T18:15:53.1063136Z Updating files:  95% (8850/9315)
+2026-12-30T18:15:53.1490185Z Updating files:  96% (8943/9315)
+2026-12-30T18:15:53.1578560Z Updating files:  97% (9036/9315)
+2026-12-30T18:15:53.1718475Z Updating files:  98% (9129/9315)
+2026-12-30T18:15:53.1767263Z Updating files:  99% (9222/9315)
+2026-12-30T18:15:53.1767547Z Updating files: 100% (9315/9315)
+2026-12-30T18:15:53.1767788Z Updating files: 100% (9315/9315), done.
+2026-12-30T18:15:53.1946225Z Switched to a new branch 'claude/intelligent-fermat-68anmi'
+2026-12-30T18:15:53.1996130Z branch 'claude/intelligent-fermat-68anmi' set up to track 'origin/claude/intelligent-fermat-68anmi'.
+2026-12-30T18:15:53.2103814Z ##[endgroup]
+2026-12-30T18:15:53.2461006Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-30T18:15:53.2696649Z 47b12c68bf72f1db3f9f46f96fa2681095414099
+2026-12-30T18:15:53.3057095Z ##[group]Run actions/setup-python@v6
+2026-12-30T18:15:53.3057299Z with:
+2026-12-30T18:15:53.3057421Z   python-version: 3.12
+2026-12-30T18:15:53.3057550Z   check-latest: false
+2026-12-30T18:15:53.3058928Z   token: ***
+2026-12-30T18:15:53.3059055Z   update-environment: true
+2026-12-30T18:15:53.3059200Z   allow-prereleases: false
+2026-12-30T18:15:53.3059336Z   freethreaded: false
+2026-12-30T18:15:53.3059456Z env:
+2026-12-30T18:15:53.3059562Z   DOTNET_NOLOGO: true
+2026-12-30T18:15:53.3059700Z   DOTNET_CLI_TELEMETRY_OPTOUT: true
+2026-12-30T18:15:53.3060015Z   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+2026-12-30T18:15:53.3060170Z ##[endgroup]
+2026-12-30T18:15:53.4225658Z ##[group]Installed versions
+2026-12-30T18:15:53.4294635Z Successfully set up CPython (3.12.10)
+2026-12-30T18:15:53.4295098Z ##[endgroup]
+2026-12-30T18:15:53.4542231Z ##[group]Run actions/setup-dotnet@v6
+2026-12-30T18:15:53.4542426Z with:
+2026-12-30T18:15:53.4542550Z   dotnet-version: 10.0.4xx
+2026-12-30T18:15:53.4542710Z   skip-lts-prepass: false
+2026-12-30T18:15:53.4542836Z   cache: false
+2026-12-30T18:15:53.4542943Z env:
+2026-12-30T18:15:53.4543045Z   DOTNET_NOLOGO: true
+2026-12-30T18:15:53.4543173Z   DOTNET_CLI_TELEMETRY_OPTOUT: true
+2026-12-30T18:15:53.4543329Z   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+2026-12-30T18:15:53.4543528Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:15:53.4543800Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-30T18:15:53.4544056Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:15:53.4544287Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:15:53.4544514Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:15:53.4544697Z ##[endgroup]
+2026-12-30T18:15:53.6435972Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\v6\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Runtime dotnet -Channel LTS
+2026-12-30T18:15:54.8101881Z dotnet-install: .NET Core Runtime with version '10.0.16' is already installed.
+2026-12-30T18:15:54.9126029Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\v6\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Channel 10.0.4xx
+2026-12-30T18:15:55.7096768Z dotnet-install: .NET Core SDK with version '10.0.405' is already installed.
+2026-12-30T18:15:55.7955120Z ##[group]Run dotnet build src/compositions/Broiler.VM.Composition.Ubc.Fixture -c Release --nologo
+2026-12-30T18:15:55.7955742Z [36;1mdotnet build src/compositions/Broiler.VM.Composition.Ubc.Fixture -c Release --nologo[0m
+2026-12-30T18:15:55.7956236Z [36;1mdotnet build src/compositions/Broiler.VM.Composition.WebAssembly.Harness -c Release --nologo[0m
+2026-12-30T18:15:55.7956768Z [36;1mdotnet build src/compositions/Broiler.VM.Composition.JavaScript.Cli -c Release --nologo[0m
+2026-12-30T18:15:55.7957364Z [36;1mdotnet build src/compositions/Broiler.VM.Composition.JavaScript.Conformance -c Release --nologo[0m
+2026-12-30T18:15:55.8298641Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-30T18:15:55.8298887Z env:
+2026-12-30T18:15:55.8299017Z   DOTNET_NOLOGO: true
+2026-12-30T18:15:55.8299154Z   DOTNET_CLI_TELEMETRY_OPTOUT: true
+2026-12-30T18:15:55.8299318Z   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+2026-12-30T18:15:55.8299592Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:15:55.8299853Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-30T18:15:55.8300113Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:15:55.8300347Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:15:55.8300578Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:15:55.8300782Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-30T18:15:55.8300939Z ##[endgroup]
+2026-12-30T18:16:01.2334337Z   Determining projects to restore...
+2026-12-30T18:16:04.5561194Z   Restored D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Emitter.X86\Broiler.VM.Emitter.X86.csproj (in 1.94 sec).
+2026-12-30T18:16:04.5619949Z   Restored D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Ubc\Broiler.VM.Ubc.csproj (in 2.09 sec).
+2026-12-30T18:16:04.5656451Z   Restored D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Emitter.Bytecode\Broiler.VM.Emitter.Bytecode.csproj (in 2.09 sec).
+2026-12-30T18:16:04.5696204Z   Restored D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Binary\Broiler.VM.Binary.csproj (in 1 ms).
+2026-12-30T18:16:04.5747257Z   Restored D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Abstractions\Broiler.VM.Abstractions.csproj (in 0.8 ms).
+2026-12-30T18:16:04.5799238Z   Restored D:\a\Broiler.VM\Broiler.VM\src\tests\Com.Example.Tally\Com.Example.Tally.csproj (in 2 ms).
+2026-12-30T18:16:04.5848549Z   Restored D:\a\Broiler.VM\Broiler.VM\src\tests\Com.Example.Ledger\Com.Example.Ledger.csproj (in 2 ms).
+2026-12-30T18:16:04.5910199Z   Restored D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Runtime\Broiler.VM.Runtime.csproj (in 1 ms).
+2026-12-30T18:16:04.5955393Z   Restored D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.MachineCode\Broiler.VM.Profile.MachineCode.csproj (in 2 ms).
+2026-12-30T18:16:08.3846737Z   Restored D:\a\Broiler.VM\Broiler.VM\src\compositions\Broiler.VM.Composition.Ubc.Fixture\Broiler.VM.Composition.Ubc.Fixture.csproj (in 5.91 sec).
+2026-12-30T18:16:14.6549767Z   Broiler.VM.Binary -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Binary\bin\Release\net10.0\Broiler.VM.Binary.dll
+2026-12-30T18:16:14.6550619Z   Broiler.VM.Abstractions -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Abstractions\bin\Release\net10.0\Broiler.VM.Abstractions.dll
+2026-12-30T18:16:16.5741969Z   Broiler.VM.Ubc -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Ubc\bin\Release\net10.0\Broiler.VM.Ubc.dll
+2026-12-30T18:16:18.4833456Z   Broiler.VM.Emitter.X86 -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Emitter.X86\bin\Release\net10.0\Broiler.VM.Emitter.X86.dll
+2026-12-30T18:16:18.4919039Z   Broiler.VM.Profile.MachineCode -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.MachineCode\bin\Release\net10.0\Broiler.VM.Profile.MachineCode.dll
+2026-12-30T18:16:18.4989417Z   Broiler.VM.Emitter.Bytecode -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Emitter.Bytecode\bin\Release\net10.0\Broiler.VM.Emitter.Bytecode.dll
+2026-12-30T18:16:18.5149243Z   Com.Example.Ledger -> D:\a\Broiler.VM\Broiler.VM\src\tests\Com.Example.Ledger\bin\Release\net10.0\Com.Example.Ledger.dll
+2026-12-30T18:16:19.2277653Z   Broiler.VM.Runtime -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Runtime\bin\Release\net10.0\Broiler.VM.Runtime.dll
+2026-12-30T18:16:21.0868777Z   Com.Example.Tally -> D:\a\Broiler.VM\Broiler.VM\src\tests\Com.Example.Tally\bin\Release\net10.0\Com.Example.Tally.dll
+2026-12-30T18:16:22.4954469Z   Broiler.VM.Composition.Ubc.Fixture -> D:\a\Broiler.VM\Broiler.VM\src\compositions\Broiler.VM.Composition.Ubc.Fixture\bin\Release\net10.0\Broiler.VM.Composition.Ubc.Fixture.dll
+2026-12-30T18:16:22.5102564Z 
+2026-12-30T18:16:22.5107404Z Build succeeded.
+2026-12-30T18:16:22.5113631Z     0 Warning(s)
+2026-12-30T18:16:22.5113829Z     0 Error(s)
+2026-12-30T18:16:22.5114972Z 
+2026-12-30T18:16:22.5115118Z Time Elapsed 00:00:23.47
+2026-12-30T18:16:23.1214123Z   Determining projects to restore...
+2026-12-30T18:16:24.3110879Z   Restored D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.WebAssembly\Broiler.VM.Profile.WebAssembly.csproj (in 302 ms).
+2026-12-30T18:16:24.3611025Z   Restored D:\a\Broiler.VM\Broiler.VM\src\compositions\Broiler.VM.Composition.WebAssembly.Harness\Broiler.VM.Composition.WebAssembly.Harness.csproj (in 780 ms).
+2026-12-30T18:16:24.3670612Z   7 of 9 projects are up-to-date for restore.
+2026-12-30T18:16:24.7680760Z   Broiler.VM.Binary -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Binary\bin\Release\net10.0\Broiler.VM.Binary.dll
+2026-12-30T18:16:24.8109421Z   Broiler.VM.Abstractions -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Abstractions\bin\Release\net10.0\Broiler.VM.Abstractions.dll
+2026-12-30T18:16:24.9397980Z   Broiler.VM.Profile.MachineCode -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.MachineCode\bin\Release\net10.0\Broiler.VM.Profile.MachineCode.dll
+2026-12-30T18:16:24.9468848Z   Broiler.VM.Runtime -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Runtime\bin\Release\net10.0\Broiler.VM.Runtime.dll
+2026-12-30T18:16:25.0291860Z   Broiler.VM.Ubc -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Ubc\bin\Release\net10.0\Broiler.VM.Ubc.dll
+2026-12-30T18:16:26.5487860Z   Broiler.VM.Emitter.X86 -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Emitter.X86\bin\Release\net10.0\Broiler.VM.Emitter.X86.dll
+2026-12-30T18:16:26.5577757Z   Broiler.VM.Profile.WebAssembly -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.WebAssembly\bin\Release\net10.0\Broiler.VM.Profile.WebAssembly.dll
+2026-12-30T18:16:26.6310278Z   Broiler.VM.Emitter.Bytecode -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Emitter.Bytecode\bin\Release\net10.0\Broiler.VM.Emitter.Bytecode.dll
+2026-12-30T18:16:28.8616882Z   Broiler.VM.Composition.WebAssembly.Harness -> D:\a\Broiler.VM\Broiler.VM\src\compositions\Broiler.VM.Composition.WebAssembly.Harness\bin\Release\net10.0\Broiler.VM.Composition.WebAssembly.Harness.dll
+2026-12-30T18:16:28.8723748Z 
+2026-12-30T18:16:28.8728730Z Build succeeded.
+2026-12-30T18:16:28.8729096Z     0 Warning(s)
+2026-12-30T18:16:28.8729266Z     0 Error(s)
+2026-12-30T18:16:28.8730877Z 
+2026-12-30T18:16:28.8731166Z Time Elapsed 00:00:06.16
+2026-12-30T18:16:29.3738381Z   Determining projects to restore...
+2026-12-30T18:16:30.7456725Z   Restored D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.JavaScript\Broiler.VM.Profile.JavaScript.csproj (in 782 ms).
+2026-12-30T18:16:30.7458982Z   Restored D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.JavaScript.Compiler\Broiler.VM.Profile.JavaScript.Compiler.csproj (in 903 ms).
+2026-12-30T18:16:30.7460211Z   Restored D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.JavaScript.Format\Broiler.VM.Profile.JavaScript.Format.csproj (in 730 ms).
+2026-12-30T18:16:30.7471082Z   Restored D:\a\Broiler.VM\Broiler.VM\src\compositions\Broiler.VM.Composition.JavaScript.Cli\Broiler.VM.Composition.JavaScript.Cli.csproj (in 786 ms).
+2026-12-30T18:16:30.7506850Z   7 of 11 projects are up-to-date for restore.
+2026-12-30T18:16:31.1329099Z   Broiler.VM.Binary -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Binary\bin\Release\net10.0\Broiler.VM.Binary.dll
+2026-12-30T18:16:31.1371645Z   Broiler.VM.Abstractions -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Abstractions\bin\Release\net10.0\Broiler.VM.Abstractions.dll
+2026-12-30T18:16:35.3441097Z   Broiler.VM.Profile.JavaScript.Format -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.JavaScript.Format\bin\Release\net10.0\Broiler.VM.Profile.JavaScript.Format.dll
+2026-12-30T18:16:36.7768072Z   Broiler.VM.Ubc -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Ubc\bin\Release\net10.0\Broiler.VM.Ubc.dll
+2026-12-30T18:16:36.7907587Z   Broiler.VM.Runtime -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Runtime\bin\Release\net10.0\Broiler.VM.Runtime.dll
+2026-12-30T18:16:36.7955745Z   Broiler.VM.Profile.MachineCode -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.MachineCode\bin\Release\net10.0\Broiler.VM.Profile.MachineCode.dll
+2026-12-30T18:16:36.7993383Z   Broiler.VM.Profile.JavaScript.Compiler -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.JavaScript.Compiler\bin\Release\net10.0\Broiler.VM.Profile.JavaScript.Compiler.dll
+2026-12-30T18:16:38.1906861Z   Broiler.VM.Emitter.Bytecode -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Emitter.Bytecode\bin\Release\net10.0\Broiler.VM.Emitter.Bytecode.dll
+2026-12-30T18:16:38.1931970Z   Broiler.VM.Emitter.X86 -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Emitter.X86\bin\Release\net10.0\Broiler.VM.Emitter.X86.dll
+2026-12-30T18:16:43.8563807Z   Broiler.VM.Profile.JavaScript -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.JavaScript\bin\Release\net10.0\Broiler.VM.Profile.JavaScript.dll
+2026-12-30T18:16:44.9147599Z   Broiler.VM.Composition.JavaScript.Cli -> D:\a\Broiler.VM\Broiler.VM\src\compositions\Broiler.VM.Composition.JavaScript.Cli\bin\Release\net10.0\Broiler.VM.Composition.JavaScript.Cli.dll
+2026-12-30T18:16:44.9291077Z 
+2026-12-30T18:16:44.9296358Z Build succeeded.
+2026-12-30T18:16:44.9296752Z     0 Warning(s)
+2026-12-30T18:16:44.9296946Z     0 Error(s)
+2026-12-30T18:16:44.9298323Z 
+2026-12-30T18:16:44.9298602Z Time Elapsed 00:00:15.85
+2026-12-30T18:16:45.4840984Z   Determining projects to restore...
+2026-12-30T18:16:46.7687818Z   Restored D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.JavaScript.Intl\Broiler.VM.Profile.JavaScript.Intl.csproj (in 656 ms).
+2026-12-30T18:16:46.7737787Z   Restored D:\a\Broiler.VM\Broiler.VM\src\compositions\Broiler.VM.Composition.JavaScript.Conformance\Broiler.VM.Composition.JavaScript.Conformance.csproj (in 603 ms).
+2026-12-30T18:16:46.7772829Z   10 of 12 projects are up-to-date for restore.
+2026-12-30T18:16:47.1962285Z   Broiler.VM.Binary -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Binary\bin\Release\net10.0\Broiler.VM.Binary.dll
+2026-12-30T18:16:47.2208707Z   Broiler.VM.Abstractions -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Abstractions\bin\Release\net10.0\Broiler.VM.Abstractions.dll
+2026-12-30T18:16:47.3312654Z   Broiler.VM.Profile.JavaScript.Format -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.JavaScript.Format\bin\Release\net10.0\Broiler.VM.Profile.JavaScript.Format.dll
+2026-12-30T18:16:48.4666416Z   Broiler.VM.Profile.JavaScript.Compiler -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.JavaScript.Compiler\bin\Release\net10.0\Broiler.VM.Profile.JavaScript.Compiler.dll
+2026-12-30T18:16:48.4845023Z   Broiler.VM.Profile.MachineCode -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.MachineCode\bin\Release\net10.0\Broiler.VM.Profile.MachineCode.dll
+2026-12-30T18:16:48.4850944Z   Broiler.VM.Ubc -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Ubc\bin\Release\net10.0\Broiler.VM.Ubc.dll
+2026-12-30T18:16:48.6679573Z   Broiler.VM.Emitter.Bytecode -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Emitter.Bytecode\bin\Release\net10.0\Broiler.VM.Emitter.Bytecode.dll
+2026-12-30T18:16:48.6771366Z   Broiler.VM.Profile.JavaScript -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.JavaScript\bin\Release\net10.0\Broiler.VM.Profile.JavaScript.dll
+2026-12-30T18:16:49.2297664Z   Broiler.VM.Profile.JavaScript.Intl -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Profile.JavaScript.Intl\bin\Release\net10.0\Broiler.VM.Profile.JavaScript.Intl.dll
+2026-12-30T18:16:49.2389050Z   Broiler.VM.Runtime -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Runtime\bin\Release\net10.0\Broiler.VM.Runtime.dll
+2026-12-30T18:16:49.3157788Z   Broiler.VM.Emitter.X86 -> D:\a\Broiler.VM\Broiler.VM\src\Broiler.VM.Emitter.X86\bin\Release\net10.0\Broiler.VM.Emitter.X86.dll
+2026-12-30T18:16:50.9601441Z   Broiler.VM.Composition.JavaScript.Conformance -> D:\a\Broiler.VM\Broiler.VM\src\compositions\Broiler.VM.Composition.JavaScript.Conformance\bin\Release\net10.0\Broiler.VM.Composition.JavaScript.Conformance.dll
+2026-12-30T18:16:50.9729934Z 
+2026-12-30T18:16:50.9737265Z Build succeeded.
+2026-12-30T18:16:50.9737690Z     0 Warning(s)
+2026-12-30T18:16:50.9738006Z     0 Error(s)
+2026-12-30T18:16:50.9739779Z 
+2026-12-30T18:16:50.9740062Z Time Elapsed 00:00:05.80
+2026-12-30T18:16:51.0930602Z ##[group]Run $exe = 'src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli.exe'
+2026-12-30T18:16:51.0931264Z [36;1m$exe = 'src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli.exe'[0m
+2026-12-30T18:16:51.0931859Z [36;1m$host1 = Start-Process $exe -ArgumentList '--native', '--fuel', '100000000000', 'src/tests/cli/limits/a-loop-that-does-not-end.js' -PassThru -WindowStyle Hidden[0m
+2026-12-30T18:16:51.0932259Z [36;1mStart-Sleep -Seconds 3[0m
+2026-12-30T18:16:51.0932492Z [36;1m(Get-ProcessMitigation -Id $host1.Id).UserShadowStack | Format-List[0m
+2026-12-30T18:16:51.0932795Z [36;1mStop-Process -Id $host1.Id -Force -ErrorAction SilentlyContinue[0m
+2026-12-30T18:16:51.0994517Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-30T18:16:51.0994860Z env:
+2026-12-30T18:16:51.0995060Z   DOTNET_NOLOGO: true
+2026-12-30T18:16:51.0995332Z   DOTNET_CLI_TELEMETRY_OPTOUT: true
+2026-12-30T18:16:51.0995593Z   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+2026-12-30T18:16:51.0995921Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:16:51.0996359Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-30T18:16:51.0996795Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:16:51.0997177Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:16:51.0997551Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:16:51.0997873Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-30T18:16:51.0998121Z ##[endgroup]
+2026-12-30T18:16:54.7403450Z 
+2026-12-30T18:16:54.7505626Z [32;1mUserShadowStack              : [0mON
+2026-12-30T18:16:54.7506093Z [32;1mUserShadowStackStrictMode    : [0mOFF
+2026-12-30T18:16:54.7506459Z [32;1mAuditUserShadowStack         : [0mOFF
+2026-12-30T18:16:54.7506848Z [32;1mSetContextIpValidation       : [0mON
+2026-12-30T18:16:54.7507215Z [32;1mAuditSetContextIpValidation  : [0mOFF
+2026-12-30T18:16:54.7507562Z [32;1mBlockNonCetBinaries          : [0mOFF
+2026-12-30T18:16:54.7507913Z [32;1mBlockNonCetBinariesNonEhcont : [0mOFF
+2026-12-30T18:16:54.7508274Z [32;1mAuditBlockNonCetBinaries     : [0mOFF
+2026-12-30T18:16:54.7508477Z 
+2026-12-30T18:16:54.8238348Z ##[group]Run $name = 'Broiler.VM.Composition.JavaScript.Cli.exe'
+2026-12-30T18:16:54.8238744Z [36;1m$name = 'Broiler.VM.Composition.JavaScript.Cli.exe'[0m
+2026-12-30T18:16:54.8239088Z [36;1m$exe = "src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/$name"[0m
+2026-12-30T18:16:54.8239490Z [36;1mSet-ProcessMitigation -Name $name -Enable UserShadowStack, UserShadowStackStrictMode[0m
+2026-12-30T18:16:54.8240010Z [36;1m$host1 = Start-Process $exe -ArgumentList '--ubc', '--fuel', '100000000000', 'src/tests/cli/limits/a-loop-that-does-not-end.js' -PassThru -WindowStyle Hidden[0m
+2026-12-30T18:16:54.8240421Z [36;1mStart-Sleep -Seconds 3[0m
+2026-12-30T18:16:54.8240657Z [36;1m(Get-ProcessMitigation -Id $host1.Id).UserShadowStack | Format-List[0m
+2026-12-30T18:16:54.8240939Z [36;1mStop-Process -Id $host1.Id -Force -ErrorAction SilentlyContinue[0m
+2026-12-30T18:16:54.8241287Z [36;1mpython eng/check-native-programs.py --programs 48 --fuel-every 0 --jobs 4[0m
+2026-12-30T18:16:54.8241533Z [36;1m$code = $LASTEXITCODE[0m
+2026-12-30T18:16:54.8241760Z [36;1mSet-ProcessMitigation -Name $name -Disable UserShadowStackStrictMode[0m
+2026-12-30T18:16:54.8241993Z [36;1mexit $code[0m
+2026-12-30T18:16:54.8315608Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-30T18:16:54.8316147Z env:
+2026-12-30T18:16:54.8316276Z   DOTNET_NOLOGO: true
+2026-12-30T18:16:54.8316682Z   DOTNET_CLI_TELEMETRY_OPTOUT: true
+2026-12-30T18:16:54.8316925Z   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+2026-12-30T18:16:54.8317152Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:16:54.8317436Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-30T18:16:54.8317710Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:16:54.8317955Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:16:54.8318203Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:16:54.8318415Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-30T18:16:54.8318568Z ##[endgroup]
+2026-12-30T18:16:58.3306202Z 
+2026-12-30T18:16:58.3415356Z [32;1mUserShadowStack              : [0mON
+2026-12-30T18:16:58.3415819Z [32;1mUserShadowStackStrictMode    : [0mON
+2026-12-30T18:16:58.3416265Z [32;1mAuditUserShadowStack         : [0mOFF
+2026-12-30T18:16:58.3416638Z [32;1mSetContextIpValidation       : [0mON
+2026-12-30T18:16:58.3417083Z [32;1mAuditSetContextIpValidation  : [0mOFF
+2026-12-30T18:16:58.3417423Z [32;1mBlockNonCetBinaries          : [0mOFF
+2026-12-30T18:16:58.3417844Z [32;1mBlockNonCetBinariesNonEhcont : [0mOFF
+2026-12-30T18:16:58.3418164Z [32;1mAuditBlockNonCetBinaries     : [0mOFF
+2026-12-30T18:16:58.3418340Z 
+2026-12-30T18:18:55.2175362Z 20 loops of what emitted code does itself, 0 leave it
+2026-12-30T18:18:55.2175727Z 12 programs of stacks, uncaught errors and endless loops, compared between the forms
+2026-12-30T18:18:55.2176122Z 44 programs that enter, leave and resume frames in every way there is, compared between the forms
+2026-12-30T18:18:55.2176444Z 48 programs, 13663 lines printed by them, 0 differ between the forms
+2026-12-30T18:18:55.2712915Z ##[group]Run python eng/check-native-form.py fixture
+2026-12-30T18:18:55.2713194Z [36;1mpython eng/check-native-form.py fixture[0m
+2026-12-30T18:18:55.2766759Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-30T18:18:55.2766989Z env:
+2026-12-30T18:18:55.2767121Z   DOTNET_NOLOGO: true
+2026-12-30T18:18:55.2767259Z   DOTNET_CLI_TELEMETRY_OPTOUT: true
+2026-12-30T18:18:55.2767425Z   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+2026-12-30T18:18:55.2767634Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:18:55.2767911Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-30T18:18:55.2768179Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:18:55.2768413Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:18:55.2768647Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:18:55.2768897Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-30T18:18:55.2769057Z ##[endgroup]
+2026-12-30T18:18:55.5378916Z == fixture
+2026-12-30T18:19:07.7225282Z   ok   native-emission-deterministic: 45 emissions, each written twice alike
+2026-12-30T18:19:07.7226140Z   ok   native-damaged-emission-refused: 221 one-bit changes refused; without its emission the artifact answered 'refused InvalidArtifact InconsistentStructure 3702'
+2026-12-30T18:19:07.7227539Z   ok   native-program-corpus: 15 programs answered their transcripts as x86-64-win64; 19 refused for an instruction with no native form, each by its name
+2026-12-30T18:19:07.7228306Z   ok   native-fuel-parity: 3000 runs at ceilings from 1 to 5000 gave one verdict in both forms
+2026-12-30T18:19:07.7229367Z   ok   native-unrunnable-refused: x86-64-sysv verified here and answered 'instantiation ProfileFault UnsatisfiedHostAssumption'; with no executable memory x86-64-win64 answered 'instantiation ProfileFault UnsatisfiedHostAssumption'
+2026-12-30T18:19:07.7230734Z   ok   native-deferred: 16 programs with their code left to the verifier answered their transcripts; 18 one-bit changes refused
+2026-12-30T18:19:07.7231470Z   ok   native-counts: 1001189 emitted and 99 routine add up to the loop's own count, program by program, and none was dispatched
+2026-12-30T18:19:07.7233589Z   ok   native-stack-walks-through: the system unwinds the code from each instruction of its entry and from behind it to the caller, with every register the caller had; the run answered 'exhausted Fuel'
+2026-12-30T18:19:07.7234469Z   ok   native-primitives: 85702 answers of 123 primitives are the table's, bit for bit
+2026-12-30T18:19:07.7235091Z   ok   native-random-programs: 3000 programs at three ceilings each: 2914 finished, 86 trapped, no answer differed
+2026-12-30T18:19:07.7236665Z   ok   native-random-modules: 4000 programs of several units under four ceilings each: 5268 ResourceExhaustion AllowanceExhausted Fuel, 6182 ResourceExhaustion CeilingReached CallDepth, 2530 finished, 204 trap 0.0, 78 trap 1.1, 57 trap 1.2, 106 trap 1.21, 68 trap 1.22, 141 trap 1.23, 264 trap 1.4, 1102 trap 1.8; 44624865 emitted, 1003641 routine, 0 dispatched
+2026-12-30T18:19:07.7238301Z   ok   native-random-patterns: 6000 patterns looked for 36000 times gave one answer and one account: 12016 Match, 22468 None, 383 Ways, 410 Writes, 723 spent
+2026-12-30T18:19:07.7239237Z   ok   native-writes-beside-references: 1936 times over 4096 values while 5953 collections ran: 0 lost an object, a number or a tag
+2026-12-30T18:19:07.7240506Z   broiler-vm-composition-ubc-fixture: 28 checks passed, core contract version 1, universal bytecode contract version 10
+2026-12-30T18:19:07.7241016Z == fixture passed in 12s
+2026-12-30T18:19:07.7241277Z the native form answered every check run
+2026-12-30T18:19:07.8187980Z ##[group]Run python eng/check-native-form.py wasm wasm-spec
+2026-12-30T18:19:07.8188300Z [36;1mpython eng/check-native-form.py wasm wasm-spec[0m
+2026-12-30T18:19:07.8242119Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-30T18:19:07.8242348Z env:
+2026-12-30T18:19:07.8242482Z   DOTNET_NOLOGO: true
+2026-12-30T18:19:07.8242628Z   DOTNET_CLI_TELEMETRY_OPTOUT: true
+2026-12-30T18:19:07.8242812Z   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+2026-12-30T18:19:07.8243030Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:19:07.8243537Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-30T18:19:07.8243831Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:19:07.8244090Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:19:07.8244336Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:19:07.8244608Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-30T18:19:07.8244764Z ##[endgroup]
+2026-12-30T18:19:08.0843731Z == wasm
+2026-12-30T18:19:08.8232264Z   # form x86-64-win64
+2026-12-30T18:19:08.8232855Z   broiler-wasm-harness: every check passed, core contract version 1
+2026-12-30T18:19:08.8233285Z   # instructions emitted=1139994 routine=51975 dispatched=0
+2026-12-30T18:19:08.8233597Z == wasm passed in 1s
+2026-12-30T18:19:08.8233845Z == wasm-spec
+2026-12-30T18:19:11.0094660Z   # instructions emitted=0 routine=0 dispatched=9073824
+2026-12-30T18:19:11.0095094Z   # form x86-64-win64
+2026-12-30T18:19:11.0095366Z   # instructions emitted=9049266 routine=24558 dispatched=0
+2026-12-30T18:19:11.0095747Z   19261 verdicts, 0 differ between the forms
+2026-12-30T18:19:11.0096135Z   9073824 instructions in the bytecode form, 9073824 in the native one
+2026-12-30T18:19:11.0096516Z   0 of the native form's were dispatched
+2026-12-30T18:19:11.0096792Z == wasm-spec passed in 2s
+2026-12-30T18:19:11.0097076Z the native form answered every check run
+2026-12-30T18:19:11.1270948Z ##[group]Run python eng/check-native-form.py cli
+2026-12-30T18:19:11.1271277Z [36;1mpython eng/check-native-form.py cli[0m
+2026-12-30T18:19:11.1328382Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-30T18:19:11.1328611Z env:
+2026-12-30T18:19:11.1328749Z   DOTNET_NOLOGO: true
+2026-12-30T18:19:11.1328889Z   DOTNET_CLI_TELEMETRY_OPTOUT: true
+2026-12-30T18:19:11.1329222Z   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+2026-12-30T18:19:11.1329437Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:19:11.1329715Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-30T18:19:11.1329988Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:19:11.1330225Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:19:11.1330464Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:19:11.1330714Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-30T18:19:11.1330870Z ##[endgroup]
+2026-12-30T18:19:11.4197646Z == cli
+2026-12-30T18:20:19.8118625Z   # --native put before 371 rows; 79 name a form or run nothing, and are left out
+2026-12-30T18:20:19.8119372Z   # judging D:\a\Broiler.VM\Broiler.VM\src\compositions\Broiler.VM.Composition.JavaScript.Cli\bin\Release\net10.0\Broiler.VM.Composition.JavaScript.Cli.exe
+2026-12-30T18:20:19.8119826Z   # over 371 command lines from src\tests\cli\expected.txt
+2026-12-30T18:20:19.8120044Z   # 371 of 371 command lines answered as declared
+2026-12-30T18:20:19.8120224Z == cli passed in 68s
+2026-12-30T18:20:19.8120394Z the native form answered every check run
+2026-12-30T18:20:19.8932024Z ##[group]Run python eng/check-native-form.py programs
+2026-12-30T18:20:19.8932332Z [36;1mpython eng/check-native-form.py programs[0m
+2026-12-30T18:20:19.8991508Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-30T18:20:19.8991725Z env:
+2026-12-30T18:20:19.8991864Z   DOTNET_NOLOGO: true
+2026-12-30T18:20:19.8992012Z   DOTNET_CLI_TELEMETRY_OPTOUT: true
+2026-12-30T18:20:19.8992177Z   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+2026-12-30T18:20:19.8992393Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:20:19.8992666Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-30T18:20:19.8992932Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:20:19.8993181Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:20:19.8993417Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:20:19.8993648Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-30T18:20:19.8993805Z ##[endgroup]
+2026-12-30T18:20:20.1306512Z == programs
+2026-12-30T18:31:08.8297264Z   20 loops of what emitted code does itself, 0 leave it
+2026-12-30T18:31:08.8298040Z   12 programs of stacks, uncaught errors and endless loops, compared between the forms
+2026-12-30T18:31:08.8298776Z   44 programs that enter, leave and resume frames in every way there is, compared between the forms
+2026-12-30T18:31:08.8299421Z   240 programs, 65308 lines printed by them, 0 differ between the forms
+2026-12-30T18:31:08.8299861Z == programs passed in 649s
+2026-12-30T18:31:08.8300225Z the native form answered every check run
+2026-12-30T18:31:08.9223682Z ##[group]Run python eng/check-native-form.py test262-whole
+2026-12-30T18:31:08.9224154Z [36;1mpython eng/check-native-form.py test262-whole[0m
+2026-12-30T18:31:08.9278982Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-30T18:31:08.9279255Z env:
+2026-12-30T18:31:08.9279436Z   DOTNET_NOLOGO: true
+2026-12-30T18:31:08.9279636Z   DOTNET_CLI_TELEMETRY_OPTOUT: true
+2026-12-30T18:31:08.9279854Z   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+2026-12-30T18:31:08.9280124Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:31:08.9280443Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-30T18:31:08.9280761Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:31:08.9281050Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:31:08.9281370Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-30T18:31:08.9281660Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-30T18:31:08.9282031Z ##[endgroup]
+2026-12-30T18:31:09.1362731Z == test262-whole
+2026-12-30T19:06:37.5561545Z   total|53469|101761|100454|130|0|62|1115
+2026-12-30T19:06:37.5561929Z   total|53469|101761|100454|130|0|62|1115
+2026-12-30T19:06:37.5562168Z   total|53469|101761|100446|130|0|70|1115
+2026-12-30T19:06:37.5563041Z   the clock ended test/intl402/DateTimeFormat/prototype/formatToParts/compare-to-temporal.js, test/staging/sm/Array/toSpliced-dense.js, test/staging/sm/TypedArray/element-setting-converts-using-ToNumber.js, test/staging/sm/expressions/nullish-coalescing.js in one form alone; taken again with an hour each
+2026-12-30T19:06:37.5564530Z   total|267|513|507|3|0|2|1
+2026-12-30T19:06:37.5564863Z   total|267|513|507|3|0|2|1
+2026-12-30T19:06:37.5565204Z   total|267|513|507|3|0|2|1
+2026-12-30T19:06:37.5565549Z   101761 variants, 0 differ between the forms
+2026-12-30T19:06:37.5565927Z == test262-whole passed in 2128s
+2026-12-30T19:06:37.5566361Z the native form answered every check run
+2026-12-30T19:06:37.7849748Z Post job cleanup.
+2026-12-30T19:06:37.9331944Z Post job cleanup.
+2026-12-30T19:06:38.0826591Z Post job cleanup.
+2026-12-30T19:06:38.2289155Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-30T19:06:38.2693159Z git version 2.56.1.windows.2
+2026-12-30T19:06:38.2746752Z Temporarily overriding HOME='D:\a\_temp\7d324776-d5b6-4710-a2c9-db30f2f71aa2' before making global git config changes
+2026-12-30T19:06:38.2747369Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-30T19:06:38.2756708Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Broiler.VM\Broiler.VM
+2026-12-30T19:06:38.3048864Z Removing SSH command configuration
+2026-12-30T19:06:38.3059349Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T19:06:38.3370709Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-30T19:06:38.7625919Z Removing HTTP extra header
+2026-12-30T19:06:38.7634582Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T19:06:38.7920838Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-30T19:06:39.1881782Z Removing includeIf entries pointing to credentials config files
+2026-12-30T19:06:39.1891621Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T19:06:39.2130335Z includeif.gitdir:D:/a/Broiler.VM/Broiler.VM/.git.path
+2026-12-30T19:06:39.2131202Z includeif.gitdir:D:/a/Broiler.VM/Broiler.VM/.git/worktrees/*.path
+2026-12-30T19:06:39.2131525Z includeif.gitdir:/github/workspace/.git.path
+2026-12-30T19:06:39.2131789Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-30T19:06:39.2161310Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Broiler.VM/Broiler.VM/.git.path
+2026-12-30T19:06:39.2388333Z D:\a\_temp\git-credentials-1728eeb8-01bf-41e0-8683-6f15956c3540.config
+2026-12-30T19:06:39.2423494Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Broiler.VM/Broiler.VM/.git.path D\:\\a\\_temp\\git\-credentials\-1728eeb8\-01bf\-41e0\-8683\-6f15956c3540\.config
+2026-12-30T19:06:39.2699413Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Broiler.VM/Broiler.VM/.git/worktrees/*.path
+2026-12-30T19:06:39.2935814Z D:\a\_temp\git-credentials-1728eeb8-01bf-41e0-8683-6f15956c3540.config
+2026-12-30T19:06:39.2969779Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Broiler.VM/Broiler.VM/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-1728eeb8\-01bf\-41e0\-8683\-6f15956c3540\.config
+2026-12-30T19:06:39.3245799Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-30T19:06:39.3485986Z /github/runner_temp/git-credentials-1728eeb8-01bf-41e0-8683-6f15956c3540.config
+2026-12-30T19:06:39.3521365Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-1728eeb8\-01bf\-41e0\-8683\-6f15956c3540\.config
+2026-12-30T19:06:39.3801097Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-30T19:06:39.4038267Z /github/runner_temp/git-credentials-1728eeb8-01bf-41e0-8683-6f15956c3540.config
+2026-12-30T19:06:39.4071958Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-1728eeb8\-01bf\-41e0\-8683\-6f15956c3540\.config
+2026-12-30T19:06:39.4343997Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-30T19:06:39.8535130Z Removing credentials config 'D:\a\_temp\git-credentials-1728eeb8-01bf-41e0-8683-6f15956c3540.config'
+2026-12-30T19:06:39.8749456Z Cleaning up orphan processes
