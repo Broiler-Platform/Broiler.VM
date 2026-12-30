@@ -689,7 +689,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an entry, a step, a table's distance or a place in a constant is not where its instruction was rendered to
 - `Broiler.VM.Emitter.X86.UbcArmEmitter.HostForm` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, Spec=none cited, `036C31`, PENDING
   - Falsified if: it names the form in a process that is not arm64
-- `Broiler.VM.Emitter.X86.UbcArmEmitter.Code(UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, Spec=none cited, `DB56AD`, PENDING
+- `Broiler.VM.Emitter.X86.UbcArmEmitter.Code(UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, Spec=none cited, `E64641`, PENDING
   - Falsified if: the arm64 verifier is joined to another form's runner
 - `Broiler.VM.Emitter.X86.UbcArmEmitter.ArmForm.Write(UbcVerifiedProgram, ulong, Predicate<ulong>?, out string?)` in `src/Broiler.VM.Emitter.X86/Arm/UbcArmEmitter.cs` - Security=High, Spec=none cited, `A22D48`, PENDING
   - Falsified if: the bytes written depend on the bound, on what pays or on the machine
@@ -719,7 +719,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: code of one convention is executed under the other
 - `Broiler.VM.Emitter.X86.UbcX86Emitter.HostForm` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `C654BC`, PENDING
   - Falsified if: it names a form of another architecture or convention than this process's
-- `Broiler.VM.Emitter.X86.UbcX86Emitter.Code(string, UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `E50B77`, PENDING
+- `Broiler.VM.Emitter.X86.UbcX86Emitter.Code(string, UbcCodeMapper)` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=Critical, Spec=none cited, `0CF81C`, PENDING
   - Falsified if: it joins one form's verifier to another convention's runner
 - `Broiler.VM.Emitter.X86.UbcX86Emitter.X86Form.Runs` in `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` - Security=High, Spec=none cited, `F64CED`, PENDING
   - Falsified if: it answers yes in a process of another architecture or convention
@@ -2737,7 +2737,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: the address is one the .NET collector may move, or the array can be let go of before the instance is
 - `Broiler.VM.Profile.JavaScript.JsMemory.Take(int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `1032F3`, PENDING
   - Falsified if: a block is answered that somebody else has
-- `Broiler.VM.Profile.JavaScript.JsMemory.Chunk(int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `1B6A2A`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsMemory.Chunk(int)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `822F70`, PENDING
   - Falsified if: memory is taken that neither allowance was asked for, or a block's address does not fit a reference
 - `Broiler.VM.Profile.JavaScript.JsMemory.Room(byte*, int, out nint)` in `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` - Security=High, Spec=none cited, `1863D9`, PENDING
   - Falsified if: a frame is placed over one that still stands, or past the end of its segment
@@ -3647,7 +3647,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a trap reaches a caller as a CLR exception rather than as one of these
 - `Broiler.VM.Profile.WebAssembly.WebAssemblyProfile.MaxUnchargedWork` in `src/Broiler.VM.Profile.WebAssembly/WebAssemblyProfile.cs` - Security=High, Spec=none cited, `D58353`, PENDING
   - Falsified if: the declaration's uncharged-work row and this constant disagree
-- `Broiler.VM.Profile.WebAssembly.WebAssemblyProfile.Registration` in `src/Broiler.VM.Profile.WebAssembly/WebAssemblyProfile.cs` - Security=High, Spec=ADR-0013, `442BCD`, PENDING
+- `Broiler.VM.Profile.WebAssembly.WebAssemblyProfile.Registration` in `src/Broiler.VM.Profile.WebAssembly/WebAssemblyProfile.cs` - Security=High, Spec=ADR-0013, `DB507A`, PENDING
   - Falsified if: the registration carries a table of another identity or manifest, or a contract version other than the one the family was written for
 - `Broiler.VM.Profile.WebAssembly.WebAssemblyProfile.Declaration` in `src/Broiler.VM.Profile.WebAssembly/WebAssemblyProfile.cs` - Security=High, Spec=ADR-0013, `B55BAA`, PENDING
   - Falsified if: a row here differs from the same row of the retired bare-module descriptor, other than the revision

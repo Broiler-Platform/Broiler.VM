@@ -76,7 +76,7 @@ internal static class FixtureChecks
     internal static (string, bool, string) ContractVersionRefused()
     {
         var elsewhere = new UbcFamilyRegistration<TallyFamily>(
-            TallyTable.Identity, [TallyTable.Table], new TallyVerifier(), authoredUbcContractVersion: 8, builtAgainstUbcContractVersion: 1);
+            TallyTable.Identity, [TallyTable.Table], new TallyVerifier(), authoredUbcContractVersion: 9, builtAgainstUbcContractVersion: 1);
 
         try
         {

@@ -39,9 +39,9 @@ namespace Broiler.VM.Emitter.X86;
 public static class UbcX86Emitter
 {
     /// <summary>The emitter's semantic version: it moves whenever a program's emission does.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=162154
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DCC3A0
     // Broiler-Human:        PENDING
-    public const int SemanticVersion = 7;
+    public const int SemanticVersion = 8;
 
     /// <summary>
     /// Where in the code of the Windows form the entry of a function table for all of it begins, counted from its end. A composition hands it to the system with the code, and then a debugger walks
@@ -80,7 +80,7 @@ public static class UbcX86Emitter
     /// a composition joins it to the bytecode emitter's loop. The descriptor of a form this process cannot
     /// call into verifies its artifacts and refuses to run them.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=E50B77
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=0CF81C
     // Broiler-Falsified-If: it joins one form's verifier to another convention's runner
     // Broiler-Human:        PENDING
     public static UbcNativeCode Code(string identity, UbcCodeMapper mapper)
@@ -88,7 +88,7 @@ public static class UbcX86Emitter
         ArgumentNullException.ThrowIfNull(mapper);
         var form = Form(identity);
         return new UbcNativeCode(
-            form.Identity, SemanticVersion, new UbcX86Verifier(form), new UbcX86Runner(form, mapper), authoredUbcContractVersion: 8);
+            form.Identity, SemanticVersion, new UbcX86Verifier(form), new UbcX86Runner(form, mapper), authoredUbcContractVersion: 9);
     }
 
     /// <summary>Writes <paramref name="program"/>'s Emission section in the form <paramref name="identity"/>.</summary>

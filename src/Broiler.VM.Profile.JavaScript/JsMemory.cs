@@ -319,7 +319,7 @@ internal sealed unsafe partial class JsMemory
         return block;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=1B6A2A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=822F70
     // Broiler-Falsified-If: memory is taken that neither allowance was asked for, or a block's address does not fit a reference
     // Broiler-Human:        PENDING
     private void Chunk(int list)
@@ -333,7 +333,7 @@ internal sealed unsafe partial class JsMemory
         var alone = size >= LargestChunk ? GC.AllocateArray<byte>(bytes + 16, pinned: true) : null;
         var at = alone is null ? Aligned(bytes, clear: true) : Start(alone);
 
-        if ((ulong)at + (ulong)bytes >= 1UL << 47)
+        if ((ulong)at + (ulong)bytes > 1UL << (64 - UbcBlock.AddressShift + 4))
         {
             throw new JsAbort(JsAbortKind.InternalDefect, "a block's address does not fit a reference");
         }

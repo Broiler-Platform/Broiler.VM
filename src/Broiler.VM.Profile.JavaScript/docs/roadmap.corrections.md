@@ -14837,7 +14837,10 @@ component can call.
 - **Any machine writes and verifies any form**, as before, and runs only its own. `--native arm64-aapcs64` over the wide surface was refused as a form that does not exist; it is refused now by a machine that is not one.
 - **A program is written twice when it is loaded in it**, once for either processor, and its verifier charges for both.
 
-**What it does not change.** What the x86-64 emitter writes, whose version stays 7; the numeric form, whose own arm64 backend has the same name, emits only and runs nowhere; what any program answers and what fuel it needs.
+- **A reference to a block has room for the addresses such a machine gives**: forty-eight bits where there were forty-seven, and a generation of twenty bits. That is one constant in the x86-64 code too, whose emitter's version is 8: an artifact that carries the code of
+  version 7 is refused, as any that is not what the verifier writes.
+
+**What it does not change.** What the x86-64 emitter writes beside that constant; the numeric form, whose own arm64 backend has the same name, emits only and runs nowhere; what any program answers and what fuel it needs.
 No support claim and no figure follows.
 
 **Authority and date.** The owner started stage NAT-11 on 2026-12-30.

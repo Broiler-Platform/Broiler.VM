@@ -33,7 +33,11 @@ STREAMS = ("out", "err", "both")
 
 # The processor the host judged runs on. The variable is for a host of another processor's under an emulator.
 PROCESSOR = os.environ.get("BROILER_HOST_PROCESSOR", platform.machine()).lower()
-NATIVE = PROCESSOR in ("x86_64", "amd64", "arm64", "aarch64")
+X64 = PROCESSOR in ("x86_64", "amd64")
+NATIVE = X64 or PROCESSOR in ("arm64", "aarch64")
+
+# Which of the sets of machines the table names this one is in.
+SETS = {"[everywhere]": True, "[native]": NATIVE, "[x86-64]": X64, "[elsewhere]": not NATIVE}
 
 # The machine-code form of this machine and another one's, for the rows that name them.
 CONVENTIONS = (
@@ -70,10 +74,10 @@ def rows(path):
         # A ROW ABOUT MACHINE CODE HAS ONE ANSWER ON THE PROCESSOR IT IS FOR AND ANOTHER ELSEWHERE, and both are
         # promised. The line in brackets says which machines the rows after it are for.
         if text.startswith("["):
-            if text not in ("[native]", "[elsewhere]", "[everywhere]"):
+            if text not in SETS:
                 raise SystemExit(f"{path}:{number}: `{text}` names no set of machines")
 
-            applies = text == "[everywhere]" or (text == "[native]") == NATIVE
+            applies = SETS[text]
             continue
 
         if not applies:

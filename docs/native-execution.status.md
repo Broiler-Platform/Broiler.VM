@@ -104,6 +104,8 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
   forms since, as `src/tests/forms/frames`. Rules X2 and X3 are about the universal form's structures and files alone, and X4, which held the older
   handlers, is gone. The release collection's native run and its ratchet are of the universal form, with one floor for both conventions. The core's
   seam for a native compiler, `IVmNativeCompiler`, has no implementation left, and D6 did not ask about it.
+- **The contract moved at NAT-11, for an address.** `UbcContract.Version` is 9: a reference to a block has forty-eight bits for where the block is, one more than before, and its generation has one fewer, so a block is retired after half as many uses. Linux gives a process on arm64 addresses an
+  x86-64 one never sees. The first arm64 machine refused every JavaScript program for it, and the emulator all had run under gave low addresses, as x86-64 does. The x86-64 emitter's version moved with it, to 8, for that one constant.
 - **The arm64 form is a rendering and not a second emitter** (NAT-11). An emitter of its own would have said what each of some hundreds of operations comes to a second time, and the two would have had to be kept alike by hand. The x86-64
   emitter writes a hundred and some forms of instruction, and the renderer has a rule for each. What that costs is that a program is written twice when it is loaded on such a machine, and that the code is not what one would write for that
   processor by hand where the two differ, mostly in what a condition needs.

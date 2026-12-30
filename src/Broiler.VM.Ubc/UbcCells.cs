@@ -511,10 +511,11 @@ public static class UbcCellContext
 /// <summary>How a block of a family's memory lies, and what names it.</summary>
 /// <remarks>
 /// <para>
-/// <b>A reference is an address and a generation</b>: the address, which is a multiple of sixteen and below two to the forty-seventh, shifted left by
+/// <b>A reference is an address and a generation</b>: the address, which is a multiple of sixteen and below two to the forty-eighth, shifted left by
 /// <see cref="AddressShift"/> less four, and the generation below it. The block's own is in its first word, and every use compares the two. A block that is
 /// given back gets another, and one whose generations are used up is never given out again, so that no reference to what a block was ever names what it became.
 /// </para>
+/// <para><b>Forty-eight bits and not forty-seven</b>, because that is what Linux gives a process on arm64. An x86-64 one is never given an address in the upper half of them.</para>
 /// <para><b>A block never moves</b>, and its memory is the instance's until the instance ends.</para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=2D4C45
@@ -523,9 +524,9 @@ public static class UbcCellContext
 public static class UbcBlock
 {
     /// <summary>How far down a reference its address is, once the address is shifted right by four.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BDCDC5
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DEDEF2
     // Broiler-Human:        PENDING
-    public const int AddressShift = 21;
+    public const int AddressShift = 20;
 
     /// <summary>The bits of a generation, and the highest there is.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BB26BC
