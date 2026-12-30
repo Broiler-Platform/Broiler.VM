@@ -10,6 +10,9 @@ instructions. For every third program that ends, the smallest allowance of fuel 
 native form has to complete on it and be refused on one less (`--fuel-every`). Each runs once more with the instance's memory collected at
 every routine and written over (`--stress-every`), and has to say the same.
 
+The programs of src/tests/forms/diagnostics run in both forms too: stacks and uncaught errors have to be the same, and the clock has to end what does
+not end by itself.
+
 A program that differs is written to --keep, and its seed says how to make it again. No program is kept otherwise.
 """
 import argparse
@@ -20,6 +23,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLI = "Broiler.VM.Composition.JavaScript.Cli"
@@ -822,6 +826,33 @@ def kept(host, folder):
     return leaving
 
 
+TOLD = os.path.join(ROOT, "src", "tests", "forms", "diagnostics")
+
+
+def told(host, name):
+    """Why what one of the diagnostics programs says, or when it is stopped, depends on the form; or none."""
+    program = os.path.join(TOLD, name)
+    endless = name.startswith("endless-")
+    answers = []
+
+    for form in ("--ubc", "--native"):
+        began = time.monotonic()
+        ran = subprocess.run([*host, form, "--fuel", "1000000000000", "--wall", "400" if endless else "60000", program], capture_output=True, text=True, encoding="utf-8", errors="replace")
+        answers.append(((ran.returncode, ran.stdout, ran.stderr), time.monotonic() - began))
+
+    (one, slow), (two, fast) = answers
+
+    if one != two:
+        lines = zip((one[1] + one[2]).split("\n"), (two[1] + two[2]).split("\n"))
+        return f"exit {one[0]} and {two[0]}; " + next((f"`{a[:100]}` in bytecode, `{b[:100]}` in native" for a, b in lines if a != b), "one says more")
+
+    # A machine with other work to do is late in both; a form that does not look at the clock is not ended at all.
+    if endless and (one[0] != 5 or fast > slow + 5):
+        return f"exit {one[0]}, after {slow:.1f} s in bytecode and {fast:.1f} s in native"
+
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--binary-directory", default=os.path.join(ROOT, "src", "compositions", CLI, "bin", "Release", "net10.0"))
@@ -854,6 +885,14 @@ def main():
                         file.write(text)
 
         leaving = kept(host, folder)
+        names = sorted(name for name in os.listdir(TOLD) if name.endswith(".js"))
+
+        for name, why in zip(names, pool.map(lambda name: told(host, name), names)):
+            if why:
+                differing += 1
+                print(f"differs in what is said: {name}: {why}", flush=True)
+
+        print(f"{len(names)} programs of stacks, uncaught errors and endless loops, compared between the forms")
 
     print(f"{arguments.programs} programs, {lines} lines printed by them, {differing} differ between the forms")
 

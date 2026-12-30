@@ -15,12 +15,12 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 348 |
 | Files carrying an annotation | 348 |
-| Code units | 12773 |
-| Relevant | 7421 |
-| Exempt by predicate | 5352 |
-| Annotated | 7421 of 7421 (100%) |
-| Human reviewed | 0 of 7421 (0%) |
-| Unverified | 7421 |
+| Code units | 12782 |
+| Relevant | 7429 |
+| Exempt by predicate | 5353 |
+| Annotated | 7429 of 7429 (100%) |
+| Human reviewed | 0 of 7429 (0%) |
+| Unverified | 7429 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 7421 |
+| HUMAN_PENDING | 7429 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5352 |
+| EXEMPT | 5353 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1390 |
-| Low | 7559 |
+| Low | 7568 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -50,9 +50,9 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1782 |
-| Medium | 4609 |
-| High | 2234 |
+| Low | 1783 |
+| Medium | 4611 |
+| High | 2240 |
 | Critical | 353 |
 | *not annotated* | 0 |
 
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.4 / 10 |
-| Units scored | 7421 |
+| Units scored | 7429 |
 
 ## High-security review areas
 
@@ -294,6 +294,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.raxSlot` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.xmmSlot` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.X86UnitEmitter(bool)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Described()` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Emit(UbcVerifiedProgram, bool, int, ulong, Predicate<ulong>?)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.End()` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.OnlyWords(UbcUnitCode)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, human line PENDING
@@ -2257,12 +2258,17 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.MachineCode.VmNativePage.PageExecuteRead` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.MachineCode.VmNativePage.MapWindows(nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.MachineCode.VmNativePage.ArmWindows(byte*, nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Profile.MachineCode.VmNativePage.DescribeWindows(byte*, uint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.MachineCode.VmNativePage.ForgetWindows(byte*, uint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.MachineCode.VmNativePage.ReleaseWindows(byte*)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.MachineCode.VmNativePage.VirtualAlloc(void*, nuint, uint, uint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.MachineCode.VmNativePage.VirtualProtect(void*, nuint, uint, uint*)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.MachineCode.VmNativePage.VirtualFree(void*, nuint, uint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.MachineCode.VmNativePage.FlushInstructionCache(void*, void*, nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.MachineCode.VmNativePage.GetCurrentProcess()` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Profile.MachineCode.VmNativePage.RtlAddFunctionTable(void*, uint, ulong)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.MachineCode.VmNativePage.RtlDeleteFunctionTable(void*)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.MachineCode.VmNativePage.Describe(uint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.WebAssembly.WasmDecoder` in `src/Broiler.VM.Profile.WebAssembly/WasmDecoder.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Profile.WebAssembly.WasmDecoder.WasmDecoder(System.ReadOnlySpan<byte>, in VmReadBounds, WasmReadAdapter, ulong)` in `src/Broiler.VM.Profile.WebAssembly/WasmDecoder.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.WebAssembly.WasmDecoder.TryDecode(out WasmModule?, out VmVerifierOutcome)` in `src/Broiler.VM.Profile.WebAssembly/WasmDecoder.cs` - Security=Critical, human line PENDING
@@ -2658,8 +2664,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 2749 |
-| Units required to carry one | 2587 |
+| Units carrying a criterion | 2755 |
+| Units required to carry one | 2593 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -2686,7 +2692,7 @@ that the rule is reviewable in one place rather than in several hundred.
 
 | Case | Units |
 |---|---:|
-| TrivialPropertyOrAccessor | 1682 |
+| TrivialPropertyOrAccessor | 1683 |
 | ParameterAssigningConstructor | 150 |
 | TrivialExpressionBodiedMember | 82 |
 | CompilerSuppliedRecordOrEnumMember | 28 |
@@ -2775,7 +2781,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-12773 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12782 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in

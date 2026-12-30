@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   12
-// Annotated:        12/12
-// Exempt:           10
-// Human-reviewed:   0/12
+// Relevant units:   13
+// Annotated:        13/13
+// Exempt:           11
+// Human-reviewed:   0/13
 // IP risk:          Low
-// Security risk:    Medium
-// Criteria:         0/0
+// Security risk:    High
+// Criteria:         1/1
 // Resource impact:  2/10 max
-// Unverified:       12
+// Unverified:       13
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -65,11 +65,16 @@ public sealed unsafe partial class VmNativePage : System.IDisposable
             SetHandle((nint)mapped);
         }
 
+        /// <summary>Where the entry of a function table lies that the system was told of, or minus one.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=3EA7BE
+        // Broiler-Human:        PENDING
+        internal long Described { get; set; } = -1;
+
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7887B9
         // Broiler-Human:        PENDING
         public override bool IsInvalid => handle == System.IntPtr.Zero;
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=975095
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C88D62
         // Broiler-Human:        PENDING
         protected override bool ReleaseHandle()
         {
@@ -77,6 +82,11 @@ public sealed unsafe partial class VmNativePage : System.IDisposable
 
             if (System.OperatingSystem.IsWindows())
             {
+                if (Described >= 0)
+                {
+                    ForgetWindows(released, (uint)Described);
+                }
+
                 ReleaseWindows(released);
             }
             else
@@ -160,6 +170,33 @@ public sealed unsafe partial class VmNativePage : System.IDisposable
         }
 
         return (delegate* unmanaged<VmNativeFrame*, int>)(address + offset);
+    }
+
+    /// <summary>
+    /// Has the system walk through the code as through any other function's: on Windows, where that takes an entry of a function table, which lies in the code <paramref name="fromEnd"/> bytes before
+    /// its end. It is nothing that running the code needs, so a system that refuses is not a failure.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4F33C1
+    // Broiler-Falsified-If: a region that is not armed is described, or an entry outside it
+    // Broiler-Human:        PENDING
+    public void Describe(uint fromEnd)
+    {
+        if (state != VmNativePageState.Armed)
+        {
+            throw new System.InvalidOperationException("a mapping is described once it is armed, and no earlier");
+        }
+
+        if (fromEnd is 0 || fromEnd > length)
+        {
+            throw new System.ArgumentOutOfRangeException(nameof(fromEnd));
+        }
+
+        var entry = (uint)(length - fromEnd);
+
+        if (System.OperatingSystem.IsWindows() && mapping.Described < 0 && DescribeWindows(address, entry))
+        {
+            mapping.Described = entry;
+        }
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3E916D

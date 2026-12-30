@@ -42,6 +42,12 @@ internal sealed class FixtureProbe : IUbcExecutorFactory
     /// <summary>Throws from every invocation: an executor that crashes where it should answer.</summary>
     internal bool ThrowOnInvoke { get; init; }
 
+    /// <summary>Called at every charge of fuel, from wherever that is made.</summary>
+    internal Action? AtFuel { get; init; }
+
+    /// <summary>The form the probe stands in for.</summary>
+    internal UbcForm Inner { get; init; } = UbcBytecodeEmitter.Form;
+
     /// <summary>The kinds of the steps the executor answered, in order.</summary>
     internal IReadOnlyList<VmExecutionStepKind> Steps => steps;
 
@@ -62,7 +68,8 @@ internal sealed class FixtureProbe : IUbcExecutorFactory
     internal VmProfileDescriptor Descriptor() => UbcDescriptors.Build(
         TallyProfile.Registration,
         TallyProfile.Declaration,
-        UbcEmitterSet.Create(new UbcForm(UbcFormat.BytecodeForm, UbcBytecodeEmitter.SemanticVersion, this, UbcBytecodeEmitter.Form.AuthoredUbcContractVersion)));
+        UbcEmitterSet.Create(new UbcForm(
+            Inner.Identity, Inner.SemanticVersion, this, Inner.AuthoredUbcContractVersion, Inner.BuiltAgainstUbcContractVersion, Inner.FormVerifier)));
 
     /// <inheritdoc/>
     public IVmProfileExecutor Create<TFamily>(
@@ -70,7 +77,7 @@ internal sealed class FixtureProbe : IUbcExecutorFactory
         UbcFamilyDeclaration declaration,
         IVmExecutionEnvironment environment)
         where TFamily : struct, IUbcFamily =>
-        new Executor(this, UbcBytecodeEmitter.Form.ExecutorFactory.Create(family, declaration, new Environment(this, environment)));
+        new Executor(this, Inner.ExecutorFactory.Create(family, declaration, new Environment(this, environment)));
 
     private VmExecutionStep Record(Func<VmExecutionStep> call)
     {
@@ -143,6 +150,11 @@ internal sealed class FixtureProbe : IUbcExecutorFactory
             if (dimension == VmBudgetDimension.Fuel && probe.operation.IsCancellationRequested)
             {
                 probe.FuelAfterCancellation += amount;
+            }
+
+            if (dimension == VmBudgetDimension.Fuel)
+            {
+                probe.AtFuel?.Invoke();
             }
 
             return inner.TryCharge(dimension, amount);

@@ -115,6 +115,8 @@ internal static class NativeMappingRules
         "MapViewOfFile3",
         "NtAllocateVirtualMemory",
         "NtProtectVirtualMemory",
+        "RtlAddFunctionTable",
+        "RtlDeleteFunctionTable",
         "VirtualAlloc",
         "VirtualAllocEx",
         "VirtualFree",
@@ -138,10 +140,14 @@ internal static class NativeMappingRules
     /// A closed set rather than a licence for the assembly. An arming path that acquired
     /// <c>pthread_jit_write_protect_np</c> would be an arming path with a second mechanism in it,
     /// and the point of naming one assembly is that what it does can be read in one sitting.
+    /// The two <c>Rtl</c> names map nothing: they tell Windows how to walk through a region, and are here because
+    /// what they are told of has to go when the region does (2026-12-30, stage NAT-9).
     /// </remarks>
     internal static readonly string[] ArmingPathEntryPoints =
     [
         "FlushInstructionCache",
+        "RtlAddFunctionTable",
+        "RtlDeleteFunctionTable",
         "VirtualAlloc",
         "VirtualFree",
         "VirtualProtect",

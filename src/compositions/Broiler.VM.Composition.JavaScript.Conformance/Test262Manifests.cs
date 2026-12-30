@@ -213,6 +213,7 @@ internal sealed class Test262Manifest
 
         if (page.Arm())
         {
+            page.Describe(UbcX86Emitter.FunctionTableFromEnd);
             return new UbcMappedCode(page, page.At(0));
         }
 

@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 7421 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 7429 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 348 |
-| Code units | 12773 |
-| Relevant | 7421 |
-| Exempt | 5352 |
-| Assessed | 7421 of 7421 (100%) |
-| Human reviewed | 0 of 7421 (0%) |
-| Unverified | 7421 |
+| Code units | 12782 |
+| Relevant | 7429 |
+| Exempt | 5353 |
+| Assessed | 7429 of 7429 (100%) |
+| Human reviewed | 0 of 7429 (0%) |
+| Unverified | 7429 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 7421 |
+| HUMAN_PENDING | 7429 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5352 |
+| EXEMPT | 5353 |
 
 ## 5. Aliases In The Tree
 
@@ -143,14 +143,14 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Binary/VmSectionFrame.cs` | 10 | 3 | 7 | 3 | Low | Low | 0/0 |
 | `src/Broiler.VM.Emitter.Bytecode/UbcBytecodeEmitter.cs` | 50 | 20 | 30 | 20 | Low | High | 13/12 |
 | `src/Broiler.VM.Emitter.Bytecode/UbcInterpreter.cs` | 85 | 52 | 33 | 52 | Low | Critical | 35/32 |
-| `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` | 27 | 26 | 1 | 26 | Low | Critical | 11/11 |
+| `src/Broiler.VM.Emitter.X86/UbcX86Emitter.cs` | 28 | 27 | 1 | 27 | Low | Critical | 11/11 |
 | `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` | 53 | 30 | 23 | 30 | Low | Critical | 28/28 |
 | `src/Broiler.VM.Emitter.X86/X86Assembler.cs` | 54 | 30 | 24 | 30 | Low | Critical | 13/13 |
 | `src/Broiler.VM.Emitter.X86/X86CellActs.cs` | 24 | 22 | 2 | 22 | Low | Critical | 14/14 |
 | `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` | 97 | 66 | 31 | 66 | Low | Critical | 35/32 |
 | `src/Broiler.VM.Emitter.X86/X86CellFields.cs` | 39 | 37 | 2 | 37 | Low | Critical | 24/24 |
 | `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` | 41 | 38 | 3 | 38 | Low | High | 16/15 |
-| `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` | 85 | 61 | 24 | 61 | Low | Critical | 41/41 |
+| `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` | 87 | 63 | 24 | 63 | Low | Critical | 42/42 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/AssemblyMarker.cs` | 1 | 1 | 0 | 1 | None | None | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/CompilationStack.cs` | 3 | 3 | 0 | 3 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/JsAdmissionWalk.cs` | 28 | 24 | 4 | 24 | Low | High | 11/11 |
@@ -391,8 +391,8 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.MachineCode/MachineCodeVerifier.cs` | 15 | 11 | 4 | 11 | Low | Critical | 4/4 |
 | `src/Broiler.VM.Profile.MachineCode/VmNativeFrame.cs` | 17 | 3 | 14 | 3 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` | 12 | 11 | 1 | 11 | Low | Critical | 12/12 |
-| `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` | 13 | 13 | 0 | 13 | Low | Critical | 13/13 |
-| `src/Broiler.VM.Profile.MachineCode/VmNativePage.cs` | 22 | 12 | 10 | 12 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` | 17 | 17 | 0 | 17 | Low | Critical | 17/17 |
+| `src/Broiler.VM.Profile.MachineCode/VmNativePage.cs` | 24 | 13 | 11 | 13 | Low | High | 1/1 |
 | `src/Broiler.VM.Profile.WebAssembly/AssemblyMarker.cs` | 1 | 1 | 0 | 1 | None | None | 0/0 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmDecoder.cs` | 75 | 48 | 27 | 48 | Low | Critical | 29/28 |
 | `src/Broiler.VM.Profile.WebAssembly/WasmEntryPoint.cs` | 8 | 8 | 0 | 8 | Low | High | 5/5 |
@@ -932,9 +932,11 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: it names a slot whose bits rax does not hold
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.xmmSlot` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `692AA2`, PENDING
   - Falsified if: it names a slot whose binary64 xmm0 does not hold
-- `Broiler.VM.Emitter.X86.X86UnitEmitter.X86UnitEmitter(bool)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `A6EEFB`, PENDING
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.X86UnitEmitter(bool)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `81A5EF`, PENDING
   - Falsified if: the registers it is told to use are not those of the convention its form is named for
-- `Broiler.VM.Emitter.X86.X86UnitEmitter.Emit(UbcVerifiedProgram, bool, int, ulong, Predicate<ulong>?)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `C17DD5`, PENDING
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Described()` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `0D7D30`, PENDING
+  - Falsified if: a frame of the code is unwound to anywhere but its caller
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Emit(UbcVerifiedProgram, bool, int, ulong, Predicate<ulong>?)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `CED8EA`, PENDING
   - Falsified if: two calls over one program answer different bytes
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.End()` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `E2925A`, PENDING
   - Falsified if: a row names another unit's prologue or class
@@ -948,7 +950,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a program is written of which some instruction has no code and is no routine
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.Inline(UbcVerifiedProgram, UbcUnitCode, in UbcInstruction)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `C08BC6`, PENDING
   - Falsified if: an instruction that moves a value slot is written here
-- `Broiler.VM.Emitter.X86.X86UnitEmitter.Bound(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `2A0211`, PENDING
+- `Broiler.VM.Emitter.X86.X86UnitEmitter.Bound(UbcVerifiedProgram)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=High, Spec=none cited, `951D71`, PENDING
   - Falsified if: an emission is longer than it
 - `Broiler.VM.Emitter.X86.X86UnitEmitter.HandOver(int)` in `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` - Security=Critical, Spec=none cited, `7E198D`, PENDING
   - Falsified if: the routine runs with fuel run up that it is not told of
@@ -4860,6 +4862,10 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: this passes any protection other than the readable-and-writable one
 - `Broiler.VM.Profile.MachineCode.VmNativePage.ArmWindows(byte*, nuint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, Spec=none cited, `10433E`, PENDING
   - Falsified if: this passes any protection that admits a write
+- `Broiler.VM.Profile.MachineCode.VmNativePage.DescribeWindows(byte*, uint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=High, Spec=none cited, `54F594`, PENDING
+  - Falsified if: an entry is registered that does not lie in the region, or outlives it
+- `Broiler.VM.Profile.MachineCode.VmNativePage.ForgetWindows(byte*, uint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=High, Spec=none cited, `DA3BC6`, PENDING
+  - Falsified if: the system still reads an entry of a region that was released
 - `Broiler.VM.Profile.MachineCode.VmNativePage.ReleaseWindows(byte*)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, Spec=none cited, `7E36F0`, PENDING
   - Falsified if: this releases an address the mapping does not own, or releases one twice
 - `Broiler.VM.Profile.MachineCode.VmNativePage.VirtualAlloc(void*, nuint, uint, uint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, Spec=none cited, `634738`, PENDING
@@ -4872,6 +4878,12 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: this signature differs from the one the platform exports
 - `Broiler.VM.Profile.MachineCode.VmNativePage.GetCurrentProcess()` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=Critical, Spec=none cited, `FCD535`, PENDING
   - Falsified if: this signature differs from the one the platform exports
+- `Broiler.VM.Profile.MachineCode.VmNativePage.RtlAddFunctionTable(void*, uint, ulong)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=High, Spec=none cited, `3978CC`, PENDING
+  - Falsified if: the declaration differs from the system's
+- `Broiler.VM.Profile.MachineCode.VmNativePage.RtlDeleteFunctionTable(void*)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` - Security=High, Spec=none cited, `6E1245`, PENDING
+  - Falsified if: the declaration differs from the system's
+- `Broiler.VM.Profile.MachineCode.VmNativePage.Describe(uint)` in `src/Broiler.VM.Profile.MachineCode/VmNativePage.cs` - Security=High, Spec=none cited, `4F33C1`, PENDING
+  - Falsified if: a region that is not armed is described, or an entry outside it
 - `Broiler.VM.Profile.WebAssembly.WasmDecoder` in `src/Broiler.VM.Profile.WebAssembly/WasmDecoder.cs` - Security=Critical, Spec=none cited, `399155`, PENDING
   - Falsified if: a buffer is sized from a count that has not cleared its ceiling, a ceiling breach is reported as a malformed artifact, or one read charges more work than the read window
 - `Broiler.VM.Profile.WebAssembly.WasmDecoder.WasmDecoder(System.ReadOnlySpan<byte>, in VmReadBounds, WasmReadAdapter, ulong)` in `src/Broiler.VM.Profile.WebAssembly/WasmDecoder.cs` - Security=High, Spec=none cited, `765C18`, PENDING
@@ -5674,7 +5686,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 7282 of the 7421 assessed units declare
+That is not a figure of speech. 7290 of the 7429 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

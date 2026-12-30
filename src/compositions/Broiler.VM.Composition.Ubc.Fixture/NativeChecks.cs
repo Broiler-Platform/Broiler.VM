@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
 
+using System.Runtime.InteropServices;
 using Broiler.VM.Abstractions;
 using Broiler.VM.Emitter.Bytecode;
 using Broiler.VM.Emitter.X86;
@@ -38,6 +39,7 @@ internal static class NativeChecks
 
         if (page.Arm())
         {
+            page.Describe(UbcX86Emitter.FunctionTableFromEnd);
             return new UbcMappedCode(page, page.At(0));
         }
 
@@ -62,6 +64,7 @@ internal static class NativeChecks
         yield return UnrunnableIsRefused();
         yield return DeferredRunsWhatItsVerifierWrote();
         yield return CountsAddUp();
+        yield return StackWalksThrough();
         yield return PrimitivesAgree();
         yield return RandomProgramsAgree(seeds: 3000);
         yield return ModuleChecks.RandomModulesAgree(seeds: 4000);
@@ -320,6 +323,112 @@ internal static class NativeChecks
             return FixtureHost.Transcript(runtime, artifact, entry);
         }
     }
+
+    // ---- the machine's stack ------------------------------------------------------------------------
+
+    /// <summary>
+    /// Whoever walks the machine's stack from a routine emitted code called comes through the emitted frame to whoever called that: on Windows by the system's own unwinder, which is what a debugger
+    /// and a profiler there use, and elsewhere by the chain of frame pointers, which is what they have for .NET's own compiled code.
+    /// </summary>
+    private static (string, bool, string) StackWalksThrough()
+    {
+        const string Name = "native-stack-walks-through";
+        nint start = 0, end = 0;
+        var form = UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(Host, code =>
+        {
+            var mapped = Map(code);
+            (start, end) = mapped is null ? (0, 0) : (mapped.Address, mapped.Address + code.Length);
+            return mapped;
+        }));
+
+        // mov [rdi], rbp; xor eax, eax; ret
+        using var reader = VmNativePage.TryMap([0x48, 0x89, 0x2F, 0x31, 0xC0, 0xC3]);
+
+        if (reader is null || !reader.Arm())
+        {
+            return (Name, false, "no page for the six bytes that read the frame pointer");
+        }
+
+        int walks = 0, through = 0, least = int.MaxValue;
+        var probe = new FixtureProbe
+        {
+            Inner = form,
+            AtFuel = () =>
+            {
+                var own = true;
+                var places = OperatingSystem.IsWindows() ? Unwound() : Chained(FramePointer(reader), start, end, out own);
+                var inside = places.FindIndex(place => place > start && place < end);
+
+                // The loop's own charges come from outside of any emitted frame.
+                if (start == 0 || (inside < 0 && !OperatingSystem.IsWindows()))
+                {
+                    return;
+                }
+
+                walks++;
+
+                if (own && inside >= 0 && places.Count - inside > 3 && !places.Skip(inside + 1).Any(place => place > start && place < end))
+                {
+                    through++;
+                    least = Math.Min(least, places.Count - inside - 1);
+                }
+            },
+        };
+
+        var program = TallyPrograms.Named("spin");
+        using var runtime = FixtureHost.Runtime(limits => limits[(int)VmBudgetDimension.Fuel] = 200_000, descriptor: probe.Descriptor());
+        var answer = FixtureHost.Transcript(runtime, Compile(program, Host)!, program.Entry);
+        return (Name, through > 0 && (through == walks || OperatingSystem.IsWindows()),
+            $"{through} of {walks} walks out of a charge of fuel came through one emitted frame to its callers, {(through > 0 ? least : 0)} of them at the least; the run answered '{answer}'");
+
+        static List<nint> Unwound()
+        {
+            var places = new nint[62];
+            var many = RtlCaptureStackBackTrace(0, (uint)places.Length, places, 0);
+            return [.. places.AsSpan(0, many)];
+        }
+
+        // Each frame holds the one before it and, behind that, where it returns to. Frames lie one above the other, and none is as large as a megabyte. The emitted frame has to be one of them:
+        // were it none, the chain would go on all the same, and lack its caller. It lies as far above the frame of the routine as the entering routine puts it: a return address and the
+        // frame pointer kept under it, and the eighty bytes below its own.
+        static List<nint> Chained(nint at, nint start, nint end, out bool own)
+        {
+            const int Apart = 16 + 80;
+            var places = new List<nint>();
+            own = true;
+
+            while (at != 0 && places.Count < 256)
+            {
+                places.Add(Marshal.ReadIntPtr(at, IntPtr.Size));
+                var before = Marshal.ReadIntPtr(at);
+
+                if (places[^1] > start && places[^1] < end)
+                {
+                    own = before - at == Apart;
+                }
+
+                if (before <= at || before - at > 1 << 20 || (before & 7) != 0)
+                {
+                    break;
+                }
+
+                at = before;
+            }
+
+            return places;
+        }
+    }
+
+    // What rbp holds in whatever calls this, or in whatever calls that where this has no frame of its own.
+    private static unsafe nint FramePointer(VmNativePage reader)
+    {
+        nint held = 0;
+        _ = reader.Entry(0)((VmNativeFrame*)&held);
+        return held;
+    }
+
+    [DllImport("kernel32.dll", ExactSpelling = true)]
+    private static extern ushort RtlCaptureStackBackTrace(uint skipped, uint wanted, [Out] nint[] places, nint hash);
 
     // ---- primitives and random programs --------------------------------------------------------------
 

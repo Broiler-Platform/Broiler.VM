@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   26
-// Annotated:        26/26
+// Relevant units:   27
+// Annotated:        27/27
 // Exempt:           1
-// Human-reviewed:   0/26
+// Human-reviewed:   0/27
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         11/11
 // Resource impact:  4/10 max
-// Unverified:       26
+// Unverified:       27
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -44,6 +44,14 @@ public static class UbcX86Emitter
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=162154
     // Broiler-Human:        PENDING
     public const int SemanticVersion = 7;
+
+    /// <summary>
+    /// Where in the code of the Windows form the entry of a function table for all of it begins, counted from its end. A composition hands it to the system with the code, and then a debugger walks
+    /// through it.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=00AF53
+    // Broiler-Human:        PENDING
+    public const int FunctionTableFromEnd = 12;
 
     /// <summary>The form under the System V convention.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B1C913

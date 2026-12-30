@@ -6,6 +6,9 @@
     <OutputType>Exe</OutputType>
     <ImplicitUsings>enable</ImplicitUsings>
 
+    <!-- One check asks a piece of machine code for the frame pointer, through the typed entry the page hands out. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
     <!-- A demonstration composition: the universal bytecode's fixture family over the bytecode
          emitter, beside a second application-local profile. Not packable, advertised by nobody. -->
     <IsPackable>false</IsPackable>

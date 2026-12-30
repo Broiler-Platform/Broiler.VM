@@ -85,6 +85,7 @@ internal sealed class UniversalForm
 
         if (page.Arm())
         {
+            page.Describe(UbcX86Emitter.FunctionTableFromEnd);
             return new UbcMappedCode(page, page.At(0));
         }
 

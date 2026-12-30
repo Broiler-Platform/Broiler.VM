@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   61
-// Annotated:        61/61
+// Relevant units:   63
+// Annotated:        63/63
 // Exempt:           24
-// Human-reviewed:   0/61
+// Human-reviewed:   0/63
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         41/41
+// Criteria:         42/42
 // Resource impact:  3/10 max
-// Unverified:       61
+// Unverified:       63
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -203,7 +203,7 @@ internal sealed class X86UnitEmitter
     // Broiler-Human:        PENDING
     private int xmmSlot = -1;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=A6EEFB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=81A5EF
     // Broiler-Falsified-If: the registers it is told to use are not those of the convention its form is named for
     // Broiler-Human:        PENDING
     private X86UnitEmitter(bool windows)
@@ -212,10 +212,12 @@ internal sealed class X86UnitEmitter
         leave = asm.Label();
         elsewhere = asm.Label();
 
-        // enter(context, address): six saved registers and forty bytes, which align the stack and give
-        // the Windows convention its shadow space.
-        asm.Raw(0x53, 0x55, 0x41, 0x54, 0x41, 0x55, 0x41, 0x56, 0x41, 0x57); // push rbx, rbp, r12, r13, r14, r15
+        // enter(context, address): six saved registers and forty bytes, which align the stack and give the Windows convention its shadow space. rbp is the address of the one
+        // saved first, as in a compiled function, and nothing changes it: whoever walks the stack finds the caller by it from anywhere in the code. What it is on Windows
+        // stands in Described.
+        asm.Raw(0x55, 0x53, 0x41, 0x54, 0x41, 0x55, 0x41, 0x56, 0x41, 0x57); // push rbp, rbx, r12, r13, r14, r15
         asm.Raw(0x48, 0x83, 0xEC, 0x28);                                // sub rsp, 40
+        asm.Raw(0x48, 0x8D, 0x6C, 0x24, 0x50);                          // lea rbp, [rsp+80]
         asm.Raw(windows ? [0x49, 0x89, 0xCC] : [0x49, 0x89, 0xFC]);     // mov r12, rcx | rdi
         asm.Raw(windows ? [0x48, 0x89, 0xD0] : [0x48, 0x89, 0xF0]);     // mov rax, rdx | rsi
         asm.Raw(0x45, 0x31, 0xED);                                      // xor r13d, r13d
@@ -231,11 +233,36 @@ internal sealed class X86UnitEmitter
 
         asm.Bind(leave);
         asm.Raw(0x48, 0x83, 0xC4, 0x28);                                // add rsp, 40
-        asm.Raw(0x41, 0x5F, 0x41, 0x5E, 0x41, 0x5D, 0x41, 0x5C, 0x5D, 0x5B, 0xC3); // pop r15, r14, r13, r12, rbp, rbx; ret
+        asm.Raw(0x41, 0x5F, 0x41, 0x5E, 0x41, 0x5D, 0x41, 0x5C, 0x5B, 0x5D, 0xC3); // pop r15, r14, r13, r12, rbx, rbp; ret
+    }
+
+    /// <summary>How many bytes <see cref="Described"/> writes, with what aligns them.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=80934E
+    // Broiler-Human:        PENDING
+    private const ulong DescribedBytes = 36;
+
+    /// <summary>
+    /// Writes what the Windows unwinder has to know of the code, which is one function to it: how the entering routine begins, and behind that, as the last twelve bytes, the entry of a function table
+    /// that says where the code begins and ends.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=0D7D30
+    // Broiler-Falsified-If: a frame of the code is unwound to anywhere but its caller
+    // Broiler-Human:        PENDING
+    private void Described()
+    {
+        asm.Align(4);
+        var information = asm.Position;
+        asm.Raw(0x01, 19, 8, 0x55);                                     // version 1, the length of the prologue, eight codes, rbp and five times sixteen bytes
+        asm.Raw(19, 0x03);                                              // rbp is set
+        asm.Raw(14, 0x42);                                              // forty bytes are taken
+        asm.Raw(10, 0xF0, 8, 0xE0, 6, 0xD0, 4, 0xC0, 2, 0x30, 1, 0x50); // r15, r14, r13, r12, rbx and rbp are pushed
+        asm.Imm32(0);
+        asm.Imm32(information);
+        asm.Imm32(information);
     }
 
     /// <summary>Writes every unit of <paramref name="program"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=C17DD5
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=CED8EA
     // Broiler-Falsified-If: two calls over one program answer different bytes
     // Broiler-Human:        PENDING
     internal static X86Code? Emit(UbcVerifiedProgram program, bool windows, int alignment, ulong bound = 0, Predicate<ulong>? pays = null)
@@ -279,6 +306,11 @@ internal sealed class X86UnitEmitter
 
         cells?.Common();
         emitter.End();
+
+        if (windows)
+        {
+            emitter.Described();
+        }
 
         if (emitter.asm.Refused)
         {
@@ -532,7 +564,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>A length no emission of <paramref name="program"/> passes, found without writing it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2A0211
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=951D71
     // Broiler-Falsified-If: an emission is longer than it
     // Broiler-Human:        PENDING
     internal static ulong Bound(UbcVerifiedProgram program)
@@ -540,7 +572,7 @@ internal sealed class X86UnitEmitter
         // The entering routine and a unit's alignment; one call into the loop, or one test of the fuel, with what
         // surrounds it; and one slot moved, for the instructions that move as many as they are told.
         const ulong Routine = 128, Site = 72, Moved = 24;
-        var bound = Routine + 16;
+        var bound = Routine + DescribedBytes + 16;
         var called = Called(program, out var indirectly);
 
         var source = program.FamilyState as IUbcCellSource;
