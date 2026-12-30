@@ -14477,3 +14477,17 @@ and the rows `G9-wide-native-ratchet` and `G13-no-security-intake` of [`release-
 open until the owner has switched private reporting on.
 
 **Authority and date.** The programme's [exit reading](../../../docs/javascript-shared-libraries/milestones/sjl-16-exit-reading.md) and the owner's answers 245a and 246a. 2026-12-27.
+
+### JSC-353
+
+**Where:** the executor's read of a property of a primitive String, `JsEngine.GetProperty`, which a computed key reaches through `GetIndexed`.
+
+**What they said.** An index past the string's end answered `undefined` where it was read, without `String.prototype` or `Object.prototype` being asked, against ECMA-262's `[[Get]]` of a String exotic object. A named key, a key
+that is no index, and the same read through a String object were looked for there. No document of the plan named it.
+
+**What replaced it.** Only an index inside the string is answered there, as the String exotic object's `[[GetOwnProperty]]` does. Any other key is looked for on the prototype, and a getter found there has the primitive as its receiver. The
+acceptance program `an-index-past-a-strings-end-asks-the-prototype.js` holds it.
+
+**What it does not change.** A read inside the string, a write, and any artifact.
+
+**Authority and date.** ECMA-262 10.4.3.1, 10.4.3.5 and 10.1.8.1; the owner's request of 2026-12-30.

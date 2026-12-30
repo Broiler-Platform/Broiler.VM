@@ -58,7 +58,7 @@ internal sealed partial class JsEngine
     private JsObject BigIntPrototypeOrRefuse() => Realm.BigIntPrototype ?? throw Error("TypeError", "this composition declined the BigInt surface, so BigInt.prototype does not exist");
 
     /// <summary>Reads a property off any value, walking the prototype chain.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=B38348
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=EB65A2
     // Broiler-Human:        PENDING
     internal JsValue GetProperty(JsValue baseValue, string key)
     {
@@ -76,11 +76,12 @@ internal sealed partial class JsEngine
                 return JsValue.Number(text.Length);
             }
 
-            if (JsObject.IsArrayIndex(key, out var at))
+            // ONLY AN INDEX INSIDE THE STRING IS AN OWN PROPERTY of the String exotic object this
+            // read goes through. Any other key, an index past the end among them, is looked for on
+            // the prototype, as OrdinaryGet does (JSC-353).
+            if (JsObject.IsArrayIndex(key, out var at) && at < text.Length)
             {
-                return at < text.Length
-                    ? JsValue.String(text[(int)at].ToString())
-                    : JsValue.Undefined;
+                return JsValue.String(text[(int)at].ToString());
             }
         }
 
