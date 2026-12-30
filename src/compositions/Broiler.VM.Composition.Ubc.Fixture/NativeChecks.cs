@@ -327,17 +327,24 @@ internal static class NativeChecks
     // ---- the machine's stack ------------------------------------------------------------------------
 
     /// <summary>
-    /// Whoever walks the machine's stack from a routine emitted code called comes through the emitted frame to whoever called that: on Windows by the system's own unwinder, which is what a debugger
-    /// and a profiler there use, and elsewhere by the chain of frame pointers, which is what they have for .NET's own compiled code.
+    /// Whoever walks the machine's stack comes through an emitted frame to whoever called it: by the chain of frame pointers, which is what a debugger and a profiler have for .NET's own compiled code
+    /// outside of Windows, and there by what the system's unwinder is told of the code.
     /// </summary>
     private static (string, bool, string) StackWalksThrough()
     {
         const string Name = "native-stack-walks-through";
         nint start = 0, end = 0;
+        var unwound = "no code was mapped";
         var form = UbcBytecodeEmitter.NativeForm(UbcX86Emitter.Code(Host, code =>
         {
             var mapped = Map(code);
             (start, end) = mapped is null ? (0, 0) : (mapped.Address, mapped.Address + code.Length);
+
+            if (mapped is not null)
+            {
+                unwound = OperatingSystem.IsWindows() ? Unwinds(start) : string.Empty;
+            }
+
             return mapped;
         }));
 
@@ -350,31 +357,28 @@ internal static class NativeChecks
         }
 
         int walks = 0, through = 0, least = int.MaxValue;
-        var first = string.Empty;
         var probe = new FixtureProbe
         {
             Inner = form,
             AtFuel = () =>
             {
-                var own = true;
-                var places = OperatingSystem.IsWindows() ? Unwound() : Chained(FramePointer(reader), start, end, out own);
+                if (OperatingSystem.IsWindows())
+                {
+                    return;
+                }
+
+                var places = Chained(FramePointer(reader), start, end, out var own);
                 var inside = places.FindIndex(place => place > start && place < end);
 
                 // The loop's own charges come from outside of any emitted frame.
-                if (start == 0 || (inside < 0 && !OperatingSystem.IsWindows()))
+                if (start == 0 || inside < 0)
                 {
                     return;
                 }
 
                 walks++;
 
-                if (first.Length == 0)
-                {
-                    var known = !OperatingSystem.IsWindows() ? "not asked" : RtlLookupFunctionEntry((ulong)start + 64, out var begins, 0) == 0 ? "no" : begins == (ulong)start ? "yes" : "as another's";
-                    first = $"the first gave {places.Count} places, the emitted one at {inside}; an entry for the code is known: {known}";
-                }
-
-                if (own && inside >= 0 && places.Count - inside > 3 && !places.Skip(inside + 1).Any(place => place > start && place < end))
+                if (own && places.Count - inside > 3 && !places.Skip(inside + 1).Any(place => place > start && place < end))
                 {
                     through++;
                     least = Math.Min(least, places.Count - inside - 1);
@@ -385,15 +389,16 @@ internal static class NativeChecks
         var program = TallyPrograms.Named("spin");
         using var runtime = FixtureHost.Runtime(limits => limits[(int)VmBudgetDimension.Fuel] = 200_000, descriptor: probe.Descriptor());
         var answer = FixtureHost.Transcript(runtime, Compile(program, Host)!, program.Entry);
-        return (Name, through > 0 && (through == walks || OperatingSystem.IsWindows()),
-            $"{through} of {walks} walks out of a charge of fuel came through one emitted frame to its callers, {(through > 0 ? least : 0)} of them at the least; {first}; the run answered '{answer}'");
 
-        static List<nint> Unwound()
+        if (unwound.Length != 0)
         {
-            var places = new nint[62];
-            var many = RtlCaptureStackBackTrace(0, (uint)places.Length, places, 0);
-            return [.. places.AsSpan(0, many)];
+            return (Name, false, unwound);
         }
+
+        return OperatingSystem.IsWindows()
+            ? (Name, true, $"the system unwinds the code from each instruction of its entry and from behind it to the caller, with every register the caller had; the run answered '{answer}'")
+            : (Name, through > 0 && through == walks,
+                $"{through} of {walks} walks out of a charge of fuel came through one emitted frame to its callers, {(through > 0 ? least : 0)} of them at the least; the run answered '{answer}'");
 
         // Each frame holds the one before it and, behind that, where it returns to. Frames lie one above the other, and none is as large as a megabyte. The emitted frame has to be one of them:
         // were it none, the chain would go on all the same, and lack its caller. It lies as far above the frame of the routine as the entering routine puts it: a return address and the
@@ -434,11 +439,97 @@ internal static class NativeChecks
         return held;
     }
 
-    [DllImport("kernel32.dll", ExactSpelling = true)]
-    private static extern ushort RtlCaptureStackBackTrace(uint skipped, uint wanted, [Out] nint[] places, nint hash);
+    /// <summary>
+    /// Has the Windows unwinder go back from the entry of the code at <paramref name="start"/>, over a stack laid out here as the entry would have left it at each of its instructions, and answers what was
+    /// wrong, or nothing. The system finds the code's function table itself.
+    /// </summary>
+    private static unsafe string Unwinds(nint start)
+    {
+        // Behind how many bytes of the entry how many registers are pushed: rbp, rbx, r12, r13, r14 and r15. Then forty bytes are taken, and rbp is set.
+        ReadOnlySpan<(int Behind, int Pushed)> places = [(0, 0), (1, 1), (2, 2), (4, 3), (6, 4), (8, 5), (10, 6), (14, 6), (19, 6), (22, 6)];
+        ReadOnlySpan<int> saved = [0xA0, 0x90, 0xD8, 0xE0, 0xE8, 0xF0];
+        const int Flags = 0x30, Rsp = 0x98, Rbp = 0xA0, Rip = 0xF8, Bytes = 1232, Return = 40;
+        const long Caller = 0x1234_5678_0000;
+        var stack = stackalloc long[64];
+        var context = (byte*)NativeMemory.AlignedAlloc(Bytes, 16);
+
+        try
+        {
+            foreach (var (behind, pushed) in places)
+            {
+                new Span<byte>(context, Bytes).Clear();
+                *(uint*)(context + Flags) = 0x0010_000B;
+
+                for (var word = 0; word < 64; word++)
+                {
+                    stack[word] = 0x7EAD_0000 + word;
+                }
+
+                // What is pushed last lies lowest, and a register the code has not pushed yet holds what it held.
+                stack[Return] = Caller;
+
+                for (var register = 0; register < saved.Length; register++)
+                {
+                    *(long*)(context + saved[register]) = 0x5A5A_0000 + register;
+
+                    if (register < pushed)
+                    {
+                        stack[Return - 1 - register] = 0x5A5A_0000 + register;
+                    }
+                }
+
+                var below = Return - pushed - (behind >= 14 ? 5 : 0);
+
+                if (behind >= 19)
+                {
+                    // From here on the frame is found by rbp, wherever rsp is and whatever the registers hold.
+                    *(long*)(context + Rbp) = (long)(stack + Return - 1);
+                    below -= 6;
+
+                    foreach (var register in saved[1..])
+                    {
+                        *(long*)(context + register) = -1;
+                    }
+                }
+
+                *(long*)(context + Rsp) = (long)(stack + below);
+                *(long*)(context + Rip) = start + behind;
+                var entry = RtlLookupFunctionEntry((ulong)(start + behind), out var begins, 0);
+
+                if (entry == 0 || begins != (ulong)start)
+                {
+                    return $"the system knows no function table for the code {behind} bytes behind its beginning";
+                }
+
+                _ = RtlVirtualUnwind(0, begins, (ulong)(start + behind), entry, context, out _, out _, 0);
+
+                if (*(long*)(context + Rip) != Caller || *(long*)(context + Rsp) != (long)(stack + Return + 1))
+                {
+                    return $"unwound from {behind} bytes behind its beginning the code was called from {*(long*)(context + Rip):x}, with the stack {(*(long*)(context + Rsp) - (long)(stack + Return + 1)) / 8} words from where it was";
+                }
+
+                for (var register = 0; register < saved.Length; register++)
+                {
+                    if (*(long*)(context + saved[register]) != 0x5A5A_0000 + register)
+                    {
+                        return $"unwound from {behind} bytes behind its beginning register {register} of those the code saves is {*(long*)(context + saved[register]):x}";
+                    }
+                }
+            }
+
+            return string.Empty;
+        }
+        finally
+        {
+            NativeMemory.AlignedFree(context);
+        }
+    }
 
     [DllImport("kernel32.dll", ExactSpelling = true)]
     private static extern nint RtlLookupFunctionEntry(ulong at, out ulong start, nint history);
+
+    [DllImport("kernel32.dll", ExactSpelling = true)]
+    private static extern unsafe nint RtlVirtualUnwind(uint handler, ulong start, ulong at, nint entry, byte* context, out nint data, out ulong frame, nint pointers);
 
     // ---- primitives and random programs --------------------------------------------------------------
 
