@@ -30,9 +30,9 @@ namespace Broiler.VM.Emitter.X86;
 internal sealed partial class X86CellEmitter
 {
     // More than the longest of these sequences takes with what stands beside it, but for the routine.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=40E686
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CC9963
     // Broiler-Human:        PENDING
-    private const ulong FieldBytes = 184, ListedBytes = 208, ConstructBytes = 184;
+    private const ulong FieldBytes = 192, ListedBytes = 208, ConstructBytes = 184;
 
     /// <summary>The address of the laid block a place names, in rax. It changes r9 and r10.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=95A049
@@ -130,17 +130,14 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>
-    /// The part of <see cref="Known"/> a program has once: goes to <paramref name="other"/>, with rcx at the one of the site's two layouts that is the block's, where the field is not the block's
-    /// own, and on with its address in rdx where it is. A block at rax with neither layout goes to <paramref name="fail"/>.
+    /// What is left of <see cref="Known"/> once the first layout was not the block's: with rcx at the site's second, the field's address in rdx where it is that one's own, and on to
+    /// <paramref name="other"/> where it is not. A block with neither layout goes to <paramref name="fail"/>.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C8BFE6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=CBB4F4
     // Broiler-Falsified-If: a layout the site does not name is taken for one of its two
     // Broiler-Human:        PENDING
-    private void Either(int other, int fail)
+    private void Second(int other, int fail)
     {
-        // What the step found out is in edx: the block's layout, which the first is not, or what the first says of a field that is not the block's own. No layout is below zero.
-        R(false, Rdx, Rdx, 0x85);                                       // test edx, edx
-        asm.Jump(X86Condition.Sign, other);
         asm.Raw(0x48, 0x83, 0xC1, UbcSite.Way);                         // add rcx, Way
         M(0, false, Rdx, Rcx, UbcSite.Form, 0x3B);                      // cmp edx, [rcx+Form]
         asm.Jump(X86Condition.NotEqual, fail);
@@ -154,26 +151,32 @@ internal sealed partial class X86CellEmitter
     /// Writes what reads a field of the block at rax by the site at rcx, where the first of its layouts is not the block's or the field is not its own: the cell in xmm0 and the flags for zero, or
     /// the flags for not zero where the family's routine has to. It changes rcx, rdx and r8.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=EC541F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=68380F
     // Broiler-Falsified-If: a cell is answered that the family's routine would not have answered, or a getter's call is not paid for
     // Broiler-Human:        PENDING
     private void Finding()
     {
+        var second = asm.Label();
         var other = asm.Label();
         var fail = asm.Label();
-        var read = asm.Label();
         var length = asm.Label();
         var free = asm.Label();
-        Either(other, fail);
-        asm.Bind(read);
-        ReadCell(Rdx, 0);
-        asm.Raw(0x31, 0xC9, 0xC3);                                      // xor ecx, ecx; ret
+
+        // What the step found out is in edx: the block's layout, which the first is not and which is never below zero, or what the first says of a field that is not the block's own. That is
+        // most often a method, which is why it goes straight on.
+        R(false, Rdx, Rdx, 0x85);                                       // test edx, edx
+        asm.Jump(X86Condition.NoSign, second);
         asm.Bind(other);
         Epoch(0, fail);
         asm.Raw(0x83, 0xFA, unchecked((byte)UbcSite.Long));             // cmp edx, Long
         asm.Jump(X86Condition.Equal, length);
         Read64(Rdx, Rcx, UbcSite.Word);
-        asm.Jump(read);
+        ReadCell(Rdx, 0);
+        asm.Raw(0x31, 0xC9, 0xC3);                                      // xor ecx, ecx; ret
+        asm.Bind(second);
+        Second(other, fail);
+        ReadCell(Rdx, 0);
+        asm.Raw(0x31, 0xC9, 0xC3);
         asm.Bind(length);
 
         // Where the length is a getter's to say, the word is what calling it costs, and there has to be a frame's depth left for it.
@@ -195,16 +198,17 @@ internal sealed partial class X86CellEmitter
     /// Writes what finds where a field of the block at rax is written to by the site at rcx, where the first of its layouts is not the block's or the field is not its own: the address in rdx and the
     /// flags for zero, or the flags for not zero with nothing changed. A field the block gets with this is its own from here on. It changes rcx, rdx and r8.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E74C6C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=5772F2
     // Broiler-Falsified-If: a block is given a layout with a field it has no room for, or an address is answered that the family's routine would not have written to
     // Broiler-Human:        PENDING
     private void Placing()
     {
+        var second = asm.Label();
         var other = asm.Label();
         var fail = asm.Label();
         var away = asm.Label();
-        Either(other, fail);
-        asm.Raw(0x31, 0xC9, 0xC3);                                      // xor ecx, ecx; ret
+        R(false, Rdx, Rdx, 0x85);                                       // test edx, edx
+        asm.Jump(X86Condition.NoSign, second);
         asm.Bind(other);
         Epoch(0, fail);
         asm.Raw(0x83, 0xFA, unchecked((byte)UbcSite.Away));             // cmp edx, Away
@@ -219,6 +223,9 @@ internal sealed partial class X86CellEmitter
         Read64(R8, Rcx, UbcSite.Word);
         Write32(Rax, UbcBlock.Form, R8);
         M(0, true, Rdx, Rax, UbcBlock.Fields, 0x03);
+        asm.Raw(0x31, 0xC9, 0xC3);                                      // xor ecx, ecx; ret
+        asm.Bind(second);
+        Second(other, fail);
         asm.Raw(0x31, 0xC9, 0xC3);
         asm.Bind(away);
         Read64(Rdx, Rcx, UbcSite.Word);
@@ -248,23 +255,22 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>What stands beside a field read: its other ways to be found, and the routine.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=77A193
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=E4A484
     // Broiler-Human:        PENDING
     private void Fields(in UbcCellStep step, int slow, int other, int elsewhere, int done, int after, int owed)
     {
-        var answered = asm.Label();
-        asm.Bind(other);
-        AddSite(step.Slot * UbcSite.Bytes);
-        asm.Raw(0xE8);                                              // call finding
-        asm.Relative(Part(Finds));
-        asm.Jump(answered);
         asm.Bind(elsewhere);
         var (from, offset) = Where(step.Places![0], Rax);
-        M(0, true, Rax, from, offset, 0x8D);                        // lea rax, [cell]
+        M(0, true, Rax, from, offset, 0x8D);                            // lea rax, [cell]
         NameSite(step);
-        asm.Raw(0xE8);                                              // call noting
+        asm.Raw(0xE8);                                                  // call noting
         asm.Relative(Part(Notes));
-        asm.Bind(answered);
+        asm.Jump(X86Condition.Equal, done);
+        asm.Jump(slow);
+        asm.Bind(other);
+        AddSite(step.Slot * UbcSite.Bytes);
+        asm.Raw(0xE8);                                                  // call finding
+        asm.Relative(Part(Finds));
         asm.Jump(X86Condition.Equal, done);
         Routine(step, slow, owed, after);
     }

@@ -45,9 +45,9 @@ internal sealed partial class X86CellEmitter
     private const int DebtThreshold = 1024;
 
     // The longest call out of emitted code with what decides where it goes on, and what jumps to it.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=724673
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=067657
     // Broiler-Human:        PENDING
-    private const ulong Stub = 48;
+    private const ulong Stub = 56;
 
     // The longest test of the fuel that has run up, with what stands beside it.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7BCA75
@@ -376,7 +376,7 @@ internal sealed partial class X86CellEmitter
         {
             asm.Bind(missing);
             Call(step, owed);
-            asm.Raw(0x0F, 0x0B);                            // ud2: its answer is never to go on
+            asm.Raw(0x0F, 0x0B);                                        // ud2: its answer is never to go on
         });
     }
 
@@ -641,7 +641,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>Calls the step's routine with the fuel run up and <paramref name="owed"/> more.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=15930F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=63E4AC
     // Broiler-Falsified-If: a register the convention does not keep is live across the call
     // Broiler-Human:        PENDING
     private void Call(in UbcCellStep step, int owed)
@@ -649,6 +649,7 @@ internal sealed partial class X86CellEmitter
         Arguments(step, owed);
         asm.Raw(0xE8);                                                  // call through
         asm.Relative(Through(step.Routine));
+        asm.Jump(X86Condition.Above, again);
     }
 
     /// <summary>What a routine is told: the fuel run up and <paramref name="owed"/> more, where the step is of and its operands.</summary>
@@ -671,11 +672,11 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>
-    /// Calls the step's routine from here, and goes on, to its target or away as the answer says. It is for a step that often goes away: the processor expects every call to be come back from, so
-    /// one that is not makes the returns of whoever is outside it slow.
+    /// Calls the step's routine from here and not from the one place, for a step that often goes on elsewhere: into a frame its routine entered, or away. What stands behind the call is what the one
+    /// place does.
     /// </summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=3F4B07
-    // Broiler-Falsified-If: a register the convention does not keep is live across the call, or an answer goes another way than the shared code would take it
+    // Broiler-Falsified-If: a register the convention does not keep is live across the call, or an answer goes another way than it would through the shared code
     // Broiler-Human:        PENDING
     private void CallHere(in UbcCellStep step, int owed, int after)
     {
@@ -735,16 +736,20 @@ internal sealed partial class X86CellEmitter
     }
 
     // Longer than what calls a routine and what makes of its answer.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B072A1
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5B85E5
     // Broiler-Human:        PENDING
-    private const ulong ThroughBytes = 64;
+    private const ulong ThroughBytes = 48;
 
     /// <summary>
-    /// Writes what calls each routine something calls. It says where the frame is, takes the fuel handed over off the count, and comes back for an answer that goes on here: with the zero flag for the
-    /// second of the two ways there may be. For any other answer it does not come back.
+    /// Writes what calls each routine something calls. It says where the frame is, takes the fuel handed over off the count, and comes back with the answer in rax and the flags for it: below for one
+    /// that goes on, equal for the second of the two ways there may be, and above for an address to go on at, or zero to leave.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=78BEB3
-    // Broiler-Falsified-If: it comes back for an answer that is an address or zero, a routine finds the stack unaligned or without the room its convention gives it, or the count is not empty after it
+    /// <remarks>
+    /// It always comes back. A processor that keeps a record of its own of who called ends a process, or stops it for as long as the system takes to mend the record, at a return that does not match;
+    /// and any processor foretells returns by such a record.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=A4B85F
+    // Broiler-Falsified-If: a return in it answers no call, a routine finds the stack unaligned or without the room its convention gives it, or the count is not empty after it
     // Broiler-Human:        PENDING
     private void Throughs()
     {
@@ -755,7 +760,6 @@ internal sealed partial class X86CellEmitter
                 continue;
             }
 
-            var other = asm.Label();
             asm.Bind(through + routine);
             asm.Context(Rbx, UbcCellContext.Cells * 8, 0x49, 0x89);     // mov [r12+Cells], rbx
             asm.Raw(windows ? [0x48, 0x83, 0xEC, 0x28] : [0x50]);       // sub rsp, 40 | push rax
@@ -764,14 +768,6 @@ internal sealed partial class X86CellEmitter
             asm.Raw(0x45, 0x31, 0xED);                                  // xor r13d, r13d
             asm.Raw(0x48, 0x8D, 0x48, 0xFF);                            // lea rcx, [rax-1]
             asm.Raw(0x48, 0x83, 0xF9, 0x01);                            // cmp rcx, 1
-            asm.Jump(X86Condition.Above, other);
-            asm.Raw(0xC3);                                              // ret
-
-            // A return like any other for the processor's record of who called, though it is to another place.
-            asm.Bind(other);
-            asm.Raw(0x48, 0x8D, 0x0D);                                  // lea rcx, [rip+again]
-            asm.Relative(again);
-            asm.Raw(0x48, 0x89, 0x0C, 0x24);                            // mov [rsp], rcx
             asm.Raw(0xC3);                                              // ret
         }
     }

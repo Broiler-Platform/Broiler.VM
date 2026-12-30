@@ -802,14 +802,14 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: the flags change, or another number is added
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Test()` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `6CE4EE`, PENDING
   - Falsified if: a loop goes round without its fuel being tested
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Call(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=Critical, Spec=none cited, `15930F`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Call(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=Critical, Spec=none cited, `63E4AC`, PENDING
   - Falsified if: a register the convention does not keep is live across the call
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Arguments(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `7899E3`, PENDING
   - Falsified if: a routine is told of another instruction, other operands or other fuel
 - `Broiler.VM.Emitter.X86.X86CellEmitter.CallHere(in UbcCellStep, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=Critical, Spec=none cited, `3F4B07`, PENDING
-  - Falsified if: a register the convention does not keep is live across the call, or an answer goes another way than the shared code would take it
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Throughs()` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=Critical, Spec=none cited, `78BEB3`, PENDING
-  - Falsified if: it comes back for an answer that is an address or zero, a routine finds the stack unaligned or without the room its convention gives it, or the count is not empty after it
+  - Falsified if: a register the convention does not keep is live across the call, or an answer goes another way than it would through the shared code
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Throughs()` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=Critical, Spec=none cited, `A4B85F`, PENDING
+  - Falsified if: a return in it answers no call, a routine finds the stack unaligned or without the room its convention gives it, or the count is not empty after it
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Answered(in UbcCellStep, int[])` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `EAED1F`, PENDING
   - Falsified if: an answer that is an address or zero falls through
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Beside(UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `0F76EE`, PENDING
@@ -852,11 +852,11 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: rdx is anything but the offset of the field in a block of the layout compared, or the address of the cell that answers for it
 - `Broiler.VM.Emitter.X86.X86CellEmitter.AtSite()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `E52988`, PENDING
   - Falsified if: rcx is not the site of the unit whose frame rbx is
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Either(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `C8BFE6`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Second(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `CBB4F4`, PENDING
   - Falsified if: a layout the site does not name is taken for one of its two
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Finding()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `EC541F`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Finding()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `68380F`, PENDING
   - Falsified if: a cell is answered that the family's routine would not have answered, or a getter's call is not paid for
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Placing()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `E74C6C`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Placing()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `5772F2`, PENDING
   - Falsified if: a block is given a layout with a field it has no room for, or an address is answered that the family's routine would not have written to
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Field(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `6339D1`, PENDING
   - Falsified if: the destination holds another field, or one of an epoch that is over
