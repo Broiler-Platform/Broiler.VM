@@ -35,7 +35,8 @@ reference.
 **Current implementation, checked 2026-10-07:** a JavaScript program can run through one host
 invocation. *(Revised 2026-12-28.)* The command line's default is the universal bytecode container
 (`--ubc`), run in its bytecode form; `--native` runs its x86-64 form, in which every instruction is machine code or a call of
-one compiled routine, the matching of regular expressions excepted, and `--count` says how much of a run was which. `--no-ubc` runs the profile's own
+one compiled routine, the matching of regular expressions excepted, and `--count` says how much of a run was which. Errors, stacks, the smallest fuel
+a program completes on and the clock's ending are the same in both, and a debugger or profiler can walk the machine's stack through emitted code. `--no-ubc` runs the profile's own
 container, interpreted, which was the default before; with `--native`, its baseline form, which emits machine
 code that calls interpreter handlers for blocks of instructions. `--value` emits some operations
 directly and uses interpreter handlers for others; it remains an unadopted, opt-in form.
@@ -46,7 +47,7 @@ The executable backends are x86-64, with an explicitly selected Windows or Syste
 ARM64 is emitting-only. These are implementation facts, not support or acceptance claims.
 See the [JavaScript execution-mode table](src/Broiler.VM.Profile.JavaScript/docs/roadmap.backends.md#current-execution-behavior-2026-10-07)
 for the paths, limitations and remaining work, and [the native execution roadmap](docs/native-execution.roadmap.md)
-for the plan to run every guest instruction as machine code when native code is asked for. Native AOT compilation of the host does not itself
+for the plan to run every guest instruction as machine code when native code is asked for, whose stages are built, but for what becomes of the older forms and two optional ones. Native AOT compilation of the host does not itself
 compile guest JavaScript into machine code.
 
 ## Status

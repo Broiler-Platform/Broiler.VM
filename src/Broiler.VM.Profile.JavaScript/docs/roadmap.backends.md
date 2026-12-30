@@ -5,14 +5,18 @@
 
 ## Current execution behavior (2026-10-07)
 
-**One host invocation is available; general JavaScript execution without interpreter dispatch is
-not.** The CLI compiles and verifies a source artifact, instantiates it, and invokes its entry.
+*(Revised 2026-12-30: the heading's sentence said that general JavaScript execution without interpreter dispatch is not available. The universal container's machine-code form has been
+that since stage NAT-4 of [the native execution roadmap](../../../docs/native-execution.roadmap.md), the matching of regular expressions excepted. The rows of the profile's own container below are as
+they were.)*
+
+**One host invocation is available, and general JavaScript execution without interpreter dispatch is in one form:
+the universal container's, with `--native`.** The CLI compiles and verifies a source artifact, instantiates it, and invokes its entry.
 The invocation runs synchronously until completion, a fault or a suspension; the host does not
 step each bytecode instruction. What happens inside that invocation depends on the compiled form:
 
 | Compile request / CLI option | What executes | Current limitation |
 |---|---|---|
-| The universal container / the command line's default since 2026-12-28, or `--ubc`; with `--native`, its machine-code form ([JSC-341](roadmap.corrections.md#jsc-341), [JSC-342](roadmap.corrections.md#jsc-342)) | The engine's loop over the family's own instructions; a typed body's arithmetic as word instructions. The machine-code form emits both, an ordinary function over its value cells ([JSC-343](roadmap.corrections.md#jsc-343)) | In the machine-code form a cell's number and tag are read and written in place, guest calls and captured variables stay in emitted code ([JSC-345](roadmap.corrections.md#jsc-345)), and so do the properties and elements of ordinary objects and arrays an instruction has met before ([JSC-346](roadmap.corrections.md#jsc-346)), what is asked of texts and some of the library's functions ([JSC-347](roadmap.corrections.md#jsc-347)); every other instruction is one direct routine ([JSC-344](roadmap.corrections.md#jsc-344)) |
+| The universal container / the command line's default since 2026-12-28, or `--ubc`; with `--native`, its machine-code form ([JSC-341](roadmap.corrections.md#jsc-341), [JSC-342](roadmap.corrections.md#jsc-342)) | The engine's loop over the family's own instructions; a typed body's arithmetic as word instructions. The machine-code form emits both, an ordinary function over its value cells ([JSC-343](roadmap.corrections.md#jsc-343)) | In the machine-code form a cell's number and tag are read and written in place, guest calls and captured variables stay in emitted code ([JSC-345](roadmap.corrections.md#jsc-345)), and so do the properties and elements of ordinary objects and arrays an instruction has met before ([JSC-346](roadmap.corrections.md#jsc-346)), what is asked of texts and some of the library's functions ([JSC-347](roadmap.corrections.md#jsc-347)); every other instruction is one direct routine ([JSC-344](roadmap.corrections.md#jsc-344)). The matching of regular expressions is interpreted, by a package of its own |
 | `JsOutputForm.Bytecode` / `--no-ubc` *(the command line's default until 2026-12-28; still the compile request's)* | The bytecode interpreter | No guest machine-code emission |
 | `JsOutputForm.Native`, wide / `--no-ubc --native <backend>` *(`--native` alone until 2026-12-28)* | Emitted control flow calls managed interpreter handlers for blocks of instructions, including instructions that must run alone | The instruction semantics still execute through interpreter dispatch |
 | `JsOutputForm.Native`, numeric / `--numeric --native <backend>` | Emitted code computes directly over numeric slabs | Only the backend's restricted numeric subset is admitted; unsupported constructs are refused at compilation |
@@ -37,6 +41,7 @@ dispatch with emitted operations and appropriate runtime helpers, while preservi
 semantics, rooting, exceptions, suspension and resource accounting. Ordinary runtime helpers are
 compatible with compiled execution; helpers that re-enter the opcode dispatcher are the remaining
 distinction here. The current value form is partial work toward that requirement, not its completion.
+*(Noted 2026-12-30: the universal container's machine-code form meets it, on x86-64 and with regular expressions excepted; its records are [the native execution ledger](../../../docs/native-execution.status.md)'s bundles.)*
 *(Noted 2026-12-28, [JSC-339](roadmap.corrections.md#jsc-339): an emitter and an opt-in JavaScript family now exist; the migration has not happened.)*
 *(Noted later on 2026-12-28.)* [The native execution roadmap](../../../docs/native-execution.roadmap.md) plans how that requirement would be met, for this
 profile and for WebAssembly, in stages of its own and moves no row here; [its ledger](../../../docs/native-execution.status.md) says which have begun.

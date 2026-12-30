@@ -179,7 +179,8 @@ with no compiler in its image. `JavaScript.SliceCompiler` names the format, to w
 `Ubc.Fixture` and `WebAssembly.Harness` name the x86-64 emitter and `Broiler.VM.Profile.MachineCode`, whose
 mapped page they hand to it, so the native-execution cells of those two read `x86-64` where the paragraphs
 above and below say `none`; those paragraphs are kept as what was true when they were written. An x86-64 form
-runs only where a lane asks for it by name. The evidence cells of the six, and of the two other roots whose table names the
+runs only where a lane asks for it by name. *(Added 2026-12-30, stage NAT-9: the four roots that map emitted code also have the page tell the
+system where its functions lie, which on Windows takes an entry the code carries. No root's row changes.)* The evidence cells of the six, and of the two other roots whose table names the
 contract version, name bundle `ubc-x86-001`, which retains
 their catalog tables and closures from all three publish modes on one RID; the bundles the cells named before
 are unchanged. `JavaScript.Android` carries `Broiler.VM.Ubc` through the profile too, and its retained closure

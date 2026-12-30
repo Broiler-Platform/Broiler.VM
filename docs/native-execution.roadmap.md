@@ -97,6 +97,9 @@ counted ran a single emitted instruction. NAT-0 repeats that count and keeps it.
   bytecode one, because the verifier charges for writing the emission again;
 - the Windows form is emitted and verified, and has never been executed.
 
+*(Noted 2026-12-30.)* None of the five is left. NAT-0 and NAT-1 closed the first three and the last, and NAT-9 the fourth: the native form
+may load code about as often as the bytecode form under each form's default allowances.
+
 ## 3. What makes it hard, and what has been learned
 
 **The garbage collector does not know about emitted code.** A JavaScript value here is a cell with a number, a tag
@@ -379,7 +382,7 @@ the runs NAT-2 and NAT-4 retain are the ones that could answer it.
 | The collector races with emitted code | No reference field is touched, from the first stage; the race is a retained check | Any design that needs an exception to that |
 | The new collector misses something alive | Generations fail closed; the stress mode; unconverted classes keep data alive | A verdict that differs only under stress and is not understood |
 | Interpretation creeps back in | It is counted from NAT-0 and forbidden by a rule from NAT-4 | - |
-| Artifacts grow past the allowances | Watched from NAT-1, reduced in NAT-9 | A program that bytecode runs is refused |
+| Artifacts grow past the allowances | Watched from NAT-1, reduced in NAT-9 *(done 2026-12-30)* | A program that bytecode runs is refused |
 | Two implementations of one operation drift apart | One routine per operation, used by both forms | - |
 
 ## 10. What this does not plan

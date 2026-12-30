@@ -113,6 +113,11 @@ universal container a program that is mostly property access and calls does the 
 profile's own. It no longer does: the engine runs an untyped body in a loop of its own there, by the profile's
 correction JSC-340.)*
 
+*(Noted 2026-12-30, and no row moves.)* The x86-64 form this programme's milestones UBC-5, UBC-6a and UBC-6b name has been built further under
+[a plan of its own](native-execution.roadmap.md), whose [ledger](native-execution.status.md) records it stage by stage: every instruction of both
+language families is machine code or a call of one routine, and the whole suites have been run in it. Whether that meets a clause here is for a change of this
+ledger to say, with the evidence that plan retains. Decision UBC-D-1 is that plan's D6.
+
 ## 1. Reading this ledger
 
 The three categories the core ledger keeps apart are kept apart here, in its words:

@@ -1,0 +1,12 @@
+# The whole of the pinned test262, tc39/test262 at ccaac100, out of images published from 16d7ad11 for linux-x64: the conformance root, run by eng/run-test262.py with --form, 15000 ms and 100000000 fuel a variant.
+# Verdicts are compared variant by variant, and for one that was ended, by which allowance. total: files | variants | pass | fail | unsupported | exhausted | skipped
+
+# Native AOT (-p:PublishAot=true)
+form|ubc|total|53469|101761|100452|130|0|64|1115
+form|ubc-native|total|53469|101761|100452|130|0|64|1115
+101761 variants, 0 differ
+
+# Trimmed, self-contained, compiled as it runs (-p:PublishTrimmed=true --self-contained)
+form|ubc|total|53469|101761|100452|130|0|64|1115
+form|ubc-native|total|53469|101761|100452|130|0|64|1115
+101761 variants, 0 differ

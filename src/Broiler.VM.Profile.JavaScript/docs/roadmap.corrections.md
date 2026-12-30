@@ -190,6 +190,7 @@ rather than a decision record.
 | [JSC-345](#jsc-345) | where the x86-64 form's scopes, functions and frames are, and what enters a function | In memory of the instance's own, under a collector of its own; emitted code enters and leaves a function and reaches a captured variable itself | Decision D5 of the native execution roadmap (JSD-0092), taken by the owner on 2026-12-29 |
 | [JSC-346](#jsc-346) | where the x86-64 form's objects and arrays are, and what reads a property | In the instance's own memory; emitted code reads and writes a field, an element and a length by the layout it met before, and makes objects, arrays and closures | Stage NAT-7 of the native execution roadmap, started by the owner on 2026-12-29, under decision D5 |
 | [JSC-347](#jsc-347) | what the x86-64 form does itself of texts and of the library, and what `call`, `apply` and `arguments` cost it | Units, lengths and sameness of texts and thirteen built-ins in emitted code; `call` and `apply` enter the function; `arguments` only handed on is not made | Stage NAT-8 of the native execution roadmap, started by the owner on 2026-12-29, under decision D2 |
+| [JSC-348](#jsc-348) | what loading a program costs, and what the universal container's x86-64 form writes for each instruction | A source text encoded once, no analysis whose answer is known before it, shorter code written into room that is paid for as it is needed; a stack walk goes through emitted code | Stage NAT-9 of the native execution roadmap |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14759,3 +14760,32 @@ stood for it, since NAT-7, and a later collection ended the run.
 figure follows.
 
 **Authority and date.** The owner started stage NAT-8 on 2026-12-29. That a direct call of a compiled routine counts as native is decision D2.
+
+### JSC-348
+
+**Where:** [JSC-342](#jsc-342), on what the verifier charges for writing code; [JSC-343](#jsc-343), on what stands beside a step; [JSD-0037](decisions/0037-the-source-text-section.md), on the source text an
+artifact carries; and [JSC-341](#jsc-341), on when a function gets a typed body.
+
+**What they said.** That what the verifier charges is a bound found from the program; that each step has its routine beside it; that every function names the text it stands in; and that a typed body is written where the
+analysis finds it worthwhile.
+
+**What replaced it.** This is what stage NAT-9 built. The first two parts are of every form, because every form loads code the same way.
+
+- **A source text is encoded once an artifact.** It was encoded and looked up again for each function that names it, so a program cost its length times the number of its functions. The artifact is the same.
+- **No types are solved for a function whose typed body could not be kept**: one with no loop, or whose loops call the engine too often to be worth it whatever the types turn out to be. That is read off its code first. The
+  same functions have a typed body as before, and the same artifact is written.
+- **In the x86-64 form, a routine is called from one place in a program**, which says where the frame is and puts the answer in the flags. What stands beside a step is what tells the routine of it, and a jump away for an
+  answer that does not go on here. The rarer ways a field is found, and the making of an object and of a closure, are there once too. Offsets and counts have the short encoding where they fit.
+- **Two things are not shared, because it made programs slower**: the jump that enters a function, which the processor foretells by where it stands, and a call by a step that often goes on elsewhere.
+- **Every return in emitted code goes back to its call.** While this stage was built one did not, and nothing a program prints said so: a processor that keeps its own record of who called ends the process
+  at such a return, if the system is told to be strict about it. The hosted Windows machine is, for one step of the lane, since.
+- **The room code is written into is let go of once the code is mapped**, and was never filled with zeros. Three quarters of the longest the code can be is charged and taken, and all of it where that is not enough. The bound
+  is a sum over what each step can take at the most, and had been several times that. So the default allowances admit about as many loads as in the bytecode form.
+- **The lowering over cells reads a unit's layout from `JsUnitLayout`**, which was a part of the value form's plan. The universal form goes by nothing now that says how either older form writes code.
+- **`rbp` is the emitted frame's own while emitted code runs**, so the chain of frame pointers goes through it. The Windows form ends with the entry of a function table for the whole of it, which the page registers with
+  the system when it is armed and takes back before its memory goes: the unwinder finds the caller, its stack and its registers from anywhere in the code.
+
+**What it does not change.** Any artifact of the bytecode form; what a program answers, prints or throws, with the frames and positions of its stacks; how many instructions it executes and what fuel it needs. The emitter's
+version is 7: an artifact that carries the code of version 6 is refused, as any that is not what the verifier writes. The departure JSC-343 records stands. No support claim and no figure follows.
+
+**Authority and date.** The owner started stage NAT-9 on 2026-12-30.

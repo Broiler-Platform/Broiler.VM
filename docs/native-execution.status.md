@@ -3,7 +3,7 @@
 
 # Everything native when native is asked for — status ledger
 
-**Last updated:** 2026-12-30 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision; NAT-4 evidenced; NAT-5 measured and decided; NAT-6 refused by its rule and landed by the owner's decision; NAT-7 and NAT-8 evidenced).
+**Last updated:** 2026-12-30 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision; NAT-4 evidenced; NAT-5 measured and decided; NAT-6 refused by its rule and landed by the owner's decision; NAT-7 and NAT-8 evidenced; NAT-9 evidenced but for decision D6).
 
 This file records what has happened to the stages of [the native execution roadmap](native-execution.roadmap.md),
 which says what each is and what would count. It carries no figure and makes no claim about speed. The words in the
@@ -24,7 +24,7 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | NAT-6 Variables, frames and calls | `In progress` | Built, and **refused by [the rule](evidence/nat-0-001/decision-rule.md) three times, and landed by the owner's decision D8**; not accepted. Each refusal is of clause 3, that the bytecode form has not moved, and each names other programs; no function a bytecode loop is in changed between the last two. **That clause stays unmet.** Clause 2, that the native form is not slower, held for every program each time. Every other clause is met on retained evidence: the whole of test262 under the stress mode, both loops within a fixed live-memory allowance, and the default allowances | [bundle nat-6-001](evidence/nat-6-001/README.md) |
 | NAT-7 Objects and arrays | `In progress` | **Every clause met on retained evidence; not accepted.** [The rule](evidence/nat-0-001/decision-rule.md) accepts it, with the clause 3 of decision D9. The whole of test262 gives the bytecode form's verdict on every variant, under the stress mode too, on Linux and Windows; random programs that change prototypes, layouts and elements between accesses agree; and ordinary property and element access is emitted. The judged build had a fault with arrays of very many elements that none of it met, found and repaired while NAT-8 was built. One reading is recorded below, about `WeakRef` and its kin | [bundle nat-7-001](evidence/nat-7-001/README.md) |
 | NAT-8 Strings and the library | `In progress` | **Every clause met on retained evidence; not accepted.** [The rule](evidence/nat-0-001/decision-rule.md) accepts it, with the clause 3 of decision D9. Each built-in that emitted code does itself, and `call` and `apply`, is replaced halfway in every random program of that kind, by a function of the program's and by another of the library's, and the forms agree; so does the whole of test262 on every variant, under the stress mode too, on Linux and Windows. Two readings are recorded below, about which calls and what is counted | [bundle nat-8-001](evidence/nat-8-001/README.md) |
-| NAT-9 Finish | `Not started` | all | none |
+| NAT-9 Finish | `In progress` | **One clause is open: decision D6, on the older native forms, is the owner's and is not taken.** The others are met on retained evidence; not accepted. Loading is measured, by where the time goes, and costs a fraction of what it did in every form; the native form may load code about as often as the bytecode form under the default allowances. Stacks, positions, uncaught errors and the clock's ending are compared between the forms, and a debugger's unwinder finds its way through emitted code. The support table, the composition register's reading, the read-me and the older plans say what the bundles show. The measure of [the rule](evidence/nat-0-001/decision-rule.md) holds for all sixteen programs; it is no verdict, because the rule does not name this stage. Two readings are recorded below | [bundle nat-9-001](evidence/nat-9-001/README.md) |
 | NAT-10, NAT-11 | `Not started` | optional; NAT-10 waits on D4 | none |
 
 ## Decisions
@@ -36,7 +36,7 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 | D3 a machine with no backend | open; the code refuses by name, as the roadmap recommends and as it did before |
 | D4 regular expressions | **taken 2026-12-28** by the owner, in starting NAT-4 on that question: a named exception for it. Whether they are compiled is NAT-10's |
 | D5 where guest data lives | **taken 2026-12-29** by the owner, on NAT-5's measurement: in memory this component owns ([JSD-0092](../src/Broiler.VM.Profile.JavaScript/docs/decisions/0092-guest-data-in-memory-this-component-owns.md)) |
-| D6 the older native forms (UBC-D-1) | open |
+| D6 the older native forms (UBC-D-1) | open; it is the last clause of NAT-9 |
 | D7 whether NAT-3 lands though the rule refused it | **taken 2026-12-28** by the owner: it lands, on [bundle nat-3-001](evidence/nat-3-001/README.md). The verdict stays a refusal and the rule stays as it is for the stages after it |
 | D8 whether NAT-6 lands though the rule refused it | **taken 2026-12-29** by the owner: it lands, on [bundle nat-6-001](evidence/nat-6-001/README.md). The verdict stays a refusal and the rule stays as it is for the stages after it |
 | D9 whether NAT-7 and NAT-8 are judged by another clause 3 | **taken 2026-12-29** by the owner, before any build of NAT-7 existed: they are, by [the clause](evidence/nat-6-002/proposed-clause-3.md) that counts the bytecode form's work and not its time. The rest of the rule and every verdict given under it stand |
@@ -93,6 +93,12 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
   met. `eng/check-native-programs.py` counts the routines of loops that should call none since.
 - **Which programs a check looks at is part of what it says.** The smallest fuel was looked for in every so-many-th random program, and with six kinds in turn that was one kind or two of them. Bundle nat-8-001 says
   where, NAT-6's checks among them; it is one in so many of each kind now.
+- **What the forms answer says nothing of how emitted code gets there.** For some commits of NAT-9 it returned to where nobody had called from, and every comparison agreed. A processor that keeps its own record of
+  who called minds, if the system is told to be strict; the Windows lane runs the random programs so since.
+- **NAT-9's "loading" was read as every form's.** Most of what a program that mostly loads code spent was spent before any form was chosen: a source encoded once for each of its functions, and types solved for functions that
+  could not use the answer ([JSC-348](../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-348)). No artifact changed.
+- **The universal form no longer goes by either older form's plan of a unit.** What it shares with them is how an operand is read and two limits, the state of an activation, which carries their name, and the page code is
+  mapped on. That is what D6 can be weighed on; `eng` and the lanes still run every one of them.
 - **NAT-5 weighed a candidate its table did not have**, managed cells in pinned arrays, and added it before anything was measured. It was counted and not built.
 - **No instruction beyond baseline x86-64 is used.** Rounding, bit counts and the conversions of unsigned words are written as
   sequences of older ones, so the form states no requirement on the processor.
