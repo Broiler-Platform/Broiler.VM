@@ -743,13 +743,16 @@ def patterns(r):
     """Regular expressions, whose code the native form writes itself: every way the library asks one, over one another and with functions that ask others."""
     atoms = ["a", "b", "c", "x", r"\d", r"\w", r"\s", "[a-c]", "[^b]", ".", r"\b", r"\B", "ab", r"[\w-]", "\u00e9", r"\W", "K", "\u00df", "[^\\d\\s]", r"\u{1F600}", "[k\u017f]", "^", "$"]
 
-    def one(depth=0):
+    # What the flag `v` reads, a class of strings among it, and not every class above.
+    sets = ["a", "b", r"\d", "[a-c]", "[^b]", ".", r"[\q{abc|ab|K}x]", r"[\w&&[^a]]", r"[\q{ab|b|}]", r"[[a-c]--b]", r"\p{L}", "\u00df"]
+
+    def one(depth=0, atoms=atoms):
         kind = r.random()
 
         if depth > 3 or kind < .4:
             return r.choice(atoms)
 
-        inner = lambda: one(depth + 1)
+        inner = lambda: one(depth + 1, atoms)
 
         if kind < .55:
             return inner() + inner()
@@ -769,7 +772,11 @@ def patterns(r):
 
     for number in range(many):
         flags = "".join(sorted({r.choice(["", "g", "i", "m", "s", "y", "u", "d"]) for _ in range(3)}))
-        pattern = one() + one()
+        strings = r.random() < .2
+        pattern = one(0, sets) + one(0, sets) if strings else one() + one()
+
+        if strings:
+            flags = "".join(sorted({*flags, "v"} - {"u"}))
 
         # What says a character by its number needs the flag that reads it so, and may then not escape what has no meaning.
         if "u{" in pattern and "u" not in flags:
@@ -790,7 +797,7 @@ def patterns(r):
             f"each({name}, s);", f"console.log({name}.test(s), {name}.lastIndex);", f"console.log(s.replace({name}, '[$&$1$`]').length, s.replace({name}, '<$&>'));", f"console.log(s.split({name}).join('/'));",
             f"console.log(s.search({name}));", f"console.log(s.replace({name}, (m, ...rest) => {{ each({other}, m + s.slice(0, 9)); return typeof rest[0]; }}));",
             f"try {{ s.replace({name}, (m) => {{ if (k > 1) throw new Error('at ' + m); return m; }}); }} catch (e) {{ console.log(e.message); }}", "s = s.slice(1) + s[0];",
-            f"console.log([...s.matchAll(new RegExp({name}.source, 'g' + ({name}.unicode ? 'u' : '')))].length);", f"for (let i = 0; i < 300; i++) if (new RegExp('a{{' + i + '}}|b').test(s) !== /[ab]/.test(s) && i < 2) console.log('kept', i);",
+            f"console.log([...s.matchAll(new RegExp({name}.source, 'g' + ({name}.unicode ? 'u' : {name}.unicodeSets ? 'v' : '')))].length);", f"for (let i = 0; i < 300; i++) if (new RegExp('a{{' + i + '}}|b').test(s) !== /[ab]/.test(s) && i < 2) console.log('kept', i);",
             f"for (const r of names) {{ r.lastIndex = {r.randrange(5)}; console.log(r.test(s), r.lastIndex); }}", f"console.log(JSON.stringify(s.match({name})));"]))
 
     lines += ["}", "console.log('over');"]

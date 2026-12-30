@@ -41,7 +41,7 @@ internal static class PatternChecks
             for (var look = 0; look < 6; look++)
             {
                 var text = Text(random);
-                var start = random.Next(text.Length + 1);
+                var start = Start(random, text);
                 var here = random.Next(3) == 0;
                 var (ways, writes) = look == 5 ? (random.Next(1, 6), random.Next(1, 9)) : (1 << 20, 1 << 20);
                 var allowance = look == 4 ? (ulong)random.Next(1, 3000) : 200_000UL;
@@ -94,12 +94,25 @@ internal static class PatternChecks
         }
     }
 
+    // Few characters, so that there are matches; or many, line ends of every kind and halves of pairs among them; or little else than pairs.
     private static string Text(Random random)
     {
-        const string Characters = "aabbcABC1_ -\n\r\u2028\u00E9\u0130\uD83D\uDE00\uD800\uDC00";
+        string[] characters = random.Next(4) switch
+        {
+            0 or 1 => ["a", "a", "b", "b", "c"],
+            2 => ["a", "b", "c", "A", "B", "C", "1", "_", " ", "-", "\n", "\r", "\u2028", "\u2029", "\u00E9", "\u0130", "\uD83D\uDE00", "\uD800", "\uDC00"],
+            _ => ["a", "b", "\uD83D\uDE00", "\uD83D\uDE00", "\uD83D", "\uDE00"],
+        };
         var length = random.Next(4) == 0 ? random.Next(60, 200) : random.Next(24);
-        var few = random.Next(2) == 0;
-        return new string(Enumerable.Range(0, length).Select(_ => Characters[random.Next(few ? 5 : Characters.Length)]).ToArray());
+        return string.Concat(Enumerable.Range(0, length).Select(_ => characters[random.Next(characters.Length)]));
+    }
+
+    // Anywhere, and inside a pair more often than chance has it.
+    private static int Start(Random random, string text)
+    {
+        var start = random.Next(text.Length + 1);
+        var inside = text.IndexOf("\uD83D\uDE00", start, StringComparison.Ordinal);
+        return inside >= 0 && random.Next(2) == 0 ? inside + 1 : start;
     }
 
     /// <summary>Makes a pattern at random, out of the shapes a compiler of patterns writes.</summary>
@@ -162,6 +175,12 @@ internal static class PatternChecks
 
         private void One(int depth, bool backward)
         {
+            if (depth < 3 && random.Next(12) == 0)
+            {
+                Repeated(depth, backward);
+                return;
+            }
+
             if (budget-- <= 0 || depth > 4)
             {
                 Test(backward);
@@ -266,12 +285,65 @@ internal static class PatternChecks
             }
         }
 
-        private void Loop(int depth, bool backward)
+        // What a group took, right behind it once more; or several groups in a loop that takes one of them each time, so that the others are forgotten.
+        private void Repeated(int depth, bool backward)
+        {
+            if (random.Next(2) == 0 && captured < captures)
+            {
+                var group = ++captured;
+                Add(UbcPatternOp.Save, (2 * group) + (backward ? 1 : 0));
+                Add(UbcPatternOp.Most, 1, random.Next(1, 4));
+                Test(backward);
+                Add(UbcPatternOp.Save, (2 * group) + (backward ? 0 : 1));
+                groups.Add(group);
+                Add(random.Next(2) == 0 ? UbcPatternOp.Again : UbcPatternOp.AgainFolded, groups.Count - 1, 1, 0, backward);
+                return;
+            }
+
+            if (captures - captured < 2)
+            {
+                // To look back over what was just taken, which a start inside a pair has split.
+                var register = registers++;
+                Test(backward);
+                Add(UbcPatternOp.Look, register);
+                Test(!backward);
+                Add(UbcPatternOp.Looked, register);
+                return;
+            }
+
+            Loop(depth, backward, () =>
+            {
+                var ends = new List<int>();
+
+                while (captured < captures)
+                {
+                    var last = captured + 1 == captures;
+                    var choice = last ? -1 : Hold();
+                    var group = ++captured;
+                    Add(UbcPatternOp.Save, (2 * group) + (backward ? 1 : 0));
+                    Test(backward);
+                    Add(UbcPatternOp.Save, (2 * group) + (backward ? 0 : 1));
+
+                    if (!last)
+                    {
+                        ends.Add(Hold());
+                        Put(choice, UbcPatternOp.Choice, (choice + 1, steps.Count), 0);
+                    }
+                }
+
+                foreach (var end in ends)
+                {
+                    Put(end, UbcPatternOp.Jump, (steps.Count, 0), 0);
+                }
+            });
+        }
+
+        private void Loop(int depth, bool backward, Action? body = null)
         {
             var register = registers++;
             var choice = Hold();
             Add(UbcPatternOp.Save, register);
-            Forget(() => Several(depth + 1, backward));
+            Forget(body ?? (() => Several(depth + 1, backward)));
             Add(UbcPatternOp.NotEmpty, register, -1);
             Add(UbcPatternOp.Jump, choice);
             Put(choice, UbcPatternOp.Choice, random.Next(2) == 0 ? (choice + 1, steps.Count) : (steps.Count, choice + 1), 0);
