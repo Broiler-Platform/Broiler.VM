@@ -1,0 +1,1111 @@
+diff --git a/src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs b/src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs
+index c7ea4e5b..c941eb5b 100644
+--- a/src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs
++++ b/src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs
+@@ -217,6 +217,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Settle(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -235,6 +236,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Load(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -253,6 +255,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadScoped(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -271,6 +274,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadGlobal(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -289,6 +293,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Unbound(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -307,6 +312,7 @@ internal static unsafe class JsCellRoutines
+     private static nint StoreScoped(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -325,6 +331,7 @@ internal static unsafe class JsCellRoutines
+     private static nint InitialiseScoped(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -343,6 +350,7 @@ internal static unsafe class JsCellRoutines
+     private static nint StoreGlobal(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -361,6 +369,7 @@ internal static unsafe class JsCellRoutines
+     private static nint PushScope(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -379,6 +388,7 @@ internal static unsafe class JsCellRoutines
+     private static nint PopScope(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -397,6 +407,7 @@ internal static unsafe class JsCellRoutines
+     private static nint CopyScope(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -415,6 +426,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadArgument(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -433,6 +445,7 @@ internal static unsafe class JsCellRoutines
+     private static nint NewObject(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -451,6 +464,7 @@ internal static unsafe class JsCellRoutines
+     private static nint TypeOf(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -469,6 +483,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Truth(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -487,6 +502,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Increment(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -505,6 +521,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Decrement(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -523,6 +540,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ToNumeric(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -541,6 +559,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ToNumber(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -559,6 +578,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Negate(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -577,6 +597,7 @@ internal static unsafe class JsCellRoutines
+     private static nint BitwiseNot(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -595,6 +616,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Add(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -613,6 +635,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Subtract(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -631,6 +654,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Multiply(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -649,6 +673,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Divide(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -667,6 +692,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Remainder(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -685,6 +711,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Exponent(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -703,6 +730,7 @@ internal static unsafe class JsCellRoutines
+     private static nint BitwiseOr(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -721,6 +749,7 @@ internal static unsafe class JsCellRoutines
+     private static nint BitwiseAnd(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -739,6 +768,7 @@ internal static unsafe class JsCellRoutines
+     private static nint BitwiseXor(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -757,6 +787,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ShiftLeft(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -775,6 +806,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ShiftRight(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -793,6 +825,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ShiftRightUnsigned(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -811,6 +844,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LessThan(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -829,6 +863,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LessThanOrEqual(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -847,6 +882,7 @@ internal static unsafe class JsCellRoutines
+     private static nint GreaterThan(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -865,6 +901,7 @@ internal static unsafe class JsCellRoutines
+     private static nint GreaterThanOrEqual(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -883,6 +920,7 @@ internal static unsafe class JsCellRoutines
+     private static nint StrictEquals(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -901,6 +939,7 @@ internal static unsafe class JsCellRoutines
+     private static nint StrictNotEquals(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -919,6 +958,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LooseEquals(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -937,6 +977,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LooseNotEquals(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -955,6 +996,7 @@ internal static unsafe class JsCellRoutines
+     private static nint InstanceOf(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -973,6 +1015,7 @@ internal static unsafe class JsCellRoutines
+     private static nint In(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -991,6 +1034,7 @@ internal static unsafe class JsCellRoutines
+     private static nint GetProperty(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1009,6 +1053,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SetProperty(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1027,6 +1072,7 @@ internal static unsafe class JsCellRoutines
+     private static nint GetIndex(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1045,6 +1091,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SetIndex(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1063,6 +1110,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Call(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1081,6 +1129,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Construct(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1099,6 +1148,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Throw(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1117,6 +1167,7 @@ internal static unsafe class JsCellRoutines
+     private static nint NewArguments(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1135,6 +1186,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadNewTarget(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1153,6 +1205,7 @@ internal static unsafe class JsCellRoutines
+     private static nint RestArguments(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1171,6 +1224,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DeclareGlobal(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1189,6 +1243,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DeclareLexical(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1207,6 +1262,7 @@ internal static unsafe class JsCellRoutines
+     private static nint InitialiseLexical(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1225,6 +1281,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DeleteGlobal(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1243,6 +1300,7 @@ internal static unsafe class JsCellRoutines
+     private static nint PushObjectScope(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1261,6 +1319,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ResolveName(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1279,6 +1338,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadEvalName(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1297,6 +1357,7 @@ internal static unsafe class JsCellRoutines
+     private static nint StoreEvalName(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1315,6 +1376,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadEvalNameWithBase(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1333,6 +1395,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DeleteEvalName(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1351,6 +1414,7 @@ internal static unsafe class JsCellRoutines
+     private static nint WithBaseObject(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1369,6 +1433,7 @@ internal static unsafe class JsCellRoutines
+     private static nint StoreEvalVariable(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1387,6 +1452,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SetEvalVariable(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1405,6 +1471,7 @@ internal static unsafe class JsCellRoutines
+     private static nint NewArray(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1423,6 +1490,7 @@ internal static unsafe class JsCellRoutines
+     private static nint GetObjectBinding(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1441,6 +1509,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SetObjectBinding(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1459,6 +1528,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DefineField(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1477,6 +1547,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DefineIndexed(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1495,6 +1566,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SetPrototypeLiteral(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1513,6 +1585,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DefineAccessor(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1531,6 +1604,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ArrayAppend(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1549,6 +1623,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ArrayHoles(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1567,6 +1642,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SpreadArray(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1585,6 +1661,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SpreadObject(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1603,6 +1680,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DeleteProperty(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1621,6 +1699,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DeleteIndex(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1639,6 +1718,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Closure(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1657,6 +1737,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DefineMethod(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1675,6 +1756,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadSuperProperty(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1693,6 +1775,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadSuperPropertyKeepKey(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1711,6 +1794,7 @@ internal static unsafe class JsCellRoutines
+     private static nint StoreSuperProperty(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1729,6 +1813,7 @@ internal static unsafe class JsCellRoutines
+     private static nint NewClass(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1747,6 +1832,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DefineClassElement(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1765,6 +1851,7 @@ internal static unsafe class JsCellRoutines
+     private static nint RunStaticElements(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1783,6 +1870,7 @@ internal static unsafe class JsCellRoutines
+     private static nint NewPrivateName(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1801,6 +1889,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadPrivate(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1819,6 +1908,7 @@ internal static unsafe class JsCellRoutines
+     private static nint StorePrivate(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1837,6 +1927,7 @@ internal static unsafe class JsCellRoutines
+     private static nint HasPrivate(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1855,6 +1946,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SuperCall(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1873,6 +1965,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SuperCallSpread(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1891,6 +1984,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SuperCallForwarded(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1909,6 +2003,7 @@ internal static unsafe class JsCellRoutines
+     private static nint RequireCoercible(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1927,6 +2022,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ToPropertyKey(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1945,6 +2041,7 @@ internal static unsafe class JsCellRoutines
+     private static nint GetTemplateObject(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1963,6 +2060,7 @@ internal static unsafe class JsCellRoutines
+     private static nint GetTemplateObjectWide(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1981,6 +2079,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ForInStart(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1999,6 +2098,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ForInNext(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2017,6 +2117,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateStart(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2035,6 +2136,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateNext(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2053,6 +2155,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateRest(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2071,6 +2174,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateClose(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2089,6 +2193,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateStartAsync(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2107,6 +2212,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateNextAsync(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2125,6 +2231,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateAwaitStep(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2143,6 +2250,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateCloseAsync(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2161,6 +2269,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateCloseCheck(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2179,6 +2288,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadImport(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2197,6 +2307,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ThrowImmutable(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2215,6 +2326,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ThrowReferenceError(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2233,6 +2345,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ImportCall(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2251,6 +2364,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ImportMeta(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2269,6 +2383,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DisposeScope(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2287,6 +2402,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DisposeAdd(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2305,6 +2421,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DisposeFold(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2323,6 +2440,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DisposeStep(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2341,6 +2459,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DisposeEnd(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2359,6 +2478,7 @@ internal static unsafe class JsCellRoutines
+     private static nint CallEval(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2377,6 +2497,7 @@ internal static unsafe class JsCellRoutines
+     private static nint CallEvalSpread(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2395,6 +2516,7 @@ internal static unsafe class JsCellRoutines
+     private static nint CallSpread(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2413,6 +2535,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ConstructSpread(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2431,6 +2554,7 @@ internal static unsafe class JsCellRoutines
+     private static nint EnterBody(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2449,6 +2573,7 @@ internal static unsafe class JsCellRoutines
+     private static nint YieldDelegate(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2467,6 +2592,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Yield(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2485,6 +2611,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Await(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2503,6 +2630,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Record(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2521,6 +2649,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Receiver(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2539,6 +2668,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Excess(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2557,6 +2687,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Beside(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2575,6 +2706,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Exit(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -2586,3 +2718,50 @@ internal static unsafe class JsCellRoutines
+         }
+     }
+ }
++
++internal static class Stress
++{
++    private static readonly int Every = int.TryParse(Environment.GetEnvironmentVariable("STRESS"), out var every) ? every : 0;
++    private static long crossings;
++
++    static Stress()
++    {
++        AppDomain.CurrentDomain.FirstChanceException += static (_, e) =>
++        {
++            if (e.Exception is NullReferenceException or InvalidCastException or IndexOutOfRangeException or ArgumentException or InvalidOperationException || (e.Exception is JsAbort && e.Exception.ToString().Contains("Defect", StringComparison.Ordinal)) || e.Exception.Message.Contains("block", StringComparison.Ordinal))
++            {
++                Console.Error.WriteLine("SEEN " + e.Exception.GetType().Name + ": " + e.Exception.Message + "\n" + Environment.StackTrace);
++            }
++        };
++        AppDomain.CurrentDomain.ProcessExit += (_, _) => Console.Error.WriteLine($"stress: {crossings} crossings, {GC.CollectionCount(0)} collections, {GC.CollectionCount(2)} of all generations");
++
++        if (Environment.GetEnvironmentVariable("STRESS_THREAD") is not null)
++        {
++            new System.Threading.Thread(static () =>
++            {
++                var turn = 0;
++
++                while (true)
++                {
++                    if (Environment.GetEnvironmentVariable("STRESS_THREAD") == "1")
++                    {
++                        GC.Collect(turn++ % 16 == 0 ? 2 : turn & 1, GCCollectionMode.Forced, blocking: true, compacting: true);
++                        continue;
++                    }
++
++                    turn++;
++                    GC.Collect(turn % 16 == 0 ? 2 : turn & 1, GCCollectionMode.Forced, blocking: turn % 32 != 0, compacting: turn % 32 != 0);
++                    System.Threading.Thread.SpinWait(Random.Shared.Next(20, 3000));
++                }
++            }) { IsBackground = true }.Start();
++        }
++    }
++
++    internal static void At()
++    {
++        if (++crossings % Math.Max(Every, 1) == 0 && Every != 0)
++        {
++            GC.Collect(0, GCCollectionMode.Forced, blocking: true, compacting: true);
++        }
++    }
++}

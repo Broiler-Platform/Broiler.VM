@@ -17,7 +17,11 @@ internal sealed record RunResult(
     RunStatus Status,
     string Value,
     string Detail,
-    IReadOnlyList<string> Diagnostics);
+    IReadOnlyList<string> Diagnostics)
+{
+    /// <summary>What executed the program's instructions, when the caller asked.</summary>
+    internal Broiler.VM.Ubc.UbcInstructionCounts? Counts { get; init; }
+}
 
 /// <summary>
 /// The host: source in, a running program out, and one answer about what happened.

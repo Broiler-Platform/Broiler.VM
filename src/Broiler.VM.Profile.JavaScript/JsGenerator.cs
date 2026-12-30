@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   17
-// Annotated:        17/17
-// Exempt:           53
-// Human-reviewed:   0/17
-// IP risk:          None
+// Relevant units:   18
+// Annotated:        18/18
+// Exempt:           54
+// Human-reviewed:   0/18
+// IP risk:          Low
 // Security risk:    High
 // Criteria:         5/5
 // Resource impact:  4/10 max
-// Unverified:       17
+// Unverified:       18
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -192,6 +192,11 @@ internal sealed class JsFrame
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=4; Fingerprint=35ED5B
     // Broiler-Human:        PENDING
     internal int Sp { get; set; }
+
+    /// <summary>Where a frame that ran over cells goes on when it is resumed with a value: the instruction after the one it left at.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=69A8E3
+    // Broiler-Human:        PENDING
+    internal int After { get; set; }
 
     /// <summary>Whether the loop left by suspending rather than by completing.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=4; Fingerprint=5EBCB2
@@ -445,6 +450,11 @@ internal sealed class JsReturnSignal : Exception
 // Broiler-Human:        PENDING
 internal sealed class JsGenerator : JsObject
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E4212B
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
+
     /// <summary>Creates a generator object over a frame that has not started.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=4; Fingerprint=98E438
     // Broiler-Human:        PENDING

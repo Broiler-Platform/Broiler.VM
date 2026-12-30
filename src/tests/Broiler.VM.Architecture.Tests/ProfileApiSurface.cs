@@ -72,6 +72,9 @@ internal static class ProfileApiSurface
         // is the same shared framework the profile was built against - the component targets one
         // framework version and rule B1 keeps the set that small.
         var resolverPaths = new List<string>(files);
+
+        // The family's declaration names the universal bytecode's types since 2026-12-28 (rule N1).
+        resolverPaths.Add(AssemblyPath(UbcRules.UbcAssembly));
         resolverPaths.AddRange(Directory.EnumerateFiles(
             Path.GetDirectoryName(typeof(object).Assembly.Location)!, "*.dll"));
         resolverPaths.AddRange(Directory.EnumerateFiles(AppContext.BaseDirectory, "*.dll"));
@@ -108,7 +111,7 @@ internal static class ProfileApiSurface
     internal static Type LoadForInspection(string assemblyName, string typeName)
     {
         var resolverPaths = new List<string>(
-            FamilyAssemblies.Select(AssemblyPath).Where(File.Exists));
+            FamilyAssemblies.Append(UbcRules.UbcAssembly).Select(AssemblyPath).Where(File.Exists));
 
         resolverPaths.AddRange(Directory.EnumerateFiles(
             Path.GetDirectoryName(typeof(object).Assembly.Location)!, "*.dll"));

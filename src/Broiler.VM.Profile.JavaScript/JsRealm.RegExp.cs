@@ -1750,11 +1750,11 @@ internal sealed partial class JsRealm
     /// A name two alternatives share is one property, and at most one of its groups took part (row S1):
     /// <paramref name="valueOf"/> is given that group, or 0 when none did.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=600404
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=544111
     // Broiler-Human:        PENDING
     private static JsValue RegExpGroups(RegExpObject pattern, RegExpMatch match, Func<int, JsValue> valueOf)
     {
-        var names = pattern.Matcher.GroupNames;
+        var names = pattern.Matcher.Library.GroupNames;
 
         if (names.Count == 0)
         {
@@ -1921,29 +1921,29 @@ internal sealed partial class JsRealm
     private sealed class RegExpObject : JsObject
     {
         /// <summary>Creates a compiled regular expression.</summary>
-        // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=36AAAE
+        // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=405B9F
         // Broiler-Human:        PENDING
         internal RegExpObject(
             JsObject? prototype,
             string source,
-            BroilerRegex matcher)
+            RegExpProgram matcher)
             : base(prototype, "RegExp") => Reinitialise(source, matcher);
 
         /// <summary>
         /// Gives this object a pattern, its flags and its matcher, which construction does once and
         /// Annex B's <c>compile</c> does again.
         /// </summary>
-        // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=519536
+        // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=440F21
         // Broiler-Human:        PENDING
         [System.Diagnostics.CodeAnalysis.MemberNotNull(nameof(Source), nameof(Flags), nameof(Matcher))]
-        internal void Reinitialise(string source, BroilerRegex matcher)
+        internal void Reinitialise(string source, RegExpProgram matcher)
         {
             Source = source;
-            Flags = RegexFlagsText.Format(matcher.Flags);
+            Flags = RegexFlagsText.Format(matcher.Library.Flags);
             Matcher = matcher;
-            Global = (matcher.Flags & RegexFlags.Global) != 0;
-            Sticky = (matcher.Flags & RegexFlags.Sticky) != 0;
-            Unicode = RegexFlagsParser.IsUnicodeMode(matcher.Flags);
+            Global = (matcher.Library.Flags & RegexFlags.Global) != 0;
+            Sticky = (matcher.Library.Flags & RegexFlags.Sticky) != 0;
+            Unicode = RegexFlagsParser.IsUnicodeMode(matcher.Library.Flags);
         }
 
         /// <summary>The pattern text, exactly as it was given.</summary>
@@ -1957,9 +1957,9 @@ internal sealed partial class JsRealm
         internal string Flags { get; private set; }
 
         /// <summary>The compiled matcher.</summary>
-        // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=424FA1
+        // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=C2E1F9
         // Broiler-Human:        PENDING
-        internal BroilerRegex Matcher { get; private set; }
+        internal RegExpProgram Matcher { get; private set; }
 
         /// <summary>Whether the <c>g</c> flag is set.</summary>
         // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=D03B5A

@@ -1,0 +1,27 @@
+# Where the linker puts the interpreter's loop, and what that does to property-loop in the bytecode form.
+# Q as the rule defines it: medians of seven (first table) and of nine (second) repetitions, one warm-up before; Linux x64, Native AOT.
+# ctl is the control, 09a3b0ff. pad1 to pad3 are the control with 5, 23 and 61 statements, whose condition is never true, in a method no
+# program here calls. e230f2b7 is the candidate and cpad1 to cpad3 are the candidate with the same. The last column of a table is relative to ctl.
+# address: the offset of JsEngine.Rows, the loop, in the image.
+
+address ctl 019a260
+address pad1 019a2c0
+address pad2 019a440
+address pad3 019a740
+address e230f2b7 01ad620
+address cpad1 01ad680
+address cpad2 01ad800
+address cpad3 01adb00
+
+wide/property-loop  ctl 1751 (+0.0%)  pad1 1865 (+6.5%)  pad2 1719 (-1.8%)  pad3 1797 (+2.6%)  ctl 1751 (+0.0%)
+loop-integer        ctl 233 (+0.0%)  pad1 231 (-0.7%)  pad2 236 (+1.4%)  pad3 233 (+0.1%)  ctl 233 (+0.0%)
+call-recursive      ctl 101 (+0.0%)  pad1 100 (-1.0%)  pad2 101 (-0.2%)  pad3 96 (-4.7%)  ctl 101 (+0.0%)
+wide/fib            ctl 2341 (+0.0%)  pad1 2378 (+1.6%)  pad2 2345 (+0.2%)  pad3 2283 (-2.5%)  ctl 2341 (+0.0%)
+
+wide/property-loop  ctl 1825 (+0.0%)  e230f2b7 1940 (+6.3%)  cpad1 1850 (+1.4%)  cpad2 1847 (+1.2%)  cpad3 1867 (+2.3%)  pad1 1925 (+5.5%)  pad2 1941 (+6.4%)  pad3 2028 (+11.1%)
+
+# Instructions executed by the bytecode form, start-up included, counted by valgrind's callgrind over three small programs:
+# program | ctl | the first candidate, 388d612c | the last, e230f2b7
+fib(21)              | 123.5 million | 129.0 million | 124.1 million
+a call in try/finally |  98.1 million | 100.1 million |  98.4 million
+the shape of property-loop | 189.95 million | not counted | 189.99 million

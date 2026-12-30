@@ -197,11 +197,8 @@ public sealed class JavaScriptProgram : IVmVerifiedState
 /// to the bytes carried. Without one, the structural checks still run - framing, length,
 /// alignment, every symbol offset inside and aligned, an architecture this build names, a
 /// backend version this image is - and so does the template-closure scan, which holds every
-/// instruction to this build's template table and, for the x86-64 baseline form, every unit
-/// body to the layout of the artifact's own partition, instruction for instruction. WHAT NO
-/// CHECK REACHES WITHOUT AN EMITTER IS THE GENERATOR: outside that form, which instructions a
-/// unit holds is not compared with anything, and within it the padding's length and the
-/// declared alignment are compared with this build's by re-emission alone. For those an image in
+/// instruction to this build's template table. WHAT NO CHECK REACHES WITHOUT AN EMITTER IS THE
+/// GENERATOR: which instructions a unit holds is not compared with anything. For that an image in
 /// that position is trusting PROVENANCE and not verification, and a composition that runs
 /// emitted code without an emitter in its own closure is asking its users to trust whoever
 /// produced the artifact for them.
@@ -228,7 +225,6 @@ public sealed class JavaScriptVerifier(
     ImmutableArray<string> admittedSurfaces,
     IJsNativeEmitter? emitter) : IVmProfileVerifier
 {
-
     /// <summary>Creates the verifier for one profile identity and its one accepted manifest.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F6E669
     // Broiler-Human:        PENDING

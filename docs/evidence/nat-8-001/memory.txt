@@ -1,0 +1,18 @@
+# The smallest live-memory allowance (--live-bytes) with which the native form of d8f748f1 completes each loop, to the nearest 64 KiB, and the process's largest resident size with it.
+# closures and circles are src/tests/cli/limits/a-closure-made-on-every-pass.js and a-circle-through-a-closure-is-let-go.js with another number of passes. texts makes a text longer by
+# a unit, cuts it, pushes it, takes it back and compares it, reads its last unit and hands `arguments` on to Math.max, on every pass; it was not tried at more than a million, for time.
+# loop | passes | smallest allowance in bytes | resident MiB
+closures | 100000 | 5439488 | 22
+closures | 1000000 | 5439488 | 22
+closures | 4000000 | 5439488 | 22
+circles | 100000 | 6356992 | 24
+circles | 1000000 | 6356992 | 24
+circles | 4000000 | 6356992 | 24
+texts | 100000 | 3538944 | 45
+texts | 1000000 | 3538944 | 48
+
+# A loop that keeps nothing but makes a Map on every pass, and an object and a list in a circle with it, grows in every form, as it did at NAT-7: an entry of a Map is charged for good.
+# passes | smallest allowance of d8f748f1 in bytes | bytecode and native, 99d2085b and d8f748f1, within 64 MiB, 256 MiB, 1 GiB
+100000 | 15859712 | each of the four completes in 64 MiB
+1000000 | 102301696 | each of the four needs more than 64 MiB and completes in 256 MiB
+4000000 | - | each of the four needs more than 256 MiB and completes in 1 GiB

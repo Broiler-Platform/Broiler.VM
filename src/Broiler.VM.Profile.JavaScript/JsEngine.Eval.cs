@@ -152,7 +152,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Sends one program request, already charged, and runs the program it answers as an indirect evaluation's.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=5D2C5D
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=8B60DC
     // Broiler-Falsified-If: an answer runs that is not a program of this profile, checked by the core, with a main entry, or a provider's refusal is answered other than as a SyntaxError
     // Broiler-Human:        PENDING
     private JsValue RunProgramRequest(byte[] bytes)
@@ -190,7 +190,7 @@ internal sealed partial class JsEngine
                     loaded.Outcome.ToString() + "/" + loaded.Reason.ToString());
         }
 
-        if (!artifact.TryGetState(out var state) || state is not JsProgram evaluated)
+        if (!artifact.TryGetState(out var state) || !JsUniversal.TryGetProgram(state, out var evaluated))
         {
             throw Error("EvalError", "the artifact provider answered with a foreign program");
         }
@@ -234,10 +234,10 @@ internal sealed partial class JsEngine
     /// program to evaluate, so there is nothing about the calling scope to get wrong.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=0D529B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=14E72F
     // Broiler-Falsified-If: a direct eval with no site row at a module's top level, or in a script body whose current record is not its entry record, evaluates the source instead of throwing an EvalError
     // Broiler-Human:        PENDING
-    private JsValue EvaluateDirect(JsProgram program, int unitIndex, int site, List<JsEnvironment> scopes, JsValue[] arguments,
+    private JsValue EvaluateDirect(JsProgram program, int unitIndex, int site, JsEnvironment innermost, int records, JsValue[] arguments,
         JsValue thisValue, JsCell? thisBinding, JsValue newTarget, JsScriptFunction? active)
     {
         if (arguments.Length == 0 || !arguments[0].IsString)
@@ -251,7 +251,7 @@ internal sealed partial class JsEngine
         if (program.EvalMap is { } map && map.TryFindSite((uint)site, out var described))
         {
             return EvaluateAtSite(
-                program, described, scopes[^1], arguments[0].AsString(),
+                program, described, innermost, arguments[0].AsString(),
                 thisValue, thisBinding, newTarget, active);
         }
 
@@ -268,7 +268,7 @@ internal sealed partial class JsEngine
                     "eval - (0, eval)(source) - evaluates in the global scope and is admitted");
             }
 
-            if (scopes.Count != 1)
+            if (records != 1)
             {
                 throw Error(
                     "EvalError",
@@ -366,7 +366,7 @@ internal sealed partial class JsEngine
     /// OTHER marks; a guest <c>eval</c> inside the script is still an eval request.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=98EC79
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=962452
     // Broiler-Falsified-If: a host script's source becomes executable bytes without passing through the mediator, or an answer that is not a script compiled under the requested strictness runs
     // Broiler-Human:        PENDING
     internal JsValue EvaluateScript(string text, string sourceName, bool strict)
@@ -407,7 +407,7 @@ internal sealed partial class JsEngine
                     loaded.Outcome.ToString() + "/" + loaded.Reason.ToString());
         }
 
-        if (!artifact.TryGetState(out var state) || state is not JsProgram evaluated)
+        if (!artifact.TryGetState(out var state) || !JsUniversal.TryGetProgram(state, out var evaluated))
         {
             throw Error("EvalError", "the artifact provider answered with a foreign program");
         }
@@ -452,7 +452,7 @@ internal sealed partial class JsEngine
     /// name before its first instruction.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=84AA48
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=EB738C
     // Broiler-Falsified-If: guest source becomes executable bytes without passing through the mediator, or an answer that is not eval code compiled under the requested flags is returned
     // Broiler-Human:        PENDING
     // (Revised 2026-11-30, at SJL-15.3's window 1, row PN1: a call inside a class body sends the private names the
@@ -503,7 +503,7 @@ internal sealed partial class JsEngine
             throw Error("EvalError", "the artifact provider did not supply a program: " + loaded.Outcome.ToString() + "/" + loaded.Reason.ToString());
         }
 
-        if (!artifact.TryGetState(out var state) || state is not JsProgram evaluated)
+        if (!artifact.TryGetState(out var state) || !JsUniversal.TryGetProgram(state, out var evaluated))
         {
             throw Error("EvalError", "the artifact provider answered with a foreign program");
         }
@@ -607,12 +607,12 @@ internal sealed partial class JsEngine
     /// that wrote the verified program - the verifier admits these instructions only in eval code -
     /// so the answer is an internal defect and never a lookup somewhere else.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=D545DD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=46ECBC
     // Broiler-Falsified-If: it answers a record that was not entered as an eval boundary
     // Broiler-Human:        PENDING
-    private static JsEnvironment EvalBoundary(List<JsEnvironment> scopes, int hops)
+    private static JsEnvironment EvalBoundary(JsEnvironment innermost, int hops)
     {
-        var boundary = scopes[^1].Ancestor(hops);
+        var boundary = innermost.Ancestor(hops);
 
         if (boundary?.EvalView is null)
         {

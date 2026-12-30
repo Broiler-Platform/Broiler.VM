@@ -135,10 +135,19 @@ limits/a-chain-inside-the-bound.js|0|5000
 # it; the second is the same program under an allowance the caller chose; the third is the option
 # refusing a value that is not one. Octane's `zlib` is why the option exists: it printed its score
 # and THEN met the default, so the process exited non-zero on a run that had produced exactly what
-# was asked of it (JSC-90).
---fuel 2000000000 limits/a-working-set-past-the-allowance.js|5|CeilingReached on LiveBytes
+# was asked of it (JSC-90). The first names the profile's own container, whose default it is: the x86-64 form's is larger, because
+# that form counts the memory its scopes and functions lie in and the others do not (JSC-345).
+--no-ubc --fuel 2000000000 limits/a-working-set-past-the-allowance.js|5|CeilingReached on LiveBytes
 --fuel 2000000000 --live-bytes 268435456 limits/a-working-set-past-the-allowance.js|0|held 40
 --live-bytes 0 runs/a-product.js|2|is not a positive byte count
+
+# WHAT A PROGRAM LETS GO OF IS NOT COUNTED AGAINST IT FOR EVER (stage NAT-6 of docs/native-execution.roadmap.md). Each of these makes and drops
+# several times what its allowance holds: closures with the variables they keep, and circles over both of the memories guest values lie in.
+--fuel 2000000000 --live-bytes 8000000 limits/a-closure-made-on-every-pass.js|0|15000
+--fuel 2000000000 --live-bytes 8000000 limits/a-circle-through-a-closure-is-let-go.js|0|840003
+
+# WHAT IS THERE ALREADY IS NOT TAKEN FOR NEW: a long text read piece by piece beside very many functions, within the clock's default allowance.
+--fuel 2000000000 limits/a-long-text-read-beside-many-functions.js|0|139939
 
 # A byte-order mark is format-control whitespace a source text may open with, so an ordinary file
 # saved by an ordinary editor runs.
@@ -267,7 +276,7 @@ threw/a-class-called-without-new.js|1|cannot be invoked without 'new'
 #
 # The counts are pinned rather than left open. A sweep that silently stopped reading half the tree
 # would still exit 0, and a row asserting only the exit code would pass over it.
-runs|0|# Completed: 149
+runs|0|# Completed: 157
 threw|1|# Faulted: 3
 
 # THE CLASS BODY ITSELF, which moved from refused-by-name to admitted on 2026-09-04. Every value
@@ -1259,8 +1268,117 @@ runs/a-shared-buffer-and-atomics.js|0|waitAsync true
 # pool by the platform's "R" text, which renders both the same (milestone SJL-3.4). From node -p.
 runs/two-number-literals-one-unit-apart.js|0|false 2.9802322387695312e-8 2.980232238769531e-8
 
+# THE UNIVERSAL CONTAINER (2026-12-28, JSC-339). `--ubc` translates the compiled program into universal
+# bytecode and runs it in that container, and its answers are the ones the file gives in the profile's own.
+# The x86-64 form has no row: it names one convention, and these rows run on every RID.
+#
+# IT IS THE DEFAULT SINCE THE SAME DAY (JSC-341), so a row that names no form is a row about it, and every
+# such row of this file has been one since. `--no-ubc` is the way back to the profile's own container, and
+# the rows that name it keep that container answering here.
+runs/the-universal-container.js|0|typed 42 1.5 true|out
+runs/the-universal-container.js|0|untyped 0222 0 TypeError|out
+runs/the-universal-container.js|0|unstored ReferenceError 2|out
+runs/the-universal-container.js|0|delegated a outer b!|out
+--ubc runs/the-universal-container.js|0|typed 42 1.5 true|out
+--ubc runs/the-universal-container.js|0|untyped 0222 0 TypeError|out
+--ubc runs/the-universal-container.js|0|unstored ReferenceError 2|out
+--ubc runs/the-universal-container.js|0|delegated a outer b!|out
+--no-ubc runs/the-universal-container.js|0|typed 42 1.5 true|out
+--no-ubc runs/the-universal-container.js|0|untyped 0222 0 TypeError|out
+--no-ubc runs/the-universal-container.js|0|unstored ReferenceError 2|out
+--no-ubc runs/the-universal-container.js|0|delegated a outer b!|out
+--no-ubc runs/a-collection-subclass-uses-its-own-adder.js|0|map 1 / map 2 / set 3 / weakmap 4 / weakset object / true
+--no-ubc modules/a-live-binding.mjs|0|44
+--no-ubc modules/circular-a.mjs|4|1618
+--no-ubc limits/a-recursion-the-program-catches.js|0|RangeError after more than a thousand frames: true
+--ubc --no-ubc runs/a-product.js|2|name two containers|err
+--ubc --slice runs/a-product.js|2|--ubc is a container of the wide surface|err
+# THE PROFILE'S OWN CONTAINER HAS NO MACHINE CODE FOR THE WIDE SURFACE since 2026-12-30, when decision D6 of
+# docs/native-execution.roadmap.md removed its baseline and its value form. Asking is refused by name, before
+# anything about the machine is asked, and nothing is run in another form instead.
+--no-ubc --native runs/a-product.js|2|which has no machine code for the wide surface|err
+--no-ubc --native {host} runs/a-product.js|2|which has no machine code for the wide surface|err
+--value {host} runs/a-product.js|2|`--value` is not an option this host has|err
+--value-flat {host} runs/a-product.js|2|`--value-flat` is not an option this host has|err
+--handle-stress runs/a-product.js|2|it goes with --native|err
+--handle-stress --no-ubc runs/a-product.js|2|it goes with --native|err
+--no-ubc --numeric runs/a-product.js|0|42|out
+--help|0|--no-ubc    run the wide surface in the profile's own container|out
+# Under the default allowances for everything but the clock, in both containers: the first defaults the universal
+# one was given stopped this program and the profile's own did not.
+--wall 60000 limits/a-program-that-keeps-loading-code.js|0|loaded 120 times|out
+--wall 60000 --no-ubc limits/a-program-that-keeps-loading-code.js|0|loaded 120 times|out
+
+# WHAT EXECUTED THE INSTRUCTIONS (2026-12-28, stage NAT-0 of docs/native-execution.roadmap.md). `--count` says how
+# many were emitted machine code, one routine's or dispatched, on standard error. In a bytecode form every one is
+# dispatched, and in a machine-code form none is (stage NAT-4): there is nothing in it to dispatch one.
+--count runs/a-product.js|0|instructions emitted=0 routine=0 dispatched=|err
+--count runs/a-product.js|0|dispatched js.multiply 1|err
+--count runs/a-product.js|0|42|out
+--count --no-ubc runs/a-product.js|0|dispatched js.multiply 1|err
+--slice --count runs/a-product.js|2|--slice is neither|err
+
+# THE NATIVE FORM (stage NAT-1). `--native` takes the backend of this process's own platform unless one is named,
+# and a machine that cannot run what was asked for says so before the program starts. The rows of a whole table in
+# this form are this file's others under `--with=--native`; these are the ones only it can answer.
+# Every form is written and verified on every machine, whoever could run it.
+--native arm64-aapcs64 --check runs/a-class-with-methods-and-accessors.js|0|
+--native x86-64-sysv --check runs/a-class-with-methods-and-accessors.js|0|
+--native x86-64-win64 --check runs/a-class-with-methods-and-accessors.js|0|
+# The first section is for the processors this build writes machine code for, x86-64 and arm64, and the second for any other.
+[native]
+--native runs/a-product.js|0|42|out
+--native {host} runs/a-product.js|0|42|out
+--native {other} runs/a-product.js|4|this process runs {host} code and not {other}|err
+--native {other} --check runs/a-product.js|0|
+--ubc --native runs/a-product.js|0|42|out
+--native --count limits/an-ordinary-loop-past-the-default-allowance.js|5|dispatched=0|err
+--native --count limits/a-native-loop.js|0|!emitted=0 |err
+--native limits/a-native-loop.js|0|mandelbrot 20644|out
+--native --count runs/a-product.js|0|dispatched=0|err
+--native --count runs/a-class-with-methods-and-accessors.js|0|dispatched=0|err
+--native --count runs/a-generator-default-runs-at-the-call.js|0|dispatched=0|err
+# Characters with a case against sets compared ignoring case, which every form has to say the same of.
+runs/characters-against-sets-ignoring-case.js|0|in all 195426183
+# A pattern is matched by code of its own (stage NAT-10), and by the library's machine in the bytecode form.
+--native --count runs/regexp-corrections-of-the-shared-library.js|0|patterns emitted=|err
+--native --count runs/regexp-corrections-of-the-shared-library.js|0|!patterns emitted=0 |err
+--native --count runs/the-v-flag.js|0|!patterns emitted=0 |err
+--native runs/what-an-instruction-remembered-of-an-object.js|0|1 2 1 3 4 undefined 1 2 set9 4 8 undefined 3 2 255 undefined 4 undefined 0 6 true 7 true|out
+--native --count runs/what-an-instruction-remembered-of-an-object.js|0|dispatched=0|err
+--native runs/a-built-in-replaced-halfway.js|0|floor -2/mine/-2 ceil -0/mine/-0 trunc -1/mine/-1 round 3/mine/3 sqrt 3/mine/3 abs 4/mine/4 max 2/mine/2 min 1/mine/1 charCodeAt 98/mine/98 charAt b/mine/b fromCharCode b/mine/b push 2/mine/2 pop 8/mine/8 call 3/mine/3 apply 4/mine/4 undefined 4 false true|out
+--native --count runs/a-built-in-replaced-halfway.js|0|dispatched=0|err
+--native runs/an-apply-of-very-many-arguments.js|0|4 3:2 4 32386 255:254 32386 32641 256:255 32641 799980001 40000:39999 799980001 200|out
+--native runs/a-very-large-array-is-let-go.js|0|200000:199999|out
+--native runs/arguments-handed-on.js|0|mine1zmine0undefined / object.back.undefined.1 / 3000RangeError|out
+--native runs/a-caller-through-an-evaluation.js|0|null,null,evaluates,evaluates,evaluates,null,nested,nested,null,nested|out
+# The numeric form is another, whose arm64 backend admits less and runs nowhere.
+[x86-64]
+--numeric --native --count limits/a-numeric-loop.js|0|dispatched=0|err
+[elsewhere]
+--native runs/a-product.js|4|this build's native forms are for x86-64 and arm64|err
+--native --check runs/a-product.js|4|this build's native forms are for x86-64 and arm64|err
+[everywhere]
+runs/what-an-instruction-remembered-of-an-object.js|0|1 2 1 3 4 undefined 1 2 set9 4 8 undefined 3 2 255 undefined 4 undefined 0 6 true 7 true|out
+--ubc runs/what-an-instruction-remembered-of-an-object.js|0|1 2 1 3 4 undefined 1 2 set9 4 8 undefined 3 2 255 undefined 4 undefined 0 6 true 7 true|out
+runs/a-built-in-replaced-halfway.js|0|floor -2/mine/-2 ceil -0/mine/-0 trunc -1/mine/-1 round 3/mine/3 sqrt 3/mine/3 abs 4/mine/4 max 2/mine/2 min 1/mine/1 charCodeAt 98/mine/98 charAt b/mine/b fromCharCode b/mine/b push 2/mine/2 pop 8/mine/8 call 3/mine/3 apply 4/mine/4 undefined 4 false true|out
+--ubc runs/a-built-in-replaced-halfway.js|0|floor -2/mine/-2 ceil -0/mine/-0 trunc -1/mine/-1 round 3/mine/3 sqrt 3/mine/3 abs 4/mine/4 max 2/mine/2 min 1/mine/1 charCodeAt 98/mine/98 charAt b/mine/b fromCharCode b/mine/b push 2/mine/2 pop 8/mine/8 call 3/mine/3 apply 4/mine/4 undefined 4 false true|out
+runs/an-apply-of-very-many-arguments.js|0|4 3:2 4 32386 255:254 32386 32641 256:255 32641 799980001 40000:39999 799980001 200|out
+--ubc runs/an-apply-of-very-many-arguments.js|0|4 3:2 4 32386 255:254 32386 32641 256:255 32641 799980001 40000:39999 799980001 200|out
+runs/a-very-large-array-is-let-go.js|0|200000:199999|out
+--ubc runs/a-very-large-array-is-let-go.js|0|200000:199999|out
+runs/arguments-handed-on.js|0|mine1zmine0undefined / object.back.undefined.1 / 3000RangeError|out
+--ubc runs/arguments-handed-on.js|0|mine1zmine0undefined / object.back.undefined.1 / 3000RangeError|out
+runs/a-caller-through-an-evaluation.js|0|null,null,evaluates,evaluates,evaluates,null,nested,nested,null,nested|out
+--ubc runs/a-caller-through-an-evaluation.js|0|null,null,evaluates,evaluates,evaluates,null,nested,nested,null,nested|out
+
 # AN INDEX PAST A PRIMITIVE STRING'S END IS LOOKED FOR ON THE PROTOTYPE (JSC-353). It answered
 # `undefined` without looking at `String.prototype`, where a named key was found. A getter there runs
-# with the primitive as its receiver in strict code and a wrapper in sloppy code. From node -p.
+# with the primitive as its receiver in strict code and a wrapper in sloppy code. From node -p,
+# and the same in each form.
 runs/an-index-past-a-strings-end-asks-the-prototype.js|0|five,five,five,nn / six,five,b,hidden,undefined,undefined / a,b,c,undefined,undefined,five,six,undefined
 runs/an-index-past-a-strings-end-asks-the-prototype.js|0|/ string:abc,string:abc,object:abc,string:3 / undefined,undefined,undefined,b
+--no-ubc runs/an-index-past-a-strings-end-asks-the-prototype.js|0|five,five,five,nn / six,five,b,hidden,undefined,undefined / a,b,c,undefined,undefined,five,six,undefined
+--no-ubc runs/an-index-past-a-strings-end-asks-the-prototype.js|0|/ string:abc,string:abc,object:abc,string:3 / undefined,undefined,undefined,b
+--native runs/an-index-past-a-strings-end-asks-the-prototype.js|0|five,five,five,nn / six,five,b,hidden,undefined,undefined / a,b,c,undefined,undefined,five,six,undefined
+--native runs/an-index-past-a-strings-end-asks-the-prototype.js|0|/ string:abc,string:abc,object:abc,string:3 / undefined,undefined,undefined,b

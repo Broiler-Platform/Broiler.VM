@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   50
-// Annotated:        50/50
-// Exempt:           28
-// Human-reviewed:   0/50
+// Relevant units:   53
+// Annotated:        53/53
+// Exempt:           29
+// Human-reviewed:   0/53
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         5/5
+// Criteria:         6/6
 // Resource impact:  4/10 max
-// Unverified:       50
+// Unverified:       53
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -717,7 +717,7 @@ internal sealed class JsArrayBuffer : JsObject
     /// buffer without copying them twice. Returning them also makes the transfer atomic from the
     /// guest's view: there is no instant at which both buffers can be read.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=E7A924
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=9FF784
     // Broiler-Human:        PENDING
     internal byte[]? Detach()
     {
@@ -727,9 +727,38 @@ internal sealed class JsArrayBuffer : JsObject
             return null;
         }
 
+        foreach (var place in views ?? [])
+        {
+            place.Memory.Empty(place.Block);
+        }
+
+        views = null;
         var released = data;
         data = null;
         return released;
+    }
+
+    // The blocks of typed arrays that hold the address of the bytes, once those lie where they do not move.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F45A43
+    // Broiler-Human:        PENDING
+    private System.Collections.Generic.List<JsLaid>? views;
+
+    /// <summary>Has the bytes lie where they do not move, for a block that is told where that is and is emptied when they are taken away.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=B42589
+    // Broiler-Falsified-If: a block goes on naming bytes this buffer has let go of
+    // Broiler-Human:        PENDING
+    internal byte[] Pin(JsLaid place)
+    {
+        if (views is null)
+        {
+            views = [];
+            var pinned = System.GC.AllocateUninitializedArray<byte>(data!.Length, pinned: true);
+            data.CopyTo(pinned, 0);
+            data = pinned;
+        }
+
+        views.Add(place);
+        return data!;
     }
 
     /// <summary>
@@ -1022,6 +1051,16 @@ internal sealed class JsDataView : JsObject
 // Broiler-Human:        PENDING
 internal sealed class JsTypedArray : JsObject
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=93C6CE
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Raw;
+
+    /// <summary>Whether its elements are where they are for good, and nobody else's thread writes them.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=865AAA
+    // Broiler-Human:        PENDING
+    internal bool Stands => IsFixedLength && !Buffer.IsShared && !IsOutOfBounds;
+
     /// <summary>The element count the view was given, which <see cref="TracksLength"/> makes meaningless.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=F54BE1
     // Broiler-Human:        PENDING

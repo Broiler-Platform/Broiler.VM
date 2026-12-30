@@ -15,7 +15,7 @@ namespace Broiler.VM.Composition.JavaScript.ExecutionOnly;
 /// scanned, no assembly is loaded, and nothing here or in the profile calls into reflection. That
 /// is what makes a closure report over a publish of this project mean anything.
 /// </remarks>
-internal static class Hosts
+internal static partial class Hosts
 {
     /// <summary>The profile identity a foreign-descriptor replay names, which no catalog holds.</summary>
     internal static VmProfileId AbsentProfile { get; } = VmProfileId.Parse("com.example.absent");
@@ -61,10 +61,30 @@ internal static class Hosts
     /// differs: the same bytes, the same descriptor presented with them, the same ceilings.
     /// </remarks>
     internal static VmCatalog Catalog(string mode) => VmCatalog.CreateBuilder()
-        .Add(string.Equals(mode, "wide-declining", StringComparison.Ordinal)
-            ? JavaScriptProfile.DescriptorAdmitting()
-            : JavaScriptProfile.Descriptor)
+        .Add(mode switch
+        {
+            "wide-declining" => JavaScriptProfile.DescriptorAdmitting(),
+            UniversalMode => Universal(),
+            _ => JavaScriptProfile.Descriptor,
+        })
         .Build();
+
+    /// <summary>The mode that takes a program in the universal container and runs it on the bytecode emitter's loop.</summary>
+    /// <remarks>
+    /// This file is compiled into the Android head too, which links no emitter. What names one is in
+    /// <c>UniversalHosts.cs</c>, which that head does not compile, and its driver replays no entry of this mode.
+    /// </remarks>
+    internal const string UniversalMode = "universal";
+
+    /// <summary>The profile's descriptor over universal bytecode, or a refusal in an image with no emitter.</summary>
+    private static Broiler.VM.Abstractions.VmProfileDescriptor Universal()
+    {
+        Broiler.VM.Abstractions.VmProfileDescriptor? descriptor = null;
+        Compose(ref descriptor);
+        return descriptor ?? throw new InvalidOperationException("this image links no emitter of universal bytecode");
+    }
+
+    static partial void Compose(ref Broiler.VM.Abstractions.VmProfileDescriptor? descriptor);
 
     /// <summary>How much fuel one regular-expression fuzz iteration may spend before it is abandoned.</summary>
     /// <remarks>
@@ -126,6 +146,27 @@ internal static class Hosts
         // version-2 bytes; what this mode changes is which format version and manifest the caller
         // says they are, because a descriptor that said version 1 would be refused for the
         // mismatch before the version-2 pass ever read a section.
+        if (string.Equals(mode, UniversalMode, StringComparison.Ordinal))
+        {
+            return new VmArtifactDescriptor(
+                JavaScriptProfile.Id,
+                Broiler.VM.Ubc.UbcFormat.FormatVersion,
+                JavaScriptProfile.WideManifest,
+                default,
+                VmCallerIdentity.FromCanonicalIdentity("js-execution-only://corpus"));
+        }
+
+        // The numeric manifest, whose artifacts are the only ones of format version 2 that carry machine code.
+        if (string.Equals(mode, "numeric", StringComparison.Ordinal))
+        {
+            return new VmArtifactDescriptor(
+                JavaScriptProfile.Id,
+                Broiler.VM.Profile.JavaScript.Format.JsFormat.FormatVersion,
+                JavaScriptProfile.NumericManifest,
+                default,
+                VmCallerIdentity.FromCanonicalIdentity("js-execution-only://corpus"));
+        }
+
         if (string.Equals(mode, "wide", StringComparison.Ordinal) ||
             string.Equals(mode, "wide-declining", StringComparison.Ordinal) ||
             mode.StartsWith(ModuleMode, StringComparison.Ordinal))

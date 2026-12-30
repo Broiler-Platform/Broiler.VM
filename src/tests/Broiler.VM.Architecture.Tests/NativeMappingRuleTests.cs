@@ -217,9 +217,8 @@ public sealed class NativeMappingRuleTests
         RuleReport.Write("X",
         [
             ("X1", () => NativeMappingRules.X1(Tree)),
-            ("X2", () => NativeBaselineRuleTests.X2Report()),
-            ("X3", () => NativeBaselineRuleTests.X3(Tree)),
-            ("X4", () => NativeBaselineRuleTests.X4(Tree)),
+            ("X2", () => EmittedFrameRuleTests.X2Report()),
+            ("X3", () => EmittedFrameRuleTests.X3(Tree)),
         ]);
 
         if (RuleReport.Destination is { } destination)

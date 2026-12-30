@@ -59,7 +59,13 @@ public sealed class MainActivity : Activity
     private void Run()
     {
         var corpus = Unpack();
-        var entries = CorpusReplay.ReadManifest(System.IO.Path.Combine(corpus, "corpus.manifest"));
+        var retained = CorpusReplay.ReadManifest(System.IO.Path.Combine(corpus, "corpus.manifest"));
+
+        // AN ENTRY OF UNIVERSAL BYTECODE NEEDS AN EMITTER, and this image links none: it composes the profile's own
+        // container. Those entries are left out here and COUNTED in the report, so a run does not read as having
+        // replayed the whole corpus.
+        var entries = retained.Where(entry => entry.Mode != Hosts.UniversalMode).ToArray();
+        var left = retained.Length - entries.Length;
 
         var checks = new List<(string Name, bool Passed, string Detail)>();
 
@@ -72,7 +78,7 @@ public sealed class MainActivity : Activity
             .ToArray();
 
         checks.Add(disagreements.Length == 0
-            ? ("corpus-replay", true, $"{entries.Length} entries replayed to their recorded answers")
+            ? ("corpus-replay", true, $"{entries.Length} entries replayed to their recorded answers; {left} of universal bytecode not replayed, this image linking no emitter")
             : ("corpus-replay", false, string.Join(", ", disagreements)));
 
         var residue = entries

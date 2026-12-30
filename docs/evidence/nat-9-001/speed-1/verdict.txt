@@ -1,0 +1,24 @@
+# the rule: docs/evidence/nat-0-001/decision-rule.md; milliseconds, medians of the retained repetitions
+# clause 3 as docs/evidence/nat-6-002/proposed-clause-3.md has it: W is work, and Q(B) decides nothing
+# program | Q(C) | Q(N) | Q(N-again) | Q(B) | noise floor | not slower | W(C) | W(B) | reference
+array-loop | 633.8 | 126.7 | 125.9 | 648.1 | 0.8 | holds | 20528771 | 21090510 | holds
+call-loop | 1299.6 | 106.8 | 106.3 | 1296.4 | 0.5 | holds | 18678725 | 18831914 | holds
+closure-loop | 1300.2 | 124.3 | 123.8 | 1317.1 | 0.5 | holds | 18478153 | 18630378 | holds
+fib | 1369.5 | 201.3 | 200.7 | 1380.7 | 0.6 | holds | 7579141 | 7587075 | holds
+generator-loop | 2889.5 | 2401.2 | 2402.3 | 2861.6 | 1.0 | holds | 64881522 | 60086061 | holds
+numeric-loop | 613.5 | 138.9 | 138.6 | 625.1 | 0.3 | holds | 8348920 | 8469292 | holds
+property-loop | 785.3 | 113.8 | 113.9 | 796.6 | 0.0 | holds | 13631089 | 13907237 | holds
+string-loop | 861.6 | 479.5 | 477.1 | 862.7 | 2.4 | holds | 12410688 | 12576490 | holds
+throw-loop | 8336.6 | 718.5 | 717.5 | 8452.4 | 1.0 | holds | 40687934 | 40282371 | holds
+try-loop | 739.9 | 140.3 | 140.7 | 753.4 | 0.4 | holds | 12909100 | 13077259 | holds
+branch-chain | 140.7 | 8.0 | 8.1 | 160.2 | 0.1 | holds | 8211388 | 8150131 | holds
+call-flat | 176.9 | 15.9 | 16.0 | 180.0 | 0.1 | holds | 8258327 | 8296258 | holds
+call-recursive | 60.9 | 8.2 | 8.3 | 60.2 | 0.1 | holds | 7500091 | 7514076 | holds
+float-mix | 132.6 | 8.3 | 8.7 | 148.6 | 0.4 | holds | 7100426 | 7034418 | holds
+loop-integer | 101.0 | 9.0 | 9.1 | 115.8 | 0.1 | holds | 7507252 | 7450636 | holds
+loop-nested | 136.9 | 9.1 | 9.0 | 155.7 | 0.1 | holds | 12342423 | 12223271 | holds
+# the time of the bytecode form moved: branch-chain, Q(B) / Q(C) 1.139, W(B) / W(C) 0.993
+# the time of the bytecode form moved: float-mix, Q(B) / Q(C) 1.121, W(B) / W(C) 0.991
+# the time of the bytecode form moved: loop-integer, Q(B) / Q(C) 1.146, W(B) / W(C) 0.992
+# the time of the bytecode form moved: loop-nested, Q(B) / Q(C) 1.138, W(B) / W(C) 0.990
+ACCEPT

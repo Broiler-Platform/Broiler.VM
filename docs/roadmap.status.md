@@ -127,7 +127,10 @@ those machines tomorrow would move nothing here. **An arm64 encoder is therefore
 encoder and not an arm64 capability.** A test may hold emitted bytes to an expected encoding and
 that is a real result; no document in this component may report it as an architecture this component
 executes on. Invariant 7's publish-and-run requirement is what separates the two, and nothing a plan
-says moves it.
+says moves it. *(Corrected 2026-12-30: the reason given above is false. The compiler's shared runtime library exports the
+sequence on Linux, as `__clear_cache`, and Windows and Apple's systems have a call for it; the arming path names, makes and
+tests them since stage NAT-11 of [the native execution roadmap](native-execution.roadmap.md). What the paragraph says holds for the
+numeric form's encoder, which still runs nowhere.)*
 
 Work in other components is not Broiler.VM evidence. In particular, the legacy `Broiler.JS`
 component's implementation, conformance results, measurements, and Native AOT samples establish

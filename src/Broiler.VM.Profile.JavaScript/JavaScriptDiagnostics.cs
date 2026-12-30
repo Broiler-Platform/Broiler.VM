@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   7
 // Annotated:        7/7
-// Exempt:           73
+// Exempt:           74
 // Human-reviewed:   0/7
 // IP risk:          Low
 // Security risk:    High
@@ -49,7 +49,7 @@ namespace Broiler.VM.Profile.JavaScript;
 /// predicate's own record calls a worse record than one block on the vocabulary.
 /// </para>
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=684362
+// Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=B3DB61
 // Broiler-Human:        PENDING
 public enum JavaScriptDiagnosticCode
 {
@@ -398,7 +398,7 @@ public enum JavaScriptDiagnosticCode
 
     /// <summary>
     /// The artifact carries an emitted-code or emitted-symbol section and declared no native
-    /// surface.
+    /// surface, or its feature manifest has no native form in this container.
     /// </summary>
     /// <remarks>
     /// <b>Emitted machine code is the one payload whose presence is a request to make memory
@@ -408,7 +408,9 @@ public enum JavaScriptDiagnosticCode
     /// sections are, so a composition that declined the surface refuses such an artifact where the
     /// surfaces are read and never reaches this code. This one is for the artifact that declared
     /// nothing at all, which is a producer defect rather than a policy answer, and it is the same
-    /// shape and the same reason as <see cref="ModuleSectionOutsideManifest"/>.
+    /// shape and the same reason as <see cref="ModuleSectionOutsideManifest"/>. Since 2026-12-30 it is
+    /// also the answer to machine code beside the wide manifest, whose two forms in this container
+    /// were removed by decision D6 of the native execution roadmap.
     /// </remarks>
     NativeSectionOutsideManifest = 1623,
 
@@ -570,6 +572,12 @@ public enum JavaScriptDiagnosticCode
     /// </remarks>
     MalformedClassCode = 1634,
 
+    /// <summary>
+    /// A universal bytecode artifact whose code, units, regions or entries are not the translation of the
+    /// JavaScript artifact in its FamilyData section, or whose inner artifact carries emitted code.
+    /// </summary>
+    UniversalCodeNotTheTranslation = 1635,
+
     // ---- 1900: the bounded reader's own statuses, mapped -----------------------------------
 
     /// <summary>The payload ended inside a value the reader was part-way through.</summary>
@@ -597,7 +605,6 @@ public enum JavaScriptDiagnosticCode
 // Broiler-Human:        PENDING
 public sealed class JavaScriptReadAdapter(IVmMeter contractMeter) : IVmBoundedAllocationMeter
 {
-
     /// <summary>Projects the four artifact-shaped ceilings out of an effective limit vector.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=8F35EC
     // Broiler-Human:        PENDING

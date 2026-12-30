@@ -1,0 +1,3 @@
+# The native form while the .NET collector runs at irregular moments, every 32nd time in the background, against the bytecode form left alone. The build is d8f748f1 with collector.patch, which is the one
+# of bundle nat-7-001: a forced, compacting .NET collection at each of the 132 entry points of managed code, or, as here (STRESS_THREAD=2), a thread that makes them.
+#   test262 in the native form                           100649 variants, 0 differ (the files that lie in a folder beside other folders are not among them)

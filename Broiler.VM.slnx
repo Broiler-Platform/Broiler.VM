@@ -11,6 +11,7 @@
     <Project Path="src/Broiler.VM.Profile.WebAssembly/Broiler.VM.Profile.WebAssembly.csproj" />
     <Project Path="src/Broiler.VM.Ubc/Broiler.VM.Ubc.csproj" />
     <Project Path="src/Broiler.VM.Emitter.Bytecode/Broiler.VM.Emitter.Bytecode.csproj" />
+    <Project Path="src/Broiler.VM.Emitter.X86/Broiler.VM.Emitter.X86.csproj" />
   </Folder>
   <Folder Name="/compositions/">
     <Project Path="src/compositions/Broiler.VM.Composition.Calculator/Broiler.VM.Composition.Calculator.csproj" />

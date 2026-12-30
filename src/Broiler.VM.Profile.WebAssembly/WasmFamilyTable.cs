@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   23
-// Annotated:        23/23
+// Relevant units:   25
+// Annotated:        25/25
 // Exempt:           1
-// Human-reviewed:   0/23
+// Human-reviewed:   0/25
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         6/6
 // Resource impact:  1/10 max
-// Unverified:       23
+// Unverified:       25
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -44,7 +44,8 @@ namespace Broiler.VM.Profile.WebAssembly;
 /// signature form: its operand names the module's type, and it pops that type's parameters under
 /// the i32 table index. The globals are eight typed dynamic rows at 0xE0 to 0xE7, a get and a set for
 /// each of the four word types, because the region rows Appendix C names for them cannot be written
-/// against the primitive table. Everything else a module says lowers to the common family.
+/// against the primitive table. What those eight, <c>call_indirect</c> and <c>memory.grow</c> do is stated beside each
+/// row as data (<see cref="UbcInline"/>), so that a native form may do it without the handler. Everything else a module says lowers to the common family.
 /// </para>
 /// <para>
 /// <b>The trap vocabulary is <see cref="WasmTrapKind"/>'s</b>, code for value, so a trap's family code
@@ -86,6 +87,16 @@ internal static class WasmFamilyTable
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=363D8B
     // Broiler-Human:        PENDING
     internal const byte MemoryRegion = 0;
+
+    /// <summary>The index of the globals as a region: eight bytes each.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=83D4DE
+    // Broiler-Human:        PENDING
+    internal const byte GlobalsRegion = 1;
+
+    /// <summary>The index of the table as a region: a unit index each, four bytes, minus one where there is none.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0C6F4C
+    // Broiler-Human:        PENDING
+    internal const byte TableRegion = 2;
 
     /// <summary><c>call_indirect</c>: a call row of the signature form.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BC866F
@@ -345,7 +356,7 @@ internal static class WasmFamilyTable
     internal static UbcInstructionTable Table { get; } = Build();
 
     /// <summary>Builds the rows and hands them to the table's constructor, which checks every one against the schema.</summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=1; Fingerprint=0F6E49
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=1; Fingerprint=34C382
     // Broiler-Falsified-If: a row reaches the table without passing the constructor's schema checks, or a numeric row's trap mappings are not the primitive's own trap set
     // Broiler-Human:        PENDING
     private static UbcInstructionTable Build()
@@ -382,7 +393,8 @@ internal static class WasmFamilyTable
             UbcOperandShape.U8,
             UbcEffect.Listed(i32, i32),
             UbcTarget.None,
-            UbcInstructionKind.Dynamic));
+            UbcInstructionKind.Dynamic,
+            inline: UbcInline.Routine));
 
         rows.Add(new UbcInstructionRow(
             CallIndirect,
@@ -390,7 +402,9 @@ internal static class WasmFamilyTable
             UbcOperandShape.U32,
             UbcEffect.Signature(i32),
             UbcTarget.None,
-            UbcInstructionKind.Call));
+            UbcInstructionKind.Call,
+            inline: UbcInline.TableCall(
+                TableRegion, (ushort)WasmTrapKind.OutOfBoundsTableAccess, (ushort)WasmTrapKind.UninitializedElement, (ushort)WasmTrapKind.IndirectCallTypeMismatch)));
 
         foreach (var type in (System.ReadOnlySpan<WasmGlobalKind>)[WasmGlobalKind.I32, WasmGlobalKind.I64, WasmGlobalKind.F32, WasmGlobalKind.F64])
         {
@@ -398,8 +412,8 @@ internal static class WasmFamilyTable
             var get = (byte)(FirstGlobal + (2 * (int)type));
             var suffix = UbcSlotTypes.Name(SlotOf(type));
 
-            rows.Add(new UbcInstructionRow(get, "wasm.global.get." + suffix, UbcOperandShape.U32, UbcEffect.Listed(none, slot), UbcTarget.None, UbcInstructionKind.Dynamic));
-            rows.Add(new UbcInstructionRow((byte)(get + 1), "wasm.global.set." + suffix, UbcOperandShape.U32, UbcEffect.Listed(slot, none), UbcTarget.None, UbcInstructionKind.Dynamic));
+            rows.Add(new UbcInstructionRow(get, "wasm.global.get." + suffix, UbcOperandShape.U32, UbcEffect.Listed(none, slot), UbcTarget.None, UbcInstructionKind.Dynamic, inline: UbcInline.WordRead(GlobalsRegion)));
+            rows.Add(new UbcInstructionRow((byte)(get + 1), "wasm.global.set." + suffix, UbcOperandShape.U32, UbcEffect.Listed(slot, none), UbcTarget.None, UbcInstructionKind.Dynamic, inline: UbcInline.WordWrite(GlobalsRegion)));
         }
 
         UbcFamilyTrap[] traps =
@@ -421,7 +435,11 @@ internal static class WasmFamilyTable
                 VmFeatureManifestId.Parse(ManifestIdentity),
                 rows,
                 [],
-                [new UbcRegionDeclaration(MemoryRegion, "memory0")],
+                [
+                    new UbcRegionDeclaration(MemoryRegion, "memory0", elementBytes: 1, sizeUnit: WasmMemoryInstance.PageBytes),
+                    new UbcRegionDeclaration(GlobalsRegion, "globals", elementBytes: 8),
+                    new UbcRegionDeclaration(TableRegion, "table0", elementBytes: 4),
+                ],
                 traps,
                 canonicaliseNaN: true,
                 out var table,

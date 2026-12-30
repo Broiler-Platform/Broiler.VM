@@ -1,0 +1,16 @@
+# Octane beside the measure, which judges it by no clause. One run each and no repetition: differences of a tenth or two say nothing. In brackets how long the whole process took, loading with it.
+# ctl is the control's bytecode form, 99d2085b the native form as NAT-7 left it, d8f748f1 as NAT-8 did, 16d7ad11 this stage.
+richards       ctl 256 (2s)  99d2085b 2778 (3s)  d8f748f1 2672 (2s)  16d7ad11 2796 (2s)
+deltablue      ctl 236 (2s)  99d2085b 1362 (2s)  d8f748f1 2127 (2s)  16d7ad11 2142 (2s)
+crypto         ctl 254 (18s)  99d2085b 3991 (4s)  d8f748f1 4517 (4s)  16d7ad11 4510 (4s)
+raytrace       ctl 518 (6s)  99d2085b 340 (9s)  d8f748f1 2102 (3s)  16d7ad11 2031 (3s)
+earley-boyer   ctl 729 (18s)  99d2085b 872 (10s)  d8f748f1 857 (10s)  16d7ad11 867 (10s)
+regexp         ctl 204 (10s)  99d2085b 202 (10s)  d8f748f1 205 (10s)  16d7ad11 199 (10s)
+splay          ctl 765 (3s)  99d2085b 1956 (3s)  d8f748f1 1546 (3s)  16d7ad11 1572 (3s)
+navier-stokes  ctl 484 (6s)  99d2085b 6719 (2s)  d8f748f1 6599 (2s)  16d7ad11 6712 (2s)
+pdfjs          ctl 635 (13s)  99d2085b 437 (17s)  d8f748f1 2158 (8s)  16d7ad11 2177 (4s)
+gbemu          ctl 1555 (9s)  99d2085b 18130 (3s)  d8f748f1 20398 (3s)  16d7ad11 20048 (1s)
+code-load      ctl 974 (6s)  99d2085b 739 (7s)  d8f748f1 730 (7s)  16d7ad11 1360 (3s)
+box2d          ctl 1199 (5s)  99d2085b 2175 (3s)  d8f748f1 3002 (3s)  16d7ad11 3149 (2s)
+mandreel       ctl 434 (90s)  99d2085b 6356 (38s)  d8f748f1 6507 (38s)  16d7ad11 6945 (8s)
+zlib           ctl NONE (200s)  99d2085b 5286 (29s)  d8f748f1 4620 (33s)  16d7ad11 5325 (29s)

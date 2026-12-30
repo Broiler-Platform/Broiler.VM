@@ -609,8 +609,8 @@ internal static class ArchitectureRules
     internal const string JavaScriptProfileAssembly = "Broiler.VM.Profile.JavaScript";
 
     /// <summary>
-    /// N1: the JavaScript profile assembly references exactly Abstractions, Binary and its own
-    /// format sibling; it never references the runtime and never references the lowering; it
+    /// N1: the JavaScript profile assembly references exactly Abstractions, Binary, the universal
+    /// bytecode and its own format sibling; it never references the runtime and never references the lowering; it
     /// declares no PackageReference outside the set rule I1 admits for this project; and it opens
     /// its internals to nobody.
     /// </summary>
@@ -638,7 +638,11 @@ internal static class ArchitectureRules
             yield break;
         }
 
+        // Revised 2026-12-28 (ADR 0013, the universal bytecode): plus Broiler.VM.Ubc, against which the
+        // profile declares its family, as rule W1 admits it for the WebAssembly profile. No emitter: rule
+        // A11 keeps those the composition root's to name.
         var expected = JavaScriptProfileCoreReferences
+            .Append(UbcRules.UbcAssembly)
             .Append(JavaScriptFormatAssembly)
             .OrderBy(static name => name, StringComparer.Ordinal)
             .ToArray();

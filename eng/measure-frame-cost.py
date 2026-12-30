@@ -55,28 +55,21 @@
 # passed rather than left at the profile's default.
 #
 # THE OUTPUT FORM IS AN INPUT, BECAUSE THE NATIVE FORM'S CALL IS NOT THE INTERPRETER'S. `--form
-# native` hands the host `--native <backend>`, so the program is compiled in the baseline form over
-# the wide manifest and one JavaScript call also crosses an emitted unit's frame, the transition into
-# a handler and the handler's own frames before it reaches the call path the bytecode form takes -
-# and, where the call is re-entered from an instruction inside a block rather than from a call
-# instruction, the block step's frame, which is sized like the interpreter's; the shape families
-# exist to measure that. The two forms therefore have two per-frame costs, and each is printed with
-# the form it was taken in so neither is read as the other. The backend defaults to the x86-64
-# convention this host uses, which is the only one the host arms; an artifact emitted for any other
-# refuses to instantiate and would measure nothing. `--form value` hands the host `--value <backend>`
-# (JSD-0035): since stage JSV-3 a plain call there is a direct call from one emitted frame into the
-# next, whose level costs the machine stack an emitted frame and nothing else, and the other routes
-# still nest through a helper; it is the third per-frame cost, printed with its form like the others.
+# native` hands the host `--native <backend>`, which over the wide manifest is the universal
+# container's x86-64 form: a plain call there is an emitted frame and nothing else, and a route through
+# the engine still nests through the routine the instruction calls. The two forms therefore have two
+# per-frame costs, and each is printed with the form it was taken in so neither is read as the other.
+# The backend defaults to the x86-64 convention this host uses, which is the only one the host arms.
+# (Until 2026-12-30 `native` was the baseline form of the profile's own container and `value` a third;
+# decision D6 of docs/native-execution.roadmap.md removed both, and the bundles that name them stay.)
 #
 # AND THE SHAPE IS AN INPUT, BECAUSE THE ROUTE A LEVEL NESTS THROUGH DECIDES WHAT IT COSTS. `plain`
-# is the recursion this script began with: a call instruction, which the baseline form gives a step
-# of its own. Most other families recurse through the object model instead - an accessor, an indexed
+# is the recursion this script began with: a call instruction. Most other families recurse through the object model instead - an accessor, an indexed
 # or global or `super` read, a setter or a `super` write, a private accessor, a coercion hook, a Proxy
 # trap, the native `__proto__` getter and setter, `Symbol.hasInstance`, `with`, `for-in`, object
 # spread, the rendering of a thrown object. Those routes re-enter guest code from an instruction that
-# the form may be running inside a wider step, so what one level costs there is not what `plain` costs
-# and cannot be read off it. The rest keep a step of their own as `plain` does, but nest through a
-# different helper on the way to the callee - a built-in, a bound function or a callable Proxy, a
+# is no call, so what one level costs there is not what `plain` costs and cannot be read off it. The rest
+# nest through a different helper on the way to the callee - a built-in, a bound function or a callable Proxy, a
 # field initialiser under `super()`, a static element, or the iterator protocol's open, next, close
 # and delegation - so they are not `plain` either. Each family is measured on its own.
 #
@@ -85,11 +78,9 @@
 # tells its own exception from the bound's the way `THROWING` does, by the message it threw.
 #
 # WHICH BUILD A LOG WAS TAKEN FROM IS PART OF THE LOG. `--source-tree` names the tree the binary was
-# built from, and the header then carries its commit, whether that tree was dirty (the lifted-bounds
-# patch makes it so), and the setting of `PerOpcodeSteps` - the constant deciding whether a run-alone
-# entry point runs its own per-opcode step or the shared one. Without the option all three print
-# `unknown`, which is a statement and not an omission: a log that does not show the shipped setting
-# is a log no depth clause may read.
+# built from, and the header then carries its commit and whether that tree was dirty (the lifted-bounds
+# patch makes it so). Without the option both print `unknown`, which is a statement and not an
+# omission.
 #
 #   python3 eng/measure-frame-cost.py [--binary-directory <dir>] [--stack-bytes <n>] [--ceiling <n>]
 #                                     [--form bytecode|native] [--backend <name>]
@@ -112,11 +103,6 @@ DEFAULT_BINARY_DIRECTORY = (
 # rather than read, because a script that read it from the source would agree with the source by
 # construction and would stop being able to notice the two disagreeing.
 DEFAULT_STACK_BYTES = 208 * 1024 * 1024
-
-# Where `PerOpcodeSteps` is stated, and how its line reads, for `--source-tree`. It is read from the
-# source of the tree the binary was built from because nothing the binary prints carries it.
-HANDLERS = "src/Broiler.VM.Profile.JavaScript/JsBaselineHandlers.cs"
-PER_OPCODE_STEPS = "const bool PerOpcodeSteps"
 
 RETURNING = """function down(n) { return n === 0 ? 0 : down(n - 1); }
 print("answered " + down(%d));
@@ -446,33 +432,15 @@ def git(tree, *arguments):
     return done.stdout if done.returncode == 0 else None
 
 
-def per_opcode_steps(tree):
-    """The setting of `PerOpcodeSteps` in that tree, as `true`, `false` or `unknown`."""
-    try:
-        text = (tree / HANDLERS).read_text(encoding="utf-8")
-    except OSError:
-        return "unknown"
-
-    for line in text.splitlines():
-        if PER_OPCODE_STEPS not in line or "=" not in line:
-            continue
-
-        setting = line.split("=", 1)[1].strip().rstrip(";").strip()
-
-        return setting if setting in ("true", "false") else "unknown"
-
-    return "unknown"
-
-
 def build_identity(named):
-    """Which build the binary under measurement came from: its commit, its dirtiness, its constant.
+    """Which build the binary under measurement came from: its commit and its dirtiness.
 
-    All three print `unknown` without `--source-tree`, rather than not printing at all: an absent
+    Both print `unknown` without `--source-tree`, rather than not printing at all: an absent
     line reads as an oversight in the script and a stated `unknown` reads as what it is, a log that
     cannot say which build it measured and that therefore no depth clause may be read against.
     """
     if named is None:
-        return "unknown", "unknown", "unknown"
+        return "unknown", "unknown"
 
     tree = pathlib.Path(named)
     commit = git(tree, "rev-parse", "HEAD")
@@ -480,8 +448,7 @@ def build_identity(named):
 
     return (
         commit.strip() if commit else "unknown",
-        ("yes" if status.strip() else "no") if status is not None else "unknown",
-        per_opcode_steps(tree))
+        ("yes" if status.strip() else "no") if status is not None else "unknown")
 
 
 def outcome(binary, scratch, shape, depth, ceiling, timeout, form):
@@ -572,7 +539,7 @@ def main():
     parser.add_argument("--stack-bytes", type=int, default=DEFAULT_STACK_BYTES)
     parser.add_argument("--ceiling", type=int, default=100000)
     parser.add_argument("--timeout", type=int, default=300)
-    parser.add_argument("--form", choices=("bytecode", "native", "value"), default="bytecode")
+    parser.add_argument("--form", choices=("bytecode", "native"), default="bytecode")
     parser.add_argument(
         "--backend", default=None, help="a native run's backend; defaults to this host's x86-64 convention")
     parser.add_argument(
@@ -592,7 +559,7 @@ def main():
     form = []
     backend = ""
 
-    if arguments.form in ("native", "value"):
+    if arguments.form == "native":
         backend = arguments.backend or host_backend() or ""
 
         if not backend:
@@ -601,7 +568,7 @@ def main():
                 file=sys.stderr)
             return 2
 
-        form = ["--" + arguments.form, backend]
+        form = ["--native", backend]
 
     binary = pathlib.Path(arguments.binary_directory) / "Broiler.VM.Composition.JavaScript.Cli"
 
@@ -614,7 +581,13 @@ def main():
         print(f"# no binary at {binary}", file=sys.stderr)
         return 2
 
-    commit, dirty, steps = build_identity(arguments.source_tree)
+    # The bytecode this measures is the profile's own container's. The host's default has been the universal
+    # one's since 2026-12-28 (JSC-341), and a host built before then has no option to say so.
+    if arguments.form == "bytecode" and "--no-ubc" in subprocess.run(
+            [str(binary), "--help"], capture_output=True, text=True).stdout:
+        form = ["--no-ubc"]
+
+    commit, dirty = build_identity(arguments.source_tree)
     returning_source, throwing_source = SHAPES[arguments.shape]
 
     print(f"# measuring against {binary}")
@@ -622,7 +595,6 @@ def main():
     print(f"# shape {arguments.shape}")
     print(f"# source-commit {commit}")
     print(f"# source-dirty {dirty}")
-    print(f"# per-opcode-steps {steps}")
     print(f"# declared guest stack {arguments.stack_bytes} bytes")
 
     with tempfile.TemporaryDirectory(prefix="broiler-depth-") as directory:

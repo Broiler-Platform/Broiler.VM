@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   13
-// Annotated:        13/13
+// Relevant units:   17
+// Annotated:        17/17
 // Exempt:           0
-// Human-reviewed:   0/13
+// Human-reviewed:   0/17
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         13/13
+// Criteria:         17/17
 // Resource impact:  4/10 max
-// Unverified:       13
+// Unverified:       17
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -56,7 +56,7 @@ public sealed unsafe partial class VmNativePage
         (byte*)VirtualAlloc(null, bytes, MemCommitAndReserve, PageReadWrite);
 
     /// <summary>Makes the region readable and executable, and no longer writable.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=10433E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=733027
     // Broiler-Falsified-If: this passes any protection that admits a write
     // Broiler-Human:        PENDING
     private static bool ArmWindows(byte* at, nuint bytes)
@@ -68,9 +68,21 @@ public sealed unsafe partial class VmNativePage
             return false;
         }
 
-        FlushInstructionCache(GetCurrentProcess(), at, bytes);
-        return true;
+        // An arm64 processor may run what lay there before unless this is done, so there it has to have been.
+        return FlushInstructionCache(GetCurrentProcess(), at, bytes);
     }
+
+    /// <summary>Tells the system of the one function the code is, by the entry at <paramref name="entry"/>.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=54F594
+    // Broiler-Falsified-If: an entry is registered that does not lie in the region, or outlives it
+    // Broiler-Human:        PENDING
+    private static bool DescribeWindows(byte* at, uint entry) => RtlAddFunctionTable(at + entry, 1, (ulong)at) != 0;
+
+    /// <summary>Takes back what <see cref="DescribeWindows"/> said, before the region goes.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=DA3BC6
+    // Broiler-Falsified-If: the system still reads an entry of a region that was released
+    // Broiler-Human:        PENDING
+    private static void ForgetWindows(byte* at, uint entry) => _ = RtlDeleteFunctionTable(at + entry);
 
     /// <summary>Releases the whole reservation.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=7E36F0
@@ -119,4 +131,18 @@ public sealed unsafe partial class VmNativePage
     // Broiler-Human:        PENDING
     [System.Runtime.InteropServices.LibraryImport("kernel32.dll")]
     private static partial void* GetCurrentProcess();
+
+    /// <summary>Registers entries that say how the functions of a region are unwound.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=3978CC
+    // Broiler-Falsified-If: the declaration differs from the system's
+    // Broiler-Human:        PENDING
+    [System.Runtime.InteropServices.LibraryImport("kernel32.dll")]
+    private static partial byte RtlAddFunctionTable(void* entries, uint count, ulong start);
+
+    /// <summary>Removes entries registered before, named by where they lie.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=6E1245
+    // Broiler-Falsified-If: the declaration differs from the system's
+    // Broiler-Human:        PENDING
+    [System.Runtime.InteropServices.LibraryImport("kernel32.dll")]
+    private static partial byte RtlDeleteFunctionTable(void* entries);
 }

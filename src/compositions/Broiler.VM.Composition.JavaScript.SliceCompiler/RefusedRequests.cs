@@ -179,6 +179,8 @@ internal sealed record RefusedRequest(string Name, SliceSourceDiagnosticCode Cod
 /// note on decision D12). Revised that day, later: this sentence read "An entry for EX0013 is not here:
 /// every eval unit is parsed within the default nesting bound, and no source found so far crosses the
 /// scope-depth ceiling inside it (JSD-0083's note of 2026-11-04 on decision D12)."
+/// The second is the native form under the wide manifest since 2026-12-30, when decision D6 of the native
+/// execution roadmap removed the value form; the request is refused with the same code.
 /// </remarks>
 internal static class RefusedRequests
 {
@@ -195,12 +197,12 @@ internal static class RefusedRequests
             ],
         },
 
-        // THE VALUE FORM UNDER THE NUMERIC MANIFEST. The source is the numeric manifest's own; what is
-        // refused is the request, which asks for an output form only the wide manifest defines.
-        new("refuse-the-value-form-under-the-numeric-manifest", SliceSourceDiagnosticCode.CompileRequestNotServed)
+        // MACHINE CODE FOR THE WIDE MANIFEST IN THIS CONTAINER. The source is the manifest's own; what is refused is
+        // the request, which asks this compiler for a form that is the universal container's.
+        new("refuse-the-native-form-under-the-wide-manifest", SliceSourceDiagnosticCode.CompileRequestNotServed)
         {
             Scripts = [new JsScriptUnit("main", "1 + 2", SliceParseOptions.Script)],
-            Request = new JsCompileRequest(JsFeatureManifest.Numeric, JsOutputForm.Value),
+            Request = new JsCompileRequest(JsFeatureManifest.Wide, JsOutputForm.Native, JsNativeBackends.X64SystemV),
         },
     ];
 }

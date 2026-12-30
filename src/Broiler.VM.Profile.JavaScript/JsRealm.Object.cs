@@ -92,7 +92,7 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>Builds <c>Object</c>, <c>Object.prototype</c> and the statics on the constructor.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=88B07B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4B1C1D
     // Broiler-Human:        PENDING
     private void SetupObject()
     {
@@ -230,7 +230,7 @@ internal sealed partial class JsRealm
         Method(ObjectPrototype, "__lookupSetter__", 1, static (engine, thisValue, arguments) =>
             ObjectLookupAccessorHalf(engine, thisValue, ArgOfObject(arguments, 0), getter: false));
 
-        Method(ObjectPrototype, "hasOwnProperty", 1, static (engine, thisValue, arguments) =>
+        Direct(ObjectPrototype, "hasOwnProperty", 1, static (engine, thisValue, arguments) =>
         {
             // THE KEY IS CONVERTED BEFORE THE RECEIVER, which is the specification's order: a key
             // whose conversion throws throws even when `this` is undefined. An object key may
@@ -837,9 +837,9 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>Reads argument <paramref name="at"/>, which the caller may not have supplied.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=939E17
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4357A3
     // Broiler-Human:        PENDING
-    private static JsValue ArgOfObject(JsValue[] arguments, int at) =>
+    private static JsValue ArgOfObject(System.ReadOnlySpan<JsValue> arguments, int at) =>
         at < arguments.Length ? arguments[at] : JsValue.Undefined;
 
     /// <summary>

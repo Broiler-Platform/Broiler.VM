@@ -384,7 +384,7 @@ status line, and the owner's review of the rewritten `Security=High` falsifier l
 (section 10). Corrections entry [JSC-263](../roadmap.corrections.md#jsc-263).*
 
 - **The switch is a descriptor door**, as the recommendation of 2026-10-03 proposed:
-  `JavaScriptProfile.DescriptorSweepingFinalization(surface, handleStress, surfaces)`. Every other door
+  `JavaScriptProfile.DescriptorSweepingFinalization(surface, handleStress, surfaces)` *(without the second parameter since 2026-12-30)*. Every other door
   builds the inert registry, unchanged.
 - **Sections 4.2 to 4.7 are built as written.** The engine keeps its registries weakly in creation
   order. `#drain-jobs` sweeps once before its first job and `#step-jobs` before each turn's job, both

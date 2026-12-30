@@ -1,0 +1,61 @@
+# Faults planted one at a time in what reads the library's program, what writes the code and what runs it, each built on linux-x64 and judged by the repository's own checks.
+# `ok`: met. What met it follows.
+
+# A. The fixture's random patterns, and fourteen random programs of the kind that uses regular expressions.
+unfaulted: nothing differs
+ok a write is not undone when it is the last: patterns: exit 139 | programs: seed 0: exit 0 and -11; one says more
+ok writes of a failed start stay: patterns: FAIL native-random-patterns: seed 8, look 5 from 19 under 2 ways and 5 writes: 'None for 512' by the steps and 'Writes for ' by the code; UbcPatternSt
+ok a lazy run never stops at its maximum: patterns: FAIL native-random-patterns: seed 180, look 0 from 5 alone under 1048576 ways and 1048576 writes: 'None for ' by the steps and 'None for 512' by the c
+ok a run gives back one too many: patterns: FAIL native-random-patterns: seed 2, look 1 from 5 under 1048576 ways and 1048576 writes: 'None for 512+512+512+512+512+512+512+512+512+512+512+512+51
+ok a wide set is searched one short: patterns: FAIL native-random-patterns: seed 74, look 5 from 140 under 2 ways and 2 writes: 'Match 140,142,-1,-1 for ' by the steps and 'Match 140,165,-1,-1 for 
+ok a look keeps the ways of its body: patterns: FAIL native-random-patterns: seed 10, look 0 from 61 under 1048576 ways and 1048576 writes: 'None for 512+512+512+512+512+512+512+512+512+512+1024+512 | programs: seed 6: exit 0 and 0; `["cab","cK","aax","cabc","cK","aab","ax","cabc"]` in bytecode, `["c","c","aa","c","c","c","a","
+ok the last of a row of a table is missed: patterns: FAIL native-random-patterns: seed 32, look 2 from 15 under 1048576 ways and 1048576 writes: 'Match 58,61,58,60,59,60 for 512+512' by the steps and 'No
+ok a pair split by the start is whole: patterns: FAIL native-random-patterns: seed 530, look 1 from 11 under 1048576 ways and 1048576 writes: 'None for 512+512+512+512+512+512+512+512+512+512+512+512
+ok a repeated group is one unit short: patterns: FAIL native-random-patterns: seed 136, look 1 from 12 under 1048576 ways and 1048576 writes: 'None for 512+512' by the steps and 'None for 512' by the
+ok the first test is charged twice: patterns: FAIL native-random-patterns: seed 225, look 5 from 1 under 2 ways and 8 writes: 'None for ' by the steps and 'None for 512' by the code; UbcPatternSte
+ok many registers are cleared but one: patterns: FAIL native-random-patterns: seed 29, look 1 from 2 under 1048576 ways and 1048576 writes: 'Match 2,5,2,3,-1,-1,4,5,-1,-1 for 512' by the steps and 'M
+ok a word edge at the end is none: patterns: FAIL native-random-patterns: seed 61, look 2 from 86 under 1048576 ways and 1048576 writes: 'Match 129,129,-1,-1,-1,-1 for 512' by the steps and 'None
+ok a choice looked at early forgets its cost: patterns: FAIL native-random-patterns: seed 49, look 1 from 1 under 1048576 ways and 1048576 writes: 'Match 5,7,-1,-1 for 512' by the steps and 'Match 5,7,-1,-1
+-- a count goes past its end: NOT SEEN
+ok a choice looked at early goes to the wrong way: patterns: FAIL native-random-patterns: seed 71, look 2 from 26 under 1048576 ways and 1048576 writes: 'None for 512+512+512+512+512' by the steps and 'None for  | programs: seed 9: 2867 instructions in bytecode, 2854 in native
+ok a line may begin after U+2029 only: patterns: FAIL native-random-patterns: seed 10, look 3 from 8 under 1048576 ways and 1048576 writes: 'Match 8,14,14,14,-1,-1,-1,-1,-1,-1 for 512+512+512+512+512
+ok the first try is free: patterns: FAIL native-random-patterns: seed 2, look 4 from 57 alone under 1048576 ways and 1048576 writes: 'spent 512+512' by the steps and 'spent 1024' by the 
+ok the stack of ways is not copied when it grows: patterns: exit 139
+ok blocks are charged one at a time late: patterns: FAIL native-random-patterns: seed 2, look 0 from 0 under 1048576 ways and 1048576 writes: 'None for 512+512+512+512+512+512+512+512+512+512+512' by th
+-- a character is not its other case: NOT SEEN
+ok a string of a table is tried twice: patterns: FAIL native-random-patterns: seed 16, look 1 from 3 under 1048576 ways and 1048576 writes: 'None for 512' by the steps and 'spent 512+512+512+512+512+ | programs: seed 11: exit 0 and 5; `` in bytecode, `broiler-js: <scratch>/nat10/faults2/0/p/11.js: th
+-- an inverted set ignoring case is not: NOT SEEN
+ok a table keeps the first string alone: programs: seed 6: exit 0 and 0; `["cab","cK","aax","cabc","cK","aab","ax","cabc"]` in bytecode, `["cK","aax","cabc","cK","ax","c
+ok ways may be one more: patterns: exit 124
+-- what is compared as another passes as itself: NOT SEEN
+
+# B. The same faults, held to one row of the command line: src/tests/cli/runs/characters-against-sets-ignoring-case.js, which was written because two of them were met by A with some seeds and not with others.
+unfaulted: nothing differs
+-- a write is not undone when it is the last: NOT SEEN
+-- writes of a failed start stay: NOT SEEN
+-- a lazy run never stops at its maximum: NOT SEEN
+-- a run gives back one too many: NOT SEEN
+ok a wide set is searched one short: the characters ignoring case: in all 932211257 and not in all 195426183
+ok the last of a row of a table is missed: the characters ignoring case: in all 356464079 and not in all 195426183
+-- a pair split by the start is whole: NOT SEEN
+-- a look keeps the ways of its body: NOT SEEN
+-- a repeated group is one unit short: NOT SEEN
+-- many registers are cleared but one: NOT SEEN
+-- a word edge at the end is none: NOT SEEN
+-- the first test is charged twice: NOT SEEN
+-- a choice looked at early goes to the wrong way: NOT SEEN
+-- a choice looked at early forgets its cost: NOT SEEN
+-- a line may begin after U+2029 only: NOT SEEN
+-- a count goes past its end: NOT SEEN
+-- ways may be one more: NOT SEEN
+-- the first try is free: NOT SEEN
+-- the stack of ways is not copied when it grows: NOT SEEN
+-- blocks are charged one at a time late: NOT SEEN
+-- a string of a table is tried twice: NOT SEEN
+ok a character is not its other case: the characters ignoring case: in all 627339943 and not in all 195426183
+-- what is compared as another passes as itself: NOT SEEN
+ok an inverted set ignoring case is not: the characters ignoring case: in all 941801132 and not in all 195426183
+-- a table keeps the first string alone: NOT SEEN
+
+# C. `what is compared as another passes as itself` over every character there is (every-character.js), against the bytecode form: no line differs. A set of the library's that is compared ignoring case holds what its members are compared as.
+# `a count goes past its end` shows after 2^31 repetitions of a loop, and was not tried.

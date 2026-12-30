@@ -1,0 +1,82 @@
+# Nineteen faults planted one at a time in d8f748f1, and what eng/check-native-programs.py said of each.
+
+# A. The script as d8f748f1 has it: 240 programs from seed 2004, "every third" with its smallest fuel, all of them once more under the stress mode, and twenty loops whose routines are counted.
+# Fifteen of the nineteen are met. Of the other four:
+#   written-and-handed-on, pushed-unasked: no program changed a parameter and then handed `arguments` on, or had a setter where a list's next element goes.
+#   handed-on-for-nothing: every third seed is of two kinds out of six, and neither calls the library so. The fuel of the four other kinds was looked at in no program.
+#   level-not-left: was planted in one of two places that do the same; the other did it.
+act-not-compared: what a name says is done whatever the function is
+  2 of 240 differ; first: seed 2057: exit 0 and 0; `number:4503599627370495.5` in bytecode, `number:4503599627370496` in native
+note-of-another-epoch: what was noted of a function or a text is taken for so for ever
+  6 of 240 differ; first: seed 2009: exit 0 and 0; `string:a` in bytecode, `array1` in native
+act-for-nothing: what a built-in charges itself is not charged
+  40 of 240 differ; first: seed 2007: native completed on less than 39590, the smallest fuel bytecode completes on
+zero-of-the-other-sign: the greater of the two zeros is the lesser
+  1 of 240 differ; first: seed 2015: exit 0 and 0; `number:-0` in bytecode, `number:0` in native
+half-rounds-down: a half is rounded down
+  9 of 240 differ; first: seed 2033: exit 0 and 0; `number:1` in bytecode, `number:0` in native
+last-unit-not-compared: two texts that differ in their last unit are the same
+  17 of 240 differ; first: seed 2015: exit 0 and 0; `boolean:true boolean:false number:0 string:a string:x` in bytecode, `boolean:true boolean:true number:0 string:a string:x` in native
+unlike-texts-for-nothing: finding two texts to differ costs nothing
+  71 of 240 differ; first: seed 2004: native completed on less than 30625, the smallest fuel bytecode completes on
+notes-not-kept: what a note holds is given back
+  216 of 240 differ; first: seed 2004: under stress: exit 0 and 7; `f1 number:NaN` in bytecode, `broiler-js: numbers-2004.js: the invocation answered ProfileFa` in native
+joined-over-another: two texts that go on from one write over each other
+  5 of 240 differ; first: seed 2015: exit 0 and 0; `boolean:true boolean:false number:0 string:a string:x` in bytecode, `boolean:true boolean:true number:0 string:x string:x` in native
+units-not-held: the units emitted code reads are nobody's
+  6 of 240 differ; first: seed 2009: under stress: exit 0 and 0; `number:28701` in bytecode, `number:59025` in native
+ones-not-lasting: the texts of one unit are given back
+  226 of 240 differ; first: seed 2004: under stress: exit 0 and 7; `f3 number:0` in bytecode, `broiler-js: numbers-2004.js: the invocation answered ProfileFa` in native
+watched-in-vain: a property that was noted changes and nobody hears of it
+  17 of 240 differ; first: seed 2008: exit 0 and 0; `undefined:undefined boolean:true` in bytecode, `number:1 boolean:false` in native
+written-and-handed-on: a function hands on what it was passed though it wrote a parameter
+  0 of 240 differ; first: -
+one-level-given-back: a throw through apply gives one of two levels back
+  24 of 240 differ; first: seed 2015: exit 0 and 0; `number:37 number:Infinity number:0.5` in bytecode, `number:35 number:Infinity number:0.5` in native
+handed-on-for-nothing: a list that is handed on costs nothing
+  0 of 240 differ; first: -
+level-not-left: a call of the library leaves emitted code no level of depth, so a loop in the deepest frame goes through the routine
+  0 of 240 differ; first: -
+compared-not-asked: texts that are compared never have their units laid out
+  3 of 240 differ; first: differs from what is said of it: `text === other` 100000 times: exit 0, 100011 routines were called
+pushed-unasked: an element is pushed although something up the chain answers for its index
+  0 of 240 differ; first: -
+passed-not-kept: what a frame was passed is given back
+  195 of 240 differ; first: seed 2005: under stress: exit 0 and 7; `string:c number:0` in bytecode, `broiler-js: scopes-2005.js: the invocation answered ProfileFau` in native
+
+# B. The script as this bundle's commit has it, in which one in three OF EACH KIND has its smallest fuel looked for, and the programs of texts do those two things. The fourth fault is
+# planted in both places. The same 240 seeds. (The programs of texts got the ending C speaks of after this.)
+level-not-left: a call of the library leaves emitted code no level of depth, so a loop in the deepest frame goes through the routine
+  15 of 240 differ; first: differs from what is said of it: `Math.floor(i + 0.5)` 100000 times: exit 0, 104266 routines were called
+written-and-handed-on: a function hands on what it was passed though it wrote a parameter
+  35 of 240 differ; first: seed 2015: exit 0 and 0; `string:number:10000000000number:100000000002` in bytecode, `string:number:-0number:100000000002` in native
+handed-on-for-nothing: a list that is handed on costs nothing
+  13 of 240 differ; first: seed 2021: native completed on less than 152410, the smallest fuel bytecode completes on
+pushed-unasked: an element is pushed although something up the chain answers for its index
+  16 of 240 differ; first: seed 2033: exit 0 and 0; `string:set number:7 number:2` in bytecode, `number:8 number:8 boolean:true` in native
+
+# C. The script as this bundle's commit has it, whole: every program of texts ends with both zeros and with each function replaced halfway, by one of the program's and by another of
+# the library's. Without a fault planted:
+20 loops of what emitted code does itself, 0 leave it
+240 programs, 69500 lines printed by them, 0 differ between the forms
+# and with one, the forty of those 240 seeds that are programs of texts, the only kind whose programs changed. The twenty loops, which meet level-not-left and
+# compared-not-asked, are not among these.
+act-not-compared: 40 of 40 differ; first: seed 2009: exit 0 and 0; `number:4` in bytecode, `number:3` in native
+note-of-another-epoch: 40 of 40 differ; first: seed 2009: exit 0 and 0; `string:mine1number` in bytecode, `number:99` in native
+act-for-nothing: 13 of 40 differ; first: seed 2021: native completed on less than 182935, the smallest fuel bytecode completes on
+zero-of-the-other-sign: 40 of 40 differ; first: seed 2009: exit 0 and 0; `number:0 number:-0 number:0 number:-0` in bytecode, `number:-0 number:-0 number:0 number:-0` in native
+half-rounds-down: 40 of 40 differ; first: seed 2009: exit 0 and 0; `number:0.5 number:-0.5 number:1 number:-0` in bytecode, `number:0.5 number:-0.5 number:0 number:-0` in native
+last-unit-not-compared: 8 of 40 differ; first: seed 2057: exit 0 and 0; `boolean:true boolean:false number:0 string:p string:x` in bytecode, `boolean:true boolean:true number:0 string:p string:x` in native
+unlike-texts-for-nothing: 13 of 40 differ; first: seed 2021: native completed on less than 182935, the smallest fuel bytecode completes on
+notes-not-kept: 40 of 40 differ; first: seed 2009: under stress: exit 0 and 7; `undefined:undefined boolean:false` in bytecode, `broiler-js: texts-2009.js: the invocation answered ProfileFault/ProfileContractViol` in native
+joined-over-another: 1 of 40 differ; first: seed 2207: exit 0 and 0; `boolean:true boolean:false number:0 string:é string:x` in bytecode, `boolean:true boolean:true number:0 string:x string:x` in native
+units-not-held: 5 of 40 differ; first: seed 2009: exit 0 and 0; `number:59237` in bytecode, `number:18083` in native
+ones-not-lasting: 40 of 40 differ; first: seed 2009: under stress: exit 0 and 7; `string:` in bytecode, `broiler-js: texts-2009.js: the invocation answered ProfileFault/ProfileContractViol` in native
+watched-in-vain: 40 of 40 differ; first: seed 2009: exit 0 and 0; `string:mine1number` in bytecode, `number:99` in native
+written-and-handed-on: 35 of 40 differ; first: seed 2015: exit 0 and 0; `string:number:10000000000number:100000000002` in bytecode, `string:number:-0number:100000000002` in native
+one-level-given-back: 22 of 40 differ; first: seed 2009: exit 0 and 0; `string:RangeError number:2999` in bytecode, `string:RangeError number:2807` in native
+handed-on-for-nothing: 13 of 40 differ; first: seed 2021: native completed on less than 182935, the smallest fuel bytecode completes on
+level-not-left: 0 of 40 differ
+compared-not-asked: 0 of 40 differ
+pushed-unasked: 16 of 40 differ; first: seed 2033: exit 0 and 0; `string:set number:7 number:2` in bytecode, `number:8 number:8 boolean:true` in native
+passed-not-kept: 40 of 40 differ; first: seed 2009: under stress: exit 0 and 7; `string:no` in bytecode, `broiler-js: texts-2009.js: the invocation answered ProfileFault/ProfileContractViol` in native

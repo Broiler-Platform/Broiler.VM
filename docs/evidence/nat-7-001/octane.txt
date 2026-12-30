@@ -1,0 +1,19 @@
+# Octane beside the verdict, which the rule judges by no clause. One run each and no repetition, on a machine that was not kept quiet: differences of a tenth or two say nothing.
+# ctl is the control's bytecode form, n4 the native form as NAT-4 left it, 97391afc as NAT-6 did, 99d2085b this stage. NONE: it had not finished after 200 seconds.
+richards       ctl 253 (2s)  n4 314 (2s)  97391afc 344 (2s)  99d2085b 2690 (2s)
+deltablue      ctl 255 (2s)  n4 302 (2s)  97391afc 407 (2s)  99d2085b 1262 (2s)
+crypto         ctl 242 (19s)  n4 1015 (8s)  97391afc 766 (9s)  99d2085b 2618 (5s)
+raytrace       ctl 359 (8s)  n4 412 (8s)  97391afc 310 (10s)  99d2085b 266 (10s)
+earley-boyer   ctl 704 (18s)  n4 939 (12s)  97391afc 940 (13s)  99d2085b 533 (14s)
+regexp         ctl 199 (10s)  n4 195 (10s)  97391afc 210 (10s)  99d2085b 180 (11s)
+splay          ctl 471 (5s)  n4 513 (4s)  97391afc 526 (4s)  99d2085b 1260 (4s)
+navier-stokes  ctl 398 (8s)  n4 1403 (3s)  97391afc 1150 (3s)  99d2085b 6165 (2s)
+pdfjs          ctl 556 (16s)  n4 742 (14s)  97391afc 432 (19s)  99d2085b 355 (22s)
+gbemu          ctl 1153 (12s)  n4 2483 (7s)  97391afc 1953 (8s)  99d2085b 17593 (4s)
+code-load      ctl 800 (7s)  n4 706 (8s)  97391afc 667 (8s)  99d2085b 596 (9s)
+box2d          ctl 1063 (6s)  n4 1550 (4s)  97391afc 1113 (5s)  99d2085b 1773 (4s)
+mandreel       ctl 408 (105s)  n4 828 (70s)  97391afc 703 (71s)  99d2085b 3980 (50s)
+zlib           ctl NONE (200s)  n4 821 (186s)  97391afc 972 (157s)  99d2085b 5101 (30s)
+typescript n4 52.3s 772MiB, score 3011
+typescript 97391afc 57.7s 541MiB, score 2763
+typescript 99d2085b 43.4s 778MiB, score 3751

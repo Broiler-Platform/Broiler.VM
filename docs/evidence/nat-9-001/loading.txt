@@ -1,0 +1,90 @@
+# What loading a program costs, 16d7ad11 against d8f748f1 (NAT-8), on the machine of the other files. Both are the command line published as Native AOT.
+#
+# THE LOADING PROGRAM is Octane's base.js and code-load.js (570ad1cc) with one line behind them that runs its two parts thirty times each and nothing else:
+#   setupCodeLoad(); var N=+30; for (var i=0;i<N;i++) runCodeLoadClosure(); for (var i=0;i<N;i++) runCodeLoadJQuery();
+# Each of the sixty turns evaluates a source no turn before it had. THE SMALL ONE is console.log(1).
+#
+# A. The whole process, milliseconds, three runs. ctl is the control of the rule in its bytecode form. no-ubc is the profile's own container, interpreted.
+ctl ubc 8310  d8f748f1 no-ubc 5604  d8f748f1 ubc 8221  d8f748f1 native 9932  16d7ad11 no-ubc 1695  16d7ad11 ubc 2530  16d7ad11 native 3774
+ctl ubc 8209  d8f748f1 no-ubc 5518  d8f748f1 ubc 8345  d8f748f1 native 9645  16d7ad11 no-ubc 1655  16d7ad11 ubc 2402  16d7ad11 native 3526
+ctl ubc 8030  d8f748f1 no-ubc 5457  d8f748f1 ubc 8200  d8f748f1 native 9809  16d7ad11 no-ubc 1676  16d7ad11 ubc 2491  16d7ad11 native 3643
+
+# B. The small program, milliseconds, sixty interleaved runs.
+ctl:ubc                least   6.12 middle   6.75
+d8f748f1:no-ubc        least   5.61 middle   6.21
+d8f748f1:ubc           least   5.99 middle   6.64
+d8f748f1:native        least   6.56 middle   7.20
+16d7ad11:no-ubc        least   5.59 middle   6.06
+16d7ad11:ubc           least   5.83 middle   6.40
+16d7ad11:native        least   6.46 middle   7.00
+
+# C. Where the loading program's time and allocation go, by builds with loading.patch, which marks the phases and prints them when the process ends. One run each. The phases are of the thread that
+# loads; a pause for the .NET collector falls into whichever phase it comes in. b4 is b1 and b2 with what lies between, b6 is b6a and b6b.
+#   a1 the front end and the profile's own artifact     a2, a3 the translation into the universal container, and its writing
+#   b1 the profile's verifier over its own artifact     b2 the translation once more, to compare          b5 the universal verifier's walk
+#   b6a the lowering to steps over cells                b6b the writing of machine code
+# `bound` is the longest the code could have been, by the emitter's own reckoning, and `code` what it was, in bytes over all sixty-one programs; `universal` and `artifact` are the containers.
+== d8f748f1 no-ubc
+phase a1 compile                 60 times    5377.2 ms       0.1 MB
+gc 727/727/725 pause 464 ms
+== d8f748f1 ubc
+phase a1 compile                 60 times    5451.1 ms       0.1 MB
+phase a2 translate               61 times    1076.2 ms    1039.5 MB
+phase a3 write                   61 times      13.4 ms      67.2 MB
+phase b1 verify own form         61 times     445.7 ms      48.2 MB
+phase b2 translate again         61 times     950.8 ms    1032.9 MB
+phase b4 family begin            61 times    1397.1 ms    1081.2 MB
+phase b5 walk                    61 times     371.7 ms     186.0 MB
+phase b6 lower and emit          61 times       0.1 ms       0.0 MB
+count artifact               10806594
+count universal              14818570
+gc 214/214/204 pause 594 ms
+== d8f748f1 native
+phase a1 compile                 60 times    5185.8 ms       0.1 MB
+phase a2 translate               61 times    1129.1 ms    1039.5 MB
+phase a3 write                   61 times      14.2 ms      67.2 MB
+phase b1 verify own form         61 times     435.7 ms      48.2 MB
+phase b2 translate again         61 times     951.6 ms    1032.9 MB
+phase b4 family begin            61 times    1387.8 ms    1081.2 MB
+phase b5 walk                    61 times     391.7 ms     186.0 MB
+phase b6 lower and emit          61 times    1284.8 ms    1387.3 MB
+phase b6a lower                  61 times     431.3 ms     437.5 MB
+phase b6b emit                   61 times     852.6 ms     949.8 MB
+count artifact               10806594
+count bound                  300725256
+count code                   130103453
+count instructions           1170526
+count universal              14818570
+gc 127/125/110 pause 857 ms
+== 16d7ad11 no-ubc
+phase a1 compile                 60 times    1179.5 ms       0.0 MB
+gc 51/51/49 pause 121 ms
+== 16d7ad11 ubc
+phase a1 compile                 60 times    1253.9 ms       0.1 MB
+phase a2 translate               61 times      97.9 ms     109.4 MB
+phase a3 write                   61 times      13.5 ms      67.2 MB
+phase b1 verify own form         61 times     438.1 ms      48.2 MB
+phase b2 translate again         61 times     224.4 ms     102.7 MB
+phase b4 family begin            61 times     662.9 ms     151.1 MB
+phase b5 walk                    61 times     420.3 ms     186.0 MB
+phase b6 lower and emit          61 times       0.0 ms       0.0 MB
+count artifact               10806594
+count universal              14818570
+gc 35/35/33 pause 315 ms
+== 16d7ad11 native
+phase a1 compile                 60 times    1147.4 ms       0.1 MB
+phase a2 translate               61 times      99.8 ms     109.4 MB
+phase a3 write                   61 times      13.7 ms      67.2 MB
+phase b1 verify own form         61 times     452.3 ms      48.2 MB
+phase b2 translate again         61 times     106.8 ms     102.8 MB
+phase b4 family begin            61 times     559.7 ms     151.1 MB
+phase b5 walk                    61 times     509.8 ms     186.0 MB
+phase b6 lower and emit          61 times     765.0 ms     332.3 MB
+phase b6a lower                  61 times     380.3 ms     202.9 MB
+phase b6b emit                   61 times     383.8 ms     129.5 MB
+count artifact               10806594
+count bound                  148951748
+count code                   92694673
+count instructions           1170526
+count universal              14818570
+gc 39/39/35 pause 534 ms

@@ -1,0 +1,19 @@
+# broiler instruction census 1: the native form's emitted, routine and dispatched instructions, and the bytecode
+# form's dispatched ones and the profile's own interpreter's where the program does the same work in each. `-` is
+# not counted.
+# group|program|exit|emitted|routine|dispatched|bytecode|own
+octane|richards|0|0|0|81903556|-|-
+octane|deltablue|0|0|0|90402820|-|-
+octane|crypto|0|0|0|2433264188|-|-
+octane|raytrace|0|0|0|215189499|-|-
+octane|earley-boyer|0|0|0|821114161|-|-
+octane|regexp|0|0|0|199147570|-|-
+octane|splay|0|0|0|39749816|-|-
+octane|navier-stokes|0|0|0|839040575|-|-
+octane|pdfjs|0|0|0|276810768|-|-
+octane|gbemu|0|0|0|726885326|-|-
+octane|code-load|0|0|0|433275|-|-
+octane|box2d|0|0|0|366631147|-|-
+octane|typescript|0|0|0|2073147245|-|-
+octane|mandreel|0|0|0|4827311273|-|-
+octane|zlib|0|0|0|49404607605|-|-

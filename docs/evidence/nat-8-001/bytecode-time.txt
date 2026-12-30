@@ -1,0 +1,7 @@
+# The bytecode form's time, beside speed-1/verdict.txt, which names three programs whose median moved by more than the clause as it was would have allowed.
+# The smallest of eleven runs, milliseconds, the three builds in turn, on the same machine two hours later. Percent of the control's. The empty program: the smallest of 41.
+# program | control | d8f748f1 | 99d2085b (NAT-7)
+branch-chain | 145 | 152 (105) | 150 (103)
+float-mix | 138 | 145 (105) | 142 (103)
+loop-integer | 106 | 110 (104) | 110 (104)
+an empty program | 7 | 7 (100) | 7 (100)

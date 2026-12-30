@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   1
 // Annotated:        1/1
-// Exempt:           6
+// Exempt:           7
 // Human-reviewed:   0/1
 // IP risk:          Low
 // Security risk:    Medium
@@ -54,7 +54,12 @@ public sealed class JsComposition
     // Broiler-Human:        PENDING
     public IJsNativeEmitter? NativeEmitter { get; init; }
 
-    /// <summary>Whether value-form instances run under handle-stress, as <see cref="JavaScriptProfile.DescriptorUnderHandleStress"/>.</summary>
+    /// <summary>Whether instances run under handle-stress, for a lane that holds the rooting of a native form's memory to a corpus.</summary>
+    /// <remarks>
+    /// <b>An instance's memory is collected at every routine its emitted code calls</b>, and what is given back is written over, so a
+    /// rooting mistake fails the program it happens in, by name. It changes nothing for an instance that has no such memory, and it never
+    /// changes a JavaScript answer.
+    /// </remarks>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=ADFC37
     // Broiler-Human:        PENDING
     public bool HandleStress { get; init; }
@@ -71,4 +76,12 @@ public sealed class JsComposition
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=AC1E80
     // Broiler-Human:        PENDING
     public IJsIntlData? IntlData { get; init; }
+
+    /// <summary>
+    /// What counts who executes each instruction of a program in the profile's own container, or nothing. A form of
+    /// universal bytecode carries its own.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2FC301
+    // Broiler-Human:        PENDING
+    public Broiler.VM.Ubc.UbcInstructionCounts? Counts { get; init; }
 }

@@ -1,0 +1,20 @@
+# Octane beside the verdict, which the rule judges by no clause. One run each and no repetition: differences of a tenth or two say nothing.
+# ctl is the control's bytecode form, n4 the native form as NAT-4 left it, 97391afc as NAT-6 did, 99d2085b as NAT-7 did, d8f748f1 this stage. NONE: it had not finished after 200 seconds.
+richards       ctl 248 (2s)  n4 220 (2s)  97391afc 346 (2s)  99d2085b 2305 (2s)  d8f748f1 2578 (2s)
+deltablue      ctl 154 (3s)  n4 298 (2s)  97391afc 408 (2s)  99d2085b 826 (2s)  d8f748f1 1180 (2s)
+crypto         ctl 211 (20s)  n4 931 (8s)  97391afc 858 (8s)  99d2085b 3531 (4s)  d8f748f1 4306 (4s)
+raytrace       ctl 507 (6s)  n4 540 (6s)  97391afc 360 (8s)  99d2085b 294 (10s)  d8f748f1 2017 (3s)
+earley-boyer   ctl 724 (17s)  n4 958 (12s)  97391afc 1015 (12s)  99d2085b 841 (10s)  d8f748f1 829 (11s)
+regexp         ctl 200 (10s)  n4 215 (10s)  97391afc 216 (10s)  99d2085b 202 (10s)  d8f748f1 202 (10s)
+splay          ctl 676 (4s)  n4 769 (3s)  97391afc 732 (4s)  99d2085b 1360 (3s)  d8f748f1 1798 (3s)
+navier-stokes  ctl 471 (7s)  n4 1447 (3s)  97391afc 1206 (3s)  99d2085b 6806 (2s)  d8f748f1 6560 (2s)
+pdfjs          ctl 610 (16s)  n4 710 (15s)  97391afc 440 (19s)  99d2085b 383 (21s)  d8f748f1 1896 (9s)
+gbemu          ctl 1479 (10s)  n4 2462 (7s)  97391afc 2352 (7s)  99d2085b 17745 (4s)  d8f748f1 19784 (3s)
+code-load      ctl 883 (7s)  n4 748 (7s)  97391afc 682 (8s)  99d2085b 631 (8s)  d8f748f1 656 (8s)
+box2d          ctl 1115 (5s)  n4 1003 (6s)  97391afc 1245 (5s)  99d2085b 1956 (4s)  d8f748f1 2625 (3s)
+mandreel       ctl 427 (100s)  n4 780 (65s)  97391afc 766 (66s)  99d2085b 6198 (43s)  d8f748f1 6026 (44s)
+zlib           ctl NONE (200s)  n4 889 (172s)  97391afc 937 (163s)  99d2085b 4605 (33s)  d8f748f1 4258 (36s)
+typescript n4 42.8s 833MiB 'result Typescript 3889\nscore 3889\ncomponent 38.89146286411475'
+typescript 97391afc 46.5s 490MiB 'result Typescript 3382\nscore 3382\ncomponent 33.81933610949025'
+typescript 99d2085b 40.9s 787MiB 'result Typescript 3938\nscore 3938\ncomponent 39.383987953668'
+typescript d8f748f1 34.6s 687MiB 'result Typescript 4838\nscore 4838\ncomponent 48.3837365764809'

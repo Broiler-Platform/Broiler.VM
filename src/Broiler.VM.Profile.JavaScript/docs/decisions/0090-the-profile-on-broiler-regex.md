@@ -29,7 +29,7 @@ Rule I1's allow-list admits it for `Broiler.VM.Profile.JavaScript` and `.Compile
 data: both projects hand it their own providers over the tables this family embeds.
 
 **It is the version Broiler.JS names, and the two move together** (answer 234a). A process that holds both engines loads one copy of the assembly, and a `0.1` preview does not say when its surface breaks
-(JSD-0081, decision D12). So a change of the version here waits for the same change there, or lands with it. `eng/packages/README.md` says so
+(JSD-0081, decision D12). So a change of the version here waits for the same change there, or lands with it. *(Departed from on 2026-12-30, until Broiler.JS moves to `0.1.0-preview.7` too, by [JSD-0093](0093-a-patterns-own-machine-code.md), section 5.)* `eng/packages/README.md` says so
 here, since this repository keeps no release notes; Broiler.JS's changelog gains the same line with its next change.
 
 ### 2. The adapter

@@ -1,0 +1,13 @@
+// A WITNESS, NOT PRODUCT SOURCE: what rule X5 has to report. The first class is a routine that has the dispatch body run whatever
+// instruction stands there, and one that looks at the instruction to choose what to do; the second is a machine that executes for a runner.
+internal sealed class PlantedRoutines
+{
+    internal nint Steps(JsNativeActivation act) { engine.StepOne(act); return 1; }
+
+    internal nint Chooses(JsNativeActivation act) => act.Code[act.Pc] == 1 ? 1 : 2;
+}
+
+public abstract class PlantedMachine
+{
+    public abstract bool Execute(int index, int from, int to);
+}

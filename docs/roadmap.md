@@ -1509,7 +1509,14 @@ never complete because its design appears here.
     scheduler, or on the same machine on a different day, with no diagnostic and nothing in the
     artifact to blame. So `arm64` execution is **excluded rather than unscheduled**, and what would
     close the exclusion is a maintenance path this component can name, call and test — not a runner
-    and not a lane.
+    and not a lane. *(Corrected 2026-12-30, at stage NAT-11 of
+    [the native execution roadmap](native-execution.roadmap.md): **there is a dependable library export, on every system
+    the declared matrix names, and this bullet was wrong to say there is none.** `__clear_cache` is a compiler
+    builtin, and it is also a versioned symbol of the compiler's shared runtime library, `libgcc_s.so.1`, which .NET on
+    Linux is linked with; what it executes is the sequence above, read back out of the library's own code. Windows has
+    `FlushInstructionCache` and Apple's systems `sys_icache_invalidate`. The arming path calls the one of its system on an
+    arm64 process and arms nothing where the call is missing. So the exclusion is closed for the universal container's
+    code, by the means this bullet asked for. It stands for the numeric form's backend, which nobody has asked to run.)*
   - **`x86-32` leaves this milestone, and the reason is the accident above rather than a priority**
     *(recorded 2026-09-07; next action 5 named it beside `x86-64` until today)*. It is the only
     **callee-pops** ABI in the declared matrix, and it is the exact source of the `ret 8` defect

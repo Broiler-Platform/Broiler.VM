@@ -228,9 +228,8 @@ internal static class Program
                     "--merge <dir>, --floor <file> --report <file>, --json-schema, " +
                     "--test262 <root>, --vectors <dir> --expect <pin> [--report <file>] [--mutate <id>]. A run adds --dialect native|ingested, --selfcheck <dir> and " +
                     "--expect <retained pin>. A --test262 run takes --manifest <id>, " +
-                    "--form bytecode|native|value|value-stress|value-flat, --backend <name> (a native run's; it defaults to the " +
-                    "convention this process arms, and a native run is taken under " +
-                    "broiler.javascript.wide unless it names broiler.javascript.numeric), " +
+                    "--form bytecode|native|ubc|ubc-native|ubc-native-stress (native is the numeric manifest's, and the ubc forms the wide one's), " +
+                    "--backend <name> (a native run's; it defaults to the convention this process arms), " +
                     "--decline <surface> (repeatable), --shard <k>/<n>, --expect <retained pin>, " +
                     "--report <file>, --json <file>, --digest-cache <file>, --test <path> and " +
                     "--dir <path> (both repeatable, and naming neither runs the whole test tree), " +

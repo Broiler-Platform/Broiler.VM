@@ -1,0 +1,39 @@
+# closure Broiler.VM.Composition.JavaScript.Cli rid=linux-x64
+
+[jit] 16 non-framework assemblies
+Broiler.ECMAScript.Algorithms
+Broiler.ECMAScript.Frontend
+Broiler.ECMAScript.Intl
+Broiler.Regex
+Broiler.Unicode.Algorithms
+Broiler.VM.Abstractions
+Broiler.VM.Binary
+Broiler.VM.Composition.JavaScript.Cli
+Broiler.VM.Emitter.Bytecode
+Broiler.VM.Emitter.X86
+Broiler.VM.Profile.JavaScript
+Broiler.VM.Profile.JavaScript.Compiler
+Broiler.VM.Profile.JavaScript.Format
+Broiler.VM.Profile.MachineCode
+Broiler.VM.Runtime
+Broiler.VM.Ubc
+
+[trimmed] 16 non-framework assemblies
+Broiler.ECMAScript.Algorithms
+Broiler.ECMAScript.Frontend
+Broiler.ECMAScript.Intl
+Broiler.Regex
+Broiler.Unicode.Algorithms
+Broiler.VM.Abstractions
+Broiler.VM.Binary
+Broiler.VM.Composition.JavaScript.Cli
+Broiler.VM.Emitter.Bytecode
+Broiler.VM.Emitter.X86
+Broiler.VM.Profile.JavaScript
+Broiler.VM.Profile.JavaScript.Compiler
+Broiler.VM.Profile.JavaScript.Format
+Broiler.VM.Profile.MachineCode
+Broiler.VM.Runtime
+Broiler.VM.Ubc
+
+[aot] 0 non-framework assemblies

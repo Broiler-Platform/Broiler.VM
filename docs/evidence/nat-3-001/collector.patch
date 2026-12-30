@@ -1,0 +1,454 @@
+--- a/src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs
++++ b/src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs
+@@ -137,6 +137,7 @@
+     private static nint Settle(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -155,6 +156,7 @@
+     private static nint Step(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -173,6 +175,7 @@
+     private static nint Load(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -191,6 +194,7 @@
+     private static nint LoadScoped(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -209,6 +213,7 @@
+     private static nint LoadGlobal(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -227,6 +232,7 @@
+     private static nint Unbound(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -245,6 +251,7 @@
+     private static nint StoreScoped(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -263,6 +270,7 @@
+     private static nint InitialiseScoped(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -281,6 +289,7 @@
+     private static nint StoreGlobal(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -299,6 +308,7 @@
+     private static nint PushScope(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -317,6 +327,7 @@
+     private static nint PopScope(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -335,6 +346,7 @@
+     private static nint CopyScope(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -353,6 +365,7 @@
+     private static nint LoadArgument(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -371,6 +384,7 @@
+     private static nint NewObject(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -389,6 +403,7 @@
+     private static nint TypeOf(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -407,6 +422,7 @@
+     private static nint Truth(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -425,6 +441,7 @@
+     private static nint Increment(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -443,6 +460,7 @@
+     private static nint Decrement(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -461,6 +479,7 @@
+     private static nint ToNumeric(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -479,6 +498,7 @@
+     private static nint ToNumber(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -497,6 +517,7 @@
+     private static nint Negate(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -515,6 +536,7 @@
+     private static nint BitwiseNot(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -533,6 +555,7 @@
+     private static nint Add(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -551,6 +574,7 @@
+     private static nint Subtract(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -569,6 +593,7 @@
+     private static nint Multiply(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -587,6 +612,7 @@
+     private static nint Divide(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -605,6 +631,7 @@
+     private static nint Remainder(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -623,6 +650,7 @@
+     private static nint Exponent(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -641,6 +669,7 @@
+     private static nint BitwiseOr(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -659,6 +688,7 @@
+     private static nint BitwiseAnd(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -677,6 +707,7 @@
+     private static nint BitwiseXor(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -695,6 +726,7 @@
+     private static nint ShiftLeft(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -713,6 +745,7 @@
+     private static nint ShiftRight(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -731,6 +764,7 @@
+     private static nint ShiftRightUnsigned(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -749,6 +783,7 @@
+     private static nint LessThan(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -767,6 +802,7 @@
+     private static nint LessThanOrEqual(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -785,6 +821,7 @@
+     private static nint GreaterThan(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -803,6 +840,7 @@
+     private static nint GreaterThanOrEqual(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -821,6 +859,7 @@
+     private static nint StrictEquals(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -839,6 +878,7 @@
+     private static nint StrictNotEquals(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -857,6 +897,7 @@
+     private static nint LooseEquals(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -875,6 +916,7 @@
+     private static nint LooseNotEquals(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -893,6 +935,7 @@
+     private static nint InstanceOf(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -911,6 +954,7 @@
+     private static nint In(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -929,6 +973,7 @@
+     private static nint GetProperty(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -947,6 +992,7 @@
+     private static nint SetProperty(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -965,6 +1011,7 @@
+     private static nint GetIndex(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -983,6 +1030,7 @@
+     private static nint SetIndex(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1001,6 +1049,7 @@
+     private static nint Call(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1019,6 +1068,7 @@
+     private static nint Construct(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1037,6 +1087,7 @@
+     private static nint Return(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1055,6 +1106,7 @@
+     private static nint Throw(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        Stress.At();
+ 
+         try
+         {
+@@ -1066,3 +1118,35 @@
+         }
+     }
+ }
++
++internal static class Stress
++{
++    private static readonly int Every = int.TryParse(Environment.GetEnvironmentVariable("STRESS"), out var every) ? every : 0;
++    private static long crossings;
++
++    static Stress()
++    {
++        AppDomain.CurrentDomain.ProcessExit += (_, _) => Console.Error.WriteLine($"stress: {crossings} crossings, {GC.CollectionCount(0)} collections, {GC.CollectionCount(2)} of all generations");
++
++        if (Environment.GetEnvironmentVariable("STRESS_THREAD") is not null)
++        {
++            new System.Threading.Thread(static () =>
++            {
++                var turn = 0;
++
++                while (true)
++                {
++                    GC.Collect(turn++ % 16 == 0 ? 2 : turn & 1, GCCollectionMode.Forced, blocking: true, compacting: true);
++                }
++            }) { IsBackground = true }.Start();
++        }
++    }
++
++    internal static void At()
++    {
++        if (++crossings % Math.Max(Every, 1) == 0 && Every != 0)
++        {
++            GC.Collect(0, GCCollectionMode.Forced, blocking: true, compacting: true);
++        }
++    }
++}

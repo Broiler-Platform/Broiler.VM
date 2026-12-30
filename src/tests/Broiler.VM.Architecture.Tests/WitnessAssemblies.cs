@@ -10,7 +10,7 @@ namespace Broiler.VM.Architecture.Tests;
 /// foreign assembly without one being on disk or in the graph.
 /// </summary>
 /// <remarks>
-/// The same approach as NativeBaselineRuleTests' X2 witness, made shareable because group I has
+/// The same approach as EmittedFrameRuleTests' X2 witness, made shareable because group I has
 /// three rules that need it. Nothing compiled here is loaded or run: <see cref="AssemblyFacts"/>
 /// reads the image's tables, as it reads every shipping assembly's.
 /// </remarks>

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   66
-// Annotated:        66/66
+// Relevant units:   70
+// Annotated:        70/70
 // Exempt:           44
-// Human-reviewed:   0/66
+// Human-reviewed:   0/70
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         2/2
 // Resource impact:  4/10 max
-// Unverified:       66
+// Unverified:       70
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -365,6 +365,11 @@ internal sealed class JsKeyedTable
 // Broiler-Human:        PENDING
 internal sealed class JsMapObject : JsObject
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E4212B
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
+
     /// <summary>Creates an empty Map.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=E76CEA
     // Broiler-Human:        PENDING
@@ -393,6 +398,11 @@ internal sealed class JsMapObject : JsObject
 // Broiler-Human:        PENDING
 internal sealed class JsSetObject : JsObject
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E4212B
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
+
     /// <summary>Creates an empty Set.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=D2DBB3
     // Broiler-Human:        PENDING
@@ -471,6 +481,11 @@ internal sealed class JsValueBox
 // Broiler-Human:        PENDING
 internal sealed class JsWeakMapObject : JsObject
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E4212B
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
+
     /// <summary>Creates an empty WeakMap.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=D87AC1
     // Broiler-Human:        PENDING
@@ -832,10 +847,14 @@ internal sealed class JsWeakRefObject : JsObject
     private object? kept;
 
     /// <summary>Creates a reference to <paramref name="value"/>: an object, or an unregistered Symbol.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=C4328A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=F04DBF
     // Broiler-Human:        PENDING
     internal JsWeakRefObject(JsObject? prototype, object value)
-        : base(prototype, "WeakRef") => target = new WeakReference<object>(value);
+        : base(prototype, "WeakRef")
+    {
+        target = new WeakReference<object>(value);
+        (value as JsObject)?.Identify();
+    }
 
     /// <summary>The target while it lives, or nothing once it is gone.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=D4ECBE
@@ -863,13 +882,15 @@ internal sealed class JsWeakRefObject : JsObject
 internal sealed class JsFinalizationRecord
 {
     /// <summary>Records one <c>register</c> call.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=2DEDE8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=1A2D28
     // Broiler-Human:        PENDING
     internal JsFinalizationRecord(object target, JsValue held, object? token)
     {
         Target = new WeakReference<object>(target);
+        (target as JsObject)?.Identify();
         Held = held;
         Token = token is null ? null : new WeakReference<object>(token);
+        (token as JsObject)?.Identify();
     }
 
     /// <summary>
@@ -1204,6 +1225,11 @@ internal sealed class JsPromiseLatch
 // Broiler-Human:        PENDING
 internal sealed class JsPromiseObject : JsObject
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E4212B
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
+
     /// <summary>Creates a pending promise.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=CCEF43
     // Broiler-Human:        PENDING

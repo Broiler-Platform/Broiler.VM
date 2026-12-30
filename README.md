@@ -33,17 +33,19 @@ reference.
 ## JavaScript compilation and execution
 
 **Current implementation, checked 2026-10-07:** a JavaScript program can run through one host
-invocation, but general JavaScript is not yet compiled entirely into operations that execute without
-interpreter dispatch. The default is bytecode. The wide manifest's `--native` form emits machine
-code that calls interpreter handlers for blocks of instructions. `--value` emits some operations
-directly and uses interpreter handlers for others; it remains an unadopted, opt-in form.
+invocation. *(Revised 2026-12-28.)* The command line's default is the universal bytecode container
+(`--ubc`), run in its bytecode form; `--native` runs its machine code, for x86-64 or arm64, in which every instruction is machine code or a call of
+one compiled routine, a regular expression's matching among it since 2026-12-30, and `--count` says how much of a run was which. Errors, stacks, the smallest fuel
+a program completes on and the clock's ending are the same in both, and a debugger or profiler can walk the machine's stack through emitted code. `--no-ubc` runs the profile's own
+container, interpreted, which was the default before and has no machine code for the whole language since 2026-12-30.
 `--numeric --native` executes supported numeric programs directly as machine code, but refuses
 constructs outside that restricted backend's admission rules.
 
 The executable backends are x86-64, with an explicitly selected Windows or System V convention;
-ARM64 is emitting-only. These are implementation facts, not support or acceptance claims.
+the universal container has an ARM64 form as well since 2026-12-30, and the numeric form's ARM64 backend is emitting-only. These are implementation facts, not support or acceptance claims.
 See the [JavaScript execution-mode table](src/Broiler.VM.Profile.JavaScript/docs/roadmap.backends.md#current-execution-behavior-2026-10-07)
-for the paths, limitations and remaining work. Native AOT compilation of the host does not itself
+for the paths, limitations and remaining work, and [the native execution roadmap](docs/native-execution.roadmap.md)
+for the plan to run every guest instruction as machine code when native code is asked for, whose stages are built, but for two optional ones. Native AOT compilation of the host does not itself
 compile guest JavaScript into machine code.
 
 ## Status

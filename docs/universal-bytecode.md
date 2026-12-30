@@ -226,7 +226,8 @@ from what the plans say. Files are named; line numbers are not, because a line m
   a table address and a cookie. A fourth, the **value form** of JSD-0035, NaN-boxes values into words
   in a pinned slab with a generation-checked handle table; it was refused on 2026-09-25 on its own
   predeclared measurement and kept in the tree as an unadopted opt-in form. It executes selected
-  operations inline and calls interpreter helpers for others. *(Corrected 2026-10-07: the baseline
+  operations inline and calls interpreter helpers for others. *(Noted 2026-12-30: the baseline and the value form were
+  removed that day, by the owner's decision D6 of [the native execution roadmap](native-execution.roadmap.md).)* *(Corrected 2026-10-07: the baseline
   description said one call per instruction, although the implementation uses blocks. These forms
   do not establish general JavaScript execution without interpreter dispatch; see the
   [current execution table](../src/Broiler.VM.Profile.JavaScript/docs/roadmap.backends.md#current-execution-behavior-2026-10-07).)*
@@ -1161,6 +1162,10 @@ one form per handle and per instance — restated as a property of a factory.
 
 ### 7.4 The `arm64` emitter: `Broiler.VM.Emitter.Arm`, emitting-only
 
+*(Overtaken 2026-12-30 by stage NAT-11 of [the native execution roadmap](native-execution.roadmap.md): there is an arm64 form of
+universal bytecode, it executes, and it is rendered of the x86-64 emission inside `Broiler.VM.Emitter.X86`. The reason given below for not
+executing was not so. This section is kept as what was planned.)*
+
 - **The same inputs, its own pivot and template tables, and no execution.** It emits for every
   family table it can, under the AAPCS64 convention, into the same Emission section shape; an artifact
   carrying its form verifies through the scan against the `arm64` table and **refuses to instantiate on
@@ -1287,7 +1292,7 @@ and an artifact executable in two forms among them.
 | `JsBaselineHandlers`, `JsValueHelpers`, `JsNativeActivation`, `JsEngine.Baseline` (Profile) | the family's handler table is built by `Broiler.VM.Ubc.Native` from the same handler methods, and the activation is its | one wrapper mechanism for every family |
 | `JsNativePage`, `JsNativeExecution`, `JsNativeAbi` (Profile) | retired; the arming path is `Broiler.VM.Emitter.X86.Execution`'s and no language profile arms a page | rule N1's reference list loses nothing and gains `Broiler.VM.Ubc` |
 | `JavaScriptProfile.Descriptor` and its four variants (Profile) | `JavaScriptFamily.Registration` and `JavaScriptFamily.Declaration`, consumed by `UbcDescriptors.Build`; the variants become parameters of the declaration (admitted surfaces, host realms, handle stress is gone with the value form) | a composition root writes `UbcDescriptors.Build(JavaScriptFamily.Registration, JavaScriptFamily.Declaration, emitters)` |
-| `JsNativeCompiler : IVmNativeCompiler` (Compiler) | retired; the native emitters implement `IVmNativeCompiler` (route UBC-R5) | |
+| `JsNativeCompiler : IVmNativeCompiler` (Compiler) | retired; the native emitters implement `IVmNativeCompiler` (route UBC-R5) | removed 2026-12-30; nothing implements the seam since |
 
 **What does not move: the realm, `JsValue`, `JsObject`, strings, symbols, BigInt, the job queue, the
 module graph, host realms, the structured-clone carrier, every `JsRealm.*` file, the diagnostics

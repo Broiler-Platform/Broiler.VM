@@ -1,0 +1,21 @@
+// A WITNESS INPUT AND NOT A SOURCE FILE. Stored with a .witness extension so that no compilation
+// includes it, and read by rule X3 at a path that is neither of the two it names, so that the rule can
+// be watched rejecting a third place native code enters managed code.
+//
+// THIS IS THE SHAPE THE DEFECT ACTUALLY TAKES. An embedder's native print routine wants to call back
+// into the running guest, and the routines emitted code calls are right there as a precedent: one more
+// [UnmanagedCallersOnly] entry in a file of its own, and a slot to find the run through. What it costs
+// is the argument that makes such a slot a handle rather than an ambient holder: it is written only by
+// the method that entered emitted code, and read only by what that code calls. This entry is reached
+// from native code no run entered, and hands out whatever run happens to be innermost on the thread.
+
+namespace Broiler.VM.Profile.JavaScript;
+
+internal static unsafe class JsNativeHostCallbacks
+{
+    [System.ThreadStatic]
+    private static object? current;
+
+    [System.Runtime.InteropServices.UnmanagedCallersOnly]
+    private static int Print(byte* text, int length) => current is null ? -1 : length;
+}

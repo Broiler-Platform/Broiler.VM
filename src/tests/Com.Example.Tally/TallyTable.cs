@@ -106,9 +106,9 @@ public static class TallyTable
 
         var rows = new[]
         {
-            new UbcInstructionRow(Const, "tally.const", UbcOperandShape.I32, UbcEffect.Listed(none, v), UbcTarget.None, UbcInstructionKind.Dynamic),
-            new UbcInstructionRow(Add, "tally.add", UbcOperandShape.None, UbcEffect.Listed(vv, v), UbcTarget.None, UbcInstructionKind.Dynamic),
-            new UbcInstructionRow(Count, "tally.count", UbcOperandShape.None, UbcEffect.Listed(v, i64), UbcTarget.None, UbcInstructionKind.Dynamic),
+            new UbcInstructionRow(Const, "tally.const", UbcOperandShape.I32, UbcEffect.Listed(none, v), UbcTarget.None, UbcInstructionKind.Dynamic, inline: UbcInline.Routine),
+            new UbcInstructionRow(Add, "tally.add", UbcOperandShape.None, UbcEffect.Listed(vv, v), UbcTarget.None, UbcInstructionKind.Dynamic, inline: UbcInline.Routine),
+            new UbcInstructionRow(Count, "tally.count", UbcOperandShape.None, UbcEffect.Listed(v, i64), UbcTarget.None, UbcInstructionKind.Dynamic, inline: UbcInline.Routine),
             Primitive(AddWords, "tally.i64.add", UbcPrimitive.I64Add, i64i64, i64),
             Primitive(MulWords, "tally.i64.mul", UbcPrimitive.I64Mul, i64i64, i64),
             Primitive(DivWords, "tally.i64.div", UbcPrimitive.I64DivS, i64i64, i64, ImmutableArray.Create(

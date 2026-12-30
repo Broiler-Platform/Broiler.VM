@@ -463,7 +463,7 @@ internal sealed class JsModuleNamespace : JsObject
     /// difference between a program that is told what is wrong and one that goes on with a value
     /// that means nothing.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B395A3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=C1431E
     // Broiler-Human:        PENDING
     internal static JsValue Read(in JsBinding binding, JsModuleInstance[] instances, JsEngine engine)
     {
@@ -474,7 +474,7 @@ internal sealed class JsModuleNamespace : JsObject
             return JsValue.Object(instance.Namespace!);
         }
 
-        var value = instance.Environment.Slots[binding.Slot];
+        var value = instance.Environment[binding.Slot];
 
         if (value.IsEmpty)
         {

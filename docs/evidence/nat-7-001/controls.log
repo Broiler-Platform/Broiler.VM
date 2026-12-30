@@ -1,0 +1,35 @@
+# Faults planted one at a time in 9e543c73, and what eng/check-native-programs.py said of each over 200 programs from seed 2001, every third with its smallest fuel, all of them once more
+# under the stress mode. Before the generator had programs that let an instruction get used to
+# something and change it then, 160 programs met seven of the fifteen.
+# healed-while-faint is met by nothing because it changes nothing: a field that names an object which lies in a block opens that block as the field is copied, and marking
+# refuses by name a block that was not opened.
+epoch-not-compared: what was found up a chain is taken for so for ever
+  31 of 200 differ; first: seed 2004: exit 0 and 0; `number:6 string:number:0,number:1,number:2,undefined:undefined,number:8,number:7 number:1` in bytecode, `number:6 string:number:0,number:1,number:2,number:9,number:8,number:7 number:0` in native
+closed-object-grows: emitted code adds a property to a frozen object, or to a prototype
+  20 of 200 differ; first: seed 2019: exit 0 and 0; `number:7` in bytecode, `undefined:undefined` in native
+append-not-asked: an element is added although something up the chain answers for it
+  5 of 200 differ; first: seed 2009: exit 0 and 0; `number:5 string:number:0,number:1,number:2,number:9,number:8 number:0` in bytecode, `number:6 string:number:0,number:1,number:2,number:9,number:8,number:7 number:0` in native
+hole-is-read: a hole is taken for an element
+  13 of 200 differ; first: seed 2019: exit 0 and 0; `undefined:undefined` in bytecode, `` in native
+chain-not-marked: what an object inherits from is no root
+  100 of 200 differ; first: seed 2001: under stress: exit 0 and 7; `string:two` in bytecode, `broiler-js: scopes-2001.js: the invocation answered ProfileFau` in native
+cells-not-kept: the block an object keeps its many fields in is given back
+  188 of 200 differ; first: seed 2001: under stress: exit 0 and 7; `number:NaN` in bytecode, `broiler-js: scopes-2001.js: the invocation answered ProfileFau` in native
+number-remembered: an instruction remembers a layout whose number was given to another
+  179 of 200 differ; first: seed 2001: under stress: exit 0 and 7; `string:F2 obj` in bytecode, `broiler-js: scopes-2001.js: the invocation answered ProfileFau` in native
+detached-still-read: a typed array goes on reading bytes that were taken from it
+  15 of 200 differ; first: seed 2004: exit 0 and 0; `undefined:undefined number:0` in bytecode, `number:5 number:2` in native
+prototype-not-watched: a construction goes on with the prototype its function had
+  16 of 200 differ; first: seed 2014: exit 0 and 0; `number:2 boolean:false` in bytecode, `number:1 boolean:false` in native
+symbols-lost: a stand-in with symbols is let go of and made again without them
+  11 of 200 differ; first: seed 2024: exit 0 and 0; `string:number:5 boolean:true` in bytecode, `string:undefined:undefined boolean:true` in native
+clamped-cut-off: a clamped byte is cut off and not rounded
+  7 of 200 differ; first: seed 2014: exit 0 and 0; `number:2` in bytecode, `number:1` in native
+length-for-nothing: the length of a typed array costs less than its getter
+  10 of 200 differ; first: seed 2004: native completed on less than 54997, the smallest fuel bytecode completes on
+read-only-written: a read-only property is written the second time
+  1 of 200 differ; first: seed 2094: exit 0 and 0; `object string:a,b,d,e number:1 undefined:undefined undefined:undefined` in bytecode, `object string:a,b,d,e number:1 number:1 undefined:undefined` in native
+healed-while-faint: an object the library kept is given to emitted code before what it names is held again
+  0 of 200 differ; first: -
+layout-not-changed: a property is added and the object goes on looking as before
+  99 of 200 differ; first: seed 2002: exit 0 and 0; `n:2 u:undefined` in bytecode, `n:0 u:undefined` in native

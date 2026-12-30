@@ -380,6 +380,7 @@ internal static class CorpusBuilder
         ..ScriptReferrerCorpus.Build(),
         ..SourceTextCorpus.Build(),
         ..ClassCodeCorpus.Build(),
+        ..UniversalCorpus.Build(),
     ];
 
     private static CorpusEntry Ok(string name, byte[] bytes, string completion) =>

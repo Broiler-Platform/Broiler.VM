@@ -1,0 +1,28 @@
+== fixture
+  ok   native-emission-deterministic: 68 emissions, each written twice alike
+  ok   native-damaged-emission-refused: 146 one-bit changes refused; without its emission the artifact answered 'refused InvalidArtifact InconsistentStructure 3702'
+  ok   native-program-corpus: 34 programs answered their transcripts as x86-64-win64
+  ok   native-fuel-parity: 6800 runs at ceilings from 1 to 5000 gave one verdict in both forms
+  ok   native-unrunnable-refused: x86-64-sysv verified here and answered 'instantiation ProfileFault UnsatisfiedHostAssumption'; with no executable memory x86-64-win64 answered 'instantiation ProfileFault UnsatisfiedHostAssumption'
+  ok   native-deferred: 35 programs with their code left to the verifier answered their transcripts; 18 one-bit changes refused
+  ok   native-counts: 1002226 emitted, 28 routine and 259 dispatched add up to the loop's own count, program by program; 24 programs refused by name where nothing may be dispatched, 10 not
+  ok   native-primitives: 85702 answers of 123 primitives are the table's, bit for bit
+  ok   native-random-programs: 3000 programs at three ceilings each: 2914 finished, 86 trapped, no answer differed
+  ok   native-random-modules: 4000 programs of several units under four ceilings each: 5268 ResourceExhaustion AllowanceExhausted Fuel, 6182 ResourceExhaustion CeilingReached CallDepth, 2530 finished, 204 trap 0.0, 78 trap 1.1, 57 trap 1.2, 106 trap 1.21, 68 trap 1.22, 141 trap 1.23, 264 trap 1.4, 1102 trap 1.8; 44446445 emitted, 660656 routine, 500426 dispatched
+  ok   native-writes-beside-references: 2056 times over 4096 values while 4263 collections ran: 0 lost an object, a number or a tag
+  broiler-vm-composition-ubc-fixture: 25 checks passed, core contract version 1, universal bytecode contract version 4
+== fixture passed in 13s
+== cli
+  # --native put before 361 rows; 58 name a form or run nothing, and are left out
+  # judging D:\a\Broiler.VM\Broiler.VM\src\compositions\Broiler.VM.Composition.JavaScript.Cli\bin\Release\net10.0\Broiler.VM.Composition.JavaScript.Cli.exe
+  # over 361 command lines from src\tests\cli\expected.txt
+  # 361 of 361 command lines answered as declared
+== cli passed in 85s
+== programs
+  240 programs, 42081 lines printed by them, 0 differ between the forms
+== programs passed in 601s
+== test262
+  total|11248|21104|20898|0|0|0|206
+  total|11248|21104|20898|0|0|0|206
+  21104 variants, 0 differ between the forms
+== test262 passed in 339s

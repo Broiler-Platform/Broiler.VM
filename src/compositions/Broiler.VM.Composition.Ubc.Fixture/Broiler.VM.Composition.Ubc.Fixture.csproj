@@ -6,6 +6,9 @@
     <OutputType>Exe</OutputType>
     <ImplicitUsings>enable</ImplicitUsings>
 
+    <!-- One check asks a piece of machine code for the frame pointer, through the typed entry the page hands out. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
     <!-- A demonstration composition: the universal bytecode's fixture family over the bytecode
          emitter, beside a second application-local profile. Not packable, advertised by nobody. -->
     <IsPackable>false</IsPackable>
@@ -23,12 +26,19 @@
        its bytecode emitter as siblings, the fixture family, and the ledger as the neighbour the
        hostile-neighbour check composes beside it. No language profile, no native emitter, no
        testing framework. -->
+  <!-- What each x86-64 instruction comes to as arm64 code, with the text a disassembler read back out of both. -->
+  <ItemGroup>
+    <EmbeddedResource Include="arm64-renderings.txt" LogicalName="arm64-renderings.txt" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\..\Broiler.VM.Abstractions\Broiler.VM.Abstractions.csproj" />
     <ProjectReference Include="..\..\Broiler.VM.Binary\Broiler.VM.Binary.csproj" />
     <ProjectReference Include="..\..\Broiler.VM.Runtime\Broiler.VM.Runtime.csproj" />
     <ProjectReference Include="..\..\Broiler.VM.Ubc\Broiler.VM.Ubc.csproj" />
     <ProjectReference Include="..\..\Broiler.VM.Emitter.Bytecode\Broiler.VM.Emitter.Bytecode.csproj" />
+    <ProjectReference Include="..\..\Broiler.VM.Emitter.X86\Broiler.VM.Emitter.X86.csproj" />
+    <ProjectReference Include="..\..\Broiler.VM.Profile.MachineCode\Broiler.VM.Profile.MachineCode.csproj" />
     <ProjectReference Include="..\..\tests\Com.Example.Tally\Com.Example.Tally.csproj" />
     <ProjectReference Include="..\..\tests\Com.Example.Ledger\Com.Example.Ledger.csproj" />
   </ItemGroup>

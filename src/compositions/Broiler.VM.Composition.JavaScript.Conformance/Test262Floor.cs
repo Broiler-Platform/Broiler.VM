@@ -292,7 +292,7 @@ internal sealed record Test262Floor(
                 case "form" when parts.Length == 3 &&
                     (string.Equals(parts[1], Test262Manifest.Bytecode, StringComparison.Ordinal) ||
                         string.Equals(parts[1], Test262Manifest.Native, StringComparison.Ordinal) ||
-                        Test262Manifest.IsValueForm(parts[1])):
+                        Test262Manifest.IsUniversalForm(parts[1])):
                     form = parts[1];
                     backend = string.Equals(parts[2], "-", StringComparison.Ordinal) ? string.Empty : parts[2];
                     break;

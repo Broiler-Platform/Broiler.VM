@@ -1,0 +1,1333 @@
+diff --git a/src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs b/src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs
+index 75a77a83..9926f4b8 100644
+--- a/src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs
++++ b/src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs
+@@ -213,6 +213,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Settle(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -231,6 +232,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Load(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -249,6 +251,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadScoped(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -267,6 +270,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadGlobal(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -285,6 +289,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Unbound(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -303,6 +308,7 @@ internal static unsafe class JsCellRoutines
+     private static nint StoreScoped(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -321,6 +327,7 @@ internal static unsafe class JsCellRoutines
+     private static nint InitialiseScoped(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -339,6 +346,7 @@ internal static unsafe class JsCellRoutines
+     private static nint StoreGlobal(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -357,6 +365,7 @@ internal static unsafe class JsCellRoutines
+     private static nint PushScope(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -375,6 +384,7 @@ internal static unsafe class JsCellRoutines
+     private static nint PopScope(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -393,6 +403,7 @@ internal static unsafe class JsCellRoutines
+     private static nint CopyScope(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -411,6 +422,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadArgument(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -429,6 +441,7 @@ internal static unsafe class JsCellRoutines
+     private static nint NewObject(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -447,6 +460,7 @@ internal static unsafe class JsCellRoutines
+     private static nint TypeOf(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -465,6 +479,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Truth(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -483,6 +498,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Increment(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -501,6 +517,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Decrement(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -519,6 +536,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ToNumeric(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -537,6 +555,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ToNumber(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -555,6 +574,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Negate(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -573,6 +593,7 @@ internal static unsafe class JsCellRoutines
+     private static nint BitwiseNot(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -591,6 +612,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Add(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -609,6 +631,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Subtract(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -627,6 +650,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Multiply(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -645,6 +669,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Divide(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -663,6 +688,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Remainder(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -681,6 +707,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Exponent(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -699,6 +726,7 @@ internal static unsafe class JsCellRoutines
+     private static nint BitwiseOr(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -717,6 +745,7 @@ internal static unsafe class JsCellRoutines
+     private static nint BitwiseAnd(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -735,6 +764,7 @@ internal static unsafe class JsCellRoutines
+     private static nint BitwiseXor(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -753,6 +783,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ShiftLeft(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -771,6 +802,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ShiftRight(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -789,6 +821,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ShiftRightUnsigned(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -807,6 +840,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LessThan(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -825,6 +859,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LessThanOrEqual(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -843,6 +878,7 @@ internal static unsafe class JsCellRoutines
+     private static nint GreaterThan(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -861,6 +897,7 @@ internal static unsafe class JsCellRoutines
+     private static nint GreaterThanOrEqual(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -879,6 +916,7 @@ internal static unsafe class JsCellRoutines
+     private static nint StrictEquals(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -897,6 +935,7 @@ internal static unsafe class JsCellRoutines
+     private static nint StrictNotEquals(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -915,6 +954,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LooseEquals(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -933,6 +973,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LooseNotEquals(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -951,6 +992,7 @@ internal static unsafe class JsCellRoutines
+     private static nint InstanceOf(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -969,6 +1011,7 @@ internal static unsafe class JsCellRoutines
+     private static nint In(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -987,6 +1030,7 @@ internal static unsafe class JsCellRoutines
+     private static nint GetProperty(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1005,6 +1049,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SetProperty(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1023,6 +1068,7 @@ internal static unsafe class JsCellRoutines
+     private static nint GetIndex(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1041,6 +1087,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SetIndex(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1059,6 +1106,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Call(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1077,6 +1125,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Construct(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1095,6 +1144,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Return(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1113,6 +1163,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Throw(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1131,6 +1182,7 @@ internal static unsafe class JsCellRoutines
+     private static nint NewArguments(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1149,6 +1201,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadNewTarget(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1167,6 +1220,7 @@ internal static unsafe class JsCellRoutines
+     private static nint RestArguments(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1185,6 +1239,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DeclareGlobal(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1203,6 +1258,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DeclareLexical(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1221,6 +1277,7 @@ internal static unsafe class JsCellRoutines
+     private static nint InitialiseLexical(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1239,6 +1296,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DeleteGlobal(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1257,6 +1315,7 @@ internal static unsafe class JsCellRoutines
+     private static nint PushObjectScope(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1275,6 +1334,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ResolveName(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1293,6 +1353,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadEvalName(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1311,6 +1372,7 @@ internal static unsafe class JsCellRoutines
+     private static nint StoreEvalName(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1329,6 +1391,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadEvalNameWithBase(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1347,6 +1410,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DeleteEvalName(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1365,6 +1429,7 @@ internal static unsafe class JsCellRoutines
+     private static nint WithBaseObject(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1383,6 +1448,7 @@ internal static unsafe class JsCellRoutines
+     private static nint StoreEvalVariable(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1401,6 +1467,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SetEvalVariable(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1419,6 +1486,7 @@ internal static unsafe class JsCellRoutines
+     private static nint NewArray(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1437,6 +1505,7 @@ internal static unsafe class JsCellRoutines
+     private static nint GetObjectBinding(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1455,6 +1524,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SetObjectBinding(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1473,6 +1543,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DefineField(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1491,6 +1562,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DefineIndexed(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1509,6 +1581,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SetPrototypeLiteral(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1527,6 +1600,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DefineAccessor(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1545,6 +1619,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ArrayAppend(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1563,6 +1638,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ArrayHoles(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1581,6 +1657,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SpreadArray(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1599,6 +1676,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SpreadObject(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1617,6 +1695,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DeleteProperty(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1635,6 +1714,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DeleteIndex(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1653,6 +1733,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Closure(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1671,6 +1752,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DefineMethod(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1689,6 +1771,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadSuperProperty(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1707,6 +1790,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadSuperPropertyKeepKey(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1725,6 +1809,7 @@ internal static unsafe class JsCellRoutines
+     private static nint StoreSuperProperty(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1743,6 +1828,7 @@ internal static unsafe class JsCellRoutines
+     private static nint NewClass(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1761,6 +1847,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DefineClassElement(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1779,6 +1866,7 @@ internal static unsafe class JsCellRoutines
+     private static nint RunStaticElements(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1797,6 +1885,7 @@ internal static unsafe class JsCellRoutines
+     private static nint NewPrivateName(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1815,6 +1904,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadPrivate(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1833,6 +1923,7 @@ internal static unsafe class JsCellRoutines
+     private static nint StorePrivate(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1851,6 +1942,7 @@ internal static unsafe class JsCellRoutines
+     private static nint HasPrivate(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1869,6 +1961,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SuperCall(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1887,6 +1980,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SuperCallSpread(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1905,6 +1999,7 @@ internal static unsafe class JsCellRoutines
+     private static nint SuperCallForwarded(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1923,6 +2018,7 @@ internal static unsafe class JsCellRoutines
+     private static nint RequireCoercible(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1941,6 +2037,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ToPropertyKey(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1959,6 +2056,7 @@ internal static unsafe class JsCellRoutines
+     private static nint GetTemplateObject(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1977,6 +2075,7 @@ internal static unsafe class JsCellRoutines
+     private static nint GetTemplateObjectWide(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -1995,6 +2094,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ForInStart(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2013,6 +2113,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ForInNext(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2031,6 +2132,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateStart(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2049,6 +2151,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateNext(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2067,6 +2170,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateRest(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2085,6 +2189,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateClose(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2103,6 +2208,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateStartAsync(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2121,6 +2227,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateNextAsync(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2139,6 +2246,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateAwaitStep(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2157,6 +2265,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateCloseAsync(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2175,6 +2284,7 @@ internal static unsafe class JsCellRoutines
+     private static nint IterateCloseCheck(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2193,6 +2303,7 @@ internal static unsafe class JsCellRoutines
+     private static nint LoadImport(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2211,6 +2322,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ThrowImmutable(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2229,6 +2341,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ThrowReferenceError(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2247,6 +2360,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ImportCall(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2265,6 +2379,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ImportMeta(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2283,6 +2398,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DisposeScope(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2301,6 +2417,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DisposeAdd(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2319,6 +2436,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DisposeFold(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2337,6 +2455,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DisposeStep(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2355,6 +2474,7 @@ internal static unsafe class JsCellRoutines
+     private static nint DisposeEnd(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2373,6 +2493,7 @@ internal static unsafe class JsCellRoutines
+     private static nint CallEval(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2391,6 +2512,7 @@ internal static unsafe class JsCellRoutines
+     private static nint CallEvalSpread(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2409,6 +2531,7 @@ internal static unsafe class JsCellRoutines
+     private static nint CallSpread(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2427,6 +2550,7 @@ internal static unsafe class JsCellRoutines
+     private static nint ConstructSpread(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2445,6 +2569,7 @@ internal static unsafe class JsCellRoutines
+     private static nint EnterBody(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2463,6 +2588,7 @@ internal static unsafe class JsCellRoutines
+     private static nint YieldDelegate(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2481,6 +2607,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Yield(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+@@ -2499,6 +2626,7 @@ internal static unsafe class JsCellRoutines
+     private static nint Await(long fuel, long at, long operands, nint after)
+     {
+         var run = current!;
++        JsDataCensus.All++;
+ 
+         try
+         {
+diff --git a/src/Broiler.VM.Profile.JavaScript/JsDataCensus.cs b/src/Broiler.VM.Profile.JavaScript/JsDataCensus.cs
+new file mode 100644
+index 00000000..df4cdf04
+--- /dev/null
++++ b/src/Broiler.VM.Profile.JavaScript/JsDataCensus.cs
+@@ -0,0 +1,84 @@
++// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
++// SPDX-License-Identifier: Apache-2.0
++// Retained as a patch in docs/evidence/nat-5-001 and in no product file: which entries to a routine each design would have avoided.
++using System;
++using System.Collections.Generic;
++using Broiler.VM.Profile.JavaScript.Format;
++
++namespace Broiler.VM.Profile.JavaScript;
++
++internal static class JsDataCensus
++{
++    internal static long All, Owned, Pinned;
++    private static readonly Dictionary<(JsProgram, int), bool> plain = [];
++
++    static JsDataCensus() => AppDomain.CurrentDomain.ProcessExit += (_, _) =>
++        Console.Error.WriteLine($"broiler-js: entries all={All} owned={Owned} pinned={Pinned}");
++
++    internal static void Avoided(bool pinned)
++    {
++        Owned++;
++        Pinned += pinned ? 1 : 0;
++    }
++
++    internal static void Moved(in JsValue value) => Avoided(value.Type <= JsType.Number);
++
++    /// <summary>Whether a unit needs neither an arguments object nor a rest parameter.</summary>
++    internal static bool Plain(JsProgram program, int unit)
++    {
++        if (plain.TryGetValue((program, unit), out var known))
++        {
++            return known;
++        }
++
++        var row = program.Functions[unit];
++        known = true;
++
++        for (var pc = (int)row.CodeOffset; pc < (int)(row.CodeOffset + row.CodeLength); pc += JsOpcodes.InstructionWidth((JsOpcode)program.Code[pc]))
++        {
++            known &= (JsOpcode)program.Code[pc] is not (JsOpcode.NewArguments or JsOpcode.RestArguments);
++        }
++
++        return plain[(program, unit)] = known;
++    }
++}
++
++internal sealed partial class JsEngine
++{
++    /// <summary>Whether the instruction's remembered layouts answer a named access: a slot of the object or of a prototype, or a change of layout.</summary>
++    private bool Answers(in JsValue target, JsProgram program, int pc, string name, bool writes)
++    {
++        if (target.AsObjectOrNull() is not { } subject)
++        {
++            return false;
++        }
++
++        ref var entry = ref remembered[(program.Serial + pc) & (remembered.Length - 1)];
++
++        if (subject.Shape is { } shape && entry.Pc == pc && ReferenceEquals(entry.Program, program))
++        {
++            foreach (var path in (ReadOnlySpan<JsPath>)[entry.First, entry.Second])
++            {
++                if (ReferenceEquals(path.Shape, shape) && (writes ? path.Next is null || (path.Epoch == JsShape.Epoch && subject.Extensible)
++                    : path.Holder is null || path.Epoch == JsShape.Epoch))
++                {
++                    return true;
++                }
++            }
++        }
++
++        return !writes && subject is JsArray && name == "length";
++    }
++
++    private static bool Within(in JsValue target, in JsValue key)
++    {
++        if (!key.IsNumber || target.AsObjectOrNull() is not { } subject)
++        {
++            return false;
++        }
++
++        var at = (int)key.AsNumber();
++        return at == key.AsNumber() && at >= 0 && (subject is JsArray array ? at < array.DenseCount && !array.DenseAt(at).IsEmpty
++            : subject is JsTypedArray view && !view.IsOutOfBounds && at < view.Length);
++    }
++}
+diff --git a/src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs b/src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs
+index 7688abe2..7b0e4c3e 100644
+--- a/src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs
++++ b/src/Broiler.VM.Profile.JavaScript/JsEngine.CellInstructions.cs
+@@ -230,6 +230,7 @@ internal sealed partial class JsEngine
+             var act = Take(fuel, at, operands, out var told);
+             var elements = Gather(act, told, 0);
+             engine.Settle();
++            JsDataCensus.Avoided(false);
+             return Write(act, at, engine.ArrayOf(elements));
+         }
+ 
+@@ -392,6 +393,7 @@ internal sealed partial class JsEngine
+         {
+             var act = Take(fuel, at, operands, out var told);
+             engine.Settle();
++            JsDataCensus.Avoided(false);
+             return Write(act, at, JsValue.Object(engine.Realm.CreateClosure(
+                 act.Program, told[0], act.Scopes[^1], act.ThisValue, act.ThisBinding, act.NewTarget, Active(act), engine.activeReferrer)));
+         }
+diff --git a/src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs b/src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs
+index 755f318b..515685ec 100644
+--- a/src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs
++++ b/src/Broiler.VM.Profile.JavaScript/JsEngine.Cells.cs
+@@ -559,6 +559,7 @@ internal sealed partial class JsEngine
+                 return 0;
+             }
+ 
++            JsDataCensus.Moved(in record.Slots[slot]);
+             JsValue.Put(ref act.Stack[(int)(at >> 32)], in record.Slots[slot]);
+             return 1;
+         }
+@@ -568,7 +569,9 @@ internal sealed partial class JsEngine
+         internal nint LoadGlobal(long fuel, long at, long operands)
+         {
+             var act = Arrive(fuel, (int)at);
+-            return Write(act, at, engine.GetGlobal(act.Program, act.Pc, act.Program.Names[(int)operands], orUndefined: false));
++            var value = engine.GetGlobal(act.Program, act.Pc, act.Program.Names[(int)operands], orUndefined: false);
++            JsDataCensus.Moved(in value);
++            return Write(act, at, value);
+         }
+ 
+         /// <summary>Puts a value where an operand has to be. It is counted with the instruction it is for.</summary>
+@@ -586,7 +589,14 @@ internal sealed partial class JsEngine
+                 engine.Settle();
+             }
+ 
+-            return Write(act, at, Read(act, (int)operands));
++            var value = Read(act, (int)operands);
++
++            if ((int)operands >= 0 || JsPlace.KindOf((int)operands) is JsPlace.This or JsPlace.Site)
++            {
++                JsDataCensus.Moved(in value);
++            }
++
++            return Write(act, at, value);
+         }
+ 
+         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=C30FC0
+@@ -614,6 +624,7 @@ internal sealed partial class JsEngine
+                 return 0;
+             }
+ 
++            JsDataCensus.Moved(in value);
+             slots[store.Slot] = value;
+             return 1;
+         }
+@@ -625,6 +636,7 @@ internal sealed partial class JsEngine
+             var act = Arrive(fuel, (int)at);
+             var value = Read(act, (int)operands);
+             var program = act.Program;
++            JsDataCensus.Moved(in value);
+             engine.SetGlobal(program, act.Pc, program.Names[(int)(operands >> 32)], value, program.Functions[act.UnitIndex].IsStrictAt(act.Pc));
+             return 1;
+         }
+@@ -634,6 +646,7 @@ internal sealed partial class JsEngine
+         internal nint PushScope(long fuel, long at, long operands)
+         {
+             var act = Arrive(fuel, (int)at);
++            JsDataCensus.Avoided(false);
+             act.Scopes.Add(new JsEnvironment((int)operands, act.Scopes[^1]));
+             return 1;
+         }
+@@ -643,6 +656,7 @@ internal sealed partial class JsEngine
+         internal nint PopScope(long fuel, long at)
+         {
+             var act = Arrive(fuel, (int)at);
++            JsDataCensus.Avoided(false);
+             act.Scopes.RemoveAt(act.Scopes.Count - 1);
+             return 1;
+         }
+@@ -652,6 +666,7 @@ internal sealed partial class JsEngine
+         internal nint CopyScope(long fuel, long at, long operands)
+         {
+             var act = Arrive(fuel, (int)at);
++            JsDataCensus.Avoided(false);
+             act.Scopes[^1] = act.Scopes[^1].Copy((int)operands);
+             return 1;
+         }
+@@ -667,7 +682,13 @@ internal sealed partial class JsEngine
+ 
+         // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=90FFD7
+         // Broiler-Human:        PENDING
+-        internal nint NewObject(long fuel, long at) => Write(Arrive(fuel, (int)at), at, JsValue.Object(JsObject.Fresh(engine.Realm.ObjectPrototype)));
++        private static nint Counted()
++        {
++            JsDataCensus.Avoided(false);
++            return 0;
++        }
++
++        internal nint NewObject(long fuel, long at) => Counted() + Write(Arrive(fuel, (int)at), at, JsValue.Object(JsObject.Fresh(engine.Realm.ObjectPrototype)));
+ 
+         // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=60663B
+         // Broiler-Human:        PENDING
+@@ -787,7 +808,16 @@ internal sealed partial class JsEngine
+         {
+             var act = Arrive(fuel, (int)at);
+             var target = Read(act, (int)operands);
+-            return Write(act, at, engine.GetNamed(in target, act.Program, act.Pc, act.Program.Names[(int)(operands >> 32)]));
++            var name = act.Program.Names[(int)(operands >> 32)];
++            var answers = engine.Answers(in target, act.Program, act.Pc, name, writes: false);
++            var value = engine.GetNamed(in target, act.Program, act.Pc, name);
++
++            if (answers)
++            {
++                JsDataCensus.Moved(in value);
++            }
++
++            return Write(act, at, value);
+         }
+ 
+         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5F92A5
+@@ -798,6 +828,12 @@ internal sealed partial class JsEngine
+             var target = Read(act, (int)operands);
+             var value = Read(act, (int)(operands >> 32));
+             var program = act.Program;
++
++            if (engine.Answers(in target, program, act.Pc, program.Names[(int)(at >> 32)], writes: true))
++            {
++                JsDataCensus.Moved(in value);
++            }
++
+             engine.SetNamed(
+                 in target, program, act.Pc, program.Names[(int)(at >> 32)], in value, program.Functions[act.UnitIndex].IsStrictAt(act.Pc));
+             return 1;
+@@ -809,7 +845,16 @@ internal sealed partial class JsEngine
+         {
+             var act = Arrive(fuel, (int)at);
+             var target = Read(act, (int)operands);
+-            return Write(act, at, engine.GetIndexed(target, Read(act, (int)(operands >> 32))));
++            var key = Read(act, (int)(operands >> 32));
++            var within = Within(in target, in key);
++            var value = engine.GetIndexed(target, key);
++
++            if (within)
++            {
++                JsDataCensus.Moved(in value);
++            }
++
++            return Write(act, at, value);
+         }
+ 
+         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=0B74B8
+@@ -820,7 +865,14 @@ internal sealed partial class JsEngine
+             var places = act.Cells!.Operands[(int)operands];
+             var target = Read(act, places[0]);
+             var key = Read(act, places[1]);
+-            engine.SetIndexed(target, key, Read(act, places[2]), act.Program.Functions[act.UnitIndex].IsStrictAt(act.Pc));
++            var value = Read(act, places[2]);
++
++            if (Within(in target, in key))
++            {
++                JsDataCensus.Moved(in value);
++            }
++
++            engine.SetIndexed(target, key, value, act.Program.Functions[act.UnitIndex].IsStrictAt(act.Pc));
+             return 1;
+         }
+ 
+@@ -841,6 +893,11 @@ internal sealed partial class JsEngine
+             {
+                 var enters = Enters(function, constructing: false);
+ 
++                if (enters && JsDataCensus.Plain(function.Program, function.Unit))
++                {
++                    JsDataCensus.Avoided(false);
++                }
++
+                 if (height < 0 && Replaces(act, callee) is not null)
+                 {
+                     return CallInPlace(act, function, receiver, Gather(act, places, 2), enters);
+@@ -898,6 +955,11 @@ internal sealed partial class JsEngine
+             if (callee.AsObjectOrNull() is JsScriptFunction { InstanceElements: null } function && Enters(function, constructing: true))
+             {
+                 act.Sp = (int)(operands >> 32);
++                if (JsDataCensus.Plain(function.Program, function.Unit))
++                {
++                    JsDataCensus.Avoided(false);
++                }
++
+                 return Enter(act, function, default, places, 1, callee, null, after, cell);
+             }
+ 
+@@ -1042,6 +1104,11 @@ internal sealed partial class JsEngine
+                 return 0;
+             }
+ 
++            if (JsDataCensus.Plain(act.Program, act.UnitIndex))
++            {
++                JsDataCensus.Avoided(false);
++            }
++
+             if (act.Made is { } made && !value.IsObject)
+             {
+                 value = JsValue.Object(made);

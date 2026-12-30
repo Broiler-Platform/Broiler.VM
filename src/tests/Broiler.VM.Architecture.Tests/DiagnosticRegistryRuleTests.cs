@@ -181,10 +181,14 @@ public sealed class DiagnosticRegistryRuleTests
         // DOES NOT GROW: no source is refused for it. One code covers every clause of a row that
         // disagrees with itself, the function table or the code, and the retained `class-code-*`
         // entries tell the clauses apart. It is published at no milestone.
-        Assert.Equal(73, Vocabulary.Count);
+        //
+        // Revision 21 is ONE CORE CODE, the universal container's (JSC-339), and THE SEAM HALF DOES NOT
+        // GROW: a universal artifact whose code is not the translation of the JavaScript artifact it
+        // carries. It is published at no milestone.
+        Assert.Equal(74, Vocabulary.Count);
         Assert.Equal(46, SeamVocabulary.Count);
         Assert.Equal(Vocabulary.Count + SeamVocabulary.Count, Registry.Count);
-        Assert.Equal(20, DiagnosticRegistry.Revision);
+        Assert.Equal(21, DiagnosticRegistry.Revision);
 
         // The two vocabularies live in two assemblies that cannot see each other, so the one thing
         // no compiler could catch is a number used in both. Nothing else in the build reads both
@@ -382,9 +386,10 @@ public sealed class DiagnosticRegistryRuleTests
         // sixty-eight since revision 14, whose BigInt constant row names one, sixty-nine since
         // revision 15, whose script-declarations row names one, seventy since revision 16, whose
         // script-referrers row names one, seventy-one since revision 18, whose source-text row
-        // names one, and seventy-two since revision 20, whose class-code row names one.
+        // names one, seventy-two since revision 20, whose class-code row names one, and seventy-three
+        // since revision 21, whose universal-container row names one.
         Assert.Equal(
-            72,
+            73,
             Registry.Count(static row => row.Reachability == "corpus"));
         // Twenty-nine since revision 17, whose JSON module row names a retained `.json` source, and
         // forty-two since revision 19, whose thirteen reachable rows each name a retained source.
@@ -894,7 +899,10 @@ public sealed class DiagnosticRegistryRuleTests
         // remark above names went with SliceTokenizer.cs, and the reserved-name list with the old slice static
         // semantics; the scan still finds the static declarations of the files that stay, which it correctly does not
         // report. The count read 55 before.
-        Assert.Equal(52, lowering.Length);
+        //
+        // AND THREE MORE ARE GONE (2026-12-30, decision D6 of docs/native-execution.roadmap.md): JsX64BaselineEmitter.cs,
+        // JsX64ValueEmitter.cs and JsNativeCompiler.cs. The count read 52 before.
+        Assert.Equal(49, lowering.Length);
         Assert.Contains(
             ArchitectureRules.N12([], filesScanned: 0),
             violation => violation.Contains(

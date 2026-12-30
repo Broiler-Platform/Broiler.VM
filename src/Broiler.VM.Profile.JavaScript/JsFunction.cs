@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   38
-// Annotated:        38/38
-// Exempt:           38
-// Human-reviewed:   0/38
+// Relevant units:   59
+// Annotated:        59/59
+// Exempt:           47
+// Human-reviewed:   0/59
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         3/3
+// Criteria:         5/5
 // Resource impact:  2/10 max
-// Unverified:       38
+// Unverified:       59
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -59,13 +59,13 @@ internal sealed class JsEnvironment
     }
 
     /// <summary>Creates the object environment record a <c>with</c> statement puts on the chain.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E7EE01
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=0030A5
     // Broiler-Human:        PENDING
     internal JsEnvironment(JsObject binding, JsEnvironment? parent)
     {
         Slots = [];
         Parent = parent;
-        Binding = binding;
+        special = binding;
     }
 
     /// <summary>
@@ -78,18 +78,18 @@ internal sealed class JsEnvironment
     /// evaluation's boundary (JSeal V15) has no parent at all: nothing lies between it and the
     /// global scope, which its view says.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=A2ADAF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=7A7A67
     // Broiler-Falsified-If: a boundary record is created with a parent other than the calling frame's current record
     // Broiler-Human:        PENDING
-    internal JsEnvironment(int slots, JsEnvironment? parent, JsEvalView view) : this(slots, parent) => EvalView = view;
+    internal JsEnvironment(int slots, JsEnvironment? parent, JsEvalView view) : this(slots, parent) => special = view;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7EE350
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=EAE9E8
     // Broiler-Human:        PENDING
     private JsEnvironment(JsValue[] slots, JsEnvironment? parent, JsObject? binding)
     {
         Slots = slots;
         Parent = parent;
-        Binding = binding;
+        special = binding;
     }
 
     /// <summary>
@@ -103,9 +103,9 @@ internal sealed class JsEnvironment
     /// holds of every lookup this record takes part in: nothing is found by comparing a name against
     /// a declarative record, because a declarative record still has no names in it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=3D0B82
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=866844
     // Broiler-Human:        PENDING
-    internal JsEvalView? EvalView { get; }
+    internal JsEvalView? EvalView => special as JsEvalView;
 
     /// <summary>
     /// The bindings direct evaluations introduced into this record, when it is a function's and
@@ -133,9 +133,9 @@ internal sealed class JsEnvironment
     internal JsEvalVariables? EvalVariables { get; set; }
 
     /// <summary>The slots this record holds.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=C8800E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=1ABC0D
     // Broiler-Human:        PENDING
-    internal JsValue[] Slots { get; }
+    internal JsValue[] Slots { get; private set; }
 
     /// <summary>
     /// The object this record binds names through, or <see langword="null"/> in a declarative one.
@@ -147,9 +147,92 @@ internal sealed class JsEnvironment
     /// the object's own properties, which is why nothing about a name resolved through one is
     /// cached anywhere.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A86796
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=AB93C9
     // Broiler-Human:        PENDING
-    internal JsObject? Binding { get; }
+    internal JsObject? Binding => special as JsObject;
+
+    /// <summary>Where the record's slots are once it is a block of the instance's own memory, or <see langword="null"/> while they are here.</summary>
+    /// <remarks>
+    /// A native run moves every record it stands in there (decision JSD-0092), and this object goes on as the block's stand-in. <see cref="Slots"/> is empty from then
+    /// on, so that code which was not told finds no slot and never an old one.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9ECB7D
+    // Broiler-Human:        PENDING
+    private sealed class Place(JsMemory memory, ulong block)
+    {
+        internal JsMemory Memory { get; } = memory;
+
+        internal ulong Block { get; } = block;
+
+        internal object?[]? Kept { get; set; }
+    }
+
+    private Place? place;
+
+    // The object a `with` made the record for, or the view an evaluation was entered with. No record has both, and most have neither.
+    private readonly object? special;
+
+    /// <summary>The record as the stand-in of a block that was made without one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=676AC7
+    // Broiler-Human:        PENDING
+    internal JsEnvironment(JsMemory memory, ulong block)
+    {
+        Slots = [];
+        Parent = memory.EnvironmentOf(JsMemory.Outer(block));
+        place = new Place(memory, block);
+    }
+
+    /// <summary>The reference to the block the slots are in, or zero.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3410EF
+    // Broiler-Human:        PENDING
+    internal ulong Block => place?.Block ?? 0;
+
+    /// <summary>What the slots of a block only this object keeps name in managed memory, held here so that the .NET collector sees it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=150B34
+    // Broiler-Human:        PENDING
+    internal object?[]? Kept
+    {
+        get => place!.Kept;
+        set => place!.Kept = value;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=FE2AFA
+    // Broiler-Falsified-If: a slot is read from the record after it moved, or a second block is given to it
+    // Broiler-Human:        PENDING
+    internal void Move(JsMemory memory, ulong block)
+    {
+        Slots = [];
+        place = new Place(memory, block);
+    }
+
+    /// <summary>Whether a stand-in of the same block, made when this one is gone, would be as good.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=5985AD
+    // Broiler-Falsified-If: it says so of a record that has more than its slots and what is around it
+    // Broiler-Human:        PENDING
+    internal bool IsReplaceable => place is not null && special is null && EvalVariables is null;
+
+    /// <summary>How many slots the record has, wherever they are.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D47C84
+    // Broiler-Human:        PENDING
+    internal int Count => place is null ? Slots.Length : JsMemory.SlotsOf(place.Block);
+
+    /// <summary>A slot, wherever it is.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0969B5
+    // Broiler-Human:        PENDING
+    internal JsValue this[int slot]
+    {
+        get => place is null ? Slots[slot] : place.Memory.ReadSlot(this, slot);
+        set
+        {
+            if (place is null)
+            {
+                Slots[slot] = value;
+                return;
+            }
+
+            place.Memory.WriteSlot(this, slot, in value);
+        }
+    }
 
     /// <summary>The enclosing record, or <see langword="null"/> at the top.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=6449D8
@@ -251,14 +334,54 @@ internal abstract class JsFunction : JsObject
 // Broiler-Human:        PENDING
 internal delegate JsValue JsNativeBody(JsEngine engine, JsValue thisValue, JsValue[] arguments);
 
+/// <summary>The body of a built-in that keeps none of its arguments, so that nobody has to gather them in an array for it.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=160CAE
+// Broiler-Human:        PENDING
+internal delegate JsValue JsDirectBody(JsEngine engine, JsValue thisValue, System.ReadOnlySpan<JsValue> arguments);
+
+/// <summary>Whether a built-in calls the function it is itself called on, and where that one's arguments are.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5C2299
+// Broiler-Human:        PENDING
+internal enum JsForwards : byte
+{
+    None = 0,
+
+    /// <summary><c>Function.prototype.call</c>: behind the receiver.</summary>
+    Listed = 1,
+
+    /// <summary><c>Function.prototype.apply</c>: in an object like an array.</summary>
+    Gathered = 2,
+}
+
+/// <summary>A few values next to each other where they are needed, and in no array.</summary>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=35BB1D
+// Broiler-Human:        PENDING
+[System.Runtime.CompilerServices.InlineArray(Most)]
+internal struct JsOperands
+{
+    /// <summary>How many there are.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5FFC74
+    // Broiler-Human:        PENDING
+    internal const int Most = 4;
+
+    private JsValue first;
+}
+
 /// <summary>A built-in function: a delegate, with no bytecode behind it.</summary>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4274F1
 // Broiler-Human:        PENDING
 internal sealed class JsNativeFunction : JsFunction
 {
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=43F43F
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E4212B
     // Broiler-Human:        PENDING
-    private readonly JsNativeBody body;
+    internal override JsShapeKind LayoutKind => JsShapeKind.Slotted;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5387B9
+    // Broiler-Human:        PENDING
+    private readonly JsNativeBody? body;
+
+    private readonly JsDirectBody? direct;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=617886
     // Broiler-Human:        PENDING
@@ -322,11 +445,37 @@ internal sealed class JsNativeFunction : JsFunction
     // Broiler-Human:        PENDING
     internal override bool IsHtmlDda => EmulatesUndefined;
 
+    /// <summary>Creates a built-in whose arguments may be anywhere.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4248C5
+    // Broiler-Human:        PENDING
+    internal JsNativeFunction(JsRealm realm, JsObject? prototype, string name, int arity, JsDirectBody direct) : this(realm, prototype, name, arity, body: null!) =>
+        this.direct = direct;
+
+    /// <summary>Whether it is called with its arguments where they are.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7CF6B0
+    // Broiler-Human:        PENDING
+    internal bool IsDirect => direct is not null;
+
+    /// <summary>What emitted code does itself where this is called.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3B3A8F
+    // Broiler-Human:        PENDING
+    internal Broiler.VM.Ubc.UbcCellAct Act { get; init; }
+
+    /// <summary>What it does with the function it is called on.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D23412
+    // Broiler-Human:        PENDING
+    internal JsForwards Forwards { get; init; }
+
+    /// <summary>Runs such a built-in as a call.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3DC8CA
+    // Broiler-Human:        PENDING
+    internal JsValue CallDirect(JsEngine engine, JsValue thisValue, System.ReadOnlySpan<JsValue> arguments) => direct!(engine, thisValue, arguments);
+
     /// <summary>Runs the built-in as a call.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=73DC8E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A4F1AA
     // Broiler-Human:        PENDING
     internal JsValue Call(JsEngine engine, JsValue thisValue, JsValue[] arguments) =>
-        body(engine, thisValue, arguments);
+        direct is null ? body!(engine, thisValue, arguments) : direct(engine, thisValue, arguments);
 
     /// <summary>Runs the built-in as a construction.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E27AED
@@ -356,6 +505,11 @@ internal sealed class JsNativeFunction : JsFunction
 // Broiler-Human:        PENDING
 internal sealed class JsScriptFunction : JsFunction
 {
+    /// <inheritdoc/>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=60E45F
+    // Broiler-Human:        PENDING
+    internal override JsShapeKind LayoutKind => JsShapeKind.Function;
+
     /// <summary>Creates a closure over <paramref name="environment"/>.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=55A16D
     // Broiler-Human:        PENDING
@@ -540,6 +694,9 @@ internal sealed class JsScriptFunction : JsFunction
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F2A0FC
     // Broiler-Human:        PENDING
     internal string ScriptOrModule { get; init; } = string.Empty;
+
+    /// <summary>The reference to the function's block in the instance's own memory, or zero while it has none.</summary>
+    internal ulong Block { get; set; }
 
     /// <summary>The <c>this</c> an arrow function inherited, when it is one.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=D1A641

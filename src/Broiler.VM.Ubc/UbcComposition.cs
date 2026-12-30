@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   16
-// Annotated:        16/16
-// Exempt:           48
-// Human-reviewed:   0/16
+// Relevant units:   21
+// Annotated:        21/21
+// Exempt:           49
+// Human-reviewed:   0/21
 // IP risk:          Low
-// Security risk:    High
-// Criteria:         8/8
-// Resource impact:  1/10 max
-// Unverified:       16
+// Security risk:    Critical
+// Criteria:         12/11
+// Resource impact:  3/10 max
+// Unverified:       21
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -303,6 +303,12 @@ public interface IUbcExecutorFactory
         UbcFamilyDeclaration declaration,
         IVmExecutionEnvironment environment)
         where TFamily : struct, IUbcFamily;
+
+    /// <summary>The form's runner of single units, for a family that drives its own lifecycle.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=1661A0
+    // Broiler-Human:        PENDING
+    IUbcUnitRunner CreateRunner<TFamily>(UbcFamilyDeclaration declaration, IVmExecutionEnvironment environment)
+        where TFamily : struct, IUbcFamily;
 }
 
 /// <summary>
@@ -311,11 +317,10 @@ public interface IUbcExecutorFactory
 /// </summary>
 /// <remarks>
 /// <para>
-/// At this contract version the only form an image can compose is <see cref="UbcFormat.BytecodeForm"/>.
-/// A native form carries an Emission section, and admitting one needs a form verifier over emitted bytes
-/// and the emitting half of a native emitter - the mechanism the extraction record, ADR 0013, did not
-/// admit - so <see cref="UbcEmitterSet.Create"/> refuses any other identity, and the walk refuses an
-/// artifact naming one as a form the image does not compose.
+/// <b>A native form names what judges its bytes.</b> Every form but <see cref="UbcFormat.BytecodeForm"/>
+/// carries an Emission section, so <see cref="UbcEmitterSet.Create"/> refuses one with no
+/// <see cref="IUbcFormVerifier"/>, and the walk hands the section to that verifier after it has admitted
+/// the bytecode beside it. An artifact naming a form the image does not compose is refused.
 /// </para>
 /// <para>
 /// <b>The two integers.</b> An emitter is a separate package from this assembly, and a package
@@ -333,15 +338,17 @@ public interface IUbcExecutorFactory
 public sealed class UbcForm
 {
     /// <summary>A form, its emitter written for <paramref name="authoredUbcContractVersion"/>.</summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Medium; Resources=0; Fingerprint=835A89
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=Medium; Resources=0; Fingerprint=0C3066
     // Broiler-Human:        PENDING
     public UbcForm(
         string identity,
         int semanticVersion,
         IUbcExecutorFactory executorFactory,
         int authoredUbcContractVersion,
-        int builtAgainstUbcContractVersion = UbcContract.Version)
+        int builtAgainstUbcContractVersion = UbcContract.Version,
+        IUbcFormVerifier? formVerifier = null)
     {
+        FormVerifier = formVerifier;
         Identity = identity;
         SemanticVersion = semanticVersion;
         ExecutorFactory = executorFactory;
@@ -355,6 +362,12 @@ public sealed class UbcForm
     /// <summary>The emitter's semantic version.</summary>
     public int SemanticVersion { get; }
 
+    /// <summary>What judges the form's emitted bytes; null for the bytecode form, which has none.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=20901E
+    // Broiler-Falsified-If: a native form is composed with none
+    // Broiler-Human:        PENDING
+    public IUbcFormVerifier? FormVerifier { get; }
+
     /// <summary>The factory of the form's executor.</summary>
     public IUbcExecutorFactory ExecutorFactory { get; }
 
@@ -363,6 +376,38 @@ public sealed class UbcForm
 
     /// <summary>The universal bytecode contract version the emitter was compiled against.</summary>
     public int BuiltAgainstUbcContractVersion { get; }
+}
+
+/// <summary>
+/// Judges the emitted bytes of one native form, after the walk has admitted the bytecode beside them.
+/// </summary>
+/// <remarks>
+/// It answers for bytes that will be executed as machine code, so it admits only what the form's own
+/// emitter would have written for that bytecode. How it decides is the form's; that it decides, and that
+/// nothing runs unjudged, is this contract's.
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=369024
+// Broiler-Falsified-If: an emission this answers false for reaches an executor
+// Broiler-Human:        PENDING
+public interface IUbcFormVerifier
+{
+    /// <summary>
+    /// Whether <paramref name="emission"/> is what the form writes for <paramref name="program"/>. The
+    /// state answered is kept as the program's <see cref="UbcVerifiedProgram.FormState"/>.
+    /// </summary>
+    /// <remarks>
+    /// Work and memory are charged to <paramref name="meter"/> before they are spent; a refused charge is
+    /// answered through <paramref name="exhausted"/>.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=BAE5A5
+    // Broiler-Falsified-If: it admits a byte its own emitter would not have written for the program
+    // Broiler-Human:        PENDING
+    bool TryAdmit(
+        UbcVerifiedProgram program,
+        UbcEmission emission,
+        IVmMeter meter,
+        out object? formState,
+        out VmBudgetDimension? exhausted);
 }
 
 /// <summary>The forms one image composes for one family: at least one, each identity once.</summary>
@@ -380,7 +425,7 @@ public sealed class UbcEmitterSet
     /// A set of <paramref name="forms"/>. Throws <see cref="UbcCompositionException"/> when the set is
     /// empty, names one identity twice, or names a form this contract version does not admit.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=0; Fingerprint=843C4C
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=0; Fingerprint=62EF19
     // Broiler-Falsified-If: a native form identity is admitted into a set
     // Broiler-Human:        PENDING
     public static UbcEmitterSet Create(params UbcForm[] forms)
@@ -399,11 +444,22 @@ public sealed class UbcEmitterSet
                 throw new UbcCompositionException(UbcCompositionFault.NoForm, $"the form '{form.Identity}' has no executor factory");
             }
 
-            if (!string.Equals(form.Identity, UbcFormat.BytecodeForm, System.StringComparison.Ordinal))
+            // Emitted code runs only behind something that judged it, and the bytecode form has none to judge.
+            if (string.Equals(form.Identity, UbcFormat.BytecodeForm, System.StringComparison.Ordinal) != (form.FormVerifier is null))
             {
                 throw new UbcCompositionException(
                     UbcCompositionFault.FormNotAdmitted,
-                    $"the form '{form.Identity}' carries emitted code, and no form verifier for emitted code exists at universal bytecode contract version {UbcContract.Version}");
+                    form.FormVerifier is null
+                        ? $"the form '{form.Identity}' carries emitted code and names no form verifier to judge it"
+                        : "the bytecode form carries no emitted code, and names a form verifier");
+            }
+
+            // One executor per descriptor: a set of two forms would need row 7 to route between them.
+            if (index > 0 && !string.Equals(forms[0].Identity, form.Identity, System.StringComparison.Ordinal))
+            {
+                throw new UbcCompositionException(
+                    UbcCompositionFault.FormNotAdmitted,
+                    $"an image composes one form for a family, and this set names '{forms[0].Identity}' and '{form.Identity}'");
             }
 
             for (var earlier = 0; earlier < index; earlier++)
@@ -507,7 +563,7 @@ public static class UbcDescriptors
     /// universal bytecode contract version, when the declaration's identity is not the family's, or
     /// when the family registers more tables than a descriptor accepts.
     /// </summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=1; Fingerprint=1395B9
+    // Broiler-AI:           Origin=AI; Spec=ADR-0013; IP=Low; Security=High; Resources=1; Fingerprint=E42AF9
     // Broiler-Falsified-If: a family or an emitter of a mismatched contract version, or a mismatched identity, yields a descriptor rather than an exception
     // Broiler-Human:        PENDING
     public static VmProfileDescriptor Build<TFamily>(
@@ -516,9 +572,47 @@ public static class UbcDescriptors
         UbcEmitterSet forms)
         where TFamily : struct, IUbcFamily
     {
+        System.ArgumentNullException.ThrowIfNull(forms);
+        var factory = forms.Forms[0].ExecutorFactory;
+        return Describe(family, declaration, forms, environment => family.CreateExecutor(factory, declaration, environment));
+    }
+
+    /// <summary>
+    /// Builds the descriptor of a family that drives its own lifecycle: the container, the walk, the hook
+    /// and the form are the universal bytecode's, and <paramref name="executor"/> makes the family's own
+    /// executor around the form's runner.
+    /// </summary>
+    /// <remarks>
+    /// For a language whose invocations are more than one unit's run - jobs, modules, generators,
+    /// callbacks from a library - and that already owns that part. It throws as <see cref="Build"/> does.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7C00C5
+    // Broiler-Falsified-If: the executor is handed a runner of a form other than the one the verifier admits
+    // Broiler-Human:        PENDING
+    public static VmProfileDescriptor BuildHosted<TFamily>(
+        UbcFamilyRegistration<TFamily> family,
+        UbcFamilyDeclaration declaration,
+        UbcEmitterSet forms,
+        System.Func<IVmExecutionEnvironment, IUbcUnitRunner, IVmProfileExecutor> executor)
+        where TFamily : struct, IUbcFamily
+    {
+        System.ArgumentNullException.ThrowIfNull(forms);
+        System.ArgumentNullException.ThrowIfNull(executor);
+        var factory = forms.Forms[0].ExecutorFactory;
+        return Describe(
+            family, declaration, forms, environment => executor(environment, factory.CreateRunner<TFamily>(declaration, environment)));
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4D1FFC
+    // Broiler-Human:        PENDING
+    private static VmProfileDescriptor Describe(
+        UbcFamilyRegistration family,
+        UbcFamilyDeclaration declaration,
+        UbcEmitterSet forms,
+        System.Func<IVmExecutionEnvironment, IVmProfileExecutor> executor)
+    {
         System.ArgumentNullException.ThrowIfNull(family);
         System.ArgumentNullException.ThrowIfNull(declaration);
-        System.ArgumentNullException.ThrowIfNull(forms);
 
         if (family.BuiltAgainstUbcContractVersion != UbcContract.Version || family.AuthoredUbcContractVersion != UbcContract.Version)
         {
@@ -561,7 +655,6 @@ public static class UbcDescriptors
             manifests.Add(table.Manifest);
         }
 
-        var form = forms.Forms[0];
         var verifier = new UbcVerifier(declaration, family, forms);
 
         return new VmProfileDescriptor(
@@ -571,7 +664,7 @@ public static class UbcDescriptors
             supportedFormatVersions: new VmFormatVersionRange(UbcFormat.FormatVersion, UbcFormat.FormatVersion),
             acceptedFeatureManifests: manifests.MoveToImmutable(),
             verifier: verifier,
-            executorFactory: environment => family.CreateExecutor(form.ExecutorFactory, declaration, environment),
+            executorFactory: environment => executor(environment),
             artifactRepresentationKind: declaration.ArtifactRepresentationKind,
             artifactLifetimeKind: declaration.ArtifactLifetimeKind,
             supportsConcurrentVerification: declaration.SupportsConcurrentVerification,

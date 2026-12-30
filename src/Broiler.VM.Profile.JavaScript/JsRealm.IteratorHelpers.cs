@@ -40,7 +40,7 @@ namespace Broiler.VM.Profile.JavaScript;
 /// that throws closes the underlying iterator and the callback's exception wins over anything
 /// <c>return</c> does (<see cref="JsEngine.CloseIteratorQuietly"/>). A short circuit - <c>some</c>
 /// finding its value, <c>take</c> reaching its limit, a helper's own <c>return</c> - closes through
-/// <see cref="JsEngine.CloseIterator"/>, whose failures DO propagate. An underlying <c>next</c> that
+/// <see cref="JsEngine.CloseIterator(JsIteratorRecord)"/>, whose failures DO propagate. An underlying <c>next</c> that
 /// throws, or whose result is malformed, closes nothing: an iterator that failed is not asked to
 /// clean up.
 /// </para>

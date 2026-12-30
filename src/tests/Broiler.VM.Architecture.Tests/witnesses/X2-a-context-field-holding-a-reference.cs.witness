@@ -1,0 +1,37 @@
+// A WITNESS INPUT AND NOT A SOURCE FILE. It is stored with a .witness extension so that no project
+// compiles it, and rule X2's test compiles it in memory and points the same metadata reader that
+// clears the built emitter assembly at the result, so a reader can watch the rule reject a context
+// that holds a reference.
+//
+// THIS IS THE SHAPE THE DEFECT ACTUALLY TAKES. Every routine begins by finding its run through a
+// thread slot, and the obvious simplification is to hand the activation over in the context itself -
+// one field, no lookup. What it costs is the rooting argument the whole form rests on: emitted code
+// reads the context through a register, the collector scans nothing there, so the object in that field
+// is held where nothing roots it and is not updated when it moves, and the first collection during a
+// call leaves the routine reading a stale address.
+//
+// It carries the defect twice, because "is, or contains" is two questions. `Activation` IS a
+// reference. `Resume` is a value type, and a rule that stopped at "is it a value type" would clear
+// it, while the exception it parks is as much a reference as the activation is. `Regions` and `Top`
+// are addresses, as they are in the real context, and must not be reported.
+
+namespace Broiler.VM.Emitter.X86;
+
+[System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+public struct UbcX86Context
+{
+    public nint Regions;
+
+    public nint Top;
+
+    public object? Activation;
+
+    public UbcX86Resume Resume;
+}
+
+public struct UbcX86Resume
+{
+    public int Pc;
+
+    public System.Exception? Pending;
+}

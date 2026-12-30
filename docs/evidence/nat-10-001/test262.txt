@@ -1,0 +1,11 @@
+# test262 at ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e, on linux-x64 under JIT, of Broiler.VM 75c8f51d: form, then files, variants, passed, failed, unsupported, exhausted, skipped; and what differs between the two.
+
+## The whole of it
+form|ubc|- total|53469|101761|100452|130|0|64|1115
+form|ubc-native|- total|53469|101761|100452|130|0|64|1115
+101761 variants, 0 differ
+
+## test/built-ins/RegExp, test/built-ins/String/prototype, test/annexB/built-ins/RegExp and test/language/literals/regexp, under the stress mode
+form|ubc|- total|3252|6474|6418|0|0|30|26
+form|ubc-native-stress|- total|3252|6474|6418|0|0|30|26
+6474 variants, 0 differ

@@ -1,0 +1,61 @@
+# Seventeen faults planted one at a time in what stage NAT-9 wrote anew, and what the checks said of each.
+
+# A. Planted in 16d7ad11. eng/check-native-programs.py as that commit has it: 48 programs from seed 2004, eight of each kind, one in three of a kind with its smallest fuel, all of them once more under the
+# stress mode; and twenty loops whose routines are counted, which are among the lines counted here, so more than 48 may differ.
+frame-not-said: the one place a routine is called from does not say where the frame is
+  45 of 48 differ; first: seed 2004: exit 0 and -11; `f0 ReferenceError Cannot access a binding before initialisation` in bytecode, `` in native
+other-way-taken: a jump goes the other way than its routine answered
+  34 of 48 differ; first: seed 2005: exit 0 and 0; `string:y number:NaN` in bytecode, `string:c number:4` in native
+owed-twice: what a routine was told of is counted again after it
+  45 of 48 differ; first: seed 2004: 23833 instructions in bytecode, 37104 in native
+operands-of-the-next: a routine is told of the byte behind the instruction it is for
+  20 of 48 differ; first: seed 2005: exit 0 and 0; `string:c number:0` in bytecode, `string:E number:0` in native
+numbers-for-ever: a cell known to hold a number is known to where paths meet
+  14 of 48 differ; first: seed 2004: exit 0 and -11; `f1 number:NaN` in bytecode, `` in native
+second-field-anyway: what is remembered of a second layout is believed of any
+  65 of 48 differ; first: seed 2004: exit 0 and 0; `f0 ReferenceError Cannot access a binding before initialisation` in bytecode, `` in native
+getter-for-nothing: a length a getter answers for costs what one in the object does
+  0 of 48 differ; first: -
+field-without-room: an object is given a field it has no room for
+  6 of 48 differ; first: seed 2020: exit 0 and 0; `string:TypeError` in bytecode, `string:y,c number:2` in native
+placed-in-another-epoch: where a field was written to is written to for ever
+  2 of 48 differ; first: seed 2008: exit 0 and 0; `string:TypeError` in bytecode, `string:y,b number:9 number:0` in native
+found-in-another-epoch: where a method was found is where it is for ever
+  5 of 48 differ; first: seed 2020: exit 0 and 0; `number:1` in bytecode, `undefined:undefined` in native
+away-is-on: whoever called a routine goes on though it answered to go elsewhere
+  34 of 48 differ; first: seed 2004: exit 0 and -4; `f0 ReferenceError Cannot access a binding before initialisation` in bytecode, `` in native
+receiver-not-kept: a closure is made without the receiver it keeps
+  1 of 48 differ; first: seed 2043: 17320 instructions in bytecode, 17319 in native
+last-jump-only: of the jumps to one label only the last is filled in
+  65 of 48 differ; first: seed 2004: exit 0 and -11; `f0 ReferenceError Cannot access a binding before initialisation` in bytecode, `` in native
+reached-and-resident: a binding a closure reaches is kept in the frame
+  30 of 48 differ; first: seed 2005: exit 0 and 7; `string:F1 obj` in bytecode, `broiler-js: scopes-2005.js: the invocation answered ProfileFau` in native
+room-shared-by-two: a unit begins with the steps of the one lowered before it
+  4 of 48 differ; first: seed 2004: exit 0 and 7; `f21 number:Infinity` in bytecode, `broiler-js: numbers-2004.js: the invocation answered ProfileFa` in native
+answer-not-taken-back: the answer of a frame a routine entered is dropped
+  12 of 48 differ; first: seed 2005: exit 0 and 0; `string:F3 obj` in bytecode, `string:F3 fn` in native
+
+# B. The one that 48 programs do not meet, by 240 of them from the same seed.
+getter-for-nothing: a length a getter answers for costs what one in the object does
+  5 of 240 differ; first: seed 2074: native completed on less than 376596, the smallest fuel bytecode completes on
+
+# C. Planted in 393f2b4e, by the programs of src/tests/forms/diagnostics. The random programs are no check of it: every search for a smallest fuel waits for the clock, which the fault has the loop ignore.
+fuel-not-tested: a loop goes round without asking whether its fuel is spent
+  1 of 12 differ in what is said; first: endless-empty.js: still running after 90 s in native
+
+# D. What the diagnostics programs say of a fault of A.
+operands-of-the-next: a routine is told of the byte behind the instruction it is for
+  1 of 12 differ in what is said; first: stacks.js: exit 0 and 0; `ReferenceError: nope is not defined` in bytecode, `EvalError: a direct eval at this call site is not admitted: its artifact describes no scope for it -` in native
+
+# E. The frame pointer. eng/check-native-form.py fixture, native-stack-walks-through, on Linux.
+#   The instruction that sets it left out:   FAIL, 0 of 782 walks out of a charge of fuel came through one emitted frame to its callers
+#   As it is:                                ok, 782 of 782
+#   The check as it was first written passed with the instruction left out, one place short of its callers.
+
+# F. placed-in-another-epoch was met by no program, 240 of them included, before the programs of objects were given a story in which a field is added so often that the instruction knows where to, and something up the chain
+#   then answers for its name.
+
+# G. The 240 programs of B against 16d7ad11 with no fault planted.
+  20 loops of what emitted code does itself, 0 leave it
+  12 programs of stacks, uncaught errors and endless loops, compared between the forms
+  240 programs, 69480 lines printed by them, 0 differ between the forms

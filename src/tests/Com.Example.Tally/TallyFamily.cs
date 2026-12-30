@@ -95,6 +95,15 @@ public sealed class TallyInstanceState
 /// </remarks>
 public struct TallyFamily : IUbcFamily
 {
+    /// <summary>The three rows a native form calls for: each is what its handler does.</summary>
+    public static UbcRoutine? Routine(byte familyOpcode) => familyOpcode switch
+    {
+        TallyTable.Const => static (ref UbcActivation activation, ulong operand) => Handle(ref activation, TallyTable.Const, operand),
+        TallyTable.Add => static (ref UbcActivation activation, ulong operand) => Handle(ref activation, TallyTable.Add, operand),
+        TallyTable.Count => static (ref UbcActivation activation, ulong operand) => Handle(ref activation, TallyTable.Count, operand),
+        _ => null,
+    };
+
     /// <inheritdoc/>
     public static UbcStatus Handle(ref UbcActivation activation, byte familyOpcode, ulong operand)
     {

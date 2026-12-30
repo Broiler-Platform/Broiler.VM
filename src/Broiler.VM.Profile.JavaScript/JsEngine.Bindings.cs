@@ -92,7 +92,7 @@ internal sealed partial class JsEngine
     /// walk is bounded by the chain, which the scope-depth ceiling bounds per unit.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=412316
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=51634C
     // Broiler-Falsified-If: a name is answered from a slot the view's site row chain does not name, or from a record past a declarative binding of the same name
     // Broiler-Human:        PENDING
     private JsEvalBinding ResolveEvalName(JsEnvironment boundary, string name)
@@ -136,7 +136,7 @@ internal sealed partial class JsEngine
             }
             else if (shape.TryFind(name, out var slot, out var immutable, out var functionName))
             {
-                if (record.Binding is not null || slot >= record.Slots.Length)
+                if (record.Binding is not null || slot >= record.Count)
                 {
                     throw new JsAbort(JsAbortKind.InternalDefect, "an eval scope map named no slot");
                 }
@@ -208,7 +208,7 @@ internal sealed partial class JsEngine
     /// an early error, which runs no guest code and never shows guest code the profile's internal
     /// <c>##</c> spelling (JSeal V15-finish).
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=F7224D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=EC3089
     // Broiler-Falsified-If: it asks a with object or runs guest code, or answers true for a name no declarative row on the site's row chain names
     // Broiler-Human:        PENDING
     private bool EvalPrivateNameDeclared(JsEnvironment boundary, string name)
@@ -239,7 +239,7 @@ internal sealed partial class JsEngine
             if (shape.Kind != JsFormat.EvalScopeKind.With &&
                 shape.TryFind(name, out var slot, out _, out _))
             {
-                if (record.Binding is not null || slot >= record.Slots.Length)
+                if (record.Binding is not null || slot >= record.Count)
                 {
                     throw new JsAbort(JsAbortKind.InternalDefect, "an eval scope map named no slot");
                 }
@@ -355,7 +355,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Reads a resolved binding, or the realm's global scope when it resolved to neither kind.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=940B72
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=623567
     // Broiler-Human:        PENDING
     private JsValue ReadEvalBinding(JsEvalBinding binding, string name, bool orUndefined)
     {
@@ -363,12 +363,12 @@ internal sealed partial class JsEngine
         {
             // A BINDING IN ITS DEAD ZONE THROWS FOR `typeof` TOO, which is the one respect in which
             // `typeof` of a declared name differs from `typeof` of one nobody declared.
-            if (record.Slots[binding.Slot].IsEmpty)
+            if (record[binding.Slot].IsEmpty)
             {
                 ThrowReferenceError("Cannot access a binding before initialisation");
             }
 
-            return record.Slots[binding.Slot];
+            return record[binding.Slot];
         }
 
         // AN IMPORT IS READ WHERE IT LIVES, every time: a live binding, in its dead zone until the
@@ -410,7 +410,7 @@ internal sealed partial class JsEngine
     /// nothing binds is <c>StoreGlobal</c>'s question, asked with the evaluated program's strictness
     /// - so strict eval code cannot create a global by assignment and sloppy eval code can.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=290144
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=9A1600
     // Broiler-Falsified-If: a write through the map reaches a slot the map does not name, or succeeds on an immutable or uninitialised binding
     // Broiler-Human:        PENDING
     private void WriteEvalName(JsEnvironment boundary, string name, JsValue value, bool strict)
@@ -419,7 +419,7 @@ internal sealed partial class JsEngine
 
         if (binding.Record is { } record)
         {
-            if (record.Slots[binding.Slot].IsEmpty)
+            if (record[binding.Slot].IsEmpty)
             {
                 ThrowReferenceError("Cannot access a binding before initialisation");
             }
@@ -437,7 +437,7 @@ internal sealed partial class JsEngine
                 throw Error("TypeError", "assignment to constant variable " + name);
             }
 
-            record.Slots[binding.Slot] = value;
+            record[binding.Slot] = value;
             return;
         }
 
@@ -565,12 +565,12 @@ internal sealed partial class JsEngine
     /// run a getter, which is charged like any other call this walk makes.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=21066F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=9FC287
     // Broiler-Falsified-If: this walk answers with anything but an object a `PushObjectScope` placed on the chain
     // Broiler-Human:        PENDING
-    private JsValue ResolveName(List<JsEnvironment> scopes, int limit, string name)
+    private JsValue ResolveName(JsEnvironment innermost, int limit, string name)
     {
-        var current = scopes[^1];
+        JsEnvironment? current = innermost;
 
         for (var step = 0; step < limit && current is not null; step++)
         {
@@ -610,7 +610,7 @@ internal sealed partial class JsEngine
         return blocked.IsObject && GetProperty(blocked, name).ToBooleanValue();
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=FAD55F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=BFD1B4
     // Broiler-Human:        PENDING
     private static JsEnvironment Slot(List<JsEnvironment> scopes, int depth, int index, out bool found)
     {
@@ -627,7 +627,7 @@ internal sealed partial class JsEngine
             current = current.Parent;
         }
 
-        found = index < current.Slots.Length;
+        found = index < current.Count;
         return current;
     }
 }

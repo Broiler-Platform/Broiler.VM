@@ -1,0 +1,12 @@
+# The bytecode form's time, beside speed-1/verdict.txt, which names four programs whose median moved by more than the clause as it was would have allowed. Milliseconds, the smallest of so many interleaved runs.
+# A. Eleven runs. Control, d8f748f1 (NAT-8), 16d7ad11 (this stage), and the last two in percent of the first.
+branch-chain      139    146    160   105% 115%
+float-mix         136    142    153   105% 112%
+loop-integer      104    110    117   106% 113%
+loop-nested       140    146    154   104% 110%
+# B. Seven runs of builds between the two. Every one has the same bytecode interpreter, source line for source line, as d8f748f1; from the fourth column on they differ from the one before in the x86-64 emitter alone, or in nothing,
+# which the bytecode form never runs. Control, d8f748f1, 393f2b4e, three builds of the working tree between 9d911dd7 and 16d7ad11 in order, and 16d7ad11.
+branch-chain      141    147    142    143    158    159    159   104% 101% 102% 112% 113% 113%
+float-mix         134    139    135    133    148    151    151   104% 101% 100% 110% 113% 113%
+loop-integer      104    106    104    104    116    118    118   102% 100% 100% 111% 113% 113%
+loop-nested       140    141    137    141    154    154    156   101% 98% 101% 110% 111% 112%

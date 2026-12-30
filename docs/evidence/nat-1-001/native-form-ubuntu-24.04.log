@@ -1,0 +1,39 @@
+== fixture
+  ok   native-emission-deterministic: 68 emissions, each written twice alike
+  ok   native-damaged-emission-refused: 123 one-bit changes refused; without its emission the artifact answered 'refused InvalidArtifact InconsistentStructure 3702'
+  ok   native-program-corpus: 34 programs answered their transcripts as x86-64-sysv
+  ok   native-fuel-parity: 6800 runs at ceilings from 1 to 5000 gave one verdict in both forms
+  ok   native-unrunnable-refused: x86-64-win64 verified here and answered 'instantiation ProfileFault UnsatisfiedHostAssumption'; with no executable memory x86-64-sysv answered 'instantiation ProfileFault UnsatisfiedHostAssumption'
+  ok   native-deferred: 35 programs with their code left to the verifier answered their transcripts; 16 one-bit changes refused
+  ok   native-counts: 1657 emitted and 1000408 dispatched add up to the loop's own count, program by program; 33 programs refused by name where nothing may be dispatched, 1 not
+  ok   native-primitives: 85702 answers of 123 primitives are the table's, bit for bit
+  ok   native-random-programs: 3000 programs at three ceilings each: 2914 finished, 86 trapped, no answer differed
+  broiler-vm-composition-ubc-fixture: 23 checks passed, core contract version 1, universal bytecode contract version 3
+== fixture passed in 5s
+the native form answered every check run
+== wasm
+  # form x86-64-sysv
+  broiler-wasm-harness: every check passed, core contract version 1
+  # instructions emitted=686154 routine=0 dispatched=505815
+== wasm passed in 1s
+== wasm-spec
+  # instructions emitted=0 routine=0 dispatched=9073824
+  # form x86-64-sysv
+  # instructions emitted=8406834 routine=0 dispatched=666990
+  19261 verdicts, 0 differ between the forms
+  9073824 instructions in the bytecode form, 9073824 in the native one
+== wasm-spec passed in 2s
+the native form answered every check run
+== cli
+  # --native put before 361 rows; 58 name a form or run nothing, and are left out
+  # judging src/compositions/Broiler.VM.Composition.JavaScript.Cli/bin/Release/net10.0/Broiler.VM.Composition.JavaScript.Cli
+  # over 361 command lines from src/tests/cli/expected.txt
+  # 361 of 361 command lines answered as declared
+== cli passed in 67s
+the native form answered every check run
+== test262
+  total|11248|21104|20898|0|0|0|206
+  total|11248|21104|20898|0|0|0|206
+  21104 variants, 0 differ between the forms
+== test262 passed in 199s
+the native form answered every check run

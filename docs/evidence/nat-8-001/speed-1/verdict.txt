@@ -1,0 +1,23 @@
+# the rule: docs/evidence/nat-0-001/decision-rule.md; milliseconds, medians of the retained repetitions
+# clause 3 as docs/evidence/nat-6-002/proposed-clause-3.md has it: W is work, and Q(B) decides nothing
+# program | Q(C) | Q(N) | Q(N-again) | Q(B) | noise floor | not slower | W(C) | W(B) | reference
+array-loop | 637.9 | 126.1 | 125.7 | 634.5 | 0.4 | holds | 20528236 | 21089320 | holds
+call-loop | 1338.2 | 107.2 | 108.2 | 1403.5 | 0.9 | holds | 18678693 | 18826235 | holds
+closure-loop | 1343.3 | 116.4 | 116.2 | 1385.5 | 0.2 | holds | 18470624 | 18623906 | holds
+fib | 1410.3 | 123.1 | 123.2 | 1459.4 | 0.1 | holds | 7580169 | 7607505 | holds
+generator-loop | 2945.2 | 2439.5 | 2452.6 | 2947.6 | 13.1 | holds | 64875948 | 60175109 | holds
+numeric-loop | 615.8 | 138.4 | 138.7 | 636.1 | 0.3 | holds | 8349590 | 8473455 | holds
+property-loop | 790.8 | 114.7 | 116.3 | 789.1 | 1.6 | holds | 13636319 | 13907007 | holds
+string-loop | 899.6 | 514.2 | 518.9 | 927.2 | 4.8 | holds | 12411066 | 12551342 | holds
+throw-loop | 8311.8 | 724.8 | 726.9 | 8405.9 | 2.1 | holds | 40687119 | 40908499 | holds
+try-loop | 745.6 | 142.3 | 143.4 | 771.6 | 1.2 | holds | 12904617 | 13077595 | holds
+branch-chain | 140.1 | 8.2 | 8.2 | 148.0 | 0.0 | holds | 8217704 | 8153593 | holds
+call-flat | 187.5 | 17.4 | 17.7 | 192.2 | 0.2 | holds | 8264135 | 8275448 | holds
+call-recursive | 63.9 | 8.3 | 8.7 | 66.6 | 0.4 | holds | 7490518 | 7529990 | holds
+float-mix | 133.2 | 8.8 | 8.7 | 140.3 | 0.1 | holds | 7099833 | 7030445 | holds
+loop-integer | 101.6 | 8.9 | 9.3 | 107.3 | 0.4 | holds | 7502903 | 7454804 | holds
+loop-nested | 137.2 | 8.9 | 9.2 | 143.2 | 0.3 | holds | 12343501 | 12221886 | holds
+# the time of the bytecode form moved: branch-chain, Q(B) / Q(C) 1.057, W(B) / W(C) 0.992
+# the time of the bytecode form moved: float-mix, Q(B) / Q(C) 1.054, W(B) / W(C) 0.990
+# the time of the bytecode form moved: loop-integer, Q(B) / Q(C) 1.056, W(B) / W(C) 0.994
+ACCEPT

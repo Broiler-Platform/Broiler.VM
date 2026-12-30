@@ -61,7 +61,7 @@ internal sealed partial class JsRealm
     private const int StringLengthCeiling = 1 << 24;
 
     /// <summary>Builds <c>String</c>, <c>String.fromCharCode</c> and <c>String.prototype</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=8925C2
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=D9E047
     // Broiler-Human:        PENDING
     private void SetupString()
     {
@@ -107,7 +107,7 @@ internal sealed partial class JsRealm
                         engine.Realm.StringPrototype, "String", JsValue.String(text)));
             });
 
-        Method(constructor, "fromCharCode", 1, static (engine, thisValue, arguments) =>
+        Direct(constructor, "fromCharCode", 1, static (engine, thisValue, arguments) =>
         {
             _ = thisValue;
             StringCharge(engine, arguments.Length);
@@ -119,7 +119,7 @@ internal sealed partial class JsRealm
             }
 
             return JsValue.String(builder.ToString());
-        });
+        }, Broiler.VM.Ubc.UbcCellAct.TextOf);
 
         Method(constructor, "fromCodePoint", 1, static (engine, thisValue, arguments) =>
         {
@@ -226,7 +226,7 @@ internal sealed partial class JsRealm
             return JsValue.String(StringThisValue(engine, thisValue, "valueOf"));
         });
 
-        Method(prototype, "charAt", 1, static (engine, thisValue, arguments) =>
+        Direct(prototype, "charAt", 1, static (engine, thisValue, arguments) =>
         {
             var text = StringThis(engine, thisValue);
             var at = engine.ToInteger(ArgOfString(arguments, 0));
@@ -235,9 +235,9 @@ internal sealed partial class JsRealm
             return at < 0 || at >= text.Length
                 ? JsValue.String(string.Empty)
                 : JsValue.String(text[(int)at].ToString());
-        });
+        }, Broiler.VM.Ubc.UbcCellAct.TextAt);
 
-        Method(prototype, "charCodeAt", 1, static (engine, thisValue, arguments) =>
+        Direct(prototype, "charCodeAt", 1, static (engine, thisValue, arguments) =>
         {
             var text = StringThis(engine, thisValue);
             var at = engine.ToInteger(ArgOfString(arguments, 0));
@@ -246,9 +246,9 @@ internal sealed partial class JsRealm
             return at < 0 || at >= text.Length
                 ? JsValue.Number(double.NaN)
                 : JsValue.Number(text[(int)at]);
-        });
+        }, Broiler.VM.Ubc.UbcCellAct.UnitAt);
 
-        Method(prototype, "codePointAt", 1, static (engine, thisValue, arguments) =>
+        Direct(prototype, "codePointAt", 1, static (engine, thisValue, arguments) =>
         {
             var text = StringThis(engine, thisValue);
             var position = engine.ToInteger(ArgOfString(arguments, 0));
@@ -266,7 +266,7 @@ internal sealed partial class JsRealm
             return JsValue.Number(Utf16.CodePointAt(text, (int)position).CodePoint);
         });
 
-        Method(prototype, "at", 1, static (engine, thisValue, arguments) =>
+        Direct(prototype, "at", 1, static (engine, thisValue, arguments) =>
         {
             var text = StringThis(engine, thisValue);
             var relative = engine.ToInteger(ArgOfString(arguments, 0));
@@ -302,7 +302,7 @@ internal sealed partial class JsRealm
             return JsValue.String(Utf16.ToWellFormed(text, engine.WorkCharge));
         });
 
-        Method(prototype, "indexOf", 1, static (engine, thisValue, arguments) =>
+        Direct(prototype, "indexOf", 1, static (engine, thisValue, arguments) =>
         {
             var text = StringThis(engine, thisValue);
             var search = engine.ToStringValue(ArgOfString(arguments, 0));
@@ -311,7 +311,7 @@ internal sealed partial class JsRealm
             return JsValue.Number(text.IndexOf(search, start, System.StringComparison.Ordinal));
         });
 
-        Method(prototype, "lastIndexOf", 1, static (engine, thisValue, arguments) =>
+        Direct(prototype, "lastIndexOf", 1, static (engine, thisValue, arguments) =>
         {
             var text = StringThis(engine, thisValue);
             var search = engine.ToStringValue(ArgOfString(arguments, 0));
@@ -339,7 +339,7 @@ internal sealed partial class JsRealm
             return JsValue.Number(-1);
         });
 
-        Method(prototype, "includes", 1, static (engine, thisValue, arguments) =>
+        Direct(prototype, "includes", 1, static (engine, thisValue, arguments) =>
         {
             var text = StringThis(engine, thisValue);
             RegExpRefuseAsSearchString(engine, ArgOfString(arguments, 0), "includes");
@@ -349,7 +349,7 @@ internal sealed partial class JsRealm
             return JsValue.Boolean(text.IndexOf(search, start, System.StringComparison.Ordinal) >= 0);
         });
 
-        Method(prototype, "startsWith", 1, static (engine, thisValue, arguments) =>
+        Direct(prototype, "startsWith", 1, static (engine, thisValue, arguments) =>
         {
             var text = StringThis(engine, thisValue);
             RegExpRefuseAsSearchString(engine, ArgOfString(arguments, 0), "startsWith");
@@ -362,7 +362,7 @@ internal sealed partial class JsRealm
                 : JsValue.Boolean(string.CompareOrdinal(text, start, search, 0, search.Length) == 0);
         });
 
-        Method(prototype, "endsWith", 1, static (engine, thisValue, arguments) =>
+        Direct(prototype, "endsWith", 1, static (engine, thisValue, arguments) =>
         {
             var text = StringThis(engine, thisValue);
             RegExpRefuseAsSearchString(engine, ArgOfString(arguments, 0), "endsWith");
@@ -381,7 +381,7 @@ internal sealed partial class JsRealm
                 : JsValue.Boolean(string.CompareOrdinal(text, start, search, 0, search.Length) == 0);
         });
 
-        Method(prototype, "slice", 2, static (engine, thisValue, arguments) =>
+        Direct(prototype, "slice", 2, static (engine, thisValue, arguments) =>
         {
             var text = StringThis(engine, thisValue);
             var from = (int)RelativeIndex.Clamped(engine.ToInteger(ArgOfString(arguments, 0)), text.Length);
@@ -394,7 +394,7 @@ internal sealed partial class JsRealm
             return StringSlice(engine, text, from, to < from ? from : to);
         });
 
-        Method(prototype, "substring", 2, static (engine, thisValue, arguments) =>
+        Direct(prototype, "substring", 2, static (engine, thisValue, arguments) =>
         {
             var text = StringThis(engine, thisValue);
             var first = StringBoundIndex(engine.ToInteger(ArgOfString(arguments, 0)), text.Length);
@@ -412,7 +412,7 @@ internal sealed partial class JsRealm
                 : StringSlice(engine, text, second, first);
         });
 
-        Method(prototype, "substr", 2, static (engine, thisValue, arguments) =>
+        Direct(prototype, "substr", 2, static (engine, thisValue, arguments) =>
         {
             var text = StringThis(engine, thisValue);
             var start = (double)RelativeIndex.Clamped(engine.ToInteger(ArgOfString(arguments, 0)), text.Length);
@@ -428,13 +428,13 @@ internal sealed partial class JsRealm
             return StringSlice(engine, text, from, from + (int)size);
         });
 
-        Method(prototype, "toUpperCase", 0, static (engine, thisValue, arguments) =>
+        Direct(prototype, "toUpperCase", 0, static (engine, thisValue, arguments) =>
         {
             _ = arguments;
             return JsValue.String(StringChangeCase(engine, StringThis(engine, thisValue), true));
         });
 
-        Method(prototype, "toLowerCase", 0, static (engine, thisValue, arguments) =>
+        Direct(prototype, "toLowerCase", 0, static (engine, thisValue, arguments) =>
         {
             _ = arguments;
             return JsValue.String(StringChangeCase(engine, StringThis(engine, thisValue), false));
@@ -446,7 +446,7 @@ internal sealed partial class JsRealm
         Method(prototype, "toLocaleLowerCase", 0, static (engine, thisValue, arguments) =>
             JsValue.String(TransformCase(engine, StringThis(engine, thisValue), arguments, false)));
 
-        Method(prototype, "trim", 0, static (engine, thisValue, arguments) =>
+        Direct(prototype, "trim", 0, static (engine, thisValue, arguments) =>
         {
             _ = arguments;
             return JsValue.String(StringTrimEnds(engine, StringThis(engine, thisValue), true, true));
@@ -702,9 +702,9 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>Reads one argument, which may not have been passed.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=23C5BB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=BDB02D
     // Broiler-Human:        PENDING
-    private static JsValue ArgOfString(JsValue[] arguments, int at) =>
+    private static JsValue ArgOfString(System.ReadOnlySpan<JsValue> arguments, int at) =>
         at < arguments.Length ? arguments[at] : JsValue.Undefined;
 
     /// <summary>Charges fuel for work proportional to <paramref name="units"/> characters.</summary>
