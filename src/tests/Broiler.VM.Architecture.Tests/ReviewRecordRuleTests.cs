@@ -1459,7 +1459,10 @@ public sealed class ReviewRecordRuleTests
         //
         // AND TEXTS AND THE LIBRARY'S FUNCTIONS IN IT (2026-12-29, stage NAT-8) ADDED TWO: the emitter's X86CellActs.cs and the profile's JsMemory.Texts.cs. The count read 345
         // before.
-        Assert.Equal(347, AssuranceSources.Files.Count);
+        //
+        // AND WHAT A FORM HAS TO KNOW OF A UNIT FIRST (2026-12-30, stage NAT-9) ADDED ONE: the format's JsUnitLayout.cs, taken out of JsValueLayout.cs, so that the universal
+        // form needs nothing of the value form's. The count read 347 before.
+        Assert.Equal(348, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

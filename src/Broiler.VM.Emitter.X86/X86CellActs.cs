@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   22
 // Annotated:        22/22
-// Exempt:           4
+// Exempt:           2
 // Human-reviewed:   0/22
 // IP risk:          Low
 // Security risk:    Critical
@@ -26,18 +26,15 @@ namespace Broiler.VM.Emitter.X86;
 internal sealed partial class X86CellEmitter
 {
     // What stands beside a call for one of them.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0FD9FC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5B01B1
     // Broiler-Human:        PENDING
-    private const ulong ActBytes = 320;
+    private const ulong ActBytes = 176;
 
-    private readonly int[] acts = new int[(int)UbcCellAct.Count];
-
-    private int uniting;
-
-    private int matching;
+    // The labels of the parts, those of the acts first.
+    private readonly int[] parts = new int[Parts];
 
     /// <summary>Stands beside a call and does what it is of, if the callee is the function the step says it may be. The answer goes where a frame's would.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=C96232
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=9DEEB4
     // Broiler-Falsified-If: another function than the callee is acted for, or the answer, the charge or what is left behind differs from the routine's
     // Broiler-Human:        PENDING
     private void Act(UbcCellStep step, int entry, int back, int slow)
@@ -49,7 +46,7 @@ internal sealed partial class X86CellEmitter
             known[at] = step.Places[at].Cell >= 0 && numbers.Contains(step.Places[at].Cell);
         }
 
-        stubs.Add(() =>
+        Put(() =>
         {
             var callee = step.Left * layout.Size;
             asm.Bind(entry);
@@ -78,9 +75,7 @@ internal sealed partial class X86CellEmitter
                 case UbcCellAct.Push:
                     Copied(step.Places[1], known[1]);
                     Address(step.Places[0], slow);
-                    var site = Site(step);
-                    asm.Raw(0x48, 0x81, 0xC1);                          // add rcx, imm32
-                    asm.Imm32(site);
+                    AddSite(Site(step));
                     break;
 
                 case UbcCellAct.Pop:
@@ -177,9 +172,10 @@ internal sealed partial class X86CellEmitter
     // ---- what is called ----------------------------------------------------------------------------
 
     // What a program uses of it: a bit for each act, and behind them one each for the notes, the units of texts by an index and the comparison of texts.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8B737D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=586C9C
     // Broiler-Human:        PENDING
-    private const int Notes = (int)UbcCellAct.Count, Units = Notes + 1, Matches = Notes + 2, Parts = Notes + 3;
+    private const int Notes = (int)UbcCellAct.Count, Units = Notes + 1, Matches = Notes + 2, Finds = Notes + 3, Puts = Notes + 4, Makes = Notes + 5,
+        Closes = Notes + 6, ClosesOver = Notes + 7, Parts = Notes + 8;
 
     // The longest of them is shorter than this.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1D9364
@@ -187,7 +183,7 @@ internal sealed partial class X86CellEmitter
     private const ulong PartBytes = 288;
 
     /// <summary>What of the common code a unit may use, a bit for each part.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=291889
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=471FA6
     // Broiler-Human:        PENDING
     internal static ulong Uses(UbcCellUnit unit)
     {
@@ -198,7 +194,10 @@ internal sealed partial class X86CellEmitter
             uses |= step.Kind switch
             {
                 UbcCellKind.Enter when step.Act != UbcCellAct.None => 1UL << (int)step.Act,
-                UbcCellKind.Field => 1UL << Notes,
+                UbcCellKind.Field => (1UL << Notes) | (1UL << Finds),
+                UbcCellKind.SetField => 1UL << Puts,
+                UbcCellKind.Make => 1UL << Makes,
+                UbcCellKind.MakeEntered => 1UL << (step.Sense ? ClosesOver : Closes),
                 UbcCellKind.Element => 1UL << Units,
                 UbcCellKind.Compare or UbcCellKind.CompareJump when step.Operation == UbcCellOperation.Equal => 1UL << Matches,
                 _ => 0,
@@ -209,32 +208,27 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>A length the common code a program uses does not pass.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B2A0AD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=E81BB8
     // Broiler-Falsified-If: the common code is longer
     // Broiler-Human:        PENDING
-    internal static ulong Common(ulong uses) => PartBytes * (ulong)System.Numerics.BitOperations.PopCount(uses);
+    internal static ulong Common(ulong uses, bool[] calls) =>
+        (PartBytes * (ulong)System.Numerics.BitOperations.PopCount(uses)) + (ThroughBytes * (ulong)calls.AsSpan().Count(true));
 
     private ulong used;
 
     // The label of a part, which is written once all units are.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F78761
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F9F971
     // Broiler-Human:        PENDING
     private int Part(int part)
     {
         used |= 1UL << part;
-        return part switch
-        {
-            Notes => noting,
-            Units => uniting,
-            Matches => matching,
-            _ => acts[part],
-        };
+        return parts[part];
     }
 
     /// <summary>
     /// Writes the common code the units written before it use. Each part but the last answers with a whole cell in xmm0 and the zero flag, or without the flag and with nothing changed.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=465A58
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=ADA74F
     // Broiler-Falsified-If: a unit calls a part that is not there
     // Broiler-Human:        PENDING
     internal void Common()
@@ -314,8 +308,26 @@ internal sealed partial class X86CellEmitter
                 case Matches:
                     Matching();
                     break;
+
+                case Finds:
+                    Finding();
+                    break;
+
+                case Puts:
+                    Placing();
+                    break;
+
+                case Makes:
+                    MakingPlain();
+                    break;
+
+                case Closes or ClosesOver:
+                    MakingEntered(part == ClosesOver);
+                    break;
             }
         }
+
+        Throughs();
     }
 
     // The number in xmm0 becomes a whole cell, which is the answer.

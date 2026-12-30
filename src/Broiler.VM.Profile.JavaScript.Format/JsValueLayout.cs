@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   62
-// Annotated:        62/62
-// Exempt:           121
-// Human-reviewed:   0/62
+// Relevant units:   59
+// Annotated:        59/59
+// Exempt:           118
+// Human-reviewed:   0/59
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         41/41
+// Criteria:         38/38
 // Resource impact:  3/10 max
-// Unverified:       62
+// Unverified:       59
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -384,36 +384,17 @@ public readonly record struct JsValueInstruction(
 // Broiler-Human:        PENDING
 public sealed class JsValueUnitPlan
 {
-    private readonly int[] heights;
-    private readonly int[] depths;
+    private readonly JsUnitLayout layout;
     private readonly JsValueInline[] inline;
     private readonly long[] operands;
-    private readonly int[] residentBase;
-    private readonly int[] residentSlots;
 
     internal JsValueUnitPlan(
-        JsBaselineUnitPlan blocks,
-        int[] heights,
-        int[] depths,
-        JsValueInline[] inline,
-        long[] operands,
-        int argumentWords,
-        int residentWords,
-        int[] residentBase,
-        int[] residentSlots,
-        bool suspends,
-        int unreached)
+        JsBaselineUnitPlan blocks, JsUnitLayout layout, JsValueInline[] inline, long[] operands, bool suspends)
     {
-        Unreached = unreached;
         Blocks = blocks;
-        this.heights = heights;
-        this.depths = depths;
+        this.layout = layout;
         this.inline = inline;
         this.operands = operands;
-        ArgumentWords = argumentWords;
-        ResidentWords = residentWords;
-        this.residentBase = residentBase;
-        this.residentSlots = residentSlots;
         Suspends = suspends;
     }
 
@@ -421,19 +402,19 @@ public sealed class JsValueUnitPlan
     public JsBaselineUnitPlan Blocks { get; }
 
     /// <summary>Which code unit of the image this is the plan of.</summary>
-    public int UnitIndex => Blocks.UnitIndex;
+    public int UnitIndex => layout.UnitIndex;
 
     /// <summary>The offset of the unit's first instruction.</summary>
-    public int First => Blocks.First;
+    public int First => layout.First;
 
     /// <summary>The first offset past the unit.</summary>
-    public int End => Blocks.End;
+    public int End => layout.End;
 
     /// <summary>How many words at the region's start hold the activation's arguments.</summary>
-    public int ArgumentWords { get; }
+    public int ArgumentWords => layout.ArgumentWords;
 
     /// <summary>How many words after the arguments hold resident bindings.</summary>
-    public int ResidentWords { get; }
+    public int ResidentWords => layout.ResidentWords;
 
     /// <summary>The region word the operand stack's first slot is.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=2875C9
@@ -456,40 +437,29 @@ public sealed class JsValueUnitPlan
     // Broiler-Human:        PENDING
     public bool Suspends { get; }
 
-    /// <summary>
-    /// The lowest scope depth no closure, eval, name search or mapped <c>arguments</c> reaches, or the largest integer when every
-    /// depth is reached: whether or not anything is declared at it.
-    /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=9EC458
-    // Broiler-Falsified-If: something outside the activation can hold the record of a depth at or above it
-    // Broiler-Human:        PENDING
-    public int Unreached { get; }
-
     /// <summary>How many slots the record at <paramref name="depth"/> declares, resident or not.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=07DCF2
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E5334B
     // Broiler-Human:        PENDING
-    public int DeclaredSlotsOf(int depth) => (uint)depth < (uint)residentSlots.Length ? residentSlots[depth] : 0;
+    public int DeclaredSlotsOf(int depth) => layout.DeclaredSlotsOf(depth);
 
     /// <summary>How many scope depths the plan describes: one past the deepest the unit reaches.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6CEDCA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3BA4CE
     // Broiler-Human:        PENDING
-    public int Depths => residentBase.Length;
+    public int Depths => layout.Depths;
 
     /// <summary>The operand-stack height before the instruction at <paramref name="pc"/>, or -1 where no instruction starts or none is reached.</summary>
     /// <param name="pc">An offset of the code section.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=782F5C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=76E859
     // Broiler-Falsified-If: it answers a height for an offset outside the unit or not an instruction start, or a height other than the verifier's abstract height there
     // Broiler-Human:        PENDING
-    public int HeightAt(int pc) =>
-        (uint)(pc - First) < (uint)heights.Length ? heights[pc - First] : -1;
+    public int HeightAt(int pc) => layout.HeightAt(pc);
 
     /// <summary>The scope depth before the instruction at <paramref name="pc"/>, or -1 where none is reached.</summary>
     /// <param name="pc">An offset of the code section.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=74F33E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=0C777D
     // Broiler-Falsified-If: it answers a depth other than the verifier's scope depth at a reached instruction
     // Broiler-Human:        PENDING
-    public int DepthAt(int pc) =>
-        (uint)(pc - First) < (uint)depths.Length ? depths[pc - First] : -1;
+    public int DepthAt(int pc) => layout.DepthAt(pc);
 
     /// <summary>What the emitted code does for the instruction at <paramref name="pc"/> itself.</summary>
     /// <param name="pc">An instruction start of the unit.</param>
@@ -501,19 +471,17 @@ public sealed class JsValueUnitPlan
 
     /// <summary>The region word of the first slot of the resident environment at <paramref name="depth"/>, or -1 when it is not resident.</summary>
     /// <param name="depth">A scope depth of the unit.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=941DCD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=3357DC
     // Broiler-Falsified-If: two resident environments share a word, a resident word overlaps the arguments or the operand stack, or a depth a closure, an eval, a with, a name search or a mapped arguments object can reach answers a word
     // Broiler-Human:        PENDING
-    public int ResidentBaseOf(int depth) =>
-        (uint)depth < (uint)residentBase.Length ? residentBase[depth] : -1;
+    public int ResidentBaseOf(int depth) => layout.ResidentBaseOf(depth);
 
     /// <summary>How many region words the resident environment at <paramref name="depth"/> takes, or zero.</summary>
     /// <param name="depth">A scope depth of the unit.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=3D2019
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=8623BF
     // Broiler-Falsified-If: it answers fewer words than an instance of the environment at that depth declares
     // Broiler-Human:        PENDING
-    public int ResidentSlotsOf(int depth) =>
-        ResidentBaseOf(depth) < 0 ? 0 : residentSlots[depth];
+    public int ResidentSlotsOf(int depth) => layout.ResidentSlotsOf(depth);
 
     /// <summary>The operand the instruction's inline template carries: a word, an argument, a region word or a pick depth.</summary>
     /// <param name="pc">An instruction start of the unit.</param>
@@ -669,7 +637,7 @@ public static class JsValueLayout
     /// <param name="residentBindings">Whether any binding may be resident, as the artifact's form byte says.</param>
     /// <param name="plan">The plan, when the answer is <see langword="true"/>.</param>
     /// <param name="refusal">Why there is no plan, when the answer is <see langword="false"/>.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=A03B5A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=28B9CE
     // Broiler-Falsified-If: a plan it answers has a height or depth other than the verifier's at some instruction, a resident depth the remark refuses, or an inline decision for an instruction whose height is not known
     // Broiler-Human:        PENDING
     public static bool TryPlan(
@@ -688,104 +656,17 @@ public static class JsValueLayout
         }
 
         var row = image.Functions[unitIndex];
-        var code = image.Code;
-        var first = blocks.First;
-        var end = blocks.End;
-        var span = end - first;
-        var heights = new int[span];
-        var depths = new int[span];
-        System.Array.Fill(heights, -1);
-        System.Array.Fill(depths, -1);
 
-        if (!Walk(image, unitIndex, first, end, heights, depths, out refusal))
+        if (!JsUnitLayout.TryRead(image, unitIndex, residentBindings, out var layout, out refusal))
         {
             return false;
         }
 
-        var flags = (JsFormat.FunctionFlags)row.Flags;
-        var suspends = (flags & (JsFormat.FunctionFlags.Generator | JsFormat.FunctionFlags.Async)) != 0;
-
-        // ---- residency ---------------------------------------------------------------------------
-        // A GENERATOR'S OR AN ASYNC FUNCTION'S BINDINGS ARE AS RESIDENT AS ANY OTHER UNIT'S since stage JSV-4:
-        // the frame codec carries the resident words into the frame's scope records when the frame
-        // suspends, and back into the region when it resumes.
-        var eligible = residentBindings &&
-            (flags & (JsFormat.FunctionFlags.ProgramBody | JsFormat.FunctionFlags.EvalCode)) == 0;
-        var poisoned = (flags & JsFormat.FunctionFlags.UsesArguments) != 0 ? 0 : -1;
-        var deepest = 0;
-        var slots = new int[JsFormat.CeilingScopeDepth + 2];
-        slots[0] = (int)row.ScopeSlots;
-        var arguments = 0;
-
-        for (var at = first; at < end; at += JsOpcodes.InstructionWidth((JsOpcode)code[at]))
-        {
-            var opcode = (JsOpcode)code[at];
-            var depth = depths[at - first];
-
-            switch (opcode)
-            {
-                case JsOpcode.CallEval or JsOpcode.CallEvalSpread or JsOpcode.PushObjectScope or
-                    JsOpcode.ResolveName or JsOpcode.LoadEvalName or JsOpcode.LoadEvalNameOrUndefined or
-                    JsOpcode.StoreEvalName or JsOpcode.LoadEvalNameWithBase or JsOpcode.DeleteEvalName or
-                    JsOpcode.StoreEvalVariable or JsOpcode.WithBaseObject or
-                    // (Added 2026-12-01, at SJL-15.3's window 1, under the owner's answer 34: an eval variable is made on
-                    // the record itself; the arm ended "JsOpcode.StoreEvalVariable or JsOpcode.WithBaseObject:".)
-                    JsOpcode.SetEvalVariable:
-                    eligible = false;
-                    break;
-
-                case JsOpcode.NewArguments:
-                    poisoned = System.Math.Max(poisoned, 0);
-                    break;
-
-                case JsOpcode.Closure when depth >= 0:
-                    poisoned = System.Math.Max(poisoned, depth);
-                    break;
-
-                case JsOpcode.PushScope when depth >= 0 && depth + 1 < slots.Length:
-                    slots[depth + 1] = System.Math.Max(slots[depth + 1], (int)Operand(code, at, opcode));
-                    deepest = System.Math.Max(deepest, depth + 1);
-                    break;
-
-                case JsOpcode.CopyScope when depth >= 0 && depth < slots.Length:
-                    slots[depth] = System.Math.Max(slots[depth], (int)Operand(code, at, opcode));
-                    break;
-
-                case JsOpcode.LoadArgument when heights[at - first] >= 0:
-                    var argument = (int)Operand(code, at, opcode);
-
-                    if (argument < ArgumentCeiling)
-                    {
-                        arguments = System.Math.Max(arguments, argument + 1);
-                    }
-
-                    break;
-            }
-
-            deepest = System.Math.Max(deepest, depth);
-        }
-
-        var residentBase = new int[deepest + 1];
-        var residentSlots = new int[deepest + 1];
-        var resident = 0L;
-
-        for (var depth = 0; depth <= deepest; depth++)
-        {
-            residentBase[depth] = -1;
-            residentSlots[depth] = slots[depth];
-
-            if (eligible && depth > poisoned && slots[depth] > 0)
-            {
-                residentBase[depth] = arguments + (int)resident;
-                resident += slots[depth];
-            }
-        }
-
-        if (resident > ResidentCeiling)
-        {
-            System.Array.Fill(residentBase, -1);
-            resident = 0;
-        }
+        var code = image.Code;
+        var first = layout.First;
+        var end = layout.End;
+        var span = end - first;
+        var suspends = ((JsFormat.FunctionFlags)row.Flags & (JsFormat.FunctionFlags.Generator | JsFormat.FunctionFlags.Async)) != 0;
 
         // ---- the inline decision -----------------------------------------------------------------
         var inline = new JsValueInline[span];
@@ -795,21 +676,19 @@ public static class JsValueLayout
         {
             var local = at - first;
 
-            if (heights[local] < 0)
+            if (layout.HeightAt(at) < 0)
             {
                 continue;
             }
 
             var opcode = (JsOpcode)code[at];
             var operand = Operand(code, at, opcode);
-            var (kind, value) = Decide(image, opcode, operand, depths[local], residentBase, slots, arguments);
+            var (kind, value) = Decide(image, opcode, operand, layout.DepthAt(at), layout);
             inline[local] = kind;
             operands[local] = value;
         }
 
-        plan = new JsValueUnitPlan(
-            blocks, heights, depths, inline, operands, arguments, (int)resident, residentBase, residentSlots, suspends,
-            eligible ? poisoned + 1 : int.MaxValue);
+        plan = new JsValueUnitPlan(blocks, layout, inline, operands, suspends);
 
         refusal = string.Empty;
         return true;
@@ -850,151 +729,10 @@ public static class JsValueLayout
         return builder.Finish();
     }
 
-    // ---- the walk ----------------------------------------------------------------------------------
-
-    /// <summary>The verifier's abstract pass over one unit: the operand height and scope depth at every instruction.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=7D275C
-    // Broiler-Falsified-If: it answers a height or depth at an instruction other than the verifier's, or accepts a join of two different states
-    // Broiler-Human:        PENDING
-    private static bool Walk(
-        JsNativeProgramImage image, int unitIndex, int first, int end, int[] heights, int[] depths, out string refusal)
-    {
-        var code = image.Code;
-        var pending = new System.Collections.Generic.Stack<int>();
-
-        if (!Seed(first, 0, 0, first, heights, depths, pending, out refusal))
-        {
-            return false;
-        }
-
-        foreach (var region in image.Regions)
-        {
-            if (region.FunctionIndex == (uint)unitIndex &&
-                !Seed((int)region.HandlerOffset, (int)region.StackHeight + 1, (int)region.ScopeDepth, first, heights, depths, pending, out refusal))
-            {
-                return false;
-            }
-        }
-
-        while (pending.Count != 0)
-        {
-            var at = pending.Pop();
-
-            while (true)
-            {
-                var opcode = (JsOpcode)code[at];
-                var width = JsOpcodes.InstructionWidth(opcode);
-                var operand = Operand(code, at, opcode);
-                var height = heights[at - first];
-                var depth = depths[at - first];
-
-                if (!JsOpcodes.TryDescribe(opcode, operand, out var pops, out var pushes) || height < pops)
-                {
-                    refusal = "the `" + opcode + "` at " + at + " pops more than its height holds";
-                    return false;
-                }
-
-                var after = height - pops + pushes;
-                var afterDepth = opcode switch
-                {
-                    JsOpcode.PushScope or JsOpcode.PushObjectScope => depth + 1,
-                    JsOpcode.PopScope => depth - 1,
-                    _ => depth,
-                };
-
-                if (JsOpcodes.HasCodeTarget(opcode))
-                {
-                    var targetHeight = opcode switch
-                    {
-                        JsOpcode.ForInNext or JsOpcode.IterateNext or
-                            JsOpcode.IterateCloseAsync or JsOpcode.DisposeStep => height - 1,
-                        JsOpcode.IterateAwaitStep => height - 2,
-                        _ => after,
-                    };
-
-                    if (!Seed((int)operand, targetHeight, afterDepth, first, heights, depths, pending, out refusal))
-                    {
-                        return false;
-                    }
-                }
-
-                if (JsOpcodes.IsTerminal(opcode))
-                {
-                    break;
-                }
-
-                var next = at + width;
-
-                if (next >= end)
-                {
-                    refusal = "the `" + opcode + "` at " + at + " falls off the end of its unit";
-                    return false;
-                }
-
-                if (heights[next - first] < 0)
-                {
-                    heights[next - first] = after;
-                    depths[next - first] = afterDepth;
-                    at = next;
-                    continue;
-                }
-
-                if (heights[next - first] != after || depths[next - first] != afterDepth)
-                {
-                    refusal = "two paths reach " + next + " with different operand heights or scope depths";
-                    return false;
-                }
-
-                break;
-            }
-        }
-
-        refusal = string.Empty;
-        return true;
-    }
-
-    /// <summary>Records the state at an offset the walk has not reached, or checks it against the one it has.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=732B2F
-    // Broiler-Falsified-If: it records a state at an offset outside the unit, or accepts a second state that differs from the first
-    // Broiler-Human:        PENDING
-    private static bool Seed(
-        int at,
-        int height,
-        int depth,
-        int first,
-        int[] heights,
-        int[] depths,
-        System.Collections.Generic.Stack<int> pending,
-        out string refusal)
-    {
-        var local = at - first;
-
-        if ((uint)local >= (uint)heights.Length || height < 0 || depth < 0)
-        {
-            refusal = "the walk reaches " + at + " outside its unit or below an empty stack";
-            return false;
-        }
-
-        if (heights[local] < 0)
-        {
-            heights[local] = height;
-            depths[local] = depth;
-            pending.Push(at);
-            refusal = string.Empty;
-            return true;
-        }
-
-        refusal = heights[local] == height && depths[local] == depth
-            ? string.Empty
-            : "two paths reach " + at + " with different operand heights or scope depths";
-
-        return refusal.Length == 0;
-    }
-
     // ---- the inline set ----------------------------------------------------------------------------
 
     /// <summary>What the emitted code does for one reached instruction, and the operand its template carries.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=DF103D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=EA5E93
     // Broiler-Falsified-If: an instruction outside the pure set is given an inline kind, or a scoped instruction is inline for a binding that is not resident
     // Broiler-Human:        PENDING
     private static (JsValueInline Kind, long Operand) Decide(
@@ -1002,9 +740,7 @@ public static class JsValueLayout
         JsOpcode opcode,
         uint operand,
         int depth,
-        int[] residentBase,
-        int[] slots,
-        int arguments)
+        JsUnitLayout layout)
     {
         switch (opcode)
         {
@@ -1027,7 +763,7 @@ public static class JsValueLayout
                 when operand < (uint)image.ConstantIsNumber.Length && image.ConstantIsNumber[operand]:
                 return (JsValueInline.LoadWord, unchecked((long)JsWord.FromNumber(image.ConstantValues[operand])));
 
-            case JsOpcode.LoadArgument when operand < (uint)arguments:
+            case JsOpcode.LoadArgument when operand < (uint)layout.ArgumentWords:
                 return (JsValueInline.LoadArgument, operand);
 
             case JsOpcode.LoadScoped or JsOpcode.StoreScoped or JsOpcode.InitialiseScoped:
@@ -1036,13 +772,12 @@ public static class JsValueLayout
                 var slot = (int)(operand & 0xFFFF);
                 var target = depth - hops;
 
-                if (target < 0 || target >= residentBase.Length || residentBase[target] < 0 ||
-                    slot >= slots[target])
+                if (layout.ResidentBaseOf(target) < 0 || slot >= layout.DeclaredSlotsOf(target))
                 {
                     return (JsValueInline.None, 0);
                 }
 
-                var word = residentBase[target] + slot;
+                var word = layout.ResidentBaseOf(target) + slot;
 
                 return (opcode switch
                 {
@@ -1056,7 +791,7 @@ public static class JsValueLayout
             // to capture the turn's values, a resident environment has no closure, and its words carry
             // the values into the next turn exactly as the copy's slots would. `Copy` charges nothing of
             // its own, so the instruction's one unit is the whole charge.
-            case JsOpcode.CopyScope when depth >= 0 && depth < residentBase.Length && residentBase[depth] >= 0:
+            case JsOpcode.CopyScope when layout.ResidentBaseOf(depth) >= 0:
                 return (JsValueInline.Nop, 0);
 
             case JsOpcode.Pop:

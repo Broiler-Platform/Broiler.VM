@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   69
-// Annotated:        69/69
+// Relevant units:   70
+// Annotated:        70/70
 // Exempt:           18
-// Human-reviewed:   0/69
+// Human-reviewed:   0/70
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         19/18
 // Resource impact:  3/10 max
-// Unverified:       69
+// Unverified:       70
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -653,7 +653,8 @@ internal sealed class JsUniversalState(JsProgram program, JsUniversalCode code, 
 
     private JsNativeProgramImage? image;
 
-    private JsBaselineHandlerOffsets? handlers;
+    // The room steps are written in before a unit keeps its own: whoever writes a unit takes it, and leaves it for the next.
+    private List<UbcCellStep>? room;
 
     internal JsProgram Program { get; } = program;
 
@@ -718,7 +719,7 @@ internal sealed class JsUniversalState(JsProgram program, JsUniversalCode code, 
     }
 
     /// <summary>Lets go of the steps, which only writing the code reads.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6BAEBD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3E61A2
     // Broiler-Human:        PENDING
     internal void Written()
     {
@@ -726,9 +727,11 @@ internal sealed class JsUniversalState(JsProgram program, JsUniversalCode code, 
         {
             unit?.Drop();
         }
+
+        Volatile.Write(ref room, null);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=581B88
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=ABAE96
     // Broiler-Falsified-If: two calls for one unit answer different steps
     // Broiler-Human:        PENDING
     private JsCellUnit? Lower(int unit)
@@ -743,8 +746,25 @@ internal sealed class JsUniversalState(JsProgram program, JsUniversalCode code, 
         }
 
         var read = image ??= Image();
-        var grouped = handlers ??= JsBaselineBlocks.GroupHandlerOffsets(read);
-        return JsCellLowering.Lower(read, Program.Names, unit, grouped.Of(unit), words ? Code.RowsFrom[unit] : -1, typed && !words ? Costs(unit) : null);
+        var taken = Interlocked.Exchange(ref room, null) ?? new List<UbcCellStep>(Longest() / 2);
+        var made = JsCellLowering.Lower(read, Program.Names, unit, words ? Code.RowsFrom[unit] : -1, typed && !words ? Costs(unit) : null, taken);
+        Volatile.Write(ref room, taken);
+        return made;
+    }
+
+    /// <summary>The length of the longest unit's code, of whose bytes at most every other begins a step.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=36EEA2
+    // Broiler-Human:        PENDING
+    private int Longest()
+    {
+        var longest = 0;
+
+        foreach (var function in Program.Functions)
+        {
+            longest = Math.Max(longest, (int)function.CodeLength);
+        }
+
+        return longest;
     }
 
     /// <summary>What the unit's instructions cost in its typed body.</summary>

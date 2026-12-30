@@ -425,12 +425,13 @@ internal sealed class JsTypedCosts
 internal sealed class JsCellLowering
 {
     private readonly JsNativeProgramImage image;
-    private readonly JsValueUnitPlan plan;
+    private readonly JsUnitLayout plan;
     private readonly byte[] code;
     private readonly int first;
     private readonly int end;
 
-    private readonly List<UbcCellStep> steps = [];
+    // The steps, in a list the units of a program take turns with: a step is large, and a list grown for each unit cost several times what is kept.
+    private readonly List<UbcCellStep> steps;
     private readonly List<JsCellLoad> loads = [];
     private readonly List<int[]> operands = [];
     private readonly List<int> sites = [];
@@ -473,10 +474,12 @@ internal sealed class JsCellLowering
 
     private readonly List<long> stamps = [];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7EF503
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3E8A76
     // Broiler-Human:        PENDING
-    private JsCellLowering(JsNativeProgramImage image, string[] names, JsValueUnitPlan plan, int cellsFrom)
+    private JsCellLowering(JsNativeProgramImage image, string[] names, JsUnitLayout plan, int cellsFrom, List<UbcCellStep> room)
     {
+        room.Clear();
+        steps = room;
         this.names = names;
         this.image = image;
         this.plan = plan;
@@ -494,23 +497,23 @@ internal sealed class JsCellLowering
     }
 
     /// <summary>The unit over cells, or null for one whose layout has no plan.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=D3215C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=35903A
     // Broiler-Falsified-If: it depends on anything but the program
     // Broiler-Human:        PENDING
-    internal static JsCellUnit? Lower(JsNativeProgramImage image, string[] names, int unit, ReadOnlySpan<uint> handlers, int handsOver, JsTypedCosts? typed)
+    internal static JsCellUnit? Lower(JsNativeProgramImage image, string[] names, int unit, int handsOver, JsTypedCosts? typed, List<UbcCellStep> room)
     {
         var row = image.Functions[unit];
 
         // A FRAME THAT SUSPENDS KEEPS ITS BINDINGS IN ITS RECORDS, where they are when it comes back.
         var suspends = ((JsFormat.FunctionFlags)row.Flags & (JsFormat.FunctionFlags.Generator | JsFormat.FunctionFlags.Async)) != 0;
 
-        if (row.CodeLength > MostCode || !JsValueLayout.TryPlan(image, unit, handlers, !suspends, out var plan, out _))
+        if (row.CodeLength > MostCode || !JsUnitLayout.TryRead(image, unit, !suspends, out var plan, out _))
         {
             return null;
         }
 
         // Every activation is as large as its unit's cells, so a unit with very many bindings keeps them in records.
-        if (typed is null && plan.ResidentWords > MostBindings && !JsValueLayout.TryPlan(image, unit, handlers, false, out plan, out _))
+        if (typed is null && plan.ResidentWords > MostBindings && !JsUnitLayout.TryRead(image, unit, false, out plan, out _))
         {
             return null;
         }
@@ -526,7 +529,7 @@ internal sealed class JsCellLowering
             }
         }
 
-        var lowering = new JsCellLowering(image, names, plan, from);
+        var lowering = new JsCellLowering(image, names, plan, from, room);
         lowering.Leaders();
         lowering.HandsOn((JsFormat.FunctionFlags)row.Flags, (int)row.ParameterCount);
         lowering.Bound((int)row.ParameterCount, ((JsFormat.FunctionFlags)row.Flags & JsFormat.FunctionFlags.BindsParameters) != 0);

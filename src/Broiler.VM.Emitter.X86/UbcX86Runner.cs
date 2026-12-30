@@ -62,7 +62,7 @@ internal sealed class UbcX86Program(X86Code code)
     private UbcMappedCode? mapped;
 
     /// <summary>The address of the entering routine, or zero when the code cannot be mapped.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=E2B8D9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=DA199B
     // Broiler-Falsified-If: the bytes are mapped twice for one program, or a page other than an executable copy of them is answered
     // Broiler-Human:        PENDING
     internal nint Map(UbcCodeMapper mapper)
@@ -72,7 +72,15 @@ internal sealed class UbcX86Program(X86Code code)
             return ready.Address;
         }
 
-        if (mapper(code.Bytes) is not { } fresh)
+        var bytes = code.Bytes;
+
+        if (bytes.IsEmpty)
+        {
+            // Someone else has just mapped it, and let go of the bytes after that.
+            return Volatile.Read(ref mapped)?.Address ?? 0;
+        }
+
+        if (mapper(bytes) is not { } fresh)
         {
             return 0;
         }
@@ -83,6 +91,8 @@ internal sealed class UbcX86Program(X86Code code)
             return raced.Address;
         }
 
+        // The code runs where it was mapped, and the room it was written into is not needed after that.
+        code.Drop();
         return fresh.Address;
     }
 

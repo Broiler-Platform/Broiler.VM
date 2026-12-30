@@ -29,7 +29,7 @@ public sealed partial class JsCompiler
 
     // ---- assembly ------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=6C6EF0
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=55B3E5
     // Broiler-Human:        PENDING
     private byte[] Assemble()
     {
@@ -45,9 +45,14 @@ public sealed partial class JsCompiler
         // keeps it in the section and the constants appended after the code's own (JSD-0037).
         var sourceRows = new List<(uint FunctionIndex, uint TextConstant, uint Start, uint Length)>();
 
+        // Every function names the whole text it stands in, so a text is encoded once and not once a function: with one
+        // encoding each, assembling a program cost its length times the number of its functions.
+        var sourceTexts = new ushort?[sources.Count];
+
         foreach (var (unit, span) in Enumerable.OrderBy(sourceSpans, static pair => pair.Key))
         {
-            sourceRows.Add(((uint)unit, StringConstant(sources[span.Source]), (uint)span.Start, (uint)(span.End - span.Start)));
+            var text = sourceTexts[span.Source] ??= StringConstant(sources[span.Source]);
+            sourceRows.Add(((uint)unit, text, (uint)span.Start, (uint)(span.End - span.Start)));
         }
 
         // THE EVAL SCOPE MAP INTERNS NAMES TOO, for the same reason and with the same consequence:

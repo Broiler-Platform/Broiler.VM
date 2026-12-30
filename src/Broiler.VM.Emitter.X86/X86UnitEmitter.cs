@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   59
-// Annotated:        59/59
+// Relevant units:   61
+// Annotated:        61/61
 // Exempt:           24
-// Human-reviewed:   0/59
+// Human-reviewed:   0/61
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         41/41
 // Resource impact:  3/10 max
-// Unverified:       59
+// Unverified:       61
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -23,9 +23,9 @@ using Broiler.VM.Ubc;
 namespace Broiler.VM.Emitter.X86;
 
 /// <summary>The emitted bytes of a program, and where in them execution may enter.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=B42150
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4C7D78
 // Broiler-Human:        PENDING
-internal sealed class X86Code(byte[] bytes, int[] units, int[][] entries, int[][] steps, int[] fronts, int[] stubs)
+internal sealed class X86Code(byte[] room, int length, int[] units, int[][] entries, int[][] steps, int[] fronts, int[] stubs)
 {
     /// <summary>Per unit written over cells, where a call from emitted code enters, or minus one.</summary>
     internal int[] Fronts { get; } = fronts;
@@ -36,10 +36,18 @@ internal sealed class X86Code(byte[] bytes, int[] units, int[][] entries, int[][
     /// <summary>Per unit written over cells, the offset execution may arrive at a step, or minus one.</summary>
     internal int[][] Steps { get; } = steps;
 
-    /// <summary>The bytes. Offset zero is the routine managed code enters through.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=245A48
+    // One reference, so that whoever reads it while it is let go of has all of the bytes or none.
+    private byte[]? room = room;
+
+    /// <summary>The bytes, or none once they were let go of. Offset zero is the routine managed code enters through.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1374D2
     // Broiler-Human:        PENDING
-    internal byte[] Bytes { get; } = bytes;
+    internal ReadOnlySpan<byte> Bytes => room is { } written ? written.AsSpan(0, length) : default;
+
+    /// <summary>Lets go of the bytes, once they lie where they run.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=F9DDDD
+    // Broiler-Human:        PENDING
+    internal void Drop() => room = null;
 
     /// <summary>Per unit, where its code begins.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=660F3B
@@ -227,13 +235,18 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>Writes every unit of <paramref name="program"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=029B3F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=C17DD5
     // Broiler-Falsified-If: two calls over one program answer different bytes
     // Broiler-Human:        PENDING
     internal static X86Code? Emit(UbcVerifiedProgram program, bool windows, int alignment, ulong bound = 0, Predicate<ulong>? pays = null)
     {
         var emitter = new X86UnitEmitter(windows);
-        emitter.asm.Room(checked((int)bound));
+
+        if (bound != 0 && !emitter.asm.Room(checked((int)bound), pays))
+        {
+            return null;
+        }
+
         var units = new int[program.Units.Length];
         var entries = new int[units.Length][];
         var steps = new int[units.Length][];
@@ -244,6 +257,7 @@ internal sealed class X86UnitEmitter
 
         for (var unit = 0; unit < units.Length; unit++)
         {
+            var mark = emitter.asm.Mark;
             emitter.asm.Align(alignment);
             units[unit] = emitter.asm.Position;
             var written = source?.Unit(unit);
@@ -258,18 +272,20 @@ internal sealed class X86UnitEmitter
                 steps[unit] = cells!.Write(written);
                 fronts[unit] = written.Front is { } front ? cells.Write(front) : -1;
             }
+
+            // No unit's code jumps into the middle of another's.
+            emitter.asm.Release(mark);
         }
 
         cells?.Common();
         emitter.End();
 
-        // The finished code is a second array, of a length that is known now.
-        if (pays is not null && !pays((ulong)emitter.asm.Position))
+        if (emitter.asm.Refused)
         {
             return null;
         }
 
-        return new X86Code(emitter.asm.Finish(), units, entries, steps, fronts, cells?.StubAt ?? []);
+        return new X86Code(emitter.asm.Finish(), emitter.asm.Position, units, entries, steps, fronts, cells?.StubAt ?? []);
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=4DF65D
@@ -380,7 +396,7 @@ internal sealed class X86UnitEmitter
     // Broiler-Human:        PENDING
     private static bool OnlyWords(UbcUnitCode unit) => unit.ValueLocals == 0 && unit.Unit.MaxValueHeight == 0;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=91D696
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=E12E49
     // Broiler-Falsified-If: an instruction control can reach has no code, or code reads a word above the height the walk proved
     // Broiler-Human:        PENDING
     private int[] Unit(UbcVerifiedProgram program, UbcUnitCode unit, int written)
@@ -394,10 +410,12 @@ internal sealed class X86UnitEmitter
         pending = untested = 0;
         Prologue(unit);
 
+        Array.Fill(entries, -1);
+        var named = asm.Labels(labels.Length);
+
         for (var index = 0; index < labels.Length; index++)
         {
-            labels[index] = asm.Label();
-            entries[index] = -1;
+            labels[index] = named + index;
         }
 
         for (var index = 0; index < written; index++)
@@ -514,7 +532,7 @@ internal sealed class X86UnitEmitter
     }
 
     /// <summary>A length no emission of <paramref name="program"/> passes, found without writing it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=E53C5E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2A0211
     // Broiler-Falsified-If: an emission is longer than it
     // Broiler-Human:        PENDING
     internal static ulong Bound(UbcVerifiedProgram program)
@@ -527,10 +545,12 @@ internal sealed class X86UnitEmitter
 
         var source = program.FamilyState as IUbcCellSource;
         var uses = 0UL;
+        var calls = new bool[source?.Routines ?? 0];
 
         if (source is not null)
         {
-            bound += 32;
+            bound += X86CellEmitter.OnceBytes;
+            calls[source.SettleRoutine] = true;
         }
 
         foreach (var unit in program.Units)
@@ -539,6 +559,7 @@ internal sealed class X86UnitEmitter
             {
                 bound += 16 + X86CellEmitter.Bound(written);
                 uses |= X86CellEmitter.Uses(written);
+                X86CellEmitter.Calls(written, calls);
 
                 if (!written.Beside)
                 {
@@ -566,7 +587,7 @@ internal sealed class X86UnitEmitter
             bound += Site * ((cost / DebtThreshold) + 1);
         }
 
-        return bound + (indirectly ? 8 + (8UL * (ulong)program.Units.Length) : 0) + X86CellEmitter.Common(uses);
+        return bound + (indirectly ? 8 + (8UL * (ulong)program.Units.Length) : 0) + X86CellEmitter.Common(uses, calls);
     }
 
     /// <summary>The longest sequence an inline instruction is written as, its stubs with it, but for the slots it moves.</summary>

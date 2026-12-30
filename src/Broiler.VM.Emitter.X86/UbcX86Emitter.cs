@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   25
-// Annotated:        25/25
+// Relevant units:   26
+// Annotated:        26/26
 // Exempt:           1
-// Human-reviewed:   0/25
+// Human-reviewed:   0/26
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         10/10
+// Criteria:         11/11
 // Resource impact:  4/10 max
-// Unverified:       25
+// Unverified:       26
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -41,9 +41,9 @@ namespace Broiler.VM.Emitter.X86;
 public static class UbcX86Emitter
 {
     /// <summary>The emitter's semantic version: it moves whenever a program's emission does.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0B3C64
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=162154
     // Broiler-Human:        PENDING
-    public const int SemanticVersion = 6;
+    public const int SemanticVersion = 7;
 
     /// <summary>The form under the System V convention.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B1C913
@@ -193,7 +193,30 @@ public static class UbcX86Emitter
     internal static X86Code? Write(UbcVerifiedProgram program, string identity, ulong bound, Predicate<ulong>? pays) =>
         X86UnitEmitter.Emit(program, string.Equals(identity, Windows, StringComparison.Ordinal), Alignment, bound, pays);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=0FB967
+    /// <summary>Whether an emission is what <see cref="Section"/> makes of the code just written, without another copy of it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=1794D7
+    // Broiler-Falsified-If: an emission is admitted that differs from the code in a byte, a symbol or a field
+    // Broiler-Human:        PENDING
+    internal static bool Same(UbcVerifiedProgram program, X86Code code, UbcEmission emission)
+    {
+        if (emission.EmitterVersion != SemanticVersion || emission.Alignment != Alignment || emission.ShapeHash != Shape(program.Table) ||
+            emission.Symbols.Length != code.Units.Length || !emission.Bytes.AsSpan().SequenceEqual(code.Bytes))
+        {
+            return false;
+        }
+
+        for (var unit = 0; unit < code.Units.Length; unit++)
+        {
+            if (emission.Symbols[unit] != new UbcSymbol((uint)unit, (uint)code.Units[unit]))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=D5306D
     // Broiler-Human:        PENDING
     internal static UbcEmission Section(UbcVerifiedProgram program, string identity, X86Code code)
     {
@@ -206,7 +229,7 @@ public static class UbcX86Emitter
 
         return new UbcEmission(
             identity, SemanticVersion, Alignment, Shape(program.Table),
-            System.Runtime.InteropServices.ImmutableCollectionsMarshal.AsImmutableArray(code.Bytes), symbols.MoveToImmutable());
+            [.. code.Bytes], symbols.MoveToImmutable());
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0B2014
@@ -266,12 +289,12 @@ internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
     // Broiler-Human:        PENDING
     private const ulong MapsPerInstruction = 24;
 
-    // What a step over cells takes in memory: its record, held twice while a unit is written, over steps no more than half as many as they may be.
+    // What a step over cells takes in memory: its record, in the room units are written in and in the unit's own, over steps no more than half as many as they may be.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C0DE6D
     // Broiler-Human:        PENDING
     private const ulong BytesPerStep = 96;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=7DA71F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=62DF9B
     // Broiler-Falsified-If: it admits an emission one byte of which this assembly would not have written for the program
     // Broiler-Human:        PENDING
     public bool TryAdmit(
@@ -323,27 +346,14 @@ internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
             return false;
         }
 
-        // The code is held twice: while it is written, in room for the longest it can be, which is charged before any is made; and
-        // finished, which is charged when its length is known and before it is made. The bound is over every sequence the emitter has.
+        // The code is held in the room it is written into, which is charged before it is made: three quarters of the longest it can be, and that as well where it
+        // turns out to need it. The bound is over every sequence the emitter has.
         var bound = X86UnitEmitter.Bound(program);
 
-        if (bound > int.MaxValue || !meter.TryCharge(VmBudgetDimension.AllocatedBytes, bound))
+        if (bound > int.MaxValue || UbcX86Emitter.Write(program, identity, bound, length => meter.TryCharge(VmBudgetDimension.AllocatedBytes, length)) is not { } code)
         {
             exhausted = VmBudgetDimension.AllocatedBytes;
             return false;
-        }
-
-        var code = UbcX86Emitter.Write(program, identity, bound, length => meter.TryCharge(VmBudgetDimension.AllocatedBytes, length));
-
-        if (code is null)
-        {
-            exhausted = VmBudgetDimension.AllocatedBytes;
-            return false;
-        }
-
-        if ((ulong)code.Bytes.Length > bound)
-        {
-            throw new InvalidOperationException("an emission is longer than what was charged for it");
         }
 
         if (emission.Bytes.Length == 0)
@@ -358,12 +368,7 @@ internal sealed class UbcX86Verifier(string identity) : IUbcFormVerifier
             return true;
         }
 
-        var expected = UbcX86Emitter.Section(program, identity, code);
-
-        if (emission.EmitterVersion != expected.EmitterVersion || emission.Alignment != expected.Alignment ||
-            emission.ShapeHash != expected.ShapeHash ||
-            !emission.Symbols.AsSpan().SequenceEqual(expected.Symbols.AsSpan()) ||
-            !emission.Bytes.AsSpan().SequenceEqual(expected.Bytes.AsSpan()))
+        if (!UbcX86Emitter.Same(program, code, emission))
         {
             return false;
         }

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   57
-// Annotated:        57/57
+// Relevant units:   59
+// Annotated:        59/59
 // Exempt:           29
-// Human-reviewed:   0/57
+// Human-reviewed:   0/59
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         15/15
+// Criteria:         16/15
 // Resource impact:  4/10 max
-// Unverified:       57
+// Unverified:       59
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -215,6 +215,11 @@ internal sealed class JsUniversalTyping
     // Broiler-Human:        PENDING
     private const long AllowanceCeiling = 4_000_000;
 
+    // How many word instructions a loop has to have for each of the engine's.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BC0875
+    // Broiler-Human:        PENDING
+    private const int WordsForEach = 12;
+
     // Whether the pass that is running widened anything, so that another has to follow it.
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=80B2F7
     // Broiler-Falsified-If: a pass that changed a type or a demand leaves it unset
@@ -253,14 +258,15 @@ internal sealed class JsUniversalTyping
     }
 
     /// <summary>A typed body, ready to be written, and the parameters it assumes to be Numbers.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=0BA581
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=8C6D96
     // Broiler-Human:        PENDING
     internal static bool TryType(JsArtifactImage image, int unit, int[] heights, out JsUniversalTyping body)
     {
         body = null!;
         var row = image.Functions[unit];
 
-        if (!Qualifies(image, row, heights, out var computes))
+        // What no type can make worth writing is found out from the code alone, and nothing is solved for it.
+        if (!Qualifies(image, row, heights) || !Hopeful(image, row, heights))
         {
             return false;
         }
@@ -293,7 +299,7 @@ internal sealed class JsUniversalTyping
         }
 
         // A body with no word in it anywhere would be the untyped body at twice the size.
-        return computes && body.Worthwhile();
+        return body.Worthwhile();
     }
 
     /// <summary>The parameters the body may only run with when they are Numbers.</summary>
@@ -303,12 +309,12 @@ internal sealed class JsUniversalTyping
 
     // ---- what qualifies ------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=40B0CC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=20B3C3
     // Broiler-Falsified-If: a function whose own scope records something outside the activation can reach qualifies
     // Broiler-Human:        PENDING
-    private static bool Qualifies(JsArtifactImage image, JsFunctionRow row, int[] heights, out bool computes)
+    private static bool Qualifies(JsArtifactImage image, JsFunctionRow row, int[] heights)
     {
-        computes = false;
+        var computes = false;
         var loops = false;
 
         const JsFormat.FunctionFlags Excluded =
@@ -323,14 +329,6 @@ internal sealed class JsUniversalTyping
 
         var start = row.CodeOffset;
         var end = start + row.CodeLength;
-
-        foreach (var region in image.ExceptionRegions)
-        {
-            if (region.HandlerOffset >= start && region.HandlerOffset < end)
-            {
-                return false;
-            }
-        }
 
         for (var at = (int)start; at < (int)end; at++)
         {
@@ -353,8 +351,81 @@ internal sealed class JsUniversalTyping
                 JsOpcode.Decrement or JsOpcode.LessThan or JsOpcode.LessThanOrEqual or JsOpcode.GreaterThan or JsOpcode.GreaterThanOrEqual;
         }
 
-        computes &= loops;
+        if (!computes || !loops)
+        {
+            return false;
+        }
+
+        foreach (var region in image.ExceptionRegions)
+        {
+            if (region.HandlerOffset >= start && region.HandlerOffset < end)
+            {
+                return false;
+            }
+        }
+
         return true;
+    }
+
+    /// <summary>Whether the unit's loops could be arithmetic nearly throughout, if every slot that may hold a word held one.</summary>
+    /// <remarks>
+    /// It is <see cref="Worthwhile"/> with the most words and the fewest calls into the engine any types could give, so it answers false for no body
+    /// that one would keep.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7BD9B4
+    // Broiler-Falsified-If: it answers false for a unit whose solved body is worthwhile
+    // Broiler-Human:        PENDING
+    private static bool Hopeful(JsArtifactImage image, JsFunctionRow row, int[] heights)
+    {
+        var start = (int)row.CodeOffset;
+        var end = start + (int)row.CodeLength;
+        var opened = new int[end - start + 1];
+
+        for (var at = start; at < end; at++)
+        {
+            if (heights[at] >= 0 && JsOpcodes.HasCodeTarget((JsOpcode)image.Code[at]) &&
+                JsValueWindows.Operand(image.Code, at, (JsOpcode)image.Code[at]) is var target && target <= (uint)at)
+            {
+                opened[(int)target - start]++;
+                opened[at - start + 1]--;
+            }
+        }
+
+        long words = 0, engine = 0;
+
+        for (int at = start, loops = 0; at < end; at++)
+        {
+            loops += opened[at - start];
+
+            if (loops == 0 || heights[at] < 0)
+            {
+                continue;
+            }
+
+            switch ((JsOpcode)image.Code[at])
+            {
+                // Shuffles, scopes and bindings are neither, or are the engine's where the binding is outside the function.
+                case JsOpcode.Pop or JsOpcode.Duplicate or JsOpcode.DuplicateTwo or JsOpcode.Swap or JsOpcode.Pick or JsOpcode.Nop or JsOpcode.CopyScope or
+                    JsOpcode.PushScope or JsOpcode.PopScope or JsOpcode.LoadScoped or JsOpcode.StoreScoped or JsOpcode.InitialiseScoped:
+                    break;
+
+                // What some types make a word, or a jump on one.
+                case JsOpcode.LoadTrue or JsOpcode.LoadFalse or JsOpcode.LoadConstant or JsOpcode.Add or JsOpcode.Subtract or JsOpcode.Multiply or JsOpcode.Divide or
+                    JsOpcode.Remainder or JsOpcode.Exponent or JsOpcode.BitwiseOr or JsOpcode.BitwiseAnd or JsOpcode.BitwiseXor or JsOpcode.ShiftLeft or
+                    JsOpcode.ShiftRight or JsOpcode.ShiftRightUnsigned or JsOpcode.Increment or JsOpcode.Decrement or JsOpcode.ToNumeric or JsOpcode.Negate or
+                    JsOpcode.ToNumber or JsOpcode.LessThan or JsOpcode.LessThanOrEqual or JsOpcode.GreaterThan or JsOpcode.GreaterThanOrEqual or
+                    JsOpcode.StrictEquals or JsOpcode.StrictNotEquals or JsOpcode.LooseEquals or JsOpcode.LooseNotEquals or JsOpcode.Not or
+                    JsOpcode.JumpIfFalse or JsOpcode.JumpIfTrue or JsOpcode.Return or JsOpcode.Jump:
+                    words++;
+                    break;
+
+                default:
+                    engine++;
+                    break;
+            }
+        }
+
+        return words != 0 && engine * WordsForEach <= words;
     }
 
     /// <summary>The instructions whose arm touches nothing of the scope list but what this file translates.</summary>
@@ -861,11 +932,10 @@ internal sealed class JsUniversalTyping
     /// own steps, where the untyped body stays in the engine's loop. So a loop has to have many word instructions
     /// for each of the engine's before typing it is a saving.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=E556DE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=629249
     // Broiler-Human:        PENDING
     private bool Worthwhile()
     {
-        const int WordsForEach = 12;
         var looped = new bool[end - start];
 
         foreach (var at in states.Keys)

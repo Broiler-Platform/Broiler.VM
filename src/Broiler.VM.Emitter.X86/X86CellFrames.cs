@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   33
-// Annotated:        33/33
+// Relevant units:   38
+// Annotated:        38/38
 // Exempt:           3
-// Human-reviewed:   0/33
+// Human-reviewed:   0/38
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         12/12
-// Resource impact:  0/10 max
-// Unverified:       33
+// Criteria:         16/15
+// Resource impact:  1/10 max
+// Unverified:       38
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -38,9 +38,9 @@ internal sealed partial class X86CellEmitter
     // Broiler-Human:        PENDING
     private const int Rdx = 2, R8 = 8, R9 = 9, R10 = 10, R11 = 11, R15 = 15;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CE56A3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=689B42
     // Broiler-Human:        PENDING
-    private const ulong PlaceBytes = 40, LinkBytes = 48, EnterBytes = 288, LeaveBytes = 96;
+    private const ulong PlaceBytes = 40, LinkBytes = 48, EnterBytes = 320, LeaveBytes = 72;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2A2B53
     // Broiler-Human:        PENDING
@@ -51,19 +51,24 @@ internal sealed partial class X86CellEmitter
     /// <summary>The offsets of the stubs, by <see cref="UbcCellStub"/>.</summary>
     internal int[] StubAt { get; } = new int[7];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D0E9D2
+    /// <summary>A length that what every program over cells begins with does not pass.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DF7D7D
+    // Broiler-Human:        PENDING
+    internal const ulong OnceBytes = 768;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=79E110
     // Broiler-Falsified-If: a stub goes on with another frame than the context names
     // Broiler-Human:        PENDING
     private void Stubs(IUbcCellSource source)
     {
         StubAt[(int)UbcCellStub.Exit] = asm.Position;
         WriteCell(R15, UbcShared.Answer);
-        Call(new UbcCellStep { Routine = source.ExitRoutine }, 0, -1);
+        Whole(source.ExitRoutine);
         asm.Jump(leave);
 
         StubAt[(int)UbcCellStub.Beside] = asm.Position;
         WriteCell(R15, UbcShared.Answer);
-        Call(new UbcCellStep { Routine = source.BesideRoutine }, 0, -1);
+        Whole(source.BesideRoutine);
         asm.Raw(0x48, 0x85, 0xC0);                                      // test rax, rax
         asm.Jump(X86Condition.Equal, leave);
         asm.Context(Rbx, UbcCellContext.Cells * 8, 0x49, 0x8B);         // mov rbx, [r12+Cells]
@@ -85,6 +90,20 @@ internal sealed partial class X86CellEmitter
         StubAt[(int)UbcCellStub.WriteRaw] = asm.Position;
         asm.Bind(writing);
         Writing();
+    }
+
+    /// <summary>Calls a routine whose answer the code behind it looks at itself.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E47EAB
+    // Broiler-Falsified-If: the routine is not told what has run up, or where the frame is
+    // Broiler-Human:        PENDING
+    private void Whole(int routine)
+    {
+        asm.Context(Rbx, UbcCellContext.Cells * 8, 0x49, 0x89);         // mov [r12+Cells], rbx
+        asm.Raw(windows ? [0x4C, 0x89, 0xE9] : [0x4C, 0x89, 0xEF]);     // mov rcx | rdi, r13
+        Argument(windows ? 2 : 6, 0);
+        Argument(windows ? 8 : 2, 0);
+        asm.Context(R12Call, (UbcCellContext.FirstRoutine + routine) * 8, 0x41, 0xFF); // call [r12+routine]
+        asm.Raw(0x45, 0x31, 0xED);                                      // xor r13d, r13d
     }
 
     // ---- encodings ---------------------------------------------------------------------------------
@@ -173,6 +192,24 @@ internal sealed partial class X86CellEmitter
         asm.Raw(tag);
     }
 
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B2E723
+    // Broiler-Falsified-If: the number compared is another than the one given
+    // Broiler-Human:        PENDING
+    private void Compare(int from, int offset, int value)
+    {
+        var small = value is >= sbyte.MinValue and <= sbyte.MaxValue;
+        M(0, false, 7, from, offset, small ? (byte)0x83 : (byte)0x81);
+
+        if (small)
+        {
+            asm.Raw((byte)value);
+        }
+        else
+        {
+            asm.Imm32(value);
+        }
+    }
+
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=8BC829
     // Broiler-Human:        PENDING
     private void WriteTag(int from, int offset, byte tag)
@@ -211,7 +248,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>The address of the record so many links out, in rax, once it is known to have the slot.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=A8A63C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=543ABD
     // Broiler-Falsified-If: a slot past the record's count is read or written
     // Broiler-Human:        PENDING
     private int Record(in UbcCellStep step, int slow)
@@ -223,8 +260,7 @@ internal sealed partial class X86CellEmitter
             Deref(Rax, UbcBlock.Outer, Rax, slow);
         }
 
-        M(0, false, 7, Rax, UbcBlock.Count, 0x81);                      // cmp dword [rax+Count], imm32
-        asm.Imm32(step.Slot);
+        Compare(Rax, UbcBlock.Count, step.Slot);                        // cmp dword [rax+Count], imm
         asm.Jump(X86Condition.BelowOrEqual, slow);
         return UbcBlock.Slots + (step.Slot * layout.Size);
     }
@@ -358,7 +394,7 @@ internal sealed partial class X86CellEmitter
     // Broiler-Human:        PENDING
     private int FrameBytes => checked((cells * layout.Size) + UbcCellFrame.Bytes);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=335476
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=48F585
     // Broiler-Falsified-If: a frame is entered with a cell the unit's front does not empty, past the stack's limit or the depth given, or in another domain than the block's
     // Broiler-Human:        PENDING
     private void Enter(UbcCellStep step)
@@ -441,37 +477,56 @@ internal sealed partial class X86CellEmitter
 
         asm.Raw(0x4C, 0x8D, 0x1D);                                      // lea r11, [rip+back]
         asm.Relative(back);
-        Write64(R10, UbcCellFrame.Back, R11);
-        Write64(R10, UbcCellFrame.Before, Rbx);
-        Read64(R11, Rax, UbcBlock.Around);
-        Write64(R10, UbcCellFrame.Scope, R11);
         Read64(R8, Rbx, callee);
-        Write64(R10, UbcCellFrame.Block, R8);
         WriteImm32(R10, UbcCellFrame.Passed, places.Length - first);
         WriteImm32(R10, UbcCellFrame.From, (int)step.At);
-        WriteImm32(R10, UbcCellFrame.Records, 1);
-        WriteImm32(R10, UbcCellFrame.Levels, 1);
-        WriteImm32(R10, UbcCellFrame.Beside, 0);
-        M(0, true, 0, R15, UbcShared.Owed, 0x83);                       // add qword [r15+Owed], imm8
-        asm.Raw((byte)(makes ? layout.ConstructCost : layout.EnterCost));
-        R(true, R10, Rbx, 0x89);                                        // mov rbx, r10
-        asm.Raw(0xFF, 0x21);                                            // jmp [rcx]
+
+        Entering(makes ? layout.ConstructCost : layout.EnterCost);
+
         asm.Bind(back);
         WriteCell(Rbx, step.Destination * layout.Size);
         asm.Bind(over);
         Written(step.Destination);
         pending = step.Then;
-        stubs.Add(() =>
-        {
-            asm.Bind(deep);
-            M(0, false, 0, R15, UbcShared.Depth, 0x83);                 // add dword [r15+Depth], 1
-            asm.Raw(1);
-            asm.Bind(slow);
-            Call(step, 0, back);
-            asm.Raw(0x48, 0x83, 0xF8, 0x01);                            // cmp rax, 1
-            asm.Jump(X86Condition.NotEqual, again);
-            asm.Jump(over);
-        });
+        stubs.Add(new Later(LaterKind.Enter, at, slow, deep, back, over));
+    }
+
+    /// <summary>What stands beside entering a unit: the routine, with the frame's depth given back where it was taken.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E6E374
+    // Broiler-Falsified-If: a call the routine makes is one level deeper or less deep than it was
+    // Broiler-Human:        PENDING
+    private void Entered(in UbcCellStep step, int slow, int deep, int back, int over)
+    {
+        asm.Bind(deep);
+        M(0, false, 0, R15, UbcShared.Depth, 0x83);                 // add dword [r15+Depth], 1
+        asm.Raw(1);
+        asm.Bind(slow);
+        CallHere(step, 0, back);
+        asm.Jump(over);
+    }
+
+    /// <summary>
+    /// The end of entering a unit: what a frame says of its caller and its callee, and the jump. The callee's block is in rax and the reference to it in r8, its row in rcx, the frame in r10 and where
+    /// it returns to in r11. It changes r11.
+    /// </summary>
+    /// <remarks>It is written at every call and not once: the processor foretells where the jump goes by where it stands, and one jump for all of a program's calls is foretold badly.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D07D37
+    // Broiler-Falsified-If: a frame begins with a word of the frame that was there before it, or the caller is not given back when it is left
+    // Broiler-Human:        PENDING
+    private void Entering(int cost)
+    {
+        Write64(R10, UbcCellFrame.Back, R11);
+        Write64(R10, UbcCellFrame.Before, Rbx);
+        Read64(R11, Rax, UbcBlock.Around);
+        Write64(R10, UbcCellFrame.Scope, R11);
+        Write64(R10, UbcCellFrame.Block, R8);
+        WriteImm32(R10, UbcCellFrame.Records, 1);
+        WriteImm32(R10, UbcCellFrame.Levels, 1);
+        WriteImm32(R10, UbcCellFrame.Beside, 0);
+        M(0, true, 0, R15, UbcShared.Owed, 0x83);                       // add qword [r15+Owed], imm8
+        asm.Raw((byte)cost);
+        R(true, R10, Rbx, 0x89);                                        // mov rbx, r10
+        asm.Raw(0xFF, 0x21);                                            // jmp [rcx]
     }
 
     /// <summary>A place's cell in xmm0, as one piece. It changes rax and xmm1.</summary>
@@ -503,7 +558,7 @@ internal sealed partial class X86CellEmitter
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=EC41C0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D7348A
     // Broiler-Falsified-If: a frame returns to another frame's address, or a constructor's answer that is no object is taken
     // Broiler-Human:        PENDING
     private void Leave(in UbcCellPlace place)
@@ -522,7 +577,7 @@ internal sealed partial class X86CellEmitter
         Read64(Rbx, Rbx, UbcCellFrame.Before);
         asm.Raw(0xFF, 0xE1);                                            // jmp rcx
         held = -1;
-        stubs.Add(() =>
+        Put(() =>
         {
             asm.Bind(made);
             WriteCell(R15, UbcShared.Answer);
@@ -535,13 +590,22 @@ internal sealed partial class X86CellEmitter
         });
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1E2C59
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A1589B
     // Broiler-Human:        PENDING
-    private static ulong Front(UbcCellUnit unit) =>
-        unit.Front is null ? 0 : 400 + (4 * Stub) + (16 * (ulong)WrittenOut) + (32 * (ulong)WrittenOut);
+    private static ulong Front(UbcCellUnit unit)
+    {
+        if (unit.Front is not { } front)
+        {
+            return 0;
+        }
+
+        return 288 + Emptied(front.First) + Emptied(unit.Cells - front.First - front.Parameters) + (16UL * (ulong)System.Math.Clamp(front.Record, 0, WrittenOut));
+
+        static ulong Emptied(int cells) => cells <= WrittenOut ? 8UL * (ulong)System.Math.Max(cells, 0) : 40;
+    }
 
     /// <summary>Writes what stands in front of a unit whose steps were just written, and answers where it is.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=10B893
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=15A0BC
     // Broiler-Falsified-If: a routine that may collect is called while a cell of the frame was never written
     // Broiler-Human:        PENDING
     internal int Write(UbcCellFront front)
@@ -561,7 +625,7 @@ internal sealed partial class X86CellEmitter
             asm.Imm32(parameters);
             asm.Jump(front.ExcessRoutine >= 0 ? X86Condition.NotEqual : X86Condition.Below, other);
             asm.Bind(on);
-            stubs.Add(() =>
+            Put(() =>
             {
                 var next = asm.Label();
                 asm.Bind(other);
@@ -623,7 +687,7 @@ internal sealed partial class X86CellEmitter
                 Refer();
                 Write64(Rbx, UbcCellFrame.Scope, R9);
                 asm.Bind(on);
-                stubs.Add(() =>
+                Put(() =>
                 {
                     asm.Bind(slow);
                     Told(front.RecordRoutine, 0);
@@ -650,7 +714,7 @@ internal sealed partial class X86CellEmitter
             CompareTag(Rbx, UbcCellFrame.Receiver, layout.EnterTag);
             asm.Jump(X86Condition.Below, plain);
             asm.Bind(on);
-            stubs.Add(() =>
+            Put(() =>
             {
                 var routine = asm.Label();
                 asm.Bind(plain);
@@ -671,7 +735,7 @@ internal sealed partial class X86CellEmitter
 
         for (var stub = 0; stub < stubs.Count; stub++)
         {
-            stubs[stub]();
+            Write(stubs[stub]);
         }
 
         stubs.Clear();
@@ -679,13 +743,11 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>Calls a routine of a front, which answers one or leaves.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9B06BE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=74314A
     // Broiler-Human:        PENDING
     private void Told(int routine, long at)
     {
-        Call(new UbcCellStep { Routine = routine, At = at }, 0, -1);
-        asm.Raw(0x48, 0x83, 0xF8, 0x01);                                // cmp rax, 1
-        asm.Jump(X86Condition.NotEqual, again);
+        Call(new UbcCellStep { Routine = routine, At = at }, 0);
     }
 
     /// <summary>Empties the cells of the frame from one up to another.</summary>
