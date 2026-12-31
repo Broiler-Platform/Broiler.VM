@@ -1494,7 +1494,7 @@ internal sealed class JsCellLowering
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=43E219
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=0C115A
     // Broiler-Falsified-If: an instruction is written as another, or its operands are taken in another order
     // Broiler-Human:        PENDING
     private void Instruction(int pc, ref int next)
@@ -1704,7 +1704,25 @@ internal sealed class JsCellLowering
             case JsOpcode.LooseEquals: Compared(pc, ref next, UbcCellOperation.Equal, JsCellRoutine.LooseEquals); return;
             case JsOpcode.LooseNotEquals: Compared(pc, ref next, UbcCellOperation.NotEqual, JsCellRoutine.LooseNotEquals); return;
 
-            case JsOpcode.TypeOf: Made(pc, ref next, JsCellRoutine.TypeOf, 1); return;
+            case JsOpcode.TypeOf:
+                {
+                    LoadLate(places.Count, pc);
+
+                    if (places[^1] < 0)
+                    {
+                        Home(places.Count - 1, pc);
+                    }
+
+                    var aim = Towards(pc, ref next, places.Count - 1);
+                    var value = Pop();
+                    Emit(new UbcCellStep
+                    {
+                        Kind = UbcCellKind.ByTag, Left = value, Destination = aim.Cell, Routine = (int)JsCellRoutine.TypeOf, At = Pair(pc, aim.Cell), Operands = Pair(value, JsPlace.None),
+                    });
+                    Made(aim);
+                    return;
+                }
+
             case JsOpcode.GetProperty:
                 {
                     LoadLate(places.Count, pc);
@@ -1720,7 +1738,7 @@ internal sealed class JsCellLowering
                     var target = Pop();
                     Emit(new UbcCellStep
                     {
-                        Kind = UbcCellKind.Field, Destination = aim.Cell, Places = [Stands(target)!.Value], Slot = site,
+                        Kind = UbcCellKind.Field, Destination = aim.Cell, Places = [Stands(target)!.Value], Slot = site, Continues = true,
                         Routine = (int)JsCellRoutine.GetProperty, At = Pair(pc, aim.Cell), Operands = Pair(target, site),
                     });
                     fetched[aim.Cell] = names[Operand(pc)];
@@ -1760,6 +1778,7 @@ internal sealed class JsCellLowering
                         step.Kind = UbcCellKind.SetField;
                         step.Places = [Stands(target)!.Value, Stands(value)!.Value];
                         step.Slot = site;
+                        step.Continues = true;
                     }
 
                     Emit(step);

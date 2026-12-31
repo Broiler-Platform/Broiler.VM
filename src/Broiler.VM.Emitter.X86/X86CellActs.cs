@@ -459,13 +459,13 @@ internal sealed partial class X86CellEmitter
     }
 
     // The text of the unit in ecx is the answer, if there is one yet.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=322118
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=137B66
     // Broiler-Falsified-If: a cell is read that is none of the table's
     // Broiler-Human:        PENDING
     private void Text(int none)
     {
-        asm.Raw(0x81, 0xF9);                                            // cmp ecx, 256
-        asm.Imm32(256);
+        asm.Raw(0x81, 0xF9);                                            // cmp ecx, Ones
+        asm.Imm32(UbcShared.Ones);
         asm.Jump(X86Condition.AboveOrEqual, none);
         asm.Raw(0x48, 0xC1, 0xE1, 0x04);                                // shl rcx, 4
         M(0, true, Rcx, R15, UbcShared.OnesAt, 0x03);                   // add rcx, [r15+OnesAt]

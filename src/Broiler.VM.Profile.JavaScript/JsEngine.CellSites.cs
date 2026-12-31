@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   21
-// Annotated:        21/21
+// Relevant units:   23
+// Annotated:        23/23
 // Exempt:           0
-// Human-reviewed:   0/21
+// Human-reviewed:   0/23
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         12/12
+// Criteria:         14/14
 // Resource impact:  2/10 max
-// Unverified:       21
+// Unverified:       23
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -152,7 +152,7 @@ internal sealed unsafe partial class JsEngine
             *(long*)(site + UbcSite.Epoch) = JsEpoch.Now;
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=45A449
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=232089
         // Broiler-Falsified-If: emitted code reads another value than the lookup would find, or none where a getter answers
         // Broiler-Human:        PENDING
         private void RememberRead(View act, int number, JsObject subject, string name)
@@ -181,10 +181,14 @@ internal sealed unsafe partial class JsEngine
 
                 if (at == -2)
                 {
-                    // The one getter emitted code answers for.
+                    // The one getter emitted code answers for. Any other is called by the routine, which asks the instance's table for it.
                     if (subject is JsTypedArray && name == "length" && current.TryGetOwnProperty(name, out var length) && ReferenceEquals(length.Getter, realm.TypedArrayLength))
                     {
                         TellField(site, layout, UbcSite.Long, CallCharge);
+                    }
+                    else
+                    {
+                        RememberAccessor(site, subject, current, name);
                     }
 
                     return;
@@ -211,6 +215,17 @@ internal sealed unsafe partial class JsEngine
                 }
 
                 current = next;
+            }
+        }
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=75D097
+        // Broiler-Falsified-If: the table is told of an accessor that something nearer to the subject hides
+        // Broiler-Human:        PENDING
+        private void RememberAccessor(byte* site, JsObject subject, JsObject holder, string name)
+        {
+            if (*(int*)(site + Misses) > Patience && (ReferenceEquals(holder, subject) || memory.ReferenceTo(holder) != 0))
+            {
+                memory.Tell(site, subject, holder, holder.FindAccessor(name));
             }
         }
 
@@ -280,7 +295,7 @@ internal sealed unsafe partial class JsEngine
         }
 
         /// <summary>Remembers a write of a property the object has. For one it may be given, answers the shape it has before that.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1A04EE
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1009D6
         // Broiler-Falsified-If: emitted code writes a property that is read-only, or where a setter answers
         // Broiler-Human:        PENDING
         private JsShape? RememberWrite(View act, int number, JsObject subject, string name, bool defines = false)
@@ -292,6 +307,12 @@ internal sealed unsafe partial class JsEngine
 
             var at = subject.FindData(name, out var writable);
 
+            if (at < 0 && !defines && AccessorOf(subject, name) is { } holder)
+            {
+                RememberAccessor(SiteAt(act, number), subject, holder, name);
+                return null;
+            }
+
             if (at == -1)
             {
                 return subject.LayoutKind == JsShapeKind.Plain && subject.GrowsAlone && (defines || NothingRefuses(subject, name)) ? shape : null;
@@ -301,6 +322,33 @@ internal sealed unsafe partial class JsEngine
             if (at >= 0 && writable && !defines)
             {
                 TellField(SiteAt(act, number), memory.LayoutOf(subject), at * JsValueCell.Bytes, 0);
+            }
+
+            return null;
+        }
+
+        // The object that has the accessor a write to `subject` meets, or null where it meets something else first, or nothing.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=ED9CD3
+        // Broiler-Falsified-If: it answers an object though one before it has the property, or may have it in a way its slots do not say
+        // Broiler-Human:        PENDING
+        private static JsObject? AccessorOf(JsObject subject, string name)
+        {
+            const int Furthest = 16;
+            var current = subject;
+
+            for (var steps = 0; steps < Furthest && InSlots(current, name); steps++)
+            {
+                if (current.FindData(name, out _) is var at && at != -1)
+                {
+                    return at == -2 ? current : null;
+                }
+
+                if (current.Prototype is not { } next)
+                {
+                    return null;
+                }
+
+                current = next;
             }
 
             return null;

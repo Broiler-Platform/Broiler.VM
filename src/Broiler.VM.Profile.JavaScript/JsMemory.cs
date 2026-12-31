@@ -224,7 +224,7 @@ internal sealed unsafe partial class JsMemory
     /// <summary>Whether every routine and every block collects, and what is given back is written over.</summary>
     internal bool Stress { get; }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E3C5CB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=8B4E8F
     // Broiler-Falsified-If: emitted code finds a free block, a domain or a receiver of another instance's there
     // Broiler-Human:        PENDING
     internal JsMemory(JsEngine engine, IVmMeter meter, bool stress)
@@ -253,7 +253,7 @@ internal sealed unsafe partial class JsMemory
         states = new byte[256];
         Facts(256);
         Notes(64);
-        ones = (JsValueCell*)Aligned(Ones * JsValueCell.Bytes, clear: true);
+        ones = (JsValueCell*)Aligned((UbcShared.Ones + UbcShared.Tags) * JsValueCell.Bytes, clear: true);
         *(JsValueCell**)(shared + UbcShared.OnesAt) = ones;
     }
 
@@ -575,7 +575,7 @@ internal sealed unsafe partial class JsMemory
         cell->Put(WordOf(in value, out var tag), tag);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=5FB86D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=43C0A5
     // Broiler-Human:        PENDING
     private ulong WordOf(in JsValue value, out JsType tag)
     {
@@ -589,7 +589,7 @@ internal sealed unsafe partial class JsMemory
                 return Enlist(what, 64);
             }
 
-            return text.Length == 1 && text[0] < Ones ? One(text[0]) : Enlist(text, WeightOf(text));
+            return text.Length == 1 && text[0] < UbcShared.Ones ? One(text[0]) : Enlist(text, WeightOf(text));
         }
 
         // An object keeps the last handle it was given, which is good while the table says so. A function with a block has none.

@@ -306,7 +306,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>What stands beside a field read: its other ways to be found, and the routine.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=E4A484
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=C53C00
     // Broiler-Human:        PENDING
     private void Fields(in UbcCellStep step, int slow, int other, int elsewhere, int done, int after, int owed)
     {
@@ -323,11 +323,11 @@ internal sealed partial class X86CellEmitter
         asm.Raw(0xE8);                                                  // call finding
         asm.Relative(Part(Finds));
         asm.Jump(X86Condition.Equal, done);
-        Routine(step, slow, owed, after);
+        Routine(step, slow, owed, after, done);
     }
 
     /// <summary>What stands beside a field written: its other ways to be found, and the routine.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=97064F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=ABF51E
     // Broiler-Human:        PENDING
     private void SetFields(in UbcCellStep step, int slow, int other, int write, int after, int owed)
     {
@@ -336,7 +336,9 @@ internal sealed partial class X86CellEmitter
         asm.Raw(0xE8);                                              // call placing
         asm.Relative(Part(Puts));
         asm.Jump(X86Condition.Equal, write);
-        Routine(step, slow, owed, after);
+
+        // What a setter answers is nobody's.
+        Routine(step, slow, owed, after, after);
     }
 
     /// <summary>What stands beside an element read: a raw block, a text, and the routine.</summary>

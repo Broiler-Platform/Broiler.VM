@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   74
-// Annotated:        74/74
-// Exempt:           137
-// Human-reviewed:   0/74
+// Relevant units:   75
+// Annotated:        75/75
+// Exempt:           138
+// Human-reviewed:   0/75
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         6/6
 // Resource impact:  0/10 max
-// Unverified:       74
+// Unverified:       75
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -82,7 +82,7 @@ public sealed class UbcCellLayout
 }
 
 /// <summary>What one step of a cell unit does.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E72881
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F580E4
 // Broiler-Human:        PENDING
 public enum UbcCellKind : byte
 {
@@ -204,6 +204,11 @@ public enum UbcCellKind : byte
     /// or false where the first names no block at all and the site has that second one. The routine answers everywhere else, and has the site remember.
     /// </summary>
     Descends = 28,
+
+    /// <summary>
+    /// The destination becomes the cell the family keeps for the tag of the left one, behind those of <see cref="UbcShared.OnesAt"/>. The routine answers where there is none, and may leave one there.
+    /// </summary>
+    ByTag = 29,
 }
 
 /// <summary>Something a step takes that is not always a cell.</summary>
@@ -907,10 +912,17 @@ public static class UbcShared
     // Broiler-Human:        PENDING
     public const int HeldAt = 96, NotesAt = 104;
 
-    /// <summary>The addresses of the words of the functions this domain has for each <see cref="UbcCellAct"/>, and of a cell for each text of one unit below 256.</summary>
+    /// <summary>
+    /// The addresses of the words of the functions this domain has for each <see cref="UbcCellAct"/>, and of a cell for each text of one unit below <see cref="Ones"/>, with one for each tag behind them.
+    /// </summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3DA400
     // Broiler-Human:        PENDING
     public const int ActsAt = 112, OnesAt = 120;
+
+    /// <summary>How many texts of one unit have a cell, and how many tags.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=719596
+    // Broiler-Human:        PENDING
+    public const int Ones = 256, Tags = 16;
 
     /// <summary>The bytes of all of it.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=523858

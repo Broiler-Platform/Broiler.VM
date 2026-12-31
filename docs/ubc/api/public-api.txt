@@ -192,6 +192,7 @@
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellFront.Record : System.Int32 { get; set; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellFront.RecordRoutine : System.Int32 { get; set; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellFront.Step : System.Int32 { get; set; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.ByTag : const Broiler.VM.Ubc.UbcCellKind = 29
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Call : const Broiler.VM.Ubc.UbcCellKind = 11
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Compare : const Broiler.VM.Ubc.UbcCellKind = 5
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.CompareJump : const Broiler.VM.Ubc.UbcCellKind = 4
@@ -1089,10 +1090,12 @@
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcShared.Lists : const System.Int32 = 128
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcShared.NotesAt : const System.Int32 = 104
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcShared.NumberTag : const System.Int32 = 80
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcShared.Ones : const System.Int32 = 256
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcShared.OnesAt : const System.Int32 = 120
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcShared.Owed : const System.Int32 = 8
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcShared.Receiver : const System.Int32 = 64
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcShared.StackLimit : const System.Int32 = 24
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcShared.Tags : const System.Int32 = 16
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcSignature..ctor(System.Collections.Immutable.ImmutableArray<Broiler.VM.Ubc.UbcSlotType> parameters, System.Collections.Immutable.ImmutableArray<Broiler.VM.Ubc.UbcSlotType> results) : void
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcSignature.Parameters : System.Collections.Immutable.ImmutableArray<Broiler.VM.Ubc.UbcSlotType> { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcSignature.Results : System.Collections.Immutable.ImmutableArray<Broiler.VM.Ubc.UbcSlotType> { get; }

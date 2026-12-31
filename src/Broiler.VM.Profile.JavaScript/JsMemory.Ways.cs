@@ -3,19 +3,20 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   9
-// Annotated:        9/9
+// Relevant units:   12
+// Annotated:        12/12
 // Exempt:           6
-// Human-reviewed:   0/9
+// Human-reviewed:   0/12
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         5/5
+// Criteria:         7/7
 // Resource impact:  1/10 max
-// Unverified:       9
+// Unverified:       12
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 using System;
+using System.Runtime.CompilerServices;
 using Broiler.VM.Ubc;
 
 namespace Broiler.VM.Profile.JavaScript;
@@ -77,6 +78,45 @@ internal sealed unsafe partial class JsMemory
         ways[Place(site, layout)] = new Way { Site = site, Layout = layout, How = how, Word = word, Epoch = JsEpoch.Now };
     }
 
+    // What only the table says of a property, because emitted code calls no accessor: the word is the address of the cell with its functions, or for one of the block's own where in its fields that is.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=967A52
+    // Broiler-Human:        PENDING
+    private const int Accessor = -16, OwnAccessor = -17;
+
+    /// <summary>Notes that a property is an accessor, which <paramref name="holder"/> has in the slot <paramref name="at"/>.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B18C06
+    // Broiler-Falsified-If: another cell is found by the note than the holder's, while the epoch stands
+    // Broiler-Human:        PENDING
+    internal void Tell(byte* site, JsObject subject, JsObject holder, int at)
+    {
+        var own = ReferenceEquals(subject, holder);
+        Tell(site, LayoutOf(subject), own ? OwnAccessor : Accessor, own ? (ulong)at * JsValueCell.Bytes : (ulong)FieldAt(holder, at));
+    }
+
+    /// <summary>The getter and setter a site finds for a laid block, or null where the site was told of none that still holds.</summary>
+    /// <remarks>What is remembered is where the two are and not which they are, so that a property given others is no other property.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=53113D
+    // Broiler-Falsified-If: it answers functions the lookup would not find
+    // Broiler-Human:        PENDING
+    internal JsAccessorPair? Accessors(byte* site, ulong reference)
+    {
+        var block = Block(reference);
+        var layout = *(int*)(block + UbcBlock.Form);
+
+        if (ways.Length == 0 || ways[Place(site, layout)] is var way && (way.Site != site || way.Layout != layout))
+        {
+            return null;
+        }
+
+        var cell = way.How switch
+        {
+            Accessor when way.Epoch == JsEpoch.Now => (JsValueCell*)way.Word,
+            OwnAccessor => (JsValueCell*)(*(byte**)(block + UbcBlock.Fields) + way.Word),
+            _ => null,
+        };
+        return cell != null && cell->Tag == JsValueCell.Pair ? Unsafe.As<JsAccessorPair>(Held(cell->Word)) : null;
+    }
+
     /// <summary>The cell a read by a site finds for a laid block, or null where the site was told nothing of its layout that still holds. What a length is told as is not answered here.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C8EC77
     // Broiler-Falsified-If: it answers a cell emitted code would not read for the same way of the site
@@ -104,7 +144,7 @@ internal sealed unsafe partial class JsMemory
     /// The cell a write by a site goes to in a laid block, which has the layout the write gives it from here on, so the caller writes it before anything else is done; or null, with nothing changed,
     /// where the site was told nothing that still holds, or the block has no room.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=2A51B4
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=66B387
     // Broiler-Falsified-If: it answers a cell emitted code would not write to for the same way of the site, or a block gets a layout with a field it has no room for
     // Broiler-Human:        PENDING
     internal JsValueCell* Placed(byte* site, ulong reference)
@@ -120,7 +160,7 @@ internal sealed unsafe partial class JsMemory
         if (way.How < 0)
         {
             // The one way of a write that is below zero and is of a laid block's own: a field that is added.
-            if (way.How is UbcSite.Away or UbcSite.Long || way.Epoch != JsEpoch.Now || (way.How & int.MaxValue) / JsValueCell.Bytes >= *(int*)(block + UbcBlock.FieldRoom))
+            if (way.How >= OwnAccessor || way.Epoch != JsEpoch.Now || (way.How & int.MaxValue) / JsValueCell.Bytes >= *(int*)(block + UbcBlock.FieldRoom))
             {
                 return null;
             }
@@ -139,14 +179,14 @@ internal sealed unsafe partial class JsMemory
     private void ForgetWays() => Array.Clear(ways);
 
     // Has every instruction ask again about the layouts whose numbers may be given to others, as the sites themselves do (JsProgramRows.Forget).
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C59D4D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=0DF564
     // Broiler-Falsified-If: an entry outlives the shape its layout, or the layout a write leads to, is the number of
     // Broiler-Human:        PENDING
     private void ForgetWays(byte[] states)
     {
         foreach (ref var way in ways.AsSpan())
         {
-            var next = way.How >= 0 || way.How is UbcSite.Away or UbcSite.Long ? way.Layout : (int)way.Word;
+            var next = way.How >= OwnAccessor ? way.Layout : (int)way.Word;
 
             if ((states[way.Layout] & states[next] & Reached) == 0)
             {

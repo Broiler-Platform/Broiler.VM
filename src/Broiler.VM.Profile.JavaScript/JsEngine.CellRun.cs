@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   107
-// Annotated:        107/107
+// Relevant units:   109
+// Annotated:        109/109
 // Exempt:           37
-// Human-reviewed:   0/107
+// Human-reviewed:   0/109
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         25/25
+// Criteria:         27/27
 // Resource impact:  3/10 max
-// Unverified:       107
+// Unverified:       109
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -879,16 +879,21 @@ internal sealed unsafe partial class JsEngine
         // Broiler-Human:        PENDING
         private static void Made(View act, long at, ulong reference) => ((JsValueCell*)act.At + (int)(at >> 32))->Put(reference, JsValueCell.Laid);
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A8FBBC
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9E7B6A
         // Broiler-Human:        PENDING
         internal nint TypeOf(long fuel, long at, long operands)
         {
             var act = Arrive(fuel, (int)at);
+            var tag = CellAt(act, (int)operands)->Tag;
 
-            // What lies in a block needs no object made for it to say what it is.
-            return CellAt(act, (int)operands) is var cell && cell != null && cell->Tag >= JsValueCell.Enterable
-                ? Write(act, at, JsValue.String(cell->Tag == JsValueCell.Enterable ? "function" : "object"))
-                : Write(act, at, JsValue.String(Read(act, (int)operands).TypeOf()));
+            if (tag == JsType.Object)
+            {
+                // The tag says nothing of an object that is named by its handle: it may be called or not, or be the one kind that is said to be undefined.
+                tag = Read(act, (int)operands).TypeOf() switch { "function" => JsValueCell.Enterable, "object" => JsValueCell.Laid, _ => JsType.Undefined };
+            }
+
+            ((JsValueCell*)act.At)[(int)(at >> 32)] = *memory.TypeName(tag);
+            return 1;
         }
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=44CFDA
@@ -1111,19 +1116,27 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, JsValue.Boolean(engine.Contains(left, Read(act, (int)(operands >> 32)))));
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9EB962
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=403E49
         // Broiler-Human:        PENDING
-        internal nint GetProperty(long fuel, long at, long operands)
+        internal nint GetProperty(long fuel, long at, long operands, nint after)
         {
             var act = Arrive(fuel, (int)at);
             var site = (int)(operands >> 32);
 
             var cell = CellAt(act, (int)operands);
 
-            if (Asks(act, site, cell) is var asked && asked != null && memory.Found(asked, cell->Word) is var found && found != null)
+            if (Asks(act, site, cell) is var asked && asked != null)
             {
-                ((JsValueCell*)act.At)[(int)(at >> 32)] = *found;
-                return 1;
+                if (memory.Found(asked, cell->Word) is var found && found != null)
+                {
+                    ((JsValueCell*)act.At)[(int)(at >> 32)] = *found;
+                    return 1;
+                }
+
+                if (memory.Accessors(asked, cell->Word)?.Getter is JsScriptFunction getter && Access(act, getter, (int)operands, default, after) is var entry and not 0)
+                {
+                    return entry;
+                }
             }
 
             Read(act, (int)operands, out var target);
@@ -1143,19 +1156,28 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, in value);
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=80F1B6
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=FCF5F2
         // Broiler-Human:        PENDING
-        internal nint SetProperty(long fuel, long at, long operands)
+        internal nint SetProperty(long fuel, long at, long operands, nint after)
         {
             var act = Arrive(fuel, (int)at);
             var site = (int)(at >> 32);
 
             var cell = CellAt(act, (int)operands);
+            var given = (int)(operands >> 32);
 
-            if (!JsPlace.IsLate((int)(operands >> 32)) && Asks(act, site, cell) is var asked && asked != null && memory.Placed(asked, cell->Word) is var placed && placed != null)
+            if (!JsPlace.IsLate(given) && Asks(act, site, cell) is var asked && asked != null)
             {
-                Copy(act, (int)(operands >> 32), placed);
-                return 1;
+                if (memory.Placed(asked, cell->Word) is var placed && placed != null)
+                {
+                    Copy(act, given, placed);
+                    return 1;
+                }
+
+                if (memory.Accessors(asked, cell->Word)?.Setter is JsScriptFunction setter && Access(act, setter, (int)operands, new ReadOnlySpan<int>(in given), after) is var entry and not 0)
+                {
+                    return entry;
+                }
             }
 
             Read(act, (int)operands, out var target);
@@ -1518,27 +1540,19 @@ internal sealed unsafe partial class JsEngine
         /// Enters a guest function in a frame above the one on top, and answers where that begins; zero for one of another realm or that finds no room, which
         /// a run of its own is begun for.
         /// </summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=2E8701
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=552EE9
         // Broiler-Falsified-If: guest code runs between the first argument written and the frame's being entered
         // Broiler-Human:        PENDING
         private nint Enter(View act, JsScriptFunction function, in JsValue receiver, int[] places, int from, in JsValue? constructs, nint back, int site = 0)
         {
-            // Its block comes first: a function that has none yet is given one, and with it its scope.
-            var reference = memory.ReferenceTo(function);
+            var frame = Above(act, function, out var reference);
 
-            if (reference == 0 || !ReferenceEquals(function.Realm, engine.Realm))
+            if (frame == null)
             {
                 return 0;
             }
 
             var row = memory.RowOf(function.Program, function.Unit)!;
-            var caller = act.At;
-            var frame = caller + act.Row.FrameBytes;
-
-            if ((nint)frame > *(nint*)(shared + UbcShared.StackLimit))
-            {
-                return 0;
-            }
 
             if (Stands(places, 1))
             {
@@ -1550,6 +1564,34 @@ internal sealed unsafe partial class JsEngine
             var arguments = Gather(act, places, from);
             var made = constructs is { } callee ? Make(act, in callee, site) : 0;
             return Entered(act, function, row, reference, frame, in receiver, arguments, made, back);
+        }
+
+        /// <summary>Enters a getter or a setter, whose receiver and value stand where they are named, as <see cref="Enter"/> does a function that is called.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6BE9B4
+        // Broiler-Falsified-If: an accessor is entered that a call through the host would refuse, or with another receiver, value, charge or depth
+        // Broiler-Human:        PENDING
+        private nint Access(View act, JsScriptFunction function, int receiver, ReadOnlySpan<int> value, nint back)
+        {
+            if (!Enters(function, constructing: false))
+            {
+                return 0;
+            }
+
+            var frame = Above(act, function, out var reference);
+            return frame == null ? 0
+                : Entered(act, function, memory.RowOf(function.Program, function.Unit)!, reference, frame, receiver, value, null, null, value.Length, 0, back);
+        }
+
+        // Where a function's frame begins above the one on top, with the reference to its block; null for one of another realm or that finds no room.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=6F85B3
+        // Broiler-Falsified-If: a frame is begun past the limit, or for a function of another realm
+        // Broiler-Human:        PENDING
+        private byte* Above(View act, JsScriptFunction function, out ulong reference)
+        {
+            // Its block comes first: a function that has none yet is given one, and with it its scope.
+            reference = memory.ReferenceTo(function);
+            var frame = act.At + act.Row.FrameBytes;
+            return reference == 0 || !ReferenceEquals(function.Realm, engine.Realm) || (nint)frame > *(nint*)(shared + UbcShared.StackLimit) ? null : frame;
         }
 
         // Whether every operand from one on is somewhere already, so that reading it does nothing else.
