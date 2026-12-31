@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   52
-// Annotated:        52/52
+// Relevant units:   53
+// Annotated:        53/53
 // Exempt:           13
-// Human-reviewed:   0/52
+// Human-reviewed:   0/53
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         31/31
 // Resource impact:  4/10 max
-// Unverified:       52
+// Unverified:       53
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -333,6 +333,15 @@ internal sealed unsafe partial class JsMemory
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F09698
     // Broiler-Human:        PENDING
     internal ulong NewPlain(JsShape shape, int room) => NewPlain(NumberOf(shape), room);
+
+    /// <summary>A new object under a prototype, as managed code knows it, that lies in a block from the start: what writes its first field is emitted code then, and nobody has to move it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=430790
+    // Broiler-Human:        PENDING
+    internal JsObject NewInstance(JsObject prototype)
+    {
+        var shape = JsObject.RootUnder(prototype, JsShapeKind.Plain);
+        return ObjectOf(NewPlain(shape, shape.Expect(JsShape.Roomiest)));
+    }
 
     /// <summary>The same for a layout some site has now.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=5D070F

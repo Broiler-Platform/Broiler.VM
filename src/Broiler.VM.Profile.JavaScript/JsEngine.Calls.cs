@@ -337,7 +337,7 @@ internal sealed partial class JsEngine
     /// language promises rather than a half-built object.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=3D3BFE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=D65D6E
     // Broiler-Human:        PENDING
     internal JsValue Construct(JsValue callee, JsValue[] arguments, JsValue newTarget)
     {
@@ -440,8 +440,10 @@ internal sealed partial class JsEngine
         {
             var prototype = GetProperty(newTarget, "prototype");
 
-            instance = new JsObject(
-                prototype.IsObject ? prototype.AsObject() : FunctionRealm(newTarget).ObjectPrototype);
+            var above = prototype.IsObject ? prototype.AsObject() : FunctionRealm(newTarget).ObjectPrototype;
+
+            // While a run over cells is on, its constructor is one too and writes the fields itself.
+            instance = memory?.Running is null ? new JsObject(above) : memory.NewInstance(above);
 
             // THE FIELDS GO ON BEFORE THE BODY RUNS AND NOT AFTER IT, which is what makes
             // `class C { x = 1; constructor() { this.x += 1 } }` produce a `2`. The specification

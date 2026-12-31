@@ -15,12 +15,12 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 345 |
 | Files carrying an annotation | 345 |
-| Code units | 12362 |
-| Relevant | 6962 |
+| Code units | 12363 |
+| Relevant | 6963 |
 | Exempt by predicate | 5400 |
-| Annotated | 6962 of 6962 (100%) |
-| Human reviewed | 0 of 6962 (0%) |
-| Unverified | 6962 |
+| Annotated | 6963 of 6963 (100%) |
+| Human reviewed | 0 of 6963 (0%) |
+| Unverified | 6963 |
 
 ## Review states
 
@@ -28,7 +28,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6962 |
+| HUMAN_PENDING | 6963 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
@@ -39,7 +39,7 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 1100 |
-| Low | 7372 |
+| Low | 7373 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -51,7 +51,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | None | 9 |
 | Low | 1810 |
-| Medium | 4787 |
+| Medium | 4788 |
 | High | 1643 |
 | Critical | 261 |
 | *not annotated* | 0 |
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.3 / 10 |
-| Units scored | 6962 |
+| Units scored | 6963 |
 
 ## High-security review areas
 
@@ -2092,7 +2092,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-12362 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12363 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in

@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6962 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6963 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 345 |
-| Code units | 12362 |
-| Relevant | 6962 |
+| Code units | 12363 |
+| Relevant | 6963 |
 | Exempt | 5400 |
-| Assessed | 6962 of 6962 (100%) |
-| Human reviewed | 0 of 6962 (0%) |
-| Unverified | 6962 |
+| Assessed | 6963 of 6963 (100%) |
+| Human reviewed | 0 of 6963 (0%) |
+| Unverified | 6963 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,7 +96,7 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6962 |
+| HUMAN_PENDING | 6963 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
@@ -293,7 +293,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsIntlDataSet.cs` | 5 | 2 | 3 | 2 | Low | Low | 1/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsIntlTables.cs` | 18 | 9 | 9 | 9 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` | 69 | 53 | 16 | 53 | Low | High | 31/31 |
-| `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` | 65 | 52 | 13 | 52 | Low | High | 31/31 |
+| `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` | 66 | 53 | 13 | 53 | Low | High | 31/31 |
 | `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` | 44 | 24 | 20 | 24 | Low | High | 8/8 |
 | `src/Broiler.VM.Profile.JavaScript/JsMemory.Ways.cs` | 11 | 10 | 1 | 10 | Low | High | 9/9 |
 | `src/Broiler.VM.Profile.JavaScript/JsMemory.cs` | 121 | 70 | 51 | 70 | Low | High | 20/20 |
@@ -2349,7 +2349,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: the function gets another receiver, argument, charge or depth than the built-in gives it, or a read of its arguments sees another depth
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Sparse(JsValue[], out uint)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `83AF49`, PENDING
   - Falsified if: it says so where the constructor makes elements or throws, or answers another length than it gives
-- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Enter(View, JsScriptFunction, in JsValue, int[], int, in JsValue?, nint, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `552EE9`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Enter(View, JsScriptFunction, in JsValue, int[], int, in JsValue?, nint, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `5C3C81`, PENDING
   - Falsified if: guest code runs between the first argument written and the frame's being entered
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Access(View, JsScriptFunction, int, ReadOnlySpan<int>, nint)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `6BE9B4`, PENDING
   - Falsified if: an accessor is entered that a call through the host would refuse, or with another receiver, value, charge or depth
@@ -4305,7 +4305,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6823 of the 6962 assessed units declare
+That is not a figure of speech. 6824 of the 6963 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

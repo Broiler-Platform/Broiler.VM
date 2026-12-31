@@ -1512,7 +1512,7 @@ internal sealed unsafe partial class JsEngine
             }
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=903C85
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=8674F1
         // Broiler-Human:        PENDING
         internal nint Construct(long fuel, long at, long operands, nint after)
         {
@@ -1520,7 +1520,7 @@ internal sealed unsafe partial class JsEngine
             var places = act.Operands[(int)operands];
             Read(act, places[0], out var callee);
 
-            if (callee.AsObjectOrNull() is JsScriptFunction { InstanceElements: null } function && Enters(function, constructing: true) &&
+            if (callee.AsObjectOrNull() is JsScriptFunction function && Enters(function, constructing: true) &&
                 Enter(act, function, default, places, 1, callee, after, (int)(operands >> 32)) is var entry and not 0)
             {
                 return entry;
@@ -1598,7 +1598,7 @@ internal sealed unsafe partial class JsEngine
         /// Enters a guest function in a frame above the one on top, and answers where that begins; zero for one of another realm or that finds no room, which
         /// a run of its own is begun for.
         /// </summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=552EE9
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=5C3C81
         // Broiler-Falsified-If: guest code runs between the first argument written and the frame's being entered
         // Broiler-Human:        PENDING
         private nint Enter(View act, JsScriptFunction function, in JsValue receiver, int[] places, int from, in JsValue? constructs, nint back, int site = 0)
@@ -1612,7 +1612,8 @@ internal sealed unsafe partial class JsEngine
 
             var row = memory.RowOf(function.Program, function.Unit)!;
 
-            if (Stands(places, 1))
+            // The initialisers of a class' fields are guest code as well.
+            if (Stands(places, 1) && (constructs is null || function.InstanceElements is null))
             {
                 var fresh = constructs is { } whose ? Make(act, in whose, site) : 0;
                 return Entered(act, function, row, reference, frame, constructs is null ? places[1] : JsPlace.Of(JsPlace.Undefined), places.AsSpan(from), null, null, places.Length - from, fresh, back);
@@ -1621,6 +1622,16 @@ internal sealed unsafe partial class JsEngine
             // Reading an operand may run guest code, whose frames begin where this one will: so every one is read before the first is written.
             var arguments = Gather(act, places, from);
             var made = constructs is { } callee ? Make(act, in callee, site) : 0;
+
+            if (made != 0 && function.InstanceElements is not null)
+            {
+                // All of the construction is paid for before the first of them runs. Managed code holds the object for as long as they do.
+                engine.owed += (long)CallCharge;
+                engine.InitialiseInstanceElements(memory.ObjectOf(made), function);
+                engine.owed -= (long)CallCharge;
+                Moved(act.At);
+            }
+
             return Entered(act, function, row, reference, frame, in receiver, arguments, made, back);
         }
 
