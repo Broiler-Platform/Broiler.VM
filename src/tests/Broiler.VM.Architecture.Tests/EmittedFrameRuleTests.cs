@@ -171,11 +171,6 @@ public sealed class EmittedFrameRuleTests
         Assert.Contains(Tree, static file => file.Assembly.StartsWith("Broiler.VM.Composition.", StringComparison.Ordinal));
         Assert.True(Tree.Count > 100);
 
-        // The sweep is the shipping tree, and a vendored component is not in it. The row states that
-        // limit by directory, and this is what keeps the limit the one the row states.
-        Assert.DoesNotContain(Tree, static file => ComponentGraph.VendoredComponents.Any(directory =>
-            file.RelativePath.StartsWith(directory, StringComparison.Ordinal)));
-
         Assert.Empty(X3(Tree));
     }
 
@@ -266,15 +261,9 @@ public sealed class EmittedFrameRuleTests
         Assert.Equal("0001", row.OwningAdr);
         Assert.Contains("N20", row.Statement, StringComparison.Ordinal);
 
-        // The statement is scoped to the tree the rule sweeps, and the row names every component that
-        // sweep leaves out - one of them declares native callbacks of its own, so an unscoped
-        // statement would claim a property the repository does not have.
+        // The statement is scoped to the tree the rule sweeps, so it claims nothing about source
+        // outside that tree.
         Assert.Contains("shipping source tree", row.Statement, StringComparison.Ordinal);
-
-        foreach (var directory in ComponentGraph.VendoredComponents)
-        {
-            Assert.Contains(directory, row.NonVacuousWhen, StringComparison.Ordinal);
-        }
 
         // What emitted code writes is not decided here. The row has to say so, and say what holds it instead.
         Assert.Contains("IS NOT CLAIMED", row.NonVacuousWhen, StringComparison.Ordinal);

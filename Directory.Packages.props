@@ -2,9 +2,9 @@
   <!--
     Central package versions for Broiler.VM.
 
-    Two parts of this repository deliberately carry their own Directory.Packages.props instead,
-    for the same reason they carry their own Directory.Build.props: samples/ (pristine package
-    consumers) and src/Broiler.VM.HyperV/ (a component that shares nothing with this one).
+    One part of this repository deliberately carries its own Directory.Packages.props instead,
+    for the same reason it carries its own Directory.Build.props: samples/ (pristine package
+    consumers).
   -->
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
