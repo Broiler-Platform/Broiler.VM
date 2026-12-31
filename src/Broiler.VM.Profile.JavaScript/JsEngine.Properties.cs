@@ -58,7 +58,7 @@ internal sealed partial class JsEngine
     private JsObject BigIntPrototypeOrRefuse() => Realm.BigIntPrototype ?? throw Error("TypeError", "this composition declined the BigInt surface, so BigInt.prototype does not exist");
 
     /// <summary>Reads a property off any value, walking the prototype chain.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=B38348
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=EB65A2
     // Broiler-Human:        PENDING
     internal JsValue GetProperty(JsValue baseValue, string key)
     {
@@ -76,11 +76,12 @@ internal sealed partial class JsEngine
                 return JsValue.Number(text.Length);
             }
 
-            if (JsObject.IsArrayIndex(key, out var at))
+            // ONLY AN INDEX INSIDE THE STRING IS AN OWN PROPERTY of the String exotic object this
+            // read goes through. Any other key, an index past the end among them, is looked for on
+            // the prototype, as OrdinaryGet does (JSC-353).
+            if (JsObject.IsArrayIndex(key, out var at) && at < text.Length)
             {
-                return at < text.Length
-                    ? JsValue.String(text[(int)at].ToString())
-                    : JsValue.Undefined;
+                return JsValue.String(text[(int)at].ToString());
             }
         }
 
@@ -151,13 +152,29 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Writes a property on any value.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=F25DC7
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=B07B88
     // Broiler-Human:        PENDING
     internal void SetProperty(JsValue baseValue, string key, JsValue value, bool strict)
     {
         if (baseValue.IsNullish)
         {
             ThrowTypeError("Cannot set properties of " + (baseValue.Type == JsType.Null ? "null" : "undefined") + " (setting '" + key + "')");
+            return;
+        }
+
+        // A STRING'S OWN KEYS REFUSE THE WRITE BEFORE THE PROTOTYPE IS ASKED. The write goes through a
+        // String exotic object, whose `length` and whose indices inside the string are read-only own
+        // properties, so no setter further up may see it. Any other key goes on to the prototype
+        // (JSC-354).
+        if (baseValue.IsString &&
+            (string.Equals(key, "length", StringComparison.Ordinal) ||
+             (JsObject.IsArrayIndex(key, out var inside) && inside < baseValue.AsString().Length)))
+        {
+            if (strict)
+            {
+                ThrowTypeError("Cannot assign to read only property '" + key + "' of a string");
+            }
+
             return;
         }
 

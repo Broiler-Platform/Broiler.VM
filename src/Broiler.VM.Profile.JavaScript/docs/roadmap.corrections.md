@@ -14877,6 +14877,33 @@ No support claim and no figure follows.
 
 **Authority and date.** The owner merged the library's pull request 34 and published the version on 2026-12-30.
 
+### JSC-353
+
+**Where:** the executor's read of a property of a primitive String, `JsEngine.GetProperty`, which a computed key reaches through `GetIndexed`.
+
+**What they said.** An index past the string's end answered `undefined` where it was read, without `String.prototype` or `Object.prototype` being asked, against ECMA-262's `[[Get]]` of a String exotic object. A named key, a key
+that is no index, and the same read through a String object were looked for there. No document of the plan named it.
+
+**What replaced it.** Only an index inside the string is answered there, as the String exotic object's `[[GetOwnProperty]]` does. Any other key is looked for on the prototype, and a getter found there has the primitive as its receiver. The
+acceptance program `an-index-past-a-strings-end-asks-the-prototype.js` holds it.
+
+**What it does not change.** A read inside the string, a write, and any artifact.
+
+**Authority and date.** ECMA-262 10.4.3.1, 10.4.3.5 and 10.1.8.1; the owner's request of 2026-12-30.
+
+### JSC-354
+
+**Where:** the executor's write of a property of a primitive String, `JsEngine.SetProperty`, which every form's writes reach; and [JSC-353](#jsc-353), which left writes as they were.
+
+**What they said.** A write to an index inside the string began at `String.prototype`, against ECMA-262's `[[Set]]` of a String exotic object: a setter there ran, and strict code did not throw. No document of the plan named it.
+
+**What replaced it.** `length` and the indices inside the string are the String's own and read-only, so a write to one is refused before the prototype is asked: silently in sloppy code, and with a `TypeError` in strict code. Any other key goes
+on to the prototype, and a setter found there has the primitive as its receiver. The acceptance program `a-write-to-a-strings-own-index-is-refused.js` holds it.
+
+**What it does not change.** A write through a String object, a write of any key that is not the string's own, and any artifact.
+
+**Authority and date.** ECMA-262 10.4.3.1, 10.4.3.5 and 10.1.9.2; the owner's request of 2026-12-30.
+
 ### JSC-355
 
 **Where:** the records of the four packages of the shared stream this repository admits: `Directory.Packages.props`, the allow-list, rule I1's two witnesses, [the feed's README](../../../eng/packages/README.md), the notices' rows, [`packages.md`](packages.md) and

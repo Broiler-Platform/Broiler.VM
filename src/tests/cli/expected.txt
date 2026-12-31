@@ -276,7 +276,7 @@ threw/a-class-called-without-new.js|1|cannot be invoked without 'new'
 #
 # The counts are pinned rather than left open. A sweep that silently stopped reading half the tree
 # would still exit 0, and a row asserting only the exit code would pass over it.
-runs|0|# Completed: 156
+runs|0|# Completed: 158
 threw|1|# Faulted: 3
 
 # THE CLASS BODY ITSELF, which moved from refused-by-name to admitted on 2026-09-04. Every value
@@ -1371,3 +1371,27 @@ runs/arguments-handed-on.js|0|mine1zmine0undefined / object.back.undefined.1 / 3
 --ubc runs/arguments-handed-on.js|0|mine1zmine0undefined / object.back.undefined.1 / 3000RangeError|out
 runs/a-caller-through-an-evaluation.js|0|null,null,evaluates,evaluates,evaluates,null,nested,nested,null,nested|out
 --ubc runs/a-caller-through-an-evaluation.js|0|null,null,evaluates,evaluates,evaluates,null,nested,nested,null,nested|out
+
+# AN INDEX PAST A PRIMITIVE STRING'S END IS LOOKED FOR ON THE PROTOTYPE (JSC-353). It answered
+# `undefined` without looking at `String.prototype`, where a named key was found. A getter there runs
+# with the primitive as its receiver in strict code and a wrapper in sloppy code. From node -p,
+# and the same in each form.
+runs/an-index-past-a-strings-end-asks-the-prototype.js|0|five,five,five,nn / six,five,b,hidden,undefined,undefined / a,b,c,undefined,undefined,five,six,undefined
+runs/an-index-past-a-strings-end-asks-the-prototype.js|0|/ string:abc,string:abc,object:abc,string:3 / undefined,undefined,undefined,b
+--no-ubc runs/an-index-past-a-strings-end-asks-the-prototype.js|0|five,five,five,nn / six,five,b,hidden,undefined,undefined / a,b,c,undefined,undefined,five,six,undefined
+--no-ubc runs/an-index-past-a-strings-end-asks-the-prototype.js|0|/ string:abc,string:abc,object:abc,string:3 / undefined,undefined,undefined,b
+--native runs/an-index-past-a-strings-end-asks-the-prototype.js|0|five,five,five,nn / six,five,b,hidden,undefined,undefined / a,b,c,undefined,undefined,five,six,undefined
+--native runs/an-index-past-a-strings-end-asks-the-prototype.js|0|/ string:abc,string:abc,object:abc,string:3 / undefined,undefined,undefined,b
+
+# A WRITE TO A PRIMITIVE STRING'S OWN INDEX OR `length` IS REFUSED (JSC-354): silently in sloppy code and
+# with a TypeError in strict code. A setter of that key on `String.prototype` ran instead. A key that is not
+# the string's own still reaches one. From node -p, and the same in each form.
+runs/a-write-to-a-strings-own-index-is-refused.js|0|- / TypeError / TypeError / TypeError / - / TypeError
+runs/a-write-to-a-strings-own-index-is-refused.js|0|/ 5:string:1 / 0:string:1 / 5:string:g1 / TypeError / k:string:2
+runs/a-write-to-a-strings-own-index-is-refused.js|0|/ 0 TypeError,1 TypeError,2 TypeError,3 TypeError,4 TypeError,5:string:5,6 TypeError / TypeError,proxy 8 string / TypeError / b 3
+--no-ubc runs/a-write-to-a-strings-own-index-is-refused.js|0|- / TypeError / TypeError / TypeError / - / TypeError
+--no-ubc runs/a-write-to-a-strings-own-index-is-refused.js|0|/ 5:string:1 / 0:string:1 / 5:string:g1 / TypeError / k:string:2
+--no-ubc runs/a-write-to-a-strings-own-index-is-refused.js|0|/ 0 TypeError,1 TypeError,2 TypeError,3 TypeError,4 TypeError,5:string:5,6 TypeError / TypeError,proxy 8 string / TypeError / b 3
+--native runs/a-write-to-a-strings-own-index-is-refused.js|0|- / TypeError / TypeError / TypeError / - / TypeError
+--native runs/a-write-to-a-strings-own-index-is-refused.js|0|/ 5:string:1 / 0:string:1 / 5:string:g1 / TypeError / k:string:2
+--native runs/a-write-to-a-strings-own-index-is-refused.js|0|/ 0 TypeError,1 TypeError,2 TypeError,3 TypeError,4 TypeError,5:string:5,6 TypeError / TypeError,proxy 8 string / TypeError / b 3
