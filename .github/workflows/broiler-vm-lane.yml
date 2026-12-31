@@ -287,8 +287,11 @@ jobs:
           # Broiler.VM.Profile.JavaScript.Intl, a packable project of its own, so that a
           # composition admitting broiler.javascript.intl can reference it. This number was
           # not moved with it, and every push of phase F7 failed here until it was.
-          test "$nupkg" -eq 11
-          test "$snupkg" -eq 11
+          # Twelve since 2026-12-31, when the owner made the universal bytecode's x86-64
+          # emitter, Broiler.VM.Emitter.X86, packable, so that a composition can run a
+          # packaged family in machine code. This number moved with it.
+          test "$nupkg" -eq 12
+          test "$snupkg" -eq 12
 
       # The one check that cannot be done from inside the solution: a consumer with no project
       # reference, restoring from a feed whose only source is the packages just built. That one

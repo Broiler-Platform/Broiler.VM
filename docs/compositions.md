@@ -43,6 +43,7 @@ decisions:
   universal bytecode programme took its packability decision UBC-D-5 early at milestone UBC-4, so
   `Broiler.VM.Ubc` and `Broiler.VM.Emitter.Bytecode` are packable too. What stays true is this
   section's subject: no composition root is packable, because none is advertised.
+  *(Noted 2026-12-31: `Broiler.VM.Emitter.X86` is packable as well, by the owner's decision of that date.)*
 - No RID in section 4 is a supported RID. It is a record of what was published
   and run, on one machine, once. Claiming a RID is a release act and this
   document performs none.
