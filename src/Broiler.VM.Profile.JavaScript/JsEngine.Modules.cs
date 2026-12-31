@@ -598,7 +598,7 @@ internal sealed partial class JsEngine
     /// graph bundled under one host's resolution rules cannot be evaluated under another's, and no
     /// filesystem, URL scheme or search path is known to this component at all.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=4B22CD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=055D2A
     // Broiler-Falsified-If: a module request is honoured without the composition being asked, or a refusal is treated as an answer
     // Broiler-Human:        PENDING
     private void Confirm(JsProgram program)
@@ -625,6 +625,8 @@ internal sealed partial class JsEngine
                 // already defines an encoding for exactly this and the request uses it.
                 var request = JsFormat.EncodeText(
                     record.Key + "\0" + record.RequestSpecifiers[index] + "\0" + target.Key);
+
+                EnterHost();
 
                 if (!meter.TryCharge(VmBudgetDimension.HostCalls, 1))
                 {

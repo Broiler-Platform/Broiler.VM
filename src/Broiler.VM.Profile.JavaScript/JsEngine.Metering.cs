@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   20
-// Annotated:        20/20
-// Exempt:           4
-// Human-reviewed:   0/20
+// Relevant units:   21
+// Annotated:        21/21
+// Exempt:           5
+// Human-reviewed:   0/21
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         9/9
+// Criteria:         11/11
 // Resource impact:  5/10 max
-// Unverified:       20
+// Unverified:       21
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -171,12 +171,12 @@ internal sealed partial class JsEngine
     /// nothing.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=BA26C3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=8F4650
     // Broiler-Falsified-If: a crossing of the host surface completes without charging HostCalls
     // Broiler-Human:        PENDING
     internal void ChargeHostCrossing(ulong units)
     {
-        Settle();
+        EnterHost();
 
         if (!meter.TryCharge(VmBudgetDimension.HostCalls, 1))
         {
@@ -186,16 +186,45 @@ internal sealed partial class JsEngine
         Charge(units);
     }
 
+    // Whether the library, called by a run of instructions, may let run up what it charges for, as the run does. Host code is never run with it.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=726279
+    // Broiler-Falsified-If: host code runs, or a host is answered, while it is set or while anything is owed
+    // Broiler-Human:        PENDING
+    private bool defers;
+
+    /// <summary>Has everything that ran be paid for because host code comes next, and whatever that has the engine do be paid for as it is done.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=57BB43
+    // Broiler-Falsified-If: it returns while something is owed
+    // Broiler-Human:        PENDING
+    internal void EnterHost()
+    {
+        Settle();
+        defers = false;
+    }
+
     /// <summary>Charges fuel, aborting when the allowance is spent.</summary>
     /// <remarks>
+    /// <para>
     /// <b>What a run still owes is charged with it.</b> Nothing a host can see happens without a charge of its own, so nothing is seen that instructions led to which are not paid for: the engine stops
     /// at the same place whether it charges for each of them or for many in one.
+    /// </para>
+    /// <para>
+    /// <b>And what the library charges for a little at a time is owed</b> while a run is on that settles it: a charge is far more than what most of them are for. As much as may be owed is all that
+    /// is ever done before it is paid.
+    /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=9B5282
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=FFF574
     // Broiler-Falsified-If: a host sees what an instruction did that the allowance does not reach
     // Broiler-Human:        PENDING
     internal void Charge(ulong units)
     {
+        if (defers && units < (ulong)OwedMost)
+        {
+            owed += (long)units;
+            SettleLot();
+            return;
+        }
+
         if (owed > 0)
         {
             units += (ulong)owed;
@@ -257,13 +286,14 @@ internal sealed partial class JsEngine
     /// <c>TryCharge</c> - which is the meter's own statement of how a caller that must observe a
     /// ceiling refusal does it - and the refusal is decided before a byte is allocated.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=13932D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=33BB21
     // Broiler-Falsified-If: a retention the LiveBytes ceiling refuses returns normally or leaves the allocation to happen
     // Broiler-Human:        PENDING
     internal void RetainOrAbort(ulong bytes)
     {
         if (!meter.TryCharge(VmBudgetDimension.LiveBytes, bytes))
         {
+            Settle();
             throw new JsAbort(JsAbortKind.Exhausted, "the live-bytes ceiling does not admit the allocation");
         }
     }

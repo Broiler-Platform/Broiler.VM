@@ -2503,7 +2503,7 @@ public sealed class JsHostRealm
     /// through interpreter frames would leave the operand stack in a state no <c>catch</c> in the
     /// guest could reason about.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=5FAB07
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=A2BA30
     // Broiler-Falsified-If: a host body's CLR exception unwinds through interpreter frames uncaught
     // Broiler-Human:        PENDING
     private JsNativeBody Bind(JsHostFunction body) => (owner, thisValue, arguments) =>
@@ -2514,6 +2514,8 @@ public sealed class JsHostRealm
         {
             projected[at] = Wrap(arguments[at]);
         }
+
+        owner.EnterHost();
 
         try
         {
@@ -2542,11 +2544,13 @@ public sealed class JsHostRealm
     /// what is running: a <see cref="JsHostThrowException"/> is the guest throw it carries, a refusal
     /// a <c>TypeError</c>, and a termination the latched abort.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=11898D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=3D59DB
     // Broiler-Falsified-If: a surface's CLR exception unwinds through interpreter frames uncaught, or the surface is told outside the running step
     // Broiler-Human:        PENDING
     internal void AnnounceCreated(IJsHostSurface surface)
     {
+        engine.EnterHost();
+
         try
         {
             surface.OnRealmCreated(this);

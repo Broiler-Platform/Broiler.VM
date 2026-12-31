@@ -42,9 +42,9 @@ internal sealed partial class JsEngine
         return Called(callee.AsObject(), thisValue, arguments);
     }
 
-    /// <summary>The same for a run, which has instructions that are not charged yet: they are charged with the call, in one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=9A0CED
-    // Broiler-Falsified-If: the callee runs while the run still owes, or another amount is charged than the instructions and the call come to
+    /// <summary>The same for a run, which has instructions that are not charged yet: the call is owed with them, and what the library charges for in it too. Host code settles before it begins.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=C1CEC2
+    // Broiler-Falsified-If: host code runs while the run still owes, or another amount is charged than the instructions and the call come to
     // Broiler-Human:        PENDING
     private JsValue CallOwing(JsValue callee, JsValue thisValue, JsValue[] arguments)
     {
@@ -55,7 +55,8 @@ internal sealed partial class JsEngine
         }
 
         owed += (long)CallCharge;
-        Settle();
+        SettleLot();
+        defers = true;
         return Called(callee.AsObject(), thisValue, arguments);
     }
 
@@ -287,12 +288,13 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Calls a built-in of the running realm that keeps none of its arguments, wherever they are, for a run: what it owes is charged with the call.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=C5F71B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4F9AEF
     // Broiler-Human:        PENDING
     private JsValue CallDirect(JsNativeFunction native, JsValue thisValue, System.ReadOnlySpan<JsValue> arguments)
     {
         owed += (long)CallCharge;
-        Settle();
+        SettleLot();
+        defers = true;
         EnterDepth();
 
         try

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   19
-// Annotated:        19/19
+// Relevant units:   21
+// Annotated:        21/21
 // Exempt:           7
-// Human-reviewed:   0/19
+// Human-reviewed:   0/21
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         14/14
+// Criteria:         16/16
 // Resource impact:  5/10 max
-// Unverified:       19
+// Unverified:       21
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -41,7 +41,7 @@ namespace Broiler.VM.Profile.JavaScript;
 /// </para>
 /// <para>
 /// <b>Fuel is counted here and charged in small lots</b>, always before anything that is not this engine's own
-/// work: a built-in, a host function, a step of the dispatch body, and the end of the run.
+/// work: a host's code, and the end of a run no other is around. What a built-in charges for is counted with it.
 /// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=7BBE7E
@@ -86,13 +86,27 @@ internal sealed partial class JsEngine
         }
     }
 
+    // Pays when there is enough to be worth it.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=AD794F
+    // Broiler-Falsified-If: more than a lot is owed when it returns
+    // Broiler-Human:        PENDING
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private void SettleLot()
+    {
+        if (owed >= OwedMost)
+        {
+            Settle();
+        }
+    }
+
     /// <summary>Runs <paramref name="root"/> from <paramref name="pc"/> to its end, its operands below <paramref name="sp"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=5F5CBE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=4DAE1A
     // Broiler-Falsified-If: a frame this run pushed still stands when it returns or throws
     // Broiler-Human:        PENDING
     internal void RunRows(JsActivation root, int pc, int sp)
     {
         var top = root;
+        var deferred = defers;
 
         // The loop charged the instruction it handed over.
         owed--;
@@ -105,7 +119,7 @@ internal sealed partial class JsEngine
                 try
                 {
                     Rows(root, ref top, pc, sp);
-                    Settle();
+                    SettleUnless(deferred);
                     return;
                 }
                 catch (JsThrow thrown) when (Handled(root, top))
@@ -126,10 +140,24 @@ internal sealed partial class JsEngine
         }
         finally
         {
+            defers = deferred;
+
             while (!ReferenceEquals(top, root))
             {
                 top = Pop(top);
             }
+        }
+    }
+
+    // What the end of a run does: whoever began it settles, if that is a run or the library called by one.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=77C05E
+    // Broiler-Falsified-If: a run ends that no other is around and leaves something owed
+    // Broiler-Human:        PENDING
+    private void SettleUnless(bool deferred)
+    {
+        if (!deferred || owed >= OwedMost)
+        {
+            Settle();
         }
     }
 
@@ -326,7 +354,7 @@ internal sealed partial class JsEngine
     /// stepped through that body. The offset is stored before an arm runs, so a throw, a stack trace and a
     /// handler search all find the frame at the instruction that threw.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=206DF0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=2A304A
     // Broiler-Falsified-If: an arm answers another value, another order of effects or another strictness than the dispatch body's arm
     // Broiler-Human:        PENDING
     private void Rows(JsActivation root, ref JsActivation top, int pc, int sp)
@@ -701,7 +729,7 @@ internal sealed partial class JsEngine
                             goto Enter;
                         }
 
-                        Settle();
+                        defers = true;
                         stack[at] = Construct(stack[at], Gathered(stack, sp - count, count));
                         sp = at + 1;
                         pc += 2;
@@ -733,7 +761,7 @@ internal sealed partial class JsEngine
                     }
 
                 default:
-                    Settle();
+                    defers = true;
                     act.Sp = sp;
                     act.Landed = false;
                     StepOne(act);

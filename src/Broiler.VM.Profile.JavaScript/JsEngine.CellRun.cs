@@ -267,7 +267,7 @@ internal sealed unsafe partial class JsEngine
         /// <b>One comparison finds everything that is not so every time.</b> The view forgets its frame where a collection is due, so that a routine which finds the frame it
         /// left has nothing else to ask.
         /// </remarks>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=CAA80F
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=84C393
         // Broiler-Human:        PENDING
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private View Arrive(long fuel, int pc, bool instruction = true)
@@ -282,9 +282,10 @@ internal sealed unsafe partial class JsEngine
 
             act.Pc = pc;
 
-            // What entering frames has cost is taken here too: whatever the routine settles before a host can see something has to be all there is.
+            // What entering frames has cost is taken here too: whatever is settled before a host can see something has to be all there is. What the routine has the engine charge for is owed as well.
             var owed = engine.owed + fuel + Entering();
             engine.owed = owed;
+            engine.defers = true;
 
             if (counts is not null)
             {
@@ -1385,7 +1386,7 @@ internal sealed unsafe partial class JsEngine
         private static bool IsUnmade(JsValueCell* cell) => cell != null && cell->Tag == JsType.Empty;
 
         // The object is needed after all, and is the one from here on: the unit's variable has it, and so does every operand that is asked for it.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=C13803
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=1DB04D
         // Broiler-Falsified-If: the operand and the binding hold two objects, or one that says otherwise than one made when the function began
         // Broiler-Human:        PENDING
         private void Make(View act, JsValueCell* operand)
@@ -1394,7 +1395,6 @@ internal sealed unsafe partial class JsEngine
 
             if (IsUnmade(binding))
             {
-                engine.Settle();
                 memory.Write(binding, ArgumentsOf(act));
             }
 
@@ -1436,7 +1436,7 @@ internal sealed unsafe partial class JsEngine
         /// Enters the function that <c>call</c> or <c>apply</c> was called on, in a frame that holds the depth of both calls; zero for one a run of its own is begun for. With more arguments
         /// than an instruction can pass there is no room for them behind a frame, and the function runs before this answers.
         /// </summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=294D5D
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=E4139D
         // Broiler-Falsified-If: the function gets another receiver, argument, charge or depth than the built-in gives it, or a read of its arguments sees another depth
         // Broiler-Human:        PENDING
         private nint Forward(View act, JsForwards how, JsScriptFunction target, int[] places, long at, nint back)
@@ -1480,7 +1480,6 @@ internal sealed unsafe partial class JsEngine
                 }
                 else
                 {
-                    engine.Settle();
                     arguments = JsRealm.FunctionSpreadArguments(engine, given.Length > 1 ? given[1] : JsValue.Undefined);
                 }
 
@@ -1502,7 +1501,7 @@ internal sealed unsafe partial class JsEngine
             }
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=47764A
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=903C85
         // Broiler-Human:        PENDING
         internal nint Construct(long fuel, long at, long operands, nint after)
         {
@@ -1517,7 +1516,6 @@ internal sealed unsafe partial class JsEngine
             }
 
             var arguments = Gather(act, places, 1);
-            engine.Settle();
 
             if (ReferenceEquals(callee.AsObjectOrNull(), engine.Realm.ArrayConstructor) && Sparse(arguments, out var length))
             {

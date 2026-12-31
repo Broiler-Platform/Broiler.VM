@@ -174,10 +174,11 @@ internal sealed partial class JsEngine
     /// real composition registers. A program that prints reaches both when both exist and neither
     /// when neither does, and in no case does it reach a console this profile opened itself.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=9D27C2
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=225502
     // Broiler-Human:        PENDING
     internal void Write(string text)
     {
+        EnterHost();
         Output?.Invoke(text);
 
         if (capabilities is null ||
