@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   24
-// Annotated:        24/24
+// Relevant units:   25
+// Annotated:        25/25
 // Exempt:           27
-// Human-reviewed:   0/24
+// Human-reviewed:   0/25
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  3/10 max
-// Unverified:       24
+// Unverified:       25
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -510,6 +510,14 @@ internal sealed partial class JsRealm
     // Broiler-Human:        PENDING
     internal void Method(JsObject host, string name, int arity, JsNativeBody body) =>
         host.SetOwnProperty(name, JsProperty.Data(JsValue.Object(Native(name, arity, body)), JsPropertyAttributes.Writable | JsPropertyAttributes.Configurable));
+
+    /// <summary>Defines a built-in method that answers with an array it makes for its caller, or with something else.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=D014E2
+    // Broiler-Human:        PENDING
+    private void Making(JsObject host, string name, int arity, JsNativeBody body) =>
+        host.SetOwnProperty(
+            name,
+            JsProperty.Data(JsValue.Object(new JsNativeFunction(this, FunctionPrototype, name, arity, body) { Makes = true }), JsPropertyAttributes.Writable | JsPropertyAttributes.Configurable));
 
     /// <summary>Defines a built-in method that calls the function it is called on.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=A655DD

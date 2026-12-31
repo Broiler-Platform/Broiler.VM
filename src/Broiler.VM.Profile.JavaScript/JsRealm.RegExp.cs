@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   47
-// Annotated:        47/47
-// Exempt:           12
-// Human-reviewed:   0/47
+// Relevant units:   48
+// Annotated:        48/48
+// Exempt:           15
+// Human-reviewed:   0/48
 // IP risk:          Medium
-// Security risk:    Medium
-// Criteria:         0/0
+// Security risk:    High
+// Criteria:         1/1
 // Resource impact:  4/10 max
-// Unverified:       47
+// Unverified:       48
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -124,7 +124,7 @@ internal sealed partial class JsRealm
     ];
 
     /// <summary>Builds <c>RegExp</c>, <c>RegExp.prototype</c>, and the String methods that take one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=DD315A
+    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=83EB46
     // Broiler-Human:        PENDING
     private void SetupRegExp()
     {
@@ -196,7 +196,7 @@ internal sealed partial class JsRealm
             return JsValue.String(RegExpEscaped(engine, given.AsString()));
         });
 
-        Method(prototype, "exec", 1, (engine, thisValue, arguments) =>
+        Making(prototype, "exec", 1, (engine, thisValue, arguments) =>
         {
             var target = RegExpThis(engine, thisValue, "exec");
             return RegExpExecute(engine, target, engine.ToStringValue(ArgOfRegExp(arguments, 0)));
@@ -257,6 +257,14 @@ internal sealed partial class JsRealm
             if (!thisValue.IsObject)
             {
                 return engine.ThrowTypeError("RegExp.prototype.flags called on a value that is not an object");
+            }
+
+            // A PATTERN NOBODY HAS PUT ANYTHING ON HAS ITS FLAGS AS IT WAS GIVEN THEM, in this order, and
+            // asking for them one by one runs eight getters that can say nothing else. They are paid for.
+            if (thisValue.AsObject() is RegExpObject { SlotCount: 0 } plain && ReferenceEquals(plain.StoredPrototype, RegExpPrototype) &&
+                RegExpFlagsUntouched() && engine.TryPayCalls(RegExpFlagProperties.Length))
+            {
+                return JsValue.String(plain.Flags);
             }
 
             var builder = new System.Text.StringBuilder(8);
@@ -377,7 +385,7 @@ internal sealed partial class JsRealm
         // argument for its Symbol and falls back to the string path when it does not answer, so
         // `"a,b".split(",")` and `"aa".replace("a", "b")` answer exactly as before.
 
-        Method(StringPrototype, "match", 1, (engine, thisValue, arguments) =>
+        Making(StringPrototype, "match", 1, (engine, thisValue, arguments) =>
         {
             var given = ArgOfRegExp(arguments, 0);
 
@@ -508,7 +516,7 @@ internal sealed partial class JsRealm
             return StringReplaceWith(engine, thisValue, arguments, true);
         });
 
-        Method(StringPrototype, "split", 2, (engine, thisValue, arguments) =>
+        Making(StringPrototype, "split", 2, (engine, thisValue, arguments) =>
         {
             var separator = ArgOfRegExp(arguments, 0);
             var bound = ArgOfRegExp(arguments, 1);
@@ -1379,10 +1387,56 @@ internal sealed partial class JsRealm
             JsProperty.Accessor(
                 Native("get " + name, 0, body), null, JsPropertyAttributes.Configurable));
 
-    /// <summary>Defines one of the Boolean flag accessors on <paramref name="host"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=22D161
+    // Where the flag accessors are in the prototype, and what each had when the realm was made. The first is good while the epoch stands, because the prototype's layout is.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F6421E
     // Broiler-Human:        PENDING
-    private void RegExpFlagGetter(JsObject host, string name, char flag) =>
+    private readonly JsObject?[] regExpFlagGetters = new JsObject?[RegExpFlagProperties.Length];
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=FEF6D4
+    // Broiler-Human:        PENDING
+    private readonly int[] regExpFlagSlots = new int[RegExpFlagProperties.Length];
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6371FC
+    // Broiler-Human:        PENDING
+    private long regExpFlagEpoch = -1;
+
+    /// <summary>Whether every flag accessor of <c>RegExp.prototype</c> is still the one the realm was made with.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=A25E4D
+    // Broiler-Falsified-If: it says so after a program has replaced, deleted or redefined one of them
+    // Broiler-Human:        PENDING
+    private bool RegExpFlagsUntouched()
+    {
+        if (regExpFlagEpoch != JsShape.Epoch)
+        {
+            for (var at = 0; at < regExpFlagSlots.Length; at++)
+            {
+                if ((regExpFlagSlots[at] = RegExpPrototype.FindAccessor(RegExpFlagProperties[at].Name)) < 0)
+                {
+                    return false;
+                }
+            }
+
+            regExpFlagEpoch = JsShape.Epoch;
+        }
+
+        for (var at = 0; at < regExpFlagSlots.Length; at++)
+        {
+            var getter = RegExpPrototype.Slot(regExpFlagSlots[at]).AsAccessor().Getter;
+
+            if (getter is null || !ReferenceEquals(getter, regExpFlagGetters[at]))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>Defines one of the Boolean flag accessors on <paramref name="host"/>.</summary>
+    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=729695
+    // Broiler-Human:        PENDING
+    private void RegExpFlagGetter(JsObject host, string name, char flag)
+    {
         RegExpGetter(host, name, (engine, thisValue, arguments) =>
         {
             if (thisValue.AsObjectOrNull() is RegExpObject target)
@@ -1396,6 +1450,10 @@ internal sealed partial class JsRealm
                 ? JsValue.Undefined
                 : engine.ThrowTypeError("RegExp.prototype." + name + " requires a RegExp receiver");
         });
+
+        _ = host.TryGetOwnProperty(name, out var made);
+        regExpFlagGetters[Array.FindIndex(RegExpFlagProperties, property => property.Name == name)] = made.Getter;
+    }
 
     /// <summary>Whether a normalised flag string carries one flag.</summary>
     // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=498ACD

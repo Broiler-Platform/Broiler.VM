@@ -1186,7 +1186,7 @@ internal sealed unsafe partial class JsEngine
         // ---- calls ---------------------------------------------------------------------------------
 
         /// <summary>A call emitted code could not make itself: of the library's function, or of one that needs something kept beside its frame.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DF2F63
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2C170F
         // Broiler-Human:        PENDING
         internal nint Call(long fuel, long at, long operands, nint after)
         {
@@ -1254,16 +1254,21 @@ internal sealed unsafe partial class JsEngine
                         Read(act, places[index], out operands4[index - 2]);
                     }
 
-                    engine.Settle();
                     var answer = engine.CallDirect(native, receiver, ((ReadOnlySpan<JsValue>)operands4)[..(places.Length - 2)]);
                     Spare();
                     return Write(act, at, in answer);
                 }
             }
 
-            var arguments = Gather(act, places, 2);
-            engine.Settle();
-            return Write(act, at, engine.Call(callee, receiver, arguments));
+            var given = engine.CallOwing(callee, receiver, Gather(act, places, 2));
+
+            if (callee.AsObject() is JsNativeFunction { Makes: true } && given.AsObjectOrNull() is JsArray list && memory.TryLay(list, out var laid))
+            {
+                Made(act, at, laid);
+                return 1;
+            }
+
+            return Write(act, at, in given);
         }
 
         /// <summary>Enters a function through `apply` with what the frame on top was passed itself; zero for one a run of its own is begun for.</summary>
@@ -1338,7 +1343,7 @@ internal sealed unsafe partial class JsEngine
         /// Enters the function that <c>call</c> or <c>apply</c> was called on, in a frame that holds the depth of both calls; zero for one a run of its own is begun for. With more arguments
         /// than an instruction can pass there is no room for them behind a frame, and the function runs before this answers.
         /// </summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=55BEA1
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=294D5D
         // Broiler-Falsified-If: the function gets another receiver, argument, charge or depth than the built-in gives it, or a read of its arguments sees another depth
         // Broiler-Human:        PENDING
         private nint Forward(View act, JsForwards how, JsScriptFunction target, int[] places, long at, nint back)
@@ -1388,8 +1393,7 @@ internal sealed unsafe partial class JsEngine
 
                 if (arguments.Length > byte.MaxValue)
                 {
-                    engine.Settle();
-                    var answer = engine.Call(JsValue.Object(target), receiver, arguments);
+                    var answer = engine.CallOwing(JsValue.Object(target), receiver, arguments);
                     ++*(int*)(shared + UbcShared.Depth);
                     Moved(act.At);
                     return Write(act, at, answer);
@@ -1671,7 +1675,7 @@ internal sealed unsafe partial class JsEngine
             }
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=596E72
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=E06F20
         // Broiler-Falsified-If: the frame given up is returned to, or its caller is not
         // Broiler-Human:        PENDING
         private nint CallInPlace(View act, JsScriptFunction function, JsValue receiver, JsValue[] arguments, bool enters)
@@ -1696,8 +1700,7 @@ internal sealed unsafe partial class JsEngine
                 return Entered(this.act, function, memory.RowOf(function.Program, function.Unit)!, reference, frame, in receiver, arguments, 0, back);
             }
 
-            engine.Settle();
-            var answer = engine.Call(JsValue.Object(function), receiver, arguments);
+            var answer = engine.CallOwing(JsValue.Object(function), receiver, arguments);
             memory.Write((JsValueCell*)(shared + UbcShared.Answer), in answer);
             *(nint*)(shared + UbcShared.Back) = back;
             return stubs[(int)UbcCellStub.Resume];

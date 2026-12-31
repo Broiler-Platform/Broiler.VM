@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   77
-// Annotated:        77/77
+// Relevant units:   79
+// Annotated:        79/79
 // Exempt:           35
-// Human-reviewed:   0/77
+// Human-reviewed:   0/79
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         24/24
+// Criteria:         25/25
 // Resource impact:  2/10 max
-// Unverified:       77
+// Unverified:       79
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -407,11 +407,17 @@ internal class JsObject
     private bool identified;
 
     /// <summary>Whether a stand-in of the same block, made when this one is gone, would be as good: it has nothing the block has not, and nobody would tell.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=125389
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=64C446
     // Broiler-Falsified-If: it says so of an object with a state of its own, or whose identity somebody who does not hold it remembers
     // Broiler-Human:        PENDING
-    internal bool IsReplaceable =>
-        laid is not null && Shape is { } known && known.IsShared(out _) && ReferenceEquals(known.Prototype, prototype) && own is null && symbols is null && privates is null && WeakEntries is null && heirs is null && !identified && !inherited && !watched && extensible &&
+    internal bool IsReplaceable => laid is not null && IsAllItSays;
+
+    /// <summary>Whether there is nothing to the object but its kind, its shape, its slots and its elements, and nobody remembers which object it is.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=390984
+    // Broiler-Falsified-If: an object made of those alone could be told from this one by somebody who does not hold this one
+    // Broiler-Human:        PENDING
+    internal bool IsAllItSays =>
+        Shape is { } known && known.IsShared(out _) && ReferenceEquals(known.Prototype, prototype) && own is null && symbols is null && privates is null && WeakEntries is null && heirs is null && !identified && !inherited && !watched && extensible &&
         (GetType() == typeof(JsObject) ? ReferenceEquals(className, "Object") : this is JsArray { LengthWritable: true });
 
     // Notes that another object has this one for its prototype.
@@ -595,6 +601,11 @@ internal class JsObject
         writable = (attributes & JsPropertyAttributes.Writable) != 0;
         return at >= 0 && (attributes & JsPropertyAttributes.Accessor) != 0 ? -2 : at;
     }
+
+    /// <summary>The slot an own accessor's getter and setter are in, or minus one where there is no accessor of that name.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E46B6F
+    // Broiler-Human:        PENDING
+    internal int FindAccessor(string key) => Find(key, out var attributes) is var at and >= 0 && (attributes & JsPropertyAttributes.Accessor) != 0 ? at : -1;
 
     /// <summary>Adds the property that leads from this object's shape to <paramref name="next"/>.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=28622C

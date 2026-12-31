@@ -48,10 +48,14 @@ namespace Broiler.VM.Profile.JavaScript;
 // Broiler-Human:        PENDING
 internal sealed partial class JsEngine
 {
-    /// <summary>The most instructions run before they are charged.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1A7C91
+    /// <summary>The most instructions run before they are charged: as many as emitted code lets run up.</summary>
+    /// <remarks>
+    /// What they come to is charged in the end whatever this is, and before anything a host can see. With <see cref="PollWindow"/> it stays far below the bound the profile declares for the work
+    /// between two polls.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=088C9C
     // Broiler-Human:        PENDING
-    private const long OwedMost = 64;
+    private const long OwedMost = 1024;
 
     /// <summary>How many activations are kept for the calls to come.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=FECC0F
@@ -311,7 +315,7 @@ internal sealed partial class JsEngine
     /// stepped through that body. The offset is stored before an arm runs, so a throw, a stack trace and a
     /// handler search all find the frame at the instruction that threw.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=6A57C9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=206DF0
     // Broiler-Falsified-If: an arm answers another value, another order of effects or another strictness than the dispatch body's arm
     // Broiler-Human:        PENDING
     private void Rows(JsActivation root, ref JsActivation top, int pc, int sp)
@@ -662,8 +666,7 @@ internal sealed partial class JsEngine
                             goto default;
                         }
 
-                        Settle();
-                        stack[at] = Call(stack[at], stack[at + 1], Gathered(stack, sp - count, count));
+                        stack[at] = CallOwing(stack[at], stack[at + 1], Gathered(stack, sp - count, count));
                         sp = at + 1;
                         pc += 2;
                         continue;

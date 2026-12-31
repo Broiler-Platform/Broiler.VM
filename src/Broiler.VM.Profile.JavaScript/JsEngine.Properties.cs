@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   22
-// Annotated:        22/22
-// Exempt:           0
-// Human-reviewed:   0/22
+// Relevant units:   24
+// Annotated:        24/24
+// Exempt:           2
+// Human-reviewed:   0/24
 // IP risk:          Low
-// Security risk:    Medium
-// Criteria:         0/0
+// Security risk:    High
+// Criteria:         2/2
 // Resource impact:  5/10 max
-// Unverified:       22
+// Unverified:       24
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -757,6 +757,59 @@ internal sealed partial class JsEngine
 
             target.SetOwnProperty(name, JsProperty.Data(GetProperty(source, name), JsPropertyAttributes.Default));
         }
+    }
+
+    // Which chain was last found to have nothing by any index, and when.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=5F51A8
+    // Broiler-Human:        PENDING
+    private JsObject? leavesIndices;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=96F504
+    // Broiler-Human:        PENDING
+    private long leavesEpoch;
+
+    /// <summary>Whether nothing from an object up its chain has, or answers for, a property named by an index, so that an element behind an array's last is only the array's own affair.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=7EECF1
+    // Broiler-Falsified-If: something up the chain has, or answers for, such a property
+    // Broiler-Human:        PENDING
+    internal bool LeavesIndices(JsObject chain)
+    {
+        if (ReferenceEquals(leavesIndices, chain) && leavesEpoch == JsShape.Epoch)
+        {
+            return true;
+        }
+
+        for (var current = chain; current is not null; current = current.Prototype)
+        {
+            if (!NamesNoIndex(current))
+            {
+                return false;
+            }
+        }
+
+        (leavesIndices, leavesEpoch) = (chain, JsShape.Epoch);
+        return true;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=C235A6
+    // Broiler-Falsified-If: it says so of an object that has an indexed property, or can come to have one without the epoch moving
+    // Broiler-Human:        PENDING
+    private static bool NamesNoIndex(JsObject subject)
+    {
+        if (subject.LayoutKind == JsShapeKind.Exotic || subject is JsArray { DenseCount: not 0 })
+        {
+            return false;
+        }
+
+        foreach (var name in subject.OwnPropertyNames())
+        {
+            if (JsObject.IsArrayIndex(name, out _))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /// <summary>Reads an indexed property, with the fast path an Array element deserves.</summary>

@@ -944,7 +944,7 @@ internal sealed unsafe partial class JsEngine
         }
 
         /// <summary>A call with a spread.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=85E1E1
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=AEAC06
         // Broiler-Falsified-If: a call in tail position leaves its frame on the stack
         // Broiler-Human:        PENDING
         internal nint CallSpread(long fuel, long at, long operands)
@@ -960,8 +960,7 @@ internal sealed unsafe partial class JsEngine
                 return CallInPlace(act, function, second, spread, enters: false);
             }
 
-            engine.Settle();
-            return Write(act, at, engine.Call(first, second, spread));
+            return Write(act, at, engine.CallOwing(first, second, spread));
         }
 
         /// <summary>A <c>new</c> with a spread.</summary>
@@ -1122,7 +1121,7 @@ internal sealed unsafe partial class JsEngine
         /// THE SPELLING SAYS DIRECT; THE VALUE DECIDES WHETHER IT IS. A program may assign to the global <c>eval</c>, and a call to whatever it now
         /// holds is an ordinary call however it is written - in tail position too.
         /// </remarks>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=8D4445
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=F8FE4E
         // Broiler-Falsified-If: a call of anything but the intrinsic is evaluated in the caller's scope, or a call of it is not
         // Broiler-Human:        PENDING
         private nint Evaluates(View act, long at, JsValue callee, JsValue receiver, JsValue[] arguments, bool last)
@@ -1139,8 +1138,7 @@ internal sealed unsafe partial class JsEngine
                 return CallInPlace(act, function, receiver, arguments, enters: false);
             }
 
-            engine.Settle();
-            return Write(act, at, engine.Call(callee, receiver, arguments));
+            return Write(act, at, engine.CallOwing(callee, receiver, arguments));
         }
     }
 }

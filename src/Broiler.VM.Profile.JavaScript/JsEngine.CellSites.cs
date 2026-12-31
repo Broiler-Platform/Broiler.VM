@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   21
-// Annotated:        21/21
-// Exempt:           2
-// Human-reviewed:   0/21
+// Relevant units:   20
+// Annotated:        20/20
+// Exempt:           0
+// Human-reviewed:   0/20
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         12/12
+// Criteria:         11/11
 // Resource impact:  2/10 max
-// Unverified:       21
+// Unverified:       20
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -336,62 +336,18 @@ internal sealed unsafe partial class JsEngine
             Tell(site, layout, (UbcBlock.Sizes[size] - UbcBlock.PlainHead) / JsValueCell.Bytes, whom);
         }
 
-        // Which chain was last found to have nothing by any index, and when.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BE3B89
-        // Broiler-Human:        PENDING
-        private JsObject? cleanChain;
-
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=CCC877
-        // Broiler-Human:        PENDING
-        private long cleanEpoch;
-
         /// <summary>Has the site know that an element behind the array's last is only the array's own affair.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=5C055F
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=F4B6C0
         // Broiler-Falsified-If: something up the chain has, or answers for, a property named by an index
         // Broiler-Human:        PENDING
         private void RememberAppend(View act, int number, JsArray array)
         {
-            if (array.Prototype is not { } chain || array.Seen() is null || SiteOf(act, number) is var site && site == null)
+            if (array.Prototype is not { } chain || array.Seen() is null || SiteOf(act, number) is var site && site == null || !engine.LeavesIndices(chain))
             {
                 return;
             }
 
-            if (!ReferenceEquals(cleanChain, chain) || cleanEpoch != JsShape.Epoch)
-            {
-                for (var current = chain; current is not null; current = current.Prototype)
-                {
-                    if (!NamesNoIndex(current))
-                    {
-                        return;
-                    }
-                }
-
-                cleanChain = chain;
-                cleanEpoch = JsShape.Epoch;
-            }
-
             Tell(site, memory.LayoutOf(array), UbcSite.Away, (ulong)memory.Nothing);
-        }
-
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=C235A6
-        // Broiler-Falsified-If: it says so of an object that has an indexed property, or can come to have one without the epoch moving
-        // Broiler-Human:        PENDING
-        private static bool NamesNoIndex(JsObject subject)
-        {
-            if (subject.LayoutKind == JsShapeKind.Exotic || subject is JsArray { DenseCount: not 0 })
-            {
-                return false;
-            }
-
-            foreach (var name in subject.OwnPropertyNames())
-            {
-                if (JsObject.IsArrayIndex(name, out _))
-                {
-                    return false;
-                }
-            }
-
-            return true;
         }
 
         /// <summary>Remembers where a global name is: a lexical binding's cell, or a field of the global object.</summary>

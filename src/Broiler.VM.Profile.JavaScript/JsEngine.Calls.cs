@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   24
-// Annotated:        24/24
+// Relevant units:   26
+// Annotated:        26/26
 // Exempt:           4
-// Human-reviewed:   0/24
+// Human-reviewed:   0/26
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         16/14
+// Criteria:         17/15
 // Resource impact:  5/10 max
-// Unverified:       24
+// Unverified:       26
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -29,7 +29,7 @@ internal sealed partial class JsEngine
     // ---- calling -------------------------------------------------------------------------------
 
     /// <summary>Calls <paramref name="callee"/>, whatever kind of callable it is.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=86C600
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=9E9B89
     // Broiler-Human:        PENDING
     internal JsValue Call(JsValue callee, JsValue thisValue, JsValue[] arguments)
     {
@@ -38,11 +38,37 @@ internal sealed partial class JsEngine
             return ThrowTypeError(Describe(callee) + " is not a function");
         }
 
-        EnterCall();
+        Charge(CallCharge);
+        return Called(callee.AsObject(), thisValue, arguments);
+    }
+
+    /// <summary>The same for a run, which has instructions that are not charged yet: they are charged with the call, in one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=9A0CED
+    // Broiler-Falsified-If: the callee runs while the run still owes, or another amount is charged than the instructions and the call come to
+    // Broiler-Human:        PENDING
+    private JsValue CallOwing(JsValue callee, JsValue thisValue, JsValue[] arguments)
+    {
+        if (!callee.IsObject || !callee.AsObject().IsCallable)
+        {
+            Settle();
+            return ThrowTypeError(Describe(callee) + " is not a function");
+        }
+
+        owed += (long)CallCharge;
+        Settle();
+        return Called(callee.AsObject(), thisValue, arguments);
+    }
+
+    // What a call does once it is charged for.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=B24D3D
+    // Broiler-Human:        PENDING
+    private JsValue Called(JsObject callee, JsValue thisValue, JsValue[] arguments)
+    {
+        EnterDepth();
 
         try
         {
-            switch (callee.AsObject())
+            switch (callee)
             {
                 // THE PROXY CASE IS FIRST BECAUSE IT IS NOT A FUNCTION. It has no bytecode and no
                 // delegate; what it has is an `apply` trap, or a target to forward to. Reaching it
@@ -101,26 +127,8 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>
-    /// What every call does between knowing its callee is callable and entering it: its charge, the two
-    /// backstops, and the depth it takes.
-    /// </summary>
-    /// <remarks>
-    /// <b>One text for every call the engine makes itself</b>: the charge, the stack probe, the
-    /// <c>RangeError</c> at the counted bound and the call-depth ceiling, in this order.
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=4854FB
-    // Broiler-Falsified-If: a call that passes it has not been charged, has not been probed, is past the counted bound without a RangeError, or has not taken one depth that LeaveCall gives back
-    // Broiler-Human:        PENDING
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private void EnterCall()
-    {
-        Charge(CallCharge);
-        EnterDepth();
-    }
-
-    /// <summary>
     /// The two backstops and the depth a call takes, after its charge: the stack probe, the counted bound's
-    /// <c>RangeError</c>, and the call-depth ceiling.
+    /// <c>RangeError</c>, and the call-depth ceiling, in this order.
     /// </summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=AB27F1
     // Broiler-Falsified-If: a call that passes it has not been probed, is past the counted bound without a RangeError, or has not taken one depth that LeaveCall gives back
@@ -247,9 +255,27 @@ internal sealed partial class JsEngine
         }
     }
 
-    /// <summary>Gives back the depth <see cref="EnterCall"/> took, however the call ended.</summary>
+    /// <summary>
+    /// Charges for calls of built-ins that are left out because nobody could tell whether they were made, if every one of them would have been let through; false, with nothing charged, where one
+    /// might have been refused.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B4A0D3
+    // Broiler-Falsified-If: it answers true where a call would have met a ceiling, or charges another amount than the calls would have
+    // Broiler-Human:        PENDING
+    internal bool TryPayCalls(int calls)
+    {
+        if (depth >= MaximumCallDepth || depthUsed >= depthHeld || !RuntimeHelpers.TryEnsureSufficientExecutionStack())
+        {
+            return false;
+        }
+
+        Charge((ulong)calls * CallCharge);
+        return true;
+    }
+
+    /// <summary>Gives back the depth <see cref="EnterDepth"/> took, however the call ended.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=5C07BD
-    // Broiler-Falsified-If: it is run other than once for each EnterCall that returned
+    // Broiler-Falsified-If: it is run other than once for each EnterDepth that returned
     // Broiler-Human:        PENDING
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void LeaveCall()
@@ -258,12 +284,14 @@ internal sealed partial class JsEngine
         ReleaseDepth();
     }
 
-    /// <summary>Calls a built-in of the running realm that keeps none of its arguments, wherever they are.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=6CC6A7
+    /// <summary>Calls a built-in of the running realm that keeps none of its arguments, wherever they are, for a run: what it owes is charged with the call.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=C5F71B
     // Broiler-Human:        PENDING
     private JsValue CallDirect(JsNativeFunction native, JsValue thisValue, System.ReadOnlySpan<JsValue> arguments)
     {
-        EnterCall();
+        owed += (long)CallCharge;
+        Settle();
+        EnterDepth();
 
         try
         {

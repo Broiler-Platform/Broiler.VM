@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   45
-// Annotated:        45/45
+// Relevant units:   49
+// Annotated:        49/49
 // Exempt:           13
-// Human-reviewed:   0/45
+// Human-reviewed:   0/49
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         27/27
+// Criteria:         30/30
 // Resource impact:  4/10 max
-// Unverified:       45
+// Unverified:       49
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -180,16 +180,52 @@ internal sealed unsafe partial class JsMemory
     // Broiler-Human:        PENDING
     private int laying;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=2600A1
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=929A0E
     // Broiler-Falsified-If: a slot or an element is not where the object finds it afterwards
     // Broiler-Human:        PENDING
     private ulong MoveIn(JsObject subject, JsArray? array)
     {
         var shape = subject.Shape;
+        var block = Copied(subject, array);
+        var reference = Refer(block);
+        subject.Move(new JsLaid(this, reference));
+        Stand(block, UbcBlock.LaidOwn, reference, subject);
+        Reshape(subject, shape);
+        return reference;
+    }
+
+    /// <summary>
+    /// A block for an array a built-in made for its caller and keeps nothing of, which nobody has a use for once its block is there. So it does not stand for the block: that has no stand-in until somebody
+    /// asks for one. False for an array there is more to than a block says.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E8C3A1
+    // Broiler-Falsified-If: somebody still holds the array, or it says something its block does not
+    // Broiler-Human:        PENDING
+    internal bool TryLay(JsArray made, out ulong reference)
+    {
+        reference = 0;
+
+        if (made.Laid is not null || made.Seen() is not { } shape || !made.IsAllItSays)
+        {
+            return false;
+        }
+
+        var block = Copied(made, made);
+        *(int*)(block + UbcBlock.Form) = NumberOf(shape);
+        Rooms(made, block);
+        reference = Refer(block);
+        return true;
+    }
+
+    // A block with an object's slots and elements in it, and no layout yet.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=01C4D2
+    // Broiler-Falsified-If: a slot or an element is not where it was
+    // Broiler-Human:        PENDING
+    private byte* Copied(JsObject subject, JsArray? array)
+    {
         var fields = subject.SlotCount;
         var elements = array?.DenseCount ?? 0;
         var block = array is null ? Plain(Math.Max(fields, 2), 0) : Listed(elements, 0);
-        var reference = Refer(block);
         laying++;
 
         if (array is not null)
@@ -218,10 +254,7 @@ internal sealed unsafe partial class JsMemory
         }
 
         laying--;
-        subject.Move(new JsLaid(this, reference));
-        Stand(block, UbcBlock.LaidOwn, reference, subject);
-        Reshape(subject, shape);
-        return reference;
+        return block;
     }
 
     // A typed array keeps its elements where they are, which is where they stay from now on, and has its named properties move.
@@ -644,6 +677,36 @@ internal sealed unsafe partial class JsMemory
         // Before the element is counted, so that a collection made for want of memory finds none that was not written.
         Write(*(JsValueCell**)(block + UbcBlock.Elements) + filled, in value);
         filled++;
+    }
+
+    /// <summary>Whether an element is there and no hole. No value is made of it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=8CE325
+    // Broiler-Human:        PENDING
+    internal static bool HasElement(ulong reference, int at) => ElementOf(Block(reference), at)->Tag != JsType.Empty;
+
+    /// <summary>Copies a run of elements to another index, behind the last if need be, with holes for what is then between.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=10DCD9
+    // Broiler-Falsified-If: an element that is not in the run's new place changes, or one that is there was never written
+    // Broiler-Human:        PENDING
+    internal void ShiftElements(JsArray array, int from, int to, int count)
+    {
+        var block = Open(array);
+        ref var filled = ref *(int*)(block + UbcBlock.Filled);
+
+        if (to + count > *(int*)(block + UbcBlock.ElementSpace))
+        {
+            Extend(block, Math.Max(16L, (long)(to + count) * 2), filled);
+        }
+
+        var cells = *(JsValueCell**)(block + UbcBlock.Elements);
+        new ReadOnlySpan<JsValueCell>(cells + from, count).CopyTo(new Span<JsValueCell>(cells + to, count));
+
+        if (to > filled)
+        {
+            Clear(cells + filled, to - filled);
+        }
+
+        filled = Math.Max(filled, to + count);
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A48951
