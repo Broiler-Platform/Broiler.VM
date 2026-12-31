@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   23
-// Annotated:        23/23
+// Relevant units:   24
+// Annotated:        24/24
 // Exempt:           20
-// Human-reviewed:   0/23
+// Human-reviewed:   0/24
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         8/8
 // Resource impact:  3/10 max
-// Unverified:       23
+// Unverified:       24
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -373,6 +373,10 @@ internal sealed unsafe partial class JsMemory
         Write(notes + at, in value);
         return at * JsValueCell.Bytes;
     }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=AEF588
+    // Broiler-Human:        PENDING
+    internal bool HasNote(ulong word, JsType tag, string name) => notedAt.ContainsKey((word, tag, name));
 
     /// <summary>The word emitted code finds an object by, where it lies in no laid block.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F162F1

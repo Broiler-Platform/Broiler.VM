@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   75
-// Annotated:        75/75
+// Relevant units:   81
+// Annotated:        81/81
 // Exempt:           145
-// Human-reviewed:   0/75
+// Human-reviewed:   0/81
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         6/6
 // Resource impact:  0/10 max
-// Unverified:       75
+// Unverified:       81
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -768,6 +768,36 @@ public static class UbcSite
     public const int Added = int.MinValue;
 }
 
+/// <summary>Where the instructions of an instance have further ways than the two of their sites: a table the family fills and emitted code asks where a site has nothing on what it met.</summary>
+/// <remarks>
+/// <b>An entry is a way of a site and lies as one</b> (<see cref="UbcSite"/>), with the address of the site behind it, and says the same by the same rules. There is one place for it, which the site and
+/// what the way is about say, so that asking is one comparison more.
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BD56D9
+// Broiler-Human:        PENDING
+public static class UbcWays
+{
+    /// <summary>The offset of the site's address in an entry, and the bytes of one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=77C796
+    // Broiler-Human:        PENDING
+    public const int Site = UbcSite.Way, Bytes = 32;
+
+    /// <summary>How many entries there are, a power of two, and what the number of what a way is about is multiplied by.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=44A93B
+    // Broiler-Human:        PENDING
+    public const int Count = 1 << 11, Spread = 40503;
+
+    /// <summary>The offset of the entry for a site and what its way is about: the number of a layout, or <see cref="NumberOf"/> a word.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4FDC15
+    // Broiler-Human:        PENDING
+    public static int At(ulong site, uint number) => (int)(((uint)site + (number * Spread)) & ((Count - 1) * Bytes));
+
+    /// <summary>What stands for the word of a single value.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=46F0EA
+    // Broiler-Human:        PENDING
+    public static uint NumberOf(ulong word) => (uint)(word ^ (word >> UbcBlock.AddressShift));
+}
+
 /// <summary>
 /// What emitted code does itself where a call is of a function the family knows: the one whose word the table at <see cref="UbcShared.ActsAt"/> has for it. The operands behind the callee
 /// are the receiver and the arguments; the family's routine is asked for any it is not written for.
@@ -931,10 +961,15 @@ public static class UbcShared
     // Broiler-Human:        PENDING
     public const int EpochAt = 88;
 
-    /// <summary>The first free block of each size.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0DDD80
+    /// <summary>The address of the table sites have further ways in (<see cref="UbcWays"/>), or zero while there is none.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=17AD0C
     // Broiler-Human:        PENDING
-    public const int Lists = 128;
+    public const int WaysAt = 128;
+
+    /// <summary>The first free block of each size.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A04F5F
+    // Broiler-Human:        PENDING
+    public const int Lists = 136;
 
     /// <summary>The addresses of what is known of each handle (<see cref="UbcHeld"/>), by the low half of its word, and of the cells sites have notes in.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=AA8954

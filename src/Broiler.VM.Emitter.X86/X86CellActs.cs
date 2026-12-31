@@ -178,9 +178,9 @@ internal sealed partial class X86CellEmitter
         Closes = Notes + 6, ClosesOver = Notes + 7, Parts = Notes + 8;
 
     // The longest of them is shorter than this.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1D9364
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=763199
     // Broiler-Human:        PENDING
-    private const ulong PartBytes = 288;
+    private const ulong PartBytes = 352;
 
     /// <summary>What of the common code a unit may use, a bit for each part.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B58FF9

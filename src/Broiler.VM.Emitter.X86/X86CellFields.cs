@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   38
-// Annotated:        38/38
+// Relevant units:   41
+// Annotated:        41/41
 // Exempt:           2
-// Human-reviewed:   0/38
+// Human-reviewed:   0/41
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         25/25
+// Criteria:         28/28
 // Resource impact:  1/10 max
-// Unverified:       38
+// Unverified:       41
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -133,12 +133,55 @@ internal sealed partial class X86CellEmitter
     /// What is left of <see cref="Known"/> once the first layout was not the block's: with rcx at the site's second, the field's address in rdx where it is that one's own, and on to
     /// <paramref name="other"/> where it is not. A block with neither layout goes to <paramref name="fail"/>.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=CBB4F4
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=A3FBE6
     // Broiler-Falsified-If: a layout the site does not name is taken for one of its two
     // Broiler-Human:        PENDING
     private void Second(int other, int fail)
     {
         asm.Raw(0x48, 0x83, 0xC1, UbcSite.Way);                         // add rcx, Way
+        Own(other, fail);
+    }
+
+    /// <summary>What is left once neither of the site's layouts was the block's, with rcx at the second: the same of the way the table has for the site and the layout. It changes r9 and r10.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1ED0C5
+    // Broiler-Falsified-If: a way of another site or layout is followed
+    // Broiler-Human:        PENDING
+    private void Further(int other, int fail)
+    {
+        Way(Rdx, fail);
+        Own(other, fail);
+    }
+
+    /// <summary>
+    /// Has rcx, which is at the second way of a site, be at the one the table has in the place for the site and the number in <paramref name="about"/>, or goes to <paramref name="fail"/> where that is
+    /// another site's. What it is about is still to be compared. It changes r9 and r10.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=014B80
+    // Broiler-Falsified-If: rcx is anywhere but at an entry of the table whose site is the one it was at
+    // Broiler-Human:        PENDING
+    private void Way(int about, int fail)
+    {
+        asm.Raw(0x48, 0x83, 0xE9, UbcSite.Way);                         // sub rcx, Way
+        Read64(R10, R15, UbcShared.WaysAt);
+        R(true, R10, R10, 0x85);                                        // test r10, r10
+        asm.Jump(X86Condition.Equal, fail);
+        R(false, R9, about, 0x69);                                      // imul r9d, about, Spread
+        asm.Imm32(UbcWays.Spread);
+        R(false, Rcx, R9, 0x01);                                        // add r9d, ecx
+        asm.Raw(0x41, 0x81, 0xE1);                                      // and r9d, mask
+        asm.Imm32((UbcWays.Count - 1) * UbcWays.Bytes);
+        R(true, R9, R10, 0x01);                                         // add r10, r9
+        M(0, true, Rcx, R10, UbcWays.Site, 0x3B);                       // cmp rcx, [r10+Site]
+        asm.Jump(X86Condition.NotEqual, fail);
+        R(true, R10, Rcx, 0x89);                                        // mov rcx, r10
+    }
+
+    // The field's address in rdx, where the way at rcx is of the layout in edx and the field the block's own.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D465F0
+    // Broiler-Falsified-If: rdx is not the address the way says, or the way is of another layout
+    // Broiler-Human:        PENDING
+    private void Own(int other, int fail)
+    {
         M(0, false, Rdx, Rcx, UbcSite.Form, 0x3B);                      // cmp edx, [rcx+Form]
         asm.Jump(X86Condition.NotEqual, fail);
         M(0, true, Rdx, Rcx, UbcSite.How, 0x63);                        // movsxd rdx, [rcx+How]
@@ -149,9 +192,9 @@ internal sealed partial class X86CellEmitter
 
     /// <summary>
     /// Writes what reads a field of the block at rax by the site at rcx, where the first of its layouts is not the block's or the field is not its own: the cell in xmm0 and the flags for zero, or
-    /// the flags for not zero where the family's routine has to. It changes rcx, rdx and r8.
+    /// the flags for not zero where the family's routine has to. It changes rcx, rdx and r8 to r10.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=68380F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=89F894
     // Broiler-Falsified-If: a cell is answered that the family's routine would not have answered, or a getter's call is not paid for
     // Broiler-Human:        PENDING
     private void Finding()
@@ -161,6 +204,8 @@ internal sealed partial class X86CellEmitter
         var fail = asm.Label();
         var length = asm.Label();
         var free = asm.Label();
+        var further = asm.Label();
+        var own = asm.Label();
 
         // What the step found out is in edx: the block's layout, which the first is not and which is never below zero, or what the first says of a field that is not the block's own. That is
         // most often a method, which is why it goes straight on.
@@ -174,9 +219,13 @@ internal sealed partial class X86CellEmitter
         ReadCell(Rdx, 0);
         asm.Raw(0x31, 0xC9, 0xC3);                                      // xor ecx, ecx; ret
         asm.Bind(second);
-        Second(other, fail);
+        Second(other, further);
+        asm.Bind(own);
         ReadCell(Rdx, 0);
         asm.Raw(0x31, 0xC9, 0xC3);
+        asm.Bind(further);
+        Further(other, fail);
+        asm.Jump(own);
         asm.Bind(length);
 
         // Where the length is a getter's to say, the word is what calling it costs, and there has to be a frame's depth left for it.
@@ -196,9 +245,9 @@ internal sealed partial class X86CellEmitter
 
     /// <summary>
     /// Writes what finds where a field of the block at rax is written to by the site at rcx, where the first of its layouts is not the block's or the field is not its own: the address in rdx and the
-    /// flags for zero, or the flags for not zero with nothing changed. A field the block gets with this is its own from here on. It changes rcx, rdx and r8.
+    /// flags for zero, or the flags for not zero with nothing changed. A field the block gets with this is its own from here on. It changes rcx, rdx and r8 to r10.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=5772F2
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C48070
     // Broiler-Falsified-If: a block is given a layout with a field it has no room for, or an address is answered that the family's routine would not have written to
     // Broiler-Human:        PENDING
     private void Placing()
@@ -207,6 +256,7 @@ internal sealed partial class X86CellEmitter
         var other = asm.Label();
         var fail = asm.Label();
         var away = asm.Label();
+        var further = asm.Label();
         R(false, Rdx, Rdx, 0x85);                                       // test edx, edx
         asm.Jump(X86Condition.NoSign, second);
         asm.Bind(other);
@@ -225,7 +275,10 @@ internal sealed partial class X86CellEmitter
         M(0, true, Rdx, Rax, UbcBlock.Fields, 0x03);
         asm.Raw(0x31, 0xC9, 0xC3);                                      // xor ecx, ecx; ret
         asm.Bind(second);
-        Second(other, fail);
+        Second(other, further);
+        asm.Raw(0x31, 0xC9, 0xC3);
+        asm.Bind(further);
+        Further(other, fail);
         asm.Raw(0x31, 0xC9, 0xC3);
         asm.Bind(away);
         Read64(Rdx, Rcx, UbcSite.Word);
@@ -605,9 +658,9 @@ internal sealed partial class X86CellEmitter
 
     /// <summary>
     /// Writes what answers in xmm0 for the cell at rax by the site at rcx, where the cell names no laid block: with the zero flag, or without it where the site has nothing on it. It
-    /// changes rcx, rdx and r8.
+    /// changes rcx, rdx and r8 to r10.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=C315C1
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=7B9E6B
     // Broiler-Falsified-If: it answers with a note about another value, of an epoch that is over or of another domain, or with another text's length
     // Broiler-Human:        PENDING
     private void Noting()
@@ -617,6 +670,7 @@ internal sealed partial class X86CellEmitter
         var hit = asm.Label();
         var known = asm.Label();
         var fail = asm.Label();
+        var further = asm.Label();
         AtSite();
         CompareTag(Rax, 0, layout.TextTag);
         asm.Jump(X86Condition.Equal, text);
@@ -630,12 +684,12 @@ internal sealed partial class X86CellEmitter
         asm.Imm32(UbcSite.Entered);
         asm.Bind(ask);
         Read64(R8, Rax, layout.Number);
-        Either(known);
+        Either(known, further);
         asm.Bind(text);
         asm.Raw(0xBA);                                                  // mov edx, Text
         asm.Imm32(UbcSite.Text);
         Read32(R8, R15, UbcShared.Domain);
-        Either(hit);
+        Either(hit, fail);
         asm.Bind(fail);
         asm.Raw(0x48, 0x85, 0xE4, 0xC3);                                // test rsp, rsp; ret
         asm.Bind(hit);
@@ -649,6 +703,16 @@ internal sealed partial class X86CellEmitter
         asm.Raw(0xF2, 0x48, 0x0F, 0x2A, 0xC2);                          // cvtsi2sd xmm0, rdx
         M(0x66, false, 0, R15, UbcShared.NumberTag, 0x0F, 0x16);        // movhpd xmm0, [r15+NumberTag]
         asm.Raw(0x31, 0xC9, 0xC3);                                      // xor ecx, ecx; ret
+        asm.Bind(further);
+        R(true, R8, R9, 0x89);                                          // mov r9, r8
+        R(true, 5, R9, 0xC1);                                           // shr r9, AddressShift
+        asm.Raw(UbcBlock.AddressShift);
+        R(false, R8, R9, 0x31);                                         // xor r9d, r8d
+        Way(R9, fail);
+        M(0, false, Rdx, Rcx, UbcSite.Form, 0x3B);                      // cmp edx, [rcx+Form]
+        asm.Jump(X86Condition.NotEqual, fail);
+        M(0, true, R8, Rcx, UbcSite.Word, 0x3B);                        // cmp r8, [rcx+Word]
+        asm.Jump(X86Condition.NotEqual, fail);
         asm.Bind(known);
         Epoch(0, fail);
         M(0, true, Rdx, Rcx, UbcSite.How, 0x63);                        // movsxd rdx, [rcx+How]
@@ -656,8 +720,8 @@ internal sealed partial class X86CellEmitter
         ReadCell(Rdx, 0);
         asm.Raw(0x31, 0xC9, 0xC3);                                      // xor ecx, ecx; ret
 
-        // Whichever of the two is of the kind in edx and about the word in r8.
-        void Either(int found)
+        // Whichever of the two is of the kind in edx and about the word in r8. For neither, rcx is at the second.
+        void Either(int found, int neither)
         {
             var second = asm.Label();
             M(0, false, Rdx, Rcx, UbcSite.Form, 0x3B);                  // cmp edx, [rcx+Form]
@@ -667,10 +731,10 @@ internal sealed partial class X86CellEmitter
             asm.Bind(second);
             asm.Raw(0x48, 0x83, 0xC1, UbcSite.Way);                     // add rcx, Way
             M(0, false, Rdx, Rcx, UbcSite.Form, 0x3B);
-            asm.Jump(X86Condition.NotEqual, fail);
+            asm.Jump(X86Condition.NotEqual, neither);
             M(0, true, R8, Rcx, UbcSite.Word, 0x3B);
             asm.Jump(X86Condition.Equal, found);
-            asm.Jump(fail);
+            asm.Jump(neither);
         }
     }
 

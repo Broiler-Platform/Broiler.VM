@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   23
-// Annotated:        23/23
+// Relevant units:   22
+// Annotated:        22/22
 // Exempt:           0
-// Human-reviewed:   0/23
+// Human-reviewed:   0/22
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         14/14
+// Criteria:         13/13
 // Resource impact:  2/10 max
-// Unverified:       23
+// Unverified:       22
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -86,16 +86,16 @@ internal sealed unsafe partial class JsEngine
         // Broiler-Human:        PENDING
         private static bool Bears(byte* site) => *(int*)(site + Misses) is var missed && (missed <= Patience || missed % Patience == 0);
 
-        /// <summary>Has a site know how a field of a layout is read or written, and the instance's table where the site has met more layouts than it holds.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=BEF3C6
+        /// <summary>
+        /// Has a site know how a field of a layout is read or written, and the instance's table where the site has met more layouts than it holds. Emitted code asks both before it leaves, so what
+        /// is told here is news to them.
+        /// </summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=230E7A
         // Broiler-Falsified-If: the table is told of a layout what the site is not to be told of it
         // Broiler-Human:        PENDING
         private void TellField(byte* site, int layout, int how, ulong word)
         {
-            if (Bears(site))
-            {
-                Tell(site, layout, how, word);
-            }
+            Tell(site, layout, how, word);
 
             if (*(int*)(site + Misses) > Patience)
             {
@@ -103,19 +103,7 @@ internal sealed unsafe partial class JsEngine
             }
         }
 
-        /// <summary>Has a site be told again what the instance's table found for it, one time in so many.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C10A65
-        // Broiler-Falsified-If: a site is told something of an epoch that is over
-        // Broiler-Human:        PENDING
-        internal static void Again(byte* site, int layout, int how, ulong word)
-        {
-            if (Bears(site))
-            {
-                Tell(site, layout, how, word);
-            }
-        }
-
-        /// <summary>Counts that emitted code left a site for a value that lies in a block, and answers the site if the instance's table is to be asked about it; null while the site is told of each.</summary>
+        /// <summary>Counts that emitted code left a site for a value that lies in a block, and answers the site if the instance's table may know of an accessor there; null while nobody told it of any.</summary>
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DF9A8B
         // Broiler-Human:        PENDING
         private byte* Asks(View act, int site, JsValueCell* target)
@@ -230,15 +218,20 @@ internal sealed unsafe partial class JsEngine
         }
 
         /// <summary>Remembers where a property of a text is, or of an object that lies in no laid block: a function, or one of the library's.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=198DEB
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=076BBE
         // Broiler-Falsified-If: a note is made of a value that may change, or be hidden, without the epoch moving
         // Broiler-Human:        PENDING
         private void RememberNoted(View act, int number, in JsValue target, string name)
         {
             const int Furthest = 8;
             var text = target.Type == JsType.String;
+            var tag = JsType.String;
+            var word = text ? *(uint*)(shared + UbcShared.Domain) : memory.Named(in target, out tag);
+            var site = SiteAt(act, number);
+            Miss(site);
 
-            if (SiteOf(act, number) is var site && site == null)
+            // An instruction that has met many values is told of one in so many, and of each that has its note already. What is another one each time is not worth so many.
+            if (!Bears(site) && (text || !memory.HasNote(word, tag, name)))
             {
                 return;
             }
@@ -281,15 +274,15 @@ internal sealed unsafe partial class JsEngine
 
                 first.Watch();
                 current.Watch();
-                var word = text ? *(uint*)(shared + UbcShared.Domain) : memory.Named(in target, out _);
-                var tag = JsType.String;
+                var kind = text ? UbcSite.Text : tag == JsValueCell.Enterable ? UbcSite.Entered : UbcSite.Handled;
+                var note = memory.Note(word, tag, name, current.Slot(at));
+                Tell(site, kind, note, word);
 
-                if (!text)
+                if (!text && *(int*)(site + Misses) > Patience)
                 {
-                    _ = memory.Named(in target, out tag);
+                    memory.TellOne(site, kind, note, word);
                 }
 
-                Tell(site, text ? UbcSite.Text : tag == JsValueCell.Enterable ? UbcSite.Entered : UbcSite.Handled, memory.Note(word, tag, name, current.Slot(at)), word);
                 return;
             }
         }

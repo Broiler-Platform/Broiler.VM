@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   69
-// Annotated:        69/69
+// Relevant units:   70
+// Annotated:        70/70
 // Exempt:           51
-// Human-reviewed:   0/69
+// Human-reviewed:   0/70
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         19/19
+// Criteria:         20/20
 // Resource impact:  2/10 max
-// Unverified:       69
+// Unverified:       70
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -134,7 +134,7 @@ internal sealed unsafe class JsUnitRow
 internal sealed unsafe class JsProgramRows(JsProgram program, JsUnitRow?[] units, byte[] memory, JsValueCell* held, byte* sites, int count)
 {
     /// <summary>Has every instruction forget a layout whose number is taken back.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=14792E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B4CAD9
     // Broiler-Falsified-If: an instruction remembers such a number afterwards
     // Broiler-Human:        PENDING
     internal void Forget(byte[] states)
@@ -142,23 +142,34 @@ internal sealed unsafe class JsProgramRows(JsProgram program, JsUnitRow?[] units
         for (var site = 0; site < 2 * count; site++)
         {
             var way = sites + ((long)(site >> 1) * UbcSite.Bytes) + ((site & 1) * UbcSite.Way);
-            var layout = *(int*)(way + UbcSite.Form);
 
-            // Zero is what a site has that is about no layout.
-            if (layout <= 0)
-            {
-                continue;
-            }
-
-            // A write that adds a field gives the block another layout, which has to be one that is held too.
-            var how = *(int*)(way + UbcSite.How);
-            var next = how >= 0 || how is UbcSite.Away or UbcSite.Long ? layout : (int)*(long*)(way + UbcSite.Word);
-
-            if ((states[layout] & states[next] & JsMemory.Reached) == 0)
+            if (Lapses(way, states))
             {
                 *(int*)(way + UbcSite.Form) = UbcSite.Nothing;
             }
         }
+    }
+
+    /// <summary>Whether a way is of a layout whose number is taken back.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=2A3614
+    // Broiler-Falsified-If: a way is kept that is of such a number, or leads to it
+    // Broiler-Human:        PENDING
+    internal static bool Lapses(byte* way, byte[] states)
+    {
+        var form = *(int*)(way + UbcSite.Form);
+
+        // Zero is what a site has that is about no layout, and just below are those about values, whose epoch ends with them. An accessor's has a bit beside the layout.
+        var layout = form < UbcSite.Blockless ? form & int.MaxValue : form;
+
+        if (layout <= 0)
+        {
+            return false;
+        }
+
+        // A write that adds a field gives the block another layout, which has to be one that is held too.
+        var how = *(int*)(way + UbcSite.How);
+        var next = how >= 0 || how is UbcSite.Away or UbcSite.Long ? layout : (int)*(long*)(way + UbcSite.Word);
+        return (states[layout] & states[next] & JsMemory.Reached) == 0;
     }
 
     internal JsProgram Program { get; } = program;

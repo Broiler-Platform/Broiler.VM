@@ -1140,7 +1140,7 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, JsValue.Boolean(engine.Contains(left, Read(act, (int)(operands >> 32)))));
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3CF3D3
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3C7613
         // Broiler-Human:        PENDING
         internal nint GetProperty(long fuel, long at, long operands, nint after)
         {
@@ -1149,18 +1149,10 @@ internal sealed unsafe partial class JsEngine
 
             var cell = CellAt(act, (int)operands);
 
-            if (Asks(act, site, cell) is var asked && asked != null)
+            if (Asks(act, site, cell) is var asked && asked != null &&
+                memory.Accessors(asked, cell->Word)?.Getter is JsScriptFunction getter && Access(act, getter, (int)operands, default, after) is var entry and not 0)
             {
-                if (memory.Found(asked, cell->Word) is var found && found != null)
-                {
-                    ((JsValueCell*)act.At)[(int)(at >> 32)] = *found;
-                    return 1;
-                }
-
-                if (memory.Accessors(asked, cell->Word)?.Getter is JsScriptFunction getter && Access(act, getter, (int)operands, default, after) is var entry and not 0)
-                {
-                    return entry;
-                }
+                return entry;
             }
 
             if (IsUnmade(cell))
@@ -1185,7 +1177,7 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, in value);
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=FCF5F2
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BC27CE
         // Broiler-Human:        PENDING
         internal nint SetProperty(long fuel, long at, long operands, nint after)
         {
@@ -1195,18 +1187,10 @@ internal sealed unsafe partial class JsEngine
             var cell = CellAt(act, (int)operands);
             var given = (int)(operands >> 32);
 
-            if (!JsPlace.IsLate(given) && Asks(act, site, cell) is var asked && asked != null)
+            if (!JsPlace.IsLate(given) && Asks(act, site, cell) is var asked && asked != null &&
+                memory.Accessors(asked, cell->Word)?.Setter is JsScriptFunction setter && Access(act, setter, (int)operands, new ReadOnlySpan<int>(in given), after) is var entry and not 0)
             {
-                if (memory.Placed(asked, cell->Word) is var placed && placed != null)
-                {
-                    Copy(act, given, placed);
-                    return 1;
-                }
-
-                if (memory.Accessors(asked, cell->Word)?.Setter is JsScriptFunction setter && Access(act, setter, (int)operands, new ReadOnlySpan<int>(in given), after) is var entry and not 0)
-                {
-                    return entry;
-                }
+                return entry;
             }
 
             Read(act, (int)operands, out var target);
