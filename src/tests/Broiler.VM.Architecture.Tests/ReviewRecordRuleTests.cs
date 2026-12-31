@@ -1481,7 +1481,7 @@ public sealed class ReviewRecordRuleTests
         // AND WHAT AN INSTRUCTION'S SITE HAS NO ROOM FOR (2026-12-31) ADDED ONE: the profile's JsMemory.Ways.cs, a
         // table a routine asks before it looks a name up afresh. No emitted code reads it, but what it answers is an
         // address a routine reads or writes. Nothing in it has been read by a human. The count read 343 before.
-        Assert.Equal(344, AssuranceSources.Files.Count);
+        Assert.Equal(345, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

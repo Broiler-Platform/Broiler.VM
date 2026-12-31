@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   81
 // Annotated:        81/81
-// Exempt:           145
+// Exempt:           147
 // Human-reviewed:   0/81
 // IP risk:          Low
 // Security risk:    Critical
@@ -388,6 +388,12 @@ public struct UbcCellStep
     /// <summary>More of them, counted once the step has gone on, whichever way: a routine that throws has not run them.</summary>
     public int Then;
 
+    /// <summary>
+    /// How many of the unit's first cells, plus one, may be read once the step has gone on, whichever way, without being written before: those operands are in that wait beneath what it takes. Zero
+    /// where nobody says, and then any may.
+    /// </summary>
+    public int Waiting;
+
     /// <summary>A number's bits.</summary>
     public ulong Bits;
 
@@ -456,10 +462,15 @@ public sealed class UbcCellFront
 }
 
 /// <summary>A unit written over cells: its steps, and how many cells it uses.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7B3C6D
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A6A2FD
 // Broiler-Human:        PENDING
-public sealed class UbcCellUnit(ImmutableArray<UbcCellStep> steps, int cells, int handsOver = -1, UbcCellFront? front = null)
+public sealed class UbcCellUnit(ImmutableArray<UbcCellStep> steps, int cells, int handsOver = -1, UbcCellFront? front = null, int operands = 0)
 {
+    /// <summary>How many of the first cells hold operands and nothing else, so that <see cref="UbcCellStep.Waiting"/> says which of them are read again.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D0ACBF
+    // Broiler-Human:        PENDING
+    public int Operands { get; } = operands;
+
     /// <summary>What stands in front of the unit, or null for one emitted code does not enter.</summary>
     public UbcCellFront? Front { get; } = front;
 

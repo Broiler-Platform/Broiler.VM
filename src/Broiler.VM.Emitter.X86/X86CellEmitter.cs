@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   70
-// Annotated:        70/70
+// Relevant units:   71
+// Annotated:        71/71
 // Exempt:           31
-// Human-reviewed:   0/70
+// Human-reviewed:   0/71
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         39/36
 // Resource impact:  2/10 max
-// Unverified:       70
+// Unverified:       71
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -106,20 +106,46 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>A length no code of <paramref name="unit"/> passes.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=73D2E9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=07EC94
     // Broiler-Human:        PENDING
     internal static ulong Bound(UbcCellUnit unit)
     {
         ulong bound = 8, cost = 0;
+        var steps = unit.Steps.AsSpan();
+        var targeted = Targeted(steps);
 
-        foreach (ref readonly var step in unit.Steps.AsSpan())
+        for (int index = 0, end = -1; index < steps.Length; index++)
         {
+            ref readonly var step = ref steps[index];
             bound += Longest(in step);
             cost += (ulong)(step.Fuel + step.Then);
+
+            if (index >= (end < 0 ? ~end : end))
+            {
+                end = Stretch.End(steps, targeted, index);
+                bound += end > index ? Stretch.Bound(end - index) : 0;
+            }
         }
 
         // A run with no jump in it is tested each time it has cost the threshold.
         return bound + (TestBytes * (cost / DebtThreshold)) + Front(unit);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A75941
+    // Broiler-Human:        PENDING
+    private static bool[] Targeted(ReadOnlySpan<UbcCellStep> steps)
+    {
+        var targeted = new bool[steps.Length];
+
+        foreach (ref readonly var step in steps)
+        {
+            if (step.Target >= 0)
+            {
+                targeted[step.Target] = true;
+            }
+        }
+
+        return targeted;
     }
 
     /// <summary>A length no code of a step passes, with all that stands beside it.</summary>
@@ -167,7 +193,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>Writes the unit, and answers per step the offset execution may arrive at it, or minus one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=C136EE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=82235D
     // Broiler-Falsified-If: a step something may arrive at relies on what the step before it left
     // Broiler-Human:        PENDING
     internal int[] Write(UbcCellUnit unit)
@@ -177,7 +203,7 @@ internal sealed partial class X86CellEmitter
         numbers.Over(cells);
         var steps = unit.Steps;
         var entries = new int[steps.Length];
-        var targeted = new bool[steps.Length];
+        var targeted = Targeted(steps.AsSpan());
         labels = new int[steps.Length + 1];
         System.Array.Fill(entries, -1);
         Forget();
@@ -190,15 +216,7 @@ internal sealed partial class X86CellEmitter
             labels[index] = named + index;
         }
 
-        foreach (ref readonly var step in steps.AsSpan())
-        {
-            if (step.Target >= 0)
-            {
-                targeted[step.Target] = true;
-            }
-        }
-
-        for (var index = 0; index < steps.Length; index++)
+        for (int index = 0, hopeless = 0; index < steps.Length; index++)
         {
             ref readonly var step = ref steps.ItemRef(index);
 
@@ -218,6 +236,19 @@ internal sealed partial class X86CellEmitter
             if ((step.Target >= 0 && step.Target <= index) || untested >= DebtThreshold)
             {
                 Test();
+            }
+
+            if (index >= hopeless && Stretch.End(steps.AsSpan(), targeted, index) is var end && (hopeless = ~end) < 0)
+            {
+                (quick ??= new Stretch(this)).Write(index, end, unit.Operands);
+
+                for (; index < end; index++)
+                {
+                    untested += steps.ItemRef(index).Fuel + steps.ItemRef(index).Then;
+                }
+
+                index--;
+                continue;
             }
 
             pending += step.Fuel;

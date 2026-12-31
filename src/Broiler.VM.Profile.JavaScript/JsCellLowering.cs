@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   103
-// Annotated:        103/103
+// Relevant units:   104
+// Annotated:        104/104
 // Exempt:           193
-// Human-reviewed:   0/103
+// Human-reviewed:   0/104
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         35/35
+// Criteria:         36/36
 // Resource impact:  3/10 max
-// Unverified:       103
+// Unverified:       104
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -509,7 +509,7 @@ internal sealed class JsCellLowering
     }
 
     /// <summary>The unit over cells, or null for one whose layout has no plan.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=5B8FCA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=7FAD1D
     // Broiler-Falsified-If: it depends on anything but the program
     // Broiler-Human:        PENDING
     internal static JsCellUnit? Lower(JsNativeProgramImage image, string[] names, int unit, int handsOver, JsTypedCosts? typed, List<UbcCellStep> room)
@@ -586,7 +586,7 @@ internal sealed class JsCellLowering
             ExcessRoutine = reflective || kept != 0 ? (int)JsCellRoutine.Excess : -1,
         };
         return new JsCellUnit(
-            new UbcCellUnit([.. lowering.steps], cells, handsOver, front), [.. lowering.loads], [.. lowering.operands], [.. lowering.sites], lowering.callSites, lowering.marks < 0 ? JsPlace.None : lowering.cells, lowering.stepOf, lowering.first,
+            new UbcCellUnit([.. lowering.steps], cells, handsOver, front, lowering.bindings), [.. lowering.loads], [.. lowering.operands], [.. lowering.sites], lowering.callSites, lowering.marks < 0 ? JsPlace.None : lowering.cells, lowering.stepOf, lowering.first,
             lowering.bindings, kept, flat);
     }
 
@@ -1543,7 +1543,7 @@ internal sealed class JsCellLowering
 
     // ---- instructions ------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=F7E812
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=52B6E3
     // Broiler-Falsified-If: an instruction something arrives at has no step of its own, or a step relies there on what fell into it
     // Broiler-Human:        PENDING
     private void Write()
@@ -1595,8 +1595,15 @@ internal sealed class JsCellLowering
             var next = Next(pc);
             own = costs?.UpTo(pc) ?? 1;
             behind = costs?.Behind(pc) ?? 0;
+            var before = steps.Count;
             Instruction(pc, ref next);
             Count(Rest());
+
+            if (steps.Count != before)
+            {
+                Waits();
+            }
+
             falls = !JsOpcodes.IsTerminal(At(pc));
 
             // Every instruction leaves as many operands as the format says it does.
@@ -1619,6 +1626,25 @@ internal sealed class JsCellLowering
                 steps[at] = step;
             }
         }
+    }
+
+    // Has the last step of an instruction say which operands wait behind it, there and where it goes: those that stand on the list now, and as many as there are at its target, where each is in its
+    // own cell. A step that is not an instruction's last says nothing, because the next ones may still read what the instruction has taken off the list.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=397EA3
+    // Broiler-Falsified-If: an operand's cell past the number is read later without having been written
+    // Broiler-Human:        PENDING
+    private void Waits()
+    {
+        var step = steps[^1];
+        var waiting = step.Target >= 0 ? plan.HeightAt(step.Target) : 0;
+
+        foreach (var place in places)
+        {
+            waiting = place < bindings ? Math.Max(waiting, place + 1) : waiting;
+        }
+
+        step.Waiting = waiting + 1;
+        steps[^1] = step;
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=9CA3C7

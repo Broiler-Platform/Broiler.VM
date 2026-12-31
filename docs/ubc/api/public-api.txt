@@ -306,6 +306,7 @@
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Tag : System.Byte
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Target : System.Int32
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Then : System.Int32
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStep.Waiting : System.Int32
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStub.Beside : const Broiler.VM.Ubc.UbcCellStub = 2
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStub.Entry : const Broiler.VM.Ubc.UbcCellStub = 0
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStub.Exit : const Broiler.VM.Ubc.UbcCellStub = 1
@@ -314,11 +315,12 @@
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStub.Resume : const Broiler.VM.Ubc.UbcCellStub = 3
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStub.WriteRaw : const Broiler.VM.Ubc.UbcCellStub = 6
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellStub.value__ : System.Int32
-  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellUnit..ctor(System.Collections.Immutable.ImmutableArray<Broiler.VM.Ubc.UbcCellStep> steps, System.Int32 cells, System.Int32 handsOver, Broiler.VM.Ubc.UbcCellFront front) : void
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellUnit..ctor(System.Collections.Immutable.ImmutableArray<Broiler.VM.Ubc.UbcCellStep> steps, System.Int32 cells, System.Int32 handsOver, Broiler.VM.Ubc.UbcCellFront front, System.Int32 operands) : void
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellUnit.Beside : System.Boolean { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellUnit.Cells : System.Int32 { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellUnit.Front : Broiler.VM.Ubc.UbcCellFront { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellUnit.HandsOver : System.Int32 { get; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellUnit.Operands : System.Int32 { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellUnit.Steps : System.Collections.Immutable.ImmutableArray<Broiler.VM.Ubc.UbcCellStep> { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCodeBuilder..ctor(System.UInt32 baseOffset) : void
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCodeBuilder.BaseOffset : System.UInt32 { get; }
