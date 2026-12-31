@@ -59,6 +59,24 @@ const bound = {
     arrow: (a, b = a * 2, ...r) => [a, b, r.length].join(),
 };
 
+// Given to another variable, which is another name for them only where nothing came before, nothing comes after, and it is no parameter.
+const named = {
+    list() { const a = arguments; let list = null; for (let i = a.length - 1; i >= 0; i--) list = [a[i], list]; return JSON.stringify(list).length; },
+    both() { var a = arguments; return a.length + arguments.length + (a === arguments) + (a[0] === arguments[0]); },
+    handedOn() { var a = arguments; return read.sum.apply(null, a) + ":" + Math.max.apply(null, a); },
+    changed() { var a = arguments; change(a); return a[0] + ":" + arguments[0]; },
+    again() { var a = arguments; a = [9]; return a[0]; },
+    before() { var x = a; var a = arguments; return typeof x + a.length; },
+    sometimes() { if (arguments.length) var a = arguments; return a ? a[0] : "none"; },
+    inALoop() { var s = 0; for (var i = 0; i < 2; i++) { var a = arguments; s += a.length; } return s; },
+    joined(p) { p = arguments; return p.length + ":" + (p[0] === p); },
+    strictly(p) { "use strict"; p = arguments; return p.length + ":" + (p[0] === p); },
+    besideAParameter(p, q) { var a = arguments; q = 5; return a[1] + ":" + p; },
+    twoOfThem() { var a = arguments, b = arguments; return a.length + b.length + (a === b); },
+    closedOver() { var a = arguments; return (() => a[0])(); },
+    returned() { var a = arguments; return a.length ? a : "none"; },
+};
+
 class Held {
     constructor() { this.begin.apply(this, arguments); }
     begin(x, y) { this.x = x; this.y = y; this.n = arguments.length; }
@@ -70,7 +88,7 @@ class More extends Kept { constructor() { super(...arguments); this.l = argument
 const lists = [0, 1, 2, 3, 7, 8, 9, 12, 60, 200].map(n => Array.from({ length: n }, (_, i) => i + 1));
 
 for (let round = 0; round < 3; round++) {
-    for (const all of [read, handed, written, bound]) {
+    for (const all of [read, handed, written, bound, named]) {
         for (const [name, f] of Object.entries(all)) {
             for (const list of lists) {
                 say(name, f(...list), f.apply(null, list), f.call(null, list[0], list[1]), f(), f(1), f(1, 2));

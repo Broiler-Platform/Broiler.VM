@@ -15,12 +15,12 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 344 |
 | Files carrying an annotation | 344 |
-| Code units | 12232 |
-| Relevant | 6859 |
-| Exempt by predicate | 5373 |
-| Annotated | 6859 of 6859 (100%) |
-| Human reviewed | 0 of 6859 (0%) |
-| Unverified | 6859 |
+| Code units | 12236 |
+| Relevant | 6860 |
+| Exempt by predicate | 5376 |
+| Annotated | 6860 of 6860 (100%) |
+| Human reviewed | 0 of 6860 (0%) |
+| Unverified | 6860 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6859 |
+| HUMAN_PENDING | 6860 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5373 |
+| EXEMPT | 5376 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1100 |
-| Low | 7268 |
+| Low | 7269 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -52,7 +52,7 @@ figures below are the measurement of how far from that claim the component is.
 | None | 9 |
 | Low | 1786 |
 | Medium | 4771 |
-| High | 1600 |
+| High | 1601 |
 | Critical | 240 |
 | *not annotated* | 0 |
 
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.4 / 10 |
-| Units scored | 6859 |
+| Units scored | 6860 |
 
 ## High-security review areas
 
@@ -700,6 +700,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Lower(JsNativeProgramImage, string[], int, int, JsTypedCosts?, List<UbcCellStep>)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Keeps(int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.HandsOn(JsFormat.FunctionFlags, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Renames(int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Taker(int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Typed(JsTypedCosts)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Begins()` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
@@ -1911,8 +1912,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 1996 |
-| Units required to carry one | 1840 |
+| Units carrying a criterion | 1997 |
+| Units required to carry one | 1841 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -1945,7 +1946,7 @@ that the rule is reviewable in one place rather than in several hundred.
 | CompilerSuppliedRecordOrEnumMember | 22 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 1133 |
+| FieldDeclaringStorage | 1136 |
 | EnumMemberOfADeclaredVocabulary | 2116 |
 | DeclaredInSource | 63 |
 
@@ -2028,7 +2029,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-12232 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12236 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in

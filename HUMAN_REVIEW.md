@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6859 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6860 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 344 |
-| Code units | 12232 |
-| Relevant | 6859 |
-| Exempt | 5373 |
-| Assessed | 6859 of 6859 (100%) |
-| Human reviewed | 0 of 6859 (0%) |
-| Unverified | 6859 |
+| Code units | 12236 |
+| Relevant | 6860 |
+| Exempt | 5376 |
+| Assessed | 6860 of 6860 (100%) |
+| Human reviewed | 0 of 6860 (0%) |
+| Unverified | 6860 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6859 |
+| HUMAN_PENDING | 6860 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5373 |
+| EXEMPT | 5376 |
 
 ## 5. Aliases In The Tree
 
@@ -245,7 +245,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsArray.cs` | 30 | 26 | 4 | 26 | Low | High | 4/4 |
 | `src/Broiler.VM.Profile.JavaScript/JsBigInt.cs` | 37 | 33 | 4 | 33 | Low | High | 14/14 |
 | `src/Broiler.VM.Profile.JavaScript/JsBinary.cs` | 83 | 53 | 30 | 53 | Low | High | 6/6 |
-| `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` | 290 | 100 | 190 | 100 | Low | High | 33/33 |
+| `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` | 294 | 101 | 193 | 101 | Low | High | 34/34 |
 | `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` | 136 | 135 | 1 | 135 | Low | Critical | 136/136 |
 | `src/Broiler.VM.Profile.JavaScript/JsClone.cs` | 92 | 30 | 62 | 30 | Low | High | 6/6 |
 | `src/Broiler.VM.Profile.JavaScript/JsCollections.cs` | 114 | 70 | 44 | 70 | Low | High | 2/2 |
@@ -1740,8 +1740,10 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: it depends on anything but the program
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Keeps(int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `27CAE4`, PENDING
   - Falsified if: an instruction loads an argument from a cell past those set aside
-- `Broiler.VM.Profile.JavaScript.JsCellLowering.HandsOn(JsFormat.FunctionFlags, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `E2475E`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.HandsOn(JsFormat.FunctionFlags, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `DCB584`, PENDING
   - Falsified if: somebody finds the mark where the object should be, or the object made late says otherwise than one made at once
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Renames(int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `2A6DF1`, PENDING
+  - Falsified if: an instruction runs before the ones found that does not stand before them, or those run twice or not at all, or give the object to a parameter it is joined to
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Taker(int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `4B9924`, PENDING
   - Falsified if: another instruction reads or copies the operand
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Typed(JsTypedCosts)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `02FC21`, PENDING
@@ -1770,7 +1772,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a value goes to a variable the instructions after it do not store it in, or one that is still read
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Write()` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `F7E812`, PENDING
   - Falsified if: an instruction something arrives at has no step of its own, or a step relies there on what fell into it
-- `Broiler.VM.Profile.JavaScript.JsCellLowering.Instruction(int, ref int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `6E3865`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Instruction(int, ref int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `D31B90`, PENDING
   - Falsified if: an instruction is written as another, or its operands are taken in another order
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Require(int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `7E77B3`, PENDING
   - Falsified if: a load of a binding with no value goes on
@@ -4176,7 +4178,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6720 of the 6859 assessed units declare
+That is not a figure of speech. 6721 of the 6860 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

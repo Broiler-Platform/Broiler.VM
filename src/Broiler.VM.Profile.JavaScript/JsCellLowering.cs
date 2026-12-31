@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   100
-// Annotated:        100/100
-// Exempt:           190
-// Human-reviewed:   0/100
+// Relevant units:   101
+// Annotated:        101/101
+// Exempt:           193
+// Human-reviewed:   0/101
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         33/33
+// Criteria:         34/34
 // Resource impact:  3/10 max
-// Unverified:       100
+// Unverified:       101
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -630,6 +630,11 @@ internal sealed class JsCellLowering
     // The instruction that would have made `arguments`, the variable it would be in, the calls it is an operand of, and the instructions that read of it what was passed.
     private int marks = -1;
     private int marked;
+
+    // A variable that is given `arguments` before anything else can happen and is another name for it from there on, and the instructions that do that, from one up to another; or minus one.
+    private int renamed = -1;
+    private int renaming = -1;
+    private int named = -1;
     private readonly HashSet<int> handing = [];
     private readonly HashSet<int> reading = [];
 
@@ -639,9 +644,10 @@ internal sealed class JsCellLowering
     /// </summary>
     /// <remarks>
     /// Nobody else may reach the variable, so the unit makes no function and runs no text of the program's; and what was passed has to be what the object would say, so a unit whose object follows
-    /// its parameters writes none of them. What stands for the variable is a cell of its own, empty until a read or a call needs the object after all and has it made.
+    /// its parameters writes none of them. What stands for the variable is a cell of its own, empty until a read or a call needs the object after all and has it made. One other variable may be
+    /// given it, and is taken for it wherever it is named.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E2475E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=DCB584
     // Broiler-Falsified-If: somebody finds the mark where the object should be, or the object made late says otherwise than one made at once
     // Broiler-Human:        PENDING
     private void HandsOn(JsFormat.FunctionFlags flags, int parameters)
@@ -678,9 +684,15 @@ internal sealed class JsCellLowering
         }
 
         var follows = (flags & JsFormat.FunctionFlags.Strict) == 0;
+        Renames(slot, follows ? parameters : 0);
 
-        for (var pc = first; pc < end; pc = Next(pc))
+        for (var pc = first; pc < end; pc = pc == renaming ? named : Next(pc))
         {
+            if (pc == renaming)
+            {
+                continue;
+            }
+
             switch (At(pc))
             {
                 case JsOpcode.PushScope or JsOpcode.PopScope or JsOpcode.CopyScope or JsOpcode.PushObjectScope or JsOpcode.ResolveName or JsOpcode.Closure or JsOpcode.DefineMethod or
@@ -692,9 +704,11 @@ internal sealed class JsCellLowering
 
                 // A variable of a function around this one has an operand past all of these, and is not this one's `arguments` or a parameter of it.
                 case JsOpcode.StoreScoped or JsOpcode.InitialiseScoped when pc != Next(made) && (Operand(pc) == slot || (follows && Operand(pc) < parameters)):
+                case JsOpcode.StoreScoped or JsOpcode.InitialiseScoped when pc > renaming && Operand(pc) == renamed:
+                case JsOpcode.LoadScoped when pc < renaming && Operand(pc) == renamed:
                     return;
 
-                case JsOpcode.LoadScoped when Operand(pc) == slot:
+                case JsOpcode.LoadScoped when Operand(pc) == slot || Operand(pc) == renamed:
                     var under = plan.HeightAt(pc);
                     var taker = Taker(pc, under);
 
@@ -720,6 +734,36 @@ internal sealed class JsCellLowering
 
         marks = made;
         marked = slot;
+    }
+
+    // Finds the variable that is given what is in `slot` in the straight line the unit begins with, so that everything else that names it comes after. None of the first `joined` is one: the object
+    // says of those what they are given.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=2A6DF1
+    // Broiler-Falsified-If: an instruction runs before the ones found that does not stand before them, or those run twice or not at all, or give the object to a parameter it is joined to
+    // Broiler-Human:        PENDING
+    private void Renames(int slot, int joined)
+    {
+        for (var pc = first; pc < end && (pc == first || !leads[pc - first]) && !JsOpcodes.HasCodeTarget(At(pc)) && !JsOpcodes.IsTerminal(At(pc)); pc = Next(pc))
+        {
+            if (At(pc) != JsOpcode.LoadScoped || Operand(pc) != slot)
+            {
+                continue;
+            }
+
+            // A declaration leaves its value for nobody, and drops it.
+            var copied = Follows(Next(pc), JsOpcode.Duplicate);
+            var store = copied ? Next(Next(pc)) : Next(pc);
+
+            if ((Follows(store, JsOpcode.StoreScoped) || Follows(store, JsOpcode.InitialiseScoped)) && Operand(store) != slot && Operand(store) <= 0xFFFF && Operand(store) >= joined &&
+                (!copied || Follows(Next(store), JsOpcode.Pop)))
+            {
+                renaming = pc;
+                renamed = Operand(store);
+                named = copied ? Next(Next(store)) : Next(store);
+            }
+
+            return;
+        }
     }
 
     // The instruction that takes what the one at `pc` leaves on `under` operands, or minus one where another path may lead to one or to another.
@@ -1577,7 +1621,7 @@ internal sealed class JsCellLowering
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=6E3865
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D31B90
     // Broiler-Falsified-If: an instruction is written as another, or its operands are taken in another order
     // Broiler-Human:        PENDING
     private void Instruction(int pc, ref int next)
@@ -1603,7 +1647,15 @@ internal sealed class JsCellLowering
                 Loads(JsCellLoadKind.This, pc);
                 return;
 
-            case JsOpcode.LoadScoped when marks >= 0 && Operand(pc) == marked: Push(cells); return;
+            case JsOpcode.LoadScoped when marks >= 0 && pc == renaming:
+                for (; next != named; next = Next(next))
+                {
+                    Count(Rest() + Cost(next));
+                }
+
+                return;
+
+            case JsOpcode.LoadScoped when marks >= 0 && (Operand(pc) == marked || Operand(pc) == renamed): Push(cells); return;
             case JsOpcode.LoadScoped:
                 {
                     var cell = Binding(pc);
