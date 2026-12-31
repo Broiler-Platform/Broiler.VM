@@ -57,15 +57,17 @@ internal sealed partial class X86CellEmitter
         // Broiler-Human:        PENDING
         private const int Worth = 4, Most = 96, MostOwing = 6;
 
-        // What a stretch may take for each of its steps, and what a single one can take with its ways out. One that has used up the first goes on in the other copy.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=066E91
+        // What a stretch may take for each of its steps, and what a single one can take at the most: with every register it needs taken from an operand that has to be written down first, a way out for each
+        // state that leaves, and what is written where the stretch ends. One that has used up the first goes on in the other copy.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=23FB09
         // Broiler-Human:        PENDING
-        private const int EachBytes = 80, StepBytes = 640;
+        private const int EachBytes = 80, StepBytes = 1200;
 
-        // The bytes one operand takes that a way out writes down, and those of the code beside an element's or a field's and beside one that is written behind the last.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=451809
+        // The bytes one operand takes that a way out writes down, and those of the code beside an element's or a field's, beside a field's that may be of no block, and beside an element that is written
+        // behind the last.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8E51B5
         // Broiler-Human:        PENDING
-        private const int OwedBytes = 26, BesideBytes = 48, BehindBytes = 112;
+        private const int OwedBytes = 26, BesideBytes = 48, ElsewhereBytes = 32, BehindBytes = 112;
 
         /// <summary>A length the quick copy of so many steps does not pass, with all that stands beside it.</summary>
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6F2F4C
@@ -1995,7 +1997,7 @@ internal sealed partial class X86CellEmitter
             asm.Jump(X86Condition.NotEqual, leave);
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=3E5D31
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=FE8CFC
         // Broiler-Falsified-If: the destination holds another field, or one of an epoch that is over
         // Broiler-Human:        PENDING
         private void Field(in UbcCellStep step)
@@ -2036,7 +2038,7 @@ internal sealed partial class X86CellEmitter
                 Anything(step.Destination);
             }
 
-            spent += BesideBytes;
+            spent += elsewhere < 0 ? BesideBytes : BesideBytes + ElsewhereBytes;
             code.Put(() =>
             {
                 Further(other, block, sites, site, Finds, leave);

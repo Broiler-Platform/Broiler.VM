@@ -196,6 +196,7 @@ rather than a decision record.
 | [JSC-351](#jsc-351) | that the machine-code form leaves the matching of regular expressions to a library | The form writes a pattern's own code, from the program that library compiles it to ([JSD-0093](decisions/0093-a-patterns-own-machine-code.md)) | Stage NAT-10 of the native execution roadmap, started by the owner on 2026-12-30 |
 | [JSC-352](#jsc-352) | that the profile and its compiler name a version of `Broiler.Regex` that is not published | They name the published `0.1.0-preview.7`, of the same source | The owner published it on 2026-12-30 |
 | [JSC-355](#jsc-355) | that the shared stream's four packages are `0.1.0-preview.14`, from Broiler.JS | They are `0.1.0-preview.16`, from Broiler.ECMAScript, the repository the libraries moved to; no answer of this profile moves | The owner asked for the move on 2026-12-30 |
+| [JSC-356](#jsc-356) | that a program stopped for want of fuel had done the same in every form | It could have printed a line more in the universal forms, on fuel it did not have; what has run is paid for now before anybody can see what it did | Found on 2026-12-31 by looking for the smallest fuel each line of a program appears on |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14918,3 +14919,19 @@ taken again as bundle [JS-10-024](evidence/js-10-024/README.md).
 **What it does not change.** The retained copy of the shared vectors, which is a corpus and no package, stays at the revision its pin names.
 
 **Authority and date.** The publication by Broiler.ECMAScript's run 52566271002, and the owner's direction of 2026-12-30, "Move Broiler.VM to Broiler.ECMAScript 0.1.0-preview.16".
+
+### JSC-356
+
+**Where:** how the universal forms charge fuel, `JsEngine.Metering`, `JsEngine.Rows` and `JsEngine.CellRun`; and what [the native execution ledger](../../../docs/native-execution.status.md#readings-and-departures) reads of it, that fuel is charged late and nobody can tell.
+
+**What they said.** Both universal forms owe what they ran and pay it in lots. A program needed the same fuel in every form, and one stopped below that was held to have done the same up to there.
+
+**What was so.** Three things were not paid for before a host function ran: the frames that emitted code had entered since the last payment, the calls the engine made itself for a routine, and what a run had executed when an exception left it, whose refused payment was not looked at. So a program close
+to its ceiling could print a line, or catch an exception and go on, on fuel it did not have. The interpreter that charges every instruction by itself, `--no-ubc`, stopped before. The amounts are small and every one of the three was there since the forms were written.
+
+**What replaced it.** What has run is paid for before anybody can see what it did: before a host function, before a load a host answers, and when a throw leaves a run. The lots became larger, because nothing is read off them any more. `eng/check-native-programs.py` looks for the smallest fuel on which
+some lines of each program appear, and holds every form to it; the programs `printing-behind-every-way-into-a-frame.js` and `printing-from-host-functions-the-engine-calls-itself.js` hold the shapes.
+
+**What it does not change.** The fuel a program needs to complete, in any form; what one that completes does; and any artifact.
+
+**Authority and date.** The programme's rule that a form is no answer's business, and the owner's request of 2026-12-31 for a faster native form, on whose way this was found.
