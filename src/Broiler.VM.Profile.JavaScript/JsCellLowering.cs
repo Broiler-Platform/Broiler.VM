@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   101
-// Annotated:        101/101
+// Relevant units:   103
+// Annotated:        103/103
 // Exempt:           193
-// Human-reviewed:   0/101
+// Human-reviewed:   0/103
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         34/34
+// Criteria:         35/35
 // Resource impact:  3/10 max
-// Unverified:       101
+// Unverified:       103
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -1621,7 +1621,7 @@ internal sealed class JsCellLowering
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D31B90
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=9CA3C7
     // Broiler-Falsified-If: an instruction is written as another, or its operands are taken in another order
     // Broiler-Human:        PENDING
     private void Instruction(int pc, ref int next)
@@ -2008,7 +2008,7 @@ internal sealed class JsCellLowering
                     return;
                 }
 
-            case JsOpcode.Call when marks >= 0 && handing.Contains(pc): Called(pc, ref next, JsCellRoutine.Call, code[pc + 1] + 2); return;
+            case JsOpcode.Call when marks >= 0 && handing.Contains(pc): Handed(pc, ref next, code[pc + 1] + 2); return;
             case JsOpcode.Call when !InTailPosition(pc): Entered(pc, ref next, code[pc + 1] + 2); return;
             case JsOpcode.Call: Called(pc, ref next, JsCellRoutine.Call, code[pc + 1] + 2); return;
             case JsOpcode.Construct: Entered(pc, ref next, code[pc + 1] + 1, constructs: true); return;
@@ -2247,7 +2247,7 @@ internal sealed class JsCellLowering
     }
 
     /// <summary>A call that emitted code makes itself: its operands stand in cells or are known when it is made, and nothing is read on the way.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C31DA8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=EC2A00
     // Broiler-Falsified-If: an operand is read after another one's reading could have changed it
     // Broiler-Human:        PENDING
     private void Entered(int pc, ref int next, int count, bool constructs = false)
@@ -2269,6 +2269,13 @@ internal sealed class JsCellLowering
 
         operands.Add(taken);
         var act = !constructs && fetched.TryGetValue(taken[0], out var name) ? Acts(name, count - 2, out var cost) : Acts(string.Empty, 0, out cost);
+
+        // The function that is called is the receiver of the one that calls it, and is entered from where it stands.
+        if (act == UbcCellAct.Forward && taken[1] < 0)
+        {
+            act = UbcCellAct.None;
+        }
+
         var site = constructs || act == UbcCellAct.Push ? Site(-1) : 0;
 
         if (act == UbcCellAct.Push)
@@ -2294,12 +2301,24 @@ internal sealed class JsCellLowering
 
     private readonly Dictionary<int, int> callSites = [];
 
+    // The most arguments `call` passes on without its routine.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C04207
+    // Broiler-Human:        PENDING
+    private const int MostForwarded = 32;
+
     /// <summary>What a call by a name with so many arguments may be of, and what that costs beside the instruction: the call, and what the function charges.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C7F4DC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DB089A
     // Broiler-Falsified-If: the cost is another than the call and the built-in charge
     // Broiler-Human:        PENDING
     private static UbcCellAct Acts(string name, int count, out int cost)
     {
+        // What `Function.prototype.call` is called with goes on, and costs a unit for each argument; so does the call it makes, what a call costs.
+        if (name == "call" && count is >= 1 and <= MostForwarded)
+        {
+            cost = (2 * JsEngine.EnterCost) + count - 1;
+            return UbcCellAct.Forward;
+        }
+
         var (act, takes, charges) = name switch
         {
             "floor" => (UbcCellAct.Floor, 1, 0),
@@ -2319,6 +2338,34 @@ internal sealed class JsCellLowering
         };
         cost = JsEngine.EnterCost + charges;
         return takes == count ? act : UbcCellAct.None;
+    }
+
+    // A call that `arguments` is an operand of. As the second argument of two it may be handed on by `Function.prototype.apply`, from a function that stands in a cell to another.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=971E93
+    // Broiler-Falsified-If: emitted code enters a function with the arguments of the frame though the call was given something else
+    // Broiler-Human:        PENDING
+    private void Handed(int pc, ref int next, int count)
+    {
+        LoadLate(places.Count, pc);
+
+        if (count != 4 || places[^1] != cells || places[^2] == cells || places[^3] == cells || places[^3] < 0 || places[^4] < 0 ||
+            !fetched.TryGetValue(places[^4], out var name) || name != "apply")
+        {
+            Called(pc, ref next, JsCellRoutine.Call, count);
+            return;
+        }
+
+        var aim = Towards(pc, ref next, places.Count - count);
+        int[] taken = [places[^4], places[^3], places[^2], places[^1]];
+        places.RemoveRange(places.Count - count, count);
+        operands.Add(taken);
+        Emit(new UbcCellStep
+        {
+            Kind = UbcCellKind.HandOn, Left = taken[0], Right = cells, Tag = (byte)JsType.Empty, Destination = aim.Cell, Slot = KeptAt, Links = kept, Cost = 2 * JsEngine.EnterCost,
+            Places = [Stands(taken[1])!.Value, Stands(taken[2])!.Value], Routine = (int)JsCellRoutine.Call, At = Pair(pc, aim.Cell),
+            Operands = Pair(operands.Count - 1, InTailPosition(pc) ? ~(plan.HeightAt(pc) - count) : plan.HeightAt(pc) - count), Continues = true,
+        });
+        Made(aim);
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=53F797

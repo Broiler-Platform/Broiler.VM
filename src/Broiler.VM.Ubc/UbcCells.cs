@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   75
 // Annotated:        75/75
-// Exempt:           142
+// Exempt:           145
 // Human-reviewed:   0/75
 // IP risk:          Low
 // Security risk:    Critical
@@ -82,7 +82,7 @@ public sealed class UbcCellLayout
 }
 
 /// <summary>What one step of a cell unit does.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A2F91E
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AA48A3
 // Broiler-Human:        PENDING
 public enum UbcCellKind : byte
 {
@@ -218,6 +218,13 @@ public enum UbcCellKind : byte
     /// <see cref="UbcCellStep.Slot"/> on, if so many were passed. The routine answers everywhere else.
     /// </summary>
     Argument = 31,
+
+    /// <summary>
+    /// As <see cref="Enter"/>, where the left cell is the family's function that calls its own receiver with what is in a list (<see cref="UbcCellAct.HandOn"/>), and while the right cell has the
+    /// step's tag: enters the unit of the block the first place names with the second as its receiver and with the arguments the frame was passed itself, which are the <see cref="UbcCellStep.Links"/>
+    /// from the cell <see cref="UbcCellStep.Slot"/> on. The routine enters or calls everywhere else.
+    /// </summary>
+    HandOn = 32,
 }
 
 /// <summary>Something a step takes that is not always a cell.</summary>
@@ -765,7 +772,7 @@ public static class UbcSite
 /// What emitted code does itself where a call is of a function the family knows: the one whose word the table at <see cref="UbcShared.ActsAt"/> has for it. The operands behind the callee
 /// are the receiver and the arguments; the family's routine is asked for any it is not written for.
 /// </summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1F0A59
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7180E7
 // Broiler-Human:        PENDING
 public enum UbcCellAct : byte
 {
@@ -810,6 +817,12 @@ public enum UbcCellAct : byte
 
     /// <summary>Takes the last away, and answers with it.</summary>
     Pop,
+
+    /// <summary>Calls its receiver, with its first argument as that one's receiver and the others as its arguments. The frame it is entered in holds the depth of both calls.</summary>
+    Forward,
+
+    /// <summary>The same with the elements of its second argument. Emitted code does it only by a step of its own, <see cref="UbcCellKind.HandOn"/>.</summary>
+    HandOn,
 
     /// <summary>How many there are of these.</summary>
     Count,

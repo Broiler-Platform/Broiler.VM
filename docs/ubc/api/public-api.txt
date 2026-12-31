@@ -150,9 +150,11 @@
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCallRequest.op_Equality(Broiler.VM.Ubc.UbcCallRequest left, Broiler.VM.Ubc.UbcCallRequest right) : static System.Boolean
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCallRequest.op_Inequality(Broiler.VM.Ubc.UbcCallRequest left, Broiler.VM.Ubc.UbcCallRequest right) : static System.Boolean
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellAct.Ceiling : const Broiler.VM.Ubc.UbcCellAct = 2
-  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellAct.Count : const Broiler.VM.Ubc.UbcCellAct = 14
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellAct.Count : const Broiler.VM.Ubc.UbcCellAct = 16
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellAct.Floor : const Broiler.VM.Ubc.UbcCellAct = 1
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellAct.Forward : const Broiler.VM.Ubc.UbcCellAct = 14
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellAct.Greater : const Broiler.VM.Ubc.UbcCellAct = 7
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellAct.HandOn : const Broiler.VM.Ubc.UbcCellAct = 15
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellAct.Lesser : const Broiler.VM.Ubc.UbcCellAct = 8
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellAct.Magnitude : const Broiler.VM.Ubc.UbcCellAct = 6
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellAct.None : const Broiler.VM.Ubc.UbcCellAct = 0
@@ -209,6 +211,7 @@
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Fetch : const Broiler.VM.Ubc.UbcCellKind = 13
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Field : const Broiler.VM.Ubc.UbcCellKind = 18
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Guard : const Broiler.VM.Ubc.UbcCellKind = 12
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.HandOn : const Broiler.VM.Ubc.UbcCellKind = 32
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.IsNone : const Broiler.VM.Ubc.UbcCellKind = 26
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.IsTag : const Broiler.VM.Ubc.UbcCellKind = 9
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Jump : const Broiler.VM.Ubc.UbcCellKind = 10

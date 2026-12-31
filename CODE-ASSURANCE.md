@@ -15,12 +15,12 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 344 |
 | Files carrying an annotation | 344 |
-| Code units | 12236 |
-| Relevant | 6860 |
-| Exempt by predicate | 5376 |
-| Annotated | 6860 of 6860 (100%) |
-| Human reviewed | 0 of 6860 (0%) |
-| Unverified | 6860 |
+| Code units | 12246 |
+| Relevant | 6867 |
+| Exempt by predicate | 5379 |
+| Annotated | 6867 of 6867 (100%) |
+| Human reviewed | 0 of 6867 (0%) |
+| Unverified | 6867 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6860 |
+| HUMAN_PENDING | 6867 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5376 |
+| EXEMPT | 5379 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1100 |
-| Low | 7269 |
+| Low | 7276 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -50,10 +50,10 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1786 |
-| Medium | 4771 |
-| High | 1601 |
-| Critical | 240 |
+| Low | 1787 |
+| Medium | 4772 |
+| High | 1605 |
+| Critical | 241 |
 | *not annotated* | 0 |
 
 ## Resource impact
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.4 / 10 |
-| Units scored | 6860 |
+| Units scored | 6867 |
 
 ## High-security review areas
 
@@ -326,8 +326,12 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Allocate(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Refer()` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Enter(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Forwards(UbcCellStep, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Calls(in UbcCellStep, UbcCellAct, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.HandOn(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Through(in UbcCellStep, bool, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Entered(in UbcCellStep, int, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Entering(int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Entering(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Whole(in UbcCellPlace)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Leave(in UbcCellPlace)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Write(UbcCellFront)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
@@ -719,6 +723,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Require(int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Entered(int, ref int, int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Acts(string, int, out int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Handed(int, ref int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Key(int, ref int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Computes(int, UbcCellOperation)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Take(bool, out int, out int, out ulong, out long)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, human line PENDING
@@ -1912,8 +1917,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 1997 |
-| Units required to carry one | 1841 |
+| Units carrying a criterion | 2002 |
+| Units required to carry one | 1846 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -1947,7 +1952,7 @@ that the rule is reviewable in one place rather than in several hundred.
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
 | FieldDeclaringStorage | 1136 |
-| EnumMemberOfADeclaredVocabulary | 2116 |
+| EnumMemberOfADeclaredVocabulary | 2119 |
 | DeclaredInSource | 63 |
 
 ## Per-unit exemptions
@@ -2029,7 +2034,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-12236 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12246 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in

@@ -568,13 +568,14 @@ internal sealed partial class JsRealm
             JsProperty.Data(JsValue.Object(new JsNativeFunction(this, FunctionPrototype, name, arity, body) { Makes = true }), JsPropertyAttributes.Writable | JsPropertyAttributes.Configurable));
 
     /// <summary>Defines a built-in method that calls the function it is called on.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=A655DD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=0752B7
     // Broiler-Human:        PENDING
     private void Forwarding(JsObject host, string name, int arity, JsForwards forwards, JsNativeBody body) =>
         host.SetOwnProperty(
             name,
             JsProperty.Data(
-                JsValue.Object(new JsNativeFunction(this, FunctionPrototype, name, arity, body) { Forwards = forwards }), JsPropertyAttributes.Writable | JsPropertyAttributes.Configurable));
+                JsValue.Object(new JsNativeFunction(this, FunctionPrototype, name, arity, body) { Forwards = forwards, Act = forwards == JsForwards.Listed ? Broiler.VM.Ubc.UbcCellAct.Forward : Broiler.VM.Ubc.UbcCellAct.HandOn }),
+                JsPropertyAttributes.Writable | JsPropertyAttributes.Configurable));
 
     /// <summary>Defines a built-in method that keeps none of its arguments.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=185FA5

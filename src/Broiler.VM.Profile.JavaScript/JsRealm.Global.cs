@@ -92,12 +92,20 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>Defines <c>parseInt</c>, <c>parseFloat</c>, <c>isNaN</c> and <c>isFinite</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=2C3935
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A41A56
     // Broiler-Human:        PENDING
     private void SetupGlobalNumericFunctions(JsObject host)
     {
         Direct(host, "parseInt", 2, static (engine, thisValue, arguments) =>
         {
+            // A WHOLE NUMBER IS ITS OWN ANSWER in radix ten, which none says too. No text is made of it, but it is paid for: a unit for the call and one for each character.
+            if (ArgOfGlobal(arguments, 0) is { IsNumber: true } given && (int)given.AsNumber() is var whole && whole == given.AsNumber() &&
+                ArgOfGlobal(arguments, 1) is var asked && (asked.Type == JsType.Undefined || (asked.IsNumber && asked.AsNumber() is 0 or 10)))
+            {
+                engine.Charge(1UL + JsNumberFormat.LengthOf(whole));
+                return JsValue.Number(whole);
+            }
+
             var text = engine.ToStringValue(ArgOfGlobal(arguments, 0));
             var radix = engine.ToInt32(ArgOfGlobal(arguments, 1));
             // The library owns the whole of the specification's shape: the leading white space,

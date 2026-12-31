@@ -123,7 +123,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>A length no code of a step passes, with all that stands beside it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E0805F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9F2CF9
     // Broiler-Falsified-If: a step is written in more bytes than it answers
     // Broiler-Human:        PENDING
     private static ulong Longest(in UbcCellStep step)
@@ -151,7 +151,9 @@ internal sealed partial class X86CellEmitter
             UbcCellKind.Fetch => PlaceBytes,
             UbcCellKind.Reach => (LinkBytes * ((ulong)step.Links + 1)) + 48 + Stub,
             UbcCellKind.Put => (LinkBytes * ((ulong)step.Links + 1)) + 48 + PlaceBytes + Stub,
-            UbcCellKind.Enter => (step.Act == UbcCellAct.None ? 0 : ActBytes) + EnterBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
+            UbcCellKind.Enter => (step.Act switch { UbcCellAct.None => 0, UbcCellAct.Forward => EnterBytes + (PlaceBytes * (ulong)step.Places!.Length), _ => ActBytes }) +
+                EnterBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
+            UbcCellKind.HandOn => 64 + EnterBytes + (PlaceBytes * 2) + Stub,
             UbcCellKind.Leave => LeaveBytes + PlaceBytes,
             UbcCellKind.Field or UbcCellKind.SetField => FieldBytes + Stub + (step.Continues ? 24UL : 0),
             UbcCellKind.Element => 208 + Stub,
@@ -237,7 +239,7 @@ internal sealed partial class X86CellEmitter
         return entries;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=42FE63
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=22FBFD
     // Broiler-Falsified-If: a step does something other than its kind says
     // Broiler-Human:        PENDING
     private void Step(in UbcCellStep step, int next)
@@ -357,6 +359,10 @@ internal sealed partial class X86CellEmitter
 
             case UbcCellKind.Enter:
                 Enter(copy);
+                return;
+
+            case UbcCellKind.HandOn:
+                HandOn(copy);
                 return;
 
             case UbcCellKind.Leave:

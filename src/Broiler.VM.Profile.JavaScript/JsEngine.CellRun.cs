@@ -1270,7 +1270,7 @@ internal sealed unsafe partial class JsEngine
         // ---- calls ---------------------------------------------------------------------------------
 
         /// <summary>A call emitted code could not make itself: of the library's function, or of one that needs something kept beside its frame.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3B8260
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=03786C
         // Broiler-Human:        PENDING
         internal nint Call(long fuel, long at, long operands, nint after)
         {
@@ -1283,9 +1283,14 @@ internal sealed unsafe partial class JsEngine
             {
                 if (places.Length == 4 && IsUnmade(CellAt(act, places[3])) && IsUnmade((JsValueCell*)act.At + act.Cells.Unmade) &&
                     callee.AsObjectOrNull() is JsNativeFunction { Forwards: JsForwards.Gathered } apply && ReferenceEquals(apply.Realm, engine.Realm) &&
-                    receiver.AsObjectOrNull() is JsScriptFunction whom && Enters(whom, constructing: false) && HandOn(act, whom, places[2], after) is var next and not 0)
+                    receiver.AsObjectOrNull() is JsScriptFunction whom && Enters(whom, constructing: false))
                 {
-                    return next;
+                    memory.Acts(apply);
+
+                    if (HandOn(act, whom, places[2], after) is var next and not 0)
+                    {
+                        return next;
+                    }
                 }
 
                 for (var place = 2; place < places.Length; place++)
@@ -1315,10 +1320,14 @@ internal sealed unsafe partial class JsEngine
 
             if (callee.AsObjectOrNull() is JsNativeFunction native && ReferenceEquals(native.Realm, engine.Realm))
             {
-                if (native.Forwards != JsForwards.None && receiver.AsObjectOrNull() is JsScriptFunction target && Enters(target, constructing: false) &&
-                    Forward(act, native.Forwards, target, places, at, after) is var entry and not 0)
+                if (native.Forwards != JsForwards.None && receiver.AsObjectOrNull() is JsScriptFunction target && Enters(target, constructing: false))
                 {
-                    return entry;
+                    memory.Acts(native);
+
+                    if (Forward(act, native.Forwards, target, places, at, after) is var entry and not 0)
+                    {
+                        return entry;
+                    }
                 }
 
                 if (native.IsDirect && places.Length - 2 <= JsOperands.Most)

@@ -183,7 +183,7 @@ internal sealed partial class X86CellEmitter
     private const ulong PartBytes = 288;
 
     /// <summary>What of the common code a unit may use, a bit for each part.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=471FA6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B58FF9
     // Broiler-Human:        PENDING
     internal static ulong Uses(UbcCellUnit unit)
     {
@@ -193,7 +193,7 @@ internal sealed partial class X86CellEmitter
         {
             uses |= step.Kind switch
             {
-                UbcCellKind.Enter when step.Act != UbcCellAct.None => 1UL << (int)step.Act,
+                UbcCellKind.Enter when step.Act is not (UbcCellAct.None or UbcCellAct.Forward) => 1UL << (int)step.Act,
                 UbcCellKind.Field => (1UL << Notes) | (1UL << Finds),
                 UbcCellKind.SetField => 1UL << Puts,
                 UbcCellKind.Make => 1UL << Makes,

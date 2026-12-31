@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   41
-// Annotated:        41/41
+// Relevant units:   45
+// Annotated:        45/45
 // Exempt:           3
-// Human-reviewed:   0/41
+// Human-reviewed:   0/45
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         19/18
+// Criteria:         23/22
 // Resource impact:  1/10 max
-// Unverified:       41
+// Unverified:       45
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -394,7 +394,7 @@ internal sealed partial class X86CellEmitter
     // Broiler-Human:        PENDING
     private int FrameBytes => checked((cells * layout.Size) + UbcCellFrame.Bytes);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=48F585
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=BCEAED
     // Broiler-Falsified-If: a frame is entered with a cell the unit's front does not empty, past the stack's limit or the depth given, or in another domain than the block's
     // Broiler-Human:        PENDING
     private void Enter(UbcCellStep step)
@@ -420,7 +420,15 @@ internal sealed partial class X86CellEmitter
         {
             var act = asm.Label();
             asm.Jump(X86Condition.NotEqual, act);
-            Act(step, act, back, slow);
+
+            if (step.Act == UbcCellAct.Forward)
+            {
+                Forwards(step, act, back, slow);
+            }
+            else
+            {
+                Act(step, act, back, slow);
+            }
         }
 
         Deref(Rbx, callee, Rax, slow);
@@ -491,6 +499,147 @@ internal sealed partial class X86CellEmitter
         stubs.Add(new Later(LaterKind.Enter, at, slow, deep, back, over));
     }
 
+    // Stands beside a call and enters the receiver, if the callee is the function that calls it.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=16E126
+    // Broiler-Falsified-If: another function than the callee's receiver is entered, or with another receiver, argument, charge or depth than the family's function calls it with
+    // Broiler-Human:        PENDING
+    private void Forwards(UbcCellStep step, int entry, int back, int slow) => Put(() =>
+    {
+        asm.Bind(entry);
+
+        // What was known of the cells where the call stands is not known where this is written. They are whole in the frame.
+        Forget();
+        Calls(step, UbcCellAct.Forward, slow);
+        Through(step, kept: false, back, slow);
+    });
+
+    // Goes the slow way unless the step's callee is this domain's function for an act.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=646AEC
+    // Broiler-Falsified-If: it goes on where the callee is another function
+    // Broiler-Human:        PENDING
+    private void Calls(in UbcCellStep step, UbcCellAct act, int slow)
+    {
+        CompareTag(Rbx, step.Left * layout.Size, layout.ObjectTag);
+        asm.Jump(X86Condition.NotEqual, slow);
+        Read64(Rax, Rbx, (step.Left * layout.Size) + layout.Number);
+        Read64(Rdx, R15, UbcShared.ActsAt);
+        M(0, true, Rax, Rdx, 8 * (int)act, 0x3B);                       // cmp rax, [rdx+act]
+        asm.Jump(X86Condition.NotEqual, slow);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E46733
+    // Broiler-Falsified-If: the unit is entered with other arguments than the frame was passed, or after the unit has been given something else for them
+    // Broiler-Human:        PENDING
+    private void HandOn(UbcCellStep step)
+    {
+        var slow = asm.Label();
+        var back = asm.Label();
+        var over = asm.Label();
+        Test();
+        Calls(step, UbcCellAct.HandOn, slow);
+        CompareTag(Rbx, step.Right * layout.Size, step.Tag);
+        asm.Jump(X86Condition.NotEqual, slow);
+        Through(step, kept: true, back, slow);
+        asm.Bind(back);
+        WriteCell(Rbx, step.Destination * layout.Size);
+        asm.Bind(over);
+        Written(step.Destination);
+        pending = step.Then;
+        Put(() =>
+        {
+            asm.Bind(slow);
+            CallHere(step, 0, back);
+            asm.Jump(over);
+        });
+    }
+
+    /// <summary>
+    /// Enters the unit of the block the step's first place names, a cell, with the second as its receiver, in a frame that holds two levels of depth. Its arguments are the places behind those, or as
+    /// many of the cells this unit keeps as it was passed itself, which are charged for one by one.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=5DA56B
+    // Broiler-Falsified-If: a frame is entered past the stack's limit or the depth given, in another domain than the block's, or with a cell that is no argument
+    // Broiler-Human:        PENDING
+    private void Through(in UbcCellStep step, bool kept, int back, int slow)
+    {
+        var deep = asm.Label();
+        var places = step.Places!;
+        var target = places[0].Cell * layout.Size;
+        CompareTag(Rbx, target, layout.EnterTag);
+        asm.Jump(X86Condition.NotEqual, slow);
+        Deref(Rbx, target, Rax, slow);
+        Read64(R9, Rax, UbcBlock.Domain);
+        M(0, false, R9, R15, UbcShared.Domain, 0x3B);                   // cmp r9d, [r15+Domain]
+        asm.Jump(X86Condition.NotEqual, slow);
+        M(0, true, R10, Rbx, FrameBytes, 0x8D);                         // lea r10, [rbx+frame]
+        M(0, true, R10, R15, UbcShared.StackLimit, 0x3B);               // cmp r10, [r15+StackLimit]
+        asm.Jump(X86Condition.Above, slow);
+
+        if (kept)
+        {
+            Read32(Rcx, Rbx, UbcCellFrame.Passed);
+            asm.Raw(0x81, 0xF9);                                        // cmp ecx, imm32
+            asm.Imm32(step.Links);
+            asm.Jump(X86Condition.Above, slow);
+        }
+
+        M(0, false, 5, R15, UbcShared.Depth, 0x83);                     // sub dword [r15+Depth], 2
+        asm.Raw(2);
+        asm.Jump(X86Condition.Sign, deep);
+        R(true, 5, R9, 0xC1);                                           // shr r9, 32
+        asm.Raw(32);
+        Write32(R10, UbcCellFrame.Origin, R9);
+        Read64(Rdx, Rax, UbcBlock.Row);
+        Write64(R10, UbcCellFrame.Row, Rdx);
+        Read64(R9, Rdx, UbcUnitRow.First);
+        R(true, R10, R9, 0x01);                                         // add r9, r10
+
+        if (kept)
+        {
+            var next = asm.Label();
+            var none = asm.Label();
+            Write32(R10, UbcCellFrame.Passed, Rcx);
+            M(0, true, Rcx, R15, UbcShared.Owed, 0x01);                 // add [r15+Owed], rcx
+            R(false, Rcx, Rcx, 0x85);                                   // test ecx, ecx
+            asm.Jump(X86Condition.Equal, none);
+            M(0, true, R8, Rbx, step.Slot * layout.Size, 0x8D);         // lea r8, [rbx+kept]
+            asm.Bind(next);
+            ReadCell(R8, 0);
+            WriteCell(R9, 0);
+            R(true, 0, R8, 0x83);                                       // add r8, size
+            asm.Raw((byte)layout.Size);
+            R(true, 0, R9, 0x83);                                       // add r9, size
+            asm.Raw((byte)layout.Size);
+            asm.Raw(0xFF, 0xC9);                                        // dec ecx
+            asm.Jump(X86Condition.NotEqual, next);
+            asm.Bind(none);
+        }
+        else
+        {
+            WriteImm32(R10, UbcCellFrame.Passed, places.Length - 2);
+
+            for (var argument = 2; argument < places.Length; argument++)
+            {
+                var (from, offset) = Where(places[argument], Rdx);
+                Take(places[argument], from, offset, R9, (argument - 2) * layout.Size);
+            }
+        }
+
+        var (receiver, at) = Where(places[1], Rdx);
+        Take(places[1], receiver, at, R10, UbcCellFrame.Receiver);
+        WriteTag(R10, UbcCellFrame.Made, layout.MissingTag);
+        asm.Raw(0x4C, 0x8D, 0x1D);                                      // lea r11, [rip+back]
+        asm.Relative(back);
+        Read64(R8, Rbx, target);
+        WriteImm32(R10, UbcCellFrame.From, (int)step.At);
+        Read64(Rcx, Rax, UbcBlock.Row);
+        Entering(step.Cost, levels: 2);
+        asm.Bind(deep);
+        M(0, false, 0, R15, UbcShared.Depth, 0x83);                     // add dword [r15+Depth], 2
+        asm.Raw(2);
+        asm.Jump(slow);
+    }
+
     /// <summary>What stands beside entering a unit: the routine, with the frame's depth given back where it was taken.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E6E374
     // Broiler-Falsified-If: a call the routine makes is one level deeper or less deep than it was
@@ -510,10 +659,10 @@ internal sealed partial class X86CellEmitter
     /// it returns to in r11. It changes r11.
     /// </summary>
     /// <remarks>It is written at every call and not once: the processor foretells where the jump goes by where it stands, and one jump for all of a program's calls is foretold badly.</remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D07D37
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B30001
     // Broiler-Falsified-If: a frame begins with a word of the frame that was there before it, or the caller is not given back when it is left
     // Broiler-Human:        PENDING
-    private void Entering(int cost)
+    private void Entering(int cost, int levels = 1)
     {
         Write64(R10, UbcCellFrame.Back, R11);
         Write64(R10, UbcCellFrame.Before, Rbx);
@@ -521,7 +670,7 @@ internal sealed partial class X86CellEmitter
         Write64(R10, UbcCellFrame.Scope, R11);
         Write64(R10, UbcCellFrame.Block, R8);
         WriteImm32(R10, UbcCellFrame.Records, 1);
-        WriteImm32(R10, UbcCellFrame.Levels, 1);
+        WriteImm32(R10, UbcCellFrame.Levels, levels);
         WriteImm32(R10, UbcCellFrame.Beside, 0);
         M(0, true, 0, R15, UbcShared.Owed, 0x83);                       // add qword [r15+Owed], imm8
         asm.Raw((byte)cost);

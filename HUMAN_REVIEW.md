@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6860 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6867 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 344 |
-| Code units | 12236 |
-| Relevant | 6860 |
-| Exempt | 5376 |
-| Assessed | 6860 of 6860 (100%) |
-| Human reviewed | 0 of 6860 (0%) |
-| Unverified | 6860 |
+| Code units | 12246 |
+| Relevant | 6867 |
+| Exempt | 5379 |
+| Assessed | 6867 of 6867 (100%) |
+| Human reviewed | 0 of 6867 (0%) |
+| Unverified | 6867 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6860 |
+| HUMAN_PENDING | 6867 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5376 |
+| EXEMPT | 5379 |
 
 ## 5. Aliases In The Tree
 
@@ -156,7 +156,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Emitter.X86/X86CellActs.cs` | 24 | 22 | 2 | 22 | Low | Critical | 14/14 |
 | `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` | 101 | 70 | 31 | 70 | Low | Critical | 39/36 |
 | `src/Broiler.VM.Emitter.X86/X86CellFields.cs` | 40 | 38 | 2 | 38 | Low | Critical | 25/25 |
-| `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` | 44 | 41 | 3 | 41 | Low | Critical | 19/18 |
+| `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` | 48 | 45 | 3 | 45 | Low | Critical | 23/22 |
 | `src/Broiler.VM.Emitter.X86/X86Marks.cs` | 9 | 5 | 4 | 5 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` | 97 | 61 | 36 | 61 | Low | High | 13/13 |
 | `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` | 87 | 63 | 24 | 63 | Low | Critical | 42/42 |
@@ -245,7 +245,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsArray.cs` | 30 | 26 | 4 | 26 | Low | High | 4/4 |
 | `src/Broiler.VM.Profile.JavaScript/JsBigInt.cs` | 37 | 33 | 4 | 33 | Low | High | 14/14 |
 | `src/Broiler.VM.Profile.JavaScript/JsBinary.cs` | 83 | 53 | 30 | 53 | Low | High | 6/6 |
-| `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` | 294 | 101 | 193 | 101 | Low | High | 34/34 |
+| `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` | 296 | 103 | 193 | 103 | Low | High | 35/35 |
 | `src/Broiler.VM.Profile.JavaScript/JsCellRoutines.cs` | 136 | 135 | 1 | 135 | Low | Critical | 136/136 |
 | `src/Broiler.VM.Profile.JavaScript/JsClone.cs` | 92 | 30 | 62 | 30 | Low | High | 6/6 |
 | `src/Broiler.VM.Profile.JavaScript/JsCollections.cs` | 114 | 70 | 44 | 70 | Low | High | 2/2 |
@@ -300,7 +300,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsNativeAbi.cs` | 3 | 3 | 0 | 3 | Low | Critical | 3/3 |
 | `src/Broiler.VM.Profile.JavaScript/JsNativeExecution.cs` | 23 | 14 | 9 | 14 | Low | Critical | 18/18 |
 | `src/Broiler.VM.Profile.JavaScript/JsNativePage.cs` | 7 | 4 | 3 | 4 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsNumberFormat.cs` | 6 | 6 | 0 | 6 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Profile.JavaScript/JsNumberFormat.cs` | 7 | 7 | 0 | 7 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsObject.cs` | 115 | 80 | 35 | 80 | Low | High | 25/25 |
 | `src/Broiler.VM.Profile.JavaScript/JsOperandReads.cs` | 9 | 9 | 0 | 9 | Low | Critical | 9/9 |
 | `src/Broiler.VM.Profile.JavaScript/JsPattern.cs` | 15 | 15 | 0 | 15 | Low | High | 4/4 |
@@ -440,7 +440,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Ubc/UbcArtifact.cs` | 98 | 20 | 78 | 20 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Ubc/UbcArtifactReader.cs` | 42 | 28 | 14 | 28 | Low | Critical | 25/25 |
 | `src/Broiler.VM.Ubc/UbcArtifactWriter.cs` | 53 | 43 | 10 | 43 | Low | Low | 5/0 |
-| `src/Broiler.VM.Ubc/UbcCells.cs` | 217 | 75 | 142 | 75 | Low | Critical | 6/6 |
+| `src/Broiler.VM.Ubc/UbcCells.cs` | 220 | 75 | 145 | 75 | Low | Critical | 6/6 |
 | `src/Broiler.VM.Ubc/UbcComposition.cs` | 70 | 21 | 49 | 21 | Low | Critical | 12/11 |
 | `src/Broiler.VM.Ubc/UbcDiagnostics.cs` | 61 | 1 | 60 | 1 | Low | High | 1/1 |
 | `src/Broiler.VM.Ubc/UbcEffects.cs` | 24 | 11 | 13 | 11 | Low | High | 5/3 |
@@ -858,7 +858,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a cell's reference is read or written, a cell is taken for a number without its tag having said so on every path, or a routine is told less fuel than has run up
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Write(UbcCellUnit)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `C136EE`, PENDING
   - Falsified if: a step something may arrive at relies on what the step before it left
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Step(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `42FE63`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Step(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `22FBFD`, PENDING
   - Falsified if: a step does something other than its kind says
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Guard(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `E2DE67`, PENDING
   - Falsified if: the step goes on with a cell of the tag it guards against
@@ -992,11 +992,19 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a block stays on its list after it is given out, or is given out twice
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Refer()` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `DDCE03`, PENDING
   - Falsified if: the reference does not name the block in r11
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Enter(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `48F585`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Enter(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `BCEAED`, PENDING
   - Falsified if: a frame is entered with a cell the unit's front does not empty, past the stack's limit or the depth given, or in another domain than the block's
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Forwards(UbcCellStep, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `16E126`, PENDING
+  - Falsified if: another function than the callee's receiver is entered, or with another receiver, argument, charge or depth than the family's function calls it with
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Calls(in UbcCellStep, UbcCellAct, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `646AEC`, PENDING
+  - Falsified if: it goes on where the callee is another function
+- `Broiler.VM.Emitter.X86.X86CellEmitter.HandOn(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `E46733`, PENDING
+  - Falsified if: the unit is entered with other arguments than the frame was passed, or after the unit has been given something else for them
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Through(in UbcCellStep, bool, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=Critical, Spec=none cited, `5DA56B`, PENDING
+  - Falsified if: a frame is entered past the stack's limit or the depth given, in another domain than the block's, or with a cell that is no argument
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Entered(in UbcCellStep, int, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `E6E374`, PENDING
   - Falsified if: a call the routine makes is one level deeper or less deep than it was
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Entering(int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `D07D37`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Entering(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `B30001`, PENDING
   - Falsified if: a frame begins with a word of the frame that was there before it, or the caller is not given back when it is left
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Whole(in UbcCellPlace)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `4645DD`, PENDING
   - Falsified if: xmm0 holds another value than the place, or half of one
@@ -1772,14 +1780,16 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a value goes to a variable the instructions after it do not store it in, or one that is still read
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Write()` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `F7E812`, PENDING
   - Falsified if: an instruction something arrives at has no step of its own, or a step relies there on what fell into it
-- `Broiler.VM.Profile.JavaScript.JsCellLowering.Instruction(int, ref int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `D31B90`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Instruction(int, ref int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `9CA3C7`, PENDING
   - Falsified if: an instruction is written as another, or its operands are taken in another order
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Require(int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `7E77B3`, PENDING
   - Falsified if: a load of a binding with no value goes on
-- `Broiler.VM.Profile.JavaScript.JsCellLowering.Entered(int, ref int, int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `C31DA8`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Entered(int, ref int, int, bool)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `EC2A00`, PENDING
   - Falsified if: an operand is read after another one's reading could have changed it
-- `Broiler.VM.Profile.JavaScript.JsCellLowering.Acts(string, int, out int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `C7F4DC`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Acts(string, int, out int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `DB089A`, PENDING
   - Falsified if: the cost is another than the call and the built-in charge
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Handed(int, ref int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `971E93`, PENDING
+  - Falsified if: emitted code enters a function with the arguments of the frame though the call was given something else
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Key(int, ref int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `C5CF48`, PENDING
   - Falsified if: a key that is an object is left as it is, or is converted before a base that has no properties is refused
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Computes(int, UbcCellOperation)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `3F3CCD`, PENDING
@@ -4178,7 +4188,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6721 of the 6860 assessed units declare
+That is not a figure of speech. 6728 of the 6867 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that
