@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   94
-// Annotated:        94/94
+// Relevant units:   95
+// Annotated:        95/95
 // Exempt:           187
-// Human-reviewed:   0/94
+// Human-reviewed:   0/95
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         30/30
+// Criteria:         31/31
 // Resource impact:  3/10 max
-// Unverified:       94
+// Unverified:       95
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -1501,7 +1501,7 @@ internal sealed class JsCellLowering
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=99F0A3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=7E6A1C
     // Broiler-Falsified-If: an instruction is written as another, or its operands are taken in another order
     // Broiler-Human:        PENDING
     private void Instruction(int pc, ref int next)
@@ -1962,7 +1962,7 @@ internal sealed class JsCellLowering
             case JsOpcode.SuperCallSpread: Does(pc, ref next, JsCellRoutine.SuperCallSpread, 1, 0, 1); return;
             case JsOpcode.SuperCallForwarded: Does(pc, ref next, JsCellRoutine.SuperCallForwarded, 0, 0, 1); return;
             case JsOpcode.RequireCoercible: Does(pc, ref next, JsCellRoutine.RequireCoercible, 0, 1, 0, Operand(pc)); return;
-            case JsOpcode.ToPropertyKey: Does(pc, ref next, JsCellRoutine.ToPropertyKey, 1, 1, 1); return;
+            case JsOpcode.ToPropertyKey: Key(pc, ref next); return;
             case JsOpcode.GetTemplateObject: Does(pc, ref next, JsCellRoutine.GetTemplateObject, 2 * code[pc + 1], 0, 1); return;
             case JsOpcode.GetTemplateObjectWide: Does(pc, ref next, JsCellRoutine.GetTemplateObjectWide, 2, 0, 1); return;
             case JsOpcode.ForInStart: Does(pc, ref next, JsCellRoutine.ForInStart, 1, 0, 1); return;
@@ -2189,6 +2189,36 @@ internal sealed class JsCellLowering
             Routine = (int)routine,
             At = Pair(pc, aim.Cell),
             Operands = Pair(left, JsPlace.None),
+        });
+        Made(aim);
+    }
+
+    /// <summary>The key of a computed member that is read and then written: a number stays what it is, and the routine converts anything else.</summary>
+    /// <remarks>Only an object is converted at all, so a constant is its own key and nothing is written for it. The base below stays where it stands, for the routine to refuse first.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C5CF48
+    // Broiler-Falsified-If: a key that is an object is left as it is, or is converted before a base that has no properties is refused
+    // Broiler-Human:        PENDING
+    private void Key(int pc, ref int next)
+    {
+        LoadLate(places.Count, pc);
+
+        if (places[^1] < 0 && JsPlace.KindOf(places[^1]) is not (JsPlace.This or JsPlace.Site))
+        {
+            return;
+        }
+
+        if (places[^1] < 0)
+        {
+            Home(places.Count - 1, pc);
+        }
+
+        var aim = Towards(pc, ref next, places.Count - 1);
+        operands.Add(Told(places.Count - 2, 1, []));
+        var key = operands[^1][1];
+        Emit(new UbcCellStep
+        {
+            Kind = UbcCellKind.Compute, Operation = UbcCellOperation.Keep, Destination = aim.Cell, Left = key, Right = key,
+            Routine = (int)JsCellRoutine.ToPropertyKey, At = Pair(pc, aim.Cell), Operands = Pair(operands.Count - 1, JsPlace.None),
         });
         Made(aim);
     }

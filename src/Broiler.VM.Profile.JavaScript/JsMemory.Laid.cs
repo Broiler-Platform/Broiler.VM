@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   44
-// Annotated:        44/44
+// Relevant units:   45
+// Annotated:        45/45
 // Exempt:           13
-// Human-reviewed:   0/44
+// Human-reviewed:   0/45
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         26/26
+// Criteria:         27/27
 // Resource impact:  4/10 max
-// Unverified:       44
+// Unverified:       45
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -442,6 +442,17 @@ internal sealed unsafe partial class JsMemory
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=593FA7
     // Broiler-Human:        PENDING
     internal JsShape? ShapeOf(JsObject subject) => ShapeAt(*(int*)(Open(subject) + UbcBlock.Form));
+
+    /// <summary>What the object in a block inherits from, as its layout says it, so that its stand-in need not be made; false for one without a layout, which only its stand-in can say it of.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=4044AB
+    // Broiler-Falsified-If: the object has another prototype
+    // Broiler-Human:        PENDING
+    internal bool TryPrototypeOf(ulong reference, out JsObject? prototype)
+    {
+        var shape = ShapeAt(*(int*)(Block(reference) + UbcBlock.Form));
+        prototype = shape?.Prototype;
+        return shape is not null;
+    }
 
     /// <summary>Has a laid object be of another shape, or of none that is known.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=940385

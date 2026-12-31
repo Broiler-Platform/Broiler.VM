@@ -701,7 +701,7 @@ internal sealed partial class JsEngine
     /// The legacy <c>arguments</c> of <paramref name="function"/>'s latest running call: an
     /// arguments object for it, or <c>null</c> when it is not running.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=CCBA64
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=8EA994
     // Broiler-Falsified-If: it answers an object for a function that is not running, or for a call other than its latest
     // Broiler-Human:        PENDING
     internal JsValue LegacyArguments(JsScriptFunction function)
@@ -722,8 +722,8 @@ internal sealed partial class JsEngine
                 Realm.CreateArguments(
                     frame.Arguments ?? Passed(record, frame.Count),
                     function,
-                    false,
-                    unit.BindsParameters ? null : record,
+                    maps: !unit.BindsParameters,
+                    record,
                     (int)unit.ParameterCount));
         }
 

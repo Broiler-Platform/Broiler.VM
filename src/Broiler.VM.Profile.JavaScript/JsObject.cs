@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   74
-// Annotated:        74/74
-// Exempt:           34
-// Human-reviewed:   0/74
+// Relevant units:   77
+// Annotated:        77/77
+// Exempt:           35
+// Human-reviewed:   0/77
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         23/23
+// Criteria:         24/24
 // Resource impact:  2/10 max
-// Unverified:       74
+// Unverified:       77
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -747,6 +747,35 @@ internal class JsObject
     // Broiler-Human:        PENDING
     private List<(JsSymbol Key, JsProperty Property)>? symbols;
 
+    // Whether that list is another object's too, as it is for every `arguments` of a realm. It is copied before it is changed.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=530D9B
+    // Broiler-Human:        PENDING
+    private bool sharesSymbols;
+
+    /// <summary>Gives an object that has no Symbol-keyed property yet those of <paramref name="list"/>, which other objects have as well and nobody changes.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=87E757
+    // Broiler-Human:        PENDING
+    internal void ShareSymbols(List<(JsSymbol Key, JsProperty Property)> list) => (symbols, sharesSymbols) = (list, true);
+
+    // The list to change, which is this object's alone.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=A7A844
+    // Broiler-Falsified-If: a Symbol-keyed property set on one object, or deleted from it, changes another's
+    // Broiler-Human:        PENDING
+    private List<(JsSymbol Key, JsProperty Property)> OwnSymbols()
+    {
+        if (symbols is null || sharesSymbols)
+        {
+            (symbols, sharesSymbols) = ([.. symbols ?? []], false);
+        }
+
+        return symbols;
+    }
+
+    /// <summary>Whether any own property here is keyed by a Symbol.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C16A10
+    // Broiler-Human:        PENDING
+    internal bool HasSymbols => symbols is { Count: > 0 };
+
     /// <summary>Reads one Symbol-keyed own property.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=67E2E2
     // Broiler-Human:        PENDING
@@ -769,26 +798,26 @@ internal class JsObject
     }
 
     /// <summary>Defines or redefines one Symbol-keyed own property.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=96F3D0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=45A092
     // Broiler-Human:        PENDING
     internal virtual void SetOwnSymbol(JsSymbol key, JsProperty property)
     {
-        symbols ??= [];
+        var list = OwnSymbols();
 
-        for (var at = 0; at < symbols.Count; at++)
+        for (var at = 0; at < list.Count; at++)
         {
-            if (ReferenceEquals(symbols[at].Key, key))
+            if (ReferenceEquals(list[at].Key, key))
             {
-                symbols[at] = (key, property);
+                list[at] = (key, property);
                 return;
             }
         }
 
-        symbols.Add((key, property));
+        list.Add((key, property));
     }
 
     /// <summary>Removes one Symbol-keyed own property.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=206E05
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=FFFAEA
     // Broiler-Human:        PENDING
     internal virtual bool DeleteOwnSymbol(JsSymbol key)
     {
@@ -809,7 +838,7 @@ internal class JsObject
                 return false;
             }
 
-            symbols.RemoveAt(at);
+            OwnSymbols().RemoveAt(at);
             return true;
         }
 
@@ -1205,14 +1234,14 @@ internal sealed class JsMappedArguments : JsObject
 
     /// <summary>Creates an arguments object whose map is still empty.</summary>
     /// <param name="prototype">The realm's <c>%Object.prototype%</c>.</param>
-    /// <param name="parameters">The environment record the parameters are bound in.</param>
+    /// <param name="parameters">The environment record the parameters are bound in, which nobody asks for where no index may be mapped.</param>
     /// <param name="count">How many indices may be mapped: the lesser of the two counts.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=356EB0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=892F62
     // Broiler-Human:        PENDING
-    internal JsMappedArguments(JsObject? prototype, JsEnvironment parameters, int count)
+    internal JsMappedArguments(JsObject? prototype, JsEnvironment? parameters, int count)
         : base(prototype, "Arguments")
     {
-        this.parameters = parameters;
+        this.parameters = parameters!;
         mapped = count <= 0 ? [] : new bool[count];
     }
 

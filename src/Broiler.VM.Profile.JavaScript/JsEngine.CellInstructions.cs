@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   84
-// Annotated:        84/84
+// Relevant units:   85
+// Annotated:        85/85
 // Exempt:           0
-// Human-reviewed:   0/84
+// Human-reviewed:   0/85
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         23/23
+// Criteria:         24/24
 // Resource impact:  5/10 max
-// Unverified:       84
+// Unverified:       85
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -46,15 +46,30 @@ internal sealed unsafe partial class JsEngine
         }
 
         /// <summary>The <c>arguments</c> object, joined to the parameters where the language joins them.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=5442E4
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=6346C8
         // Broiler-Human:        PENDING
         internal nint NewArguments(long fuel, long at, long operands)
         {
-            var act = Take(fuel, at, operands, out var told);
-            var unit = act.Row.Code;
+            var act = Take(fuel, at, operands, out _);
             engine.Settle();
-            return Write(act, at, JsValue.Object(engine.Realm.CreateArguments(
-                act.Arguments, act.Self, unit.IsStrict, unit.IsStrict || unit.BindsParameters ? null : act.Own, (int)unit.ParameterCount)));
+            return Write(act, at, ArgumentsOf(act));
+        }
+
+        /// <summary>The <c>arguments</c> object of a frame.</summary>
+        /// <remarks>
+        /// <b>The frame's scope is made an object of only where an element is joined to a parameter.</b> That object keeps the scope and all it names until the .NET collector has found it gone, which is
+        /// much for a function that takes no parameter and only goes through what it was passed.
+        /// </remarks>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=7977BC
+        // Broiler-Falsified-If: an element that the language joins to a parameter is not
+        // Broiler-Human:        PENDING
+        private JsValue ArgumentsOf(View act)
+        {
+            var unit = act.Row.Code;
+            var arguments = act.Arguments;
+            var maps = !unit.IsStrict && !unit.BindsParameters;
+            return JsValue.Object(engine.Realm.CreateArguments(
+                arguments, act.Self, maps, maps && arguments.Length != 0 && unit.ParameterCount != 0 ? act.Own : null, (int)unit.ParameterCount));
         }
 
         /// <summary><c>new.target</c>.</summary>

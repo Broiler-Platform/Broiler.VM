@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   105
-// Annotated:        105/105
+// Relevant units:   107
+// Annotated:        107/107
 // Exempt:           36
-// Human-reviewed:   0/105
+// Human-reviewed:   0/107
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         22/22
+// Criteria:         24/24
 // Resource impact:  3/10 max
-// Unverified:       105
+// Unverified:       107
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -865,12 +865,16 @@ internal sealed unsafe partial class JsEngine
         // Broiler-Human:        PENDING
         private static void Made(View act, long at, ulong reference) => ((JsValueCell*)act.At + (int)(at >> 32))->Put(reference, JsValueCell.Laid);
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=60663B
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A8FBBC
         // Broiler-Human:        PENDING
         internal nint TypeOf(long fuel, long at, long operands)
         {
             var act = Arrive(fuel, (int)at);
-            return Write(act, at, JsValue.String(Read(act, (int)operands).TypeOf()));
+
+            // What lies in a block needs no object made for it to say what it is.
+            return CellAt(act, (int)operands) is var cell && cell != null && cell->Tag >= JsValueCell.Enterable
+                ? Write(act, at, JsValue.String(cell->Tag == JsValueCell.Enterable ? "function" : "object"))
+                : Write(act, at, JsValue.String(Read(act, (int)operands).TypeOf()));
         }
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=44CFDA
@@ -961,15 +965,22 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, engine.Bitwise(opcode, left, Read(act, (int)(operands >> 32))));
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=02C6D7
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1BDE29
         // Broiler-Human:        PENDING
         internal nint Compare(long fuel, long at, long operands, JsOpcode opcode)
         {
             var act = Arrive(fuel, (int)at);
+            var equality = opcode is JsOpcode.StrictEquals or JsOpcode.StrictNotEquals or JsOpcode.LooseEquals or JsOpcode.LooseNotEquals;
+
+            if (equality && Alike(CellAt(act, (int)operands), CellAt(act, (int)(operands >> 32)), opcode is JsOpcode.StrictEquals or JsOpcode.StrictNotEquals) is { } alike)
+            {
+                return Answer(act, at, alike == opcode is JsOpcode.StrictEquals or JsOpcode.LooseEquals);
+            }
+
             Read(act, (int)operands, out var left);
             Read(act, (int)(operands >> 32), out var right);
 
-            if (opcode is JsOpcode.StrictEquals or JsOpcode.StrictNotEquals or JsOpcode.LooseEquals or JsOpcode.LooseNotEquals)
+            if (equality)
             {
                 memory.AskBoth(CellAt(act, (int)operands), CellAt(act, (int)(operands >> 32)));
             }
@@ -977,13 +988,96 @@ internal sealed unsafe partial class JsEngine
             return Answer(act, at, engine.Compared(opcode, in left, in right));
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BD274D
+        /// <summary>
+        /// Whether two cells hold the same value, where they say so themselves; null where a text, a number or a handle has to be asked, or a loose comparison converts. No object is made
+        /// for what lies in a block.
+        /// </summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=FB939D
+        // Broiler-Falsified-If: it answers otherwise than the comparison of the two values, or answers one that is charged for
+        // Broiler-Human:        PENDING
+        private static bool? Alike(JsValueCell* left, JsValueCell* right, bool strict)
+        {
+            if (left == null || right == null)
+            {
+                return null;
+            }
+
+            var (one, other) = (left->Tag, right->Tag);
+
+            if (one == other)
+            {
+                return one switch
+                {
+                    JsType.Undefined or JsType.Null => true,
+                    JsType.Boolean or JsValueCell.Enterable or JsValueCell.Laid => left->Word == right->Word,
+                    _ => null,
+                };
+            }
+
+            // One object may be named by its handle here and by its block there.
+            if (one is JsType.Empty or JsType.Object || other is JsType.Empty or JsType.Object)
+            {
+                return null;
+            }
+
+            // Two of different types: never the same if nothing is converted, which happens to neither of two objects, nor to one beside a value that is none.
+            return strict || (one >= JsValueCell.Enterable || one <= JsType.Null) && (other >= JsValueCell.Enterable || other <= JsType.Null) && !(one <= JsType.Null && other <= JsType.Null) ? false : null;
+        }
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BF63B8
         // Broiler-Human:        PENDING
         internal nint InstanceOf(long fuel, long at, long operands)
         {
             var act = Arrive(fuel, (int)at);
+            var subject = CellAt(act, (int)operands);
+
+            if (subject != null && !JsPlace.IsLate((int)(operands >> 32)))
+            {
+                Read(act, (int)(operands >> 32), out var whose);
+
+                if (Descends(subject, in whose) is { } descends)
+                {
+                    return Write(act, at, JsValue.Boolean(descends));
+                }
+            }
+
             Read(act, (int)operands, out var left);
             return Write(act, at, JsValue.Boolean(engine.InstanceOf(left, Read(act, (int)(operands >> 32)))));
+        }
+
+        /// <summary>
+        /// Whether what a cell holds is an instance of a function, where nothing of the program's is asked: the function has no <c>Symbol.hasInstance</c> of its own, and the one it inherits
+        /// from the realm's <c>Function.prototype</c> cannot be changed. Null for anything else. No object is made for what lies in a block.
+        /// </summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=2F8B6C
+        // Broiler-Falsified-If: it answers otherwise than the instanceof of the bytecode form, or for a function whose Symbol.hasInstance a program defined
+        // Broiler-Human:        PENDING
+        private bool? Descends(JsValueCell* subject, in JsValue whose)
+        {
+            if (whose.AsObjectOrNull() is not JsScriptFunction function || function.HasSymbols || !ReferenceEquals(function.StoredPrototype, engine.Realm.FunctionPrototype))
+            {
+                return null;
+            }
+
+            if (subject->Tag != JsValueCell.Laid)
+            {
+                return subject->Tag is JsType.Empty or JsType.Object or JsValueCell.Enterable ? null : false;
+            }
+
+            if (function.FindData("prototype", out _) is not (>= 0 and var at) || function.Slot(at).AsObjectOrNull() is not { } target || !memory.TryPrototypeOf(subject->Word, out var above))
+            {
+                return null;
+            }
+
+            for (; above is not null; above = above.Prototype)
+            {
+                if (ReferenceEquals(above, target))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4A5E76
@@ -1198,14 +1292,13 @@ internal sealed unsafe partial class JsEngine
         }
 
         // The object the mark stands for is needed after all, and is the one from here on.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=504634
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=ADAEB3
         // Broiler-Falsified-If: the operand and the binding hold two objects, or one that says otherwise than one made when the function began
         // Broiler-Human:        PENDING
         private void Make(View act, JsValueCell* mark)
         {
-            var unit = act.Row.Code;
             engine.Settle();
-            var made = JsValue.Object(engine.Realm.CreateArguments(act.Arguments, act.Self, unit.IsStrict, unit.IsStrict ? null : act.Own, (int)unit.ParameterCount));
+            var made = ArgumentsOf(act);
             var binding = act.Cells.Unmade is var where and >= 0 ? (JsValueCell*)act.At + where : JsMemory.SlotOf(act.Scope, 0, ~act.Cells.Unmade);
             memory.Write(mark, in made);
             *binding = *mark;

@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   24
 // Annotated:        24/24
-// Exempt:           26
+// Exempt:           27
 // Human-reviewed:   0/24
 // IP risk:          Low
 // Security risk:    Medium
@@ -188,6 +188,11 @@ internal sealed partial class JsRealm
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=460DFC
     // Broiler-Human:        PENDING
     private JsValue arrayIterator = JsValue.Undefined;
+
+    // The one Symbol-keyed property of an `arguments` object, made with the first of them.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=D90BA1
+    // Broiler-Human:        PENDING
+    private List<(JsSymbol Key, JsProperty Property)>? argumentsSymbols;
 
     /// <summary>Builds a realm on <paramref name="owner"/>.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=83DC64
@@ -610,10 +615,10 @@ internal sealed partial class JsRealm
     /// <summary>Builds the <c>arguments</c> object of a frame.</summary>
     /// <param name="arguments">The actual arguments.</param>
     /// <param name="callee">The function the frame is running, when it has one.</param>
-    /// <param name="strict">Whether the function is strict-mode code.</param>
+    /// <param name="maps">Whether the object is MAPPED: the function is sloppy-mode code with a simple parameter list.</param>
     /// <param name="parameters">
-    /// The environment record a simple parameter list is bound in, which makes the object MAPPED;
-    /// or <see langword="null"/> for the unmapped object.
+    /// The environment record that list is bound in. Only an object that maps an index asks for it, so a caller to whom it costs
+    /// something leaves it out where there is no actual or no formal parameter.
     /// </param>
     /// <param name="parameterCount">How many formal parameters the simple list has.</param>
     /// <remarks>
@@ -624,11 +629,11 @@ internal sealed partial class JsRealm
     /// indices are mapped; an index past either count is an ordinary property from the start
     /// *(corrected: JSeal V05)*.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=A8D4D4
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=55ED13
     // Broiler-Human:        PENDING
-    internal JsObject CreateArguments(JsValue[] arguments, JsScriptFunction? callee, bool strict, JsEnvironment? parameters = null, int parameterCount = 0)
+    internal JsObject CreateArguments(JsValue[] arguments, JsScriptFunction? callee, bool maps, JsEnvironment? parameters, int parameterCount)
     {
-        var mappedArguments = !strict && parameters is not null
+        var mappedArguments = maps
             ? new JsMappedArguments(
                 ObjectPrototype, parameters, Math.Min(arguments.Length, parameterCount))
             : null;
@@ -660,8 +665,8 @@ internal sealed partial class JsRealm
         // `arguments` IS ITERABLE, ON THE REAL `Symbol.iterator`, which is what makes
         // `f(...arguments)` and `[...arguments]` the ordinary forwarding idioms they are in the
         // wild. It gets `%Array.prototype.values%` because it is an array-like with a `length`,
-        // which is all that iterator reads.
-        value.SetOwnSymbol(IteratorSymbol, JsProperty.Data(arrayIterator, JsPropertyAttributes.BuiltIn));
+        // which is all that iterator reads. Every such object has the same one, so they share the list.
+        value.ShareSymbols(argumentsSymbols ??= [(IteratorSymbol, JsProperty.Data(arrayIterator, JsPropertyAttributes.BuiltIn))]);
 
         mappedArguments?.Connect();
         return value;

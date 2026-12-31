@@ -39,9 +39,9 @@ namespace Broiler.VM.Emitter.X86;
 public static class UbcX86Emitter
 {
     /// <summary>The emitter's semantic version: it moves whenever a program's emission does.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DCC3A0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F3D21B
     // Broiler-Human:        PENDING
-    public const int SemanticVersion = 8;
+    public const int SemanticVersion = 9;
 
     /// <summary>
     /// Where in the code of the Windows form the entry of a function table for all of it begins, counted from its end. A composition hands it to the system with the code, and then a debugger walks
