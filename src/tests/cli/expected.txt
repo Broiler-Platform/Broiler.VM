@@ -1395,3 +1395,8 @@ runs/a-write-to-a-strings-own-index-is-refused.js|0|/ 0 TypeError,1 TypeError,2 
 --native runs/a-write-to-a-strings-own-index-is-refused.js|0|- / TypeError / TypeError / TypeError / - / TypeError
 --native runs/a-write-to-a-strings-own-index-is-refused.js|0|/ 5:string:1 / 0:string:1 / 5:string:g1 / TypeError / k:string:2
 --native runs/a-write-to-a-strings-own-index-is-refused.js|0|/ 0 TypeError,1 TypeError,2 TypeError,3 TypeError,4 TypeError,5:string:5,6 TypeError / TypeError,proxy 8 string / TypeError / b 3
+
+# THE HOST SURFACE'S OWN LANE, which takes no file: its programs and what they must print are inside the
+# host, because only a composition may build a realm with an embedder in it (rule A11). Nothing ran it
+# but a person who asked for it until 2026-12-31. The page checks at its end run in each form this machine has.
+--host-surface|0|host-surface: every check passed|out

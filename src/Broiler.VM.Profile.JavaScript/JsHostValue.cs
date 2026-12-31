@@ -756,6 +756,10 @@ public interface IJsHostExotic
     /// names it owns and must let an ordinary expando through untouched, because a guest assigning
     /// a name the embedder does not own is writing TO the object rather than THROUGH it. A hook
     /// that took everything would make every such assignment vanish.
+    /// <para>
+    /// <b>A name <see cref="TryGetNamed"/> answers is offered as any other is</b>, each time it is
+    /// assigned to (JSC-356). A name the object's own storage holds is not, and an index never is.
+    /// </para>
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=74DA1F
     // Broiler-Human:        PENDING

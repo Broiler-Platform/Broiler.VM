@@ -196,6 +196,7 @@ rather than a decision record.
 | [JSC-351](#jsc-351) | that the machine-code form leaves the matching of regular expressions to a library | The form writes a pattern's own code, from the program that library compiles it to ([JSD-0093](decisions/0093-a-patterns-own-machine-code.md)) | Stage NAT-10 of the native execution roadmap, started by the owner on 2026-12-30 |
 | [JSC-352](#jsc-352) | that the profile and its compiler name a version of `Broiler.Regex` that is not published | They name the published `0.1.0-preview.7`, of the same source | The owner published it on 2026-12-30 |
 | [JSC-355](#jsc-355) | that the shared stream's four packages are `0.1.0-preview.14`, from Broiler.JS | They are `0.1.0-preview.16`, from Broiler.ECMAScript, the repository the libraries moved to; no answer of this profile moves | The owner asked for the move on 2026-12-30 |
+| [JSC-356](#jsc-356) | that the exotic object's named property is not writable, and that a guest assignment therefore shadows the handler | It is writable, so each assignment is offered to the handler; one it declines makes the property that shadows the name | [JSD-0024](decisions/0024-the-in-realm-host-surface.md), JSH-2's own gate; the owner's request of 2026-12-31 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14918,3 +14919,18 @@ taken again as bundle [JS-10-024](evidence/js-10-024/README.md).
 **What it does not change.** The retained copy of the shared vectors, which is a corpus and no package, stays at the revision its pin names.
 
 **Authority and date.** The publication by Broiler.ECMAScript's run 52566271002, and the owner's direction of 2026-12-30, "Move Broiler.VM to Broiler.ECMAScript 0.1.0-preview.16".
+
+### JSC-356
+
+**Where:** [the hosting roadmap's section 4](roadmap.hosting.md#4-the-routes-this-document-takes-without-a-decision), its fourth route; the last clause of [JSH-2](roadmap.hosting.md#jsh-2---the-property-operations-the-seam-still-lacks)'s gate; and `JsHostObject`, which every form's writes reach.
+
+**What they said.** That what a handler answered is installed as not writable, "so a guest assignment creates an ordinary own property that shadows the handler from then on". It created nothing. The engine refuses a write to an own property that is not writable before it writes, silently in sloppy code and with a `TypeError` in
+strict code, and the offer to the handler is made in the write. So a handler was offered the first assignment to a name, while nothing answered it yet, and no other: a style declaration, which answers every name it knows, was offered none, and a storage area kept the first value it was given.
+The check of JSH-2's clause wrote once.
+
+**What replaced it.** The named property is writable. Every assignment to it is offered to `IJsHostExotic.TrySetNamed`, by `=`, `Reflect.set` or a `Proxy` without a trap of its own, and one the handler declines is the ordinary assignment the interface promises: an own property that shadows the name until it is deleted.
+An object that inherits from the host object takes its own property, as WebIDL's `[[Set]]` has it. The `--host-surface` lane's page checks hold it, in the profile's own container, in universal bytecode and in its machine code.
+
+**What it does not change.** The order of a read, or that a name the object's own storage holds is never offered. An element answered by index stays read-only, because an index is not offered. A descriptor read off a handler's name now says `writable: true`, which is what an assignment to it does.
+
+**Authority and date.** `IJsHostExotic.TrySetNamed`'s own contract, which JSeal's `IJsExotic.TrySetNamed` shares; JSH-2's gate, "an assignment to a writable named property read back through the handler rather than through a shadow"; the owner's request of 2026-12-31.

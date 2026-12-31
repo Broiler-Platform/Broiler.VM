@@ -117,7 +117,7 @@ internal sealed class JsHostObject : JsObject
     }
 
     /// <summary>Asks the handler about a key the object's own storage did not hold.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=979FBD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=3D9C43
     // Broiler-Human:        PENDING
     private bool AskHandler(string key, out JsProperty property)
     {
@@ -146,13 +146,15 @@ internal sealed class JsHostObject : JsObject
             return false;
         }
 
-        // Enumerable and configurable, and NOT writable: a named property is the embedder's to
-        // answer, so a guest writing through it would be writing into storage the embedder does not
-        // read. An assignment therefore creates an ordinary own property that shadows it from then
-        // on, which is the behaviour the base's own write path already produces.
+        // WRITABLE, SO THAT AN ASSIGNMENT GETS AS FAR AS THE HANDLER (JSC-356). The engine refuses a
+        // write to an own property that is not writable before it writes anything, and the offer is
+        // in the write: `SetOwnProperty`. A handler was asked about the first assignment to a name,
+        // when nothing answered it yet, and about none after it. One that declines is owed the
+        // ordinary assignment, and gets the own property that shadows the name from then on. An
+        // element stays read-only, because an index is not offered.
         property = JsProperty.Data(
             realm.Unwrap(answered),
-            JsPropertyAttributes.Enumerable | JsPropertyAttributes.Configurable);
+            JsPropertyAttributes.Writable | JsPropertyAttributes.Enumerable | JsPropertyAttributes.Configurable);
 
         return true;
     }

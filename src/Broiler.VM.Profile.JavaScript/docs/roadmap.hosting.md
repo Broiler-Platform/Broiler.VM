@@ -329,6 +329,10 @@ options there. Each is recorded as **taken without a decision**:
   embedder does not read - and it is not the only one: a live style declaration is a thing pages
   assign to. JSH-2 is where the other reading would be built, and **the current behaviour is a route
   rather than a ruling.**
+  *(Superseded 2026-12-31: the property is writable, each assignment is offered to the handler, and
+  only one it declines makes the property that shadows the name. The paragraph above was also wrong
+  about the engine: an assignment to a property that is not writable makes nothing
+  ([JSC-356](roadmap.corrections.md#jsc-356)).)*
 
 ---
 
@@ -460,7 +464,9 @@ ledger row, and the ledger carries no row that any of them would move.
   case run under a bounded allowance so a regression is a failure rather than a hang; `Object.keys`,
   `Object.getOwnPropertySymbols` and `Reflect.ownKeys` each agreeing with what the seam answered for
   the same object; and an assignment to a writable named property read back through the handler
-  rather than through a shadow.
+  rather than through a shadow. *(Amended 2026-12-31: the last clause held for the first
+  assignment to a name and for no later one; it holds for each since
+  [JSC-356](roadmap.corrections.md#jsc-356).)*
 
 ### JSH-3 - Jobs and promises on the seam
 

@@ -602,6 +602,10 @@ internal static partial class HostSurfaceChecks
         failures += RunReferrers();
         failures += RunModuleStates();
 
+        // ---- a page's objects, in every form this process has (JSC-356) --------------------------
+
+        failures += RunPage();
+
         return failures;
     }
 
