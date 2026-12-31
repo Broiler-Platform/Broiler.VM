@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6941 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6959 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 345 |
-| Code units | 12338 |
-| Relevant | 6941 |
-| Exempt | 5397 |
-| Assessed | 6941 of 6941 (100%) |
-| Human reviewed | 0 of 6941 (0%) |
-| Unverified | 6941 |
+| Code units | 12359 |
+| Relevant | 6959 |
+| Exempt | 5400 |
+| Assessed | 6959 of 6959 (100%) |
+| Human reviewed | 0 of 6959 (0%) |
+| Unverified | 6959 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6941 |
+| HUMAN_PENDING | 6959 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5397 |
+| EXEMPT | 5400 |
 
 ## 5. Aliases In The Tree
 
@@ -155,9 +155,9 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Emitter.X86/X86Assembler.cs` | 58 | 33 | 25 | 33 | Low | Critical | 13/13 |
 | `src/Broiler.VM.Emitter.X86/X86CellActs.cs` | 24 | 22 | 2 | 22 | Low | Critical | 14/14 |
 | `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` | 102 | 71 | 31 | 71 | Low | Critical | 39/36 |
-| `src/Broiler.VM.Emitter.X86/X86CellFields.cs` | 43 | 41 | 2 | 41 | Low | Critical | 28/28 |
-| `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` | 48 | 45 | 3 | 45 | Low | Critical | 23/22 |
-| `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` | 85 | 64 | 21 | 64 | Low | Critical | 41/40 |
+| `src/Broiler.VM.Emitter.X86/X86CellFields.cs` | 44 | 42 | 2 | 42 | Low | Critical | 29/29 |
+| `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` | 49 | 46 | 3 | 46 | Low | Critical | 24/23 |
+| `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` | 104 | 80 | 24 | 80 | Low | Critical | 51/50 |
 | `src/Broiler.VM.Emitter.X86/X86Marks.cs` | 9 | 5 | 4 | 5 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` | 97 | 61 | 36 | 61 | Low | High | 13/13 |
 | `src/Broiler.VM.Emitter.X86/X86UnitEmitter.cs` | 87 | 63 | 24 | 63 | Low | Critical | 42/42 |
@@ -939,13 +939,13 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: rcx is not the site of the unit whose frame rbx is
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Second(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `A3FBE6`, PENDING
   - Falsified if: a layout the site does not name is taken for one of its two
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Further(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `1ED0C5`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Further(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `C08BD9`, PENDING
   - Falsified if: a way of another site or layout is followed
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Way(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `014B80`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Way(int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `FF97EA`, PENDING
   - Falsified if: rcx is anywhere but at an entry of the table whose site is the one it was at
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Own(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `D465F0`, PENDING
   - Falsified if: rdx is not the address the way says, or the way is of another layout
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Finding()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `89F894`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Finding()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `C8B7A5`, PENDING
   - Falsified if: a cell is answered that the family's routine would not have answered, or a getter's call is not paid for
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Placing()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, Spec=none cited, `C48070`, PENDING
   - Falsified if: a block is given a layout with a field it has no room for, or an address is answered that the family's routine would not have written to
@@ -961,13 +961,15 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: rdx is the address of a cell that is no element
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Element(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `362328`, PENDING
   - Falsified if: the destination holds another element, or a hole
-- `Broiler.VM.Emitter.X86.X86CellEmitter.SetElement(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `709175`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.SetElement(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `B8009B`, PENDING
   - Falsified if: an element is written that is not there, or one is added where something the block inherits from may have it
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Behind(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `6FFB05`, PENDING
+  - Falsified if: a block gets an element it has no room for, or one where something it inherits from may have it
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Raw(int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `8B32F2`, PENDING
   - Falsified if: an index past the last element passes
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Reading()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `EA178F`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Reading()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `2613E1`, PENDING
   - Falsified if: xmm0 holds another number than the family's routine would answer
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Noting()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `7B9E6B`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Noting()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `11AB62`, PENDING
   - Falsified if: it answers with a note about another value, of an epoch that is over or of another domain, or with another text's length
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Writing()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, Spec=none cited, `D61D9E`, PENDING
   - Falsified if: the element holds other bytes than the family's routine would write
@@ -989,7 +991,9 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: the routine is not told what has run up, or where the frame is
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Deref(int, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `67C4D5`, PENDING
   - Falsified if: code goes on with the block after a generation that differs from the reference's, or with a reference that is zero
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Record(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `543ABD`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Record(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `7D8030`, PENDING
+  - Falsified if: a slot past the record's count is read or written
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Slot(in UbcCellStep, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `325686`, PENDING
   - Falsified if: a slot past the record's count is read or written
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Reach(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, Spec=none cited, `DFE7DD`, PENDING
   - Falsified if: an empty slot is answered as a value
@@ -1033,11 +1037,11 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a register is taken for a cell's value that the cell does not have, or a way out leaves a cell another step reads unwritten
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.End(ReadOnlySpan<UbcCellStep>, ReadOnlySpan<bool>, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `70F237`, PENDING
   - Falsified if: something may arrive at a step within it, or its fuel has to be tested before its end
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Writes(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `779FF5`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Writes(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `6EB490`, PENDING
   - Falsified if: a step writes another cell
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Reads(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `E00252`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Reads(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `468CCB`, PENDING
   - Falsified if: a step reads another cell
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Write(int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `D24FC8`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Write(int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `001339`, PENDING
   - Falsified if: the two copies come together with other fuel uncounted, or with an operand that waits in one of them alone
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Ordinary(int, int, int, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `2D01BF`, PENDING
   - Falsified if: a step relies on one before it, or is told other fuel than has run up when the quick copy leaves there
@@ -1059,13 +1063,17 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: another number than the register's is written
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Leave()` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `FDABC5`, PENDING
   - Falsified if: the other copy reads a cell whose number is in a register alone
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Back(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `7DCC66`, PENDING
+  - Falsified if: a register is taken for something on both ways that was put there on one
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Still(int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `434A7F`, PENDING
+  - Falsified if: a register has been given to somebody since and it says nothing
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Out(int, ulong)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `CD312A`, PENDING
   - Falsified if: an operand that is needed there and is in a register alone is not written, or another number is
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Ask(int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `086C7C`, PENDING
   - Falsified if: a cell is taken for a number that is none
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Number(int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `005F07`, PENDING
   - Falsified if: the register has another number than the cell
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Low(int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `9D2C36`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Low(int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `4D7BBF`, PENDING
   - Falsified if: the bits are others than the language's conversion gives
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Into(int, bool, bool)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `3F3341`, PENDING
   - Falsified if: an operand is changed that is read again
@@ -1073,7 +1081,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: the cell holds another value than the step's
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Anything(int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `6AE353`, PENDING
   - Falsified if: anything is still known of the cell
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Copy(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `EBB9DA`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Copy(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `48212B`, PENDING
   - Falsified if: the destination holds another value than the cell
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Keep(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `1A3E78`, PENDING
   - Falsified if: the destination holds another number than the cell
@@ -1087,26 +1095,42 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: the answer is not the exact sum, or a zero of another sign
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Bits(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `969B2C`, PENDING
   - Falsified if: the answer is another than the language's for the lowest bits of the two
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Remainder(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `D03924`, PENDING
-  - Falsified if: the answer of two whole numbers above zero is not their remainder
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Above(int, int, ulong)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `960F99`, PENDING
-  - Falsified if: the register has another number than the operand, or one that is not above zero
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Remainder(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `485BFE`, PENDING
+  - Falsified if: the answer of two whole numbers, the first not below zero and the second above it, is not their remainder
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Above(int, int, ulong, bool)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `784E14`, PENDING
+  - Falsified if: the register has another number than the operand, or one below zero, or a zero that has a sign or will not do
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Compare(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `D61214`, PENDING
   - Falsified if: a comparison with a NaN is true, or goes the way of a true one
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Test(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `DF4C43`, PENDING
   - Falsified if: a NaN or a zero is true
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Reach(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `48E97C`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Reach(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `139817`, PENDING
   - Falsified if: an empty slot is answered as a value, or the destination holds another value than the slot
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Block(in UbcCellPlace)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `DA3702`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Record(int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `A0141D`, PENDING
+  - Falsified if: the register has the address of another record, or of one that was given back
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Block(in UbcCellPlace, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `C5F872`, PENDING
   - Falsified if: the register has the address of a block of another kind, or one that was given back
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Index(in UbcCellPlace)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `ED02C8`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Index(in UbcCellPlace)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `4A6122`, PENDING
   - Falsified if: edx is not the whole number the place holds, or one that is below zero passes for an index
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Listed(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `7754BD`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Listed(int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `CAE851`, PENDING
   - Falsified if: rdx is the address of a cell that is no element of the block
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Element(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `56362E`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Element(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `A9ECE3`, PENDING
   - Falsified if: the destination holds another element, or a hole
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.SetElement(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `5E441B`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Held(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `CAD64F`, PENDING
+  - Falsified if: the least number there is passes
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.SetElement(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `88B62E`, PENDING
   - Falsified if: an element is written that is not there, or with another value
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Put(in UbcCellPlace, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `99E5CA`, PENDING
+  - Falsified if: another value is written, or half of one
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Sites()` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `1A7F08`, PENDING
+  - Falsified if: the register has the address of another unit's
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.First(int, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `D8AF0A`, PENDING
+  - Falsified if: rdx is anything but the address of the field in a block of the layout compared
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Further(int, int, int, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, Spec=none cited, `F8D7CA`, PENDING
+  - Falsified if: the code is told of another block, site or layout
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Field(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `3E5D31`, PENDING
+  - Falsified if: the destination holds another field, or one of an epoch that is over
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.SetField(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, Spec=none cited, `A1EF10`, PENDING
+  - Falsified if: a field is written that the site does not say, or with another value
 - `Broiler.VM.Emitter.X86.X86PatternEmitter.Emit(UbcPattern, bool, X86Marks?)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `ABD7BD`, PENDING
   - Falsified if: two patterns that are the same get other bytes under one convention
 - `Broiler.VM.Emitter.X86.X86PatternEmitter.All(bool)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, Spec=none cited, `C504CE`, PENDING
@@ -1865,7 +1889,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a load is made after something that can be seen and stood behind it
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Towards(int, ref int, int)` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `CEFD77`, PENDING
   - Falsified if: a value goes to a variable the instructions after it do not store it in, or one that is still read
-- `Broiler.VM.Profile.JavaScript.JsCellLowering.Write()` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `52B6E3`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsCellLowering.Write()` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `8C0537`, PENDING
   - Falsified if: an instruction something arrives at has no step of its own, or a step relies there on what fell into it
 - `Broiler.VM.Profile.JavaScript.JsCellLowering.Waits()` in `src/Broiler.VM.Profile.JavaScript/JsCellLowering.cs` - Security=High, Spec=none cited, `397EA3`, PENDING
   - Falsified if: an operand's cell past the number is read later without having been written
@@ -4281,7 +4305,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6802 of the 6941 assessed units declare
+That is not a figure of speech. 6820 of the 6959 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

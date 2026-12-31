@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   45
-// Annotated:        45/45
+// Relevant units:   46
+// Annotated:        46/46
 // Exempt:           3
-// Human-reviewed:   0/45
+// Human-reviewed:   0/46
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         23/22
+// Criteria:         24/23
 // Resource impact:  1/10 max
-// Unverified:       45
+// Unverified:       46
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -52,9 +52,9 @@ internal sealed partial class X86CellEmitter
     internal int[] StubAt { get; } = new int[7];
 
     /// <summary>A length that what every program over cells begins with does not pass.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DF7D7D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4CF289
     // Broiler-Human:        PENDING
-    internal const ulong OnceBytes = 768;
+    internal const ulong OnceBytes = 832;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=79E110
     // Broiler-Falsified-If: a stub goes on with another frame than the context names
@@ -248,7 +248,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>The address of the record so many links out, in rax, once it is known to have the slot.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=543ABD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7D8030
     // Broiler-Falsified-If: a slot past the record's count is read or written
     // Broiler-Human:        PENDING
     private int Record(in UbcCellStep step, int slow)
@@ -260,7 +260,16 @@ internal sealed partial class X86CellEmitter
             Deref(Rax, UbcBlock.Outer, Rax, slow);
         }
 
-        Compare(Rax, UbcBlock.Count, step.Slot);                        // cmp dword [rax+Count], imm
+        return Slot(in step, Rax, slow);
+    }
+
+    // Where the step's slot is in the record at a register, once it is known to have it.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=325686
+    // Broiler-Falsified-If: a slot past the record's count is read or written
+    // Broiler-Human:        PENDING
+    private int Slot(in UbcCellStep step, int record, int slow)
+    {
+        Compare(record, UbcBlock.Count, step.Slot);                     // cmp dword [record+Count], imm
         asm.Jump(X86Condition.BelowOrEqual, slow);
         return UbcBlock.Slots + (step.Slot * layout.Size);
     }

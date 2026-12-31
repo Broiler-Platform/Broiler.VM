@@ -15,12 +15,12 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 345 |
 | Files carrying an annotation | 345 |
-| Code units | 12338 |
-| Relevant | 6941 |
-| Exempt by predicate | 5397 |
-| Annotated | 6941 of 6941 (100%) |
-| Human reviewed | 0 of 6941 (0%) |
-| Unverified | 6941 |
+| Code units | 12359 |
+| Relevant | 6959 |
+| Exempt by predicate | 5400 |
+| Annotated | 6959 of 6959 (100%) |
+| Human reviewed | 0 of 6959 (0%) |
+| Unverified | 6959 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6941 |
+| HUMAN_PENDING | 6959 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5397 |
+| EXEMPT | 5400 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1100 |
-| Low | 7351 |
+| Low | 7369 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -50,10 +50,10 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1804 |
-| Medium | 4784 |
-| High | 1637 |
-| Critical | 255 |
+| Low | 1807 |
+| Medium | 4787 |
+| High | 1643 |
+| Critical | 261 |
 | *not annotated* | 0 |
 
 ## Resource impact
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.3 / 10 |
-| Units scored | 6941 |
+| Units scored | 6959 |
 
 ## High-security review areas
 
@@ -299,7 +299,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.X86CellEmitter.AtSite()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Second(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Further(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, human line PENDING
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Way(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Way(int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Own(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Finding()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Placing()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=High, human line PENDING
@@ -310,6 +310,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Indexed(int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Element(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.SetElement(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Behind(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Raw(int)` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Reading()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Noting()` in `src/Broiler.VM.Emitter.X86/X86CellFields.cs` - Security=Critical, human line PENDING
@@ -324,6 +325,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Whole(int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Deref(int, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Record(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Slot(in UbcCellStep, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Reach(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Put(UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Allocate(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` - Security=High, human line PENDING
@@ -358,6 +360,8 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Down(int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Down(int, int, int, bool, bool)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Leave()` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Back(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Still(int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Out(int, ulong)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Ask(int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Number(int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, human line PENDING
@@ -373,15 +377,23 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Sum(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Bits(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Remainder(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, human line PENDING
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Above(int, int, ulong)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Above(int, int, ulong, bool)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Compare(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Test(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Reach(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, human line PENDING
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Block(in UbcCellPlace)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Record(int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Block(in UbcCellPlace, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Index(in UbcCellPlace)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, human line PENDING
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Listed(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Listed(int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Element(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Held(int, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.SetElement(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Put(in UbcCellPlace, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Sites()` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.First(int, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Further(int, int, int, int, int, int)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=High, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.Field(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, human line PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Stretch.SetField(in UbcCellStep)` in `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` - Security=Critical, human line PENDING
 - `Broiler.VM.Emitter.X86.X86PatternEmitter.Emit(UbcPattern, bool, X86Marks?)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86PatternEmitter.All(bool)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, human line PENDING
 - `Broiler.VM.Emitter.X86.X86PatternEmitter.Enter(bool)` in `src/Broiler.VM.Emitter.X86/X86PatternEmitter.cs` - Security=High, human line PENDING
@@ -1963,8 +1975,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 2049 |
-| Units required to carry one | 1892 |
+| Units carrying a criterion | 2061 |
+| Units required to carry one | 1904 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -1997,7 +2009,7 @@ that the rule is reviewable in one place rather than in several hundred.
 | CompilerSuppliedRecordOrEnumMember | 22 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 1149 |
+| FieldDeclaringStorage | 1152 |
 | EnumMemberOfADeclaredVocabulary | 2123 |
 | DeclaredInSource | 63 |
 
@@ -2080,7 +2092,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-12338 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12359 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in

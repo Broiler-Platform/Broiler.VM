@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   64
-// Annotated:        64/64
-// Exempt:           21
-// Human-reviewed:   0/64
+// Relevant units:   80
+// Annotated:        80/80
+// Exempt:           24
+// Human-reviewed:   0/80
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         41/40
+// Criteria:         51/50
 // Resource impact:  2/10 max
-// Unverified:       64
+// Unverified:       80
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -62,10 +62,10 @@ internal sealed partial class X86CellEmitter
         // Broiler-Human:        PENDING
         private const int EachBytes = 80, StepBytes = 640;
 
-        // The bytes one operand takes that a way out writes down, and those of the code beside an element's.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EFA3A3
+        // The bytes one operand takes that a way out writes down, and those of the code beside an element's or a field's and beside one that is written behind the last.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=451809
         // Broiler-Human:        PENDING
-        private const int OwedBytes = 26, BesideBytes = 48;
+        private const int OwedBytes = 26, BesideBytes = 48, BehindBytes = 112;
 
         /// <summary>A length the quick copy of so many steps does not pass, with all that stands beside it.</summary>
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6F2F4C
@@ -112,14 +112,24 @@ internal sealed partial class X86CellEmitter
 
             // Whether the cell holds a number, whether its memory has the tag of one, and whether its number is in a register alone.
             internal bool Is, Tagged, Owing;
+
+            // What keeps the block's address for it, where that is not the cell: the slot of a record it was read from.
+            internal int Kept;
         }
+
+        // What keeps an address and is no cell, behind the unit's own: its sites, its receiver, the records around it, so many links out, and the slots of those that were read.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=12C641
+        // Broiler-Human:        PENDING
+        private const int Links = 8, Slots = 16, Others = 2 + Links + Slots;
 
         private readonly X86Assembler asm = code.asm;
         private readonly UbcCellLayout layout = code.layout;
         private readonly int[] owner = new int[General * 2];
         private readonly int[] asked = new int[General * 2];
         private readonly ulong[] live = new ulong[Most + 1];
+        private readonly (int Links, int Slot)[] read = new (int, int)[Slots];
         private Cell[] cells = [];
+        private int reads;
         private int stretch, clock, version, owing, from, to, at, first, passing, spent;
         private uint allowed, pinned;
         private bool taken;
@@ -156,7 +166,7 @@ internal sealed partial class X86CellEmitter
         }
 
         // How much the step's quick form saves, or minus one for a step that has none.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=36282F
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=3459C6
         // Broiler-Human:        PENDING
         private static int Saves(ReadOnlySpan<UbcCellStep> steps, int from, int at)
         {
@@ -172,6 +182,10 @@ internal sealed partial class X86CellEmitter
 
                 case UbcCellKind.Element or UbcCellKind.SetElement:
                     return 1;
+
+                // What is worth it is that the block is gone to once, for all of its fields.
+                case UbcCellKind.Field or UbcCellKind.SetField:
+                    return Met(steps, from, at, step.Places![0].Cell) ? 1 : 0;
 
                 // Two values that are asked to be the same are often no numbers.
                 case UbcCellKind.Compare or UbcCellKind.CompareJump:
@@ -202,21 +216,39 @@ internal sealed partial class X86CellEmitter
             return false;
         }
 
+        // Whether the stretch has asked the block a place names for something, and the place is still the same.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=9E9F0D
+        // Broiler-Human:        PENDING
+        private static bool Met(ReadOnlySpan<UbcCellStep> steps, int from, int at, int cell)
+        {
+            while (--at >= from && (cell < 0 || Writes(in steps[at]) != cell))
+            {
+                if (steps[at].Kind is UbcCellKind.Field or UbcCellKind.SetField or UbcCellKind.Element or UbcCellKind.SetElement && steps[at].Places![0].Cell == cell)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         // The cell a step of a stretch writes, or minus one.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=779FF5
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6EB490
         // Broiler-Falsified-If: a step writes another cell
         // Broiler-Human:        PENDING
-        private static int Writes(in UbcCellStep step) => step.Kind is UbcCellKind.None or UbcCellKind.CompareJump or UbcCellKind.TestJump or UbcCellKind.SetElement ? -1 : step.Destination;
+        private static int Writes(in UbcCellStep step) =>
+            step.Kind is UbcCellKind.None or UbcCellKind.CompareJump or UbcCellKind.TestJump or UbcCellKind.SetElement or UbcCellKind.SetField ? -1 : step.Destination;
 
         // The cells it reads, or numbers below zero.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=E00252
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=468CCB
         // Broiler-Falsified-If: a step reads another cell
         // Broiler-Human:        PENDING
         private static (int First, int Second, int Third) Reads(in UbcCellStep step) => step.Kind switch
         {
             UbcCellKind.Compute or UbcCellKind.Compare or UbcCellKind.CompareJump => (step.Left, step.Right, -1),
             UbcCellKind.Copy or UbcCellKind.TestJump => (step.Left, -1, -1),
-            UbcCellKind.Element => (step.Places![0].Cell, step.Places[1].Cell, -1),
+            UbcCellKind.Field => (step.Places![0].Cell, -1, -1),
+            UbcCellKind.Element or UbcCellKind.SetField => (step.Places![0].Cell, step.Places[1].Cell, -1),
             UbcCellKind.SetElement => (step.Places![0].Cell, step.Places[1].Cell, step.Places[2].Cell),
             _ => (-1, -1, -1),
         };
@@ -224,7 +256,7 @@ internal sealed partial class X86CellEmitter
         // ---- the stretch ---------------------------------------------------------------------------
 
         /// <summary>Writes both copies of the steps from <paramref name="from"/> up to <paramref name="to"/>, the ordinary one behind the unit.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=D24FC8
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=001339
         // Broiler-Falsified-If: the two copies come together with other fuel uncounted, or with an operand that waits in one of them alone
         // Broiler-Human:        PENDING
         internal void Write(int from, int to, int operands)
@@ -233,30 +265,30 @@ internal sealed partial class X86CellEmitter
             passing = Math.Min(operands, 64);
             stretch++;
             version++;
-            owing = 0;
+            owing = reads = 0;
             way = (-1, 0, 0);
             Array.Fill(owner, -1);
 
-            if (code.cells + 2 > cells.Length)
+            if (code.cells + Others > cells.Length)
             {
-                Array.Resize(ref cells, Math.Max(code.cells + 2, cells.Length * 2));
+                Array.Resize(ref cells, Math.Max(code.cells + Others, cells.Length * 2));
             }
 
-            // Reading a raw block's elements and going through blocks takes the registers from r8 to r10.
+            // Reading a raw block's elements and going through blocks takes r8 and r9.
             var calls = false;
             live[to - from] = Waits(to - 1);
 
             for (var step = to - 1; step >= from; step--)
             {
                 ref readonly var its = ref code.source.ItemRef(step);
-                calls |= its.Kind is UbcCellKind.Element or UbcCellKind.SetElement or UbcCellKind.Reach;
+                calls |= its.Kind is UbcCellKind.Element or UbcCellKind.SetElement or UbcCellKind.Reach or UbcCellKind.Field or UbcCellKind.SetField;
                 var needed = live[step + 1 - from] | (its.Target >= 0 ? Waits(step) : 0);
                 var (one, two, three) = Reads(in its);
                 live[step - from] = (needed & ~Bit(Writes(in its))) | Bit(one) | Bit(two) | Bit(three);
             }
 
-            const uint Others = (1u << R11) | (1u << 14), Shared = (1u << R8) | (1u << R9) | (1u << R10), Arguments = (1u << 6) | (1u << 7);
-            allowed = ((Others | (code.windows ? 0 : Arguments) | (calls ? 0 : Shared)) << General) | (code.windows ? 0x3Cu : 0xFFFCu);
+            const uint Always = (1u << R10) | (1u << R11) | (1u << 14), Uncalled = (1u << R8) | (1u << R9), Arguments = (1u << 6) | (1u << 7);
+            allowed = ((Always | (code.windows ? 0 : Arguments) | (calls ? 0 : Uncalled)) << General) | (code.windows ? 0x3Cu : 0xFFFCu);
             code.Forget();
             first = asm.Label();
             var joined = asm.Label();
@@ -329,7 +361,7 @@ internal sealed partial class X86CellEmitter
             asm.Jump(joined);
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=3401F2
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=658451
         // Broiler-Human:        PENDING
         private void Step(in UbcCellStep step)
         {
@@ -344,6 +376,8 @@ internal sealed partial class X86CellEmitter
                 case UbcCellKind.Reach: Reach(in step); return;
                 case UbcCellKind.Element: Element(in step); return;
                 case UbcCellKind.SetElement: SetElement(in step); return;
+                case UbcCellKind.Field: Field(in step); return;
+                case UbcCellKind.SetField: SetField(in step); return;
                 default: throw new InvalidOperationException($"a cell step of kind {step.Kind} has no quick form");
             }
         }
@@ -416,15 +450,24 @@ internal sealed partial class X86CellEmitter
             return -1;
         }
 
-        // What the next step that reads the cell the step writes takes it for: a number, one it wants whole, or anything.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=3C7945
+        // The step that reads what the step puts in a cell, or minus one.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=99EBD4
         // Broiler-Human:        PENDING
-        private (bool Number, bool Whole) Wanted(int cell)
+        private int Next(int cell)
         {
             var held = taken;
             taken = true;
             var next = Reader(cell);
             taken = held;
+            return next;
+        }
+
+        // What the next step that reads the cell the step writes takes it for: a number, one it wants whole, or anything.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=7F284F
+        // Broiler-Human:        PENDING
+        private (bool Number, bool Whole) Wanted(int cell)
+        {
+            var next = Next(cell);
 
             if (next < 0)
             {
@@ -691,6 +734,27 @@ internal sealed partial class X86CellEmitter
             return way.Label;
         }
 
+        // Where another way of the step comes back to this one. Between the jumps to it and here no register may have been given to anybody: the other way would not know.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=7DCC66
+        // Broiler-Falsified-If: a register is taken for something on both ways that was put there on one
+        // Broiler-Human:        PENDING
+        private void Back(int label, int seen)
+        {
+            Still(seen);
+            asm.Bind(label);
+        }
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=434A7F
+        // Broiler-Falsified-If: a register has been given to somebody since and it says nothing
+        // Broiler-Human:        PENDING
+        private void Still(int seen)
+        {
+            if (clock != seen)
+            {
+                throw new InvalidOperationException("a register was given away between two ways that come together");
+            }
+        }
+
         // The label of what writes down the operands that are needed at another label and goes there, which is that one where there are none.
         // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=CD312A
         // Broiler-Falsified-If: an operand that is needed there and is in a register alone is not written, or another number is
@@ -824,7 +888,7 @@ internal sealed partial class X86CellEmitter
         }
 
         // The general register whose lowest thirty-two bits are those of the whole part of a cell's number.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=9D2C36
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=4D7BBF
         // Broiler-Falsified-If: the bits are others than the language's conversion gives
         // Broiler-Human:        PENDING
         private int Low(int cell)
@@ -854,9 +918,7 @@ internal sealed partial class X86CellEmitter
                 code.M(0xF2, true, register, Rbx, (cell * layout.Size) + layout.Number, 0x0F, 0x2C);
             }
 
-            code.R(true, 7, register, 0x83);                            // cmp r64, 1
-            asm.Raw(0x01);
-            asm.Jump(X86Condition.Overflow, Leave());
+            Held(register, Leave());
             known.Whole = (sbyte)register;
             (known.Sort, known.Narrow, known.Bits) = (Sort.Low, false, 63);
             owner[General + register] = cell;
@@ -960,7 +1022,7 @@ internal sealed partial class X86CellEmitter
             New(cell).Tagged = false;
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=EBB9DA
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=48212B
         // Broiler-Falsified-If: the destination holds another value than the cell
         // Broiler-Human:        PENDING
         private void Copy(in UbcCellStep step)
@@ -971,8 +1033,10 @@ internal sealed partial class X86CellEmitter
                 return;
             }
 
+            var kept = Of(step.Left).Kept;
             code.ReadCell(Rbx, step.Left * layout.Size);
             Anything(step.Destination);
+            Of(step.Destination).Kept = kept;
         }
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1A3E78
@@ -1255,13 +1319,13 @@ internal sealed partial class X86CellEmitter
             Define(step.Destination, -1, into, Sort.Exact, narrow, step.Operation == UbcCellOperation.ShiftRightUnsigned ? 32 : 31);
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D03924
-        // Broiler-Falsified-If: the answer of two whole numbers above zero is not their remainder
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=485BFE
+        // Broiler-Falsified-If: the answer of two whole numbers, the first not below zero and the second above it, is not their remainder
         // Broiler-Human:        PENDING
         private void Remainder(in UbcCellStep step)
         {
-            var left = Above(Rax, step.Left, step.Bits);
-            var right = Above(Rcx, step.Right, step.Bits);
+            var left = Above(Rax, step.Left, step.Bits, zero: true);
+            var right = Above(Rcx, step.Right, step.Bits, zero: false);
             var into = Take(true);
             var wide = asm.Label();
             var done = asm.Label();
@@ -1292,11 +1356,12 @@ internal sealed partial class X86CellEmitter
             Define(step.Destination, -1, into, Sort.Exact, narrow: false, Math.Min(left, right) <= 32 ? 32 : 63);
         }
 
-        // Leaves unless an operand is a whole number above zero, which is in the register afterwards. The answer is two to which power it is no further from zero than.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=960F99
-        // Broiler-Falsified-If: the register has another number than the operand, or one that is not above zero
+        // Leaves unless an operand is a whole number above zero, or a zero without a sign where that will do too, which is in the register afterwards. The answer is two to which power it is no further from
+        // zero than.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=784E14
+        // Broiler-Falsified-If: the register has another number than the operand, or one below zero, or a zero that has a sign or will not do
         // Broiler-Human:        PENDING
-        private int Above(int register, int cell, ulong bits)
+        private int Above(int register, int cell, ulong bits, bool zero)
         {
             if (cell == UbcCellStep.Immediate)
             {
@@ -1314,6 +1379,7 @@ internal sealed partial class X86CellEmitter
             }
 
             var held = 63;
+            var exact = Of(cell).Sort == Sort.Exact;
 
             if (Of(cell).Sort is Sort.Exact or Sort.Near)
             {
@@ -1333,7 +1399,27 @@ internal sealed partial class X86CellEmitter
             }
 
             code.R(true, register, register, 0x85);                     // test r64, r64
-            asm.Jump(X86Condition.LessOrEqual, Leave());
+
+            if (!zero)
+            {
+                asm.Jump(X86Condition.LessOrEqual, Leave());
+                return held;
+            }
+
+            asm.Jump(X86Condition.Sign, Leave());
+
+            if (!exact)
+            {
+                // The sign of a zero is lost in the register, and still there in the vector.
+                var number = Number(cell);
+                var some = asm.Label();
+                asm.Jump(X86Condition.NotEqual, some);
+                V(0x66, true, number, Rdx, 0x0F, 0x7E);                 // movq rdx, xmm
+                code.R(true, Rdx, Rdx, 0x85);                           // test rdx, rdx
+                asm.Jump(X86Condition.Sign, Leave());
+                asm.Bind(some);
+            }
+
             return held;
         }
 
@@ -1492,66 +1578,145 @@ internal sealed partial class X86CellEmitter
             asm.Bind(next);
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=48E97C
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=139817
         // Broiler-Falsified-If: an empty slot is answered as a value, or the destination holds another value than the slot
         // Broiler-Human:        PENDING
         private void Reach(in UbcCellStep step)
         {
             var wanted = Wanted(step.Destination).Number;
+            var record = Record(step.Links);
             var into = wanted ? Take(false) : 0;
-            var slot = code.Record(in step, Leave());
+            var slot = code.Slot(in step, record, Leave());
 
             if (wanted)
             {
-                code.CompareTag(Rax, slot, layout.NumberTag);
+                code.CompareTag(record, slot, layout.NumberTag);
                 asm.Jump(X86Condition.NotEqual, Leave());
-                code.M(0xF2, false, into, Rax, slot + layout.Number, 0x0F, 0x10);
+                code.M(0xF2, false, into, record, slot + layout.Number, 0x0F, 0x10);
                 Define(step.Destination, into);
                 return;
             }
 
-            code.CompareTag(Rax, slot, layout.EmptyTag);
+            code.CompareTag(record, slot, layout.EmptyTag);
             asm.Jump(X86Condition.Equal, Leave());
-            code.ReadCell(Rax, slot);
+            code.ReadCell(record, slot);
             Anything(step.Destination);
-        }
 
-        /// <summary>The register with the address of the laid block a place names, which the cell keeps. It changes r9 and r10.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=DA3702
-        // Broiler-Falsified-If: the register has the address of a block of another kind, or one that was given back
-        // Broiler-Human:        PENDING
-        private int Block(in UbcCellPlace place)
-        {
-            // The receiver is behind the cells, and a place that is neither is kept by nobody.
-            var cell = place.Cell >= 0 ? place.Cell : place.Cell == UbcCellPlace.Receiver ? code.cells + 1 : -1;
+            // Nothing in a stretch writes a record, so that what was in the slot is there again, and so is the way to the block it names.
+            var known = 0;
 
-            if (cell >= 0 && Of(cell).Block >= 0)
+            while (known < reads && read[known] != (step.Links, step.Slot))
             {
-                return Pin(General + Of(cell).Block) - General;
+                known++;
             }
 
-            if (cell >= 0 && Of(cell).Is)
+            if (known < Slots)
+            {
+                read[known] = (step.Links, step.Slot);
+                reads = Math.Max(reads, known + 1);
+                Of(step.Destination).Kept = code.cells + 2 + Links + known;
+            }
+        }
+
+        // The register with the address of the record so many links out. It changes r9.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=A0141D
+        // Broiler-Falsified-If: the register has the address of another record, or of one that was given back
+        // Broiler-Human:        PENDING
+        private int Record(int links)
+        {
+            var keeper = links < Links ? code.cells + 2 + links : -1;
+
+            if (keeper >= 0 && Of(keeper).Block >= 0)
+            {
+                return Pin(General + Of(keeper).Block) - General;
+            }
+
+            var register = Take(true);
+            code.Deref(Rbx, UbcCellFrame.Scope, register, Leave());
+
+            for (var link = 0; link < links; link++)
+            {
+                code.Deref(register, UbcBlock.Outer, register, Leave());
+            }
+
+            Keep(keeper, (sbyte)register);
+            return register;
+        }
+
+        // Has a cell, or what stands for one, keep the address of a block.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F79402
+        // Broiler-Human:        PENDING
+        private void Keep(int keeper, sbyte register)
+        {
+            if (keeper >= 0)
+            {
+                Of(keeper).Block = register;
+                owner[General + register] = keeper;
+            }
+        }
+
+        /// <summary>The register with the address of the laid block a place names, which the cell keeps. It changes r9.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=C5F872
+        // Broiler-Falsified-If: the register has the address of a block of another kind, or one that was given back
+        // Broiler-Human:        PENDING
+        private int Block(in UbcCellPlace place, int elsewhere = -1)
+        {
+            var keeper = Keeper(in place);
+
+            if (keeper >= 0 && Of(keeper).Block >= 0)
+            {
+                return Pin(General + Of(keeper).Block) - General;
+            }
+
+            if (place.Cell >= 0 && Of(place.Cell).Is)
             {
                 asm.Jump(Leave());
             }
 
             var register = Take(true);
-            var (from, offset) = code.Where(in place, R10);
+            var seen = clock;
+            var (from, offset) = code.Where(in place, R9);
             code.CompareTag(from, offset, layout.LaidTag);
-            asm.Jump(X86Condition.NotEqual, Leave());
+            asm.Jump(X86Condition.NotEqual, elsewhere < 0 ? Leave() : elsewhere);
             code.Deref(from, offset, register, Leave());
+            Still(seen);
 
-            if (cell >= 0)
-            {
-                Of(cell).Block = (sbyte)register;
-                owner[General + register] = cell;
-            }
-
+            // Two ways lead on from here where one of them has no block, and nobody may rely on the other.
+            Keep(elsewhere < 0 ? keeper : -1, (sbyte)register);
             return register;
         }
 
+        // What keeps the address of the block a place names: the cell, what stands for the slot it was read from, or the receiver's. A place that is none of these has minus one.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1C8283
+        // Broiler-Human:        PENDING
+        private int Keeper(in UbcCellPlace place) =>
+            place.Cell >= 0 ? Of(place.Cell).Kept is var kept and not 0 ? kept : place.Cell : place.Cell == UbcCellPlace.Receiver ? code.cells + 1 : -1;
+
+        // Whether a later step of the stretch asks for something of the block a cell names now.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=614D90
+        // Broiler-Human:        PENDING
+        private bool Asked(int cell)
+        {
+            for (var next = at; next < to; next++)
+            {
+                ref readonly var step = ref code.source.ItemRef(next);
+
+                if (next != at && step.Kind is UbcCellKind.Field or UbcCellKind.SetField or UbcCellKind.Element or UbcCellKind.SetElement && step.Places![0].Cell == cell)
+                {
+                    return true;
+                }
+
+                if (Writes(in step) == cell)
+                {
+                    return false;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>The number at a place as an index in edx. It changes xmm1.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=ED02C8
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=4A6122
         // Broiler-Falsified-If: edx is not the whole number the place holds, or one that is below zero passes for an index
         // Broiler-Human:        PENDING
         private void Index(in UbcCellPlace place)
@@ -1591,42 +1756,56 @@ internal sealed partial class X86CellEmitter
                 code.R(true, whole, Rdx, 0x39);                         // cmp rdx, r64
                 asm.Jump(X86Condition.NotEqual, Leave());
             }
+
+            // It is in edx now, and the step may have the register for something else.
+            pinned &= ~(1u << (General + whole));
         }
 
-        // Leaves in rdx the address of the element edx is the index of, or goes to `raw` where the block's elements are numbers of the machine.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=7754BD
+        // Leaves in rdx the address of the element edx is the index of, or goes to `raw` where the block's elements are numbers of the machine, and to `behind` where there is no such element.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=CAE851
         // Broiler-Falsified-If: rdx is the address of a cell that is no element of the block
         // Broiler-Human:        PENDING
-        private void Listed(int block, int raw)
+        private void Listed(int block, int raw, int behind)
         {
             code.M(0, false, 7, block, UbcBlock.Kind, 0x83);            // cmp dword [block+Kind], Listed
             asm.Raw(UbcBlock.Listed);
             asm.Jump(X86Condition.NotEqual, raw);
             code.M(0, false, Rdx, block, UbcBlock.Filled, 0x3B);        // cmp edx, [block+Filled]
-            asm.Jump(X86Condition.AboveOrEqual, Leave());
+            asm.Jump(X86Condition.AboveOrEqual, behind);
             asm.Raw(0x48, 0xC1, 0xE2, 0x04);                            // shl rdx, 4
             code.M(0, true, Rdx, block, UbcBlock.Elements, 0x03);       // add rdx, [block+Elements]
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=56362E
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=A9ECE3
         // Broiler-Falsified-If: the destination holds another element, or a hole
         // Broiler-Human:        PENDING
         private void Element(in UbcCellStep step)
         {
             Index(in step.Places![1]);
             var block = Block(in step.Places[0]);
-            var wanted = Wanted(step.Destination).Number;
+            var (wanted, whole) = Wanted(step.Destination);
             var into = wanted ? Take(false) : 0;
+
+            // What takes its lowest bits next has them from a raw block without a number of the other kind between them.
+            whole = whole && code.source.ItemRef(Next(step.Destination)).Kind == UbcCellKind.Compute;
+            var low = whole ? Take(true) : -1;
             var leave = Leave();
             var raw = asm.Label();
             var back = asm.Label();
-            Listed(block, raw);
+            var seen = clock;
+            Listed(block, raw, leave);
 
             if (wanted)
             {
                 code.CompareTag(Rdx, 0, layout.NumberTag);
                 asm.Jump(X86Condition.NotEqual, leave);
                 code.M(0xF2, false, into, Rdx, layout.Number, 0x0F, 0x10); // movsd xmm, [number]
+
+                if (whole)
+                {
+                    V(0xF2, true, low, into, 0x0F, 0x2C);               // cvttsd2si r64, xmm
+                    Held(low, leave);
+                }
             }
             else
             {
@@ -1635,11 +1814,11 @@ internal sealed partial class X86CellEmitter
                 code.ReadCell(Rdx, 0);
             }
 
-            asm.Bind(back);
+            Back(back, seen);
 
             if (wanted)
             {
-                Define(step.Destination, into);
+                Define(step.Destination, into, low, Sort.Low, narrow: false, bits: 63);
             }
             else
             {
@@ -1660,11 +1839,28 @@ internal sealed partial class X86CellEmitter
                     V(0, false, into, 0, 0x0F, 0x28);                   // movaps xmm, xmm0
                 }
 
+                if (whole)
+                {
+                    Held(R8, leave);
+                    code.R(true, R8, low, 0x89);                        // mov low, r8
+                }
+
                 asm.Jump(back);
             });
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=5E441B
+        // Goes where the step is left for unless a register holds the whole part of a number: the machine answers with the least there is where it does not.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=CAD64F
+        // Broiler-Falsified-If: the least number there is passes
+        // Broiler-Human:        PENDING
+        private void Held(int register, int leave)
+        {
+            code.R(true, 7, register, 0x83);                            // cmp r64, 1
+            asm.Raw(0x01);
+            asm.Jump(X86Condition.Overflow, leave);
+        }
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=88B62E
         // Broiler-Falsified-If: an element is written that is not there, or with another value
         // Broiler-Human:        PENDING
         private void SetElement(in UbcCellStep step)
@@ -1675,31 +1871,25 @@ internal sealed partial class X86CellEmitter
             var number = value.Cell >= 0 && Of(value.Cell).Is ? Number(value.Cell) : -1;
             var leave = Leave();
             var raw = asm.Label();
+            var behind = asm.Label();
+            var write = asm.Label();
             var back = asm.Label();
-            Listed(block, raw);
+            var seen = clock;
+            Listed(block, raw, behind);
             code.CompareTag(Rdx, 0, layout.EmptyTag);
             asm.Jump(X86Condition.Equal, leave);
-
-            if (number >= 0)
+            Back(write, seen);
+            Put(in value, number);
+            Back(back, seen);
+            var its = at;
+            spent += BesideBytes + BehindBytes;
+            code.Put(() =>
             {
-                code.M(0xF2, false, number, Rdx, layout.Number, 0x0F, 0x11); // movsd [number], xmm
-                code.WriteTag(Rdx, 0, layout.NumberTag);
-            }
-            else if (value.Cell == UbcCellPlace.Plain)
-            {
-                code.Word(Rax, value.Bits);
-                code.Write64(Rdx, layout.Number, Rax);
-                code.WriteTag(Rdx, 0, value.Tag);
-            }
-            else
-            {
-                var (from, offset) = code.Where(in value, Rax);
-                code.ReadCell(from, offset);
-                code.WriteCell(Rdx, 0);
-            }
-
-            asm.Bind(back);
-            spent += BesideBytes;
+                asm.Bind(behind);
+                code.R(true, block, Rax, 0x89);                         // mov rax, block
+                code.Behind(in code.source.ItemRef(its), leave);
+                asm.Jump(write);
+            });
             code.Put(() =>
             {
                 asm.Bind(raw);
@@ -1728,6 +1918,180 @@ internal sealed partial class X86CellEmitter
                 asm.Relative(code.writing);
                 asm.Jump(X86Condition.NotEqual, leave);
                 asm.Jump(back);
+            });
+        }
+
+        // Writes the cell at rdx: the number in a vector, or the value at a place.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=99E5CA
+        // Broiler-Falsified-If: another value is written, or half of one
+        // Broiler-Human:        PENDING
+        private void Put(in UbcCellPlace value, int number)
+        {
+            if (number >= 0)
+            {
+                code.M(0xF2, false, number, Rdx, layout.Number, 0x0F, 0x11); // movsd [number], xmm
+                code.WriteTag(Rdx, 0, layout.NumberTag);
+            }
+            else if (value.Cell == UbcCellPlace.Plain)
+            {
+                code.Word(Rax, value.Bits);
+                code.Write64(Rdx, layout.Number, Rax);
+                code.WriteTag(Rdx, 0, value.Tag);
+            }
+            else
+            {
+                var (from, offset) = code.Where(in value, Rax);
+                code.ReadCell(from, offset);
+                code.WriteCell(Rdx, 0);
+            }
+        }
+
+        // The register with the address of the unit's sites.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1A7F08
+        // Broiler-Falsified-If: the register has the address of another unit's
+        // Broiler-Human:        PENDING
+        private int Sites()
+        {
+            ref var known = ref Of(code.cells);
+
+            if (known.Block < 0)
+            {
+                var register = Take(true);
+                code.Read64(register, Rbx, UbcCellFrame.Row);
+                code.Read64(register, register, UbcUnitRow.Sites);
+                Keep(code.cells, (sbyte)register);
+                return register;
+            }
+
+            return Pin(General + known.Block) - General;
+        }
+
+        // Leaves in rdx the address of a field of the block's own that the first way of the site says, or goes to `other`.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=D8AF0A
+        // Broiler-Falsified-If: rdx is anything but the address of the field in a block of the layout compared
+        // Broiler-Human:        PENDING
+        private void First(int block, int sites, int site, int other)
+        {
+            code.Read32(Rdx, block, UbcBlock.Form);
+            code.M(0, false, Rdx, sites, site + UbcSite.Form, 0x3B);    // cmp edx, [sites+Form]
+            asm.Jump(X86Condition.NotEqual, other);
+            code.M(0, true, Rdx, sites, site + UbcSite.How, 0x63);      // movsxd rdx, [sites+How]
+            code.R(true, Rdx, Rdx, 0x85);                               // test rdx, rdx
+            asm.Jump(X86Condition.Sign, other);
+            code.M(0, true, Rdx, block, UbcBlock.Fields, 0x03);         // add rdx, [block+Fields]
+        }
+
+        // Calls the common code for a field whose first way is not the block's.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F8D7CA
+        // Broiler-Falsified-If: the code is told of another block, site or layout
+        // Broiler-Human:        PENDING
+        private void Further(int other, int block, int sites, int site, int part, int leave)
+        {
+            asm.Bind(other);
+            code.R(true, block, Rax, 0x89);                             // mov rax, block
+            code.M(0, true, Rcx, sites, site, 0x8D);                    // lea rcx, [sites+site]
+            asm.Raw(0xE8);                                              // call part
+            asm.Relative(code.Part(part));
+            asm.Jump(X86Condition.NotEqual, leave);
+        }
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=3E5D31
+        // Broiler-Falsified-If: the destination holds another field, or one of an epoch that is over
+        // Broiler-Human:        PENDING
+        private void Field(in UbcCellStep step)
+        {
+            // What the place names may lie in no block, as a function does and the library's objects do. Where nothing is asked of it again, that is no reason to leave.
+            var place = step.Places![0];
+            var elsewhere = place.Cell >= 0 && !Of(place.Cell).Is && Of(Keeper(in place)).Block < 0 && !Asked(place.Cell) ? asm.Label() : -1;
+            var sites = Sites();
+            var site = checked(step.Slot * UbcSite.Bytes);
+            var wanted = Wanted(step.Destination).Number;
+            var into = wanted ? Take(false) : 0;
+            var block = Block(in place, elsewhere);
+            var leave = Leave();
+            var other = asm.Label();
+            var back = asm.Label();
+            var seen = clock;
+            First(block, sites, site, other);
+
+            if (wanted)
+            {
+                code.CompareTag(Rdx, 0, layout.NumberTag);
+                asm.Jump(X86Condition.NotEqual, leave);
+                code.M(0xF2, false, into, Rdx, layout.Number, 0x0F, 0x10); // movsd xmm, [number]
+            }
+            else
+            {
+                code.ReadCell(Rdx, 0);
+            }
+
+            Back(back, seen);
+
+            if (wanted)
+            {
+                Define(step.Destination, into);
+            }
+            else
+            {
+                Anything(step.Destination);
+            }
+
+            spent += BesideBytes;
+            code.Put(() =>
+            {
+                Further(other, block, sites, site, Finds, leave);
+                var answered = asm.Label();
+                asm.Bind(answered);
+
+                if (elsewhere >= 0)
+                {
+                    code.Put(() =>
+                    {
+                        asm.Bind(elsewhere);
+                        code.M(0, true, Rax, Rbx, place.Cell * layout.Size, 0x8D); // lea rax, [cell]
+                        asm.Raw(0xB9);                                  // mov ecx, site
+                        asm.Imm32(site);
+                        asm.Raw(0xE8);                                  // call noting
+                        asm.Relative(code.Part(Notes));
+                        asm.Jump(X86Condition.Equal, answered);
+                        asm.Jump(leave);
+                    });
+                }
+
+                if (wanted)
+                {
+                    // Nothing has changed, so that a field that is no number is read again by the other copy.
+                    code.CompareTag(Rdx, 0, layout.NumberTag);
+                    asm.Jump(X86Condition.NotEqual, leave);
+                    V(0, false, into, 0, 0x0F, 0x28);                   // movaps xmm, xmm0
+                }
+
+                asm.Jump(back);
+            });
+        }
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=A1EF10
+        // Broiler-Falsified-If: a field is written that the site does not say, or with another value
+        // Broiler-Human:        PENDING
+        private void SetField(in UbcCellStep step)
+        {
+            var block = Block(in step.Places![0]);
+            var sites = Sites();
+            var site = checked(step.Slot * UbcSite.Bytes);
+            var value = step.Places[1];
+            var number = value.Cell >= 0 && Of(value.Cell).Is ? Number(value.Cell) : -1;
+            var leave = Leave();
+            var other = asm.Label();
+            var write = asm.Label();
+            var seen = clock;
+            First(block, sites, site, other);
+            Back(write, seen);
+            Put(in value, number);
+            spent += BesideBytes;
+            code.Put(() =>
+            {
+                Further(other, block, sites, site, Puts, leave);
+                asm.Jump(write);
             });
         }
     }

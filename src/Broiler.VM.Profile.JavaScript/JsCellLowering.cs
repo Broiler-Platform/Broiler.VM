@@ -1543,7 +1543,7 @@ internal sealed class JsCellLowering
 
     // ---- instructions ------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=52B6E3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=8C0537
     // Broiler-Falsified-If: an instruction something arrives at has no step of its own, or a step relies there on what fell into it
     // Broiler-Human:        PENDING
     private void Write()
@@ -1595,15 +1595,9 @@ internal sealed class JsCellLowering
             var next = Next(pc);
             own = costs?.UpTo(pc) ?? 1;
             behind = costs?.Behind(pc) ?? 0;
-            var before = steps.Count;
             Instruction(pc, ref next);
             Count(Rest());
-
-            if (steps.Count != before)
-            {
-                Waits();
-            }
-
+            Waits();
             falls = !JsOpcodes.IsTerminal(At(pc));
 
             // Every instruction leaves as many operands as the format says it does.
@@ -1628,8 +1622,9 @@ internal sealed class JsCellLowering
         }
     }
 
-    // Has the last step of an instruction say which operands wait behind it, there and where it goes: those that stand on the list now, and as many as there are at its target, where each is in its
-    // own cell. A step that is not an instruction's last says nothing, because the next ones may still read what the instruction has taken off the list.
+    // Has the last step there is say which operands wait behind it, there and where it goes: those that stand on the list now, and as many as there are at its target, where each is in its own
+    // cell. An instruction that only drops one has no step and leaves the last with fewer. A step that is not an instruction's last says nothing, because the next ones may still read what the
+    // instruction has taken off the list.
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=397EA3
     // Broiler-Falsified-If: an operand's cell past the number is read later without having been written
     // Broiler-Human:        PENDING
