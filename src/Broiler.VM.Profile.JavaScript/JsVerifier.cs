@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   65
-// Annotated:        65/65
+// Relevant units:   66
+// Annotated:        66/66
 // Exempt:           49
-// Human-reviewed:   0/65
+// Human-reviewed:   0/66
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         16/14
+// Criteria:         17/15
 // Resource impact:  3/10 max
-// Unverified:       65
+// Unverified:       66
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -68,7 +68,7 @@ internal sealed class JsVerifier
     private const int MaxScopeDepth = (int)JsFormat.CeilingScopeDepth;
 
     /// <summary>Verifies a version-2 payload and produces the program the executor runs.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=911381
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=B5745A
     // Broiler-Human:        PENDING
     internal static VmVerifierOutcome Verify(
         in VmArtifactDescriptor descriptor,
@@ -80,7 +80,7 @@ internal sealed class JsVerifier
     {
         var adapter = new JavaScriptReadAdapter(context.Meter);
         var bounds = JavaScriptReadAdapter.ToReadBounds(context.Ceilings.VerificationCeilings);
-        var reader = new VmBoundedReader(payload, in bounds, adapter);
+        var reader = new VmBoundedReader(payload, in bounds, adapter, PollGranularity);
         var state = new Sections();
 
         if (!reader.TryReadBytes(4, out var magic))
@@ -156,9 +156,10 @@ internal sealed class JsVerifier
                 VmReason.InconsistentStructure, JavaScriptDiagnosticCode.TrailingBytes, reader.Position);
         }
 
-        if (cancellationToken.IsCancellationRequested)
+        // Linking charges the same meter and does not know what the reader has not polled for yet.
+        if (!adapter.Poll() || cancellationToken.IsCancellationRequested)
         {
-            return VmVerifierOutcome.Cancellation();
+            return Stopped(cancellationToken);
         }
 
         return Link(state, adapter, context, admittedSurfaces, emitter, cancellationToken);
@@ -552,13 +553,13 @@ internal sealed class JsVerifier
     /// Reads a run of bytes in windows no larger than the declared uncharged-work bound.
     /// </summary>
     /// <remarks>
-    /// <b>One charge may not exceed the poll bound this profile declares.</b> The bounded reader
-    /// charges one work unit per byte consumed and polls after each charge; a charge larger than
-    /// the declared bound is a poll-bound violation, reported as an exhausted work allowance. So a
-    /// code section is not one read of its whole length - it is a sequence of reads whose size is
-    /// the bound. The alternative was to declare a bound as large as the artifact-bytes ceiling,
-    /// which would have made the declaration true and the cancellation latency it promises
-    /// meaningless.
+    /// <b>The work between two polls may not exceed the bound this profile declares.</b> The bounded
+    /// reader charges one work unit per byte consumed and polls once it has charged
+    /// <see cref="PollGranularity"/>; more than the declared bound between two polls is a poll-bound
+    /// violation, reported as an exhausted work allowance. So a code section is not one read of its
+    /// whole length - it is a sequence of reads whose size the bound has room for. The alternative
+    /// was to declare a bound as large as the artifact-bytes ceiling, which would have made the
+    /// declaration true and the cancellation latency it promises meaningless.
     /// </remarks>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=50642E
     // Broiler-Human:        PENDING
@@ -588,6 +589,13 @@ internal sealed class JsVerifier
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=3A8BAC
     // Broiler-Human:        PENDING
     private const ulong ReadWindowBytes = 32_768;
+
+    /// <summary>How much the reader charges before it polls: what the bound this profile declares leaves beside one window, by the rule <see cref="VmBoundedReader"/> states.</summary>
+    /// <remarks>A poll takes the meter's lock and reads a clock, which is much for each byte of each number.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=ABEA1E
+    // Broiler-Falsified-If: this and the longest single read sum to more than the declared bound and one
+    // Broiler-Human:        PENDING
+    private const ulong PollGranularity = JavaScriptProfile.MaxUnchargedWork - ReadWindowBytes + 1;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=B4A2EC
     // Broiler-Human:        PENDING

@@ -347,7 +347,7 @@ internal sealed unsafe partial class JsEngine
             memory.Look();
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=39EA70
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F38388
         // Broiler-Falsified-If: the engine counts another depth than there are frames, or runs under another function's referrer
         // Broiler-Human:        PENDING
         private void Moved(byte* frame)
@@ -356,7 +356,12 @@ internal sealed unsafe partial class JsEngine
             var used = granted - *(int*)(shared + UbcShared.Depth);
             engine.depth = depthThen + used;
             engine.depthUsed = usedThen + used;
-            engine.activeReferrer = memory.Origin(*(uint*)(frame + UbcCellFrame.Origin));
+
+            // It is nearly always the same, and writing a reference costs more than asking.
+            if (memory.Origin(*(uint*)(frame + UbcCellFrame.Origin)) is var referrer && !ReferenceEquals(engine.activeReferrer, referrer))
+            {
+                engine.activeReferrer = referrer;
+            }
         }
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DDC6E7
@@ -1824,6 +1829,7 @@ internal sealed unsafe partial class JsEngine
         }
 
         /// <summary>The frame a routine works for.</summary>
+        /// <remarks>It is of another frame after nearly every call and return, so it holds one managed reference, the unit's row, and what a routine asks of the unit is asked of that.</remarks>
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E5C21F
         // Broiler-Human:        PENDING
         internal sealed class View(JsMemory memory, List<JsFrameBeside> besides)
@@ -1844,31 +1850,31 @@ internal sealed unsafe partial class JsEngine
             // Broiler-Human:        PENDING
             internal void Forget() => Expected = null;
 
-            // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9BB4FA
+            // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2E4E28
             // Broiler-Human:        PENDING
             internal void Move(byte* frame)
             {
                 At = Expected = frame;
                 RowAt = *(byte**)(frame + UbcCellFrame.Row);
-                Row = memory.RowAt(RowAt);
-                Program = Row.Program;
-                Names = Program.Names;
-                Loads = Row.Cells.Loads;
-                Operands = Row.Cells.Operands;
-                Sites = Row.Cells.Sites;
+
+                // It is often the unit it was, and writing a reference costs more than asking.
+                if (memory.RowAt(RowAt) is var row && !ReferenceEquals(Row, row))
+                {
+                    Row = row;
+                }
             }
 
-            internal JsProgram Program = null!;
+            internal JsProgram Program => Row.Program;
 
-            internal string[] Names = null!;
+            internal string[] Names => Row.Program.Names;
 
-            internal JsCellLoad[] Loads = null!;
+            internal JsCellLoad[] Loads => Row.Cells.Loads;
 
-            internal int[][] Operands = null!;
+            internal int[][] Operands => Row.Cells.Operands;
 
-            // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D1DC4E
+            // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=52156A
             // Broiler-Human:        PENDING
-            internal int[] Sites = null!;
+            internal int[] Sites => Row.Cells.Sites;
 
             // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=28279B
             // Broiler-Human:        PENDING

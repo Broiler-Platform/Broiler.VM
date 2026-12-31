@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   25
-// Annotated:        25/25
+// Relevant units:   27
+// Annotated:        27/27
 // Exempt:           151
-// Human-reviewed:   0/25
+// Human-reviewed:   0/27
 // IP risk:          None
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  0/10 max
-// Unverified:       25
+// Unverified:       27
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -1719,16 +1719,35 @@ public static class JsOpcodes
     public static bool IsDefined(byte value) => Shape((JsOpcode)value) is not null;
 
     /// <summary>How many operand bytes follow <paramref name="opcode"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=B480F7
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=A23F37
     // Broiler-Human:        PENDING
-    public static int OperandWidth(JsOpcode opcode) => Shape(opcode) switch
+    public static int OperandWidth(JsOpcode opcode) => Widths[(byte)opcode];
+
+    // Every pass over the code asks this of every instruction, so what the shapes say is said once.
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=CA9E7E
+    // Broiler-Human:        PENDING
+    private static readonly byte[] Widths = WidthsOf();
+
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=0B26AA
+    // Broiler-Human:        PENDING
+    private static byte[] WidthsOf()
     {
-        JsOperandShape.U8 => 1,
-        JsOperandShape.U16 => 2,
-        JsOperandShape.U32 => 4,
-        JsOperandShape.U8U16 => 3,
-        _ => 0,
-    };
+        var widths = new byte[byte.MaxValue + 1];
+
+        for (var opcode = 0; opcode < widths.Length; opcode++)
+        {
+            widths[opcode] = Shape((JsOpcode)opcode) switch
+            {
+                JsOperandShape.U8 => 1,
+                JsOperandShape.U16 => 2,
+                JsOperandShape.U32 => 4,
+                JsOperandShape.U8U16 => 3,
+                _ => 0,
+            };
+        }
+
+        return widths;
+    }
 
     /// <summary>The whole width of one instruction, opcode byte included.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=9DEEA7

@@ -360,10 +360,9 @@ public sealed partial class JsCompiler
     // Broiler-Human:        PENDING
     private readonly SourceOrderedLexicals programLexicals = new();
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=8CF226
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=6D2DE3
     // Broiler-Human:        PENDING
-    private readonly System.Collections.Generic.Dictionary<string, ushort> constantIndex =
-        new(System.StringComparer.Ordinal);
+    private readonly System.Collections.Generic.Dictionary<Constant, ushort> constantIndex = [];
 
     /// <summary>Whether the constant pool's ceiling has been met and refused, so it is refused once.</summary>
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=FE7A04

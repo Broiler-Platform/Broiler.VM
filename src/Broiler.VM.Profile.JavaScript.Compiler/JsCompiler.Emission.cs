@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   19
-// Annotated:        19/19
+// Relevant units:   22
+// Annotated:        22/22
 // Exempt:           0
-// Human-reviewed:   0/19
+// Human-reviewed:   0/22
 // IP risk:          None
 // Security risk:    High
 // Criteria:         1/1
 // Resource impact:  3/10 max
-// Unverified:       19
+// Unverified:       22
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -139,49 +139,57 @@ public sealed partial class JsCompiler
     /// and <c>2.9802322387695312e-8 === 2.980232238769531e-8</c> answered <c>true</c> (found by
     /// milestone SJL-3.7's search for the number area's surviving duplicates).
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=BE884C
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=3878BF
     // Broiler-Human:        PENDING
-    private ushort NumberConstant(double value)
-    {
-        var key = "n" + System.BitConverter.DoubleToInt64Bits(value).ToString(
-            "X16", System.Globalization.CultureInfo.InvariantCulture);
-        return Intern(key, JsArtifactWriter.NumberConstant(value));
-    }
+    private ushort NumberConstant(double value) =>
+        Intern(new Constant(JsFormat.ConstantTag.Number, null, System.BitConverter.DoubleToInt64Bits(value)));
 
     /// <summary>
-    /// A BigInt constant: its canonical encoding, interned by its decimal spelling so that
-    /// <c>0x10n</c> and <c>16n</c> share one entry.
+    /// A BigInt constant, interned by its value so that <c>0x10n</c> and <c>16n</c> share one entry.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=0147F8
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=73FF21
     // Broiler-Human:        PENDING
-    private ushort BigIntConstant(System.Numerics.BigInteger value)
+    private ushort BigIntConstant(System.Numerics.BigInteger value) =>
+        Intern(new Constant(JsFormat.ConstantTag.BigInt, value, 0));
+
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=0F6919
+    // Broiler-Human:        PENDING
+    private ushort StringConstant(string value) => Intern(new Constant(JsFormat.ConstantTag.String, value, 0));
+
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=5AEC14
+    // Broiler-Human:        PENDING
+    private ushort InternedName(string value) => Intern(new Constant(JsFormat.ConstantTag.InternedName, value, 0));
+
+    /// <summary>What a constant is, which is what it is interned by: a text or a BigInt, or a number's bits.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=E7DAD2
+    // Broiler-Human:        PENDING
+    private readonly record struct Constant(JsFormat.ConstantTag Tag, object? What, long Bits)
     {
-        var key = "b" + value.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        var magnitude = System.Numerics.BigInteger.Abs(value).ToByteArray(isUnsigned: true, isBigEndian: false);
+        /// <summary>The bytes the pool holds for it.</summary>
+        // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=8D4EFC
+        // Broiler-Human:        PENDING
+        internal byte[] Encoded() => Tag switch
+        {
+            JsFormat.ConstantTag.Number => JsArtifactWriter.NumberConstant(System.BitConverter.Int64BitsToDouble(Bits)),
+            JsFormat.ConstantTag.String => JsArtifactWriter.StringConstant((string)What!),
+            JsFormat.ConstantTag.InternedName => JsArtifactWriter.InternedNameConstant((string)What!),
+            _ => Encoded((System.Numerics.BigInteger)What!),
+        };
 
         // ZERO IS THE EMPTY MAGNITUDE, which is the one spelling the verifier admits for it; the
         // runtime's own encoding of zero is one zero byte.
-        if (value.IsZero)
-        {
-            magnitude = [];
-        }
-
-        return Intern(key, JsArtifactWriter.BigIntConstant(value.Sign < 0, magnitude));
+        // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=FF633A
+        // Broiler-Human:        PENDING
+        private static byte[] Encoded(System.Numerics.BigInteger value) =>
+            JsArtifactWriter.BigIntConstant(
+                value.Sign < 0,
+                value.IsZero ? [] : System.Numerics.BigInteger.Abs(value).ToByteArray(isUnsigned: true, isBigEndian: false));
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=82BF59
+    /// <summary>The index a constant has in the pool. It is encoded where it is new, and most of what is asked for is not.</summary>
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=B701F6
     // Broiler-Human:        PENDING
-    private ushort StringConstant(string value) =>
-        Intern("s" + value, JsArtifactWriter.StringConstant(value));
-
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=64AB04
-    // Broiler-Human:        PENDING
-    private ushort InternedName(string value) =>
-        Intern("i" + value, JsArtifactWriter.InternedNameConstant(value));
-
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=A9AA1D
-    // Broiler-Human:        PENDING
-    private ushort Intern(string key, byte[] encoded)
+    private ushort Intern(Constant key)
     {
         if (constantIndex.TryGetValue(key, out var found))
         {
@@ -209,8 +217,8 @@ public sealed partial class JsCompiler
         }
 
         var index = (ushort)constants.Count;
-        constants.Add(encoded);
-        constantIndex[key] = index;
+        constants.Add(key.Encoded());
+        constantIndex.Add(key, index);
         return index;
     }
 
