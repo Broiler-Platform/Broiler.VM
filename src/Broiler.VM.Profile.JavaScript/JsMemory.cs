@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   69
 // Annotated:        69/69
-// Exempt:           48
+// Exempt:           51
 // Human-reviewed:   0/69
 // IP risk:          Low
 // Security risk:    High
@@ -116,6 +116,12 @@ internal sealed unsafe class JsUnitRow
 
     /// <summary>Whether a frame of it needs the arguments as they were passed.</summary>
     internal required bool KeepsArguments { get; init; }
+
+    /// <summary>The addresses of the program's code that are no unit's, by <see cref="UbcCellStub"/>.</summary>
+    internal required nint[] Stubs { get; init; }
+
+    /// <summary>Where a run begins the unit whose frame it has made itself, behind the front, or zero where the unit is not begun so.</summary>
+    internal required nint Begins { get; init; }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F2D6F0
     // Broiler-Human:        PENDING
@@ -1008,11 +1014,12 @@ internal sealed unsafe partial class JsMemory
     private readonly List<string> origins = [string.Empty];
     private readonly Dictionary<string, uint> originOf = new(StringComparer.Ordinal) { [string.Empty] = 0 };
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E6530F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B96373
     // Broiler-Human:        PENDING
     internal uint DomainOf(JsRealm realm)
     {
-        var at = domains.IndexOf(realm);
+        // There is mostly one.
+        var at = domains.Count != 0 && ReferenceEquals(domains[0], realm) ? 0 : domains.IndexOf(realm);
 
         if (at < 0)
         {
@@ -1023,10 +1030,16 @@ internal sealed unsafe partial class JsMemory
         return (uint)at;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3F9B8C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=29D00B
     // Broiler-Human:        PENDING
     internal uint OriginOf(string referrer)
     {
+        // It is nearly always the one that was asked for last.
+        if (ReferenceEquals(origins[(int)lastOrigin], referrer))
+        {
+            return lastOrigin;
+        }
+
         if (!originOf.TryGetValue(referrer, out var at))
         {
             at = (uint)origins.Count;
@@ -1034,8 +1047,11 @@ internal sealed unsafe partial class JsMemory
             originOf.Add(referrer, at);
         }
 
+        lastOrigin = at;
         return at;
     }
+
+    private uint lastOrigin;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=AC7F07
     // Broiler-Human:        PENDING

@@ -9,7 +9,7 @@
 // Human-reviewed:   0/112
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         28/28
+// Criteria:         29/29
 // Resource impact:  3/10 max
 // Unverified:       112
 //
@@ -61,7 +61,7 @@ internal sealed unsafe partial class JsEngine
         private readonly List<JsFrameBeside> besides = [];
         private readonly nint* stubs;
         private readonly long* context;
-        private readonly long[] stubMemory;
+        private readonly nint[] stubMemory;
 
         private byte* root;
         private JsStackSite site = null!;
@@ -80,7 +80,7 @@ internal sealed unsafe partial class JsEngine
         // How many instructions a late load's step counted that come after the load.
         private int ahead;
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=1CA3CF
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=774824
         // Broiler-Falsified-If: a frame is left standing when the run ends, or an exception crosses emitted code
         // Broiler-Human:        PENDING
         internal JsCellRun(JsEngine engine)
@@ -93,7 +93,7 @@ internal sealed unsafe partial class JsEngine
             Context[UbcCellContext.Shared] = (long)shared;
             context = (long*)Unsafe.AsPointer(ref MemoryMarshal.GetArrayDataReference(Context));
             act = new View(memory, besides);
-            stubMemory = GC.AllocateArray<long>(4, pinned: true);
+            stubMemory = GC.AllocateArray<nint>(4, pinned: true);
             stubs = (nint*)Unsafe.AsPointer(ref MemoryMarshal.GetArrayDataReference(stubMemory));
         }
 
@@ -120,7 +120,7 @@ internal sealed unsafe partial class JsEngine
 
         // ---- beginning and ending ------------------------------------------------------------------
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=920F3D
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D12D98
         // Broiler-Falsified-If: the run shares the domain, the limit or the depth of the one around it, or its frame lies over another
         // Broiler-Human:        PENDING
         internal void Begin(JsProgram program, int unit, JsEnvironment environment, int records, JsValue thisValue, JsFrameBeside beside, JsValue[] operands, int height, bool flat)
@@ -145,19 +145,36 @@ internal sealed unsafe partial class JsEngine
                 memory.Write(cells + cell, in operands[cell]);
             }
 
-            var scope = begun = memory.ReferenceTo(environment);
+            ulong scope;
 
-            if (flat)
+            // The variables are the frame's own, so the record they were passed in is not one it stands in, and there is no block made of one that has none.
+            if (flat && environment.Block == 0)
             {
-                // The variables are the frame's own, so the record they were passed in is not one it stands in.
-                var slots = environment.Count;
+                var slots = environment.Slots;
 
-                for (var slot = 0; slot < slots; slot++)
+                for (var slot = 0; slot < slots.Length; slot++)
                 {
-                    cells[row.Cells.Bindings + slot] = *JsMemory.SlotOf(scope, 0, slot);
+                    memory.Write(cells + row.Cells.Bindings + slot, in slots[slot]);
                 }
 
-                scope = JsMemory.Outer(scope);
+                begun = 0;
+                scope = environment.Parent is { } around ? memory.ReferenceTo(around) : 0;
+            }
+            else
+            {
+                scope = begun = memory.ReferenceTo(environment);
+
+                if (flat)
+                {
+                    var slots = environment.Count;
+
+                    for (var slot = 0; slot < slots; slot++)
+                    {
+                        cells[row.Cells.Bindings + slot] = *JsMemory.SlotOf(scope, 0, slot);
+                    }
+
+                    scope = JsMemory.Outer(scope);
+                }
             }
 
             for (var cell = 0; cell < row.Cells.Kept; cell++)
@@ -179,13 +196,7 @@ internal sealed unsafe partial class JsEngine
             *(uint*)(frame + UbcCellFrame.Origin) = memory.OriginOf(engine.activeReferrer);
             ((JsValueCell*)(frame + UbcCellFrame.Made))->Tag = JsType.Undefined;
             memory.Write((JsValueCell*)(frame + UbcCellFrame.Receiver), in thisValue);
-            var universal = program.Universal!;
-            var runner = engine.universalRunner!;
-
-            for (var stub = 0; stub < stubMemory.Length; stub++)
-            {
-                stubs[stub] = universal.Stub(runner, (UbcCellStub)stub);
-            }
+            row.Stubs.CopyTo(stubMemory, 0);
 
             *(nint*)(frame + UbcCellFrame.Back) = stubs[(int)UbcCellStub.Exit];
             Context[UbcCellContext.Entry] = stubs[(int)UbcCellStub.Entry];
@@ -204,25 +215,32 @@ internal sealed unsafe partial class JsEngine
             granted = Math.Max(0, Math.Min(engine.depthHeld - usedThen, engine.MaximumCallDepth - depthThen));
             engine.depthFloor = usedThen + granted;
             *(int*)(shared + UbcShared.Depth) = granted;
-            Share();
+            Share(outer);
             act.Forget();
             site = engine.TopSite;
             site.Run = this;
         }
 
-        // It is written again and not put back: a handle that waited in a field of this object is one no collection would have found.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=90D487
+        // It is written again and not put back: a handle that waited in a field of this object is one no collection would have found. What the realm says is there already where another run had it be there.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=343D62
+        // Broiler-Falsified-If: emitted code finds another realm's domain, functions or receiver than those of the realm the run is in
         // Broiler-Human:        PENDING
-        private void Share()
+        private void Share(JsCellRun? from)
         {
             *(nint*)(shared + UbcShared.StackLimit) = limit;
+
+            if (from is not null && ReferenceEquals(from.realm, realm))
+            {
+                return;
+            }
+
             *(uint*)(shared + UbcShared.Domain) = memory.DomainOf(realm);
             memory.Acting((int)memory.DomainOf(realm));
             memory.Write((JsValueCell*)(shared + UbcShared.Receiver), JsValue.Object(realm.GlobalObject));
         }
 
         /// <summary>Lets go of every frame, however the run ended.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7DF3B5
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=26000E
         // Broiler-Falsified-If: the run around this one goes on with what this one shared
         // Broiler-Human:        PENDING
         internal void End()
@@ -236,7 +254,7 @@ internal sealed unsafe partial class JsEngine
                 *(int*)(shared + UbcShared.Depth) = leftThen;
                 *(long*)(shared + UbcShared.Owed) = 0;
                 memory.Running = Outer;
-                Outer?.Share();
+                Outer?.Share(this);
                 site.Run = null;
             }
 
@@ -251,12 +269,12 @@ internal sealed unsafe partial class JsEngine
         }
 
         /// <summary>The address at which the frame on top goes on with the instruction at <paramref name="pc"/>.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0109B5
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7C6EF7
         // Broiler-Human:        PENDING
         internal nint At(int pc)
         {
             var row = memory.RowAt(*(byte**)(Top + UbcCellFrame.Row));
-            var address = row.Program.Universal!.AddressOf(engine.universalRunner!, row.Unit, pc);
+            var address = pc == (int)row.Code.CodeOffset ? row.Begins : row.Program.Universal!.AddressOf(engine.universalRunner!, row.Unit, pc);
             return address != 0 ? address : throw new JsAbort(JsAbortKind.InternalDefect, "a native unit has no address for an instruction something arrived at");
         }
 

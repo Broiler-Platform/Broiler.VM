@@ -1167,7 +1167,7 @@ internal sealed class JsCellLowering
     // Broiler-Human:        PENDING
     private static long Pair(int low, int high) => (uint)low | ((long)high << 32);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=37624F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A16BE6
     // Broiler-Human:        PENDING
     private void Routine(JsCellRoutine routine, int pc, int destination = JsPlace.None, int one = JsPlace.None, int two = JsPlace.None, bool ends = false) =>
         Emit(new UbcCellStep
@@ -1178,7 +1178,7 @@ internal sealed class JsCellLowering
             Operands = Pair(one, two),
             Destination = destination >= 0 ? destination : -1,
             Ends = ends,
-            Continues = routine is JsCellRoutine.Call or JsCellRoutine.Construct,
+            Continues = routine is JsCellRoutine.Call or JsCellRoutine.Construct or JsCellRoutine.CallSpread,
         });
 
     /// <summary>Puts the value at <paramref name="place"/> into <paramref name="cell"/>, which no operand stands in any more.</summary>

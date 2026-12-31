@@ -53,7 +53,7 @@ internal sealed partial class JsEngine
         OverCells && program.Universal is { } universal && universal.Entry(universalRunner!) != 0 ? universal.Cells(unit) : null;
 
     /// <summary>Everything a run needs to know of a program's units, where emitted code can read it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6CB339
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=3F52FD
     // Broiler-Falsified-If: a row holds another unit's address, or an offset of arguments its cells do not have
     // Broiler-Human:        PENDING
     internal unsafe JsProgramRows RowsOf(JsMemory memory, JsProgram program, int index)
@@ -72,6 +72,13 @@ internal sealed partial class JsEngine
         for (var unit = 0; unit < count; unit++)
         {
             sites += universal.Cells(unit)?.Sites.Length ?? 0;
+        }
+
+        var stubs = new nint[4];
+
+        for (var stub = 0; stub < stubs.Length; stub++)
+        {
+            stubs[stub] = universal.Stub(universalRunner!, (UbcCellStub)stub);
         }
 
         var pinned = JsMemory.RowMemory(count, constants.Length, sites, out var rows, out var held, out var remembered);
@@ -105,7 +112,7 @@ internal sealed partial class JsEngine
             units[unit] = new JsUnitRow
             {
                 Program = program, Unit = unit, Code = code, Cells = cells, At = row, FrameBytes = (cells.Cells * JsValueCell.Bytes) + UbcCellFrame.Bytes,
-                Called = called, KeepsArguments = keeps, Fast = called && !keeps,
+                Called = called, KeepsArguments = keeps, Fast = called && !keeps, Stubs = stubs, Begins = universal.AddressOf(universalRunner!, unit, (int)code.CodeOffset),
             };
         }
 

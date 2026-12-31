@@ -902,10 +902,10 @@ internal sealed unsafe partial class JsEngine
         }
 
         /// <summary>A call with a spread.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=AEAC06
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=2917B5
         // Broiler-Falsified-If: a call in tail position leaves its frame on the stack
         // Broiler-Human:        PENDING
-        internal nint CallSpread(long fuel, long at, long operands)
+        internal nint CallSpread(long fuel, long at, long operands, nint after)
         {
             var act = Take(fuel, at, operands, out var told);
             var first = Read(act, told[0]);
@@ -916,6 +916,11 @@ internal sealed unsafe partial class JsEngine
             if ((operands >> 32) != 0 && Replaces(act, first) is { } function)
             {
                 return CallInPlace(act, function, second, spread, enters: false);
+            }
+
+            if (first.AsObjectOrNull() is JsScriptFunction script && spread.Length <= byte.MaxValue && Enters(script, constructing: false) && Above(act, script, out var reference) is var frame && frame != null)
+            {
+                return Entered(act, script, memory.RowOf(script.Program, script.Unit)!, reference, frame, in second, spread, 0, after);
             }
 
             return Write(act, at, engine.CallOwing(first, second, spread));
