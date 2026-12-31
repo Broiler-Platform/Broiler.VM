@@ -13,14 +13,14 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 343 |
-| Files carrying an annotation | 343 |
-| Code units | 12133 |
-| Relevant | 6782 |
-| Exempt by predicate | 5351 |
-| Annotated | 6782 of 6782 (100%) |
-| Human reviewed | 0 of 6782 (0%) |
-| Unverified | 6782 |
+| Files scanned | 344 |
+| Files carrying an annotation | 344 |
+| Code units | 12163 |
+| Relevant | 6796 |
+| Exempt by predicate | 5367 |
+| Annotated | 6796 of 6796 (100%) |
+| Human reviewed | 0 of 6796 (0%) |
+| Unverified | 6796 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6782 |
+| HUMAN_PENDING | 6796 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5351 |
+| EXEMPT | 5367 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1095 |
-| Low | 7190 |
+| Low | 7205 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -50,9 +50,9 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1780 |
-| Medium | 4750 |
-| High | 1545 |
+| Low | 1785 |
+| Medium | 4753 |
+| High | 1552 |
 | Critical | 239 |
 | *not annotated* | 0 |
 
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.4 / 10 |
-| Units scored | 6782 |
+| Units scored | 6796 |
 
 ## High-security review areas
 
@@ -1094,7 +1094,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsExecution.StepJobs(VmProfileId, JsInstance, int)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsExecution.Resume(VmProfileId, IVmInstanceState, IVmProfileContinuation)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsExecution.Unwind(IVmProfileContinuation)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, human line PENDING
-- `Broiler.VM.Profile.JavaScript.JsExecution.RunOnGuestStack(Action)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsExecution.RunOnGuestStack(JsEngine, Action)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsExecution.RunOnGuestStack(JsInstance, uint?)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsExecution.RunOneJobOnGuestStack(JsInstance)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEnvironment` in `src/Broiler.VM.Profile.JavaScript/JsFunction.cs` - Security=High, human line PENDING
@@ -1107,6 +1107,13 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsGenerator` in `src/Broiler.VM.Profile.JavaScript/JsGenerator.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsAsyncCall` in `src/Broiler.VM.Profile.JavaScript/JsGenerator.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsAsyncGenerator` in `src/Broiler.VM.Profile.JavaScript/JsGenerator.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsGuestThread` in `src/Broiler.VM.Profile.JavaScript/JsGuestThread.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsGuestThread.Run(Action)` in `src/Broiler.VM.Profile.JavaScript/JsGuestThread.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsGuestThread.Worker` in `src/Broiler.VM.Profile.JavaScript/JsGuestThread.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsGuestThread.Worker.Run(Action, ExecutionContext?, IVmMeter, bool)` in `src/Broiler.VM.Profile.JavaScript/JsGuestThread.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsGuestThread.Worker.Serve()` in `src/Broiler.VM.Profile.JavaScript/JsGuestThread.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsGuestThread.Worker.Undisturbed(Func<Worker, bool>)` in `src/Broiler.VM.Profile.JavaScript/JsGuestThread.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsGuestThread.Worker.RunHanded(ExecutionContext)` in `src/Broiler.VM.Profile.JavaScript/JsGuestThread.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsHostObject` in `src/Broiler.VM.Profile.JavaScript/JsHostObject.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsHostObject.TryGetOwnProperty(string, out JsProperty)` in `src/Broiler.VM.Profile.JavaScript/JsHostObject.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsHostObject.SetOwnProperty(string, JsProperty)` in `src/Broiler.VM.Profile.JavaScript/JsHostObject.cs` - Security=High, human line PENDING
@@ -1855,8 +1862,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 1941 |
-| Units required to carry one | 1784 |
+| Units carrying a criterion | 1948 |
+| Units required to carry one | 1791 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -1883,14 +1890,14 @@ that the rule is reviewable in one place rather than in several hundred.
 
 | Case | Units |
 |---|---:|
-| TrivialPropertyOrAccessor | 1690 |
+| TrivialPropertyOrAccessor | 1691 |
 | ParameterAssigningConstructor | 147 |
 | TrivialExpressionBodiedMember | 78 |
 | CompilerSuppliedRecordOrEnumMember | 22 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 1119 |
-| EnumMemberOfADeclaredVocabulary | 2112 |
+| FieldDeclaringStorage | 1131 |
+| EnumMemberOfADeclaredVocabulary | 2115 |
 | DeclaredInSource | 63 |
 
 ## Per-unit exemptions
@@ -1972,7 +1979,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-12133 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12163 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in
@@ -1980,7 +1987,7 @@ this component has moved off `PENDING`. What the manifest adds is that a unit th
 predicate treats as trivial is no longer invisible: a semantic change to one moves a value
 in a generated file the gate compares byte for byte. Rule J7 holds the manifest to the tree.
 
-Beside the units it lists **every covered file** - 343 of them - with a
+Beside the units it lists **every covered file** - 344 of them - with a
 fingerprint over the complete token stream of its compilation unit. A unit entry exists only
 for a declaration kind the scanner enumerates, and an enumeration is a whitelist: an
 `[assembly: ...]` attribute is a member of nothing and can be in no unit at all.

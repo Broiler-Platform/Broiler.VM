@@ -16,7 +16,11 @@ judges by, is phase F6's, and no embedder API creates a realm.)* *(Amended 2026-
 on another thread is now a second agent - a runtime its host starts - and what crosses to it is a
 shared block, through `JsHostRealm.ShareBlock` and `AdoptBlock`, never an object (proposed
 [JSD-0042](decisions/0042-a-second-agent.md), [JSC-267](roadmap.corrections.md#jsc-267)). JSH-5 is
-not started by it: each agent's invocations still run on a fresh guest thread each.)*
+not started by it: each agent's invocations still run on a fresh guest thread each.)* *(Amended
+2026-12-31: JSH-5 is implemented ([JSC-358](roadmap.corrections.md#jsc-358)), and JSH-2's writable
+named property and the context a guest's job runs in with it
+([JSC-356](roadmap.corrections.md#jsc-356), [JSC-357](roadmap.corrections.md#jsc-357)). None is
+accepted.)*
 
 **What this document is.** A design analysis and a proposed programme for one objective: that an
 embedder with a document-shaped object model - a DOM, a style declaration, a storage area, an event
@@ -588,6 +592,25 @@ ledger row, and the ledger carries no row that any of them would move.
   the per-invocation context capture and is **watched failing and watched passing after revert**. The
   gate case above. And a deep-recursion case on the second and later invocations of one instance,
   because a stack that is not reset is a stack whose first invocation's depth is not the second's.
+- *(Implemented 2026-12-31 as `JsGuestThread`, [JSC-358](roadmap.corrections.md#jsc-358), on the
+  owner's request of that day.)* **How it answers the trade.** The thread is kept only once the
+  instance has been invoked more often than a host does that runs a program and lets it go
+  (`InvocationsBeforeKept`), so an instance of a conformance run or of a command line leaves none
+  waiting. It ends by itself when nothing comes (`KeptMilliseconds`), because this profile is not told
+  that an instance was released. And it is replaced after a number of invocations
+  (`InvocationsServed`), because the pages of stack that a deep one used stay with the thread. The
+  worry that a program begins where the last one left the stack does not arise: every body begins at
+  its foot.
+- **How the gate is met**, in the `--host-surface` lane and in every form this machine has: each
+  invocation, on a thread that has served others, is given exactly the host calls it makes and
+  completes, and one given a call fewer is refused; the realm refuses a touch made on the very thread
+  that ran one invocation and runs the next, at the moment between them; a recursion runs out of depth
+  at the same depth three invocations running. With the per-invocation context capture taken out, the
+  first and the second fail and so do the lane's checks of a spent allowance; restored, all pass. **And
+  one thing the stage did not foresee**: the core keeps, for each thread, the meter it looked up last,
+  which leads to the instance and its realm. A thread that waited held the realm of the instance it had
+  run, so it looks once more, outside every step, before it waits; a check collects the realm while
+  the thread waits, and fails without that look.
 
 ### JSH-6 - Proportional charging, measured rather than chosen
 

@@ -105,6 +105,7 @@ internal static partial class HostSurfaceChecks
             ]);
 
         failures += RunJobContexts();
+        failures += RunGuestThread();
 
         // A PAGE IS INVOKED FOR AS LONG AS SOMEBODY LOOKS AT IT, so what bounds a task must not add up
         // over its tasks (ADR 0007, `Replenishing`). Each task spends most of one allowance, and a
@@ -193,7 +194,8 @@ internal static partial class HostSurfaceChecks
         string[] expected,
         IReadOnlyDictionary<VmBudgetDimension, ulong>? ceilings,
         VmAllowanceMode mode,
-        UniversalForm? form)
+        UniversalForm? form,
+        bool quiet = false)
     {
         var lines = new List<string>();
         var surface = new PageSurface(lines);
@@ -285,7 +287,7 @@ internal static partial class HostSurfaceChecks
             }
         }
 
-        return Compare(title, lines, expected);
+        return quiet ? 0 : Compare(title, lines, expected);
     }
 
     /// <summary>One check's sequence of scripts, turns and drains, stopping at the first failure.</summary>
@@ -297,7 +299,9 @@ internal static partial class HostSurfaceChecks
 
         internal void Record(string line) => lines.Add(line);
 
-        /// <summary>Forgets what was recorded after so many lines.</summary>
+        /// <summary>How many lines were recorded, and what was recorded after so many forgotten.</summary>
+        internal int Recorded => lines.Count;
+
         internal void Forget(int from) => lines.RemoveRange(from, lines.Count - from);
 
         internal void Script(string name) => Failure ??= Run(instance, name);
@@ -305,10 +309,11 @@ internal static partial class HostSurfaceChecks
         internal void Drain() => Failure ??= Run(instance, JavaScriptProfile.DrainEntryPoint);
 
         /// <summary>Invokes an entry point that is expected to end some other way, answering how it did.</summary>
-        internal string Ends(string entryPoint)
+        internal string Ends(string entryPoint, VmLimitOverrides limits = default)
         {
             var result = instance.Invoke(
                 new VmInvocationRequest(new VmUtf8Text(System.Text.Encoding.UTF8.GetBytes(entryPoint))),
+                limits,
                 CancellationToken.None);
 
             Exhausted = result.Diagnostics.ExhaustedDimension + " at " + result.Diagnostics.ExhaustedScope;

@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   30
 // Annotated:        30/30
-// Exempt:           22
+// Exempt:           23
 // Human-reviewed:   0/30
 // IP risk:          Low
 // Security risk:    High
@@ -111,6 +111,11 @@ internal sealed partial class JsEngine
 
         FirstRealm = Realm = new JsRealm(this);
     }
+
+    /// <summary>The thread this engine's guest code runs on, one body at a time.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=59867E
+    // Broiler-Human:        PENDING
+    internal required JsGuestThread GuestThread { get; init; }
 
     /// <summary>
     /// The jobs that have fallen due and not yet run: the microtask queue, in enqueue order.

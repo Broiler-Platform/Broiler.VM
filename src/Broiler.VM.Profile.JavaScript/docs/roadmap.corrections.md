@@ -198,6 +198,7 @@ rather than a decision record.
 | [JSC-355](#jsc-355) | that the shared stream's four packages are `0.1.0-preview.14`, from Broiler.JS | They are `0.1.0-preview.16`, from Broiler.ECMAScript, the repository the libraries moved to; no answer of this profile moves | The owner asked for the move on 2026-12-30 |
 | [JSC-356](#jsc-356) | that the exotic object's named property is not writable, and that a guest assignment therefore shadows the handler | It is writable, so each assignment is offered to the handler; one it declines makes the property that shadows the name | [JSD-0024](decisions/0024-the-in-realm-host-surface.md), JSH-2's own gate; the owner's request of 2026-12-31 |
 | [JSC-357](#jsc-357) | that the seam's view of the job queue is a queued host job, the question whether one is pending, and a promise a host settles | Also which of the embedder's contexts a guest's job runs in, for an embedder whose realm serves several documents | [JSD-0024](decisions/0024-the-in-realm-host-surface.md) section 21; the owner's request of 2026-12-31 |
+| [JSC-358](#jsc-358) | that every invocation runs on a guest thread of its own, started for it | An instance keeps its thread from one invocation to the next while they keep coming | [JSH-5](roadmap.hosting.md#jsh-5---one-guest-thread-per-instance); the owner's request of 2026-12-31 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14949,3 +14950,17 @@ its frames could not do without it: a frame's `await` resumed as the page, and s
 And a module that throws as it is started, after another's end released it, fails by itself: the throw used to end the release, and the modules released with it never ran. That takes an `await` whose operand is a promise with a `constructor` that throws, which this engine throws out of the body and the language throws into it; that is not repaired here.
 
 **Authority and date.** ECMA-262's `HostMakeJobCallback` and `HostCallJobCallback`; JSD-0024 section 21; the owner's request of 2026-12-31.
+
+### JSC-358
+
+**Where:** [JSH-5](roadmap.hosting.md#jsh-5---one-guest-thread-per-instance), which had not been started; the remark on `JsExecution.GuestStackBytes`; and `JsExecution`, whose three ways into the guest each started a thread.
+
+**What they said.** "A thread per invocation rather than one per instance": a parked thread is a resource held while doing nothing, and a fresh one costs a fraction of a millisecond against a program that runs for milliseconds at least.
+
+**What replaced it.** An embedder that dispatches many small events is invoked for microseconds, and paid for a thread each time. `JsGuestThread` keeps an instance's thread between invocations: from the sixteenth on, for a tenth of a second with nothing to run, and for a thousand and twenty-four invocations at most. Each body runs in
+the execution context captured from its own caller, so an invocation is charged for itself, and a thread that waits holds nothing of the instance. The stage's section says how its gate is met.
+
+**What it does not change.** The size of the stack, or what it is measured against. That guest code runs on a thread of this profile's and not on the caller's, so host functions are called there, inside the step. An embedder could not rely on that thread being the one that ran the invocation before, and cannot rely on its being
+another: what it keeps in a thread's own storage may be there the next time or not. A compilation still has a thread of its own.
+
+**Authority and date.** JSH-5's own terms; the owner's request of 2026-12-31.

@@ -37,11 +37,13 @@ namespace Broiler.VM.Profile.JavaScript.Compiler;
 /// real program is this stack. The two are one decision and neither half stands alone.
 /// </para>
 /// <para>
-/// <b>A thread per compilation rather than one held open</b>, for the reason the execution side
-/// gives: a parked thread is a resource held while doing nothing, and a fresh one costs a fraction
-/// of a millisecond against a compile that costs milliseconds at least. It also starts every
-/// compilation with the same stack whatever the previous one did, which is what makes the bound's
-/// derivation mean the same thing on the second call as on the first.
+/// <b>A thread per compilation rather than one held open</b>: a parked thread is a resource held
+/// while doing nothing, and a fresh one costs a fraction of a millisecond against a compile that
+/// costs milliseconds at least. The execution side gave the same reason until its invocations
+/// became shorter than a thread's start and it kept the thread between them (JSC-358); a compile has
+/// not. A fresh one also starts every compilation with the same stack whatever the previous one
+/// did, which is what makes the bound's derivation mean the same thing on the second call as on the
+/// first.
 /// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2C7737

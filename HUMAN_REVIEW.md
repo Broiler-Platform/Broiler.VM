@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6782 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6796 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -78,13 +78,13 @@ date, any annotation is malformed or any generated artefact is stale.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 343 |
-| Code units | 12133 |
-| Relevant | 6782 |
-| Exempt | 5351 |
-| Assessed | 6782 of 6782 (100%) |
-| Human reviewed | 0 of 6782 (0%) |
-| Unverified | 6782 |
+| Files scanned | 344 |
+| Code units | 12163 |
+| Relevant | 6796 |
+| Exempt | 5367 |
+| Assessed | 6796 of 6796 (100%) |
+| Human reviewed | 0 of 6796 (0%) |
+| Unverified | 6796 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6782 |
+| HUMAN_PENDING | 6796 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5351 |
+| EXEMPT | 5367 |
 
 ## 5. Aliases In The Tree
 
@@ -281,11 +281,12 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Stack.cs` | 30 | 16 | 14 | 16 | Low | Medium | 1/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Templates.cs` | 3 | 3 | 0 | 3 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Universal.cs` | 15 | 9 | 6 | 9 | Low | Critical | 6/6 |
-| `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` | 52 | 30 | 22 | 30 | Low | High | 13/13 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.cs` | 53 | 30 | 23 | 30 | Low | High | 13/13 |
 | `src/Broiler.VM.Profile.JavaScript/JsEvalMap.cs` | 34 | 16 | 18 | 16 | Low | High | 3/3 |
 | `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` | 46 | 28 | 18 | 28 | Low | High | 12/12 |
 | `src/Broiler.VM.Profile.JavaScript/JsFunction.cs` | 106 | 59 | 47 | 59 | Low | High | 5/5 |
 | `src/Broiler.VM.Profile.JavaScript/JsGenerator.cs` | 72 | 18 | 54 | 18 | Low | High | 5/5 |
+| `src/Broiler.VM.Profile.JavaScript/JsGuestThread.cs` | 29 | 14 | 15 | 14 | Low | High | 7/7 |
 | `src/Broiler.VM.Profile.JavaScript/JsHostObject.cs` | 14 | 10 | 4 | 10 | Low | High | 5/5 |
 | `src/Broiler.VM.Profile.JavaScript/JsHostRealm.cs` | 106 | 90 | 16 | 90 | Low | High | 46/46 |
 | `src/Broiler.VM.Profile.JavaScript/JsHostValue.cs` | 140 | 59 | 81 | 59 | Low | High | 11/11 |
@@ -2517,9 +2518,9 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a continuation is honoured against an instance that did not produce it
 - `Broiler.VM.Profile.JavaScript.JsInstance.Environment` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, Spec=none cited, `1C7767`, PENDING
   - Falsified if: this environment is asked for a mediator outside an invocation it supplied one for
-- `Broiler.VM.Profile.JavaScript.JsExecution.RunHostTurn(VmProfileId, JsInstance, IJsHostSurface)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, Spec=none cited, `BA5A30`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsExecution.RunHostTurn(VmProfileId, JsInstance, IJsHostSurface)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, Spec=none cited, `2305F4`, PENDING
   - Falsified if: a turn touches the realm outside the step bracket it opens
-- `Broiler.VM.Profile.JavaScript.JsExecution.InstallHostSurface(JsEngine, IJsHostSurface)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, Spec=none cited, `ECDA39`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsExecution.InstallHostSurface(JsEngine, IJsHostSurface)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, Spec=none cited, `21F471`, PENDING
   - Falsified if: an embedder that throws leaves an instance a caller can obtain
 - `Broiler.VM.Profile.JavaScript.JsExecution.StepEntryPoint` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, Spec=none cited, `815A20`, PENDING
   - Falsified if: a guest pause creates a core suspension, or a step runs more than one job
@@ -2529,11 +2530,11 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a continuation is honoured against an instance that did not produce it
 - `Broiler.VM.Profile.JavaScript.JsExecution.Unwind(IVmProfileContinuation)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, Spec=none cited, `CE785F`, PENDING
   - Falsified if: guest code runs during an unwind
-- `Broiler.VM.Profile.JavaScript.JsExecution.RunOnGuestStack(Action)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, Spec=none cited, `5EAA95`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsExecution.RunOnGuestStack(JsEngine, Action)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, Spec=none cited, `174B74`, PENDING
   - Falsified if: host-supplied setup runs on the caller's stack
-- `Broiler.VM.Profile.JavaScript.JsExecution.RunOnGuestStack(JsInstance, uint?)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, Spec=none cited, `6F728A`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsExecution.RunOnGuestStack(JsInstance, uint?)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, Spec=none cited, `7E9AF8`, PENDING
   - Falsified if: guest code runs on the caller's stack, or an exception the guest raised does not reach the caller
-- `Broiler.VM.Profile.JavaScript.JsExecution.RunOneJobOnGuestStack(JsInstance)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, Spec=none cited, `247676`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsExecution.RunOneJobOnGuestStack(JsInstance)` in `src/Broiler.VM.Profile.JavaScript/JsExecution.cs` - Security=High, Spec=none cited, `513002`, PENDING
   - Falsified if: a job runs on the caller's stack, or a job that throws ends the stepping
 - `Broiler.VM.Profile.JavaScript.JsEnvironment` in `src/Broiler.VM.Profile.JavaScript/JsFunction.cs` - Security=High, Spec=none cited, `D0AAD1`, PENDING
   - Falsified if: a lookup by name reaches a slot of a declarative record
@@ -2555,6 +2556,20 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an async call whose body is on the interpreter's stack is resumed again, or a suspended async call is reachable from anything the allowance is not already counting
 - `Broiler.VM.Profile.JavaScript.JsAsyncGenerator` in `src/Broiler.VM.Profile.JavaScript/JsGenerator.cs` - Security=High, Spec=none cited, `F8D803`, PENDING
   - Falsified if: two requests made before the first settles are answered out of order, or a request reaches a body that is already on the interpreter's stack
+- `Broiler.VM.Profile.JavaScript.JsGuestThread` in `src/Broiler.VM.Profile.JavaScript/JsGuestThread.cs` - Security=High, Spec=none cited, `5CD8D9`, PENDING
+  - Falsified if: a body runs on the caller's stack, or in a context other than its own caller's; or a thread outlives its engine's last invocation by more than the time it is kept
+- `Broiler.VM.Profile.JavaScript.JsGuestThread.Run(Action)` in `src/Broiler.VM.Profile.JavaScript/JsGuestThread.cs` - Security=High, Spec=none cited, `EA26F4`, PENDING
+  - Falsified if: two bodies run on one thread at once, or an exception a body raised does not reach its caller
+- `Broiler.VM.Profile.JavaScript.JsGuestThread.Worker` in `src/Broiler.VM.Profile.JavaScript/JsGuestThread.cs` - Security=High, Spec=none cited, `C57B26`, PENDING
+  - Falsified if: a body handed over is never run, or is run twice
+- `Broiler.VM.Profile.JavaScript.JsGuestThread.Worker.Run(Action, ExecutionContext?, IVmMeter, bool)` in `src/Broiler.VM.Profile.JavaScript/JsGuestThread.cs` - Security=High, Spec=none cited, `33F05C`, PENDING
+  - Falsified if: it returns before the body has ended
+- `Broiler.VM.Profile.JavaScript.JsGuestThread.Worker.Serve()` in `src/Broiler.VM.Profile.JavaScript/JsGuestThread.cs` - Security=High, Spec=none cited, `599DF2`, PENDING
+  - Falsified if: it ends while a caller that took it waits
+- `Broiler.VM.Profile.JavaScript.JsGuestThread.Worker.Undisturbed(Func<Worker, bool>)` in `src/Broiler.VM.Profile.JavaScript/JsGuestThread.cs` - Security=High, Spec=none cited, `60BF09`, PENDING
+  - Falsified if: an interrupt raised between two bodies leaves the thread's first frame
+- `Broiler.VM.Profile.JavaScript.JsGuestThread.Worker.RunHanded(ExecutionContext)` in `src/Broiler.VM.Profile.JavaScript/JsGuestThread.cs` - Security=High, Spec=none cited, `EB9736`, PENDING
+  - Falsified if: a waiting thread refers to the last body it ran
 - `Broiler.VM.Profile.JavaScript.JsHostObject` in `src/Broiler.VM.Profile.JavaScript/JsHostObject.cs` - Security=High, Spec=none cited, `5BF8DC`, PENDING
   - Falsified if: a handler is consulted for a name this object's own storage already holds
 - `Broiler.VM.Profile.JavaScript.JsHostObject.TryGetOwnProperty(string, out JsProperty)` in `src/Broiler.VM.Profile.JavaScript/JsHostObject.cs` - Security=High, Spec=none cited, `0A2ACE`, PENDING
@@ -4063,7 +4078,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6643 of the 6782 assessed units declare
+That is not a figure of speech. 6657 of the 6796 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that
