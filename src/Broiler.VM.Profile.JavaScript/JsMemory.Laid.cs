@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   49
-// Annotated:        49/49
+// Relevant units:   50
+// Annotated:        50/50
 // Exempt:           13
-// Human-reviewed:   0/49
+// Human-reviewed:   0/50
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         30/30
+// Criteria:         31/31
 // Resource impact:  4/10 max
-// Unverified:       49
+// Unverified:       50
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -258,7 +258,7 @@ internal sealed unsafe partial class JsMemory
     }
 
     // A typed array keeps its elements where they are, which is where they stay from now on, and has its named properties move.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=79DB11
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=D5097C
     // Broiler-Falsified-If: the block names bytes that are not the array's, or more of them than it has
     // Broiler-Human:        PENDING
     private ulong MoveInRaw(JsTypedArray subject)
@@ -283,7 +283,7 @@ internal sealed unsafe partial class JsMemory
         }
 
         laying--;
-        *(byte**)(block + UbcBlock.Elements) = Start(subject.Buffer.Pin(place), subject.ByteOffset);
+        *(byte**)(block + UbcBlock.Elements) = Start(subject.Buffer.Pin(this, reference), subject.ByteOffset);
         *(int*)(block + UbcBlock.Filled) = *(int*)(block + UbcBlock.Length) = subject.Length;
         *(int*)(block + UbcBlock.ElementKind) = (int)(subject.Kind switch
         {
@@ -310,19 +310,24 @@ internal sealed unsafe partial class JsMemory
         (byte*)Unsafe.AsPointer(ref System.Runtime.InteropServices.MemoryMarshal.GetArrayDataReference(pinned)) + at;
 
     /// <summary>Has a typed array's block have no element any more, because its buffer was detached. The block may be gone.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=242903
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D22418
     // Broiler-Falsified-If: emitted code reads an element of it afterwards
     // Broiler-Human:        PENDING
     internal void Empty(ulong reference)
     {
-        var block = (byte*)(reference >> UbcBlock.AddressShift << 4);
-
-        if (*(uint*)block == ((uint)reference & UbcBlock.Generations))
+        if (IsThere(reference))
         {
+            var block = Block(reference);
             *(int*)(block + UbcBlock.Filled) = *(int*)(block + UbcBlock.Length) = 0;
             *(ulong*)(block + UbcBlock.Elements) = 0;
         }
     }
+
+    /// <summary>Whether the block a reference names was not given back since. It is asked only of one that lies among others of its size, which stay readable.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=ABD894
+    // Broiler-Falsified-If: it says so of a block that was given out again
+    // Broiler-Human:        PENDING
+    internal static bool IsThere(ulong reference) => *(uint*)(reference >> UbcBlock.AddressShift << 4) == ((uint)reference & UbcBlock.Generations);
 
     /// <summary>A new object that has nothing yet, and which managed code has not met.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7D2F8C

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   8
-// Annotated:        8/8
+// Relevant units:   9
+// Annotated:        9/9
 // Exempt:           6
-// Human-reviewed:   0/8
+// Human-reviewed:   0/9
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         4/4
+// Criteria:         5/5
 // Resource impact:  1/10 max
-// Unverified:       8
+// Unverified:       9
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -28,7 +28,7 @@ namespace Broiler.VM.Profile.JavaScript;
 /// </para>
 /// <para>
 /// <b>An entry is a way of a site, by the same rules</b>: it is made from the same words, says the same of the same layout, and what is good for as long as the epoch stands is asked that here too.
-/// The address of the site stands for the instruction and through it for the name. Both it and a layout's number are used again only after a collection has taken them back, and that empties the table.
+/// The address of the site stands for the instruction and through it for the name. Both it and a layout's number are used again only after a collection has taken them back, and that has the table forget them.
 /// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E05D48
@@ -132,9 +132,26 @@ internal sealed unsafe partial class JsMemory
         return (JsValueCell*)(*(byte**)(block + UbcBlock.Fields) + (way.How & int.MaxValue));
     }
 
-    // Has every instruction ask again, because a number or an address an entry names may be given to another.
+    // Has every instruction ask again, because the address of a site may be given to another.
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=79FF7B
-    // Broiler-Falsified-If: an entry outlives the program its site is in, or the shape its layout is the number of
+    // Broiler-Falsified-If: an entry outlives the program its site is in
     // Broiler-Human:        PENDING
     private void ForgetWays() => Array.Clear(ways);
+
+    // Has every instruction ask again about the layouts whose numbers may be given to others, as the sites themselves do (JsProgramRows.Forget).
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C59D4D
+    // Broiler-Falsified-If: an entry outlives the shape its layout, or the layout a write leads to, is the number of
+    // Broiler-Human:        PENDING
+    private void ForgetWays(byte[] states)
+    {
+        foreach (ref var way in ways.AsSpan())
+        {
+            var next = way.How >= 0 || way.How is UbcSite.Away or UbcSite.Long ? way.Layout : (int)way.Word;
+
+            if ((states[way.Layout] & states[next] & Reached) == 0)
+            {
+                way = default;
+            }
+        }
+    }
 }

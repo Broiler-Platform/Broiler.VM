@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   108
 // Annotated:        108/108
-// Exempt:           36
+// Exempt:           37
 // Human-reviewed:   0/108
 // IP risk:          Low
 // Security risk:    High
@@ -120,7 +120,7 @@ internal sealed unsafe partial class JsEngine
 
         // ---- beginning and ending ------------------------------------------------------------------
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=E0FB96
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=06D803
         // Broiler-Falsified-If: the run shares the domain, the limit or the depth of the one around it, or its frame lies over another
         // Broiler-Human:        PENDING
         internal void Begin(JsProgram program, int unit, JsEnvironment environment, int records, JsValue thisValue, JsFrameBeside beside, JsValue[] operands, int height, bool flat)
@@ -145,7 +145,7 @@ internal sealed unsafe partial class JsEngine
                 memory.Write(cells + cell, in operands[cell]);
             }
 
-            var scope = memory.ReferenceTo(environment);
+            var scope = begun = memory.ReferenceTo(environment);
 
             if (flat)
             {
@@ -1729,12 +1729,19 @@ internal sealed unsafe partial class JsEngine
 
         // ---- what others see of the frames ---------------------------------------------------------
 
-        /// <summary>Marks the records frames were passed their arguments in.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=149C89
+        // The record the run was begun with. Whoever began it holds that until the run ends, whether or not its frame stands in it.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=476DE5
+        // Broiler-Human:        PENDING
+        private ulong begun;
+
+        /// <summary>Marks the record the run was begun with, and those frames were passed their arguments in.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B86830
         // Broiler-Falsified-If: a frame that stands is not asked
         // Broiler-Human:        PENDING
         internal void Passed()
         {
+            memory.Mark(begun);
+
             foreach (var beside in besides)
             {
                 memory.Mark(beside.Passed);

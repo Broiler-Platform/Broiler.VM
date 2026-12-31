@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   53
 // Annotated:        53/53
-// Exempt:           29
+// Exempt:           30
 // Human-reviewed:   0/53
 // IP risk:          Low
 // Security risk:    High
@@ -717,7 +717,7 @@ internal sealed class JsArrayBuffer : JsObject
     /// buffer without copying them twice. Returning them also makes the transfer atomic from the
     /// guest's view: there is no instant at which both buffers can be read.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=9FF784
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=37F614
     // Broiler-Human:        PENDING
     internal byte[]? Detach()
     {
@@ -727,9 +727,9 @@ internal sealed class JsArrayBuffer : JsObject
             return null;
         }
 
-        foreach (var place in views ?? [])
+        foreach (var view in views ?? [])
         {
-            place.Memory.Empty(place.Block);
+            memory!.Empty(view);
         }
 
         views = null;
@@ -738,26 +738,37 @@ internal sealed class JsArrayBuffer : JsObject
         return released;
     }
 
-    // The blocks of typed arrays that hold the address of the bytes, once those lie where they do not move.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F45A43
+    // The blocks of typed arrays that hold the address of the bytes, once those lie where they do not move, by the references to them: a buffer outlives most of its views, and
+    // must not keep what they named.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F7DCD8
     // Broiler-Human:        PENDING
-    private System.Collections.Generic.List<JsLaid>? views;
+    private System.Collections.Generic.List<ulong>? views;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3D7D03
+    // Broiler-Human:        PENDING
+    private JsMemory? memory;
 
     /// <summary>Has the bytes lie where they do not move, for a block that is told where that is and is emptied when they are taken away.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=B42589
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=83954F
     // Broiler-Falsified-If: a block goes on naming bytes this buffer has let go of
     // Broiler-Human:        PENDING
-    internal byte[] Pin(JsLaid place)
+    internal byte[] Pin(JsMemory memory, ulong view)
     {
         if (views is null)
         {
             views = [];
+            this.memory = memory;
             var pinned = System.GC.AllocateUninitializedArray<byte>(data!.Length, pinned: true);
             data.CopyTo(pinned, 0);
             data = pinned;
         }
 
-        views.Add(place);
+        if (views.Count == views.Capacity)
+        {
+            views.RemoveAll(static view => !JsMemory.IsThere(view));
+        }
+
+        views.Add(view);
         return data!;
     }
 

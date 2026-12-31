@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   79
-// Annotated:        79/79
+// Relevant units:   80
+// Annotated:        80/80
 // Exempt:           35
-// Human-reviewed:   0/79
+// Human-reviewed:   0/80
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         25/25
 // Resource impact:  2/10 max
-// Unverified:       79
+// Unverified:       80
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -160,6 +160,11 @@ internal class JsObject
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=737306
     // Broiler-Human:        PENDING
     private JsValue[] slots = [];
+
+    /// <summary>The slots of an object that has them here: none for a laid one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F66A6F
+    // Broiler-Human:        PENDING
+    internal ReadOnlySpan<JsValue> NearSlots => slots;
 
     // The empty shapes of the objects that inherit from this one, by kind, once one has a property.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=3C0FD3
