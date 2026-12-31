@@ -197,6 +197,7 @@ rather than a decision record.
 | [JSC-352](#jsc-352) | that the profile and its compiler name a version of `Broiler.Regex` that is not published | They name the published `0.1.0-preview.7`, of the same source | The owner published it on 2026-12-30 |
 | [JSC-355](#jsc-355) | that the shared stream's four packages are `0.1.0-preview.14`, from Broiler.JS | They are `0.1.0-preview.16`, from Broiler.ECMAScript, the repository the libraries moved to; no answer of this profile moves | The owner asked for the move on 2026-12-30 |
 | [JSC-356](#jsc-356) | that the exotic object's named property is not writable, and that a guest assignment therefore shadows the handler | It is writable, so each assignment is offered to the handler; one it declines makes the property that shadows the name | [JSD-0024](decisions/0024-the-in-realm-host-surface.md), JSH-2's own gate; the owner's request of 2026-12-31 |
+| [JSC-357](#jsc-357) | that the seam's view of the job queue is a queued host job, the question whether one is pending, and a promise a host settles | Also which of the embedder's contexts a guest's job runs in, for an embedder whose realm serves several documents | [JSD-0024](decisions/0024-the-in-realm-host-surface.md) section 21; the owner's request of 2026-12-31 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14934,3 +14935,17 @@ An object that inherits from the host object takes its own property, as WebIDL's
 **What it does not change.** The order of a read, or that a name the object's own storage holds is never offered. An element answered by index stays read-only, because an index is not offered. A descriptor read off a handler's name now says `writable: true`, which is what an assignment to it does.
 
 **Authority and date.** `IJsHostExotic.TrySetNamed`'s own contract, which JSeal's `IJsExotic.TrySetNamed` shares; JSH-2's gate, "an assignment to a writable named property read back through the handler rather than through a shadow"; the owner's request of 2026-12-31.
+
+### JSC-357
+
+**Where:** [JSH-3](roadmap.hosting.md#jsh-3---jobs-and-promises-on-the-seam)'s delivery and its account of what the queue needs on the seam; and the engine's job queue, `JsEngine.EnqueueJob` and `JsEngine.CallJob`.
+
+**What they said.** That a DOM-shaped embedder needs three things of the queue: a host job in it, the question whether a job is pending, and a promise it can settle. The queue kept the script or module that was active when a job was queued, for that job's `import()`, and nothing of the embedder's.
+
+**What replaced it.** An embedder may also answer for the context a job runs in. Its surface implements `IJsHostJobContexts`: it is asked for a context when the guest registers a callback, and handed the context with the job when the job is due, to run it or to leave it out. An embedder with one realm for a page and
+its frames could not do without it: a frame's `await` resumed as the page, and so did a module its `import()` had asked for. [JSD-0024 section 21](decisions/0024-the-in-realm-host-surface.md#21-amendment-of-2026-12-31-a-job-runs-in-the-embedders-context-its-callback-was-registered-in) states which jobs, whose context, and what it charges.
+
+**What it does not change.** The order of the queue, or who drains it. A composition whose surface does not implement the interface runs every job as it did and is charged what it was. Two things are different for it all the same. A defect that ends a turn or an installation is reported as a contract violation, as it is from every other entry, and no longer as a spent allowance.
+And a module that throws as it is started, after another's end released it, fails by itself: the throw used to end the release, and the modules released with it never ran. That takes an `await` whose operand is a promise with a `constructor` that throws, which this engine throws out of the body and the language throws into it; that is not repaired here.
+
+**Authority and date.** ECMA-262's `HostMakeJobCallback` and `HostCallJobCallback`; JSD-0024 section 21; the owner's request of 2026-12-31.

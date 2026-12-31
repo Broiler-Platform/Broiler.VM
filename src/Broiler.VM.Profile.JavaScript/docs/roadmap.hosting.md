@@ -510,6 +510,11 @@ ledger row, and the ledger carries no row that any of them would move.
   side by side rather than separately. A host-enqueued job that throws not stopping the stepping. And
   a program whose jobs enqueue jobs without bound ending by naming its spent dimension rather than
   hanging, which is the answer the queue already gives a guest and must give a host.
+- *(Amended 2026-12-31: the seam has a fourth part this stage did not name. An embedder whose realm
+  serves a page and its frames has to say which of them a guest's job runs as, since the call that
+  registered the job's callback has returned by then: `IJsHostJobContexts`
+  ([JSD-0024](decisions/0024-the-in-realm-host-surface.md) section 21,
+  [JSC-357](roadmap.corrections.md#jsc-357)).)*
 
 ### JSH-4 - Host script: source the embedder authored and source the guest asked for
 

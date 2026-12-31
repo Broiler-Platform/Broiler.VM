@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   26
-// Annotated:        26/26
+// Relevant units:   28
+// Annotated:        28/28
 // Exempt:           18
-// Human-reviewed:   0/26
+// Human-reviewed:   0/28
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         12/12
 // Resource impact:  6/10 max
-// Unverified:       26
+// Unverified:       28
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -312,7 +312,7 @@ internal static class JsExecution
     /// during a turn has faulted an invocation a host asked for, so it is reported as a fault the
     /// host can see rather than as a wiring defect at instantiation.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=A28546
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=BA5A30
     // Broiler-Falsified-If: a turn touches the realm outside the step bracket it opens
     // Broiler-Human:        PENDING
     private static VmExecutionStep? RunHostTurn(VmProfileId profileId, JsInstance instance, IJsHostSurface surface)
@@ -343,9 +343,7 @@ internal static class JsExecution
         }
         catch (JsAbort abort)
         {
-            return abort.Kind is JsAbortKind.Cancelled
-                ? VmExecutionStep.ContractViolation(VmReason.Cancelled)
-                : VmExecutionStep.ContractViolation(VmReason.AllowanceExhausted);
+            return Aborted(abort);
         }
         catch (JsThrow thrown)
         {
@@ -373,7 +371,7 @@ internal static class JsExecution
     /// belongs.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=6AD406
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=ECDA39
     // Broiler-Falsified-If: an embedder that throws leaves an instance a caller can obtain
     // Broiler-Human:        PENDING
     private static VmExecutionStep? InstallHostSurface(JsEngine engine, IJsHostSurface surface)
@@ -384,6 +382,10 @@ internal static class JsExecution
         // to install: an embedder that also answers imports is asked about them for this realm's
         // whole life, and one that does not leaves every import synchronous (JSD-0024 section 15).
         realm.ModuleLoader = surface as IJsHostModuleLoader;
+
+        // SO IS THE ANSWER TO WHICH CONTEXT A JOB RUNS IN, before the surface can register a callback
+        // of its own (JSD-0024 section 21).
+        engine.JobContexts = surface as IJsHostJobContexts;
 
         // AND EVERY REALM A GUEST CREATES LATER IS ANNOUNCED TO THE SAME SURFACE (JSD-0030 SR-7).
         engine.HostSurface = surface;
@@ -416,7 +418,7 @@ internal static class JsExecution
         }
         catch (JsAbort abort)
         {
-            return VmExecutionStep.ContractViolation(abort.Kind is JsAbortKind.Cancelled ? VmReason.Cancelled : VmReason.AllowanceExhausted);
+            return Aborted(abort);
         }
         catch (Exception)
         {
@@ -466,7 +468,7 @@ internal static class JsExecution
     /// told there is nothing left without having to ask first — and so that a program with no jobs
     /// at all never creates a suspension.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=FDED98
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=C994A2
     // Broiler-Falsified-If: a step parks with an empty queue, or completes with a job still due
     // Broiler-Human:        PENDING
     private static VmExecutionStep StepJobs(VmProfileId profileId, JsInstance instance, int turn)
@@ -489,12 +491,7 @@ internal static class JsExecution
         }
         catch (JsAbort abort)
         {
-            return abort.Kind switch
-            {
-                JsAbortKind.Cancelled => VmExecutionStep.ContractViolation(VmReason.Cancelled),
-                JsAbortKind.Exhausted => VmExecutionStep.ContractViolation(VmReason.AllowanceExhausted),
-                _ => VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation),
-            };
+            return Aborted(abort);
         }
         catch (InsufficientExecutionStackException)
         {
@@ -574,7 +571,7 @@ internal static class JsExecution
     }
 
     /// <summary>Runs every due job on the guest stack and reports what happened.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=66824B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=C3D0BA
     // Broiler-Human:        PENDING
     private static VmExecutionStep DrainJobs(VmProfileId profileId, JsInstance instance)
     {
@@ -590,16 +587,11 @@ internal static class JsExecution
         }
         catch (JsThrow thrown)
         {
-            return VmExecutionStep.Faulted(new JsUncaught(profileId, instance.Engine.Render(thrown.Value), ConstructorName(instance, thrown.Value)));
+            return Uncaught(profileId, instance, thrown);
         }
         catch (JsAbort abort)
         {
-            return abort.Kind switch
-            {
-                JsAbortKind.Cancelled => VmExecutionStep.ContractViolation(VmReason.Cancelled),
-                JsAbortKind.Exhausted => VmExecutionStep.ContractViolation(VmReason.AllowanceExhausted),
-                _ => VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation),
-            };
+            return Aborted(abort);
         }
         catch (InsufficientExecutionStackException)
         {
@@ -612,7 +604,7 @@ internal static class JsExecution
     }
 
     /// <summary>Runs one entry point against an existing realm.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F653F7
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5CEFF6
     // Broiler-Human:        PENDING
     internal static VmExecutionStep Invoke(VmProfileId profileId, JsInstance instance, in VmInvocationRequest request)
     {
@@ -702,18 +694,11 @@ internal static class JsExecution
         }
         catch (JsThrow thrown)
         {
-            return VmExecutionStep.Faulted(
-                new JsUncaught(
-                    profileId, instance.Engine.Render(thrown.Value), ConstructorName(instance, thrown.Value)));
+            return Uncaught(profileId, instance, thrown);
         }
         catch (JsAbort abort)
         {
-            return abort.Kind switch
-            {
-                JsAbortKind.Cancelled => VmExecutionStep.ContractViolation(VmReason.Cancelled),
-                JsAbortKind.Exhausted => VmExecutionStep.ContractViolation(VmReason.AllowanceExhausted),
-                _ => VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation),
-            };
+            return Aborted(abort);
         }
         catch (InsufficientExecutionStackException)
         {
@@ -946,7 +931,7 @@ internal static class JsExecution
     /// carried out rather than raised, because a job that throws does not stop the stepping any
     /// more than it stops a drain.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=853E45
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=247676
     // Broiler-Falsified-If: a job runs on the caller's stack, or a job that throws ends the stepping
     // Broiler-Human:        PENDING
     private static string RunOneJobOnGuestStack(JsInstance instance)
@@ -981,7 +966,7 @@ internal static class JsExecution
 
                         if (instance.Engine.StepOneJob(out var thrown))
                         {
-                            rendered = instance.Engine.Render(thrown);
+                            rendered = instance.Engine.LineOf(thrown) ?? instance.Engine.Render(thrown.Value);
                         }
                     }
                     finally
@@ -1010,6 +995,24 @@ internal static class JsExecution
         raised?.Throw();
         return rendered;
     }
+
+    /// <summary>Reports a throw nothing caught.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=DE3D3D
+    // Broiler-Human:        PENDING
+    private static VmExecutionStep Uncaught(VmProfileId profileId, JsInstance instance, JsThrow thrown) =>
+        VmExecutionStep.Faulted(instance.Engine.LineOf(thrown) is { } line
+            ? new JsUncaught(profileId, line, JsEngine.ConstructorNameAtRest(thrown.Value))
+            : new JsUncaught(profileId, instance.Engine.Render(thrown.Value), ConstructorName(instance, thrown.Value)));
+
+    /// <summary>Reports an operation an abort ended.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=581D7B
+    // Broiler-Human:        PENDING
+    private static VmExecutionStep Aborted(JsAbort abort) => VmExecutionStep.ContractViolation(abort.Kind switch
+    {
+        JsAbortKind.Cancelled => VmReason.Cancelled,
+        JsAbortKind.Exhausted => VmReason.AllowanceExhausted,
+        _ => VmReason.ProfileContractViolation,
+    });
 
     /// <summary>
     /// The name of the thrown value's constructor, which is what a negative expectation matches.

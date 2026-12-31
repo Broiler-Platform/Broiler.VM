@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   70
 // Annotated:        70/70
-// Exempt:           44
+// Exempt:           47
 // Human-reviewed:   0/70
 // IP risk:          Low
 // Security risk:    High
@@ -975,6 +975,11 @@ internal sealed class JsFinalizationRegistryObject : JsObject
     // Broiler-Human:        PENDING
     internal JsValue Cleanup { get; }
 
+    /// <summary>The embedder's context the registry was made in, where one was asked (JSD-0024 section 21).</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B42BAD
+    // Broiler-Human:        PENDING
+    internal object? Context { get; set; }
+
     /// <summary>How many registrations stand. Not reachable from the language.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=0ECBC8
     // Broiler-Human:        PENDING
@@ -992,10 +997,24 @@ internal sealed class JsFinalizationRegistryObject : JsObject
     internal bool CleanupQueued { get; set; }
 
     /// <summary>
-    /// Marks every registration whose target <paramref name="eligibility"/> answers collected,
-    /// charging one unit per registration, and answers whether any registration is marked.
+    /// Whether the embedder left out the cleanup of everything marked so far (JSD-0024 section 21).
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=9A7FB3
+    /// <remarks>
+    /// <b>One that was left out is not asked for again until another target is collected</b>, which is
+    /// when the language has a host asked again. Asked for at every sweep, two registries of a document
+    /// that is gone would give a host that steps the queue one more job for ever, each while the other's
+    /// ran.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=AF0EAB
+    // Broiler-Human:        PENDING
+    internal bool CleanupLeftOut { get; set; }
+
+    /// <summary>
+    /// Marks every registration whose target <paramref name="eligibility"/> answers collected,
+    /// charging one unit per registration, and answers whether a cleanup is wanted: whether any
+    /// registration is marked that was not left out.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=3EB7E0
     // Broiler-Falsified-If: a registration is marked whose target the eligibility answered alive, or a marked registration is unmarked
     // Broiler-Human:        PENDING
     internal bool Mark(JsEngine engine, IJsFinalizationEligibility eligibility)
@@ -1009,12 +1028,13 @@ internal sealed class JsFinalizationRegistryObject : JsObject
             if (!record.Collected && record.Target is { } target && eligibility.IsCollected(target))
             {
                 record.MarkCollected();
+                CleanupLeftOut = false;
             }
 
             marked |= record.Collected;
         }
 
-        return marked;
+        return marked && !CleanupLeftOut;
     }
 
     /// <summary>
@@ -1121,10 +1141,11 @@ internal enum JsPromiseState : byte
 internal sealed class JsPromiseReaction
 {
     /// <summary>Records one half of a <c>then</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=F7A876
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=FE8D0F
     // Broiler-Human:        PENDING
-    internal JsPromiseReaction(JsPromiseObject derived, JsValue handler, bool onFulfil)
+    internal JsPromiseReaction(JsPromiseObject derived, JsValue handler, bool onFulfil, object? context)
     {
+        Context = context;
         Derived = derived;
         Handler = handler;
         OnFulfil = onFulfil;
@@ -1140,10 +1161,11 @@ internal sealed class JsPromiseReaction
     /// species is the intrinsic, keeps the promise: it costs one object rather than three and needs
     /// no guest call to settle.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=8A6A22
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=A22097
     // Broiler-Human:        PENDING
-    internal JsPromiseReaction(JsValue resolve, JsValue reject, JsValue handler, bool onFulfil)
+    internal JsPromiseReaction(JsValue resolve, JsValue reject, JsValue handler, bool onFulfil, object? context)
     {
+        Context = context;
         Derived = null;
         Handler = handler;
         OnFulfil = onFulfil;
@@ -1170,6 +1192,11 @@ internal sealed class JsPromiseReaction
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=428C8F
     // Broiler-Human:        PENDING
     internal JsValue Handler { get; }
+
+    /// <summary>The embedder's context the <c>then</c> ran in, where one was asked (JSD-0024 section 21).</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=8501D7
+    // Broiler-Human:        PENDING
+    internal object? Context { get; }
 
     /// <summary>Whether this is the fulfil side.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=B5A2D2

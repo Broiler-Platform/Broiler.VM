@@ -70,12 +70,13 @@ internal sealed partial class JsEngine
     private readonly List<WeakReference<JsFinalizationRegistryObject>> registries = [];
 
     /// <summary>Starts tracking a registry the realm just made, when this engine sweeps.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=CA616D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=BF8A46
     // Broiler-Human:        PENDING
     internal void TrackRegistry(JsFinalizationRegistryObject registry)
     {
         if (SweepsFinalization)
         {
+            registry.Context = CaptureJobContext();
             registries.Add(new WeakReference<JsFinalizationRegistryObject>(registry));
         }
     }
@@ -89,7 +90,7 @@ internal sealed partial class JsEngine
     /// that fails leaves every registration marked so far marked, so a partial sweep loses nothing and
     /// repeats nothing (JSD-0029 section 4.5).
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=B4A4C5
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=8BAE05
     // Broiler-Falsified-If: a sweep runs anywhere but at the start of a #drain-jobs or before a #step-jobs turn, or queues a second cleanup job for a registry that has one queued
     // Broiler-Human:        PENDING
     internal void SweepFinalization()
@@ -112,7 +113,7 @@ internal sealed partial class JsEngine
             if (registry.Mark(this, Eligibility) && !registry.CleanupQueued)
             {
                 registry.CleanupQueued = true;
-                EnqueueJob(JsValue.Object(Realm.FinalizationCleanupJob), [JsValue.Object(registry)]);
+                EnqueueCleanup(registry);
             }
         }
     }

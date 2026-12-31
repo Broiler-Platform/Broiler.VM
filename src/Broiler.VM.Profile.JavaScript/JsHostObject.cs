@@ -305,8 +305,8 @@ internal sealed class JsHostObject : JsObject
     /// A type test and nothing else, because it runs as an exception filter: a filter that threw
     /// would be taken as <c>false</c> and the exception would pass by untranslated.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=191ABE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=E238C9
     // Broiler-Human:        PENDING
-    private static bool IsHostRaised(System.Exception raised) =>
+    internal static bool IsHostRaised(System.Exception raised) =>
         raised is JsHostThrowException or JsHostSurfaceException or JsHostTerminatedException;
 }

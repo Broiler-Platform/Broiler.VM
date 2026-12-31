@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   56
-// Annotated:        56/56
-// Exempt:           79
-// Human-reviewed:   0/56
+// Relevant units:   59
+// Annotated:        59/59
+// Exempt:           81
+// Human-reviewed:   0/59
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         9/9
+// Criteria:         11/11
 // Resource impact:  2/10 max
-// Unverified:       56
+// Unverified:       59
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -582,9 +582,19 @@ public sealed class JsHostSurfaceException : Exception
 // Broiler-Human:        PENDING
 public sealed class JsHostThrowException : Exception
 {
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=AA36B8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=938A92
     // Broiler-Human:        PENDING
-    internal JsHostThrowException(JsHostValue thrown, string message) : base(message) => Thrown = thrown;
+    internal JsHostThrowException(JsHostValue thrown, string message, string? line)
+        : base(message)
+    {
+        Thrown = thrown;
+        Line = line;
+    }
+
+    /// <summary>What the value reads as (<see cref="JsThrow.Line"/>).</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=61D3F8
+    // Broiler-Human:        PENDING
+    internal string? Line { get; }
 
     /// <summary>What the guest threw.</summary>
     public JsHostValue Thrown { get; }
@@ -1040,6 +1050,11 @@ public sealed class JsHostModuleRequest
     // Broiler-Human:        PENDING
     internal JsPromiseObject Target { get; }
 
+    /// <summary>The embedder's context the <c>import()</c> ran in, where one was asked (JSD-0024 section 21).</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=E78BB8
+    // Broiler-Human:        PENDING
+    internal object? Context { get; init; }
+
     /// <summary>Whether the loader is still deciding, during which the request cannot be completed.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=4AFCBE
     // Broiler-Human:        PENDING
@@ -1234,4 +1249,88 @@ public interface IJsHostModuleLoader
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=247610
     // Broiler-Human:        PENDING
     JsHostModuleLoad OnImport(JsHostRealm realm, JsHostModuleRequest request);
+}
+
+/// <summary>
+/// An embedder's say over the context a guest job runs in: asked when a callback is registered, and
+/// again when the job that calls it is due.
+/// </summary>
+/// <remarks>
+/// <para>
+/// <b>Optional, and recognised once</b>, as <see cref="IJsHostModuleLoader"/> is: a composition's
+/// <see cref="IJsHostSurface"/> that also implements this is asked for the realm's whole life, and
+/// one that does not leaves every job running as the queue reaches it.
+/// </para>
+/// <para>
+/// <b>It is for an embedder whose realm speaks for more than one party</b> - a page and the frames in
+/// it - and which one is speaking is the embedder's state, switched around a call and switched back
+/// after it. A job runs after that. With nobody asked, a callback a frame registered runs as whoever
+/// is speaking when the queue is drained, which is the page: its cookies, its address, its rights.
+/// These are ECMA-262's <c>HostMakeJobCallback</c> and <c>HostCallJobCallback</c>, which a browser
+/// answers with the incumbent settings object.
+/// </para>
+/// <para>
+/// <b>Which jobs, and whose context.</b> A promise reaction and an <c>await</c> run in the context
+/// their <c>then</c> or <c>await</c> ran in, whoever settled the promise, and so does a reaction with
+/// no handler of its own, since the value it passes on may have a getter for <c>then</c>. The job
+/// that calls a thenable's <c>then</c> has the context the promise was resolved in, and a
+/// <c>FinalizationRegistry</c>'s cleanup the one its registry was made in. What an <c>import()</c>
+/// leads to has the one the <c>import()</c> ran in, however late a loader completes it. A job the
+/// embedder queued itself, through <see cref="JsHostRealm.EnqueueJob"/>, is its own and is not
+/// offered here.
+/// </para>
+/// <para>
+/// <b>A module is one for the whole realm, under its key</b>, and its body runs once, in the context
+/// of the evaluation that reached it first - the job another module's end released it from is not
+/// that one. An embedder whose parties must not share a module, nor wait for one that another of them
+/// will never finish, gives each its own keys.
+/// </para>
+/// <para>
+/// <b>Each question is a charged crossing</b>, asked on the guest's thread inside the step.
+/// </para>
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=82869F
+// Broiler-Falsified-If: a job that calls guest code runs without the embedder having been handed the context its callback was registered in
+// Broiler-Human:        PENDING
+public interface IJsHostJobContexts
+{
+    /// <summary>
+    /// Answers the context the running code speaks for, as the guest registers a callback a later
+    /// job will call.
+    /// </summary>
+    /// <remarks>
+    /// The answer is the embedder's own and the realm only keeps it, for as long as the callback may
+    /// still be called. <see langword="null"/> is an answer like any other.
+    /// <para>
+    /// <b>It raises nothing.</b> It is asked in the middle of the engine's own work, where there is no
+    /// guest code to hand an error to, so an embedder that raises anything here has ended the operation
+    /// as a contract violation, and what asked never goes on.
+    /// </para>
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=5EF513
+    // Broiler-Human:        PENDING
+    object? CaptureJobContext(JsHostRealm realm);
+
+    /// <summary>
+    /// Runs one due job in the context it was registered in, by calling <paramref name="job"/>
+    /// once; or leaves it out, by not calling it.
+    /// </summary>
+    /// <param name="realm">The realm the surface was handed.</param>
+    /// <param name="context">What <see cref="CaptureJobContext"/> answered when the callback was registered.</param>
+    /// <param name="job">
+    /// The job. It runs at most once, on this thread, inside this call; anything else throws. It
+    /// throws nothing the guest did: what a job threw is the drain's to report, as what the value read
+    /// as where it was thrown. An embedder that reads the value itself, off the exception a drain ends
+    /// in, may run the guest's code by it, as whoever it has speaking by then.
+    /// </param>
+    /// <remarks>
+    /// <b>Leaving a job out is a real answer</b>: a document that has been navigated away from runs no
+    /// more of its script. The promise such a job would have settled stays pending, and the queue
+    /// goes on with the next one. A module body left out has not finished, so what waits for it goes on
+    /// waiting. Only a registry's cleanup is offered again, when another of its targets is collected.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=09AAC6
+    // Broiler-Falsified-If: a job the embedder left out runs, or a job runs twice
+    // Broiler-Human:        PENDING
+    void RunInJobContext(JsHostRealm realm, object? context, System.Action job);
 }

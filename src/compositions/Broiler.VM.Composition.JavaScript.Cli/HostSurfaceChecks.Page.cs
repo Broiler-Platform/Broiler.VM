@@ -12,7 +12,7 @@ namespace Broiler.VM.Composition.JavaScript.Cli;
 
 /// <summary>
 /// What an embedder shaped like a page asks of a realm: objects a script assigns to again and
-/// again.
+/// again, and jobs that run as whoever registered them.
 /// </summary>
 /// <remarks>
 /// <b>Every check here runs in each form this process has</b>: the profile's own container,
@@ -104,6 +104,8 @@ internal static partial class HostSurfaceChecks
                 "reflect=false,element 0",
             ]);
 
+        failures += RunJobContexts();
+
         return failures;
     }
 
@@ -124,13 +126,14 @@ internal static partial class HostSurfaceChecks
         string title,
         Dictionary<string, string> scripts,
         System.Action<PageSession> body,
-        string[] expected)
+        string[] expected,
+        IReadOnlyDictionary<VmBudgetDimension, ulong>? ceilings = null)
     {
         var failures = 0;
 
         foreach (var (name, form) in PageForms())
         {
-            failures += PageCheck(title + " (" + name + ")", scripts, body, expected, form);
+            failures += PageCheck(title + " (" + name + ")", scripts, body, expected, ceilings, form);
         }
 
         return failures;
@@ -141,6 +144,7 @@ internal static partial class HostSurfaceChecks
         Dictionary<string, string> scripts,
         System.Action<PageSession> body,
         string[] expected,
+        IReadOnlyDictionary<VmBudgetDimension, ulong>? ceilings,
         UniversalForm? form)
     {
         var lines = new List<string>();
@@ -166,11 +170,11 @@ internal static partial class HostSurfaceChecks
 
         var catalog = VmCatalog.CreateBuilder()
             .Add(form is null
-                ? JavaScriptProfile.DescriptorHostingRealms(surface)
+                ? JavaScriptProfile.DescriptorComposing(new JsComposition { HostSurface = surface, SweepsFinalization = true })
                 : form.Descriptor(counts: null, stress: false, surface))
             .Build();
 
-        var created = VmRuntime.Create(catalog, Options(lines, permitted: true));
+        var created = VmRuntime.Create(catalog, Options(lines, permitted: true, ceilings));
 
         if (!created.TryGetRuntime(out var runtime))
         {
@@ -214,7 +218,7 @@ internal static partial class HostSurfaceChecks
 
                 using (instance)
                 {
-                    var session = new PageSession(surface, instance, lines);
+                    var session = new PageSession(surface, runtime, instance, lines);
 
                     try
                     {
@@ -237,7 +241,7 @@ internal static partial class HostSurfaceChecks
     }
 
     /// <summary>One check's sequence of scripts, turns and drains, stopping at the first failure.</summary>
-    private sealed class PageSession(PageSurface surface, VmInstance instance, List<string> lines)
+    private sealed class PageSession(PageSurface surface, VmRuntime runtime, VmInstance instance, List<string> lines)
     {
         internal PageSurface Surface { get; } = surface;
 
@@ -245,9 +249,62 @@ internal static partial class HostSurfaceChecks
 
         internal void Record(string line) => lines.Add(line);
 
+        /// <summary>Forgets what was recorded after so many lines.</summary>
+        internal void Forget(int from) => lines.RemoveRange(from, lines.Count - from);
+
         internal void Script(string name) => Failure ??= Run(instance, name);
 
         internal void Drain() => Failure ??= Run(instance, JavaScriptProfile.DrainEntryPoint);
+
+        /// <summary>Invokes an entry point that is expected to end some other way, answering how it did.</summary>
+        internal string Ends(string entryPoint)
+        {
+            var result = instance.Invoke(
+                new VmInvocationRequest(new VmUtf8Text(System.Text.Encoding.UTF8.GetBytes(entryPoint))),
+                CancellationToken.None);
+
+            Uncaught = JavaScriptProfile.TryGetUncaught(in result, out var uncaught)
+                ? uncaught.ErrorName + "/" + uncaught.Message
+                : string.Empty;
+
+            return result.Outcome + "/" + result.Reason;
+        }
+
+        /// <summary>What the host was told of the throw the entry point invoked last ended with.</summary>
+        internal string Uncaught { get; private set; } = string.Empty;
+
+        /// <summary>What it was told of the throws of the turns <see cref="Steps"/> took.</summary>
+        internal string Paused { get; private set; } = string.Empty;
+
+        /// <summary>Runs the queue a job to a turn until nothing is left, and answers how many turns that took.</summary>
+        internal string Steps(int most)
+        {
+            var first = instance.Invoke(
+                new VmInvocationRequest(new VmUtf8Text(
+                    System.Text.Encoding.UTF8.GetBytes(JavaScriptProfile.StepEntryPoint))),
+                CancellationToken.None);
+
+            Paused = first.TryGetPayload(out JsPause pause) ? pause.Thrown
+                : first.TryGetPayload(out JsCompletion completion) ? completion.Value : string.Empty;
+
+            if (!first.TryGetSuspension(out var suspension))
+            {
+                return first.Outcome + " after 1";
+            }
+
+            for (var turns = 2; turns <= most; turns++)
+            {
+                var next = runtime.Resume(suspension);
+                Paused += next.TryGetPayload(out pause) ? pause.Thrown : next.TryGetPayload(out completion) ? completion.Value : string.Empty;
+
+                if (!next.TryGetSuspension(out suspension))
+                {
+                    return next.Outcome + " after " + turns;
+                }
+            }
+
+            return "not finished after " + most;
+        }
 
         internal void Turn(System.Action<JsHostRealm> work)
         {
@@ -259,18 +316,86 @@ internal static partial class HostSurfaceChecks
         }
     }
 
-    /// <summary>An embedder whose objects a script assigns to: a style declaration and a named collection.</summary>
-    private sealed class PageSurface(List<string> lines) : IJsHostSurface
+    /// <summary>How many crossings <see cref="PageSurface"/> makes to install itself.</summary>
+    private const ulong InstallCrossings = 23;
+
+    /// <summary>
+    /// An embedder whose objects a script assigns to - a style declaration and a named collection -
+    /// and whose realm speaks for a page and the frames in it.
+    /// </summary>
+    private sealed class PageSurface(List<string> lines) : IJsHostSurface, IJsHostJobContexts
     {
         internal List<string> Lines { get; } = lines;
 
         internal System.Action<JsHostRealm>? Pending { get; set; }
+
+        /// <summary>The frame whose code is running, or nothing for the page's own.</summary>
+        internal string? Speaking { get; set; }
+
+        /// <summary>The frames that have been navigated away from.</summary>
+        internal HashSet<string> Gone { get; } = new(System.StringComparer.Ordinal);
+
+        /// <summary>What to do with a job instead of running it, where a check says so.</summary>
+        internal System.Action<JsHostRealm, object?, System.Action>? Instead { get; set; }
+
+        /// <summary>How often this embedder was asked for a context, handed a job, and left one out.</summary>
+        internal int Captured { get; private set; }
+
+        internal int Offered { get; private set; }
+
+        internal int LeftOut { get; private set; }
 
         public void OnTurn(JsHostRealm realm)
         {
             var work = Pending;
             Pending = null;
             work?.Invoke(realm);
+        }
+
+        /// <summary>What this embedder raises when it is asked for a context, where a check says so.</summary>
+        internal System.Func<JsHostRealm, System.Exception>? Refusal { get; set; }
+
+        public object? CaptureJobContext(JsHostRealm realm)
+        {
+            Captured++;
+            return Refusal is { } refusal ? throw refusal(realm) : Speaking;
+        }
+
+        public void RunInJobContext(JsHostRealm realm, object? context, System.Action job)
+        {
+            Offered++;
+
+            if (Instead is { } instead)
+            {
+                instead(realm, context, job);
+                return;
+            }
+
+            var frame = (string?)context;
+
+            if (frame is not null && Gone.Contains(frame))
+            {
+                LeftOut++;
+                return;
+            }
+
+            As(frame, job);
+        }
+
+        /// <summary>Runs <paramref name="work"/> with <paramref name="frame"/> speaking, and puts back who was.</summary>
+        private void As(string? frame, System.Action work)
+        {
+            var outer = Speaking;
+            Speaking = frame;
+
+            try
+            {
+                work();
+            }
+            finally
+            {
+                Speaking = outer;
+            }
         }
 
         public void OnRealmCreated(JsHostRealm realm)
@@ -282,8 +407,79 @@ internal static partial class HostSurfaceChecks
             realm.DefineValue(page, "names", realm.NewExotic(new NamedCollection()));
             realm.DefineValue(
                 page, "writes", realm.NewMethod("writes", (_, _, _) => JsHostValue.String(string.Join(",", style.Writes))));
+            DefineSpeaking(realm, page, () => Speaking, As);
+            realm.DefineValue(
+                page, "raise", realm.NewMethod("raise", (r, _, arguments) => throw r.Throw(arguments[0])));
+
+            // HOST CODE THAT CALLS A FRAME'S FUNCTION AND RAISES AGAIN WHAT IT CAUGHT, as an adapter does
+            // that has an exception type of its own.
+            realm.DefineValue(
+                page,
+                "relay",
+                realm.NewMethod("relay", (r, _, arguments) =>
+                {
+                    var work = arguments[0];
+
+                    try
+                    {
+                        As("frame", () => r.Invoke(work, JsHostValue.Undefined));
+                        return JsHostValue.Undefined;
+                    }
+                    catch (JsHostThrowException raised)
+                    {
+                        throw r.Throw(raised.Thrown);
+                    }
+                }));
+
+            // A MICROTASK, AS AN EMBEDDER QUEUES ONE: a job of its own, which calls the function as whoever
+            // is speaking now.
+            realm.DefineValue(
+                page,
+                "queue",
+                realm.NewMethod("queue", (r, _, arguments) =>
+                {
+                    var work = arguments[0];
+                    var speaking = Speaking;
+                    r.EnqueueJob(() => As(speaking, () => r.Invoke(work, JsHostValue.Undefined)));
+                    return JsHostValue.Undefined;
+                }));
+
+            // HOST CODE THAT LETS NOTHING THROUGH, which is ordinary defensive style.
+            realm.DefineValue(
+                page,
+                "guarded",
+                realm.NewMethod("guarded", (r, _, arguments) =>
+                {
+                    try
+                    {
+                        return r.Invoke(arguments[0], JsHostValue.Undefined);
+                    }
+                    catch (System.Exception)
+                    {
+                        return JsHostValue.String("swallowed");
+                    }
+                }));
+            realm.DefineValue(
+                page, "drain", realm.NewMethod("drain", (r, _, _) => JsHostValue.Number(r.DrainJobs())));
             realm.DefineValue(realm.Global, "page", page);
         }
+    }
+
+    /// <summary>Installs <c>who</c>, which says who is speaking, and <c>as</c>, which calls a function with a frame speaking.</summary>
+    private static void DefineSpeaking(
+        JsHostRealm realm, JsHostValue page, System.Func<string?> speaking, System.Action<string?, System.Action> speakAs)
+    {
+        realm.DefineValue(
+            page, "who", realm.NewMethod("who", (_, _, _) => JsHostValue.String(speaking() ?? "page")));
+        realm.DefineValue(
+            page,
+            "as",
+            realm.NewMethod("as", (r, _, arguments) =>
+            {
+                var work = arguments[1];
+                speakAs(r.ToJsString(arguments[0]), () => r.Invoke(work, JsHostValue.Undefined));
+                return JsHostValue.Undefined;
+            }));
     }
 
     /// <summary>
