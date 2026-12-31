@@ -1,0 +1,127 @@
+=== THE PREVIOUS PACKAGE SET, AS PUBLISHED ===
+Broiler.VM.Abstractions 0.1.0-preview.5 sha256=5abd02db9ab722c0c0daef0fff878d137b506196fe190921f378533037b9fb59 bytes=130389
+Broiler.VM.Binary 0.1.0-preview.5 sha256=c1e9b16eb1a98ad84a8443a35519e4a9db97d7a8b55c2a7f4070dac1ea6c5f02 bytes=64331
+Broiler.VM.Runtime 0.1.0-preview.5 sha256=f65c3fee954223e3e483bd5fc56d5ec2eec6d5bc80dc813dbeeb373f78dee46b bytes=121813
+Broiler.VM.Profile.JavaScript 0.1.0-preview.5 sha256=b21249cc282087bd96d92a12c327602afa087a2f1c2de37c46584248a729d275 bytes=614524
+Broiler.VM.Profile.JavaScript.Format 0.1.0-preview.5 sha256=0420f4864eeeca960dd58cd4019910e9943fb9d9686441235ba696f426000e02 bytes=279961
+Broiler.VM.Profile.JavaScript.Compiler 0.1.0-preview.5 sha256=56f47b92a66825a6bbb169d84fafbde251354ff65dc1c1b7d681e07ee02026e7 bytes=395079
+
+--- feed contents ---
+Broiler.ECMAScript.Algorithms.0.1.0-preview.16.nupkg sha256=ab892742f1b81751d5c8eb1a43da1af3171cd0da34187c363a1604811c266000
+Broiler.ECMAScript.Frontend.0.1.0-preview.16.nupkg sha256=41b659d7b5bb79b88ea1f5502af51094c637f0b300e7ac03746f5020d2169105
+Broiler.ECMAScript.Generation.0.1.0-preview.16.nupkg sha256=6ba7209abde94e4b60a5a69fffbe16419b07c4ff91b556a7d6f53a7f7addf637
+Broiler.ECMAScript.Intl.0.1.0-preview.16.nupkg sha256=81a6d0223ab2824f33dbedfe40cbb77dc5cc279790b9ef01650569a3ed31fce9
+Broiler.Regex.0.1.0-preview.7.nupkg sha256=01a6b906a7b3c8d23d6c14615e34320a424d50615e39fae47aa68938b8a1c51f
+Broiler.Unicode.Algorithms.0.1.0-preview.6.nupkg sha256=53789754d7d1dce1c7f7a07cd8da1ecbb654327df47be424e5e110c31cbf4899
+Broiler.Unicode.Generation.0.1.0-preview.6.nupkg sha256=3f2430c7840cfeb6b11a764ed03c99e3bd75a8d214d3e0f52675fd6e444d379e
+Broiler.Unicode.Segmentation.0.1.0-preview.6.nupkg sha256=3b1907eb0f44ad03e196f7824637f51e71e9f635f0f1708be8496257c583d94e
+Broiler.VM.Abstractions.0.1.0-preview.5.nupkg sha256=5abd02db9ab722c0c0daef0fff878d137b506196fe190921f378533037b9fb59
+Broiler.VM.Abstractions.0.1.0-preview.6.f9-candidate.nupkg sha256=a2d893533eaea28c5ce0a0424957f8f39b539226a35199cb9fba77619157b1ce
+Broiler.VM.Binary.0.1.0-preview.5.nupkg sha256=c1e9b16eb1a98ad84a8443a35519e4a9db97d7a8b55c2a7f4070dac1ea6c5f02
+Broiler.VM.Binary.0.1.0-preview.6.f9-candidate.nupkg sha256=4426b3fbc77322c4128677521a5b8a91dc03ea6ed453e64659236dbef529f76a
+Broiler.VM.Emitter.Bytecode.0.1.0-preview.6.f9-candidate.nupkg sha256=98b6abd325fc5178fa5681ed03d10b0aa296e5b86d85ff092ba3ecf1f842a389
+Broiler.VM.Profile.JavaScript.0.1.0-preview.5.nupkg sha256=b21249cc282087bd96d92a12c327602afa087a2f1c2de37c46584248a729d275
+Broiler.VM.Profile.JavaScript.0.1.0-preview.6.f9-candidate.nupkg sha256=d8d4bbe6d62f335f6048abf4c667e2a426496388645e267727ec24354beaafab
+Broiler.VM.Profile.JavaScript.Compiler.0.1.0-preview.5.nupkg sha256=56f47b92a66825a6bbb169d84fafbde251354ff65dc1c1b7d681e07ee02026e7
+Broiler.VM.Profile.JavaScript.Compiler.0.1.0-preview.6.f9-candidate.nupkg sha256=fa9d24c9caee14b946fea38f9b5438da0a1d0556ad78c6d06bb4407249697e8c
+Broiler.VM.Profile.JavaScript.Format.0.1.0-preview.5.nupkg sha256=0420f4864eeeca960dd58cd4019910e9943fb9d9686441235ba696f426000e02
+Broiler.VM.Profile.JavaScript.Format.0.1.0-preview.6.f9-candidate.nupkg sha256=b3d2c9bf9eed32b7927eeb4d6049d8a5c247fac0b931f008e2619e45f938e7ee
+Broiler.VM.Profile.JavaScript.Intl.0.1.0-preview.6.f9-candidate.nupkg sha256=0119f1d9e39c120ec74d30dd8b432f695ea3e41732854d1fad3eeca6133566e4
+Broiler.VM.Profile.MachineCode.0.1.0-preview.6.f9-candidate.nupkg sha256=e8f1878750974328d8ecfb23cf4a4ca3a0753557b24fdd6e4d051264784af244
+Broiler.VM.Profile.WebAssembly.0.1.0-preview.6.f9-candidate.nupkg sha256=127ba6ba227c72841a695353f7c6c01527179741e0f38e133df62c9060ea697e
+Broiler.VM.Runtime.0.1.0-preview.5.nupkg sha256=f65c3fee954223e3e483bd5fc56d5ec2eec6d5bc80dc813dbeeb373f78dee46b
+Broiler.VM.Runtime.0.1.0-preview.6.f9-candidate.nupkg sha256=9a50c7051b9fb6d8aa215cf89c597170c1c8dd8ff2b7edda0687a14f993498e3
+Broiler.VM.Ubc.0.1.0-preview.6.f9-candidate.nupkg sha256=61ce6d79d94c258d7ec732725ef5544fe953c26dbff7c938d5f2d0c3fb526ad5
+--- admitted shared packages placed on the feed ---
+Broiler.ECMAScript.Algorithms.0.1.0-preview.16.nupkg
+Broiler.ECMAScript.Frontend.0.1.0-preview.16.nupkg
+Broiler.ECMAScript.Generation.0.1.0-preview.16.nupkg
+Broiler.ECMAScript.Intl.0.1.0-preview.16.nupkg
+Broiler.Regex.0.1.0-preview.7.nupkg
+Broiler.Unicode.Algorithms.0.1.0-preview.6.nupkg
+Broiler.Unicode.Segmentation.0.1.0-preview.6.nupkg
+Broiler.Unicode.Generation.0.1.0-preview.6.nupkg
+
+--- restore and run the candidate 0.1.0-preview.6.f9-candidate ---
+# broiler-vm-sample-javascript core-contract-version=1
+# assembly Broiler.VM.Runtime 0.1.0-preview.6.f9-candidate+02c1dcf89cfc585d52c738e8a1967318e1839466
+# assembly Broiler.VM.Profile.JavaScript 0.1.0-preview.6.f9-candidate+02c1dcf89cfc585d52c738e8a1967318e1839466
+# assembly Broiler.VM.Profile.JavaScript.Compiler 0.1.0-preview.6.f9-candidate+02c1dcf89cfc585d52c738e8a1967318e1839466
+# assembly Broiler.VM.Profile.JavaScript.Intl 0.1.0-preview.6.f9-candidate+02c1dcf89cfc585d52c738e8a1967318e1839466
+ok   one-plus-one: answered 2
+ok   a-program: answered 1,2,3:{"x":[1,"two"]}
+ok   a-syntax-error: refused: 2101:UnexpectedToken at 1:4: the grammar admits no `end of source` at this point
+ok   a-truncated-artifact: verification refused: InvalidArtifact/Truncated
+ok   intl-from-its-package: answered 1.234.567,891|January 1, 1970
+ok   temporal-from-its-package: answered 2026-11-04
+broiler-vm-sample-javascript: 6 checks passed
+exit code: 0
+
+--- ROLL BACK to the published 0.1.0-preview.5 and run ---
+# broiler-vm-sample-javascript core-contract-version=1
+# assembly Broiler.VM.Runtime 0.1.0-preview.5+ebd7079116e7fd40051827a01c86bb35cb2e026d
+# assembly Broiler.VM.Profile.JavaScript 0.1.0-preview.5+ebd7079116e7fd40051827a01c86bb35cb2e026d
+# assembly Broiler.VM.Profile.JavaScript.Compiler 0.1.0-preview.5+ebd7079116e7fd40051827a01c86bb35cb2e026d
+# built without the internationalization data: the Intl and Temporal checks are not run
+ok   one-plus-one: answered 2
+ok   a-program: answered 1,2,3:{"x":[1,"two"]}
+ok   a-syntax-error: refused: 2101:UnexpectedToken at 1:4: `end of source` begins no expression
+ok   a-truncated-artifact: verification refused: InvalidArtifact/Truncated
+broiler-vm-sample-javascript: 4 checks passed
+exit code: 0
+
+--- roll forward to the candidate 0.1.0-preview.6.f9-candidate and run ---
+# broiler-vm-sample-javascript core-contract-version=1
+# assembly Broiler.VM.Runtime 0.1.0-preview.6.f9-candidate+02c1dcf89cfc585d52c738e8a1967318e1839466
+# assembly Broiler.VM.Profile.JavaScript 0.1.0-preview.6.f9-candidate+02c1dcf89cfc585d52c738e8a1967318e1839466
+# assembly Broiler.VM.Profile.JavaScript.Compiler 0.1.0-preview.6.f9-candidate+02c1dcf89cfc585d52c738e8a1967318e1839466
+# assembly Broiler.VM.Profile.JavaScript.Intl 0.1.0-preview.6.f9-candidate+02c1dcf89cfc585d52c738e8a1967318e1839466
+ok   one-plus-one: answered 2
+ok   a-program: answered 1,2,3:{"x":[1,"two"]}
+ok   a-syntax-error: refused: 2101:UnexpectedToken at 1:4: the grammar admits no `end of source` at this point
+ok   a-truncated-artifact: verification refused: InvalidArtifact/Truncated
+ok   intl-from-its-package: answered 1.234.567,891|January 1, 1970
+ok   temporal-from-its-package: answered 2026-11-04
+broiler-vm-sample-javascript: 6 checks passed
+exit code: 0
+
+--- NEGATIVE CONTROL: restore exactly 0.1.0-preview.4, which nuget.org holds and the feed does not; it must fail ---
+Determining projects to restore...
+<scratch>/nat10/clone/samples/Broiler.VM.Sample.JavaScriptConsumer/Broiler.VM.Sample.JavaScriptConsumer.csproj : error NU1102: Unable to find package Broiler.VM.Abstractions with version (= 0.1.0-preview.4)
+<scratch>/nat10/clone/samples/Broiler.VM.Sample.JavaScriptConsumer/Broiler.VM.Sample.JavaScriptConsumer.csproj : error NU1102:   - Found 2 version(s) in local-feed [ Nearest version: 0.1.0-preview.5 ]
+<scratch>/nat10/clone/samples/Broiler.VM.Sample.JavaScriptConsumer/Broiler.VM.Sample.JavaScriptConsumer.csproj : error NU1102: Unable to find package Broiler.VM.Binary with version (= 0.1.0-preview.4)
+<scratch>/nat10/clone/samples/Broiler.VM.Sample.JavaScriptConsumer/Broiler.VM.Sample.JavaScriptConsumer.csproj : error NU1102:   - Found 2 version(s) in local-feed [ Nearest version: 0.1.0-preview.5 ]
+<scratch>/nat10/clone/samples/Broiler.VM.Sample.JavaScriptConsumer/Broiler.VM.Sample.JavaScriptConsumer.csproj : error NU1102: Unable to find package Broiler.VM.Runtime with version (= 0.1.0-preview.4)
+<scratch>/nat10/clone/samples/Broiler.VM.Sample.JavaScriptConsumer/Broiler.VM.Sample.JavaScriptConsumer.csproj : error NU1102:   - Found 2 version(s) in local-feed [ Nearest version: 0.1.0-preview.5 ]
+<scratch>/nat10/clone/samples/Broiler.VM.Sample.JavaScriptConsumer/Broiler.VM.Sample.JavaScriptConsumer.csproj : error NU1102: Unable to find package Broiler.VM.Profile.JavaScript with version (= 0.1.0-preview.4)
+<scratch>/nat10/clone/samples/Broiler.VM.Sample.JavaScriptConsumer/Broiler.VM.Sample.JavaScriptConsumer.csproj : error NU1102:   - Found 2 version(s) in local-feed [ Nearest version: 0.1.0-preview.5 ]
+<scratch>/nat10/clone/samples/Broiler.VM.Sample.JavaScriptConsumer/Broiler.VM.Sample.JavaScriptConsumer.csproj : error NU1102: Unable to find package Broiler.VM.Profile.JavaScript.Format with version (= 0.1.0-preview.4)
+<scratch>/nat10/clone/samples/Broiler.VM.Sample.JavaScriptConsumer/Broiler.VM.Sample.JavaScriptConsumer.csproj : error NU1102:   - Found 2 version(s) in local-feed [ Nearest version: 0.1.0-preview.5 ]
+<scratch>/nat10/clone/samples/Broiler.VM.Sample.JavaScriptConsumer/Broiler.VM.Sample.JavaScriptConsumer.csproj : error NU1102: Unable to find package Broiler.VM.Profile.JavaScript.Compiler with version (= 0.1.0-preview.4)
+<scratch>/nat10/clone/samples/Broiler.VM.Sample.JavaScriptConsumer/Broiler.VM.Sample.JavaScriptConsumer.csproj : error NU1102:   - Found 2 version(s) in local-feed [ Nearest version: 0.1.0-preview.5 ]
+  Failed to restore <scratch>/nat10/clone/samples/Broiler.VM.Sample.JavaScriptConsumer/Broiler.VM.Sample.JavaScriptConsumer.csproj (in 159 ms).
+exit code: 1
+
+--- publish the consumer as Native AOT from the candidate ---
+Determining projects to restore...
+  Restored <scratch>/nat10/clone/samples/Broiler.VM.Sample.JavaScriptConsumer/Broiler.VM.Sample.JavaScriptConsumer.csproj (in 649 ms).
+  Broiler.VM.Sample.JavaScriptConsumer -> <scratch>/nat10/clone/samples/Broiler.VM.Sample.JavaScriptConsumer/bin/Release/net10.0/linux-x64/Broiler.VM.Sample.JavaScriptConsumer.dll
+  Generating native code
+  Broiler.VM.Sample.JavaScriptConsumer -> /tmp/broiler-js-consumer-aot-wkksmum9/publish/
+exit code: 0
+native image size: 8707136 bytes
+
+--- run the Native AOT consumer ---
+# broiler-vm-sample-javascript core-contract-version=1
+# assembly Broiler.VM.Runtime 0.1.0-preview.6.f9-candidate+02c1dcf89cfc585d52c738e8a1967318e1839466
+# assembly Broiler.VM.Profile.JavaScript 0.1.0-preview.6.f9-candidate+02c1dcf89cfc585d52c738e8a1967318e1839466
+# assembly Broiler.VM.Profile.JavaScript.Compiler 0.1.0-preview.6.f9-candidate+02c1dcf89cfc585d52c738e8a1967318e1839466
+# assembly Broiler.VM.Profile.JavaScript.Intl 0.1.0-preview.6.f9-candidate+02c1dcf89cfc585d52c738e8a1967318e1839466
+ok   one-plus-one: answered 2
+ok   a-program: answered 1,2,3:{"x":[1,"two"]}
+ok   a-syntax-error: refused: 2101:UnexpectedToken at 1:4: the grammar admits no `end of source` at this point
+ok   a-truncated-artifact: verification refused: InvalidArtifact/Truncated
+ok   intl-from-its-package: answered 1.234.567,891|January 1, 1970
+ok   temporal-from-its-package: answered 2026-11-04
+broiler-vm-sample-javascript: 6 checks passed
+exit code: 0

@@ -30,8 +30,11 @@
          ecmascript-v0.1.0-preview.13). The line read
          <PackageVersion Include="Broiler.ECMAScript.Algorithms" Version="0.1.0-preview.11" />.
          The stream's four packages moved to the published 0.1.0-preview.14 on 2026-12-27 (JSC-334; Broiler.JS 95f792a4,
-         tag ecmascript-v0.1.0-preview.14), whose changes are in the Intl library and its generator alone. -->
-    <PackageVersion Include="Broiler.ECMAScript.Algorithms" Version="0.1.0-preview.14" />
+         tag ecmascript-v0.1.0-preview.14), whose changes are in the Intl library and its generator alone.
+         They moved to the published 0.1.0-preview.16 on 2026-12-30 (JSC-355; Broiler.ECMAScript c3a8fc99, the
+         repository the libraries moved to, tag ecmascript-v0.1.0-preview.16), whose one change is in the syntax
+         library, for a request that admits import.defer calls, which this family's does not. -->
+    <PackageVersion Include="Broiler.ECMAScript.Algorithms" Version="0.1.0-preview.16" />
     <!-- The shared syntax library (JSD-0083, decision D29; milestone SJL-13.3, step 1), from the same source
          and under the same rule, referenced by the JavaScript compiler alone; it carries no data (added
          2026-11-08, admitted at 0.1.0-preview.10 with the stream the other packages above and below move to;
@@ -40,7 +43,7 @@
          2026-11-29, at SJL-15's pin commit, when the stream moved to 0.1.0-preview.13, which carries SJL-15.2's
          semantic model, built only when a request sets ParseRequest.BuildSemanticModel: the line read
          <PackageVersion Include="Broiler.ECMAScript.Frontend" Version="0.1.0-preview.11" />). -->
-    <PackageVersion Include="Broiler.ECMAScript.Frontend" Version="0.1.0-preview.14" />
+    <PackageVersion Include="Broiler.ECMAScript.Frontend" Version="0.1.0-preview.16" />
     <!-- The shared Intl library (JSD-0082, decision D9; milestone SJL-9.4), from the same source and under the
          same rule, referenced by the JavaScript profile alone; it carries no locale data, which this family
          embeds in its optional Intl data assembly (decision SJL-D-6 (c)). (2026-11-13, when the stream moved to
@@ -48,7 +51,7 @@
          <PackageVersion Include="Broiler.ECMAScript.Intl" Version="0.1.0-preview.10" />. 2026-11-29, at SJL-15's pin
          commit, when the stream moved to 0.1.0-preview.13, which changes no file of this package's project: the line
          read <PackageVersion Include="Broiler.ECMAScript.Intl" Version="0.1.0-preview.11" />.) -->
-    <PackageVersion Include="Broiler.ECMAScript.Intl" Version="0.1.0-preview.14" />
+    <PackageVersion Include="Broiler.ECMAScript.Intl" Version="0.1.0-preview.16" />
     <!-- The time data home's generator (JSD-0076; milestone SJL-8.5), from the same source and under
          the same rule (2026-11-01: it read "from the same committed feed"), admitted test-only, for the architecture tests alone; no package carries the time
          zone or calendar tables (decision SJL-D-6 (c)). Since SJL-9.2c (JSD-0082) the architecture tests also run
@@ -58,7 +61,7 @@
          <PackageVersion Include="Broiler.ECMAScript.Generation" Version="0.1.0-preview.10" />. 2026-11-29, at SJL-15's
          pin commit, when the stream moved to 0.1.0-preview.13, which changes no file of this package's project: the
          line read <PackageVersion Include="Broiler.ECMAScript.Generation" Version="0.1.0-preview.11" />.) -->
-    <PackageVersion Include="Broiler.ECMAScript.Generation" Version="0.1.0-preview.14" />
+    <PackageVersion Include="Broiler.ECMAScript.Generation" Version="0.1.0-preview.16" />
     <!-- The Unicode area's owner packages (JSD-0074; milestone SJL-7.4), from the same source and under
          the same rule (2026-11-01: it read "from the same committed feed"). Broiler.Unicode.Generation is admitted test-only, for the architecture
          tests alone; Broiler.Unicode.Tables is not admitted (decision SJL-D-6 (c)). -->
