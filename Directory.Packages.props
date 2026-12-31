@@ -31,7 +31,7 @@
          <PackageVersion Include="Broiler.ECMAScript.Algorithms" Version="0.1.0-preview.11" />.
          The stream's four packages moved to the published 0.1.0-preview.14 on 2026-12-27 (JSC-334; Broiler.JS 95f792a4,
          tag ecmascript-v0.1.0-preview.14), whose changes are in the Intl library and its generator alone.
-         They moved to the published 0.1.0-preview.16 on 2026-12-30 (JSC-353; Broiler.ECMAScript c3a8fc99, the
+         They moved to the published 0.1.0-preview.16 on 2026-12-30 (JSC-355; Broiler.ECMAScript c3a8fc99, the
          repository the libraries moved to, tag ecmascript-v0.1.0-preview.16), whose one change is in the syntax
          library, for a request that admits import.defer calls, which this family's does not. -->
     <PackageVersion Include="Broiler.ECMAScript.Algorithms" Version="0.1.0-preview.16" />

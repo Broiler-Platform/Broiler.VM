@@ -195,7 +195,7 @@ rather than a decision record.
 | [JSC-350](#jsc-350) | which processors the universal container's machine code is for, and that arm64 code cannot be run here | arm64 as well as x86-64: the same code rendered for it, made visible to the processor by a call each system has | Stage NAT-11 of the native execution roadmap, started by the owner on 2026-12-30 |
 | [JSC-351](#jsc-351) | that the machine-code form leaves the matching of regular expressions to a library | The form writes a pattern's own code, from the program that library compiles it to ([JSD-0093](decisions/0093-a-patterns-own-machine-code.md)) | Stage NAT-10 of the native execution roadmap, started by the owner on 2026-12-30 |
 | [JSC-352](#jsc-352) | that the profile and its compiler name a version of `Broiler.Regex` that is not published | They name the published `0.1.0-preview.7`, of the same source | The owner published it on 2026-12-30 |
-| [JSC-353](#jsc-353) | that the shared stream's four packages are `0.1.0-preview.14`, from Broiler.JS | They are `0.1.0-preview.16`, from Broiler.ECMAScript, the repository the libraries moved to; no answer of this profile moves | The owner asked for the move on 2026-12-30 |
+| [JSC-355](#jsc-355) | that the shared stream's four packages are `0.1.0-preview.14`, from Broiler.JS | They are `0.1.0-preview.16`, from Broiler.ECMAScript, the repository the libraries moved to; no answer of this profile moves | The owner asked for the move on 2026-12-30 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14877,7 +14877,7 @@ No support claim and no figure follows.
 
 **Authority and date.** The owner merged the library's pull request 34 and published the version on 2026-12-30.
 
-### JSC-353
+### JSC-355
 
 **Where:** the records of the four packages of the shared stream this repository admits: `Directory.Packages.props`, the allow-list, rule I1's two witnesses, [the feed's README](../../../eng/packages/README.md), the notices' rows, [`packages.md`](packages.md) and
 [`support.md`](support.md).
