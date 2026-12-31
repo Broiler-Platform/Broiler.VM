@@ -62,7 +62,7 @@ internal sealed class VmExecutionEnvironment : IVmExecutionEnvironment
 // Broiler-Human:        PENDING
 internal static class VmInstantiation
 {
-    // Broiler-AI:           Origin=AI; Spec=ADR-0004; IP=Low; Security=Medium; Resources=5; Fingerprint=EA76BF
+    // Broiler-AI:           Origin=AI; Spec=ADR-0004; IP=Low; Security=Medium; Resources=5; Fingerprint=30AEAB
     // Broiler-Falsified-If: an instantiation that publishes and parks nothing leaves its lease held, or what its instance level retained still counted at the runtime or aggregate level
     // Broiler-Human:        PENDING
     internal static VmInstantiationResult Run(
@@ -133,7 +133,10 @@ internal static class VmInstantiation
                 VmRuntime.Invalid(identified, VmStage.Instantiation, VmReason.HandleDraining, VmObjectKind.VerifiedArtifact, VmAttemptedCall.Instantiate));
         }
 
-        var instanceLevel = new VmBudgetLevel(VmBudgetScope.Instance, instanceCeilings);
+        // The runtime's modes are the instance's, and are fixed here: what an override tightened is
+        // what its operations share, or what each of them is given.
+        var instanceLevel = new VmBudgetLevel(
+            VmBudgetScope.Instance, instanceCeilings, runtime.RuntimeLevel.Replenishing);
         var succeeded = false;
 
         try

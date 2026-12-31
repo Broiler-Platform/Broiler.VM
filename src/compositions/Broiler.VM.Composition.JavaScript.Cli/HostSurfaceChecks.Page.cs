@@ -12,7 +12,7 @@ namespace Broiler.VM.Composition.JavaScript.Cli;
 
 /// <summary>
 /// What an embedder shaped like a page asks of a realm: objects a script assigns to again and
-/// again, and jobs that run as whoever registered them.
+/// again, jobs that run as whoever registered them, and a life longer than one task's allowance.
 /// </summary>
 /// <remarks>
 /// <b>Every check here runs in each form this process has</b>: the profile's own container,
@@ -106,6 +106,52 @@ internal static partial class HostSurfaceChecks
 
         failures += RunJobContexts();
 
+        // A PAGE IS INVOKED FOR AS LONG AS SOMEBODY LOOKS AT IT, so what bounds a task must not add up
+        // over its tasks (ADR 0007, `Replenishing`). Each task spends most of one allowance, and a
+        // result that named the runtime would tell the embedder that nothing here can run again.
+        foreach (var spent in new[] { VmBudgetDimension.Fuel, VmBudgetDimension.HostCalls })
+        {
+            foreach (var mode in new[] { VmAllowanceMode.Replenishing, VmAllowanceMode.Pooled })
+            {
+                failures += PageCheck(
+                    mode is VmAllowanceMode.Replenishing
+                        ? $"{spent} that replenishes bounds a task and not the tasks of a realm"
+                        : $"{spent} that is pooled ends a realm when its tasks have spent it together",
+                    new Dictionary<string, string>
+                    {
+                        ["task"] = "for (var i = 0; i < 2000; i++) { page.drain(); }",
+                        ["endless"] = "while (true) { page.drain(); }",
+                    },
+                    session =>
+                    {
+                        var tasks = 0;
+
+                        while (tasks < 12 && session.Ends("task") == "Normal/NormalCompleted")
+                        {
+                            tasks++;
+                        }
+
+                        session.Record("tasks=" + tasks);
+
+                        if (tasks == 12)
+                        {
+                            _ = session.Ends("endless");
+                        }
+
+                        session.Record("spent=" + session.Exhausted);
+                    },
+                    mode is VmAllowanceMode.Replenishing
+                        ? ["tasks=12", $"spent={spent} at Invocation"]
+                        : ["tasks=1", $"spent={spent} at Runtime"],
+                    new Dictionary<VmBudgetDimension, ulong>
+                    {
+                        [VmBudgetDimension.Fuel] = spent is VmBudgetDimension.Fuel ? 100_000UL : 10_000_000UL,
+                        [VmBudgetDimension.HostCalls] = spent is VmBudgetDimension.HostCalls ? 3_000UL : 1_000_000UL,
+                    },
+                    mode);
+            }
+        }
+
         return failures;
     }
 
@@ -127,13 +173,14 @@ internal static partial class HostSurfaceChecks
         Dictionary<string, string> scripts,
         System.Action<PageSession> body,
         string[] expected,
-        IReadOnlyDictionary<VmBudgetDimension, ulong>? ceilings = null)
+        IReadOnlyDictionary<VmBudgetDimension, ulong>? ceilings = null,
+        VmAllowanceMode mode = VmAllowanceMode.Pooled)
     {
         var failures = 0;
 
         foreach (var (name, form) in PageForms())
         {
-            failures += PageCheck(title + " (" + name + ")", scripts, body, expected, ceilings, form);
+            failures += PageCheck(title + " (" + name + ")", scripts, body, expected, ceilings, mode, form);
         }
 
         return failures;
@@ -145,6 +192,7 @@ internal static partial class HostSurfaceChecks
         System.Action<PageSession> body,
         string[] expected,
         IReadOnlyDictionary<VmBudgetDimension, ulong>? ceilings,
+        VmAllowanceMode mode,
         UniversalForm? form)
     {
         var lines = new List<string>();
@@ -174,7 +222,7 @@ internal static partial class HostSurfaceChecks
                 : form.Descriptor(counts: null, stress: false, surface))
             .Build();
 
-        var created = VmRuntime.Create(catalog, Options(lines, permitted: true, ceilings));
+        var created = VmRuntime.Create(catalog, Options(lines, permitted: true, ceilings, mode));
 
         if (!created.TryGetRuntime(out var runtime))
         {
@@ -263,6 +311,7 @@ internal static partial class HostSurfaceChecks
                 new VmInvocationRequest(new VmUtf8Text(System.Text.Encoding.UTF8.GetBytes(entryPoint))),
                 CancellationToken.None);
 
+            Exhausted = result.Diagnostics.ExhaustedDimension + " at " + result.Diagnostics.ExhaustedScope;
             Uncaught = JavaScriptProfile.TryGetUncaught(in result, out var uncaught)
                 ? uncaught.ErrorName + "/" + uncaught.Message
                 : string.Empty;
@@ -305,6 +354,9 @@ internal static partial class HostSurfaceChecks
 
             return "not finished after " + most;
         }
+
+        /// <summary>What the entry point invoked last ran out of, and at which scope.</summary>
+        internal string Exhausted { get; private set; } = string.Empty;
 
         internal void Turn(System.Action<JsHostRealm> work)
         {

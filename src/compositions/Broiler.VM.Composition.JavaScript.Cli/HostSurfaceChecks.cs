@@ -1146,7 +1146,10 @@ internal static partial class HostSurfaceChecks
     /// profile's default ceilings except where a check names its own.
     /// </summary>
     private static VmRuntimeCreationOptions Options(
-        List<string> printed, bool permitted, IReadOnlyDictionary<VmBudgetDimension, ulong>? explicitCeilings = null)
+        List<string> printed,
+        bool permitted,
+        IReadOnlyDictionary<VmBudgetDimension, ulong>? explicitCeilings = null,
+        VmAllowanceMode mode = VmAllowanceMode.Pooled)
     {
         var ceilings = ImmutableArray.CreateBuilder<VmCeilingSpec>();
 
@@ -1154,7 +1157,7 @@ internal static partial class HostSurfaceChecks
         {
             if (explicitCeilings is not null && explicitCeilings.TryGetValue(dimension, out var ceiling))
             {
-                ceilings.Add(VmCeilingSpec.Value(dimension, ceiling));
+                ceilings.Add(VmCeilingSpec.Value(dimension, ceiling, mode));
                 continue;
             }
 

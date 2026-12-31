@@ -306,6 +306,36 @@ one monotonically decreasing counter shared by every operation in the scope - or
 dimension creates a per-operation sub-cap drawn from the pool, and each charge
 decrements both.
 
+**Erratum, 2026-12-31: the second mode was declared and read nowhere.** The
+runtime-creation options have carried a mode for each entry since VM-1, and no
+level of the meter chain looked at it: a host that asked for `Replenishing` was
+given `Pooled`, and an instance it kept for a long time was refused for good once
+its operations had together spent what each of them was meant to have. **The
+record is read as correct and the implementation is corrected**, on the owner's
+request of 2026-12-31, which mints no version because the paragraph above is
+unchanged. What follows from that paragraph and the rest of this record is stated
+here once, since a host meets it:
+
+- **The host states the mode with the runtime's entry, and the instance has its
+  runtime's.** No override names one: an override tightens the pool, or what each
+  operation is given.
+- **An operation is a verification, an instantiation or an invocation, and a
+  resume is the operation it resumes.** It goes on with what it had left, or a
+  guest that parks would have as many allowances as it liked.
+- **An operation that spends a replenishing allowance is refused at
+  `Invocation`**, by one charge or by many. The runtime is not exhausted: an
+  operation on another instance is admitted, and a result that named the runtime
+  would tell a host that none can be. The instance the operation ran on is
+  faulted, as an exhaustion of any scope leaves it (ADR 0004,
+  `0004-lifecycle-and-state-machine.md`), so a host that keeps an instance alive
+  gives each operation an allowance it does not expect to be spent.
+- **A parent is always a pool.** It is charged for every operation, replenishing
+  or not, and is where a host puts the total it still wants; an aggregate entry
+  that asks to replenish is refused when the budget is created.
+- **The host-facing snapshot counts everything spent, and reports as remaining
+  what the next operation is given.** A mode on a ceiling's entry says nothing,
+  since a ceiling is not consumed.
+
 At P5 the charge walks the meter chain innermost to outermost - operation,
 instance, runtime, aggregate parent - at most four links, because aggregate
 budgets do not nest. Every link is checked, then every link is applied. If any

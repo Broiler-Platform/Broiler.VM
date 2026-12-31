@@ -41,15 +41,17 @@ namespace Broiler.VM;
 // Broiler-Human:        PENDING
 internal static class VmCeilingResolution
 {
-    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Medium; Resources=3; Fingerprint=21E56B
+    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Medium; Resources=3; Fingerprint=BD3F1C
     // Broiler-Human:        PENDING
     internal static bool TryResolve(
         VmCatalog catalog,
         VmRuntimeCreationOptions options,
         out ulong[] ceilings,
+        out uint replenishing,
         out VmReason failure)
     {
         ceilings = new ulong[VmBudgetDimensions.Count];
+        replenishing = 0;
         failure = VmReason.None;
 
         var seen = new bool[VmBudgetDimensions.Count];
@@ -79,6 +81,14 @@ internal static class VmCeilingResolution
 
             ceilings[(int)spec.Dimension] = value;
             seen[(int)spec.Dimension] = true;
+
+            // The mode is an allowance's. A ceiling measures what is live, so an entry for one that
+            // names the mode has said nothing, and is held as it would have been.
+            if (spec.AllowanceMode is VmAllowanceMode.Replenishing &&
+                VmBudgetDimensions.ClassOf(spec.Dimension) is VmBudgetClass.Allowance)
+            {
+                replenishing |= VmBudgetLevel.Bit(spec.Dimension);
+            }
         }
 
         foreach (var dimension in VmBudgetDimensions.All)

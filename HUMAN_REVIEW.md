@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6778 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6782 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 343 |
-| Code units | 12126 |
-| Relevant | 6778 |
-| Exempt | 5348 |
-| Assessed | 6778 of 6778 (100%) |
-| Human reviewed | 0 of 6778 (0%) |
-| Unverified | 6778 |
+| Code units | 12133 |
+| Relevant | 6782 |
+| Exempt | 5351 |
+| Assessed | 6782 of 6782 (100%) |
+| Human reviewed | 0 of 6782 (0%) |
+| Unverified | 6782 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6778 |
+| HUMAN_PENDING | 6782 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5348 |
+| EXEMPT | 5351 |
 
 ## 5. Aliases In The Tree
 
@@ -413,9 +413,9 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.WebAssembly/WebAssemblyDiagnostics.cs` | 101 | 5 | 96 | 5 | Low | High | 3/3 |
 | `src/Broiler.VM.Profile.WebAssembly/WebAssemblyPayloads.cs` | 42 | 15 | 27 | 15 | Low | High | 2/2 |
 | `src/Broiler.VM.Profile.WebAssembly/WebAssemblyProfile.cs` | 19 | 15 | 4 | 15 | Low | High | 7/6 |
-| `src/Broiler.VM.Runtime/VmAggregateBudget.cs` | 42 | 23 | 19 | 23 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Runtime/VmAggregateBudget.cs` | 43 | 23 | 20 | 23 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Runtime/VmArtifactLoadMediator.cs` | 17 | 6 | 11 | 6 | Low | Medium | 1/0 |
-| `src/Broiler.VM.Runtime/VmBudgetLevel.cs` | 16 | 12 | 4 | 12 | Low | Medium | 1/0 |
+| `src/Broiler.VM.Runtime/VmBudgetLevel.cs` | 22 | 16 | 6 | 16 | Low | Medium | 2/0 |
 | `src/Broiler.VM.Runtime/VmCanonicalCatalogEncoding.cs` | 5 | 5 | 0 | 5 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Runtime/VmCapabilityBinding.cs` | 22 | 10 | 12 | 10 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Runtime/VmCatalog.cs` | 47 | 24 | 23 | 24 | Low | Medium | 0/0 |
@@ -4063,7 +4063,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6639 of the 6778 assessed units declare
+That is not a figure of speech. 6643 of the 6782 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

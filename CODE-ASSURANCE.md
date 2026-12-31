@@ -15,12 +15,12 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 343 |
 | Files carrying an annotation | 343 |
-| Code units | 12126 |
-| Relevant | 6778 |
-| Exempt by predicate | 5348 |
-| Annotated | 6778 of 6778 (100%) |
-| Human reviewed | 0 of 6778 (0%) |
-| Unverified | 6778 |
+| Code units | 12133 |
+| Relevant | 6782 |
+| Exempt by predicate | 5351 |
+| Annotated | 6782 of 6782 (100%) |
+| Human reviewed | 0 of 6782 (0%) |
+| Unverified | 6782 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6778 |
+| HUMAN_PENDING | 6782 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5348 |
+| EXEMPT | 5351 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1095 |
-| Low | 7186 |
+| Low | 7190 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -50,8 +50,8 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1778 |
-| Medium | 4748 |
+| Low | 1780 |
+| Medium | 4750 |
 | High | 1545 |
 | Critical | 239 |
 | *not annotated* | 0 |
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.4 / 10 |
-| Units scored | 6778 |
+| Units scored | 6782 |
 
 ## High-security review areas
 
@@ -1855,7 +1855,7 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 1940 |
+| Units carrying a criterion | 1941 |
 | Units required to carry one | 1784 |
 | Required and missing | 0 |
 
@@ -1883,13 +1883,13 @@ that the rule is reviewable in one place rather than in several hundred.
 
 | Case | Units |
 |---|---:|
-| TrivialPropertyOrAccessor | 1689 |
+| TrivialPropertyOrAccessor | 1690 |
 | ParameterAssigningConstructor | 147 |
 | TrivialExpressionBodiedMember | 78 |
 | CompilerSuppliedRecordOrEnumMember | 22 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 1117 |
+| FieldDeclaringStorage | 1119 |
 | EnumMemberOfADeclaredVocabulary | 2112 |
 | DeclaredInSource | 63 |
 
@@ -1972,7 +1972,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-12126 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12133 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in
