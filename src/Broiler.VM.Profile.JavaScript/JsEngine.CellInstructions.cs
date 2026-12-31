@@ -9,7 +9,7 @@
 // Human-reviewed:   0/85
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         24/24
+// Criteria:         25/25
 // Resource impact:  5/10 max
 // Unverified:       85
 //
@@ -82,14 +82,41 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, act.NewTarget.IsEmpty ? JsValue.Undefined : act.NewTarget);
         }
 
-        /// <summary>A rest parameter.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=2; Fingerprint=F2FECD
+        /// <summary>A rest parameter: an array of what was passed from an argument on, which costs a unit for each.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=92E5DB
+        // Broiler-Falsified-If: the array has another element than the bytecode form's, or an element that was not paid for
         // Broiler-Human:        PENDING
         internal nint RestArguments(long fuel, long at, long operands)
         {
             var act = Take(fuel, at, operands, out var told);
             engine.Settle();
-            return Write(act, at, engine.RestOf(act.Arguments, told[0]));
+            var passed = *(int*)(act.At + UbcCellFrame.Passed);
+            var count = passed > told[0] ? passed - told[0] : 0;
+
+            if (count != 0)
+            {
+                engine.Charge((ulong)count);
+            }
+
+            var values = passed > act.Cells.Kept ? act.Arguments : null;
+            memory.Prepare(0);
+            var made = memory.NewListed(JsObject.RootUnder(realm.ArrayPrototype, JsShapeKind.Array), count, out var cells);
+            var kept = (JsValueCell*)act.At + act.Cells.KeptAt + told[0];
+
+            for (var element = 0; element < count; element++)
+            {
+                if (values is null)
+                {
+                    cells[element] = kept[element];
+                }
+                else
+                {
+                    memory.Write(cells + element, in values[told[0] + element]);
+                }
+            }
+
+            Made(act, at, made);
+            return 1;
         }
 
         /// <summary>Declares a global <c>var</c> or function.</summary>

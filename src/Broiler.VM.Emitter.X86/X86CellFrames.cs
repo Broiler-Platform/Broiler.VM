@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   38
-// Annotated:        38/38
+// Relevant units:   41
+// Annotated:        41/41
 // Exempt:           3
-// Human-reviewed:   0/38
+// Human-reviewed:   0/41
 // IP risk:          Low
-// Security risk:    High
-// Criteria:         16/15
+// Security risk:    Critical
+// Criteria:         19/18
 // Resource impact:  1/10 max
-// Unverified:       38
+// Unverified:       41
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -590,7 +590,7 @@ internal sealed partial class X86CellEmitter
         });
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A1589B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C0DB9A
     // Broiler-Human:        PENDING
     private static ulong Front(UbcCellUnit unit)
     {
@@ -599,13 +599,17 @@ internal sealed partial class X86CellEmitter
             return 0;
         }
 
-        return 288 + Emptied(front.First) + Emptied(unit.Cells - front.First - front.Parameters) + (16UL * (ulong)System.Math.Clamp(front.Record, 0, WrittenOut));
+        // What is emptied lies around the arguments, or around the variables the ones that are kept are copied to.
+        var emptied = front.Kept == 0 ? Emptied(front.First) + Emptied(unit.Cells - front.First - front.Parameters)
+            : front.Record >= 0 ? Emptied(front.First)
+            : Emptied(front.Into) + Emptied(front.First - front.Into - front.Parameters) + (16UL * (ulong)front.Parameters);
+        return 320 + emptied + (16UL * (ulong)System.Math.Clamp(front.Record, 0, WrittenOut)) + (24UL * (ulong)front.Kept);
 
         static ulong Emptied(int cells) => cells <= WrittenOut ? 8UL * (ulong)System.Math.Max(cells, 0) : 40;
     }
 
     /// <summary>Writes what stands in front of a unit whose steps were just written, and answers where it is.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=15A0BC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=2DDA48
     // Broiler-Falsified-If: a routine that may collect is called while a cell of the frame was never written
     // Broiler-Human:        PENDING
     internal int Write(UbcCellFront front)
@@ -616,7 +620,11 @@ internal sealed partial class X86CellEmitter
         pending = untested = 0;
         Forget();
 
-        if (parameters > 0 || front.ExcessRoutine >= 0)
+        if (front.Kept > 0)
+        {
+            Keep(front);
+        }
+        else if (parameters > 0 || front.ExcessRoutine >= 0)
         {
             var other = asm.Label();
             var on = asm.Label();
@@ -650,8 +658,27 @@ internal sealed partial class X86CellEmitter
             });
         }
 
-        Empty(0, front.First);
-        Empty(front.First + parameters, cells);
+        if (front.Kept == 0)
+        {
+            Empty(0, front.First);
+            Empty(front.First + parameters, cells);
+        }
+        else if (front.Record >= 0)
+        {
+            Empty(0, front.First);
+        }
+        else
+        {
+            Empty(0, front.Into);
+
+            for (var parameter = 0; parameter < parameters; parameter++)
+            {
+                ReadCell(Rbx, first + (parameter * layout.Size));
+                WriteCell(Rbx, (front.Into + parameter) * layout.Size);
+            }
+
+            Empty(front.Into + parameters, front.First);
+        }
 
         if (front.Record >= 0)
         {
@@ -740,6 +767,71 @@ internal sealed partial class X86CellEmitter
 
         stubs.Clear();
         return entry;
+    }
+
+    // The unit's caller wrote what it passed where the unit keeps it: those cells it wrote nothing to have the missing value, and what is past them all the routine keeps elsewhere.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=EB9E5C
+    // Broiler-Falsified-If: a cell the unit keeps an argument in is left as it was found, or an argument past them is lost
+    // Broiler-Human:        PENDING
+    private void Keep(UbcCellFront front)
+    {
+        var excess = asm.Label();
+        var on = asm.Label();
+        Read32(Rcx, Rbx, UbcCellFrame.Passed);
+        asm.Raw(0x81, 0xF9);                                            // cmp ecx, imm32
+        asm.Imm32(front.Kept);
+        asm.Jump(X86Condition.Above, excess);
+
+        for (var cell = front.Kept - 1; cell >= 0; cell--)
+        {
+            asm.Raw(0x83, 0xF9, (byte)cell);                            // cmp ecx, imm8
+            asm.Jump(X86Condition.Above, on);
+            WriteTag(Rbx, (front.First + cell) * layout.Size, layout.MissingTag);
+        }
+
+        asm.Bind(on);
+        Put(() =>
+        {
+            asm.Bind(excess);
+            Told(front.ExcessRoutine, 0);
+            asm.Jump(on);
+        });
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=3A7CD8
+    // Broiler-Falsified-If: the number is written after the unit has been given something else for its arguments
+    // Broiler-Human:        PENDING
+    private void HowMany(UbcCellStep step)
+    {
+        var slow = asm.Label();
+        CompareTag(Rbx, step.Left * layout.Size, step.Tag);
+        asm.Jump(X86Condition.NotEqual, slow);
+        Read32(Rdx, Rbx, UbcCellFrame.Passed);
+        asm.Raw(0xF2, 0x48, 0x0F, 0x2A, 0xC2);                          // cvtsi2sd xmm0, rdx
+        Store(step.Destination);
+        Beside(step, slow);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=1A4F38
+    // Broiler-Falsified-If: a cell is read that is none of those the unit keeps, or that nothing was passed for
+    // Broiler-Human:        PENDING
+    private void Argument(UbcCellStep step)
+    {
+        var slow = asm.Label();
+        CompareTag(Rbx, step.Left * layout.Size, step.Tag);
+        asm.Jump(X86Condition.NotEqual, slow);
+        Index(step.Places![0], slow);
+        M(0, false, Rdx, Rbx, UbcCellFrame.Passed, 0x3B);               // cmp edx, [rbx+Passed]
+        asm.Jump(X86Condition.AboveOrEqual, slow);
+        asm.Raw(0x81, 0xFA);                                            // cmp edx, imm32
+        asm.Imm32(step.Links);
+        asm.Jump(X86Condition.AboveOrEqual, slow);
+        asm.Raw(0x48, 0xC1, 0xE2, 0x04);                                // shl rdx, 4
+        R(true, Rbx, Rdx, 0x01);                                        // add rdx, rbx
+        ReadCell(Rdx, step.Slot * layout.Size);
+        WriteCell(Rbx, step.Destination * layout.Size);
+        Written(step.Destination);
+        Beside(step, slow);
     }
 
     /// <summary>Calls a routine of a front, which answers one or leaves.</summary>

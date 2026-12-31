@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   96
-// Annotated:        96/96
-// Exempt:           187
-// Human-reviewed:   0/96
+// Relevant units:   100
+// Annotated:        100/100
+// Exempt:           190
+// Human-reviewed:   0/100
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         31/31
+// Criteria:         33/33
 // Resource impact:  3/10 max
-// Unverified:       96
+// Unverified:       100
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -239,11 +239,11 @@ internal enum JsCellLoadKind : byte
 /// The first cells are the operand stack as every other form has it, then one that is scratch, then the bindings no closure
 /// reaches. A step that leaves for the dispatch body, a handler or another activation finds its operands in the first.
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=4564C2
+// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=64930F
 // Broiler-Falsified-If: a step names a cell past Cells, or a binding something outside the activation reaches is one of them
 // Broiler-Human:        PENDING
 internal sealed class JsCellUnit(
-    UbcCellUnit written, JsCellLoad[] loads, int[][] operands, int[] sites, Dictionary<int, int> callSites, int unmade, int[] stepOf, int first, int bindings, bool flat)
+    UbcCellUnit written, JsCellLoad[] loads, int[][] operands, int[] sites, Dictionary<int, int> callSites, int unmade, int[] stepOf, int first, int bindings, int kept, bool flat)
 {
     /// <summary>Per site of the unit's: the index of the name its instruction has, or minus one for an element's.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=32B5F4
@@ -256,7 +256,8 @@ internal sealed class JsCellUnit(
     internal Dictionary<int, int> CallSites { get; } = callSites;
 
     /// <summary>
-    /// Where a unit that only ever hands its `arguments` on has the mark that stands for it: a cell, or the complement of a slot of its record; <see cref="JsPlace.None"/> for any other unit.
+    /// The cell in which a unit that does nothing with its `arguments` but read and pass it has none until somebody needs the object, or <see cref="JsPlace.None"/> for any other unit. What stands
+    /// for it in an operand is a cell that is empty, as no operand is otherwise.
     /// </summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3E9D54
     // Broiler-Human:        PENDING
@@ -282,6 +283,14 @@ internal sealed class JsCellUnit(
 
     /// <summary>The cell of the unit's first own binding.</summary>
     internal int Bindings { get; } = bindings;
+
+    /// <summary>How many arguments the unit keeps as they were passed, in its last cells, or zero for one that has them only in its variables.</summary>
+    internal int Kept { get; } = kept;
+
+    /// <summary>The first of those cells.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D35DB3
+    // Broiler-Human:        PENDING
+    internal int KeptAt => Cells - Kept;
 
     /// <summary>Whether the unit has no scope record of its own: every binding is a cell, and nothing in it makes a closure.</summary>
     internal bool Flat { get; } = flat;
@@ -448,6 +457,9 @@ internal sealed class JsCellLowering
     private readonly int bindings;
     private readonly int cells;
 
+    // How many arguments the unit keeps as they were passed, behind all of these and the one `arguments` is in once it has been needed.
+    private int kept;
+
     // The lowest scope depth that is cells and nothing else, and every one above it with it.
     private readonly int cellsFrom;
 
@@ -497,7 +509,7 @@ internal sealed class JsCellLowering
     }
 
     /// <summary>The unit over cells, or null for one whose layout has no plan.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=35903A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=5B8FCA
     // Broiler-Falsified-If: it depends on anything but the program
     // Broiler-Human:        PENDING
     internal static JsCellUnit? Lower(JsNativeProgramImage image, string[] names, int unit, int handsOver, JsTypedCosts? typed, List<UbcCellStep> room)
@@ -531,6 +543,12 @@ internal sealed class JsCellLowering
 
         var lowering = new JsCellLowering(image, names, plan, from, room);
         lowering.Leaders();
+
+        if (!suspends && typed is null)
+        {
+            lowering.Keeps((int)row.ParameterCount);
+        }
+
         lowering.HandsOn((JsFormat.FunctionFlags)row.Flags, (int)row.ParameterCount);
         lowering.Bound((int)row.ParameterCount, ((JsFormat.FunctionFlags)row.Flags & JsFormat.FunctionFlags.BindsParameters) != 0);
 
@@ -552,38 +570,78 @@ internal sealed class JsCellLowering
             lowering.Begins();
         }
 
-        // A frame's arguments are in its variables, or in its first cells if a record is made of them.
+        // A frame's arguments are in its variables, or in its first cells if a record is made of them, or in its last where it keeps them.
         var flat = from == 0;
         var parameters = ((JsFormat.FunctionFlags)row.Flags & JsFormat.FunctionFlags.BindsParameters) != 0 ? 0 : (int)row.ParameterCount;
-        var cells = Math.Max(lowering.cells, parameters);
+        var kept = lowering.kept;
+        var cells = kept != 0 ? lowering.KeptAt + kept : Math.Max(lowering.cells, parameters);
         var strict = ((JsFormat.FunctionFlags)row.Flags & JsFormat.FunctionFlags.Strict) != 0;
         var arrow = ((JsFormat.FunctionFlags)row.Flags & JsFormat.FunctionFlags.Arrow) != 0;
         var reflective = !strict && ((JsFormat.FunctionFlags)row.Flags & (JsFormat.FunctionFlags.Constructible | JsFormat.FunctionFlags.ClassConstructor)) == JsFormat.FunctionFlags.Constructible;
         var front = suspends ? null : new UbcCellFront
         {
-            Step = lowering.stepOf[0], First = flat ? lowering.bindings : 0, Parameters = parameters, Record = flat ? -1 : (int)row.ScopeSlots,
+            Step = lowering.stepOf[0], First = kept != 0 ? lowering.KeptAt : flat ? lowering.bindings : 0, Kept = kept, Into = lowering.bindings, Parameters = parameters,
+            Record = flat ? -1 : (int)row.ScopeSlots,
             RecordRoutine = (int)JsCellRoutine.Record, OwnReceiver = arrow, ReceiverRoutine = strict || arrow ? -1 : (int)JsCellRoutine.Receiver,
-            ExcessRoutine = reflective ? (int)JsCellRoutine.Excess : -1,
+            ExcessRoutine = reflective || kept != 0 ? (int)JsCellRoutine.Excess : -1,
         };
         return new JsCellUnit(
-            new UbcCellUnit([.. lowering.steps], cells, handsOver, front), [.. lowering.loads], [.. lowering.operands], [.. lowering.sites], lowering.callSites, lowering.unmade, lowering.stepOf, lowering.first,
-            lowering.bindings, flat);
+            new UbcCellUnit([.. lowering.steps], cells, handsOver, front), [.. lowering.loads], [.. lowering.operands], [.. lowering.sites], lowering.callSites, lowering.marks < 0 ? JsPlace.None : lowering.cells, lowering.stepOf, lowering.first,
+            lowering.bindings, kept, flat);
     }
 
-    // Where the mark is that stands for `arguments`, and the calls it is an operand of.
-    private int unmade = JsPlace.None;
+    /// <summary>Finds whether the unit asks for what it was passed other than by the names of its parameters, and sets cells aside for that.</summary>
+    /// <remarks>
+    /// A caller writes what it passes where the unit says. If nothing is written there again it is there for as long as the frame is, nothing has to be kept beside the frame, and emitted code
+    /// enters the unit as it does any other.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=27CAE4
+    // Broiler-Falsified-If: an instruction loads an argument from a cell past those set aside
+    // Broiler-Human:        PENDING
+    private void Keeps(int parameters)
+    {
+        const int Least = 8, Most = 64;
+        var most = Math.Max(parameters, Least);
+        var asks = false;
+
+        for (var pc = first; pc < end; pc = Next(pc))
+        {
+            switch (At(pc))
+            {
+                case JsOpcode.LoadArgument:
+                    most = Math.Max(most, Operand(pc) + 1);
+                    asks = true;
+                    break;
+
+                case JsOpcode.NewArguments or JsOpcode.RestArguments or JsOpcode.CallEval or JsOpcode.CallEvalSpread:
+                    asks = true;
+                    break;
+            }
+        }
+
+        kept = asks && most <= Most ? most : 0;
+    }
+
+    // The first cell of what is kept.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=70DAF6
+    // Broiler-Human:        PENDING
+    private int KeptAt => marks < 0 ? cells : cells + 1;
+
+    // The instruction that would have made `arguments`, the variable it would be in, the calls it is an operand of, and the instructions that read of it what was passed.
     private int marks = -1;
+    private int marked;
     private readonly HashSet<int> handing = [];
+    private readonly HashSet<int> reading = [];
 
     /// <summary>
-    /// Finds whether the unit does nothing with its `arguments` but name it as the second operand of calls. If one of them is of `Function.prototype.apply` the object is never needed: what was
-    /// passed goes on from frame to frame.
+    /// Finds whether the unit does nothing with its `arguments` but ask how many there are, read them by an index, and pass it to calls. The object is not made then before a call needs it, and one of
+    /// `Function.prototype.apply` does not: what was passed goes on from frame to frame.
     /// </summary>
     /// <remarks>
-    /// Nobody else may reach the binding, so the unit makes no function and runs no text of the program's; and what was passed has to be what the object would say, so a unit whose object follows its
-    /// parameters writes none of them. A call that turns out to be of something else has the object made there.
+    /// Nobody else may reach the variable, so the unit makes no function and runs no text of the program's; and what was passed has to be what the object would say, so a unit whose object follows
+    /// its parameters writes none of them. What stands for the variable is a cell of its own, empty until a read or a call needs the object after all and has it made.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B876A9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E2475E
     // Broiler-Falsified-If: somebody finds the mark where the object should be, or the object made late says otherwise than one made at once
     // Broiler-Human:        PENDING
     private void HandsOn(JsFormat.FunctionFlags flags, int parameters)
@@ -593,7 +651,7 @@ internal sealed class JsCellLowering
         var made = -1;
         var slot = -1;
 
-        if ((flags & Others) != 0)
+        if (kept == 0 || (flags & Others) != 0)
         {
             return;
         }
@@ -630,30 +688,55 @@ internal sealed class JsCellLowering
                     JsOpcode.CallEvalSpread or JsOpcode.LoadEvalName or JsOpcode.LoadEvalNameOrUndefined or JsOpcode.StoreEvalName or JsOpcode.LoadEvalNameWithBase or
                     JsOpcode.DeleteEvalName or JsOpcode.WithBaseObject or JsOpcode.StoreEvalVariable or JsOpcode.SetEvalVariable or JsOpcode.EnterBody or JsOpcode.Yield or
                     JsOpcode.YieldDelegate or JsOpcode.Await or JsOpcode.GetObjectBinding or JsOpcode.SetObjectBinding:
-                    handing.Clear();
                     return;
 
                 // A variable of a function around this one has an operand past all of these, and is not this one's `arguments` or a parameter of it.
                 case JsOpcode.StoreScoped or JsOpcode.InitialiseScoped when pc != Next(made) && (Operand(pc) == slot || (follows && Operand(pc) < parameters)):
-                    handing.Clear();
                     return;
 
                 case JsOpcode.LoadScoped when Operand(pc) == slot:
-                    if (Next(pc) >= end || At(Next(pc)) != JsOpcode.Call || code[Next(pc) + 1] != 2)
+                    var under = plan.HeightAt(pc);
+                    var taker = Taker(pc, under);
+
+                    switch (taker < 0 ? JsOpcode.Nop : At(taker))
                     {
-                        handing.Clear();
-                        return;
+                        // The callee and the receiver of a call are its two lowest operands.
+                        case JsOpcode.Call when plan.HeightAt(taker) - code[taker + 1] <= under:
+                            handing.Add(taker);
+                            break;
+
+                        case JsOpcode.GetProperty when names[Operand(taker)] == "length":
+                        case JsOpcode.GetIndex when plan.HeightAt(taker) == under + 2:
+                            reading.Add(taker);
+                            break;
+
+                        default:
+                            return;
                     }
 
-                    handing.Add(Next(pc));
                     break;
             }
         }
 
-        if (handing.Count != 0)
+        marks = made;
+        marked = slot;
+    }
+
+    // The instruction that takes what the one at `pc` leaves on `under` operands, or minus one where another path may lead to one or to another.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4B9924
+    // Broiler-Falsified-If: another instruction reads or copies the operand
+    // Broiler-Human:        PENDING
+    private int Taker(int pc, int under)
+    {
+        for (var at = Next(pc); at < end && !leads[at - first] && !JsOpcodes.HasCodeTarget(At(at)) && !JsOpcodes.IsTerminal(At(at)); at = Next(at))
         {
-            marks = made;
+            if (plan.HeightAt(at) - JsOperandReads.Pops(code, at) <= under)
+            {
+                return at;
+            }
         }
+
+        return -1;
     }
 
     // The tests a unit with a typed body begins with, whose misses go to the body that assumes nothing.
@@ -1494,7 +1577,7 @@ internal sealed class JsCellLowering
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=0C115A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=6E3865
     // Broiler-Falsified-If: an instruction is written as another, or its operands are taken in another order
     // Broiler-Human:        PENDING
     private void Instruction(int pc, ref int next)
@@ -1520,6 +1603,7 @@ internal sealed class JsCellLowering
                 Loads(JsCellLoadKind.This, pc);
                 return;
 
+            case JsOpcode.LoadScoped when marks >= 0 && Operand(pc) == marked: Push(cells); return;
             case JsOpcode.LoadScoped:
                 {
                     var cell = Binding(pc);
@@ -1723,6 +1807,19 @@ internal sealed class JsCellLowering
                     return;
                 }
 
+            case JsOpcode.GetProperty when marks >= 0 && reading.Contains(pc):
+                {
+                    LoadLate(places.Count, pc);
+                    var aim = Towards(pc, ref next, places.Count - 1);
+                    Emit(new UbcCellStep
+                    {
+                        Kind = UbcCellKind.Count, Left = cells, Tag = (byte)JsType.Empty, Destination = aim.Cell,
+                        Routine = (int)JsCellRoutine.GetProperty, At = Pair(pc, aim.Cell), Operands = Pair(Pop(), Site(Operand(pc))),
+                    });
+                    Made(aim);
+                    return;
+                }
+
             case JsOpcode.GetProperty:
                 {
                     LoadLate(places.Count, pc);
@@ -1745,6 +1842,7 @@ internal sealed class JsCellLowering
                     Made(aim);
                     return;
                 }
+            case JsOpcode.LoadArgument when Operand(pc) < kept: Push(KeptAt + Operand(pc)); return;
             case JsOpcode.LoadArgument: Made(pc, ref next, JsCellRoutine.LoadArgument, 0, Operand(pc)); return;
             case JsOpcode.NewObject:
                 {
@@ -1783,6 +1881,31 @@ internal sealed class JsCellLowering
 
                     Emit(step);
                     Push(value);
+                    return;
+                }
+
+            case JsOpcode.GetIndex when marks >= 0 && reading.Contains(pc):
+                {
+                    LoadLate(places.Count, pc);
+                    var aim = Towards(pc, ref next, places.Count - 2);
+                    var key = Pop();
+                    var step = new UbcCellStep
+                    {
+                        Kind = UbcCellKind.Call, Destination = aim.Cell, Routine = (int)JsCellRoutine.GetIndex, At = Pair(pc, aim.Cell), Operands = Pair(Pop(), key),
+                    };
+
+                    if (Counts(key))
+                    {
+                        step.Kind = UbcCellKind.Argument;
+                        step.Left = cells;
+                        step.Tag = (byte)JsType.Empty;
+                        step.Places = [Stands(key)!.Value];
+                        step.Slot = KeptAt;
+                        step.Links = kept;
+                    }
+
+                    Emit(step);
+                    Made(aim);
                     return;
                 }
 
@@ -1833,7 +1956,7 @@ internal sealed class JsCellLowering
                     return;
                 }
 
-            case JsOpcode.Call when handing.Contains(pc): Called(pc, ref next, JsCellRoutine.Call, code[pc + 1] + 2); return;
+            case JsOpcode.Call when marks >= 0 && handing.Contains(pc): Called(pc, ref next, JsCellRoutine.Call, code[pc + 1] + 2); return;
             case JsOpcode.Call when !InTailPosition(pc): Entered(pc, ref next, code[pc + 1] + 2); return;
             case JsOpcode.Call: Called(pc, ref next, JsCellRoutine.Call, code[pc + 1] + 2); return;
             case JsOpcode.Construct: Entered(pc, ref next, code[pc + 1] + 1, constructs: true); return;
@@ -1854,15 +1977,10 @@ internal sealed class JsCellLowering
                 return;
 
             case JsOpcode.NewArguments when pc == marks:
-                {
-                    LoadLate(places.Count, pc);
-                    var stored = Next(pc);
-                    unmade = Binding(stored) is var binding and >= 0 ? binding : ~(Operand(stored) & 0xFFFF);
-                    var aim = Towards(pc, ref next, places.Count);
-                    Emit(new UbcCellStep { Kind = UbcCellKind.Plain, Destination = aim.Cell, Tag = (byte)JsType.Undefined, Bits = JsMemory.Unmade });
-                    Made(aim);
-                    return;
-                }
+                // The cell is empty from the beginning, and the variable is not written.
+                Count(Rest() + Cost(next));
+                next = Next(next);
+                return;
 
             case JsOpcode.NewArguments: Does(pc, ref next, JsCellRoutine.NewArguments, 0, 0, 1); return;
             case JsOpcode.LoadNewTarget: Does(pc, ref next, JsCellRoutine.LoadNewTarget, 0, 0, 1); return;

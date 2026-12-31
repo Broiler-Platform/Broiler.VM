@@ -773,21 +773,21 @@ internal sealed unsafe partial class JsMemory
     internal JsScriptFunction? Known(ulong reference) =>
         *(int*)(Block(reference) + FunctionStandIn) is var index and not 0 ? Unsafe.As<JsScriptFunction>(StandIn(index)) : null;
 
-    /// <summary>The word of an `undefined` that stands for an `arguments` nobody has needed yet. Every other one has zero, and nobody but the call that is handed it asks.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0496B7
-    // Broiler-Human:        PENDING
-    internal const ulong Unmade = 0x5EED;
-
     /// <summary>The values in a record, as an array.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=52B896
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=024440
     // Broiler-Human:        PENDING
-    internal JsValue[] Values(ulong record)
-    {
-        var values = new JsValue[SlotsOf(record)];
+    internal JsValue[] Values(ulong record) => Values(SlotOf(record, 0, 0), SlotsOf(record));
 
-        for (var slot = 0; slot < values.Length; slot++)
+    /// <summary>The values in so many cells next to each other.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=2926A6
+    // Broiler-Human:        PENDING
+    internal JsValue[] Values(JsValueCell* cells, int count)
+    {
+        var values = count == 0 ? [] : new JsValue[count];
+
+        for (var at = 0; at < count; at++)
         {
-            Read(SlotOf(record, 0, slot), out values[slot]);
+            Read(cells + at, out values[at]);
         }
 
         return values;

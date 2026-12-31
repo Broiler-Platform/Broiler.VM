@@ -53,7 +53,7 @@ internal sealed partial class JsEngine
         OverCells && program.Universal is { } universal && universal.Entry(universalRunner!) != 0 ? universal.Cells(unit) : null;
 
     /// <summary>Everything a run needs to know of a program's units, where emitted code can read it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6D92DA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6CB339
     // Broiler-Falsified-If: a row holds another unit's address, or an offset of arguments its cells do not have
     // Broiler-Human:        PENDING
     internal unsafe JsProgramRows RowsOf(JsMemory memory, JsProgram program, int index)
@@ -94,11 +94,11 @@ internal sealed partial class JsEngine
             var code = program.Functions[unit];
             var front = universal.Front(universalRunner!, unit);
             var entered = universal.Entered[unit];
-            var keeps = code.BindsParameters || (entered & JsEntered.Arguments) != 0;
+            var keeps = cells.Kept == 0 && (code.BindsParameters || (entered & JsEntered.Arguments) != 0);
             var called = front != 0 && (entered & JsEntered.Called) != 0;
             *(nint*)(row + UbcUnitRow.Code) = front;
             *(JsValueCell**)(row + UbcUnitRow.Held) = held;
-            *(long*)(row + UbcUnitRow.First) = cells.Flat ? cells.Bindings * JsValueCell.Bytes : 0;
+            *(long*)(row + UbcUnitRow.First) = cells.Kept != 0 ? cells.KeptAt * JsValueCell.Bytes : cells.Flat ? cells.Bindings * JsValueCell.Bytes : 0;
             *(byte**)(row + UbcUnitRow.Sites) = site;
             site += cells.Sites.Length * UbcSite.Bytes;
             JsMemory.Name(row, index, unit);
@@ -362,7 +362,7 @@ internal sealed partial class JsEngine
     /// A frame over cells is not recorded when it is entered, because only the legacy <c>caller</c> and <c>arguments</c> ever ask. Those of a run stand above the record of the
     /// activation the run began in.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DB2705
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=79666A
     // Broiler-Human:        PENDING
     private List<LegacyFrame> LegacyFrames()
     {
@@ -381,7 +381,7 @@ internal sealed partial class JsEngine
             {
                 if (seen[above] is { Function: { LegacyReflective: true } function } frame)
                 {
-                    frames.Add(new LegacyFrame(function, frame.Beside?.Arguments, frame.Passed, run.Record(in frame), frame.Depth));
+                    frames.Add(new LegacyFrame(function, run.Given(in frame), frame.Passed, run.Record(in frame), frame.Depth));
                 }
             }
 

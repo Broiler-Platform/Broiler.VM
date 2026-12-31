@@ -123,7 +123,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>A length no code of a step passes, with all that stands beside it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=96B9EC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E0805F
     // Broiler-Falsified-If: a step is written in more bytes than it answers
     // Broiler-Human:        PENDING
     private static ulong Longest(in UbcCellStep step)
@@ -142,6 +142,8 @@ internal sealed partial class X86CellEmitter
             UbcCellKind.TagJump => 48,
             UbcCellKind.IsTag => 80,
             UbcCellKind.ByTag => 48 + Stub,
+            UbcCellKind.Count => 40 + Stub,
+            UbcCellKind.Argument => 96 + Stub,
             UbcCellKind.NoneJump or UbcCellKind.IsNone => 64 + Stub + Decided,
             UbcCellKind.Jump => 8,
             UbcCellKind.Guard => 16 + Stub,
@@ -235,7 +237,7 @@ internal sealed partial class X86CellEmitter
         return entries;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=208743
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=42FE63
     // Broiler-Falsified-If: a step does something other than its kind says
     // Broiler-Human:        PENDING
     private void Step(in UbcCellStep step, int next)
@@ -314,6 +316,14 @@ internal sealed partial class X86CellEmitter
 
             case UbcCellKind.ByTag:
                 ByTag(copy);
+                return;
+
+            case UbcCellKind.Count:
+                HowMany(copy);
+                return;
+
+            case UbcCellKind.Argument:
+                Argument(copy);
                 return;
 
             case UbcCellKind.Jump:

@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   75
 // Annotated:        75/75
-// Exempt:           138
+// Exempt:           142
 // Human-reviewed:   0/75
 // IP risk:          Low
 // Security risk:    Critical
@@ -82,7 +82,7 @@ public sealed class UbcCellLayout
 }
 
 /// <summary>What one step of a cell unit does.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F580E4
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A2F91E
 // Broiler-Human:        PENDING
 public enum UbcCellKind : byte
 {
@@ -209,6 +209,15 @@ public enum UbcCellKind : byte
     /// The destination becomes the cell the family keeps for the tag of the left one, behind those of <see cref="UbcShared.OnesAt"/>. The routine answers where there is none, and may leave one there.
     /// </summary>
     ByTag = 29,
+
+    /// <summary>The destination becomes how many arguments the frame was passed, while the left cell has the step's tag. The routine answers everywhere else.</summary>
+    Count = 30,
+
+    /// <summary>
+    /// The destination becomes the argument the first place is the number of, while the left cell has the step's tag: one of the <see cref="UbcCellStep.Links"/> the unit keeps from its cell
+    /// <see cref="UbcCellStep.Slot"/> on, if so many were passed. The routine answers everywhere else.
+    /// </summary>
+    Argument = 31,
 }
 
 /// <summary>Something a step takes that is not always a cell.</summary>
@@ -381,10 +390,10 @@ public struct UbcCellStep
     /// <summary>The routine's third argument.</summary>
     public long Operands;
 
-    /// <summary>How many records out from the frame's own.</summary>
+    /// <summary>How many records out from the frame's own, or how many arguments the unit keeps.</summary>
     public int Links;
 
-    /// <summary>The slot of the record.</summary>
+    /// <summary>The slot of the record, the unit's site, or the first cell of the arguments it keeps.</summary>
     public int Slot;
 
     /// <summary>What the call may be, and what it costs then beside its instruction.</summary>
@@ -400,7 +409,8 @@ public struct UbcCellStep
 /// <summary>What stands in front of a unit that can be entered from emitted code.</summary>
 /// <remarks>
 /// The arguments passed are in the unit's cells from <see cref="First"/> on, and how many there are is in the frame. Nothing else of the frame's
-/// cells has been written, so that all of them are emptied here: whatever reads a frame finds a value or none.
+/// cells has been written, so that all of them are emptied here: whatever reads a frame finds a value or none. A unit that keeps its arguments has
+/// them behind all its other cells, and nothing writes there again.
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=AA2738
 // Broiler-Falsified-If: a cell of the frame is read before anything was written to it
@@ -416,6 +426,12 @@ public sealed class UbcCellFront
     /// <summary>How many arguments the unit names.</summary>
     public required int Parameters { get; init; }
 
+    /// <summary>How many arguments the unit keeps as they were passed, the missing value for those that were not, or zero where the cells they were passed in are its variables.</summary>
+    public required int Kept { get; init; }
+
+    /// <summary>For a unit that keeps its arguments and has no record: the cell of the first variable one is copied to.</summary>
+    public required int Into { get; init; }
+
     /// <summary>How many slots the record has that the unit begins with, the arguments in the first of them, or minus one for a unit without one.</summary>
     public required int Record { get; init; }
 
@@ -428,7 +444,7 @@ public sealed class UbcCellFront
     /// <summary>The routine a receiver goes to that is plain, or minus one where any is taken as it is. One that is none at all becomes the shared one.</summary>
     public required int ReceiverRoutine { get; init; }
 
-    /// <summary>The routine that is told of more arguments than the unit names, or minus one.</summary>
+    /// <summary>The routine that is told of more arguments than the unit names, or than it keeps, or minus one.</summary>
     public required int ExcessRoutine { get; init; }
 }
 

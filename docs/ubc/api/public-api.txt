@@ -186,12 +186,15 @@
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellFront..ctor() : void
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellFront.ExcessRoutine : System.Int32 { get; set; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellFront.First : System.Int32 { get; set; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellFront.Into : System.Int32 { get; set; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellFront.Kept : System.Int32 { get; set; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellFront.OwnReceiver : System.Boolean { get; set; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellFront.Parameters : System.Int32 { get; set; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellFront.ReceiverRoutine : System.Int32 { get; set; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellFront.Record : System.Int32 { get; set; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellFront.RecordRoutine : System.Int32 { get; set; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellFront.Step : System.Int32 { get; set; }
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Argument : const Broiler.VM.Ubc.UbcCellKind = 31
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.ByTag : const Broiler.VM.Ubc.UbcCellKind = 29
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Call : const Broiler.VM.Ubc.UbcCellKind = 11
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Compare : const Broiler.VM.Ubc.UbcCellKind = 5
@@ -199,6 +202,7 @@
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Compute : const Broiler.VM.Ubc.UbcCellKind = 3
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Construct : const Broiler.VM.Ubc.UbcCellKind = 24
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Copy : const Broiler.VM.Ubc.UbcCellKind = 2
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Count : const Broiler.VM.Ubc.UbcCellKind = 30
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Descends : const Broiler.VM.Ubc.UbcCellKind = 28
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Element : const Broiler.VM.Ubc.UbcCellKind = 20
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Enter : const Broiler.VM.Ubc.UbcCellKind = 16
