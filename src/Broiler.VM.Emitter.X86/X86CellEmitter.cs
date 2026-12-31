@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   71
-// Annotated:        71/71
+// Relevant units:   74
+// Annotated:        74/74
 // Exempt:           31
-// Human-reviewed:   0/71
+// Human-reviewed:   0/74
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         39/36
 // Resource impact:  2/10 max
-// Unverified:       71
+// Unverified:       74
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -106,7 +106,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>A length no code of <paramref name="unit"/> passes.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=07EC94
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B15BD2
     // Broiler-Human:        PENDING
     internal static ulong Bound(UbcCellUnit unit)
     {
@@ -114,10 +114,16 @@ internal sealed partial class X86CellEmitter
         var steps = unit.Steps.AsSpan();
         var targeted = Targeted(steps);
 
-        for (int index = 0, end = -1; index < steps.Length; index++)
+        for (int index = 0, end = -1, line = 0; index < steps.Length; index++)
         {
             ref readonly var step = ref steps[index];
-            bound += Longest(in step);
+
+            if (index >= Math.Abs(line))
+            {
+                line = Line(steps, targeted, index);
+            }
+
+            bound += line > 0 && Shortens(step.Kind) ? ShortBytes : Longest(in step);
             cost += (ulong)(step.Fuel + step.Then);
 
             if (index >= (end < 0 ? ~end : end))
@@ -147,6 +153,32 @@ internal sealed partial class X86CellEmitter
 
         return targeted;
     }
+
+    // Where the straight line ends that begins at a step, below zero where it is not a long one. Nothing arrives within one and it has no way out but its end, so that so many steps are mostly what
+    // begins something and runs once, data written as calls: what would have them faster the next time is not worth its length there.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=B59D4E
+    // Broiler-Human:        PENDING
+    private static int Line(ReadOnlySpan<UbcCellStep> steps, ReadOnlySpan<bool> targeted, int from)
+    {
+        const int Long = 1024;
+        var at = from + 1;
+
+        while (at < steps.Length && !targeted[at] && !steps[at].Enters && steps[at - 1].Target < 0)
+        {
+            at++;
+        }
+
+        return at - from >= Long ? at : -at;
+    }
+
+    // Whether a step is written as a call of its routine in such a line, and a length that does not pass.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=329CF8
+    // Broiler-Human:        PENDING
+    private static bool Shortens(UbcCellKind kind) => kind is UbcCellKind.Enter or UbcCellKind.Construct or UbcCellKind.Field;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F9424A
+    // Broiler-Human:        PENDING
+    private const ulong ShortBytes = 72 + Stub;
 
     /// <summary>A length no code of a step passes, with all that stands beside it.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9F2CF9
@@ -193,7 +225,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>Writes the unit, and answers per step the offset execution may arrive at it, or minus one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=82235D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=7A4D3A
     // Broiler-Falsified-If: a step something may arrive at relies on what the step before it left
     // Broiler-Human:        PENDING
     internal int[] Write(UbcCellUnit unit)
@@ -216,9 +248,14 @@ internal sealed partial class X86CellEmitter
             labels[index] = named + index;
         }
 
-        for (int index = 0, hopeless = 0; index < steps.Length; index++)
+        for (int index = 0, hopeless = 0, line = 0; index < steps.Length; index++)
         {
             ref readonly var step = ref steps.ItemRef(index);
+
+            if (index >= Math.Abs(line))
+            {
+                line = Line(steps.AsSpan(), targeted, index);
+            }
 
             if (targeted[index] || step.Enters)
             {
@@ -254,6 +291,13 @@ internal sealed partial class X86CellEmitter
             pending += step.Fuel;
             untested += step.Fuel + step.Then;
             at = index;
+
+            if (line > 0 && Shortens(step.Kind))
+            {
+                Leaves(step);
+                continue;
+            }
+
             Step(in step, labels[index + 1]);
         }
 

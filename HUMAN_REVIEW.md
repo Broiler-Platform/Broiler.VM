@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 6959 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 6962 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 345 |
-| Code units | 12359 |
-| Relevant | 6959 |
+| Code units | 12362 |
+| Relevant | 6962 |
 | Exempt | 5400 |
-| Assessed | 6959 of 6959 (100%) |
-| Human reviewed | 0 of 6959 (0%) |
-| Unverified | 6959 |
+| Assessed | 6962 of 6962 (100%) |
+| Human reviewed | 0 of 6962 (0%) |
+| Unverified | 6962 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,7 +96,7 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6959 |
+| HUMAN_PENDING | 6962 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
@@ -154,7 +154,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Emitter.X86/UbcX86Runner.cs` | 54 | 31 | 23 | 31 | Low | Critical | 29/29 |
 | `src/Broiler.VM.Emitter.X86/X86Assembler.cs` | 58 | 33 | 25 | 33 | Low | Critical | 13/13 |
 | `src/Broiler.VM.Emitter.X86/X86CellActs.cs` | 24 | 22 | 2 | 22 | Low | Critical | 14/14 |
-| `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` | 102 | 71 | 31 | 71 | Low | Critical | 39/36 |
+| `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` | 105 | 74 | 31 | 74 | Low | Critical | 39/36 |
 | `src/Broiler.VM.Emitter.X86/X86CellFields.cs` | 44 | 42 | 2 | 42 | Low | Critical | 29/29 |
 | `src/Broiler.VM.Emitter.X86/X86CellFrames.cs` | 49 | 46 | 3 | 46 | Low | Critical | 24/23 |
 | `src/Broiler.VM.Emitter.X86/X86CellStretches.cs` | 104 | 80 | 24 | 80 | Low | Critical | 51/50 |
@@ -857,7 +857,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: two texts are taken for the same that are not, or the other way round, or the comparison costs what the family's does not
 - `Broiler.VM.Emitter.X86.X86CellEmitter` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=Critical, Spec=none cited, `7FDF79`, PENDING
   - Falsified if: a cell's reference is read or written, a cell is taken for a number without its tag having said so on every path, or a routine is told less fuel than has run up
-- `Broiler.VM.Emitter.X86.X86CellEmitter.Write(UbcCellUnit)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `82235D`, PENDING
+- `Broiler.VM.Emitter.X86.X86CellEmitter.Write(UbcCellUnit)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `7A4D3A`, PENDING
   - Falsified if: a step something may arrive at relies on what the step before it left
 - `Broiler.VM.Emitter.X86.X86CellEmitter.Step(in UbcCellStep, int)` in `src/Broiler.VM.Emitter.X86/X86CellEmitter.cs` - Security=High, Spec=none cited, `22FBFD`, PENDING
   - Falsified if: a step does something other than its kind says
@@ -4305,7 +4305,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6820 of the 6959 assessed units declare
+That is not a figure of speech. 6823 of the 6962 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that
