@@ -765,14 +765,16 @@ internal sealed unsafe partial class JsEngine
             return 1;
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=88063F
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C710BC
         // Broiler-Human:        PENDING
         internal nint LoadGlobal(long fuel, long at, long operands)
         {
+            // The complement of the name is told where one that nobody declared is `undefined`, as it is for `typeof`.
             var act = Arrive(fuel, (int)at);
-            var name = act.Names[(int)operands];
+            var asked = (int)operands;
+            var name = act.Names[asked < 0 ? ~asked : asked];
             RememberGlobal(act, (int)(operands >> 32), name, writes: false);
-            return Write(act, at, engine.GetGlobal(act.Program, act.Pc, name, orUndefined: false));
+            return Write(act, at, engine.GetGlobal(act.Program, act.Pc, name, orUndefined: asked < 0));
         }
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=20592F

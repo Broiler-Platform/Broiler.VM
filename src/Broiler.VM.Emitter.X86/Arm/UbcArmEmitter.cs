@@ -58,13 +58,13 @@ public static class UbcArmEmitter
     /// <summary>
     /// The native half of the form, run on pages <paramref name="mapper"/> maps; a composition joins it to the bytecode emitter's loop. In a process of another processor it verifies artifacts and refuses to run them.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=457E0C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=1EA16A
     // Broiler-Falsified-If: the arm64 verifier is joined to another form's runner
     // Broiler-Human:        PENDING
     public static UbcNativeCode Code(UbcCodeMapper mapper)
     {
         ArgumentNullException.ThrowIfNull(mapper);
-        return new UbcNativeCode(Arm64, SemanticVersion, new UbcX86Verifier(Form), new UbcX86Runner(Form, mapper), authoredUbcContractVersion: 10);
+        return new UbcNativeCode(Arm64, SemanticVersion, new UbcX86Verifier(Form), new UbcX86Runner(Form, mapper), authoredUbcContractVersion: 11);
     }
 
     /// <summary>Compiles a bytecode-form artifact of <paramref name="family"/> into the same artifact in this form, its bytecode still beside the code, or says why not.</summary>

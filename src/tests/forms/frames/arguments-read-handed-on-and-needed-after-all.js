@@ -77,6 +77,22 @@ const named = {
     returned() { var a = arguments; return a.length ? a : "none"; },
 };
 
+// In scopes within the function: a loop's variable, one that hides a parameter or `arguments` itself, and one that has the same place in its scope as they have in theirs.
+const within = {
+    sum() { let sum = 0; for (let i = 0; i < arguments.length; i++) sum += arguments[i]; return sum; },
+    hidden() { let said = ""; { let arguments = [7, 8]; said += arguments[0]; } return said + arguments.length; },
+    samePlace() { let x = arguments; for (let y = [3]; y.length < 5; y.push(1)) { let z = y; if (z === x) return "wrong"; } return x.length; },
+    hidesAParameter(p) { for (let i = 0; i < 2; i++) { let p = i; if (p > 5) return p; } return arguments[0] + ":" + p; },
+    writesAnother(p) { for (let i = 0; i < 2; i++) { let q = 5; q = i; } return arguments[0] + ":" + p; },
+    writesAParameter(p) { { let q = 1; p = q; } return arguments[0] + ":" + p; },
+    writesItself() { { arguments = [9]; } return arguments[0]; },
+    otherName() { let a = arguments, sum = 0; for (const x of [1, 2]) { let a = [x]; sum += a[0]; } return sum + a.length; },
+    otherNameWritten() { let a = arguments; { a = [5]; } return a[0]; },
+    handsOn() { let most = 0; for (let i = 0; i < 2; i++) most = Math.max.apply(null, arguments); return most; },
+    escapes() { let found; for (let i = 0; i < 1; i++) found = arguments; return found.length + change(found) + ":" + arguments[0]; },
+    caught() { try { for (let i = 0; ; i++) if (i >= arguments.length) throw i; } catch (thrown) { return thrown + arguments.length; } },
+};
+
 class Held {
     constructor() { this.begin.apply(this, arguments); }
     begin(x, y) { this.x = x; this.y = y; this.n = arguments.length; }
@@ -88,7 +104,7 @@ class More extends Kept { constructor() { super(...arguments); this.l = argument
 const lists = [0, 1, 2, 3, 7, 8, 9, 12, 60, 200].map(n => Array.from({ length: n }, (_, i) => i + 1));
 
 for (let round = 0; round < 3; round++) {
-    for (const all of [read, handed, written, bound, named]) {
+    for (const all of [read, handed, written, bound, named, within]) {
         for (const [name, f] of Object.entries(all)) {
             for (const list of lists) {
                 say(name, f(...list), f.apply(null, list), f.call(null, list[0], list[1]), f(), f(1), f(1, 2));

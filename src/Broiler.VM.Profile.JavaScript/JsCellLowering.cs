@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   104
-// Annotated:        104/104
+// Relevant units:   105
+// Annotated:        105/105
 // Exempt:           193
-// Human-reviewed:   0/104
+// Human-reviewed:   0/105
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         36/36
+// Criteria:         37/37
 // Resource impact:  3/10 max
-// Unverified:       104
+// Unverified:       105
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -643,11 +643,11 @@ internal sealed class JsCellLowering
     /// `Function.prototype.apply` does not: what was passed goes on from frame to frame.
     /// </summary>
     /// <remarks>
-    /// Nobody else may reach the variable, so the unit makes no function and runs no text of the program's; and what was passed has to be what the object would say, so a unit whose object follows
+    /// Nobody else may reach the variable, so the unit makes no function and runs no text of the program's, whatever scopes it has within it; and what was passed has to be what the object would say, so a unit whose object follows
     /// its parameters writes none of them. What stands for the variable is a cell of its own, empty until a read or a call needs the object after all and has it made. One other variable may be
     /// given it, and is taken for it wherever it is named.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=DCB584
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E8AC6D
     // Broiler-Falsified-If: somebody finds the mark where the object should be, or the object made late says otherwise than one made at once
     // Broiler-Human:        PENDING
     private void HandsOn(JsFormat.FunctionFlags flags, int parameters)
@@ -669,13 +669,13 @@ internal sealed class JsCellLowering
                 continue;
             }
 
-            if (made >= 0 || Next(pc) >= end || At(Next(pc)) is not (JsOpcode.StoreScoped or JsOpcode.InitialiseScoped) || leads[Next(pc) - first] || Operand(Next(pc)) > 0xFFFF)
+            if (made >= 0 || Next(pc) >= end || At(Next(pc)) is not (JsOpcode.StoreScoped or JsOpcode.InitialiseScoped) || leads[Next(pc) - first] || Own(Next(pc)) < 0)
             {
                 return;
             }
 
             made = pc;
-            slot = Operand(Next(pc));
+            slot = Own(Next(pc));
         }
 
         if (made < 0)
@@ -695,20 +695,19 @@ internal sealed class JsCellLowering
 
             switch (At(pc))
             {
-                case JsOpcode.PushScope or JsOpcode.PopScope or JsOpcode.CopyScope or JsOpcode.PushObjectScope or JsOpcode.ResolveName or JsOpcode.Closure or JsOpcode.DefineMethod or
+                case JsOpcode.PushObjectScope or JsOpcode.ResolveName or JsOpcode.Closure or JsOpcode.DefineMethod or
                     JsOpcode.DefineGetter or JsOpcode.DefineSetter or JsOpcode.NewClass or JsOpcode.DefineClassElement or JsOpcode.RunStaticElements or JsOpcode.CallEval or
                     JsOpcode.CallEvalSpread or JsOpcode.LoadEvalName or JsOpcode.LoadEvalNameOrUndefined or JsOpcode.StoreEvalName or JsOpcode.LoadEvalNameWithBase or
                     JsOpcode.DeleteEvalName or JsOpcode.WithBaseObject or JsOpcode.StoreEvalVariable or JsOpcode.SetEvalVariable or JsOpcode.EnterBody or JsOpcode.Yield or
                     JsOpcode.YieldDelegate or JsOpcode.Await or JsOpcode.GetObjectBinding or JsOpcode.SetObjectBinding:
                     return;
 
-                // A variable of a function around this one has an operand past all of these, and is not this one's `arguments` or a parameter of it.
-                case JsOpcode.StoreScoped or JsOpcode.InitialiseScoped when pc != Next(made) && (Operand(pc) == slot || (follows && Operand(pc) < parameters)):
-                case JsOpcode.StoreScoped or JsOpcode.InitialiseScoped when pc > renaming && Operand(pc) == renamed:
-                case JsOpcode.LoadScoped when pc < renaming && Operand(pc) == renamed:
+                case JsOpcode.StoreScoped or JsOpcode.InitialiseScoped when pc != Next(made) && Own(pc) is var own and >= 0 && (own == slot || (follows && own < parameters)):
+                case JsOpcode.StoreScoped or JsOpcode.InitialiseScoped when pc > renaming && renamed >= 0 && Own(pc) == renamed:
+                case JsOpcode.LoadScoped when pc < renaming && Own(pc) == renamed:
                     return;
 
-                case JsOpcode.LoadScoped when Operand(pc) == slot || Operand(pc) == renamed:
+                case JsOpcode.LoadScoped when Own(pc) is var own and >= 0 && (own == slot || own == renamed):
                     var under = plan.HeightAt(pc);
                     var taker = Taker(pc, under);
 
@@ -738,14 +737,14 @@ internal sealed class JsCellLowering
 
     // Finds the variable that is given what is in `slot` in the straight line the unit begins with, so that everything else that names it comes after. None of the first `joined` is one: the object
     // says of those what they are given.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=2A6DF1
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=7262F3
     // Broiler-Falsified-If: an instruction runs before the ones found that does not stand before them, or those run twice or not at all, or give the object to a parameter it is joined to
     // Broiler-Human:        PENDING
     private void Renames(int slot, int joined)
     {
         for (var pc = first; pc < end && (pc == first || !leads[pc - first]) && !JsOpcodes.HasCodeTarget(At(pc)) && !JsOpcodes.IsTerminal(At(pc)); pc = Next(pc))
         {
-            if (At(pc) != JsOpcode.LoadScoped || Operand(pc) != slot)
+            if (At(pc) != JsOpcode.LoadScoped || Own(pc) != slot)
             {
                 continue;
             }
@@ -754,17 +753,23 @@ internal sealed class JsCellLowering
             var copied = Follows(Next(pc), JsOpcode.Duplicate);
             var store = copied ? Next(Next(pc)) : Next(pc);
 
-            if ((Follows(store, JsOpcode.StoreScoped) || Follows(store, JsOpcode.InitialiseScoped)) && Operand(store) != slot && Operand(store) <= 0xFFFF && Operand(store) >= joined &&
+            if ((Follows(store, JsOpcode.StoreScoped) || Follows(store, JsOpcode.InitialiseScoped)) && Own(store) is var other and >= 0 && other != slot && other >= joined &&
                 (!copied || Follows(Next(store), JsOpcode.Pop)))
             {
                 renaming = pc;
-                renamed = Operand(store);
+                renamed = Own(store);
                 named = copied ? Next(Next(store)) : Next(store);
             }
 
             return;
         }
     }
+
+    // The slot a scoped instruction names in the scope the function itself has, or minus one for a variable of a scope within that or around it.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=318CCC
+    // Broiler-Falsified-If: a slot of another scope is answered as one of the function's own
+    // Broiler-Human:        PENDING
+    private int Own(int pc) => plan.DepthAt(pc) == Operand(pc) >> 16 ? Operand(pc) & 0xFFFF : -1;
 
     // The instruction that takes what the one at `pc` leaves on `under` operands, or minus one where another path may lead to one or to another.
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4B9924
@@ -1226,7 +1231,7 @@ internal sealed class JsCellLowering
         });
 
     /// <summary>Puts the value at <paramref name="place"/> into <paramref name="cell"/>, which no operand stands in any more.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C737E3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F577F6
     // Broiler-Falsified-If: the cell holds another value afterwards than the place stood for
     // Broiler-Human:        PENDING
     private void Assign(int cell, int place, int pc)
@@ -1273,14 +1278,14 @@ internal sealed class JsCellLowering
                 return;
             }
 
-            if (load.Kind == JsCellLoadKind.Global)
+            if (load.Kind is JsCellLoadKind.Global or JsCellLoadKind.GlobalOrUndefined)
             {
                 var site = Site(load.Slot);
                 Move(
                     new UbcCellStep
                     {
                         Kind = UbcCellKind.Field, Destination = cell, Places = [new UbcCellPlace(UbcCellPlace.Shared)], Slot = site,
-                        Routine = (int)JsCellRoutine.LoadGlobal, At = Pair(pc, cell), Operands = Pair(load.Slot, site),
+                        Routine = (int)JsCellRoutine.LoadGlobal, At = Pair(pc, cell), Operands = Pair(load.Kind == JsCellLoadKind.Global ? load.Slot : ~load.Slot, site),
                     },
                     upTo);
                 return;
@@ -1444,14 +1449,14 @@ internal sealed class JsCellLowering
     }
 
     /// <summary>Makes the loads the lowest <paramref name="count"/> operands stand for, in their order.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=81ADAE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=808F69
     // Broiler-Falsified-If: a load is made after something that can be seen and stood behind it
     // Broiler-Human:        PENDING
     private void LoadLate(int count, int pc)
     {
         // What emitted code loads by itself is loaded here, and not by the routine that takes it. A `this` that may have no value is a routine's either way, and keeps
         // the loads behind it waiting with it.
-        while (count < places.Count && (!JsPlace.IsLate(places[count]) || loads[JsPlace.PayloadOf(places[count])].Kind is JsCellLoadKind.Global or JsCellLoadKind.Scoped))
+        while (count < places.Count && (!JsPlace.IsLate(places[count]) || loads[JsPlace.PayloadOf(places[count])].Kind is JsCellLoadKind.Global or JsCellLoadKind.GlobalOrUndefined or JsCellLoadKind.Scoped))
         {
             count++;
         }
@@ -1642,7 +1647,7 @@ internal sealed class JsCellLowering
         steps[^1] = step;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=9CA3C7
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=FAB49B
     // Broiler-Falsified-If: an instruction is written as another, or its operands are taken in another order
     // Broiler-Human:        PENDING
     private void Instruction(int pc, ref int next)
@@ -1676,7 +1681,7 @@ internal sealed class JsCellLowering
 
                 return;
 
-            case JsOpcode.LoadScoped when marks >= 0 && (Operand(pc) == marked || Operand(pc) == renamed): Push(cells); return;
+            case JsOpcode.LoadScoped when marks >= 0 && Own(pc) is var own and >= 0 && (own == marked || own == renamed): Push(cells); return;
             case JsOpcode.LoadScoped:
                 {
                     var cell = Binding(pc);
