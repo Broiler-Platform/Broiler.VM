@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   72
-// Annotated:        72/72
-// Exempt:           136
-// Human-reviewed:   0/72
+// Relevant units:   74
+// Annotated:        74/74
+// Exempt:           137
+// Human-reviewed:   0/74
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         6/6
 // Resource impact:  0/10 max
-// Unverified:       72
+// Unverified:       74
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -82,7 +82,7 @@ public sealed class UbcCellLayout
 }
 
 /// <summary>What one step of a cell unit does.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B7AADF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E72881
 // Broiler-Human:        PENDING
 public enum UbcCellKind : byte
 {
@@ -110,10 +110,13 @@ public enum UbcCellKind : byte
     /// <summary>The destination becomes whether the truth of the left cell is <see cref="UbcCellStep.Sense"/>.</summary>
     Test = 7,
 
-    /// <summary>Goes to the target if the left cell's tag being <see cref="UbcCellStep.Tag"/> is <see cref="UbcCellStep.Sense"/>.</summary>
+    /// <summary>
+    /// Goes to the target if the left cell's tag being <see cref="UbcCellStep.Tag"/> is <see cref="UbcCellStep.Sense"/>. With <see cref="UbcCellOperation.Equal"/> its number has to be
+    /// <see cref="UbcCellStep.Bits"/> as well, which are those of zero or one.
+    /// </summary>
     TagJump = 8,
 
-    /// <summary>The destination becomes whether the left cell's tag being <see cref="UbcCellStep.Tag"/> is <see cref="UbcCellStep.Sense"/>.</summary>
+    /// <summary>The destination becomes whether the left cell's tag being <see cref="UbcCellStep.Tag"/> is <see cref="UbcCellStep.Sense"/>, with the number as in <see cref="TagJump"/>.</summary>
     IsTag = 9,
 
     /// <summary>Goes to the target.</summary>
@@ -195,6 +198,12 @@ public enum UbcCellKind : byte
     /// <see cref="UbcCellStep.Sense"/> its own receiver is the frame's, which only a frame has that nothing is kept beside and that made nothing. The routine makes one everywhere else.
     /// </summary>
     MakeEntered = 27,
+
+    /// <summary>
+    /// The destination becomes the truth the unit's site <see cref="UbcCellStep.Slot"/> has for the layout of the block the first place names beside the block that can be entered the second does,
+    /// or false where the first names no block at all and the site has that second one. The routine answers everywhere else, and has the site remember.
+    /// </summary>
+    Descends = 28,
 }
 
 /// <summary>Something a step takes that is not always a cell.</summary>
@@ -317,7 +326,7 @@ public struct UbcCellStep
     /// <summary>The operation, for a step that computes or compares.</summary>
     public UbcCellOperation Operation;
 
-    /// <summary>The tag it writes or asks for.</summary>
+    /// <summary>The tag it writes or asks for. For a comparison of two cells, one if nothing is converted for it, so that two values of different tags are never the same.</summary>
     public byte Tag;
 
     /// <summary>Which answer it goes to the target on, or writes as true.</summary>
@@ -709,6 +718,16 @@ public static class UbcSite
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=849853
     // Broiler-Human:        PENDING
     public const int Text = -2, Handled = -3, Entered = -4;
+
+    /// <summary>What a site has for a layout that is about every value which names no block, beside the block in <see cref="Word"/>.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=74B00E
+    // Broiler-Human:        PENDING
+    public const int Blockless = -5;
+
+    /// <summary>A site's that is about pairs of blocks: the domain what it has is for.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=53AC96
+    // Broiler-Human:        PENDING
+    public const int Whose = 52;
 
     /// <summary>For <see cref="How"/>: the cell at the word, and the block's length.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=711FF0

@@ -198,6 +198,7 @@
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Compute : const Broiler.VM.Ubc.UbcCellKind = 3
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Construct : const Broiler.VM.Ubc.UbcCellKind = 24
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Copy : const Broiler.VM.Ubc.UbcCellKind = 2
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Descends : const Broiler.VM.Ubc.UbcCellKind = 28
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Element : const Broiler.VM.Ubc.UbcCellKind = 20
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Enter : const Broiler.VM.Ubc.UbcCellKind = 16
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcCellKind.Fetch : const Broiler.VM.Ubc.UbcCellKind = 13
@@ -1097,6 +1098,7 @@
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcSignature.Results : System.Collections.Immutable.ImmutableArray<Broiler.VM.Ubc.UbcSlotType> { get; }
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcSite.Added : const System.Int32 = -2147483648
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcSite.Away : const System.Int32 = -1
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcSite.Blockless : const System.Int32 = -5
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcSite.Bytes : const System.Int32 = 64
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcSite.Entered : const System.Int32 = -4
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcSite.Epoch : const System.Int32 = 16
@@ -1109,6 +1111,7 @@
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcSite.Size : const System.Int32 = 56
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcSite.Text : const System.Int32 = -2
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcSite.Way : const System.Int32 = 24
+  Broiler.VM.Ubc Broiler.VM.Ubc.UbcSite.Whose : const System.Int32 = 52
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcSite.Word : const System.Int32 = 8
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcSlotType.F32 : const Broiler.VM.Ubc.UbcSlotType = 3
   Broiler.VM.Ubc Broiler.VM.Ubc.UbcSlotType.F64 : const Broiler.VM.Ubc.UbcSlotType = 4

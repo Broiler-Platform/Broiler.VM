@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   50
-// Annotated:        50/50
+// Relevant units:   52
+// Annotated:        52/52
 // Exempt:           13
-// Human-reviewed:   0/50
+// Human-reviewed:   0/52
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         31/31
 // Resource impact:  4/10 max
-// Unverified:       50
+// Unverified:       52
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -330,9 +330,14 @@ internal sealed unsafe partial class JsMemory
     internal static bool IsThere(ulong reference) => *(uint*)(reference >> UbcBlock.AddressShift << 4) == ((uint)reference & UbcBlock.Generations);
 
     /// <summary>A new object that has nothing yet, and which managed code has not met.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7D2F8C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F09698
     // Broiler-Human:        PENDING
-    internal ulong NewPlain(JsShape shape, int room) => Refer(Plain(room, NumberOf(shape)));
+    internal ulong NewPlain(JsShape shape, int room) => NewPlain(NumberOf(shape), room);
+
+    /// <summary>The same for a layout some site has now.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=5D070F
+    // Broiler-Human:        PENDING
+    internal ulong NewPlain(int layout, int room) => Refer(Plain(room, layout));
 
     /// <summary>A new array of so many elements, which the caller writes before anything else is done, and which managed code has not met.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=CC0F5E
@@ -569,6 +574,11 @@ internal sealed unsafe partial class JsMemory
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B6277B
     // Broiler-Human:        PENDING
     internal int LayoutOf(JsObject subject) => *(int*)(Open(subject) + UbcBlock.Form);
+
+    /// <summary>The same for a block the guest names, whether or not it has a stand-in.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=882E62
+    // Broiler-Human:        PENDING
+    internal static int LayoutOf(ulong reference) => *(int*)(Block(reference) + UbcBlock.Form);
 
     /// <summary>A cell that holds <c>undefined</c> for good: what a lookup that found nothing reads.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=DA6D82

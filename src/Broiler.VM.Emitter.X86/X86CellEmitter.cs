@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   66
-// Annotated:        66/66
+// Relevant units:   67
+// Annotated:        67/67
 // Exempt:           31
-// Human-reviewed:   0/66
+// Human-reviewed:   0/67
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         36/33
 // Resource impact:  2/10 max
-// Unverified:       66
+// Unverified:       67
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -123,7 +123,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>A length no code of a step passes, with all that stands beside it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6152D3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B7707E
     // Broiler-Falsified-If: a step is written in more bytes than it answers
     // Broiler-Human:        PENDING
     private static ulong Longest(in UbcCellStep step)
@@ -135,12 +135,12 @@ internal sealed partial class X86CellEmitter
             UbcCellKind.None => 0UL,
             UbcCellKind.Plain or UbcCellKind.Copy => 32,
             UbcCellKind.Compute => step.Operation == UbcCellOperation.Remainder ? 192 + Stub : 112 + Stub,
-            UbcCellKind.CompareJump => 240 + Stub + Decided,
-            UbcCellKind.Compare => 248 + Stub,
+            UbcCellKind.CompareJump => 256 + Stub + Decided,
+            UbcCellKind.Compare => 264 + Stub,
             UbcCellKind.TestJump => 128 + Stub + Decided,
             UbcCellKind.Test => 152 + Stub,
-            UbcCellKind.TagJump => 24,
-            UbcCellKind.IsTag => 56,
+            UbcCellKind.TagJump => 48,
+            UbcCellKind.IsTag => 80,
             UbcCellKind.NoneJump or UbcCellKind.IsNone => 64 + Stub + Decided,
             UbcCellKind.Jump => 8,
             UbcCellKind.Guard => 16 + Stub,
@@ -154,6 +154,7 @@ internal sealed partial class X86CellEmitter
             UbcCellKind.Element => 208 + Stub,
             UbcCellKind.SetElement => 344 + Stub,
             UbcCellKind.Make or UbcCellKind.MakeEntered => 32 + Stub,
+            UbcCellKind.Descends => DescendsBytes + Stub,
             UbcCellKind.MakeListed => ListedBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
             UbcCellKind.Construct => ConstructBytes + EnterBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
             _ => throw new System.InvalidOperationException($"a cell step of kind {step.Kind} has no sequence"),
@@ -233,7 +234,7 @@ internal sealed partial class X86CellEmitter
         return entries;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=38F647
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=890359
     // Broiler-Falsified-If: a step does something other than its kind says
     // Broiler-Human:        PENDING
     private void Step(in UbcCellStep step, int next)
@@ -277,13 +278,36 @@ internal sealed partial class X86CellEmitter
                 Flush();
                 At(7, step.Left, layout.Tag, 0x80);                     // cmp byte [tag], imm8
                 asm.Raw(step.Tag);
+
+                if (step.Operation == UbcCellOperation.Equal)
+                {
+                    asm.Jump(X86Condition.NotEqual, step.Sense ? next : labels[step.Target]);
+                    High(in step);
+                }
+
                 asm.Jump(step.Sense ? X86Condition.Equal : X86Condition.NotEqual, labels[step.Target]);
                 return;
 
             case UbcCellKind.IsTag:
                 At(7, step.Left, layout.Tag, 0x80);                     // cmp byte [tag], imm8
                 asm.Raw(step.Tag);
-                asm.Raw(0x0F, step.Sense ? (byte)0x94 : (byte)0x95, 0xC0); // sete | setne al
+
+                if (step.Operation == UbcCellOperation.Equal)
+                {
+                    asm.Raw(0x0F, 0x94, 0xC0);                          // sete al
+                    High(in step);
+                    asm.Raw(0x0F, 0x94, 0xC1, 0x20, 0xC8);              // sete cl; and al, cl
+
+                    if (!step.Sense)
+                    {
+                        asm.Raw(0x34, 0x01);                            // xor al, 1
+                    }
+                }
+                else
+                {
+                    asm.Raw(0x0F, step.Sense ? (byte)0x94 : (byte)0x95, 0xC0); // sete | setne al
+                }
+
                 Truth(step.Destination);
                 return;
 
@@ -348,6 +372,10 @@ internal sealed partial class X86CellEmitter
                 MakeEntered(copy);
                 return;
 
+            case UbcCellKind.Descends:
+                Descends(copy);
+                return;
+
             case UbcCellKind.MakeListed:
                 MakeListed(copy);
                 return;
@@ -360,6 +388,11 @@ internal sealed partial class X86CellEmitter
                 throw new System.InvalidOperationException($"a cell step of kind {step.Kind} has no sequence");
         }
     }
+
+    // Compares the upper half of the left cell's number with that of the step's: zero and one have nothing in the lower one.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=ED3E79
+    // Broiler-Human:        PENDING
+    private void High(in UbcCellStep step) => Compare(Rbx, (step.Left * layout.Size) + layout.Number + 4, (int)(step.Bits >> 32));
 
     /// <summary>Goes to the step's routine, which does not come back, unless the cell has a tag.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E2DE67
@@ -1299,10 +1332,11 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>
-    /// Sets the flags to equal if the two cells hold one block or the same text, and to not equal if they hold two texts that differ, or one a block and the other a value that is none. It
-    /// changes rax, rcx, rdx and r8 to r10.
+    /// Sets the flags to equal if the two cells hold one block, the same text or the same truth, and to not equal if they hold two that differ, or one a block and the other a value that is none;
+    /// and where nothing is converted, if they hold values of different tags. An object that is named by its handle may be the one a block is, and is the routine's to ask about. It changes rax,
+    /// rcx, rdx and r8 to r10.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F2321F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7D500D
     // Broiler-Falsified-If: the flags say anything of two other values
     // Broiler-Human:        PENDING
     private void Alike(in UbcCellStep step, int routine)
@@ -1311,12 +1345,15 @@ internal sealed partial class X86CellEmitter
         var second = asm.Label();
         var done = asm.Label();
         var texts = asm.Label();
+        var words = asm.Label();
+        var strict = step.Tag != 0;
         At(Rax, step.Left, layout.Tag, 0x0F, 0xB6);                     // movzx eax, byte [tag]
         At(Rcx, step.Right, layout.Tag, 0x0F, 0xB6);                    // movzx ecx, byte [tag]
         asm.Raw(0x3C, layout.EnterTag);                                 // cmp al, imm8
         asm.Jump(X86Condition.Below, first);
         asm.Raw(0x80, 0xF9, layout.EnterTag);                           // cmp cl, imm8
         asm.Jump(X86Condition.Below, second);
+        asm.Bind(words);
         At(Rax, step.Left, layout.Number, 0x48, 0x8B);                  // mov rax, [word]
         At(Rax, step.Right, layout.Number, 0x48, 0x3B);                 // cmp rax, [word]
         asm.Jump(done);
@@ -1325,13 +1362,15 @@ internal sealed partial class X86CellEmitter
         asm.Jump(X86Condition.Below, texts);
         asm.Raw(0x88, 0xC1);                                            // mov cl, al
         asm.Bind(second);
-        asm.Raw(0x80, 0xF9, layout.NoReceiverTag);                      // cmp cl, imm8
-        asm.Jump(X86Condition.Above, routine);
+        asm.Raw(0x80, 0xF9, strict ? layout.ObjectTag : layout.NoReceiverTag); // cmp cl, imm8
+        asm.Jump(strict ? X86Condition.Equal : X86Condition.Above, routine);
         asm.Raw(0x48, 0x85, 0xE4);                                      // test rsp, rsp: not equal
         asm.Jump(done);
         asm.Bind(texts);
         asm.Raw(0x38, 0xC8);                                            // cmp al, cl
-        asm.Jump(X86Condition.NotEqual, routine);
+        asm.Jump(X86Condition.NotEqual, strict ? done : routine);
+        asm.Raw(0x3C, layout.TruthTag);                                 // cmp al, imm8
+        asm.Jump(X86Condition.Equal, words);
         asm.Raw(0x3C, layout.TextTag);                                  // cmp al, imm8
         asm.Jump(X86Condition.NotEqual, routine);
         At(Rax, step.Left, layout.Number, 0x8B);                        // mov eax, [word]

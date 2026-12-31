@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   37
-// Annotated:        37/37
+// Relevant units:   38
+// Annotated:        38/38
 // Exempt:           2
-// Human-reviewed:   0/37
+// Human-reviewed:   0/38
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         24/24
+// Criteria:         25/25
 // Resource impact:  1/10 max
-// Unverified:       37
+// Unverified:       38
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -30,9 +30,9 @@ namespace Broiler.VM.Emitter.X86;
 internal sealed partial class X86CellEmitter
 {
     // More than the longest of these sequences takes with what stands beside it, but for the routine.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CC9963
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=720125
     // Broiler-Human:        PENDING
-    private const ulong FieldBytes = 192, ListedBytes = 208, ConstructBytes = 184;
+    private const ulong FieldBytes = 192, ListedBytes = 208, ConstructBytes = 184, DescendsBytes = 352;
 
     /// <summary>The address of the laid block a place names, in rax. It changes r9 and r10.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=95A049
@@ -231,6 +231,57 @@ internal sealed partial class X86CellEmitter
         Read64(Rdx, Rcx, UbcSite.Word);
         asm.Raw(0x31, 0xC9, 0xC3);
         Fails(fail);
+    }
+
+    /// <summary>Whether what the first place names descends from what the second makes, as the step's site has it for the one's layout and the other's block.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F85BAA
+    // Broiler-Falsified-If: an answer is written that the site has for another layout, another block, another domain or an epoch that is over
+    // Broiler-Human:        PENDING
+    private void Descends(UbcCellStep step)
+    {
+        var slow = asm.Label();
+        var none = asm.Label();
+        var known = asm.Label();
+        var written = asm.Label();
+        var (whose, lies) = Where(step.Places![1], R10);
+        CompareTag(whose, lies, layout.EnterTag);
+        asm.Jump(X86Condition.NotEqual, slow);
+        Read64(R11, whose, lies + layout.Number);
+        AddSite(Site(step));
+        Read32(R8, R15, UbcShared.Domain);
+        M(0, false, R8, Rcx, UbcSite.Whose, 0x3B);                      // cmp r8d, [rcx+Whose]
+        asm.Jump(X86Condition.NotEqual, slow);
+        Laid(step.Places[0], slow, none);
+        Read32(Rdx, Rax, UbcBlock.Form);
+        M(0, false, Rdx, Rcx, UbcSite.Form, 0x3B);                      // cmp edx, [rcx+Form]
+        asm.Jump(X86Condition.Equal, known);
+        asm.Raw(0x48, 0x83, 0xC1, UbcSite.Way);                         // add rcx, Way
+        M(0, false, Rdx, Rcx, UbcSite.Form, 0x3B);
+        asm.Jump(X86Condition.NotEqual, slow);
+        asm.Bind(known);
+        Epoch(0, slow);
+        M(0, true, R11, Rcx, UbcSite.Word, 0x3B);                       // cmp r11, [rcx+Word]
+        asm.Jump(X86Condition.NotEqual, slow);
+        Read32(Rax, Rcx, UbcSite.How);
+        asm.Bind(written);
+        Truth(step.Destination);
+        Put(() =>
+        {
+            // Nothing that names no object descends from anything, whatever the layouts are the site has beside that block. One named by its handle, or that can be entered, is the routine's.
+            asm.Bind(none);
+            var (subject, offset) = Where(step.Places[0], R10);
+            M(0, false, Rax, subject, offset + layout.Tag, 0x0F, 0xB6); // movzx eax, byte [tag]
+            asm.Raw(0x3C, layout.ObjectTag);                            // cmp al, imm8
+            asm.Jump(X86Condition.Equal, slow);
+            asm.Raw(0x3C, layout.EnterTag);                             // cmp al, imm8
+            asm.Jump(X86Condition.Equal, slow);
+            Epoch(0, slow);
+            M(0, true, R11, Rcx, UbcSite.Word, 0x3B);
+            asm.Jump(X86Condition.NotEqual, slow);
+            asm.Raw(0x31, 0xC0);                                        // xor eax, eax
+            asm.Jump(written);
+        });
+        Beside(step, slow);
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=6339D1

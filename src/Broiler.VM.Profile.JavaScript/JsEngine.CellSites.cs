@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   20
-// Annotated:        20/20
+// Relevant units:   21
+// Annotated:        21/21
 // Exempt:           0
-// Human-reviewed:   0/20
+// Human-reviewed:   0/21
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         11/11
+// Criteria:         12/12
 // Resource impact:  2/10 max
-// Unverified:       20
+// Unverified:       21
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -334,6 +334,33 @@ internal sealed unsafe partial class JsEngine
             *(int*)(site + UbcSite.List) = UbcShared.Lists + (8 * size);
             *(int*)(site + UbcSite.Size) = UbcBlock.Sizes[size];
             Tell(site, layout, (UbcBlock.Sizes[size] - UbcBlock.PlainHead) / JsValueCell.Bytes, whom);
+        }
+
+        /// <summary>Remembers whether what a cell holds descends from what a function makes: for every object of its layout, or for every value that names none.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C5F30A
+        // Broiler-Falsified-If: the answer changes for that layout while the epoch stands: by the function's prototype property, its own symbols, or what either of the two inherits from
+        // Broiler-Human:        PENDING
+        private void RememberDescent(View act, int number, JsValueCell* subject, JsScriptFunction function, bool descends)
+        {
+            var layout = subject->Tag == JsValueCell.Laid ? JsMemory.LayoutOf(subject->Word) : UbcSite.Blockless;
+
+            // An object with a table of its own has no layout another could share.
+            if (layout == 0 || !function.MayBeWatched || memory.ReferenceTo(function) is not (var whom and not 0) || SiteOf(act, number) is var site && site == null)
+            {
+                return;
+            }
+
+            var domain = *(int*)(shared + UbcShared.Domain);
+
+            if (*(int*)(site + UbcSite.Whose) != domain)
+            {
+                *(int*)(site + UbcSite.Form) = *(int*)(site + UbcSite.Way + UbcSite.Form) = UbcSite.Nothing;
+                *(int*)(site + UbcSite.Whose) = domain;
+            }
+
+            // From here on the epoch moves when anything of the function changes. It does already for what others inherit from.
+            function.Watch();
+            Tell(site, layout, descends ? 1 : 0, whom);
         }
 
         /// <summary>Has the site know that an element behind the array's last is only the array's own affair.</summary>

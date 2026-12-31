@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   95
-// Annotated:        95/95
+// Relevant units:   96
+// Annotated:        96/96
 // Exempt:           187
-// Human-reviewed:   0/95
+// Human-reviewed:   0/96
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         31/31
 // Resource impact:  3/10 max
-// Unverified:       95
+// Unverified:       96
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -1498,7 +1498,7 @@ internal sealed class JsCellLowering
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=7E6A1C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=2EDFB5
     // Broiler-Falsified-If: an instruction is written as another, or its operands are taken in another order
     // Broiler-Human:        PENDING
     private void Instruction(int pc, ref int next)
@@ -1697,7 +1697,7 @@ internal sealed class JsCellLowering
             case JsOpcode.ShiftLeft: Binary(pc, ref next, UbcCellOperation.ShiftLeft, JsCellRoutine.ShiftLeft); return;
             case JsOpcode.ShiftRight: Binary(pc, ref next, UbcCellOperation.ShiftRight, JsCellRoutine.ShiftRight); return;
             case JsOpcode.ShiftRightUnsigned: Binary(pc, ref next, UbcCellOperation.ShiftRightUnsigned, JsCellRoutine.ShiftRightUnsigned); return;
-            case JsOpcode.InstanceOf: Binary(pc, ref next, UbcCellOperation.None, JsCellRoutine.InstanceOf); return;
+            case JsOpcode.InstanceOf: Descends(pc, ref next); return;
             case JsOpcode.In: Binary(pc, ref next, UbcCellOperation.None, JsCellRoutine.In); return;
             case JsOpcode.LessThan: Compared(pc, ref next, UbcCellOperation.Less, JsCellRoutine.LessThan); return;
             case JsOpcode.LessThanOrEqual: Compared(pc, ref next, UbcCellOperation.LessOrEqual, JsCellRoutine.LessThanOrEqual); return;
@@ -2313,6 +2313,33 @@ internal sealed class JsCellLowering
         Made(aim);
     }
 
+    /// <summary>Whether a value descends from what a function makes, which the instruction's site knows for the layouts it met.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=9874E8
+    // Broiler-Human:        PENDING
+    private void Descends(int pc, ref int next)
+    {
+        LoadLate(places.Count, pc);
+        var site = Site(-1);
+        var aim = Towards(pc, ref next, places.Count - 2);
+        var whose = Pop();
+        var subject = Pop();
+        operands.Add([subject, whose]);
+        var step = new UbcCellStep
+        {
+            Kind = UbcCellKind.Call, Destination = aim.Cell, Routine = (int)JsCellRoutine.InstanceOf, At = Pair(pc, aim.Cell), Operands = Pair(operands.Count - 1, site),
+        };
+
+        if (Names(subject) && Names(whose) && Stands(subject) is { } one && Stands(whose) is { } other)
+        {
+            step.Kind = UbcCellKind.Descends;
+            step.Places = [one, other];
+            step.Slot = site;
+        }
+
+        Emit(step);
+        Made(aim);
+    }
+
     /// <summary>What a truth is for: a jump, through any number of negations, or a value.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F660C7
     // Broiler-Human:        PENDING
@@ -2341,19 +2368,19 @@ internal sealed class JsCellLowering
         return true;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=9AA7BA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=52305F
     // Broiler-Falsified-If: the jump or the value has the sense of another comparison than the instruction's
     // Broiler-Human:        PENDING
     private void Compared(int pc, ref int next, UbcCellOperation operation, JsCellRoutine routine)
     {
-        // Whether a value is `undefined` or `null` is its tag's to say, where the comparison is strict.
-        if (routine is JsCellRoutine.StrictEquals or JsCellRoutine.StrictNotEquals && Constant(places[^1], out var tag))
+        // Whether a value is `undefined`, `null` or a truth is its cell's to say, where the comparison is strict.
+        if (routine is JsCellRoutine.StrictEquals or JsCellRoutine.StrictNotEquals && Plain(places[^1], out var tag, out var number) && tag != (byte)JsType.Number)
         {
-            Tagged(pc, ref next, tag, routine == JsCellRoutine.StrictEquals);
+            Tagged(pc, ref next, tag, number, routine == JsCellRoutine.StrictEquals);
             return;
         }
 
-        if (routine is JsCellRoutine.LooseEquals or JsCellRoutine.LooseNotEquals && Constant(places[^1], out _))
+        if (routine is JsCellRoutine.LooseEquals or JsCellRoutine.LooseNotEquals && IsNone(places[^1]))
         {
             None(pc, ref next, routine);
             return;
@@ -2367,6 +2394,7 @@ internal sealed class JsCellLowering
         }
 
         var computes = Computes(pc, operation);
+        var strict = (byte)(routine is JsCellRoutine.StrictEquals or JsCellRoutine.StrictNotEquals ? 1 : 0);
         var sense = true;
 
         if (Jumps(ref next, ref sense, out var target, out var after))
@@ -2377,7 +2405,7 @@ internal sealed class JsCellLowering
             Emit(
                 new UbcCellStep
                 {
-                    Kind = computes ? UbcCellKind.CompareJump : UbcCellKind.Call,
+                    Kind = computes ? UbcCellKind.CompareJump : UbcCellKind.Call, Tag = strict,
                     Operation = operation, Sense = sense, Destination = -1, Left = left, Right = right, Bits = bits, Then = Rest() + after,
                     Routine = (int)routine, At = Pair(pc, Answer(true, sense, 0)), Operands = told,
                 },
@@ -2389,7 +2417,7 @@ internal sealed class JsCellLowering
             Take(computes, out var left, out var right, out var bits, out var told);
             Emit(new UbcCellStep
             {
-                Kind = computes ? UbcCellKind.Compare : UbcCellKind.Call,
+                Kind = computes ? UbcCellKind.Compare : UbcCellKind.Call, Tag = strict,
                 Operation = operation, Sense = sense, Destination = aim.Cell, Left = left, Right = right, Bits = bits,
                 Routine = (int)routine, At = Pair(pc, Answer(false, sense, aim.Cell)), Operands = told,
             });
@@ -2445,9 +2473,9 @@ internal sealed class JsCellLowering
         Made(aim);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=757642
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=81DA3A
     // Broiler-Human:        PENDING
-    private void Tagged(int pc, ref int next, byte tag, bool same)
+    private void Tagged(int pc, ref int next, byte tag, ulong number, bool same)
     {
         // The constant is on top and stands for no load.
         LoadLate(places.Count, pc);
@@ -2459,17 +2487,18 @@ internal sealed class JsCellLowering
         }
 
         var jumps = Jumps(ref next, ref same, out var target, out var after);
+        var operation = tag == (byte)JsType.Boolean ? UbcCellOperation.Equal : UbcCellOperation.None;
         Add(Rest() + after);
 
         if (jumps)
         {
             HomeAll(places.Count - 1, pc);
-            Emit(new UbcCellStep { Kind = UbcCellKind.TagJump, Left = Pop(), Tag = tag, Sense = same }, target);
+            Emit(new UbcCellStep { Kind = UbcCellKind.TagJump, Left = Pop(), Tag = tag, Operation = operation, Bits = number, Sense = same }, target);
             return;
         }
 
         var aim = Towards(pc, ref next, places.Count - 1);
-        Emit(new UbcCellStep { Kind = UbcCellKind.IsTag, Left = Pop(), Tag = tag, Sense = same, Destination = aim.Cell });
+        Emit(new UbcCellStep { Kind = UbcCellKind.IsTag, Left = Pop(), Tag = tag, Operation = operation, Bits = number, Sense = same, Destination = aim.Cell });
         Made(aim);
     }
 
@@ -2477,20 +2506,9 @@ internal sealed class JsCellLowering
     // Broiler-Human:        PENDING
     private static int Answer(bool jumps, bool sense, int made) => jumps ? (sense ? -2 : -3) : sense ? made : ~made - 8;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0FBB92
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A767AF
     // Broiler-Human:        PENDING
-    private static bool Constant(int place, out byte tag)
-    {
-        tag = 0;
-
-        if (place >= 0 || place == JsPlace.None || JsPlace.KindOf(place) is not (JsPlace.Undefined or JsPlace.Null))
-        {
-            return false;
-        }
-
-        tag = JsPlace.KindOf(place) == JsPlace.Undefined ? (byte)JsType.Undefined : (byte)JsType.Null;
-        return true;
-    }
+    private static bool IsNone(int place) => place < 0 && place != JsPlace.None && JsPlace.KindOf(place) is JsPlace.Undefined or JsPlace.Null;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=571C48
     // Broiler-Human:        PENDING

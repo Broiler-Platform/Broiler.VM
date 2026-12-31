@@ -774,11 +774,18 @@ internal class JsObject
     internal void ShareSymbols(List<(JsSymbol Key, JsProperty Property)> list) => (symbols, sharesSymbols) = (list, true);
 
     // The list to change, which is this object's alone.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=A7A844
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=426958
     // Broiler-Falsified-If: a Symbol-keyed property set on one object, or deleted from it, changes another's
     // Broiler-Human:        PENDING
     private List<(JsSymbol Key, JsProperty Property)> OwnSymbols()
     {
+        if (watched)
+        {
+            // A function says by one of them what is an instance of it.
+            Unwatch();
+            JsShape.Advance();
+        }
+
         if (symbols is null || sharesSymbols)
         {
             (symbols, sharesSymbols) = ([.. symbols ?? []], false);
