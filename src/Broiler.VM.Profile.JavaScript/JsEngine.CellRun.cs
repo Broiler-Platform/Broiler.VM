@@ -841,16 +841,37 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, index < act.Arguments.Length ? act.Arguments[index] : JsValue.Undefined);
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=8ECC66
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=29B5EE
         // Broiler-Human:        PENDING
         internal nint NewObject(long fuel, long at, long operands)
         {
             var act = Arrive(fuel, (int)at);
             memory.Prepare(0);
-            var shape = JsObject.RootUnder(realm.ObjectPrototype, JsShapeKind.Plain);
-            var room = shape.Expect((int)(operands >> 32));
-            Made(act, at, memory.NewPlain(shape, room));
-            RememberMaking(act, (int)operands, memory.NumberOf(shape), room, *(uint*)(shared + UbcShared.Domain));
+            var root = JsObject.RootUnder(realm.ObjectPrototype, JsShapeKind.Plain);
+            var members = act.Operands[(int)(operands >> 32)];
+            JsShape? shape = root;
+
+            // What objects came to have that began with these members says how much space this one needs. Before the first of them there is no such shape, and the site is not told yet.
+            for (var member = 0; member < members.Length && shape is not null; member++)
+            {
+                shape = shape.Known(act.Names[members[member]]);
+            }
+
+            if (shape is null && *(int*)(SiteAt(act, (int)operands) + Misses) > 1)
+            {
+                shape = root;
+            }
+
+            var room = shape?.Expect(ReferenceEquals(shape, root) ? JsShape.RoomiestBare : JsShape.Roomiest) ?? JsShape.Room(members.Length);
+            Made(act, at, memory.NewPlain(root, room));
+
+            if (shape is null)
+            {
+                Miss(SiteAt(act, (int)operands));
+                return 1;
+            }
+
+            RememberMaking(act, (int)operands, memory.NumberOf(root), room, *(uint*)(shared + UbcShared.Domain));
             return 1;
         }
 
@@ -1466,7 +1487,7 @@ internal sealed unsafe partial class JsEngine
         }
 
         // The object a construction makes, before its function runs.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E6D93D
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=90A09A
         // Broiler-Human:        PENDING
         private ulong Make(View act, in JsValue callee, int site)
         {
@@ -1481,7 +1502,7 @@ internal sealed unsafe partial class JsEngine
 
             var prototype = engine.GetNamed(in callee, act.Program, act.Pc, "prototype");
             var shape = JsObject.RootUnder(prototype.IsObject ? prototype.AsObject() : engine.FunctionRealm(callee).ObjectPrototype, JsShapeKind.Plain);
-            var room = shape.Expect(0);
+            var room = shape.Expect(JsShape.Roomiest);
             var made = memory.NewPlain(shape, room);
 
             if (prototype.IsObject && callee.AsObjectOrNull() is JsScriptFunction function && function.FindData("prototype", out _) >= 0)

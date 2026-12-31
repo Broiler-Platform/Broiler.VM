@@ -1052,27 +1052,23 @@ internal sealed class JsCellLowering
         stamps.Add(passed + own);
     }
 
-    // How many members the object literal that was just begun is given by name one after another, as far as can be seen without following its values.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=BAA64C
+    // The names of the members the object literal that was just begun is given one after another, as far as can be seen without following its values. It stands above so many operands.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=6AB32C
     // Broiler-Human:        PENDING
-    private int Members(int pc)
+    private int[] Members(int pc, int below)
     {
-        var members = 0;
+        var members = new List<int>();
 
-        for (var steps = 0; pc < end && !leads[pc - first] && steps < 256; steps++, pc = Next(pc))
+        // What it is given stands on it when it is, and it is gone once there is nothing above those that stood there before.
+        for (var steps = 0; pc < end && !leads[pc - first] && steps < 256 && plan.HeightAt(pc) > below; steps++, pc = Next(pc))
         {
-            switch (At(pc))
+            if (At(pc) == JsOpcode.DefineField && plan.HeightAt(pc) == below + 2)
             {
-                case JsOpcode.DefineField:
-                    members++;
-                    break;
-
-                case JsOpcode.Return or JsOpcode.StoreScoped or JsOpcode.InitialiseScoped or JsOpcode.StoreGlobal or JsOpcode.Pop:
-                    return Math.Min(members, 14);
+                members.Add(Operand(pc));
             }
         }
 
-        return Math.Min(members, 14);
+        return [.. members];
     }
 
     /// <summary>A site for an instruction with a name, or for one with an index, whose name is minus one.</summary>
@@ -1498,7 +1494,7 @@ internal sealed class JsCellLowering
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=2EDFB5
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=43E219
     // Broiler-Falsified-If: an instruction is written as another, or its operands are taken in another order
     // Broiler-Human:        PENDING
     private void Instruction(int pc, ref int next)
@@ -1735,12 +1731,13 @@ internal sealed class JsCellLowering
             case JsOpcode.NewObject:
                 {
                     LoadLate(places.Count, pc);
+                    operands.Add(Members(next, places.Count));
                     var aim = Towards(pc, ref next, places.Count);
                     var site = Site(-1);
                     Emit(new UbcCellStep
                     {
                         Kind = UbcCellKind.Make, Destination = aim.Cell, Slot = site, Routine = (int)JsCellRoutine.NewObject, At = Pair(pc, aim.Cell),
-                        Operands = Pair(site, Members(next)),
+                        Operands = Pair(site, operands.Count - 1),
                     });
                     Made(aim);
                     return;
