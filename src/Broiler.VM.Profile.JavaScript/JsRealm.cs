@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   25
-// Annotated:        25/25
-// Exempt:           27
-// Human-reviewed:   0/25
+// Relevant units:   27
+// Annotated:        27/27
+// Exempt:           30
+// Human-reviewed:   0/27
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  3/10 max
-// Unverified:       25
+// Unverified:       27
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -120,18 +120,66 @@ internal sealed class JsEnumerator : JsObject
 internal sealed class JsIteratorRecord : JsObject
 {
     /// <summary>Creates a record over an iterator object and the <c>next</c> read off it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=46425A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=86A287
     // Broiler-Human:        PENDING
     internal JsIteratorRecord(JsValue iterator, JsValue next) : base(null, "Iterator")
     {
-        Iterator = iterator;
+        this.iterator = iterator;
         Next = next;
     }
 
-    /// <summary>The iterator object the guest's <c>[Symbol.iterator]</c> answered with.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=DA1E9E
+    /// <summary>
+    /// Creates a record over an array whose iteration is its realm's own in both halves (<see cref="JsRealm.ArrayIterationIsIntrinsic"/>), by the <c>next</c> that realm made: a position in the array
+    /// stands for the iterator, which nobody can tell from one before something asks for the object.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=417635
     // Broiler-Human:        PENDING
-    internal JsValue Iterator { get; }
+    internal JsIteratorRecord(JsArray array, JsValue next) : base(null, "Iterator")
+    {
+        Array = array;
+        Next = next;
+    }
+
+    private JsValue iterator;
+
+    /// <summary>The array that is iterated without an iterator, or null.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=93B7ED
+    // Broiler-Human:        PENDING
+    internal JsArray? Array { get; private set; }
+
+    /// <summary>The index of the element the next step is about.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7CADCD
+    // Broiler-Human:        PENDING
+    internal uint At { get; set; }
+
+    /// <summary>Whether a step has found the end, or thrown, after which the iterator answers that it is done whatever becomes of the array.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=EA1150
+    // Broiler-Human:        PENDING
+    internal bool Over { get; set; }
+
+    /// <summary>The iterator object the guest's <c>[Symbol.iterator]</c> answered with, or the one that stands where the record does in its array, made when it is first asked for.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=ECC592
+    // Broiler-Human:        PENDING
+    internal JsValue Iterator
+    {
+        get
+        {
+            if (Array is { } array)
+            {
+                var made = ((JsNativeFunction)Next.AsObject()).Realm!.CreateIndexedIterator(JsValue.Object(array), JsRealm.IndexedIteratorKind.Value, At);
+
+                if (Over)
+                {
+                    made.Step = null;
+                }
+
+                iterator = JsValue.Object(made);
+                Array = null;
+            }
+
+            return iterator;
+        }
+    }
 
     /// <summary>
     /// The <c>next</c> method, read ONCE when the record was made.

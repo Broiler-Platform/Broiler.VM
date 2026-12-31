@@ -15,12 +15,12 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 344 |
 | Files carrying an annotation | 344 |
-| Code units | 12218 |
-| Relevant | 6852 |
-| Exempt by predicate | 5366 |
-| Annotated | 6852 of 6852 (100%) |
-| Human reviewed | 0 of 6852 (0%) |
-| Unverified | 6852 |
+| Code units | 12229 |
+| Relevant | 6859 |
+| Exempt by predicate | 5370 |
+| Annotated | 6859 of 6859 (100%) |
+| Human reviewed | 0 of 6859 (0%) |
+| Unverified | 6859 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6852 |
+| HUMAN_PENDING | 6859 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5366 |
+| EXEMPT | 5370 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1100 |
-| Low | 7258 |
+| Low | 7268 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -51,8 +51,8 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | None | 9 |
 | Low | 1786 |
-| Medium | 4767 |
-| High | 1594 |
+| Medium | 4772 |
+| High | 1599 |
 | Critical | 240 |
 | *not annotated* | 0 |
 
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.4 / 10 |
-| Units scored | 6852 |
+| Units scored | 6859 |
 
 ## High-security review areas
 
@@ -890,6 +890,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsEngine.depthUsed` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.ChargeDepth()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.ReleaseDepth()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.ReleaseKept()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.TryPayCalls(int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.LeaveCall()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.ExecuteCall(JsScriptFunction, JsCodeUnit, JsEnvironment, JsValue, JsValue[], JsValue, JsCell?)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
@@ -1011,6 +1012,8 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsEngine.ReadSuper(JsScriptFunction?, JsValue, JsCell?, ref JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.WriteSuper(JsScriptFunction?, JsValue, JsCell?, JsValue, JsValue, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.PrivateName(JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.IsOwnStep(JsIteratorRecord)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Iteration.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.StepsOwn(JsIteratorRecord, out JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Iteration.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.DrainJobs()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Jobs.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.StepOneJob(out JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Jobs.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.DropPendingJobs()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Jobs.cs` - Security=High, human line PENDING
@@ -1386,6 +1389,8 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsRealm.SetupDynamic()` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Dynamic.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsRealm.FromSourceOrRefuse(JsEngine, JsValue[], string, string)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Dynamic.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsRealm.FromSource(JsEngine, JsValue[], string)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Dynamic.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsRealm.TryStep(JsEngine, JsBuiltinIterator, out JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Iterator.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsRealm.ArrayIteratorsMayReturn()` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Iterator.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsLexicalBinding.cell` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Lexical.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsLexicalBinding.Move(JsMemory, void*)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Lexical.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsRealm.PromiseSchedule(JsEngine, JsPromiseReaction, JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsRealm.Promise.cs` - Security=High, human line PENDING
@@ -1905,8 +1910,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 1990 |
-| Units required to carry one | 1834 |
+| Units carrying a criterion | 1995 |
+| Units required to carry one | 1839 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -1933,13 +1938,13 @@ that the rule is reviewable in one place rather than in several hundred.
 
 | Case | Units |
 |---|---:|
-| TrivialPropertyOrAccessor | 1690 |
+| TrivialPropertyOrAccessor | 1693 |
 | ParameterAssigningConstructor | 146 |
 | TrivialExpressionBodiedMember | 78 |
 | CompilerSuppliedRecordOrEnumMember | 22 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 1131 |
+| FieldDeclaringStorage | 1132 |
 | EnumMemberOfADeclaredVocabulary | 2116 |
 | DeclaredInSource | 63 |
 
@@ -2022,7 +2027,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-12218 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12229 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in

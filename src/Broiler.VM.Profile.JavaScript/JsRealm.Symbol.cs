@@ -429,12 +429,12 @@ internal sealed partial class JsRealm
         Entry = 2,
     }
 
-    /// <summary>Builds an iterator over anything with a <c>length</c> and indexed properties.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=A2CBCE
+    /// <summary>Builds an iterator over anything with a <c>length</c> and indexed properties, which begins at an index.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=899C69
     // Broiler-Human:        PENDING
-    internal JsObject CreateIndexedIterator(JsValue target, IndexedIteratorKind kind)
+    internal JsBuiltinIterator CreateIndexedIterator(JsValue target, IndexedIteratorKind kind, uint from = 0)
     {
-        var at = 0u;
+        var at = from;
 
         // THE STEP IS THE WHOLE OF WHAT DIFFERS BETWEEN KINDS; `next` itself is
         // `%ArrayIteratorPrototype%.next`, shared, and the brand check, the latch and the result

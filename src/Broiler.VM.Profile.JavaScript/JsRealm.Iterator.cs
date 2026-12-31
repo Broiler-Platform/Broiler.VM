@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   16
-// Annotated:        16/16
+// Relevant units:   18
+// Annotated:        18/18
 // Exempt:           13
-// Human-reviewed:   0/16
+// Human-reviewed:   0/18
 // IP risk:          Low
-// Security risk:    Medium
-// Criteria:         0/0
+// Security risk:    High
+// Criteria:         2/2
 // Resource impact:  3/10 max
-// Unverified:       16
+// Unverified:       18
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -121,17 +121,18 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>One kind-specific prototype: a branded <c>next</c> and the kind's tag.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=259EC0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=219EDF
     // Broiler-Human:        PENDING
     private JsObject IteratorKind(string tag)
     {
         var prototype = new JsObject(IteratorPrototype);
 
-        Method(prototype, "next", 0, (engine, thisValue, arguments) =>
+        var next = new JsNativeFunction(this, FunctionPrototype, "next", 0, (engine, thisValue, arguments) =>
         {
             _ = arguments;
             return engine.Realm.BuiltinIteratorNext(engine, thisValue, tag);
-        });
+        }) { Steps = tag };
+        prototype.SetOwnProperty("next", JsProperty.Data(JsValue.Object(next), JsPropertyAttributes.Writable | JsPropertyAttributes.Configurable));
 
         // NOT WRITABLE, NOT ENUMERABLE, CONFIGURABLE: the descriptor every kind's tag has, and the
         // one the realm's other tags already use.
@@ -195,7 +196,7 @@ internal sealed partial class JsRealm
     /// that re-enters <c>next</c> is simply answered (<see cref="JsBuiltinIterator.Resumable"/>).
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=8AE00F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=0ADA96
     // Broiler-Human:        PENDING
     private JsValue BuiltinIteratorNext(JsEngine engine, JsValue thisValue, string tag)
     {
@@ -211,11 +212,23 @@ internal sealed partial class JsRealm
             return engine.ThrowTypeError(tag + " is already running");
         }
 
+        return JsValue.Object(IteratorResult(TryStep(engine, iterator, out var value) ? value : JsValue.Undefined, done: iterator.Step is null));
+    }
+
+    /// <summary>
+    /// Takes one step of an iterator of the engine's own that is in the middle of none, as its <c>next</c> does: false at its end, where <see cref="JsBuiltinIterator.Step"/> is gone from then on.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=267B8B
+    // Broiler-Falsified-If: it charges for a step otherwise than the function does, or leaves the iterator in another state
+    // Broiler-Human:        PENDING
+    internal static bool TryStep(JsEngine engine, JsBuiltinIterator iterator, out JsValue value)
+    {
         engine.Charge(1);
+        value = JsValue.Undefined;
 
         if (iterator.Step is not { } step)
         {
-            return JsValue.Object(IteratorResult(JsValue.Undefined, done: true));
+            return false;
         }
 
         iterator.Running = !iterator.Resumable;
@@ -239,10 +252,29 @@ internal sealed partial class JsRealm
         {
             // THE STEP IS DROPPED, which is the latch and also lets go of what it was walking.
             iterator.Step = null;
-            return JsValue.Object(IteratorResult(JsValue.Undefined, done: true));
+            return false;
         }
 
-        return JsValue.Object(IteratorResult(answer.Value, done: false));
+        value = answer.Value;
+        return true;
+    }
+
+    /// <summary>Whether anything that <c>%ArrayIteratorPrototype%</c> is or inherits from may have a <c>return</c>, which is asked for when an iteration is left early.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=7A0BA4
+    // Broiler-Falsified-If: it answers false while a lookup of the name on an iterator of an array would find something or run guest code
+    // Broiler-Human:        PENDING
+    internal bool ArrayIteratorsMayReturn()
+    {
+        for (var holder = ArrayIteratorPrototype; holder is not null; holder = holder.Prototype)
+        {
+            // Only of an ordinary object do its own properties say that there is none.
+            if (holder.GetType() != typeof(JsObject) || holder.HasOwnProperty("return"))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   26
-// Annotated:        26/26
+// Relevant units:   27
+// Annotated:        27/27
 // Exempt:           4
-// Human-reviewed:   0/26
+// Human-reviewed:   0/27
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         17/15
+// Criteria:         18/16
 // Resource impact:  5/10 max
-// Unverified:       26
+// Unverified:       27
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -239,22 +239,31 @@ internal sealed partial class JsEngine
         depthUsed++;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F1A138
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=79ABC0
     // Broiler-Falsified-If: a level is given back twice, or kept once no call stands
     // Broiler-Human:        PENDING
     private void ReleaseDepth()
     {
         depthUsed--;
 
-        if (depthUsed == 0 || depthHeld - depthUsed > DepthKept)
+        if ((depthUsed == 0 && !defers) || depthHeld - depthUsed > DepthKept)
         {
-            var kept = Math.Max(depthUsed, depthFloor);
+            ReleaseKept();
+        }
+    }
 
-            if (depthHeld > kept)
-            {
-                meter.ReportReleased(VmBudgetDimension.CallDepth, (ulong)(depthHeld - kept));
-                depthHeld = kept;
-            }
+    // Gives back the levels that are kept for calls to come: there are none to come once the outermost run is over.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=54B885
+    // Broiler-Falsified-If: a level is given back that a call or a run still has
+    // Broiler-Human:        PENDING
+    private void ReleaseKept()
+    {
+        var kept = Math.Max(depthUsed, depthFloor);
+
+        if (depthHeld > kept)
+        {
+            meter.ReportReleased(VmBudgetDimension.CallDepth, (ulong)(depthHeld - kept));
+            depthHeld = kept;
         }
     }
 

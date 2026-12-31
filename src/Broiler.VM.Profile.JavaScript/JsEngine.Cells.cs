@@ -134,7 +134,7 @@ internal sealed partial class JsEngine
         return RunCells(program, unit, frame.Scopes[^1], frame.Scopes.Count, thisValue, beside, act.Stack, act.Sp, act.Pc, flat: false);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=544843
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=A3E0E2
     // Broiler-Falsified-If: a frame of the run stands after it
     // Broiler-Human:        PENDING
     private JsValue RunCells(JsProgram program, int unit, JsEnvironment environment, int records, JsValue thisValue, JsFrameBeside beside, JsValue[] operands, int height, int pc,
@@ -167,6 +167,12 @@ internal sealed partial class JsEngine
         {
             defers = deferred;
             run.End();
+
+            if (!deferred)
+            {
+                ReleaseKept();
+            }
+
             cellRuns.Push(run);
 
             // A HOST THAT ASKS WHAT WAS COLLECTED asks the .NET collector, and our table must not hold what the guest let go of.

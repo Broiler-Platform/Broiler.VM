@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   59
 // Annotated:        59/59
-// Exempt:           48
+// Exempt:           49
 // Human-reviewed:   0/59
 // IP risk:          Low
 // Security risk:    High
@@ -386,6 +386,11 @@ internal sealed class JsNativeFunction : JsFunction
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=617886
     // Broiler-Human:        PENDING
     private readonly JsNativeBody? construct;
+
+    /// <summary>The kind of the engine's own iterators this is the <c>next</c> of, by the tag they are made with, or null for any other function.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1967E6
+    // Broiler-Human:        PENDING
+    internal string? Steps { get; init; }
 
     /// <summary>Creates a built-in.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=8318EF

@@ -100,7 +100,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Runs <paramref name="root"/> from <paramref name="pc"/> to its end, its operands below <paramref name="sp"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=4DAE1A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=24E75A
     // Broiler-Falsified-If: a frame this run pushed still stands when it returns or throws
     // Broiler-Human:        PENDING
     internal void RunRows(JsActivation root, int pc, int sp)
@@ -145,6 +145,11 @@ internal sealed partial class JsEngine
             while (!ReferenceEquals(top, root))
             {
                 top = Pop(top);
+            }
+
+            if (!deferred)
+            {
+                ReleaseKept();
             }
         }
     }
