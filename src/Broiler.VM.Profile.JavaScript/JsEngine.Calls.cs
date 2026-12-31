@@ -218,7 +218,7 @@ internal sealed partial class JsEngine
     // Broiler-Human:        PENDING
     private const int DepthKept = 32;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=6CD031
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=DD3581
     // Broiler-Falsified-If: a level the meter refuses is entered
     // Broiler-Human:        PENDING
     private void ChargeDepth()
@@ -227,6 +227,8 @@ internal sealed partial class JsEngine
         {
             if (!meter.TryCharge(VmBudgetDimension.CallDepth, 1))
             {
+                // Where the fuel for what led here is not there either, that came first.
+                Settle();
                 throw new JsAbort(JsAbortKind.Exhausted, "the call-depth ceiling was reached");
             }
 

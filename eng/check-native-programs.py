@@ -7,8 +7,10 @@
 
 Each program runs once in either form. The two have to print the same, end the same way and execute the same number of
 instructions. For every third program that ends, the smallest allowance of fuel the bytecode form completes on is found, and the
-native form has to complete on it and be refused on one less (`--fuel-every`). Each runs once more with the instance's memory collected at
-every routine and written over (`--stress-every`), and has to say the same.
+native form has to complete on it and be refused on one less (`--fuel-every`). For some lines it prints, the smallest allowance is found on
+which the interpreter that charges every instruction by itself comes to them, and either form has to print them on that one and not on one
+less; where typed bodies make the two take other instructions than the interpreter, the native form is held to the bytecode form. Each runs
+once more with the instance's memory collected at every routine and written over (`--stress-every`), and has to say the same.
 
 The programs of src/tests/forms/frames are compared as those made at random are, what they come to included. The programs of
 src/tests/forms/diagnostics run in both forms too: stacks and uncaught errors have to be the same, and the clock has to end what does
@@ -29,6 +31,9 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLI = "Broiler.VM.Composition.JavaScript.Cli"
 FUEL = 30_000_000
+
+# Of how many lines of a program the allowance is looked for that it takes to come to them.
+LINES = 6
 
 CONST=['0','1','2','-1','0.5','1e21','-0','NaN','Infinity','4294967296','2147483648','3','7','255']
 ARGS=['0','1','-3','2.5','NaN','-0','1e10','"5"','"x"','undefined','null','true','5n','{valueOf(){return 4}}','[7]','()=>1']
@@ -832,6 +837,31 @@ def compare(host, seed, folder, every, stress):
     why, one = judge(host, program, every and turn % every == 0, stress and turn % stress == 0)
     return seed, text, why, one[1].count("\n"), "SyntaxError" in one[2][:200]
 
+def early(host, program, one, enough):
+    """Which form prints a line on another allowance than the interpreter that charges every instruction by itself, or none: what has run is paid for before anybody can see what it did."""
+    lines, low = one[1].count("\n"), 1
+    forms = ["--no-ubc", "--ubc", "--native"]
+
+    # Typed bodies have instructions of their own, and may take more or fewer than the interpreter does.
+    if run(host, "--no-ubc", program, enough)[:2] != one[:2] or run(host, "--no-ubc", program, enough - 1)[:2] == one[:2]:
+        forms = forms[1:]
+
+    for line in sorted(random.Random(enough).sample(range(1, lines + 1), min(LINES, lines))):
+        high = enough
+
+        while low < high:
+            middle = (low + high) // 2
+            low, high = (low, middle) if run(host, forms[0], program, middle)[1].count("\n") >= line else (middle + 1, high)
+
+        for fuel in (max(low - 1, 1), low):
+            said = run(host, forms[0], program, fuel)[:2]
+
+            for form in forms[1:]:
+                if run(host, form, program, fuel)[:2] != said:
+                    return f"stopped on {fuel}, where {forms[0]} {'prints' if fuel == low else 'is about to print'} its line {line}, {form} had not printed the same"
+
+    return None
+
 def judge(host, program, smallest, stressed, most=4_000_000):
     """Why the two forms do not agree about a program, or none; and what it is in bytecode."""
     one, two = run(host, "--ubc", program), run(host, "--native", program)
@@ -855,6 +885,8 @@ def judge(host, program, smallest, stressed, most=4_000_000):
                 why = f"native did not complete on {low}, the smallest fuel bytecode completes on"
             elif run(host, "--native", program, low - 1)[:2] == one[:2]:
                 why = f"native completed on less than {low}, the smallest fuel bytecode completes on"
+            else:
+                why = early(host, program, one, low)
 
     if why is None and stressed:
         # What nothing roots is collected at every routine and written over, and the program has to say the same.

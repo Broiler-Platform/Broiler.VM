@@ -270,7 +270,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Instructions.cs` | 35 | 35 | 0 | 35 | Low | High | 5/5 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Iteration.cs` | 9 | 9 | 0 | 9 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Jobs.cs` | 6 | 6 | 0 | 6 | Low | High | 3/3 |
-| `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` | 24 | 20 | 4 | 20 | Low | High | 8/8 |
+| `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` | 24 | 20 | 4 | 20 | Low | High | 9/9 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Modules.cs` | 15 | 15 | 0 | 15 | Low | High | 8/8 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Operators.cs` | 18 | 18 | 0 | 18 | Low | High | 7/7 |
 | `src/Broiler.VM.Profile.JavaScript/JsEngine.Properties.cs` | 26 | 24 | 2 | 24 | Low | High | 2/2 |
@@ -2102,7 +2102,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: it is above the levels in use when the engine is not running
 - `Broiler.VM.Profile.JavaScript.JsEngine.depthUsed` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `E3AEBB`, PENDING
   - Falsified if: it is not the number of calls that stand
-- `Broiler.VM.Profile.JavaScript.JsEngine.ChargeDepth()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `6CD031`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.ChargeDepth()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `DD3581`, PENDING
   - Falsified if: a level the meter refuses is entered
 - `Broiler.VM.Profile.JavaScript.JsEngine.ReleaseDepth()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, Spec=none cited, `F1A138`, PENDING
   - Falsified if: a level is given back twice, or kept once no call stands
@@ -2178,7 +2178,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: the run around this one goes on with what this one shared
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Moved(byte*)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `F38388`, PENDING
   - Falsified if: the engine counts another depth than there are frames, or runs under another function's referrer
-- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Raise(Exception)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `4985FA`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.Raise(Exception)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `291BB9`, PENDING
   - Falsified if: a throw is caught by a handler that does not cover where its frame stood
 - `Broiler.VM.Profile.JavaScript.JsEngine.JsCellRun.TryLand(byte*, int, JsValue, bool)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.CellRun.cs` - Security=High, Spec=none cited, `7743A5`, PENDING
   - Falsified if: a frame goes on in another scope than its handler's
@@ -2352,8 +2352,10 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a normalization or case mapping charges through it a total, or exhausts at a point, other than this engine's own charge for the same text did before SJL-7.4
 - `Broiler.VM.Profile.JavaScript.JsEngine.SegmentationCharge` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` - Security=High, Spec=none cited, `06F2B2`, PENDING
   - Falsified if: a segmentation reads a code point it has not charged for through this meter
-- `Broiler.VM.Profile.JavaScript.JsEngine.ChargeHostCrossing(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` - Security=High, Spec=none cited, `62A22B`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.ChargeHostCrossing(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` - Security=High, Spec=none cited, `BA26C3`, PENDING
   - Falsified if: a crossing of the host surface completes without charging HostCalls
+- `Broiler.VM.Profile.JavaScript.JsEngine.Charge(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` - Security=High, Spec=none cited, `9B5282`, PENDING
+  - Falsified if: a host sees what an instruction did that the allowance does not reach
 - `Broiler.VM.Profile.JavaScript.JsEngine.RetainOrAbort(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` - Security=High, Spec=none cited, `13932D`, PENDING
   - Falsified if: a retention the LiveBytes ceiling refuses returns normally or leaves the allocation to happen
 - `Broiler.VM.Profile.JavaScript.JsEngine.GiveBack(ulong)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Metering.cs` - Security=High, Spec=none cited, `2EE0F1`, PENDING
@@ -2446,12 +2448,12 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: the entry it writes is dated before the lookup it records
 - `Broiler.VM.Profile.JavaScript.JsEngine.owed` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `D0DC29`, PENDING
   - Falsified if: an engine answers its host with instructions run and never charged
-- `Broiler.VM.Profile.JavaScript.JsEngine.Settle()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `585425`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.Settle()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `6BD8BE`, PENDING
   - Falsified if: an instruction run is charged twice or not at all
-- `Broiler.VM.Profile.JavaScript.JsEngine.RunRows(JsActivation, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `AD26FE`, PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.RunRows(JsActivation, int, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `5F5CBE`, PENDING
   - Falsified if: a frame this run pushed still stands when it returns or throws
-- `Broiler.VM.Profile.JavaScript.JsEngine.Handled(JsActivation, JsActivation)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `EE5F31`, PENDING
-  - Falsified if: it answers false while a handler of the run covers the instruction its frame stands at
+- `Broiler.VM.Profile.JavaScript.JsEngine.Handled(JsActivation, JsActivation)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `E46814`, PENDING
+  - Falsified if: it answers false while a handler of the run covers the instruction its frame stands at, or while the run owes anything
 - `Broiler.VM.Profile.JavaScript.JsEngine.Return(JsActivation, int)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `74DF32`, PENDING
   - Falsified if: an activation a frame still runs is given to another call
 - `Broiler.VM.Profile.JavaScript.JsEngine.Push(JsActivation, JsScriptFunction, JsValue, ReadOnlySpan<JsValue>, JsValue, JsObject?)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Rows.cs` - Security=High, Spec=none cited, `52F858`, PENDING

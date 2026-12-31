@@ -260,9 +260,9 @@ internal sealed unsafe partial class JsEngine
         /// <summary>What every routine that can fail begins with: the frame it works for, the instruction, and the fuel that ran up before it.</summary>
         /// <remarks>
         /// <b>One comparison finds everything that is not so every time.</b> The view forgets its frame where a collection is due, so that a routine which finds the frame it
-        /// left has nothing else to ask. What entering frames has cost is added when fuel is settled.
+        /// left has nothing else to ask.
         /// </remarks>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4A97FA
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=CAA80F
         // Broiler-Human:        PENDING
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private View Arrive(long fuel, int pc, bool instruction = true)
@@ -276,7 +276,9 @@ internal sealed unsafe partial class JsEngine
             }
 
             act.Pc = pc;
-            var owed = engine.owed + fuel;
+
+            // What entering frames has cost is taken here too: whatever the routine settles before a host can see something has to be all there is.
+            var owed = engine.owed + fuel + Entering();
             engine.owed = owed;
 
             if (counts is not null)
@@ -337,11 +339,11 @@ internal sealed unsafe partial class JsEngine
         }
 
         // The instruction itself is not settled before it has run: a throw out of it leaves it to whoever catches it.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=635CAA
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=34FBB6
         // Broiler-Human:        PENDING
         private void Pay()
         {
-            engine.owed += Entering() - Unsure;
+            engine.owed -= Unsure;
             engine.Settle();
             engine.owed = Unsure;
             memory.Look();
@@ -378,7 +380,7 @@ internal sealed unsafe partial class JsEngine
         // ---- a failure -----------------------------------------------------------------------------
 
         /// <summary>Finds who catches what a routine threw, and answers where the run goes on, or zero when nobody here does.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=4985FA
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=291BB9
         // Broiler-Falsified-If: a throw is caught by a handler that does not cover where its frame stood
         // Broiler-Human:        PENDING
         internal nint Raise(Exception raised)
@@ -387,8 +389,6 @@ internal sealed unsafe partial class JsEngine
             {
                 if (ahead != 0)
                 {
-                    // The step counted instructions behind the load that threw, and those have not run.
-                    engine.owed -= ahead;
                     counts?.CountEmitted(unchecked((ulong)-(long)ahead));
                     ahead = 0;
                 }
@@ -426,8 +426,8 @@ internal sealed unsafe partial class JsEngine
 
         private int landed;
 
-        // Whether a frame of the run catches a throw out of the one on top. If none does, what is owed is taken without a word: the throw is what is reported.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A5309A
+        // Whether a frame of the run catches a throw out of the one on top. If none does the throw leaves the run, unless what ran before it cannot be paid for: that is how the run ends then.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4A4BAF
         // Broiler-Human:        PENDING
         private bool Handled(byte* frame)
         {
@@ -442,8 +442,7 @@ internal sealed unsafe partial class JsEngine
 
                 if (frame == root)
                 {
-                    _ = engine.meter.TryCharge(Broiler.VM.Abstractions.VmBudgetDimension.Fuel, (ulong)Math.Max(engine.owed, 0));
-                    engine.owed = 0;
+                    engine.Settle();
                     return false;
                 }
 
@@ -518,7 +517,7 @@ internal sealed unsafe partial class JsEngine
             Elsewhere(act, place, out value);
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2BF349
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9C05B1
         // Broiler-Human:        PENDING
         private void Elsewhere(View act, int place, out JsValue value)
         {
@@ -532,10 +531,11 @@ internal sealed unsafe partial class JsEngine
                 case JsPlace.Constant: value = act.Program.Constants[JsPlace.PayloadOf(place)]; return;
             }
 
-            // The load is an instruction of its own, and is the one that throws.
+            // The load is an instruction of its own, and is the one that throws. The step counted those behind it too, which are not owed before it has an answer.
             var pc = act.Pc;
             ref readonly var load = ref act.Loads[JsPlace.PayloadOf(place)];
             ahead = load.Ahead;
+            engine.owed -= load.Ahead;
             act.Pc = load.Pc;
             Done(load.Pc);
 
@@ -565,6 +565,7 @@ internal sealed unsafe partial class JsEngine
             }
 
             act.Pc = pc;
+            engine.owed += load.Ahead;
             ahead = 0;
         }
 

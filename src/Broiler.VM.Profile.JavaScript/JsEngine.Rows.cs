@@ -53,9 +53,9 @@ internal sealed partial class JsEngine
     /// What they come to is charged in the end whatever this is, and before anything a host can see. With <see cref="PollWindow"/> it stays far below the bound the profile declares for the work
     /// between two polls.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=088C9C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=10CE7F
     // Broiler-Human:        PENDING
-    private const long OwedMost = 1024;
+    private const long OwedMost = 4096;
 
     /// <summary>How many activations are kept for the calls to come.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=FECC0F
@@ -72,22 +72,22 @@ internal sealed partial class JsEngine
     // Broiler-Human:        PENDING
     private readonly Stack<JsActivation> spare = new();
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=585425
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=6BD8BE
     // Broiler-Falsified-If: an instruction run is charged twice or not at all
     // Broiler-Human:        PENDING
     private void Settle()
     {
-        var due = owed;
-        owed = 0;
-
-        if (due > 0)
+        // Below zero is what was charged already and has yet to run.
+        if (owed > 0)
         {
-            ChargeOnce((ulong)due);
+            var due = (ulong)owed;
+            owed = 0;
+            ChargeOnce(due);
         }
     }
 
     /// <summary>Runs <paramref name="root"/> from <paramref name="pc"/> to its end, its operands below <paramref name="sp"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=AD26FE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=5F5CBE
     // Broiler-Falsified-If: a frame this run pushed still stands when it returns or throws
     // Broiler-Human:        PENDING
     internal void RunRows(JsActivation root, int pc, int sp)
@@ -110,6 +110,9 @@ internal sealed partial class JsEngine
                 }
                 catch (JsThrow thrown) when (Handled(root, top))
                 {
+                    // Where what ran before the throw cannot be paid for, that is how the run ends.
+                    Settle();
+
                     while (!TryLand(top, top.Pc, thrown))
                     {
                         top = Pop(top);
@@ -131,11 +134,10 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>
-    /// Whether a frame of this run has a handler for a throw out of the one on top. Where none has, what the run
-    /// owes is charged.
+    /// Whether a throw out of the frame on top goes no further than this run: a frame of it has a handler, or what the run owes and is charged here where none has cannot be paid.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=EE5F31
-    // Broiler-Falsified-If: it answers false while a handler of the run covers the instruction its frame stands at
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E46814
+    // Broiler-Falsified-If: it answers false while a handler of the run covers the instruction its frame stands at, or while the run owes anything
     // Broiler-Human:        PENDING
     private bool Handled(JsActivation root, JsActivation top)
     {
@@ -148,9 +150,18 @@ internal sealed partial class JsEngine
 
             if (ReferenceEquals(top, root))
             {
-                // The throw leaves the run, and this is a filter: a refusal is the meter's to remember.
-                _ = meter.TryCharge(VmBudgetDimension.Fuel, (ulong)Math.Max(owed, 0));
-                owed = 0;
+                if (owed > 0)
+                {
+                    // This is a filter, and cannot end the run itself.
+                    if (!meter.TryCharge(VmBudgetDimension.Fuel, (ulong)owed))
+                    {
+                        return true;
+                    }
+
+                    sinceLastPoll += (ulong)owed;
+                    owed = 0;
+                }
+
                 return false;
             }
 

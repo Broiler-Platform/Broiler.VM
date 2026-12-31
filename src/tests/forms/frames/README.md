@@ -5,7 +5,8 @@
 
 Programs [`eng/check-native-programs.py`](../../../../eng/check-native-programs.py) runs in the bytecode form and in the native form of
 universal bytecode. What they print and what they come to have to be the same, and so have the instructions they execute, the smallest fuel
-they complete on, and what they say when the instance's memory is collected at every routine and written over.
+they complete on, what they had printed when they are stopped on less, and what they say when the instance's memory is collected at every
+routine and written over.
 
 They were written for the native forms the wide manifest had in the profile's own container, each for one way such a form's frames could go
 wrong: a throw past many of them, a generator resumed into the middle of a run of instructions, a getter or a proxy's trap that enters the

@@ -40,9 +40,9 @@ namespace Broiler.VM.Emitter.X86;
 internal sealed partial class X86CellEmitter
 {
     /// <summary>The uncharged fuel a jump backwards lets stand.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=28193C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E9AC73
     // Broiler-Human:        PENDING
-    private const int DebtThreshold = 1024;
+    private const int DebtThreshold = 4096;
 
     // The longest call out of emitted code with what decides where it goes on, and what jumps to it.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=067657

@@ -9,7 +9,7 @@
 // Human-reviewed:   0/20
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         8/8
+// Criteria:         9/9
 // Resource impact:  5/10 max
 // Unverified:       20
 //
@@ -171,11 +171,13 @@ internal sealed partial class JsEngine
     /// nothing.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=62A22B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=BA26C3
     // Broiler-Falsified-If: a crossing of the host surface completes without charging HostCalls
     // Broiler-Human:        PENDING
     internal void ChargeHostCrossing(ulong units)
     {
+        Settle();
+
         if (!meter.TryCharge(VmBudgetDimension.HostCalls, 1))
         {
             throw new JsAbort(JsAbortKind.Exhausted, "the host-call allowance is spent");
@@ -185,10 +187,21 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Charges fuel, aborting when the allowance is spent.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=4AFB70
+    /// <remarks>
+    /// <b>What a run still owes is charged with it.</b> Nothing a host can see happens without a charge of its own, so nothing is seen that instructions led to which are not paid for: the engine stops
+    /// at the same place whether it charges for each of them or for many in one.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=9B5282
+    // Broiler-Falsified-If: a host sees what an instruction did that the allowance does not reach
     // Broiler-Human:        PENDING
     internal void Charge(ulong units)
     {
+        if (owed > 0)
+        {
+            units += (ulong)owed;
+            owed = 0;
+        }
+
         while (units > PollWindow)
         {
             ChargeOnce(PollWindow);
