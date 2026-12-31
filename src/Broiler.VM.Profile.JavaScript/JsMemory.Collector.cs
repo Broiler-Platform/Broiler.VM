@@ -871,7 +871,7 @@ internal sealed unsafe partial class JsMemory
 
     // ---- giving back -------------------------------------------------------------------------------
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=558304
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D23A55
     // Broiler-Falsified-If: the rows of a program a frame or a block names are let go of
     // Broiler-Human:        PENDING
     private void Tables()
@@ -897,6 +897,7 @@ internal sealed unsafe partial class JsMemory
 
             programs.Remove(table.Program);
             tables[index] = null;
+            ForgetWays();
 
             if (ReferenceEquals(lastTable, table))
             {
@@ -917,7 +918,7 @@ internal sealed unsafe partial class JsMemory
     };
 
     // The numbers of shapes no block has are taken back, once no instruction remembers one.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=5747E8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=4D3AF7
     // Broiler-Falsified-If: a number is given out again while a block or an instruction names it
     // Broiler-Human:        PENDING
     private void Layouts()
@@ -955,6 +956,8 @@ internal sealed unsafe partial class JsMemory
 
         if (gone)
         {
+            ForgetWays();
+
             foreach (var table in tables)
             {
                 table?.Forget(layoutStates);

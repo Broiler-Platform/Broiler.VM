@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   15
-// Annotated:        15/15
+// Relevant units:   21
+// Annotated:        21/21
 // Exempt:           2
-// Human-reviewed:   0/15
+// Human-reviewed:   0/21
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         10/10
+// Criteria:         12/12
 // Resource impact:  2/10 max
-// Unverified:       15
+// Unverified:       21
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -64,13 +64,70 @@ internal sealed unsafe partial class JsEngine
             return subject;
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2AAEAC
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=64C832
+        // Broiler-Human:        PENDING
+        private static byte* SiteAt(View act, int site) => *(byte**)(act.RowAt + UbcUnitRow.Sites) + ((long)site * UbcSite.Bytes);
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E78929
         // Broiler-Human:        PENDING
         private static byte* SiteOf(View act, int site)
         {
-            var at = *(byte**)(act.RowAt + UbcUnitRow.Sites) + ((long)site * UbcSite.Bytes);
-            ref var missed = ref *(int*)(at + Misses);
-            return ++missed > Patience && missed % Patience != 0 ? null : at;
+            var at = SiteAt(act, site);
+            Miss(at);
+            return Bears(at) ? at : null;
+        }
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=61F290
+        // Broiler-Human:        PENDING
+        private static void Miss(byte* site) => ++*(int*)(site + Misses);
+
+        // Whether the site itself is to be told of the miss that was counted last: of each while there are few, and then of one in so many, so that what is met most is what it mostly has.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=46DAB3
+        // Broiler-Human:        PENDING
+        private static bool Bears(byte* site) => *(int*)(site + Misses) is var missed && (missed <= Patience || missed % Patience == 0);
+
+        /// <summary>Has a site know how a field of a layout is read or written, and the instance's table where the site has met more layouts than it holds.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=BEF3C6
+        // Broiler-Falsified-If: the table is told of a layout what the site is not to be told of it
+        // Broiler-Human:        PENDING
+        private void TellField(byte* site, int layout, int how, ulong word)
+        {
+            if (Bears(site))
+            {
+                Tell(site, layout, how, word);
+            }
+
+            if (*(int*)(site + Misses) > Patience)
+            {
+                memory.Tell(site, layout, how, word);
+            }
+        }
+
+        /// <summary>Has a site be told again what the instance's table found for it, one time in so many.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C10A65
+        // Broiler-Falsified-If: a site is told something of an epoch that is over
+        // Broiler-Human:        PENDING
+        internal static void Again(byte* site, int layout, int how, ulong word)
+        {
+            if (Bears(site))
+            {
+                Tell(site, layout, how, word);
+            }
+        }
+
+        /// <summary>Counts that emitted code left a site for a value that lies in a block, and answers the site if the instance's table is to be asked about it; null while the site is told of each.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DF9A8B
+        // Broiler-Human:        PENDING
+        private byte* Asks(View act, int site, JsValueCell* target)
+        {
+            if (target == null || target->Tag != JsValueCell.Laid)
+            {
+                return null;
+            }
+
+            var at = SiteAt(act, site);
+            Miss(at);
+            return *(int*)(at + Misses) <= Patience ? null : at;
         }
 
         // The layout goes where it was, or else first, and what was first goes second.
@@ -95,23 +152,24 @@ internal sealed unsafe partial class JsEngine
             *(long*)(site + UbcSite.Epoch) = JsEpoch.Now;
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D51551
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=45A449
         // Broiler-Falsified-If: emitted code reads another value than the lookup would find, or none where a getter answers
         // Broiler-Human:        PENDING
         private void RememberRead(View act, int number, JsObject subject, string name)
         {
             const int Furthest = 16;
 
-            if (SiteOf(act, number) is var site && (site == null || subject.Seen() is null))
+            if (subject.Seen() is null)
             {
                 return;
             }
 
+            var site = SiteAt(act, number);
             var layout = memory.LayoutOf(subject);
 
             if (subject is JsArray && name == "length")
             {
-                Tell(site, layout, UbcSite.Long, 0);
+                TellField(site, layout, UbcSite.Long, 0);
                 return;
             }
 
@@ -126,7 +184,7 @@ internal sealed unsafe partial class JsEngine
                     // The one getter emitted code answers for.
                     if (subject is JsTypedArray && name == "length" && current.TryGetOwnProperty(name, out var length) && ReferenceEquals(length.Getter, realm.TypedArrayLength))
                     {
-                        Tell(site, layout, UbcSite.Long, CallCharge);
+                        TellField(site, layout, UbcSite.Long, CallCharge);
                     }
 
                     return;
@@ -136,11 +194,11 @@ internal sealed unsafe partial class JsEngine
                 {
                     if (ReferenceEquals(current, subject))
                     {
-                        Tell(site, layout, at * JsValueCell.Bytes, 0);
+                        TellField(site, layout, at * JsValueCell.Bytes, 0);
                     }
                     else if (memory.ReferenceTo(current) != 0)
                     {
-                        Tell(site, layout, UbcSite.Away, (ulong)memory.FieldAt(current, at));
+                        TellField(site, layout, UbcSite.Away, (ulong)memory.FieldAt(current, at));
                     }
 
                     return;
@@ -148,7 +206,7 @@ internal sealed unsafe partial class JsEngine
 
                 if (current.Prototype is not { } next)
                 {
-                    Tell(site, layout, UbcSite.Away, (ulong)memory.Nothing);
+                    TellField(site, layout, UbcSite.Away, (ulong)memory.Nothing);
                     return;
                 }
 
@@ -222,7 +280,7 @@ internal sealed unsafe partial class JsEngine
         }
 
         /// <summary>Remembers a write of a property the object has. For one it may be given, answers the shape it has before that.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=98ECA8
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1A04EE
         // Broiler-Falsified-If: emitted code writes a property that is read-only, or where a setter answers
         // Broiler-Human:        PENDING
         private JsShape? RememberWrite(View act, int number, JsObject subject, string name, bool defines = false)
@@ -240,22 +298,22 @@ internal sealed unsafe partial class JsEngine
             }
 
             // A member of a literal that is there already is defined again, which is a write only where it has the attributes one is defined with.
-            if (at >= 0 && writable && !defines && SiteOf(act, number) is var site && site != null)
+            if (at >= 0 && writable && !defines)
             {
-                Tell(site, memory.LayoutOf(subject), at * JsValueCell.Bytes, 0);
+                TellField(SiteAt(act, number), memory.LayoutOf(subject), at * JsValueCell.Bytes, 0);
             }
 
             return null;
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BBD95A
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=10AC6E
         // Broiler-Falsified-If: emitted code has an object be of a layout that does not say what was added to it
         // Broiler-Human:        PENDING
         private void RememberAdded(View act, int number, JsObject subject, JsShape before, string name)
         {
-            if (subject.Shape is { } after && ReferenceEquals(before.Known(name), after) && SiteOf(act, number) is var site && site != null)
+            if (subject.Shape is { } after && ReferenceEquals(before.Known(name), after))
             {
-                Tell(site, memory.NumberOf(before), UbcSite.Added | (before.Count * JsValueCell.Bytes), (ulong)memory.NumberOf(after));
+                TellField(SiteAt(act, number), memory.NumberOf(before), UbcSite.Added | (before.Count * JsValueCell.Bytes), (ulong)memory.NumberOf(after));
             }
         }
 

@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   107
-// Annotated:        107/107
+// Relevant units:   108
+// Annotated:        108/108
 // Exempt:           36
-// Human-reviewed:   0/107
+// Human-reviewed:   0/108
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         24/24
+// Criteria:         25/25
 // Resource impact:  3/10 max
-// Unverified:       107
+// Unverified:       108
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -1089,13 +1089,22 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, JsValue.Boolean(engine.Contains(left, Read(act, (int)(operands >> 32)))));
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=36C701
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9EB962
         // Broiler-Human:        PENDING
         internal nint GetProperty(long fuel, long at, long operands)
         {
             var act = Arrive(fuel, (int)at);
-            Read(act, (int)operands, out var target);
             var site = (int)(operands >> 32);
+
+            var cell = CellAt(act, (int)operands);
+
+            if (Asks(act, site, cell) is var asked && asked != null && memory.Found(asked, cell->Word) is var found && found != null)
+            {
+                ((JsValueCell*)act.At)[(int)(at >> 32)] = *found;
+                return 1;
+            }
+
+            Read(act, (int)operands, out var target);
             var name = act.Names[act.Sites[site]];
 
             if (Lies(act, (int)operands, in target) is { } subject)
@@ -1112,15 +1121,24 @@ internal sealed unsafe partial class JsEngine
             return Write(act, at, in value);
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=080AD4
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=80F1B6
         // Broiler-Human:        PENDING
         internal nint SetProperty(long fuel, long at, long operands)
         {
             var act = Arrive(fuel, (int)at);
+            var site = (int)(at >> 32);
+
+            var cell = CellAt(act, (int)operands);
+
+            if (!JsPlace.IsLate((int)(operands >> 32)) && Asks(act, site, cell) is var asked && asked != null && memory.Placed(asked, cell->Word) is var placed && placed != null)
+            {
+                Copy(act, (int)(operands >> 32), placed);
+                return 1;
+            }
+
             Read(act, (int)operands, out var target);
             Read(act, (int)(operands >> 32), out var value);
             var program = act.Program;
-            var site = (int)(at >> 32);
             var name = act.Names[act.Sites[site]];
             var subject = Lies(act, (int)operands, in target);
             var before = subject is null ? null : RememberWrite(act, site, subject, name);
@@ -1320,7 +1338,7 @@ internal sealed unsafe partial class JsEngine
         /// Enters the function that <c>call</c> or <c>apply</c> was called on, in a frame that holds the depth of both calls; zero for one a run of its own is begun for. With more arguments
         /// than an instruction can pass there is no room for them behind a frame, and the function runs before this answers.
         /// </summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=BF14A5
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=55BEA1
         // Broiler-Falsified-If: the function gets another receiver, argument, charge or depth than the built-in gives it, or a read of its arguments sees another depth
         // Broiler-Human:        PENDING
         private nint Forward(View act, JsForwards how, JsScriptFunction target, int[] places, long at, nint back)
@@ -1333,8 +1351,11 @@ internal sealed unsafe partial class JsEngine
                 return 0;
             }
 
+            // WHERE EVERY OPERAND STANDS, `call` HANDS ON THEIR PLACES, and nothing is made of what is in them.
+            var stands = how == JsForwards.Listed && Stands(places, 2);
+
             // Every operand is read before the built-in is called, whose level the reads of the list are made at.
-            var given = Gather(act, places, 2);
+            var given = stands ? [] : Gather(act, places, 2);
             var receiver = given.Length > 0 ? given[0] : JsValue.Undefined;
             engine.owed += (long)CallCharge;
             Deepen();
@@ -1344,6 +1365,15 @@ internal sealed unsafe partial class JsEngine
             {
                 Moved(act.At);
                 JsValue[] arguments;
+
+                if (stands)
+                {
+                    var passed = Math.Max(places.Length - 3, 0);
+                    engine.owed += passed;
+                    return Entered(
+                        act, target, memory.RowOf(target.Program, target.Unit)!, reference, frame, places.Length > 2 ? places[2] : JsPlace.Of(JsPlace.Undefined),
+                        places.AsSpan(places.Length - passed), null, null, passed, 0, back, levels: 2);
+                }
 
                 if (how == JsForwards.Listed)
                 {
@@ -1375,7 +1405,7 @@ internal sealed unsafe partial class JsEngine
             }
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A156E5
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=47764A
         // Broiler-Human:        PENDING
         internal nint Construct(long fuel, long at, long operands, nint after)
         {
@@ -1391,7 +1421,28 @@ internal sealed unsafe partial class JsEngine
 
             var arguments = Gather(act, places, 1);
             engine.Settle();
+
+            if (ReferenceEquals(callee.AsObjectOrNull(), engine.Realm.ArrayConstructor) && Sparse(arguments, out var length))
+            {
+                engine.Charge(8);
+                memory.Prepare(0);
+                var empty = memory.NewListed(JsObject.RootUnder(realm.ArrayPrototype, JsShapeKind.Array), 0, out _);
+                JsMemory.Stretch(empty, length);
+                Made(act, at, empty);
+                return 1;
+            }
+
             return Write(act, at, engine.Construct(callee, arguments));
+        }
+
+        /// <summary>Whether <c>new Array</c> with these arguments makes an array without an element, and how long one: with none, or with a number that is a length.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=83AF49
+        // Broiler-Falsified-If: it says so where the constructor makes elements or throws, or answers another length than it gives
+        // Broiler-Human:        PENDING
+        private static bool Sparse(JsValue[] arguments, out uint length)
+        {
+            length = arguments is [{ IsNumber: true } only] && only.AsNumber() is >= 0 and <= uint.MaxValue and var asked ? (uint)asked : 0;
+            return arguments.Length == 0 || (arguments.Length == 1 && arguments[0].IsNumber && length == arguments[0].AsNumber());
         }
 
         // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B5088D

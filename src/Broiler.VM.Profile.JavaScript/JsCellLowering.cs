@@ -583,7 +583,7 @@ internal sealed class JsCellLowering
     /// Nobody else may reach the binding, so the unit makes no function and runs no text of the program's; and what was passed has to be what the object would say, so a unit whose object follows its
     /// parameters writes none of them. A call that turns out to be of something else has the object made there.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=066E99
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B876A9
     // Broiler-Falsified-If: somebody finds the mark where the object should be, or the object made late says otherwise than one made at once
     // Broiler-Human:        PENDING
     private void HandsOn(JsFormat.FunctionFlags flags, int parameters)
@@ -633,11 +633,8 @@ internal sealed class JsCellLowering
                     handing.Clear();
                     return;
 
-                case JsOpcode.StoreScoped or JsOpcode.InitialiseScoped when pc != Next(made) && (Operand(pc) == slot || Operand(pc) > 0xFFFF || (follows && Operand(pc) < parameters)):
-                    handing.Clear();
-                    return;
-
-                case JsOpcode.LoadScoped when Operand(pc) > 0xFFFF:
+                // A variable of a function around this one has an operand past all of these, and is not this one's `arguments` or a parameter of it.
+                case JsOpcode.StoreScoped or JsOpcode.InitialiseScoped when pc != Next(made) && (Operand(pc) == slot || (follows && Operand(pc) < parameters)):
                     handing.Clear();
                     return;
 
