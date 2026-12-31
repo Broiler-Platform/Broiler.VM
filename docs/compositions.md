@@ -318,12 +318,7 @@ discovered.
 said that none of them was arrived at by inspection: no project in either
 solution named a native-memory API, so the cells were `none` because there was
 nothing in the graph this register governs that could be anything else. That
-argument was sound and its conclusion has expired. What is unchanged is the one
-component in this repository that has always named such an API -
-`src/Broiler.VM.HyperV/`, which `ComponentGraph.VendoredComponents` places
-outside every rule in group A - which composes nothing here and maps its host
-pages `PAGE_READWRITE` only; its execute bit is a guest permission inside a
-hardware partition and not a host page protection.
+argument was sound and its conclusion has expired.
 
 **When the cells went false, which is not the day anybody noticed.** They went
 false the moment `JsNativePage` landed in `Broiler.VM.Profile.JavaScript` - the
