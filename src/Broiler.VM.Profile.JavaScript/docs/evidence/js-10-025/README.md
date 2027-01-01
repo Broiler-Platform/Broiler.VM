@@ -9,6 +9,8 @@
 ([JSC-367](../../roadmap.corrections.md#jsc-367)). It replaces [JS-10-024](../js-10-024/README.md) as the bundle the profile's package baseline, [`docs/packages.md`](../../packages.md), freezes, and rule **N37** holds the two to each other and to
 the checkout.
 
+*(Noted 2027-01-01: the baseline never named it on the main branch. The shared stream moved to `0.1.0-preview.18` there first, and [JS-10-027](../js-10-027/README.md) was taken after the two met.)*
+
 **Evidence class: `packaging`.** The predeclared decision, which the collector writes into `manifest.txt` before anything is packed, is JS-10-024's.
 
 **What this bundle is not.** Not a publication: the candidate was packed to a directory and nothing was pushed anywhere. Not a support claim, and not accepted. **It is no candidate for a release either**: one of the packages it names can be had from this repository's committed feed alone, and
