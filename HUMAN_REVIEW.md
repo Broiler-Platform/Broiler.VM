@@ -2502,8 +2502,8 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: two evaluations of one class share a private name
 - `Broiler.VM.Profile.JavaScript.JsEngine.IsOwnStep(JsIteratorRecord)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Iteration.cs` - Security=High, Spec=none cited, `DCE7D1`, PENDING
   - Falsified if: it answers true where calling the record's `next` would do anything but take that step, a step in progress and another realm's function included
-- `Broiler.VM.Profile.JavaScript.JsEngine.StepsOwn(JsIteratorRecord, out JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Iteration.cs` - Security=High, Spec=none cited, `63FF44`, PENDING
-  - Falsified if: it reads the array otherwise, or in another order, than the iterator would
+- `Broiler.VM.Profile.JavaScript.JsEngine.StepsOwn(JsIteratorRecord, out JsValue)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Iteration.cs` - Security=High, Spec=none cited, `0E4DE8`, PENDING
+  - Falsified if: it reads the array otherwise, or in another order, than the iterator would, or runs the guest's code at another depth
 - `Broiler.VM.Profile.JavaScript.JsEngine.CaptureJobContext()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Jobs.cs` - Security=High, Spec=none cited, `057D7A`, PENDING
   - Falsified if: a callback a later job calls is registered without this being asked at its registration
 - `Broiler.VM.Profile.JavaScript.JsEngine.RegisterIn(object?, Action)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Jobs.cs` - Security=High, Spec=none cited, `F81336`, PENDING

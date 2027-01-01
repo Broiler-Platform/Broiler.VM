@@ -325,14 +325,16 @@ internal sealed partial class JsEngine
         (record.Next.AsObjectOrNull() is JsNativeFunction { Steps: { } kind } next && ReferenceEquals(next.Realm, Realm) &&
             record.Iterator.AsObjectOrNull() is JsBuiltinIterator { Running: false } own && string.Equals(kind, own.Brand));
 
-    // Takes such a step, and pays for it what the call would have cost beside itself.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=63FF44
-    // Broiler-Falsified-If: it reads the array otherwise, or in another order, than the iterator would
+    // Takes such a step, and pays for it what the call would have cost beside itself. Where the guest's code may run in it, it is a level of the call stack as the call would have been: a guest that
+    // recurses through its own getters can count how far it gets.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=0E4DE8
+    // Broiler-Falsified-If: it reads the array otherwise, or in another order, than the iterator would, or runs the guest's code at another depth
     // Broiler-Human:        PENDING
     private bool StepsOwn(JsIteratorRecord record, out JsValue value)
     {
         if (record.Array is not { } array)
         {
+            using var next = Deeper();
             return JsRealm.TryStep(this, (JsBuiltinIterator)record.Iterator.AsObject(), out value);
         }
 
@@ -345,7 +347,17 @@ internal sealed partial class JsEngine
             return false;
         }
 
-        value = GetIndexed(JsValue.Object(array), JsValue.Number(record.At++));
+        var at = record.At++;
+
+        // What lies in the array runs nothing.
+        if (at < array.DenseCount && array.DenseAt((int)at) is { IsEmpty: false } element)
+        {
+            value = element;
+            return true;
+        }
+
+        using var level = Deeper();
+        value = GetIndexed(JsValue.Object(array), JsValue.Number(at));
         return true;
     }
 }
