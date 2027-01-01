@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   23
 // Annotated:        23/23
-// Exempt:           19
+// Exempt:           20
 // Human-reviewed:   0/23
 // IP risk:          Low
 // Security risk:    Medium
@@ -63,6 +63,10 @@ public readonly struct VmAggregateBudgetId : System.IEquatable<VmAggregateBudget
 /// metering surface has no non-consuming remaining reader, deliberately: a profile that could read
 /// its remaining allowance could spend exactly up to it on every operation while staying formally
 /// compliant.
+/// <para>
+/// For an allowance the runtime was created to replenish, what has been consumed is everything its
+/// operations have spent, and what remains is what the next one is given: the whole of it.
+/// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=97559D
 // Broiler-Human:        PENDING
@@ -70,12 +74,14 @@ public readonly struct VmBudgetSnapshot
 {
     private readonly ulong[] consumed;
     private readonly ulong[] ceilings;
+    private readonly uint replenishing;
 
-    internal VmBudgetSnapshot(VmBudgetScope scope, ulong[] consumed, ulong[] ceilings)
+    internal VmBudgetSnapshot(VmBudgetScope scope, ulong[] consumed, ulong[] ceilings, uint replenishing)
     {
         Scope = scope;
         this.consumed = consumed;
         this.ceilings = ceilings;
+        this.replenishing = replenishing;
     }
 
     /// <summary>Which scope this snapshot reads.</summary>
@@ -94,15 +100,10 @@ public readonly struct VmBudgetSnapshot
         ceilings is null ? 0 : ceilings[(int)dimension];
 
     /// <summary>How much of <paramref name="dimension"/> remains.</summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Low; Resources=0; Fingerprint=C6108A
+    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Low; Resources=0; Fingerprint=91E2F9
     // Broiler-Human:        PENDING
-    public ulong Remaining(VmBudgetDimension dimension)
-    {
-        var ceiling = EffectiveCeiling(dimension);
-        var used = Consumed(dimension);
-
-        return used >= ceiling ? 0 : ceiling - used;
-    }
+    public ulong Remaining(VmBudgetDimension dimension) =>
+        ceilings is null ? 0 : VmBudgetLevel.RemainingOf(ceilings, consumed, replenishing, dimension);
 }
 
 /// <summary>
@@ -151,8 +152,11 @@ public sealed class VmAggregateBudget : System.IDisposable
     /// Creates a parent budget from ceiling specifications. Only the eleven aggregate dimensions may
     /// be specified; anything else is refused rather than quietly ignored.
     /// </summary>
-    /// <exception cref="System.ArgumentException">A non-aggregate dimension was specified, or one was omitted.</exception>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Medium; Resources=3; Fingerprint=D42CF2
+    /// <exception cref="System.ArgumentException">
+    /// A non-aggregate dimension was specified, or one was omitted, or an allowance was asked to
+    /// replenish.
+    /// </exception>
+    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Medium; Resources=3; Fingerprint=3EA819
     // Broiler-Human:        PENDING
     public static VmAggregateBudget Create(
         System.Collections.Immutable.ImmutableArray<VmCeilingSpec> aggregateCeilings)
@@ -177,6 +181,17 @@ public sealed class VmAggregateBudget : System.IDisposable
                     throw new System.ArgumentException(
                         "An aggregate ceiling must be explicit: there is no parent to adopt from and " +
                         "no profile default that applies to a budget shared by several profiles.",
+                        nameof(aggregateCeilings));
+                }
+
+                // The parent is what bounds operations that are each given a fresh allowance, and one
+                // that began again with each of them would bound nothing.
+                if (spec.AllowanceMode is VmAllowanceMode.Replenishing &&
+                    VmBudgetDimensions.ClassOf(spec.Dimension) is VmBudgetClass.Allowance)
+                {
+                    throw new System.ArgumentException(
+                        "An aggregate allowance is one pool for every runtime under it; " + spec.Dimension +
+                        " cannot replenish.",
                         nameof(aggregateCeilings));
                 }
 
@@ -237,7 +252,7 @@ public sealed class VmAggregateBudget : System.IDisposable
     }
 
     /// <summary>Reads consumption and remaining allowance across every aggregate dimension.</summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Low; Resources=1; Fingerprint=A21258
+    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Low; Resources=1; Fingerprint=ED22AA
     // Broiler-Human:        PENDING
     public VmBudgetSnapshot GetSnapshot()
     {
@@ -246,7 +261,8 @@ public sealed class VmAggregateBudget : System.IDisposable
             return new VmBudgetSnapshot(
                 VmBudgetScope.Aggregate,
                 (ulong[])consumed.Clone(),
-                (ulong[])ceilings.Clone());
+                (ulong[])ceilings.Clone(),
+                replenishing: 0);
         }
     }
 

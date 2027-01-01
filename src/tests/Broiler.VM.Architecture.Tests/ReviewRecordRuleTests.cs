@@ -1477,7 +1477,12 @@ public sealed class ReviewRecordRuleTests
         // AND A PATTERN'S OWN CODE (2026-12-30, stage NAT-10) ADDED FOUR: the contract's UbcPatterns.cs, the emitter's
         // X86PatternEmitter.cs and UbcX86Pattern.cs, and the profile's JsPattern.cs. The first emitter writes bytes a
         // process executes. Nothing in the four has been read by a human. The count read 339 before.
-        Assert.Equal(343, AssuranceSources.Files.Count);
+        //
+        // AND THE THREAD AN INSTANCE KEEPS (2026-12-31, stage JSH-5 of the profile's hosting roadmap) ADDED ONE: the
+        // profile's JsGuestThread.cs. It runs guest code for one invocation after another, and a body it ran in the
+        // wrong context would be charged to somebody else. Nothing in it has been read by a human. The count read 343
+        // before.
+        Assert.Equal(344, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

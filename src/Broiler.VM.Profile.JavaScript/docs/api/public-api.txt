@@ -21,6 +21,8 @@
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.IJsHostExotic.TryGetNamed(Broiler.VM.Profile.JavaScript.JsHostRealm realm, System.String name, out Broiler.VM.Profile.JavaScript.JsHostValue value) : abstract System.Boolean
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.IJsHostExotic.TrySetNamed(Broiler.VM.Profile.JavaScript.JsHostRealm realm, System.String name, Broiler.VM.Profile.JavaScript.JsHostValue value) : abstract System.Boolean
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.IJsHostExoticDeletion.TryDeleteNamed(Broiler.VM.Profile.JavaScript.JsHostRealm realm, System.String name) : abstract System.Boolean
+  Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.IJsHostJobContexts.CaptureJobContext(Broiler.VM.Profile.JavaScript.JsHostRealm realm) : abstract System.Object
+  Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.IJsHostJobContexts.RunInJobContext(Broiler.VM.Profile.JavaScript.JsHostRealm realm, System.Object context, System.Action job) : abstract System.Void
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.IJsHostModuleLoader.OnImport(Broiler.VM.Profile.JavaScript.JsHostRealm realm, Broiler.VM.Profile.JavaScript.JsHostModuleRequest request) : abstract Broiler.VM.Profile.JavaScript.JsHostModuleLoad
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.IJsHostSurface.OnRealmCreated(Broiler.VM.Profile.JavaScript.JsHostRealm realm) : abstract System.Void
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.IJsHostSurface.OnTurn(Broiler.VM.Profile.JavaScript.JsHostRealm realm) : abstract System.Void
@@ -843,7 +845,7 @@
   Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.Goal : Broiler.VM.Profile.JavaScript.Compiler.SliceGoal { get; }
   Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.GoalIsStrict : System.Boolean { get; }
   Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.IsEval : System.Boolean { get; }
-  Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.MaximumNestingDepth : System.Int32 { get; }
+  Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.MaximumNestingDepth : System.Int32 { get; set; }
   Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.MaximumSupportedNestingDepth : const System.Int32 = 512
   Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.MaximumTreeDepth : const System.Int32 = 10000
   Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.Module : static Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions { get; }
@@ -1761,6 +1763,7 @@
 type Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.IJsHostAgentPolicy : interface
 type Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.IJsHostExotic : interface
 type Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.IJsHostExoticDeletion : interface
+type Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.IJsHostJobContexts : interface
 type Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.IJsHostModuleLoader : interface
 type Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.IJsHostSurface : interface
 type Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JavaScriptCompletion : sealed class Broiler.VM.Abstractions.IVmProfilePayload

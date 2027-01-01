@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   18
-// Annotated:        18/18
+// Relevant units:   19
+// Annotated:        19/19
 // Exempt:           9
-// Human-reviewed:   0/18
+// Human-reviewed:   0/19
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         0/0
-// Resource impact:  3/10 max
-// Unverified:       18
+// Resource impact:  5/10 max
+// Unverified:       19
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -88,7 +88,7 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>Installs <c>map</c>, <c>filter</c>, <c>take</c>, <c>drop</c> and <c>flatMap</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=DC2BC9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=541EFE
     // Broiler-Human:        PENDING
     private void SetupLazyHelpers()
     {
@@ -200,20 +200,13 @@ internal sealed partial class JsRealm
                 {
                     if (inner is not null)
                     {
-                        bool found;
-                        JsValue value;
-
                         // AN INNER STEP THAT FAILS CLOSES THE OUTER ITERATOR, and not the inner
                         // one: the inner iterator is the one that failed.
-                        try
-                        {
-                            found = step.TryIterateNext(inner, out value);
-                        }
-                        catch (JsThrow)
-                        {
-                            step.CloseIteratorQuietly(iterated);
-                            throw;
-                        }
+                        var (found, value) = Closing(
+                            step,
+                            iterated,
+                            inner,
+                            static (engine, inner) => engine.TryIterateNext(inner, out var value) ? (true, value) : (false, JsValue.Undefined));
 
                         if (found)
                         {
@@ -231,15 +224,11 @@ internal sealed partial class JsRealm
 
                     var mapped = CallClosing(step, iterated, mapper, [outer, JsValue.Number(counter)]);
 
-                    try
-                    {
-                        inner = step.Realm.GetIteratorFlattenable(step, mapped, iterateStrings: false);
-                    }
-                    catch (JsThrow)
-                    {
-                        step.CloseIteratorQuietly(iterated);
-                        throw;
-                    }
+                    inner = Closing(
+                        step,
+                        iterated,
+                        mapped,
+                        static (engine, mapped) => engine.Realm.GetIteratorFlattenable(engine, mapped, iterateStrings: false));
                 }
             });
 
@@ -251,15 +240,15 @@ internal sealed partial class JsRealm
             {
                 if (inner is not null)
                 {
-                    try
-                    {
-                        step.CloseIterator(inner);
-                    }
-                    catch (JsThrow)
-                    {
-                        step.CloseIteratorQuietly(iterated);
-                        throw;
-                    }
+                    _ = Closing(
+                        step,
+                        iterated,
+                        inner,
+                        static (engine, inner) =>
+                        {
+                            engine.CloseIterator(inner);
+                            return true;
+                        });
                 }
 
                 step.CloseIterator(iterated);
@@ -464,7 +453,7 @@ internal sealed partial class JsRealm
     }
 
     /// <summary><c>%IteratorHelperPrototype%.next</c>: <c>GeneratorResume</c> with the helper brand.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=044DD9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=B80C7B
     // Broiler-Human:        PENDING
     private JsValue IteratorHelperNext(JsEngine engine, JsValue thisValue)
     {
@@ -483,15 +472,19 @@ internal sealed partial class JsRealm
         engine.Charge(1);
         helper.State = JsIteratorHelperState.Executing;
         (bool Found, JsValue Value) answer;
+        var stepped = false;
 
         try
         {
             answer = helper.Step(engine);
+            stepped = true;
         }
-        catch
+        finally
         {
-            helper.Complete();
-            throw;
+            if (!stepped)
+            {
+                helper.Complete();
+            }
         }
 
         if (!answer.Found)
@@ -601,7 +594,7 @@ internal sealed partial class JsRealm
     /// truncate toward zero, so <c>-0.5</c> is a limit of zero rather than a negative one, and
     /// <c>Infinity</c> is kept as itself: an unbounded take and a drop of everything.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=F8DB32
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=458972
     // Broiler-Human:        PENDING
     private static double HelperLimit(JsEngine engine, JsValue thisValue, JsValue limit, string method)
     {
@@ -611,17 +604,7 @@ internal sealed partial class JsRealm
         }
 
         var receiver = new JsIteratorRecord(thisValue, JsValue.Undefined);
-        double number;
-
-        try
-        {
-            number = engine.ToNumber(limit);
-        }
-        catch (JsThrow)
-        {
-            engine.CloseIteratorQuietly(receiver);
-            throw;
-        }
+        var number = Closing(engine, receiver, limit, static (engine, limit) => engine.ToNumber(limit));
 
         if (double.IsNaN(number))
         {
@@ -677,19 +660,37 @@ internal sealed partial class JsRealm
     /// Calls a helper's callback; when it throws, closes <paramref name="iterated"/> quietly and
     /// lets the callback's exception through.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=7B840F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=48D006
     // Broiler-Human:        PENDING
-    private static JsValue CallClosing(JsEngine engine, JsIteratorRecord iterated, JsValue callback, JsValue[] arguments)
+    private static JsValue CallClosing(JsEngine engine, JsIteratorRecord iterated, JsValue callback, JsValue[] arguments) =>
+        Closing(engine, iterated, (callback, arguments), static (engine, call) => engine.Call(call.callback, JsValue.Undefined, call.arguments));
+
+    /// <summary>
+    /// What <paramref name="body"/> answers, or its throw, once <paramref name="iterated"/> is closed quietly:
+    /// the specification's <c>IfAbruptCloseIterator</c>.
+    /// </summary>
+    /// <remarks>
+    /// The throw goes on from outside the <c>catch</c>, for the reason
+    /// <see cref="JsEngine.TryIterateNext(JsIteratorRecord, JsValue[], out JsValue, out JsValue, bool)"/> states.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=679B34
+    // Broiler-Human:        PENDING
+    private static TResult Closing<TState, TResult>(
+        JsEngine engine, JsIteratorRecord iterated, TState state, Func<JsEngine, TState, TResult> body)
     {
+        JsThrow failed;
+
         try
         {
-            return engine.Call(callback, JsValue.Undefined, arguments);
+            return body(engine, state);
         }
-        catch (JsThrow)
+        catch (JsThrow thrown)
         {
             engine.CloseIteratorQuietly(iterated);
-            throw;
+            failed = thrown;
         }
+
+        throw failed;
     }
 
     /// <summary>
@@ -699,7 +700,7 @@ internal sealed partial class JsRealm
     /// <remarks>
     /// Any failure marks the record done, so that nothing later asks a failed iterator to close.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=15729A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=4368DB
     // Broiler-Human:        PENDING
     private static bool IteratorStepOnly(JsEngine engine, JsIteratorRecord record)
     {
@@ -709,6 +710,7 @@ internal sealed partial class JsRealm
         }
 
         engine.Charge(2);
+        JsThrow failed;
 
         try
         {
@@ -727,11 +729,13 @@ internal sealed partial class JsRealm
 
             return true;
         }
-        catch (JsThrow)
+        catch (JsThrow thrown)
         {
             record.Done = true;
-            throw;
+            failed = thrown;
         }
+
+        throw failed;
     }
 }
 

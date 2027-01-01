@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   24
-// Annotated:        24/24
+// Relevant units:   27
+// Annotated:        27/27
 // Exempt:           4
-// Human-reviewed:   0/24
+// Human-reviewed:   0/27
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         16/14
+// Criteria:         19/17
 // Resource impact:  5/10 max
-// Unverified:       24
+// Unverified:       27
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -149,6 +149,38 @@ internal sealed partial class JsEngine
         }
 
         DeepenCall();
+    }
+
+    /// <summary>
+    /// One level of the call stack, until it is disposed of, for a step of this engine's own recursion over what
+    /// a guest built: a proxy over a proxy, an array in an array, a function bound to a bound one.
+    /// </summary>
+    /// <remarks>
+    /// <b>Such a step is not a call, so nothing counted it</b>, and a guest that built a million of them one in
+    /// the other, or an array that holds itself, ended the process: a stack that has overflowed is an end nobody
+    /// can catch. It is counted as a call is, and refused as one is, with the <c>RangeError</c> every engine
+    /// answers with and a guest may catch (JSC-359).
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=038420
+    // Broiler-Falsified-If: a level is taken past the counted bound without a RangeError, or is kept once what took it has ended
+    // Broiler-Human:        PENDING
+    internal NativeLevel Deeper()
+    {
+        EnterDepth();
+        return new NativeLevel(this);
+    }
+
+    /// <summary>A level <see cref="Deeper"/> took, which is given back when this is disposed of.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1E6884
+    // Broiler-Falsified-If: disposing of it gives back other than the one level it stands for
+    // Broiler-Human:        PENDING
+    internal readonly ref struct NativeLevel(JsEngine engine)
+    {
+        /// <summary>Gives the level back.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=09DD91
+        // Broiler-Falsified-If: disposing of it gives back other than the one level it stands for
+        // Broiler-Human:        PENDING
+        public void Dispose() => engine.LeaveCall();
     }
 
     /// <summary>One level more, for a call that takes no host stack: refused where a host call would be.</summary>

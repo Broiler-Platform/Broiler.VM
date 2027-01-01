@@ -81,7 +81,7 @@ internal sealed class JsHostObject : JsObject
     internal override string ClassName => "Object";
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=0A2ACE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=DA875B
     // Broiler-Falsified-If: the handler answers a key the base found
     // Broiler-Human:        PENDING
     internal override bool TryGetOwnProperty(string key, out JsProperty property)
@@ -100,6 +100,8 @@ internal sealed class JsHostObject : JsObject
         // body's would, rather than unwinding through the interpreter's frames (JSD-0024 section 19).
         // Each hook is also a charged, gated crossing, entered inside that translation; outside every
         // step - the engine rendering a value after the step closed - it is not asked (section 19.2).
+        System.Exception failed;
+
         try
         {
             if (!realm.TryEnterHook())
@@ -108,16 +110,20 @@ internal sealed class JsHostObject : JsObject
                 return false;
             }
 
-            return AskHandler(key, out property);
+            var found = AskHandler(key, out property);
+            realm.HostReturned();
+            return found;
         }
         catch (System.Exception raised) when (IsHostRaised(raised))
         {
-            throw realm.HookRaised(raised);
+            failed = realm.HookRaised(raised);
         }
+
+        throw failed;
     }
 
     /// <summary>Asks the handler about a key the object's own storage did not hold.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=979FBD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=3D9C43
     // Broiler-Human:        PENDING
     private bool AskHandler(string key, out JsProperty property)
     {
@@ -146,13 +152,15 @@ internal sealed class JsHostObject : JsObject
             return false;
         }
 
-        // Enumerable and configurable, and NOT writable: a named property is the embedder's to
-        // answer, so a guest writing through it would be writing into storage the embedder does not
-        // read. An assignment therefore creates an ordinary own property that shadows it from then
-        // on, which is the behaviour the base's own write path already produces.
+        // WRITABLE, SO THAT AN ASSIGNMENT GETS AS FAR AS THE HANDLER (JSC-356). The engine refuses a
+        // write to an own property that is not writable before it writes anything, and the offer is
+        // in the write: `SetOwnProperty`. A handler was asked about the first assignment to a name,
+        // when nothing answered it yet, and about none after it. One that declines is owed the
+        // ordinary assignment, and gets the own property that shadows the name from then on. An
+        // element stays read-only, because an index is not offered.
         property = JsProperty.Data(
             realm.Unwrap(answered),
-            JsPropertyAttributes.Enumerable | JsPropertyAttributes.Configurable);
+            JsPropertyAttributes.Writable | JsPropertyAttributes.Enumerable | JsPropertyAttributes.Configurable);
 
         return true;
     }
@@ -187,21 +195,26 @@ internal sealed class JsHostObject : JsObject
     }
 
     /// <summary>Offers one named assignment to the handler, translating what it raises.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=60F60B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=810985
     // Broiler-Falsified-If: an exception the handler raises unwinds through interpreter frames untranslated
     // Broiler-Human:        PENDING
     private bool OfferNamedWrite(string key, JsValue value)
     {
         var offered = realm.Wrap(value);
+        System.Exception failed;
 
         try
         {
-            return realm.TryEnterHook() && handler.TrySetNamed(realm, key, offered);
+            var taken = realm.TryEnterHook() && handler.TrySetNamed(realm, key, offered);
+            realm.HostReturned();
+            return taken;
         }
         catch (System.Exception raised) when (IsHostRaised(raised))
         {
-            throw realm.HookRaised(raised);
+            failed = realm.HookRaised(raised);
         }
+
+        throw failed;
     }
 
     /// <summary>
@@ -238,13 +251,14 @@ internal sealed class JsHostObject : JsObject
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=A85109
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=6AFAD7
     // Broiler-Human:        PENDING
     internal override List<string> OwnPropertyNames()
     {
         var names = base.OwnPropertyNames();
-        IReadOnlyList<string> supported;
-        uint length;
+        IReadOnlyList<string> supported = [];
+        var length = 0u;
+        System.Exception? failed = null;
 
         try
         {
@@ -256,10 +270,16 @@ internal sealed class JsHostObject : JsObject
             supported = handler.SupportedNames(realm);
             realm.TryEnterHook();
             length = handler.IndexedLength(realm);
+            realm.HostReturned();
         }
         catch (System.Exception raised) when (IsHostRaised(raised))
         {
-            throw realm.HookRaised(raised);
+            failed = realm.HookRaised(raised);
+        }
+
+        if (failed is not null)
+        {
+            throw failed;
         }
 
         // INDEX KEYS FIRST AND IN ORDER, because that is where the language puts them and because
@@ -303,8 +323,8 @@ internal sealed class JsHostObject : JsObject
     /// A type test and nothing else, because it runs as an exception filter: a filter that threw
     /// would be taken as <c>false</c> and the exception would pass by untranslated.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=191ABE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=E238C9
     // Broiler-Human:        PENDING
-    private static bool IsHostRaised(System.Exception raised) =>
+    internal static bool IsHostRaised(System.Exception raised) =>
         raised is JsHostThrowException or JsHostSurfaceException or JsHostTerminatedException;
 }

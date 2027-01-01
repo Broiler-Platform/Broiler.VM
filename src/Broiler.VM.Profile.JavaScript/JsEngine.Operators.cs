@@ -506,7 +506,7 @@ internal sealed partial class JsEngine
     /// throw is <c>instanceof</c>'s, for a right-hand side with no <c>Symbol.hasInstance</c> - and a
     /// bound function answers for its target through <c>instanceof</c> again.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=FCA9E9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=9251E1
     // Broiler-Human:        PENDING
     internal bool OrdinaryHasInstance(JsValue constructor, JsValue value)
     {
@@ -517,6 +517,7 @@ internal sealed partial class JsEngine
 
         if (constructor.AsObject() is JsBoundFunction bound)
         {
+            using var level = Deeper();
             return InstanceOf(value, JsValue.Object(bound.Target));
         }
 

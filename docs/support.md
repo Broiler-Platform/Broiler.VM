@@ -71,6 +71,10 @@ the version column gives the build's default rather than a published version.
 - **Not supported:** none of the seven is supported by this table, and nothing here makes a claim
   for one.
 
+*(Noted 2026-12-31.)* Two more assemblies pack, the same way and with the same absence of support:
+`Broiler.VM.Profile.JavaScript.Intl` since 2026-10-04, and `Broiler.VM.Emitter.X86` since the owner's
+decision of 2026-12-31. That makes twelve, which ADR 0001's revision of that date lists.
+
 ---
 
 ## 2. What the core supports

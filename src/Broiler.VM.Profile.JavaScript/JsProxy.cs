@@ -65,6 +65,11 @@ namespace Broiler.VM.Profile.JavaScript;
 /// it is a <c>TypeError</c>. Reading those two off the target would have made <c>typeof</c> throw,
 /// and deriving them at revocation time is impossible because the target is gone.
 /// </para>
+/// <para>
+/// <b>Each internal method is a level of the call stack</b> (<see cref="JsEngine.Deeper"/>), because its
+/// target may be a proxy too, and that one's target another. Calling and constructing are not among them:
+/// the engine counts those itself.
+/// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=4B64F7
 // Broiler-Human:        PENDING
@@ -306,10 +311,11 @@ internal sealed class JsProxy : JsObject
     /// the target may itself be a Proxy: each of those reads is a trap call the specification counts.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=E6B01A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=CEDBC7
     // Broiler-Human:        PENDING
     internal List<JsValue> ProxyOwnKeys()
     {
+        using var level = Engine.Deeper();
         var target = TrapTarget();
 
         if (!TryTrap("ownKeys", out var trap))
@@ -404,10 +410,11 @@ internal sealed class JsProxy : JsObject
     /// because nothing downstream could have relied on the answer. Once the target is closed its
     /// prototype can never change again, so an answer that differed would be a permanent lie.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=F51DD1
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=911D52
     // Broiler-Human:        PENDING
     internal JsObject? ProxyGetPrototypeOf()
     {
+        using var level = Engine.Deeper();
         var target = TrapTarget();
 
         if (!TryTrap("getPrototypeOf", out var trap))
@@ -436,10 +443,11 @@ internal sealed class JsProxy : JsObject
     }
 
     /// <summary><c>[[SetPrototypeOf]]</c>, with the boolean <c>Reflect.setPrototypeOf</c> wants.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=968833
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=3A6304
     // Broiler-Human:        PENDING
     internal bool ProxySetPrototypeOf(JsObject? wanted)
     {
+        using var level = Engine.Deeper();
         var target = TrapTarget();
 
         if (!TryTrap("setPrototypeOf", out var trap))
@@ -483,10 +491,11 @@ internal sealed class JsProxy : JsObject
     /// specification intends, because extensibility is the hinge every other invariant here turns
     /// on and a proxy that could lie about it could lie about all of them.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=1284AF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=E93DDC
     // Broiler-Human:        PENDING
     internal bool ProxyIsExtensible()
     {
+        using var level = Engine.Deeper();
         var target = TrapTarget();
 
         if (!TryTrap("isExtensible", out var trap))
@@ -507,10 +516,11 @@ internal sealed class JsProxy : JsObject
     }
 
     /// <summary><c>[[PreventExtensions]]</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=308316
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=4A5BE8
     // Broiler-Human:        PENDING
     internal bool ProxyPreventExtensions()
     {
+        using var level = Engine.Deeper();
         var target = TrapTarget();
 
         if (!TryTrap("preventExtensions", out var trap))
@@ -564,10 +574,11 @@ internal sealed class JsProxy : JsObject
     /// field as "no opinion" would let every invariant be skipped by leaving it out.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=57977F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=FCC11D
     // Broiler-Human:        PENDING
     internal bool ProxyGetOwnProperty(JsValue key, out JsProperty property)
     {
+        using var level = Engine.Deeper();
         property = default;
         var target = TrapTarget();
 
@@ -654,10 +665,11 @@ internal sealed class JsProxy : JsObject
     /// otherwise turn a partial redefinition into a total one — so the fields are carried through
     /// with their presence flags intact rather than being expanded into six.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=341FEF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=0253EF
     // Broiler-Human:        PENDING
     internal bool ProxyDefineOwnProperty(JsValue key, JsRealm.ObjectDescriptorFields fields)
     {
+        using var level = Engine.Deeper();
         var target = TrapTarget();
 
         if (!TryTrap("defineProperty", out var trap))
@@ -736,10 +748,11 @@ internal sealed class JsProxy : JsObject
     }
 
     /// <summary><c>[[Delete]]</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=25C492
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=6DADE5
     // Broiler-Human:        PENDING
     internal bool ProxyDelete(JsValue key)
     {
+        using var level = Engine.Deeper();
         var target = TrapTarget();
 
         if (!TryTrap("deleteProperty", out var trap))
@@ -788,10 +801,11 @@ internal sealed class JsProxy : JsObject
     /// one that hides something: claiming a property the target does not have costs nothing, while
     /// denying one the target holds non-configurably contradicts a promise the target made.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=C84013
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=BB73BE
     // Broiler-Human:        PENDING
     internal bool ProxyHas(JsValue key)
     {
+        using var level = Engine.Deeper();
         var target = TrapTarget();
 
         if (!TryTrap("has", out var trap))
@@ -840,10 +854,11 @@ internal sealed class JsProxy : JsObject
     /// The accessor half is the same promise in the other shape: a non-configurable accessor with
     /// no getter reads <c>undefined</c> forever.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=E092B9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=A51681
     // Broiler-Human:        PENDING
     internal JsValue ProxyGet(JsValue key, JsValue receiver)
     {
+        using var level = Engine.Deeper();
         var target = TrapTarget();
 
         if (!TryTrap("get", out var trap))
@@ -882,10 +897,11 @@ internal sealed class JsProxy : JsObject
     }
 
     /// <summary><c>[[Set]]</c>, answering whether the write took.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=6E962B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=565B6E
     // Broiler-Human:        PENDING
     internal bool ProxySet(JsValue key, JsValue value, JsValue receiver)
     {
+        using var level = Engine.Deeper();
         var target = TrapTarget();
 
         if (!TryTrap("set", out var trap))

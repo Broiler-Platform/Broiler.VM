@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   11
 // Annotated:        11/11
-// Exempt:           7
+// Exempt:           8
 // Human-reviewed:   0/11
 // IP risk:          None
 // Security risk:    High
@@ -143,28 +143,13 @@ public readonly record struct SliceParseOptions
     {
     }
 
+    private readonly int maximumNestingDepth;
+
     /// <summary>Creates the options with every switch stated.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=6C961A
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=D60BE1
     // Broiler-Human:        PENDING
     public SliceParseOptions(SliceGoal goal, bool allowTopLevelAwait, int maximumNestingDepth)
     {
-        if (maximumNestingDepth < 1)
-        {
-            throw new System.ArgumentOutOfRangeException(
-                nameof(maximumNestingDepth),
-                maximumNestingDepth,
-                "a parse with no depth allowance can accept no program at all");
-        }
-
-        if (maximumNestingDepth > MaximumSupportedNestingDepth)
-        {
-            throw new System.ArgumentOutOfRangeException(
-                nameof(maximumNestingDepth),
-                maximumNestingDepth,
-                "a bound above what the stack survives is not a bound; see " +
-                nameof(MaximumSupportedNestingDepth));
-        }
-
         Goal = goal;
         AllowTopLevelAwait = allowTopLevelAwait;
         MaximumNestingDepth = maximumNestingDepth;
@@ -218,11 +203,45 @@ public readonly record struct SliceParseOptions
     /// this profile and accepted by every other JavaScript implementation, so the bound is a
     /// conformance exclusion and JS-3a's harness has to score it as one.
     /// </para>
+    /// <para>
+    /// <b>An embedder states it for whatever it compiles, the guest's own source included.</b> A
+    /// provider is handed the options of an <c>eval</c> and of a dynamic function, which hold more than
+    /// any constructor takes, and answers with <c>options with { MaximumNestingDepth = … }</c>. Until
+    /// 2027-01-01 that could not be written, and those two kept the default whatever the embedder had
+    /// stated for a script (JSC-362).
+    /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=FA7632
-    // Broiler-Falsified-If: a source nested deeper than this bound terminates the process instead of being refused
+    /// <exception cref="System.ArgumentOutOfRangeException">
+    /// The bound is below one or above <see cref="MaximumSupportedNestingDepth"/>.
+    /// </exception>
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=587E68
+    // Broiler-Falsified-If: a source nested deeper than this bound terminates the process instead of being refused, or a bound outside its range is taken
     // Broiler-Human:        PENDING
-    public int MaximumNestingDepth { get; }
+    public int MaximumNestingDepth
+    {
+        get => maximumNestingDepth;
+        init
+        {
+            if (value < 1)
+            {
+                throw new System.ArgumentOutOfRangeException(
+                    nameof(MaximumNestingDepth),
+                    value,
+                    "a parse with no depth allowance can accept no program at all");
+            }
+
+            if (value > MaximumSupportedNestingDepth)
+            {
+                throw new System.ArgumentOutOfRangeException(
+                    nameof(MaximumNestingDepth),
+                    value,
+                    "a bound above what the stack survives is not a bound; see " +
+                    nameof(MaximumSupportedNestingDepth));
+            }
+
+            maximumNestingDepth = value;
+        }
+    }
 
     /// <summary>Whether the goal itself forces strict code, before any directive is read.</summary>
     /// <remarks>

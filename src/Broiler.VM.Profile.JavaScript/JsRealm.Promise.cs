@@ -139,7 +139,7 @@ internal sealed partial class JsRealm
     }
 
     /// <summary><c>then</c>, <c>catch</c> and <c>finally</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=6CCEA2
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=3ACE5A
     // Broiler-Human:        PENDING
     private void SetupPromiseReactions()
     {
@@ -164,10 +164,11 @@ internal sealed partial class JsRealm
             }
 
             var capability = PromiseCapability(engine, species);
+            var context = engine.CaptureJobContext();
 
             PromiseAttach(engine, promise,
-                new JsPromiseReaction(capability.Resolve, capability.Reject, onFulfil, true),
-                new JsPromiseReaction(capability.Resolve, capability.Reject, onReject, false));
+                new JsPromiseReaction(capability.Resolve, capability.Reject, onFulfil, true, context),
+                new JsPromiseReaction(capability.Resolve, capability.Reject, onReject, false, context));
 
             return capability.Promise;
         });
@@ -651,11 +652,12 @@ internal sealed partial class JsRealm
     /// than the host's memory.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=C89A73
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=F05587
     // Broiler-Falsified-If: a promise reaction runs before the synchronous continuation of whatever settled or observed the promise
     // Broiler-Human:        PENDING
     private void PromiseSchedule(JsEngine engine, JsPromiseReaction reaction, JsValue argument) =>
-        engine.EnqueueJob(
+        engine.EnqueueJobIn(
+            reaction.Context,
             JsValue.Object(Native("", 0, (inner, thisValue, arguments) =>
             {
                 PromiseRun(inner, reaction, argument);
@@ -733,13 +735,14 @@ internal sealed partial class JsRealm
     /// Attaches two handlers and answers the derived promise, scheduling at once when the receiver
     /// has already settled.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=E4B7AD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=63E08C
     // Broiler-Human:        PENDING
     internal JsPromiseObject PromiseThen(JsEngine engine, JsPromiseObject promise, JsValue onFulfil, JsValue onReject)
     {
         var derived = new JsPromiseObject(PromisePrototype);
-        var whenFulfilled = new JsPromiseReaction(derived, onFulfil, true);
-        var whenRejected = new JsPromiseReaction(derived, onReject, false);
+        var context = engine.CaptureJobContext();
+        var whenFulfilled = new JsPromiseReaction(derived, onFulfil, true, context);
+        var whenRejected = new JsPromiseReaction(derived, onReject, false, context);
 
         engine.Charge(2);
 

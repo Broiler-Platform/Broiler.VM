@@ -925,7 +925,7 @@ public sealed partial class JsCompiler
             return compiler.Run(scripts, modules);
         });
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=379ED9
+    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=3; Fingerprint=50F310
     // Broiler-Human:        PENDING
     private JsCompilation Run(
         System.Collections.Generic.IReadOnlyList<JsScriptUnit> scripts,
@@ -954,7 +954,8 @@ public sealed partial class JsCompiler
             // it. The source they assemble into is then compiled as every script is, which is CreateDynamicFunction's own
             // last parse.
             if (script.DynamicFunction is { } assembled &&
-                JsFrontend.CheckDynamicFunction(assembled.Kind, assembled.Parameters, assembled.Body) is { Count: > 0 } refused)
+                JsFrontend.CheckDynamicFunction(
+                    assembled.Kind, assembled.Parameters, assembled.Body, script.Options.MaximumNestingDepth) is { Count: > 0 } refused)
             {
                 diagnostics.AddRange(refused);
                 return Refused(first, script.SourceName);

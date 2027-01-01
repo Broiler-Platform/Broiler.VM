@@ -2187,3 +2187,26 @@ owner's decision and is not taken here.
 **What is now true.** The graph goes from 32 projects and 116 edges to 33 and 133.
 
 **What is not edited.** Every revision above stands as written.
+
+### 2026-12-31 - the universal bytecode's x86-64 emitter becomes a package
+
+**What changes.** No project and no edge. `Broiler.VM.Emitter.X86` carries the literal element `IsPackable` true and
+no `PackageId`, so it packs under its assembly name, as `Broiler.VM.Emitter.Bytecode` does. The revision of
+2026-12-28 left that to the owner, who decided it on 2026-12-31.
+
+**Why.** A consumer that runs a packaged family in machine code names this emitter, as one that interprets it names
+the bytecode emitter. `Broiler.Browser` is to run its pages in the JavaScript profile's x86-64 form, and what it
+has of this component is its packages. Everything else that form needs is a package already: `Broiler.VM.Ubc`; the
+bytecode emitter, whose loop runs what this one does not write; and `Broiler.VM.Profile.MachineCode`, whose page it
+runs on. The boundary it enforces is the dependency boundary of section 5: a family must never reference an emitter
+(rule A11), and a composition that declines machine code references this assembly nowhere and carries none of it.
+
+**The packable set grows by one.** Twelve assemblies now pack: the three core assemblies, `Broiler.VM.Ubc`, the two
+emitters and six profile-family projects. The emitter's three references are packages, so nothing published depends
+on something unpublished. The binding rule that no Broiler.VM package is published without a completed review naming
+the reviewed commit is not revised, and this revision publishes nothing. No composition root is packable, and
+section 1 of the composition register still advertises nothing.
+
+**What is now true.** The graph's size is unchanged.
+
+**What is not edited.** Every revision above stands as written.

@@ -132,7 +132,7 @@ internal static class WideHost
 
         var counts = counting ? new UbcInstructionCounts() : null;
         var created = VmRuntime.Create(
-            Catalog(handleStress, universal, counts), Options(fuel, wallClock, callDepth, liveBytes, asked, loads, universal));
+            Catalog(handleStress, universal, counts), Options(fuel, wallClock, callDepth, liveBytes, asked, loads, universal, maximumDepth));
 
         if (!created.TryGetRuntime(out var runtime))
         {
@@ -344,7 +344,7 @@ internal static class WideHost
     /// </remarks>
     private static VmRuntimeCreationOptions Options(
         ulong? fuel, ulong? wallClock, ulong? callDepth, ulong? liveBytes, JsCompileRequest request,
-        LoadAllowances loads, UniversalForm? universal)
+        LoadAllowances loads, UniversalForm? universal, int? maximumDepth)
     {
         var ceilings = ImmutableArray.CreateBuilder<VmCeilingSpec>();
 
@@ -392,7 +392,7 @@ internal static class WideHost
         // native run.
         capabilities.Add(VmCapabilityRegistration.ArtifactProvider(
             JavaScriptProfile.SourceProviderCapability,
-            new SourceProvider(request, universal)));
+            new SourceProvider(request, universal, maximumDepth)));
 
         return new VmRuntimeCreationOptions(
             aggregateBudget: null,

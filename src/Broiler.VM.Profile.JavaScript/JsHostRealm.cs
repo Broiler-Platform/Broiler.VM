@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   88
-// Annotated:        88/88
+// Relevant units:   91
+// Annotated:        91/91
 // Exempt:           16
-// Human-reviewed:   0/88
+// Human-reviewed:   0/91
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         44/44
+// Criteria:         47/47
 // Resource impact:  6/10 max
-// Unverified:       88
+// Unverified:       91
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -398,7 +398,7 @@ public sealed class JsHostRealm
     /// <c>throw realm.Error(kind, message)</c>. A helper that threw would leave the C# compiler
     /// believing control continued past it, and the reader unsure whether it did.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4A6926
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=84E7B6
     // Broiler-Human:        PENDING
     public JsHostThrowException Error(JsHostErrorKind kind, string message)
     {
@@ -407,8 +407,9 @@ public sealed class JsHostRealm
         try
         {
             var text = message ?? string.Empty;
-            var error = realm.CreateError(NameOf(kind), text);
-            return new JsHostThrowException(Wrap(error), text);
+            var name = NameOf(kind);
+            var error = realm.CreateError(name, text);
+            return new JsHostThrowException(Wrap(error), text, text.Length == 0 ? name : name + ": " + text);
         }
         catch (JsThrow thrown)
         {
@@ -433,14 +434,14 @@ public sealed class JsHostRealm
     /// <paramref name="value"/> is <see cref="JsHostValue.Missing"/>, which is not a value (JSD-0024
     /// section 20); nothing is written or thrown into the realm.
     /// </exception>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=08BF34
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4B6A85
     // Broiler-Human:        PENDING
     public JsHostThrowException Throw(JsHostValue value)
     {
         Enter(1);
         RequireValue(value, nameof(value));
 
-        return new JsHostThrowException(value, "an exception the host raised");
+        return new JsHostThrowException(value, "an exception the host raised", line: null);
     }
 
     /// <summary>The abstract operation <c>ToString</c>. May run guest code, and may throw.</summary>
@@ -1361,8 +1362,13 @@ public sealed class JsHostRealm
     /// property of which queue a drain happened to read first - which is exactly the kind of
     /// ordering an embedder cannot reason about and a page depends on. The action is wrapped in an
     /// ordinary native function and enqueued where every other job goes.
+    /// <para>
+    /// It is the embedder's own job, so an embedder that answers for the context of the guest's
+    /// (<see cref="IJsHostJobContexts"/>) is not asked about this one: what it needs is in
+    /// <paramref name="job"/>.
+    /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=F02245
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=39DBA7
     // Broiler-Falsified-If: a host job and a guest job run in an order neither queue decided
     // Broiler-Human:        PENDING
     public void EnqueueJob(Action job)
@@ -1373,7 +1379,7 @@ public sealed class JsHostRealm
 
         try
         {
-            engine.EnqueueJob(
+            engine.EnqueueHostJob(
                 JsValue.Object(realm.Native(
                     "hostJob",
                     0,
@@ -1382,6 +1388,7 @@ public sealed class JsHostRealm
                         try
                         {
                             job();
+                            HostReturned();
                         }
                         catch (JsHostThrowException raised)
                         {
@@ -1397,7 +1404,7 @@ public sealed class JsHostRealm
                         }
 
                         return JsValue.Undefined;
-                    })), []);
+                    })));
         }
         catch (JsThrow thrown)
         {
@@ -1428,7 +1435,7 @@ public sealed class JsHostRealm
     /// the queue intact to drain again.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=0D75AE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=5D1E1F
     // Broiler-Falsified-If: a drain runs more than its limit, or a throwing job discards the queue behind it
     // Broiler-Human:        PENDING
     public int DrainJobs(int limit = 10_000)
@@ -1444,7 +1451,8 @@ public sealed class JsHostRealm
                 if (engine.StepOneJob(out var thrown))
                 {
                     ran++;
-                    throw new JsThrow(thrown, engine.ToStringValue(thrown));
+
+                    throw new JsThrow(thrown.Value, engine.LineOf(thrown) ?? engine.ToStringValue(thrown.Value));
                 }
 
                 ran++;
@@ -1460,6 +1468,118 @@ public sealed class JsHostRealm
         {
             throw Latch(abort);
         }
+    }
+
+    /// <summary>
+    /// Asks the embedder which of its contexts the running code speaks for, for a callback the guest
+    /// is registering (JSD-0024 section 21).
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// <b>Outside every step nobody is asked</b>, as for an exotic hook (<see cref="TryEnterHook"/>):
+    /// the engine reads an entry's completion value after the step has closed, and guest code it
+    /// reaches there may register a callback. What it registers is never called.
+    /// </para>
+    /// <para>
+    /// <b>An embedder has nothing to raise from here, and one that does has ended the operation.</b>
+    /// The question is asked in the middle of the engine's own work - an <c>await</c> between leaving a
+    /// frame and settling its promise, a module between two others - where there is no guest code to
+    /// hand an error to and no state a guest could be left in.
+    /// </para>
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=1D4AF0
+    // Broiler-Falsified-If: the embedder is asked outside a step or without a charge, or what it raises reaches guest code or unwinds through interpreter frames as it is
+    // Broiler-Human:        PENDING
+    internal object? CaptureJobContext(IJsHostJobContexts contexts)
+    {
+        try
+        {
+            if (!TryEnterHook())
+            {
+                return JsEngine.Unasked;
+            }
+
+            var context = contexts.CaptureJobContext(this);
+            HostReturned();
+            return context;
+        }
+        catch (Exception raised) when (raised is not JsAbort)
+        {
+            throw window.Latched ?? new JsAbort(
+                JsAbortKind.InternalDefect, "the embedder raised an error when asked for a job's context: " + raised.Message);
+        }
+    }
+
+    /// <summary>
+    /// Hands guest code that is due to the embedder to run in the context captured for it, and answers
+    /// whether the embedder ran it.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// <b>The guest's throw does not pass through the embedder.</b> It is kept, the embedder's frames
+    /// return, and it is thrown again from here, so the drain reports it as it reports any job's and
+    /// an embedder that catches everything around a job loses nothing. An abort is latched, as one
+    /// reaching any host code is, and raised again here if the embedder caught it.
+    /// </para>
+    /// <para>
+    /// <b>The job is the call's</b>: a second run, a run after the call returned and a run on another
+    /// thread are refused, because each would run guest code where no drain is waiting for it.
+    /// </para>
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=FEE10B
+    // Broiler-Falsified-If: a job runs twice, or after the call that offered it, or on another thread; or a throw or an abort of a job's is lost to an embedder that catches everything
+    // Broiler-Human:        PENDING
+    internal bool RunInJobContext(IJsHostJobContexts contexts, object? context, Action job)
+    {
+        JsThrow? thrown = null;
+        var open = true;
+        var ran = false;
+
+        void Run()
+        {
+            if (!IsCurrent)
+            {
+                throw new JsHostSurfaceException(JsHostRefusal.RealmNotCurrent, "a job was run outside the step, or on a thread other than the one, it was offered in");
+            }
+
+            if (!open)
+            {
+                throw new InvalidOperationException("a job runs once, inside the call that offered it");
+            }
+
+            open = false;
+            ran = true;
+
+            try
+            {
+                job();
+            }
+            catch (JsThrow raised)
+            {
+                thrown = raised;
+            }
+            catch (JsAbort abort)
+            {
+                throw Latch(abort);
+            }
+        }
+
+        try
+        {
+            Enter(1);
+            contexts.RunInJobContext(this, context, Run);
+        }
+        catch (Exception raised) when (JsHostObject.IsHostRaised(raised))
+        {
+            throw HookRaised(raised);
+        }
+        finally
+        {
+            open = false;
+        }
+
+        HostReturned();
+        return thrown is null ? ran : throw thrown;
     }
 
     // ---- promises ------------------------------------------------------------------------------
@@ -1865,7 +1985,7 @@ public sealed class JsHostRealm
     /// every member.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=1CDAD4
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=7F1061
     // Broiler-Falsified-If: a request settles twice, settles outside a step of its own realm, or settles other than through the job queue
     // Broiler-Human:        PENDING
     public JsHostSettlement CompleteModuleRequest(JsHostModuleRequest request)
@@ -1880,7 +2000,7 @@ public sealed class JsHostRealm
         try
         {
             engine.ChargeText(request.Specifier.Length + request.Referrer.Length);
-            engine.CompleteImport(request.Referrer, request.Specifier, request.Target);
+            engine.CompleteImport(request.Referrer, request.Specifier, request.Target, request.Context);
             return JsHostSettlement.Accepted;
         }
         catch (JsThrow thrown)
@@ -1985,7 +2105,7 @@ public sealed class JsHostRealm
     /// complete an import the realm already answered or rejected.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=430BF7
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=187BC2
     // Broiler-Falsified-If: a loader's JsHostThrowException unwinds through interpreter frames untranslated, or a request the realm answered can be completed again
     // Broiler-Human:        PENDING
     internal bool OfferModuleRequest(string referrer, string specifier, JsPromiseObject promise)
@@ -1995,13 +2115,19 @@ public sealed class JsHostRealm
             return false;
         }
 
-        var request = new JsHostModuleRequest(this, referrer, specifier, promise) { Offering = true };
+        // The context is this import's, whenever it is completed and whoever is speaking then.
+        var request = new JsHostModuleRequest(this, referrer, specifier, promise)
+        {
+            Offering = true,
+            Context = engine.CaptureJobContext(),
+        };
         var answer = JsHostModuleLoad.Now;
 
         try
         {
             Enter(1);
             answer = loader.OnImport(this, request);
+            HostReturned();
         }
         catch (JsHostThrowException raised)
         {
@@ -2044,28 +2170,26 @@ public sealed class JsHostRealm
     /// at the throw, so the object's own storage is left as it was.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=210017
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=26F066
     // Broiler-Falsified-If: a handler's JsHostThrowException unwinds through interpreter frames untranslated
     // Broiler-Human:        PENDING
     internal void OfferDeletion(IJsHostExoticDeletion deleter, string name)
     {
+        Exception failed;
+
         try
         {
             Enter(1);
             _ = deleter.TryDeleteNamed(this, name);
+            HostReturned();
+            return;
         }
-        catch (JsHostThrowException raised)
+        catch (Exception raised) when (JsHostObject.IsHostRaised(raised))
         {
-            throw Raised(raised);
+            failed = HookRaised(raised);
         }
-        catch (JsHostTerminatedException)
-        {
-            throw window.Latched ?? new JsAbort(JsAbortKind.InternalDefect, "a deletion hook reported a termination that was not latched");
-        }
-        catch (JsHostSurfaceException refusal)
-        {
-            throw engine.Error("TypeError", refusal.Message);
-        }
+
+        throw failed;
     }
 
     /// <summary>
@@ -2137,14 +2261,14 @@ public sealed class JsHostRealm
     /// one does (JSD-0024 section 19). A BigInt past the ceiling is already the guest's
     /// <c>RangeError</c> and passes through as one.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=9154C2
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=AFEAEA
     // Broiler-Falsified-If: a host's thrown value that this realm refuses escapes as a JsHostSurfaceException
     // Broiler-Human:        PENDING
     private JsThrow Raised(JsHostThrowException raised)
     {
         try
         {
-            return new JsThrow(Unwrap(raised.Thrown), raised.Message);
+            return new JsThrow(Unwrap(raised.Thrown), raised.Message, raised.Line);
         }
         catch (JsHostSurfaceException refusal)
         {
@@ -2503,7 +2627,7 @@ public sealed class JsHostRealm
     /// through interpreter frames would leave the operand stack in a state no <c>catch</c> in the
     /// guest could reason about.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=5FAB07
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=F6A7AD
     // Broiler-Falsified-If: a host body's CLR exception unwinds through interpreter frames uncaught
     // Broiler-Human:        PENDING
     private JsNativeBody Bind(JsHostFunction body) => (owner, thisValue, arguments) =>
@@ -2515,23 +2639,52 @@ public sealed class JsHostRealm
             projected[at] = Wrap(arguments[at]);
         }
 
+        Exception failed;
+
         try
         {
-            return Unwrap(body(this, Wrap(thisValue), projected));
+            var answered = body(this, Wrap(thisValue), projected);
+            HostReturned();
+            return Unwrap(answered);
         }
         catch (JsHostThrowException raised)
         {
-            throw Raised(raised);
+            failed = Raised(raised);
         }
         catch (JsHostTerminatedException)
         {
-            throw window.Latched ?? new JsAbort(JsAbortKind.InternalDefect, "a host body reported a termination that was not latched");
+            failed = window.Latched ?? new JsAbort(JsAbortKind.InternalDefect, "a host body reported a termination that was not latched");
         }
         catch (JsHostSurfaceException refusal)
         {
-            throw owner.Error("TypeError", refusal.Message);
+            failed = owner.Error("TypeError", refusal.Message);
         }
+
+        // FROM OUTSIDE THE `catch`, for the reason `JsEngine.TryIterateNext` states (JSC-359). A throw that
+        // crosses the seam is translated at every crossing, and a guest's function that reaches itself
+        // through a host's makes thousands of them on one stack.
+        throw failed;
     };
+
+    /// <summary>
+    /// Raises the abort again that host code was told of and has returned from as if nothing had happened,
+    /// before the guest goes on.
+    /// </summary>
+    /// <remarks>
+    /// <see cref="JsHostTerminatedException"/> promises it. Until 2027-01-01 a body, a job or a hook that caught
+    /// the termination and returned let the guest run on until its next charge was refused, and the host
+    /// functions it called in that time were called (JSC-360).
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=9B9DD8
+    // Broiler-Falsified-If: a guest goes on after host code that caught the end of the operation has returned to it
+    // Broiler-Human:        PENDING
+    internal void HostReturned()
+    {
+        if (window.Latched is { } latched)
+        {
+            throw latched;
+        }
+    }
 
     /// <summary>
     /// Tells <paramref name="surface"/> of this view's realm, which a guest just created through
@@ -2542,7 +2695,7 @@ public sealed class JsHostRealm
     /// what is running: a <see cref="JsHostThrowException"/> is the guest throw it carries, a refusal
     /// a <c>TypeError</c>, and a termination the latched abort.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=11898D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=95313E
     // Broiler-Falsified-If: a surface's CLR exception unwinds through interpreter frames uncaught, or the surface is told outside the running step
     // Broiler-Human:        PENDING
     internal void AnnounceCreated(IJsHostSurface surface)
@@ -2550,6 +2703,7 @@ public sealed class JsHostRealm
         try
         {
             surface.OnRealmCreated(this);
+            HostReturned();
         }
         catch (JsHostThrowException raised)
         {
@@ -2907,14 +3061,14 @@ public sealed class JsHostRealm
     /// termination, as it would anywhere else in the crossing.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=4FF6B8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=D0263C
     // Broiler-Falsified-If: a guest throw of any value reaches host code as anything but a JsHostThrowException or the latched termination
     // Broiler-Human:        PENDING
     private Exception Thrown(JsThrow raised)
     {
         try
         {
-            return new JsHostThrowException(Wrap(raised.Value), raised.Message);
+            return new JsHostThrowException(Wrap(raised.Value), raised.Message, raised.Line);
         }
         catch (JsAbort abort)
         {

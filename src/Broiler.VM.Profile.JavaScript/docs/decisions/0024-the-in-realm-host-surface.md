@@ -1268,3 +1268,105 @@ script body verifies; or `JsHostValue.Missing` reaches guest code as anything bu
 - No signature changed: `IJsHostSurface`'s remarks now say a surface is told of every realm, not
   only the first.
 
+## 21. Amendment of 2026-12-31: a job runs in the embedder's context its callback was registered in
+
+**Status of this section:** implemented on the owner's request of 2026-12-31, for an embedder whose
+realm serves a page and the frames in it. It is not accepted milestone evidence, and it signs nothing.
+One public interface is added to the profile family's own baseline (`docs/api/public-api.txt`,
+JSD-0012); nothing in `Broiler.VM.Abstractions` or `Broiler.VM.Runtime` changed, so section 10 holds as
+written. Corrections entry [JSC-357](../roadmap.corrections.md#jsc-357).
+
+**What was missing.** An embedder with one realm for several documents keeps which of them is speaking
+in its own state, and switches it around each call into a document's code. A promise job runs after that
+call has returned. Nothing told the embedder whose job it was, so a frame's `await` resumed as whichever
+document was speaking when the queue was drained, which is the page: for a frame of another site, the
+page's cookies and a request client with the page's rights. ECMA-262 has two operations for this,
+`HostMakeJobCallback` and `HostCallJobCallback`, and a browser answers them with the incumbent settings
+object. This profile performed neither.
+
+**`IJsHostJobContexts`, an optional second interface on the surface**, recognised once when the realm is
+handed over, as `IJsHostModuleLoader` is (section 15.2). A surface that does not implement it changes
+nothing.
+
+- **`CaptureJobContext(realm)` is asked when a callback is registered**, and answers an object that is
+  the embedder's own; the realm keeps it and does nothing else with it. A `then` and an `await` ask once
+  for both their halves, whether or not they were given a handler: a reaction without one passes its
+  value on, and passing on an object reads a `then` that may be a getter. The job that calls a thenable's
+  `then` asks when the promise is resolved with it. A `FinalizationRegistry` asks when it is made, in a
+  composition that sweeps. An `import()` offered to the embedder's loader asks when it is offered, and
+  what its completion evaluates has that context, whoever is speaking in the turn that completes it. A
+  module that has to wait for another's evaluation asks when its own reaches it, because its body runs
+  from the end of the other's, which is somebody else's job.
+- **`RunInJobContext(realm, context, job)` is asked when the job is due**, and runs it by calling `job`
+  or leaves it out by not calling it. It is asked for every job of the guest's, one whose context is
+  nothing included, because a drain can run while some document is speaking and the embedder has to be
+  able to say that this job is not that document's. Leaving a job out is what HTML does for a document
+  that is no longer fully active; the promise it would have settled stays pending and the queue goes on.
+  A module body that is left out has not finished, so what waits for it goes on waiting. A registry's
+  cleanup that is left out is asked for again when another of its targets is collected, which is when the
+  language has a host asked again; asked for at every sweep, two registries of a document that is gone
+  would keep a host that steps the queue at it for ever.
+- **A job is the call's.** It runs at most once, on the guest's thread, inside the call that offered it.
+  A second run, or one after the call returned, is an `InvalidOperationException`; one outside a step or
+  on another thread is `RealmNotCurrent`.
+- **What a job throws does not pass through the embedder.** It is kept while the embedder's frames
+  return and thrown again behind them, so the drain reports it as it reports any job's, and an embedder
+  that catches everything around `job()` loses nothing. An abort is latched as anywhere else (section 7)
+  and raised again if the embedder caught it.
+- **What a host is told of a throw is what its value read as where it was thrown.** Reading the value
+  again could run a function of its own, a `toString` or a getter, as whoever is speaking by then: the
+  page, once a job is over. So neither a drain nor an entry reads what a throw carries, whichever job it
+  left and however it came to the one that tells of it. A value the embedder raised has not been read;
+  of an object's `name`, `message` and constructor the host is told what lies there to see, data
+  properties and no more, or else the exception's own words.
+- **What the embedder raises** from the second question is what the job threw, translated as a host
+  function body's is, and over a module's body it is what the body threw. From the first it may raise
+  nothing: the question is asked between leaving a frame and settling its promise, or between two
+  modules, where there is no guest code to hand an error to, so raising anything there ends the
+  operation as a contract violation. That leaves the instance live, as every contract violation does,
+  and the `await` or the module that was asking never goes on.
+- **Both questions are charged crossings**, one `HostCalls` unit and one fuel unit each, so a page's
+  promise job costs two host calls more in a composition whose surface answers them.
+- **A callback registered outside every step is never called** in such a composition. Nobody can be
+  asked there, as an exotic hook is not (section 19.2), and guest code gets there only by the engine
+  reading an entry's completion value after the step has closed. An embedder handed nothing for its job
+  would take it for its own page's.
+- **A job the embedder queued with `EnqueueJob` is not offered.** It is host code, and what it needs is
+  in its closure.
+
+**Rejected.** Capturing when a job is queued rather than when its callback is registered, which is one
+line and wrong: a reaction the page registered on a promise a frame settles would run as the frame, and
+one a frame registered would run as the page when the page settles it. Capturing when a promise is
+created, for the same reason. A context per function, which is what a realm per document gives a browser
+and this embedding does not have. Handing the embedder the callback, which would let it call something
+else.
+
+**What it does not do.** It says who is speaking and not what they may reach. A module is one for the
+whole realm, under its key: two contexts that import one key share its instance, and the second waits
+for as long as the first takes. An embedder whose documents must not share modules gives each its own
+keys. A page that calls a function of a frame's, or reads a value of a frame's that has a getter, runs
+the frame's code as the page, as every synchronous call in a realm of several documents does. And the
+engine reads for the code it is running: a throw is given its line where it is thrown, `name` and
+`message` getters included (JSC-255), so a page that awaits a promise a frame rejected reads the reason
+there, and an entry's completion value is read for the host.
+
+**Executed, not asserted.** The `--host-surface` lane's job context checks run in the profile's own
+container, in universal bytecode and in its machine code: a `then`, an `await`, a second `await`, a
+thenable's job, a reaction with no handler and a subclass's `then`, registered by a page and by two
+frames and settled by one of them, in the order and the contexts Node's `AsyncLocalStorage` gives the
+same program; a drain inside a frame's call; a job left out; a registry's cleanup, one left out and
+offered again, and a host that steps to the end of a queue with two of them; the embedder's own job; the
+refusals; a throw, an embedder's throw and a spent allowance; what is told of a throw, over five ways it
+can come about and five a host can be told of it; a callback registered after the step had closed; and
+the charge. Four more, in the profile's own container, are over modules: one a loader completes later;
+four that wait for another's, in the order Node evaluates them; those that wait for one that was left
+out; and those that wait for one the embedder raised an error over. With the capture moved to where a job
+is queued the first check fails. Independent readings of the implementation found routes past it, and each
+was a failing check before it was closed: a frame's code ran as the page when a host was told what it had
+thrown, when a loader completed the frame's `import()`, and when another's module released the frame's.
+
+**Falsified if** a job that calls guest code, or a module body that a job runs, does so without the
+embedder having been handed the context that was current when its callback was registered or its
+evaluation asked for; guest code runs in telling a host of a throw; a job runs that the embedder left
+out, or runs twice, or runs outside the call that offered it; or a throw or an abort of a job is lost to
+an embedder that catches everything.

@@ -3,20 +3,19 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   26
-// Annotated:        26/26
+// Relevant units:   28
+// Annotated:        28/28
 // Exempt:           18
-// Human-reviewed:   0/26
+// Human-reviewed:   0/28
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         12/12
 // Resource impact:  6/10 max
-// Unverified:       26
+// Unverified:       28
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 using System;
-using System.Runtime.ExceptionServices;
 using System.Threading;
 using Broiler.VM.Abstractions;
 
@@ -248,7 +247,7 @@ internal sealed class JsInstance : IVmInstanceState
 internal static class JsExecution
 {
     /// <summary>Builds an instance and its realm.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=570768
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5FAC71
     // Broiler-Human:        PENDING
     internal static VmExecutionStep Instantiate(JsProgram program, IVmExecutionEnvironment environment, IJsHostSurface? hostSurface,
         CancellationToken cancellationToken, bool handleStress = false, bool sweepsFinalization = false, JsIntlTables? intl = null,
@@ -269,6 +268,7 @@ internal static class JsExecution
         var engine = new JsEngine(universalRunner?.Meter ?? environment.Meter, cancellationToken, environment.Capabilities, program.AdmittedSurfaces, handleStress: handleStress, sweepsFinalization: sweepsFinalization, intl: intl, universalRunner: universalRunner, counts: universalRunner?.Counts ?? counts)
         {
             OverCells = universalRunner is not null && program.Universal!.Entry(universalRunner) != 0,
+            GuestThread = new JsGuestThread(environment.Meter),
         };
 
         var instance = new JsInstance(program, engine, environment);
@@ -312,7 +312,7 @@ internal static class JsExecution
     /// during a turn has faulted an invocation a host asked for, so it is reported as a fault the
     /// host can see rather than as a wiring defect at instantiation.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=A28546
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=2305F4
     // Broiler-Falsified-If: a turn touches the realm outside the step bracket it opens
     // Broiler-Human:        PENDING
     private static VmExecutionStep? RunHostTurn(VmProfileId profileId, JsInstance instance, IJsHostSurface surface)
@@ -321,7 +321,7 @@ internal static class JsExecution
 
         try
         {
-            RunOnGuestStack(() =>
+            RunOnGuestStack(instance.Engine, () =>
             {
                 realm.BeginStep();
                 JsAbort? pending;
@@ -343,9 +343,7 @@ internal static class JsExecution
         }
         catch (JsAbort abort)
         {
-            return abort.Kind is JsAbortKind.Cancelled
-                ? VmExecutionStep.ContractViolation(VmReason.Cancelled)
-                : VmExecutionStep.ContractViolation(VmReason.AllowanceExhausted);
+            return Aborted(abort);
         }
         catch (JsThrow thrown)
         {
@@ -373,7 +371,7 @@ internal static class JsExecution
     /// belongs.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=6AD406
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=21F471
     // Broiler-Falsified-If: an embedder that throws leaves an instance a caller can obtain
     // Broiler-Human:        PENDING
     private static VmExecutionStep? InstallHostSurface(JsEngine engine, IJsHostSurface surface)
@@ -385,6 +383,10 @@ internal static class JsExecution
         // whole life, and one that does not leaves every import synchronous (JSD-0024 section 15).
         realm.ModuleLoader = surface as IJsHostModuleLoader;
 
+        // SO IS THE ANSWER TO WHICH CONTEXT A JOB RUNS IN, before the surface can register a callback
+        // of its own (JSD-0024 section 21).
+        engine.JobContexts = surface as IJsHostJobContexts;
+
         // AND EVERY REALM A GUEST CREATES LATER IS ANNOUNCED TO THE SAME SURFACE (JSD-0030 SR-7).
         engine.HostSurface = surface;
 
@@ -394,7 +396,7 @@ internal static class JsExecution
 
         try
         {
-            RunOnGuestStack(() =>
+            RunOnGuestStack(engine, () =>
             {
                 realm.BeginStep();
                 JsAbort? pending;
@@ -416,7 +418,7 @@ internal static class JsExecution
         }
         catch (JsAbort abort)
         {
-            return VmExecutionStep.ContractViolation(abort.Kind is JsAbortKind.Cancelled ? VmReason.Cancelled : VmReason.AllowanceExhausted);
+            return Aborted(abort);
         }
         catch (Exception)
         {
@@ -466,7 +468,7 @@ internal static class JsExecution
     /// told there is nothing left without having to ask first — and so that a program with no jobs
     /// at all never creates a suspension.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=FDED98
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=C994A2
     // Broiler-Falsified-If: a step parks with an empty queue, or completes with a job still due
     // Broiler-Human:        PENDING
     private static VmExecutionStep StepJobs(VmProfileId profileId, JsInstance instance, int turn)
@@ -489,12 +491,7 @@ internal static class JsExecution
         }
         catch (JsAbort abort)
         {
-            return abort.Kind switch
-            {
-                JsAbortKind.Cancelled => VmExecutionStep.ContractViolation(VmReason.Cancelled),
-                JsAbortKind.Exhausted => VmExecutionStep.ContractViolation(VmReason.AllowanceExhausted),
-                _ => VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation),
-            };
+            return Aborted(abort);
         }
         catch (InsufficientExecutionStackException)
         {
@@ -574,7 +571,7 @@ internal static class JsExecution
     }
 
     /// <summary>Runs every due job on the guest stack and reports what happened.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=66824B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=C3D0BA
     // Broiler-Human:        PENDING
     private static VmExecutionStep DrainJobs(VmProfileId profileId, JsInstance instance)
     {
@@ -590,16 +587,11 @@ internal static class JsExecution
         }
         catch (JsThrow thrown)
         {
-            return VmExecutionStep.Faulted(new JsUncaught(profileId, instance.Engine.Render(thrown.Value), ConstructorName(instance, thrown.Value)));
+            return Uncaught(profileId, instance, thrown);
         }
         catch (JsAbort abort)
         {
-            return abort.Kind switch
-            {
-                JsAbortKind.Cancelled => VmExecutionStep.ContractViolation(VmReason.Cancelled),
-                JsAbortKind.Exhausted => VmExecutionStep.ContractViolation(VmReason.AllowanceExhausted),
-                _ => VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation),
-            };
+            return Aborted(abort);
         }
         catch (InsufficientExecutionStackException)
         {
@@ -612,7 +604,7 @@ internal static class JsExecution
     }
 
     /// <summary>Runs one entry point against an existing realm.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F653F7
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5CEFF6
     // Broiler-Human:        PENDING
     internal static VmExecutionStep Invoke(VmProfileId profileId, JsInstance instance, in VmInvocationRequest request)
     {
@@ -702,18 +694,11 @@ internal static class JsExecution
         }
         catch (JsThrow thrown)
         {
-            return VmExecutionStep.Faulted(
-                new JsUncaught(
-                    profileId, instance.Engine.Render(thrown.Value), ConstructorName(instance, thrown.Value)));
+            return Uncaught(profileId, instance, thrown);
         }
         catch (JsAbort abort)
         {
-            return abort.Kind switch
-            {
-                JsAbortKind.Cancelled => VmExecutionStep.ContractViolation(VmReason.Cancelled),
-                JsAbortKind.Exhausted => VmExecutionStep.ContractViolation(VmReason.AllowanceExhausted),
-                _ => VmExecutionStep.ContractViolation(VmReason.ProfileContractViolation),
-            };
+            return Aborted(abort);
         }
         catch (InsufficientExecutionStackException)
         {
@@ -806,16 +791,16 @@ internal static class JsExecution
     /// maximum the right conservatism rather than an expensive one.
     /// </para>
     /// <para>
-    /// <b>A thread per invocation rather than one per instance.</b> An instance can outlive many
-    /// invocations, and a thread parked between them would be a resource this profile holds while
-    /// doing nothing; a fresh one costs a fraction of a millisecond against a program that runs for
-    /// milliseconds at least, and it starts every invocation with the same stack whatever the
-    /// previous one did.
+    /// <b>The thread is the instance's, for as long as invocations keep coming</b>
+    /// (<see cref="JsGuestThread"/>, JSC-358). It was a new one for every invocation, on the argument
+    /// that a program runs for milliseconds at least and a thread starts in a fraction of one; an
+    /// embedder that dispatches an event runs for microseconds. The measurement above is unmoved: a
+    /// body begins at the foot of the stack whatever the one before it did.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A68FD7
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=9189B5
     // Broiler-Human:        PENDING
-    private const int GuestStackBytes = 208 * 1024 * 1024;
+    internal const int GuestStackBytes = 208 * 1024 * 1024;
 
     /// <summary>Runs one piece of host-supplied work on a stack this profile declared.</summary>
     /// <remarks>
@@ -824,35 +809,10 @@ internal static class JsExecution
     /// raises is carried back and rethrown on the calling thread, so the caller sees the exception
     /// it would have seen had the body run inline.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=5EAA95
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=174B74
     // Broiler-Falsified-If: host-supplied setup runs on the caller's stack
     // Broiler-Human:        PENDING
-    private static void RunOnGuestStack(Action body)
-    {
-        ExceptionDispatchInfo? raised = null;
-
-        var worker = new Thread(
-            () =>
-            {
-                try
-                {
-                    body();
-                }
-                catch (Exception failure)
-                {
-                    raised = ExceptionDispatchInfo.Capture(failure);
-                }
-            },
-            GuestStackBytes)
-        {
-            IsBackground = true,
-            Name = "broiler-js-guest",
-        };
-
-        worker.Start();
-        worker.Join();
-        raised?.Throw();
-    }
+    private static void RunOnGuestStack(JsEngine engine, Action body) => engine.GuestThread.Run(body);
 
     /// <summary>Runs one entry point on a thread whose stack this profile declared.</summary>
     /// <remarks>
@@ -862,80 +822,64 @@ internal static class JsExecution
     /// capability this profile imports declares caller-thread affinity - which this satisfies: the
     /// thread that calls it is the thread the guest is running on.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=6F728A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=7E9AF8
     // Broiler-Falsified-If: guest code runs on the caller's stack, or an exception the guest raised does not reach the caller
     // Broiler-Human:        PENDING
     private static JsValue RunOnGuestStack(JsInstance instance, uint? unit)
     {
         var completed = JsValue.Undefined;
-        JsAbort? pending = null;
-        ExceptionDispatchInfo? raised = null;
 
-        var worker = new Thread(
-            () =>
-            {
-                try
-                {
-                    // THE HOST WINDOW OPENS HERE AND NOWHERE ELSE, because this is the thread the
-                    // guest runs on and this is the span in which a meter is live. A host function
-                    // body reached from guest code inside these braces may touch the realm; the
-                    // same object touched outside them is refused, because outside them there is
-                    // nothing to charge and no operation to fault.
-                    instance.Engine.BeginHostStep();
-
-                    try
-                    {
-                        // A DRAIN RUNS ON THE SAME STACK A SCRIPT DOES. A job is guest code and can
-                        // recurse exactly as guest code does, so running it on the caller's stack
-                        // would reintroduce the process termination JSC-79 records.
-                        // A HOST DRAIN SWEEPS ONCE, AT ITS START AND BEFORE ANY GUEST CODE, and a
-                        // script never does (JSD-0029 section 4.2): this is one of the two points
-                        // the collector is read at.
-                        if (unit is { } entry)
-                        {
-                            completed = instance.Engine.RunEntry(instance.Program, entry);
-                        }
-                        else
-                        {
-                            instance.Engine.SweepFinalization();
-                            completed = instance.Engine.DrainJobs();
-
-                            // A DRAIN ALSO SETTLES THE AGENT'S ASYNCHRONOUS WAITERS, waiting for the
-                            // earliest deadline when nothing else is due, and runs what that queues
-                            // (JSD-0041 section 4).
-                            while (instance.Engine.SettleWaiters(wait: true))
-                            {
-                                completed = instance.Engine.DrainJobs();
-                            }
-                        }
-                    }
-                    finally
-                    {
-                        pending = instance.Engine.EndHostStep();
-                    }
-
-                    // An abort host code caught and discarded is raised here, where nothing else is
-                    // propagating. Raising it from the finally above would have replaced whatever
-                    // was already on its way out, which is the case the latch exists to preserve.
-                    if (pending is not null)
-                    {
-                        throw pending;
-                    }
-                }
-                catch (Exception failure)
-                {
-                    raised = ExceptionDispatchInfo.Capture(failure);
-                }
-            },
-            GuestStackBytes)
+        RunOnGuestStack(instance.Engine, () =>
         {
-            IsBackground = true,
-            Name = "broiler-js-guest",
-        };
+            JsAbort? pending;
 
-        worker.Start();
-        worker.Join();
-        raised?.Throw();
+            // THE HOST WINDOW OPENS HERE AND NOWHERE ELSE, because this is the thread the
+            // guest runs on and this is the span in which a meter is live. A host function
+            // body reached from guest code inside these braces may touch the realm; the
+            // same object touched outside them is refused, because outside them there is
+            // nothing to charge and no operation to fault.
+            instance.Engine.BeginHostStep();
+
+            try
+            {
+                // A DRAIN RUNS ON THE SAME STACK A SCRIPT DOES. A job is guest code and can
+                // recurse exactly as guest code does, so running it on the caller's stack
+                // would reintroduce the process termination JSC-79 records.
+                // A HOST DRAIN SWEEPS ONCE, AT ITS START AND BEFORE ANY GUEST CODE, and a
+                // script never does (JSD-0029 section 4.2): this is one of the two points
+                // the collector is read at.
+                if (unit is { } entry)
+                {
+                    completed = instance.Engine.RunEntry(instance.Program, entry);
+                }
+                else
+                {
+                    instance.Engine.SweepFinalization();
+                    completed = instance.Engine.DrainJobs();
+
+                    // A DRAIN ALSO SETTLES THE AGENT'S ASYNCHRONOUS WAITERS, waiting for the
+                    // earliest deadline when nothing else is due, and runs what that queues
+                    // (JSD-0041 section 4).
+                    while (instance.Engine.SettleWaiters(wait: true))
+                    {
+                        completed = instance.Engine.DrainJobs();
+                    }
+                }
+            }
+            finally
+            {
+                pending = instance.Engine.EndHostStep();
+            }
+
+            // An abort host code caught and discarded is raised here, where nothing else is
+            // propagating. Raising it from the finally above would have replaced whatever
+            // was already on its way out, which is the case the latch exists to preserve.
+            if (pending is not null)
+            {
+                throw pending;
+            }
+        });
+
         return completed;
     }
 
@@ -946,70 +890,71 @@ internal static class JsExecution
     /// carried out rather than raised, because a job that throws does not stop the stepping any
     /// more than it stops a drain.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=853E45
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=513002
     // Broiler-Falsified-If: a job runs on the caller's stack, or a job that throws ends the stepping
     // Broiler-Human:        PENDING
     private static string RunOneJobOnGuestStack(JsInstance instance)
     {
         var rendered = string.Empty;
-        ExceptionDispatchInfo? raised = null;
 
-        var worker = new Thread(
-            () =>
-            {
-                try
-                {
-                    // THE HOST WINDOW OPENS FOR A SINGLE JOB TOO, and leaving it shut here was a
-                    // defect rather than a decision. A job is guest code; a promise reaction is a
-                    // job; and a reaction that reaches a host method is the ordinary way an
-                    // embedder's code runs after an await. Without the bracket that method met a
-                    // realm that refused it, and the refusal named the realm rather than the
-                    // stepping path that had failed to open it - so a drain worked and a step did
-                    // not, which is a difference no embedder could have accounted for.
-                    instance.Engine.BeginHostStep();
-                    JsAbort? pending;
-
-                    try
-                    {
-                        // A HOST STEP SWEEPS BEFORE ITS TURN'S JOB, the other of the two points the
-                        // collector is read at; a cleanup it queues is that turn's job when the
-                        // queue was empty (JSD-0029 section 4.2).
-                        instance.Engine.SweepFinalization();
-
-                        // AND SETTLES THE WAITERS THAT ARE DUE, without waiting for one that is not.
-                        _ = instance.Engine.SettleWaiters(wait: false);
-
-                        if (instance.Engine.StepOneJob(out var thrown))
-                        {
-                            rendered = instance.Engine.Render(thrown);
-                        }
-                    }
-                    finally
-                    {
-                        pending = instance.Engine.EndHostStep();
-                    }
-
-                    if (pending is not null)
-                    {
-                        throw pending;
-                    }
-                }
-                catch (Exception failure)
-                {
-                    raised = ExceptionDispatchInfo.Capture(failure);
-                }
-            },
-            GuestStackBytes)
+        RunOnGuestStack(instance.Engine, () =>
         {
-            IsBackground = true,
-            Name = "broiler-js-guest",
-        };
+            // THE HOST WINDOW OPENS FOR A SINGLE JOB TOO, and leaving it shut here was a
+            // defect rather than a decision. A job is guest code; a promise reaction is a
+            // job; and a reaction that reaches a host method is the ordinary way an
+            // embedder's code runs after an await. Without the bracket that method met a
+            // realm that refused it, and the refusal named the realm rather than the
+            // stepping path that had failed to open it - so a drain worked and a step did
+            // not, which is a difference no embedder could have accounted for.
+            instance.Engine.BeginHostStep();
+            JsAbort? pending;
 
-        worker.Start();
-        worker.Join();
-        raised?.Throw();
+            try
+            {
+                // A HOST STEP SWEEPS BEFORE ITS TURN'S JOB, the other of the two points the
+                // collector is read at; a cleanup it queues is that turn's job when the
+                // queue was empty (JSD-0029 section 4.2).
+                instance.Engine.SweepFinalization();
+
+                // AND SETTLES THE WAITERS THAT ARE DUE, without waiting for one that is not.
+                _ = instance.Engine.SettleWaiters(wait: false);
+
+                if (instance.Engine.StepOneJob(out var thrown))
+                {
+                    rendered = instance.Engine.LineOf(thrown) ?? instance.Engine.Render(thrown.Value);
+                }
+            }
+            finally
+            {
+                pending = instance.Engine.EndHostStep();
+            }
+
+            if (pending is not null)
+            {
+                throw pending;
+            }
+        });
+
         return rendered;
     }
+
+    /// <summary>Reports a throw nothing caught.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=DE3D3D
+    // Broiler-Human:        PENDING
+    private static VmExecutionStep Uncaught(VmProfileId profileId, JsInstance instance, JsThrow thrown) =>
+        VmExecutionStep.Faulted(instance.Engine.LineOf(thrown) is { } line
+            ? new JsUncaught(profileId, line, JsEngine.ConstructorNameAtRest(thrown.Value))
+            : new JsUncaught(profileId, instance.Engine.Render(thrown.Value), ConstructorName(instance, thrown.Value)));
+
+    /// <summary>Reports an operation an abort ended.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=581D7B
+    // Broiler-Human:        PENDING
+    private static VmExecutionStep Aborted(JsAbort abort) => VmExecutionStep.ContractViolation(abort.Kind switch
+    {
+        JsAbortKind.Cancelled => VmReason.Cancelled,
+        JsAbortKind.Exhausted => VmReason.AllowanceExhausted,
+        _ => VmReason.ProfileContractViolation,
+    });
 
     /// <summary>
     /// The name of the thrown value's constructor, which is what a negative expectation matches.

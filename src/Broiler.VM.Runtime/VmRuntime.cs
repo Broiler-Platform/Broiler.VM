@@ -134,7 +134,7 @@ public sealed partial class VmRuntime : System.IDisposable
     /// Creates a runtime. It never throws: every failure a host or a composition can cause is a
     /// returned result.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=793921
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=C24B6B
     // Broiler-Human:        PENDING
     public static VmRuntimeCreationResult Create(VmCatalog catalog, VmRuntimeCreationOptions options)
     {
@@ -169,7 +169,7 @@ public sealed partial class VmRuntime : System.IDisposable
                 baseline.WithOutcome(VmStage.RuntimeCreation, VmOutcome.HostFailure, VmReason.SuspendedOperationLimitUnbounded, VmInitiator.Caller));
         }
 
-        if (!VmCeilingResolution.TryResolve(catalog, options, out var ceilings, out var failure))
+        if (!VmCeilingResolution.TryResolve(catalog, options, out var ceilings, out var replenishing, out var failure))
         {
             return VmRuntimeCreationResult.HostFailure(
                 failure,
@@ -204,7 +204,7 @@ public sealed partial class VmRuntime : System.IDisposable
             objectId,
             catalog,
             options,
-            new VmBudgetLevel(VmBudgetScope.Runtime, ceilings),
+            new VmBudgetLevel(VmBudgetScope.Runtime, ceilings, replenishing),
             options.AggregateBudget,
             guestBounds);
 

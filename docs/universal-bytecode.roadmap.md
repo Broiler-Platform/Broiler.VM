@@ -1402,6 +1402,8 @@ project file keeps saying why. It adds no native form to the polyglot image (its
   0001's revision). Rule U1 was revised with it. What stays for this package is `Broiler.VM.Ubc.Native`,
   which does not exist, and rules A6, C1, C2 and C3, which still name three packages and are not yet
   revised for the ones the profiles and this decision added.
+  *(Added 2026-12-31.)* `Broiler.VM.Emitter.X86` is packable too, by the owner's decision of that date (ADR
+  0001's revision). `Broiler.VM.Ubc.Native` still does not exist, and the decision stays open for it.
 - **UBC-9.5 — The universal bytecode contract version (route UBC-R9).** A dated record in the core's
   ADR set (an ADR 0013 revision, or ADR 0014) minting universal bytecode contract version 1: what it
   covers (the container format, the common family, the slot types, the operand shapes, the table

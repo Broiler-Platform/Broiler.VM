@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   5
-// Annotated:        5/5
-// Exempt:           5
-// Human-reviewed:   0/5
+// Relevant units:   6
+// Annotated:        6/6
+// Exempt:           6
+// Human-reviewed:   0/6
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  0/10 max
-// Unverified:       5
+// Unverified:       6
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -38,16 +38,44 @@ namespace Broiler.VM.Profile.JavaScript;
 // Broiler-Human:        PENDING
 internal sealed class JsThrow : System.Exception
 {
-    /// <summary>Creates a throw carrying <paramref name="value"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=861E48
+    /// <summary>Creates a throw carrying <paramref name="value"/>, which reads as <paramref name="rendered"/>.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=8D3CD3
     // Broiler-Human:        PENDING
     internal JsThrow(JsValue value, string rendered)
-        : base(rendered) => Value = value;
+        : this(value, rendered, rendered)
+    {
+    }
+
+    /// <summary>
+    /// Creates a throw carrying a value host code raised, whose message is the exception's own and need
+    /// not say anything of the value.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7A31DE
+    // Broiler-Human:        PENDING
+    internal JsThrow(JsValue value, string message, string? line)
+        : base(message)
+    {
+        Value = value;
+        Line = line;
+    }
 
     /// <summary>The thrown value, which is any JavaScript value and not necessarily an Error.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=CF3706
     // Broiler-Human:        PENDING
     internal JsValue Value { get; }
+
+    /// <summary>
+    /// What the value read as where it was thrown, or nothing where an embedder raised it, which has a
+    /// message of its own to say.
+    /// </summary>
+    /// <remarks>
+    /// <b>Reading a value may run the guest's code</b> - a <c>toString</c>, a getter for <c>message</c> -
+    /// so where an embedder says whose code runs, this is what a host is told and nobody reads the value
+    /// again (<see cref="JsEngine.LineOf"/>).
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=61D3F8
+    // Broiler-Human:        PENDING
+    internal string? Line { get; }
 }
 
 /// <summary>

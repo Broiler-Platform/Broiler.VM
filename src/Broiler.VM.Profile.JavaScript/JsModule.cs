@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   15
 // Annotated:        15/15
-// Exempt:           36
+// Exempt:           37
 // Human-reviewed:   0/15
 // IP risk:          Low
 // Security risk:    Medium
@@ -232,6 +232,14 @@ internal sealed class JsModuleInstance(JsEnvironment environment, JsProgram prog
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=372302
     // Broiler-Human:        PENDING
     internal int PendingAsyncDependencies { get; set; }
+
+    /// <summary>
+    /// The embedder's context the module's evaluation reached it in, for a module that has to wait for
+    /// another's: its body runs when that one's job ends, which is somebody else's (JSD-0024 section 21).
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B42BAD
+    // Broiler-Human:        PENDING
+    internal object? Context { get; set; }
 
     /// <summary>
     /// The specification's <c>[[AsyncEvaluationOrder]]</c>: 0 while unset, the realm's count at
