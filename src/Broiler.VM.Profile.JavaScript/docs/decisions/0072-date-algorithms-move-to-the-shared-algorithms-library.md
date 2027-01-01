@@ -343,7 +343,7 @@ this profile are written against what browsers answer.
   than it does for a change nobody made there.
 - **A parser in this profile**, beside the one this record moved out of it.
 
-**What it costs.** The library's version that has the dialect is not published. Until `0.1.0-preview.18` is, the package is the committed feed's
+**What it costs.** The library's version that has the dialect is not published. Until `0.1.0-preview.19` or a later one is (`0.1.0-preview.18` was published without it), the package is the committed feed's
 ([`eng/packages`](../../../../eng/packages/README.md)), and no release of this component can be made.
 
 **What holds it.** The vectors of `date/web-text`, `date/slash-date` and `date/outside-format` at corpus revision 51, every one of which this

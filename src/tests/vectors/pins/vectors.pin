@@ -242,7 +242,7 @@
 # corpus at that commit is at corpus revision 49", "On 2026-12-27", "One file of 2,340,333 bytes hashing to
 # `archive-sha256`", and "the Broiler.JS commit that carries it"; the number of files did not change.
 # Revision 50, which writes a date's spaces as U+0020, is not here: it needs the Intl library's version that does, which
-# this profile does not have yet. The pin moves to a commit that has both when the profile takes `0.1.0-preview.18`.
+# this profile does not have yet. The pin moves to a commit that has both when the profile takes a published version with both.
 # In this archive the notes of the date vectors name the correction JSC-366, which is JSC-367 here for the same reason.
 
 suite broiler-js-vectors

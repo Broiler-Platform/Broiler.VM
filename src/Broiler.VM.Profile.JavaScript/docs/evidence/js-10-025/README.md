@@ -12,7 +12,7 @@ the checkout.
 **Evidence class: `packaging`.** The predeclared decision, which the collector writes into `manifest.txt` before anything is packed, is JS-10-024's.
 
 **What this bundle is not.** Not a publication: the candidate was packed to a directory and nothing was pushed anywhere. Not a support claim, and not accepted. **It is no candidate for a release either**: one of the packages it names can be had from this repository's committed feed alone, and
-`eng/verify-feed.ps1` refuses a release until `0.1.0-preview.18` of it is on nuget.org. The baseline is then taken again.
+`eng/verify-feed.ps1` refuses a release until a version of it with the change is on nuget.org, `0.1.0-preview.19` or later. The baseline is then taken again.
 
 ## How it was collected
 
