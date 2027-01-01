@@ -32,7 +32,8 @@ vectors.
   takes the month's modulo in floating point, so a month at or past 2^53 gives January where the
   specification gives the exact remainder, T4)*
 - **Local time is UTC by decision** (JSD-0053 §7). The local and UTC variants of every getter and
-  setter share one body. *(Corrected 2026-10-15 at SJL-6.1, [JSD-0072](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md), rows of bundle `sjl-6-001`'s [correspondence](../../evidence/sjl-6-001/correspondence.md): UTC by omission: no `LocalTime`, `UTC` or offset member exists.
+  setter share one body. *(Since 2027-01-01 it is the zone the composition states, and UTC where it states
+  none, [JSD-0094](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0094-the-local-time-zone-a-composition-states.md).)* *(Corrected 2026-10-15 at SJL-6.1, [JSD-0072](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md), rows of bundle `sjl-6-001`'s [correspondence](../../evidence/sjl-6-001/correspondence.md): UTC by omission: no `LocalTime`, `UTC` or offset member exists.
   JSD-0053 section 7 and JSD-0027 state the policy, and both records are Proposed. Each pair shares one
   delegate under two function objects)*
 - **Parsing.** `DateParseText` charges the text length, reads `±YYYYYY` (refusing `-000000`), and

@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   30
 // Annotated:        30/30
-// Exempt:           23
+// Exempt:           24
 // Human-reviewed:   0/30
 // IP risk:          Low
 // Security risk:    High
@@ -79,7 +79,7 @@ internal sealed partial class JsEngine
     private readonly bool handleStress;
 
     /// <summary>Creates an engine over a fresh realm.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=BEC200
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=C409FD
     // Broiler-Human:        PENDING
     internal JsEngine(
         IVmMeter contractMeter,
@@ -90,12 +90,14 @@ internal sealed partial class JsEngine
         bool sweepsFinalization = false,
         JsIntlTables? intl = null,
         Broiler.VM.Ubc.IUbcUnitRunner? universalRunner = null,
-        Broiler.VM.Ubc.UbcInstructionCounts? counts = null)
+        Broiler.VM.Ubc.UbcInstructionCounts? counts = null,
+        JsLocalTimeZone? localTime = null)
     {
         this.counts = counts;
         this.universalRunner = universalRunner;
         meter = contractMeter;
         Intl = intl;
+        LocalTimeZone = localTime ?? JsLocalTimeZone.Utc;
         cancellation = token;
         capabilities = invoker;
         this.handleStress = handleStress;
@@ -154,6 +156,11 @@ internal sealed partial class JsEngine
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=806EEF
     // Broiler-Human:        PENDING
     internal JsIntlTables? Intl { get; }
+
+    /// <summary>The zone that is local time in every realm of this engine: the composition's, or UTC (JSD-0094).</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9F547C
+    // Broiler-Human:        PENDING
+    internal JsLocalTimeZone LocalTimeZone { get; }
 
     /// <summary>
     /// The mediator this invocation may ask for further executable bytes through, or nothing.

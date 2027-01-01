@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   1
 // Annotated:        1/1
-// Exempt:           7
+// Exempt:           8
 // Human-reviewed:   0/1
 // IP risk:          Low
 // Security risk:    Medium
@@ -76,6 +76,26 @@ public sealed class JsComposition
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=AC1E80
     // Broiler-Human:        PENDING
     public IJsIntlData? IntlData { get; init; }
+
+    /// <summary>
+    /// The time zone that is local time in every realm: a name of the IANA Time Zone Database, as
+    /// <c>Europe/Berlin</c>, an offset, as <c>+05:30</c>, or nothing for UTC (JSD-0094).
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// <b>The profile never asks the machine for its zone.</b> An embedder that wants programs to run in it, as a
+    /// browser does, finds out which it is and says so here; one that compares what programs answer says nothing, and
+    /// has the same answers everywhere.
+    /// </para>
+    /// <para>
+    /// <b>A name needs <see cref="IntlData"/></b>, whose tables hold the zones' rules; <c>UTC</c> and an offset do not.
+    /// A descriptor asked for a zone the data does not have is refused with an <see cref="System.ArgumentException"/>, which
+    /// an embedder that takes the name from its system has to expect: the system's list of zones may be the newer one.
+    /// </para>
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=226A39
+    // Broiler-Human:        PENDING
+    public string? TimeZone { get; init; }
 
     /// <summary>
     /// What counts who executes each instruction of a program in the profile's own container, or nothing. A form of

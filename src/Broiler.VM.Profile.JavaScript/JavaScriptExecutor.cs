@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   18
 // Annotated:        18/18
-// Exempt:           23
+// Exempt:           24
 // Human-reviewed:   0/18
 // IP risk:          Low
 // Security risk:    High
@@ -259,9 +259,9 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
     // Broiler-Human:        PENDING
     private readonly bool sweepsFinalization;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=BA22A6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=6132DC
     // Broiler-Human:        PENDING
-    internal JavaScriptExecutor(VmProfileId profileId, IVmExecutionEnvironment executionEnvironment, IJsHostSurface? surface = null, bool stress = false, bool sweeps = false, JsIntlTables? intl = null, Broiler.VM.Ubc.IUbcUnitRunner? runner = null, Broiler.VM.Ubc.UbcInstructionCounts? instructionCounts = null)
+    internal JavaScriptExecutor(VmProfileId profileId, IVmExecutionEnvironment executionEnvironment, IJsHostSurface? surface = null, bool stress = false, bool sweeps = false, JsIntlTables? intl = null, Broiler.VM.Ubc.IUbcUnitRunner? runner = null, Broiler.VM.Ubc.UbcInstructionCounts? instructionCounts = null, JsLocalTimeZone? localTime = null)
     {
         ProfileId = profileId;
         environment = executionEnvironment;
@@ -271,6 +271,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
         intlTables = intl;
         universalRunner = runner;
         counts = instructionCounts;
+        localTimeZone = localTime ?? JsLocalTimeZone.Utc;
     }
 
     /// <summary>What counts the instructions of a program in the profile's own container, when the composition asked.</summary>
@@ -288,13 +289,18 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
     // Broiler-Human:        PENDING
     private readonly JsIntlTables? intlTables;
 
+    /// <summary>The zone that is local time in the realms this executor makes, as its descriptor was built (JSD-0094).</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AF39BA
+    // Broiler-Human:        PENDING
+    private readonly JsLocalTimeZone localTimeZone;
+
     /// <inheritdoc/>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=CCA6CF
     // Broiler-Human:        PENDING
     public VmProfileId ProfileId { get; }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=6DAF13
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=EBAA11
     // Broiler-Falsified-If: a handle this profile did not verify produces an instance
     // Broiler-Human:        PENDING
     public VmExecutionStep Instantiate(VmVerifiedArtifact artifact, CancellationToken cancellationToken)
@@ -315,7 +321,7 @@ public sealed class JavaScriptExecutor : IVmProfileExecutor
             return JsNativeExecution.CarriesEmittedCode(wideProgram)
                 ? JsNativeExecution.Instantiate(wideProgram, environment)
                 : JsExecution.Instantiate(
-                    wideProgram, environment, hostSurface, cancellationToken, handleStress, sweepsFinalization, intlTables, universalRunner, counts);
+                    wideProgram, environment, hostSurface, cancellationToken, handleStress, sweepsFinalization, intlTables, universalRunner, counts, localTimeZone);
         }
 
         if (!artifact.TryGetState(out var state) || state is not JavaScriptProgram program)
