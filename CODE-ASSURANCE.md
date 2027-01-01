@@ -15,9 +15,9 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 344 |
 | Files carrying an annotation | 344 |
-| Code units | 12170 |
+| Code units | 12171 |
 | Relevant | 6803 |
-| Exempt by predicate | 5367 |
+| Exempt by predicate | 5368 |
 | Annotated | 6803 of 6803 (100%) |
 | Human reviewed | 0 of 6803 (0%) |
 | Unverified | 6803 |
@@ -32,7 +32,7 @@ figures below are the measurement of how far from that claim the component is.
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5367 |
+| EXEMPT | 5368 |
 
 ## IP risk
 
@@ -459,7 +459,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.Compiler.JsFrontend` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.Compiler.JsFrontend.Parsed.SemanticRefusals` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.Compiler.JsFrontend.Parse(string, SliceParseOptions, bool, bool, bool, System.Collections.Generic.IReadOnlyList<string>?)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs` - Security=High, human line PENDING
-- `Broiler.VM.Profile.JavaScript.Compiler.JsFrontend.CheckDynamicFunction(Format.JsFormat.FunctionRequestKind, string, string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.Compiler.JsFrontend.CheckDynamicFunction(Format.JsFormat.FunctionRequestKind, string, string, int)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.Compiler.JsFrontend.Request(string, SliceParseOptions, bool, bool, System.Collections.Generic.IReadOnlyList<string>?)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.Compiler.JsFrontendDiagnostics` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontendDiagnostics.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.Compiler.JsFrontendDiagnostics.Map(SyntaxDiagnostic, string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontendDiagnostics.cs` - Security=High, human line PENDING
@@ -1895,12 +1895,12 @@ that the rule is reviewable in one place rather than in several hundred.
 | Case | Units |
 |---|---:|
 | TrivialPropertyOrAccessor | 1690 |
-| ParameterAssigningConstructor | 147 |
+| ParameterAssigningConstructor | 148 |
 | TrivialExpressionBodiedMember | 78 |
-| CompilerSuppliedRecordOrEnumMember | 22 |
+| CompilerSuppliedRecordOrEnumMember | 21 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 1132 |
+| FieldDeclaringStorage | 1133 |
 | EnumMemberOfADeclaredVocabulary | 2115 |
 | DeclaredInSource | 63 |
 
@@ -1983,7 +1983,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-12170 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12171 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in

@@ -1411,6 +1411,10 @@ runs/recursion-that-stays-in-the-engine.js|0|/ RangeError RangeError RangeError 
 # A SPLIT IS CHARGED FOR THE TEXT IT READS (JSC-361), and not for the rest of the text at every piece.
 --fuel 3000000 limits/a-split-of-many-lines.js|0|20001
 
+# THE STATED DEPTH REACHES WHAT A PROGRAM EVALUATES (JSC-362), which kept the default whatever was stated.
+limits/an-evaluation-nested-past-the-default.js|0|SyntaxError SyntaxError SyntaxError SyntaxError
+--max-depth 512 limits/an-evaluation-nested-past-the-default.js|0|1 1 1 1
+
 # THE HOST SURFACE'S OWN LANE, which takes no file: its programs and what they must print are inside the
 # host, because only a composition may build a realm with an embedder in it (rule A11). Nothing ran it
 # but a person who asked for it until 2026-12-31. The page checks at its end run in each form this machine has.

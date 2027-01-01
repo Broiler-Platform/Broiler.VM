@@ -845,7 +845,7 @@
   Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.Goal : Broiler.VM.Profile.JavaScript.Compiler.SliceGoal { get; }
   Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.GoalIsStrict : System.Boolean { get; }
   Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.IsEval : System.Boolean { get; }
-  Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.MaximumNestingDepth : System.Int32 { get; }
+  Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.MaximumNestingDepth : System.Int32 { get; set; }
   Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.MaximumSupportedNestingDepth : const System.Int32 = 512
   Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.MaximumTreeDepth : const System.Int32 = 10000
   Broiler.VM.Profile.JavaScript.Compiler Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.Module : static Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions { get; }

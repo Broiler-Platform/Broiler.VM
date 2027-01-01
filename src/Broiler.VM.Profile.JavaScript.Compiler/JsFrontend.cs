@@ -229,12 +229,13 @@ internal static class JsFrontend
     /// <remarks>
     /// <b>The places are the texts' own</b>, line and column within the parameter text or the body text, since that is
     /// the text the library read; the assembled source's places are the compile's, which follows when both parse.
+    /// The nesting bound is the unit's own, as it is for that compile.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=A1A8A6
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=484D1A
     // Broiler-Falsified-If: a parameter text or body text the library refuses under its goal and kind is answered with no refusal, or one it admits with one
     // Broiler-Human:        PENDING
     internal static System.Collections.Generic.IReadOnlyList<SliceSourceDiagnostic> CheckDynamicFunction(
-        Format.JsFormat.FunctionRequestKind kind, string parameters, string body)
+        Format.JsFormat.FunctionRequestKind kind, string parameters, string body, int maximumNestingDepth)
     {
         var functionKind = kind switch
         {
@@ -251,7 +252,7 @@ internal static class JsFrontend
                 Switches = ParseSwitches.For(goal),
                 Limits = new ParseLimits
                 {
-                    NestingDepth = new Broiler.ECMAScript.DepthLimit(SliceParseOptions.DefaultMaximumNestingDepth),
+                    NestingDepth = new Broiler.ECMAScript.DepthLimit(maximumNestingDepth),
                     DiagnosticCap = SliceSourceDiagnostic.MaximumPerStage,
                     Reporting = ErrorReporting.FirstError,
                 },

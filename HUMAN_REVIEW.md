@@ -79,9 +79,9 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 344 |
-| Code units | 12170 |
+| Code units | 12171 |
 | Relevant | 6803 |
-| Exempt | 5367 |
+| Exempt | 5368 |
 | Assessed | 6803 of 6803 (100%) |
 | Human reviewed | 0 of 6803 (0%) |
 | Unverified | 6803 |
@@ -100,7 +100,7 @@ annotations and the current fingerprints; nothing stores them.
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5367 |
+| EXEMPT | 5368 |
 
 ## 5. Aliases In The Tree
 
@@ -203,7 +203,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript.Compiler/SliceConstructs.cs` | 59 | 4 | 55 | 4 | None | High | 2/2 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/SliceControlFlow.cs` | 8 | 8 | 0 | 8 | None | Medium | 4/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/SliceLowering.cs` | 22 | 22 | 0 | 22 | None | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript.Compiler/SliceParseOptions.cs` | 18 | 11 | 7 | 11 | None | High | 4/3 |
+| `src/Broiler.VM.Profile.JavaScript.Compiler/SliceParseOptions.cs` | 19 | 11 | 8 | 11 | None | High | 4/3 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/SliceProgramBuilder.cs` | 35 | 24 | 11 | 24 | None | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/SliceSourceCompiler.cs` | 45 | 33 | 12 | 33 | None | High | 20/19 |
 | `src/Broiler.VM.Profile.JavaScript.Compiler/SliceSourceDiagnostics.cs` | 53 | 6 | 47 | 6 | Low | Medium | 0/0 |
@@ -1260,7 +1260,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a unit the model refuses is reported with a list other than the library's first refusal, or before the admission walk's or the numeric admission's refusal of the same unit
 - `Broiler.VM.Profile.JavaScript.Compiler.JsFrontend.Parse(string, SliceParseOptions, bool, bool, bool, System.Collections.Generic.IReadOnlyList<string>?)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs` - Security=High, Spec=none cited, `956428`, PENDING
   - Falsified if: a unit with a syntax diagnostic or an admission refusal answers a tree, a unit only the model refuses and the admission walk admits answers anything but the model-off parse's tree with the model's refusals and no model, or a unit parsed with the model that nothing refuses answers anything but its tree and its model with no refusal
-- `Broiler.VM.Profile.JavaScript.Compiler.JsFrontend.CheckDynamicFunction(Format.JsFormat.FunctionRequestKind, string, string)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs` - Security=High, Spec=none cited, `A1A8A6`, PENDING
+- `Broiler.VM.Profile.JavaScript.Compiler.JsFrontend.CheckDynamicFunction(Format.JsFormat.FunctionRequestKind, string, string, int)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs` - Security=High, Spec=none cited, `484D1A`, PENDING
   - Falsified if: a parameter text or body text the library refuses under its goal and kind is answered with no refusal, or one it admits with one
 - `Broiler.VM.Profile.JavaScript.Compiler.JsFrontend.Request(string, SliceParseOptions, bool, bool, System.Collections.Generic.IReadOnlyList<string>?)` in `src/Broiler.VM.Profile.JavaScript.Compiler/JsFrontend.cs` - Security=High, Spec=none cited, `ED4001`, PENDING
   - Falsified if: the caller's forced strictness does not force strict code, an eval unit's function flag does not admit new.target, a script's options admit top-level await, a module's nesting bound differs from its options', or a refused unit reports more than one parse diagnostic
@@ -1422,8 +1422,8 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a source parsed at this bound terminates the process
 - `Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.MaximumTreeDepth` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceParseOptions.cs` - Security=High, Spec=none cited, `6DB2AB`, PENDING
   - Falsified if: a source whose tree is deeper than this bound is compiled rather than refused
-- `Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.MaximumNestingDepth` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceParseOptions.cs` - Security=High, Spec=none cited, `FA7632`, PENDING
-  - Falsified if: a source nested deeper than this bound terminates the process instead of being refused
+- `Broiler.VM.Profile.JavaScript.Compiler.SliceParseOptions.MaximumNestingDepth` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceParseOptions.cs` - Security=High, Spec=none cited, `587E68`, PENDING
+  - Falsified if: a source nested deeper than this bound terminates the process instead of being refused, or a bound outside its range is taken
 - `Broiler.VM.Profile.JavaScript.Compiler.SliceCompilation` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceSourceCompiler.cs` - Security=High, Spec=none cited, `A28A22`, PENDING
   - Falsified if: a result carries artifact bytes and a diagnostic at once
 - `Broiler.VM.Profile.JavaScript.Compiler.SliceSourceCompiler` in `src/Broiler.VM.Profile.JavaScript.Compiler/SliceSourceCompiler.cs` - Security=High, Spec=none cited, `9A3F54`, PENDING

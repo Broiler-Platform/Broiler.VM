@@ -34,7 +34,8 @@ namespace Broiler.VM.Composition.JavaScript.Cli;
 /// the one the artifact-provider contract draws in its own remark, applied to a compiler.
 /// </para>
 /// </remarks>
-internal sealed class SourceProvider(JsCompileRequest compileRequest, UniversalForm? universal = null) : IVmArtifactProvider
+internal sealed class SourceProvider(
+    JsCompileRequest compileRequest, UniversalForm? universal = null, int? maximumDepth = null) : IVmArtifactProvider
 {
     /// <summary>The identity this provider is registered under.</summary>
     public VmCapabilityId CapabilityId => JavaScriptProfile.SourceProviderCapability.CapabilityId;
@@ -75,6 +76,12 @@ internal sealed class SourceProvider(JsCompileRequest compileRequest, UniversalF
         if (!JsCompiler.TryReadProgramRequest(request.RequestPayload.Span, out var script))
         {
             return VmArtifactProviderAnswer.Refused(VmReason.MalformedEncoding);
+        }
+
+        // A DEPTH STATED FOR THIS RUN IS STATED FOR WHAT IT EVALUATES TOO (JSC-362).
+        if (maximumDepth is { } depth)
+        {
+            script = script with { Options = script.Options with { MaximumNestingDepth = depth } };
         }
 
         JsScriptUnit[] scripts = [script];

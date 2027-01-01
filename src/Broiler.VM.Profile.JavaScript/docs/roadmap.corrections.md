@@ -202,6 +202,7 @@ rather than a decision record.
 | [JSC-359](#jsc-359) | that a built-in's own recursion is bounded by what it is charged, and that a built-in or the host seam may throw again inside the `catch` it caught in | Each level of it is counted as a call is, and a throw goes on from outside the `catch` | [JSC-85](#jsc-85) and [JSC-97](#jsc-97), which found the same two ends of a process elsewhere; the owner's request of 2027-01-01 |
 | [JSC-360](#jsc-360) | that the end of an operation is raised again once its step has ended, where host code swallowed it | It is raised again when that host code returns, as `JsHostTerminatedException` promises | `JsHostTerminatedException`'s own contract; the owner's request of 2027-01-01 |
 | [JSC-361](#jsc-361) | that a split is charged the rest of its text for every piece | It is charged the text it reads | the owner's request of 2027-01-01 |
+| [JSC-362](#jsc-362) | that the nesting bound a composition states reaches its scripts and modules, and that `eval` and a dynamic function keep the default | It can be stated for whatever is compiled | `SliceParseOptions.MaximumNestingDepth`; the owner's request of 2027-01-01 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -15014,3 +15015,16 @@ catches everything around a listener let the script after it act on the document
 **What it does not change.** The pieces, or the charge of a text with one separator or none. A split by a regular expression was charged by the match, and is.
 
 **Authority and date.** The command-line suite's case `a-split-of-many-lines.js`; the owner's request of 2027-01-01.
+
+### JSC-362
+
+**Where:** `SliceParseOptions.MaximumNestingDepth`, `JsFrontend.CheckDynamicFunction`, and the command line's `--max-depth`.
+
+**What they said.** That an embedder states the bound, one to 512, where it builds the options. It builds them for a script and for a module. The options of an `eval` are built by the request's reader, hold what the calling site permits, and had no way to take another bound; the two texts of a dynamic function were checked under the default whatever the options said.
+So a page whose scripts may nest 512 deep could evaluate nothing deeper than 64: twenty functions in each other, or sixty branches of an `else if`.
+
+**What replaced it.** The property can be set where options are copied, `options with { MaximumNestingDepth = … }`, within the same range, and a dynamic function's texts are held to the bound of its unit. The command line applies `--max-depth` to what a program evaluates.
+
+**What it does not change.** The default, for anything: it is still 64 where nobody states another.
+
+**Authority and date.** The command-line suite's case `an-evaluation-nested-past-the-default.js`; the owner's request of 2027-01-01.
