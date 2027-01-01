@@ -29,6 +29,8 @@
     "JsZone.MondayFirst, which maps the shared WeekDay to the zone rules' Monday 0.",
     "(Noted 2026-11-04, at SJL-9.4: \"JsLocalTime.From, which reads the shared field operations\" no longer stays; it went",
     "with its type, which SJL-9.4's paragraph registers. The paragraph is kept as written.)",
+    "(Noted 2027-01-01, JSC-366: the profile looked for the zone a date's text names itself for a day, in",
+    "JsRealm.DateStatedOffset, until the shared parser's web dialect read it. It is registered here as the others are.)",
     "",
     "SJL-7.4 (JSD-0075, applying JSD-0074): the Unicode area, whose owner is Broiler.Unicode. Format's lookups, its",
     "lexical classes and its folding and string-property readers are registered by type; so are the profile's",
@@ -987,6 +989,11 @@
       "member": "Broiler.VM.Profile.JavaScript.JsRealm.DateReadDigits",
       "milestone": "SJL-6.4",
       "replacedBy": "Broiler.ECMAScript.Time.EcmaDateParser.Parse in DateParseDialect.BroilerVM, behind JsRealm.DateParseText"
+    },
+    {
+      "member": "Broiler.VM.Profile.JavaScript.JsRealm.DateStatedOffset",
+      "milestone": "JSC-366",
+      "replacedBy": "Broiler.ECMAScript.Time.EcmaDateParser.Parse in DateParseDialect.Web, behind JsRealm.DateParseText"
     },
     {
       "member": "Broiler.VM.Profile.JavaScript.JsRealm.DatePadded",

@@ -9,19 +9,19 @@ The corpus of the shared JavaScript libraries programme's milestone
 [SJL-1](../../../../docs/javascript-shared-libraries/milestones/sjl-1-shared-conformance-vectors.md).
 A vector pins one operation's outcome for one input, with where that outcome comes from; the corpus
 runs against both engines, Broiler.JS and this profile, and later against each shared library. Its
-home is the Broiler.JS repository, at `conformance/vectors/`, under decision SJL-D-1. **This
+home is the Broiler.ECMAScript repository, at `conformance/vectors/`, which was Broiler.JS's until 2026-12-28, under decision SJL-D-1. **This
 repository holds it the way it holds test262: as the archive of one named revision, beside a pin.**
 
 | File | What it is |
 |---|---|
-| [`vectors.pin`](vectors.pin) | The Broiler.JS commit, the archive's SHA-256, the SHA-256 over the files it extracts to, and their count, in the retained-suite pin format of [`../../conformance/pins/test262.pin`](../../conformance/pins/test262.pin) |
+| [`vectors.pin`](vectors.pin) | The Broiler.ECMAScript commit, the archive's SHA-256, the SHA-256 over the files it extracts to, and their count, in the retained-suite pin format of [`../../conformance/pins/test262.pin`](../../conformance/pins/test262.pin) |
 | `broiler-js-vectors-<commit>.tar.gz` | The archive, as `git archive` of that commit wrote it |
 
 ## How it is read
 
 ```bash
 dotnet run --project src/compositions/Broiler.VM.Composition.JavaScript.Conformance -c Release -- \
-  --vectors src/tests/vectors/pins/broiler-js-vectors-0f149d8db816584d5d8c6c33a36dbb6a3d6b0c75.tar.gz \
+  --vectors src/tests/vectors/pins/broiler-js-vectors-7972df294b66b1f69f92dd940770927a8110e437.tar.gz \
   --expect src/tests/vectors/pins/vectors.pin --report vectors-report.tsv
 ```
 

@@ -153,7 +153,10 @@ a dialect:
   into the next month (P5), then its textual fallback with every quirk P7 names, **except P9's
   correction**: it reads a sign and digits as a year, so that its renderings of negative years read back.
 
-**Each engine's order.** This family calls the shared parser in its own dialect. **Broiler.JS calls the
+*(Amended 2027-01-01: there is a third, the web's, and this family reads by it. See the section "Amended 2027-01-01"
+below.)*
+
+**Each engine's order.** This family calls the shared parser in its own dialect *(until 2027-01-01; in the web's since)*. **Broiler.JS calls the
 strict dialect, then its own fallback, then Broiler.VM's dialect for what both refuse.** That order differs
 from the design's, which put both shared grammars first: this family's fallback reads a two-digit year
 literally and skips words it does not know, so calling it before Broiler.JS's own would change answers
@@ -278,7 +281,8 @@ where it repeats one.
    `Broiler.ECMAScript.Time`, at milestone SJL-6, in the shape the design's section 4 gives and this record
    narrows and extends: `EcmaTime`, with `MakeFullYear`; `IsoCalendarMath`, with `DaysInYear`,
    `BalanceYearMonth` and `IsValidIsoDate`; the local-time provider with the specification's `LocalTime`
-   and `UTC`; `EcmaDateParser` with its strict dialect and Broiler.VM's; and `EcmaDateFormatter`.
+   and `UTC`; `EcmaDateParser` with its strict dialect and Broiler.VM's *(and the web's, since 2027-01-01)*; and
+   `EcmaDateFormatter`.
 2. **Decision SJL-D-19 is filed** as section "Local time, and decision SJL-D-19" states it: provider
    interfaces, each engine supplying its own; this family's local-time provider is UTC, and Broiler.JS's
    the host's.
@@ -306,6 +310,46 @@ where it repeats one.
 7. **The bases** are bundle `sjl-6-001`'s in each repository, taken at the commit that carries each
    repository's rule; the rules are committed with this record. This family's test262 runs, base and
    after, are the hosted workflow's, which completes SJL-6.0's done-when.
+
+## Amended 2027-01-01: this family reads dates by the web's dialect
+
+**On the owner's request of that day; implementation in the tree. Nothing of it has been reviewed by a human.** Decision 1 gave
+this family's parser the reading this family had. It was written to read its own renderings back, and it passed over what it did
+not know: `Dec 25, 1995 1:30 PM` was half past one in the night, `GMT +0100` was GMT, and `CET` was local time. It said nothing of
+any of them, and it refused `2020/01/02`. ECMA-262 21.4.3.2 leaves such texts to the implementation, and the pages a browser runs on
+this profile are written against what browsers answer.
+
+**What is decided.**
+
+1. **The shared parser has a third dialect, `DateParseDialect.Web`, and this family passes it** ([JSC-366](../roadmap.corrections.md#jsc-366)).
+   It reads as V8 does: the format, with a fraction of any length, an offset without its colon and a `t` or `z` of either case; and any
+   other text from left to right, by the table in the library's
+   [adapter guide](https://github.com/Broiler-Platform/Broiler.ECMAScript/blob/main/Broiler.ECMAScript/Broiler.ECMAScript.Algorithms/docs/adapter-guide-date.md).
+   What it does not understand after the first number makes the text no date.
+2. **Where V8 is followed and where it is not.** The specification asks that an engine's own renderings read back (21.4.3.2), and V8's of a year
+   before 100 do not. This family's do, as correction P9 had it: in a text that opens with a weekday, as a rendering does, the year that stands
+   where a rendering's does is read as written, `-0001` and `0050`. `-000000` is no year (21.4.1.32.1), where V8 passes over it. A fraction of more
+   than nine digits keeps the zeros it opens with, which V8 loses. And an offset of 2^31 seconds or more is refused, which V8 reads modulo 2^32.
+   Nothing else differed in 3,600,000 texts made at random.
+3. **The charge stays decision 4's**: the text's length and one, whatever the dialect makes of it. The reading is one pass.
+4. **`DateStatedOffset` is gone**, with which the profile had looked for a zone's name itself ([JSC-365](../roadmap.corrections.md#jsc-365)).
+
+**What was refused.**
+
+- **Broiler.JS's reading**, which takes most of these texts. It is no dialect of the library but Broiler.JS's own code between two of them,
+  over .NET's `DateTime` and the host's culture, and decision SJL-D-17 keeps it there for that. It also passes over `EST`, `CET` and `GMT +0100`'s offset, and
+  under a German culture `1/2/2020 1:30 PM` is the first of February.
+- **Broiler.VM's dialect with more in it.** Broiler.JS calls it for what its own reading refuses, and would have answered other texts
+  than it does for a change nobody made there.
+- **A parser in this profile**, beside the one this record moved out of it.
+
+**What it costs.** The library's version that has the dialect is not published. Until `0.1.0-preview.18` is, the package is the committed feed's
+([`eng/packages`](../../../../eng/packages/README.md)), and no release of this component can be made.
+
+**What holds it.** The vectors of `date/web-text`, `date/slash-date` and `date/outside-format` at corpus revision 50, which this profile
+all matches; the library's 2,400 texts with V8's answers; and [`src/tests/cldr/localtime`](../../../tests/cldr/localtime/README.md), whose lines `text` are read in twelve zones as
+Node reads them. **It would be wrong** if Chromium read a text of one of them otherwise, or a page's date differed between the two that is
+none of the four kinds above.
 
 ## What this rejects, and why
 

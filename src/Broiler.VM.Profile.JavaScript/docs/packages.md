@@ -47,7 +47,8 @@ it read "but four", before `Broiler.ECMAScript.Frontend` joined it; revised 2026
   2026-12-30, published to nuget.org from Broiler.Regex `e492e496` ([JSC-352](roadmap.corrections.md#jsc-352)), and declared at `0.1.0-preview.6` before; it depends on `Broiler.Unicode.Algorithms` alone and carries no
   Unicode data ([JSD-0090](decisions/0090-the-profile-on-broiler-regex.md));
 - `Broiler.ECMAScript.Algorithms`, the shared JavaScript libraries' algorithms package, which
-  `Broiler.VM.Profile.JavaScript` and `.Compiler` declare at `0.1.0-preview.16` since 2026-12-30, published to
+  `Broiler.VM.Profile.JavaScript` and `.Compiler` declare at `0.1.0-preview.17.1` since 2027-01-01, packed from
+  Broiler.ECMAScript `7972df29` and not yet published ([JSC-366](roadmap.corrections.md#jsc-366)), and declared at `0.1.0-preview.16` from 2026-12-30, published to
   nuget.org from Broiler.ECMAScript `c3a8fc99` with `0.1.0-preview.11`'s code *(revised 2026-12-30, [JSC-355](roadmap.corrections.md#jsc-355): it read `0.1.0-preview.14` since 2026-12-27, from
   Broiler.JS `95f792a4`; revised 2026-12-27, [JSC-334](roadmap.corrections.md#jsc-334): it read
   `0.1.0-preview.13` since 2026-11-29, from Broiler.JS `cc69a455`)*, no file of its project changing between them,

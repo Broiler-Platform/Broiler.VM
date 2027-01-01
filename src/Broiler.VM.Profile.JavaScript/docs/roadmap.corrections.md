@@ -206,6 +206,7 @@ rather than a decision record.
 | [JSC-363](#jsc-363) | that a program stopped for want of fuel had done the same in every form | It could have printed a line more in the universal forms, on fuel it did not have; what has run is paid for now before anybody can see what it did | Found on 2026-12-31 by looking for the smallest fuel each line of a program appears on |
 | [JSC-364](#jsc-364) | that local time is UTC in every realm | It is the zone the composition states, and UTC where it states none | [JSD-0094](decisions/0094-the-local-time-zone-a-composition-states.md); the owner's request of 2027-01-01 |
 | [JSC-365](#jsc-365) | that a date text in none of the standard forms names a zone by `GMT` or `UTC` alone, and is otherwise read in local time | The zones mail may name, `-0500` and `EST` among them, are read too | [JSD-0094](decisions/0094-the-local-time-zone-a-composition-states.md); the owner's request of 2027-01-01 |
+| [JSC-366](#jsc-366) | that a date text in none of the standard forms is read as this profile's renderings are written, and what is not understood in it is passed over | It is read as browsers read it: AM and PM, slash dates, an offset after a blank; and a word that means nothing after a number makes it no date | [JSD-0072](decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md), amended; the owner's request of 2027-01-01 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -15077,3 +15078,19 @@ interpreter included, to the same fuel used at every line a program prints, whic
 **What it does not change.** The charge, which is the text's length and one. What the dialect refuses, such as `+05:30` after a time of day, and what else it passes over without a word, such as `PM`.
 
 **Authority and date.** ECMA-262 21.4.3.2 leaves these texts to the implementation. The dataset [`src/tests/cldr/localtime`](../../tests/cldr/localtime/README.md), its lines `text`; an independent reading of JSD-0094's change, and the owner's request of 2027-01-01.
+
+### JSC-366
+
+**Where:** `Date.parse` and the string constructor, `JsRealm.DateParseText`; [JSD-0072](decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md)'s choice of a dialect for them; and [JSC-365](#jsc-365), which worked around it.
+
+**What they said.** That a text in no form of the Date Time String Format is read by this profile's own dialect: months by name, `H:m:s`, numbers, `GMT` and `UTC`, and since JSC-365 the other zones mail may name. What the dialect does not know it passes over.
+
+**What was so.** `Dec 25, 1995 1:30 PM` was 01:30, `12:00:00 GMT +0100` was noon in Greenwich and `12:00:00 CET` noon wherever the reader is, each without a word. `2020/01/02`, `2020-1-2`, `January 2020`, `2020-01-02 10:20:30` and a time joined to its `Z` were no dates at all. Chromium reads the first two right, refuses the third, and reads the rest.
+
+**What replaced it.** The shared parser's web dialect, which reads as V8 does but for four kinds of text that JSD-0072's amendment names. JSC-365's search for a zone went with the old one.
+
+**What a program may notice.** A text that was read by passing over a word is no date now, and a two-digit year after a month's name is in this century or the last one: `Jan 1 70` is 1970 and was the year 70. `2020-01-02T10:20:30.5` and an offset without its colon are read. `GMT` before the first number is passed over, as in Chromium.
+
+**What it does not change.** The charge, which is the text's length and one. What the format itself says. And this profile's renderings, which read back in every year.
+
+**Authority and date.** ECMA-262 21.4.3.2 leaves these texts to the implementation. Corpus revision 50's vectors; the dataset [`src/tests/cldr/localtime`](../../tests/cldr/localtime/README.md), its lines `text`; and the owner's request of 2027-01-01.

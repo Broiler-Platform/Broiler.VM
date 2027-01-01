@@ -9,7 +9,7 @@ this directory and to nuget.org".)*
 
 ## How a shared package is admitted, since 2026-10-30
 
-**This directory holds no package since 2026-10-30.** The owner's change of 2026-10-30 and 2026-10-31
+**This directory holds one package**: `Broiler.ECMAScript.Algorithms` `0.1.0-preview.17.1` with its pin, since 2027-01-01 *(revised that day; the sentence that follows was the whole of it)*. **This directory holds no package since 2026-10-30.** The owner's change of 2026-10-30 and 2026-10-31
 took every `.nupkg` and `.pin` out of it and removed the lock files; every admitted package now
 restores from nuget.org, and its pins are in the allow-list. Rule `I1` and the rules that read a
 package (`I2`, `I4`, `I6`) were moved onto that model on 2026-11-01.
@@ -53,7 +53,7 @@ the table's last column was headed "Why it is here".)*
 
 | Package | Version | Admitted as | Why it is admitted |
 |---|---|---|---|
-| `Broiler.ECMAScript.Algorithms` | `0.1.0-preview.16` | product | Published package downloaded from nuget.org on 2026-12-30; source commit `c3a8fc990cbd54601be82c479cc442e8ee3110b2` of Broiler.ECMAScript (its Publish shared libraries workflow, run 52566271002, tag `ecmascript-v0.1.0-preview.16`). No file of its project changes since `0.1.0-preview.14`, so its code is that one's. Existing admission scope is retained. |
+| `Broiler.ECMAScript.Algorithms` | `0.1.0-preview.17.1` | product | The shared JavaScript libraries' algorithms package, whose admission scope is retained. Packed locally from Broiler.ECMAScript `7972df294b66b1f69f92dd940770927a8110e437`, whose date parser reads a text as web browsers do (JSC-366); not yet on nuget.org. |
 | `Broiler.ECMAScript.Frontend` | `0.1.0-preview.16` | product | Published package downloaded from nuget.org on 2026-12-30; source commit `c3a8fc990cbd54601be82c479cc442e8ee3110b2` of Broiler.ECMAScript (its Publish shared libraries workflow, run 52566271002, tag `ecmascript-v0.1.0-preview.16`). The shared syntax library (JSD-0083, decision D29), referenced by the JavaScript compiler alone since SJL-13.3's step 1; it carries no data. Its parser takes the second argument of `import.defer(…)` for a request that admits the call, which this family's does not (JSC-355). |
 | `Broiler.ECMAScript.Generation` | `0.1.0-preview.16` | test-only | Published package downloaded from nuget.org on 2026-12-30; source commit `c3a8fc990cbd54601be82c479cc442e8ee3110b2` of Broiler.ECMAScript (its Publish shared libraries workflow, run 52566271002, tag `ecmascript-v0.1.0-preview.16`). No file of its project changes since `0.1.0-preview.14`, so its code is that one's. Existing admission scope is retained. |
 | `Broiler.ECMAScript.Intl` | `0.1.0-preview.16` | product | Published package downloaded from nuget.org on 2026-12-30; source commit `c3a8fc990cbd54601be82c479cc442e8ee3110b2` of Broiler.ECMAScript (its Publish shared libraries workflow, run 52566271002, tag `ecmascript-v0.1.0-preview.16`). The shared Intl library (JSD-0082, decision D9), referenced by the JavaScript profile alone since SJL-9.4; it carries no locale data, which this family embeds (decision SJL-D-6 (c)). No file of its project changes since `0.1.0-preview.14`. |
@@ -150,3 +150,6 @@ from nuget.org alone refused it all that time. `0.1.0-preview.7` was then admitt
 
 *(Revised 2026-12-30, [JSC-355](../../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-355), when the four packages of the shared stream moved to `0.1.0-preview.16` by the same procedure. The four rows named `0.1.0-preview.14`, of 2026-12-27, from Broiler.JS `95f792a4`. The libraries have a repository of their own since
 `0.1.0-preview.15`, [Broiler.ECMAScript](https://github.com/Broiler-Platform/Broiler.ECMAScript), which the rows name now.)*
+
+*(Revised 2027-01-01, [JSC-366](../../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-366). The row of `Broiler.ECMAScript.Algorithms` read: "| `Broiler.ECMAScript.Algorithms` | `0.1.0-preview.16` | product | Published package downloaded from nuget.org on 2026-12-30; source commit `c3a8fc990cbd54601be82c479cc442e8ee3110b2` of Broiler.ECMAScript (its Publish shared libraries workflow, run 52566271002, tag `ecmascript-v0.1.0-preview.16`). No file of its project changes since `0.1.0-preview.14`, so its code is that one's. Existing admission scope is retained. |". `Date.parse` reads by the library's web dialect, which no published version has. The version is one nuget.org will
+not get, so that no cache can take the copy here for the release that follows, `0.1.0-preview.18`. When that is published, this row, the allow-list's entry and `Directory.Packages.props` move to it with the stream's other three packages, and the copy and its pin leave this directory.)*

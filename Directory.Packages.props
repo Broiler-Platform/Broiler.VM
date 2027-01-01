@@ -33,8 +33,11 @@
          tag ecmascript-v0.1.0-preview.14), whose changes are in the Intl library and its generator alone.
          They moved to the published 0.1.0-preview.16 on 2026-12-30 (JSC-355; Broiler.ECMAScript c3a8fc99, the
          repository the libraries moved to, tag ecmascript-v0.1.0-preview.16), whose one change is in the syntax
-         library, for a request that admits import.defer calls, which this family's does not. -->
-    <PackageVersion Include="Broiler.ECMAScript.Algorithms" Version="0.1.0-preview.16" />
+         library, for a request that admits import.defer calls, which this family's does not.
+         This package alone moved to 0.1.0-preview.17.1 on 2027-01-01 (JSC-366), which is packed locally from
+         Broiler.ECMAScript 7972df29 and is not on nuget.org: it reads a date's text as web browsers do. Its number is one
+         nuget.org will not get, and it moves to the release that follows, 0.1.0-preview.18, with the other three. -->
+    <PackageVersion Include="Broiler.ECMAScript.Algorithms" Version="0.1.0-preview.17.1" />
     <!-- The shared syntax library (JSD-0083, decision D29; milestone SJL-13.3, step 1), from the same source
          and under the same rule, referenced by the JavaScript compiler alone; it carries no data (added
          2026-11-08, admitted at 0.1.0-preview.10 with the stream the other packages above and below move to;
