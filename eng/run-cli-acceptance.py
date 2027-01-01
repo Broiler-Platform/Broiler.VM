@@ -219,7 +219,10 @@ def main():
         failed.append(shown)
         print(f"FAIL {shown}: " + "; ".join(wrong))
 
-        for line in output.splitlines()[:4]:
+        # A row that makes checks of its own says further down which of them failed.
+        said = output.splitlines()
+
+        for line in said[:4] + [line for line in said[4:] if line.startswith("FAIL")][:40]:
             print(f"       {line}")
 
     print(
