@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   29
 // Annotated:        29/29
-// Exempt:           11
+// Exempt:           12
 // Human-reviewed:   0/29
 // IP risk:          Low
 // Security risk:    High
@@ -109,7 +109,7 @@ internal sealed partial class JsRealm
     /// so a program spends the same fuel whatever ran before it in the realm. A literal in a loop builds a new
     /// RegExp at each turn, which is what the store is for (the owner's answer 233a).
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=07CF22
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=F527BE
     // Broiler-Human:        PENDING
     private RegExpProgram RegExpCompile(JsEngine engine, string source, RegexFlags flags)
     {
@@ -144,7 +144,7 @@ internal sealed partial class JsRealm
                 "SyntaxError", "Invalid regular expression: /" + source + "/: " + diagnostic.Message);
         }
 
-        var matcher = new RegExpProgram(library!);
+        var matcher = new RegExpProgram(this, library!);
 
         if (source.Length <= RegExpKeptLength && units <= RegExpKeptUnits)
         {
@@ -283,10 +283,13 @@ internal sealed partial class JsRealm
     private Ubc.UbcPatternRoom? regExpRoom;
 
     /// <summary>A compiled pattern: what the library made of it, and its machine code while a realm keeps that.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=77E626
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7891F9
     // Broiler-Human:        PENDING
-    private sealed class RegExpProgram(BroilerRegex library)
+    private sealed class RegExpProgram(JsRealm realm, BroilerRegex library)
     {
+        /// <summary>The realm that compiled it, which is the one every RegExp that has it was made in.</summary>
+        internal JsRealm Realm { get; } = realm;
+
         /// <summary>What the library made of it.</summary>
         internal BroilerRegex Library { get; } = library;
 

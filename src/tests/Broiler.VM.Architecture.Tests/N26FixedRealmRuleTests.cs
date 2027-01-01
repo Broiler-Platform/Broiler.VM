@@ -21,7 +21,7 @@ namespace Broiler.VM.Architecture.Tests;
 /// <b>Two clauses, read as declarations.</b> A field or auto-property typed <c>JsRealm</c> is
 /// reported unless it is one of the members that ARE the model: the running realm, the first realm,
 /// a function's <c>[[Realm]]</c>, a frame's saved realm, an awaiting built-in's own realm, an
-/// embedder view's realm and a proxy's maker. And <c>FirstRealm</c> is reported wherever it is read but the engine's constructor and the
+/// embedder view's realm, a proxy's maker and a RegExp's. And <c>FirstRealm</c> is reported wherever it is read but the engine's constructor and the
 /// embedder's first view, the two places no frame is running.
 /// </para>
 /// </remarks>
@@ -55,6 +55,10 @@ public sealed class N26FixedRealmRuleTests
 
         // A ShadowRealm instance's [[ShadowRealm]] slot: the realm its `evaluate` runs source in.
         "JsShadowRealmObject.Inner",
+
+        // The [[Realm]] slot the legacy RegExp proposal gives every RegExp (JSD-0095), kept with the pattern that realm
+        // compiled. It is compared with the running one, and no intrinsic is read through it.
+        "RegExpProgram.Realm",
     ];
 
     /// <summary>The members that may read the first realm: where no frame is running.</summary>
