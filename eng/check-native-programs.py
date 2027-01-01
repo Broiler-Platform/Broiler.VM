@@ -5,10 +5,12 @@
 
     python3 eng/check-native-programs.py --binary-directory <dir> [--programs 300] [--seed 1] [--jobs 4]
 
-Each program runs once in either form. The two have to print the same, end the same way and execute the same number of
-instructions. For every third program that ends, the smallest allowance of fuel the bytecode form completes on is found, and the
-native form has to complete on it and be refused on one less (`--fuel-every`). Each runs once more with the instance's memory collected at
-every routine and written over (`--stress-every`), and has to say the same.
+Each program runs once in either form. The two have to print the same, end the same way, execute the same number of
+instructions and have used the same fuel at every line they print and in the end. The interpreter that charges every instruction by
+itself has to print the same too, on the same fuel, unless typed bodies make it execute other instructions. What a run prints that is stopped on less fuel is known from that:
+for every third program that ends (`--fuel-every`) either form runs on what the whole run used and on one less, and on what some of its
+lines took and on one less, and has to print just the lines that were paid for by then. Each program runs once more with the instance's
+memory collected at every routine and written over (`--stress-every`), and has to say the same.
 
 The programs of src/tests/forms/frames are compared as those made at random are, what they come to included. The programs of
 src/tests/forms/diagnostics run in both forms too: stacks and uncaught errors have to be the same, and the clock has to end what does
@@ -29,6 +31,9 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLI = "Broiler.VM.Composition.JavaScript.Cli"
 FUEL = 30_000_000
+
+# On what how many lines of a program took it is run again, and on one less.
+LINES = 6
 
 CONST=['0','1','2','-1','0.5','1e21','-0','NaN','Infinity','4294967296','2147483648','3','7','255']
 ARGS=['0','1','-3','2.5','NaN','-0','1e10','"5"','"x"','undefined','null','true','5n','{valueOf(){return 4}}','[7]','()=>1']
@@ -803,22 +808,150 @@ def patterns(r):
     lines += ["}", "console.log('over');"]
     return "\n".join(lines) + "\n"
 
+OPERATORS = ["+", "-", "*", "/", "%", "&", "|", "^", "<<", ">>", ">>>"]
+RELATIONS = ["<", "<=", ">", ">=", "==", "!=", "===", "!=="]
+SHOWN = """function show(x) { return typeof x === "number" ? (Object.is(x, -0) ? "-0" : String(x)) : typeof x === "bigint" ? x + "n" : typeof x === "string" ? "'" + x.slice(0, 12) + "'" : typeof x === "object" && x !== null ? "{}" : typeof x === "function" ? "fn" : String(x); }"""
+
+def sums(r):
+    """Long runs of arithmetic over a few variables and the elements of every kind of array, met by numbers first and then by every other value in every place."""
+    awkward = ["0", "-0", "1", "-1", "3", "7", "31", "33", "255", "0.5", "-2.5", "2147483647", "-2147483648", "4294967295", "4294967296", "9007199254740991", "1e21", "5e-324", "NaN", "Infinity", "-Infinity"]
+    others = ["undefined", "null", "true", "'5'", "'x'", "''", "5n", "{ valueOf() { return 6; } }", "[4]", "{}"]
+    names, lists = [], []
+
+    def index():
+        return r.choice([r.choice(names), f"{r.choice(names)} & {r.choice([3, 7])}", f"{r.choice(names)}++", f"++{r.choice(names)}", str(r.randrange(6)), f"({one(1)}) & 7"])
+
+    def one(depth):
+        kind = r.random()
+
+        if depth <= 0 or kind < .14:
+            return r.choice(names) if r.random() < .65 else f"{r.choice(lists)}[{index()}]" if lists and r.random() < .3 else r.choice(["1", "2", "0.5", "-1", "0x3fff", "14", "28", "255", "1e9", "2147483647", "4294967295"])
+        if kind < .74:
+            return f"({one(depth - 1)} {r.choice(OPERATORS)} {one(depth - 1)})"
+        if kind < .8:
+            return f"({r.choice('-~+')} {one(depth - 1)})"
+        if kind < .86:
+            return r.choice([f"{r.choice(names)}{step}" for step in ("++", "--")] + [f"{step}{r.choice(names)}" for step in ("++", "--")])
+        if kind < .92 and lists:
+            return f"{r.choice(lists)}[{index()}]"
+        if kind < .96:
+            return f"({one(depth - 1)} {r.choice(RELATIONS)} {one(depth - 1)} ? {one(depth - 2)} : {one(depth - 2)})"
+
+        return f"({r.choice(names)} = {one(depth - 1)})"
+
+    def does(depth):
+        kind = r.random()
+
+        if kind < .16 and lists:
+            return f"{r.choice(lists)}[{index()}] = {one(r.randrange(1, 4))};"
+        if kind < .28 and depth:
+            return f"if ({one(1)} {r.choice(RELATIONS)} {one(2)}) {{ {many(depth - 1, 3)} }}" + (f" else {{ {many(depth - 1, 2)} }}" if r.random() < .4 else "")
+        if kind < .36 and depth:
+            turn = f"i{r.randrange(10 ** 6)}"
+            return f"for (var {turn} = 0; {turn} < {r.randrange(1, 5)}; {turn}++) {{ {many(depth - 1, 4)} }}"
+
+        return f"{r.choice(names)} {r.choice(['=', '=', *(operator + '=' for operator in OPERATORS)])} {one(r.randrange(1, 5))};"
+
+    def many(depth, most):
+        return " ".join(does(depth) for _ in range(r.randrange(1, most + 1)))
+
+    lines = [SHOWN, "const lists = [() => [1, 2, 3, 4, 5, 6, 7, 8], () => [0.5, -0, NaN, 1e10], () => [1, , 'x', null, 5], () => new Int32Array([1, -2, 2147483647, 4]), () => new Uint8Array([1, 255, 3, 4]), () => new Float64Array([0.5, -0, NaN, 4]),"
+             " () => new Uint32Array([4294967295, 2, 3]), () => new Float32Array([0.1, 2]), () => new Int16Array([-1, 32767, 3]), () => new Uint8ClampedArray([1, 300]), () => new Int8Array([-1, 127]), () => new Uint16Array([65535, 2]), () => [], () => 'text'];",
+             "function call(name, whom, given, made) { let said; try { said = whom(...given, ...made).map(show).join(); } catch (e) { said = e.name; } print(name, said, made.map(list => Object.keys(list).slice(0, 9).map(key => key + ':' + show(list[key])).join() + '#' + list.length).join(' ')); }"]
+
+    for number in range(6):
+        given = r.randrange(2, 6)
+        names[:] = [chr(97 + at) for at in range(given)]
+        lists[:] = [f"list{at}" for at in range(r.randrange(3))]
+        lines.append(f"function f{number}({', '.join(names + lists)}) {{ {many(2, 8)} return [{', '.join(names)}]; }}")
+
+        for turn in range(12):
+            values = ["0", "1", "2", "5", "7", "100", "255", "65535", "-1", "123456789"] if turn < 4 else awkward if turn < 9 else awkward + others
+            made = ", ".join(f"lists[{r.choice([0, 0, 1, r.randrange(14)])}]()" for _ in lists)
+            lines.append(f"call('f{number}.{turn}', f{number}, [{', '.join(r.choice(values) for _ in range(given))}], [{made}]);")
+
+    return "\n".join(lines) + "\n"
+
+def fields(r):
+    """Arithmetic among the fields of objects of many classes, of functions and of the library's objects, in functions that are run often: some of them closures over what they ask."""
+    keys = ["x", "y", "z", "w", "n", "v"]
+    whose = []
+
+    def index():
+        return r.choice(["i", "i & 3", "j", "0", "1", "2", "(i + 1) & 3", "a & 3"])
+
+    def place():
+        return r.choice([f"{r.choice(whose)}.{r.choice(keys)}"] * 8 + [f"{r.choice(whose)}.o.{r.choice(keys)}", f"many[{index()}].{r.choice(keys)}", f"Known.{r.choice(['x', 'scale', 'n'])}", f"Known.unit.{r.choice(['x', 'y'])}", f"around.{r.choice(keys)}",
+                         f"list[{index()}]", f"whole[{index()}]", "outer"])
+
+    def one(depth):
+        kind = r.random()
+
+        if depth <= 0 or kind < .15:
+            return r.choice([place()] * 5 + ["a", "b", "i", "a", "2", "0.5", "-1", "7", "255", "1e9", "Math.PI", "Number.MAX_SAFE_INTEGER", "list.length", "text.length", "Known.length", "whole.length"] +
+                            [f"Math.{r.choice(['abs', 'floor', 'sqrt'])}({one(depth - 1) if depth > 0 else 'a'})", f"{r.choice(whose)}.m(a)", "Known.call(null, 1)", f"Known.unit.f({r.choice(['a', 'b'])})"])
+        if kind < .8:
+            return f"({one(depth - 1)} {r.choice(['+', '-', '*', '+', '-', '*', *OPERATORS])} {one(depth - 1)})"
+        if kind < .9:
+            return r.choice([f"(- {one(depth - 1)})", f"({one(depth - 1)} | 0)"])
+
+        return f"({one(depth - 1)} {r.choice(RELATIONS)} {one(depth - 1)} ? {one(depth - 2)} : {one(depth - 2)})"
+
+    def does(depth):
+        kind = r.random()
+
+        if kind < .72:
+            return f"{r.choice([place(), place(), place(), 'a', 'b'])} {r.choice(['=', '=', '=', '+=', '-=', '*='])} {one(r.randrange(1, 4))};"
+        if kind < .84:
+            return f"{r.choice(['a', 'b', r.choice(whose) + '.' + r.choice(keys)])}{r.choice(['++', '--'])};"
+        if depth:
+            return f"if ({one(1)} {r.choice(RELATIONS)} {one(1)}) {{ {many(0, 3)} }}" + (f" else {{ {many(0, 2)} }}" if r.random() < .4 else "")
+
+        return f"b = {one(2)};"
+
+    def many(depth, most):
+        return " ".join(does(depth) for _ in range(r.randrange(1, most + 1)))
+
+    lines = [SHOWN, "function Known(a, b) { return 5; } Known.unit = { x: 5, y: 6, f(a) { return a; } }; let outer = 3; const text = 'seven77', around = { x: 1, y: 2, z: 3, w: 4, n: 5, v: 6 };",
+             "class One { constructor(x, y) { this.x = x; this.y = y; this.z = x + y; this.w = 0.5; this.n = 1; this.v = 2; this.o = null; } m(a) { return a * this.x; } }",
+             "class Two { constructor(x, y) { this.o = null; this.v = 3; this.n = y; this.w = 1; this.z = x; this.y = y; this.x = x; } m(a) { return a + this.y; } }",
+             "class Asked { constructor(x) { this.k = x; this.y = 1; this.z = 2; this.o = null; this.v = 1; this.w = 2; } get x() { return this.k + 1; } set x(v) { this.k = v; } get n() { return this.k; } m(a) { return a; } }",
+             "const plain = (x, y) => ({ w: 7, x, y, z: 1, n: 2, v: 3, o: null, m(a) { return a - 1; } });",
+             "const makers = [(x, y) => new One(x, y), (x, y) => new Two(x, y), plain, x => ({ x, o: null, m: a => a }), x => ({ x: 'x', y: undefined, z: null, w: true, n: x, v: 5, o: null, m: () => 'm' }), x => new Asked(x), (x, y) => Object.freeze({ ...plain(x, y), o: plain(1, 2) })];",
+             "function make(kind, x, y) { const one = makers[kind](x, y); if (!Object.isFrozen(one)) one.o = kind % 2 ? new One(y, 1) : plain(x, 2); return one; }"]
+
+    for number in range(4):
+        whose[:] = r.sample(["p", "q", "this"], 2)
+        body = many(1, 6)
+        loop = f"for (let i = 0; i < {r.randrange(1, 4)}; i++) {{ {body} }}" if r.random() < .6 else f"const i = 1; {body}"
+        kinds = [r.choice([0, 0, 1, 2] if r.random() < .5 else range(7)) for _ in range(r.choice([1, 2, 4]))]
+        lines.append(f"function f{number}(p, q, a, b, many, list, whole) {{ const j = 1; {loop} return a + b; }}")
+        lines.append(f"{{ const kinds = {kinds}; let sum = 0, said = ''; Known.x = 2; Known.scale = 3; Known.n = 4; outer = 3; for (let turn = 0; turn < {r.choice([8, 40])}; turn++) {{"
+                     f" const p = make(kinds[turn % kinds.length], turn & 7, 2), q = make(kinds[(turn >> 1) % kinds.length], 3, turn & 3), self = make(kinds[0], 1, 2), list = [1, 2.5, turn, 4], whole = new {r.choice(['Int32Array', 'Float64Array', 'Uint8Array'])}([1, 2, 3, 4]);"
+                     f" let got; try {{ got = f{number}.call(self, p, q, turn, {r.choice(['0', '1.5', '-0', '7'])}, [p, q, self, make(0, 1, 1)], list, whole); }} catch (e) {{ got = e.name; }}"
+                     " said = [got, p.x, p.y, p.n, q.x, q.y, self.x, self.z, p.o.x, q.o.y, Known.x, Known.scale, outer, ...list, ...whole].map(show).join(); for (let at = 0; at < said.length; at++) sum = (sum * 31 + said.charCodeAt(at)) | 0;"
+                     f" if (turn < 2) print('f{number}', turn, said); }} print('f{number}', sum, said); }}")
+
+    # What the functions ask for is a global's, or in a record around them.
+    return "\n".join(["(function () {", *lines, "})();"] if r.random() < .6 else lines) + "\n"
+
 def run(host, form, program, fuel=FUEL, *options):
     ran = subprocess.run(
-        [*host, *(() if program.startswith(FRAMES) else ("--quiet",)), "--count", form, *options, "--fuel", str(fuel), "--wall", "60000", program],
+        [*host, *(() if program.startswith(FRAMES) else ("--quiet",)), "--count", "--fuel-used", form, *options, "--fuel", str(fuel), "--wall", "60000", program],
         capture_output=True, text=True, encoding="utf-8", errors="replace")
     counted = re.search(r"instructions emitted=(\d+) routine=(\d+) dispatched=(\d+)", ran.stderr)
-    said = re.sub(r"broiler-js:( +(routine|dispatched)| instructions emitted| patterns emitted).*\n", "", ran.stderr)
+    used = [int(at) for at in re.findall(r"broiler-js: fuel (?:used )?(\d+)", ran.stderr)]
+    said = re.sub(r"broiler-js:( +(routine|dispatched)| instructions emitted| patterns emitted| fuel (used )?\d+).*\n", "", ran.stderr)
     looked = re.search(r"patterns emitted=(\d+) dispatched=(\d+)", ran.stderr)
 
     # A pattern looked for is counted with the instructions, and one that a native run left to a machine that reads it is no count at all.
     if counted is None or (form == "--native" and looked and int(looked[2])):
-        return ran.returncode, ran.stdout, said, -1
+        return ran.returncode, ran.stdout, said, -1, used
 
-    return ran.returncode, ran.stdout, said, sum(map(int, counted.groups())) + (sum(map(int, looked.groups())) if looked else 0)
+    return ran.returncode, ran.stdout, said, sum(map(int, counted.groups())) + (sum(map(int, looked.groups())) if looked else 0), used
 
 def compare(host, seed, folder, every, stress):
-    makes = (numbers, scopes, language, closures, objects, texts, patterns)
+    makes = (numbers, scopes, language, closures, objects, texts, patterns, sums, fields)
     make = makes[seed % len(makes)]
 
     # Of each kind one in so many, and not of the kinds whose turn it happens to be.
@@ -832,8 +965,22 @@ def compare(host, seed, folder, every, stress):
     why, one = judge(host, program, every and turn % every == 0, stress and turn % stress == 0)
     return seed, text, why, one[1].count("\n"), "SyntaxError" in one[2][:200]
 
-def judge(host, program, smallest, stressed, most=4_000_000):
-    """Why the two forms do not agree about a program, or none; and what it is in bytecode."""
+def stopped(host, program, one):
+    """Which form prints something else on less fuel than what the whole run says it had printed by then, or none."""
+    *lines, whole = one[4]
+
+    for used in [whole, *sorted(random.Random(whole).sample(lines, min(LINES, len(lines))))]:
+        for fuel in (used, used - 1):
+            for form in ("--ubc", "--native"):
+                ran = run(host, form, program, max(fuel, 1))
+
+                if ran[4][:-1] != [at for at in lines if at <= fuel] or not one[1].startswith(ran[1]) or (ran[:2] == one[:2]) != (fuel >= whole):
+                    return f"{form} on {fuel}, where a whole run uses {used} {'in all' if used == whole else 'to come to a line'}: exit {ran[0]} and {len(ran[4]) - 1} lines"
+
+    return None
+
+def judge(host, program, smallest, stressed):
+    """Why the forms do not agree about a program, or none; and what it is in bytecode."""
     one, two = run(host, "--ubc", program), run(host, "--native", program)
     why = None
     ended = one[0] != 5
@@ -843,25 +990,25 @@ def judge(host, program, smallest, stressed, most=4_000_000):
         why = f"exit {one[0]} and {two[0]}; " + next((f"`{a[:100]}` in bytecode, `{b[:100]}` in native" for a, b in lines if a != b), "one says more")
     elif ended and one[3] != two[3]:
         why = f"{one[3]} instructions in bytecode, {two[3]} in native"
-    elif ended and smallest:
-        low, high = 1, most
+    elif one[4][:-1] != two[4][:-1] or ended and one[4] != two[4]:
+        why = "the fuel used: " + next(f"{a} in bytecode and {b} in native" for a, b in zip(one[4], two[4]) if a != b)
+    elif ended:
+        plain = run(host, "--no-ubc", program)
 
-        if run(host, "--ubc", program, high)[:2] == one[:2]:
-            while low < high:
-                middle = (low + high) // 2
-                low, high = (low, middle) if run(host, "--ubc", program, middle)[:2] == one[:2] else (middle + 1, high)
-
-            if run(host, "--native", program, low)[:2] != one[:2]:
-                why = f"native did not complete on {low}, the smallest fuel bytecode completes on"
-            elif run(host, "--native", program, low - 1)[:2] == one[:2]:
-                why = f"native completed on less than {low}, the smallest fuel bytecode completes on"
+        # Typed bodies have instructions of their own, and the interpreter executes others for them.
+        if plain[:2] != one[:2]:
+            why = f"exit {plain[0]} by the interpreter and {one[0]} in bytecode, or another thing said"
+        elif plain[3] == one[3] and plain[4] != one[4]:
+            why = "the fuel used: " + next(f"{a} by the interpreter and {b} in bytecode" for a, b in zip(plain[4], one[4]) if a != b)
+        elif smallest:
+            why = stopped(host, program, one)
 
     if why is None and stressed:
         # What nothing roots is collected at every routine and written over, and the program has to say the same.
         three = run(host, "--native", program, FUEL, "--handle-stress")
 
         # A program of many routines over much that lives is collected longer than it is given: that says nothing.
-        if ended and three != one[:3] + (two[3],) and not (three[0] == 5 and "WallClock" in three[2]):
+        if ended and three != one[:3] + two[3:] and not (three[0] == 5 and "WallClock" in three[2]):
             lines = zip((one[1] + one[2]).split("\n"), (three[1] + three[2]).split("\n"))
             why = f"under stress: exit {one[0]} and {three[0]}; " + next((f"`{a[:100]}` in bytecode, `{b[:100]}` in native" for a, b in lines if a != b), "one says more")
 
@@ -872,7 +1019,14 @@ def judge(host, program, smallest, stressed, most=4_000_000):
 KEPT = [
     "Math.floor(i + 0.5)", "Math.ceil(i + 0.5)", "Math.trunc(i + 0.5)", "Math.round(i + 0.5)", "Math.sqrt(i)", "Math.abs(-i)", "Math.max(i, 3)", "Math.min(i, 3)", "text.charCodeAt(i & 3)",
     "text.charAt(i & 3)", "String.fromCharCode(65 + i % 26)", "list.push(i)", "(list.push(i), list.pop())", "text.length", "list.length", "bytes.length", "text.charAt(i & 3) === 'b'", "text === other", "text == other", "text !== 'abcx'",
+    "same.call(null, i)", "passes(i, 2)", "counts(i, 2, 3)", "listed(i, 2)", "typeof same", "typeof text === 'string'", "one instanceof One", "text instanceof One", "kinds[i % 12].x", "kinds[i % 12].m(i)", "(kinds[i % 12].x = i)", "functions[i % 12].call(null, i)",
 ]
+
+# What some of them are about: functions that hand on what they were passed or count it, and objects of a dozen classes and as many functions.
+ABOUT = """function same(x) { return x; } function passes() { return same.apply(null, arguments); } function counts() { let sum = 0; for (let at = 0; at < arguments.length; at++) sum += arguments[at]; return sum; }
+function listed() { const all = arguments; return all[0] + all.length; } class One { constructor() { this.x = 1; } }
+const one = new One(), kinds = Array.from({ length: 12 }, (_, at) => { const it = Object.create({ m(by) { return by + at; } }); for (let field = 0; field < at; field++) it["f" + field] = field; it.x = at; return it; }), functions = kinds.map((_, at) => function (x) { return x + at; });
+"""
 
 def kept(host, folder):
     """Prints which of the loops above called a routine as often as they went round, or nearly."""
@@ -883,7 +1037,7 @@ def kept(host, folder):
         program = os.path.join(folder, f"kept-{number}.js")
 
         with open(program, "w", encoding="utf-8", newline="\n") as file:
-            file.write(f"function turn() {{ let last; const text = 'abcd', other = ['ab', 'cd'].join(''), list = [], bytes = new Uint8Array(9); for (let i = 0; i < {turns}; i++) last = {body}; return last; }}\nturn();\n")
+            file.write(f"{ABOUT}function turn() {{ let last; const text = 'abcd', other = ['ab', 'cd'].join(''), list = [], bytes = new Uint8Array(9); for (let i = 0; i < {turns}; i++) last = {body}; return last; }}\nturn();\n")
 
         ran = subprocess.run([*host, "--quiet", "--count", "--native", "--fuel", "1000000000", "--wall", "60000", program], capture_output=True, text=True, encoding="utf-8", errors="replace")
         counted = re.search(r"instructions emitted=(\d+) routine=(\d+) dispatched=(\d+)", ran.stderr)
@@ -933,7 +1087,7 @@ def main():
     parser.add_argument("--binary-directory", default=os.path.join(ROOT, "src", "compositions", CLI, "bin", "Release", "net10.0"))
     parser.add_argument("--programs", type=int, default=300)
     parser.add_argument("--seed", type=int, default=1, help="the first program's; the others follow it")
-    parser.add_argument("--fuel-every", type=int, default=3, help="of how many programs one has its smallest fuel looked for, which runs it forty times; 0 for none")
+    parser.add_argument("--fuel-every", type=int, default=3, help="of how many programs one is stopped on less fuel, which runs it up to thirty times; 0 for none")
     parser.add_argument("--stress-every", type=int, default=1, help="of how many programs one is run with its memory collected wherever it may be; 0 for none")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--keep", help="a folder for the programs that differ")
@@ -970,7 +1124,7 @@ def main():
         print(f"{len(names)} programs of stacks, uncaught errors and endless loops, compared between the forms")
         names = sorted(name for name in os.listdir(FRAMES) if name.endswith((".js", ".mjs")) and name != "lib.mjs")
 
-        for name, (why, one) in zip(names, pool.map(lambda name: judge(host, os.path.join(FRAMES, name), arguments.fuel_every, arguments.stress_every, 200_000), names)):
+        for name, (why, one) in zip(names, pool.map(lambda name: judge(host, os.path.join(FRAMES, name), arguments.fuel_every, arguments.stress_every), names)):
             # One that did not end, or that said nothing, compared nothing.
             if why is None and (one[0] == 5 or not (one[1] + one[2]).strip() or name.startswith("recursion-") and "RangeError at depth " not in one[1]):
                 why = f"exit {one[0]} and `{(one[1] + one[2])[:100]}` in either form, which is not what it is there for"

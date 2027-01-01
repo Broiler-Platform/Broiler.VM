@@ -1482,7 +1482,12 @@ public sealed class ReviewRecordRuleTests
         // profile's JsGuestThread.cs. It runs guest code for one invocation after another, and a body it ran in the
         // wrong context would be charged to somebody else. Nothing in it has been read by a human. The count read 343
         // before.
-        Assert.Equal(344, AssuranceSources.Files.Count);
+        //
+        // AND WHAT THE NATIVE FORM'S SPEED TOOK (2026-12-31) ADDED TWO: the profile's JsMemory.Ways.cs, a table of what an
+        // instruction's site has no room for, and the emitter's X86CellStretches.cs, which writes the second copy of a
+        // stretch of arithmetic, for numbers in registers. Emitted code reads addresses out of the first, and the second
+        // writes bytes a process executes. Nothing in the two has been read by a human. The count read 344 before.
+        Assert.Equal(346, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

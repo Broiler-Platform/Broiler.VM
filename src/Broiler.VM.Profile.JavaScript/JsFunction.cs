@@ -5,11 +5,11 @@
 // ----------------------
 // Relevant units:   60
 // Annotated:        60/60
-// Exempt:           47
+// Exempt:           49
 // Human-reviewed:   0/60
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         5/5
+// Criteria:         6/6
 // Resource impact:  2/10 max
 // Unverified:       60
 //
@@ -387,6 +387,11 @@ internal sealed class JsNativeFunction : JsFunction
     // Broiler-Human:        PENDING
     private readonly JsNativeBody? construct;
 
+    /// <summary>The kind of the engine's own iterators this is the <c>next</c> of, by the tag they are made with, or null for any other function.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1967E6
+    // Broiler-Human:        PENDING
+    internal string? Steps { get; init; }
+
     /// <summary>Creates a built-in.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=8318EF
     // Broiler-Human:        PENDING
@@ -460,6 +465,12 @@ internal sealed class JsNativeFunction : JsFunction
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3B3A8F
     // Broiler-Human:        PENDING
     internal Broiler.VM.Ubc.UbcCellAct Act { get; init; }
+
+    /// <summary>Whether an array it answers with was made for its caller, and nobody else holds it.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=FA856F
+    // Broiler-Falsified-If: it is set on a built-in that keeps such an array, or answers with one that was there before
+    // Broiler-Human:        PENDING
+    internal bool Makes { get; init; }
 
     /// <summary>What it does with the function it is called on.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D23412

@@ -146,25 +146,33 @@ internal static partial class HostSurfaceChecks
             ["throws=ProfileFault/ProfileFaultUnspecified", "after=page"]);
 
         // AN INTERRUPT THAT COMES AFTER THE BODY IT WAS MEANT FOR finds the thread waiting, where what it
-        // raises has nobody to catch it but the thread itself.
-        failures += PageCheck(
-            "an interrupt that reaches a waiting thread ends nothing",
-            new Dictionary<string, string> { ["after"] = "print('after');" },
-            static session =>
-            {
-                Settle(session);
-
-                for (var round = 0; round < 5; round++)
+        // raises has nobody to catch it but the thread itself. Compiled ahead of time for Windows a process
+        // interrupts no thread: all `Thread.Interrupt` does there is to throw.
+        if (System.OperatingSystem.IsWindows() && !RuntimeFeature.IsDynamicCodeSupported)
+        {
+            System.Console.WriteLine("skip an interrupt that reaches a waiting thread ends nothing: this process can interrupt none");
+        }
+        else
+        {
+            failures += PageCheck(
+                "an interrupt that reaches a waiting thread ends nothing",
+                new Dictionary<string, string> { ["after"] = "print('after');" },
+                static session =>
                 {
-                    Thread? guest = null;
-                    session.Turn(_ => guest = Thread.CurrentThread);
-                    guest!.Interrupt();
-                    Thread.Sleep(5);
-                }
+                    Settle(session);
 
-                session.Script("after");
-            },
-            ["after"]);
+                    for (var round = 0; round < 5; round++)
+                    {
+                        Thread? guest = null;
+                        session.Turn(_ => guest = Thread.CurrentThread);
+                        guest!.Interrupt();
+                        Thread.Sleep(5);
+                    }
+
+                    session.Script("after");
+                },
+                ["after"]);
+        }
 
         failures += PageCheck(
             "a thread with nothing to run ends",

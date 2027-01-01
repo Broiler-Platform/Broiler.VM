@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   69
-// Annotated:        69/69
-// Exempt:           48
-// Human-reviewed:   0/69
+// Relevant units:   70
+// Annotated:        70/70
+// Exempt:           51
+// Human-reviewed:   0/70
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         19/19
+// Criteria:         20/20
 // Resource impact:  2/10 max
-// Unverified:       69
+// Unverified:       70
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -117,6 +117,12 @@ internal sealed unsafe class JsUnitRow
     /// <summary>Whether a frame of it needs the arguments as they were passed.</summary>
     internal required bool KeepsArguments { get; init; }
 
+    /// <summary>The addresses of the program's code that are no unit's, by <see cref="UbcCellStub"/>.</summary>
+    internal required nint[] Stubs { get; init; }
+
+    /// <summary>Where a run begins the unit whose frame it has made itself, behind the front, or zero where the unit is not begun so.</summary>
+    internal required nint Begins { get; init; }
+
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F2D6F0
     // Broiler-Human:        PENDING
     internal nint Front => *(nint*)(At + UbcUnitRow.Code);
@@ -128,7 +134,7 @@ internal sealed unsafe class JsUnitRow
 internal sealed unsafe class JsProgramRows(JsProgram program, JsUnitRow?[] units, byte[] memory, JsValueCell* held, byte* sites, int count)
 {
     /// <summary>Has every instruction forget a layout whose number is taken back.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=14792E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=B4CAD9
     // Broiler-Falsified-If: an instruction remembers such a number afterwards
     // Broiler-Human:        PENDING
     internal void Forget(byte[] states)
@@ -136,23 +142,34 @@ internal sealed unsafe class JsProgramRows(JsProgram program, JsUnitRow?[] units
         for (var site = 0; site < 2 * count; site++)
         {
             var way = sites + ((long)(site >> 1) * UbcSite.Bytes) + ((site & 1) * UbcSite.Way);
-            var layout = *(int*)(way + UbcSite.Form);
 
-            // Zero is what a site has that is about no layout.
-            if (layout <= 0)
-            {
-                continue;
-            }
-
-            // A write that adds a field gives the block another layout, which has to be one that is held too.
-            var how = *(int*)(way + UbcSite.How);
-            var next = how >= 0 || how is UbcSite.Away or UbcSite.Long ? layout : (int)*(long*)(way + UbcSite.Word);
-
-            if ((states[layout] & states[next] & JsMemory.Reached) == 0)
+            if (Lapses(way, states))
             {
                 *(int*)(way + UbcSite.Form) = UbcSite.Nothing;
             }
         }
+    }
+
+    /// <summary>Whether a way is of a layout whose number is taken back.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=2A3614
+    // Broiler-Falsified-If: a way is kept that is of such a number, or leads to it
+    // Broiler-Human:        PENDING
+    internal static bool Lapses(byte* way, byte[] states)
+    {
+        var form = *(int*)(way + UbcSite.Form);
+
+        // Zero is what a site has that is about no layout, and just below are those about values, whose epoch ends with them. An accessor's has a bit beside the layout.
+        var layout = form < UbcSite.Blockless ? form & int.MaxValue : form;
+
+        if (layout <= 0)
+        {
+            return false;
+        }
+
+        // A write that adds a field gives the block another layout, which has to be one that is held too.
+        var how = *(int*)(way + UbcSite.How);
+        var next = how >= 0 || how is UbcSite.Away or UbcSite.Long ? layout : (int)*(long*)(way + UbcSite.Word);
+        return (states[layout] & states[next] & JsMemory.Reached) == 0;
     }
 
     internal JsProgram Program { get; } = program;
@@ -224,7 +241,7 @@ internal sealed unsafe partial class JsMemory
     /// <summary>Whether every routine and every block collects, and what is given back is written over.</summary>
     internal bool Stress { get; }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E3C5CB
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=8B4E8F
     // Broiler-Falsified-If: emitted code finds a free block, a domain or a receiver of another instance's there
     // Broiler-Human:        PENDING
     internal JsMemory(JsEngine engine, IVmMeter meter, bool stress)
@@ -253,7 +270,7 @@ internal sealed unsafe partial class JsMemory
         states = new byte[256];
         Facts(256);
         Notes(64);
-        ones = (JsValueCell*)Aligned(Ones * JsValueCell.Bytes, clear: true);
+        ones = (JsValueCell*)Aligned((UbcShared.Ones + UbcShared.Tags) * JsValueCell.Bytes, clear: true);
         *(JsValueCell**)(shared + UbcShared.OnesAt) = ones;
     }
 
@@ -575,7 +592,7 @@ internal sealed unsafe partial class JsMemory
         cell->Put(WordOf(in value, out var tag), tag);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=5FB86D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=43C0A5
     // Broiler-Human:        PENDING
     private ulong WordOf(in JsValue value, out JsType tag)
     {
@@ -589,7 +606,7 @@ internal sealed unsafe partial class JsMemory
                 return Enlist(what, 64);
             }
 
-            return text.Length == 1 && text[0] < Ones ? One(text[0]) : Enlist(text, WeightOf(text));
+            return text.Length == 1 && text[0] < UbcShared.Ones ? One(text[0]) : Enlist(text, WeightOf(text));
         }
 
         // An object keeps the last handle it was given, which is good while the table says so. A function with a block has none.
@@ -773,21 +790,21 @@ internal sealed unsafe partial class JsMemory
     internal JsScriptFunction? Known(ulong reference) =>
         *(int*)(Block(reference) + FunctionStandIn) is var index and not 0 ? Unsafe.As<JsScriptFunction>(StandIn(index)) : null;
 
-    /// <summary>The word of an `undefined` that stands for an `arguments` nobody has needed yet. Every other one has zero, and nobody but the call that is handed it asks.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0496B7
-    // Broiler-Human:        PENDING
-    internal const ulong Unmade = 0x5EED;
-
     /// <summary>The values in a record, as an array.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=52B896
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=024440
     // Broiler-Human:        PENDING
-    internal JsValue[] Values(ulong record)
-    {
-        var values = new JsValue[SlotsOf(record)];
+    internal JsValue[] Values(ulong record) => Values(SlotOf(record, 0, 0), SlotsOf(record));
 
-        for (var slot = 0; slot < values.Length; slot++)
+    /// <summary>The values in so many cells next to each other.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=2926A6
+    // Broiler-Human:        PENDING
+    internal JsValue[] Values(JsValueCell* cells, int count)
+    {
+        var values = count == 0 ? [] : new JsValue[count];
+
+        for (var at = 0; at < count; at++)
         {
-            Read(SlotOf(record, 0, slot), out values[slot]);
+            Read(cells + at, out values[at]);
         }
 
         return values;
@@ -1008,11 +1025,12 @@ internal sealed unsafe partial class JsMemory
     private readonly List<string> origins = [string.Empty];
     private readonly Dictionary<string, uint> originOf = new(StringComparer.Ordinal) { [string.Empty] = 0 };
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E6530F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B96373
     // Broiler-Human:        PENDING
     internal uint DomainOf(JsRealm realm)
     {
-        var at = domains.IndexOf(realm);
+        // There is mostly one.
+        var at = domains.Count != 0 && ReferenceEquals(domains[0], realm) ? 0 : domains.IndexOf(realm);
 
         if (at < 0)
         {
@@ -1023,10 +1041,16 @@ internal sealed unsafe partial class JsMemory
         return (uint)at;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3F9B8C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=29D00B
     // Broiler-Human:        PENDING
     internal uint OriginOf(string referrer)
     {
+        // It is nearly always the one that was asked for last.
+        if (ReferenceEquals(origins[(int)lastOrigin], referrer))
+        {
+            return lastOrigin;
+        }
+
         if (!originOf.TryGetValue(referrer, out var at))
         {
             at = (uint)origins.Count;
@@ -1034,8 +1058,11 @@ internal sealed unsafe partial class JsMemory
             originOf.Add(referrer, at);
         }
 
+        lastOrigin = at;
         return at;
     }
+
+    private uint lastOrigin;
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=AC7F07
     // Broiler-Human:        PENDING

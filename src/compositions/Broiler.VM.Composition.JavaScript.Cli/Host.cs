@@ -21,6 +21,23 @@ internal sealed record RunResult(
 {
     /// <summary>What executed the program's instructions, when the caller asked.</summary>
     internal Broiler.VM.Ubc.UbcInstructionCounts? Counts { get; init; }
+
+    /// <summary>The fuel the whole run used, when the caller asked.</summary>
+    internal ulong? FuelUsed { get; init; }
+}
+
+/// <summary>What a run says of itself on standard error, beside what its program prints.</summary>
+[Flags]
+internal enum Telling
+{
+    /// <summary>Nothing.</summary>
+    Nothing = 0,
+
+    /// <summary>What executed the instructions.</summary>
+    Counts = 1,
+
+    /// <summary>The fuel that had been used at every line the program printed, and by the whole run.</summary>
+    Fuel = 2,
 }
 
 /// <summary>

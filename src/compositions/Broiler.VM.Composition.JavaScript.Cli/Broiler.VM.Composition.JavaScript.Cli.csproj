@@ -28,6 +28,12 @@
     <InvariantGlobalization>true</InvariantGlobalization>
     <UseSystemResourceKeys>true</UseSystemResourceKeys>
 
+    <!-- FOR SPEED WHERE THE IMAGE IS COMPILED AHEAD OF TIME. This is the root a person waits for, and
+         what it runs is this component's own code between a guest's instructions: the routines, the
+         library and the collector. The image is about a tenth larger for it. It has no effect on a
+         build that is not published as Native AOT. -->
+    <OptimizationPreference>Speed</OptimizationPreference>
+
     <TrimmerSingleWarn>false</TrimmerSingleWarn>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <IsAotCompatible>true</IsAotCompatible>

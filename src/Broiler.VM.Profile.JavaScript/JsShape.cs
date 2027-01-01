@@ -3,21 +3,22 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   28
-// Annotated:        28/28
+// Relevant units:   30
+// Annotated:        30/30
 // Exempt:           25
-// Human-reviewed:   0/28
+// Human-reviewed:   0/30
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         9/9
 // Resource impact:  2/10 max
-// Unverified:       28
+// Unverified:       30
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using Broiler.VM.Ubc;
 
 namespace Broiler.VM.Profile.JavaScript;
 
@@ -222,7 +223,7 @@ internal sealed class JsShape
     // Broiler-Human:        PENDING
     private static long epoch;
 
-    /// <summary>What the shapes under one prototype share: which that is, how many of them there are, and the most keys any has.</summary>
+    /// <summary>What the shapes under one prototype share: of which kind their objects are, and how many of them there are.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=219053
     // Broiler-Human:        PENDING
     private sealed class Line(JsShapeKind kind)
@@ -230,11 +231,6 @@ internal sealed class JsShape
         internal JsShapeKind Kind { get; } = kind;
 
         internal int Shapes;
-
-        internal int Most;
-
-        // The most fields somebody was told an object of this line will have.
-        internal int Told;
     }
 
     // Null for a shape one object has alone.
@@ -250,14 +246,26 @@ internal sealed class JsShape
     // Broiler-Human:        PENDING
     private JsShape? only;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=4B3C7A
+    // The shape this one adds a key to, and the most keys an object came to have that had this one, now or before.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=9BB16B
     // Broiler-Human:        PENDING
-    private JsShape(JsNameTable names, int count, JsObject? prototype, Line? made)
+    private readonly JsShape? from;
+    private int most;
+
+    // The fewest fields somebody was told to leave space for in an object that will have this shape, who would have been told more had more been usual; or zero.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BB3693
+    // Broiler-Human:        PENDING
+    private int told;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=7D2CFB
+    // Broiler-Human:        PENDING
+    private JsShape(JsNameTable names, int count, JsObject? prototype, Line? made, JsShape? from = null)
     {
         Names = names;
-        Count = count;
+        Count = most = count;
         Prototype = prototype;
         this.made = made;
+        this.from = from;
     }
 
     /// <summary>The empty shape of the objects of one kind under one prototype.</summary>
@@ -311,27 +319,44 @@ internal sealed class JsShape
         JsEpoch.Advance();
     }
 
-    /// <summary>How many slots an object of this line is given to start with.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=955FD2
+    /// <summary>How many slots an object is given that gets its first property with this shape.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BF9588
     // Broiler-Human:        PENDING
-    internal int Likely => made is null ? 4 : Math.Clamp(made.Most, 1, 6);
+    internal int Likely => made is null ? 4 : Math.Clamp(most, 1, 6);
 
-    /// <summary>How many fields there should be space for in a block made with this shape. When more turn out to be usual, the epoch moves.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=070AB2
+    /// <summary>
+    /// How many fields there should be space for in a block whose object will have this shape: what those that had it before came to have, and no more than a limit. When one comes to have more
+    /// than that and the limit allows it, the epoch moves.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=21236C
     // Broiler-Human:        PENDING
-    internal int Expect(int least)
+    internal int Expect(int limit)
     {
         if (made is null)
         {
-            return Math.Max(least, 4);
+            return 4;
         }
 
-        return made.Told = Math.Max(least, Room(made.Most));
+        var room = Room(Math.Min(most, limit));
+
+        if (room < limit && (told == 0 || room < told))
+        {
+            told = room;
+        }
+
+        return room;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D8BBAB
+    /// <summary>The most fields a new block is given space for; and the most where nothing is known of its object but its prototype, and that is what every literal has.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=04E517
     // Broiler-Human:        PENDING
-    private static int Room(int most) => Math.Clamp(most, 2, 14);
+    internal const int Roomiest = 22, RoomiestBare = 14;
+
+    /// <summary>How many fields the smallest block has space for that has it for so many.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F60BEA
+    // Broiler-Human:        PENDING
+    internal static int Room(int fields) =>
+        (UbcBlock.Sizes[UbcBlock.SizeOf(UbcBlock.PlainHead + (JsValueCell.Bytes * Math.Clamp(fields, 2, Roomiest)))] - UbcBlock.PlainHead) / JsValueCell.Bytes;
 
     /// <summary>The shape a default property <paramref name="key"/> led to, if it has been added before.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=83670B
@@ -342,7 +367,7 @@ internal sealed class JsShape
         : null;
 
     /// <summary>The shape with <paramref name="key"/> added, or null where the object should own its table.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=8EF110
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D66F7D
     // Broiler-Falsified-If: the shape answered has another key or attribute in the new slot, or loses one below it
     // Broiler-Human:        PENDING
     internal JsShape? With(string key, JsPropertyAttributes attributes)
@@ -363,19 +388,30 @@ internal sealed class JsShape
         }
 
         made.Shapes++;
-        made.Most = Math.Max(made.Most, Count + 1);
+        var asks = false;
 
-        if (made.Told != 0 && Room(made.Most) > made.Told)
+        for (var before = this; before is not null && before.most <= Count; before = before.from)
         {
-            // Emitted code makes these with too little space, and asks again once the epoch has moved.
-            made.Told = 0;
+            before.most = Count + 1;
+
+            if (before.told != 0 && before.told <= Count)
+            {
+                // Emitted code makes these with too little space.
+                before.told = 0;
+                asks = true;
+            }
+        }
+
+        if (asks)
+        {
+            // It asks again once the epoch has moved.
             Advance();
         }
 
         // The line that grew first goes on in the table it has; one that branches off takes a copy.
         var names = Names.Used == Count ? Names : Names.Copy(Count);
         names.Add(key, attributes);
-        var next = new JsShape(names, Count + 1, Prototype, made);
+        var next = new JsShape(names, Count + 1, Prototype, made, this);
 
         if (only is null)
         {

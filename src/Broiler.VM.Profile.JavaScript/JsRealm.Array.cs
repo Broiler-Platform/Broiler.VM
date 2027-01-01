@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   38
-// Annotated:        38/38
+// Relevant units:   39
+// Annotated:        39/39
 // Exempt:           1
-// Human-reviewed:   0/38
+// Human-reviewed:   0/39
 // IP risk:          Low
-// Security risk:    Medium
-// Criteria:         0/0
+// Security risk:    High
+// Criteria:         1/1
 // Resource impact:  4/10 max
-// Unverified:       38
+// Unverified:       39
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -613,7 +613,7 @@ internal sealed partial class JsRealm
     }
 
     /// <summary><c>push</c>, <c>pop</c>, <c>shift</c>, <c>unshift</c>, <c>splice</c>, <c>reverse</c>, <c>fill</c>, <c>sort</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=BF5B6E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=012E4E
     // Broiler-Human:        PENDING
     private void SetupArrayMutators()
     {
@@ -668,17 +668,12 @@ internal sealed partial class JsRealm
 
             var first = ArrayGetAt(engine, target, 0);
 
-            for (double at = 1; at < length; at++)
+            if (!ArrayShiftRun(engine, target, 1, 0, length - 1))
             {
-                engine.Charge(1);
-
-                if (ArrayHasAt(engine, target, at))
+                for (double at = 1; at < length; at++)
                 {
-                    ArraySetAt(engine, target, at - 1, ArrayGetAt(engine, target, at));
-                }
-                else
-                {
-                    ArrayDeleteAt(engine, target, at - 1);
+                    engine.Charge(1);
+                    ArrayShiftOne(engine, target, at, at - 1);
                 }
             }
 
@@ -697,19 +692,12 @@ internal sealed partial class JsRealm
             {
                 ArrayRefuseUnsafeLength(engine, length + count, "unshift");
 
-                for (var at = length; at > 0; at--)
+                if (!ArrayShiftRun(engine, target, 0, count, length))
                 {
-                    engine.Charge(1);
-                    var from = at - 1;
-                    var to = from + count;
-
-                    if (ArrayHasAt(engine, target, from))
+                    for (var at = length; at > 0; at--)
                     {
-                        ArraySetAt(engine, target, to, ArrayGetAt(engine, target, from));
-                    }
-                    else
-                    {
-                        ArrayDeleteAt(engine, target, to);
+                        engine.Charge(1);
+                        ArrayShiftOne(engine, target, at - 1, (at - 1) + count);
                     }
                 }
 
@@ -724,7 +712,7 @@ internal sealed partial class JsRealm
             return JsValue.Number(length + count);
         });
 
-        Method(ArrayPrototype, "splice", 2, (engine, thisValue, arguments) =>
+        Making(ArrayPrototype, "splice", 2, (engine, thisValue, arguments) =>
         {
             var target = ArrayReceiver(engine, thisValue);
             var length = ArrayLengthOf(engine, target);
@@ -750,21 +738,31 @@ internal sealed partial class JsRealm
 
             ArrayWriteLength(engine, removedValue, deleteCount);
 
+            var together = itemCount == deleteCount || ArrayShiftRun(engine, target, start + deleteCount, start + itemCount, (length - deleteCount) - start);
+
             if (itemCount < deleteCount)
             {
-                for (var at = start; at < length - deleteCount; at++)
+                for (var at = start; !together && at < length - deleteCount; at++)
                 {
                     engine.Charge(1);
                     ArrayShiftOne(engine, target, at + deleteCount, at + itemCount);
                 }
 
-                for (var at = length; at > (length - deleteCount) + itemCount; at--)
+                var left = (length - deleteCount) + itemCount;
+
+                if (target.AsObjectOrNull() is JsArray array && array.Length == length && array.TryDrop((int)System.Math.Min(left, int.MaxValue)))
+                {
+                    engine.Charge((ulong)(length - left));
+                    left = length;
+                }
+
+                for (var at = length; at > left; at--)
                 {
                     engine.Charge(1);
                     ArrayDeleteAt(engine, target, at - 1);
                 }
             }
-            else if (itemCount > deleteCount)
+            else if (!together)
             {
                 for (var at = length - deleteCount; at > start; at--)
                 {
@@ -920,11 +918,11 @@ internal sealed partial class JsRealm
     }
 
     /// <summary><c>slice</c>, <c>concat</c>, <c>join</c>, <c>toString</c> and the three searches.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=C3FF56
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=8E8429
     // Broiler-Human:        PENDING
     private void SetupArrayReaders()
     {
-        Method(ArrayPrototype, "slice", 2, (engine, thisValue, arguments) =>
+        Making(ArrayPrototype, "slice", 2, (engine, thisValue, arguments) =>
         {
             var target = ArrayReceiver(engine, thisValue);
             var length = ArrayLengthOf(engine, target);
@@ -954,7 +952,7 @@ internal sealed partial class JsRealm
             return resultValue;
         });
 
-        Method(ArrayPrototype, "concat", 1, (engine, thisValue, arguments) =>
+        Making(ArrayPrototype, "concat", 1, (engine, thisValue, arguments) =>
         {
             var target = ArrayReceiver(engine, thisValue);
             var resultValue = ArraySpeciesCreate(engine, target, 0);
@@ -1149,7 +1147,7 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>The callback-taking methods.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=421761
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=6CDB05
     // Broiler-Human:        PENDING
     private void SetupArrayIteration()
     {
@@ -1173,7 +1171,7 @@ internal sealed partial class JsRealm
             return JsValue.Undefined;
         });
 
-        Method(ArrayPrototype, "map", 1, (engine, thisValue, arguments) =>
+        Making(ArrayPrototype, "map", 1, (engine, thisValue, arguments) =>
         {
             var target = ArrayReceiver(engine, thisValue);
             var length = ArrayLengthOf(engine, target);
@@ -1200,7 +1198,7 @@ internal sealed partial class JsRealm
             return resultValue;
         });
 
-        Method(ArrayPrototype, "filter", 1, (engine, thisValue, arguments) =>
+        Making(ArrayPrototype, "filter", 1, (engine, thisValue, arguments) =>
         {
             var target = ArrayReceiver(engine, thisValue);
             var length = ArrayLengthOf(engine, target);
@@ -1546,12 +1544,14 @@ internal sealed partial class JsRealm
             : JsNumberFormat.NumberToString(at);
 
     /// <summary>Whether the receiver has a property at index <paramref name="at"/>: the hole test.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=ADE914
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=123FC4
     // Broiler-Human:        PENDING
     private static bool ArrayHasAt(JsEngine engine, JsValue target, double at)
     {
         var host = target.AsObjectOrNull();
-        return host is not null && JsEngine.HasProperty(host, ArrayKeyOf(at));
+
+        // AN ELEMENT THAT IS THERE IS FOUND WITHOUT ITS INDEX BEING MADE A NAME, which is what most of these ask.
+        return host is not null && ((host is JsArray array && at < array.DenseCount && array.HasDense((int)at)) || JsEngine.HasProperty(host, ArrayKeyOf(at)));
     }
 
     /// <summary>Reads index <paramref name="at"/>.</summary>
@@ -1644,6 +1644,30 @@ internal sealed partial class JsRealm
         {
             ArrayDeleteAt(engine, target, to);
         }
+    }
+
+    /// <summary>
+    /// Moves a run of elements at once, as <see cref="ArrayShiftOne"/> would one after another and for the same charge; false, with nothing moved or charged, where doing it one by one could be
+    /// seen: for anything but an array whose own elements they are.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=E7BB17
+    // Broiler-Falsified-If: guest code, a hole or a refusal would have been met by moving them one by one
+    // Broiler-Human:        PENDING
+    private static bool ArrayShiftRun(JsEngine engine, JsValue target, double from, double to, double count)
+    {
+        if (count <= 0)
+        {
+            return true;
+        }
+
+        if (target.AsObjectOrNull() is not JsArray array || System.Math.Max(from, to) + count > int.MaxValue ||
+            (to > from && array.Prototype is { } chain && !engine.LeavesIndices(chain)) || !array.TryShift((int)from, (int)to, (int)count))
+        {
+            return false;
+        }
+
+        engine.Charge((ulong)count);
+        return true;
     }
 
     /// <summary>Appends one <c>concat</c> operand, spreading it when it is concat-spreadable.</summary>

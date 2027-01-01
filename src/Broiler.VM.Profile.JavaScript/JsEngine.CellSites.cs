@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   15
-// Annotated:        15/15
-// Exempt:           2
-// Human-reviewed:   0/15
+// Relevant units:   22
+// Annotated:        22/22
+// Exempt:           0
+// Human-reviewed:   0/22
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         10/10
+// Criteria:         13/13
 // Resource impact:  2/10 max
-// Unverified:       15
+// Unverified:       22
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -64,13 +64,58 @@ internal sealed unsafe partial class JsEngine
             return subject;
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2AAEAC
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=64C832
+        // Broiler-Human:        PENDING
+        private static byte* SiteAt(View act, int site) => *(byte**)(act.RowAt + UbcUnitRow.Sites) + ((long)site * UbcSite.Bytes);
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E78929
         // Broiler-Human:        PENDING
         private static byte* SiteOf(View act, int site)
         {
-            var at = *(byte**)(act.RowAt + UbcUnitRow.Sites) + ((long)site * UbcSite.Bytes);
-            ref var missed = ref *(int*)(at + Misses);
-            return ++missed > Patience && missed % Patience != 0 ? null : at;
+            var at = SiteAt(act, site);
+            Miss(at);
+            return Bears(at) ? at : null;
+        }
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=61F290
+        // Broiler-Human:        PENDING
+        private static void Miss(byte* site) => ++*(int*)(site + Misses);
+
+        // Whether the site itself is to be told of the miss that was counted last: of each while there are few, and then of one in so many, so that what is met most is what it mostly has.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=46DAB3
+        // Broiler-Human:        PENDING
+        private static bool Bears(byte* site) => *(int*)(site + Misses) is var missed && (missed <= Patience || missed % Patience == 0);
+
+        /// <summary>
+        /// Has a site know how a field of a layout is read or written, and the instance's table where the site has met more layouts than it holds. Emitted code asks both before it leaves, so what
+        /// is told here is news to them.
+        /// </summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=230E7A
+        // Broiler-Falsified-If: the table is told of a layout what the site is not to be told of it
+        // Broiler-Human:        PENDING
+        private void TellField(byte* site, int layout, int how, ulong word)
+        {
+            Tell(site, layout, how, word);
+
+            if (*(int*)(site + Misses) > Patience)
+            {
+                memory.Tell(site, layout, how, word);
+            }
+        }
+
+        /// <summary>Counts that emitted code left a site for a value that lies in a block, and answers the site if the instance's table may know of an accessor there; null while nobody told it of any.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DF9A8B
+        // Broiler-Human:        PENDING
+        private byte* Asks(View act, int site, JsValueCell* target)
+        {
+            if (target == null || target->Tag != JsValueCell.Laid)
+            {
+                return null;
+            }
+
+            var at = SiteAt(act, site);
+            Miss(at);
+            return *(int*)(at + Misses) <= Patience ? null : at;
         }
 
         // The layout goes where it was, or else first, and what was first goes second.
@@ -95,23 +140,24 @@ internal sealed unsafe partial class JsEngine
             *(long*)(site + UbcSite.Epoch) = JsEpoch.Now;
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D51551
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=232089
         // Broiler-Falsified-If: emitted code reads another value than the lookup would find, or none where a getter answers
         // Broiler-Human:        PENDING
         private void RememberRead(View act, int number, JsObject subject, string name)
         {
             const int Furthest = 16;
 
-            if (SiteOf(act, number) is var site && (site == null || subject.Seen() is null))
+            if (subject.Seen() is null)
             {
                 return;
             }
 
+            var site = SiteAt(act, number);
             var layout = memory.LayoutOf(subject);
 
             if (subject is JsArray && name == "length")
             {
-                Tell(site, layout, UbcSite.Long, 0);
+                TellField(site, layout, UbcSite.Long, 0);
                 return;
             }
 
@@ -123,10 +169,14 @@ internal sealed unsafe partial class JsEngine
 
                 if (at == -2)
                 {
-                    // The one getter emitted code answers for.
+                    // The one getter emitted code answers for. Any other is called by the routine, which asks the instance's table for it.
                     if (subject is JsTypedArray && name == "length" && current.TryGetOwnProperty(name, out var length) && ReferenceEquals(length.Getter, realm.TypedArrayLength))
                     {
-                        Tell(site, layout, UbcSite.Long, CallCharge);
+                        TellField(site, layout, UbcSite.Long, CallCharge);
+                    }
+                    else
+                    {
+                        RememberAccessor(site, subject, current, name);
                     }
 
                     return;
@@ -136,11 +186,11 @@ internal sealed unsafe partial class JsEngine
                 {
                     if (ReferenceEquals(current, subject))
                     {
-                        Tell(site, layout, at * JsValueCell.Bytes, 0);
+                        TellField(site, layout, at * JsValueCell.Bytes, 0);
                     }
                     else if (memory.ReferenceTo(current) != 0)
                     {
-                        Tell(site, layout, UbcSite.Away, (ulong)memory.FieldAt(current, at));
+                        TellField(site, layout, UbcSite.Away, (ulong)memory.FieldAt(current, at));
                     }
 
                     return;
@@ -148,7 +198,7 @@ internal sealed unsafe partial class JsEngine
 
                 if (current.Prototype is not { } next)
                 {
-                    Tell(site, layout, UbcSite.Away, (ulong)memory.Nothing);
+                    TellField(site, layout, UbcSite.Away, (ulong)memory.Nothing);
                     return;
                 }
 
@@ -156,16 +206,32 @@ internal sealed unsafe partial class JsEngine
             }
         }
 
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=75D097
+        // Broiler-Falsified-If: the table is told of an accessor that something nearer to the subject hides
+        // Broiler-Human:        PENDING
+        private void RememberAccessor(byte* site, JsObject subject, JsObject holder, string name)
+        {
+            if (*(int*)(site + Misses) > Patience && (ReferenceEquals(holder, subject) || memory.ReferenceTo(holder) != 0))
+            {
+                memory.Tell(site, subject, holder, holder.FindAccessor(name));
+            }
+        }
+
         /// <summary>Remembers where a property of a text is, or of an object that lies in no laid block: a function, or one of the library's.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=198DEB
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=076BBE
         // Broiler-Falsified-If: a note is made of a value that may change, or be hidden, without the epoch moving
         // Broiler-Human:        PENDING
         private void RememberNoted(View act, int number, in JsValue target, string name)
         {
             const int Furthest = 8;
             var text = target.Type == JsType.String;
+            var tag = JsType.String;
+            var word = text ? *(uint*)(shared + UbcShared.Domain) : memory.Named(in target, out tag);
+            var site = SiteAt(act, number);
+            Miss(site);
 
-            if (SiteOf(act, number) is var site && site == null)
+            // An instruction that has met many values is told of one in so many, and of each that has its note already. What is another one each time is not worth so many.
+            if (!Bears(site) && (text || !memory.HasNote(word, tag, name)))
             {
                 return;
             }
@@ -208,21 +274,21 @@ internal sealed unsafe partial class JsEngine
 
                 first.Watch();
                 current.Watch();
-                var word = text ? *(uint*)(shared + UbcShared.Domain) : memory.Named(in target, out _);
-                var tag = JsType.String;
+                var kind = text ? UbcSite.Text : tag == JsValueCell.Enterable ? UbcSite.Entered : UbcSite.Handled;
+                var note = memory.Note(word, tag, name, current.Slot(at));
+                Tell(site, kind, note, word);
 
-                if (!text)
+                if (!text && *(int*)(site + Misses) > Patience)
                 {
-                    _ = memory.Named(in target, out tag);
+                    memory.TellOne(site, kind, note, word);
                 }
 
-                Tell(site, text ? UbcSite.Text : tag == JsValueCell.Enterable ? UbcSite.Entered : UbcSite.Handled, memory.Note(word, tag, name, current.Slot(at)), word);
                 return;
             }
         }
 
         /// <summary>Remembers a write of a property the object has. For one it may be given, answers the shape it has before that.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=98ECA8
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1009D6
         // Broiler-Falsified-If: emitted code writes a property that is read-only, or where a setter answers
         // Broiler-Human:        PENDING
         private JsShape? RememberWrite(View act, int number, JsObject subject, string name, bool defines = false)
@@ -234,28 +300,61 @@ internal sealed unsafe partial class JsEngine
 
             var at = subject.FindData(name, out var writable);
 
+            if (at < 0 && !defines && AccessorOf(subject, name) is { } holder)
+            {
+                RememberAccessor(SiteAt(act, number), subject, holder, name);
+                return null;
+            }
+
             if (at == -1)
             {
                 return subject.LayoutKind == JsShapeKind.Plain && subject.GrowsAlone && (defines || NothingRefuses(subject, name)) ? shape : null;
             }
 
             // A member of a literal that is there already is defined again, which is a write only where it has the attributes one is defined with.
-            if (at >= 0 && writable && !defines && SiteOf(act, number) is var site && site != null)
+            if (at >= 0 && writable && !defines)
             {
-                Tell(site, memory.LayoutOf(subject), at * JsValueCell.Bytes, 0);
+                TellField(SiteAt(act, number), memory.LayoutOf(subject), at * JsValueCell.Bytes, 0);
             }
 
             return null;
         }
 
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BBD95A
+        // The object that has the accessor a write to `subject` meets, or null where it meets something else first, or nothing.
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=ED9CD3
+        // Broiler-Falsified-If: it answers an object though one before it has the property, or may have it in a way its slots do not say
+        // Broiler-Human:        PENDING
+        private static JsObject? AccessorOf(JsObject subject, string name)
+        {
+            const int Furthest = 16;
+            var current = subject;
+
+            for (var steps = 0; steps < Furthest && InSlots(current, name); steps++)
+            {
+                if (current.FindData(name, out _) is var at && at != -1)
+                {
+                    return at == -2 ? current : null;
+                }
+
+                if (current.Prototype is not { } next)
+                {
+                    return null;
+                }
+
+                current = next;
+            }
+
+            return null;
+        }
+
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=10AC6E
         // Broiler-Falsified-If: emitted code has an object be of a layout that does not say what was added to it
         // Broiler-Human:        PENDING
         private void RememberAdded(View act, int number, JsObject subject, JsShape before, string name)
         {
-            if (subject.Shape is { } after && ReferenceEquals(before.Known(name), after) && SiteOf(act, number) is var site && site != null)
+            if (subject.Shape is { } after && ReferenceEquals(before.Known(name), after))
             {
-                Tell(site, memory.NumberOf(before), UbcSite.Added | (before.Count * JsValueCell.Bytes), (ulong)memory.NumberOf(after));
+                TellField(SiteAt(act, number), memory.NumberOf(before), UbcSite.Added | (before.Count * JsValueCell.Bytes), (ulong)memory.NumberOf(after));
             }
         }
 
@@ -278,62 +377,45 @@ internal sealed unsafe partial class JsEngine
             Tell(site, layout, (UbcBlock.Sizes[size] - UbcBlock.PlainHead) / JsValueCell.Bytes, whom);
         }
 
-        // Which chain was last found to have nothing by any index, and when.
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BE3B89
+        /// <summary>Remembers whether what a cell holds descends from what a function makes: for every object of its layout, or for every value that names none.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C5F30A
+        // Broiler-Falsified-If: the answer changes for that layout while the epoch stands: by the function's prototype property, its own symbols, or what either of the two inherits from
         // Broiler-Human:        PENDING
-        private JsObject? cleanChain;
-
-        // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=CCC877
-        // Broiler-Human:        PENDING
-        private long cleanEpoch;
-
-        /// <summary>Has the site know that an element behind the array's last is only the array's own affair.</summary>
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=5C055F
-        // Broiler-Falsified-If: something up the chain has, or answers for, a property named by an index
-        // Broiler-Human:        PENDING
-        private void RememberAppend(View act, int number, JsArray array)
+        private void RememberDescent(View act, int number, JsValueCell* subject, JsScriptFunction function, bool descends)
         {
-            if (array.Prototype is not { } chain || array.Seen() is null || SiteOf(act, number) is var site && site == null)
+            var layout = subject->Tag == JsValueCell.Laid ? JsMemory.LayoutOf(subject->Word) : UbcSite.Blockless;
+
+            // An object with a table of its own has no layout another could share.
+            if (layout == 0 || !function.MayBeWatched || memory.ReferenceTo(function) is not (var whom and not 0) || SiteOf(act, number) is var site && site == null)
             {
                 return;
             }
 
-            if (!ReferenceEquals(cleanChain, chain) || cleanEpoch != JsShape.Epoch)
-            {
-                for (var current = chain; current is not null; current = current.Prototype)
-                {
-                    if (!NamesNoIndex(current))
-                    {
-                        return;
-                    }
-                }
+            var domain = *(int*)(shared + UbcShared.Domain);
 
-                cleanChain = chain;
-                cleanEpoch = JsShape.Epoch;
+            if (*(int*)(site + UbcSite.Whose) != domain)
+            {
+                *(int*)(site + UbcSite.Form) = *(int*)(site + UbcSite.Way + UbcSite.Form) = UbcSite.Nothing;
+                *(int*)(site + UbcSite.Whose) = domain;
+            }
+
+            // From here on the epoch moves when anything of the function changes. It does already for what others inherit from.
+            function.Watch();
+            Tell(site, layout, descends ? 1 : 0, whom);
+        }
+
+        /// <summary>Has the site know that an element behind the array's last is only the array's own affair.</summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=F4B6C0
+        // Broiler-Falsified-If: something up the chain has, or answers for, a property named by an index
+        // Broiler-Human:        PENDING
+        private void RememberAppend(View act, int number, JsArray array)
+        {
+            if (array.Prototype is not { } chain || array.Seen() is null || SiteOf(act, number) is var site && site == null || !engine.LeavesIndices(chain))
+            {
+                return;
             }
 
             Tell(site, memory.LayoutOf(array), UbcSite.Away, (ulong)memory.Nothing);
-        }
-
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=C235A6
-        // Broiler-Falsified-If: it says so of an object that has an indexed property, or can come to have one without the epoch moving
-        // Broiler-Human:        PENDING
-        private static bool NamesNoIndex(JsObject subject)
-        {
-            if (subject.LayoutKind == JsShapeKind.Exotic || subject is JsArray { DenseCount: not 0 })
-            {
-                return false;
-            }
-
-            foreach (var name in subject.OwnPropertyNames())
-            {
-                if (JsObject.IsArrayIndex(name, out _))
-                {
-                    return false;
-                }
-            }
-
-            return true;
         }
 
         /// <summary>Remembers where a global name is: a lexical binding's cell, or a field of the global object.</summary>

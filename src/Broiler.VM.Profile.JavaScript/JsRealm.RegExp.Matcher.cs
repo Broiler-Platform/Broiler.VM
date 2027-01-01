@@ -54,10 +54,10 @@ internal sealed partial class JsRealm
     // Broiler-Human:        PENDING
     private const int RegExpNestingLimit = 512;
 
-    /// <summary>The compiled patterns a realm keeps, at most.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=49353C
+    /// <summary>The compiled patterns a realm keeps, at most: as many as it keeps the machine code of, which is lost with the pattern it belongs to.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=98E233
     // Broiler-Human:        PENDING
-    private const int RegExpKeptPatterns = 128;
+    private const int RegExpKeptPatterns = 256;
 
     /// <summary>The longest pattern a realm keeps, in code units.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=603C18
@@ -264,9 +264,9 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>How many patterns a realm keeps the code of, at most.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=997B03
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BECF0A
     // Broiler-Human:        PENDING
-    private const int RegExpCodes = 256;
+    private const int RegExpCodes = RegExpKeptPatterns;
 
     /// <summary>How many bytes of code it keeps, beside the one just written.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E49E63

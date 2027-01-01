@@ -3,7 +3,7 @@
 
 # Everything native when native is asked for — status ledger
 
-**Last updated:** 2026-12-30 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision; NAT-4 evidenced; NAT-5 measured and decided; NAT-6 refused by its rule and landed by the owner's decision; NAT-7 to NAT-11 evidenced; decision D6 taken, and the older native forms removed).
+**Last updated:** 2026-12-30 (NAT-0 to NAT-2 evidenced; NAT-3 refused by its rule and landed by the owner's decision; NAT-4 evidenced; NAT-5 measured and decided; NAT-6 refused by its rule and landed by the owner's decision; NAT-7 to NAT-11 evidenced; decision D6 taken, and the older native forms removed) and 2026-12-31 (what the native form does for speed after its last stage, among the readings).
 
 This file records what has happened to the stages of [the native execution roadmap](native-execution.roadmap.md),
 which says what each is and what would count. It carries no figure and makes no claim about speed. The words in the
@@ -54,7 +54,8 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
   knows no language. No artifact changed, and neither did a table's version: the same rows mean the same.
 - **Fuel is still charged late, and nobody can tell.** Emitted code now writes memory and globals before the fuel of the
   instructions in front of them is charged. A run whose charge is refused leaves its instance faulted, for good
-  ([ADR 0004](adr/0004-lifecycle-and-state-machine.md)), so nothing can read a write the charge came too late for.
+  ([ADR 0004](adr/0004-lifecycle-and-state-machine.md)), so nothing can read a write the charge came too late for. *(Revised 2026-12-31: that holds of memory and not of a host. A program could print a line,
+  near its ceiling, on fuel it did not have, until [JSC-363](../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-363).)*
 - **Call depth is held until it is needed.** A frame emitted code returns from stays charged for, so that the next call to
   that depth asks nothing. It is given back before a routine of the family runs, and when the operation ends.
 - **JavaScript is lowered to steps over cells** by its own profile, and not by a row of the instruction table as the roadmap's section 8
@@ -130,3 +131,16 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
   artifact is longer by the name of its form, so a program that meets that bound exactly meets it a load earlier. *(NAT-3.)* The form writes
   several times the code it did, so its defaults rose again, for allocation to the hard maximum. Two of the seven programs measured load
   somewhat less often than in the bytecode form, and all of them at least as often as in the profile's own container.
+- **What was done for speed after NAT-11 is no stage of the roadmap** *(2026-12-31)*. The owner asked for it. Each change was timed on the pinned Octane programs, with the command line compiled ahead of time, against the build before it, on one
+  machine; the figures were reported and are in no document, and [the rule](evidence/nat-0-001/decision-rule.md) judged none of it. What the forms answer did not move, but where JSC-363 says so.
+- **The contract moved to 11 and the x86-64 emitter's version to 9.** A family says of a step which operands wait behind it, of a unit how many of its cells hold nothing else, and which arguments a frame keeps; a site has further ways in a table that emitted
+  code asks; and an offset in what frames share is another one. An assembly built for version 10 is refused, as every other is.
+- **A stretch of arithmetic is written twice.** Beside a step over cells stands a routine that may leave anything in its cell, and both ways go on at one place, so a step could rely on nothing the one before it made. A stretch of such steps has a second copy that keeps
+  numbers in registers and handles nothing but numbers, arrays and fields. For anything else it writes down what only a register has and goes on in the first copy, at the step it was at. That copy is the steps as they were, and it is what the forms were compared by.
+- **How long an emission can be is still known before it is written.** The second copy has a budget and goes on in the first where it has used it up, so that the bound need not count the worst of every step.
+- **Two ways that come together have to know the same.** A register given to somebody between the parting of two ways and their meeting is one the other way does not know of. A build of this work had that fault, and it crashed. The emitter refuses to write such a step since,
+  so that the next one is a refusal and not a crash.
+- **No check here met that fault, and one of Octane's programs did.** The random programs had no arithmetic among the fields of functions that a closure holds. Two kinds joined them, long runs of arithmetic and arithmetic among fields; with the fault put back into a build, one of the second kind meets it, and
+  so does a retained program. A shortage of registers under the Windows convention, which has fewer to give, was met by emitting for this machine with those of the other.
+- **An accessor, `call` and `apply`, `arguments` and what it hands on are frames or cells now** where a routine made a run of its own or an object: the reading of NAT-8 on "the other calls the census names" names them.
+- **Not executed: any of this on Windows and on arm64.** Both forms were emitted and admitted for every retained program and some hundreds of random ones on x86-64 Linux, where alone the code was run. The hosted lanes are what will say more.

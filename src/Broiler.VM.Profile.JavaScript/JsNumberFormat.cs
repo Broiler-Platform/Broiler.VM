@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   6
-// Annotated:        6/6
+// Relevant units:   7
+// Annotated:        7/7
 // Exempt:           0
-// Human-reviewed:   0/6
+// Human-reviewed:   0/7
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  1/10 max
-// Unverified:       6
+// Unverified:       7
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -71,6 +71,21 @@ internal static class JsNumberFormat
         }
 
         return NumberText.ToString(value);
+    }
+
+    /// <summary>How many characters <see cref="NumberToString"/> writes for a whole number.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=9F3BAB
+    // Broiler-Human:        PENDING
+    internal static uint LengthOf(int value)
+    {
+        var length = value < 0 ? 2u : 1u;
+
+        for (var rest = Math.Abs((long)value); rest >= 10; rest /= 10)
+        {
+            length++;
+        }
+
+        return length;
     }
 
     /// <summary>Renders an unsigned integer, which is what an array index always is.</summary>

@@ -53,7 +53,7 @@ internal sealed partial class JsEngine
         OverCells && program.Universal is { } universal && universal.Entry(universalRunner!) != 0 ? universal.Cells(unit) : null;
 
     /// <summary>Everything a run needs to know of a program's units, where emitted code can read it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6D92DA
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=3F52FD
     // Broiler-Falsified-If: a row holds another unit's address, or an offset of arguments its cells do not have
     // Broiler-Human:        PENDING
     internal unsafe JsProgramRows RowsOf(JsMemory memory, JsProgram program, int index)
@@ -72,6 +72,13 @@ internal sealed partial class JsEngine
         for (var unit = 0; unit < count; unit++)
         {
             sites += universal.Cells(unit)?.Sites.Length ?? 0;
+        }
+
+        var stubs = new nint[4];
+
+        for (var stub = 0; stub < stubs.Length; stub++)
+        {
+            stubs[stub] = universal.Stub(universalRunner!, (UbcCellStub)stub);
         }
 
         var pinned = JsMemory.RowMemory(count, constants.Length, sites, out var rows, out var held, out var remembered);
@@ -94,18 +101,18 @@ internal sealed partial class JsEngine
             var code = program.Functions[unit];
             var front = universal.Front(universalRunner!, unit);
             var entered = universal.Entered[unit];
-            var keeps = code.BindsParameters || (entered & JsEntered.Arguments) != 0;
+            var keeps = cells.Kept == 0 && (code.BindsParameters || (entered & JsEntered.Arguments) != 0);
             var called = front != 0 && (entered & JsEntered.Called) != 0;
             *(nint*)(row + UbcUnitRow.Code) = front;
             *(JsValueCell**)(row + UbcUnitRow.Held) = held;
-            *(long*)(row + UbcUnitRow.First) = cells.Flat ? cells.Bindings * JsValueCell.Bytes : 0;
+            *(long*)(row + UbcUnitRow.First) = cells.Kept != 0 ? cells.KeptAt * JsValueCell.Bytes : cells.Flat ? cells.Bindings * JsValueCell.Bytes : 0;
             *(byte**)(row + UbcUnitRow.Sites) = site;
             site += cells.Sites.Length * UbcSite.Bytes;
             JsMemory.Name(row, index, unit);
             units[unit] = new JsUnitRow
             {
                 Program = program, Unit = unit, Code = code, Cells = cells, At = row, FrameBytes = (cells.Cells * JsValueCell.Bytes) + UbcCellFrame.Bytes,
-                Called = called, KeepsArguments = keeps, Fast = called && !keeps,
+                Called = called, KeepsArguments = keeps, Fast = called && !keeps, Stubs = stubs, Begins = universal.AddressOf(universalRunner!, unit, (int)code.CodeOffset),
             };
         }
 
@@ -134,7 +141,7 @@ internal sealed partial class JsEngine
         return RunCells(program, unit, frame.Scopes[^1], frame.Scopes.Count, thisValue, beside, act.Stack, act.Sp, act.Pc, flat: false);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=3A9DAF
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=A3E0E2
     // Broiler-Falsified-If: a frame of the run stands after it
     // Broiler-Human:        PENDING
     private JsValue RunCells(JsProgram program, int unit, JsEnvironment environment, int records, JsValue thisValue, JsFrameBeside beside, JsValue[] operands, int height, int pc,
@@ -144,6 +151,8 @@ internal sealed partial class JsEngine
         {
             run = new JsCellRun(this);
         }
+
+        var deferred = defers;
 
         try
         {
@@ -158,12 +167,19 @@ internal sealed partial class JsEngine
                 throw failure;
             }
 
-            Settle();
+            SettleUnless(deferred);
             return run.Result;
         }
         finally
         {
+            defers = deferred;
             run.End();
+
+            if (!deferred)
+            {
+                ReleaseKept();
+            }
+
             cellRuns.Push(run);
 
             // A HOST THAT ASKS WHAT WAS COLLECTED asks the .NET collector, and our table must not hold what the guest let go of.
@@ -362,7 +378,7 @@ internal sealed partial class JsEngine
     /// A frame over cells is not recorded when it is entered, because only the legacy <c>caller</c> and <c>arguments</c> ever ask. Those of a run stand above the record of the
     /// activation the run began in.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DB2705
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=79666A
     // Broiler-Human:        PENDING
     private List<LegacyFrame> LegacyFrames()
     {
@@ -381,7 +397,7 @@ internal sealed partial class JsEngine
             {
                 if (seen[above] is { Function: { LegacyReflective: true } function } frame)
                 {
-                    frames.Add(new LegacyFrame(function, frame.Beside?.Arguments, frame.Passed, run.Record(in frame), frame.Depth));
+                    frames.Add(new LegacyFrame(function, run.Given(in frame), frame.Passed, run.Record(in frame), frame.Depth));
                 }
             }
 

@@ -140,7 +140,9 @@ public static class UbcFormat
 /// instruction remembers of them (<see cref="UbcSite"/>). Version 8 gives it the functions a family knows (<see cref="UbcCellAct"/>), what is known of a handle
 /// (<see cref="UbcHeld"/>) and frames that hold more than one level of depth. Version 9 gives the address in a reference to a block forty-eight bits, which is what a process on
 /// arm64 may be given, and its generation one fewer. Version 10 gives it patterns: what a text is looked
-/// through for, as steps no language is named in (<see cref="UbcPattern"/>), and the code a runner writes for one (<see cref="UbcPatternCode"/>). The version is minted by a dated record in the core's ADR set
+/// through for, as steps no language is named in (<see cref="UbcPattern"/>), and the code a runner writes for one (<see cref="UbcPatternCode"/>). Version 11 gives a frame what it was passed for as long as it is
+/// there (<see cref="UbcCellFront.Kept"/>), a site further ways than its own two (<see cref="UbcWays"/>), and an emitter the operands that still wait behind a step (<see cref="UbcCellStep.Waiting"/>), with steps
+/// for what a value is said to be, for what it descends from and for a call that hands on what the frame was passed. The version is minted by a dated record in the core's ADR set
 /// (the programme's route UBC-R9, at milestone UBC-9); until that record exists its number is this
 /// assembly's alone, and what holds a family or an emitter to it is the comparison the descriptor
 /// factory makes.
@@ -150,9 +152,9 @@ public static class UbcFormat
 public static class UbcContract
 {
     /// <summary>The universal bytecode contract version this assembly implements.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B7E9A9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D3E09C
     // Broiler-Human:        PENDING
-    public const int Version = 10;
+    public const int Version = 11;
 }
 
 /// <summary>The kinds of section a container may carry, in the order they must appear.</summary>

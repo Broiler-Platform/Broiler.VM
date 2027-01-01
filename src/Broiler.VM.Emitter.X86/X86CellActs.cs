@@ -178,12 +178,12 @@ internal sealed partial class X86CellEmitter
         Closes = Notes + 6, ClosesOver = Notes + 7, Parts = Notes + 8;
 
     // The longest of them is shorter than this.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1D9364
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=763199
     // Broiler-Human:        PENDING
-    private const ulong PartBytes = 288;
+    private const ulong PartBytes = 352;
 
     /// <summary>What of the common code a unit may use, a bit for each part.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=471FA6
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B58FF9
     // Broiler-Human:        PENDING
     internal static ulong Uses(UbcCellUnit unit)
     {
@@ -193,7 +193,7 @@ internal sealed partial class X86CellEmitter
         {
             uses |= step.Kind switch
             {
-                UbcCellKind.Enter when step.Act != UbcCellAct.None => 1UL << (int)step.Act,
+                UbcCellKind.Enter when step.Act is not (UbcCellAct.None or UbcCellAct.Forward) => 1UL << (int)step.Act,
                 UbcCellKind.Field => (1UL << Notes) | (1UL << Finds),
                 UbcCellKind.SetField => 1UL << Puts,
                 UbcCellKind.Make => 1UL << Makes,
@@ -459,13 +459,13 @@ internal sealed partial class X86CellEmitter
     }
 
     // The text of the unit in ecx is the answer, if there is one yet.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=322118
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=137B66
     // Broiler-Falsified-If: a cell is read that is none of the table's
     // Broiler-Human:        PENDING
     private void Text(int none)
     {
-        asm.Raw(0x81, 0xF9);                                            // cmp ecx, 256
-        asm.Imm32(256);
+        asm.Raw(0x81, 0xF9);                                            // cmp ecx, Ones
+        asm.Imm32(UbcShared.Ones);
         asm.Jump(X86Condition.AboveOrEqual, none);
         asm.Raw(0x48, 0xC1, 0xE1, 0x04);                                // shl rcx, 4
         M(0, true, Rcx, R15, UbcShared.OnesAt, 0x03);                   // add rcx, [r15+OnesAt]

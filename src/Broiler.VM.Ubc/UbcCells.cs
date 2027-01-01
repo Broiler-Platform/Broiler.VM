@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   72
-// Annotated:        72/72
-// Exempt:           136
-// Human-reviewed:   0/72
+// Relevant units:   81
+// Annotated:        81/81
+// Exempt:           147
+// Human-reviewed:   0/81
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         6/6
 // Resource impact:  0/10 max
-// Unverified:       72
+// Unverified:       81
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -82,7 +82,7 @@ public sealed class UbcCellLayout
 }
 
 /// <summary>What one step of a cell unit does.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B7AADF
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AA48A3
 // Broiler-Human:        PENDING
 public enum UbcCellKind : byte
 {
@@ -110,10 +110,13 @@ public enum UbcCellKind : byte
     /// <summary>The destination becomes whether the truth of the left cell is <see cref="UbcCellStep.Sense"/>.</summary>
     Test = 7,
 
-    /// <summary>Goes to the target if the left cell's tag being <see cref="UbcCellStep.Tag"/> is <see cref="UbcCellStep.Sense"/>.</summary>
+    /// <summary>
+    /// Goes to the target if the left cell's tag being <see cref="UbcCellStep.Tag"/> is <see cref="UbcCellStep.Sense"/>. With <see cref="UbcCellOperation.Equal"/> its number has to be
+    /// <see cref="UbcCellStep.Bits"/> as well, which are those of zero or one.
+    /// </summary>
     TagJump = 8,
 
-    /// <summary>The destination becomes whether the left cell's tag being <see cref="UbcCellStep.Tag"/> is <see cref="UbcCellStep.Sense"/>.</summary>
+    /// <summary>The destination becomes whether the left cell's tag being <see cref="UbcCellStep.Tag"/> is <see cref="UbcCellStep.Sense"/>, with the number as in <see cref="TagJump"/>.</summary>
     IsTag = 9,
 
     /// <summary>Goes to the target.</summary>
@@ -195,6 +198,33 @@ public enum UbcCellKind : byte
     /// <see cref="UbcCellStep.Sense"/> its own receiver is the frame's, which only a frame has that nothing is kept beside and that made nothing. The routine makes one everywhere else.
     /// </summary>
     MakeEntered = 27,
+
+    /// <summary>
+    /// The destination becomes the truth the unit's site <see cref="UbcCellStep.Slot"/> has for the layout of the block the first place names beside the block that can be entered the second does,
+    /// or false where the first names no block at all and the site has that second one. The routine answers everywhere else, and has the site remember.
+    /// </summary>
+    Descends = 28,
+
+    /// <summary>
+    /// The destination becomes the cell the family keeps for the tag of the left one, behind those of <see cref="UbcShared.OnesAt"/>. The routine answers where there is none, and may leave one there.
+    /// </summary>
+    ByTag = 29,
+
+    /// <summary>The destination becomes how many arguments the frame was passed, while the left cell has the step's tag. The routine answers everywhere else.</summary>
+    Count = 30,
+
+    /// <summary>
+    /// The destination becomes the argument the first place is the number of, while the left cell has the step's tag: one of the <see cref="UbcCellStep.Links"/> the unit keeps from its cell
+    /// <see cref="UbcCellStep.Slot"/> on, if so many were passed. The routine answers everywhere else.
+    /// </summary>
+    Argument = 31,
+
+    /// <summary>
+    /// As <see cref="Enter"/>, where the left cell is the family's function that calls its own receiver with what is in a list (<see cref="UbcCellAct.HandOn"/>), and while the right cell has the
+    /// step's tag: enters the unit of the block the first place names with the second as its receiver and with the arguments the frame was passed itself, which are the <see cref="UbcCellStep.Links"/>
+    /// from the cell <see cref="UbcCellStep.Slot"/> on. The routine enters or calls everywhere else.
+    /// </summary>
+    HandOn = 32,
 }
 
 /// <summary>Something a step takes that is not always a cell.</summary>
@@ -317,7 +347,7 @@ public struct UbcCellStep
     /// <summary>The operation, for a step that computes or compares.</summary>
     public UbcCellOperation Operation;
 
-    /// <summary>The tag it writes or asks for.</summary>
+    /// <summary>The tag it writes or asks for. For a comparison of two cells, one if nothing is converted for it, so that two values of different tags are never the same.</summary>
     public byte Tag;
 
     /// <summary>Which answer it goes to the target on, or writes as true.</summary>
@@ -358,6 +388,12 @@ public struct UbcCellStep
     /// <summary>More of them, counted once the step has gone on, whichever way: a routine that throws has not run them.</summary>
     public int Then;
 
+    /// <summary>
+    /// How many of the unit's first cells, plus one, may be read once the step has gone on, whichever way, without being written before: those operands are in that wait beneath what it takes. Zero
+    /// where nobody says, and then any may.
+    /// </summary>
+    public int Waiting;
+
     /// <summary>A number's bits.</summary>
     public ulong Bits;
 
@@ -367,10 +403,10 @@ public struct UbcCellStep
     /// <summary>The routine's third argument.</summary>
     public long Operands;
 
-    /// <summary>How many records out from the frame's own.</summary>
+    /// <summary>How many records out from the frame's own, or how many arguments the unit keeps.</summary>
     public int Links;
 
-    /// <summary>The slot of the record.</summary>
+    /// <summary>The slot of the record, the unit's site, or the first cell of the arguments it keeps.</summary>
     public int Slot;
 
     /// <summary>What the call may be, and what it costs then beside its instruction.</summary>
@@ -386,7 +422,8 @@ public struct UbcCellStep
 /// <summary>What stands in front of a unit that can be entered from emitted code.</summary>
 /// <remarks>
 /// The arguments passed are in the unit's cells from <see cref="First"/> on, and how many there are is in the frame. Nothing else of the frame's
-/// cells has been written, so that all of them are emptied here: whatever reads a frame finds a value or none.
+/// cells has been written, so that all of them are emptied here: whatever reads a frame finds a value or none. A unit that keeps its arguments has
+/// them behind all its other cells, and nothing writes there again.
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=AA2738
 // Broiler-Falsified-If: a cell of the frame is read before anything was written to it
@@ -402,6 +439,12 @@ public sealed class UbcCellFront
     /// <summary>How many arguments the unit names.</summary>
     public required int Parameters { get; init; }
 
+    /// <summary>How many arguments the unit keeps as they were passed, the missing value for those that were not, or zero where the cells they were passed in are its variables.</summary>
+    public required int Kept { get; init; }
+
+    /// <summary>For a unit that keeps its arguments and has no record: the cell of the first variable one is copied to.</summary>
+    public required int Into { get; init; }
+
     /// <summary>How many slots the record has that the unit begins with, the arguments in the first of them, or minus one for a unit without one.</summary>
     public required int Record { get; init; }
 
@@ -414,15 +457,20 @@ public sealed class UbcCellFront
     /// <summary>The routine a receiver goes to that is plain, or minus one where any is taken as it is. One that is none at all becomes the shared one.</summary>
     public required int ReceiverRoutine { get; init; }
 
-    /// <summary>The routine that is told of more arguments than the unit names, or minus one.</summary>
+    /// <summary>The routine that is told of more arguments than the unit names, or than it keeps, or minus one.</summary>
     public required int ExcessRoutine { get; init; }
 }
 
 /// <summary>A unit written over cells: its steps, and how many cells it uses.</summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7B3C6D
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A6A2FD
 // Broiler-Human:        PENDING
-public sealed class UbcCellUnit(ImmutableArray<UbcCellStep> steps, int cells, int handsOver = -1, UbcCellFront? front = null)
+public sealed class UbcCellUnit(ImmutableArray<UbcCellStep> steps, int cells, int handsOver = -1, UbcCellFront? front = null, int operands = 0)
 {
+    /// <summary>How many of the first cells hold operands and nothing else, so that <see cref="UbcCellStep.Waiting"/> says which of them are read again.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D0ACBF
+    // Broiler-Human:        PENDING
+    public int Operands { get; } = operands;
+
     /// <summary>What stands in front of the unit, or null for one emitted code does not enter.</summary>
     public UbcCellFront? Front { get; } = front;
 
@@ -710,6 +758,16 @@ public static class UbcSite
     // Broiler-Human:        PENDING
     public const int Text = -2, Handled = -3, Entered = -4;
 
+    /// <summary>What a site has for a layout that is about every value which names no block, beside the block in <see cref="Word"/>.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=74B00E
+    // Broiler-Human:        PENDING
+    public const int Blockless = -5;
+
+    /// <summary>A site's that is about pairs of blocks: the domain what it has is for.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=53AC96
+    // Broiler-Human:        PENDING
+    public const int Whose = 52;
+
     /// <summary>For <see cref="How"/>: the cell at the word, and the block's length.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=711FF0
     // Broiler-Human:        PENDING
@@ -721,11 +779,41 @@ public static class UbcSite
     public const int Added = int.MinValue;
 }
 
+/// <summary>Where the instructions of an instance have further ways than the two of their sites: a table the family fills and emitted code asks where a site has nothing on what it met.</summary>
+/// <remarks>
+/// <b>An entry is a way of a site and lies as one</b> (<see cref="UbcSite"/>), with the address of the site behind it, and says the same by the same rules. There is one place for it, which the site and
+/// what the way is about say, so that asking is one comparison more.
+/// </remarks>
+// Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BD56D9
+// Broiler-Human:        PENDING
+public static class UbcWays
+{
+    /// <summary>The offset of the site's address in an entry, and the bytes of one.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=77C796
+    // Broiler-Human:        PENDING
+    public const int Site = UbcSite.Way, Bytes = 32;
+
+    /// <summary>How many entries there are, a power of two, and what the number of what a way is about is multiplied by.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=44A93B
+    // Broiler-Human:        PENDING
+    public const int Count = 1 << 11, Spread = 40503;
+
+    /// <summary>The offset of the entry for a site and what its way is about: the number of a layout, or <see cref="NumberOf"/> a word.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4FDC15
+    // Broiler-Human:        PENDING
+    public static int At(ulong site, uint number) => (int)(((uint)site + (number * Spread)) & ((Count - 1) * Bytes));
+
+    /// <summary>What stands for the word of a single value.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=46F0EA
+    // Broiler-Human:        PENDING
+    public static uint NumberOf(ulong word) => (uint)(word ^ (word >> UbcBlock.AddressShift));
+}
+
 /// <summary>
 /// What emitted code does itself where a call is of a function the family knows: the one whose word the table at <see cref="UbcShared.ActsAt"/> has for it. The operands behind the callee
 /// are the receiver and the arguments; the family's routine is asked for any it is not written for.
 /// </summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1F0A59
+// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7180E7
 // Broiler-Human:        PENDING
 public enum UbcCellAct : byte
 {
@@ -770,6 +858,12 @@ public enum UbcCellAct : byte
 
     /// <summary>Takes the last away, and answers with it.</summary>
     Pop,
+
+    /// <summary>Calls its receiver, with its first argument as that one's receiver and the others as its arguments. The frame it is entered in holds the depth of both calls.</summary>
+    Forward,
+
+    /// <summary>The same with the elements of its second argument. Emitted code does it only by a step of its own, <see cref="UbcCellKind.HandOn"/>.</summary>
+    HandOn,
 
     /// <summary>How many there are of these.</summary>
     Count,
@@ -878,20 +972,32 @@ public static class UbcShared
     // Broiler-Human:        PENDING
     public const int EpochAt = 88;
 
-    /// <summary>The first free block of each size.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0DDD80
+    /// <summary>The address of the table sites have further ways in (<see cref="UbcWays"/>), or zero while there is none.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=17AD0C
     // Broiler-Human:        PENDING
-    public const int Lists = 128;
+    public const int WaysAt = 128;
+
+    /// <summary>The first free block of each size.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A04F5F
+    // Broiler-Human:        PENDING
+    public const int Lists = 136;
 
     /// <summary>The addresses of what is known of each handle (<see cref="UbcHeld"/>), by the low half of its word, and of the cells sites have notes in.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=AA8954
     // Broiler-Human:        PENDING
     public const int HeldAt = 96, NotesAt = 104;
 
-    /// <summary>The addresses of the words of the functions this domain has for each <see cref="UbcCellAct"/>, and of a cell for each text of one unit below 256.</summary>
+    /// <summary>
+    /// The addresses of the words of the functions this domain has for each <see cref="UbcCellAct"/>, and of a cell for each text of one unit below <see cref="Ones"/>, with one for each tag behind them.
+    /// </summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3DA400
     // Broiler-Human:        PENDING
     public const int ActsAt = 112, OnesAt = 120;
+
+    /// <summary>How many texts of one unit have a cell, and how many tags.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=719596
+    // Broiler-Human:        PENDING
+    public const int Ones = 256, Tags = 16;
 
     /// <summary>The bytes of all of it.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=523858

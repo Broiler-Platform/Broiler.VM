@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   19
-// Annotated:        19/19
+// Relevant units:   21
+// Annotated:        21/21
 // Exempt:           7
-// Human-reviewed:   0/19
+// Human-reviewed:   0/21
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         14/14
+// Criteria:         16/16
 // Resource impact:  5/10 max
-// Unverified:       19
+// Unverified:       21
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -41,17 +41,21 @@ namespace Broiler.VM.Profile.JavaScript;
 /// </para>
 /// <para>
 /// <b>Fuel is counted here and charged in small lots</b>, always before anything that is not this engine's own
-/// work: a built-in, a host function, a step of the dispatch body, and the end of the run.
+/// work: a host's code, and the end of a run no other is around. What a built-in charges for is counted with it.
 /// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=7BBE7E
 // Broiler-Human:        PENDING
 internal sealed partial class JsEngine
 {
-    /// <summary>The most instructions run before they are charged.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1A7C91
+    /// <summary>The most instructions run before they are charged: as many as emitted code lets run up.</summary>
+    /// <remarks>
+    /// What they come to is charged in the end whatever this is, and before anything a host can see. With <see cref="PollWindow"/> it stays far below the bound the profile declares for the work
+    /// between two polls.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=10CE7F
     // Broiler-Human:        PENDING
-    private const long OwedMost = 64;
+    private const long OwedMost = 4096;
 
     /// <summary>How many activations are kept for the calls to come.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=FECC0F
@@ -68,27 +72,41 @@ internal sealed partial class JsEngine
     // Broiler-Human:        PENDING
     private readonly Stack<JsActivation> spare = new();
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=585425
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=6BD8BE
     // Broiler-Falsified-If: an instruction run is charged twice or not at all
     // Broiler-Human:        PENDING
     private void Settle()
     {
-        var due = owed;
-        owed = 0;
-
-        if (due > 0)
+        // Below zero is what was charged already and has yet to run.
+        if (owed > 0)
         {
-            ChargeOnce((ulong)due);
+            var due = (ulong)owed;
+            owed = 0;
+            ChargeOnce(due);
+        }
+    }
+
+    // Pays when there is enough to be worth it.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=AD794F
+    // Broiler-Falsified-If: more than a lot is owed when it returns
+    // Broiler-Human:        PENDING
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private void SettleLot()
+    {
+        if (owed >= OwedMost)
+        {
+            Settle();
         }
     }
 
     /// <summary>Runs <paramref name="root"/> from <paramref name="pc"/> to its end, its operands below <paramref name="sp"/>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=AD26FE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=24E75A
     // Broiler-Falsified-If: a frame this run pushed still stands when it returns or throws
     // Broiler-Human:        PENDING
     internal void RunRows(JsActivation root, int pc, int sp)
     {
         var top = root;
+        var deferred = defers;
 
         // The loop charged the instruction it handed over.
         owed--;
@@ -101,11 +119,14 @@ internal sealed partial class JsEngine
                 try
                 {
                     Rows(root, ref top, pc, sp);
-                    Settle();
+                    SettleUnless(deferred);
                     return;
                 }
                 catch (JsThrow thrown) when (Handled(root, top))
                 {
+                    // Where what ran before the throw cannot be paid for, that is how the run ends.
+                    Settle();
+
                     while (!TryLand(top, top.Pc, thrown))
                     {
                         top = Pop(top);
@@ -119,19 +140,37 @@ internal sealed partial class JsEngine
         }
         finally
         {
+            defers = deferred;
+
             while (!ReferenceEquals(top, root))
             {
                 top = Pop(top);
             }
+
+            if (!deferred)
+            {
+                ReleaseKept();
+            }
+        }
+    }
+
+    // What the end of a run does: whoever began it settles, if that is a run or the library called by one.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=77C05E
+    // Broiler-Falsified-If: a run ends that no other is around and leaves something owed
+    // Broiler-Human:        PENDING
+    private void SettleUnless(bool deferred)
+    {
+        if (!deferred || owed >= OwedMost)
+        {
+            Settle();
         }
     }
 
     /// <summary>
-    /// Whether a frame of this run has a handler for a throw out of the one on top. Where none has, what the run
-    /// owes is charged.
+    /// Whether a throw out of the frame on top goes no further than this run: a frame of it has a handler, or what the run owes and is charged here where none has cannot be paid.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=EE5F31
-    // Broiler-Falsified-If: it answers false while a handler of the run covers the instruction its frame stands at
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E46814
+    // Broiler-Falsified-If: it answers false while a handler of the run covers the instruction its frame stands at, or while the run owes anything
     // Broiler-Human:        PENDING
     private bool Handled(JsActivation root, JsActivation top)
     {
@@ -144,9 +183,18 @@ internal sealed partial class JsEngine
 
             if (ReferenceEquals(top, root))
             {
-                // The throw leaves the run, and this is a filter: a refusal is the meter's to remember.
-                _ = meter.TryCharge(VmBudgetDimension.Fuel, (ulong)Math.Max(owed, 0));
-                owed = 0;
+                if (owed > 0)
+                {
+                    // This is a filter, and cannot end the run itself.
+                    if (!meter.TryCharge(VmBudgetDimension.Fuel, (ulong)owed))
+                    {
+                        return true;
+                    }
+
+                    sinceLastPoll += (ulong)owed;
+                    owed = 0;
+                }
+
                 return false;
             }
 
@@ -311,7 +359,7 @@ internal sealed partial class JsEngine
     /// stepped through that body. The offset is stored before an arm runs, so a throw, a stack trace and a
     /// handler search all find the frame at the instruction that threw.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=6A57C9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=2A304A
     // Broiler-Falsified-If: an arm answers another value, another order of effects or another strictness than the dispatch body's arm
     // Broiler-Human:        PENDING
     private void Rows(JsActivation root, ref JsActivation top, int pc, int sp)
@@ -662,8 +710,7 @@ internal sealed partial class JsEngine
                             goto default;
                         }
 
-                        Settle();
-                        stack[at] = Call(stack[at], stack[at + 1], Gathered(stack, sp - count, count));
+                        stack[at] = CallOwing(stack[at], stack[at + 1], Gathered(stack, sp - count, count));
                         sp = at + 1;
                         pc += 2;
                         continue;
@@ -687,7 +734,7 @@ internal sealed partial class JsEngine
                             goto Enter;
                         }
 
-                        Settle();
+                        defers = true;
                         stack[at] = Construct(stack[at], Gathered(stack, sp - count, count));
                         sp = at + 1;
                         pc += 2;
@@ -719,7 +766,7 @@ internal sealed partial class JsEngine
                     }
 
                 default:
-                    Settle();
+                    defers = true;
                     act.Sp = sp;
                     act.Landed = false;
                     StepOne(act);

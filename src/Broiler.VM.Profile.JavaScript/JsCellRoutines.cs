@@ -984,7 +984,7 @@ internal static unsafe class JsCellRoutines
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=3EC775
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=BF8B29
     // Broiler-Falsified-If: an exception leaves it
     // Broiler-Human:        PENDING
     [UnmanagedCallersOnly]
@@ -994,7 +994,7 @@ internal static unsafe class JsCellRoutines
 
         try
         {
-            return run.GetProperty(fuel, at, operands);
+            return run.GetProperty(fuel, at, operands, after);
         }
         catch (Exception raised)
         {
@@ -1002,7 +1002,7 @@ internal static unsafe class JsCellRoutines
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=F48B42
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=D96D0C
     // Broiler-Falsified-If: an exception leaves it
     // Broiler-Human:        PENDING
     [UnmanagedCallersOnly]
@@ -1012,7 +1012,7 @@ internal static unsafe class JsCellRoutines
 
         try
         {
-            return run.SetProperty(fuel, at, operands);
+            return run.SetProperty(fuel, at, operands, after);
         }
         catch (Exception raised)
         {
@@ -2388,7 +2388,7 @@ internal static unsafe class JsCellRoutines
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=220593
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=02AAB7
     // Broiler-Falsified-If: an exception leaves it
     // Broiler-Human:        PENDING
     [UnmanagedCallersOnly]
@@ -2398,7 +2398,7 @@ internal static unsafe class JsCellRoutines
 
         try
         {
-            return run.CallSpread(fuel, at, operands);
+            return run.CallSpread(fuel, at, operands, after);
         }
         catch (Exception raised)
         {

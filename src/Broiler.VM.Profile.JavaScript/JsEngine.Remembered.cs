@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   16
-// Annotated:        16/16
+// Relevant units:   17
+// Annotated:        17/17
 // Exempt:           14
-// Human-reviewed:   0/16
+// Human-reviewed:   0/17
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         22/22
 // Resource impact:  3/10 max
-// Unverified:       16
+// Unverified:       17
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -101,6 +101,11 @@ internal sealed partial class JsEngine
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=E31E6B
     // Broiler-Human:        PENDING
     private JsRemembered[] remembered = new JsRemembered[256];
+
+    /// <summary>Has every instruction forget its lookups. They hold shapes and the objects lookups ended at, and through those whatever once was a prototype.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6057F1
+    // Broiler-Human:        PENDING
+    internal void ForgetRemembered() => Array.Clear(remembered);
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=060821
     // Broiler-Human:        PENDING

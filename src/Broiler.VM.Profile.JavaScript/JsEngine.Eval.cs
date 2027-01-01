@@ -152,7 +152,7 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>Sends one program request, already charged, and runs the program it answers as an indirect evaluation's.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=8B60DC
+    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=2; Fingerprint=29C2E6
     // Broiler-Falsified-If: an answer runs that is not a program of this profile, checked by the core, with a main entry, or a provider's refusal is answered other than as a SyntaxError
     // Broiler-Human:        PENDING
     private JsValue RunProgramRequest(byte[] bytes)
@@ -165,6 +165,7 @@ internal sealed partial class JsEngine
 
         // (Noted 2026-11-30, after review: each caller has refused a composition with no provider before it charged, so
         // the loader is there; the line read "var loaded = Loader.RequestLoad(in request);", which the compiler warned of.)
+        EnterHost();
         var loaded = Loader!.RequestLoad(in request);
 
         // A PROVIDER REFUSAL IS A `SyntaxError` AND NOT AN `EvalError`, and the two are different
@@ -366,7 +367,7 @@ internal sealed partial class JsEngine
     /// OTHER marks; a guest <c>eval</c> inside the script is still an eval request.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=962452
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=8E57A6
     // Broiler-Falsified-If: a host script's source becomes executable bytes without passing through the mediator, or an answer that is not a script compiled under the requested strictness runs
     // Broiler-Human:        PENDING
     internal JsValue EvaluateScript(string text, string sourceName, bool strict)
@@ -388,6 +389,7 @@ internal sealed partial class JsEngine
 
         var request = new VmArtifactRequest(JavaScriptProfile.Id, default, default, 1, default, cancellation, new VmBytes(payload));
 
+        EnterHost();
         var loaded = Loader.RequestLoad(in request);
 
         // A REFUSAL IS THE SCRIPT'S `SyntaxError`, named by the source name the embedder gave: the
@@ -452,7 +454,7 @@ internal sealed partial class JsEngine
     /// name before its first instruction.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=EB738C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=2F7BD6
     // Broiler-Falsified-If: guest source becomes executable bytes without passing through the mediator, or an answer that is not eval code compiled under the requested flags is returned
     // Broiler-Human:        PENDING
     // (Revised 2026-11-30, at SJL-15.3's window 1, row PN1: a call inside a class body sends the private names the
@@ -491,6 +493,7 @@ internal sealed partial class JsEngine
 
         var request = new VmArtifactRequest(JavaScriptProfile.Id, default, default, 1, default, cancellation, new VmBytes(payload));
 
+        EnterHost();
         var loaded = Loader.RequestLoad(in request);
 
         if (loaded.Reason == VmReason.ProviderRefused)

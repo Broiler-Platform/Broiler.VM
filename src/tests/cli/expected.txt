@@ -276,7 +276,7 @@ threw/a-class-called-without-new.js|1|cannot be invoked without 'new'
 #
 # The counts are pinned rather than left open. A sweep that silently stopped reading half the tree
 # would still exit 0, and a row asserting only the exit code would pass over it.
-runs|0|# Completed: 159
+runs|0|# Completed: 160
 threw|1|# Faulted: 3
 
 # THE CLASS BODY ITSELF, which moved from refused-by-name to admitted on 2026-09-04. Every value
@@ -1318,6 +1318,21 @@ runs/the-universal-container.js|0|delegated a outer b!|out
 --count --no-ubc runs/a-product.js|0|dispatched js.multiply 1|err
 --slice --count runs/a-product.js|2|--slice is neither|err
 
+# THE FUEL A RUN USES (2027-01-01). `--fuel-used` says on standard error how much had been used whenever the program
+# printed a line, and by the whole run: the smallest `--fuel` it comes to that line on, or ends on. It is the same in
+# every form, and a program is stopped on one unit less.
+--fuel-used runs/a-product.js|0|broiler-js: fuel used 18|err
+--fuel-used --no-ubc runs/a-product.js|0|broiler-js: fuel used 18|err
+--fuel-used runs/a-product.js|0|!fuel|out
+--fuel 18 runs/a-product.js|0|42|out
+--fuel 17 runs/a-product.js|5|AllowanceExhausted on Fuel|err
+--fuel-used runs/a-strict-script-with-a-function-declaration.js|0|broiler-js: fuel 29|err
+--fuel-used --no-ubc runs/a-strict-script-with-a-function-declaration.js|0|broiler-js: fuel 29|err
+--fuel 29 runs/a-strict-script-with-a-function-declaration.js|5|declared 3|out
+--fuel 28 runs/a-strict-script-with-a-function-declaration.js|5|!declared|out
+--slice --fuel-used runs/a-product.js|2|--slice is neither|err
+--help|0|--fuel-used say on standard error how much fuel had been used|out
+
 # THE NATIVE FORM (stage NAT-1). `--native` takes the backend of this process's own platform unless one is named,
 # and a machine that cannot run what was asked for says so before the program starts. The rows of a whole table in
 # this form are this file's others under `--with=--native`; these are the ones only it can answer.
@@ -1407,6 +1422,11 @@ runs/recursion-that-stays-in-the-engine.js|0|/ RangeError RangeError RangeError 
 --native runs/recursion-that-stays-in-the-engine.js|0|/ RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError false RangeError RangeError RangeError RangeError TypeError / RangeError RangeError RangeError
 --live-bytes 30000000 limits/a-chain-of-bindings-has-a-name-that-is-counted.js|5|bound f
 --live-bytes 30000000 limits/a-chain-of-bindings-has-a-name-that-is-counted.js|5|CeilingReached on LiveBytes
+
+# AND WHAT THE ENGINE ITERATES BY ITSELF COUNTS AS THE CALLS OF `next` IT LEAVES OUT. In each form.
+runs/an-iteration-is-as-deep-as-the-calls-it-stands-for.js|0|true for-of,for-of values,for-of entries,hole,array,arguments,destructured,set|out
+--no-ubc runs/an-iteration-is-as-deep-as-the-calls-it-stands-for.js|0|true for-of,for-of values,for-of entries,hole,array,arguments,destructured,set|out
+--native runs/an-iteration-is-as-deep-as-the-calls-it-stands-for.js|0|true for-of,for-of values,for-of entries,hole,array,arguments,destructured,set|out
 
 # A SPLIT IS CHARGED FOR THE TEXT IT READS (JSC-361), and not for the rest of the text at every piece.
 --fuel 3000000 limits/a-split-of-many-lines.js|0|20001

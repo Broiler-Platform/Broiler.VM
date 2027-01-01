@@ -122,7 +122,7 @@ internal sealed partial class JsEngine
     /// instruction pointer are integers and are handed back when the step stops.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=051390
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=E6EFD9
     // Broiler-Falsified-If: the entry instantiation runs an instruction, the one-step instantiation runs more or fewer than one, or the interpreted instantiation behaves differently from the loop before it was made generic
     // Broiler-Human:        PENDING
     internal JsValue ExecuteCore<TMode>(JsProgram program, int unitIndex, JsEnvironment? environment, JsValue thisValue, JsValue[] actualArguments, JsScriptFunction? self,
@@ -319,8 +319,8 @@ internal sealed partial class JsEngine
                                 Realm.CreateArguments(
                                     actualArguments,
                                     self,
-                                    strict,
-                                    strict || unit.BindsParameters ? null : scopes[0],
+                                    maps: !strict && !unit.BindsParameters,
+                                    scopes[0],
                                     (int)unit.ParameterCount));
 
                             pc++;

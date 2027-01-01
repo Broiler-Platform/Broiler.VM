@@ -145,7 +145,7 @@ public sealed class JsUnitLayout
     /// <param name="residentBindings">Whether any binding may stay out of the scope records.</param>
     /// <param name="layout">The layout, when the answer is <see langword="true"/>.</param>
     /// <param name="refusal">Why there is none, when the answer is <see langword="false"/>.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=94002A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=E76022
     // Broiler-Falsified-If: a depth is resident that a closure, an eval, a with, a name search or a mapped arguments object can reach
     // Broiler-Human:        PENDING
     public static bool TryRead(JsNativeProgramImage image, int unitIndex, bool residentBindings, out JsUnitLayout layout, out string refusal)
@@ -188,7 +188,10 @@ public sealed class JsUnitLayout
         // suspends, and back into the region when it resumes.
         var eligible = residentBindings &&
             (flags & (JsFormat.FunctionFlags.ProgramBody | JsFormat.FunctionFlags.EvalCode)) == 0;
-        var poisoned = (flags & JsFormat.FunctionFlags.UsesArguments) != 0 ? 0 : -1;
+
+        // AN `arguments` OBJECT REACHES THE PARAMETERS ONLY WHERE THE LANGUAGE JOINS IT TO THEM: in sloppy code that names some, as plain names. Any other holds what was passed and nothing else.
+        var joined = (flags & (JsFormat.FunctionFlags.Strict | JsFormat.FunctionFlags.BindsParameters)) == 0 && row.ParameterCount != 0;
+        var poisoned = joined && (flags & JsFormat.FunctionFlags.UsesArguments) != 0 ? 0 : -1;
         var deepest = 0;
         System.Span<int> slots = stackalloc int[(int)JsFormat.CeilingScopeDepth + 2];
         slots.Clear();
@@ -212,7 +215,7 @@ public sealed class JsUnitLayout
                     eligible = false;
                     break;
 
-                case JsOpcode.NewArguments:
+                case JsOpcode.NewArguments when joined:
                     poisoned = System.Math.Max(poisoned, 0);
                     break;
 

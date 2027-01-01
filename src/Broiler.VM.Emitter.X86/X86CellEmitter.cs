@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   66
-// Annotated:        66/66
+// Relevant units:   74
+// Annotated:        74/74
 // Exempt:           31
-// Human-reviewed:   0/66
+// Human-reviewed:   0/74
 // IP risk:          Low
 // Security risk:    Critical
-// Criteria:         35/32
+// Criteria:         39/36
 // Resource impact:  2/10 max
-// Unverified:       66
+// Unverified:       74
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -40,9 +40,9 @@ namespace Broiler.VM.Emitter.X86;
 internal sealed partial class X86CellEmitter
 {
     /// <summary>The uncharged fuel a jump backwards lets stand.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=28193C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E9AC73
     // Broiler-Human:        PENDING
-    private const int DebtThreshold = 1024;
+    private const int DebtThreshold = 4096;
 
     // The longest call out of emitted code with what decides where it goes on, and what jumps to it.
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=067657
@@ -106,24 +106,82 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>A length no code of <paramref name="unit"/> passes.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=73D2E9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B15BD2
     // Broiler-Human:        PENDING
     internal static ulong Bound(UbcCellUnit unit)
     {
         ulong bound = 8, cost = 0;
+        var steps = unit.Steps.AsSpan();
+        var targeted = Targeted(steps);
 
-        foreach (ref readonly var step in unit.Steps.AsSpan())
+        for (int index = 0, end = -1, line = 0; index < steps.Length; index++)
         {
-            bound += Longest(in step);
+            ref readonly var step = ref steps[index];
+
+            if (index >= Math.Abs(line))
+            {
+                line = Line(steps, targeted, index);
+            }
+
+            bound += line > 0 && Shortens(step.Kind) ? ShortBytes : Longest(in step);
             cost += (ulong)(step.Fuel + step.Then);
+
+            if (index >= (end < 0 ? ~end : end))
+            {
+                end = Stretch.End(steps, targeted, index);
+                bound += end > index ? Stretch.Bound(end - index) : 0;
+            }
         }
 
         // A run with no jump in it is tested each time it has cost the threshold.
         return bound + (TestBytes * (cost / DebtThreshold)) + Front(unit);
     }
 
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A75941
+    // Broiler-Human:        PENDING
+    private static bool[] Targeted(ReadOnlySpan<UbcCellStep> steps)
+    {
+        var targeted = new bool[steps.Length];
+
+        foreach (ref readonly var step in steps)
+        {
+            if (step.Target >= 0)
+            {
+                targeted[step.Target] = true;
+            }
+        }
+
+        return targeted;
+    }
+
+    // Where the straight line ends that begins at a step, below zero where it is not a long one. Nothing arrives within one and it has no way out but its end, so that so many steps are mostly what
+    // begins something and runs once, data written as calls: what would have them faster the next time is not worth its length there.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=B59D4E
+    // Broiler-Human:        PENDING
+    private static int Line(ReadOnlySpan<UbcCellStep> steps, ReadOnlySpan<bool> targeted, int from)
+    {
+        const int Long = 1024;
+        var at = from + 1;
+
+        while (at < steps.Length && !targeted[at] && !steps[at].Enters && steps[at - 1].Target < 0)
+        {
+            at++;
+        }
+
+        return at - from >= Long ? at : -at;
+    }
+
+    // Whether a step is written as a call of its routine in such a line, and a length that does not pass.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=329CF8
+    // Broiler-Human:        PENDING
+    private static bool Shortens(UbcCellKind kind) => kind is UbcCellKind.Enter or UbcCellKind.Construct or UbcCellKind.Field;
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F9424A
+    // Broiler-Human:        PENDING
+    private const ulong ShortBytes = 72 + Stub;
+
     /// <summary>A length no code of a step passes, with all that stands beside it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=748028
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9F2CF9
     // Broiler-Falsified-If: a step is written in more bytes than it answers
     // Broiler-Human:        PENDING
     private static ulong Longest(in UbcCellStep step)
@@ -135,12 +193,15 @@ internal sealed partial class X86CellEmitter
             UbcCellKind.None => 0UL,
             UbcCellKind.Plain or UbcCellKind.Copy => 32,
             UbcCellKind.Compute => step.Operation == UbcCellOperation.Remainder ? 192 + Stub : 112 + Stub,
-            UbcCellKind.CompareJump => 240 + Stub + Decided,
-            UbcCellKind.Compare => 248 + Stub,
-            UbcCellKind.TestJump => 80 + Stub + Decided,
-            UbcCellKind.Test => 104 + Stub,
-            UbcCellKind.TagJump => 24,
-            UbcCellKind.IsTag => 56,
+            UbcCellKind.CompareJump => 256 + Stub + Decided,
+            UbcCellKind.Compare => 264 + Stub,
+            UbcCellKind.TestJump => 128 + Stub + Decided,
+            UbcCellKind.Test => 152 + Stub,
+            UbcCellKind.TagJump => 48,
+            UbcCellKind.IsTag => 80,
+            UbcCellKind.ByTag => 48 + Stub,
+            UbcCellKind.Count => 40 + Stub,
+            UbcCellKind.Argument => 96 + Stub,
             UbcCellKind.NoneJump or UbcCellKind.IsNone => 64 + Stub + Decided,
             UbcCellKind.Jump => 8,
             UbcCellKind.Guard => 16 + Stub,
@@ -148,12 +209,15 @@ internal sealed partial class X86CellEmitter
             UbcCellKind.Fetch => PlaceBytes,
             UbcCellKind.Reach => (LinkBytes * ((ulong)step.Links + 1)) + 48 + Stub,
             UbcCellKind.Put => (LinkBytes * ((ulong)step.Links + 1)) + 48 + PlaceBytes + Stub,
-            UbcCellKind.Enter => (step.Act == UbcCellAct.None ? 0 : ActBytes) + EnterBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
+            UbcCellKind.Enter => (step.Act switch { UbcCellAct.None => 0, UbcCellAct.Forward => EnterBytes + (PlaceBytes * (ulong)step.Places!.Length), _ => ActBytes }) +
+                EnterBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
+            UbcCellKind.HandOn => 64 + EnterBytes + (PlaceBytes * 2) + Stub,
             UbcCellKind.Leave => LeaveBytes + PlaceBytes,
-            UbcCellKind.Field or UbcCellKind.SetField => FieldBytes + Stub,
+            UbcCellKind.Field or UbcCellKind.SetField => FieldBytes + Stub + (step.Continues ? 24UL : 0),
             UbcCellKind.Element => 208 + Stub,
             UbcCellKind.SetElement => 344 + Stub,
             UbcCellKind.Make or UbcCellKind.MakeEntered => 32 + Stub,
+            UbcCellKind.Descends => DescendsBytes + Stub,
             UbcCellKind.MakeListed => ListedBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
             UbcCellKind.Construct => ConstructBytes + EnterBytes + (PlaceBytes * (ulong)step.Places!.Length) + Stub,
             _ => throw new System.InvalidOperationException($"a cell step of kind {step.Kind} has no sequence"),
@@ -161,7 +225,7 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>Writes the unit, and answers per step the offset execution may arrive at it, or minus one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=C136EE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=7A4D3A
     // Broiler-Falsified-If: a step something may arrive at relies on what the step before it left
     // Broiler-Human:        PENDING
     internal int[] Write(UbcCellUnit unit)
@@ -171,7 +235,7 @@ internal sealed partial class X86CellEmitter
         numbers.Over(cells);
         var steps = unit.Steps;
         var entries = new int[steps.Length];
-        var targeted = new bool[steps.Length];
+        var targeted = Targeted(steps.AsSpan());
         labels = new int[steps.Length + 1];
         System.Array.Fill(entries, -1);
         Forget();
@@ -184,17 +248,14 @@ internal sealed partial class X86CellEmitter
             labels[index] = named + index;
         }
 
-        foreach (ref readonly var step in steps.AsSpan())
-        {
-            if (step.Target >= 0)
-            {
-                targeted[step.Target] = true;
-            }
-        }
-
-        for (var index = 0; index < steps.Length; index++)
+        for (int index = 0, hopeless = 0, line = 0; index < steps.Length; index++)
         {
             ref readonly var step = ref steps.ItemRef(index);
+
+            if (index >= Math.Abs(line))
+            {
+                line = Line(steps.AsSpan(), targeted, index);
+            }
 
             if (targeted[index] || step.Enters)
             {
@@ -214,9 +275,29 @@ internal sealed partial class X86CellEmitter
                 Test();
             }
 
+            if (index >= hopeless && Stretch.End(steps.AsSpan(), targeted, index) is var end && (hopeless = ~end) < 0)
+            {
+                (quick ??= new Stretch(this)).Write(index, end, unit.Operands);
+
+                for (; index < end; index++)
+                {
+                    untested += steps.ItemRef(index).Fuel + steps.ItemRef(index).Then;
+                }
+
+                index--;
+                continue;
+            }
+
             pending += step.Fuel;
             untested += step.Fuel + step.Then;
             at = index;
+
+            if (line > 0 && Shortens(step.Kind))
+            {
+                Leaves(step);
+                continue;
+            }
+
             Step(in step, labels[index + 1]);
         }
 
@@ -233,7 +314,7 @@ internal sealed partial class X86CellEmitter
         return entries;
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=38F647
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=22FBFD
     // Broiler-Falsified-If: a step does something other than its kind says
     // Broiler-Human:        PENDING
     private void Step(in UbcCellStep step, int next)
@@ -277,14 +358,49 @@ internal sealed partial class X86CellEmitter
                 Flush();
                 At(7, step.Left, layout.Tag, 0x80);                     // cmp byte [tag], imm8
                 asm.Raw(step.Tag);
+
+                if (step.Operation == UbcCellOperation.Equal)
+                {
+                    asm.Jump(X86Condition.NotEqual, step.Sense ? next : labels[step.Target]);
+                    High(in step);
+                }
+
                 asm.Jump(step.Sense ? X86Condition.Equal : X86Condition.NotEqual, labels[step.Target]);
                 return;
 
             case UbcCellKind.IsTag:
                 At(7, step.Left, layout.Tag, 0x80);                     // cmp byte [tag], imm8
                 asm.Raw(step.Tag);
-                asm.Raw(0x0F, step.Sense ? (byte)0x94 : (byte)0x95, 0xC0); // sete | setne al
+
+                if (step.Operation == UbcCellOperation.Equal)
+                {
+                    asm.Raw(0x0F, 0x94, 0xC0);                          // sete al
+                    High(in step);
+                    asm.Raw(0x0F, 0x94, 0xC1, 0x20, 0xC8);              // sete cl; and al, cl
+
+                    if (!step.Sense)
+                    {
+                        asm.Raw(0x34, 0x01);                            // xor al, 1
+                    }
+                }
+                else
+                {
+                    asm.Raw(0x0F, step.Sense ? (byte)0x94 : (byte)0x95, 0xC0); // sete | setne al
+                }
+
                 Truth(step.Destination);
+                return;
+
+            case UbcCellKind.ByTag:
+                ByTag(copy);
+                return;
+
+            case UbcCellKind.Count:
+                HowMany(copy);
+                return;
+
+            case UbcCellKind.Argument:
+                Argument(copy);
                 return;
 
             case UbcCellKind.Jump:
@@ -320,6 +436,10 @@ internal sealed partial class X86CellEmitter
                 Enter(copy);
                 return;
 
+            case UbcCellKind.HandOn:
+                HandOn(copy);
+                return;
+
             case UbcCellKind.Leave:
                 Leave(copy.Places![0]);
                 return;
@@ -348,6 +468,10 @@ internal sealed partial class X86CellEmitter
                 MakeEntered(copy);
                 return;
 
+            case UbcCellKind.Descends:
+                Descends(copy);
+                return;
+
             case UbcCellKind.MakeListed:
                 MakeListed(copy);
                 return;
@@ -360,6 +484,11 @@ internal sealed partial class X86CellEmitter
                 throw new System.InvalidOperationException($"a cell step of kind {step.Kind} has no sequence");
         }
     }
+
+    // Compares the upper half of the left cell's number with that of the step's: zero and one have nothing in the lower one.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=ED3E79
+    // Broiler-Human:        PENDING
+    private void High(in UbcCellStep step) => Compare(Rbx, (step.Left * layout.Size) + layout.Number + 4, (int)(step.Bits >> 32));
 
     /// <summary>Goes to the step's routine, which does not come back, unless the cell has a tag.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E2DE67
@@ -459,7 +588,7 @@ internal sealed partial class X86CellEmitter
     // Broiler-Human:        PENDING
     private void Put(Action write) => stubs.Add(new Later(LaterKind.Written, at, -1, Write: write));
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=14C9E0
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=FA6345
     // Broiler-Falsified-If: a record is written as another kind than it was put off as, or with its labels exchanged
     // Broiler-Human:        PENDING
     private void Write(in Later later)
@@ -474,7 +603,7 @@ internal sealed partial class X86CellEmitter
             case LaterKind.Jump: Jumps(step, later.Slow, later.One); break;
             case LaterKind.Same: Sames(step, later.Slow, later.One, later.Two, later.Three); break;
             case LaterKind.SameValue or LaterKind.OtherValue: SameValues(step, later.Slow, later.One, later.Two, later.Kind == LaterKind.SameValue); break;
-            case LaterKind.Holds: Blocks(later.Slow, later.One, later.Two); break;
+            case LaterKind.Holds: Holdings(step, later.Slow, later.One, later.Two, later.Three); break;
             case LaterKind.Truth: Truths(step, later.Slow, later.One); break;
             case LaterKind.Field: Fields(step, later.Slow, later.One, later.Two, later.Three, later.After, later.Owed); break;
             case LaterKind.SetField: SetFields(step, later.Slow, later.One, later.Two, later.After, later.Owed); break;
@@ -564,15 +693,24 @@ internal sealed partial class X86CellEmitter
         asm.Jump(next);
     }
 
-    /// <summary>What stands beside a test of a value, before its routine: a block is always true.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=9C5CCD
+    /// <summary>What stands beside a test of a value, before its routine: a block is always true, and a text is where it has a unit.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=A48885
+    // Broiler-Falsified-If: a value goes another way than the family's routine would have answered
     // Broiler-Human:        PENDING
-    private void Blocks(int slow, int truth, int routine)
+    private void Holdings(in UbcCellStep step, int slow, int truth, int routine, int untrue)
     {
         asm.Bind(slow);
         asm.Raw(0x3C, layout.EnterTag);                             // cmp al, imm8
         asm.Jump(X86Condition.AboveOrEqual, truth);
-        asm.Jump(routine);
+        asm.Raw(0x3C, layout.TextTag);                              // cmp al, imm8
+        asm.Jump(X86Condition.NotEqual, routine);
+        At(Rax, step.Left, layout.Number, 0x8B);                    // mov eax, [word]
+        asm.Raw(0x48, 0xC1, 0xE0, 0x04);                            // shl rax, 4
+        M(0, true, Rax, R15, UbcShared.HeldAt, 0x03);               // add rax, [r15+HeldAt]
+        Read32(Rdx, Rax, UbcHeld.Length);
+        R(false, Rdx, Rdx, 0x85);                                   // test edx, edx
+        asm.Jump(X86Condition.Equal, untrue);
+        asm.Jump(truth);
     }
 
     /// <summary>The truth value of a block.</summary>
@@ -641,12 +779,13 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>Calls the step's routine with the fuel run up and <paramref name="owed"/> more.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=63E4AC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=12711D
     // Broiler-Falsified-If: a register the convention does not keep is live across the call
     // Broiler-Human:        PENDING
-    private void Call(in UbcCellStep step, int owed)
+    private void Call(in UbcCellStep step, int owed, int back = -1)
     {
         Arguments(step, owed);
+        Returns(back);
         asm.Raw(0xE8);                                                  // call through
         asm.Relative(Through(step.Routine));
         asm.Jump(X86Condition.Above, again);
@@ -675,20 +814,14 @@ internal sealed partial class X86CellEmitter
     /// Calls the step's routine from here and not from the one place, for a step that often goes on elsewhere: into a frame its routine entered, or away. What stands behind the call is what the one
     /// place does.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=3F4B07
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=50FC66
     // Broiler-Falsified-If: a register the convention does not keep is live across the call, or an answer goes another way than it would through the shared code
     // Broiler-Human:        PENDING
     private void CallHere(in UbcCellStep step, int owed, int after)
     {
         asm.Context(Rbx, UbcCellContext.Cells * 8, 0x49, 0x89);         // mov [r12+Cells], rbx
         Arguments(step, owed);
-
-        if (after >= 0)
-        {
-            asm.Raw(windows ? [0x4C, 0x8D, 0x0D] : [0x48, 0x8D, 0x0D]); // lea r9 | rcx, [rip+after]
-            asm.Relative(after);
-        }
-
+        Returns(after);
         asm.Context(R12Call, (UbcCellContext.FirstRoutine + step.Routine) * 8, 0x41, 0xFF); // call [r12+routine]
         asm.Raw(0x45, 0x31, 0xED);                                      // xor r13d, r13d
 
@@ -701,6 +834,19 @@ internal sealed partial class X86CellEmitter
         asm.Raw(0x48, 0x8D, 0x48, 0xFF);                                // lea rcx, [rax-1]
         asm.Raw(0x48, 0x83, 0xF9, 0x01);                                // cmp rcx, 1
         asm.Jump(X86Condition.Above, again);
+    }
+
+    // The address a frame the routine enters is to return to, where the step has one.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=83470E
+    // Broiler-Falsified-If: a routine is told another address than the one its frame's answer is taken at
+    // Broiler-Human:        PENDING
+    private void Returns(int after)
+    {
+        if (after >= 0)
+        {
+            asm.Raw(windows ? [0x4C, 0x8D, 0x0D] : [0x48, 0x8D, 0x0D]); // lea r9 | rcx, [rip+after]
+            asm.Relative(after);
+        }
     }
 
     /// <summary>A register an argument goes in. It changes the flags.</summary>
@@ -860,21 +1006,56 @@ internal sealed partial class X86CellEmitter
         stubs.Add(new Later(LaterKind.Routine, at, slow, after, Owed: owed));
     }
 
-    /// <summary>What stands beside a step: its routine, with the fuel that is counted after where it goes on taken off.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=15C19A
+    /// <summary>
+    /// What stands beside a step: its routine, with the fuel that is counted after where it goes on taken off. For a step that <see cref="UbcCellStep.Continues"/>, a frame the routine entered comes back
+    /// here too, and goes on at <paramref name="answered"/> with its answer in xmm0.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=831F62
     // Broiler-Falsified-If: a step whose operands are not numbers goes on without its routine, or its fuel is counted twice or not at all
     // Broiler-Human:        PENDING
-    private void Routine(in UbcCellStep step, int slow, int owed, int after)
+    private void Routine(in UbcCellStep step, int slow, int owed, int after, int answered = -1)
     {
+        var back = step.Continues ? asm.Label() : -1;
         asm.Bind(slow);
-        Call(step, owed);
+        Call(step, owed, back);
+        Goes(owed, after);
 
+        if (step.Continues)
+        {
+            asm.Bind(back);
+            Goes(owed, answered);
+        }
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B63779
+    // Broiler-Falsified-If: what is counted behind the label is counted twice
+    // Broiler-Human:        PENDING
+    private void Goes(int owed, int to)
+    {
         if (owed != 0)
         {
-            Count(5, owed);                                             // sub r13, imm: nothing is counted after a routine
+            Count(5, owed);                                             // sub r13, imm
         }
 
-        asm.Jump(after);
+        asm.Jump(to);
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=785D4E
+    // Broiler-Falsified-If: a cell is read that is not the one behind the texts of one unit that the tag names, or an empty one is an answer
+    // Broiler-Human:        PENDING
+    private void ByTag(UbcCellStep step)
+    {
+        const int Behind = UbcShared.Ones * 16;
+        var slow = asm.Label();
+        At(Rax, step.Left, layout.Tag, 0x0F, 0xB6);                     // movzx eax, byte [tag]
+        asm.Raw(0x48, 0xC1, 0xE0, 0x04);                                // shl rax, 4
+        M(0, true, Rax, R15, UbcShared.OnesAt, 0x03);                   // add rax, [r15+OnesAt]
+        CompareTag(Rax, Behind, layout.EmptyTag);
+        asm.Jump(X86Condition.Equal, slow);
+        ReadCell(Rax, Behind);
+        WriteCell(Rbx, step.Destination * layout.Size);
+        Written(step.Destination);
+        Beside(step, slow);
     }
 
     // ---- cells -------------------------------------------------------------------------------------
@@ -1290,10 +1471,11 @@ internal sealed partial class X86CellEmitter
     }
 
     /// <summary>
-    /// Sets the flags to equal if the two cells hold one block or the same text, and to not equal if they hold two texts that differ, or one a block and the other a value that is none. It
-    /// changes rax, rcx, rdx and r8 to r10.
+    /// Sets the flags to equal if the two cells hold one block, the same text or the same truth, and to not equal if they hold two that differ, or one a block and the other a value that is none;
+    /// and where nothing is converted, if they hold values of different tags. An object that is named by its handle may be the one a block is, and is the routine's to ask about. It changes rax,
+    /// rcx, rdx and r8 to r10.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F2321F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7D500D
     // Broiler-Falsified-If: the flags say anything of two other values
     // Broiler-Human:        PENDING
     private void Alike(in UbcCellStep step, int routine)
@@ -1302,12 +1484,15 @@ internal sealed partial class X86CellEmitter
         var second = asm.Label();
         var done = asm.Label();
         var texts = asm.Label();
+        var words = asm.Label();
+        var strict = step.Tag != 0;
         At(Rax, step.Left, layout.Tag, 0x0F, 0xB6);                     // movzx eax, byte [tag]
         At(Rcx, step.Right, layout.Tag, 0x0F, 0xB6);                    // movzx ecx, byte [tag]
         asm.Raw(0x3C, layout.EnterTag);                                 // cmp al, imm8
         asm.Jump(X86Condition.Below, first);
         asm.Raw(0x80, 0xF9, layout.EnterTag);                           // cmp cl, imm8
         asm.Jump(X86Condition.Below, second);
+        asm.Bind(words);
         At(Rax, step.Left, layout.Number, 0x48, 0x8B);                  // mov rax, [word]
         At(Rax, step.Right, layout.Number, 0x48, 0x3B);                 // cmp rax, [word]
         asm.Jump(done);
@@ -1316,13 +1501,15 @@ internal sealed partial class X86CellEmitter
         asm.Jump(X86Condition.Below, texts);
         asm.Raw(0x88, 0xC1);                                            // mov cl, al
         asm.Bind(second);
-        asm.Raw(0x80, 0xF9, layout.NoReceiverTag);                      // cmp cl, imm8
-        asm.Jump(X86Condition.Above, routine);
+        asm.Raw(0x80, 0xF9, strict ? layout.ObjectTag : layout.NoReceiverTag); // cmp cl, imm8
+        asm.Jump(strict ? X86Condition.Equal : X86Condition.Above, routine);
         asm.Raw(0x48, 0x85, 0xE4);                                      // test rsp, rsp: not equal
         asm.Jump(done);
         asm.Bind(texts);
         asm.Raw(0x38, 0xC8);                                            // cmp al, cl
-        asm.Jump(X86Condition.NotEqual, routine);
+        asm.Jump(X86Condition.NotEqual, strict ? done : routine);
+        asm.Raw(0x3C, layout.TruthTag);                                 // cmp al, imm8
+        asm.Jump(X86Condition.Equal, words);
         asm.Raw(0x3C, layout.TextTag);                                  // cmp al, imm8
         asm.Jump(X86Condition.NotEqual, routine);
         At(Rax, step.Left, layout.Number, 0x8B);                        // mov eax, [word]
@@ -1394,7 +1581,7 @@ internal sealed partial class X86CellEmitter
         Tag(cell, layout.TruthTag);
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=3BC16C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=5147EA
     // Broiler-Falsified-If: a NaN, a zero or an absent value is true
     // Broiler-Human:        PENDING
     private void Truth(UbcCellStep step, int next)
@@ -1434,7 +1621,7 @@ internal sealed partial class X86CellEmitter
                     asm.Bind(untrue);
                 }
 
-                BesideJump(step, Holds(slow, step.Sense ? target : next, asm.Label()), next);
+                BesideJump(step, Holds(slow, step.Sense ? target : next, asm.Label(), step.Sense ? next : target), next);
             }
 
             Forget();
@@ -1464,18 +1651,21 @@ internal sealed partial class X86CellEmitter
         if (!known)
         {
             var truth = asm.Label();
-            Beside(step, Holds(slow, truth, asm.Label()));
+            Beside(step, Holds(slow, truth, asm.Label(), untrue));
             stubs.Add(new Later(LaterKind.Truth, at, truth, turned));
         }
     }
 
-    /// <summary>Has the value whose tag is in al go to <paramref name="truth"/> if it is a block, which is always true, and on to where the label answered is bound if it is not.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=0108CB
-    // Broiler-Falsified-If: a value that is not a block is taken for true
+    /// <summary>
+    /// Has the value whose tag is in al go to <paramref name="truth"/> if it is a block, which is always true, or a text with a unit, to <paramref name="untrue"/> if it is a text without one, and on to
+    /// where the label answered is bound if it is none of them.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=90DFA3
+    // Broiler-Falsified-If: a value that is neither a block nor a text with a unit is taken for true
     // Broiler-Human:        PENDING
-    private int Holds(int slow, int truth, int routine)
+    private int Holds(int slow, int truth, int routine, int untrue)
     {
-        stubs.Add(new Later(LaterKind.Holds, at, slow, truth, routine));
+        stubs.Add(new Later(LaterKind.Holds, at, slow, truth, routine, untrue));
         return routine;
     }
 }

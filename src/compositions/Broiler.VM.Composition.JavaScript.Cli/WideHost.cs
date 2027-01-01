@@ -47,7 +47,7 @@ internal static class WideHost
         bool handleStress = false,
         LoadAllowances loads = default,
         UniversalForm? universal = null,
-        bool counting = default)
+        Telling telling = default)
     {
         // THE FORM AND THE MANIFEST ARE INPUTS AND THEY DEFAULT TO WHAT THIS HOST ALWAYS DID.
         // A caller that names neither gets the wide surface in bytecode, byte for byte the artifact
@@ -130,9 +130,13 @@ internal static class WideHost
             return new RunResult(RunStatus.HostDefect, string.Empty, "the artifact does not go into the universal container: " + refusal, []);
         }
 
-        var counts = counting ? new UbcInstructionCounts() : null;
+        var counts = telling.HasFlag(Telling.Counts) ? new UbcInstructionCounts() : null;
+        VmRuntime? metered = null;
         var created = VmRuntime.Create(
-            Catalog(handleStress, universal, counts), Options(fuel, wallClock, callDepth, liveBytes, asked, loads, universal, maximumDepth));
+            Catalog(handleStress, universal, counts),
+            Options(
+                fuel, wallClock, callDepth, liveBytes, asked, loads, universal, maximumDepth,
+                telling.HasFlag(Telling.Fuel) ? () => FuelUsed(metered!) : null));
 
         if (!created.TryGetRuntime(out var runtime))
         {
@@ -145,6 +149,8 @@ internal static class WideHost
 
         using (runtime)
         {
+            metered = runtime;
+
             var result = Run(
                 runtime,
                 artifact,
@@ -155,9 +161,12 @@ internal static class WideHost
                 universal is null ? asked.Backend : universal.Name,
                 universal);
 
-            return counting ? result with { Counts = counts } : result;
+            return result with { Counts = counts, FuelUsed = telling.HasFlag(Telling.Fuel) ? FuelUsed(runtime) : null };
         }
     }
+
+    /// <summary>What a runtime's programs have used of its fuel, the one that is running included.</summary>
+    private static ulong FuelUsed(VmRuntime runtime) => runtime.GetBudgetSnapshot().Consumed(VmBudgetDimension.Fuel);
 
     private static RunResult Run(
         VmRuntime runtime,
@@ -344,7 +353,7 @@ internal static class WideHost
     /// </remarks>
     private static VmRuntimeCreationOptions Options(
         ulong? fuel, ulong? wallClock, ulong? callDepth, ulong? liveBytes, JsCompileRequest request,
-        LoadAllowances loads, UniversalForm? universal, int? maximumDepth)
+        LoadAllowances loads, UniversalForm? universal, int? maximumDepth, Func<ulong>? fuelUsed)
     {
         var ceilings = ImmutableArray.CreateBuilder<VmCeilingSpec>();
 
@@ -372,7 +381,11 @@ internal static class WideHost
 
         capabilities.Add(VmCapabilityRegistration.Value(
             JavaScriptProfile.WriteCapability,
-            Write));
+            fuelUsed is null ? Write : (VmBytes argument, out VmOpaqueRef result) =>
+            {
+                Console.Error.WriteLine("broiler-js: fuel " + Host.Number((long)fuelUsed()));
+                return Write(argument, out result);
+            }));
 
         // THE SECOND REGISTRATION, AND THE ONE THAT DECIDES WHETHER `eval` CAN ANSWER. An end-user
         // host that refused to evaluate source would be refusing what a person pointing a

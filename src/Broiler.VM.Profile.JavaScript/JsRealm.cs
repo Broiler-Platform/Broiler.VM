@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   24
-// Annotated:        24/24
-// Exempt:           26
-// Human-reviewed:   0/24
+// Relevant units:   27
+// Annotated:        27/27
+// Exempt:           30
+// Human-reviewed:   0/27
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  3/10 max
-// Unverified:       24
+// Unverified:       27
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -120,18 +120,66 @@ internal sealed class JsEnumerator : JsObject
 internal sealed class JsIteratorRecord : JsObject
 {
     /// <summary>Creates a record over an iterator object and the <c>next</c> read off it.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=46425A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=86A287
     // Broiler-Human:        PENDING
     internal JsIteratorRecord(JsValue iterator, JsValue next) : base(null, "Iterator")
     {
-        Iterator = iterator;
+        this.iterator = iterator;
         Next = next;
     }
 
-    /// <summary>The iterator object the guest's <c>[Symbol.iterator]</c> answered with.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=DA1E9E
+    /// <summary>
+    /// Creates a record over an array whose iteration is its realm's own in both halves (<see cref="JsRealm.ArrayIterationIsIntrinsic"/>), by the <c>next</c> that realm made: a position in the array
+    /// stands for the iterator, which nobody can tell from one before something asks for the object.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=417635
     // Broiler-Human:        PENDING
-    internal JsValue Iterator { get; }
+    internal JsIteratorRecord(JsArray array, JsValue next) : base(null, "Iterator")
+    {
+        Array = array;
+        Next = next;
+    }
+
+    private JsValue iterator;
+
+    /// <summary>The array that is iterated without an iterator, or null.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=93B7ED
+    // Broiler-Human:        PENDING
+    internal JsArray? Array { get; private set; }
+
+    /// <summary>The index of the element the next step is about.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7CADCD
+    // Broiler-Human:        PENDING
+    internal uint At { get; set; }
+
+    /// <summary>Whether a step has found the end, or thrown, after which the iterator answers that it is done whatever becomes of the array.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=EA1150
+    // Broiler-Human:        PENDING
+    internal bool Over { get; set; }
+
+    /// <summary>The iterator object the guest's <c>[Symbol.iterator]</c> answered with, or the one that stands where the record does in its array, made when it is first asked for.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=ECC592
+    // Broiler-Human:        PENDING
+    internal JsValue Iterator
+    {
+        get
+        {
+            if (Array is { } array)
+            {
+                var made = ((JsNativeFunction)Next.AsObject()).Realm!.CreateIndexedIterator(JsValue.Object(array), JsRealm.IndexedIteratorKind.Value, At);
+
+                if (Over)
+                {
+                    made.Step = null;
+                }
+
+                iterator = JsValue.Object(made);
+                Array = null;
+            }
+
+            return iterator;
+        }
+    }
 
     /// <summary>
     /// The <c>next</c> method, read ONCE when the record was made.
@@ -188,6 +236,11 @@ internal sealed partial class JsRealm
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=460DFC
     // Broiler-Human:        PENDING
     private JsValue arrayIterator = JsValue.Undefined;
+
+    // The one Symbol-keyed property of an `arguments` object, made with the first of them.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=D90BA1
+    // Broiler-Human:        PENDING
+    private List<(JsSymbol Key, JsProperty Property)>? argumentsSymbols;
 
     /// <summary>Builds a realm on <paramref name="owner"/>.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=83DC64
@@ -506,14 +559,23 @@ internal sealed partial class JsRealm
     internal void Method(JsObject host, string name, int arity, JsNativeBody body) =>
         host.SetOwnProperty(name, JsProperty.Data(JsValue.Object(Native(name, arity, body)), JsPropertyAttributes.Writable | JsPropertyAttributes.Configurable));
 
+    /// <summary>Defines a built-in method that answers with an array it makes for its caller, or with something else.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=D014E2
+    // Broiler-Human:        PENDING
+    private void Making(JsObject host, string name, int arity, JsNativeBody body) =>
+        host.SetOwnProperty(
+            name,
+            JsProperty.Data(JsValue.Object(new JsNativeFunction(this, FunctionPrototype, name, arity, body) { Makes = true }), JsPropertyAttributes.Writable | JsPropertyAttributes.Configurable));
+
     /// <summary>Defines a built-in method that calls the function it is called on.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=A655DD
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=0752B7
     // Broiler-Human:        PENDING
     private void Forwarding(JsObject host, string name, int arity, JsForwards forwards, JsNativeBody body) =>
         host.SetOwnProperty(
             name,
             JsProperty.Data(
-                JsValue.Object(new JsNativeFunction(this, FunctionPrototype, name, arity, body) { Forwards = forwards }), JsPropertyAttributes.Writable | JsPropertyAttributes.Configurable));
+                JsValue.Object(new JsNativeFunction(this, FunctionPrototype, name, arity, body) { Forwards = forwards, Act = forwards == JsForwards.Listed ? Broiler.VM.Ubc.UbcCellAct.Forward : Broiler.VM.Ubc.UbcCellAct.HandOn }),
+                JsPropertyAttributes.Writable | JsPropertyAttributes.Configurable));
 
     /// <summary>Defines a built-in method that keeps none of its arguments.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=185FA5
@@ -610,10 +672,10 @@ internal sealed partial class JsRealm
     /// <summary>Builds the <c>arguments</c> object of a frame.</summary>
     /// <param name="arguments">The actual arguments.</param>
     /// <param name="callee">The function the frame is running, when it has one.</param>
-    /// <param name="strict">Whether the function is strict-mode code.</param>
+    /// <param name="maps">Whether the object is MAPPED: the function is sloppy-mode code with a simple parameter list.</param>
     /// <param name="parameters">
-    /// The environment record a simple parameter list is bound in, which makes the object MAPPED;
-    /// or <see langword="null"/> for the unmapped object.
+    /// The environment record that list is bound in. Only an object that maps an index asks for it, so a caller to whom it costs
+    /// something leaves it out where there is no actual or no formal parameter.
     /// </param>
     /// <param name="parameterCount">How many formal parameters the simple list has.</param>
     /// <remarks>
@@ -624,11 +686,11 @@ internal sealed partial class JsRealm
     /// indices are mapped; an index past either count is an ordinary property from the start
     /// *(corrected: JSeal V05)*.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=A8D4D4
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=55ED13
     // Broiler-Human:        PENDING
-    internal JsObject CreateArguments(JsValue[] arguments, JsScriptFunction? callee, bool strict, JsEnvironment? parameters = null, int parameterCount = 0)
+    internal JsObject CreateArguments(JsValue[] arguments, JsScriptFunction? callee, bool maps, JsEnvironment? parameters, int parameterCount)
     {
-        var mappedArguments = !strict && parameters is not null
+        var mappedArguments = maps
             ? new JsMappedArguments(
                 ObjectPrototype, parameters, Math.Min(arguments.Length, parameterCount))
             : null;
@@ -660,8 +722,8 @@ internal sealed partial class JsRealm
         // `arguments` IS ITERABLE, ON THE REAL `Symbol.iterator`, which is what makes
         // `f(...arguments)` and `[...arguments]` the ordinary forwarding idioms they are in the
         // wild. It gets `%Array.prototype.values%` because it is an array-like with a `length`,
-        // which is all that iterator reads.
-        value.SetOwnSymbol(IteratorSymbol, JsProperty.Data(arrayIterator, JsPropertyAttributes.BuiltIn));
+        // which is all that iterator reads. Every such object has the same one, so they share the list.
+        value.ShareSymbols(argumentsSymbols ??= [(IteratorSymbol, JsProperty.Data(arrayIterator, JsPropertyAttributes.BuiltIn))]);
 
         mappedArguments?.Connect();
         return value;

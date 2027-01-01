@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   9
-// Annotated:        9/9
+// Relevant units:   11
+// Annotated:        11/11
 // Exempt:           0
-// Human-reviewed:   0/9
+// Human-reviewed:   0/11
 // IP risk:          Low
-// Security risk:    Medium
-// Criteria:         0/0
+// Security risk:    High
+// Criteria:         2/2
 // Resource impact:  5/10 max
-// Unverified:       9
+// Unverified:       11
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -54,7 +54,7 @@ internal sealed partial class JsEngine
     /// <c>GetIterator</c> and calls that same function at every step.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=8BAE7A
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=323396
     // Broiler-Human:        PENDING
     internal JsIteratorRecord GetIterator(JsValue iterable)
     {
@@ -70,7 +70,10 @@ internal sealed partial class JsEngine
             ThrowTypeError(Describe(iterable) + " is not iterable");
         }
 
-        return GetIteratorFromMethod(iterable, method);
+        // THE CALL OF `Array.prototype.values` AND THE ITERATOR IT MAKES ARE LEFT OUT where both halves of the protocol are the realm's own: a position in the array says as much.
+        return Realm.ArrayIterationIsIntrinsic(iterable, method) && TryPayCalls(1)
+            ? new JsIteratorRecord((JsArray)iterable.AsObject(), Realm.IntrinsicArrayIteratorNext)
+            : GetIteratorFromMethod(iterable, method);
     }
 
     /// <summary>
@@ -126,7 +129,7 @@ internal sealed partial class JsEngine
     /// send: an iterator written in the guest can see the difference in its own
     /// <c>arguments.length</c>.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=70C2C8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=A0924C
     // Broiler-Human:        PENDING
     internal bool TryIterateNext(JsIteratorRecord record, JsValue[] sent, out JsValue value, out JsValue completed, bool wantsCompleted = false)
     {
@@ -139,6 +142,7 @@ internal sealed partial class JsEngine
         }
 
         Charge(2);
+        var own = IsOwnStep(record) && TryPayCalls(1);
         JsThrow failed;
 
         // THE `value` OF A DONE RESULT IS READ ONLY BY A CALLER THAT WANTS IT, which is one: the
@@ -153,6 +157,18 @@ internal sealed partial class JsEngine
         // code the language never runs there.
         try
         {
+            if (own)
+            {
+                // NOBODY CAN TELL THAT THE ENGINE'S OWN `next` WAS NOT CALLED, or that the object it would have answered with was never made: it is new, and only read here.
+                if (StepsOwn(record, out value))
+                {
+                    return true;
+                }
+
+                record.Done = record.Over = true;
+                return false;
+            }
+
             var result = Call(record.Next, record.Iterator, sent);
 
             if (!result.IsObject)
@@ -178,6 +194,7 @@ internal sealed partial class JsEngine
         catch (JsThrow thrown)
         {
             record.Done = true;
+            record.Over |= own;
             failed = thrown;
         }
 
@@ -196,7 +213,7 @@ internal sealed partial class JsEngine
     /// itself a <c>TypeError</c> - both of which a guest can observe and both of which a quiet close
     /// would swallow.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=5F7DA1
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=DB5534
     // Broiler-Human:        PENDING
     internal void CloseIterator(JsIteratorRecord record)
     {
@@ -206,6 +223,12 @@ internal sealed partial class JsEngine
         }
 
         record.Done = true;
+
+        if (record.Array is not null && !Realm.ArrayIteratorsMayReturn())
+        {
+            return;
+        }
+
         var method = GetProperty(record.Iterator, "return");
 
         if (method.IsNullish)
@@ -234,7 +257,7 @@ internal sealed partial class JsEngine
     /// body that throws still has to give the iterator its <c>return</c>, but replacing the body's
     /// exception with one the clean-up raised would report the second failure and lose the first.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=C8F9C1
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=2E9EE3
     // Broiler-Human:        PENDING
     internal void CloseIteratorQuietly(JsIteratorRecord record)
     {
@@ -244,6 +267,11 @@ internal sealed partial class JsEngine
         }
 
         record.Done = true;
+
+        if (record.Array is not null && !Realm.ArrayIteratorsMayReturn())
+        {
+            return;
+        }
 
         try
         {
@@ -286,5 +314,50 @@ internal sealed partial class JsEngine
         }
 
         return rest;
+    }
+
+    // Whether the next step is one the engine takes itself: of an array without an iterator, or of an iterator of its own by the `next` that kind of them has.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=DCE7D1
+    // Broiler-Falsified-If: it answers true where calling the record's `next` would do anything but take that step, a step in progress and another realm's function included
+    // Broiler-Human:        PENDING
+    private bool IsOwnStep(JsIteratorRecord record) =>
+        record.Array is not null ||
+        (record.Next.AsObjectOrNull() is JsNativeFunction { Steps: { } kind } next && ReferenceEquals(next.Realm, Realm) &&
+            record.Iterator.AsObjectOrNull() is JsBuiltinIterator { Running: false } own && string.Equals(kind, own.Brand));
+
+    // Takes such a step, and pays for it what the call would have cost beside itself. Where the guest's code may run in it, it is a level of the call stack as the call would have been: a guest that
+    // recurses through its own getters can count how far it gets.
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=0E4DE8
+    // Broiler-Falsified-If: it reads the array otherwise, or in another order, than the iterator would, or runs the guest's code at another depth
+    // Broiler-Human:        PENDING
+    private bool StepsOwn(JsIteratorRecord record, out JsValue value)
+    {
+        if (record.Array is not { } array)
+        {
+            using var next = Deeper();
+            return JsRealm.TryStep(this, (JsBuiltinIterator)record.Iterator.AsObject(), out value);
+        }
+
+        Charge(1);
+
+        // The length is read at every step: an array that grows while it is iterated is iterated further.
+        if (record.At >= array.Length)
+        {
+            value = JsValue.Undefined;
+            return false;
+        }
+
+        var at = record.At++;
+
+        // What lies in the array runs nothing.
+        if (at < array.DenseCount && array.DenseAt((int)at) is { IsEmpty: false } element)
+        {
+            value = element;
+            return true;
+        }
+
+        using var level = Deeper();
+        value = GetIndexed(JsValue.Object(array), JsValue.Number(at));
+        return true;
     }
 }

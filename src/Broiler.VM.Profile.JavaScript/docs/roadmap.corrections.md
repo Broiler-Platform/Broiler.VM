@@ -203,6 +203,7 @@ rather than a decision record.
 | [JSC-360](#jsc-360) | that the end of an operation is raised again once its step has ended, where host code swallowed it | It is raised again when that host code returns, as `JsHostTerminatedException` promises | `JsHostTerminatedException`'s own contract; the owner's request of 2027-01-01 |
 | [JSC-361](#jsc-361) | that a split is charged the rest of its text for every piece | It is charged the text it reads | the owner's request of 2027-01-01 |
 | [JSC-362](#jsc-362) | that the nesting bound a composition states reaches its scripts and modules, and that `eval` and a dynamic function keep the default | It can be stated for whatever is compiled | `SliceParseOptions.MaximumNestingDepth`; the owner's request of 2027-01-01 |
+| [JSC-363](#jsc-363) | that a program stopped for want of fuel had done the same in every form | It could have printed a line more in the universal forms, on fuel it did not have; what has run is paid for now before anybody can see what it did | Found on 2026-12-31 by looking for the smallest fuel each line of a program appears on |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -15028,3 +15029,19 @@ So a page whose scripts may nest 512 deep could evaluate nothing deeper than 64:
 **What it does not change.** The default, for anything: it is still 64 where nobody states another.
 
 **Authority and date.** The command-line suite's case `an-evaluation-nested-past-the-default.js`; the owner's request of 2027-01-01.
+
+### JSC-363
+
+**Where:** how the universal forms charge fuel, `JsEngine.Metering`, `JsEngine.Rows` and `JsEngine.CellRun`; and what [the native execution ledger](../../../docs/native-execution.status.md#readings-and-departures) reads of it, that fuel is charged late and nobody can tell.
+
+**What they said.** Both universal forms owe what they ran and pay it in lots. A program needed the same fuel in every form, and one stopped below that was held to have done the same up to there.
+
+**What was so.** Three things were not paid for before a host function ran: the frames that emitted code had entered since the last payment, the calls the engine made itself for a routine, and what a run had executed when an exception left it, whose refused payment was not looked at. So a program close
+to its ceiling could print a line, or catch an exception and go on, on fuel it did not have. The interpreter that charges every instruction by itself, `--no-ubc`, stopped before. The amounts are small and every one of the three was there since the forms were written.
+
+**What replaced it.** What has run is paid for before anybody can see what it did: before a host function, before a load a host answers, and when a throw leaves a run. The lots became larger, because nothing is read off them any more. `eng/check-native-programs.py` holds every form, that
+interpreter included, to the same fuel used at every line a program prints, which the command line's `--fuel-used` says, and to being stopped one unit short of some of them; the programs `printing-behind-every-way-into-a-frame.js` and `printing-from-host-functions-the-engine-calls-itself.js` hold the shapes.
+
+**What it does not change.** The fuel a program needs to complete, in any form; what one that completes does; and any artifact.
+
+**Authority and date.** The programme's rule that a form is no answer's business, and the owner's request of 2026-12-31 for a faster native form, on whose way this was found.

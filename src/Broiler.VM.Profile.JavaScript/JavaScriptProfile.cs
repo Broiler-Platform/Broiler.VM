@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   33
-// Annotated:        33/33
+// Relevant units:   34
+// Annotated:        34/34
 // Exempt:           18
-// Human-reviewed:   0/33
+// Human-reviewed:   0/34
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         16/16
+// Criteria:         17/17
 // Resource impact:  3/10 max
-// Unverified:       33
+// Unverified:       34
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -318,6 +318,12 @@ public static class JavaScriptProfile
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=ECCED9
     // Broiler-Human:        PENDING
     public static VmFeatureManifestId NativeManifest { get; } = VmFeatureManifestId.Parse(JsSurfaces.Native);
+
+    /// <summary>The most work charged between two polls, which the declaration carries and the verifier's reader is paced by.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=FF262C
+    // Broiler-Falsified-If: the declaration's uncharged-work row and this constant disagree
+    // Broiler-Human:        PENDING
+    internal const uint MaxUnchargedWork = 65_536;
 
     /// <summary>The kind ID stamped on a completion value.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=C9902C
@@ -861,10 +867,10 @@ public static class JavaScriptProfile
     // Broiler-Human:        PENDING
     public static Broiler.VM.Ubc.UbcFamilyRegistration UniversalRegistration => Universal([.. JsSurfaces.All]);
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=FDA150
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=D573E7
     // Broiler-Human:        PENDING
     private static Broiler.VM.Ubc.UbcFamilyRegistration<JsFamily> Universal(ImmutableArray<string> surfaces) =>
-        new(Id.ToString(), [JsUniversal.Table], new JsUniversalVerifier(surfaces), authoredUbcContractVersion: 10);
+        new(Id.ToString(), [JsUniversal.Table], new JsUniversalVerifier(surfaces), authoredUbcContractVersion: 11);
 
     /// <summary>
     /// The one full-arity construction, with every row filled and the language-shaped ones marked.
@@ -891,7 +897,7 @@ public static class JavaScriptProfile
     /// drift between a record and a construction, and this paragraph is what closes it.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=EAF339
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=3B50C7
     // Broiler-Falsified-If: a row here disagrees with decision JSD-0004 or JSD-0008 without a dated record of the correction
     // Broiler-Human:        PENDING
     private static VmProfileDescriptor Build(ImmutableArray<string> admittedSurfaces, IJsNativeEmitter? emitter = null,
@@ -963,13 +969,13 @@ public static class JavaScriptProfile
             supportsConcurrentVerification: true,
             threadAffinity: VmThreadAffinity.Agile,
 
-            // MEASURED BY CONSTRUCTION rather than chosen, and it is the largest single work
-            // charge this profile makes: the bounded reader charges one unit per byte consumed and
-            // polls on every charge, so a charge larger than this bound is reported as a poll-bound
-            // violation - which is exactly what a 4 KB code-section read produced while this said
-            // 256. The verifier reads every bulk run in windows no larger than this, so the bound
-            // and the behaviour are two statements of one fact.
-            cancellationPollBound: 65_536,
+            // MEASURED BY CONSTRUCTION rather than chosen, and it is the most work this profile
+            // charges between two polls: the bounded reader charges one unit per byte consumed, so a
+            // charge larger than this bound is reported as a poll-bound violation - which is exactly
+            // what a 4 KB code-section read produced while this said 256. The verifier reads every
+            // bulk run in windows and has the reader poll at what the bound leaves beside one, so
+            // the bound and the behaviour are two statements of one fact.
+            cancellationPollBound: MaxUnchargedWork,
             abandonBudget: 0,
             limitDefaults: Defaults(),
             profileHardMaxima: Maxima(),
@@ -1042,7 +1048,7 @@ public static class JavaScriptProfile
             faultRecovery: VmFaultRecovery.InstanceRecoverable,
 
             // The same figure and for the same reason; see the poll bound above.
-            maxUnchargedWork: 65_536,
+            maxUnchargedWork: MaxUnchargedWork,
             chargingGranularity: 1,
             artifactSharing: VmArtifactSharing.Shareable);
     }

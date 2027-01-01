@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   23
-// Annotated:        23/23
+// Relevant units:   24
+// Annotated:        24/24
 // Exempt:           20
-// Human-reviewed:   0/23
+// Human-reviewed:   0/24
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         7/7
+// Criteria:         8/8
 // Resource impact:  3/10 max
-// Unverified:       23
+// Unverified:       24
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -214,11 +214,7 @@ internal sealed unsafe partial class JsMemory
 
     // ---- what there is once ------------------------------------------------------------------------
 
-    /// <summary>The units a text of one has a lasting cell for.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=59FD80
-    // Broiler-Human:        PENDING
-    private const int Ones = 256;
-
+    // A cell for every text of one unit that is a small one, and behind them one for what `typeof` says of a value with each tag.
     private readonly JsValueCell* ones;
 
     // The words of the functions emitted code acts for, by domain.
@@ -239,6 +235,37 @@ internal sealed unsafe partial class JsMemory
         }
 
         return cell->Word;
+    }
+
+    /// <summary>The cell with what `typeof` says of a value with a tag, where the tag says it: not of an object that is named by its handle.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E0AE1D
+    // Broiler-Falsified-If: emitted code finds a text under a tag that a value with it need not have
+    // Broiler-Human:        PENDING
+    internal JsValueCell* TypeName(JsType tag)
+    {
+        var cell = ones + UbcShared.Ones + (int)tag;
+
+        if (cell->Tag == JsType.Empty)
+        {
+            cell->Put(
+                Enlist(
+                    tag switch
+                    {
+                        JsType.Undefined => "undefined",
+                        JsType.Boolean => "boolean",
+                        JsType.Number => "number",
+                        JsType.String => "string",
+                        JsType.Symbol => "symbol",
+                        JsType.BigInt => "bigint",
+                        JsValueCell.Enterable => "function",
+                        _ => "object",
+                    },
+                    64),
+                JsType.String);
+            LayOut((int)(uint)cell->Word);
+        }
+
+        return cell;
     }
 
     /// <summary>Has emitted code find the running realm's functions.</summary>
@@ -269,14 +296,14 @@ internal sealed unsafe partial class JsMemory
     }
 
     // Marks what lasts as long as the instance does.
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=E9C1BC
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=6AFC89
     // Broiler-Falsified-If: a handle in one of the tables is given back
     // Broiler-Human:        PENDING
     private void Lasting()
     {
-        for (var unit = 0; unit < Ones; unit++)
+        for (var cell = 0; cell < UbcShared.Ones + UbcShared.Tags; cell++)
         {
-            Mark(ones + unit);
+            Mark(ones + cell);
         }
 
         foreach (var table in actsOf)
@@ -346,6 +373,10 @@ internal sealed unsafe partial class JsMemory
         Write(notes + at, in value);
         return at * JsValueCell.Bytes;
     }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=AEF588
+    // Broiler-Human:        PENDING
+    internal bool HasNote(ulong word, JsType tag, string name) => notedAt.ContainsKey((word, tag, name));
 
     /// <summary>The word emitted code finds an object by, where it lies in no laid block.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F162F1

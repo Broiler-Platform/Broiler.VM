@@ -3,19 +3,20 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   23
-// Annotated:        23/23
+// Relevant units:   26
+// Annotated:        26/26
 // Exempt:           4
-// Human-reviewed:   0/23
+// Human-reviewed:   0/26
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         2/2
+// Criteria:         4/4
 // Resource impact:  3/10 max
-// Unverified:       23
+// Unverified:       26
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using Broiler.ECMAScript.Numbers;
 
 namespace Broiler.VM.Profile.JavaScript;
@@ -121,6 +122,87 @@ internal sealed class JsArray : JsObject
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=65D7E1
     // Broiler-Human:        PENDING
     internal JsValue DenseAt(int at) => laid is null ? elements[at] : laid.Memory.ReadElement(this, at);
+
+    /// <summary>Whether the dense element at <paramref name="at"/> is no hole, for whoever has no use for its value.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2E1B4D
+    // Broiler-Human:        PENDING
+    internal bool HasDense(int at) => laid is null ? !elements[at].IsEmpty : JsMemory.HasElement(laid.Block, at);
+
+    /// <summary>
+    /// Moves a run of elements to another index at once, or answers false with nothing changed where moving them one after another could ask or tell anybody anything: where one is a hole, which may be
+    /// a property held elsewhere or inherited, or where the array would have to grow and may not.
+    /// </summary>
+    /// <remarks>The caller has made sure that nothing the array inherits from has a property named by an index, if the run goes past the end.</remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=DAAE74
+    // Broiler-Falsified-If: the array differs afterwards from one whose elements were moved one by one
+    // Broiler-Human:        PENDING
+    internal bool TryShift(int from, int to, int count)
+    {
+        var dense = DenseCount;
+
+        if (from + count > dense || (to > from && (from + count != dense || dense != Length || to - from > DenseGrowthSlack || !lengthWritable || !Extensible)))
+        {
+            return false;
+        }
+
+        for (var at = System.Math.Min(from, to); at < from + count; at++)
+        {
+            if (!HasDense(at))
+            {
+                return false;
+            }
+        }
+
+        if (laid is not null)
+        {
+            laid.Memory.ShiftElements(this, from, to, count);
+        }
+        else
+        {
+            var reach = System.Math.Max(dense, to + count);
+            CollectionsMarshal.SetCount(elements, reach);
+            var span = CollectionsMarshal.AsSpan(elements);
+            span.Slice(from, count).CopyTo(span[to..]);
+
+            if (to > dense)
+            {
+                span[dense..to].Fill(JsValue.Empty);
+            }
+        }
+
+        Inherited();
+
+        if (to + count > Length)
+        {
+            Reach((uint)(to + count));
+        }
+
+        return true;
+    }
+
+    /// <summary>Drops the elements from <paramref name="from"/> on and the length with them, or answers false with nothing changed where dropping one could be refused.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=CAEA90
+    // Broiler-Falsified-If: an element that may not be deleted is dropped, or one the array holds elsewhere is left
+    // Broiler-Human:        PENDING
+    internal bool TryDrop(int from)
+    {
+        if (!lengthWritable || DenseCount != Length || from > DenseCount)
+        {
+            return false;
+        }
+
+        for (var at = from; at < DenseCount; at++)
+        {
+            if (!HasDense(at))
+            {
+                return false;
+            }
+        }
+
+        Cut(from);
+        Reach((uint)from);
+        return true;
+    }
 
     // Writes an element that is there, puts one behind the last, and drops those from one on.
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=20FD84
