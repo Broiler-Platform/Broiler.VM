@@ -1492,7 +1492,7 @@ public sealed class ReviewRecordRuleTests
         // finds the zone's offset and name for Date, Intl and Temporal.Now. Nothing in it has been read by a human. The
         // count read 346 before.
         //
-        // AND WHAT A MATCH LEAVES BEHIND (2027-01-01, JSD-0095) ADDED ONE: the profile's JsRealm.RegExp.Legacy.cs, the legacy
+        // AND WHAT A MATCH LEAVES BEHIND (2027-01-01, JSD-0096) ADDED ONE: the profile's JsRealm.RegExp.Legacy.cs, the legacy
         // static properties of RegExp. Nothing in it has been read by a human. The count read 347 before.
         Assert.Equal(348, AssuranceSources.Files.Count);
         Assert.All(

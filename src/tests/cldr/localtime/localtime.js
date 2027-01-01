@@ -194,7 +194,7 @@ write('parsed', ['2027-07-01', '2027-07-01T00:00', '2027-07-01T00:00Z', '2027-07
   write('text ' + text, new Date(text).toISOString());
 });
 
-// ---- every other text is read as browsers read it (JSC-366): in local time where it names no zone, or as no date ----
+// ---- every other text is read as browsers read it (JSC-367): in local time where it names no zone, or as no date ----
 
 ['Dec 25, 1995 1:30 PM', 'Dec 25, 1995 12:30 am', 'Dec 25, 1995 12:30 PM', 'Dec 25, 1995 13:30 PM', '1/2/2020, 1:30:00\u202fPM',
   '2020/01/02', '2020/01/02 10:20', '01/02/2020', '2020-1-2', '2020-01-02 10:20:30', '2 January 2020 10:20', 'January 2020', 'Jul 5', '5 Jul 49',

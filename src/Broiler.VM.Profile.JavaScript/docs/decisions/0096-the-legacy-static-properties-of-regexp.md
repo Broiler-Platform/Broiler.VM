@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Broiler Platform contributors -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# JSD-0095 - The legacy static properties of `RegExp`
+# JSD-0096 - The legacy static properties of `RegExp`
 
 **Status:** Proposed 2027-01-01, on the owner's request of that day; implementation in the tree. Nothing here has been reviewed by a human.
 

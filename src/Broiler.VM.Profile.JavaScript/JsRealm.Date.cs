@@ -599,7 +599,7 @@ internal sealed partial class JsRealm
     /// it was before SJL-6.4 (the split JSD-0065, decision 2, made for number parsing).
     /// </para>
     /// <para>
-    /// <b>The dialect is the web's</b>, <c>DateParseDialect.Web</c> (JSC-366): the Date Time String Format, and every
+    /// <b>The dialect is the web's</b>, <c>DateParseDialect.Web</c> (JSC-367): the Date Time String Format, and every
     /// other text as the browsers built on V8 read it, which is what pages are written against. A text that names its
     /// zone is read in that one, whichever the realm's is. A local result - a date-time form with no offset, or any
     /// other text with no zone - is read in the realm's local time.

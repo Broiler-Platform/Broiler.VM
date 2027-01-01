@@ -56,7 +56,7 @@ public sealed class N26FixedRealmRuleTests
         // A ShadowRealm instance's [[ShadowRealm]] slot: the realm its `evaluate` runs source in.
         "JsShadowRealmObject.Inner",
 
-        // The [[Realm]] slot the legacy RegExp proposal gives every RegExp (JSD-0095), kept with the pattern that realm
+        // The [[Realm]] slot the legacy RegExp proposal gives every RegExp (JSD-0096), kept with the pattern that realm
         // compiled. It is compared with the running one, and no intrinsic is read through it.
         "RegExpProgram.Realm",
     ];

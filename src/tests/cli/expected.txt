@@ -1066,7 +1066,7 @@ runs/regexp-pattern-modifiers.js|0|true:false / true:false / true:false:false / 
 # the nesting limit (JSD-0081, rows S1, S10, M4, M7, T2 and T3, and decisions D7 and D41).
 runs/regexp-corrections-of-the-shared-library.js|0|{"y":"2026","m":"12"} / {"y":[3,7],"m":[0,2]} / 12.2026,12.2026 / x:undefined / SyntaxError / null / 1,1,2,1,2 / 0,0,0 / 2 / null / [/] \/ \n (?:) / true,SyntaxError
 
-# WHAT THE LAST MATCH LEFT BEHIND (2027-01-01, JSD-0095). `RegExp.$1`, `lastMatch` and the rest, in each form, since
+# WHAT THE LAST MATCH LEFT BEHIND (2027-01-01, JSD-0096). `RegExp.$1`, `lastMatch` and the rest, in each form, since
 # a pattern has machine code of its own in the last; what `input` keeps, whom they answer, a subclass's match, another
 # realm's, `compile`, and their removal.
 runs/the-legacy-static-properties-of-regexp.js|0|::::::: / abcd:bc:c:a:d:b:: / abd:b::a:d:b:: / abd / 9a / aXbXc:X::aXb:c::: / xaxab / a,b;c:;:;:a,b:c:;:: / abc:::ab:c::: / zyz:z:::yz::: / a-b:-:-:a:b:-:: / xyx:x::xy:::: / pqp:p:p:pq::p:: / pq / stringp / TypeError / p / a / TypeErrorTypeError / TypeError TypeError / set TypeError / k:k:k:::k:: / k, / k,o / TypeErrorTypeError/b//c/ / true false|out

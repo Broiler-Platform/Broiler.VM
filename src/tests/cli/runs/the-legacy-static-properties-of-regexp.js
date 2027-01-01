@@ -1,4 +1,4 @@
-// The legacy static properties of RegExp (JSD-0095): what the last match of a RegExp left behind. The values
+// The legacy static properties of RegExp (JSD-0096): what the last match of a RegExp left behind. The values
 // are the proposal's. The comparison engine has the same ones, but lets every property be assigned in silence,
 // answers a subclass for RegExp, and keeps a subclass's match.
 function t(f) { try { return String(f()); } catch (e) { return e.name; } }

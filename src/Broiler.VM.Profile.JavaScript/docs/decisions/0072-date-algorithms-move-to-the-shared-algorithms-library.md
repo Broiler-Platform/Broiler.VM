@@ -321,7 +321,7 @@ this profile are written against what browsers answer.
 
 **What is decided.**
 
-1. **The shared parser has a third dialect, `DateParseDialect.Web`, and this family passes it** ([JSC-366](../roadmap.corrections.md#jsc-366)).
+1. **The shared parser has a third dialect, `DateParseDialect.Web`, and this family passes it** ([JSC-367](../roadmap.corrections.md#jsc-367)).
    It reads as V8 does: the format, with a fraction of any length, an offset without its colon and a `t` or `z` of either case; and any
    other text from left to right, by the table in the library's
    [adapter guide](https://github.com/Broiler-Platform/Broiler.ECMAScript/blob/main/Broiler.ECMAScript/Broiler.ECMAScript.Algorithms/docs/adapter-guide-date.md).
@@ -346,8 +346,8 @@ this profile are written against what browsers answer.
 **What it costs.** The library's version that has the dialect is not published. Until `0.1.0-preview.18` is, the package is the committed feed's
 ([`eng/packages`](../../../../eng/packages/README.md)), and no release of this component can be made.
 
-**What holds it.** The vectors of `date/web-text`, `date/slash-date` and `date/outside-format` at corpus revision 50, which this profile
-all matches; the library's 2,400 texts with V8's answers; and [`src/tests/cldr/localtime`](../../../tests/cldr/localtime/README.md), whose lines `text` are read in twelve zones as
+**What holds it.** The vectors of `date/web-text`, `date/slash-date` and `date/outside-format` at corpus revision 51, every one of which this
+profile matches; the library's 2,400 texts with V8's answers; and [`src/tests/cldr/localtime`](../../../tests/cldr/localtime/README.md), whose lines `text` are read in twelve zones as
 Node reads them. **It would be wrong** if Chromium read a text of one of them otherwise, or a page's date differed between the two that is
 none of the four kinds above.
 

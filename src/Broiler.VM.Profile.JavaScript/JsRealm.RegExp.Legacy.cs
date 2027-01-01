@@ -22,7 +22,7 @@ using System.Globalization;
 
 /// <summary>
 /// The legacy static properties of <c>RegExp</c>, as the proposal "Legacy RegExp features in JavaScript" has them
-/// (JSD-0095): <c>input</c>, <c>lastMatch</c>, <c>lastParen</c>, <c>leftContext</c>, <c>rightContext</c>, their short names
+/// (JSD-0096): <c>input</c>, <c>lastMatch</c>, <c>lastParen</c>, <c>leftContext</c>, <c>rightContext</c>, their short names
 /// <c>$_</c>, <c>$&amp;</c>, <c>$+</c>, <c>$`</c> and <c>$'</c>, and <c>$1</c> to <c>$9</c>.
 /// </summary>
 /// <remarks>

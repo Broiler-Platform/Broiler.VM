@@ -301,7 +301,7 @@ internal sealed partial class JsRealm
         // pattern lends its source and flags and may not be given flags of its own, anything else is
         // converted - the pattern, then the flags - and `lastIndex` is set to 0 last, through a
         // throwing `Set`. A RegExp of another realm, and a subclass's, is refused before any of it
-        // (JSD-0095).
+        // (JSD-0096).
         Method(prototype, "compile", 2, (engine, thisValue, arguments) =>
         {
             if (thisValue.AsObjectOrNull() is not RegExpObject target)
@@ -2051,7 +2051,7 @@ internal sealed partial class JsRealm
 
         /// <summary>
         /// The proposal's <c>[[LegacyFeaturesEnabled]]</c>: whether <c>%RegExp%</c> itself made it and no subclass
-        /// did, so that its matches are what the legacy static properties answer and <c>compile</c> takes it (JSD-0095).
+        /// did, so that its matches are what the legacy static properties answer and <c>compile</c> takes it (JSD-0096).
         /// </summary>
         // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2D0A53
         // Broiler-Human:        PENDING

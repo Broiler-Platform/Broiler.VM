@@ -6,7 +6,7 @@
 **Collected:** 2027-01-01. **Owner:** the JavaScript profile owner. **Reviewer:** none; every role is held by one person (EX-30).
 
 **What this bundle is.** Release gate 8's facts ([section 22](../../roadmap.gates.md#22-release-gates)), taken again when `Broiler.VM.Profile.JavaScript` and `.Compiler` moved to `Broiler.ECMAScript.Algorithms` `0.1.0-preview.17.1`
-([JSC-366](../../roadmap.corrections.md#jsc-366)). It replaces [JS-10-024](../js-10-024/README.md) as the bundle the profile's package baseline, [`docs/packages.md`](../../packages.md), freezes, and rule **N37** holds the two to each other and to
+([JSC-367](../../roadmap.corrections.md#jsc-367)). It replaces [JS-10-024](../js-10-024/README.md) as the bundle the profile's package baseline, [`docs/packages.md`](../../packages.md), freezes, and rule **N37** holds the two to each other and to
 the checkout.
 
 **Evidence class: `packaging`.** The predeclared decision, which the collector writes into `manifest.txt` before anything is packed, is JS-10-024's.

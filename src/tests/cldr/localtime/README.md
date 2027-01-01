@@ -12,7 +12,7 @@ keeps for the time zone a composition states.
   at the ends of the range, and around up to eleven changes of the zone's offset what the constructor,
   `Date.parse` and the setters make of local times the change skips, repeats or leaves alone. The members in
   UTC answer at the same instants, and must not depend on the zone; nor may 17 texts that name one of their
-  own. Another 32 are dates as pages write them, and texts that are none (JSC-366). Its last line formats one date with no zone named. It uses no host function and completes with its
+  own. Another 32 are dates as pages write them, and texts that are none (JSC-367). Its last line formats one date with no zone named. It uses no host function and completes with its
   lines, so Node and the profile run the same text.
 - [`localtime.icu-78.3.txt`](localtime.icu-78.3.txt) is Node's answer in each zone, retained as written, each
   line after the name of its zone. It comes from Node 22.24.0, whose `process.versions` reports ICU 78.3 and

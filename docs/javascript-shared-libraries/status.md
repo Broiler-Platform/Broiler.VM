@@ -58,7 +58,7 @@ In delivery order.
 | SJL-16, close-out | `In progress` | **All read met** (2026-12-27, confirmed by the owner): [the exit reading](milestones/sjl-16-exit-reading.md) | | [`sjl-16-001`](../evidence/sjl-16-001/README.md) |
 
 **What this family ships today:** the shared libraries at `0.1.0-preview.16`, Broiler.Unicode at `0.1.0-preview.6`, and
-the vectors pin at corpus revision 50. *(2027-01-01: `Broiler.ECMAScript.Algorithms` is at `0.1.0-preview.17.1`, which is
+the vectors pin at corpus revision 51, less revision 50's Intl vectors. *(2027-01-01: `Broiler.ECMAScript.Algorithms` is at `0.1.0-preview.17.1`, which is
 not published ([`eng/packages`](../../eng/packages/README.md)); the vectors pin was at revision 49.)*
 
 **What excludes the Android root:** EX-126. "Every root published and run in three modes" is met for every root but

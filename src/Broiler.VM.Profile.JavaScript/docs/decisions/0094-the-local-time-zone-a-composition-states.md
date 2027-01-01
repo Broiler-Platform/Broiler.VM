@@ -21,7 +21,7 @@ the hour on its reader's wall.
 6. **The zone is named by its primary identifier**, as ECMA-262's SystemTimeZoneIdentifier asks: stated as `Asia/Calcutta`, `resolvedOptions().timeZone` says `Asia/Kolkata`; any name of UTC says `UTC`.
 7. **The name `toString` writes in parentheses is the one `Intl` writes** for the same instant, long and in the default locale: `GMT+0100 (Central European Standard Time)`. ECMA-262 leaves the text to the implementation and allows none; pages read it. Before 1970 CLDR names no zone and both write
    the offset, `(GMT+01:00)`, where V8's `Date` writes today's name; so does data that holds no dates. `+00:00` alone is `Greenwich Mean Time` at any time.
-8. **A text that names its zone is read in that one** and never in the realm's ([JSC-365](../roadmap.corrections.md#jsc-365)): `Fri, 01 Jan 2027 12:00:00 -0500`. This holds in every composition. While local time was always UTC, nobody could see that a text's own `+0000` was not read at all. The profile looked for the zone itself on the day this was written; the shared library's web dialect reads it since ([JSC-366](../roadmap.corrections.md#jsc-366)).
+8. **A text that names its zone is read in that one** and never in the realm's ([JSC-365](../roadmap.corrections.md#jsc-365)): `Fri, 01 Jan 2027 12:00:00 -0500`. This holds in every composition. While local time was always UTC, nobody could see that a text's own `+0000` was not read at all. The profile looked for the zone itself on the day this was written; the shared library's web dialect reads it since ([JSC-367](../roadmap.corrections.md#jsc-367)).
 
 ## 2. What is not decided here
 

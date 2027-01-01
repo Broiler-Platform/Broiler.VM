@@ -36,7 +36,7 @@ vectors.
   none, [JSD-0094](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0094-the-local-time-zone-a-composition-states.md).)* *(Corrected 2026-10-15 at SJL-6.1, [JSD-0072](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md), rows of bundle `sjl-6-001`'s [correspondence](../../evidence/sjl-6-001/correspondence.md): UTC by omission: no `LocalTime`, `UTC` or offset member exists.
   JSD-0053 section 7 and JSD-0027 state the policy, and both records are Proposed. Each pair shares one
   delegate under two function objects)*
-- **Parsing.** *(Since 2027-01-01 every text is read by the shared parser's web dialect, [JSC-366](../../../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-366);
+- **Parsing.** *(Since 2027-01-01 every text is read by the shared parser's web dialect, [JSC-367](../../../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-367);
   what follows is what was there before.)* `DateParseText` charges the text length, reads `±YYYYYY` (refusing `-000000`), and
   falls back to `DateParseTextual`. The fallback accepts the engine's own `toString` and
   `toUTCString` shapes. A doc comment in that region is stale: it says expanded years and legacy
@@ -151,7 +151,7 @@ public static class EcmaDateFormatter
 - **A strict dialect**, the normative format only.
 - **The web's dialect**, `Web`, since 2027-01-01: what V8 reads, for pages are written against it. Broiler.VM
   passes this one, and its earlier dialect is Broiler.JS's alone ([JSD-0072](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md)'s amendment,
-  [JSC-366](../../../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-366)).
+  [JSC-367](../../../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-367)).
 - **Broiler.JS's culture-dependent legacy parsing is not a shared dialect.** It stays in
   Broiler.JS's adapter, behind `DateParser`'s public shell, under decision
   [SJL-D-17](../decisions.md#sjl-d-17). Broiler.JS calls the shared strict and textual grammars
