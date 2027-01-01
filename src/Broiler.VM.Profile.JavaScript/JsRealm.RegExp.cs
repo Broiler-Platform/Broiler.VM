@@ -1863,7 +1863,7 @@ internal sealed partial class JsRealm
     }
 
     /// <summary><c>split</c> with a string separator.</summary>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=214548
+    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=9AFDBC
     // Broiler-Human:        PENDING
     private JsArray RegExpSplitText(JsEngine engine, string input, string separator, long limit)
     {
@@ -1886,8 +1886,12 @@ internal sealed partial class JsRealm
 
         while (true)
         {
-            engine.Charge((ulong)(input.Length - start) + 4);
             var found = input.IndexOf(separator, start, StringComparison.Ordinal);
+
+            // WHAT WAS READ IS WHAT IS CHARGED: the text up to the separator that was found. The whole
+            // rest of the text was charged for every piece until 2027-01-01, so splitting cost the square
+            // of its text, and half a megabyte of lines more than a host grants a script (JSC-361).
+            engine.Charge((ulong)((found < 0 ? input.Length : found) - start) + 4);
 
             if (found < 0)
             {

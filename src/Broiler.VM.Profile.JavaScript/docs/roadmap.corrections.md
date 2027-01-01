@@ -201,6 +201,7 @@ rather than a decision record.
 | [JSC-358](#jsc-358) | that every invocation runs on a guest thread of its own, started for it | An instance keeps its thread from one invocation to the next while they keep coming | [JSH-5](roadmap.hosting.md#jsh-5---one-guest-thread-per-instance); the owner's request of 2026-12-31 |
 | [JSC-359](#jsc-359) | that a built-in's own recursion is bounded by what it is charged, and that a built-in or the host seam may throw again inside the `catch` it caught in | Each level of it is counted as a call is, and a throw goes on from outside the `catch` | [JSC-85](#jsc-85) and [JSC-97](#jsc-97), which found the same two ends of a process elsewhere; the owner's request of 2027-01-01 |
 | [JSC-360](#jsc-360) | that the end of an operation is raised again once its step has ended, where host code swallowed it | It is raised again when that host code returns, as `JsHostTerminatedException` promises | `JsHostTerminatedException`'s own contract; the owner's request of 2027-01-01 |
+| [JSC-361](#jsc-361) | that a split is charged the rest of its text for every piece | It is charged the text it reads | the owner's request of 2027-01-01 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -15001,3 +15002,15 @@ catches everything around a listener let the script after it act on the document
 **What it does not change.** How the operation is reported to end, or what host code may do with the exception: release what it holds. A check of section 21's refusals had recorded the line a script printed after such a return, and no longer does.
 
 **Authority and date.** `JsHostTerminatedException`'s contract; the host-surface lane's unwinding checks, in each form; the owner's request of 2027-01-01.
+
+### JSC-361
+
+**Where:** `JsRealm.RegExpSplitText`, which is `String.prototype.split` with a string.
+
+**What it did.** For every piece it charged the whole rest of the text, though it read only as far as the next separator. Splitting cost the square of the text: three hundred thousand characters in thirty thousand lines took more than four thousand million units, and half a megabyte of lines more than the ten thousand million a browser grants one task.
+
+**What replaced it.** It charges the text it read, once the separator is found. The search itself is one pass over text that is already held.
+
+**What it does not change.** The pieces, or the charge of a text with one separator or none. A split by a regular expression was charged by the match, and is.
+
+**Authority and date.** The command-line suite's case `a-split-of-many-lines.js`; the owner's request of 2027-01-01.
