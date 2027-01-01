@@ -20,7 +20,7 @@
         "nuget.org"
       ],
       "pin": "eng/packages/Broiler.ECMAScript.Generation.0.1.0-preview.18.pin",
-      "archiveHash": "AARX9bFCC64jw0pGa6UkGhnDhgEUjts42GCJYhWvUemhuDgidAEZtns6BWpfftdmO1ivRal6FcglLtK4UQmkxw=="
+      "archiveHash": "AA9X9bFCC64jw0pGa6UkGhnDhgEUjts42GCJYhWvUemhuDgidAEZtns6BWpfftdmO1ivRal6FcglLtK4UQmkxw=="
     },
     {
       "id": "Broiler.Unicode.Generation",

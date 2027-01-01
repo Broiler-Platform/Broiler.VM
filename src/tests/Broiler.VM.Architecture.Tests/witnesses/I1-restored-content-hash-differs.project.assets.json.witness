@@ -9,7 +9,7 @@
   "version": 3,
   "libraries": {
     "Broiler.ECMAScript.Algorithms/0.1.0-preview.18": {
-      "sha512": "AAFlYkQ9ng+0v1MmnXU8h72/K8PXj0zy69LYpjtSz4kta/gHR8hZqOxjLNhbyX+n5L/fuIwbyBPKO7TaYEVrYg==",
+      "sha512": "AAZlYkQ9ng+0v1MmnXU8h72/K8PXj0zy69LYpjtSz4kta/gHR8hZqOxjLNhbyX+n5L/fuIwbyBPKO7TaYEVrYg==",
       "type": "package",
       "path": "broiler.ecmascript.algorithms/0.1.0-preview.18",
       "files": [
