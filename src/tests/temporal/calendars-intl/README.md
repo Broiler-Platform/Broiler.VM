@@ -41,4 +41,6 @@ This is the dataset slice T4's record keeps, decision
     leaves to an implementation, and the list of available calendars, which Table 1 fixes (3).
 
 The slice compiler's check `temporal/t4/calendar-formats-match-the-reference-polyfill` runs the
-program and compares every line: the polyfill's, or the divergence that replaces it.
+program and compares every line: the polyfill's, or the divergence that replaces it. It reads U+0020
+for the U+2009 around a range's dash in the polyfill's lines
+([JSD-0095](../../../Broiler.VM.Profile.JavaScript/docs/decisions/0095-dates-are-written-with-plain-spaces.md)).

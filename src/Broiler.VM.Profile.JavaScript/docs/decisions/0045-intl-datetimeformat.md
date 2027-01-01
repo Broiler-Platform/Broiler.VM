@@ -141,7 +141,9 @@ it admits are:
   `divergences.txt`:
   - Node's `format`, `formatRange` of equal ends and `toLocale*` write a space where ICU and Node's
     own `formatToParts` write U+202F (336 lines). FormatDateTime (s11.5.7) is the concatenation of
-    the parts, so the profile writes ICU's character in both.
+    the parts, so the profile writes ICU's character in both. *(Amended 2027-01-01: it writes U+0020 in both,
+    and for U+2009 as well, as browsers do, [JSD-0095](0095-dates-are-written-with-plain-spaces.md). The
+    dataset's answers are read so, and these lines are no longer divergences.)*
   - CLDR 48 writes the German flexible-day-period hour `h 'Uhr' B`, where CLDR 47, ICU 77.1's, writes
     `h B` (15 lines). This was found by reading the two releases' `ca-gregorian.json` for `de`. The
     CLDR 47 file was read for this comparison only, not archived.

@@ -170,7 +170,7 @@ internal static class IntlChecks
     /// lines <c>divergences.txt</c> names, which it answers as written there.
     /// </summary>
     private static (string, bool, string) GermanAndEnglishDatesMatchIcu() =>
-        RetainedMatchesIcu("intl/i3/german-and-english-dates-match-icu", "dates", 1000);
+        RetainedMatchesIcu("intl/i3/german-and-english-dates-match-icu", "dates", 1000, plainSpaces: true);
 
     /// <summary>
     /// The retained Locales (slice I4, JSD-0046): the program under <c>src/tests/cldr/locales</c>,
@@ -340,7 +340,8 @@ internal static class IntlChecks
             "temporal-intl",
             "temporal-intl.polyfill-e8cc03fc.txt",
             "the reference polyfill",
-            1200);
+            1200,
+            plainSpaces: true);
 
     /// <summary>
     /// The retained answers of Temporal in the CLDR calendars (phase F8 T3, JSD-0056): the program under
@@ -368,7 +369,8 @@ internal static class IntlChecks
             "calendar-formats",
             "calendar-formats.polyfill-e8cc03fc.txt",
             "the reference polyfill",
-            5500);
+            5500,
+            plainSpaces: true);
 
     /// <summary>
     /// The retained answers of the time zones' names (phase F8 T5, JSD-0058): the program under
@@ -382,7 +384,8 @@ internal static class IntlChecks
             "zone-names",
             "zone-names.polyfill-e8cc03fc.txt",
             "the reference polyfill",
-            2600);
+            2600,
+            plainSpaces: true);
 
     /// <summary>
     /// The same program's conversion lines against ICU4X 2.3.0's (JSD-0056): every line ICU4X wrote is
@@ -416,15 +419,17 @@ internal static class IntlChecks
     /// here, answers every line of its ICU 77.1 answers, but for the lines its <c>divergences.txt</c>
     /// names, each of which must be used.
     /// </summary>
-    private static (string, bool, string) RetainedMatchesIcu(string name, string dataset, int least) =>
-        RetainedMatches(name, $"src/tests/cldr/{dataset}", dataset, $"{dataset}.icu-77.1.txt", "ICU 77.1", least);
+    private static (string, bool, string) RetainedMatchesIcu(string name, string dataset, int least, bool plainSpaces = false) =>
+        RetainedMatches(name, $"src/tests/cldr/{dataset}", dataset, $"{dataset}.icu-77.1.txt", "ICU 77.1", least, plainSpaces);
 
     /// <summary>
     /// A retained dataset under <paramref name="directory"/>: its program, run here, answers every
     /// line of the answers <paramref name="reference"/> gave, but for the lines its
-    /// <c>divergences.txt</c> names, each of which must be used.
+    /// <c>divergences.txt</c> names, each of which must be used. <paramref name="plainSpaces"/> is for a dataset about dates,
+    /// whose reference's answers are read by <see cref="PlainSpaces"/>.
     /// </summary>
-    private static (string, bool, string) RetainedMatches(string name, string directory, string dataset, string answers, string reference, int least)
+    private static (string, bool, string) RetainedMatches(
+        string name, string directory, string dataset, string answers, string reference, int least, bool plainSpaces = false)
     {
         if (Archived($"{directory}/{dataset}.js") is not { } program ||
             Archived($"{directory}/{answers}") is not { } retained ||
@@ -451,6 +456,12 @@ internal static class IntlChecks
         }
 
         var expected = System.IO.File.ReadAllText(retained).TrimEnd('\n').Split('\n');
+
+        if (plainSpaces)
+        {
+            expected = System.Array.ConvertAll(expected, PlainSpaces);
+        }
+
         var answered = Evaluate(System.IO.File.ReadAllText(program), Composing()).Split('\n');
         var differing = new System.Collections.Generic.List<string>();
         var used = 0;
@@ -480,6 +491,16 @@ internal static class IntlChecks
                 ? $"all {expected.Length} lines answer as {reference} did, {used} of them as the divergences name"
                 : $"{differing.Count} of {expected.Length} lines differ, first {differing[0]}");
     }
+
+    /// <summary>
+    /// A line a reference answered about a date, with U+0020 for its U+202F and U+2009 (JSD-0095): the characters
+    /// themselves, as the Temporal programs write them, and the escapes <c>dates.js</c> writes for them. The
+    /// reference's line alone is read so. The profile's is compared as it stands, and one that holds either
+    /// character differs.
+    /// </summary>
+    private static string PlainSpaces(string line) => line
+        .Replace('\u202f', ' ').Replace('\u2009', ' ')
+        .Replace("\\u202f", " ", System.StringComparison.Ordinal).Replace("\\u2009", " ", System.StringComparison.Ordinal);
 
     /// <summary>UTS #35's alias replacement and extension canonicalization, by a few of each kind.</summary>
     private static (string, bool, string) CanonicalizationReplacesAliases()

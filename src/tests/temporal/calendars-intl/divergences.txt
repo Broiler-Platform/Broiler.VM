@@ -1,6 +1,8 @@
 # Lines of calendar-formats.polyfill-e8cc03fc.txt on which the profile answers otherwise, each the profile's
 # line, under the reason it is not the polyfill's. A line replaces the polyfill's line whose text before
 # ' => ' is the same. The polyfill formats through Node 22.22.0's Intl.DateTimeFormat, ICU 77.1 with CLDR 47.
+# Its lines are read with U+0020 for U+202F and U+2009 (JSD-0095), as the dates dataset under
+# src/tests/cldr/dates says.
 
 # 1. CLDR 48 names eras that CLDR 47 leaves as placeholders or abbreviates: the Coptic and Ethiopian
 #    eras, ERA0 and ERA1 in CLDR 47, are AA, AM and Anno Martyrum in CLDR 48; the Indian era Saka is
@@ -164,10 +166,10 @@ en {"timeZone":"UTC","calendar":"coptic","weekday":"long","year":"numeric","mont
 en {"timeZone":"UTC","calendar":"coptic","weekday":"long","year":"numeric","month":"long","day":"numeric"} 1912-07-30 => Tuesday, Epep 23, 1628 AM
 en coptic parts => month:Bashans|literal: |day:15|literal:, |year:1736|literal: |era:AM
 en coptic era parts => month:Baramhat|literal: |day:13|literal:, |year:1739|literal: |era:Anno Martyrum
-en coptic range in a month => Bashans 15 – 17, 1740 AM
-en coptic range across months => Bashans 15 – Paona 25, 1740 AM
-en coptic range across years => Bashans 15, 1739 – Paona 25, 1740 AM
-en coptic range parts => month:Bashans@startRange|literal: @startRange|day:15@startRange|literal: – @shared|month:Paona@endRange|literal: @endRange|day:25@endRange|literal:, @shared|year:1740@shared|literal: @shared|era:AM@shared
+en coptic range in a month => Bashans 15 – 17, 1740 AM
+en coptic range across months => Bashans 15 – Paona 25, 1740 AM
+en coptic range across years => Bashans 15, 1739 – Paona 25, 1740 AM
+en coptic range parts => month:Bashans@startRange|literal: @startRange|day:15@startRange|literal: – @shared|month:Paona@endRange|literal: @endRange|day:25@endRange|literal:, @shared|year:1740@shared|literal: @shared|era:AM@shared
 en coptic date and time => Bashans 15, 1740 AM, 12:00
 en coptic plain date => 9/15/1740 AM
 en coptic plain date long => Baramhat 13, 1739 AM
@@ -332,10 +334,10 @@ en {"timeZone":"UTC","calendar":"ethioaa","weekday":"long","year":"numeric","mon
 en {"timeZone":"UTC","calendar":"ethioaa","weekday":"long","year":"numeric","month":"long","day":"numeric"} 1912-07-30 => Tuesday, Hamle 23, 7404 AA
 en ethioaa parts => month:Genbot|literal: |day:15|literal:, |year:7512|literal: |era:AA
 en ethioaa era parts => month:Megabit|literal: |day:13|literal:, |year:7515|literal: |era:AA
-en ethioaa range in a month => Genbot 15 – 17, 7516 AA
-en ethioaa range across months => Genbot 15 – Sene 25, 7516 AA
-en ethioaa range across years => Genbot 15, 7515 – Sene 25, 7516 AA
-en ethioaa range parts => month:Genbot@startRange|literal: @startRange|day:15@startRange|literal: – @shared|month:Sene@endRange|literal: @endRange|day:25@endRange|literal:, @shared|year:7516@shared|literal: @shared|era:AA@shared
+en ethioaa range in a month => Genbot 15 – 17, 7516 AA
+en ethioaa range across months => Genbot 15 – Sene 25, 7516 AA
+en ethioaa range across years => Genbot 15, 7515 – Sene 25, 7516 AA
+en ethioaa range parts => month:Genbot@startRange|literal: @startRange|day:15@startRange|literal: – @shared|month:Sene@endRange|literal: @endRange|day:25@endRange|literal:, @shared|year:7516@shared|literal: @shared|era:AA@shared
 en ethioaa date and time => Genbot 15, 7516 AA, 12:00
 en ethioaa plain date => 9/15/7516 AA
 en ethioaa plain date long => Megabit 13, 7515 AA
@@ -500,10 +502,10 @@ en {"timeZone":"UTC","calendar":"ethiopic","weekday":"long","year":"numeric","mo
 en {"timeZone":"UTC","calendar":"ethiopic","weekday":"long","year":"numeric","month":"long","day":"numeric"} 1912-07-30 => Tuesday, Hamle 23, 1904 AM
 en ethiopic parts => month:Genbot|literal: |day:15|literal:, |year:2012|literal: |era:AM
 en ethiopic era parts => month:Megabit|literal: |day:13|literal:, |year:2015|literal: |era:AM
-en ethiopic range in a month => Genbot 15 – 17, 2016 AM
-en ethiopic range across months => Genbot 15 – Sene 25, 2016 AM
-en ethiopic range across years => Genbot 15, 2015 – Sene 25, 2016 AM
-en ethiopic range parts => month:Genbot@startRange|literal: @startRange|day:15@startRange|literal: – @shared|month:Sene@endRange|literal: @endRange|day:25@endRange|literal:, @shared|year:2016@shared|literal: @shared|era:AM@shared
+en ethiopic range in a month => Genbot 15 – 17, 2016 AM
+en ethiopic range across months => Genbot 15 – Sene 25, 2016 AM
+en ethiopic range across years => Genbot 15, 2015 – Sene 25, 2016 AM
+en ethiopic range parts => month:Genbot@startRange|literal: @startRange|day:15@startRange|literal: – @shared|month:Sene@endRange|literal: @endRange|day:25@endRange|literal:, @shared|year:2016@shared|literal: @shared|era:AM@shared
 en ethiopic date and time => Genbot 15, 2016 AM, 12:00
 en ethiopic plain date => 9/15/2016 AM
 en ethiopic plain date long => Megabit 13, 2015 AM
@@ -668,10 +670,10 @@ en {"timeZone":"UTC","calendar":"indian","weekday":"long","year":"numeric","mont
 en {"timeZone":"UTC","calendar":"indian","weekday":"long","year":"numeric","month":"long","day":"numeric"} 1912-07-30 => Tuesday, Sravana 8, 1834 Śaka
 en indian parts => month:Jyaistha|literal: |day:2|literal:, |year:1942|literal: |era:Śaka
 en indian era parts => month:Chaitra|literal: |day:1|literal:, |year:1945|literal: |era:Śaka
-en indian range in a month => Jyaistha 2 – 4, 1946 Śaka
-en indian range across months => Jyaistha 2 – Asadha 11, 1946 Śaka
-en indian range across years => Jyaistha 2, 1945 – Asadha 11, 1946 Śaka
-en indian range parts => month:Jyaistha@startRange|literal: @startRange|day:2@startRange|literal: – @shared|month:Asadha@endRange|literal: @endRange|day:11@endRange|literal:, @shared|year:1946@shared|literal: @shared|era:Śaka@shared
+en indian range in a month => Jyaistha 2 – 4, 1946 Śaka
+en indian range across months => Jyaistha 2 – Asadha 11, 1946 Śaka
+en indian range across years => Jyaistha 2, 1945 – Asadha 11, 1946 Śaka
+en indian range parts => month:Jyaistha@startRange|literal: @startRange|day:2@startRange|literal: – @shared|month:Asadha@endRange|literal: @endRange|day:11@endRange|literal:, @shared|year:1946@shared|literal: @shared|era:Śaka@shared
 en indian date and time => Jyaistha 2, 1946 Śaka, 12:00
 en indian plain date => 3/2/1946 Śaka
 en indian plain date long => Chaitra 1, 1945 Śaka
@@ -879,9 +881,9 @@ de {"timeZone":"UTC","calendar":"coptic","weekday":"long","year":"numeric","mont
 de coptic parts => day:15|literal:. |month:Paschons|literal: |year:1736|literal: |era:AM
 de coptic era parts => day:13|literal:. |month:Paremhat|literal: |year:1739|literal: |era:AM
 de coptic range in a month => AM 1740 Paschons 15–17
-de coptic range across months => AM 1740 Paschons 15 – Paoni 25
-de coptic range across years => AM 1739 Paschons 15 – 1740 Paoni 25
-de coptic range parts => era:AM@shared|literal: @shared|year:1740@shared|literal: @shared|month:Paschons@startRange|literal: @startRange|day:15@startRange|literal: – @shared|month:Paoni@endRange|literal: @endRange|day:25@endRange
+de coptic range across months => AM 1740 Paschons 15 – Paoni 25
+de coptic range across years => AM 1739 Paschons 15 – 1740 Paoni 25
+de coptic range parts => era:AM@shared|literal: @shared|year:1740@shared|literal: @shared|month:Paschons@startRange|literal: @startRange|day:15@startRange|literal: – @shared|month:Paoni@endRange|literal: @endRange|day:25@endRange
 de coptic date and time => 15.09.1740 AM, 12:00
 de coptic plain date => 15.9.1740 AM
 de coptic plain date long => 13. Paremhat 1739 AM
@@ -1047,9 +1049,9 @@ de {"timeZone":"UTC","calendar":"ethioaa","weekday":"long","year":"numeric","mon
 de ethioaa parts => day:15|literal:. |month:Gənbot|literal: |year:7512|literal: |era:AA
 de ethioaa era parts => day:13|literal:. |month:Mägabit|literal: |year:7515|literal: |era:AA
 de ethioaa range in a month => AA 7516 Gənbot 15–17
-de ethioaa range across months => AA 7516 Gənbot 15 – Säne 25
-de ethioaa range across years => AA 7515 Gənbot 15 – 7516 Säne 25
-de ethioaa range parts => era:AA@shared|literal: @shared|year:7516@shared|literal: @shared|month:Gənbot@startRange|literal: @startRange|day:15@startRange|literal: – @shared|month:Säne@endRange|literal: @endRange|day:25@endRange
+de ethioaa range across months => AA 7516 Gənbot 15 – Säne 25
+de ethioaa range across years => AA 7515 Gənbot 15 – 7516 Säne 25
+de ethioaa range parts => era:AA@shared|literal: @shared|year:7516@shared|literal: @shared|month:Gənbot@startRange|literal: @startRange|day:15@startRange|literal: – @shared|month:Säne@endRange|literal: @endRange|day:25@endRange
 de ethioaa date and time => 15.09.7516 AA, 12:00
 de ethioaa plain date => 15.9.7516 AA
 de ethioaa plain date long => 13. Mägabit 7515 AA
@@ -1215,9 +1217,9 @@ de {"timeZone":"UTC","calendar":"ethiopic","weekday":"long","year":"numeric","mo
 de ethiopic parts => day:15|literal:. |month:Gənbot|literal: |year:2012|literal: |era:AM
 de ethiopic era parts => day:13|literal:. |month:Mägabit|literal: |year:2015|literal: |era:AM
 de ethiopic range in a month => AM 2016 Gənbot 15–17
-de ethiopic range across months => AM 2016 Gənbot 15 – Säne 25
-de ethiopic range across years => AM 2015 Gənbot 15 – 2016 Säne 25
-de ethiopic range parts => era:AM@shared|literal: @shared|year:2016@shared|literal: @shared|month:Gənbot@startRange|literal: @startRange|day:15@startRange|literal: – @shared|month:Säne@endRange|literal: @endRange|day:25@endRange
+de ethiopic range across months => AM 2016 Gənbot 15 – Säne 25
+de ethiopic range across years => AM 2015 Gənbot 15 – 2016 Säne 25
+de ethiopic range parts => era:AM@shared|literal: @shared|year:2016@shared|literal: @shared|month:Gənbot@startRange|literal: @startRange|day:15@startRange|literal: – @shared|month:Säne@endRange|literal: @endRange|day:25@endRange
 de ethiopic date and time => 15.09.2016 AM, 12:00
 de ethiopic plain date => 15.9.2016 AM
 de ethiopic plain date long => 13. Mägabit 2015 AM
@@ -1383,9 +1385,9 @@ de {"timeZone":"UTC","calendar":"indian","weekday":"long","year":"numeric","mont
 de indian parts => day:2|literal:. |month:Jyaishtha|literal: |year:1942|literal: |era:Śaka
 de indian era parts => day:1|literal:. |month:Chaitra|literal: |year:1945|literal: |era:Śaka
 de indian range in a month => Śaka 1946 Jyaishtha 2–4
-de indian range across months => Śaka 1946 Jyaishtha 2 – Ashadha 11
-de indian range across years => Śaka 1945 Jyaishtha 2 – 1946 Ashadha 11
-de indian range parts => era:Śaka@shared|literal: @shared|year:1946@shared|literal: @shared|month:Jyaishtha@startRange|literal: @startRange|day:2@startRange|literal: – @shared|month:Ashadha@endRange|literal: @endRange|day:11@endRange
+de indian range across months => Śaka 1946 Jyaishtha 2 – Ashadha 11
+de indian range across years => Śaka 1945 Jyaishtha 2 – 1946 Ashadha 11
+de indian range parts => era:Śaka@shared|literal: @shared|year:1946@shared|literal: @shared|month:Jyaishtha@startRange|literal: @startRange|day:2@startRange|literal: – @shared|month:Ashadha@endRange|literal: @endRange|day:11@endRange
 de indian date and time => 02.03.1946 Śaka, 12:00
 de indian plain date => 2.3.1946 Śaka
 de indian plain date long => 1. Chaitra 1945 Śaka

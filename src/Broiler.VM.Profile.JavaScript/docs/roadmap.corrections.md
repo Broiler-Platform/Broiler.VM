@@ -204,6 +204,7 @@ rather than a decision record.
 | [JSC-361](#jsc-361) | that a split is charged the rest of its text for every piece | It is charged the text it reads | the owner's request of 2027-01-01 |
 | [JSC-362](#jsc-362) | that the nesting bound a composition states reaches its scripts and modules, and that `eval` and a dynamic function keep the default | It can be stated for whatever is compiled | `SliceParseOptions.MaximumNestingDepth`; the owner's request of 2027-01-01 |
 | [JSC-363](#jsc-363) | that a program stopped for want of fuel had done the same in every form | It could have printed a line more in the universal forms, on fuel it did not have; what has run is paid for now before anybody can see what it did | Found on 2026-12-31 by looking for the smallest fuel each line of a program appears on |
+| [JSC-366](#jsc-366) | that a date's string has ICU's U+202F because its parts do | Both have U+0020, and around a range's dash as well | [JSD-0095](decisions/0095-dates-are-written-with-plain-spaces.md); the owner's request of 2027-01-01 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -15045,3 +15046,17 @@ interpreter included, to the same fuel used at every line a program prints, whic
 **What it does not change.** The fuel a program needs to complete, in any form; what one that completes does; and any artifact.
 
 **Authority and date.** The programme's rule that a form is no answer's business, and the owner's request of 2026-12-31 for a faster native form, on whose way this was found.
+
+### JSC-366
+
+**Where:** [JSD-0045](decisions/0045-intl-datetimeformat.md) section 6, and what [JSD-0055](decisions/0055-intl-over-temporal-objects.md), [JSD-0058](decisions/0058-time-zone-names.md) and [JSD-0082](decisions/0082-locale-data-and-the-intl-algorithms-move-to-the-shared-libraries.md) take from it; and three groups of divergences in the retained datasets.
+
+**What they said.** That a date's string has U+202F before AM and PM, as ICU's pattern does, where Node's has a space: a string is its parts put together, and Node's parts have U+202F.
+
+**What was so.** Of Node 22. Chromium 159 writes U+0020 in the strings and the parts, and for the U+2009 around a range's dash too, which no dataset had named because Node and the profile agreed on it. A page that split `toLocaleTimeString()` at its space got one piece here and two in a browser.
+
+**What replaced it.** The shared Intl library writes U+0020 for both characters in all that `Intl.DateTimeFormat` and `Date.prototype.toLocale*String` answer. The checks of the four datasets about dates read their reference's lines so, and 427 lines left the divergences.
+
+**What it does not change.** Numbers, which keep U+202F and U+00A0; U+00A0 in a date; the pattern a format reads its fields from; and what formatting is charged, since one code unit replaces one.
+
+**Authority and date.** [JSD-0095](decisions/0095-dates-are-written-with-plain-spaces.md), and the owner's request of 2027-01-01, which takes back the ruling of 2026-11-09, "Follow CLDR, dated ruling", for these two characters.

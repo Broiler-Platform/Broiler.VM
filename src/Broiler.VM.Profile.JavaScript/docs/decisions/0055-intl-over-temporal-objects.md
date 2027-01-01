@@ -66,7 +66,8 @@ held by one person**, and it does not claim the co-signature is independent.
   reference polyfill at `e8cc03fc`, which formats through Node 22.22.0's ICU 77.1. 1,150 lines agree;
   83 are named in four groups:
   - Node writes a space where ICU writes U+202F before a day period, as the dates dataset already
-    names (74 lines);
+    names (74 lines) *(amended 2027-01-01: the profile writes the space too,
+    [JSD-0095](0095-dates-are-written-with-plain-spaces.md), and the group is gone)*;
   - the polyfill fakes `dateStyle` for a year-month or month-day with fixed options, where the
     draft's AdjustDateTimeStyleFormat, which the profile follows, keeps the style's own fields (6);
   - CLDR 48 adds the available format `GyM`, which CLDR 47 lacks (2);
