@@ -23,9 +23,8 @@ This is the dataset slice T2's record keeps, decision
   reference polyfill at `e8cc03fc`, the same one [`../README.md`](../README.md) describes, which
   formats through Node 22.22.0's `Intl.DateTimeFormat`, ICU 77.1 with CLDR 47. It ran on 2026-10-05
   by the command that README gives, with this program's name.
-- [`divergences.txt`](divergences.txt) names the 82 lines on which the profile answers otherwise, in
-  three groups, each under its reason:
-  - Node writes a space where ICU writes U+202F before a day period (74 lines);
+- [`divergences.txt`](divergences.txt) names the 8 lines on which the profile answers otherwise, in two
+  groups, each under its reason:
   - the polyfill fakes `dateStyle` for a year-month or month-day with fixed options, where the
     draft's AdjustDateTimeStyleFormat keeps the style's own fields (6);
   - CLDR 48's new available format `GyM`, which CLDR 47 lacks (2).
@@ -36,4 +35,7 @@ This is the dataset slice T2's record keeps, decision
   profile answers it as the polyfill does.
 
 The slice compiler's check `temporal/t2/intl-over-temporal-matches-the-reference-polyfill` runs the
-program and compares every line: the polyfill's, or the divergence that replaces it.
+program and compares every line: the polyfill's, or the divergence that replaces it. It reads U+0020
+for the U+202F and U+2009 of the polyfill's lines
+([JSD-0095](../../../Broiler.VM.Profile.JavaScript/docs/decisions/0095-dates-are-written-with-plain-spaces.md)). Until
+2027-01-01 the profile wrote U+202F before a day period, and a group here named 74 lines for it.

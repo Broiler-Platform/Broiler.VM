@@ -157,7 +157,7 @@ explains row T37 in two places. `HostCultureTests` holds every product project t
 
 **Broiler.VM**
 
-- *(Closed 2026-12-27.)* The vectors pin is at corpus revision 49, where Broiler.VM has no difference left to note.
+- *(Closed 2026-12-27.)* The vectors pin is at corpus revision 50, where Broiler.VM has no difference left to note.
 - The next collection of closures should keep a listing of `src/i3-image-records/` taken just before the suite.
 - *(Closed 2026-12-27.)* Broiler.JS's row IC7 was one case of a wider defect here: in a sloppy function a class's superclass expression and computed keys were not strict. Both engines are corrected
   ([the finding and its checks](../evidence/class-code-strictness/README.md)). Corpus revision 49 holds vectors for it, and

@@ -9,8 +9,8 @@
   "packages": [
     {
       "id": "Broiler.ECMAScript.Generation",
-      "version": "0.1.0-preview.16",
-      "contentHash": "ZaswulAfnXiOV46+yHvXPesyBgzX3PftMXA/QOsbTGteBL/7SFe/iq3yQo+lmQMIGRR2YEZXniMHaLxN/UzTxQ==",
+      "version": "0.1.0-preview.18",
+      "contentHash": "WANifR0kHWpyN1j/u9UD84+ire8oIFiLylnMNYz/ee/bKs8UxeHbtwG0khWzqtrWLpk+864vGFS1ozjApQrr1A==",
       "use": "test-only",
       "projects": [
         "Broiler.VM.Architecture.Tests"
@@ -19,8 +19,8 @@
         "committed-feed",
         "nuget.org"
       ],
-      "pin": "eng/packages/Broiler.ECMAScript.Generation.0.1.0-preview.16.pin",
-      "archiveHash": "AARt2PsGpP2QCKuE0r4/Kl9eWjaxBP4Ghbu0bgKvn9iwWS2eheGZM2rY27pleprEEh+TQFiMKFCmoC2oEbFBAg=="
+      "pin": "eng/packages/Broiler.ECMAScript.Generation.0.1.0-preview.18.pin",
+      "archiveHash": "AA9X9bFCC64jw0pGa6UkGhnDhgEUjts42GCJYhWvUemhuDgidAEZtns6BWpfftdmO1ivRal6FcglLtK4UQmkxw=="
     },
     {
       "id": "Broiler.Unicode.Generation",

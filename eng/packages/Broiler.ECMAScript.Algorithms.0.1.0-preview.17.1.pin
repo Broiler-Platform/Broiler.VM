@@ -1,9 +1,0 @@
-# Packed locally with `dotnet pack Broiler.ECMAScript/Broiler.ECMAScript.Algorithms -c Release -p:VersionSuffix=preview.17.1` and .NET SDK 10.0.400, and not on nuget.org.
-# It leaves this folder when a version with the change is published, 0.1.0-preview.19 or later (eng/packages/README.md).
-id Broiler.ECMAScript.Algorithms
-version 0.1.0-preview.17.1
-content-hash qdMnzEKQKc86D/lStCHPAt+0m4qfIJ8F1IPPT20a1rRaQKoJz239WIz9pexAalUx34fcT09o1WtQTme0LHKJjQ==
-archive-hash qdMnzEKQKc86D/lStCHPAt+0m4qfIJ8F1IPPT20a1rRaQKoJz239WIz9pexAalUx34fcT09o1WtQTme0LHKJjQ==
-sha256 1f91b70141d9646dc830bf79ec28dd2c1c23aabeeeb6b3996ed695bd7b4c9698
-source https://github.com/Broiler-Platform/Broiler.ECMAScript
-commit 7972df294b66b1f69f92dd940770927a8110e437

@@ -1,10 +1,9 @@
 # broiler-js-conformance retained suite pin 1
 #
 # The shared conformance vectors of the shared JavaScript libraries programme (milestone SJL-1): a
-# corpus whose home is the Broiler.ECMAScript repository since 2026-12-28, and was Broiler.JS before, retained
-# here as the archive of one named corpus revision. `revision` is the Broiler.ECMAScript commit that carries it, an
-# immutable commit and never a branch name, and the corpus at that commit is at corpus revision 51 without revision 50:
-# its own REVISIONS.md calls its last revision 50, and it became 51 where the branch met another change that had that number.
+# corpus whose home is the Broiler.ECMAScript repository, retained here as the archive of one named
+# corpus revision. `revision` is the Broiler.ECMAScript commit that carries it, an immutable commit and never a
+# branch name, and the corpus at that commit is at corpus revision 51 (its REVISIONS.md).
 #
 # HOW IT WAS TAKEN. On 2027-01-01, with `git archive` of that commit, twice, into two files: the two
 # were byte-identical. The second was extracted into a fresh directory and its files hashed there,
@@ -14,7 +13,7 @@
 #
 #   git archive --format=tar.gz <revision> -- conformance/vectors ':(exclude)conformance/vectors/controls'
 #
-# WHAT IS HERE. One file of 2,341,987 bytes hashing to `archive-sha256`, which extracts to the 89
+# WHAT IS HERE. One file of 2,342,906 bytes hashing to `archive-sha256`, which extracts to the 89
 # files `content-sha256` is over: the number area's ten vector files, the numerics area's eight, the
 # text area's six, the Date area's seven, the Unicode area's five, the time-zone area's seven, the
 # Temporal area's six, the Intl area's five, the syntax area's six, the regular-expression area's
@@ -233,24 +232,29 @@
 # (Broiler-Platform/Broiler.VM#266, `de1abf94`). No earlier vector changed. The commit is the merge of
 # Broiler-Platform/Broiler.JS#1256. Its header read, for revision 48: "the corpus at that commit is at corpus revision 48"
 # and "One file of 2,339,579 bytes hashing to `archive-sha256`"; the number of files did not change.
-# Moved to revision 51 on 2027-01-01, with this profile's move to the shared library's web dialect (JSC-367): revision
-# 51 adds 22 vectors of dates as web pages write them, `date/web-text/0001` to `0022`, and gives the 34 that were there
-# of strings outside the Date Time String Format, `date/slash-date` and `date/outside-format`, that dialect's reading for
-# `out` and for this profile. This profile matches every one, and differed on 30 of the 34 and 20 of the 22 by the
+# Moved to revision 50 on 2027-01-01, the day this family took the shared stream's `0.1.0-preview.18`: in 221 vectors of
+# `intl/date-times` a date has U+0020 where CLDR has U+202F or U+2009, as this profile writes it since JSD-0095. `out`
+# changes in 77 of them and a `per-engine` field alone in 144; `intl/date-times/families/0440` is `normative` now. No
+# script or id changed. The commit is the one that version was published from (tag `ecmascript-v0.1.0-preview.18`), the
+# merge of Broiler-Platform/Broiler.ECMAScript#7: the corpus moved there from Broiler.JS on 2026-12-28. Its header read,
+# for revision 49, "the Broiler.JS repository", "the Broiler.JS commit that carries it", "the corpus at that commit is at
+# corpus revision 49", "On 2026-12-27" and "One file of 2,340,333 bytes hashing to `archive-sha256`"; the number of files
+# did not change.
+# Moved to revision 51 later on 2027-01-01, with this profile's move to the shared library's web dialect (JSC-367):
+# revision 51 adds 22 vectors of dates as web pages write them, `date/web-text/0001` to `0022`, and gives the 34 that were
+# there of strings outside the Date Time String Format, `date/slash-date` and `date/outside-format`, that dialect's reading
+# for `out` and for this profile. This profile matches every one, and differed on 30 of the 34 and 20 of the 22 by the
 # dialect it had. No other vector changed. The commit is the one the development package
-# `Broiler.ECMAScript.Algorithms` `0.1.0-preview.17.1` was packed from. Its header read, for revision 49: "the
-# corpus at that commit is at corpus revision 49", "On 2026-12-27", "One file of 2,340,333 bytes hashing to
-# `archive-sha256`", and "the Broiler.JS commit that carries it"; the number of files did not change.
-# Revision 50, which writes a date's spaces as U+0020, is not here: it needs the Intl library's version that does, which
-# this profile does not have yet. The pin moves to a commit that has both when the profile takes a published version with both.
-# In this archive the notes of the date vectors name the correction JSC-366, which is JSC-367 here for the same reason.
+# `Broiler.ECMAScript.Algorithms` `0.1.0-preview.18.1` was packed from, of Broiler-Platform/Broiler.ECMAScript#8. Its header
+# read, for revision 50, "the corpus at that commit is at corpus revision 50" and "One file of 2,340,840 bytes hashing to
+# `archive-sha256`"; the number of files did not change.
 
 suite broiler-js-vectors
 upstream Broiler-Platform/Broiler.ECMAScript
-revision 7972df294b66b1f69f92dd940770927a8110e437
-archive git archive --format=tar.gz 7972df294b66b1f69f92dd940770927a8110e437 -- conformance/vectors :(exclude)conformance/vectors/controls
-archive-sha256 588732115cf9ffae0b8f0bce07d97395b8eb74f1a83c89583d834bfb5d5e3b7c
-content-sha256 5c2ab76ab55f2889af938270b31d40f1d590c2e71dd9a3b33ed27c29ac535ce4
+revision 66e1f819664371eb26d1ddd3686e094f3d950f96
+archive git archive --format=tar.gz 66e1f819664371eb26d1ddd3686e094f3d950f96 -- conformance/vectors :(exclude)conformance/vectors/controls
+archive-sha256 11c9f7c5b66cba2d963a719bac1063473ffa5736f165b9fa77d0b94bada7c47d
+content-sha256 9142c146600eab7a403c21541d73e09c9e3c39501380b458d9d665f1050e7b57
 files 89
 archived yes
-archived-at src/tests/vectors/pins/broiler-js-vectors-7972df294b66b1f69f92dd940770927a8110e437.tar.gz
+archived-at src/tests/vectors/pins/broiler-js-vectors-66e1f819664371eb26d1ddd3686e094f3d950f96.tar.gz

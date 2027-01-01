@@ -9,7 +9,8 @@ The corpus of the shared JavaScript libraries programme's milestone
 [SJL-1](../../../../docs/javascript-shared-libraries/milestones/sjl-1-shared-conformance-vectors.md).
 A vector pins one operation's outcome for one input, with where that outcome comes from; the corpus
 runs against both engines, Broiler.JS and this profile, and later against each shared library. Its
-home is the Broiler.ECMAScript repository, at `conformance/vectors/`, which was Broiler.JS's until 2026-12-28, under decision SJL-D-1. **This
+home is the Broiler.ECMAScript repository, at `conformance/vectors/`, since 2026-12-28, and was Broiler.JS before
+(decision SJL-D-1). **This
 repository holds it the way it holds test262: as the archive of one named revision, beside a pin.**
 
 | File | What it is |
@@ -21,7 +22,7 @@ repository holds it the way it holds test262: as the archive of one named revisi
 
 ```bash
 dotnet run --project src/compositions/Broiler.VM.Composition.JavaScript.Conformance -c Release -- \
-  --vectors src/tests/vectors/pins/broiler-js-vectors-7972df294b66b1f69f92dd940770927a8110e437.tar.gz \
+  --vectors src/tests/vectors/pins/broiler-js-vectors-66e1f819664371eb26d1ddd3686e094f3d950f96.tar.gz \
   --expect src/tests/vectors/pins/vectors.pin --report vectors-report.tsv
 ```
 
@@ -37,7 +38,7 @@ else; its third witness names the directory from the profile's own project file.
 
 ## How a new revision is pinned
 
-1. The corpus changes in Broiler.JS, by a reviewed change that raises its revision and adds a dated
+1. The corpus changes in Broiler.ECMAScript, by a reviewed change that raises its revision and adds a dated
    row to its `REVISIONS.md`.
 2. The archive of the commit that carries it is made with the command `vectors.pin` records, twice;
    the two files must be byte-identical. The second is extracted and its files hashed there.

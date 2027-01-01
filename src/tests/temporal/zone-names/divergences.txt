@@ -1,34 +1,15 @@
 # Lines of zone-names.polyfill-e8cc03fc.txt on which the profile answers otherwise, each the profile's
 # line, under the reason it is not the polyfill's. A line replaces the polyfill's line whose text before
 # ' => ' is the same. The polyfill formats through Node 22.22.0's Intl.DateTimeFormat, ICU 77.1 with CLDR 47.
+# Its lines are read with U+0020 for U+202F and U+2009 (JSD-0095), as the dates dataset under
+# src/tests/cldr/dates says.
 #
-# Groups 2 and 3 are CLDR 48's data. The profile built with CLDR 47's metaZones.json, primaryZones.json
+# Groups 1 and 2 are CLDR 48's data. The profile built with CLDR 47's metaZones.json, primaryZones.json
 # and timeZoneNames.json for de and en in place of CLDR 48's answered every line of both groups as the
 # polyfill does; the six lines it answered otherwise were America/Coyhaique's, which ICU 77.1 maps to
 # the Chile metazone ahead of CLDR 47 and CLDR 48 maps the same way.
 
-# 1. Node writes U+0020 where ICU writes U+202F: V8 replaces ICU's narrow no-break space before a day
-#    period by a space, as the dates dataset under src/tests/cldr/dates names; the profile writes CLDR's
-#    U+202F (17 lines).
-en America/New_York full => Monday, July 15, 2024 at 8:00:00 AM Eastern Daylight Time
-en America/New_York long time => 7:00:00 AM EST
-en America/New_York zoned => 7/15/2024, 8:00:00 AM Eastern Daylight Time
-en America/New_York zoned generic => 1/15/2024, 7:00:00 AM ET
-en Europe/Vienna full => Monday, July 15, 2024 at 2:00:00 PM Central European Summer Time
-en Europe/Vienna long time => 1:00:00 PM GMT+1
-en Europe/Vienna zoned => 7/15/2024, 2:00:00 PM Central European Summer Time
-en Europe/Vienna zoned generic => 1/15/2024, 1:00:00 PM Austria Time
-en Australia/Lord_Howe full => Monday, July 15, 2024 at 10:30:00 PM Lord Howe Standard Time
-en Australia/Lord_Howe long time => 11:00:00 PM GMT+11
-en Australia/Lord_Howe zoned => 7/15/2024, 10:30:00 PM Lord Howe Standard Time
-en Australia/Lord_Howe zoned generic => 1/15/2024, 11:00:00 PM Lord Howe Island Time
-en Asia/Kolkata full => Monday, July 15, 2024 at 5:30:00 PM India Standard Time
-en Asia/Kolkata long time => 5:30:00 PM GMT+5:30
-en Asia/Kolkata zoned => 7/15/2024, 5:30:00 PM India Standard Time
-en Asia/Kolkata zoned generic => 1/15/2024, 5:30:00 PM India Time
-Vienna zoned long => 1/1/1970, 1:00:00 AM Central European Standard Time
-
-# 2. CLDR 48 changes which metazone a zone uses when, or a metazone's golden zone: Russia's regional
+# 1. CLDR 48 changes which metazone a zone uses when, or a metazone's golden zone: Russia's regional
 #    zones, Istanbul, Famagusta, the Caucasus and Central Asia, Monrovia and Palmer take another metazone
 #    or none, and the Hawaii-Aleutian metazone's golden zone is America/Adak, Pacific/Honolulu having a
 #    Hawaii metazone of its own (59 lines).
@@ -92,7 +73,7 @@ de Europe/Ulyanovsk 2024-07-15T12:00Z => GMT+4 | Samara-Normalzeit | Uljanowsk (
 de Europe/Volgograd 2024-01-15T12:00Z => GMT+3 | Moskauer Normalzeit | Wolgograd (Ortszeit) | Moskauer Normalzeit
 de Europe/Volgograd 2024-07-15T12:00Z => GMT+3 | Moskauer Normalzeit | Wolgograd (Ortszeit) | Moskauer Normalzeit
 
-# 3. CLDR 48 renames metazones and exemplar cities: West Africa has one name, West Africa Time, where
+# 2. CLDR 48 renames metazones and exemplar cities: West Africa has one name, West Africa Time, where
 #    CLDR 47 gave a generic, a standard and a daylight one; Hovd is Khovd, Qyzylorda Kyzylorda, Ponape
 #    Pohnpei; and cities take their own spelling or full name (São Paulo, Córdoba, Ürümqi, Aktau, the
 #    Antarctic stations, the Pacific islands and atolls) (199 lines).

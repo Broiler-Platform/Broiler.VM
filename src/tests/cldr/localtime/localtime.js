@@ -201,7 +201,8 @@ write('parsed', ['2027-07-01', '2027-07-01T00:00', '2027-07-01T00:00Z', '2027-07
   '5 Jul 50', ' 2020-07-02', '2020-07-02 10:20:30.5', '2020-02-30', '2 Jul 2020 10:20 (nobody reads this)', 'Fri, 01 Jan 2027 12:00:00 GMT +0100',
   'Fri, 01 Jan 2027 12:00:00 +01:00', 'Fri, 01 Jan 2027 12:00:00Z', '2020-07-02T10:20:30+0100', '2020-07-02T10:20:30.5Z', '2020-07-02 10:20 PST',
   'Jan 1 2027 12:00:00 CET', 'Jan 1 2027 12:00:00 tomorrow', '13/1/2020', '12:00:00Z', '20200102', 'nonsense', ''].forEach(function (text) {
-  write('text ' + JSON.stringify(text), Date.parse(text) + ' ' + Number(new Date(text)));
+  // U+202F goes by its name, for the check takes it and its escape for a blank in what Node wrote (JSD-0095).
+  write('text ' + JSON.stringify(text).replace('\u202f', '<U+202F>'), Date.parse(text) + ' ' + Number(new Date(text)));
 });
 
 // ---- and the same zone wherever a format is given none ----

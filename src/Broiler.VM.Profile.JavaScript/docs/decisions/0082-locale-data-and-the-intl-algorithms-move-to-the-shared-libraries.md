@@ -857,7 +857,9 @@ Three readings are fixed before any vector:
   divergence group does.
 - **(b) Date-time strings.** The reference's `format` writes U+0020 where ICU's pattern has U+202F, V8's own
   substitution. So a date-time vector's expected string is the concatenation of the reference's `formatToParts`
-  values, which keep U+202F. Node 22 is no witness for row T12.
+  values, which keep U+202F. Node 22 is no witness for row T12. *(Amended 2027-01-01: a date-time vector
+  carries U+0020 where ICU's pattern has U+202F or U+2009, as browsers write it, since corpus revision 50,
+  [JSD-0095](0095-dates-are-written-with-plain-spaces.md).)*
 - **(c) Rows the datasets do not reach.** The vectors carry rows U7 and U9, which no dataset line reaches. No
   correction of sections M, P or U moves a test262 verdict, so the datasets and the vectors are their only acceptance
   data.
@@ -970,6 +972,9 @@ space of the patterns before CLDR 42.
   quoted above holds of row T37's assertions, which the library's symbols answer; the file's verdict is lost to row
   T12's data. Broiler.JS's own records of the ruling, its bundle's rule revision among them, are made in Broiler.JS;
   this note is this record's alone.
+- *(Amended 2027-01-01: the owner's request of that day takes the ruling back for U+202F and U+2009 in a date.
+  The library writes U+0020 for both, which is the alternative below, and the file passes again in Broiler.JS,
+  [JSD-0095](0095-dates-are-written-with-plain-spaces.md).)*
 - **Not taken: "Plain space like V8".** The library, or Broiler.JS's adapter over it, would have written U+0020 before
   the day period, as V8 substitutes it for ICU's pattern, against the pinned data and part C's dates group.
 - **This family's verdicts are not affected.** This family fails that file today, in both variants and both forms, at
