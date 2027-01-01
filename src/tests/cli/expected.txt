@@ -1399,12 +1399,12 @@ runs/a-write-to-a-strings-own-index-is-refused.js|0|/ 0 TypeError,1 TypeError,2 
 # WHAT ONE ENGINE FUNCTION DOES BY CALLING ANOTHER IS COUNTED AS A CALL IS (JSC-359). A proxy over a proxy, an
 # array in an array or in itself, a function bound to a bound one and an iterator helper over a helper recursed in
 # the host without a count, and ended the process. In each form.
-runs/recursion-that-stays-in-the-engine.js|0|1 set true true x 1 defined true moved true closed x false {"x":1} 1 true 1 / RangeError
-runs/recursion-that-stays-in-the-engine.js|0|/ RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError false RangeError RangeError RangeError RangeError / RangeError RangeError RangeError
---no-ubc runs/recursion-that-stays-in-the-engine.js|0|1 set true true x 1 defined true moved true closed x false {"x":1} 1 true 1 / RangeError
---no-ubc runs/recursion-that-stays-in-the-engine.js|0|/ RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError false RangeError RangeError RangeError RangeError / RangeError RangeError RangeError
---native runs/recursion-that-stays-in-the-engine.js|0|1 set true true x 1 defined true moved true closed x false {"x":1} 1 true 1 / RangeError
---native runs/recursion-that-stays-in-the-engine.js|0|/ RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError false RangeError RangeError RangeError RangeError / RangeError RangeError RangeError
+runs/recursion-that-stays-in-the-engine.js|0|1 set true true x 1 defined true moved true closed x false {"x":1} 1 true 1 2 / RangeError
+runs/recursion-that-stays-in-the-engine.js|0|/ RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError false RangeError RangeError RangeError RangeError TypeError / RangeError RangeError RangeError
+--no-ubc runs/recursion-that-stays-in-the-engine.js|0|1 set true true x 1 defined true moved true closed x false {"x":1} 1 true 1 2 / RangeError
+--no-ubc runs/recursion-that-stays-in-the-engine.js|0|/ RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError false RangeError RangeError RangeError RangeError TypeError / RangeError RangeError RangeError
+--native runs/recursion-that-stays-in-the-engine.js|0|1 set true true x 1 defined true moved true closed x false {"x":1} 1 true 1 2 / RangeError
+--native runs/recursion-that-stays-in-the-engine.js|0|/ RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError RangeError false RangeError RangeError RangeError RangeError TypeError / RangeError RangeError RangeError
 --live-bytes 30000000 limits/a-chain-of-bindings-has-a-name-that-is-counted.js|5|bound f
 --live-bytes 30000000 limits/a-chain-of-bindings-has-a-name-that-is-counted.js|5|CeilingReached on LiveBytes
 

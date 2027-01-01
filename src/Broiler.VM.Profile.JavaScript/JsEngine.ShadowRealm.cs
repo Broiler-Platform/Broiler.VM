@@ -195,7 +195,7 @@ internal sealed partial class JsEngine
     /// back; every exception produced here is the wrapper's realm's, so one the target throws becomes
     /// a fresh <c>TypeError</c> of it.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=DA03D8
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=74CAB2
     // Broiler-Falsified-If: a wrapped function hands its target an object, answers its caller an object, or lets the target's exception cross
     // Broiler-Human:        PENDING
     private JsValue WrappedFunctionCall(JsObject target, JsValue thisValue, JsValue[] arguments)
@@ -210,7 +210,8 @@ internal sealed partial class JsEngine
         }
 
         var wrappedThis = GetWrappedValue(targetRealm, thisValue);
-        JsValue result;
+        var result = JsValue.Undefined;
+        var threw = false;
 
         try
         {
@@ -218,10 +219,14 @@ internal sealed partial class JsEngine
         }
         catch (JsThrow)
         {
-            return ThrowTypeError("a wrapped function's target threw an exception");
+            threw = true;
         }
 
-        return GetWrappedValue(callerRealm, result);
+        // From outside the `catch`, because the target may be a wrapped function too, and that one's target
+        // another (JSC-359).
+        return threw
+            ? ThrowTypeError("a wrapped function's target threw an exception")
+            : GetWrappedValue(callerRealm, result);
     }
 
     /// <summary>The specification's <c>ShadowRealmImportValue</c>.</summary>

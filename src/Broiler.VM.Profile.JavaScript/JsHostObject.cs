@@ -251,13 +251,14 @@ internal sealed class JsHostObject : JsObject
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=79BB0E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=6AFAD7
     // Broiler-Human:        PENDING
     internal override List<string> OwnPropertyNames()
     {
         var names = base.OwnPropertyNames();
-        IReadOnlyList<string> supported;
-        uint length;
+        IReadOnlyList<string> supported = [];
+        var length = 0u;
+        System.Exception? failed = null;
 
         try
         {
@@ -273,7 +274,12 @@ internal sealed class JsHostObject : JsObject
         }
         catch (System.Exception raised) when (IsHostRaised(raised))
         {
-            throw realm.HookRaised(raised);
+            failed = realm.HookRaised(raised);
+        }
+
+        if (failed is not null)
+        {
+            throw failed;
         }
 
         // INDEX KEYS FIRST AND IN ORDER, because that is where the language puts them and because
