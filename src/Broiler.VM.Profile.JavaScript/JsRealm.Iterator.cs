@@ -218,7 +218,7 @@ internal sealed partial class JsRealm
     /// <summary>
     /// Takes one step of an iterator of the engine's own that is in the middle of none, as its <c>next</c> does: false at its end, where <see cref="JsBuiltinIterator.Step"/> is gone from then on.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=267B8B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=3F265D
     // Broiler-Falsified-If: it charges for a step otherwise than the function does, or leaves the iterator in another state
     // Broiler-Human:        PENDING
     internal static bool TryStep(JsEngine engine, JsBuiltinIterator iterator, out JsValue value)
@@ -233,18 +233,20 @@ internal sealed partial class JsRealm
 
         iterator.Running = !iterator.Resumable;
         (bool Found, JsValue Value) answer;
+        var stepped = false;
 
         try
         {
             answer = step(engine);
-        }
-        catch (JsThrow) when (!iterator.Resumable)
-        {
-            iterator.Step = null;
-            throw;
+            stepped = true;
         }
         finally
         {
+            if (!stepped && !iterator.Resumable)
+            {
+                iterator.Step = null;
+            }
+
             iterator.Running = false;
         }
 

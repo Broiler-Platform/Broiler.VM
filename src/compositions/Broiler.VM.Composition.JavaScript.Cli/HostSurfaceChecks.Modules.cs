@@ -648,10 +648,11 @@ internal static partial class HostSurfaceChecks
         Dictionary<string, string> modules,
         Dictionary<string, string> scripts,
         System.Action<ModuleSession> body,
-        string[] expected)
+        string[] expected,
+        ModuleLane? lane = null)
     {
-        var lines = new List<string>();
-        var lane = new ModuleLane(lines);
+        lane ??= new ModuleLane([]);
+        var lines = lane.Lines;
 
         foreach (var (key, text) in modules)
         {
@@ -819,6 +820,9 @@ internal static partial class HostSurfaceChecks
             Failure ??= Run(instance, JavaScriptProfile.DrainEntryPoint);
         }
 
+        /// <summary>Drains a queue one of whose jobs is expected to throw, answering how that ended.</summary>
+        internal string DrainEnds() => Run(instance, JavaScriptProfile.DrainEntryPoint) ?? "normally";
+
         /// <summary>Records every request offered since the last call, in order.</summary>
         internal void RecordOffers()
         {
@@ -841,7 +845,7 @@ internal static partial class HostSurfaceChecks
     /// Anything else is not found. The provider answers module requests from the table and refuses
     /// every evaluation request, so the lane runs with guest evaluation forbidden.
     /// </remarks>
-    private sealed class ModuleLane(List<string> lines) : IJsHostSurface, IJsHostModuleLoader, IVmArtifactProvider
+    private class ModuleLane(List<string> lines) : IJsHostSurface, IJsHostModuleLoader, IVmArtifactProvider
     {
         internal List<string> Lines { get; } = lines;
 
@@ -868,7 +872,7 @@ internal static partial class HostSurfaceChecks
 
         public int Version => JavaScriptProfile.SourceProviderCapability.Version;
 
-        public void OnRealmCreated(JsHostRealm realm)
+        public virtual void OnRealmCreated(JsHostRealm realm)
         {
         }
 

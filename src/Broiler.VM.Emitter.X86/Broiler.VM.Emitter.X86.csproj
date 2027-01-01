@@ -5,7 +5,11 @@
     <AssemblyName>Broiler.VM.Emitter.X86</AssemblyName>
     <Description>The universal bytecode's machine-code emitter: x86-64 code for the word-plane instructions of any family, under the System V and Windows conventions, the same code rendered for arm64 instruction by instruction, a verifier that re-emits and compares, and the runner that executes it over the bytecode emitter's loop. It names no family and no language.</Description>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <IsPackable>false</IsPackable>
+
+    <!-- A package since 2026-12-31, by the owner's decision: a composition that runs a packaged family
+         in machine code names this emitter, as one that interprets it names the bytecode emitter. It
+         packs under its assembly name and declares no PackageId. -->
+    <IsPackable>true</IsPackable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>

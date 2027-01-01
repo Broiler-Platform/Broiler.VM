@@ -38,6 +38,10 @@ public enum VmCeilingSource
 }
 
 /// <summary>Whether an allowance is shared across a scope or refreshed per operation.</summary>
+/// <remarks>
+/// It is an allowance's to have, and says nothing of a ceiling, which is compared with what is live
+/// and is never consumed.
+/// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D220A9
 // Broiler-Human:        PENDING
 public enum VmAllowanceMode
@@ -46,6 +50,15 @@ public enum VmAllowanceMode
     Pooled = 0,
 
     /// <summary>A fresh allowance per operation.</summary>
+    /// <remarks>
+    /// Each verification, instantiation and invocation a host asks for may spend the whole of it; a load
+    /// a guest asks for spends what the operation it is part of has left, and a resumed operation goes on
+    /// with what it had left. So it bounds one operation and not what the runtime
+    /// spends in its life; a host that wants that bounded as well states it on the aggregate budget,
+    /// which is charged for every operation and is always pooled. An operation that spends it is
+    /// refused at the scope of the invocation, since an operation on another instance is admitted; its
+    /// own instance is faulted, as after any exhaustion.
+    /// </remarks>
     Replenishing = 1,
 }
 

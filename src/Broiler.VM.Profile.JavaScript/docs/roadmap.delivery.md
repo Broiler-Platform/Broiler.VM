@@ -1257,6 +1257,8 @@ gate and the ledger's row.
   the slice-manifest ingestion translator still declines both flags because that manifest has no
   shared memory. JSH-5, a growable block across agents, retention against the aggregate, JSD-0028's
   S2 rule and audit, and S5 remain ([JSC-267](roadmap.corrections.md#jsc-267)).*
+- *Observed 2026-12-31, unreviewed: JSH-5 is in the tree, and of what the note above lists the rest
+  remains ([JSC-358](roadmap.corrections.md#jsc-358)).*
 
 #### F7 — `Intl`
 

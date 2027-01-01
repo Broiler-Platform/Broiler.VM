@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   59
-// Annotated:        59/59
+// Relevant units:   60
+// Annotated:        60/60
 // Exempt:           49
-// Human-reviewed:   0/59
+// Human-reviewed:   0/60
 // IP risk:          Low
 // Security risk:    High
 // Criteria:         6/6
 // Resource impact:  2/10 max
-// Unverified:       59
+// Unverified:       60
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -873,14 +873,17 @@ internal sealed class JsClassElement
 // Broiler-Human:        PENDING
 internal sealed class JsBoundFunction : JsFunction
 {
+    private readonly bool constructor;
+
     /// <summary>Creates a bound function.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=8846C1
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=30F55C
     // Broiler-Human:        PENDING
     internal JsBoundFunction(JsObject? prototype, JsObject target, JsValue boundThis, JsValue[] boundArguments) : base(prototype, null)
     {
         Target = target;
         BoundThis = boundThis;
         BoundArguments = boundArguments;
+        constructor = target.IsConstructor;
     }
 
     /// <summary>The function the bound one calls.</summary>
@@ -899,9 +902,13 @@ internal sealed class JsBoundFunction : JsFunction
     internal JsValue[] BoundArguments { get; }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=35044D
+    /// <remarks>
+    /// Settled when the function is bound, as the specification settles <c>[[Construct]]</c>, and not asked of a
+    /// target that may be bound itself, and so on down a chain of any length (JSC-359).
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7CE68F
     // Broiler-Human:        PENDING
-    internal override bool IsConstructor => Target.IsConstructor;
+    internal override bool IsConstructor => constructor;
 }
 
 /// <summary>A primitive wrapped in an object: <c>new Number</c>, <c>new String</c>, <c>new Boolean</c>.</summary>

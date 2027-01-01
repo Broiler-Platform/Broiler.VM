@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   15
-// Annotated:        15/15
+// Relevant units:   16
+// Annotated:        16/16
 // Exempt:           0
-// Human-reviewed:   0/15
+// Human-reviewed:   0/16
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         8/8
+// Criteria:         9/9
 // Resource impact:  5/10 max
-// Unverified:       15
+// Unverified:       16
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -198,7 +198,7 @@ internal sealed partial class JsEngine
     /// reaction, so nothing here blocks.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=AC10E7
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=E142C5
     // Broiler-Falsified-If: a module body runs twice in one realm, runs before a module it requests has finished, or a module that does not depend on an awaiting module waits for it
     // Broiler-Human:        PENDING
     private JsPromiseObject EvaluateModule(JsModuleInstance module)
@@ -240,6 +240,7 @@ internal sealed partial class JsEngine
                 Charge(FuelPerInstruction);
                 member.State = JsModuleState.Evaluated;
                 member.EvaluationError = failure;
+                member.Context = null;
             }
 
             Realm.SettleAsyncPromise(this, capability, failure, rejected: true);
@@ -261,7 +262,7 @@ internal sealed partial class JsEngine
     /// every member's <see cref="JsModuleInstance.CycleRoot"/> when the component is complete; a
     /// module that depends on a finished component waits on that root, never on the member.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=A87EA4
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=7A5C10
     // Broiler-Falsified-If: a module body runs before every module it requests has run or started, or a module waiting on async dependencies runs before they finish
     // Broiler-Human:        PENDING
     private bool InnerModuleEvaluation(JsModuleInstance module, List<JsModuleInstance> stack, ref int index, out JsValue failure)
@@ -340,6 +341,10 @@ internal sealed partial class JsEngine
             if (module.PendingAsyncDependencies == 0)
             {
                 ExecuteAsyncModule(module);
+            }
+            else
+            {
+                module.Context = CaptureJobContext();
             }
         }
         else if (!ExecuteModule(module, out failure))
@@ -462,10 +467,37 @@ internal sealed partial class JsEngine
     }
 
     /// <summary>
+    /// Has what waits for <paramref name="module"/> go on waiting, when the module was released and the
+    /// embedder left its body out.
+    /// </summary>
+    /// <remarks>
+    /// Gathering counted a synchronous module as finished before it had run, and released what waited
+    /// for it along with it. One that never runs is still waited for, now and when whatever else an
+    /// ancestor waits for has finished, so the count goes back. The walk's order has a module before
+    /// those that wait for it, so an ancestor released with it is met later, with its count above none.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=B7CF0F
+    // Broiler-Falsified-If: a module runs that waits for one the embedder left out
+    // Broiler-Human:        PENDING
+    private void HoldBackAncestors(JsModuleInstance module)
+    {
+        if (module.HasTla || module.AsyncParentModules is not { } parents)
+        {
+            return;
+        }
+
+        foreach (var parent in parents)
+        {
+            Charge(FuelPerInstruction);
+            parent.PendingAsyncDependencies++;
+        }
+    }
+
+    /// <summary>
     /// The specification's <c>AsyncModuleExecutionFulfilled</c>: finishes a module whose async
     /// evaluation completed, and runs or starts what that releases, in walk order.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=665B2E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=3283DF
     // Broiler-Falsified-If: the modules one completion releases run in an order other than the one the walk reached them in, or a module runs while something it waits on has not finished
     // Broiler-Human:        PENDING
     private void AsyncModuleExecutionFulfilled(JsModuleInstance module)
@@ -500,11 +532,48 @@ internal sealed partial class JsEngine
                     continue;
                 }
 
+                // THIS IS THE JOB OF THE MODULE THAT FINISHED, and what it releases may be somebody
+                // else's: each body runs in the context its own evaluation reached it in.
+                var context = next.Context;
+                next.Context = null;
+
+                var ran = false;
+                var threw = false;
+                var failure = JsValue.Undefined;
+
+                try
+                {
+                    ran = next.PendingAsyncDependencies == 0 && RunInJobContext(context, () =>
+                    {
+                        if (next.HasTla)
+                        {
+                            ExecuteAsyncModule(next);
+                        }
+                        else
+                        {
+                            threw = !ExecuteModule(next, out failure);
+                        }
+                    });
+                }
+                catch (JsThrow raised)
+                {
+                    // WHAT THE EMBEDDER RAISES IS WHAT THE BODY THREW, as it is what a job threw.
+                    AsyncModuleExecutionRejected(next, raised.Value);
+                    continue;
+                }
+
+                if (!ran)
+                {
+                    HoldBackAncestors(next);
+                    continue;
+                }
+
                 if (next.HasTla)
                 {
-                    ExecuteAsyncModule(next);
+                    continue;
                 }
-                else if (!ExecuteModule(next, out var failure))
+
+                if (threw)
                 {
                     AsyncModuleExecutionRejected(next, failure);
                 }
@@ -531,7 +600,7 @@ internal sealed partial class JsEngine
     /// The specification's <c>AsyncModuleExecutionRejected</c>: fails a module whose async
     /// evaluation threw, and every module waiting on it, with the same value.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=140497
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=C99045
     // Broiler-Falsified-If: a module that waits on one whose async evaluation threw later runs, or a module not waiting on it is failed
     // Broiler-Human:        PENDING
     private void AsyncModuleExecutionRejected(JsModuleInstance module, JsValue error)
@@ -546,6 +615,7 @@ internal sealed partial class JsEngine
         module.EvaluationError = error;
         module.State = JsModuleState.Evaluated;
         module.AsyncEvaluationOrder = JsModuleInstance.AsyncEvaluationDone;
+        module.Context = null;
 
         if (module.TopLevelCapability is { } capability)
         {

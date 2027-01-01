@@ -196,7 +196,14 @@ rather than a decision record.
 | [JSC-351](#jsc-351) | that the machine-code form leaves the matching of regular expressions to a library | The form writes a pattern's own code, from the program that library compiles it to ([JSD-0093](decisions/0093-a-patterns-own-machine-code.md)) | Stage NAT-10 of the native execution roadmap, started by the owner on 2026-12-30 |
 | [JSC-352](#jsc-352) | that the profile and its compiler name a version of `Broiler.Regex` that is not published | They name the published `0.1.0-preview.7`, of the same source | The owner published it on 2026-12-30 |
 | [JSC-355](#jsc-355) | that the shared stream's four packages are `0.1.0-preview.14`, from Broiler.JS | They are `0.1.0-preview.16`, from Broiler.ECMAScript, the repository the libraries moved to; no answer of this profile moves | The owner asked for the move on 2026-12-30 |
-| [JSC-359](#jsc-359) | that a program stopped for want of fuel had done the same in every form | It could have printed a line more in the universal forms, on fuel it did not have; what has run is paid for now before anybody can see what it did | Found on 2026-12-31 by looking for the smallest fuel each line of a program appears on |
+| [JSC-356](#jsc-356) | that the exotic object's named property is not writable, and that a guest assignment therefore shadows the handler | It is writable, so each assignment is offered to the handler; one it declines makes the property that shadows the name | [JSD-0024](decisions/0024-the-in-realm-host-surface.md), JSH-2's own gate; the owner's request of 2026-12-31 |
+| [JSC-357](#jsc-357) | that the seam's view of the job queue is a queued host job, the question whether one is pending, and a promise a host settles | Also which of the embedder's contexts a guest's job runs in, for an embedder whose realm serves several documents | [JSD-0024](decisions/0024-the-in-realm-host-surface.md) section 21; the owner's request of 2026-12-31 |
+| [JSC-358](#jsc-358) | that every invocation runs on a guest thread of its own, started for it | An instance keeps its thread from one invocation to the next while they keep coming | [JSH-5](roadmap.hosting.md#jsh-5---one-guest-thread-per-instance); the owner's request of 2026-12-31 |
+| [JSC-359](#jsc-359) | that a built-in's own recursion is bounded by what it is charged, and that a built-in or the host seam may throw again inside the `catch` it caught in | Each level of it is counted as a call is, and a throw goes on from outside the `catch` | [JSC-85](#jsc-85) and [JSC-97](#jsc-97), which found the same two ends of a process elsewhere; the owner's request of 2027-01-01 |
+| [JSC-360](#jsc-360) | that the end of an operation is raised again once its step has ended, where host code swallowed it | It is raised again when that host code returns, as `JsHostTerminatedException` promises | `JsHostTerminatedException`'s own contract; the owner's request of 2027-01-01 |
+| [JSC-361](#jsc-361) | that a split is charged the rest of its text for every piece | It is charged the text it reads | the owner's request of 2027-01-01 |
+| [JSC-362](#jsc-362) | that the nesting bound a composition states reaches its scripts and modules, and that `eval` and a dynamic function keep the default | It can be stated for whatever is compiled | `SliceParseOptions.MaximumNestingDepth`; the owner's request of 2027-01-01 |
+| [JSC-363](#jsc-363) | that a program stopped for want of fuel had done the same in every form | It could have printed a line more in the universal forms, on fuel it did not have; what has run is paid for now before anybody can see what it did | Found on 2026-12-31 by looking for the smallest fuel each line of a program appears on |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14920,7 +14927,110 @@ taken again as bundle [JS-10-024](evidence/js-10-024/README.md).
 
 **Authority and date.** The publication by Broiler.ECMAScript's run 52566271002, and the owner's direction of 2026-12-30, "Move Broiler.VM to Broiler.ECMAScript 0.1.0-preview.16".
 
+### JSC-356
+
+**Where:** [the hosting roadmap's section 4](roadmap.hosting.md#4-the-routes-this-document-takes-without-a-decision), its fourth route; the last clause of [JSH-2](roadmap.hosting.md#jsh-2---the-property-operations-the-seam-still-lacks)'s gate; and `JsHostObject`, which every form's writes reach.
+
+**What they said.** That what a handler answered is installed as not writable, "so a guest assignment creates an ordinary own property that shadows the handler from then on". It created nothing. The engine refuses a write to an own property that is not writable before it writes, silently in sloppy code and with a `TypeError` in
+strict code, and the offer to the handler is made in the write. So a handler was offered the first assignment to a name, while nothing answered it yet, and no other: a style declaration, which answers every name it knows, was offered none, and a storage area kept the first value it was given.
+The check of JSH-2's clause wrote once.
+
+**What replaced it.** The named property is writable. Every assignment to it is offered to `IJsHostExotic.TrySetNamed`, by `=`, `Reflect.set` or a `Proxy` without a trap of its own, and one the handler declines is the ordinary assignment the interface promises: an own property that shadows the name until it is deleted.
+An object that inherits from the host object takes its own property, as WebIDL's `[[Set]]` has it. The `--host-surface` lane's page checks hold it, in the profile's own container, in universal bytecode and in its machine code.
+
+**What it does not change.** The order of a read, or that a name the object's own storage holds is never offered. An element answered by index stays read-only, because an index is not offered. A descriptor read off a handler's name now says `writable: true`, which is what an assignment to it does.
+
+**Authority and date.** `IJsHostExotic.TrySetNamed`'s own contract, which JSeal's `IJsExotic.TrySetNamed` shares; JSH-2's gate, "an assignment to a writable named property read back through the handler rather than through a shadow"; the owner's request of 2026-12-31.
+
+### JSC-357
+
+**Where:** [JSH-3](roadmap.hosting.md#jsh-3---jobs-and-promises-on-the-seam)'s delivery and its account of what the queue needs on the seam; and the engine's job queue, `JsEngine.EnqueueJob` and `JsEngine.CallJob`.
+
+**What they said.** That a DOM-shaped embedder needs three things of the queue: a host job in it, the question whether a job is pending, and a promise it can settle. The queue kept the script or module that was active when a job was queued, for that job's `import()`, and nothing of the embedder's.
+
+**What replaced it.** An embedder may also answer for the context a job runs in. Its surface implements `IJsHostJobContexts`: it is asked for a context when the guest registers a callback, and handed the context with the job when the job is due, to run it or to leave it out. An embedder with one realm for a page and
+its frames could not do without it: a frame's `await` resumed as the page, and so did a module its `import()` had asked for. [JSD-0024 section 21](decisions/0024-the-in-realm-host-surface.md#21-amendment-of-2026-12-31-a-job-runs-in-the-embedders-context-its-callback-was-registered-in) states which jobs, whose context, and what it charges.
+
+**What it does not change.** The order of the queue, or who drains it. A composition whose surface does not implement the interface runs every job as it did and is charged what it was. Two things are different for it all the same. A defect that ends a turn or an installation is reported as a contract violation, as it is from every other entry, and no longer as a spent allowance.
+And a module that throws as it is started, after another's end released it, fails by itself: the throw used to end the release, and the modules released with it never ran. That takes an `await` whose operand is a promise with a `constructor` that throws, which this engine throws out of the body and the language throws into it; that is not repaired here.
+
+**Authority and date.** ECMA-262's `HostMakeJobCallback` and `HostCallJobCallback`; JSD-0024 section 21; the owner's request of 2026-12-31.
+
+### JSC-358
+
+**Where:** [JSH-5](roadmap.hosting.md#jsh-5---one-guest-thread-per-instance), which had not been started; the remark on `JsExecution.GuestStackBytes`; and `JsExecution`, whose three ways into the guest each started a thread.
+
+**What they said.** "A thread per invocation rather than one per instance": a parked thread is a resource held while doing nothing, and a fresh one costs a fraction of a millisecond against a program that runs for milliseconds at least.
+
+**What replaced it.** An embedder that dispatches many small events is invoked for microseconds, and paid for a thread each time. `JsGuestThread` keeps an instance's thread between invocations: from the sixteenth on, for a tenth of a second with nothing to run, and for a thousand and twenty-four invocations at most. Each body runs in
+the execution context captured from its own caller, so an invocation is charged for itself, and a thread that waits holds nothing of the instance. The stage's section says how its gate is met.
+
+**What it does not change.** The size of the stack, or what it is measured against. That guest code runs on a thread of this profile's and not on the caller's, so host functions are called there, inside the step. An embedder could not rely on that thread being the one that ran the invocation before, and cannot rely on its being
+another: what it keeps in a thread's own storage may be there the next time or not. A compilation still has a thread of its own.
+
+**Authority and date.** JSH-5's own terms; the owner's request of 2026-12-31.
+
 ### JSC-359
+
+**Where:** the remark on `JsRealm.ArrayFlattenInto`; `JsProxy`'s internal methods, `OrdinaryHasInstance`, `JsBoundFunction` and `Function.prototype.bind`; and every place where a built-in or `JsHostRealm` catches a throw to do something first and throws it, or what it stands for, again.
+
+**What they said.** That a recursion "charged per element" ends with the instruction budget, and nothing at all of the others. Three things were wrong with that, and each ended the process, which no guest can catch and no host can answer for.
+
+*Recursion that is not a call was not counted.* `const a = []; a[0] = a; a.flat(Infinity)` is one line, and the stack was spent at the four hundred thousandth level with most of the budget left. So was it by any internal method of a proxy over a proxy over a proxy, and by `instanceof` and `new` through a function bound that often.
+
+*A throw made inside a `catch` is dispatched on top of the one that was caught.* JSC-97 found it in the executor and repaired it there. A built-in that closes an iterator and throws on did the same, and so did the seam, which makes a guest's throw into the embedder's and back. Nothing gives that stack back until a `catch` is left. Between two functions of the guest something does, in
+machine code; in the interpreted forms nothing did, so a function that reached itself through a host function of an embedder with layers of its own ended the process where it was owed a `RangeError`. In every form, a chain of iterator helpers did.
+
+*A bound function's name was not counted.* It is six characters longer with every binding, each function keeps its own, and a chain of a few hundred thousand holds more than a machine has.
+
+**What replaced it.** `JsEngine.Deeper` takes one level of the call stack for a step of such recursion and gives it back at its end, with the two backstops a call has: the counted bound's `RangeError`, which a guest may catch, and the host's ceiling. The internal methods of a proxy take it, and so do `flat` and `instanceof` through a bound function.
+What a bound function constructs is settled when it is bound, as the specification settles `[[Construct]]`. A throw goes on from outside the `catch` wherever one of these functions can come to call another. A bound name longer than 256 characters is charged and counted as memory held.
+
+*How the places were found.* The compiled profile was searched for every cycle of its call graph, through delegates as well, that no guard of a call breaks; twenty-three were. The others are bounded by something else: JSON by a depth of its own, modules and scopes by the program, a merge sort by a logarithm.
+
+**What it does not change.** What a program answers that stays within six thousand levels, calls and these together. Other engines have a bound of their own here, and the number is not the language's. Strings in general are still not counted as memory held, so a program can still hold more of them than a machine has.
+
+**Authority and date.** JSC-85's rule that a refusal is an answer and a process that is gone is none; the command-line suite's case `recursion-that-stays-in-the-engine.js` and the host-surface lane's unwinding checks, in each form; the owner's request of 2027-01-01.
+
+### JSC-360
+
+**Where:** `JsHostRealm`, where a host body, a job, a loader and the hooks of an exotic object return to the guest.
+
+**What was said.** `JsHostTerminatedException` promises that "the profile's own frame raises it again when the host body returns". Only the end of the step did, and a job run in an embedder's context. In between the guest went on until its next charge was refused, and every host function it called in that time ran, though the operation was over: an embedder that
+catches everything around a listener let the script after it act on the document.
+
+**What replaced it.** Each of those places raises the latched abort as soon as host code returns.
+
+**What it does not change.** How the operation is reported to end, or what host code may do with the exception: release what it holds. A check of section 21's refusals had recorded the line a script printed after such a return, and no longer does.
+
+**Authority and date.** `JsHostTerminatedException`'s contract; the host-surface lane's unwinding checks, in each form; the owner's request of 2027-01-01.
+
+### JSC-361
+
+**Where:** `JsRealm.RegExpSplitText`, which is `String.prototype.split` with a string.
+
+**What it did.** For every piece it charged the whole rest of the text, though it read only as far as the next separator. Splitting cost the square of the text: three hundred thousand characters in thirty thousand lines took more than four thousand million units, and half a megabyte of lines more than the ten thousand million a browser grants one task.
+
+**What replaced it.** It charges the text it read, once the separator is found. The search itself is one pass over text that is already held.
+
+**What it does not change.** The pieces, or the charge of a text with one separator or none. A split by a regular expression was charged by the match, and is.
+
+**Authority and date.** The command-line suite's case `a-split-of-many-lines.js`; the owner's request of 2027-01-01.
+
+### JSC-362
+
+**Where:** `SliceParseOptions.MaximumNestingDepth`, `JsFrontend.CheckDynamicFunction`, and the command line's `--max-depth`.
+
+**What they said.** That an embedder states the bound, one to 512, where it builds the options. It builds them for a script and for a module. The options of an `eval` are built by the request's reader, hold what the calling site permits, and had no way to take another bound; the two texts of a dynamic function were checked under the default whatever the options said.
+So a page whose scripts may nest 512 deep could evaluate nothing deeper than 64: twenty functions in each other, or sixty branches of an `else if`.
+
+**What replaced it.** The property can be set where options are copied, `options with { MaximumNestingDepth = … }`, within the same range, and a dynamic function's texts are held to the bound of its unit. The command line applies `--max-depth` to what a program evaluates.
+
+**What it does not change.** The default, for anything: it is still 64 where nobody states another.
+
+**Authority and date.** The command-line suite's case `an-evaluation-nested-past-the-default.js`; the owner's request of 2027-01-01.
+
+### JSC-363
 
 **Where:** how the universal forms charge fuel, `JsEngine.Metering`, `JsEngine.Rows` and `JsEngine.CellRun`; and what [the native execution ledger](../../../docs/native-execution.status.md#readings-and-departures) reads of it, that fuel is charged late and nobody can tell.
 

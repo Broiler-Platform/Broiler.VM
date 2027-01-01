@@ -210,17 +210,18 @@ internal sealed partial class JsEngine
 
     /// <summary>
     /// Completes an import an embedder deferred: loads through the mediator now, and settles the
-    /// import's promise when the graph is finished.
+    /// import's promise when the graph is finished. The graph is evaluated in
+    /// <paramref name="context"/>, which the <c>import()</c> ran in.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=DD5620
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=A17F66
     // Broiler-Falsified-If: a deferred import settles other than through the job queue, or a failure escapes as a throw
     // Broiler-Human:        PENDING
-    internal void CompleteImport(string referrer, string specifier, JsPromiseObject promise)
+    internal void CompleteImport(string referrer, string specifier, JsPromiseObject promise, object? context)
     {
         try
         {
             var found = MediatedModule(referrer, specifier);
-            EvaluateInto(found.Program, found.Index, promise, settleWithNamespace: true);
+            RegisterIn(context, () => EvaluateInto(found.Program, found.Index, promise, settleWithNamespace: true));
         }
         catch (JsThrow thrown)
         {

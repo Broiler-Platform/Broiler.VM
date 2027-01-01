@@ -55,7 +55,7 @@ internal sealed partial class JsRealm
     internal JsValue IntrinsicArrayToString { get; private set; }
 
     /// <summary>Builds <c>Array</c>, its statics and <c>Array.prototype</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=BEFA56
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=7FA48A
     // Broiler-Human:        PENDING
     private void SetupArray()
     {
@@ -140,6 +140,8 @@ internal sealed partial class JsRealm
                     // A THROW FROM THE MAPPER OR FROM THE DEFINITION CLOSES THE ITERATOR, which
                     // is `IfAbruptCloseIterator`; one from the step itself has already marked the
                     // record done and is not closed.
+                    JsThrow? failed = null;
+
                     try
                     {
                         if (index >= ArrayMaxSafeLength)
@@ -153,10 +155,15 @@ internal sealed partial class JsRealm
 
                         ArrayCreateDataAt(engine, result, index, element);
                     }
-                    catch (JsThrow)
+                    catch (JsThrow thrown)
                     {
                         engine.CloseIteratorQuietly(iterator);
-                        throw;
+                        failed = thrown;
+                    }
+
+                    if (failed is not null)
+                    {
+                        throw failed;
                     }
 
                     index++;
@@ -546,17 +553,20 @@ internal sealed partial class JsRealm
     /// <c>FlattenIntoArray</c>, answering the next index to write.
     /// </summary>
     /// <remarks>
-    /// <b>It recurses on the CLR stack and the depth a guest can ask for is unbounded</b>, so the
-    /// recursion is charged per element rather than per array: a guest handing this a
-    /// deeply self-nesting structure meets the instruction budget on the way down. The alternative
-    /// - an explicit worklist - would be immune to that, and would also make the mapper's argument
-    /// order harder to keep right for no behaviour a program can see.
+    /// <b>It recurses on the CLR stack and the depth a guest can ask for is unbounded</b>, so each
+    /// Array is a level of the call stack (<see cref="JsEngine.Deeper"/>): one that holds itself ends
+    /// in a <c>RangeError</c>, as it does in every engine. Until 2027-01-01 the recursion was only
+    /// charged, per element, and the stack was spent long before the instruction budget (JSC-359). The
+    /// alternative - an explicit worklist - would need no bound, and would also make the mapper's
+    /// argument order harder to keep right for no behaviour a program can see.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=871EB9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=5829A0
     // Broiler-Human:        PENDING
     private static double ArrayFlattenInto(JsEngine engine, JsValue source, double length, double depth, JsValue into,
         double written, JsValue mapper, JsValue thisArg)
     {
+        using var level = engine.Deeper();
+
         for (double at = 0; at < length; at++)
         {
             engine.Charge(1);

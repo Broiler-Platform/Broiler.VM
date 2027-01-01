@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   8
-// Annotated:        8/8
+// Relevant units:   9
+// Annotated:        9/9
 // Exempt:           3
-// Human-reviewed:   0/8
+// Human-reviewed:   0/9
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  2/10 max
-// Unverified:       8
+// Unverified:       9
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -36,6 +36,11 @@ internal sealed partial class JsRealm
     private const string FunctionConstructorRefusal =
         "Function: this realm's composition did not admit broiler.javascript.dynamic, so no " +
         "source is turned into code at run time";
+
+    /// <summary>The longest name of a bound function that is not charged or counted.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=41860F
+    // Broiler-Human:        PENDING
+    private const int BoundNameUncounted = 256;
 
     /// <summary>
     /// <c>Function.prototype[Symbol.hasInstance]</c>, which <c>instanceof</c> recognises so that the
@@ -67,7 +72,7 @@ internal sealed partial class JsRealm
     internal JsObject LegacyArgumentsGetter { get; private set; } = null!;
 
     /// <summary>Builds <c>Function.prototype</c>'s members and the refused <c>Function</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=0F3B57
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=DC9282
     // Broiler-Human:        PENDING
     private void SetupFunction()
     {
@@ -142,10 +147,21 @@ internal sealed partial class JsRealm
             var arity = length >= int.MaxValue ? int.MaxValue : (int)length;
 
             var targetName = engine.GetProperty(thisValue, "name");
+            var name = "bound " + (targetName.IsString ? targetName.AsString() : string.Empty);
+
+            // A NAME GROWS WITH EVERY BINDING IT HAS BEEN THROUGH, and each function keeps its own. A
+            // chain of a few hundred thousand held more than a machine has, and nothing counted any of
+            // it (JSC-359). A name no longer than a function is large is not counted either: the
+            // function is not.
+            if (name.Length > BoundNameUncounted)
+            {
+                engine.ChargeText(name.Length);
+                engine.Retain((ulong)name.Length * sizeof(char));
+            }
 
             var bound = new JsBoundFunction(functionPrototype, target, boundThis, boundArguments)
             {
-                FunctionName = "bound " + (targetName.IsString ? targetName.AsString() : string.Empty),
+                FunctionName = name,
                 DeclaredArity = arity,
             };
 

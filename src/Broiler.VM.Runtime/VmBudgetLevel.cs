@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   12
-// Annotated:        12/12
-// Exempt:           4
-// Human-reviewed:   0/12
+// Relevant units:   16
+// Annotated:        16/16
+// Exempt:           6
+// Human-reviewed:   0/16
 // IP risk:          Low
 // Security risk:    Medium
-// Criteria:         1/0
+// Criteria:         2/0
 // Resource impact:  1/10 max
-// Unverified:       12
+// Unverified:       16
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -34,14 +34,16 @@ internal sealed class VmBudgetLevel
 {
     private readonly ulong[] ceilings;
     private readonly ulong[] consumed = new ulong[VmBudgetDimensions.Count];
+    private readonly uint replenishing;
 
-    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Medium; Resources=1; Fingerprint=977CB8
+    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Medium; Resources=1; Fingerprint=99B147
     // Broiler-Falsified-If: a level at another scope carries a table, so two tables describe one runtime's fuel
     // Broiler-Human:        PENDING
-    internal VmBudgetLevel(VmBudgetScope scope, ulong[] ceilings)
+    internal VmBudgetLevel(VmBudgetScope scope, ulong[] ceilings, uint replenishing = 0)
     {
         Scope = scope;
         this.ceilings = ceilings;
+        this.replenishing = replenishing;
 
         // The table describes one runtime, and a runtime has exactly one runtime-scope level. It
         // hangs here rather than on the runtime because it is the meters that reach it, and a meter
@@ -50,6 +52,12 @@ internal sealed class VmBudgetLevel
     }
 
     internal VmBudgetScope Scope { get; }
+
+    /// <summary>
+    /// The allowances every operation is given afresh, one bit a dimension: fixed for a runtime when
+    /// it is created, and for an instance when it is instantiated, from its runtime's.
+    /// </summary>
+    internal uint Replenishing => replenishing;
 
     /// <summary>
     /// On a runtime-scope level, the fuel blocks outstanding against that runtime. Null at every
@@ -65,20 +73,63 @@ internal sealed class VmBudgetLevel
     // Broiler-Human:        PENDING
     internal ulong Consumed(VmBudgetDimension dimension) => consumed[(int)dimension];
 
-    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Medium; Resources=0; Fingerprint=E1E12C
+    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Medium; Resources=0; Fingerprint=E64385
     // Broiler-Human:        PENDING
-    internal ulong Remaining(VmBudgetDimension dimension)
+    internal ulong Remaining(VmBudgetDimension dimension) =>
+        RemainingOf(ceilings, consumed, replenishing, dimension);
+
+    /// <summary>
+    /// What is left of <paramref name="dimension"/> at a level, for the level and for a snapshot of
+    /// one, so that a host is told what a charge would be told.
+    /// </summary>
+    /// <remarks>
+    /// <b>A replenishing allowance is not drawn down here.</b> The counter an operation spends is the
+    /// one at its own invocation level, which is built full for every operation and by nothing else;
+    /// the levels above it say how much one operation may be given, which is what is left at them
+    /// whatever has been spent. What has been spent is still counted, for a host to read.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Medium; Resources=0; Fingerprint=5E734A
+    // Broiler-Falsified-If: a pooled allowance reads as unspent, or what one operation spent of a replenishing one is refused to the next
+    // Broiler-Human:        PENDING
+    internal static ulong RemainingOf(
+        ulong[] ceilings, ulong[] consumed, uint replenishing, VmBudgetDimension dimension)
     {
         var ceiling = ceilings[(int)dimension];
+
+        if ((replenishing & Bit(dimension)) != 0)
+        {
+            return ceiling;
+        }
+
         var used = consumed[(int)dimension];
         return used >= ceiling ? 0 : ceiling - used;
     }
 
+    /// <summary>The bit <paramref name="dimension"/> has in a set of replenishing allowances.</summary>
+    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Low; Resources=0; Fingerprint=6FE79D
+    // Broiler-Human:        PENDING
+    internal static uint Bit(VmBudgetDimension dimension) => 1U << (int)dimension;
+
     /// <summary>Whether <paramref name="amount"/> would fit. It does not commit anything.</summary>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Medium; Resources=0; Fingerprint=784BD0
+    /// <remarks>
+    /// Every amount of a replenishing allowance fits here, one larger than the whole of it included:
+    /// the invocation's own level holds no more than this one gives and refuses it, and it is the
+    /// invocation that has run out.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Medium; Resources=0; Fingerprint=4EACE8
     // Broiler-Human:        PENDING
     internal bool Admits(VmBudgetDimension dimension, ulong amount) =>
-        amount <= Remaining(dimension);
+        Replenishes(dimension) || amount <= Remaining(dimension);
+
+    /// <summary>Whether nothing of <paramref name="dimension"/> is left here for any operation.</summary>
+    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Medium; Resources=0; Fingerprint=F8AC46
+    // Broiler-Human:        PENDING
+    internal bool IsSpent(VmBudgetDimension dimension) =>
+        !Replenishes(dimension) && Remaining(dimension) == 0;
+
+    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Low; Resources=0; Fingerprint=0AEDC5
+    // Broiler-Human:        PENDING
+    private bool Replenishes(VmBudgetDimension dimension) => (replenishing & Bit(dimension)) != 0;
 
     /// <summary>Commits a charge that <see cref="Admits"/> has already cleared.</summary>
     // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Medium; Resources=0; Fingerprint=DFD2E3
@@ -103,10 +154,10 @@ internal sealed class VmBudgetLevel
         consumed[(int)dimension] = amount >= used ? 0 : used - amount;
     }
 
-    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Low; Resources=1; Fingerprint=BC1A25
+    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Low; Resources=1; Fingerprint=01D5A7
     // Broiler-Human:        PENDING
     internal VmBudgetSnapshot Snapshot() =>
-        new(Scope, (ulong[])consumed.Clone(), (ulong[])ceilings.Clone());
+        new(Scope, (ulong[])consumed.Clone(), (ulong[])ceilings.Clone(), replenishing);
 
     // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Low; Resources=1; Fingerprint=E0F700
     // Broiler-Human:        PENDING

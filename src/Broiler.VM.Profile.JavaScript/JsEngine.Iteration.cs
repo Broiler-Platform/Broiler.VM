@@ -129,7 +129,7 @@ internal sealed partial class JsEngine
     /// send: an iterator written in the guest can see the difference in its own
     /// <c>arguments.length</c>.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=9EFD79
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=A0924C
     // Broiler-Human:        PENDING
     internal bool TryIterateNext(JsIteratorRecord record, JsValue[] sent, out JsValue value, out JsValue completed, bool wantsCompleted = false)
     {
@@ -142,44 +142,8 @@ internal sealed partial class JsEngine
         }
 
         Charge(2);
-
-        if (IsOwnStep(record) && TryPayCalls(1))
-        {
-            // NOBODY CAN TELL THAT THE ENGINE'S OWN `next` WAS NOT CALLED, or that the object it would have answered with was never made: it is new, and only read here.
-            try
-            {
-                if (StepsOwn(record, out value))
-                {
-                    return true;
-                }
-            }
-            catch (JsThrow)
-            {
-                record.Done = record.Over = true;
-                throw;
-            }
-
-            record.Done = record.Over = true;
-            return false;
-        }
-
-        JsValue result;
-
-        try
-        {
-            result = Call(record.Next, record.Iterator, sent);
-        }
-        catch (JsThrow)
-        {
-            record.Done = true;
-            throw;
-        }
-
-        if (!result.IsObject)
-        {
-            record.Done = true;
-            ThrowTypeError("Iterator result " + Describe(result) + " is not an object");
-        }
+        var own = IsOwnStep(record) && TryPayCalls(1);
+        JsThrow failed;
 
         // THE `value` OF A DONE RESULT IS READ ONLY BY A CALLER THAT WANTS IT, which is one: the
         // `yield*` delegation, whose own value is the inner iterator's return value. Reading it for
@@ -193,6 +157,25 @@ internal sealed partial class JsEngine
         // code the language never runs there.
         try
         {
+            if (own)
+            {
+                // NOBODY CAN TELL THAT THE ENGINE'S OWN `next` WAS NOT CALLED, or that the object it would have answered with was never made: it is new, and only read here.
+                if (StepsOwn(record, out value))
+                {
+                    return true;
+                }
+
+                record.Done = record.Over = true;
+                return false;
+            }
+
+            var result = Call(record.Next, record.Iterator, sent);
+
+            if (!result.IsObject)
+            {
+                ThrowTypeError("Iterator result " + Describe(result) + " is not an object");
+            }
+
             if (GetProperty(result, "done").ToBooleanValue())
             {
                 record.Done = true;
@@ -206,14 +189,20 @@ internal sealed partial class JsEngine
             }
 
             value = GetProperty(result, "value");
+            return true;
         }
-        catch (JsThrow)
+        catch (JsThrow thrown)
         {
             record.Done = true;
-            throw;
+            record.Over |= own;
+            failed = thrown;
         }
 
-        return true;
+        // IT GOES ON FROM HERE AND NOT FROM THE `catch`. A throw made inside one is dispatched on top of
+        // the dispatch that was caught, and the stack of that is given back only when the `catch` is left
+        // (JSC-97). Engine and host functions that call each other have no guest's frame between them to
+        // leave it for them, and a few thousand of them on top of each other ended the process (JSC-359).
+        throw failed;
     }
 
     /// <summary>

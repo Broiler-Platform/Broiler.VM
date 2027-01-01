@@ -558,7 +558,7 @@ internal sealed class VmMeter : IVmMeter, IVmBoundedAllocationMeter
     /// And a refusal writes nothing, so a profile that ignores it and polls again is refused again.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Medium; Resources=1; Fingerprint=C52C71
+    // Broiler-AI:           Origin=AI; Spec=ADR-0007; IP=Low; Security=Medium; Resources=1; Fingerprint=AB5327
     // Broiler-Falsified-If: a poll decides the bound without the work a held block admitted since this meter last polled, or counts again work an earlier poll in the same block already counted, or a refused poll resets any part of the count
     // Broiler-Human:        PENDING
     public bool Poll()
@@ -597,17 +597,17 @@ internal sealed class VmMeter : IVmMeter, IVmBoundedAllocationMeter
                 return Refuse(VmBudgetDimension.WallClock, VmBudgetScope.Aggregate);
             }
 
-            if (runtime.Remaining(VmBudgetDimension.WallClock) == 0)
+            if (runtime.IsSpent(VmBudgetDimension.WallClock))
             {
                 return Refuse(VmBudgetDimension.WallClock, VmBudgetScope.Runtime);
             }
 
-            if (instance is not null && instance.Remaining(VmBudgetDimension.WallClock) == 0)
+            if (instance is not null && instance.IsSpent(VmBudgetDimension.WallClock))
             {
                 return Refuse(VmBudgetDimension.WallClock, VmBudgetScope.Instance);
             }
 
-            if (invocation.Remaining(VmBudgetDimension.WallClock) == 0)
+            if (invocation.IsSpent(VmBudgetDimension.WallClock))
             {
                 return Refuse(VmBudgetDimension.WallClock, VmBudgetScope.Invocation);
             }

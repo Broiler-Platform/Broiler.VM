@@ -1400,7 +1400,7 @@ internal sealed partial class JsRealm
     /// hand-written iterator's <c>return</c> is called exactly once.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=7B4479
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=1C4479
     // Broiler-Human:        PENDING
     private static void CollectionEach(JsEngine engine, JsValue source, System.Action<JsValue> step)
     {
@@ -1416,15 +1416,21 @@ internal sealed partial class JsRealm
             while (engine.TryIterateNext(record, out var element))
             {
                 engine.Charge(1);
+                JsThrow? failed = null;
 
                 try
                 {
                     step(element);
                 }
-                catch (JsThrow)
+                catch (JsThrow thrown)
                 {
                     engine.CloseIteratorQuietly(record);
-                    throw;
+                    failed = thrown;
+                }
+
+                if (failed is not null)
+                {
+                    throw failed;
                 }
             }
 

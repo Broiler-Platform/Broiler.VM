@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   25
-// Annotated:        25/25
-// Exempt:           22
-// Human-reviewed:   0/25
+// Relevant units:   30
+// Annotated:        30/30
+// Exempt:           23
+// Human-reviewed:   0/30
 // IP risk:          Low
 // Security risk:    High
-// Criteria:         11/11
+// Criteria:         13/13
 // Resource impact:  5/10 max
-// Unverified:       25
+// Unverified:       30
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -112,6 +112,11 @@ internal sealed partial class JsEngine
         FirstRealm = Realm = new JsRealm(this);
     }
 
+    /// <summary>The thread this engine's guest code runs on, one body at a time.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=59867E
+    // Broiler-Human:        PENDING
+    internal required JsGuestThread GuestThread { get; init; }
+
     /// <summary>
     /// The jobs that have fallen due and not yet run: the microtask queue, in enqueue order.
     /// </summary>
@@ -123,9 +128,9 @@ internal sealed partial class JsEngine
     /// an invocation-scoped queue would silently drop it.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=418701
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=DC4B2E
     // Broiler-Human:        PENDING
-    private readonly Queue<(JsValue Callable, JsValue[] Arguments, string Referrer)> jobs = new();
+    private readonly Queue<JsJob> jobs = new();
 
     /// <summary>Whether any job is waiting.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=2DE9B8
@@ -607,7 +612,7 @@ internal sealed partial class JsEngine
     /// <c>name</c> and <c>message</c> are still read here, getters included, which the language does
     /// not do on a throw and which that record names as not repaired.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=3D177E
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=F0C85A
     // Broiler-Human:        PENDING
     internal string Render(JsValue value)
     {
@@ -619,19 +624,91 @@ internal sealed partial class JsEngine
         var name = GetProperty(value, "name");
         var message = GetProperty(value, "message");
 
-        if (!name.IsNullish || !message.IsNullish)
+        return name.IsNullish && message.IsNullish ? ToStringValue(value) : Headline(name, message);
+    }
+
+    /// <summary>An error's name and message in one line, of which one may be missing.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=B48A0B
+    // Broiler-Human:        PENDING
+    private string Headline(JsValue name, JsValue message)
+    {
+        var head = name.IsNullish ? "Error" : RenderPart(name);
+        var tail = message.IsNullish ? string.Empty : RenderPart(message);
+        return tail.Length == 0 ? head : head + ": " + tail;
+    }
+
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=3892A9
+    // Broiler-Human:        PENDING
+    private string RenderPart(JsValue part) =>
+        part.IsString
+            ? part.AsString()
+            : part.Type == JsType.Symbol ? part.AsSymbol().Rendered : ToStringValue(part);
+
+    /// <summary>
+    /// One line on a throw for the host, or nothing where no embedder answers for contexts and whoever
+    /// reports the throw reads the value.
+    /// </summary>
+    /// <remarks>
+    /// <b>Nothing is run for it.</b> The throw may have left the context it was thrown in, and a function
+    /// of the value's would run as whoever is speaking by now (JSD-0024 section 21). So it is what the
+    /// value read as where it was thrown. An embedder's own throw nobody has read: of an object's
+    /// <c>name</c> and <c>message</c> it is what lies there to see, or else the exception's own words.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=2FAB35
+    // Broiler-Falsified-If: guest code runs in here
+    // Broiler-Human:        PENDING
+    internal string? LineOf(JsThrow thrown)
+    {
+        if (JobContexts is null)
         {
-            var head = name.IsNullish ? "Error" : RenderPart(name);
-            var tail = message.IsNullish ? string.Empty : RenderPart(message);
-            return tail.Length == 0 ? head : head + ": " + tail;
+            return null;
         }
 
-        return ToStringValue(value);
+        if (thrown.Line is { } line)
+        {
+            return line;
+        }
 
-        string RenderPart(JsValue part) =>
-            part.IsString
-                ? part.AsString()
-                : part.Type == JsType.Symbol ? part.AsSymbol().Rendered : ToStringValue(part);
+        if (!thrown.Value.IsObject)
+        {
+            return Render(thrown.Value);
+        }
+
+        var name = AtRest(thrown.Value, "name");
+        var message = AtRest(thrown.Value, "message");
+
+        return name.IsObject || message.IsObject || (name.IsNullish && message.IsNullish)
+            ? thrown.Message
+            : Headline(name, message);
+    }
+
+    /// <summary>The name of a value's constructor, as far as it lies there to see.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=6E5189
+    // Broiler-Human:        PENDING
+    internal static string ConstructorNameAtRest(JsValue value) =>
+        AtRest(AtRest(value, "constructor"), "name") is { IsString: true } name ? name.AsString() : string.Empty;
+
+    /// <summary>
+    /// A data property of an object's, its own or inherited; <c>undefined</c> where there is none, or
+    /// where only running something would tell: an accessor, a proxy's trap, an embedder's handler, a
+    /// module's binding.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=EE218F
+    // Broiler-Falsified-If: guest code or an embedder's handler runs in here
+    // Broiler-Human:        PENDING
+    private static JsValue AtRest(JsValue value, string key)
+    {
+        for (var link = value.AsObjectOrNull();
+             link is not (null or JsProxy or JsHostObject or JsModuleNamespace);
+             link = link.Prototype)
+        {
+            if (link.TryGetOwnProperty(key, out var property))
+            {
+                return property.IsAccessor ? JsValue.Undefined : property.Value;
+            }
+        }
+
+        return JsValue.Undefined;
     }
 }
 

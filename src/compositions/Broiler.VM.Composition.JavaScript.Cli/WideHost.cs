@@ -134,7 +134,9 @@ internal static class WideHost
         VmRuntime? metered = null;
         var created = VmRuntime.Create(
             Catalog(handleStress, universal, counts),
-            Options(fuel, wallClock, callDepth, liveBytes, asked, loads, universal, telling.HasFlag(Telling.Fuel) ? () => FuelUsed(metered!) : null));
+            Options(
+                fuel, wallClock, callDepth, liveBytes, asked, loads, universal, maximumDepth,
+                telling.HasFlag(Telling.Fuel) ? () => FuelUsed(metered!) : null));
 
         if (!created.TryGetRuntime(out var runtime))
         {
@@ -351,7 +353,7 @@ internal static class WideHost
     /// </remarks>
     private static VmRuntimeCreationOptions Options(
         ulong? fuel, ulong? wallClock, ulong? callDepth, ulong? liveBytes, JsCompileRequest request,
-        LoadAllowances loads, UniversalForm? universal, Func<ulong>? fuelUsed)
+        LoadAllowances loads, UniversalForm? universal, int? maximumDepth, Func<ulong>? fuelUsed)
     {
         var ceilings = ImmutableArray.CreateBuilder<VmCeilingSpec>();
 
@@ -403,7 +405,7 @@ internal static class WideHost
         // native run.
         capabilities.Add(VmCapabilityRegistration.ArtifactProvider(
             JavaScriptProfile.SourceProviderCapability,
-            new SourceProvider(request, universal)));
+            new SourceProvider(request, universal, maximumDepth)));
 
         return new VmRuntimeCreationOptions(
             aggregateBudget: null,
