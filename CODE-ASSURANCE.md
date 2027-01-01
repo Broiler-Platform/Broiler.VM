@@ -13,14 +13,14 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 346 |
-| Files carrying an annotation | 346 |
-| Code units | 12442 |
-| Relevant | 7013 |
-| Exempt by predicate | 5429 |
-| Annotated | 7013 of 7013 (100%) |
-| Human reviewed | 0 of 7013 (0%) |
-| Unverified | 7013 |
+| Files scanned | 347 |
+| Files carrying an annotation | 347 |
+| Code units | 12475 |
+| Relevant | 7035 |
+| Exempt by predicate | 5440 |
+| Annotated | 7035 of 7035 (100%) |
+| Human reviewed | 0 of 7035 (0%) |
+| Unverified | 7035 |
 
 ## Review states
 
@@ -28,18 +28,18 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 7013 |
+| HUMAN_PENDING | 7035 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5429 |
+| EXEMPT | 5440 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 1100 |
-| Low | 7432 |
+| Low | 7460 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -50,8 +50,8 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 9 |
-| Low | 1817 |
-| Medium | 4817 |
+| Low | 1841 |
+| Medium | 4821 |
 | High | 1666 |
 | Critical | 261 |
 | *not annotated* | 0 |
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.3 / 10 |
-| Units scored | 7013 |
+| Units scored | 7035 |
 
 ## High-security review areas
 
@@ -694,7 +694,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorHostingRealms(IJsHostSurface, params VmFeatureManifestId[])` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorSweepingFinalization(IJsHostSurface?, params VmFeatureManifestId[])` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorOverUniversalBytecode(Broiler.VM.Ubc.UbcForm, JsComposition?)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, human line PENDING
-- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.Build(ImmutableArray<string>, IJsNativeEmitter?, IJsHostSurface?, bool, bool, IJsIntlData?, Broiler.VM.Ubc.UbcInstructionCounts?)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.Build(ImmutableArray<string>, IJsNativeEmitter?, IJsHostSurface?, bool, bool, IJsIntlData?, Broiler.VM.Ubc.UbcInstructionCounts?, string?)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.Defaults()` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.UniversalDefaults(bool)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.Matrix()` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, human line PENDING
@@ -1998,7 +1998,7 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 2085 |
+| Units carrying a criterion | 2088 |
 | Units required to carry one | 1927 |
 | Required and missing | 0 |
 
@@ -2026,13 +2026,13 @@ that the rule is reviewable in one place rather than in several hundred.
 
 | Case | Units |
 |---|---:|
-| TrivialPropertyOrAccessor | 1705 |
+| TrivialPropertyOrAccessor | 1710 |
 | ParameterAssigningConstructor | 147 |
 | TrivialExpressionBodiedMember | 78 |
 | CompilerSuppliedRecordOrEnumMember | 21 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 1169 |
+| FieldDeclaringStorage | 1175 |
 | EnumMemberOfADeclaredVocabulary | 2126 |
 | DeclaredInSource | 63 |
 
@@ -2115,7 +2115,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-12442 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12475 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in
@@ -2123,7 +2123,7 @@ this component has moved off `PENDING`. What the manifest adds is that a unit th
 predicate treats as trivial is no longer invisible: a semantic change to one moves a value
 in a generated file the gate compares byte for byte. Rule J7 holds the manifest to the tree.
 
-Beside the units it lists **every covered file** - 346 of them - with a
+Beside the units it lists **every covered file** - 347 of them - with a
 fingerprint over the complete token stream of its compilation unit. A unit entry exists only
 for a declaration kind the scanner enumerates, and an enumeration is a whitelist: an
 `[assembly: ...]` attribute is a member of nothing and can be in no unit at all.

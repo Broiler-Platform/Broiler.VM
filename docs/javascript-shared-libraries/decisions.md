@@ -871,6 +871,10 @@ defined the local-time provider and left the locale providers to SJL-9. SJL-9's 
 records them by its decision D7: each engine keeps its default-locale and available-locale policy, its available
 locales always include its default locale, and every reader of the default locale in an engine reads one provider.
 
+*(Noted 2027-01-01.)* Broiler.VM's local time zone is the one its composition states, and UTC where it states
+none: [JSD-0094](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0094-the-local-time-zone-a-composition-states.md).
+It still asks no machine for it.
+
 <a id="sjl-d-20"></a>
 ### SJL-D-20 — Time-zone dataset policy
 

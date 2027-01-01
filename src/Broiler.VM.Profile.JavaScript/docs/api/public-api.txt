@@ -225,6 +225,7 @@
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsComposition.NativeEmitter : Broiler.VM.Profile.JavaScript.Format.IJsNativeEmitter { get; set; }
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsComposition.Surfaces : System.Collections.Generic.IReadOnlyList<Broiler.VM.Abstractions.VmFeatureManifestId> { get; set; }
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsComposition.SweepsFinalization : System.Boolean { get; set; }
+  Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsComposition.TimeZone : System.String { get; set; }
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsHostBufferStatus.Copied : const Broiler.VM.Profile.JavaScript.JsHostBufferStatus = 0
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsHostBufferStatus.DestinationTooSmall : const Broiler.VM.Profile.JavaScript.JsHostBufferStatus = 3
   Broiler.VM.Profile.JavaScript Broiler.VM.Profile.JavaScript.JsHostBufferStatus.Detached : const Broiler.VM.Profile.JavaScript.JsHostBufferStatus = 2

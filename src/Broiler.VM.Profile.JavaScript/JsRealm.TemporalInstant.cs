@@ -255,16 +255,12 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>
-    /// The proposal's SystemTimeZoneIdentifier (s14.6.4): the profile's host time zone is UTC, as
-    /// its Date's local time is (JSD-0045), so every program sees the same answer.
+    /// The proposal's SystemTimeZoneIdentifier (s14.6.4): the zone that is local time in <c>Date</c> too,
+    /// which the composition states and which is UTC where it states none (JSD-0094).
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=915EFE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=44E587
     // Broiler-Human:        PENDING
-    private static string SystemTimeZone(JsEngine engine)
-    {
-        _ = engine;
-        return "UTC";
-    }
+    private static string SystemTimeZone(JsEngine engine) => engine.LocalTimeZone.Resolved.Identifier;
 
     /// <summary>The proposal's SystemUTCEpochNanoseconds (s2.3.3): the clock Date reads, in nanoseconds.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=833B38

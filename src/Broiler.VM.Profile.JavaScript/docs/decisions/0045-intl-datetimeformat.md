@@ -117,7 +117,8 @@ it admits are:
 
 - **`UTC`, with every name IANA links to it** (`Etc/UTC`, `Etc/GMT`, `GMT`, `Etc/Universal`,
   `Etc/Zulu` and the rest), each resolving to the primary identifier `UTC`, as s6.5.1 states for
-  the first three. The default time zone is `UTC`, the profile's own.
+  the first three. The default time zone is `UTC`, the profile's own. *(Amended 2027-01-01: it is the one
+  the composition states, where it states one, [JSD-0094](0094-the-local-time-zone-a-composition-states.md).)*
 - **An offset string**, `+05:30`, `+0530` or `+05`, resolving to its `±HH:MM` form. A seconds field
   is a `RangeError`, as CreateDateTimeFormat requires.
 - **IANA's `Etc/GMT+1` to `Etc/GMT+12` and `Etc/GMT-1` to `Etc/GMT-14`.** Item 5 named `±hh:mm`

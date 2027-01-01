@@ -389,7 +389,7 @@ internal static class BigIntChecks
         {
             try
             {
-                var charge = EngineCharge(NewEngine(whole, whole.Token, null, [], false, false, null, universalRunner: null, counts: null));
+                var charge = EngineCharge(NewEngine(whole, whole.Token, null, [], false, false, null, universalRunner: null, counts: null, localTime: null));
                 var start = whole.Fuel;
 
                 text = ToDecimalString(widest, units =>
@@ -420,7 +420,7 @@ internal static class BigIntChecks
 
         try
         {
-            var charge = EngineCharge(NewEngine(cancelled, cancelled.Token, null, [], false, false, null, universalRunner: null, counts: null));
+            var charge = EngineCharge(NewEngine(cancelled, cancelled.Token, null, [], false, false, null, universalRunner: null, counts: null, localTime: null));
             var start = cancelled.Fuel;
             cancelled.RequestCancellationAt(start + (total / 2));
 
@@ -1260,7 +1260,7 @@ internal static class BigIntChecks
     /// <summary>
     /// A new internal <c>JsEngine</c> over <paramref name="meter"/> and <paramref name="cancellation"/>.
     /// An accessor names every parameter, so the defaults the constructor declares are passed here:
-    /// no invoker, no optional surface, the interpreted form and no internationalization tables.
+    /// no invoker, no optional surface, the interpreted form, no internationalization tables and no zone stated.
     /// </summary>
     [UnsafeAccessor(UnsafeAccessorKind.Constructor)]
     [return: UnsafeAccessorType(EngineType)]
@@ -1273,7 +1273,8 @@ internal static class BigIntChecks
         bool sweepsFinalization,
         [UnsafeAccessorType(IntlTablesType)] object? intl,
         Broiler.VM.Ubc.IUbcUnitRunner? universalRunner,
-        Broiler.VM.Ubc.UbcInstructionCounts? counts);
+        Broiler.VM.Ubc.UbcInstructionCounts? counts,
+        [UnsafeAccessorType(LocalTimeZoneType)] object? localTime);
 
     /// <summary>
     /// <c>JsEngine.WorkCharge</c>, the engine's own charge as the shared libraries' meter: fuel, and a
@@ -1290,6 +1291,9 @@ internal static class BigIntChecks
 
     /// <summary>The internal internationalization tables type, named for <see cref="NewEngine"/>.</summary>
     private const string IntlTablesType = "Broiler.VM.Profile.JavaScript.JsIntlTables, Broiler.VM.Profile.JavaScript";
+
+    /// <summary>The internal type of a composition's local time zone, named for <see cref="NewEngine"/>.</summary>
+    private const string LocalTimeZoneType = "Broiler.VM.Profile.JavaScript.JsLocalTimeZone, Broiler.VM.Profile.JavaScript";
 
     /// <summary>
     /// The meter the cancellation row builds an engine over: it admits every charge, counts the fuel

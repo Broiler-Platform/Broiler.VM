@@ -101,7 +101,8 @@ is commented in the code:
 
 - **`Temporal.Now.timeZoneId()` is `UTC`**, the profile's local time zone, as `Date`'s local time is
   ([JSD-0053](0053-time-zone-data-and-temporal-admission.md) section 7). The clock is `Date`'s, to the
-  millisecond.
+  millisecond. *(Amended 2027-01-01: it is the zone the composition states, where it states one,
+  [JSD-0094](0094-the-local-time-zone-a-composition-states.md).)*
 - **`toLocaleString`** is ECMA-402's for `Duration`, through an `Intl.DurationFormat`, and for
   `Instant`, through an `Intl.DateTimeFormat` made for the call, at the instant's millisecond. For the
   plain types and `ZonedDateTime` it writes the ISO string their `toJSON` writes, **until T2**; that

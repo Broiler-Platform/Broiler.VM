@@ -1487,7 +1487,11 @@ public sealed class ReviewRecordRuleTests
         // instruction's site has no room for, and the emitter's X86CellStretches.cs, which writes the second copy of a
         // stretch of arithmetic, for numbers in registers. Emitted code reads addresses out of the first, and the second
         // writes bytes a process executes. Nothing in the two has been read by a human. The count read 344 before.
-        Assert.Equal(346, AssuranceSources.Files.Count);
+        //
+        // AND THE ZONE A COMPOSITION STATES (2027-01-01, JSD-0094) ADDED ONE: the profile's JsLocalTimeZone.cs, which
+        // finds the zone's offset and name for Date, Intl and Temporal.Now. Nothing in it has been read by a human. The
+        // count read 346 before.
+        Assert.Equal(347, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

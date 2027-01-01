@@ -47,7 +47,7 @@ So no Node answers as a browser does, and taking the datasets again with a newer
 
 ## 5. What holds it
 
-- **The retained datasets** [`dates`](../../../tests/cldr/dates/README.md), [`temporal/intl`](../../../tests/temporal/intl/README.md), [`temporal/zone-names`](../../../tests/temporal/zone-names/README.md) and [`temporal/calendars-intl`](../../../tests/temporal/calendars-intl/README.md): the profile's answer is compared as it stands, in all four functions, so either character in it fails the check. The
+- **The retained datasets** [`dates`](../../../tests/cldr/dates/README.md), [`temporal/intl`](../../../tests/temporal/intl/README.md), [`temporal/zone-names`](../../../tests/temporal/zone-names/README.md), [`temporal/calendars-intl`](../../../tests/temporal/calendars-intl/README.md) and [`localtime`](../../../tests/cldr/localtime/README.md): the profile's answer is compared as it stands, in all four functions, so either character in it fails the check. The
   groups of `divergences.txt` that named U+202F are gone: 336, 74 and 17 lines.
 - **Corpus revision 50**: 221 vectors of `intl/date-times` moved, and no vector of a number did. Chromium 159 gives 75 of the 77 new expected values; the other two are for locales it has no data for.
 - **The library's own tests**: every locale of the data, every style, in the four functions; and that U+00A0 and the patterns stay.

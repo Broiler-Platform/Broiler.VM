@@ -84,7 +84,9 @@ Four properties hold across the whole table and are what a consumer may rely on:
   where an ECMA-402 engine throws `RangeError` on the first two. A locale object whose `toString`
   records that it ran is never called.
 - **The time zone is UTC and cannot be anything else.** `JsRealm.Date.cs` fixes the local zone to
-  UTC (`getTimezoneOffset()` is `0`) so that a benchmark does not depend on where it ran.
+  UTC (`getTimezoneOffset()` is `0`) so that a benchmark does not depend on where it ran. *(Amended
+  2027-01-01: a composition can state another, [JSD-0094](0094-the-local-time-zone-a-composition-states.md),
+  and it is UTC where none does.)*
 - **No host culture reaches a guest answer.** The profile's sources use `System.Globalization`
   only through `CultureInfo.InvariantCulture`, `NumberStyles` and `CharUnicodeInfo` — no
   `CurrentCulture`, no `CompareInfo`, no `TimeZoneInfo.Local`. Every composition project here sets
@@ -186,7 +188,8 @@ dependency is pinned, licensed and reviewable.
 5. **Time zones: UTC and fixed offsets first.** IANA tzdb is a second, separately pinned data set
    and a separate owner decision; until it is taken, `timeZone` accepts `"UTC"` and `±hh:mm`
    offset identifiers and refuses every IANA name with a `RangeError` that names the limitation.
-   The profile's own local zone stays UTC regardless.
+   The profile's own local zone stays UTC regardless. *(Amended 2027-01-01: unless a composition states
+   another, [JSD-0094](0094-the-local-time-zone-a-composition-states.md).)*
 6. **Every Intl operation is metered and bounded** like the rest of the library — formatting and
    collation charge per input and output unit, and no table lookup allocates proportionally to
    CLDR rather than to the input.

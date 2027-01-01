@@ -3,20 +3,21 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   9
-// Annotated:        9/9
+// Relevant units:   13
+// Annotated:        13/13
 // Exempt:           9
-// Human-reviewed:   0/9
+// Human-reviewed:   0/13
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  3/10 max
-// Unverified:       9
+// Unverified:       13
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
 using Broiler.ECMAScript.Intl;
 using Broiler.ECMAScript.Temporal;
@@ -96,6 +97,11 @@ namespace Broiler.VM.Profile.JavaScript;
 // Broiler-Human:        PENDING
 internal sealed class JsIntlTables
 {
+    /// <summary>The time zone database of each data object, for as long as that object lives.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=73EB2D
+    // Broiler-Human:        PENDING
+    private static readonly ConditionalWeakTable<IJsIntlData, TimeZoneDatabase> Databases = new();
+
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=503B2D
     // Broiler-Human:        PENDING
     private readonly IJsIntlData data;
@@ -121,7 +127,7 @@ internal sealed class JsIntlTables
     // Broiler-Human:        PENDING
     private readonly Lazy<DateTimeData> dateTimes;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=12195C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=11502D
     // Broiler-Human:        PENDING
     internal JsIntlTables(IJsIntlData data)
     {
@@ -149,13 +155,12 @@ internal sealed class JsIntlTables
         // on first use, thread-safely, as this type's lazy JsCollationData did; this family's data carries
         // no CollationSettings table, which the adapter answers empty, so no tailoring states a setting.
         CollationData = new UcaCollationData(new JsIntlDataSet(data));
-        // DATA THAT DOES NOT CARRY THE RELEASE, as an embedder's written before SJL-8.5 does not, still
-        // reads: the database states the release and nothing in the profile reads it (JSD-0077).
-        timeZones = new(() => new TimeZoneDatabase(
-            data.Table(JsIntlTable.TimeZoneRelease).IsEmpty ? UnstatedRelease : Encoding.ASCII.GetString(data.Table(JsIntlTable.TimeZoneRelease)),
-            data.Table(JsIntlTable.TimeZones),
-            data.Table(JsIntlTable.TimeZoneIds),
-            data.Table(JsIntlTable.TimeZoneRegions)));
+        // THE TIME ZONES ARE READ ONCE FOR EACH DATA OBJECT and not for each descriptor (JSD-0094): one that
+        // states its zone by name looks it up when it is made, and an embedder whose realms have host surfaces
+        // of their own makes a descriptor for each. The database can be shared, as nothing else here can: it is
+        // read whole when it is made, so that one which failed is never kept, and nobody waits for another
+        // thread to have read it. The data answers the same bytes for the life of the process (IJsIntlData).
+        timeZones = new(() => Databases.GetValue(data, static handed => ReadTimeZones(handed)));
         // THE CALENDARS ARE THE SHARED LIBRARY'S since SJL-10.4 (JSD-0078): one TemporalCalendars over the
         // shared CalendarTables of the table the Intl data hands in, as the time zones are one database.
         calendars = new(() => new TemporalCalendars(new CalendarTables(data.Table(JsIntlTable.Calendars))));
@@ -238,6 +243,19 @@ internal sealed class JsIntlTables
     // Broiler-Human:        PENDING
     internal ITimeZoneDatabase TimeZones => timeZones.Value;
 
+    /// <summary>Whether the data carries time zones, as data that is there for something else need not.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7B33F4
+    // Broiler-Human:        PENDING
+    internal bool HasTimeZones => !data.Table(JsIntlTable.TimeZones).IsEmpty;
+
+    /// <summary>
+    /// Whether the data carries what a date is written with, a zone's name included: a language's dates, and the
+    /// calendars, which every format of the shared library is made over.
+    /// </summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E4CF14
+    // Broiler-Human:        PENDING
+    internal bool HasDates => !data.Table(JsIntlTable.DateLocales).IsEmpty && !data.Table(JsIntlTable.Calendars).IsEmpty;
+
     /// <summary>
     /// The calendars, the shared library's <see cref="TemporalCalendars"/> over the Intl data's calendar
     /// table, built the first time Temporal or a format names a calendar.
@@ -278,6 +296,17 @@ internal sealed class JsIntlTables
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=31E0CD
     // Broiler-Human:        PENDING
     internal IJsTextSegmentation? Segmentation => data as IJsTextSegmentation;
+
+    /// <summary>The time zone database of a data object, read whole.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=3961DA
+    // Broiler-Human:        PENDING
+    private static TimeZoneDatabase ReadTimeZones(IJsIntlData data) => new(
+        // DATA THAT DOES NOT CARRY THE RELEASE, as an embedder's written before SJL-8.5 does not, still
+        // reads: the database states the release and nothing in the profile reads it (JSD-0077).
+        data.Table(JsIntlTable.TimeZoneRelease).IsEmpty ? UnstatedRelease : Encoding.ASCII.GetString(data.Table(JsIntlTable.TimeZoneRelease)),
+        data.Table(JsIntlTable.TimeZones),
+        data.Table(JsIntlTable.TimeZoneIds),
+        data.Table(JsIntlTable.TimeZoneRegions));
 
     /// <summary>The data's locales without <c>und</c>, which no service offers, in the data's order.</summary>
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=15B295
