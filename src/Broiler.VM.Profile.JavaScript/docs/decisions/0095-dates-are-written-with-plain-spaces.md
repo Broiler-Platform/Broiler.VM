@@ -3,7 +3,7 @@
 
 # JSD-0095 - Dates are written with plain spaces
 
-**Status:** Proposed 2027-01-01, on the owner's request of that day; implemented in the shared Intl library, and here since this family admitted its `0.1.0-preview.18` the same day ([JSC-367](../roadmap.corrections.md#jsc-367)). Nothing here has been reviewed by a human.
+**Status:** Proposed 2027-01-01, on the owner's request of that day; implemented in the shared Intl library, and here since this family admitted its `0.1.0-preview.18` the same day ([JSC-369](../roadmap.corrections.md#jsc-369)). Nothing here has been reviewed by a human.
 
 **What it answers.** `new Date(0).toLocaleTimeString('en-US')` was `12:00:00` U+202F `AM` here, and a range of dates had U+2009 on both sides of its dash. That is what CLDR's patterns have since release 42. Browsers write U+0020 for both, because pages that split a time at its space, or match it with a regular
 expression, broke when the characters came.

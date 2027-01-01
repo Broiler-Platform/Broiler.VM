@@ -34,7 +34,7 @@
          They moved to the published 0.1.0-preview.16 on 2026-12-30 (JSC-355; Broiler.ECMAScript c3a8fc99, the
          repository the libraries moved to, tag ecmascript-v0.1.0-preview.16), whose one change is in the syntax
          library, for a request that admits import.defer calls, which this family's does not.
-         They moved to the published 0.1.0-preview.18 on 2027-01-01 (JSC-367; Broiler.ECMAScript 798713ab, tag
+         They moved to the published 0.1.0-preview.18 on 2027-01-01 (JSC-369; Broiler.ECMAScript 798713ab, tag
          ecmascript-v0.1.0-preview.18): the Intl library writes a date with plain spaces (JSD-0095), and the syntax
          library builds its semantic model faster, which came with 0.1.0-preview.17. -->
     <PackageVersion Include="Broiler.ECMAScript.Algorithms" Version="0.1.0-preview.18" />

@@ -207,7 +207,7 @@ rather than a decision record.
 | [JSC-364](#jsc-364) | that local time is UTC in every realm | It is the zone the composition states, and UTC where it states none | [JSD-0094](decisions/0094-the-local-time-zone-a-composition-states.md); the owner's request of 2027-01-01 |
 | [JSC-365](#jsc-365) | that a date text in none of the standard forms names a zone by `GMT` or `UTC` alone, and is otherwise read in local time | The zones mail may name, `-0500` and `EST` among them, are read too | [JSD-0094](decisions/0094-the-local-time-zone-a-composition-states.md); the owner's request of 2027-01-01 |
 | [JSC-366](#jsc-366) | that a date's string has ICU's U+202F because its parts do | Both have U+0020, and around a range's dash as well | [JSD-0095](decisions/0095-dates-are-written-with-plain-spaces.md); the owner's request of 2027-01-01 |
-| [JSC-367](#jsc-367) | that the shared stream's four packages are `0.1.0-preview.16`, and the vectors pin at corpus revision 49 | They are `0.1.0-preview.18`, and the pin is at revision 50 | The publication by Broiler.ECMAScript's run 53197095638; the owner's request of 2027-01-01 |
+| [JSC-369](#jsc-369) | that the shared stream's four packages are `0.1.0-preview.16`, and the vectors pin at corpus revision 49 | They are `0.1.0-preview.18`, and the pin is at revision 50 | The publication by Broiler.ECMAScript's run 53197095638; the owner's request of 2027-01-01 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -15094,7 +15094,7 @@ interpreter included, to the same fuel used at every line a program prints, whic
 
 **Authority and date.** [JSD-0095](decisions/0095-dates-are-written-with-plain-spaces.md), and the owner's request of 2027-01-01, which takes back the ruling of 2026-11-09, "Follow CLDR, dated ruling", for these two characters.
 
-### JSC-367
+### JSC-369
 
 **Where:** the records of the four packages of the shared stream this repository admits: `Directory.Packages.props`, the allow-list, rule I1's two witnesses, [the feed's README](../../../eng/packages/README.md), the notices' rows, [`packages.md`](packages.md) and
 [`support.md`](support.md); and the [pin of the shared vectors](../../tests/vectors/pins/README.md).
@@ -15103,7 +15103,7 @@ interpreter included, to the same fuel used at every line a program prints, whic
 
 **What replaced it.** All four are `0.1.0-preview.18`, published to nuget.org on 2027-01-01 from Broiler.ECMAScript `798713ab` (tag `ecmascript-v0.1.0-preview.18`). The projects of the algorithms and the generator are the same, file for file. **The Intl library moves this profile's answers**: a date has U+0020 where it had U+202F or U+2009,
 which is [JSC-366](#jsc-366). The syntax library builds its semantic model faster and answers the same; that came with `0.1.0-preview.17`, which this repository did not take. The vectors are corpus revision 50, from the commit the packages were published from, in the repository that is the corpus's home since
-2026-12-28. The baseline is taken again as bundle [JS-10-025](evidence/js-10-025/README.md).
+2026-12-28. The baseline is taken again as bundle [JS-10-026](evidence/js-10-026/README.md).
 
 **What it does not change.** What any package depends on, but for the version of the shared ones; and the admission scope.
 
