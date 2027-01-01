@@ -15,12 +15,12 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Files scanned | 344 |
 | Files carrying an annotation | 344 |
-| Code units | 12163 |
-| Relevant | 6796 |
+| Code units | 12170 |
+| Relevant | 6803 |
 | Exempt by predicate | 5367 |
-| Annotated | 6796 of 6796 (100%) |
-| Human reviewed | 0 of 6796 (0%) |
-| Unverified | 6796 |
+| Annotated | 6803 of 6803 (100%) |
+| Human reviewed | 0 of 6803 (0%) |
+| Unverified | 6803 |
 
 ## Review states
 
@@ -28,7 +28,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 6796 |
+| HUMAN_PENDING | 6803 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
@@ -39,7 +39,7 @@ figures below are the measurement of how far from that claim the component is.
 | Value | Units |
 |---|---:|
 | None | 1095 |
-| Low | 7205 |
+| Low | 7211 |
 | Medium | 38 |
 | High | 0 |
 | Unknown | 0 |
@@ -51,8 +51,8 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | None | 9 |
 | Low | 1785 |
-| Medium | 4753 |
-| High | 1552 |
+| Medium | 4755 |
+| High | 1556 |
 | Critical | 239 |
 | *not annotated* | 0 |
 
@@ -62,7 +62,7 @@ figures below are the measurement of how far from that claim the component is.
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.4 / 10 |
-| Units scored | 6796 |
+| Units scored | 6803 |
 
 ## High-security review areas
 
@@ -870,6 +870,9 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsEngine.ResolveName(JsEnvironment, int, string)` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Bindings.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.EnterCall()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.EnterDepth()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.Deeper()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.NativeLevel` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsEngine.NativeLevel.Dispose()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.DeepenCall()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.EnterFrame()` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsEngine.depthHeld` in `src/Broiler.VM.Profile.JavaScript/JsEngine.Calls.cs` - Security=High, human line PENDING
@@ -1156,6 +1159,7 @@ figures below are the measurement of how far from that claim the component is.
 - `Broiler.VM.Profile.JavaScript.JsHostRealm.Installing` in `src/Broiler.VM.Profile.JavaScript/JsHostRealm.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsHostRealm.BindConstructor(JsHostFunction)` in `src/Broiler.VM.Profile.JavaScript/JsHostRealm.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsHostRealm.Bind(JsHostFunction)` in `src/Broiler.VM.Profile.JavaScript/JsHostRealm.cs` - Security=High, human line PENDING
+- `Broiler.VM.Profile.JavaScript.JsHostRealm.HostReturned()` in `src/Broiler.VM.Profile.JavaScript/JsHostRealm.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsHostRealm.AnnounceCreated(IJsHostSurface)` in `src/Broiler.VM.Profile.JavaScript/JsHostRealm.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsHostRealm.CloneSerialize(JsHostValue, long, long)` in `src/Broiler.VM.Profile.JavaScript/JsHostRealm.cs` - Security=High, human line PENDING
 - `Broiler.VM.Profile.JavaScript.JsHostRealm.CloneSerializeWithTransfer(JsHostValue, JsHostValue[], long, long)` in `src/Broiler.VM.Profile.JavaScript/JsHostRealm.cs` - Security=High, human line PENDING
@@ -1862,8 +1866,8 @@ figures below are the measurement of how far from that claim the component is.
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 1948 |
-| Units required to carry one | 1791 |
+| Units carrying a criterion | 1952 |
+| Units required to carry one | 1795 |
 | Required and missing | 0 |
 
 A `Broiler-Falsified-If:` line states, at the declaration, the observation that would make
@@ -1890,13 +1894,13 @@ that the rule is reviewable in one place rather than in several hundred.
 
 | Case | Units |
 |---|---:|
-| TrivialPropertyOrAccessor | 1691 |
+| TrivialPropertyOrAccessor | 1690 |
 | ParameterAssigningConstructor | 147 |
 | TrivialExpressionBodiedMember | 78 |
 | CompilerSuppliedRecordOrEnumMember | 22 |
 | DelegatingOverrideOrOperator | 120 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 1131 |
+| FieldDeclaringStorage | 1132 |
 | EnumMemberOfADeclaredVocabulary | 2115 |
 | DeclaredInSource | 63 |
 
@@ -1979,7 +1983,7 @@ input, and a unit there is assessed or it is not shipped. Rule J1 asserts both h
 ## Change detection
 
 `assurance.manifest.json` lists **every** code unit in the three product assemblies -
-12163 of them, exempt and relevant alike - with the fingerprint of its declaration.
+12170 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. Exempt units still need no annotation and carry none, and no human line in

@@ -256,7 +256,7 @@ internal static partial class HostSurfaceChecks
 
         // THE QUESTION HAS NO GUEST CODE TO HAND AN ERROR TO: an `await` has left its frame by then, and
         // a function whose promise could never settle is no answer. Host code around it that catches
-        // everything changes nothing, whatever it was that was raised.
+        // everything changes nothing, whatever it was that was raised: the script does not go on after it.
         foreach (var (raised, refusal) in new (string, System.Func<JsHostRealm, System.Exception>)[]
         {
             ("an error of the realm's", static realm => realm.Error(JsHostErrorKind.TypeError, "nobody is speaking")),
@@ -294,7 +294,7 @@ internal static partial class HostSurfaceChecks
                         };
                         session.Record("a turn=" + session.Ends(JavaScriptProfile.TurnEntryPoint));
                     },
-                    ["before", "returned", "ask=ProfileFault/ProfileContractViolation", "a turn=ProfileFault/ProfileContractViolation"]);
+                    ["before", "ask=ProfileFault/ProfileContractViolation", "a turn=ProfileFault/ProfileContractViolation"]);
             }
         }
 

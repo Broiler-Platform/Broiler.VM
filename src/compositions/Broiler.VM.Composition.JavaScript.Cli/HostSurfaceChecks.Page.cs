@@ -106,6 +106,7 @@ internal static partial class HostSurfaceChecks
 
         failures += RunJobContexts();
         failures += RunGuestThread();
+        failures += RunUnwinding();
 
         // A PAGE IS INVOKED FOR AS LONG AS SOMEBODY LOOKS AT IT, so what bounds a task must not add up
         // over its tasks (ADR 0007, `Replenishing`). Each task spends most of one allowance, and a

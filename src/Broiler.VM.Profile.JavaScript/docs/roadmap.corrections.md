@@ -199,6 +199,8 @@ rather than a decision record.
 | [JSC-356](#jsc-356) | that the exotic object's named property is not writable, and that a guest assignment therefore shadows the handler | It is writable, so each assignment is offered to the handler; one it declines makes the property that shadows the name | [JSD-0024](decisions/0024-the-in-realm-host-surface.md), JSH-2's own gate; the owner's request of 2026-12-31 |
 | [JSC-357](#jsc-357) | that the seam's view of the job queue is a queued host job, the question whether one is pending, and a promise a host settles | Also which of the embedder's contexts a guest's job runs in, for an embedder whose realm serves several documents | [JSD-0024](decisions/0024-the-in-realm-host-surface.md) section 21; the owner's request of 2026-12-31 |
 | [JSC-358](#jsc-358) | that every invocation runs on a guest thread of its own, started for it | An instance keeps its thread from one invocation to the next while they keep coming | [JSH-5](roadmap.hosting.md#jsh-5---one-guest-thread-per-instance); the owner's request of 2026-12-31 |
+| [JSC-359](#jsc-359) | that a built-in's own recursion is bounded by what it is charged, and that a built-in or the host seam may throw again inside the `catch` it caught in | Each level of it is counted as a call is, and a throw goes on from outside the `catch` | [JSC-85](#jsc-85) and [JSC-97](#jsc-97), which found the same two ends of a process elsewhere; the owner's request of 2027-01-01 |
+| [JSC-360](#jsc-360) | that the end of an operation is raised again once its step has ended, where host code swallowed it | It is raised again when that host code returns, as `JsHostTerminatedException` promises | `JsHostTerminatedException`'s own contract; the owner's request of 2027-01-01 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14964,3 +14966,38 @@ the execution context captured from its own caller, so an invocation is charged 
 another: what it keeps in a thread's own storage may be there the next time or not. A compilation still has a thread of its own.
 
 **Authority and date.** JSH-5's own terms; the owner's request of 2026-12-31.
+
+### JSC-359
+
+**Where:** the remark on `JsRealm.ArrayFlattenInto`; `JsProxy`'s internal methods, `OrdinaryHasInstance`, `JsBoundFunction` and `Function.prototype.bind`; and every place where a built-in or `JsHostRealm` catches a throw to do something first and throws it, or what it stands for, again.
+
+**What they said.** That a recursion "charged per element" ends with the instruction budget, and nothing at all of the others. Three things were wrong with that, and each ended the process, which no guest can catch and no host can answer for.
+
+*Recursion that is not a call was not counted.* `const a = []; a[0] = a; a.flat(Infinity)` is one line, and the stack was spent at the four hundred thousandth level with most of the budget left. So was it by any internal method of a proxy over a proxy over a proxy, and by `instanceof` and `new` through a function bound that often.
+
+*A throw made inside a `catch` is dispatched on top of the one that was caught.* JSC-97 found it in the executor and repaired it there. A built-in that closes an iterator and throws on did the same, and so did the seam, which makes a guest's throw into the embedder's and back. Nothing gives that stack back until a `catch` is left. Between two functions of the guest something does, in
+machine code; in the interpreted forms nothing did, so a function that reached itself through a host function of an embedder with layers of its own ended the process where it was owed a `RangeError`. In every form, a chain of iterator helpers did.
+
+*A bound function's name was not counted.* It is six characters longer with every binding, each function keeps its own, and a chain of a few hundred thousand holds more than a machine has.
+
+**What replaced it.** `JsEngine.Deeper` takes one level of the call stack for a step of such recursion and gives it back at its end, with the two backstops a call has: the counted bound's `RangeError`, which a guest may catch, and the host's ceiling. The internal methods of a proxy take it, and so do `flat` and `instanceof` through a bound function.
+What a bound function constructs is settled when it is bound, as the specification settles `[[Construct]]`. A throw goes on from outside the `catch` wherever one of these functions can come to call another. A bound name longer than 256 characters is charged and counted as memory held.
+
+*How the places were found.* The compiled profile was searched for every cycle of its call graph, through delegates as well, that no guard of a call breaks; twenty-three were. The others are bounded by something else: JSON by a depth of its own, modules and scopes by the program, a merge sort by a logarithm.
+
+**What it does not change.** What a program answers that stays within six thousand levels, calls and these together. Other engines have a bound of their own here, and the number is not the language's. Strings in general are still not counted as memory held, so a program can still hold more of them than a machine has.
+
+**Authority and date.** JSC-85's rule that a refusal is an answer and a process that is gone is none; the command-line suite's case `recursion-that-stays-in-the-engine.js` and the host-surface lane's unwinding checks, in each form; the owner's request of 2027-01-01.
+
+### JSC-360
+
+**Where:** `JsHostRealm`, where a host body, a job, a loader and the hooks of an exotic object return to the guest.
+
+**What was said.** `JsHostTerminatedException` promises that "the profile's own frame raises it again when the host body returns". Only the end of the step did, and a job run in an embedder's context. In between the guest went on until its next charge was refused, and every host function it called in that time ran, though the operation was over: an embedder that
+catches everything around a listener let the script after it act on the document.
+
+**What replaced it.** Each of those places raises the latched abort as soon as host code returns.
+
+**What it does not change.** How the operation is reported to end, or what host code may do with the exception: release what it holds. A check of section 21's refusals had recorded the line a script printed after such a return, and no longer does.
+
+**Authority and date.** `JsHostTerminatedException`'s contract; the host-surface lane's unwinding checks, in each form; the owner's request of 2027-01-01.

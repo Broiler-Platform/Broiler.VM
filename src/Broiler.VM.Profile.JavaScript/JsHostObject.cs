@@ -81,7 +81,7 @@ internal sealed class JsHostObject : JsObject
     internal override string ClassName => "Object";
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=0A2ACE
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=DA875B
     // Broiler-Falsified-If: the handler answers a key the base found
     // Broiler-Human:        PENDING
     internal override bool TryGetOwnProperty(string key, out JsProperty property)
@@ -100,6 +100,8 @@ internal sealed class JsHostObject : JsObject
         // body's would, rather than unwinding through the interpreter's frames (JSD-0024 section 19).
         // Each hook is also a charged, gated crossing, entered inside that translation; outside every
         // step - the engine rendering a value after the step closed - it is not asked (section 19.2).
+        System.Exception failed;
+
         try
         {
             if (!realm.TryEnterHook())
@@ -108,12 +110,16 @@ internal sealed class JsHostObject : JsObject
                 return false;
             }
 
-            return AskHandler(key, out property);
+            var found = AskHandler(key, out property);
+            realm.HostReturned();
+            return found;
         }
         catch (System.Exception raised) when (IsHostRaised(raised))
         {
-            throw realm.HookRaised(raised);
+            failed = realm.HookRaised(raised);
         }
+
+        throw failed;
     }
 
     /// <summary>Asks the handler about a key the object's own storage did not hold.</summary>
@@ -189,21 +195,26 @@ internal sealed class JsHostObject : JsObject
     }
 
     /// <summary>Offers one named assignment to the handler, translating what it raises.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=60F60B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=810985
     // Broiler-Falsified-If: an exception the handler raises unwinds through interpreter frames untranslated
     // Broiler-Human:        PENDING
     private bool OfferNamedWrite(string key, JsValue value)
     {
         var offered = realm.Wrap(value);
+        System.Exception failed;
 
         try
         {
-            return realm.TryEnterHook() && handler.TrySetNamed(realm, key, offered);
+            var taken = realm.TryEnterHook() && handler.TrySetNamed(realm, key, offered);
+            realm.HostReturned();
+            return taken;
         }
         catch (System.Exception raised) when (IsHostRaised(raised))
         {
-            throw realm.HookRaised(raised);
+            failed = realm.HookRaised(raised);
         }
+
+        throw failed;
     }
 
     /// <summary>
@@ -240,7 +251,7 @@ internal sealed class JsHostObject : JsObject
     }
 
     /// <inheritdoc/>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=A85109
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=79BB0E
     // Broiler-Human:        PENDING
     internal override List<string> OwnPropertyNames()
     {
@@ -258,6 +269,7 @@ internal sealed class JsHostObject : JsObject
             supported = handler.SupportedNames(realm);
             realm.TryEnterHook();
             length = handler.IndexedLength(realm);
+            realm.HostReturned();
         }
         catch (System.Exception raised) when (IsHostRaised(raised))
         {

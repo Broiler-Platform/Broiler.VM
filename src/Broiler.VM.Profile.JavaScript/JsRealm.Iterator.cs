@@ -195,7 +195,7 @@ internal sealed partial class JsRealm
     /// that re-enters <c>next</c> is simply answered (<see cref="JsBuiltinIterator.Resumable"/>).
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=8AE00F
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=08DD1C
     // Broiler-Human:        PENDING
     private JsValue BuiltinIteratorNext(JsEngine engine, JsValue thisValue, string tag)
     {
@@ -220,18 +220,20 @@ internal sealed partial class JsRealm
 
         iterator.Running = !iterator.Resumable;
         (bool Found, JsValue Value) answer;
+        var stepped = false;
 
         try
         {
             answer = step(engine);
-        }
-        catch (JsThrow) when (!iterator.Resumable)
-        {
-            iterator.Step = null;
-            throw;
+            stepped = true;
         }
         finally
         {
+            if (!stepped && !iterator.Resumable)
+            {
+                iterator.Step = null;
+            }
+
             iterator.Running = false;
         }
 
