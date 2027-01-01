@@ -9,19 +9,20 @@ The corpus of the shared JavaScript libraries programme's milestone
 [SJL-1](../../../../docs/javascript-shared-libraries/milestones/sjl-1-shared-conformance-vectors.md).
 A vector pins one operation's outcome for one input, with where that outcome comes from; the corpus
 runs against both engines, Broiler.JS and this profile, and later against each shared library. Its
-home is the Broiler.JS repository, at `conformance/vectors/`, under decision SJL-D-1. **This
+home is the Broiler.ECMAScript repository, at `conformance/vectors/`, since 2026-12-28, and was Broiler.JS before
+(decision SJL-D-1). **This
 repository holds it the way it holds test262: as the archive of one named revision, beside a pin.**
 
 | File | What it is |
 |---|---|
-| [`vectors.pin`](vectors.pin) | The Broiler.JS commit, the archive's SHA-256, the SHA-256 over the files it extracts to, and their count, in the retained-suite pin format of [`../../conformance/pins/test262.pin`](../../conformance/pins/test262.pin) |
+| [`vectors.pin`](vectors.pin) | The Broiler.ECMAScript commit, the archive's SHA-256, the SHA-256 over the files it extracts to, and their count, in the retained-suite pin format of [`../../conformance/pins/test262.pin`](../../conformance/pins/test262.pin) |
 | `broiler-js-vectors-<commit>.tar.gz` | The archive, as `git archive` of that commit wrote it |
 
 ## How it is read
 
 ```bash
 dotnet run --project src/compositions/Broiler.VM.Composition.JavaScript.Conformance -c Release -- \
-  --vectors src/tests/vectors/pins/broiler-js-vectors-0f149d8db816584d5d8c6c33a36dbb6a3d6b0c75.tar.gz \
+  --vectors src/tests/vectors/pins/broiler-js-vectors-798713ab6ed6169bea030df4729a6c0941d54d2a.tar.gz \
   --expect src/tests/vectors/pins/vectors.pin --report vectors-report.tsv
 ```
 
@@ -37,7 +38,7 @@ else; its third witness names the directory from the profile's own project file.
 
 ## How a new revision is pinned
 
-1. The corpus changes in Broiler.JS, by a reviewed change that raises its revision and adds a dated
+1. The corpus changes in Broiler.ECMAScript, by a reviewed change that raises its revision and adds a dated
    row to its `REVISIONS.md`.
 2. The archive of the commit that carries it is made with the command `vectors.pin` records, twice;
    the two files must be byte-identical. The second is extracted and its files hashed there.

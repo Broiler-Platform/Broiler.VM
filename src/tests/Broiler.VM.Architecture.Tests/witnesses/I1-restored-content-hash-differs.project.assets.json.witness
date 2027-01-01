@@ -8,13 +8,13 @@
   ],
   "version": 3,
   "libraries": {
-    "Broiler.ECMAScript.Algorithms/0.1.0-preview.16": {
-      "sha512": "AAFySlMzY/uJWhJTpU5v2MA0FcFWPqWt2BhkCiOUK5zLLc8ScLDfGLyJ5iUni4HrEu2Wp+8gH6qO+ADEVPn50Q==",
+    "Broiler.ECMAScript.Algorithms/0.1.0-preview.18": {
+      "sha512": "AAFlYkQ9ng+0v1MmnXU8h72/K8PXj0zy69LYpjtSz4kta/gHR8hZqOxjLNhbyX+n5L/fuIwbyBPKO7TaYEVrYg==",
       "type": "package",
-      "path": "broiler.ecmascript.algorithms/0.1.0-preview.16",
+      "path": "broiler.ecmascript.algorithms/0.1.0-preview.18",
       "files": [
         ".nupkg.metadata",
-        "broiler.ecmascript.algorithms.0.1.0-preview.16.nupkg.sha512",
+        "broiler.ecmascript.algorithms.0.1.0-preview.18.nupkg.sha512",
         "broiler.ecmascript.algorithms.nuspec"
       ]
     }

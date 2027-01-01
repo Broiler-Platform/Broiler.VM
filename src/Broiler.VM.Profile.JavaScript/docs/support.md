@@ -200,7 +200,7 @@ before review. What each has been shown to do:
 
 **The family's four packages are frozen** in the [package baseline](packages.md), each with its
 dependencies and files, and rule N37 holds it to the checkout and to the candidate pack of bundle
-[JS-10-024](evidence/js-10-024/README.md), where a pristine consumer restored and ran them, and the
+[JS-10-025](evidence/js-10-025/README.md), where a pristine consumer restored and ran them, and the
 shared packages they depend on - the shared algorithms package, since the Unicode cut-over the
 Unicode area's code and segmentation packages, since SJL-9.4 the shared Intl package, and since SJL-13.3's step 1 the shared syntax library, and since SJL-11.4 the regular-expression library - with upstream unreachable and rolled back to the
 published `0.1.0-preview.5` and forward again *(corrected: [JSC-300](roadmap.corrections.md#jsc-300),
