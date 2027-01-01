@@ -5,12 +5,12 @@
 
     python3 eng/check-native-programs.py --binary-directory <dir> [--programs 300] [--seed 1] [--jobs 4]
 
-Each program runs once in either form. The two have to print the same, end the same way and execute the same number of
-instructions. For every third program that ends, the smallest allowance of fuel the bytecode form completes on is found, and the
-native form has to complete on it and be refused on one less (`--fuel-every`). For some lines it prints, the smallest allowance is found on
-which the interpreter that charges every instruction by itself comes to them, and either form has to print them on that one and not on one
-less; where typed bodies make the two take other instructions than the interpreter, the native form is held to the bytecode form. Each runs
-once more with the instance's memory collected at every routine and written over (`--stress-every`), and has to say the same.
+Each program runs once in either form. The two have to print the same, end the same way, execute the same number of
+instructions and have used the same fuel at every line they print and in the end. The interpreter that charges every instruction by
+itself has to print the same too, on the same fuel, unless typed bodies make it execute other instructions. What a run prints that is stopped on less fuel is known from that:
+for every third program that ends (`--fuel-every`) either form runs on what the whole run used and on one less, and on what some of its
+lines took and on one less, and has to print just the lines that were paid for by then. Each program runs once more with the instance's
+memory collected at every routine and written over (`--stress-every`), and has to say the same.
 
 The programs of src/tests/forms/frames are compared as those made at random are, what they come to included. The programs of
 src/tests/forms/diagnostics run in both forms too: stacks and uncaught errors have to be the same, and the clock has to end what does
@@ -32,7 +32,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLI = "Broiler.VM.Composition.JavaScript.Cli"
 FUEL = 30_000_000
 
-# Of how many lines of a program the allowance is looked for that it takes to come to them.
+# On what how many lines of a program took it is run again, and on one less.
 LINES = 6
 
 CONST=['0','1','2','-1','0.5','1e21','-0','NaN','Infinity','4294967296','2147483648','3','7','255']
@@ -937,17 +937,18 @@ def fields(r):
 
 def run(host, form, program, fuel=FUEL, *options):
     ran = subprocess.run(
-        [*host, *(() if program.startswith(FRAMES) else ("--quiet",)), "--count", form, *options, "--fuel", str(fuel), "--wall", "60000", program],
+        [*host, *(() if program.startswith(FRAMES) else ("--quiet",)), "--count", "--fuel-used", form, *options, "--fuel", str(fuel), "--wall", "60000", program],
         capture_output=True, text=True, encoding="utf-8", errors="replace")
     counted = re.search(r"instructions emitted=(\d+) routine=(\d+) dispatched=(\d+)", ran.stderr)
-    said = re.sub(r"broiler-js:( +(routine|dispatched)| instructions emitted| patterns emitted).*\n", "", ran.stderr)
+    used = [int(at) for at in re.findall(r"broiler-js: fuel (?:used )?(\d+)", ran.stderr)]
+    said = re.sub(r"broiler-js:( +(routine|dispatched)| instructions emitted| patterns emitted| fuel (used )?\d+).*\n", "", ran.stderr)
     looked = re.search(r"patterns emitted=(\d+) dispatched=(\d+)", ran.stderr)
 
     # A pattern looked for is counted with the instructions, and one that a native run left to a machine that reads it is no count at all.
     if counted is None or (form == "--native" and looked and int(looked[2])):
-        return ran.returncode, ran.stdout, said, -1
+        return ran.returncode, ran.stdout, said, -1, used
 
-    return ran.returncode, ran.stdout, said, sum(map(int, counted.groups())) + (sum(map(int, looked.groups())) if looked else 0)
+    return ran.returncode, ran.stdout, said, sum(map(int, counted.groups())) + (sum(map(int, looked.groups())) if looked else 0), used
 
 def compare(host, seed, folder, every, stress):
     makes = (numbers, scopes, language, closures, objects, texts, patterns, sums, fields)
@@ -964,33 +965,22 @@ def compare(host, seed, folder, every, stress):
     why, one = judge(host, program, every and turn % every == 0, stress and turn % stress == 0)
     return seed, text, why, one[1].count("\n"), "SyntaxError" in one[2][:200]
 
-def early(host, program, one, enough):
-    """Which form prints a line on another allowance than the interpreter that charges every instruction by itself, or none: what has run is paid for before anybody can see what it did."""
-    lines, low = one[1].count("\n"), 1
-    forms = ["--no-ubc", "--ubc", "--native"]
+def stopped(host, program, one):
+    """Which form prints something else on less fuel than what the whole run says it had printed by then, or none."""
+    *lines, whole = one[4]
 
-    # Typed bodies have instructions of their own, and may take more or fewer than the interpreter does.
-    if run(host, "--no-ubc", program, enough)[:2] != one[:2] or run(host, "--no-ubc", program, enough - 1)[:2] == one[:2]:
-        forms = forms[1:]
+    for used in [whole, *sorted(random.Random(whole).sample(lines, min(LINES, len(lines))))]:
+        for fuel in (used, used - 1):
+            for form in ("--ubc", "--native"):
+                ran = run(host, form, program, max(fuel, 1))
 
-    for line in sorted(random.Random(enough).sample(range(1, lines + 1), min(LINES, lines))):
-        high = enough
-
-        while low < high:
-            middle = (low + high) // 2
-            low, high = (low, middle) if run(host, forms[0], program, middle)[1].count("\n") >= line else (middle + 1, high)
-
-        for fuel in (max(low - 1, 1), low):
-            said = run(host, forms[0], program, fuel)[:2]
-
-            for form in forms[1:]:
-                if run(host, form, program, fuel)[:2] != said:
-                    return f"stopped on {fuel}, where {forms[0]} {'prints' if fuel == low else 'is about to print'} its line {line}, {form} had not printed the same"
+                if ran[4][:-1] != [at for at in lines if at <= fuel] or not one[1].startswith(ran[1]) or (ran[:2] == one[:2]) != (fuel >= whole):
+                    return f"{form} on {fuel}, where a whole run uses {used} {'in all' if used == whole else 'to come to a line'}: exit {ran[0]} and {len(ran[4]) - 1} lines"
 
     return None
 
-def judge(host, program, smallest, stressed, most=4_000_000):
-    """Why the two forms do not agree about a program, or none; and what it is in bytecode."""
+def judge(host, program, smallest, stressed):
+    """Why the forms do not agree about a program, or none; and what it is in bytecode."""
     one, two = run(host, "--ubc", program), run(host, "--native", program)
     why = None
     ended = one[0] != 5
@@ -1000,27 +990,25 @@ def judge(host, program, smallest, stressed, most=4_000_000):
         why = f"exit {one[0]} and {two[0]}; " + next((f"`{a[:100]}` in bytecode, `{b[:100]}` in native" for a, b in lines if a != b), "one says more")
     elif ended and one[3] != two[3]:
         why = f"{one[3]} instructions in bytecode, {two[3]} in native"
-    elif ended and smallest:
-        low, high = 1, most
+    elif one[4][:-1] != two[4][:-1] or ended and one[4] != two[4]:
+        why = "the fuel used: " + next(f"{a} in bytecode and {b} in native" for a, b in zip(one[4], two[4]) if a != b)
+    elif ended:
+        plain = run(host, "--no-ubc", program)
 
-        if run(host, "--ubc", program, high)[:2] == one[:2]:
-            while low < high:
-                middle = (low + high) // 2
-                low, high = (low, middle) if run(host, "--ubc", program, middle)[:2] == one[:2] else (middle + 1, high)
-
-            if run(host, "--native", program, low)[:2] != one[:2]:
-                why = f"native did not complete on {low}, the smallest fuel bytecode completes on"
-            elif run(host, "--native", program, low - 1)[:2] == one[:2]:
-                why = f"native completed on less than {low}, the smallest fuel bytecode completes on"
-            else:
-                why = early(host, program, one, low)
+        # Typed bodies have instructions of their own, and the interpreter executes others for them.
+        if plain[:2] != one[:2]:
+            why = f"exit {plain[0]} by the interpreter and {one[0]} in bytecode, or another thing said"
+        elif plain[3] == one[3] and plain[4] != one[4]:
+            why = "the fuel used: " + next(f"{a} by the interpreter and {b} in bytecode" for a, b in zip(plain[4], one[4]) if a != b)
+        elif smallest:
+            why = stopped(host, program, one)
 
     if why is None and stressed:
         # What nothing roots is collected at every routine and written over, and the program has to say the same.
         three = run(host, "--native", program, FUEL, "--handle-stress")
 
         # A program of many routines over much that lives is collected longer than it is given: that says nothing.
-        if ended and three != one[:3] + (two[3],) and not (three[0] == 5 and "WallClock" in three[2]):
+        if ended and three != one[:3] + two[3:] and not (three[0] == 5 and "WallClock" in three[2]):
             lines = zip((one[1] + one[2]).split("\n"), (three[1] + three[2]).split("\n"))
             why = f"under stress: exit {one[0]} and {three[0]}; " + next((f"`{a[:100]}` in bytecode, `{b[:100]}` in native" for a, b in lines if a != b), "one says more")
 
@@ -1099,7 +1087,7 @@ def main():
     parser.add_argument("--binary-directory", default=os.path.join(ROOT, "src", "compositions", CLI, "bin", "Release", "net10.0"))
     parser.add_argument("--programs", type=int, default=300)
     parser.add_argument("--seed", type=int, default=1, help="the first program's; the others follow it")
-    parser.add_argument("--fuel-every", type=int, default=3, help="of how many programs one has its smallest fuel looked for, which runs it forty times; 0 for none")
+    parser.add_argument("--fuel-every", type=int, default=3, help="of how many programs one is stopped on less fuel, which runs it up to thirty times; 0 for none")
     parser.add_argument("--stress-every", type=int, default=1, help="of how many programs one is run with its memory collected wherever it may be; 0 for none")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--keep", help="a folder for the programs that differ")
@@ -1136,7 +1124,7 @@ def main():
         print(f"{len(names)} programs of stacks, uncaught errors and endless loops, compared between the forms")
         names = sorted(name for name in os.listdir(FRAMES) if name.endswith((".js", ".mjs")) and name != "lib.mjs")
 
-        for name, (why, one) in zip(names, pool.map(lambda name: judge(host, os.path.join(FRAMES, name), arguments.fuel_every, arguments.stress_every, 200_000), names)):
+        for name, (why, one) in zip(names, pool.map(lambda name: judge(host, os.path.join(FRAMES, name), arguments.fuel_every, arguments.stress_every), names)):
             # One that did not end, or that said nothing, compared nothing.
             if why is None and (one[0] == 5 or not (one[1] + one[2]).strip() or name.startswith("recursion-") and "RangeError at depth " not in one[1]):
                 why = f"exit {one[0]} and `{(one[1] + one[2])[:100]}` in either form, which is not what it is there for"

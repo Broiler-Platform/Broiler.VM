@@ -14929,8 +14929,8 @@ taken again as bundle [JS-10-024](evidence/js-10-024/README.md).
 **What was so.** Three things were not paid for before a host function ran: the frames that emitted code had entered since the last payment, the calls the engine made itself for a routine, and what a run had executed when an exception left it, whose refused payment was not looked at. So a program close
 to its ceiling could print a line, or catch an exception and go on, on fuel it did not have. The interpreter that charges every instruction by itself, `--no-ubc`, stopped before. The amounts are small and every one of the three was there since the forms were written.
 
-**What replaced it.** What has run is paid for before anybody can see what it did: before a host function, before a load a host answers, and when a throw leaves a run. The lots became larger, because nothing is read off them any more. `eng/check-native-programs.py` looks for the smallest fuel on which
-some lines of each program appear, and holds every form to it; the programs `printing-behind-every-way-into-a-frame.js` and `printing-from-host-functions-the-engine-calls-itself.js` hold the shapes.
+**What replaced it.** What has run is paid for before anybody can see what it did: before a host function, before a load a host answers, and when a throw leaves a run. The lots became larger, because nothing is read off them any more. `eng/check-native-programs.py` holds every form, that
+interpreter included, to the same fuel used at every line a program prints, which the command line's `--fuel-used` says, and to being stopped one unit short of some of them; the programs `printing-behind-every-way-into-a-frame.js` and `printing-from-host-functions-the-engine-calls-itself.js` hold the shapes.
 
 **What it does not change.** The fuel a program needs to complete, in any form; what one that completes does; and any artifact.
 

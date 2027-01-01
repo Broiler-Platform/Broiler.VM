@@ -12,8 +12,8 @@ the emitted code of THIS machine's processor and calling convention and of no ot
   wasm-spec    the pinned WebAssembly suite in both forms, whose verdicts have to be the same line for line
   cli          the command line's acceptance rows, with `--native` before each that names no form of its own
   programs     JavaScript programs made at random, in both forms: what they print, how many instructions they execute, the
-               smallest fuel they complete on and what they had printed when stopped on less; and each once more under that
-               stress (eng/check-native-programs.py)
+               fuel they have used at every line they print and in the end, and what they have printed when stopped on
+               less; and each once more under that stress (eng/check-native-programs.py)
   test262      a selection of the pinned JavaScript suite in both forms, whose verdicts have to be the same, and once more in the native
                form with the instance's memory collected wherever it may be and what it gives back written over
 

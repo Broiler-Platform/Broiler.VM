@@ -252,11 +252,12 @@ internal static class Program
             return ExitCodes.Usage;
         }
 
-        var counting = args.Contains("--count", StringComparer.Ordinal);
+        var telling = (args.Contains("--count", StringComparer.Ordinal) ? Telling.Counts : Telling.Nothing) |
+            (args.Contains("--fuel-used", StringComparer.Ordinal) ? Telling.Fuel : Telling.Nothing);
 
-        if (slice && counting)
+        if (slice && telling != Telling.Nothing)
         {
-            Console.Error.WriteLine("broiler-js: --count is of the wide and numeric surfaces, and --slice is neither");
+            Console.Error.WriteLine($"broiler-js: {(telling.HasFlag(Telling.Counts) ? "--count" : "--fuel-used")} is of the wide and numeric surfaces, and --slice is neither");
             return ExitCodes.Usage;
         }
 
@@ -427,14 +428,14 @@ internal static class Program
                 handleStress,
                 loads,
                 universal,
-                counting);
+                telling);
             Report(string.Join(' ', files), joined, single: true, all, quiet);
             return ExitCodes.For(joined.Status);
         }
 
         return Run(
             files, module, checkOnly, all, quiet, fuel, wall, depth, callDepth, liveBytes,
-            missing.Count, slice, forceStrict, request, handleStress, loads, universal, counting);
+            missing.Count, slice, forceStrict, request, handleStress, loads, universal, telling);
     }
 
     /// <summary>Whether the argument at <paramref name="index"/> is the name of a backend.</summary>
@@ -541,7 +542,7 @@ internal static class Program
         bool handleStress,
         LoadAllowances loads,
         UniversalForm? universal,
-        bool counting)
+        Telling telling)
     {
         // ONE FILE AND MANY FILES ARE REPORTED DIFFERENTLY, on purpose. Asked to run one program a
         // host should print what the program produced and nothing else, so its output can be piped.
@@ -565,7 +566,7 @@ internal static class Program
                 ? Host.Run(source, asModule, checkOnly, fuel, depth)
                 : WideHost.Run(
                     [source], asModule, checkOnly, forceStrict, fuel, wall, depth, callDepth,
-                    liveBytes, request, handleStress, loads, universal, counting);
+                    liveBytes, request, handleStress, loads, universal, telling);
 
             counts[result.Status] = counts.TryGetValue(result.Status, out var seen) ? seen + 1 : 1;
 
@@ -589,6 +590,11 @@ internal static class Program
     private static void Report(string path, RunResult result, bool single, bool all, bool quiet)
     {
         var shown = path.Replace('\\', '/');
+
+        if (result.FuelUsed is { } used)
+        {
+            Console.Error.WriteLine($"broiler-js: fuel used {Host.Number((long)used)}{(single ? string.Empty : " " + shown)}");
+        }
 
         if (result.Counts is { } executed)
         {
@@ -882,7 +888,7 @@ internal static class Program
         "--module", "--check", "--all", "--quiet", "--fuel", "--max-depth", "--closure",
         "--slice", "--strict", "--sweep", "--wall", "--call-depth", "--live-bytes", "--help",
         "--version", "--numeric", "--native", "--host-surface", "--runtime",
-        "--handle-stress", "--artifact-bytes", "--nested-load-bytes", "--ubc", "--no-ubc", "--count",
+        "--handle-stress", "--artifact-bytes", "--nested-load-bytes", "--ubc", "--no-ubc", "--count", "--fuel-used",
     ];
 
     /// <summary>
@@ -1110,6 +1116,10 @@ internal static class Program
         Console.WriteLine("              out what to do (dispatched), with the kinds of the last two. The");
         Console.WriteLine("              native form has nothing that dispatches one, so it says none of any");
         Console.WriteLine("              program; what no code can be written for is refused by name");
+        Console.WriteLine("  --fuel-used say on standard error how much fuel had been used whenever the program");
+        Console.WriteLine("              printed a line, and by the whole run. It is the smallest --fuel the");
+        Console.WriteLine("              program comes to that line on, and the same in every form that runs");
+        Console.WriteLine("              the same instructions");
         Console.WriteLine("  --handle-stress");
         Console.WriteLine("              with --native over the wide surface: collect the run's memory at every");
         Console.WriteLine("              routine and write over what is given back, so that whatever nothing roots");
