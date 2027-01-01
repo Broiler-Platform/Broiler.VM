@@ -206,6 +206,8 @@ rather than a decision record.
 | [JSC-363](#jsc-363) | that a program stopped for want of fuel had done the same in every form | It could have printed a line more in the universal forms, on fuel it did not have; what has run is paid for now before anybody can see what it did | Found on 2026-12-31 by looking for the smallest fuel each line of a program appears on |
 | [JSC-364](#jsc-364) | that local time is UTC in every realm | It is the zone the composition states, and UTC where it states none | [JSD-0094](decisions/0094-the-local-time-zone-a-composition-states.md); the owner's request of 2027-01-01 |
 | [JSC-365](#jsc-365) | that a date text in none of the standard forms names a zone by `GMT` or `UTC` alone, and is otherwise read in local time | The zones mail may name, `-0500` and `EST` among them, are read too | [JSD-0094](decisions/0094-the-local-time-zone-a-composition-states.md); the owner's request of 2027-01-01 |
+| [JSC-366](#jsc-366) | that a date's string has ICU's U+202F because its parts do | Both have U+0020, and around a range's dash as well | [JSD-0095](decisions/0095-dates-are-written-with-plain-spaces.md); the owner's request of 2027-01-01 |
+| [JSC-369](#jsc-369) | that the shared stream's four packages are `0.1.0-preview.16`, and the vectors pin at corpus revision 49 | They are `0.1.0-preview.18`, and the pin is at revision 50 | The publication by Broiler.ECMAScript's run 53197095638; the owner's request of 2027-01-01 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -15077,3 +15079,32 @@ interpreter included, to the same fuel used at every line a program prints, whic
 **What it does not change.** The charge, which is the text's length and one. What the dialect refuses, such as `+05:30` after a time of day, and what else it passes over without a word, such as `PM`.
 
 **Authority and date.** ECMA-262 21.4.3.2 leaves these texts to the implementation. The dataset [`src/tests/cldr/localtime`](../../tests/cldr/localtime/README.md), its lines `text`; an independent reading of JSD-0094's change, and the owner's request of 2027-01-01.
+
+### JSC-366
+
+**Where:** [JSD-0045](decisions/0045-intl-datetimeformat.md) section 6, and what [JSD-0055](decisions/0055-intl-over-temporal-objects.md), [JSD-0058](decisions/0058-time-zone-names.md) and [JSD-0082](decisions/0082-locale-data-and-the-intl-algorithms-move-to-the-shared-libraries.md) take from it; and three groups of divergences in the retained datasets.
+
+**What they said.** That a date's string has U+202F before AM and PM, as ICU's pattern does, where Node's has a space: a string is its parts put together, and Node's parts have U+202F.
+
+**What was so.** Of Node 22. Chromium 159 writes U+0020 in the strings and the parts, and for the U+2009 around a range's dash too, which no dataset had named because Node and the profile agreed on it. A page that split `toLocaleTimeString()` at its space got one piece here and two in a browser.
+
+**What replaced it.** The shared Intl library writes U+0020 for both characters in all that `Intl.DateTimeFormat` and `Date.prototype.toLocale*String` answer. The checks of the five datasets about dates read their reference's lines so, and 427 lines left the divergences.
+
+**What it does not change.** Numbers, which keep U+202F and U+00A0; U+00A0 in a date; the pattern a format reads its fields from; and what formatting is charged, since one code unit replaces one.
+
+**Authority and date.** [JSD-0095](decisions/0095-dates-are-written-with-plain-spaces.md), and the owner's request of 2027-01-01, which takes back the ruling of 2026-11-09, "Follow CLDR, dated ruling", for these two characters.
+
+### JSC-369
+
+**Where:** the records of the four packages of the shared stream this repository admits: `Directory.Packages.props`, the allow-list, rule I1's two witnesses, [the feed's README](../../../eng/packages/README.md), the notices' rows, [`packages.md`](packages.md) and
+[`support.md`](support.md); and the [pin of the shared vectors](../../tests/vectors/pins/README.md).
+
+**What they said.** All four are `0.1.0-preview.16`, from Broiler.ECMAScript `c3a8fc99`, and the vectors are corpus revision 49, from Broiler.JS `0f149d8d`.
+
+**What replaced it.** All four are `0.1.0-preview.18`, published to nuget.org on 2027-01-01 from Broiler.ECMAScript `798713ab` (tag `ecmascript-v0.1.0-preview.18`). The projects of the algorithms and the generator are the same, file for file. **The Intl library moves this profile's answers**: a date has U+0020 where it had U+202F or U+2009,
+which is [JSC-366](#jsc-366). The syntax library builds its semantic model faster and answers the same; that came with `0.1.0-preview.17`, which this repository did not take. The vectors are corpus revision 50, from the commit the packages were published from, in the repository that is the corpus's home since
+2026-12-28. The baseline is taken again as bundle [JS-10-026](evidence/js-10-026/README.md).
+
+**What it does not change.** What any package depends on, but for the version of the shared ones; and the admission scope.
+
+**Authority and date.** The publication by Broiler.ECMAScript's run 53197095638, on the owner's word of 2027-01-01, "Publish the packages"; and [JSD-0095](decisions/0095-dates-are-written-with-plain-spaces.md).

@@ -22,16 +22,18 @@ This is the dataset slice T5's record keeps, decision
   polyfill at `e8cc03fc`, the same one [`../README.md`](../README.md) describes, which formats through
   Node 22.22.0's `Intl.DateTimeFormat`, ICU 77.1 with CLDR 47. It ran on 2026-10-05 by the command
   that README gives, with this program's name.
-- [`divergences.txt`](divergences.txt) names the 275 lines on which the profile answers otherwise, in
-  three groups, each under its reason:
-  - Node writes a space where ICU writes U+202F before a day period (17 lines);
+- [`divergences.txt`](divergences.txt) names the 258 lines on which the profile answers otherwise, in
+  two groups, each under its reason:
   - CLDR 48 changes which metazone a zone uses when, or a metazone's golden zone (59);
   - CLDR 48 renames metazones and exemplar cities (199).
 
-  The last two are CLDR's data, not the algorithm: the profile built with CLDR 47's
+  Both are CLDR's data, not the algorithm: the profile built with CLDR 47's
   `metaZones.json`, `primaryZones.json` and `timeZoneNames.json` for `de` and `en` in their place, on
   2026-10-05, answered every one of their 258 lines as the polyfill does, and every other line as
   well but America/Coyhaique's six, which ICU 77.1 maps to the Chile metazone ahead of CLDR 47.
 
 The slice compiler's check `temporal/t5/zone-names-match-the-reference-polyfill` runs the program
-and compares every line: the polyfill's, or the divergence that replaces it.
+and compares every line: the polyfill's, or the divergence that replaces it. It reads U+0020 for the
+U+202F and U+2009 of the polyfill's lines
+([JSD-0095](../../../Broiler.VM.Profile.JavaScript/docs/decisions/0095-dates-are-written-with-plain-spaces.md)). Until
+2027-01-01 the profile wrote U+202F before a day period, and a group here named 17 lines for it.

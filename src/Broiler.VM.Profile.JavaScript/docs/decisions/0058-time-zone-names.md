@@ -82,7 +82,9 @@ held by one person**, and it does not claim the co-signature is independent.
 The reference polyfill formats through Node 22.22.0's `Intl.DateTimeFormat`, ICU 77.1 with CLDR 47;
 the profile reads CLDR 48.2. The dataset's divergences file names each line:
 
-- **Node writes a space where ICU writes U+202F** before a day period (17 lines);
+- **Node writes a space where ICU writes U+202F** before a day period (17 lines) *(amended 2027-01-01: the
+  profile writes the space too, [JSD-0095](0095-dates-are-written-with-plain-spaces.md), and the group is
+  gone)*;
 - **CLDR 48 changes which metazone a zone uses when, or a metazone's golden zone** (59 lines):
   Russia's regional zones, Istanbul, Famagusta, the Caucasus and Central Asia, Monrovia and Palmer,
   and the Hawaii-Aleutian metazone, whose golden zone is now America/Adak;

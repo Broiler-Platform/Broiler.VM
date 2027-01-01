@@ -35,7 +35,8 @@ half-hour, and Monrovia's was no whole minute until 1972. Morocco changed its st
 in 2026.
 
 The slice compiler's check `intl/z1/local-time-matches-node` runs the program under each zone and compares
-every line: Node's, or the divergence that replaces it.
+every line: Node's, or the divergence that replaces it. It reads U+0020 for the U+2009 around the dash of a
+range in Node's line ([JSD-0095](../../../Broiler.VM.Profile.JavaScript/docs/decisions/0095-dates-are-written-with-plain-spaces.md)).
 
 **Re-running.** If `localtime.js` changes, or the profile's time zone tables do, the answers are produced again
 by the command above, with a Node of the tables' release. The divergences are then produced again from the

@@ -32,14 +32,20 @@ section 6 records what it found.
   node -e "const fs=require('fs');process.stdout.write((0,eval)(fs.readFileSync('dates.js','utf8'))+'\n')" > dates.icu-77.1.txt
   ```
 
-- [`divergences.txt`](divergences.txt) names the 352 of its 1,430 lines on which the profile answers
-  otherwise, in three groups, each under its reason. Node writes a space where ICU writes U+202F in a
-  format's string but not in its parts (336 lines). CLDR 48 changed German's flexible-day-period hour
+- [`divergences.txt`](divergences.txt) names the 16 of its 1,430 lines on which the profile answers
+  otherwise, in two groups, each under its reason. CLDR 48 changed German's flexible-day-period hour
   pattern (15 lines). Node's `resolvedOptions` reads a quoted word as fields (1 line). Each line is the
   profile's answer.
 
 The slice compiler's check `intl/i3/german-and-english-dates-match-icu` runs the same program under
 the profile and compares every line: ICU's, or the divergence that replaces it.
+
+**ICU's lines are read with plain spaces**, U+0020 for U+202F before a day period and for U+2009 around
+a range's dash, since decision [JSD-0095](../../../Broiler.VM.Profile.JavaScript/docs/decisions/0095-dates-are-written-with-plain-spaces.md)
+of 2027-01-01: the profile writes dates as browsers do. This Node replaces U+202F in a format's string
+and not in its parts, and U+2009 nowhere, so 652 lines hold one that the profile does not
+write. The check replaces them in ICU's line only. A profile that writes either character fails it.
+Until that day the profile wrote U+202F too, and a third group here named 336 lines for it.
 
 **What the comparison is, and what it is not.** ICU 77.1 carries CLDR 47, and the profile carries
 CLDR 48.2. The formats here read one pattern that moved between those releases, German's `Bh`, and
