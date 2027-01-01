@@ -3,24 +3,24 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   16
-// Annotated:        16/16
+// Relevant units:   17
+// Annotated:        17/17
 // Exempt:           8
-// Human-reviewed:   0/16
+// Human-reviewed:   0/17
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         3/0
 // Resource impact:  1/10 max
-// Unverified:       16
+// Unverified:       17
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Threading;
 using Broiler.ECMAScript.Intl;
 using Broiler.ECMAScript.Time;
-using Broiler.VM.Profile.JavaScript.Format;
 
 namespace Broiler.VM.Profile.JavaScript;
 
@@ -72,7 +72,7 @@ internal sealed class JsLocalTimeZone : ILocalTimeProvider
     private readonly ITimeZoneRules? rules;
     private readonly double fixedOffset;
     private readonly string? fixedName;
-    private readonly Lazy<DateTimeFormatter>? names;
+    private readonly Lazy<DateTimeFormatter?>? names;
     private readonly Stretch?[] stretches = [];
 
     /// <summary>UTC, or an offset.</summary>
@@ -86,14 +86,14 @@ internal sealed class JsLocalTimeZone : ILocalTimeProvider
     }
 
     /// <summary>A zone with rules of its own.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=315A0D
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=BD01F5
     // Broiler-Human:        PENDING
     private JsLocalTimeZone(ResolvedTimeZone zone, ITimeZoneRules zoneRules, JsIntlTables tables)
     {
         Resolved = zone;
         rules = zoneRules;
         stretches = new Stretch?[Stretches];
-        names = new(() => LongNames(tables, zone), LazyThreadSafetyMode.ExecutionAndPublication);
+        names = new(() => tables.HasDates ? LongNames(tables, zone) : null, LazyThreadSafetyMode.PublicationOnly);
     }
 
     /// <summary>UTC, where local time is the time value itself.</summary>
@@ -111,29 +111,36 @@ internal sealed class JsLocalTimeZone : ILocalTimeProvider
 
     /// <summary>The zone <paramref name="timeZone"/> names, or an <see cref="ArgumentException"/> that says why it names none.</summary>
     /// <param name="timeZone">An IANA name, an offset as <c>+05:30</c>, or nothing for UTC.</param>
-    /// <param name="data">What the composition hands over for <c>Intl</c>, which a name other than UTC is looked up in.</param>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=456ED8
+    /// <param name="tables">The tables of the composition's data, which a name other than UTC's is looked up in, or nothing.</param>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=1DAEB3
     // Broiler-Falsified-If: a name the data does not hold is taken, for UTC or for another zone
     // Broiler-Human:        PENDING
-    internal static JsLocalTimeZone Of(string? timeZone, IJsIntlData? data)
+    internal static JsLocalTimeZone Of(string? timeZone, JsIntlTables? tables)
     {
-        if (timeZone is null || timeZone.Equals("UTC", StringComparison.OrdinalIgnoreCase))
+        // .NET CALLS A MACHINE'S ZONE Etc/UTC where its clock runs by UTC, so that name has to do without data too.
+        if (timeZone is null || timeZone.Equals("UTC", StringComparison.OrdinalIgnoreCase) || timeZone.Equals("Etc/UTC", StringComparison.OrdinalIgnoreCase))
         {
             return Utc;
         }
 
-        var tables = data is null ? null : JsIntlTables.Of(data);
-        var zones = tables?.TimeZones ?? NoZones;
+        // AN OFFSET IS READ WITHOUT ASKING THE DATA, which may be there for something else and hold no zones.
+        var status = ResolvedTimeZone.Resolve(timeZone, NoZones, out var zone);
 
-        if (ResolvedTimeZone.Resolve(timeZone, zones, out var zone) != IntlStatus.Completed ||
-            ResolvedTimeZone.Resolve(zone!.PrimaryIdentifier, zones, out zone) != IntlStatus.Completed)
+        if (status == IntlStatus.InvalidTimeZone && tables is { HasTimeZones: true })
+        {
+            status = ResolvedTimeZone.Resolve(timeZone, tables.TimeZones, out zone);
+
+            if (status == IntlStatus.Completed)
+            {
+                status = ResolvedTimeZone.Resolve(zone!.PrimaryIdentifier, tables.TimeZones, out zone);
+            }
+        }
+
+        if (status != IntlStatus.Completed)
         {
             throw new ArgumentException(
-                $"`{timeZone}` is no time zone this composition knows: {nameof(JsComposition.TimeZone)} takes an offset such as +05:30, or " +
-                (data is null
-                    ? $"with {nameof(JsComposition.IntlData)} a name of the IANA Time Zone Database"
-                    : $"a name of release {zones.Release} of the IANA Time Zone Database"),
-                nameof(timeZone));
+                $"`{timeZone}` is no time zone this composition knows. {nameof(JsComposition)}.{nameof(JsComposition.TimeZone)} is UTC, an offset such as +05:30, or a " +
+                $"name of the IANA Time Zone Database that {nameof(JsComposition.IntlData)} holds.");
         }
 
         // A NAME OF UTC'S IS UTC, and a zone that is one offset for ever needs no rules: Etc/GMT-5 is +05:00.
@@ -141,7 +148,7 @@ internal sealed class JsLocalTimeZone : ILocalTimeProvider
         {
             TimeZoneKind.Utc => Utc,
             TimeZoneKind.Gmt => new(zone, "Greenwich Mean Time"),
-            TimeZoneKind.Offset => new(zone, "GMT" + OffsetTimeZones.FormatOffsetIdentifier(zone.OffsetMinutes)),
+            TimeZoneKind.Offset => new(zone, OffsetName(zone.OffsetMinutes * 60)),
             _ => new(zone, zone.Rules!, tables!),
         };
     }
@@ -192,10 +199,10 @@ internal sealed class JsLocalTimeZone : ILocalTimeProvider
     /// <inheritdoc/>
     /// <remarks>
     /// The long name <c>Intl.DateTimeFormat</c> writes for the zone at that time in the default locale, as in
-    /// <c>GMT+0100 (Central European Standard Time)</c>: pages read the text between the parentheses, so an empty
-    /// one would be an answer they do not expect.
+    /// <c>GMT+0100 (Central European Standard Time)</c>, and where there is none, the offset as it writes one. Pages
+    /// read the text between the parentheses, so an empty one would be an answer they do not expect.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; Spec=ECMA-262 s21.4.4.41.3; IP=Low; Security=Low; Resources=1; Fingerprint=E348FD
+    // Broiler-AI:           Origin=AI; Spec=ECMA-262 s21.4.4.41.3; IP=Low; Security=Low; Resources=1; Fingerprint=0ED018
     // Broiler-Human:        PENDING
     public string? GetName(double epochMilliseconds)
     {
@@ -204,15 +211,26 @@ internal sealed class JsLocalTimeZone : ILocalTimeProvider
             return fixedName;
         }
 
-        foreach (var part in names.Value.FormatToParts(epochMilliseconds))
+        foreach (var part in names.Value?.FormatToParts(epochMilliseconds) ?? [])
         {
-            if (part.Type == "timeZoneName")
+            if (part is { Type: "timeZoneName", Value.Length: > 0 })
             {
                 return part.Value;
             }
         }
 
-        return null;
+        // DATA WITHOUT A LANGUAGE'S DATES has the zone's rules and no name for it.
+        return OffsetName((int)(GetOffsetMilliseconds(epochMilliseconds) / 1000));
+    }
+
+    /// <summary>An offset in CLDR's localized GMT format: <c>GMT+05:30</c>, <c>GMT-00:44:30</c>, and <c>GMT</c> for none.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9CCD0E
+    // Broiler-Human:        PENDING
+    private static string OffsetName(int seconds)
+    {
+        var offset = TimeSpan.FromSeconds(Math.Abs(seconds));
+        return seconds == 0 ? "GMT"
+            : (seconds < 0 ? "GMT-" : "GMT+") + offset.ToString(offset.Seconds == 0 ? @"hh\:mm" : @"hh\:mm\:ss", CultureInfo.InvariantCulture);
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=0178F6

@@ -19,8 +19,22 @@ Australia/Lord_Howe offset 1885-06-01 => -636.3333333333334
 Pacific/Apia offset 1885-06-01 => -753.0666666666667
 
 # The zone's name is implementation-defined. The profile writes the one Intl.DateTimeFormat writes for the
-# same instant; V8 writes today's name of the zone's standard or summer time whatever the instant. Node's own
-# Intl.DateTimeFormat answers as the profile does on each of these lines but Dublin's.
+# same instant, and V8 writes today's name of the zone's standard or summer time, whatever the instant.
+# Before 1970 CLDR has no name for any zone but UTC, and Intl writes the offset, in Node as well.
+Europe/Berlin name 1965-03-01 => (GMT+01:00) (GMT+01:00)
+America/New_York name 1965-03-01 => (GMT-05:00) (GMT-05:00)
+America/Sao_Paulo name 1965-03-01 => (GMT-02:00) (GMT-02:00)
+America/St_Johns name 1965-03-01 => (GMT-03:30) (GMT-03:30)
+Europe/Dublin name 1965-03-01 => (GMT) (GMT)
+Africa/Casablanca name 1965-03-01 => (GMT) (GMT)
+Africa/Monrovia name 1965-03-01 => (GMT-00:44:30) (GMT-00:44:30)
+Asia/Kathmandu name 1965-03-01 => (GMT+05:30) (GMT+05:30)
+Australia/Lord_Howe name 1965-03-01 => (GMT+10:00) (GMT+10:00)
+Pacific/Apia name 1965-03-01 => (GMT-11:00) (GMT-11:00)
+Antarctica/Troll name 1965-03-01 => (GMT) (GMT)
+
+# The same after 1970, where the zone had another name then. Node's own Intl.DateTimeFormat answers as the
+# profile does on each of these lines but Dublin's.
 Europe/Dublin name 1971-07-01 => (Irish Standard Time) (Irish Standard Time)
 Africa/Casablanca name 1985-07-01 => (Central European Standard Time) (Central European Standard Time)
 Africa/Casablanca name 2026-01-01 => (GMT+01:00) (GMT+01:00)

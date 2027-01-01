@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 7030 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 7035 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -79,12 +79,12 @@ date, any annotation is malformed or any generated artefact is stale.
 | Metric | Value |
 |---|---:|
 | Files scanned | 347 |
-| Code units | 12470 |
-| Relevant | 7030 |
+| Code units | 12475 |
+| Relevant | 7035 |
 | Exempt | 5440 |
-| Assessed | 7030 of 7030 (100%) |
-| Human reviewed | 0 of 7030 (0%) |
-| Unverified | 7030 |
+| Assessed | 7035 of 7035 (100%) |
+| Human reviewed | 0 of 7035 (0%) |
+| Unverified | 7035 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,7 +96,7 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 7030 |
+| HUMAN_PENDING | 7035 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
@@ -292,8 +292,8 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsHostRealm.cs` | 107 | 91 | 16 | 91 | Low | High | 47/47 |
 | `src/Broiler.VM.Profile.JavaScript/JsHostValue.cs` | 140 | 59 | 81 | 59 | Low | High | 11/11 |
 | `src/Broiler.VM.Profile.JavaScript/JsIntlDataSet.cs` | 5 | 2 | 3 | 2 | Low | Low | 1/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsIntlTables.cs` | 20 | 11 | 9 | 11 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsLocalTimeZone.cs` | 24 | 16 | 8 | 16 | Low | Medium | 3/0 |
+| `src/Broiler.VM.Profile.JavaScript/JsIntlTables.cs` | 22 | 13 | 9 | 13 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Profile.JavaScript/JsLocalTimeZone.cs` | 25 | 17 | 8 | 17 | Low | Medium | 3/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsMemory.Collector.cs` | 69 | 53 | 16 | 53 | Low | High | 31/31 |
 | `src/Broiler.VM.Profile.JavaScript/JsMemory.Laid.cs` | 66 | 53 | 13 | 53 | Low | High | 31/31 |
 | `src/Broiler.VM.Profile.JavaScript/JsMemory.Texts.cs` | 44 | 24 | 20 | 24 | Low | High | 8/8 |
@@ -319,7 +319,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Clone.cs` | 53 | 36 | 17 | 36 | Low | High | 22/22 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.CollectionIterators.cs` | 4 | 4 | 0 | 4 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Collections.cs` | 36 | 29 | 7 | 29 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsRealm.Date.cs` | 27 | 18 | 9 | 18 | Low | Medium | 1/0 |
+| `src/Broiler.VM.Profile.JavaScript/JsRealm.Date.cs` | 29 | 20 | 9 | 20 | Low | Medium | 1/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.DateTimeFormat.cs` | 25 | 20 | 5 | 20 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.DisplayNames.cs` | 10 | 7 | 3 | 7 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Disposal.cs` | 57 | 36 | 21 | 36 | Low | High | 6/6 |
@@ -1725,15 +1725,15 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a descriptor built here accepts an optional surface its caller did not name
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorReEmittingWith(IJsNativeEmitter, params VmFeatureManifestId[])` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `AF83C0`, PENDING
   - Falsified if: a descriptor built here admits a native payload whose bytes its emitter does not reproduce
-- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorComposing(JsComposition)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `19954B`, PENDING
+- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorComposing(JsComposition)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `383947`, PENDING
   - Falsified if: a descriptor built here admits the internationalization surface without its data, or builds an Intl from data it was not handed
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorHostingRealms(IJsHostSurface, params VmFeatureManifestId[])` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `EA065A`, PENDING
   - Falsified if: a descriptor built here installs a surface in a runtime that registered no permission
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorSweepingFinalization(IJsHostSurface?, params VmFeatureManifestId[])` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `C32B6B`, PENDING
   - Falsified if: a descriptor built here sweeps anywhere but at a host drain or step, or a descriptor built by any other door sweeps at all
-- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorOverUniversalBytecode(Broiler.VM.Ubc.UbcForm, JsComposition?)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `ED9A43`, PENDING
+- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.DescriptorOverUniversalBytecode(Broiler.VM.Ubc.UbcForm, JsComposition?)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `D7B19A`, PENDING
   - Falsified if: an artifact runs in a form other than the one named
-- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.Build(ImmutableArray<string>, IJsNativeEmitter?, IJsHostSurface?, bool, bool, IJsIntlData?, Broiler.VM.Ubc.UbcInstructionCounts?, JsLocalTimeZone?)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `D56AC5`, PENDING
+- `Broiler.VM.Profile.JavaScript.JavaScriptProfile.Build(ImmutableArray<string>, IJsNativeEmitter?, IJsHostSurface?, bool, bool, IJsIntlData?, Broiler.VM.Ubc.UbcInstructionCounts?, string?)` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `8FBEC6`, PENDING
   - Falsified if: a row here disagrees with decision JSD-0004 or JSD-0008 without a dated record of the correction
 - `Broiler.VM.Profile.JavaScript.JavaScriptProfile.Defaults()` in `src/Broiler.VM.Profile.JavaScript/JavaScriptProfile.cs` - Security=High, Spec=none cited, `B1B19D`, PENDING
   - Falsified if: a default here is zero on a dimension this profile declares inapplicable, or any default exceeds its maximum
@@ -4353,7 +4353,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6891 of the 7030 assessed units declare
+That is not a figure of speech. 6896 of the 7035 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that

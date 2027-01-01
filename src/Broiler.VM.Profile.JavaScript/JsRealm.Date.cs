@@ -3,19 +3,21 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   18
-// Annotated:        18/18
+// Relevant units:   20
+// Annotated:        20/20
 // Exempt:           9
-// Human-reviewed:   0/18
+// Human-reviewed:   0/20
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         1/0
 // Resource impact:  2/10 max
-// Unverified:       18
+// Unverified:       20
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 using System;
+using System.Globalization;
+using System.Text;
 using Broiler.ECMAScript.Intl;
 using Broiler.ECMAScript.Time;
 
@@ -605,8 +607,13 @@ internal sealed partial class JsRealm
     /// negative years read back (correction P9). A local result - a date-time form with no offset, or a
     /// textual form with no zone - is read in the realm's local time.
     /// </para>
+    /// <para>
+    /// <b>A textual form that names a zone is read in that one, whichever the realm's is</b> (JSC-365). The
+    /// dialect knows a zone by <c>GMT</c> and <c>UTC</c>, passes over what else a text calls one and answers that it
+    /// has none; <see cref="DateStatedOffset"/> looks for it here, and can go when the dialect does.
+    /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E98E8B
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=B07025
     // Broiler-Falsified-If: Date.parse charges a total, or exhausts at a point, other than length + 1 at entry
     // Broiler-Human:        PENDING
     private static double DateParseText(JsEngine engine, string text)
@@ -617,9 +624,81 @@ internal sealed partial class JsRealm
         return kind switch
         {
             EcmaParsedKind.Utc => value,
-            EcmaParsedKind.Local => EcmaTime.TimeClip(engine.LocalTimeZone.UtcOf(value)),
+            EcmaParsedKind.Local => EcmaTime.TimeClip(
+                DateStatedOffset(text) is { } minutes ? value - (minutes * 60_000d) : engine.LocalTimeZone.UtcOf(value)),
             _ => double.NaN,
         };
+    }
+
+    /// <summary>The zones a date's text may name by letters, and their offsets in minutes.</summary>
+    /// <remarks>
+    /// They are the ones mail may name so (RFC 5322, section 4.3) and V8 reads. There are no others, because there is no
+    /// saying which zone they are: <c>IST</c> is India's, Ireland's and Israel's.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FA7802
+    // Broiler-Human:        PENDING
+    private static readonly (string Name, int Minutes)[] DateZoneNames =
+    [
+        ("Z", 0), ("UT", 0), ("GMT", 0), ("UTC", 0),
+        ("EST", -5 * 60), ("EDT", -4 * 60), ("CST", -6 * 60), ("CDT", -5 * 60),
+        ("MST", -7 * 60), ("MDT", -6 * 60), ("PST", -8 * 60), ("PDT", -7 * 60),
+    ];
+
+    /// <summary>
+    /// The offset from UTC, in minutes, that a date's textual form states, or nothing: <c>+0530</c> or <c>-5</c>
+    /// after a time of day, and a zone's name, in any case, after a number, the last of them where there are two.
+    /// </summary>
+    /// <remarks>
+    /// So every other engine reads <c>Fri, 01 Jan 2027 12:00:00 -0500</c>, which is how mail, feeds and many servers
+    /// write a date. A text in the Date Time String Format has no blank in it, and is one word here that states nothing.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=840756
+    // Broiler-Human:        PENDING
+    private static int? DateStatedOffset(ReadOnlySpan<char> text)
+    {
+        int? stated = null;
+        var number = false;
+        var clock = false;
+
+        foreach (var range in text.SplitAny('\t', ' ', ','))
+        {
+            var word = text[range];
+
+            if (word.IsEmpty)
+            {
+                continue;
+            }
+
+            // WHAT FOLLOWS A PARENTHESIS IS A COMMENT, to the dialect as well: `+0000 (UTC)`.
+            if (word[0] == '(')
+            {
+                break;
+            }
+
+            if (char.IsAsciiDigit(word[0]))
+            {
+                number = true;
+                clock |= word.Contains(':');
+            }
+            else if (clock && word[0] is '+' or '-' && word.Length is > 1 and <= 5 &&
+                int.TryParse(word[1..], NumberStyles.None, CultureInfo.InvariantCulture, out var digits))
+            {
+                var minutes = word.Length <= 3 ? digits * 60 : (digits / 100 * 60) + (digits % 100);
+                stated = word[0] == '-' ? -minutes : minutes;
+            }
+            else if (number)
+            {
+                foreach (var (name, minutes) in DateZoneNames)
+                {
+                    if (Ascii.EqualsIgnoreCase(word, name))
+                    {
+                        stated = minutes;
+                    }
+                }
+            }
+        }
+
+        return stated;
     }
 
     /// <summary>A Date: an ordinary object carrying one number.</summary>

@@ -55,6 +55,7 @@ internal static class IntlChecks
         yield return LocalTimeMatchesNode();
         yield return EveryReaderOfLocalTimeReadsOneZone();
         yield return AZoneTheCompositionDoesNotKnowIsRefused();
+        yield return TheZonesOfOneDataAreReadOnce();
         yield return ADoorHandedNoDataBuildsNoTemporal();
         yield return TemporalWithoutIntlAndBigIntIsRefused();
         yield return DataWithoutTheTzReleaseReadsItsZones();
@@ -249,7 +250,7 @@ internal static class IntlChecks
             "localtime",
             "localtime.icu-78.3.txt",
             "Node 22.24.0",
-            1300,
+            1900,
             static (program, expected) =>
             {
                 static string ZoneOf(string line) => line[..line.IndexOf(' ', System.StringComparison.Ordinal)];
@@ -259,29 +260,41 @@ internal static class IntlChecks
             });
 
     /// <summary>
-    /// JSD-0094: <c>Date</c>, a format given no zone and <c>Temporal.Now</c> have one local time zone among them, in
-    /// every realm, and name it by its primary identifier, as SystemTimeZoneIdentifier does.
+    /// JSD-0094: <c>Date</c>, a format given no zone and every member of <c>Temporal.Now</c> have one local time zone among
+    /// them, in every realm, and name it by its primary identifier, as SystemTimeZoneIdentifier does.
     /// </summary>
     private static (string, bool, string) EveryReaderOfLocalTimeReadsOneZone()
     {
         const string Name = "intl/z1/every-reader-of-local-time-reads-one-zone";
         const string Program =
             "var date = new Date(2027, 6, 1, 12);" +
+            // The plain members of Temporal.Now say no zone, so their local time is held to the zoned one's. A date and a
+            // time asked for one after the other may lie on two sides of a midnight, and are asked for again then.
+            "function plain(ask) {" +
+            "  for (var attempt = 0; attempt < 3; attempt++) {" +
+            "    if (Math.abs(ask().until(Temporal.Now.zonedDateTimeISO().toPlainDateTime()).total('seconds')) < 60) { return 'agrees'; }" +
+            "  }" +
+            "  return 'differs';" +
+            "}" +
             "[Intl.DateTimeFormat().resolvedOptions().timeZone, Temporal.Now.timeZoneId(), Temporal.Now.zonedDateTimeISO().timeZoneId," +
             " date.toISOString(), date.toTemporalInstant().toZonedDateTimeISO(Temporal.Now.timeZoneId()).hour," +
             " date.toTemporalInstant().toLocaleString('en', { hour: 'numeric', hourCycle: 'h23' })," +
-            " new ($262.createRealm().global.Date)(2027, 6, 1, 12).getTime() + $262.createRealm().global.Intl.DateTimeFormat().resolvedOptions().timeZone].join(' ');";
+            " new ($262.createRealm().global.Date)(2027, 6, 1, 12).getTime() + $262.createRealm().global.Intl.DateTimeFormat().resolvedOptions().timeZone," +
+            " plain(function () { return Temporal.Now.plainDateTimeISO(); })," +
+            " plain(function () { return Temporal.Now.plainDateISO().toPlainDateTime(Temporal.Now.plainTimeISO()); })," +
+            " new Date(0)].join(' ');";
         var failures = new System.Collections.Generic.List<string>();
 
         foreach (var (stated, expected) in new (string?, string)[]
         {
-            (null, "UTC UTC UTC 2027-07-01T12:00:00.000Z 12 12 1814443200000UTC"),
-            ("UTC", "UTC UTC UTC 2027-07-01T12:00:00.000Z 12 12 1814443200000UTC"),
-            ("etc/gmt", "UTC UTC UTC 2027-07-01T12:00:00.000Z 12 12 1814443200000UTC"),
-            ("america/new_york", "America/New_York America/New_York America/New_York 2027-07-01T16:00:00.000Z 12 12 1814457600000America/New_York"),
-            ("Asia/Calcutta", "Asia/Kolkata Asia/Kolkata Asia/Kolkata 2027-07-01T06:30:00.000Z 12 12 1814423400000Asia/Kolkata"),
-            ("-0330", "-03:30 -03:30 -03:30 2027-07-01T15:30:00.000Z 12 12 1814455800000-03:30"),
-            ("Etc/GMT-14", "Etc/GMT-14 Etc/GMT-14 Etc/GMT-14 2027-06-30T22:00:00.000Z 12 12 1814392800000Etc/GMT-14"),
+            (null, "UTC UTC UTC 2027-07-01T12:00:00.000Z 12 12 1814443200000UTC agrees agrees Thu Jan 01 1970 00:00:00 GMT+0000 (Coordinated Universal Time)"),
+            ("UTC", "UTC UTC UTC 2027-07-01T12:00:00.000Z 12 12 1814443200000UTC agrees agrees Thu Jan 01 1970 00:00:00 GMT+0000 (Coordinated Universal Time)"),
+            ("etc/gmt", "UTC UTC UTC 2027-07-01T12:00:00.000Z 12 12 1814443200000UTC agrees agrees Thu Jan 01 1970 00:00:00 GMT+0000 (Coordinated Universal Time)"),
+            ("+00:00", "+00:00 +00:00 +00:00 2027-07-01T12:00:00.000Z 12 12 1814443200000+00:00 agrees agrees Thu Jan 01 1970 00:00:00 GMT+0000 (Greenwich Mean Time)"),
+            ("america/new_york", "America/New_York America/New_York America/New_York 2027-07-01T16:00:00.000Z 12 12 1814457600000America/New_York agrees agrees Wed Dec 31 1969 19:00:00 GMT-0500 (Eastern Standard Time)"),
+            ("Asia/Calcutta", "Asia/Kolkata Asia/Kolkata Asia/Kolkata 2027-07-01T06:30:00.000Z 12 12 1814423400000Asia/Kolkata agrees agrees Thu Jan 01 1970 05:30:00 GMT+0530 (India Standard Time)"),
+            ("-0330", "-03:30 -03:30 -03:30 2027-07-01T15:30:00.000Z 12 12 1814455800000-03:30 agrees agrees Wed Dec 31 1969 20:30:00 GMT-0330 (GMT-03:30)"),
+            ("Etc/GMT-14", "Etc/GMT-14 Etc/GMT-14 Etc/GMT-14 2027-06-30T22:00:00.000Z 12 12 1814392800000Etc/GMT-14 agrees agrees Thu Jan 01 1970 14:00:00 GMT+1400 (GMT+14:00)"),
         })
         {
             var answer = Evaluate(Program, Composing(stated));
@@ -293,7 +306,7 @@ internal static class IntlChecks
         }
 
         return (Name, failures.Count == 0, failures.Count == 0
-            ? "seven ways of stating a zone, each of them one zone to Date, Intl, Temporal and another realm"
+            ? "eight ways of stating a zone, each of them one zone to Date, Intl, Temporal and another realm"
             : string.Join("; ", failures));
     }
 
@@ -314,9 +327,10 @@ internal static class IntlChecks
             {
                 answer = Evaluate("String(new Date(0));", JavaScriptProfile.DescriptorComposing(new JsComposition { IntlData = data, TimeZone = stated }));
             }
-            catch (System.ArgumentException refused) when (refused.Message.Contains("`" + stated + "`", System.StringComparison.Ordinal))
+            catch (System.ArgumentException refused)
             {
-                answer = "refused";
+                // The refusal names what it was asked for; any other says what went wrong instead.
+                answer = refused.Message.Contains("`" + stated + "`", System.StringComparison.Ordinal) ? "refused" : refused.Message;
             }
 
             if (answer.StartsWith("Thu Jan 01 1970 ", System.StringComparison.Ordinal) != expected || (!expected && answer != "refused"))
@@ -325,7 +339,8 @@ internal static class IntlChecks
             }
         }
 
-        string[] none = ["", "Europe/Berln", "Europe/Berlin ", "W. Europe Standard Time", "local", "+25:00", "+01:00:30", "\u212Aolkata"];
+        // The last is Asia/Kolkata with the sign of the kelvin for its K, which a comparison that is not ASCII's takes for one.
+        string[] none = ["", "Europe/Berln", "Europe/Berlin ", "W. Europe Standard Time", "local", "+25:00", "+01:00:30", "Asia/\u212Aolkata"];
 
         foreach (var stated in none)
         {
@@ -336,11 +351,47 @@ internal static class IntlChecks
         Composes("Europe/Berlin", JsCldrData.Instance, expected: true);
         Composes("Europe/Berlin", null, expected: false);
         Composes("utc", null, expected: true);
+        Composes("Etc/UTC", null, expected: true);
         Composes("+05:30", null, expected: true);
+        Composes("+05:30", new DataOfNothing(), expected: true);
+        Composes("Europe/Berlin", new DataOfNothing(), expected: false);
 
         return (Name, wrong.Count == 0, wrong.Count == 0
-            ? $"{none.Length} texts that name no zone are refused with data and without, a name without it alone, and UTC and an offset never"
+            ? $"{none.Length} texts that name no zone are refused with data and without, a name where the data holds no zones, and UTC and an offset never"
             : string.Join("; ", wrong));
+    }
+
+    /// <summary>
+    /// JSD-0094: the time zones of one data object are read once, however many descriptors state a zone out of it. A
+    /// reading that failed is not kept, and nor is one of another table, which is each descriptor's own.
+    /// </summary>
+    private static (string, bool, string) TheZonesOfOneDataAreReadOnce()
+    {
+        const string Name = "intl/z1/the-zones-of-one-data-are-read-once";
+        var data = new DataThatFailsAtFirst();
+        var answers = new System.Collections.Generic.List<string>();
+
+        for (var descriptor = 0; descriptor < 4; descriptor++)
+        {
+            try
+            {
+                answers.Add(Evaluate(
+                    "new Date(0).getHours() + ' ' + new Date(0).toLocaleDateString('en-US');",
+                    JavaScriptProfile.DescriptorComposing(new JsComposition { IntlData = data, TimeZone = "Europe/Berlin" })));
+            }
+            catch (System.IO.IOException)
+            {
+                answers.Add("refused");
+            }
+        }
+
+        var answer = string.Join(", ", answers);
+        const string Expected = "refused, ProfileFault/ProfileContractViolation, 1 1/1/1970, 1 1/1/1970";
+
+        return (
+            Name,
+            answer == Expected && data.ZonesRead == 2,
+            $"four descriptors over data whose zones and dates each fail once answered `{answer}` (`{Expected}` expected), and read the zones {data.ZonesRead} times (2 expected)");
     }
 
     /// <summary>A composition handed no data builds no <c>Temporal</c> either (JSD-0054): its time zones are that data.</summary>
@@ -994,6 +1045,40 @@ internal static class IntlChecks
 
         public System.ReadOnlySpan<byte> Table(JsIntlTable table) =>
             table == JsIntlTable.TimeZoneRelease ? default : JsCldrData.Instance.Table(table);
+    }
+
+    /// <summary>Data that holds no table at all.</summary>
+    private sealed class DataOfNothing : IJsIntlData
+    {
+        public string CldrVersion => "0";
+
+        public System.ReadOnlySpan<byte> Table(JsIntlTable table) => default;
+    }
+
+    /// <summary>The family's Intl data behind something that fails the first time the zones are read, and the first time the dates are.</summary>
+    private sealed class DataThatFailsAtFirst : IJsIntlData
+    {
+        private bool datesRead;
+
+        internal int ZonesRead { get; private set; }
+
+        public string CldrVersion => JsCldrData.Instance.CldrVersion;
+
+        public System.ReadOnlySpan<byte> Table(JsIntlTable table)
+        {
+            if (table == JsIntlTable.TimeZoneIds && ++ZonesRead == 1)
+            {
+                throw new System.IO.IOException("the zones could not be read");
+            }
+
+            if (table == JsIntlTable.TimeData && !datesRead)
+            {
+                datesRead = true;
+                throw new System.IO.IOException("the dates could not be read");
+            }
+
+            return JsCldrData.Instance.Table(table);
+        }
     }
 
     /// <summary>An embedder that installs nothing.</summary>

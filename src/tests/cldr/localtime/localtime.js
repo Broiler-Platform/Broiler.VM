@@ -4,8 +4,9 @@
 // Date in a local time zone, the dataset JSD-0094 keeps. It is run once for each zone: by Node under TZ,
 // by the profile under a composition that states the zone. It writes what every member of Date that
 // depends on local time answers - at set instants, on both sides of the changes of the zone's offset,
-// at local times a change skips or repeats, and at the ends of the range. It uses no host function and
-// completes with its lines, so Node and the profile run the same text.
+// at local times a change skips or repeats, and at the ends of the range - and what its twin in UTC
+// does, which must not depend on it. It uses no host function and completes with its lines, so Node
+// and the profile run the same text.
 
 var lines = [];
 
@@ -29,6 +30,13 @@ function fields(time) {
     date.toString().replace(/ \(.*/, '') + ' ' + date.toTimeString().replace(/ \(.*/, '') + ' ' + date.toDateString();
 }
 
+// The getters that are in UTC wherever they run.
+function utcFields(time) {
+  var date = new Date(time);
+  return [date.getUTCDay(), date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), date.getUTCHours(), date.getUTCMinutes(),
+    date.getUTCSeconds(), date.getUTCMilliseconds()].join(',') + ' ' + date.toUTCString();
+}
+
 // ---- set instants: a multiplicative generator, so that the program is its own list ----
 
 var seed = 20270101;
@@ -42,6 +50,7 @@ for (var i = 0; i < 24; i++) {
   var year = [1850, 1930, 1970, 1995, 2010, 2027, 2060, 2400][i % 8];
   var instant = between(Date.UTC(year, 0), Date.UTC(year + 15, 0));
   write('at ' + instant, fields(instant));
+  write('utc at ' + instant, utcFields(instant));
 }
 
 // ---- the changes of the offset: each to the millisecond, by halving the five days it lies in ----
@@ -110,10 +119,20 @@ function around(change, minutes) {
   ].map(function (read) { return (read - change) / 1000; }).join(' ');
 }
 
+// What each setter in UTC makes of an instant shortly after a change, given its first argument alone, in seconds
+// after the change. Ten minutes after the clocks went back is a time of day that was there before.
+function utcSetters(change) {
+  return [['setUTCFullYear', 2001], ['setUTCMonth', 3], ['setUTCDate', 9], ['setUTCHours', 1], ['setUTCMinutes', 2], ['setUTCSeconds', 3],
+    ['setUTCMilliseconds', 250]].map(function (setter) {
+    return (new Date(change + 6e5)[setter[0]](setter[1]) - change) / 1000;
+  }).join(' ');
+}
+
 for (var at = 0; at < changes.length; at += at < 2 || at >= changes.length - 4 ? 1 : Math.ceil((changes.length - 6) / 5)) {
   var change = changes[at];
   write('before ' + change, fields(change - 1));
   write('from ' + change, fields(change));
+  write('utc setters ' + change, utcSetters(change));
 
   [-150, -61, -30, 0, 29, 90, 1500].forEach(function (minutes) {
     write('around ' + change + ' ' + minutes, around(change, minutes));
@@ -126,10 +145,24 @@ for (var at = 0; at < changes.length; at += at < 2 || at >= changes.length - 4 ?
   write('offset ' + new Date(moment).toISOString().slice(0, 10), new Date(moment).getTimezoneOffset());
 });
 
-[Date.UTC(1971, 6), Date.UTC(1985, 6), Date.UTC(2010, 0), Date.UTC(2010, 6), Date.UTC(2026, 0), Date.UTC(2026, 6)].forEach(function (moment) {
+[Date.UTC(1965, 2), Date.UTC(1971, 6), Date.UTC(1985, 6), Date.UTC(2010, 0), Date.UTC(2010, 6), Date.UTC(2026, 0), Date.UTC(2026, 6)].forEach(function (moment) {
   var date = new Date(moment);
   write('name ' + date.toISOString().slice(0, 10), [date.toString(), date.toTimeString()].map(function (text) { return /\(.*\)/.exec(text); }).join(' '));
 });
+
+// Called as a function, Date is the present rendered: what new Date() says within the same second.
+function calledAsAFunction() {
+  for (var attempt = 0; attempt < 5; attempt++) {
+    var before = new Date().toString();
+    var called = Date();
+
+    if (new Date().toString() === before) {
+      return called === before;
+    }
+  }
+}
+
+write('called', calledAsAFunction());
 
 // ---- the ends of the range, which local time may lie beyond, and the invalid date ----
 
@@ -150,6 +183,16 @@ write('constructed', [new Date(99, 0), new Date(100, 0, 1), new Date(2020, 12), 
 write('parsed', ['2027-07-01', '2027-07-01T00:00', '2027-07-01T00:00Z', '2027-07-01T00:00:00+05:30', '2027-01', '2027',
   '2027-07-01T24:00', '+002027-07-01T00:00:00.123', '-000001-07-01T00:00:00', 'Thu Jul 01 2027 09:08:07 GMT-0330',
   new Date(2027, 6, 1, 9, 8, 7).toString(), new Date(2027, 6, 1).toDateString()].map(Date.parse).join(' '));
+
+// ---- a text that names a zone is read in that one: mail, feeds and many servers write theirs so ----
+
+['Fri, 01 Jan 2027 12:00:00 +0000', 'Fri, 01 Jan 2027 12:00:00 -0500', 'Wed Oct 10 20:19:24 +0530 2018', '1 Jan 2027 12:00 +01',
+  '1 Jan 2027 12:00 -5', 'Fri, 01 Jan 2027 12:00:00 +0000 (UTC)', 'Fri, 01 Jan 2027 12:00:00 Z', '1 Jan 2027 UT',
+  'Fri, 01 Jan 2027 12:00:00 gmt', 'Jan 1, 2027 12:00:00 EST', 'Jul 1, 2027 12:00:00 edt', 'Jan 1, 2027 12:00:00 CST',
+  'Jul 1, 2027 12:00:00 CDT', 'Jan 1, 2027 12:00:00 MST', 'Jul 1, 2027 12:00:00 MDT', 'Jan 1, 2027 12:00:00 PST',
+  'Jul 1, 2027 12:00:00 PDT'].forEach(function (text) {
+  write('text ' + text, new Date(text).toISOString());
+});
 
 // ---- and the same zone wherever a format is given none ----
 

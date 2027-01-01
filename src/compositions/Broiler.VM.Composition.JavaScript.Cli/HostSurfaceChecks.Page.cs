@@ -7,6 +7,7 @@ using System.Threading;
 using Broiler.VM.Abstractions;
 using Broiler.VM.Profile.JavaScript;
 using Broiler.VM.Profile.JavaScript.Compiler;
+using Broiler.VM.Profile.JavaScript.Format;
 
 namespace Broiler.VM.Composition.JavaScript.Cli;
 
@@ -105,29 +106,43 @@ internal static partial class HostSurfaceChecks
             ]);
 
         // A PAGE RUNS IN ITS READER'S TIME ZONE (JSD-0094), which the embedder states with everything else it
-        // decides about the realms, whichever container their programs are in. An offset takes no data; the
-        // zones that have names and rules are the slice compiler's (intl/z1/...).
+        // decides about the realms, whichever container their programs are in. Zones with a history are the slice
+        // compiler's (intl/z1/...); this command line carries no data, and the second zone here is its own.
+        const string InAZone =
+            """
+            var early = new Date(2027, 0, 1, 2);
+            print(early.toISOString() + ' ' + early.getTimezoneOffset());
+            print(String(early));
+            print(early.toLocaleString() + ', ' + early.toLocaleDateString() + ', ' + early.toLocaleTimeString());
+            print(new Date('2027-01-01T02:00').getTime() === early.getTime() ? 'parsed the same' : 'parsed otherwise');
+            early.setUTCHours(0); print([early.getDate(), early.getHours(), early.getMinutes()].join(' '));
+            """;
+
         failures += PageCheck(
-            "local time is in the zone the embedder states",
-            new Dictionary<string, string>
-            {
-                ["check"] =
-                    """
-                    var noon = new Date(2027, 0, 1, 12);
-                    print(noon.toISOString() + ' ' + noon.getTimezoneOffset());
-                    print(String(noon));
-                    print(new Date('2027-01-01T12:00').getTime() === noon.getTime() ? 'parsed the same' : 'parsed otherwise');
-                    noon.setUTCHours(0); print([noon.getDate(), noon.getHours(), noon.getMinutes()].join(' '));
-                    """,
-            },
+            "local time is in the zone the embedder states, by its offset",
+            new Dictionary<string, string> { ["check"] = InAZone },
             static session => session.Script("check"),
             [
-                "2027-01-01T06:30:00.000Z -330",
-                "Fri Jan 01 2027 12:00:00 GMT+0530 (GMT+05:30)",
+                "2026-12-31T20:30:00.000Z -330",
+                "Fri Jan 01 2027 02:00:00 GMT+0530 (GMT+05:30)",
+                "Fri Jan 01 2027 02:00:00 GMT+0530 (GMT+05:30), Fri Jan 01 2027, 02:00:00 GMT+0530 (GMT+05:30)",
                 "parsed the same",
-                "1 6 0",
+                "31 6 0",
             ],
-            timeZone: "+05:30");
+            compose: static surface => new JsComposition { HostSurface = surface, TimeZone = "+05:30" });
+
+        failures += PageCheck(
+            "local time is in the zone the embedder states, by its name in the data it hands over",
+            new Dictionary<string, string> { ["check"] = InAZone },
+            static session => session.Script("check"),
+            [
+                "2026-12-31T20:15:00.000Z -345",
+                "Fri Jan 01 2027 02:00:00 GMT+0545 (GMT+05:45)",
+                "Fri Jan 01 2027 02:00:00 GMT+0545 (GMT+05:45), Fri Jan 01 2027, 02:00:00 GMT+0545 (GMT+05:45)",
+                "parsed the same",
+                "31 6 0",
+            ],
+            compose: static surface => new JsComposition { HostSurface = surface, Surfaces = [], IntlData = new OneZone(), TimeZone = "nowhere/land" });
 
         failures += RunJobContexts();
         failures += RunGuestThread();
@@ -202,13 +217,13 @@ internal static partial class HostSurfaceChecks
         string[] expected,
         IReadOnlyDictionary<VmBudgetDimension, ulong>? ceilings = null,
         VmAllowanceMode mode = VmAllowanceMode.Pooled,
-        string? timeZone = null)
+        System.Func<IJsHostSurface, JsComposition>? compose = null)
     {
         var failures = 0;
 
         foreach (var (name, form) in PageForms())
         {
-            failures += PageCheck(title + " (" + name + ")", scripts, body, expected, ceilings, mode, form, timeZone: timeZone);
+            failures += PageCheck(title + " (" + name + ")", scripts, body, expected, ceilings, mode, form, compose: compose);
         }
 
         return failures;
@@ -223,7 +238,7 @@ internal static partial class HostSurfaceChecks
         VmAllowanceMode mode,
         UniversalForm? form,
         bool quiet = false,
-        string? timeZone = null)
+        System.Func<IJsHostSurface, JsComposition>? compose = null)
     {
         var lines = new List<string>();
         var surface = new PageSurface(lines);
@@ -246,10 +261,11 @@ internal static partial class HostSurfaceChecks
             return Report(title, "the artifact does not go into this form: " + refusal);
         }
 
+        var composition = compose?.Invoke(surface) ?? new JsComposition { HostSurface = surface, SweepsFinalization = true };
         var catalog = VmCatalog.CreateBuilder()
             .Add(form is null
-                ? JavaScriptProfile.DescriptorComposing(new JsComposition { HostSurface = surface, SweepsFinalization = true, TimeZone = timeZone })
-                : form.Descriptor(counts: null, stress: false, surface, timeZone))
+                ? JavaScriptProfile.DescriptorComposing(composition)
+                : form.Descriptor(counts: null, composition))
             .Build();
 
         var created = VmRuntime.Create(catalog, Options(lines, permitted: true, ceilings, mode));
@@ -316,6 +332,28 @@ internal static partial class HostSurfaceChecks
         }
 
         return quiet ? 0 : Compare(title, lines, expected);
+    }
+
+    /// <summary>
+    /// Data that holds one time zone and nothing else: <c>Nowhere/Land</c>, five and three quarter hours east of UTC
+    /// since ever. Nobody is obliged to carry CLDR to say where its reader is.
+    /// </summary>
+    private sealed class OneZone : IJsIntlData
+    {
+        /// <summary>
+        /// One zone, its first offset of 20,700 seconds as a signed LEB128 number, no further offsets, no transitions
+        /// and no recurring rules: the zone table's layout, which the shared time library's decoder states.
+        /// </summary>
+        private static System.ReadOnlySpan<byte> Zones => [1, 0xB8, 0xC3, 0x02, 0, 0, 0];
+
+        public string CldrVersion => "none";
+
+        public System.ReadOnlySpan<byte> Table(JsIntlTable table) => table switch
+        {
+            JsIntlTable.TimeZones => Zones,
+            JsIntlTable.TimeZoneIds => "Nowhere/Land|0|\n"u8,
+            _ => default,
+        };
     }
 
     /// <summary>One check's sequence of scripts, turns and drains, stopping at the first failure.</summary>
