@@ -140,7 +140,9 @@ only with the Intl surface (section 6), so a composition that has the zones has 
   generic one, `Eastern Time`, need CLDR's metazones, which the archive does not hold. A zone is named
   in the localized GMT format, as ICU names a zone without a metazone.
 - **The local time zone stays UTC.** `Date`'s local time and `DefaultTimeZone` read no host zone, as
-  before; the host's zone is a host capability no composition has asked for.
+  before; the host's zone is a host capability no composition has asked for. *(Amended 2027-01-01: one
+  has, and a composition can state the zone, [JSD-0094](0094-the-local-time-zone-a-composition-states.md).
+  Where none does it stays UTC.)*
 - **`backzone`'s pre-1970 histories** are not compiled. The default build's are, as ICU's are.
 - **Temporal itself**, section 6.
 

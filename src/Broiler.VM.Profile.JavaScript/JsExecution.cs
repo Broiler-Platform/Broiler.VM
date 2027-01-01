@@ -247,11 +247,11 @@ internal sealed class JsInstance : IVmInstanceState
 internal static class JsExecution
 {
     /// <summary>Builds an instance and its realm.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5FAC71
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F7B560
     // Broiler-Human:        PENDING
     internal static VmExecutionStep Instantiate(JsProgram program, IVmExecutionEnvironment environment, IJsHostSurface? hostSurface,
         CancellationToken cancellationToken, bool handleStress = false, bool sweepsFinalization = false, JsIntlTables? intl = null,
-        Broiler.VM.Ubc.IUbcUnitRunner? universalRunner = null, Broiler.VM.Ubc.UbcInstructionCounts? counts = null)
+        Broiler.VM.Ubc.IUbcUnitRunner? universalRunner = null, Broiler.VM.Ubc.UbcInstructionCounts? counts = null, JsLocalTimeZone? localTime = null)
     {
         // A native form of universal bytecode this process cannot run is refused before anything is charged, and it is a refusal
         // and not a fallback: the form was fixed when the artifact was compiled.
@@ -265,7 +265,7 @@ internal static class JsExecution
             return VmExecutionStep.ContractViolation(VmReason.AllowanceExhausted);
         }
 
-        var engine = new JsEngine(universalRunner?.Meter ?? environment.Meter, cancellationToken, environment.Capabilities, program.AdmittedSurfaces, handleStress: handleStress, sweepsFinalization: sweepsFinalization, intl: intl, universalRunner: universalRunner, counts: universalRunner?.Counts ?? counts)
+        var engine = new JsEngine(universalRunner?.Meter ?? environment.Meter, cancellationToken, environment.Capabilities, program.AdmittedSurfaces, handleStress: handleStress, sweepsFinalization: sweepsFinalization, intl: intl, universalRunner: universalRunner, counts: universalRunner?.Counts ?? counts, localTime: localTime)
         {
             OverCells = universalRunner is not null && program.Universal!.Entry(universalRunner) != 0,
             GuestThread = new JsGuestThread(environment.Meter),

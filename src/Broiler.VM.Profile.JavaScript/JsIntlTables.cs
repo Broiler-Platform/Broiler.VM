@@ -3,20 +3,21 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   9
-// Annotated:        9/9
+// Relevant units:   11
+// Annotated:        11/11
 // Exempt:           9
-// Human-reviewed:   0/9
+// Human-reviewed:   0/11
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         0/0
 // Resource impact:  3/10 max
-// Unverified:       9
+// Unverified:       11
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
 using Broiler.ECMAScript.Intl;
 using Broiler.ECMAScript.Temporal;
@@ -27,7 +28,7 @@ namespace Broiler.VM.Profile.JavaScript;
 
 /// <summary>
 /// The internationalization tables a composition handed over, decoded once and shared by every
-/// runtime its descriptor makes (JSD-0043).
+/// runtime of every descriptor that is handed them (JSD-0043, JSD-0094).
 /// </summary>
 /// <remarks>
 /// <para>
@@ -96,6 +97,24 @@ namespace Broiler.VM.Profile.JavaScript;
 // Broiler-Human:        PENDING
 internal sealed class JsIntlTables
 {
+    /// <summary>The tables of each data object, for as long as that object lives.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=32F43A
+    // Broiler-Human:        PENDING
+    private static readonly ConditionalWeakTable<IJsIntlData, JsIntlTables> Known = new();
+
+    /// <summary>
+    /// The tables of <paramref name="data"/>, the same for every descriptor handed the same data: it answers the same
+    /// bytes for the life of the process (<see cref="IJsIntlData"/>), so a second reading could only repeat the first.
+    /// </summary>
+    /// <remarks>
+    /// An embedder whose realms each have a host surface of their own makes a descriptor for each, and one that states
+    /// a time zone looks its name up before the first of them exists (<see cref="JsLocalTimeZone.Of"/>). Before
+    /// JSD-0094 each descriptor decoded what its realms asked for anew.
+    /// </remarks>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=4F28AE
+    // Broiler-Human:        PENDING
+    internal static JsIntlTables Of(IJsIntlData data) => Known.GetValue(data, static handed => new JsIntlTables(handed));
+
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=503B2D
     // Broiler-Human:        PENDING
     private readonly IJsIntlData data;
@@ -121,9 +140,9 @@ internal sealed class JsIntlTables
     // Broiler-Human:        PENDING
     private readonly Lazy<DateTimeData> dateTimes;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=12195C
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=6C841D
     // Broiler-Human:        PENDING
-    internal JsIntlTables(IJsIntlData data)
+    private JsIntlTables(IJsIntlData data)
     {
         this.data = data;
         // THE SHARED DECODER (JSD-0082, decision D8): built here, decoding nothing until a question needs

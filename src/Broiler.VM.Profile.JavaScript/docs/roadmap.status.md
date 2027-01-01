@@ -1567,7 +1567,8 @@ now a matcher this profile owns**: a pattern is parsed, lowered to an instructio
 metered backtracker, no call site in the closure constructs a compiled-mode regular expression from
 the host platform, and the benchmark's own checksum agrees. What that leaves is a shorter list of
 named divergences published in the file's own header rather than an approximation covering
-everything. **`Date` still fixes the local time zone to UTC.** **`arguments` is still unmapped** —
+everything. **`Date` still fixes the local time zone to UTC**, *(since 2027-01-01 only where the
+composition states no other, [JSC-364](roadmap.corrections.md#jsc-364))*. **`arguments` is still unmapped** —
 though a formal parameter of that name is now the binding rather than being overwritten by the
 object ([JSC-82](roadmap.corrections.md#jsc-82)).
 

@@ -104,6 +104,31 @@ internal static partial class HostSurfaceChecks
                 "reflect=false,element 0",
             ]);
 
+        // A PAGE RUNS IN ITS READER'S TIME ZONE (JSD-0094), which the embedder states with everything else it
+        // decides about the realms, whichever container their programs are in. An offset takes no data; the
+        // zones that have names and rules are the slice compiler's (intl/z1/...).
+        failures += PageCheck(
+            "local time is in the zone the embedder states",
+            new Dictionary<string, string>
+            {
+                ["check"] =
+                    """
+                    var noon = new Date(2027, 0, 1, 12);
+                    print(noon.toISOString() + ' ' + noon.getTimezoneOffset());
+                    print(String(noon));
+                    print(new Date('2027-01-01T12:00').getTime() === noon.getTime() ? 'parsed the same' : 'parsed otherwise');
+                    noon.setUTCHours(0); print([noon.getDate(), noon.getHours(), noon.getMinutes()].join(' '));
+                    """,
+            },
+            static session => session.Script("check"),
+            [
+                "2027-01-01T06:30:00.000Z -330",
+                "Fri Jan 01 2027 12:00:00 GMT+0530 (GMT+05:30)",
+                "parsed the same",
+                "1 6 0",
+            ],
+            timeZone: "+05:30");
+
         failures += RunJobContexts();
         failures += RunGuestThread();
         failures += RunUnwinding();
@@ -176,13 +201,14 @@ internal static partial class HostSurfaceChecks
         System.Action<PageSession> body,
         string[] expected,
         IReadOnlyDictionary<VmBudgetDimension, ulong>? ceilings = null,
-        VmAllowanceMode mode = VmAllowanceMode.Pooled)
+        VmAllowanceMode mode = VmAllowanceMode.Pooled,
+        string? timeZone = null)
     {
         var failures = 0;
 
         foreach (var (name, form) in PageForms())
         {
-            failures += PageCheck(title + " (" + name + ")", scripts, body, expected, ceilings, mode, form);
+            failures += PageCheck(title + " (" + name + ")", scripts, body, expected, ceilings, mode, form, timeZone: timeZone);
         }
 
         return failures;
@@ -196,7 +222,8 @@ internal static partial class HostSurfaceChecks
         IReadOnlyDictionary<VmBudgetDimension, ulong>? ceilings,
         VmAllowanceMode mode,
         UniversalForm? form,
-        bool quiet = false)
+        bool quiet = false,
+        string? timeZone = null)
     {
         var lines = new List<string>();
         var surface = new PageSurface(lines);
@@ -221,8 +248,8 @@ internal static partial class HostSurfaceChecks
 
         var catalog = VmCatalog.CreateBuilder()
             .Add(form is null
-                ? JavaScriptProfile.DescriptorComposing(new JsComposition { HostSurface = surface, SweepsFinalization = true })
-                : form.Descriptor(counts: null, stress: false, surface))
+                ? JavaScriptProfile.DescriptorComposing(new JsComposition { HostSurface = surface, SweepsFinalization = true, TimeZone = timeZone })
+                : form.Descriptor(counts: null, stress: false, surface, timeZone))
             .Build();
 
         var created = VmRuntime.Create(catalog, Options(lines, permitted: true, ceilings, mode));

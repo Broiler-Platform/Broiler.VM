@@ -3,15 +3,15 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   19
-// Annotated:        19/19
+// Relevant units:   18
+// Annotated:        18/18
 // Exempt:           9
-// Human-reviewed:   0/19
+// Human-reviewed:   0/18
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         1/0
 // Resource impact:  2/10 max
-// Unverified:       19
+// Unverified:       18
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -39,13 +39,18 @@ namespace Broiler.VM.Profile.JavaScript;
 /// routing. The only clock call in the file is the one that reads the current instant.
 /// </para>
 /// <para>
-/// <b>This profile fixes the local time zone to UTC</b> (JSD-0053 section 7; decision SJL-D-19 makes
-/// it the provider this profile supplies). The specification's <c>LocalTime</c> and <c>UTC</c> are
-/// therefore the identity, which is why <c>getHours</c> and <c>getUTCHours</c> are literally the same
-/// function body, why <c>getTimezoneOffset</c> answers zero, and why a date-time string with no offset
-/// is read as UTC. The provider, <see cref="DateZone"/>, goes where the shared library takes one: the
-/// renderings, and a parse's local result. A host time zone would make a benchmark's numbers depend on
-/// where it ran, and this profile is built to be measured.
+/// <b>Local time is the composition's zone, and UTC where it states none</b> (JSD-0094;
+/// <see cref="JsLocalTimeZone"/>, which the shared library takes as its provider, decision SJL-D-19).
+/// <c>getHours</c> and <c>getUTCHours</c> are one body handed two zones, and under UTC the specification's
+/// <c>LocalTime</c> and <c>UTC</c> are the identity. The profile never takes the machine's zone by itself:
+/// that would make a benchmark's numbers depend on where it ran, and this profile is built to be measured.
+/// </para>
+/// <para>
+/// <i>Revised 2027-01-01, with JSD-0094.</i> The paragraph read: "<b>This profile fixes the local time zone to
+/// UTC</b> (JSD-0053 section 7; decision SJL-D-19 makes it the provider this profile supplies). The
+/// specification's <c>LocalTime</c> and <c>UTC</c> are therefore the identity, which is why <c>getHours</c> and
+/// <c>getUTCHours</c> are literally the same function body, why <c>getTimezoneOffset</c> answers zero, and why a
+/// date-time string with no offset is read as UTC."
 /// </para>
 /// </remarks>
 // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=60DD8D
@@ -57,16 +62,8 @@ internal sealed partial class JsRealm
     // Broiler-Human:        PENDING
     private const string DateInvalidText = EcmaDateFormatter.InvalidDate;
 
-    /// <summary>
-    /// This profile's local time zone: UTC, an offset of zero named <c>Coordinated Universal Time</c>,
-    /// as the renderings write it (decision SJL-D-19; JSD-0053 section 7).
-    /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=9D3FD5
-    // Broiler-Human:        PENDING
-    private static readonly FixedOffsetLocalTimeProvider DateZone = new(0, "Coordinated Universal Time");
-
     /// <summary>Builds <c>Date</c>, its statics and <c>Date.prototype</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=C41387
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=2ABD03
     // Broiler-Human:        PENDING
     private void SetupDate()
     {
@@ -78,7 +75,7 @@ internal sealed partial class JsRealm
             // CALLED AS A FUNCTION, `Date` IGNORES ITS ARGUMENTS AND RETURNS A STRING.
             // `Date(2020, 0, 1)` is not a shorthand for `new Date(2020, 0, 1)`; it is the current
             // instant rendered, and code that drops the `new` gets a String rather than an object.
-            static (engine, thisValue, arguments) => JsValue.String(EcmaDateFormatter.ToDateString(DateCurrentTime(), DateZone)),
+            static (engine, thisValue, arguments) => JsValue.String(EcmaDateFormatter.ToDateString(DateCurrentTime(), engine.LocalTimeZone)),
 
             static (engine, thisValue, arguments) =>
             {
@@ -94,7 +91,7 @@ internal sealed partial class JsRealm
                 }
                 else
                 {
-                    time = DateFromFields(engine, arguments);
+                    time = DateFromFields(engine, arguments, engine.LocalTimeZone);
                 }
 
                 return JsValue.Object(new DateObject(engine.Realm.DatePrototype, time));
@@ -105,7 +102,7 @@ internal sealed partial class JsRealm
         // nothing from `thisValue` at all.
         Method(constructor, "now", 0, static (engine, thisValue, arguments) => JsValue.Number(DateCurrentTime()));
         Method(constructor, "parse", 1, static (engine, thisValue, arguments) => JsValue.Number(DateParseText(engine, engine.ToStringValue(DateArg(arguments, 0)))));
-        Method(constructor, "UTC", 7, static (engine, thisValue, arguments) => JsValue.Number(DateFromFields(engine, arguments)));
+        Method(constructor, "UTC", 7, static (engine, thisValue, arguments) => JsValue.Number(DateFromFields(engine, arguments, JsLocalTimeZone.Utc)));
 
         // THE HOTTEST BUILT-IN IN THE OCTANE HARNESS. Tens of thousands of calls reach this body,
         // so it is a type test and a field read with nothing allocated on either side of them -
@@ -138,45 +135,60 @@ internal sealed partial class JsRealm
             return JsValue.Number(time);
         });
 
-        // THE LOCAL AND UTC GETTERS ARE ONE BODY REGISTERED TWICE, because this profile's
-        // LocalTime is the identity. Two definitions of the same arithmetic could drift; one
-        // cannot.
-        DatePair("getFullYear", "getUTCFullYear", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Year));
-        DatePair("getMonth", "getUTCMonth", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Month));
-        DatePair("getDate", "getUTCDate", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.DayOfMonth));
-        DatePair("getDay", "getUTCDay", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.DayOfWeek));
-        DatePair("getHours", "getUTCHours", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Hour));
-        DatePair("getMinutes", "getUTCMinutes", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Minute));
-        DatePair("getSeconds", "getUTCSeconds", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Second));
-        DatePair("getMilliseconds", "getUTCMilliseconds", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Millisecond));
+        // A LOCAL GETTER AND ITS UTC TWIN ARE ONE BODY HANDED TWO ZONES, and the setters below are
+        // too. Two definitions of the same arithmetic could drift; one cannot.
+        DatePair("getFullYear", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Year, engine.LocalTimeZone),
+            "getUTCFullYear", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Year, JsLocalTimeZone.Utc));
+        DatePair("getMonth", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Month, engine.LocalTimeZone),
+            "getUTCMonth", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Month, JsLocalTimeZone.Utc));
+        DatePair("getDate", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.DayOfMonth, engine.LocalTimeZone),
+            "getUTCDate", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.DayOfMonth, JsLocalTimeZone.Utc));
+        DatePair("getDay", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.DayOfWeek, engine.LocalTimeZone),
+            "getUTCDay", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.DayOfWeek, JsLocalTimeZone.Utc));
+        DatePair("getHours", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Hour, engine.LocalTimeZone),
+            "getUTCHours", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Hour, JsLocalTimeZone.Utc));
+        DatePair("getMinutes", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Minute, engine.LocalTimeZone),
+            "getUTCMinutes", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Minute, JsLocalTimeZone.Utc));
+        DatePair("getSeconds", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Second, engine.LocalTimeZone),
+            "getUTCSeconds", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Second, JsLocalTimeZone.Utc));
+        DatePair("getMilliseconds", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Millisecond, engine.LocalTimeZone),
+            "getUTCMilliseconds", static (engine, thisValue, arguments) => DateFieldOf(engine, thisValue, DateFieldKind.Millisecond, JsLocalTimeZone.Utc));
 
-        // ZERO, BECAUSE THE PROFILE'S ZONE IS UTC - but NaN for an Invalid Date, which is what the
+        // UTC LESS LOCAL TIME, so -60 an hour east of UTC, and a fraction where the offset is no whole
+        // minute, as most were before zones were standard. NaN for an Invalid Date, which is what the
         // specification says and what a test that reads `new Date(NaN).getTimezoneOffset()` checks.
         Method(DatePrototype, "getTimezoneOffset", 0, static (engine, thisValue, arguments) =>
         {
-            var date = DateReceiver(engine, thisValue);
-            return JsValue.Number(double.IsNaN(date.TimeValue) ? double.NaN : 0);
+            var time = DateReceiver(engine, thisValue).TimeValue;
+            return JsValue.Number(double.IsNaN(time) ? double.NaN : (time - engine.LocalTimeZone.LocalTime(time)) / 60_000);
         });
 
-        DateSetterPair("setFullYear", "setUTCFullYear", 3, static (engine, thisValue, arguments) => DateSetDateFields(engine, thisValue, arguments, 0));
-        DateSetterPair("setMonth", "setUTCMonth", 2, static (engine, thisValue, arguments) => DateSetDateFields(engine, thisValue, arguments, 1));
-        DateSetterPair("setDate", "setUTCDate", 1, static (engine, thisValue, arguments) => DateSetDateFields(engine, thisValue, arguments, 2));
-        DateSetterPair("setHours", "setUTCHours", 4, static (engine, thisValue, arguments) => DateSetTimeFields(engine, thisValue, arguments, 0));
-        DateSetterPair("setMinutes", "setUTCMinutes", 3, static (engine, thisValue, arguments) => DateSetTimeFields(engine, thisValue, arguments, 1));
-        DateSetterPair("setSeconds", "setUTCSeconds", 2, static (engine, thisValue, arguments) => DateSetTimeFields(engine, thisValue, arguments, 2));
-        DateSetterPair("setMilliseconds", "setUTCMilliseconds", 1, static (engine, thisValue, arguments) => DateSetTimeFields(engine, thisValue, arguments, 3));
+        DatePair("setFullYear", static (engine, thisValue, arguments) => DateSetDateFields(engine, thisValue, arguments, 0, engine.LocalTimeZone),
+            "setUTCFullYear", static (engine, thisValue, arguments) => DateSetDateFields(engine, thisValue, arguments, 0, JsLocalTimeZone.Utc), arity: 3);
+        DatePair("setMonth", static (engine, thisValue, arguments) => DateSetDateFields(engine, thisValue, arguments, 1, engine.LocalTimeZone),
+            "setUTCMonth", static (engine, thisValue, arguments) => DateSetDateFields(engine, thisValue, arguments, 1, JsLocalTimeZone.Utc), arity: 2);
+        DatePair("setDate", static (engine, thisValue, arguments) => DateSetDateFields(engine, thisValue, arguments, 2, engine.LocalTimeZone),
+            "setUTCDate", static (engine, thisValue, arguments) => DateSetDateFields(engine, thisValue, arguments, 2, JsLocalTimeZone.Utc), arity: 1);
+        DatePair("setHours", static (engine, thisValue, arguments) => DateSetTimeFields(engine, thisValue, arguments, 0, engine.LocalTimeZone),
+            "setUTCHours", static (engine, thisValue, arguments) => DateSetTimeFields(engine, thisValue, arguments, 0, JsLocalTimeZone.Utc), arity: 4);
+        DatePair("setMinutes", static (engine, thisValue, arguments) => DateSetTimeFields(engine, thisValue, arguments, 1, engine.LocalTimeZone),
+            "setUTCMinutes", static (engine, thisValue, arguments) => DateSetTimeFields(engine, thisValue, arguments, 1, JsLocalTimeZone.Utc), arity: 3);
+        DatePair("setSeconds", static (engine, thisValue, arguments) => DateSetTimeFields(engine, thisValue, arguments, 2, engine.LocalTimeZone),
+            "setUTCSeconds", static (engine, thisValue, arguments) => DateSetTimeFields(engine, thisValue, arguments, 2, JsLocalTimeZone.Utc), arity: 2);
+        DatePair("setMilliseconds", static (engine, thisValue, arguments) => DateSetTimeFields(engine, thisValue, arguments, 3, engine.LocalTimeZone),
+            "setUTCMilliseconds", static (engine, thisValue, arguments) => DateSetTimeFields(engine, thisValue, arguments, 3, JsLocalTimeZone.Utc), arity: 1);
 
-        Method(DatePrototype, "toString", 0, static (engine, thisValue, arguments) => JsValue.String(EcmaDateFormatter.ToDateString(DateReceiver(engine, thisValue).TimeValue, DateZone)));
+        Method(DatePrototype, "toString", 0, static (engine, thisValue, arguments) => JsValue.String(EcmaDateFormatter.ToDateString(DateReceiver(engine, thisValue).TimeValue, engine.LocalTimeZone)));
         Method(DatePrototype, "toDateString", 0, static (engine, thisValue, arguments) =>
         {
             var time = DateReceiver(engine, thisValue).TimeValue;
-            return JsValue.String(double.IsNaN(time) ? DateInvalidText : EcmaDateFormatter.DateString(EcmaLocalTime.LocalTime(time, DateZone)));
+            return JsValue.String(double.IsNaN(time) ? DateInvalidText : EcmaDateFormatter.DateString(engine.LocalTimeZone.LocalTime(time)));
         });
 
         Method(DatePrototype, "toTimeString", 0, static (engine, thisValue, arguments) =>
         {
             var time = DateReceiver(engine, thisValue).TimeValue;
-            return JsValue.String(double.IsNaN(time) ? DateInvalidText : DateTimeText(time));
+            return JsValue.String(double.IsNaN(time) ? DateInvalidText : DateTimeText(time, engine.LocalTimeZone));
         });
 
         Method(DatePrototype, "toUTCString", 0, static (engine, thisValue, arguments) =>
@@ -192,18 +204,17 @@ internal sealed partial class JsRealm
 
         // ANNEX B'S TWO-DIGIT YEAR PAIR (JSP-7, JSC-239). `getYear` is the local year less 1900;
         // `setYear` reads 0 to 99 as 1900 to 1999 and any other year as itself, starting from +0
-        // when the date is invalid. The local time is the time value, because this profile's zone
-        // is UTC.
+        // when the date is invalid.
         Method(DatePrototype, "getYear", 0, static (engine, thisValue, arguments) =>
         {
             var time = DateReceiver(engine, thisValue).TimeValue;
-            return JsValue.Number(double.IsNaN(time) ? double.NaN : EcmaTime.YearFromTime(time) - 1900);
+            return JsValue.Number(double.IsNaN(time) ? double.NaN : EcmaTime.YearFromTime(engine.LocalTimeZone.LocalTime(time)) - 1900);
         });
 
         Method(DatePrototype, "setYear", 1, static (engine, thisValue, arguments) =>
         {
             var date = DateReceiver(engine, thisValue);
-            var time = double.IsNaN(date.TimeValue) ? 0 : date.TimeValue;
+            var time = double.IsNaN(date.TimeValue) ? 0 : engine.LocalTimeZone.LocalTime(date.TimeValue);
             var year = engine.ToNumber(DateArg(arguments, 0));
 
             if (double.IsNaN(year))
@@ -213,7 +224,7 @@ internal sealed partial class JsRealm
             }
 
             var day = EcmaTime.MakeDay(EcmaTime.MakeFullYear(year), EcmaTime.MonthFromTime(time), EcmaTime.DateFromTime(time));
-            var clipped = EcmaTime.TimeClip(EcmaTime.MakeDate(day, EcmaTime.TimeWithinDay(time)));
+            var clipped = EcmaTime.TimeClip(engine.LocalTimeZone.UtcOf(EcmaTime.MakeDate(day, EcmaTime.TimeWithinDay(time))));
             date.TimeValue = clipped;
             return JsValue.Number(clipped);
         });
@@ -259,7 +270,7 @@ internal sealed partial class JsRealm
 
             if (engine.Realm.DateTimeFormatPrototype is null)
             {
-                return JsValue.String(EcmaDateFormatter.ToDateString(time, DateZone));
+                return JsValue.String(EcmaDateFormatter.ToDateString(time, engine.LocalTimeZone));
             }
 
             return JsValue.String(double.IsNaN(time) ? DateInvalidText : ToLocaleDateString(engine, time, arguments, DateTimeRequired.Any, DateTimeDefaults.All));
@@ -275,7 +286,7 @@ internal sealed partial class JsRealm
             }
 
             return JsValue.String(engine.Realm.DateTimeFormatPrototype is null
-                ? EcmaDateFormatter.DateString(EcmaLocalTime.LocalTime(time, DateZone))
+                ? EcmaDateFormatter.DateString(engine.LocalTimeZone.LocalTime(time))
                 : ToLocaleDateString(engine, time, arguments, DateTimeRequired.Date, DateTimeDefaults.Date));
         });
 
@@ -289,20 +300,14 @@ internal sealed partial class JsRealm
             }
 
             return JsValue.String(engine.Realm.DateTimeFormatPrototype is null
-                ? DateTimeText(time)
+                ? DateTimeText(time, engine.LocalTimeZone)
                 : ToLocaleDateString(engine, time, arguments, DateTimeRequired.Time, DateTimeDefaults.Time));
         });
 
-        void DatePair(string localName, string utcName, JsNativeBody body)
+        void DatePair(string localName, JsNativeBody local, string utcName, JsNativeBody utc, int arity = 0)
         {
-            Method(DatePrototype, localName, 0, body);
-            Method(DatePrototype, utcName, 0, body);
-        }
-
-        void DateSetterPair(string localName, string utcName, int arity, JsNativeBody body)
-        {
-            Method(DatePrototype, localName, arity, body);
-            Method(DatePrototype, utcName, arity, body);
+            Method(DatePrototype, localName, arity, local);
+            Method(DatePrototype, utcName, arity, utc);
         }
     }
 
@@ -361,10 +366,10 @@ internal sealed partial class JsRealm
     private static double DateCurrentTime() =>
         DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
-    /// <summary>One broken-down field of a receiver's time value.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A06590
+    /// <summary>One broken-down field of a receiver's time value, in <paramref name="zone"/>'s local time.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=864E99
     // Broiler-Human:        PENDING
-    private static JsValue DateFieldOf(JsEngine engine, JsValue thisValue, DateFieldKind field)
+    private static JsValue DateFieldOf(JsEngine engine, JsValue thisValue, DateFieldKind field, JsLocalTimeZone zone)
     {
         var time = DateReceiver(engine, thisValue).TimeValue;
 
@@ -374,6 +379,8 @@ internal sealed partial class JsRealm
             // plausible-looking zero, which is what makes `isNaN(d.getTime())` the idiomatic test.
             return JsValue.Number(double.NaN);
         }
+
+        time = zone.LocalTime(time);
 
         return JsValue.Number(field switch
         {
@@ -390,12 +397,13 @@ internal sealed partial class JsRealm
 
     /// <summary>
     /// What <c>toTimeString</c> answers for a valid date: the specification's <c>TimeString</c> of the
-    /// local time and <c>TimeZoneString</c> (21.4.4.42), <c>"00:00:00 GMT+0000 (Coordinated Universal Time)"</c>.
+    /// local time and <c>TimeZoneString</c> (21.4.4.42), <c>"00:00:00 GMT+0000 (Coordinated Universal Time)"</c>
+    /// under UTC.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=4FEFA9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=40CC07
     // Broiler-Human:        PENDING
-    private static string DateTimeText(double time) =>
-        EcmaDateFormatter.TimeString(EcmaLocalTime.LocalTime(time, DateZone)) + EcmaDateFormatter.TimeZoneString(time, DateZone);
+    private static string DateTimeText(double time, JsLocalTimeZone zone) =>
+        EcmaDateFormatter.TimeString(zone.LocalTime(time)) + EcmaDateFormatter.TimeZoneString(time, zone);
 
     // ---- the one-argument constructor ------------------------------------------------------------
 
@@ -419,12 +427,12 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>
-    /// The time value the seven-field form produces, shared by <c>new Date(y, m, …)</c> and
-    /// <c>Date.UTC</c>.
+    /// The time value the seven-field form produces, its fields read in <paramref name="zone"/>'s local time:
+    /// shared by <c>new Date(y, m, …)</c> and <c>Date.UTC</c>.
     /// </summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=E389C9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=9D73AD
     // Broiler-Human:        PENDING
-    private static double DateFromFields(JsEngine engine, JsValue[] arguments)
+    private static double DateFromFields(JsEngine engine, JsValue[] arguments, JsLocalTimeZone zone)
     {
         // EVERY SUPPLIED FIELD IS COERCED, IN ORDER, BEFORE ANY OF THEM IS USED. A `valueOf` on
         // the third argument that throws must throw after the first two have been converted.
@@ -438,8 +446,8 @@ internal sealed partial class JsRealm
 
         // THE TWO-DIGIT YEAR WINDOW: 0..99 MEANS 1900..1999 (MakeFullYear). It is a compatibility wart the
         // language kept, and `new Date(99, 0, 1)` being 1999 rather than year 99 is observable.
-        return EcmaTime.TimeClip(EcmaTime.MakeDate(
-            EcmaTime.MakeDay(EcmaTime.MakeFullYear(year), month, day), EcmaTime.MakeTime(hour, minute, second, milli)));
+        return EcmaTime.TimeClip(zone.UtcOf(EcmaTime.MakeDate(
+            EcmaTime.MakeDay(EcmaTime.MakeFullYear(year), month, day), EcmaTime.MakeTime(hour, minute, second, milli))));
     }
 
     // ---- the setters -----------------------------------------------------------------------------
@@ -478,10 +486,10 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>The shared body of <c>setHours</c>, <c>setMinutes</c>, <c>setSeconds</c> and
-    /// <c>setMilliseconds</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=5F73FB
+    /// <c>setMilliseconds</c>, and of their UTC twins.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F0FA92
     // Broiler-Human:        PENDING
-    private static JsValue DateSetTimeFields(JsEngine engine, JsValue thisValue, JsValue[] arguments, int firstField)
+    private static JsValue DateSetTimeFields(JsEngine engine, JsValue thisValue, JsValue[] arguments, int firstField, JsLocalTimeZone zone)
     {
         var date = DateReceiver(engine, thisValue);
         var time = date.TimeValue;
@@ -497,6 +505,8 @@ internal sealed partial class JsRealm
         {
             return JsValue.Number(double.NaN);
         }
+
+        time = zone.LocalTime(time);
 
         if (!DateFieldSupplied(arguments, firstField, 0))
         {
@@ -518,17 +528,17 @@ internal sealed partial class JsRealm
             milli = EcmaTime.MsFromTime(time);
         }
 
-        var result = EcmaTime.TimeClip(
-            EcmaTime.MakeDate(EcmaTime.Day(time), EcmaTime.MakeTime(hour, minute, second, milli)));
+        var result = EcmaTime.TimeClip(zone.UtcOf(
+            EcmaTime.MakeDate(EcmaTime.Day(time), EcmaTime.MakeTime(hour, minute, second, milli))));
 
         date.TimeValue = result;
         return JsValue.Number(result);
     }
 
-    /// <summary>The shared body of <c>setFullYear</c>, <c>setMonth</c> and <c>setDate</c>.</summary>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=22DA3D
+    /// <summary>The shared body of <c>setFullYear</c>, <c>setMonth</c> and <c>setDate</c>, and of their UTC twins.</summary>
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=48AC22
     // Broiler-Human:        PENDING
-    private static JsValue DateSetDateFields(JsEngine engine, JsValue thisValue, JsValue[] arguments, int firstField)
+    private static JsValue DateSetDateFields(JsEngine engine, JsValue thisValue, JsValue[] arguments, int firstField, JsLocalTimeZone zone)
     {
         var date = DateReceiver(engine, thisValue);
         var time = date.TimeValue;
@@ -545,8 +555,13 @@ internal sealed partial class JsRealm
 
             // `setFullYear` ALONE REVIVES AN INVALID DATE. It substitutes the epoch for the
             // unusable time value and carries on, because it supplies every field the calendar
-            // needs; `setMonth` on an Invalid Date has no year to build on and stays NaN.
+            // needs; `setMonth` on an Invalid Date has no year to build on and stays NaN. The zero is
+            // a local time already: midnight of the first day of 1970, wherever this runs.
             time = 0;
+        }
+        else
+        {
+            time = zone.LocalTime(time);
         }
 
         if (!DateFieldSupplied(arguments, firstField, 0))
@@ -564,8 +579,8 @@ internal sealed partial class JsRealm
             day = EcmaTime.DateFromTime(time);
         }
 
-        var result = EcmaTime.TimeClip(
-            EcmaTime.MakeDate(EcmaTime.MakeDay(year, month, day), EcmaTime.TimeWithinDay(time)));
+        var result = EcmaTime.TimeClip(zone.UtcOf(
+            EcmaTime.MakeDate(EcmaTime.MakeDay(year, month, day), EcmaTime.TimeWithinDay(time))));
 
         date.TimeValue = result;
         return JsValue.Number(result);
@@ -588,10 +603,10 @@ internal sealed partial class JsRealm
     /// with a day past its month's length carried into the next month, and for any other text the textual
     /// reading of the renderings, which reads a sign and digits as a year, so that the renderings of
     /// negative years read back (correction P9). A local result - a date-time form with no offset, or a
-    /// textual form with no zone - is read in this profile's zone, UTC.
+    /// textual form with no zone - is read in the realm's local time.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=046E47
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E98E8B
     // Broiler-Falsified-If: Date.parse charges a total, or exhausts at a point, other than length + 1 at entry
     // Broiler-Human:        PENDING
     private static double DateParseText(JsEngine engine, string text)
@@ -602,7 +617,7 @@ internal sealed partial class JsRealm
         return kind switch
         {
             EcmaParsedKind.Utc => value,
-            EcmaParsedKind.Local => EcmaTime.TimeClip(EcmaLocalTime.Utc(value, DateZone)),
+            EcmaParsedKind.Local => EcmaTime.TimeClip(engine.LocalTimeZone.UtcOf(value)),
             _ => double.NaN,
         };
     }

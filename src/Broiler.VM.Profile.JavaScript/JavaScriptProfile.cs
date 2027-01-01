@@ -684,7 +684,7 @@ public static class JavaScriptProfile
     /// names.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=7EBED9
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=19954B
     // Broiler-Falsified-If: a descriptor built here admits the internationalization surface without its data, or builds an Intl from data it was not handed
     // Broiler-Human:        PENDING
     public static VmProfileDescriptor DescriptorComposing(JsComposition composition)
@@ -702,7 +702,8 @@ public static class JavaScriptProfile
             composition.HandleStress,
             composition.SweepsFinalization,
             composition.IntlData,
-            composition.Counts);
+            composition.Counts,
+            JsLocalTimeZone.Of(composition.TimeZone, composition.IntlData));
     }
 
     /// <summary>
@@ -804,7 +805,7 @@ public static class JavaScriptProfile
     /// identity: an image composes one container for it. A source provider the host registers answers with
     /// the same container and form, <c>eval</c> and <c>import()</c> included.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=63BDB3
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=ED9A43
     // Broiler-Falsified-If: an artifact runs in a form other than the one named
     // Broiler-Human:        PENDING
     public static VmProfileDescriptor DescriptorOverUniversalBytecode(Broiler.VM.Ubc.UbcForm form, JsComposition? composition = null)
@@ -825,7 +826,8 @@ public static class JavaScriptProfile
 
         // The rows, and the refusals of surfaces that need another, are the profile's own.
         var rows = Build(names, hostSurface: composition.HostSurface, sweepsFinalization: composition.SweepsFinalization, intl: composition.IntlData);
-        var intlTables = composition.IntlData is { } data && names.Contains(JsSurfaces.Intl) ? new JsIntlTables(data) : null;
+        var intlTables = composition.IntlData is { } data && names.Contains(JsSurfaces.Intl) ? JsIntlTables.Of(data) : null;
+        var localTime = JsLocalTimeZone.Of(composition.TimeZone, composition.IntlData);
         var declaration = new Broiler.VM.Ubc.UbcFamilyDeclaration(
             profileId: rows.ProfileId,
             displayName: rows.DisplayName,
@@ -859,7 +861,7 @@ public static class JavaScriptProfile
             declaration,
             Broiler.VM.Ubc.UbcEmitterSet.Create(form),
             (environment, runner) => new JavaScriptExecutor(
-                Id, environment, composition.HostSurface, composition.HandleStress, composition.SweepsFinalization, intlTables, runner));
+                Id, environment, composition.HostSurface, composition.HandleStress, composition.SweepsFinalization, intlTables, runner, localTime: localTime));
     }
 
     /// <summary>The family a tool that lowers universal bytecode further reads artifacts with, every surface admitted.</summary>
@@ -897,11 +899,11 @@ public static class JavaScriptProfile
     /// drift between a record and a construction, and this paragraph is what closes it.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=3B50C7
+    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=D56AC5
     // Broiler-Falsified-If: a row here disagrees with decision JSD-0004 or JSD-0008 without a dated record of the correction
     // Broiler-Human:        PENDING
     private static VmProfileDescriptor Build(ImmutableArray<string> admittedSurfaces, IJsNativeEmitter? emitter = null,
-        IJsHostSurface? hostSurface = null, bool handleStress = false, bool sweepsFinalization = false, IJsIntlData? intl = null, Broiler.VM.Ubc.UbcInstructionCounts? counts = null)
+        IJsHostSurface? hostSurface = null, bool handleStress = false, bool sweepsFinalization = false, IJsIntlData? intl = null, Broiler.VM.Ubc.UbcInstructionCounts? counts = null, JsLocalTimeZone? localTime = null)
     {
         VmDiagnosticsIdentity.TryCreate(Id, "broiler.javascript.diagnostics", out var diagnostics);
 
@@ -916,7 +918,7 @@ public static class JavaScriptProfile
         }
 
         var intlTables = intl is not null && admittedSurfaces.Contains(JsSurfaces.Intl)
-            ? new JsIntlTables(intl)
+            ? JsIntlTables.Of(intl)
             : null;
 
         // THE SHADOWREALM SURFACE NEEDS THE DYNAMIC ONE (JSD-0040): a set naming it alone is a
@@ -963,7 +965,7 @@ public static class JavaScriptProfile
             supportedFormatVersions: new VmFormatVersionRange(JavaScriptFormat.MinimumFormatVersion, JsFormat.FormatVersion),
             acceptedFeatureManifests: accepted,
             verifier: new JavaScriptVerifier(Id, SliceManifest, admittedSurfaces, emitter),
-            executorFactory: environment => new JavaScriptExecutor(Id, environment, hostSurface, handleStress, sweepsFinalization, intlTables, instructionCounts: counts),
+            executorFactory: environment => new JavaScriptExecutor(Id, environment, hostSurface, handleStress, sweepsFinalization, intlTables, instructionCounts: counts, localTime: localTime),
             artifactRepresentationKind: VmArtifactRepresentationKind.Decoded,
             artifactLifetimeKind: VmArtifactLifetimeKind.Managed,
             supportsConcurrentVerification: true,

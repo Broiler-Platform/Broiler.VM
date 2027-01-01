@@ -7,6 +7,7 @@ using Broiler.VM.Profile.JavaScript.Compiler;
 using Broiler.VM.Profile.JavaScript.Format;
 using Broiler.VM.Profile.JavaScript.Intl;
 using System.Collections.Immutable;
+using System.Linq;
 
 namespace Broiler.VM.Composition.JavaScript.SliceCompiler;
 
@@ -51,6 +52,9 @@ internal static class IntlChecks
         yield return DurationsMatchIcu();
         yield return DisplayNamesMatchIcu();
         yield return TimeZonesMatchIcu();
+        yield return LocalTimeMatchesNode();
+        yield return EveryReaderOfLocalTimeReadsOneZone();
+        yield return AZoneTheCompositionDoesNotKnowIsRefused();
         yield return ADoorHandedNoDataBuildsNoTemporal();
         yield return TemporalWithoutIntlAndBigIntIsRefused();
         yield return DataWithoutTheTzReleaseReadsItsZones();
@@ -232,6 +236,112 @@ internal static class IntlChecks
     /// </summary>
     private static (string, bool, string) TimeZonesMatchIcu() =>
         RetainedMatchesIcu("tzdb/time-zone-offsets-match-icu", "timezones", 600);
+
+    /// <summary>
+    /// The retained local times (JSD-0094): the program under <c>src/tests/cldr/localtime</c>, run here under a
+    /// composition stating each of its zones, answers every line Node answered under that zone, but for the lines
+    /// <c>divergences.txt</c> names.
+    /// </summary>
+    private static (string, bool, string) LocalTimeMatchesNode() =>
+        RetainedMatches(
+            "intl/z1/local-time-matches-node",
+            "src/tests/cldr/localtime",
+            "localtime",
+            "localtime.icu-78.3.txt",
+            "Node 22.24.0",
+            1300,
+            static (program, expected) =>
+            {
+                static string ZoneOf(string line) => line[..line.IndexOf(' ', System.StringComparison.Ordinal)];
+
+                return [.. expected.Select(ZoneOf).Distinct().SelectMany(zone =>
+                    Evaluate(program, Composing(zone)).Split('\n').Select(line => zone + " " + line))];
+            });
+
+    /// <summary>
+    /// JSD-0094: <c>Date</c>, a format given no zone and <c>Temporal.Now</c> have one local time zone among them, in
+    /// every realm, and name it by its primary identifier, as SystemTimeZoneIdentifier does.
+    /// </summary>
+    private static (string, bool, string) EveryReaderOfLocalTimeReadsOneZone()
+    {
+        const string Name = "intl/z1/every-reader-of-local-time-reads-one-zone";
+        const string Program =
+            "var date = new Date(2027, 6, 1, 12);" +
+            "[Intl.DateTimeFormat().resolvedOptions().timeZone, Temporal.Now.timeZoneId(), Temporal.Now.zonedDateTimeISO().timeZoneId," +
+            " date.toISOString(), date.toTemporalInstant().toZonedDateTimeISO(Temporal.Now.timeZoneId()).hour," +
+            " date.toTemporalInstant().toLocaleString('en', { hour: 'numeric', hourCycle: 'h23' })," +
+            " new ($262.createRealm().global.Date)(2027, 6, 1, 12).getTime() + $262.createRealm().global.Intl.DateTimeFormat().resolvedOptions().timeZone].join(' ');";
+        var failures = new System.Collections.Generic.List<string>();
+
+        foreach (var (stated, expected) in new (string?, string)[]
+        {
+            (null, "UTC UTC UTC 2027-07-01T12:00:00.000Z 12 12 1814443200000UTC"),
+            ("UTC", "UTC UTC UTC 2027-07-01T12:00:00.000Z 12 12 1814443200000UTC"),
+            ("etc/gmt", "UTC UTC UTC 2027-07-01T12:00:00.000Z 12 12 1814443200000UTC"),
+            ("america/new_york", "America/New_York America/New_York America/New_York 2027-07-01T16:00:00.000Z 12 12 1814457600000America/New_York"),
+            ("Asia/Calcutta", "Asia/Kolkata Asia/Kolkata Asia/Kolkata 2027-07-01T06:30:00.000Z 12 12 1814423400000Asia/Kolkata"),
+            ("-0330", "-03:30 -03:30 -03:30 2027-07-01T15:30:00.000Z 12 12 1814455800000-03:30"),
+            ("Etc/GMT-14", "Etc/GMT-14 Etc/GMT-14 Etc/GMT-14 2027-06-30T22:00:00.000Z 12 12 1814392800000Etc/GMT-14"),
+        })
+        {
+            var answer = Evaluate(Program, Composing(stated));
+
+            if (!string.Equals(answer, expected, System.StringComparison.Ordinal))
+            {
+                failures.Add($"stated {stated ?? "nothing"}, answered `{answer}` where `{expected}` was expected");
+            }
+        }
+
+        return (Name, failures.Count == 0, failures.Count == 0
+            ? "seven ways of stating a zone, each of them one zone to Date, Intl, Temporal and another realm"
+            : string.Join("; ", failures));
+    }
+
+    /// <summary>
+    /// JSD-0094: a descriptor asked for a zone its data does not have is refused, and so is a name with no data to look
+    /// it up in; UTC and an offset need none.
+    /// </summary>
+    private static (string, bool, string) AZoneTheCompositionDoesNotKnowIsRefused()
+    {
+        const string Name = "intl/z1/a-zone-the-composition-does-not-know-is-refused";
+        var wrong = new System.Collections.Generic.List<string>();
+
+        void Composes(string stated, IJsIntlData? data, bool expected)
+        {
+            string answer;
+
+            try
+            {
+                answer = Evaluate("String(new Date(0));", JavaScriptProfile.DescriptorComposing(new JsComposition { IntlData = data, TimeZone = stated }));
+            }
+            catch (System.ArgumentException refused) when (refused.Message.Contains("`" + stated + "`", System.StringComparison.Ordinal))
+            {
+                answer = "refused";
+            }
+
+            if (answer.StartsWith("Thu Jan 01 1970 ", System.StringComparison.Ordinal) != expected || (!expected && answer != "refused"))
+            {
+                wrong.Add($"`{stated}` {(data is null ? "without" : "with")} data: `{answer}`");
+            }
+        }
+
+        string[] none = ["", "Europe/Berln", "Europe/Berlin ", "W. Europe Standard Time", "local", "+25:00", "+01:00:30", "\u212Aolkata"];
+
+        foreach (var stated in none)
+        {
+            Composes(stated, JsCldrData.Instance, expected: false);
+            Composes(stated, null, expected: false);
+        }
+
+        Composes("Europe/Berlin", JsCldrData.Instance, expected: true);
+        Composes("Europe/Berlin", null, expected: false);
+        Composes("utc", null, expected: true);
+        Composes("+05:30", null, expected: true);
+
+        return (Name, wrong.Count == 0, wrong.Count == 0
+            ? $"{none.Length} texts that name no zone are refused with data and without, a name without it alone, and UTC and an offset never"
+            : string.Join("; ", wrong));
+    }
 
     /// <summary>A composition handed no data builds no <c>Temporal</c> either (JSD-0054): its time zones are that data.</summary>
     private static (string, bool, string) ADoorHandedNoDataBuildsNoTemporal()
@@ -422,9 +532,11 @@ internal static class IntlChecks
     /// <summary>
     /// A retained dataset under <paramref name="directory"/>: its program, run here, answers every
     /// line of the answers <paramref name="reference"/> gave, but for the lines its
-    /// <c>divergences.txt</c> names, each of which must be used.
+    /// <c>divergences.txt</c> names, each of which must be used. <paramref name="run"/> says how the program answers,
+    /// given its text and the lines expected; without it, once, with the data and nothing else stated.
     /// </summary>
-    private static (string, bool, string) RetainedMatches(string name, string directory, string dataset, string answers, string reference, int least)
+    private static (string, bool, string) RetainedMatches(
+        string name, string directory, string dataset, string answers, string reference, int least, System.Func<string, string[], string[]>? run = null)
     {
         if (Archived($"{directory}/{dataset}.js") is not { } program ||
             Archived($"{directory}/{answers}") is not { } retained ||
@@ -451,7 +563,8 @@ internal static class IntlChecks
         }
 
         var expected = System.IO.File.ReadAllText(retained).TrimEnd('\n').Split('\n');
-        var answered = Evaluate(System.IO.File.ReadAllText(program), Composing()).Split('\n');
+        var text = System.IO.File.ReadAllText(program);
+        var answered = run is null ? Evaluate(text, Composing()).Split('\n') : run(text, expected);
         var differing = new System.Collections.Generic.List<string>();
         var used = 0;
 
@@ -787,9 +900,9 @@ internal static class IntlChecks
         return null;
     }
 
-    /// <summary>A descriptor admitting every surface, with the internationalization data.</summary>
-    private static VmProfileDescriptor Composing() =>
-        JavaScriptProfile.DescriptorComposing(new JsComposition { IntlData = JsCldrData.Instance });
+    /// <summary>A descriptor admitting every surface, with the internationalization data, and the local time zone where one is given.</summary>
+    private static VmProfileDescriptor Composing(string? timeZone = null) =>
+        JavaScriptProfile.DescriptorComposing(new JsComposition { IntlData = JsCldrData.Instance, TimeZone = timeZone });
 
     /// <summary>Compiles <paramref name="source"/>, runs it as one script under <paramref name="descriptor"/>, and answers its completion.</summary>
     private static string Evaluate(string source, VmProfileDescriptor descriptor)

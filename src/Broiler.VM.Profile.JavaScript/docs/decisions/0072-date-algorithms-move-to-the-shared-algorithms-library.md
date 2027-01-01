@@ -226,7 +226,9 @@ provider**: the library defines it and the specification's `LocalTime` and `UTC`
 disambiguation - a skipped local time read at the offset before its transition, a repeated one at the
 earlier instant. **This family's provider is UTC**, an offset of zero with no transition, which is what
 the profile does today; JSD-0053 section 7 and JSD-0027 state that policy, and both are Proposed, so this
-record keeps the behaviour and decides nothing about the policy itself. **Broiler.JS's provider wraps the
+record keeps the behaviour and decides nothing about the policy itself. *(Amended 2027-01-01: the provider
+is the zone the composition states, and UTC where it states none,
+[JSD-0094](0094-the-local-time-zone-a-composition-states.md).)* **Broiler.JS's provider wraps the
 host's `TimeZoneInfo`**, read at each instant with its daylight-saving time, until SJL-8 gives both engines
 the shared IANA data (SJL-D-20). The decision's other providers - the clock, the default locale, the
 available locales - are filed here as decided and are defined by the milestones that first need them

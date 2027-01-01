@@ -619,8 +619,9 @@ internal sealed partial class JsRealm
 
     /// <summary>
     /// The time zone an option names (ECMA-402 11.1.2 steps 29 to 36, as
-    /// <c>tc39/proposal-temporal@e8cc03fc</c>'s <c>intl.html:434</c> amends them; JSD-0053): UTC by
-    /// default, and otherwise the option's String resolved by the shared <c>ResolvedTimeZone</c>, an
+    /// <c>tc39/proposal-temporal@e8cc03fc</c>'s <c>intl.html:434</c> amends them; JSD-0053): the realm's
+    /// local one by default, which is UTC where the composition states none (JSD-0094), and otherwise the
+    /// option's String resolved by the shared <c>ResolvedTimeZone</c>, an
     /// offset string by its <c>+HH:MM</c> or <c>-HH:MM</c> form and an IANA Zone or Link name matched
     /// without regard to ASCII case. [[TimeZone]] is the identifier as given, in the database's case,
     /// and the zone is named by its primary identifier (row Z8, JSD-0082 decision D15). This keeps the
@@ -641,13 +642,13 @@ internal sealed partial class JsRealm
     /// commit after sub-area (d)'s, the zone was resolved again from its primary identifier, so that the
     /// format reported the primary.
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=433463
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=685208
     // Broiler-Human:        PENDING
     private static ResolvedTimeZone ResolveTimeZone(JsEngine engine, JsValue value, ITimeZoneDatabase zones)
     {
         if (value.Type == JsType.Undefined)
         {
-            return ResolvedTimeZone.Utc;
+            return engine.LocalTimeZone.Resolved;
         }
 
         var text = engine.ToStringValue(value);

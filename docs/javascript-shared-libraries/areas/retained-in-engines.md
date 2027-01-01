@@ -41,7 +41,7 @@ These stay. The algorithms underneath them move.
 
 | Policy | Broiler.VM | Broiler.JS | Decision |
 |---|---|---|---|
-| `Date`'s local time zone | UTC | The host's `TimeZoneInfo.Local` | [SJL-D-19](../decisions.md#sjl-d-19) |
+| `Date`'s local time zone | UTC, or the zone its composition states ([JSD-0094](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0094-the-local-time-zone-a-composition-states.md), since 2027-01-01) | The host's `TimeZoneInfo.Local` | [SJL-D-19](../decisions.md#sjl-d-19) |
 | Clock and its resolution | The host clock, at millisecond resolution for `Temporal.Now` | The host clock, at 100-nanosecond resolution | SJL-D-19 |
 | Default locale | Fixed `en-US` | The host culture | SJL-D-19 |
 | Available locales | Its data | The host's cultures, optionally | [SJL-D-22](../decisions.md#sjl-d-22) |

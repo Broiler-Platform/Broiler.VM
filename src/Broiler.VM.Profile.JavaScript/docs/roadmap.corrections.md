@@ -204,6 +204,7 @@ rather than a decision record.
 | [JSC-361](#jsc-361) | that a split is charged the rest of its text for every piece | It is charged the text it reads | the owner's request of 2027-01-01 |
 | [JSC-362](#jsc-362) | that the nesting bound a composition states reaches its scripts and modules, and that `eval` and a dynamic function keep the default | It can be stated for whatever is compiled | `SliceParseOptions.MaximumNestingDepth`; the owner's request of 2027-01-01 |
 | [JSC-363](#jsc-363) | that a program stopped for want of fuel had done the same in every form | It could have printed a line more in the universal forms, on fuel it did not have; what has run is paid for now before anybody can see what it did | Found on 2026-12-31 by looking for the smallest fuel each line of a program appears on |
+| [JSC-364](#jsc-364) | that local time is UTC in every realm | It is the zone the composition states, and UTC where it states none | [JSD-0094](decisions/0094-the-local-time-zone-a-composition-states.md); the owner's request of 2027-01-01 |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -15045,3 +15046,19 @@ interpreter included, to the same fuel used at every line a program prints, whic
 **What it does not change.** The fuel a program needs to complete, in any form; what one that completes does; and any artifact.
 
 **Authority and date.** The programme's rule that a form is no answer's business, and the owner's request of 2026-12-31 for a faster native form, on whose way this was found.
+
+### JSC-364
+
+**Where:** [JSD-0053](decisions/0053-time-zone-data-and-temporal-admission.md) section 7, [JSD-0072](decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md)'s section on local time, [the status ledger](roadmap.status.md)'s list of approximations, and `JsRealm.Date.cs`.
+
+**What they said.** That local time is UTC, in `Date`, in a format of `Intl` that names no zone and in `Temporal.Now`, whatever the host's zone is, because a program's answers and a measurement must not depend on where they are taken, and because no composition had asked for another.
+
+**What was so.** It was true, and a browser on this profile told every page that its reader is in UTC: `getHours()` was the hour in Reykjavik, and a page that wrote an appointment wrote it off by the reader's offset.
+
+**What replaced it.** `JsComposition.TimeZone` states the zone, by a name of the IANA Time Zone Database or an offset. `Date`, `Intl` and `Temporal.Now` read that one, by the rules of the Intl data the composition hands over. A zone the data does not have is refused when the descriptor is made.
+
+**What it does not change.** A composition that states none: each answer, and the fuel for it, is what it was. The profile still asks no machine for its zone. And the default locale, which stays `en-US`.
+
+**Beside it.** The tables of one `IJsIntlData` are decoded once for the process and no longer once for each descriptor, so that stating a zone costs an embedder with a descriptor to each realm nothing (JSD-0094, section 4).
+
+**Authority and date.** The dataset [`src/tests/cldr/localtime`](../../tests/cldr/localtime/README.md), and the owner's request of 2027-01-01.
