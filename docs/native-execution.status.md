@@ -55,7 +55,7 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
 - **Fuel is still charged late, and nobody can tell.** Emitted code now writes memory and globals before the fuel of the
   instructions in front of them is charged. A run whose charge is refused leaves its instance faulted, for good
   ([ADR 0004](adr/0004-lifecycle-and-state-machine.md)), so nothing can read a write the charge came too late for. *(Revised 2026-12-31: that holds of memory and not of a host. A program could print a line,
-  near its ceiling, on fuel it did not have, until [JSC-356](../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-356).)*
+  near its ceiling, on fuel it did not have, until [JSC-359](../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-359).)*
 - **Call depth is held until it is needed.** A frame emitted code returns from stays charged for, so that the next call to
   that depth asks nothing. It is given back before a routine of the family runs, and when the operation ends.
 - **JavaScript is lowered to steps over cells** by its own profile, and not by a row of the instruction table as the roadmap's section 8
@@ -132,7 +132,7 @@ column, and nothing is `Accepted` while [`docs/mvp.md`](mvp.md) defers review.
   several times the code it did, so its defaults rose again, for allocation to the hard maximum. Two of the seven programs measured load
   somewhat less often than in the bytecode form, and all of them at least as often as in the profile's own container.
 - **What was done for speed after NAT-11 is no stage of the roadmap** *(2026-12-31)*. The owner asked for it. Each change was timed on the pinned Octane programs, with the command line compiled ahead of time, against the build before it, on one
-  machine; the figures were reported and are in no document, and [the rule](evidence/nat-0-001/decision-rule.md) judged none of it. What the forms answer did not move, but where JSC-356 says so.
+  machine; the figures were reported and are in no document, and [the rule](evidence/nat-0-001/decision-rule.md) judged none of it. What the forms answer did not move, but where JSC-359 says so.
 - **The contract moved to 11 and the x86-64 emitter's version to 9.** A family says of a step which operands wait behind it, of a unit how many of its cells hold nothing else, and which arguments a frame keeps; a site has further ways in a table that emitted
   code asks; and an offset in what frames share is another one. An assembly built for version 10 is refused, as every other is.
 - **A stretch of arithmetic is written twice.** Beside a step over cells stands a routine that may leave anything in its cell, and both ways go on at one place, so a step could rely on nothing the one before it made. A stretch of such steps has a second copy that keeps

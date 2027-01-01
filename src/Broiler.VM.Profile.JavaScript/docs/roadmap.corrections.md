@@ -196,7 +196,7 @@ rather than a decision record.
 | [JSC-351](#jsc-351) | that the machine-code form leaves the matching of regular expressions to a library | The form writes a pattern's own code, from the program that library compiles it to ([JSD-0093](decisions/0093-a-patterns-own-machine-code.md)) | Stage NAT-10 of the native execution roadmap, started by the owner on 2026-12-30 |
 | [JSC-352](#jsc-352) | that the profile and its compiler name a version of `Broiler.Regex` that is not published | They name the published `0.1.0-preview.7`, of the same source | The owner published it on 2026-12-30 |
 | [JSC-355](#jsc-355) | that the shared stream's four packages are `0.1.0-preview.14`, from Broiler.JS | They are `0.1.0-preview.16`, from Broiler.ECMAScript, the repository the libraries moved to; no answer of this profile moves | The owner asked for the move on 2026-12-30 |
-| [JSC-356](#jsc-356) | that a program stopped for want of fuel had done the same in every form | It could have printed a line more in the universal forms, on fuel it did not have; what has run is paid for now before anybody can see what it did | Found on 2026-12-31 by looking for the smallest fuel each line of a program appears on |
+| [JSC-359](#jsc-359) | that a program stopped for want of fuel had done the same in every form | It could have printed a line more in the universal forms, on fuel it did not have; what has run is paid for now before anybody can see what it did | Found on 2026-12-31 by looking for the smallest fuel each line of a program appears on |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -14920,7 +14920,7 @@ taken again as bundle [JS-10-024](evidence/js-10-024/README.md).
 
 **Authority and date.** The publication by Broiler.ECMAScript's run 52566271002, and the owner's direction of 2026-12-30, "Move Broiler.VM to Broiler.ECMAScript 0.1.0-preview.16".
 
-### JSC-356
+### JSC-359
 
 **Where:** how the universal forms charge fuel, `JsEngine.Metering`, `JsEngine.Rows` and `JsEngine.CellRun`; and what [the native execution ledger](../../../docs/native-execution.status.md#readings-and-departures) reads of it, that fuel is charged late and nobody can tell.
 
