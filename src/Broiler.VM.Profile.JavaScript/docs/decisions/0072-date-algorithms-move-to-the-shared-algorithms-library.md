@@ -343,8 +343,8 @@ this profile are written against what browsers answer.
   than it does for a change nobody made there.
 - **A parser in this profile**, beside the one this record moved out of it.
 
-**What it costs.** The library's version that has the dialect is not published. Until `0.1.0-preview.19` or a later one is (`0.1.0-preview.18` was published without it), the package is the committed feed's
-([`eng/packages`](../../../../eng/packages/README.md)), and no release of this component can be made.
+**What it waited for.** The library's version that has the dialect, `0.1.0-preview.19`, which was published on 2027-01-01 and which this family takes since
+2027-01-02 ([JSC-370](../roadmap.corrections.md#jsc-370)).
 
 **What holds it.** The vectors of `date/web-text`, `date/slash-date` and `date/outside-format` at corpus revision 51, every one of which this
 profile matches; the library's 2,400 texts with V8's answers; and [`src/tests/cldr/localtime`](../../../tests/cldr/localtime/README.md), whose lines `text` are read in twelve zones as

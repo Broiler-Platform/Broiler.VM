@@ -47,8 +47,8 @@ it read "but four", before `Broiler.ECMAScript.Frontend` joined it; revised 2026
   2026-12-30, published to nuget.org from Broiler.Regex `e492e496` ([JSC-352](roadmap.corrections.md#jsc-352)), and declared at `0.1.0-preview.6` before; it depends on `Broiler.Unicode.Algorithms` alone and carries no
   Unicode data ([JSD-0090](decisions/0090-the-profile-on-broiler-regex.md));
 - `Broiler.ECMAScript.Algorithms`, the shared JavaScript libraries' algorithms package, which
-  `Broiler.VM.Profile.JavaScript` and `.Compiler` declare at `0.1.0-preview.18.1` since 2027-01-01, packed from
-  Broiler.ECMAScript `66e1f819` and not yet published ([JSC-367](roadmap.corrections.md#jsc-367)), and declared at `0.1.0-preview.18` earlier that day, published to
+  `Broiler.VM.Profile.JavaScript` and `.Compiler` declare at `0.1.0-preview.19` since 2027-01-02, published to
+  nuget.org from Broiler.ECMAScript `5f8b7a68` with the web's reading of a date's text ([JSC-370](roadmap.corrections.md#jsc-370)), and declared at `0.1.0-preview.18` from 2027-01-01, published to
   nuget.org from Broiler.ECMAScript `798713ab` with `0.1.0-preview.11`'s code *(revised 2027-01-01, [JSC-369](roadmap.corrections.md#jsc-369): it read `0.1.0-preview.16` since 2026-12-30, from `c3a8fc99`; revised 2026-12-30, [JSC-355](roadmap.corrections.md#jsc-355): it read `0.1.0-preview.14` since 2026-12-27, from
   Broiler.JS `95f792a4`; revised 2026-12-27, [JSC-334](roadmap.corrections.md#jsc-334): it read
   `0.1.0-preview.13` since 2026-11-29, from Broiler.JS `cc69a455`)*, no file of its project changing between them,
@@ -91,7 +91,7 @@ it read "but four", before `Broiler.ECMAScript.Frontend` joined it; revised 2026
   nuget.org from Broiler.JS `fc829f8`, whose library code is that of `bf81d1b`, from which the baseline's
   candidate pack took its copy; they declared it at `0.1.0-preview.5`")*;
 - `Broiler.ECMAScript.Intl`, the shared JavaScript libraries' Intl package, which `Broiler.VM.Profile.JavaScript`
-  alone declares, at `0.1.0-preview.18` since 2027-01-01, published to nuget.org from Broiler.ECMAScript `798713ab`, which writes a date with plain spaces ([JSD-0095](decisions/0095-dates-are-written-with-plain-spaces.md)), as the
+  alone declares, at `0.1.0-preview.19` since 2027-01-02, published to nuget.org from Broiler.ECMAScript `5f8b7a68` with `0.1.0-preview.18`'s code ([JSC-370](roadmap.corrections.md#jsc-370)), which writes a date with plain spaces ([JSD-0095](decisions/0095-dates-are-written-with-plain-spaces.md)), as the
   baseline's candidate pack does *(revised 2027-01-01, [JSC-369](roadmap.corrections.md#jsc-369): it read `0.1.0-preview.16` since 2026-12-30, from `c3a8fc99` with `0.1.0-preview.14`'s code; revised 2026-12-30, [JSC-355](roadmap.corrections.md#jsc-355): it read `0.1.0-preview.14` since 2026-12-27, from Broiler.JS `95f792a4`; revised 2026-12-27, [JSC-334](roadmap.corrections.md#jsc-334): it read `0.1.0-preview.13` since 2026-11-29, from
   Broiler.JS `cc69a455`, no file of its project changing since `0.1.0-preview.11`)*: ECMA-402's algorithms over the locale data the profile hands it, which stays in
   `.Intl` ([JSD-0082](decisions/0082-locale-data-and-the-intl-algorithms-move-to-the-shared-libraries.md), decisions
@@ -101,7 +101,7 @@ it read "but four", before `Broiler.ECMAScript.Frontend` joined it; revised 2026
   [JSC-331](roadmap.corrections.md#jsc-331): it read "at `0.1.0-preview.11` since 2026-11-13, published to nuget.org from Broiler.JS
   `e4b6b49e`, as the baseline's candidate pack does")*;
 - `Broiler.ECMAScript.Frontend`, the shared syntax library, which `Broiler.VM.Profile.JavaScript.Compiler` alone
-  declares, at `0.1.0-preview.18` since 2027-01-01, published to nuget.org from Broiler.ECMAScript `798713ab` *(revised 2027-01-01, [JSC-369](roadmap.corrections.md#jsc-369): it read `0.1.0-preview.16` since 2026-12-30, from `c3a8fc99`; revised 2026-12-30, [JSC-355](roadmap.corrections.md#jsc-355): it read `0.1.0-preview.14` since 2026-12-27, from
+  declares, at `0.1.0-preview.19` since 2027-01-02, published to nuget.org from Broiler.ECMAScript `5f8b7a68` with `0.1.0-preview.18`'s code *(revised 2027-01-02, [JSC-370](roadmap.corrections.md#jsc-370): it read `0.1.0-preview.18` since 2027-01-01, from `798713ab`; revised 2027-01-01, [JSC-369](roadmap.corrections.md#jsc-369): it read `0.1.0-preview.16` since 2026-12-30, from `c3a8fc99`; revised 2026-12-30, [JSC-355](roadmap.corrections.md#jsc-355): it read `0.1.0-preview.14` since 2026-12-27, from
   Broiler.JS `95f792a4` with `0.1.0-preview.13`'s code; revised
   2026-12-27, [JSC-334](roadmap.corrections.md#jsc-334): it read `0.1.0-preview.13` since 2026-11-29, from Broiler.JS `cc69a455`)*, which carries
   SJL-15.2's semantic model, built only when a request sets `ParseRequest.BuildSemanticModel`, off by default, as the

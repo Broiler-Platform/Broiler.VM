@@ -210,6 +210,7 @@ rather than a decision record.
 | [JSC-367](#jsc-367) | that a date text in none of the standard forms is read as this profile's renderings are written, and what is not understood in it is passed over | It is read as browsers read it: AM and PM, slash dates, an offset after a blank; and a word that means nothing after a number makes it no date | [JSD-0072](decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md), amended; the owner's request of 2027-01-01 |
 | [JSC-368](#jsc-368) | that `RegExp` has no static properties but `escape` and `Symbol.species` | It has the legacy ones, `$1` to `$9`, `lastMatch` and the rest, as the proposal has them | [JSD-0096](decisions/0096-the-legacy-static-properties-of-regexp.md); the owner's request of 2027-01-01 |
 | [JSC-369](#jsc-369) | that the shared stream's four packages are `0.1.0-preview.16`, and the vectors pin at corpus revision 49 | They are `0.1.0-preview.18`, and the pin is at revision 50 | The publication by Broiler.ECMAScript's run 53197095638; the owner's request of 2027-01-01 |
+| [JSC-370](#jsc-370) | that the shared stream's four packages are `0.1.0-preview.18`, and the algorithms package a local copy above it | They are `0.1.0-preview.19`, and the committed feed is empty again | The publication by Broiler.ECMAScript's run 53215442466, the owner's |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -15138,3 +15139,16 @@ which is [JSC-366](#jsc-366). The syntax library builds its semantic model faste
 **What it does not change.** What any package depends on, but for the version of the shared ones; and the admission scope.
 
 **Authority and date.** The publication by Broiler.ECMAScript's run 53197095638, on the owner's word of 2027-01-01, "Publish the packages"; and [JSD-0095](decisions/0095-dates-are-written-with-plain-spaces.md).
+
+### JSC-370
+
+**Where:** the records [JSC-369](#jsc-369) names, but for the pin of the vectors, and [JSD-0072](decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md)'s amendment.
+
+**What they said.** Three of the packages are `0.1.0-preview.18`. `Broiler.ECMAScript.Algorithms` is `0.1.0-preview.18.1`, packed locally for [JSC-367](#jsc-367) and held in [the committed feed](../../../eng/packages/README.md) until a version with the web's reading of a date's text is published.
+
+**What replaced it.** All four are `0.1.0-preview.19`, published to nuget.org on 2027-01-01 from Broiler.ECMAScript `5f8b7a68` (tag `ecmascript-v0.1.0-preview.19`), the merge of Broiler-Platform/Broiler.ECMAScript#8. The algorithms package has the code of the local copy, and the other three have `0.1.0-preview.18`'s. The copy and its pin have left the feed. The
+vectors stay pinned at `66e1f819`, a parent of that merge, whose corpus is the same. The baseline is taken again as bundle [JS-10-028](evidence/js-10-028/README.md).
+
+**What it does not change.** Any answer of this profile, what a package depends on but for the versions, and the admission scope.
+
+**Authority and date.** The publication by Broiler.ECMAScript's run 53215442466, the owner's; 2027-01-02.
